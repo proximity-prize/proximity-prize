@@ -581,7 +581,6 @@ open scoped BigOperators Polynomial
 
 
 
-abbrev layerNeed := LowProfile6966.need
 abbrev symbolCount := Final50Price.symbolCount
 
 
