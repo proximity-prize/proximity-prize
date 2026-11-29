@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CarriedRows16
 import ProximityPrize.SubmissionBinaryLower.ReplacementRows7
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402BucketBudget Native6402Grid
 set_option maxRecDepth 12000
 set_option maxHeartbeats 5000000
@@ -482,6 +483,4 @@ theorem every_2 (i : Fin 237) : Ordinary (key i) 2 ∨ Replacement (key i) 2 := 
   · exact Or.inl C234_2
   · exact Or.inl C235_2
   · exact Or.inl C236_2
-#print axioms every_1
-#print axioms every_2
 end Binary6402Dispatch

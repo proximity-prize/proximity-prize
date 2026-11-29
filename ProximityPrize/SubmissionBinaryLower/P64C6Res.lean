@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.P64C6Theta
-import ProximityPrize.SubmissionBinaryLower.P64Cofactor
+import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ArkLib.Data.Polynomial.ResultantDegree
+set_option Elab.async false
 
 /-!
 # Resultant orders from finite flow evaluation

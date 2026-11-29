@@ -186,59 +186,7 @@ theorem differentialSpecialization_biPolyToDiffPoly {F : Type*} [CommRing F]
           rw [hLHS, hRHS]
           simp [challengeSpecialization, differentialSpecialization, differentialSpecializationHom]
 
-/-- Equivalence between `arklibBoundQ B H` and ArkLib's `ordinaryUnifiedPowerFactorAtOrHeight`! -/
-theorem ordinaryUnifiedPowerFactorAtOrHeight_eq_arklibBoundQ (B H : ℕ) :
-    ordinaryUnifiedPowerFactorAtOrHeight N wY 1 B H A (wY + 1) ≤ max (H : ℚ) (arklibBoundQ B H) := by
-  rcases Nat.eq_zero_or_pos B with rfl | hB
-  · rw [ordinaryUnifiedPowerFactorAtOrHeight_zero]
-    exact le_max_left _ _
-  · rw [ordinaryUnifiedPowerFactorAtOrHeight_of_pos N wY 1 B H A (wY + 1) hB]
-    rw [ordinaryUnifiedPowerFactorAt_succ_eq N wY 1 B H A (by norm_num [wY, A]) (by norm_num [N, A])]
-    have heq : ordinaryUnifiedPowerFactorRaw (((N - wY : ℕ) : ℚ) / ((A - wY : ℕ) : ℚ)) N wY 1 B H =
-        arklibBoundQ B H := by
-      unfold ordinaryUnifiedPowerFactorRaw arklibBoundQ ordinaryPsi
-      have hsub : B - 2 * wY - 1 = B - (2 * wY + 1) := by omega
-      rw [hsub]
-      push_cast
-      ring
-    rw [heq]
-    exact le_max_right _ _
 
-/-- **Main single-factor ArkLib bridge:**
-For ANY nonzero `Φ ∈ Fld[Z][X][Y]` of `deg_Y ≤ B` and `deg_Z ≤ H`, there exists `exceptional : Finset Fld`
-with `(exceptional.card : ℚ) ≤ max H (arklibBoundQ B H)` outside which every degree-`≤ wY` root `P`
-of `(evalZBiPoly Φ z).eval P = 0` with `≥ A` agreements with `f + z • g` has exact correlated pair agreement! -/
-theorem exists_exceptional_of_biPoly
-    (f g : Idx → Fld) (Φ : BiPoly (Polynomial Fld)) (B H : ℕ)
-    (hΦ : Φ ≠ 0) (hB : Φ.natDegree ≤ B) (hH : ∀ j i, ((Φ.coeff j).coeff i).natDegree ≤ H) :
-    ∃ exceptional : Finset Fld,
-      (exceptional.card : ℚ) ≤ max (H : ℚ) (arklibBoundQ B H) ∧
-      ∀ z ∉ exceptional, ∀ P : Polynomial Fld, P.degree < (wY + 1 : ℕ) →
-        (evalZBiPoly Φ z).eval P = 0 →
-        A ≤ (polynomialAgreementSet BinaryIRSProfile.domain (fun i => f i + z * g i) P).card →
-        HasExactCorrelatedPair BinaryIRSProfile.domain f g (RingHom.id Fld) (wY + 1) z P := by
-  have hQne : biPolyToDiffPoly Φ ≠ 0 := biPolyToDiffPoly_ne_zero hΦ
-  have hdeg : (biPolyToDiffPoly Φ).degreeOf (some 0) ≤ B :=
-    (degreeOf_biPolyToDiffPoly_le Φ).trans hB
-  have hht : MvPolynomial.CoeffNatDegreeLE (biPolyToDiffPoly Φ) H :=
-    coeffNatDegreeLE_biPolyToDiffPoly Φ hH
-  let dom : Fin BinaryIRSProfile.domainSize ↪ Fld := BinaryIRSProfile.domain
-  let f' : Fin BinaryIRSProfile.domainSize → Fld := f
-  let g' : Fin BinaryIRSProfile.domainSize → Fld := g
-  obtain ⟨ex, hcard, hgood⟩ := ReedSolomon.exists_baseExceptional_ordinaryPowerEquation
-    (n := BinaryIRSProfile.domainSize) (ℓ := 1) dom ![f', g'] (biPolyToDiffPoly Φ) wY H B (wY + 1) A
-    hQne (by norm_num [wY]) (by norm_num [wY]) (by norm_num [wY, A]) hht hdeg
-  have hcard' : (ex.card : ℚ) ≤ ordinaryUnifiedPowerFactorAtOrHeight N wY 1 B H A (wY + 1) := by
-    simpa only [show BinaryIRSProfile.domainSize = N from rfl] using hcard
-  refine ⟨ex, hcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_eq_arklibBoundQ B H), ?_⟩
-  intro z hz P hPdeg hroot hagree
-  have hword : powerBatchedWord (ℓ := 1) ![f', g'] z = (fun i => f' i + z * g' i) := by
-    funext i; simp [powerBatchedWord, Fin.sum_univ_two]
-  have hdiff : differentialSpecialization (challengeSpecialization (biPolyToDiffPoly Φ) z) P = 0 := by
-    rw [differentialSpecialization_biPolyToDiffPoly]; exact hroot
-  have hagree' : A ≤ (polynomialAgreementSet dom (fun i => f' i + z * g' i) P).card := hagree
-  have hpow := hgood z hz P hPdeg hdiff (by rwa [hword])
-  exact exactCorrelatedPair_of_powerAgreement_one dom ![f', g'] (RingHom.id Fld) z P hpow
 
 /-! ### Part 2: 15-line random-linear-combination reduction `ScalarList → Lambda(SquaredCode)` -/
 
@@ -467,84 +415,6 @@ lemma nat_div_le_inv_pow {m q t : ℕ} (hm : 0 < m) (hq : m * 2 ^ t ≤ q) :
     _ = (m : ENNReal) * 1 / ((m : ENNReal) * 2 ^ t) := by rw [mul_one]
     _ = 1 / 2 ^ t := ENNReal.mul_div_mul_left 1 (2 ^ t) hm0 hmtop
 
-/-- **Master assembly theorem:**
-From a `LineExactAgreementBound` of size `mcaCap` and a `ScalarListBound` of size `listCap`
-at agreement threshold `A = 1482831` with `mcaCap + listCap ≤ 2^64`, we obtain
-`ProtocolClaim 6401 78633206 268435456`! -/
-theorem protocolClaim6401_of_lineAndList {mcaCap listCap : ℕ}
-    (hpos : 0 < mcaCap + listCap)
-    (hbudget : mcaCap + listCap ≤ 2 ^ 64)
-    (hLine : LineExactAgreementBound BinaryIRSProfile.domain (wY + 1) A (mcaCap : ℝ))
-    (hList : ScalarListBound listCap) :
-    ProtocolClaim 6401 radNum radDen where
-  admissible := radius_admissible
-  reduction := by
-    have hLsmall : (listCap + 1) * listCap < Fintype.card Fld := by
-      rw [show Fintype.card Fld = 2 ^ (192 : ℕ) from BF64.card_ext3]
-      have hle : listCap ≤ 2 ^ 64 := by omega
-      nlinarith
-    have hthresh : A ≤ ⌈(Fintype.card Idx : ℝ) * (1 - (radius : ℝ))⌉₊ := by
-      rw [BinaryIRSProfile.card_index]
-      have hceil : (A : ℝ) ≤ (⌈(2097152 : ℝ) * (1 - (radius : ℝ))⌉₊ : ℝ) := by
-        have h1 : (2097152 : ℝ) * (1 - (radius : ℝ)) ≤ (⌈(2097152 : ℝ) * (1 - (radius : ℝ))⌉₊ : ℝ) :=
-          Nat.le_ceil _
-        -- Wait: 2097152 * (1 - radius) = 1482830.078125 > 1482830, so ceil ≥ 1482831 = A!
-        have hgt : (1482830 : ℝ) < (2097152 : ℝ) * (1 - (radius : ℝ)) := by
-          have hrad : ((radius : ℝ≥0) : ℝ) = (radNum : ℝ) / (radDen : ℝ) := by
-            simp [radius, claimedRadius, radNum, radDen]
-          rw [hrad]; norm_num [radNum, radDen]
-        have hlt_nat : 1482830 < ⌈(2097152 : ℝ) * (1 - (radius : ℝ))⌉₊ := by
-          exact_mod_cast lt_of_lt_of_le hgt h1
-        norm_num [A]; exact_mod_cast Nat.succ_le_of_lt hlt_nat
-      exact_mod_cast hceil
-    have hmca : mcaError (AffineLineGenerator Fld) BinaryIRSProfile.code (radius : ℝ) ≤
-        (mcaCap : ENNReal) / (Fintype.card Fld : ENNReal) := by
-      calc _ ≤ mcaError (AffineLineGenerator Fld) BinaryIRSProfile.baseCode (radius : ℝ) := by
-            simpa [BinaryIRSProfile.code, BinaryIRSProfile.baseCode,
-              ReedSolomon.Interleaved.irsCode, BinaryIRSProfile.totalDimension_div_interleaving] using
-              (ProximityGap.mcaError_interleaved_le BinaryIRSProfile.baseCode
-                BinaryIRSProfile.interleaving radius (by norm_num [BinaryIRSProfile.interleaving]))
-        _ ≤ ENNReal.ofReal ((mcaCap : ℝ) / (Fintype.card Fld : ℝ)) := by
-            have hk : BinaryIRSProfile.baseDimension = wY + 1 := by norm_num [BinaryIRSProfile.baseDimension, wY]
-            simpa [BinaryIRSProfile.baseCode, hk] using
-              mcaError_affineLine_le_of_exactAgreement BinaryIRSProfile.domain (mcaCap : ℝ) hLine (radius : ℝ) hthresh
-        _ = (mcaCap : ENNReal) / (Fintype.card Fld : ENNReal) := by
-            rw [ENNReal.ofReal_div_of_pos (by exact_mod_cast Fintype.card_pos),
-              ENNReal.ofReal_natCast, ENNReal.ofReal_natCast]
-    have hLambdaNat : (Code.Lambda SquaredCode (radius : ℝ)).toNat ≤ listCap :=
-      ENat.toNat_le_of_le_natCast (lambda_squaredCode_le_of_scalarList hList hLsmall)
-    have hListE :
-        ((Code.Lambda SquaredCode (radius : ℝ)).toNat : ENNReal) / (Fintype.card Fld : ENNReal) ≤
-          (listCap : ENNReal) / (Fintype.card Fld : ENNReal) :=
-      ENNReal.div_le_div_right (by exact_mod_cast hLambdaNat) _
-    have hcert : ToyProblem.certifiedGammaError BinaryIRSProfile.code radius ≤
-        (1 : ℝ≥0) / 2 ^ (128 : ℕ) := by
-      rw [← ENNReal.coe_le_coe, coe_certifiedGammaError]
-      push_cast
-      calc mcaError (AffineLineGenerator Fld) BinaryIRSProfile.code (radius : ℝ) +
-            ((Code.Lambda
-              ((BinaryIRSProfile.code ^⋈ (Fin 2) :
-                ModuleCode Idx Fld (Fin 2 → Fin BinaryIRSProfile.interleaving → Fld)) :
-                Set (Idx → Fin 2 → Fin BinaryIRSProfile.interleaving → Fld))
-              (radius : ℝ)).toNat : ENNReal) / (Fintype.card Fld : ENNReal)
-          ≤ (mcaCap : ENNReal) / (Fintype.card Fld : ENNReal) +
-            (listCap : ENNReal) / (Fintype.card Fld : ENNReal) := by
-              apply add_le_add hmca; simpa [SquaredCode] using hListE
-        _ = ((mcaCap + listCap : ℕ) : ENNReal) / (Fintype.card Fld : ENNReal) := by
-              rw [← ENNReal.add_div]; push_cast; rfl
-        _ ≤ (1 : ENNReal) / 2 ^ (128 : ℕ) := by
-              apply nat_div_le_inv_pow hpos
-              rw [show Fintype.card Fld = 2 ^ (192 : ℕ) from BF64.card_ext3]
-              calc (mcaCap + listCap) * 2 ^ 128 ≤ 2 ^ 64 * 2 ^ 128 := Nat.mul_le_mul_right _ hbudget
-                _ = 2 ^ 192 := by norm_num
-    have hred : ToyProblem.certifiedGammaError BinaryIRSProfile.code radius ≤ reductionTarget :=
-      hcert.trans (by norm_num [reductionTarget, ProximityGap.prizeThreshold, div_le_iff₀])
-    have hr : claimedRadius radNum radDen = radius := rfl
-    have hc : ReedSolomon.Interleaved.irsCode BinaryIRSProfile.domain
-        BinaryIRSProfile.totalDimension BinaryIRSProfile.interleaving = BinaryIRSProfile.code := rfl
-    rw [ToyProblem.Impl.IRS.certifiedGammaError, hr, hc]
-    exact hred
-  score := radius_score
 
 end B6401ListAndMCA
 end ProximityPrize.SubmissionBinaryLower

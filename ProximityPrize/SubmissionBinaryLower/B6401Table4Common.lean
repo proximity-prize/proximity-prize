@@ -4,8 +4,8 @@ import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import ProximityPrize.SubmissionBinaryLower.B6401ResultantOrd
 import ProximityPrize.SubmissionBinaryLower.B6401KerDOrders
 import ProximityPrize.SubmissionBinaryLower.B6401IntFarkas
-import ProximityPrize.SubmissionBinaryLower.B6401T4Rows
-import ProximityPrize.SubmissionBinaryLower.P64Resultant
+import ProximityPrize.SubmissionBinaryLower.B6401T4Grid
+import ProximityPrize.SubmissionBinaryLower.P64Incidence
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Tactic
@@ -75,9 +75,6 @@ lemma wY_posQ : (0 : ℚ) < (wY : ℚ) := by norm_num [wY]
 
 lemma two_mul_wY_add_two : 2 * wY + 2 = N := by norm_num [wY, N]
 
-lemma evalRow_mkStat {nv : ℕ} (x : Fin nv → ℚ) (entries : List (Nat × Int)) (num4 : ℤ) (eps : Bool) :
-    evalRow x (mkStat entries num4 eps) =
-      (entries.map fun e => if hj : e.1 < nv then (e.2 : ℚ) * x ⟨e.1, hj⟩ else 0).sum := rfl
 
 lemma rowSatLe_mkStat_iff {nv : ℕ} (x : Fin nv → ℚ) (entries : List (Nat × Int))
     (num4 : ℤ) (eps : Bool) :
@@ -147,30 +144,6 @@ lemma cQ_mul_c_eq (k : ℤ) (W : ℚ) :
   have hw : (wY : ℚ) ≠ 0 := wY_posQ.ne'
   push_cast; rw [hN]; field_simp [hw]; try ring
 
-/-- Convert list-level `RowValid` / `RowSatLe` / `RowSatEq` to the `Array` hypotheses of
-`B6401IntFarkas.checkT4Bucket_sound`. -/
-lemma array_row_props_of_list {nv : ℕ} {x : Fin nv → ℚ} {ubL eqL : List SparseRow}
-    (hubV : ∀ r ∈ ubL, RowValid nv r) (heqV : ∀ r ∈ eqL, RowValid nv r)
-    (hubS : ∀ r ∈ ubL, RowSatLe x r) (heqS : ∀ r ∈ eqL, RowSatEq x r) :
-    (∀ i (hi : i < ubL.toArray.size), 0 < (ubL.toArray[i]).rhsDen) ∧
-    (∀ i (hi : i < eqL.toArray.size), 0 < (eqL.toArray[i]).rhsDen) ∧
-    (∀ i (hi : i < ubL.toArray.size), ∀ e ∈ (ubL.toArray[i]).entries, e.1 < nv) ∧
-    (∀ i (hi : i < eqL.toArray.size), ∀ e ∈ (eqL.toArray[i]).entries, e.1 < nv) ∧
-    (∀ i (hi : i < ubL.toArray.size),
-      ((ubL.toArray[i]).entries.map fun e => if hj : e.1 < nv then (e.2 : ℚ) * x ⟨e.1, hj⟩ else 0).sum ≤
-        (BASE_DEN : ℚ) * ((ubL.toArray[i]).rhsNum : ℚ) / ((ubL.toArray[i]).rhsDen : ℚ)) ∧
-    (∀ i (hi : i < eqL.toArray.size),
-      ((eqL.toArray[i]).entries.map fun e => if hj : e.1 < nv then (e.2 : ℚ) * x ⟨e.1, hj⟩ else 0).sum =
-        (BASE_DEN : ℚ) * ((eqL.toArray[i]).rhsNum : ℚ) / ((eqL.toArray[i]).rhsDen : ℚ)) := by
-  have hmem : ∀ {L : List SparseRow} {i : ℕ} (hi : i < L.toArray.size), L.toArray[i] ∈ L := by
-    intro L i hi
-    simpa [Array.mem_toList_iff] using Array.getElem_mem hi
-  refine ⟨fun i hi => (hubV _ (hmem hi)).1,
-          fun i hi => (heqV _ (hmem hi)).1,
-          fun i hi => (hubV _ (hmem hi)).2,
-          fun i hi => (heqV _ (hmem hi)).2,
-          fun i hi => hubS _ (hmem hi),
-          fun i hi => heqS _ (hmem hi)⟩
 
 /-- Validity of `baseT4Rows`. -/
 lemma baseT4Rows_valid {nv ic : ℕ} (hic : 9 ≤ ic) (hic_lt : ic < nv)
@@ -398,14 +371,8 @@ lemma sqrtPoly_sq (p : Fld[X]) : (sqrtPoly p) ^ 2 = p.comp (X ^ 2) := by
       change (monomial (n * 2)) (((frobEquiv Fld).symm c) ^ 2) = C c * (X ^ 2) ^ n
       rw [frobEquiv_symm_sq, ← pow_mul, mul_comm 2 n, C_mul_X_pow_eq_monomial]
 
-lemma sqrtPoly_add (p q : Fld[X]) : sqrtPoly (p + q) = sqrtPoly p + sqrtPoly q := by
-  unfold sqrtPoly; exact Polynomial.map_add _
 
-lemma sqrtPoly_mul (p q : Fld[X]) : sqrtPoly (p * q) = sqrtPoly p * sqrtPoly q := by
-  unfold sqrtPoly; exact Polynomial.map_mul _
 
-lemma sqrtPoly_pow (p : Fld[X]) (n : ℕ) : sqrtPoly (p ^ n) = (sqrtPoly p) ^ n := by
-  unfold sqrtPoly; exact Polynomial.map_pow _ _
 
 lemma sqrtPoly_eq_zero_iff (p : Fld[X]) : sqrtPoly p = 0 ↔ p = 0 := by
   unfold sqrtPoly
@@ -625,11 +592,6 @@ theorem sum_ord_le_natDegree_of_dvd {ι : Type*} {F : Type*} [Field F]
   rw [← hdeg]
   exact natDegree_le_of_dvd hprod hp
 
-/-- Specialization to `rootMultiplicity` along any injective `f : ι → F`. -/
-theorem sum_rootMultiplicity_le_natDegree {ι : Type*} {F : Type*} [Field F]
-    (S : Finset ι) (f : ι → F) (hf : Function.Injective f) (p : F[X]) (hp : p ≠ 0) :
-    ∑ i ∈ S, p.rootMultiplicity (f i) ≤ p.natDegree :=
-  sum_ord_le_natDegree_of_dvd S f hf p hp _ fun i _ => pow_rootMultiplicity_dvd p (f i)
 
 lemma domain_sq_injective : Function.Injective (fun i : Idx => BinaryIRSProfile.domain i ^ 2) := by
   intro i j h
@@ -1451,10 +1413,6 @@ lemma e_b_lt_three (e : KerDIdx wY D.W_F 1) : e.1.2.2.1 < 3 := by
   have : 2 * e.1.2.2.1 * wY ≤ D.W_F := by omega
   nlinarith
 
-lemma e_kr_cases (e : KerDIdx wY D.W_F 1) :
-    (e.1.1 = 0 ∧ e.1.2.1 = 0) ∨ (e.1.1 = 1 ∧ e.1.2.1 = 0) ∨ (e.1.1 = 0 ∧ e.1.2.1 = 1) := by
-  have hm := (mem_kerDIdxFinset_iff wY D.W_F 1 D.hwY_pos e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2).mp e.2
-  omega
 
 lemma coeff_Pj (j : Fin 3) (a : ℕ) :
     (D.Pj j).coeff a = ∑ e : KerDIdx wY D.W_F 1,

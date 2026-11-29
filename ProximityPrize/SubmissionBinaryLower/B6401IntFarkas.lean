@@ -178,17 +178,7 @@ lemma vquotNum_div_eq (d m s : ℕ) (hm : 0 < m) (cNum cDen : ℤ) (hden : 0 < c
 /-- Exact integer ceiling `⌈p / q⌉` for `p : ℕ`, `q : ℕ` (`q > 0`). -/
 def ceilDivNat (p q : ℕ) : ℕ := (p + q - 1) / q
 
-lemma le_ceilDivNat_mul (p q : ℕ) (hq : 0 < q) : p ≤ ceilDivNat p q * q := by
-  unfold ceilDivNat
-  have h := Nat.div_add_mod (p + q - 1) q
-  have hmod : (p + q - 1) % q < q := Nat.mod_lt _ hq
-  rw [mul_comm] at h
-  omega
 
-lemma ceil_rat_le_ceilDivNat (p q : ℕ) (hq : 0 < q) : (p : ℚ) / (q : ℚ) ≤ (ceilDivNat p q : ℚ) := by
-  have hqQ : (0 : ℚ) < q := by exact_mod_cast hq
-  rw [div_le_iff₀ hqQ]
-  exact_mod_cast le_ceilDivNat_mul p q hq
 
 /-- Pure-`ℕ`/`ℤ` checker verifying that the affine ArkLib or Hybrid-P64 bound for a single `(m, s)`
 with surplus `≥ δNum / δDen`, weight upper bound `cHiNum / cHiDen`, gap upper bound `hiGNum / hiGDen`,

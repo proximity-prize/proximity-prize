@@ -250,27 +250,6 @@ theorem varsKerDExact_le_upperQ (wY W s : ℕ) (W_q : ℚ) (hwY : 0 < wY) (hW : 
       linarith
   · simp
 
-theorem varsKerDUpperQ_mono (wY s : ℕ) (hwY : 0 < wY) {a b : ℚ} (hab : a ≤ b) :
-    varsKerDUpperQ wY a s ≤ varsKerDUpperQ wY b s := by
-  have hwQ : (0 : ℚ) < wY := by exact_mod_cast hwY
-  unfold varsKerDUpperQ
-  apply Finset.sum_le_sum; intro k _
-  apply Finset.sum_le_sum; intro r _
-  split_ifs with hkr
-  · dsimp only
-    set c : ℚ := ((k * (wY - 1) + r * wY : ℕ) : ℚ)
-    have hm0 : max 0 (a - c) ≤ max 0 (b - c) := max_le_max le_rfl (by linarith)
-    have hm1 : max 0 (a - c + wY) ≤ max 0 (b - c + wY) := max_le_max le_rfl (by linarith)
-    have hnn : 0 ≤ max 0 (a - c + wY) := le_max_left _ _
-    have hsq : max 0 (a - c + wY) * max 0 (a - c + wY) ≤
-        max 0 (b - c + wY) * max 0 (b - c + wY) := by nlinarith
-    have hd1 : max 0 (a - c + wY) * max 0 (a - c + wY) / (8 * wY) ≤
-        max 0 (b - c + wY) * max 0 (b - c + wY) / (8 * wY) :=
-      div_le_div_of_nonneg_right hsq (by positivity)
-    have hd2 : max 0 (a - c) / (2 * wY) ≤ max 0 (b - c) / (2 * wY) :=
-      div_le_div_of_nonneg_right hm0 (by positivity)
-    linarith
-  · exact le_rfl
 
 theorem varsKerDUpperQ_convex (wY s : ℕ) (hwY : 0 < wY) (a b t : ℚ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     varsKerDUpperQ wY ((1 - t) * a + t * b) s ≤
@@ -329,78 +308,6 @@ theorem varsKerDUpperQ_convex (wY s : ℕ) (hwY : 0 < wY) (a b t : ℚ) (ht0 : 0
     nlinarith [ht12]
   · simp
 
-/-- `varsKerDUpperQ` is convex in `W_q`, so on `[c_lo, c_hi]` it is bounded above by the secant! -/
-theorem varsKerDUpperQ_secant (wY s : ℕ) (hwY : 0 < wY) {a b x : ℚ}
-    (hax : a ≤ x) (hxb : x ≤ b) (hab : a < b) :
-    varsKerDUpperQ wY x s ≤
-      ((b - x) / (b - a)) * varsKerDUpperQ wY a s +
-      ((x - a) / (b - a)) * varsKerDUpperQ wY b s := by
-  have hwQ : (0 : ℚ) < wY := by exact_mod_cast hwY
-  have hba : (0 : ℚ) < b - a := by linarith
-  set t1 := (b - x) / (b - a)
-  set t2 := (x - a) / (b - a)
-  have ht1 : 0 ≤ t1 := div_nonneg (by linarith) hba.le
-  have ht2 : 0 ≤ t2 := div_nonneg (by linarith) hba.le
-  have ht12 : t1 + t2 = 1 := by dsimp [t1, t2]; field_simp; ring
-  have hx : x = t1 * a + t2 * b := by dsimp [t1, t2]; field_simp; ring
-  unfold varsKerDUpperQ
-  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_le_sum
-  intro k _
-  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_le_sum
-  intro r _
-  split_ifs with hkr
-  · set c : ℚ := ((k * (wY - 1) + r * wY : ℕ) : ℚ)
-    -- Convexity of f(u) = max(0, u)^2 and g(u) = max(0, u)
-    have hmax_conv : ∀ (u v : ℚ), max 0 (t1 * u + t2 * v) ≤ t1 * max 0 u + t2 * max 0 v := by
-      intro u v
-      apply max_le
-      · positivity
-      · have := mul_le_mul_of_nonneg_left (le_max_right 0 u) ht1
-        have := mul_le_mul_of_nonneg_left (le_max_right 0 v) ht2
-        linarith
-    have hsq_conv : ∀ (p q : ℚ), (t1 * p + t2 * q) ^ 2 ≤ t1 * p ^ 2 + t2 * q ^ 2 := by
-      intro p q
-      have hdiff : t1 * p ^ 2 + t2 * q ^ 2 - (t1 * p + t2 * q) ^ 2 = t1 * t2 * (p - q) ^ 2 := by
-        have : t1 * (1 - t1) = t1 * t2 := by rw [show 1 - t1 = t2 by linarith]
-        have : t2 * (1 - t2) = t1 * t2 := by rw [show 1 - t2 = t1 by linarith]; ring
-        nlinarith [ht12]
-      have : 0 ≤ t1 * t2 * (p - q) ^ 2 := by positivity
-      linarith
-    have hu0 : x - c = t1 * (a - c) + t2 * (b - c) := by
-      calc x - c = t1 * a + t2 * b - (t1 + t2) * c := by rw [hx, ht12, one_mul]
-        _ = t1 * (a - c) + t2 * (b - c) := by ring
-    have hu1 : x - c + wY = t1 * (a - c + wY) + t2 * (b - c + wY) := by
-      calc x - c + wY = t1 * a + t2 * b - (t1 + t2) * c + (t1 + t2) * wY := by rw [hx, ht12, one_mul, one_mul]
-        _ = t1 * (a - c + wY) + t2 * (b - c + wY) := by ring
-    have hlin0 : max 0 (x - c) ≤ t1 * max 0 (a - c) + t2 * max 0 (b - c) := by
-      rw [hu0]; exact hmax_conv _ _
-    have hlin1 : max 0 (x - c + wY) ≤ t1 * max 0 (a - c + wY) + t2 * max 0 (b - c + wY) := by
-      rw [hu1]; exact hmax_conv _ _
-    have hsq1 : max 0 (x - c + wY) * max 0 (x - c + wY) ≤
-        t1 * (max 0 (a - c + wY) * max 0 (a - c + wY)) +
-        t2 * (max 0 (b - c + wY) * max 0 (b - c + wY)) := by
-      have hm1 : 0 ≤ max 0 (x - c + wY) := le_max_left _ _
-      have hstep : max 0 (x - c + wY) ^ 2 ≤ (t1 * max 0 (a - c + wY) + t2 * max 0 (b - c + wY)) ^ 2 := by
-        nlinarith
-      have hstep2 := hsq_conv (max 0 (a - c + wY)) (max 0 (b - c + wY))
-      nlinarith
-    have hd1 : max 0 (x - c + wY) * max 0 (x - c + wY) / (8 * wY) ≤
-        t1 * (max 0 (a - c + wY) * max 0 (a - c + wY) / (8 * wY)) +
-        t2 * (max 0 (b - c + wY) * max 0 (b - c + wY) / (8 * wY)) := by
-      have := div_le_div_of_nonneg_right hsq1 (by positivity : (0 : ℚ) ≤ 8 * wY)
-      linarith [show (t1 * (max 0 (a - c + wY) * max 0 (a - c + wY)) +
-          t2 * (max 0 (b - c + wY) * max 0 (b - c + wY))) / (8 * wY) =
-          t1 * (max 0 (a - c + wY) * max 0 (a - c + wY) / (8 * wY)) +
-          t2 * (max 0 (b - c + wY) * max 0 (b - c + wY) / (8 * wY)) by ring]
-    have hd2 : max 0 (x - c) / (2 * wY) ≤
-        t1 * (max 0 (a - c) / (2 * wY)) + t2 * (max 0 (b - c) / (2 * wY)) := by
-      have := div_le_div_of_nonneg_right hlin0 (by positivity : (0 : ℚ) ≤ 2 * wY)
-      linarith [show (t1 * max 0 (a - c) + t2 * max 0 (b - c)) / (2 * wY) =
-          t1 * (max 0 (a - c) / (2 * wY)) + t2 * (max 0 (b - c) / (2 * wY)) by ring]
-    nlinarith [ht12]
-  · simp
 
 /-- Single summand of `rankKerD m s` at index `q` (automatically `0` for `q ≥ m`). -/
 def rankKerDTerm (m s q : ℕ) : ℕ :=

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.P64C7HS
 import ProximityPrize.SubmissionBinaryLower.P64FoundSupp
 import Mathlib.RingTheory.Polynomial.Basic
+set_option Elab.async false
 
 /-!
 # Truncated multiples for the bounded-pole count

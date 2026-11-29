@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Live6402_206
 import ProximityPrize.SubmissionBinaryLower.KernelPriceTarget20
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402PricedCell B6402LinearCertificate B6402RectCover B6402PriceCells Binary6402Targets
 set_option maxRecDepth 12000
 set_option maxHeartbeats 12000000
@@ -19,7 +20,7 @@ theorem prepared970_ok : Correct prepared970 := by
   · change B6402PriceTarget.values plan668 (1811+(1:ℚ))=target669
     rw [show 1811+(1:ℚ)=1812 by norm_num,show plan668=plan669 from rfl]
     exact target669_ok
-theorem r207_0_1 : Receipt 49 (source207 Binary6402Cover.boxes_207[0]) Binary6402Cover.boxes_207[0] 1 1250000000000000000 (3/50) := Or.inr ⟨prepared970,⟨w3194,w2388,w3195,w3196⟩,by decide +kernel,prepared970_ok,by decide +kernel⟩
+theorem r207_0_1 : Receipt 49 (source207 Binary6402Cover.boxes_207[0]) Binary6402Cover.boxes_207[0] 1 1250000000000000000 (3/50) := Or.inr ⟨prepared970,⟨w3194,w2388,w3195,w3196⟩,by decide +kernel,prepared970_ok,ProximityPrize.SubmissionBinaryLower.B6402PricedCell.fm_paid_of_fast (by decide +kernel)⟩
 def prepared971 : Prepared := ⟨plan670,⟨461684,629146,17993564,17993564,3951802777,3768⟩,(4402957/20000000),(314573/1048576),⟨true,85,4294967296,59,1301,432874,1073423304,8589964740,0,0⟩,target670,target671⟩
 theorem prepared971_ok : Correct prepared971 := by
   constructor
@@ -29,7 +30,7 @@ theorem prepared971_ok : Correct prepared971 := by
   · change B6402PriceTarget.values plan670 (1811+(2:ℚ))=target671
     rw [show 1811+(2:ℚ)=1813 by norm_num,show plan670=plan671 from rfl]
     exact target671_ok
-theorem r207_0_2 : Receipt 49 (source207 Binary6402Cover.boxes_207[0]) Binary6402Cover.boxes_207[0] 2 2500000000000000000 (3/50) := Or.inr ⟨prepared971,⟨w3194,w2388,w3197,w3198⟩,by decide +kernel,prepared971_ok,by decide +kernel⟩
+theorem r207_0_2 : Receipt 49 (source207 Binary6402Cover.boxes_207[0]) Binary6402Cover.boxes_207[0] 2 2500000000000000000 (3/50) := Or.inr ⟨prepared971,⟨w3194,w2388,w3197,w3198⟩,by decide +kernel,prepared971_ok,ProximityPrize.SubmissionBinaryLower.B6402PricedCell.fm_paid_of_fast (by decide +kernel)⟩
 def w3199 : Weights := [(0,(130398379129039397926232949/2351353820422640000)),(1,(130398379129039397926232949/4702707640845280000)),(4,(391195137387118193778698847/9405415281690560000)),(9,(130398379129039397926232949/9405415281690560000)),(14,(117523766667199/1210000)),(46,(117523766667199/4840000)),(50,(117523766667199/1210000)),(65,(117523766667199/4840000)),(66,(117523766667199/4840000)),(67,(6722551632332117/4840000)),(79,(117523766667199/4840000)),(81,(117523766667199/1210000)),(83,(117523766667199/4840000)),(98,(43101031/151250))]
 def w3200 : Weights := [(0,(19553167317412033907989241/352703073063396000)),(1,(19553167317412033907989241/705406146126792000)),(4,(19553167317412033907989241/470270764084528000)),(9,(19553167317412033907989241/1410812292253584000)),(14,(17624653106101/181500)),(46,(17624653106101/726000)),(50,(17624653106101/181500)),(65,(17624653106101/726000)),(66,(17624653106101/726000)),(67,(336111171354147/242000)),(79,(17624653106101/726000)),(81,(17624653106101/181500)),(83,(17624653106101/726000)),(98,(891926287/1210000))]
 def w3201 : Weights := [(0,(782390263795032746704547267/7054061461267920000)),(1,(782390263795032746704547267/14108122922535840000)),(4,(782390263795032746704547267/9405415281690560000)),(9,(782390263795032746704547267/28216245845071680000)),(14,(705142599700417/3630000)),(46,(705142599700417/14520000)),(50,(705142599700417/3630000)),(65,(705142599700417/14520000)),(66,(705142599700417/14520000)),(67,(1222282114444647/440000)),(79,(705142599700417/14520000)),(81,(705142599700417/3630000)),(83,(705142599700417/14520000)),(98,(43101031/75625))]
@@ -43,7 +44,7 @@ theorem prepared972_ok : Correct prepared972 := by
   · change B6402PriceTarget.values plan668 (1811+(1:ℚ))=target669
     rw [show 1811+(1:ℚ)=1812 by norm_num,show plan668=plan669 from rfl]
     exact target669_ok
-theorem r207_1_1 : Receipt 49 (source207 Binary6402Cover.boxes_207[1]) Binary6402Cover.boxes_207[1] 1 1250000000000000000 (3/50) := Or.inr ⟨prepared972,⟨w3194,w2418,w3199,w3200⟩,by decide +kernel,prepared972_ok,by decide +kernel⟩
+theorem r207_1_1 : Receipt 49 (source207 Binary6402Cover.boxes_207[1]) Binary6402Cover.boxes_207[1] 1 1250000000000000000 (3/50) := Or.inr ⟨prepared972,⟨w3194,w2418,w3199,w3200⟩,by decide +kernel,prepared972_ok,ProximityPrize.SubmissionBinaryLower.B6402PricedCell.fm_paid_of_fast (by decide +kernel)⟩
 def prepared973 : Prepared := ⟨plan670,⟨461684,83886,17993564,17993564,3951802777,3768⟩,(4402957/20000000),(1/25),⟨true,85,4294967296,59,1301,432874,1073423304,8589964740,0,0⟩,target670,target671⟩
 theorem prepared973_ok : Correct prepared973 := by
   constructor
@@ -53,7 +54,7 @@ theorem prepared973_ok : Correct prepared973 := by
   · change B6402PriceTarget.values plan670 (1811+(2:ℚ))=target671
     rw [show 1811+(2:ℚ)=1813 by norm_num,show plan670=plan671 from rfl]
     exact target671_ok
-theorem r207_1_2 : Receipt 49 (source207 Binary6402Cover.boxes_207[1]) Binary6402Cover.boxes_207[1] 2 2500000000000000000 (3/50) := Or.inr ⟨prepared973,⟨w3194,w2418,w3201,w3202⟩,by decide +kernel,prepared973_ok,by decide +kernel⟩
+theorem r207_1_2 : Receipt 49 (source207 Binary6402Cover.boxes_207[1]) Binary6402Cover.boxes_207[1] 2 2500000000000000000 (3/50) := Or.inr ⟨prepared973,⟨w3194,w2418,w3201,w3202⟩,by decide +kernel,prepared973_ok,ProximityPrize.SubmissionBinaryLower.B6402PricedCell.fm_paid_of_fast (by decide +kernel)⟩
 def prepared974 : Prepared := ⟨plan668,⟨461684,10485,17993564,17993564,3951802777,3768⟩,(4402957/20000000),(1/200),⟨true,85,4294967296,59,1301,432874,1073423304,4294982370,0,0⟩,target668,target669⟩
 theorem prepared974_ok : Correct prepared974 := by
   constructor
@@ -63,7 +64,7 @@ theorem prepared974_ok : Correct prepared974 := by
   · change B6402PriceTarget.values plan668 (1811+(1:ℚ))=target669
     rw [show 1811+(1:ℚ)=1812 by norm_num,show plan668=plan669 from rfl]
     exact target669_ok
-theorem r207_2_1 : Receipt 49 (source207 Binary6402Cover.boxes_207[2]) Binary6402Cover.boxes_207[2] 1 1250000000000000000 (3/50) := Or.inr ⟨prepared974,⟨w3194,w2418,w3199,w3200⟩,by decide +kernel,prepared974_ok,by decide +kernel⟩
+theorem r207_2_1 : Receipt 49 (source207 Binary6402Cover.boxes_207[2]) Binary6402Cover.boxes_207[2] 1 1250000000000000000 (3/50) := Or.inr ⟨prepared974,⟨w3194,w2418,w3199,w3200⟩,by decide +kernel,prepared974_ok,ProximityPrize.SubmissionBinaryLower.B6402PricedCell.fm_paid_of_fast (by decide +kernel)⟩
 def prepared975 : Prepared := ⟨plan670,⟨461684,10485,17993564,17993564,3951802777,3768⟩,(4402957/20000000),(1/200),⟨true,85,4294967296,59,1301,432874,1073423304,8589964740,0,0⟩,target670,target671⟩
 theorem prepared975_ok : Correct prepared975 := by
   constructor
@@ -73,7 +74,7 @@ theorem prepared975_ok : Correct prepared975 := by
   · change B6402PriceTarget.values plan670 (1811+(2:ℚ))=target671
     rw [show 1811+(2:ℚ)=1813 by norm_num,show plan670=plan671 from rfl]
     exact target671_ok
-theorem r207_2_2 : Receipt 49 (source207 Binary6402Cover.boxes_207[2]) Binary6402Cover.boxes_207[2] 2 2500000000000000000 (3/50) := Or.inr ⟨prepared975,⟨w3194,w2418,w3201,w3202⟩,by decide +kernel,prepared975_ok,by decide +kernel⟩
+theorem r207_2_2 : Receipt 49 (source207 Binary6402Cover.boxes_207[2]) Binary6402Cover.boxes_207[2] 2 2500000000000000000 (3/50) := Or.inr ⟨prepared975,⟨w3194,w2418,w3201,w3202⟩,by decide +kernel,prepared975_ok,ProximityPrize.SubmissionBinaryLower.B6402PricedCell.fm_paid_of_fast (by decide +kernel)⟩
 theorem bank207_1 (i : Fin Binary6402Cover.boxes_207.size) : Receipt 49 (source207 Binary6402Cover.boxes_207[i]) Binary6402Cover.boxes_207[i] 1 1250000000000000000 (3/50) := by
   change Fin 3 at i
   fin_cases i
@@ -86,5 +87,4 @@ theorem bank207_2 (i : Fin Binary6402Cover.boxes_207.size) : Receipt 49 (source2
   · exact r207_0_2
   · exact r207_1_2
   · exact r207_2_2
-#print axioms bank207_2
 end Binary6402Live

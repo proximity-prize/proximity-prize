@@ -1,4 +1,67 @@
-import ProximityPrize.SubmissionBinaryLower.P64Ledger
+import ProximityPrize.SubmissionBinaryLower.P64Charging
+import ProximityPrize.Benchmark.BinaryTargetLower
+set_option Elab.async false
+
+-- merged module P64SurfInterface
+section Merged_P64SurfInterface
+set_option Elab.async false
+
+/-!
+# The surface interface (formal-plan.md section 3, I1)
+
+The surface-theory steps of PROOF.md (Theorems N1, B', F, Lemmas N2 and TW) are not formalised.
+They are isolated behind one `Prop`, `SurfaceInterface K1 K2 K3`: a per-factor bound on the
+dangerous slopes of an F-irreducible factor (or of its Frobenius twist at scale `e`) that is
+neither S_4-good nor AF-light. Every theorem that uses it takes it as a hypothesis.
+
+Parameters (PROOF.md 1.5): `n = 2^21`, `D = 1048575`, `A = 1482911`, `m = 249292`,
+`J = 352553`, `DZ = 58589180686`.
+-/
+
+namespace ProximityPrize.SubmissionBinaryLower
+namespace P64Surf
+
+open Polynomial P64LineOrder BCHKSSubstitutionVanish
+open ProximityPrize.Benchmark
+
+local notation "Fld" => ProximityPrize.Benchmark.BinaryIRSProfile.Field
+local notation "Idx" => ProximityPrize.Benchmark.BinaryIRSProfile.Index
+local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
+
+/-- Line `i` at scale `e`: `Y = u0(x_i) + V^(2^e)·u1(x_i)`. `e = 0` is PROOF.md's `l_i`. -/
+noncomputable def lineY (U : Fin 2 → Idx → Fld) (e : ℕ) (i : Idx) : Fld[X] :=
+  (Polynomial.C (U 0 i) : Polynomial Fld) + Polynomial.X ^ (2 ^ e) * Polynomial.C (U 1 i)
+
+/-- Order of `T` along line `i` at scale `e`. -/
+noncomputable def lineOrdS (U : Fin 2 → Idx → Fld) (e : ℕ) (T : Tri) (i : Idx) : ℕ :=
+  lineOrd T (BinaryIRSProfile.domain i) (lineY U e i)
+
+/-- `h` of the original factor `R` with twist `T` at scale `e`. -/
+noncomputable def hS (e : ℕ) (T : Tri) : ℕ := 2 ^ e * T.natDegree
+
+
+
+
+
+/-- The full lines. -/
+noncomputable def fullLines (U : Fin 2 → Idx → Fld) (e : ℕ) (T : Tri) : Finset Idx :=
+  Finset.univ.filter fun i => lineOrdS U e T i = T.natDegree
+
+
+/-- `M(W) = #{(a, j) ∈ ℕ² : a + D·j ≤ W}`, in closed form per `j`. -/
+def Mbox (W : ℕ) : ℕ := ∑ j ∈ Finset.range (W / 1048575 + 1), (W - 1048575 * j + 1)
+
+
+
+
+end P64Surf
+end ProximityPrize.SubmissionBinaryLower
+
+end Merged_P64SurfInterface
+
+-- merged module P64GSGeneric
+section Merged_P64GSGeneric
+set_option Elab.async false
 
 /-!
 # Generic Guruswami-Sudan interpolation (PROOF.md Lemma E, generic half)
@@ -323,75 +386,9 @@ private theorem witness_shift_vanish {F : Type} [Field F]
     exact Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_lt_of_le hdeg (by omega))
 
 
-private theorem finsetMaxGetD_le (s : Finset ℕ) (B : ℕ)
-    (h : ∀ a ∈ s, a ≤ B) : Option.getD (Finset.max s) 0 ≤ B := by
-  have hmax : Finset.max s ≤ (B : WithBot ℕ) := by
-    apply Finset.max_le
-    intro a ha
-    exact WithBot.coe_le_coe.mpr (h a ha)
-  have hunbot : (Finset.max s).unbotD 0 ≤ B := by
-    rw [WithBot.unbotD_le_iff]
-    · exact hmax
-    · intro hbot
-      omega
-  have heq : (Finset.max s).unbotD 0 = Option.getD (Finset.max s) 0 := by
-    cases Finset.max s <;> rfl
-  rw [← heq]
-  exact hunbot
 
-private theorem weighted_lt_of_support {F : Type} [Field F]
-    (Q : Polynomial (Polynomial (Polynomial F))) (hQ : Q ≠ 0)
-    (hcaps : ∀ j a, (Q.coeff j).coeff a ≠ 0 →
-      j < p.DY ∧ a + p.k * j < p.DX ∧ ((Q.coeff j).coeff a).natDegree + j < p.DZ) :
-    Polynomial.Bivariate.natWeightedDegree Q 1 p.k < p.DX := by
-  unfold Polynomial.Bivariate.natWeightedDegree
-  obtain ⟨j, hj, hsup⟩ := Finset.exists_mem_eq_sup Q.support
-    (Polynomial.nonempty_support_iff.mpr hQ)
-    (fun j => 1 * (Q.coeff j).natDegree + p.k * j)
-  rw [hsup]
-  norm_num
-  have hc : Q.coeff j ≠ 0 := Polynomial.mem_support_iff.mp hj
-  have hi : (Q.coeff j).natDegree ∈ (Q.coeff j).support :=
-    Polynomial.natDegree_mem_support_of_nonzero hc
-  exact (hcaps j (Q.coeff j).natDegree (Polynomial.mem_support_iff.mp hi)).2.1
 
-private theorem natDegreeY_lt_of_support {F : Type} [Field F]
-    (Q : Polynomial (Polynomial (Polynomial F))) (hQ : Q ≠ 0)
-    (hcaps : ∀ j a, (Q.coeff j).coeff a ≠ 0 →
-      j < p.DY ∧ a + p.k * j < p.DX ∧ ((Q.coeff j).coeff a).natDegree + j < p.DZ) :
-    Polynomial.Bivariate.natDegreeY Q < p.DY := by
-  unfold Polynomial.Bivariate.natDegreeY
-  have hj : Q.natDegree ∈ Q.support := Polynomial.natDegree_mem_support_of_nonzero hQ
-  have hc : Q.coeff Q.natDegree ≠ 0 := Polynomial.mem_support_iff.mp hj
-  obtain ⟨a, ha⟩ := Polynomial.nonempty_support_iff.mpr hc
-  exact (hcaps Q.natDegree a (Polynomial.mem_support_iff.mp ha)).1
 
-private theorem DYZ_lt_of_support {F : Type} [Field F]
-    (Q : Polynomial (Polynomial (Polynomial F)))
-    (hcaps : ∀ j a, (Q.coeff j).coeff a ≠ 0 →
-      j < p.DY ∧ a + p.k * j < p.DX ∧ ((Q.coeff j).coeff a).natDegree + j < p.DZ) :
-    Trivariate.D_YZ Q < p.DZ := by
-  unfold Trivariate.D_YZ
-  have hle : Option.getD
-      (Finset.max (Finset.image
-        (fun j => Option.getD
-          (Finset.max (Finset.image
-            (fun a => j + (Polynomial.Bivariate.coeff Q a j).natDegree)
-            (Q.coeff j).support)) 0)
-        Q.support)) 0 ≤ p.DZ - 1 := by
-    apply finsetMaxGetD_le
-    intro outer houter
-    rw [Finset.mem_image] at houter
-    obtain ⟨j, hj, rfl⟩ := houter
-    apply finsetMaxGetD_le
-    intro inner hinner
-    rw [Finset.mem_image] at hinner
-    obtain ⟨a, ha, rfl⟩ := hinner
-    have hcap := (hcaps j a (Polynomial.mem_support_iff.mp ha)).2.2
-    unfold Polynomial.Bivariate.coeff
-    omega
-  have := p.hDZpos
-  exact lt_of_le_of_lt hle (by omega)
 
 /-- The concrete BCHKS interpolation polynomial. Besides nonzeroness and all
 multiplicity equations, its support satisfies the three strict integer caps. -/
@@ -443,27 +440,6 @@ theorem exists_interpolant_gen {F : Type} [Field F]
   omega
 
 
-/-- Standard degree formulations of the three support caps (and the resulting
-`X`-degree cap), packaged with the concrete interpolation equations. -/
-theorem exists_interpolant_with_degree_caps_gen {F : Type} [Field F]
-    (hcard : Fintype.card (ConIndex p) < Fintype.card (VarIndex p))
-    (ω : Fin p.n ↪ F) (u₀ u₁ : Fin p.n → F) :
-    ∃ Q : Polynomial (Polynomial (Polynomial F)),
-      Q ≠ 0 ∧
-      (∀ i s t, s + t < p.m i →
-        ((Polynomial.Bivariate.shift Q
-          (Polynomial.C (ω i))
-          (Polynomial.C (u₀ i) + Polynomial.X * Polynomial.C (u₁ i))).coeff t).coeff s = 0) ∧
-      Polynomial.Bivariate.natWeightedDegree Q 1 p.k < p.DX ∧
-      Polynomial.Bivariate.degreeX Q < p.DX ∧
-      Polynomial.Bivariate.natDegreeY Q < p.DY ∧
-      Trivariate.D_YZ Q < p.DZ := by
-  obtain ⟨Q, hQ, hvan, hcaps⟩ := exists_interpolant_gen hcard ω u₀ u₁
-  have hw := weighted_lt_of_support Q hQ hcaps
-  have hx : Polynomial.Bivariate.degreeX Q < p.DX :=
-    (Polynomial.Bivariate.degreeX_le_natWeightedDegree Q p.k).trans_lt hw
-  exact ⟨Q, hQ, hvan, hw, hx, natDegreeY_lt_of_support Q hQ hcaps,
-    DYZ_lt_of_support Q hcaps⟩
 
 theorem card_varIndex (p : GSParams) :
     Fintype.card (VarIndex p) = ∑ j ∈ Finset.range p.DY, (p.DX - p.k * j) * (p.DZ - j) := by
@@ -480,13 +456,10 @@ theorem card_conIndex (p : GSParams) :
   simp only [Fintype.card_prod, Fintype.card_fin]
   exact Fin.sum_univ_eq_sum_range (fun t => (p.m i - t) * (p.DZ - t)) (p.m i)
 
-theorem card_conIndex_const (p : GSParams) (M : ℕ) (hm : ∀ i, p.m i = M) :
-    Fintype.card (ConIndex p) = p.n * ∑ t ∈ Finset.range M, (M - t) * (p.DZ - t) := by
-  rw [card_conIndex]
-  simp only [hm]
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
 
 end Generic
 
 end P64GS
 end ProximityPrize.SubmissionBinaryLower
+
+end Merged_P64GSGeneric

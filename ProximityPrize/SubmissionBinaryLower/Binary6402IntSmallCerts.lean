@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.Binary6402IntFarkas
+import ProximityPrize.SubmissionBinaryLower.Native6402Caps
 import ProximityPrize.SubmissionBinaryLower.B6401ResultantOrd
 import Mathlib.Tactic
 
@@ -3890,10 +3890,6 @@ end B6402IntSmallCerts
 end ProximityPrize.SubmissionBinaryLower
 
 
-#print axioms ProximityPrize.SubmissionBinaryLower.B6402IntSmallCerts.checkT1Cert_sound
 
-#print axioms ProximityPrize.SubmissionBinaryLower.B6402IntSmallCerts.checkT2Cert_sound
 
-#print axioms ProximityPrize.SubmissionBinaryLower.B6402IntSmallCerts.checkT3Cert_sound
 
-#print axioms ProximityPrize.SubmissionBinaryLower.B6402IntSmallCerts.checkT3_2BCert_sound

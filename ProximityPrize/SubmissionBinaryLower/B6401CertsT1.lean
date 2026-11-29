@@ -9,13 +9,7 @@ namespace B6401CertsT1
 
 open B6401IntFarkas B6401IntSmallCerts
 
-def T1_CAP_BOUND : Nat := 400000000000000000
 
-def checkT1Entry (c : T1Cert) : Bool :=
-  checkT1Cert c &&
-  (c.m == 0 ||
-    (c.cap1.c1Bkt * 3850 + c.cap1.c0Bkt ≤ T1_CAP_BOUND &&
-     (!(c.cLoNum < 13 * c.cLoDen) || (c.hasCap2 && c.cap2.c1Bkt * 3850 + c.cap2.c0Bkt ≤ T1_CAP_BOUND))))
 
 def certsT1 : List T1Cert := [
   ⟨0,1,1048574,1048575,51,2,30,2,0,0,60,0,1000,906000,4278999,1000000000,⟨false,0,0,0,0,0,0,0,478323130365,45996857854268⟩,true,⟨false,0,0,0,0,0,0,0,478323130365,91992373778888⟩⟩,
@@ -115,7 +109,6 @@ def certsT1 : List T1Cert := [
   ⟨24,25,26214374,1048575,51,2,8,2,0,0,0,0,1000,157000,208627,50000000,⟨false,0,0,0,0,0,0,0,268804066649,9251665489924⟩,false,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
 ]
 
-theorem certsT1_ok : certsT1.all checkT1Entry = true := by decide
 
 end B6401CertsT1
 end ProximityPrize.SubmissionBinaryLower

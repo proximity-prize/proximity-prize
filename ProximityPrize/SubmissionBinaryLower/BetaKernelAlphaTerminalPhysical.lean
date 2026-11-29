@@ -1,0 +1,302 @@
+import ProximityPrize.SubmissionBinaryLower.BetaKernelTerminalSmallRows
+import ProximityPrize.SubmissionBinaryLower.BetaKernelTerminalFourthRows
+import ProximityPrize.SubmissionBinaryLower.BetaKernelTerminalLogRows
+import ProximityPrize.SubmissionBinaryLower.BetaKernelTerminalLossRows
+import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaDiscriminantPhysical
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalDegrees6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondInfinity6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
+
+open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
+open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+
+set_option autoImplicit false
+set_option maxHeartbeats 3100000
+set_option maxRecDepth 6200
+
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "E" => FractionRing K[X]
+attribute [local irreducible] Ndom
+
+private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
+  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
+
+noncomputable def terminalCoordinates {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
+    (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (r : K[X]) : ℕ→ℚ
+  | 0 => 1
+  | 1 => ((D.W_F:ℤ)-5242874 : ℤ)
+  | 2 => D.W_F
+  | 3 => ((D.n0+D.n1:ℕ):ℤ)
+  | 4 => D.n0
+  | 5 => D.n1
+  | 6 => D.n3
+  | 7 => B6407H16Total.nativeExceptional D
+  | 8 => ((D.gj 2).natDegree:ℤ)
+  | 9 => (((D.gj 1).natDegree:ℤ)-2097152 : ℤ)
+  | 10 => spatialDegree (nativeDeterminantValue p q r)
+  | 11 => spatialDegree (planeMap q*nativeShiftedQuotient s q r)
+  | 12 => ((max 0 (spatialDegree (planeValue s)-wY) : ℤ) : ℚ)
+  | 13 => spatialDegree (rationalOdd (nativeBetaCoefficient D))
+  | 14 => spatialDegree R
+  | 15 => spatialDegree A.layer.next
+  | 16 => (A.layer.den.natDegree:ℤ)
+  | 17 => spatialDegree A.P
+  | 18 => spatialDegree (rationalOdd A.layer.next)
+  | 19 => spatialDegree B.next
+  | _ => 0
+
+structure TerminalComparisonRows (x : ℕ→ℚ) : Prop where
+  intercept : x 0=1
+  base0 : terminalSmall.Predicate0 x
+  base1 : terminalSmall.Predicate1 x
+  base2 : terminalSmall.Predicate2 x
+  base3 : terminalSmall.Predicate3 x
+  base4 : terminalSmall.Predicate4 x
+  base5 : terminalSmall.Predicate5 x
+  base6 : terminalSmall.Predicate6 x
+  base7 : terminalSmall.Predicate7 x
+  base8 : terminalSmall.Predicate8 x
+  base9 : terminalSmall.Predicate9 x
+  base10 : terminalSmall.Predicate10 x
+  base11 : terminalSmall.Predicate11 x
+  base12 : terminalSmall.Predicate12 x
+  base13 : terminalSmall.Predicate13 x
+  base14 : terminalSmall.Predicate14 x
+  base15 : terminalSmall.Predicate15 x
+  base16 : terminalSmall.Predicate16 x
+  base17 : terminalSmall.Predicate17 x
+  price : terminalSmall.PriceFailure x
+  first : terminalSmall.FirstPlaneUpper x
+  second : terminalLog.SecondPlaneUpper x
+  fourth : terminalSmall.FourthUpper x
+
+
+
+
+
+theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
+    {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
+    (low : LowRepresentative n) (window : ResidualWindow f)
+    (geometry : B6407SmallGateOrdinary.Geometry f)
+    (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
+    (p q r : K[X]) (qn : q≠0)
+    (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
+    (q2 : q^2=(n.D.gj 2*n.D.gj 1).derivative) (r2 : r^2=(n.D.gj 1*n.D.gj 0).derivative)
+    (On : rationalOdd (nativeBetaCoefficient n.D)≠0)
+    (R T : E) (Tn : T≠0) (norm : (n.D.f1.map planeMap).eval (planeValue s)/planeMap (n.D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (data : A.TerminalData B r)
+    (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
+      (B6407H16Total.nativeExceptional n.D)) : TerminalComparisonRows (terminalCoordinates A B r) := by
+  let D := n.D
+  let t : ℤ := (D.W_F:ℤ)-5242874
+  let l : ℤ := (D.n0+D.n1:ℕ)
+  let a : ℤ := (D.gj 2).natDegree
+  let h : ℤ := ((D.gj 1).natDegree:ℤ)-2097152
+  let Kd := nativeDeterminantValue p q r
+  let k := spatialDegree Kd
+  let E₀ := planeMap q*nativeShiftedQuotient s q r
+  let e := spatialDegree E₀
+  let ε := max 0 (spatialDegree (planeValue s)-wY)
+  let φ := spatialDegree (rationalOdd (nativeBetaCoefficient D))
+  let ρ := spatialDegree R
+  let d₁ := spatialDegree A.layer.next
+  let dy : ℤ := A.layer.den.natDegree
+  let dp := spatialDegree A.P
+  let d₂ := spatialDegree B.next
+  let fo := spatialDegree (rationalOdd A.layer.next)
+  let x := terminalCoordinates A B r
+  have bn : D.gj 1≠0 := fun z => p0 (native_P0_zero_of_middle_zero s z)
+  have w0 : 5242874≤D.W_F := by
+    have h := D.hWF_lo
+    change 5242875≤D.W_F+1 at h
+    omega
+  have w : (wY:ℤ)=1048575 := by decide
+  have ⟨_,width⟩ := native_representative_beta_gates n low geometry
+  have widthI : t+2*l<433774 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<433774 at width
+    unfold t l
+    omega
+  have qdeg := native_nonsquare_q_degree bn q qn q2 width On
+  have kN : Kd≠0 := data.det_ne
+  have phiCap : 2*φ+ε+3≤2*t := by
+    have u := native_wronskian_cap_with_excess s 2 1 q qn q2
+    change 2*(q.natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(1:ℤ)*wY-2*wY at u
+    change (q.natDegree:ℤ)=1048576+φ at qdeg
+    unfold t
+    omega
+  have kcap : k+ε+5≤2*t := by
+    have h := native_wronskian_quotient_cap s kN p2 q2 r2
+    change k+ε+5≤2*((D.W_F:ℤ)+1-5242875) at h
+    unfold t
+    omega
+  have fdeg : φ=d₁+2*dy := by
+    have eq := congrArg spatialDegree A.layer.odd_eq
+    have dn := nz _ A.layer.den_ne
+    rw [spatialDegree_mul A.layer.next_ne (pow_ne_zero _ dn),spatialDegree_pow dn,spatialDegree_algebraMap] at eq
+    exact eq
+  have aCap : a≤t := by
+    have e := D.natDegree_gj_le 2
+    change (D.gj 2).natDegree≤D.W_F+1-5242875 at e
+    unfold a t
+    omega
+  have hCap : h+2≤t := by
+    have e := D.natDegree_gj_le 1
+    change (D.gj 1).natDegree≤D.W_F+1-3145725 at e
+    unfold h t
+    omega
+  have base0 : terminalSmall.Predicate0 x := by change (0:ℚ)≤D.n0; positivity
+  have base1 : terminalSmall.Predicate1 x := by change (0:ℚ)≤D.n1; positivity
+  have base2 : terminalSmall.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
+  have base3 : terminalSmall.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
+  have base4 : terminalSmall.Predicate4 x := by
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤29999
+    exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
+  have base5 : terminalSmall.Predicate5 x := by
+    change (D.W_F:ℚ)=(t:ℚ)+5242874
+    unfold t
+    push_cast
+    ring
+  have base6 : terminalSmall.Predicate6 x := by change (l:ℚ)=(D.n0:ℚ)+D.n1; simp [l]
+  have base7 : terminalSmall.Predicate7 x := by
+    change (t:ℚ)+2*(l:ℚ)<433774
+    exact_mod_cast widthI
+  have base9 : terminalSmall.Predicate9 x := by change (a:ℚ)≤(t:ℚ); exact_mod_cast aCap
+  have base10 : terminalSmall.Predicate10 x := by change (h:ℚ)+2≤(t:ℚ); exact_mod_cast hCap
+  have base8 : terminalSmall.Predicate8 x := by
+    change (0:ℚ)≤(ε:ℚ)
+    exact_mod_cast (le_max_left (0:ℤ) (spatialDegree (planeValue s)-wY))
+  have base11 : terminalSmall.Predicate11 x := by
+    change (k:ℚ)+(ε:ℚ)+5≤2*(t:ℚ)
+    exact_mod_cast kcap
+  have base12 : terminalSmall.Predicate12 x := by
+    change 2*(φ:ℚ)+(ε:ℚ)+3≤2*(t:ℚ)
+    exact_mod_cast phiCap
+  have base13 : terminalSmall.Predicate13 x := by
+    change (φ:ℚ)=(d₁:ℚ)+2*(dy:ℚ)
+    exact_mod_cast fdeg
+  have Pn : A.P≠0 := by
+    intro z
+    have eq := A.cross_eq B
+    rw [z] at eq
+    exact mul_ne_zero B.next_ne (pow_ne_zero 2 (nz _ data.cross_ne)) eq.symm
+  have Rn : R≠0 := data.R_eq.symm ▸ mul_ne_zero (nz _ data.secondG_ne) data.direction_ne
+  have dd := (data.direction_degrees bn width).2
+  have sdeg : (spatialDegree data.S:ℚ)=(k:ℚ)+(ρ:ℚ)-(524288+((fo:ℚ)-(d₂:ℚ))/2) := by
+    have d := congrArg (fun i : ℤ => (i:ℚ)) dd
+    push_cast at d
+    change 2*(spatialDegree data.S:ℚ)=2*(k:ℚ)+2*(ρ:ℚ)-1048576-(fo:ℚ)+(d₂:ℚ) at d
+    linarith only [d]
+  have base14 : terminalSmall.Predicate14 x := by
+    change (d₂:ℚ)≤(fo:ℚ)
+    have eq := congrArg spatialDegree B.odd_eq
+    have dn := nz _ B.den_ne
+    rw [spatialDegree_mul B.next_ne (pow_ne_zero _ dn),spatialDegree_pow dn,
+      spatialDegree_algebraMap] at eq
+    have lower : d₂≤fo := by
+      change fo=d₂+2*(B.den.natDegree:ℤ) at eq
+      omega
+    exact_mod_cast lower
+  have base15 : terminalSmall.Predicate15 x := by
+    change 2*(dp:ℚ)+(d₁:ℚ)+1≤(a:ℚ)+(h:ℚ)
+    have b := A.first_cross_degree bn Pn
+    have intH : 2*dp+d₁+1≤a+h := by unfold a h dp d₁; linarith only [b]
+    exact_mod_cast intH
+  have base16 : terminalSmall.Predicate16 x := by
+    change (e:ℚ)=2*(d₁:ℚ)+2*(dy:ℚ)+(dp:ℚ)+(-(fo:ℚ))+2*(ρ:ℚ)
+    have b := (data.signed_degree_rows bn qn q2 width).1
+    have z := congrArg (fun n : ℤ => (n:ℚ)) b
+    push_cast at z
+    change (e:ℚ)=1048576+(φ:ℚ)+(d₁:ℚ)+(dp:ℚ)-(d₂:ℚ)+
+      2*(spatialDegree data.S:ℚ)-2*(k:ℚ) at z
+    have phid : (φ:ℚ)=(d₁:ℚ)+2*(dy:ℚ) := by exact_mod_cast fdeg
+    linarith only [z,sdeg,phid]
+  have base17 : terminalSmall.Predicate17 x := by
+    change (a:ℚ)+((d₁:ℚ)-2*(d₂:ℚ))+4*((k:ℚ)+(ρ:ℚ)-(524288+((fo:ℚ)-(d₂:ℚ))/2))+
+      2097176≤9*(t:ℚ)
+    have b := Int.cast_le (R:=ℚ).mpr (data.resultant_degree_cap p2 q2 r2)
+    push_cast at b
+    have tQ : (t:ℚ)=(D.W_F:ℚ)-5242874 := by unfold t; push_cast; rfl
+    rw [tQ]
+    have b' : ((D.gj 2).natDegree:ℚ)+(d₁:ℚ)-2*(d₂:ℚ)+4*(spatialDegree data.S:ℚ)+2097176≤9*((D.W_F:ℚ)-5242874) := b
+    have aQ : (a:ℚ)=((D.gj 2).natDegree:ℚ) := Int.cast_natCast _
+    rw [aQ]
+    linarith only [b',sdeg]
+  have fail₀ : flatWronskian.PriceFailure x :=
+    flatWronskian.price_failure (w:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (e:=B6407H16Total.nativeExceptional D)
+      (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
+          exact (Int.cast_natCast _).symm) unpaid
+  have plane : terminalSmall.FirstPlaneUpper x := by
+    have lim := A.first_plane_degree_cap bn qn Pn Rn p2 q2 width On
+    rcases lim with lim|lim
+    · left
+      change (dp:ℚ)+(ρ:ℚ)≤(dy:ℚ)+(t:ℚ)/2+(-(2:ℚ))
+      have h : 2*(dp+ρ)≤2*dy+t-4 := lim
+      have b := Int.cast_le (R:=ℚ).mpr h
+      push_cast at b
+      linarith only [b]
+    · right
+      change (dp:ℚ)+(ρ:ℚ)≤(dy:ℚ)+((h:ℚ)+(t:ℚ)-(φ:ℚ))/2+(-((ε:ℚ)/4))+(-(7/4:ℚ))
+      have z : 4*(dp+ρ)≤4*dy+2*(h+t-φ)-ε-7 := lim
+      have b := Int.cast_le (R:=ℚ).mpr z
+      push_cast at b
+      linarith only [b]
+  have second : terminalLog.SecondPlaneUpper x := by
+    have lim := A.second_plane_degree_cap bn qn Rn p2 q2 width
+    rcases lim with lim|lim
+    · left
+      change (a:ℚ)+(ρ:ℚ)+(fo:ℚ)-(d₁:ℚ)-(dy:ℚ)≤(t:ℚ)/2-1
+      have h : 2*(a+ρ+fo-d₁-dy)≤t-2 := lim
+      have b := Int.cast_le (R:=ℚ).mpr h
+      push_cast at b
+      linarith only [b]
+    · right
+      change (a:ℚ)+(ρ:ℚ)+(fo:ℚ)-(d₁:ℚ)-(dy:ℚ)≤((a:ℚ)+(t:ℚ)-(φ:ℚ))/2-(ε:ℚ)/4-7/4
+      have h : 4*(a+ρ+fo-d₁-dy)≤2*(a+t-φ)-ε-7 := lim
+      have b := Int.cast_le (R:=ℚ).mpr h
+      push_cast at b
+      linarith only [b]
+  have fourth : terminalSmall.FourthUpper x := by
+    have Rd : spatialDegree R=524288+spatialDegree T := by
+      have ht := congrArg spatialDegree data.T_eq
+      have hr := congrArg spatialDegree data.R_eq
+      rw [spatialDegree_mul (nz _ B.den_ne) data.direction_ne,spatialDegree_algebraMap] at ht
+      rw [spatialDegree_mul (nz _ data.secondG_ne) data.direction_ne,spatialDegree_algebraMap,
+        (A.second_G_degree B bn width).2] at hr
+      push_cast at hr
+      linarith only [ht,hr]
+    have cap := (A.quartic_infinity Tn norm).1
+    have bd : 4*ρ≤max (t-a-4) (max (4*ε-4) (h-a+2*ε-2)) := by
+      change 4*spatialDegree T≤max (t-a-4) (max (4*ε-4) (h-a+2*ε-2))-2097152 at cap
+      change 4*spatialDegree R≤_
+      linarith only [cap,Rd]
+    rcases le_max_iff.mp bd with h₁|h₂
+    · left
+      change 4*(ρ:ℚ)≤(t:ℚ)-(a:ℚ)-4
+      exact_mod_cast h₁
+    rcases le_max_iff.mp h₂ with h₁|h₂
+    · right
+      left
+      change 4*(ρ:ℚ)≤4*(ε:ℚ)-4
+      exact_mod_cast h₁
+    · right
+      right
+      change 4*(ρ:ℚ)≤(h:ℚ)+(-(a:ℚ))+2*(ε:ℚ)+(-2)
+      exact_mod_cast h₂
+  exact ⟨rfl,base0,base1,base2,base3,base4,base5,base6,base7,base8,base9,base10,base11,
+    base12,base13,base14,base15,base16,base17,fail₀,plane,second,fourth⟩
+
+
+end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

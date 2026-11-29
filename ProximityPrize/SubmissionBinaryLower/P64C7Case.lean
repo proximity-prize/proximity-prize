@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64C7Retained
 import ProximityPrize.SubmissionBinaryLower.P64C6Exceptional
+set_option Elab.async false
 
 /-!
 # Class 7 for a factor separable in the outer variable

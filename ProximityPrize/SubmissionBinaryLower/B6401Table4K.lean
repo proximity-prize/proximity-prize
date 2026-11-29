@@ -2453,25 +2453,6 @@ lemma Shit3_ne : K.Shit3 ≠ 0 := linProd_ne _
 lemma Sg2_ne : K.Sg2 ≠ 0 := linProd_ne _
 lemma M0eff_ne : K.M0eff ≠ 0 := linProd_ne _
 
-lemma card_I_M0 : K.I_M0.card = D.n0 + (D.n1 - S.n1U) + (D.n2 - S.n2U) + (D.n3 - S.n3U) := by
-  classical
-  have hU := S.U_counts_ineqs
-  have hZ : (K.I_M0.card : ℤ) = (D.n0 : ℤ) + ((D.n1 : ℤ) - (S.n1U : ℤ)) +
-      ((D.n2 : ℤ) - (S.n2U : ℤ)) + ((D.n3 : ℤ) - (S.n3U : ℤ)) := by
-    have h1 : (K.I_M0.card : ℤ) = ∑ i : Idx, (if D.k i = 0 ∨ ¬ S.isU0 i then (1 : ℤ) else 0) := by unfold I_M0; exact card_filter_univ_Z _ _
-    have h2 : (D.n0 : ℤ) + ((D.n1 : ℤ) - (S.n1U : ℤ)) + ((D.n2 : ℤ) - (S.n2U : ℤ)) + ((D.n3 : ℤ) - (S.n3U : ℤ)) =
-        ∑ i : Idx, ((if D.k i = 0 then (1 : ℤ) else 0) + (if D.k i = 1 then 1 else 0) - (if D.k i = 1 ∧ S.isU0 i then 1 else 0) +
-          (if D.k i = 2 then 1 else 0) - (if D.k i = 2 ∧ S.isU0 i then 1 else 0) +
-          (if 3 ≤ D.k i then 1 else 0) - (if 3 ≤ D.k i ∧ S.isU0 i then 1 else 0)) := by
-      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-        ← n0_Z, ← n1_Z, ← n2_Z, ← n3_Z, ← nt_Z, ← n1U_Z, ← n2U_Z, ← n3U_Z,
-        ← K.mbadCnt_Z, ← K.mLCnt_Z, ← K.din2Cnt_Z, ← K.din3Cnt_Z, ← K.dmL2Cnt_Z, ← K.dmL3Cnt_Z,
-        ← K.d2k1UCnt_Z, ← K.d2k0Cnt_Z, ← K.mu1Cnt_Z, ← K.ntUNorm_Z, ← K.ntUMbad_Z, ← K.ntUML_Z, ← K.muExK3_Z] <;> ring
-    rw [h1, h2]; apply Finset.sum_congr rfl; intro i _
-    by_cases hU : S.isU0 i <;>
-      simp only [hU, ne_eq, not_true_eq_false, not_false_eq_true, and_true, and_false, true_and, false_and, or_true, or_false, ↓reduceIte] <;>
-      (try split_ifs) <;> omega
-  omega
 
 lemma card_I_N1 : K.I_N1.card = S.n1U + K.dmLCnt := by
   classical

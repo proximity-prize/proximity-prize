@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.P64C6Exceptional
+set_option Elab.async false
 
 /-!
 # Positive-bias bound for an outer-separable factor

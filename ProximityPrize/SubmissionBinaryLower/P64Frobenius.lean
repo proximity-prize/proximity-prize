@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.P64NestedEval
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.FieldTheory.Perfect
+set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower
 
@@ -38,11 +39,6 @@ theorem natDegree_dXPoly_le (f : Polynomial (Polynomial A)) :
   rw [coeff_dXPoly, Polynomial.coeff_eq_zero_of_natDegree_lt (by exact_mod_cast hj),
     Polynomial.derivative_zero]
 
-theorem dXPoly_map {B : Type*} [CommRing B] (φ : A →+* B) (f : Polynomial (Polynomial A)) :
-    (dXPoly f).map (Polynomial.mapRingHom φ) =
-      dXPoly (f.map (Polynomial.mapRingHom φ)) := by
-  refine Polynomial.ext_iff.2 fun j => ?_
-  simp [Polynomial.coeff_map, Polynomial.derivative_map]
 
 /-- Chain rule along an inseparable polynomial: if `∂f/∂Y = 0` then
 `d/dX f(X, P(X)) = (∂f/∂X)(X, P(X))`. -/

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64C7Residual
 import ProximityPrize.SubmissionBinaryLower.P64C6Finite
+set_option Elab.async false
 
 /-!
 # The finite count for a residual auxiliary

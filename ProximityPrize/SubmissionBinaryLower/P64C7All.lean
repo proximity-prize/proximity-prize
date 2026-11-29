@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64C7Case
 import ProximityPrize.SubmissionBinaryLower.P64C6All
+set_option Elab.async false
 
 /-!
 # The low-bias bound with Frobenius descent

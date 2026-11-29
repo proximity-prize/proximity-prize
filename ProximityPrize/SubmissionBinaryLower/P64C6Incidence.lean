@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64C6Retained
 import ProximityPrize.SubmissionBinaryLower.P64Incidence
+set_option Elab.async false
 
 /-!
 # Missing agreement positions for weighted polynomial lines

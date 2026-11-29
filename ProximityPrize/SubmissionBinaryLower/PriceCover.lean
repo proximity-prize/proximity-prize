@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.B6402RectCover
+import ProximityPrize.SubmissionBinaryLower.RectCover
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.B6402RectCover
 set_option maxRecDepth 2000
 namespace Binary6402Cover
@@ -216,5 +217,4 @@ theorem profile_228 : ∀ p c v, Contains ⟨⟨0,1⟩,⟨(5242874/1048575),(28/
   sound boxes_206 ⟨⟨0,1⟩,⟨(5242874/1048575),(28/5)⟩,⟨0,(1/3)⟩⟩ partition_206 (by decide +kernel)
 theorem profile_229 : ∀ p c v, Contains ⟨⟨0,1⟩,⟨(5242874/1048575),(28/5)⟩,⟨0,(1/3)⟩⟩ p c v → ∃ i : Fin boxes_207.size, Contains boxes_207[i] p c v := 
   sound boxes_207 ⟨⟨0,1⟩,⟨(5242874/1048575),(28/5)⟩,⟨0,(1/3)⟩⟩ partition_207 (by decide +kernel)
-#print axioms profile_229
 end Binary6402Cover

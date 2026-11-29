@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64C7Retained
-import ProximityPrize.SubmissionBinaryLower.P64S3
+import ProximityPrize.SubmissionBinaryLower.P64Aux
+set_option Elab.async false
 
 /-!
 # The coefficient-count inequality behind the low-bias profile
@@ -62,23 +63,7 @@ theorem con_term (μ : ℕ) :
   push_cast
   ring
 
-theorem count_slack (h j c m : ℕ) (hj : j ≤ 2097152) (hc : c ≤ 8 * h ^ 2 * 2097152)
-    (hcrit : 234354625592 * m ≤ (234354625592 + j) * c) : m ≤ c + 256 * h ^ 2 := by
-  have hjc := Nat.mul_le_mul hj hc
-  by_contra hn
-  have hm : c + 256 * h ^ 2 + 1 ≤ m := by omega
-  have hm' := Nat.mul_le_mul_left 234354625592 hm
-  nlinarith only [hcrit, hjc, hm', sq_nonneg (h : ℤ)]
 
-theorem profile_algebra (h w S₁ S₂ : ℤ) (hh : 4 ≤ h)
-    (hS₁ : h * 1481911 ≤ S₁)
-    (hcount : (4 * w - 1482911) ^ 2 + 1048577 * (4 * w - 1482911) ≤
-      2097150 * (8 * S₂ - 2 * S₁ + 256 * h ^ 2)) :
-    2 * h * w - h ^ 2 * 1048575 - S₂ ≤ 65536 * h ^ 2 := by
-  have hs := sq_nonneg (8 * (w - h * 1048575) - 1917245)
-  have hh1 : 0 ≤ h * (h - 4) := mul_nonneg (by omega) (by omega)
-  have hh2 : 16 ≤ h ^ 2 := by nlinarith
-  nlinarith only [hcount, hS₁, hs, hh1, hh2]
 
 end P64C7ProfileArithmetic
 end ProximityPrize.SubmissionBinaryLower

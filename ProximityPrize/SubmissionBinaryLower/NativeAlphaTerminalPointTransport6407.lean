@@ -1,0 +1,237 @@
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalDenominator6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointNative6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointBounds6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointBonuses6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPowerOrders6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthRows6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalGlobalFourth6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthErrorOrders6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLogErrorOrders6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
+
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+
+set_option autoImplicit false
+set_option maxHeartbeats 990000
+set_option maxRecDepth 5100
+
+local notation "K" => BinaryIRSProfile.Field
+local notation "L" => AlgebraicClosure K
+local notation "I" => BinaryIRSProfile.Index
+local notation "E" => FractionRing K[X]
+local notation "G" => FractionRing L[X]
+local notation "ext" => extend (algebraMap K L)
+
+private theorem nz (u : K[X]) (h : u≠0) : planeMap u≠0 :=
+  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
+
+variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
+variable {A : NativeAlphaData s p q R T}
+variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+
+private theorem positive_excess_root (x o g wp e₂ zz low : ℤ)
+    (oL : -low≤o) (xE : x=e₂+wp) (wp0 : 0≤wp) (g0 : 0≤g)
+    (f : o=2*e₂+zz) (z : zz=0 ∨ zz=1)
+    (caseLow : low=0 ∨ (low=1 ∧ (g=0→zz=0))) (pos : 0<g-3*x) :
+    0<g := by
+  by_contra! h
+  rcases caseLow with e|⟨e,c⟩
+  · omega
+  · have hz := c (by omega)
+    omega
+
+private theorem terminal_point_active {k : TerminalSiteKind} {n : TerminalPointNumbers}
+    (r : TerminalPointRows k n) (pos : 0<n.secondNumerator-3*n.terminalDenominator) :
+    0<n.secondNumerator := by
+  refine positive_excess_root n.terminalDenominator n.firstCoefficient n.secondNumerator n.crossPolynomial
+    n.secondCoefficient n.finalSource k.lowAllowance r.source_lower r.D_eq r.cross_polynomial_nonneg
+    r.second_numerator_nonneg r.second_factor r.second_source_simple ?_ pos
+  cases k
+  case exterior => exact Or.inl rfl
+  case high => exact Or.inl rfl
+  case exception => exact Or.inl rfl
+  case three => exact Or.inl rfl
+  case one =>
+    exact Or.inr ⟨rfl,fun h => by rw [r.originY1 rfl,h]; decide⟩
+  case zero =>
+    exact Or.inr ⟨rfl,fun h => by rw [r.originY1 rfl,h]; decide⟩
+
+theorem native_terminal_fourth_place_rows
+    (data : A.TerminalData B r) (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (cap : ∀ i,D.k i≤3)
+    (primitive : ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
+    (j : ℕ) (level : 5≤j) (J : K[X]) (Jn : J≠0) (gPow : A.secondG B=J^(2^j)) :
+    TerminalFourthPlaceRows data := by
+  have un := native_shifted_quotient_nonzero s p0 q r q2 r2
+  have cost (x : L) := terminalCost_order s p q r un data.det_ne x
+  have localData (x : L) {kind : TerminalSiteKind} (atSite : TerminalSiteAt D x kind) :
+      ∃ m, TerminalPointRows kind (data.pointNumbers x m) :=
+    data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
+  have root32 (x : L) (m : ℤ) :
+      (data.pointNumbers x m).secondNumerator%32=0 := by
+    have d := terminal_power_multiple j 5 level J Jn x
+    change ord x (ext (planeMap (A.secondG B)))%32=0
+    rwa [←gPow] at d
+  refine ⟨?_,?_,?_⟩
+  · intro x
+    rw [cost x]
+    exact data.denominator_order_budget p0 bn qn p2 q2 r2 Tn norm width cap primitive x
+  · intro x h
+    obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
+    obtain ⟨m,pr⟩ := localData x atSite
+    exact terminal_point_active pr h
+  · intro x en
+    obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
+    obtain ⟨m,pr⟩ := localData x atSite
+    let n := data.pointNumbers x m
+    have i := atSite.site_values.2.1
+    have e : n.positiveExcess=terminalExcess A B x := max_eq_right en.le
+    have er := data.fourth_error_orders x
+    have eo : terminalContactOrder data x=4*kind.lowAllowance+min n.fourthFirst n.fourthSecond := by
+      unfold terminalContactOrder
+      rw [er.1,er.2,i]
+      change 4*n.poleV+4*kind.lowAllowance+min
+        (n.secondDenominator+n.leading+2*(n.secondNumerator-3*n.terminalDenominator)+
+          2*n.resultantDirection-n.terminalVOrder)
+        (n.secondNumerator-n.terminalDenominator+n.resultantDirection+n.finalSource+
+          n.firstDenominator+n.secondCoefficient+n.terminalVOrder)=_
+      have aO : n.fourthFirst=4*n.poleV+
+          (n.secondDenominator+n.leading+2*(n.secondNumerator-3*n.terminalDenominator)+
+            2*n.resultantDirection-n.terminalVOrder) := by
+        unfold TerminalPointNumbers.fourthFirst
+        ring
+      have bO : n.fourthSecond=4*n.poleV+
+          (n.secondNumerator-n.terminalDenominator+n.resultantDirection+n.finalSource+
+            n.firstDenominator+n.secondCoefficient+n.terminalVOrder) := by
+        unfold TerminalPointNumbers.fourthSecond
+        ring
+      rw [aO,bO,←add_min]
+      ring
+    apply terminal_fourth_rounded_contact
+    intro h
+    rw [eo]
+    have pos : 0<n.positiveExcess-1-kind.lowAllowance := by rwa [e,←i]
+    have d := pr.fourth_contact (root32 x m) pos
+    rw [e] at d
+    rw [i]
+    exact d
+
+theorem native_terminal_log_place_rows
+    (data : A.TerminalData B r) (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (cap : ∀ i,D.k i≤3)
+    (primitive : ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
+    (j : ℕ) (level : 5≤j) (J : K[X]) (Jn : J≠0) (gPow : A.secondG B=J^(2^j)) :
+    TerminalLogPlaceRows data (terminalTransportLogBonus D) := by
+  have un := native_shifted_quotient_nonzero s p0 q r q2 r2
+  have cost (x : L) := terminalCost_order s p q r un data.det_ne x
+  have localData (x : L) (kind : TerminalSiteKind) (atSite : TerminalSiteAt D x kind) :
+      ∃ m, TerminalPointRows kind (data.pointNumbers x m) ∧
+        terminalLogTarget A B r (terminalTransportLogBonus D) x=(data.pointNumbers x m).logTarget kind ∧
+        (data.pointNumbers x m).secondNumerator%32=0 := by
+    obtain ⟨m,pr⟩ := data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
+    refine ⟨m,pr,?_,?_⟩
+    · unfold terminalLogTarget
+      rw [cost x,←atSite.site_bonuses.2.1]
+      rfl
+    · have d := terminal_power_multiple j 5 level J Jn x
+      change ord x (ext (planeMap (A.secondG B)))%32=0
+      rwa [←gPow] at d
+  constructor
+  · intro x pos hp
+    obtain ⟨kind,site⟩ := exists_terminalSiteAt D cap x
+    obtain ⟨m,pr,he,root32⟩ := localData x kind site
+    obtain ⟨e1,e2⟩ := terminalLogError_orders data x
+    have e1' : ord x (ext (terminalLogErrA data))=(data.pointNumbers x m).logFirst := by
+      rw [e1]
+      unfold TerminalPointNumbers.logFirst NativeAlphaData.TerminalData.pointNumbers
+      change _=ord x (ext (planeMap B.den))+ord x (ext (planeMap (D.gj 2)))+
+        ord x (ext data.S)+2*(ord x (ext (planeMap (A.secondG B)))-
+        3*ord x (ext (A.terminalD B)))-2*ord x (ext (A.terminalV B))-ord x (ext (A.terminalY B))
+      ring
+    rw [he] at hp ⊢
+    rw [e1',e2]
+    exact pr.log_near root32 pos hp
+  · intro x zero
+    obtain ⟨kind,site⟩ := exists_terminalSiteAt D cap x
+    obtain ⟨m,pr,he,root32⟩ := localData x kind site
+    rw [he]
+    exact pr.log_away root32 zero
+
+theorem native_terminal_strong_place_row
+    (data : A.TerminalData B r) (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (cap : ∀ i,D.k i≤3)
+    (primitive : ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
+    (j : ℕ) (level : 5≤j) (J e : K[X]) (Jn : J≠0) (en : e≠0)
+    (gPow : A.secondG B=J^(2^j)) (dPow : B.den=e^(2^j))
+    (C₄ root : G) (cPow : C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
+    (ratioPow : terminalNormalizedV A B j e C₄=root^(2^(j-4))) (x : L) :
+    let μ := ord x (ext (planeMap J))
+    28*ord x (ext (terminalCost s p q r))≤48*ord x (ext (A.terminalD B))+
+      7*((2^j:ℕ):ℤ)*(μ-μ%2)+terminalTransportLossBonus D x := by
+  let ratio := terminalNormalizedV A B j e C₄
+  let d := ext (A.terminalD B)
+  let v := ext (A.terminalV B)
+  let S := ext data.S
+  let y := ext (A.terminalY B)
+  let zd := ext (planeMap B.den)
+  let z := (ext (planeMap e))^(2^(j-2))
+  have nz₀ (f : E) (h : f≠0) : ext f≠0 := (_root_.map_ne_zero ext).mpr h
+  have dn := nz₀ _ data.den_ne
+  have vn := nz₀ _ data.terminalV_ne
+  have sn := nz₀ _ data.S_ne
+  have yn := nz₀ _ (A.terminalY_ne B)
+  have zn : z≠0 := pow_ne_zero _ (nz₀ _ (nz _ en))
+  have cn : C₄≠0 := fun z => mul_ne_zero (mul_ne_zero vn sn) yn
+    (by rw [←cPow,z,zero_pow (by decide)])
+  have ratioN : ratio≠0 := div_ne_zero (mul_ne_zero zn (mul_ne_zero dn vn)) cn
+  have rn : root≠0 := fun e => ratioN (by unfold ratio; rw [ratioPow,e,zero_pow (by positivity)])
+  have pow : (2:ℕ)^(j-2)*4=2^j := by
+    rw [←show (2:ℕ)^2=4 by decide,←pow_add,Nat.sub_add_cancel ((by decide : 2≤5).trans level)]
+  have zEq : z^4=zd := by unfold z zd; rw [←pow_mul,pow,dPow,map_pow,map_pow]
+  have ordR := terminal_normalized_order x d v S y zd z C₄ dn vn sn yn zn cn zEq cPow
+  have ordBase : ord x ratio=((2^(j-4):ℕ):ℤ)*ord x root := by
+    unfold ratio
+    rw [ratioPow,ord_pow x rn]
+  have gap := terminal_power_ratio_gap j ((by decide : 4≤5).trans level) (ord x ratio) (ord x root) ordBase
+  obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
+  obtain ⟨m,pr⟩ := data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
+  let n := data.pointNumbers x m
+  have un := native_shifted_quotient_nonzero s p0 q r q2 r2
+  dsimp only
+  rw [terminalCost_order s p q r un data.det_ne,←atSite.site_bonuses.2.2]
+  have nativeCharge := terminal_power_order j J Jn x
+  dsimp only at nativeCharge
+  rw [←gPow] at nativeCharge
+  have h := pr.strong_cost (ord x ratio) ((2^j:ℕ):ℤ) (terminalDerivativeCharge j J x)
+    ordR nativeCharge.2.2.2.1 nativeCharge.2.2.2.2.1 nativeCharge.2.2.2.2.2.1
+    nativeCharge.2.2.2.2.2.2 gap
+  have charge : 7*terminalDerivativeCharge j J x=7*((2^j:ℕ):ℤ)*
+      (ord x (ext (planeMap J))-ord x (ext (planeMap J))%2) := by
+    unfold terminalDerivativeCharge
+    rw [extended_polynomial_order]
+    ring
+  rwa [charge] at h
+
+
+end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

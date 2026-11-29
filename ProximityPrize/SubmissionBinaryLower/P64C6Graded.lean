@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.P64C6Theta
+set_option Elab.async false
 
 /-!
 # Polynomial substitutions preserving coefficient profiles

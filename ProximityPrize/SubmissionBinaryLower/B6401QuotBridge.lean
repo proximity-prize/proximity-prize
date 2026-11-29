@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import ProximityPrize.SubmissionBinaryLower.B6401FarkasVerifier
 import ProximityPrize.SubmissionBinaryLower.B6401HybridP64
 import ProximityPrize.SubmissionBinaryLower.B6401IntFarkas
-import ProximityPrize.SubmissionBinaryLower.B6401T4Rows
 import ProximityPrize.SubmissionBinaryLower.B6401T4Grid
 import ProximityPrize.SubmissionBinaryLower.B6401CertsT4a
 import ProximityPrize.SubmissionBinaryLower.B6401CertsT4b1

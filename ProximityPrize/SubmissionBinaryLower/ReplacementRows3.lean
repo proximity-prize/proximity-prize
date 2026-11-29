@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Live6402_113
 import ProximityPrize.SubmissionBinaryLower.ReplacementRows2
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402BucketBudget B6402GridRouting Native6402Grid
 set_option maxRecDepth 10000
 set_option maxHeartbeats 8000000
