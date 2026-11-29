@@ -51,18 +51,11 @@ abbrev physicalDegree := Final50Price.physicalDegree
 abbrev agreement := Final50Price.agreement
 abbrev primaryBox := Final50Price.primaryBox
 abbrev primaryCutoff := Final50Price.primaryCutoff
-abbrev sourceRank := Wide50EulerPrimary.sourceRank agreement physicalDegree
 abbrev layerWidth := Final50Price.layerWidth
 abbrev layerNeed := Final50Price.layerNeed
 abbrev Messages := Final50Price.Messages
 abbrev ProperCut := Final50Price.ProperCut
 abbrev LayerBudget := @Final50Price.LayerBudget
-theorem sourceRank_eq : sourceRank = 993533597967758343 := by decide
-theorem certified_layers : sourceRank / layerWidth + 1 = 21410054907182 := by decide
-def PrimaryRank (w : I → K) : Prop :=
-  ∃ e : Fin sourceRank → Row 4, LinearIndependent Geom e ∧
-    ∀ i, InBox (shape (e i)) primaryBox ∧ TrueWeightLE (e i) primaryCutoff ∧
-      PrimaryTaper.JetsBounded (e i) ∧ Contact w (e i)
 end
 end Final50Order
 section
@@ -86,7 +79,7 @@ open Polynomial
 open P3 (I K node)
 open Final50Order (agreement)
 open Final50Order (Messages ProperCut TrueWeightLE physicalDegree primaryBox
-  PrimaryRank primaryCutoff layerWidth layerNeed sourceRank)
+  primaryCutoff layerWidth layerNeed)
 open K1_13 (Geom embed extend Row shape InBox OrderAt indexDegree)
 open K1_13_3 (symbolAt symbolIndex cofactor_rank)
 open scoped BigOperators
@@ -105,13 +98,6 @@ def c2 : Prop :=
     (∀ γ ∈ Γ, OrderAt P (extend (s γ)) d) →
     a < d → f ^ a ∣ P → (¬ f ^ (a + 1) ∣ P) →
     ProperCut f Γ s (d - a)
-def c3 : Prop :=
-  ∀ (w : I → K) (x : Geom), PrimaryRank w →
-    (∀ i : I, x ≠ embed (node i)) →
-    ∃ r : ℕ → ℕ, sourceRank ≤ ∑ T ∈ Finset.range (primaryCutoff + 1), r T ∧
-      ∀ T ≤ primaryCutoff, ∃ e : Fin (r T) → Row 4,
-        (∀ i, BankRow w T (e i)) ∧
-        LinearIndependent Geom (fun i => symbolAt x (e i))
 private theorem exists_availability (hc : c1) (hd : c2)
     {w : I → K} {Γ : Finset K} {s : K → (Polynomial K)} (hm : Messages w Γ s)
     {f : Row 4} (hirr : Irreducible f) (hpos : 0 < (shape f).t) (htop : (shape f).t < K1.p) :
@@ -153,65 +139,6 @@ private theorem exists_availability (hc : c1) (hd : c2)
     hweight hactive horder (by omega) (hl T hT P hP) (by rwa [hstep] at hnext)
   have heq : requiredOrder T - (requiredOrder T - l) = l := by omega
   rwa [heq] at hcut
-theorem of_children (h1 : c1) (h2 : c2) (h3 : c3)
-    {w Γ s n} {f : Fin n → Row 4} (hm : Messages w Γ s) (hr : PrimaryRank w)
-    (hirr : ∀ i, Irreducible (f i)) (hpos : ∀ i, 0 < (shape (f i)).t)
-    (htop : ∀ i, (shape (f i)).t < K1.p)
-    (hdiff : ∀ i j, i ≠ j → ¬ Associated (f i) (f j)) :
-    ∃ l : Fin n → ℕ, Final50Order.LayerBudget (fun i => shape (f i)) l ∧
-      ∀ i, 0 < l i → ProperCut (f i) Γ s (l i) := by
-  classical
-  choose l hl hcut using fun i => exists_availability h1 h2 hm (hirr i) (hpos i) (htop i)
-  obtain ⟨x, hx, hsup⟩ := exists_fresh f
-  obtain ⟨r, hrank, hfamilies⟩ := h3 w x hr hx
-  have hnz : ∀ i, symbolAt x (f i) ≠ 0 := by
-    intro i hz
-    have hzero := hsup i
-    rw [hz, MvPolynomial.support_zero, eq_comm, MvPolynomial.support_eq_empty] at hzero
-    exact (hirr i).ne_zero hzero
-  let cost (k : ℕ) :=
-    Final50Price.remaining (∑ i, (k + 1 - l i) * (shape (f i)).b)
-      (∑ i, (k + 1 - l i) * (shape (f i)).j)
-  have hcost : ∀ T ≤ primaryCutoff, r T ≤ cost ((primaryCutoff - T) / layerWidth) := by
-    intro T hT
-    obtain ⟨e, he, hei⟩ := hfamilies T hT
-    let a (i : Fin n) := requiredOrder T - l i
-    have hdiv (i : Fin (r T)) : (∏ j, f j ^ a j) ∣ e i := by
-      apply Fintype.prod_dvd_of_isRelPrime
-      · intro j k hjk
-        have hj := hirr j
-        have hk := hirr k
-        exact (hj.isRelPrime_iff_not_dvd.mpr
-          (fun h => hdiff j k hjk (hj.associated_of_dvd hk h))).pow
-      · intro j
-        exact hl j T hT (e i) (he i)
-    have hbound := cofactor_rank n (fun i => symbolAt x (f i)) a hnz (r T)
-      (fun i => symbolAt x (e i)) hei (fun i => by
-        obtain ⟨hb, hj⟩ := specialization_bounds x (e i) (he i).1
-        exact ⟨hb, hj, by simpa only [map_prod, map_pow] using map_dvd (symbolAt x) (hdiv i)⟩)
-    have hb (i : Fin n) : (symbolAt x (f i)).totalDegree = (shape (f i)).b := by
-      change (symbolAt x (f i)).totalDegree = (f i).totalDegree
-      unfold MvPolynomial.totalDegree
-      rw [hsup]
-    have hj (i : Fin n) : symbolIndex (symbolAt x (f i)) = (shape (f i)).j := by
-      change symbolIndex (symbolAt x (f i)) = indexDegree (f i)
-      unfold symbolIndex indexDegree
-      rw [hsup]
-    have hs : r T ≤ Final50Price.symbolCount :=
-      PrimaryTaper.symbol_rank x e (fun i => (he i).2.2.1) hei
-    dsimp only [cost, Final50Price.remaining]
-    apply le_min hs
-    simpa only [a, requiredOrder, hb, hj] using hbound
-  have hsum : sourceRank ≤ layerWidth * ∑ k ∈ Finset.range (1 + primaryCutoff / layerWidth), cost k :=
-    hrank.trans ((Finset.sum_le_sum fun T hT =>
-      hcost T (Nat.le_of_lt_succ (Finset.mem_range.mp hT))).trans (sum_by_layer primaryCutoff layerWidth (by decide) cost))
-  refine ⟨l, ?_, hcut⟩
-  change layerNeed ≤ ∑ k ∈ Finset.range (1 + primaryCutoff / layerWidth), cost k
-  have hceil : layerWidth * (layerNeed - 1) < sourceRank := by decide
-  by_contra! hsmall
-  have hpred : (∑ k ∈ Finset.range (1 + primaryCutoff / layerWidth), cost k) ≤
-      layerNeed - 1 := by omega
-  exact (not_le_of_gt hceil) (hsum.trans (Nat.mul_le_mul_left layerWidth hpred))
 end
 end Final50OrderProof
 end
@@ -646,38 +573,6 @@ private theorem kernel_finrank (w : I → K) (x : Geom) (hx : ∀ i : I, x ≠ e
         exact P.val.property
       refine ⟨⟨Q, (mul_cutoff_iff w x hx T Q).mp hmem⟩, Subtype.ext (Subtype.ext hQ)⟩
   exact (LinearEquiv.ofBijective L hL).finrank_eq.symm
-theorem proof : Final50OrderProof.c3 := by
-  classical
-  intro w x hr hx
-  let r (T : ℕ) := Module.finrank Geom (LinearMap.range (bankEval w x T))
-  refine ⟨r, ?_, fun T _ => ?_⟩
-  · have heq (T : ℕ) : Module.finrank Geom (bank w T) =
-        ∑ V ∈ Finset.range (T + 1), r V := by
-      induction T with
-      | zero =>
-        have h := LinearMap.finrank_range_add_finrank_ker
-          (K := Geom) (V := bank w 0) (V₂ := Symbol) (bankEval w x 0)
-        rw [zero_cutoff_kernel, finrank_bot, Nat.add_zero] at h
-        simpa only [Nat.zero_add, Finset.sum_range_one] using h.symm
-      | succ T ih =>
-        have h := LinearMap.finrank_range_add_finrank_ker
-          (K := Geom) (V := bank w (T + 1)) (V₂ := Symbol) (bankEval w x (T + 1))
-        rw [kernel_finrank w x hx, ih, Nat.add_comm] at h
-        rw [Finset.sum_range_succ]
-        exact h.symm
-    obtain ⟨e, he, hmem⟩ := hr
-    have hi : LinearIndependent Geom (fun i => (⟨e i, hmem i⟩ : bank w primaryCutoff)) :=
-      LinearIndependent.of_comp (bank w primaryCutoff).subtype he
-    rw [← heq]
-    simpa only [Fintype.card_fin] using hi.fintype_card_le_finrank
-  · let b := Module.finBasis Geom (LinearMap.range (bankEval w x T))
-    choose e he using fun i : Fin (r T) => LinearMap.mem_range.mp (b i).property
-    refine ⟨fun i => (e i).val, fun i => (e i).property, ?_⟩
-    have h : LinearIndependent Geom (fun i => (b i).val) :=
-      b.linearIndependent.map' (LinearMap.range (bankEval w x T)).subtype
-        (LinearMap.ker_eq_bot.mpr Subtype.val_injective)
-    have heq : (fun i => symbolAt x (e i).val) = fun i => (b i).val := funext he
-    rwa [heq]
 end
 end Final50OrderProof_3
 end
@@ -701,28 +596,6 @@ theorem messages_of_family {cap u del Γ} (M : P1.ModelAt cap u del)
   · intro γ hγ
     let m := F.mark γ hγ
     exact ⟨m.bad.support, m.bad.agreement, m.scalar_hits⟩
-theorem proper_layers_of_rank {w Γ s n} {f : Fin n → Row 4}
-    (hm : Messages w Γ s) (hr : PrimaryRank w)
-    (hirr : ∀ i, Irreducible (f i)) (hpos : ∀ i, 0 < (shape (f i)).t)
-    (htop : ∀ i, (shape (f i)).t < K1.p)
-    (hdiff : ∀ i j, i ≠ j → ¬ Associated (f i) (f j)) :
-    ∃ l : Fin n → ℕ, LayerBudget (fun i => shape (f i)) l ∧
-      ∀ i, 0 < l i → ProperCut (f i) Γ s (l i) :=
-  Final50OrderProof.of_children Final50OrderProof_1.proof
-    Final50OrderProof_2.proof Final50OrderProof_3.proof
-    hm hr hirr hpos htop hdiff
-theorem primary_rank (w : P3.I → K) : PrimaryRank w :=
-  Wide50EulerPrimary.primary_family agreement physicalDegree (by decide) (by decide)
-    (by decide) w (n := sourceRank) le_rfl
-theorem symbol_families : Final50OrderProof.c3 := Final50OrderProof_3.proof
-theorem proper_layers {w Γ s n} {f : Fin n → Row 4}
-    (hm : Messages w Γ s)
-    (hirr : ∀ i, Irreducible (f i)) (hpos : ∀ i, 0 < (shape (f i)).t)
-    (htop : ∀ i, (shape (f i)).t < K1.p)
-    (hdiff : ∀ i j, i ≠ j → ¬ Associated (f i) (f j)) :
-    ∃ l : Fin n → ℕ, LayerBudget (fun i => shape (f i)) l ∧
-      ∀ i, 0 < l i → ProperCut (f i) Γ s (l i) :=
-  proper_layers_of_rank hm (primary_rank w) hirr hpos htop hdiff
 end
 end Final50Order
 

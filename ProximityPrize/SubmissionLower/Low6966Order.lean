@@ -104,42 +104,10 @@ set_option Elab.async false
 namespace LowProfile6966
 open P3 (I K node)
 open K1_13 (Row Geom Shape shape InBox Contact)
-open Wide50EulerPrimary (primary_family sourceRank layerNeed)
 open scoped Polynomial
 
 abbrev agreement : ℕ := 179769
 abbrev physicalDegree : ℕ := 133400
-
-
-abbrev need : ℕ := layerNeed agreement physicalDegree
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 end LowProfile6966
