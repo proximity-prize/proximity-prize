@@ -7,17 +7,17 @@
     },
     {
       "slug": "proximity-prize-reduction-upper",
-      "version": "irs-reduction-threshold-v23",
+      "version": "irs-reduction-threshold-v24",
       "submission_root": "ProximityPrize/SubmissionUpper"
     },
     {
       "slug": "proximity-prize-binary-reduction-lower",
-      "version": "binary-irs-reduction-threshold-v6",
+      "version": "binary-irs-reduction-threshold-v7",
       "submission_root": "ProximityPrize/SubmissionBinaryLower"
     },
     {
       "slug": "proximity-prize-binary-reduction-upper",
-      "version": "binary-irs-reduction-threshold-v6",
+      "version": "binary-irs-reduction-threshold-v7",
       "submission_root": "ProximityPrize/SubmissionBinaryUpper"
     }
   ]
