@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6960MonicChartInfinityRing
+import ProximityPrize.SubmissionLower.Final50Price
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.LinearAlgebra.Matrix.ToLin
 

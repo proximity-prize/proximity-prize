@@ -1,6 +1,8457 @@
+import ProximityPrize.SubmissionLower.Fast063
+import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
+import Mathlib.RingTheory.RegularLocalRing.Polynomial
+import ProximityPrize.SubmissionLower.R6960Low6960Retained
+import Mathlib.RingTheory.Localization.Integer
+import ProximityPrize.SubmissionLower.R6960Low6960SurfaceLinearFour
+import ProximityPrize.SubmissionLower.Shared50ShapeRankBase
+import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
+import ProximityPrize.SubmissionLower.Low48BentSupport
+import ProximityPrize.SubmissionLower.Final50SurfaceLinearFive
+import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
+import ProximityPrize.SubmissionLower.Low48BentCyclePrice
+import ProximityPrize.SubmissionLower.R6960Low6960ActiveCyclePrice
+import ProximityPrize.SubmissionLower.R6960Low6960ActiveCycleBound
+import ProximityPrize.SubmissionLower.AnchorNinth82190
+import ProximityPrize.SubmissionLower.Final50Price
+import ProximityPrize.SubmissionLower.Shared50OrderDivision
+import ProximityPrize.SubmissionLower.RingHomShortcuts
+import ProximityPrize.SubmissionLower.FrontBranch3
+import ProximityPrize.SubmissionLower.HighCore82258Source
+import ProximityPrize.SubmissionLower.Fast066
 import ProximityPrize.Benchmark.TargetLower
 import Mathlib.Tactic
-import ProximityPrize.SubmissionLower.FrontBranch12
+set_option Elab.async false
+
+-- merged module R6960Low6960SharedTallyNew
+section Merged_R6960Low6960SharedTallyNew
+
+set_option Elab.async false
+
+-- merged module Shared50MultiplicityLocal
+section Merged_Shared50MultiplicityLocal
+set_option Elab.async false
+set_option maxHeartbeats 650000
+namespace Shared50Multiplicity
+noncomputable section
+open Ideal IsLocalRing
+open K1_13_6_3_6 (quotientMul quotientMul_injective quotientMul_exact)
+open scoped ENat
+variable {R : Type} [CommRing R]
+private abbrev quotientLength (I : Ideal R) : ℕ∞ := Module.length R (R ⧸ I)
+private abbrev single (x : R) : Ideal R := Ideal.span {x}
+private theorem length_step (I : Ideal R) (g : R) :
+    quotientLength I = quotientLength (I.colon {g}) + quotientLength (I ⊔ single g) :=
+  Module.length_eq_add_of_exact (quotientMul I g)
+    (Submodule.factor (le_sup_left : I ≤ I ⊔ single g))
+    (quotientMul_injective I g) (Submodule.factor_surjective le_sup_left) (quotientMul_exact I g)
+private theorem length_anti {I J : Ideal R} (h : I ≤ J) : quotientLength J ≤ quotientLength I :=
+  Module.length_le_of_surjective (Submodule.factor h) (Submodule.factor_surjective h)
+private theorem length_top : quotientLength (⊤ : Ideal R) = 0 := by
+  exact Module.length_eq_zero
+private theorem length_max [IsLocalRing R] : quotientLength (maximalIdeal R) = 1 := by
+  have : IsSimpleModule R (R ⧸ maximalIdeal R) :=
+    isSimpleModule_iff_isCoatom.mpr (maximalIdeal.isMaximal R).1
+  exact Module.length_eq_one _ _
+private theorem decompose {m I : Ideal R} {u v z : R} (hm : m = single u ⊔ single v)
+    (h : z ∈ m*I) : ∃ a∈I, ∃ b∈I, u*a+v*b = z := by
+  rw [hm, Ideal.sup_mul] at h
+  obtain ⟨p,hp,q,hq,hz⟩ := Submodule.mem_sup.mp h
+  obtain ⟨a,ha,rfl⟩ := Ideal.mem_span_singleton_mul.mp hp
+  obtain ⟨b,hb,rfl⟩ := Ideal.mem_span_singleton_mul.mp hq
+  exact ⟨a,ha,b,hb,hz⟩
+private theorem nonprincipal_of_spanFinrank_two {m : Ideal R}
+    (hr : m.spanFinrank = 2) (x : R) : m ≠ single x := by
+  intro h
+  have hh := Submodule.spanFinrank_span_le_ncard_of_finite (R := R) (Set.finite_singleton x)
+  have hh' : (single x).spanFinrank ≤ 1 := by simpa only [Set.ncard_singleton] using hh
+  rw [← h, hr] at hh'
+  omega
+private theorem prime_parameters [IsDomain R] [IsLocalRing R] [UniqueFactorizationMonoid R]
+    [IsNoetherianRing R] (hm2 : (maximalIdeal R).spanFinrank = 2) :
+    ∃ u v : R, maximalIdeal R = single u ⊔ single v ∧ Prime u ∧ ¬ u ∣ v := by
+  classical
+  let m := maximalIdeal R
+  have hfg : Submodule.FG m := Ideal.fg_of_isNoetherianRing _
+  obtain ⟨s,hs,hspan⟩ := hfg.exists_span_finset_card_eq_spanFinrank
+  rw [hm2, Finset.card_eq_two] at hs
+  obtain ⟨u,v,_,rfl⟩ := hs
+  have hm : m = single u ⊔ single v := by
+    change Submodule.span R (↑({u,v} : Finset R) : Set R) = m at hspan
+    simpa only [Finset.coe_insert, Finset.coe_singleton, Submodule.span_insert,
+      Ideal.submodule_span_eq] using hspan.symm
+  have hnu := nonprincipal_of_spanFinrank_two hm2 u
+  have hnv := nonprincipal_of_spanFinrank_two hm2 v
+  have hu : u ∈ m := hm ▸ Ideal.mem_sup_left (Ideal.mem_span_singleton_self u)
+  have hv : v ∈ m := hm ▸ Ideal.mem_sup_right (Ideal.mem_span_singleton_self v)
+  have hnuv : ¬ u ∣ v := by
+    intro h
+    exact hnu (hm.trans (sup_eq_left.mpr ((Ideal.span_singleton_le_iff_mem _).mpr
+      (Ideal.mem_span_singleton.mpr h))))
+  have hnum : u ∉ m*m := by
+    intro h
+    obtain ⟨a,ha,b,hb,hab⟩ := decompose hm h
+    have hua : IsUnit (1-a) := IsLocalRing.isUnit_one_sub_self_of_mem_nonunits a
+      ((IsLocalRing.mem_maximalIdeal a).mp ha)
+    have hub : (1-a)*u = v*b := by linear_combination -hab
+    have hdiv : v ∣ u := by
+      have hg : v ∣ (1-a)*u := ⟨b,hub⟩
+      exact (hua.dvd_mul_left).mp hg
+    exact hnv (hm.trans (sup_eq_right.mpr ((Ideal.span_singleton_le_iff_mem _).mpr
+      (Ideal.mem_span_singleton.mpr hdiv))))
+  have huI : Irreducible u := by
+    refine ⟨(IsLocalRing.mem_maximalIdeal u).mp hu, ?_⟩
+    intro x y he
+    by_contra! h
+    exact hnum (he ▸ Ideal.mul_mem_mul ((IsLocalRing.mem_maximalIdeal x).mpr h.1)
+      ((IsLocalRing.mem_maximalIdeal y).mpr h.2))
+  exact ⟨u,v,hm,UniqueFactorizationMonoid.irreducible_iff_prime.mp huI,hnuv⟩
+private theorem colon_power_left [IsDomain R] {m : Ideal R} {u v : R}
+    (hm : m = single u ⊔ single v) (hu : Prime u) (hn : ¬ u ∣ v) (n : ℕ) :
+    (m^(n+1)).colon {u} = m^n := by
+  have hum : u ∈ m := hm ▸ Ideal.mem_sup_left (Ideal.mem_span_singleton_self u)
+  induction n with
+  | zero =>
+    rw [Nat.zero_add, pow_one, pow_zero, Ideal.one_eq_top]
+    apply top_unique
+    intro x _
+    exact Submodule.mem_colon_singleton.mpr (m.mul_mem_left x hum)
+  | succ n ih =>
+    ext x
+    change x ∈ (m^(n+2)).colon {u} ↔ x ∈ m^(n+1)
+    rw [Submodule.mem_colon_singleton, smul_eq_mul]
+    constructor
+    · intro hx
+      have hx' : x*u ∈ m * m^(n+1) := by rwa [← pow_succ']
+      obtain ⟨a,ha,b,hb,hab⟩ := decompose hm hx'
+      have hd : u ∣ v*b := ⟨x-a,by linear_combination hab⟩
+      obtain ⟨c,hc⟩ := (hu.dvd_mul.mp hd).resolve_left hn
+      have hc' : c ∈ m^n := by
+        rw [← ih, Submodule.mem_colon_singleton, smul_eq_mul, mul_comm c u, ← hc]
+        exact hb
+      have hvc : v*c ∈ m^(n+1) := by
+        rw [pow_succ']
+        exact Ideal.mul_mem_mul (hm ▸ Ideal.mem_sup_right (Ideal.mem_span_singleton_self v)) hc'
+      have he : x = a+v*c := by
+        apply mul_right_cancel₀ hu.ne_zero
+        rw [hc] at hab
+        linear_combination -hab
+      exact he ▸ (m^(n+1)).add_mem ha hvc
+    · intro hx
+      rw [pow_succ]
+      exact Ideal.mul_mem_mul hx hum
+private theorem higher_mod_left {m : Ideal R} {u v : R} (hm : m = single u ⊔ single v) (n : ℕ) :
+    m^n ⊔ single u = single u ⊔ (single v)^n := by
+  induction n with
+  | zero => simp [Ideal.one_eq_top]
+  | succ n ih =>
+    have hv : single v ≤ m := by rw [hm]; exact le_sup_right
+    have hi : m^n ≤ single u ⊔ (single v)^n := by rw [← ih]; exact le_sup_left
+    have hform : m^(n+1) = (single u*m^n) ⊔ (single v*m^n) := by
+      rw [pow_succ', ← Ideal.sup_mul, ← hm]
+    apply le_antisymm
+    · apply sup_le _ le_sup_left
+      rw [hform]
+      apply sup_le
+      · exact (show single u*m^n ≤ single u from mul_le_left).trans le_sup_left
+      · calc
+          _ ≤ single v * (single u ⊔ (single v)^n) := Ideal.mul_mono le_rfl hi
+          _ = single v * single u ⊔ (single v)^(n+1) := by rw [Ideal.mul_sup, pow_succ']
+          _ ≤ _ := sup_le ((show single v*single u ≤ single u from mul_le_right).trans le_sup_left)
+            le_sup_right
+    · exact sup_le le_sup_right ((Ideal.pow_right_mono hv _).trans le_sup_left)
+private theorem colon_power_mod_left [IsDomain R] {u v : R} (hu : Prime u) (hn : ¬ u ∣ v) (n : ℕ) :
+    (single u ⊔ (single v)^(n+1)).colon {v} = single u ⊔ (single v)^n := by
+  ext x
+  rw [Submodule.mem_colon_singleton, smul_eq_mul]
+  simp only [Ideal.span_singleton_pow]
+  constructor
+  · intro hx
+    obtain ⟨a,ha,b,hb,hab⟩ := Submodule.mem_sup.mp hx
+    obtain ⟨y,rfl⟩ := Ideal.mem_span_singleton.mp ha
+    obtain ⟨z,rfl⟩ := Ideal.mem_span_singleton.mp hb
+    have hdiv : u ∣ v*(x-v^n*z) := ⟨y,by rw [pow_succ] at hab; linear_combination -hab⟩
+    have hleft : x-v^n*z ∈ single u := Ideal.mem_span_singleton.mpr ((hu.dvd_mul.mp hdiv).resolve_left hn)
+    have hright : v^n*z ∈ single (v^n) := Ideal.mem_span_singleton.mpr (dvd_mul_right _ _)
+    apply Submodule.mem_sup.mpr
+    refine ⟨_,hleft,_,hright,sub_add_cancel _ _⟩
+  · intro hx
+    obtain ⟨a,ha,b,hb,rfl⟩ := Submodule.mem_sup.mp hx
+    obtain ⟨y,rfl⟩ := Ideal.mem_span_singleton.mp ha
+    obtain ⟨z,rfl⟩ := Ideal.mem_span_singleton.mp hb
+    rw [add_mul]
+    apply (single u ⊔ single (v^(n+1))).add_mem
+    · apply Ideal.mem_sup_left
+      exact Ideal.mem_span_singleton.mpr ⟨y*v,by ring⟩
+    · apply Ideal.mem_sup_right
+      exact Ideal.mem_span_singleton.mpr ⟨z,by rw [pow_succ]; ring⟩
+private theorem length_mod_left [IsDomain R] [IsLocalRing R] {u v : R}
+    (hm : maximalIdeal R = single u ⊔ single v) (hu : Prime u) (hn : ¬ u ∣ v) (n : ℕ) :
+    quotientLength (single u ⊔ (single v)^n) = n := by
+  induction n with
+  | zero => simp only [pow_zero, Ideal.one_eq_top, sup_top_eq, length_top, Nat.cast_zero]
+  | succ n ih =>
+    have h := length_step (single u ⊔ (single v)^(n+1)) v
+    rw [colon_power_mod_left hu hn n, ih] at h
+    have hs : (single u ⊔ (single v)^(n+1)) ⊔ single v = maximalIdeal R := by
+      have hv : (single v)^(n+1) ≤ single v := Ideal.pow_le_self (Nat.succ_ne_zero _)
+      rw [sup_assoc, sup_eq_right.mpr hv, ← hm]
+    rw [hs, length_max] at h
+    exact h.trans (Nat.cast_succ n).symm
+private def triangle : ℕ → ℕ
+  | 0 => 0
+  | n+1 => triangle n + (n+1)
+private theorem length_max_power [IsDomain R] [IsLocalRing R] [UniqueFactorizationMonoid R]
+    [IsNoetherianRing R] (hm2 : (maximalIdeal R).spanFinrank = 2) (n : ℕ) :
+    quotientLength ((maximalIdeal R)^n) = triangle n := by
+  obtain ⟨u,v,hm,hu,hn⟩ := prime_parameters hm2
+  induction n with
+  | zero => simp only [pow_zero, Ideal.one_eq_top, length_top, triangle, Nat.cast_zero]
+  | succ n ih =>
+    rw [length_step _ u, colon_power_left hm hu hn n, ih,
+      higher_mod_left hm (n+1), length_mod_left hm hu hn, triangle]
+    simp only [Nat.cast_add]
+private theorem triangle_add (a b : ℕ) : triangle (a+b) = triangle a + triangle b + a*b := by
+  induction b with
+  | zero => simp [triangle]
+  | succ b ih =>
+    rw [Nat.add_succ, triangle, triangle, ih, Nat.mul_succ]
+    omega
+private theorem triangle_mul (a b : ℕ) :
+    triangle (a+b+1) = triangle b + triangle a + (a+1)*(b+1) := by
+  rw [triangle, triangle_add, Nat.add_mul, Nat.mul_add, one_mul, mul_one]
+  omega
+theorem length_ge_product [IsDomain R] [IsLocalRing R] [UniqueFactorizationMonoid R]
+    [IsNoetherianRing R] (hm2 : (maximalIdeal R).spanFinrank = 2) {f g : R} {a b : ℕ}
+    (hf : f ∈ maximalIdeal R ^ a) (hg : g ∈ maximalIdeal R ^ b) :
+    ((a*b : ℕ) : ℕ∞) ≤ quotientLength (Ideal.span {f,g}) := by
+  cases a with
+  | zero => simp
+  | succ a =>
+    cases b with
+    | zero => simp
+    | succ b =>
+      let m := maximalIdeal R
+      let t := a+b+1
+      let I := m^t
+      let J := I ⊔ single f
+      let K := J ⊔ single g
+      have hfa : m^b ≤ I.colon {f} := by
+        intro x hx
+        apply Submodule.mem_colon_singleton.mpr
+        change x*f ∈ m^t
+        rw [show t = b+(a+1) by unfold t; omega, pow_add]
+        exact Ideal.mul_mem_mul hx hf
+      have hgb : m^a ≤ J.colon {g} := by
+        intro x hx
+        apply Submodule.mem_colon_singleton.mpr
+        apply (show I ≤ J from le_sup_left)
+        change x*g ∈ m^t
+        rw [show t = a+(b+1) by rfl, pow_add]
+        exact Ideal.mul_mem_mul hx hg
+      have hlen : quotientLength I ≤ quotientLength (m^b) + quotientLength (m^a) + quotientLength K := by
+        calc
+          _ = quotientLength (I.colon {f}) + (quotientLength (J.colon {g}) + quotientLength K) := by
+            rw [length_step I f, show I ⊔ single f = J from rfl, length_step J g]
+          _ ≤ quotientLength (m^b) + (quotientLength (m^a) + quotientLength K) :=
+            add_le_add (length_anti hfa) (add_le_add (length_anti hgb) le_rfl)
+          _ = _ := (add_assoc ..).symm
+      change quotientLength (m^t) ≤ _ at hlen
+      rw [length_max_power hm2 t, length_max_power hm2 b, length_max_power hm2 a,
+        show triangle t = triangle b + triangle a + (a+1)*(b+1) by exact triangle_mul a b,
+        Nat.cast_add, Nat.cast_add] at hlen
+      have hfinite : (triangle b : ℕ∞) + (triangle a : ℕ∞) ≠ ⊤ := by
+        rw [← Nat.cast_add]; exact ENat.natCast_ne_top _
+      have hlow : (((a+1)*(b+1) : ℕ) : ℕ∞) ≤ quotientLength K :=
+        (ENat.add_le_add_iff_left hfinite).mp hlen
+      apply hlow.trans
+      apply length_anti
+      rw [Ideal.span_insert]
+      exact sup_le (show single f ≤ K from le_sup_right.trans le_sup_left)
+        (show single g ≤ K from le_sup_right)
+end
+end Shared50Multiplicity
+
+end Merged_Shared50MultiplicityLocal
+
+-- merged module Shared50Multiplicity
+section Merged_Shared50Multiplicity
+
+set_option Elab.async false
+set_option maxHeartbeats 750000
+
+namespace Shared50Multiplicity
+
+open K1_13 (Row)
+open K1_13_6 (GeoJets toGeneric cycleLength intersectionIdeal)
+open K1_13_6_1_2 (VanishesTo pair_height)
+open K1_13_6_3 (cycleWeight)
+open scoped ENat BigOperators
+
+/-- Prescribed orders on the two cutting equations multiply in the original
+height-two local intersection length. The gain feeds the existing cycle ledger. -/
+theorem cycleLength_ge_product {f Q : Row 4} {P : Ideal GeoJets} [P.IsPrime] {a b : ℕ}
+    (hheight : P.height = 2) (hf : VanishesTo P (toGeneric f) a)
+    (hQ : VanishesTo P (toGeneric Q) b) :
+    ((a*b : ℕ) : ℕ∞) ≤ cycleLength (intersectionIdeal f Q) P ‹P.IsPrime› := by
+  let L := Localization.AtPrime P
+  let φ := algebraMap GeoJets L
+  let : IsRegularLocalRing L := by
+    change IsRegularLocalRing (Localization.AtPrime P)
+    infer_instance
+  have hm2 : (IsLocalRing.maximalIdeal L).spanFinrank = 2 := by
+    have h := IsRegularLocalRing.spanFinrank_maximalIdeal (R := L)
+    rw [IsLocalization.AtPrime.ringKrullDim_eq_height P L, hheight] at h
+    exact_mod_cast h
+  have hmap : (intersectionIdeal f Q).map φ =
+      Ideal.span {φ (toGeneric f), φ (toGeneric Q)} := by
+    rw [intersectionIdeal, Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
+  change ((a*b : ℕ) : ℕ∞) ≤ Module.length L (L ⧸ (intersectionIdeal f Q).map φ)
+  rw [hmap]
+  exact length_ge_product hm2 hf hQ
+
+theorem cycleLength_ge_product_of_minimal {f Q : Row 4} {P : Ideal GeoJets} {a b : ℕ}
+    (hP : (intersectionIdeal f Q).IsMinimalPrime P) (hfn : toGeneric f ≠ 0)
+    (hQrel : IsRelPrime (toGeneric f) (toGeneric Q))
+    (hf : @VanishesTo GeoJets _ P hP.isPrime (toGeneric f) a)
+    (hQ : @VanishesTo GeoJets _ P hP.isPrime (toGeneric Q) b) :
+    ((a*b : ℕ) : ℕ∞) ≤ cycleLength (intersectionIdeal f Q) P hP.isPrime := by
+  let := hP.isPrime
+  exact cycleLength_ge_product (pair_height hfn hQrel hP) hf hQ
+
+
+
+end Shared50Multiplicity
+
+end Merged_Shared50Multiplicity
+
+-- merged module R6960Low6960SharedChooseCut
+section Merged_R6960Low6960SharedChooseCut
+set_option Elab.async false
+set_option linter.style.haveILetI false
+set_option maxRecDepth 12000
+
+namespace Low6960SharedChooseCut
+noncomputable section
+
+open K1_13 (Geom Row Shape shape InBox indexDegree)
+open K1_13_6 (GeoJets toGeneric cycleLength intersectionIdeal)
+open K1_13_6_1_2 (VanishesTo pair_height cycleLength_ge_order)
+open MvPolynomial
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960SharedChooseCut
+
+end Merged_R6960Low6960SharedChooseCut
+
+-- merged module R6960Low6960SharedTallyNew
+section Merged_R6960Low6960SharedTallyNew
+
+set_option Elab.async false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 20000
+namespace Low6960SharedTallyNew
+noncomputable section
+open P3 (K)
+open K1_13 (Row Shape shape InBox chart)
+open K1_13_6 (GeoJets toGeneric cycleLength intersectionIdeal)
+open K1_13_6_2_4 (oldEmbedding)
+open K1_13_6_1_2 (VanishesTo cycleLength_ge_order pair_height)
+
+
+
+
+
+open MvPolynomial Finset
+open scoped Polynomial BigOperators
+
+
+variable {Γ : Finset K} {s : K→(Polynomial K)} {f Q : Row 4} {l : ℕ} {S : Set (Ideal GeoJets)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960SharedTallyNew
+
+end Merged_R6960Low6960SharedTallyNew
+
+end Merged_R6960Low6960SharedTallyNew
+
+-- merged module R6960Low6960WeightedCut
+section Merged_R6960Low6960WeightedCut
+
+set_option Elab.async false
+
+-- merged module R6960Low6960WeightedTally
+section Merged_R6960Low6960WeightedTally
+
+-- merged module R6960Low6960SharedThirdCut
+section Merged_R6960Low6960SharedThirdCut
+
+set_option Elab.async false
+set_option autoImplicit false
+
+namespace Low6960SharedThirdCut
+noncomputable section
+
+open Finset Polynomial MvPolynomial
+open P3 (I K)
+
+
+open scoped BigOperators ENat Polynomial
+open K1_13 (Row Geom Shape shape InBox chart atJet extend embed)
+open K1_13_6 (GeoJets GeoField HighChart markIdeal evalGeneric toGeneric intersectionIdeal
+  cycleLength divisorIdeal separant CurveSections Pieces)
+open K1_13_6_1 (mem_markIdeal mark_curve)
+open K1_13_6_2 (JetPoint actualPoint actualPoint_injective)
+open K1_13_6_3 (dimension cycleWeight)
+open K1_13_7_1 (derivative_in_box shape_chamber)
+open P0_9_6_1_2 (exists_value_cut)
+
+
+
+open P0_9_6_3 (canonical_unique cycleWeight_ge)
+open K1_14_6 (curve_degree_nat)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960SharedThirdCut
+
+end Merged_R6960Low6960SharedThirdCut
+
+-- merged module R6960Low6960SharedCount
+section Merged_R6960Low6960SharedCount
+
+set_option Elab.async false
+set_option maxHeartbeats 1700000
+set_option maxRecDepth 20000
+namespace Low6960SharedCount
+noncomputable section
+
+open P3 (K)
+open K1_13 (Row Shape shape chart extend ceilDiv)
+open K1_13_6 (GeoJets HighChart HighMark toGeneric intersectionIdeal cycleLength separant)
+open K1_13_6_1_2 (VanishesTo pair_height)
+open K1_13_6_2 (actualPoint)
+
+
+
+
+
+
+
+
+
+open Finset
+open scoped Polynomial BigOperators
+attribute [local instance] Classical.propDecidable
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960SharedCount
+
+end Merged_R6960Low6960SharedCount
+
+-- merged module R6960Low6960WeightedTally
+section Merged_R6960Low6960WeightedTally
+
+set_option Elab.async false
+set_option maxHeartbeats 1500000
+
+namespace Low6960WeightedTally
+noncomputable section
+
+open P3 (K)
+open K1_13 (Row shape ceilDiv)
+open K1_13_6 (GeoJets toGeneric intersectionIdeal cycleLength)
+open K1_13_6_1_2 (VanishesTo pair_height)
+
+
+
+
+
+
+
+
+
+open scoped Polynomial BigOperators ENat
+
+variable {Γ : Finset K} {s : K → (Polynomial K)} {f Q : Row 4} {l : ℕ}
+  {S : Set (Ideal GeoJets)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960WeightedTally
+
+end Merged_R6960Low6960WeightedTally
+
+end Merged_R6960Low6960WeightedTally
+
+-- merged module R6960Low6960WeightedCut
+section Merged_R6960Low6960WeightedCut
+
+-- merged module KoalaSeparantCharge
+section Merged_KoalaSeparantCharge
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 750000
+namespace KoalaFarBridge
+noncomputable section
+open K1_13 (Row Geom shape InBox indexDegree)
+open K1_13_6 (GeoJets toGeneric genericCoeffs separant cycleLength intersectionIdeal)
+open K1_13_6_1_2 (VanishesTo)
+open MvPolynomial
+open scoped Polynomial BigOperators
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+theorem separant_box (f : Row 4) : InBox (shape (separant f))
+    ⟨(shape f).b-1,(shape f).j-3,(shape f).t-1⟩ := by
+  refine ⟨?_, ?_, ?_⟩
+  · change ((pderiv 3) f).totalDegree ≤ f.totalDegree - (1 : Fin 4 → ℕ) 3
+    simpa only [weightedTotalDegree_one] using
+      weightedTotalDegree_pderiv_le_sub (1 : Fin 4 → ℕ) (3 : Fin 4) f
+  · change indexDegree ((pderiv 3) f) ≤ indexDegree f - (3 : Fin 4).val
+    simpa only [← K1_13_1.indexDegree_eq] using
+      weightedTotalDegree_pderiv_le_sub Fin.val (3 : Fin 4) f
+  · exact degreeOf_pderiv_le_sub_one 3 f
+theorem separant_proper {f : Row 4} (hf : f ≠ 0) (ht : 0 < f.degreeOf 3)
+    (hchar : f.degreeOf 3 < K1.p) : ¬ f ∣ separant f := by
+  have : CharP Geom K1.p := charP_of_injective_ringHom K1_13.embed.injective K1.p
+  have : CharP (Polynomial Geom) K1.p := charP_of_injective_ringHom Polynomial.C_injective K1.p
+  have hcast : (f.degreeOf 3 : (Polynomial Geom)) ≠ 0 := fun hz => (not_le_of_gt hchar)
+    (Nat.le_of_dvd ht ((CharP.cast_eq_zero_iff (Polynomial Geom) K1.p _).mp hz))
+  have hn : separant f ≠ 0 := pderiv_ne_zero_of_natCast_ne_zero 3 f hcast
+  rintro ⟨g,hg⟩
+  have hgz : g ≠ 0 := fun hz => hn (by simp [hg,hz])
+  have hd := degreeOf_pderiv_le_sub_one (3 : Fin 4) f
+  change (separant f).degreeOf 3 ≤ _ at hd
+  rw [hg,degreeOf_mul_eq hf hgz] at hd
+  omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end KoalaFarBridge
+
+end Merged_KoalaSeparantCharge
+
+-- merged module R6960Low6960WeightedCut
+section Merged_R6960Low6960WeightedCut
+
+set_option Elab.async false
+set_option maxHeartbeats 1500000
+
+namespace Low6960WeightedCut
+noncomputable section
+
+open K1_13 (Row Shape shape InBox)
+open K1_13_6 (GeoJets toGeneric separant)
+open K1_13_6_1_2 (VanishesTo)
+
+
+
+
+open scoped ENat
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960WeightedCut
+
+end Merged_R6960Low6960WeightedCut
+
+end Merged_R6960Low6960WeightedCut
+
+end Merged_R6960Low6960WeightedCut
+
+-- merged module R6960Low6960Leading
+section Merged_R6960Low6960Leading
+
+set_option Elab.async false
+set_option autoImplicit true
+
+section
+namespace Low6960Leading_1
+noncomputable section
+variable {top : Fin 15}
+open P3 (I K)
+
+
+open K1_13 (Row Geom atJet extend)
+open K1_13_5 (RegularAt NodeFamily separant)
+open K1_13_5_4 (GeometricX GeoRow genericRow genericCoeff genericCoeff_injective
+  jetPoint regularLocus eval_genericRow_at_point jetPoint_injOn)
+open Polynomial
+open scoped BigOperators
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row)
+open K1_13_5 (separant)
+
+open K1_13_5_4 (InLiftedBox GeoRow GeometricX genericRow)
+open K1_13_5_4_2 (JetPoint ExponentSpace boxExponents graphLocus graphCurve capBody mixedVolume4)
+
+
+
+open MvPolynomial
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row Geom Shape)
+open K1_13_5 (separant)
+open K1_13_5_4 (GeometricX GeoRow genericCoeff genericCoeff_injective genericRow
+  liftRow regularLocus graphPoint)
+open K1_13_5_4_2 (boxExponents graphCurve eval_represents_iff)
+
+
+
+
+open MvPolynomial RingTheory.Sequence
+open scoped BigOperators Polynomial
+open K1_13_5_4_2_1 (quotient_regular_iff graph_dimension)
+open K1_13_5_4_2 (graphPoint_injective)
+attribute [local instance] MvPolynomial.algebraMvPolynomial
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1
+noncomputable section
+variable {top : Fin 15}
+
+open K1_13_5_4 (InLiftedBox GeoRow)
+open K1_13_5_4_2 (JetPoint fourCutIdeal pointIdeal pointLength downBody capBody)
+open K1_13_5_4_2_4 (Exponent Downward cutIdeal downSupport capSupport mem_downSupport mem_capSupport
+  latticeBody latticeBody_downSupport latticeBody_capSupport)
+
+open MvPolynomial
+open scoped BigOperators Pointwise
+open K1_13_5_4_2_4 (mixed_eq_generic downSupport_downward capSupport_downward zero_mem_capSupport)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row Shape indexDegree)
+open K1_13_5 (separant)
+
+open K1_13_5_4 (InLiftedBox GeometricX GeoRow genericRow liftRow graphPoint regularLocus)
+open K1_13_5_4_2 (graphLocus JetPoint eval_liftRow_graphPoint)
+
+
+
+open MvPolynomial
+open scoped BigOperators Pointwise
+open K1_13_5_4_2 (ratio_image_degree box_mono)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row)
+open K1_13_5_4 (GeoRow genericRow liftRow graph)
+open K1_13_5_4_2 (JetPoint graphLocus graphCurve fourCutIdeal pointIdeal pointLength downBody
+  localLength_lt_top)
+
+
+open MvPolynomial
+open scoped BigOperators
+open K1_13_5_4_2 (lift_generic_ne_zero)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1_1
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row)
+open K1_13_5 (separant lowerTangent)
+open K1_13_5_4 (GeoRow GeometricX genericRow liftRow regularLocus graph graphPoint)
+open K1_13_5_4_2 (JetPoint graphLocus graphCurve eval_liftRow_graphPoint eval_graph_graphPoint)
+
+
+
+open MvPolynomial
+open K1_13_5_4_2 (three_ne_zero)
+open K1_13_5_4_2_3 (graphCurve_comap)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1_1
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1_1
+noncomputable section
+variable {top : Fin 15}
+open K1_13_5_4 (GeoRow GeometricX InLiftedBox)
+open K1_13_5_4_2 (JetPoint graphLocus graphCurve)
+open K1_13_5_4_2_2 (linearForm fiberIdeal totalDegree_hyperplane_le_one zeroLocus_fiber_iff
+  ncard_eq_affineDegree_of_radical)
+
+
+open MvPolynomial
+open scoped Pointwise
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1_1
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1_2
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row)
+open K1_13_5 (lowerTangent)
+open K1_13_5_4 (GeoRow GeometricX genericRow liftRow graph graphIdeal)
+
+open K1_13_5_4_2_3 (OpenRing onOpen onOpen_kills onOpen_isUnit onOpen_hom_ext
+  openLift openLift_onOpen sep liftedSep)
+open MvPolynomial
+open K1_13_5_4_2_3 (three_isUnit graph_coord_unique represents_vanish)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1_2
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1_2
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row)
+open K1_13_5_4 (GeoRow GeometricX genericRow regularLocus liftRow graph graphIdeal graphPoint)
+open K1_13_5_4_2 (JetPoint graphLocus graphCurve fourCutIdeal pointIdeal
+  eval_liftRow_graphPoint eval_graph_graphPoint eval_represents_iff)
+open K1_13_5_4_2_3 (sep liftedSep openLift openLift_onOpen onOpen_kills
+  length_atPrime_le_length_principalCut)
+
+
+open MvPolynomial
+open K1_13_5_4_2_1 (graph_dimension)
+open K1_13_5_4_2_3 (graphCurve_comap graphCurve_le_point sep_notMem_point)
+
+open K1_13_5_4_2_3_1 (mem_iff_vanishes_regular)
+open K1_13_5_4_2_3_2 (exists_open_prime openAtPrimeEquivQuotient colength_eq_of_quotient_equiv)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1_2
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1_3
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Shape)
+
+open K1_13_5_4_2 K1_13_5_4_2_5 K1_13_5_4_2_5_2
+open MeasureTheory Set Filter
+open scoped Topology Pointwise ENNReal BigOperators
+open K1_13_5_4_2_5_2_2 (realCap shiftedCap shiftedCap_tendsto form form_apply form_fun bounds mem_realCap support support_attains Pair nonparallel remaining slabMatrix slabRegion volume_slabRegion slabMatrix_invertible slabMap_apply)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1_3
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1_3
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Shape)
+
+open K1_13_5_4_2 (ExponentSpace capBody mixedVolume4)
+open K1_13_5_4_2_5 (FirstBody Chamber)
+open K1_13_5_4_2_5_2 (totalSupport indexSupport topSupport capFirstVariation
+  volumeQuotient rest univ_eq_insert zero_notMem_rest)
+open K1_13_5_4_2_5_2_1 (cap_polytope closedOrthant)
+
+
+open MeasureTheory Filter MvPolynomial
+open scoped BigOperators Pointwise Topology
+open K1_13_5_4_2_5 (sumShape sumChamber sum_capBody capBody_zero)
+open K1_13_5_4_2_5_2_1 (labelHull_eq positivePolynomial)
+open K1_13_5_4_2_5_2 (weights polar_linear)
+open K1_13_5_4_2_5_2 (volume_zero_height)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1_3
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1_3
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Shape)
+
+open K1_13_5_4_2 (ExponentSpace capBody)
+open K1_13_5_4_2_5 (FirstBody Chamber)
+open K1_13_5_4_2_5_2 (totalSupport indexSupport topSupport capFirstVariation rest)
+
+
+open scoped BigOperators
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1_3
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_1_3
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row indexDegree)
+
+open K1_13_5_4 (genericRow liftRow)
+open K1_13_5_4_2 (ExponentSpace downBody capBody)
+open K1_13_5_4_2_5 (FirstBody firstBody_zero firstBody_row)
+open K1_13_5_4_2_5_2 (totalSupport indexSupport topSupport)
+
+
+open MvPolynomial
+open scoped BigOperators Pointwise
+open K1_13_5_4_2_5 (rowShape row_support downBody_subset)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_1_3
+end
+section
+set_option autoImplicit false
+set_option maxHeartbeats 900000
+namespace Low6960Leading_1_2
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row)
+open K1_13_5 (compatibilityNumerator separant tangentNumerator)
+open K1_13_5_4 (GeoRow genericRow genericCoeff genericCoeff_injective)
+open K1_13_5_4_3 (TangentStable)
+open K1_13_5_4_3_1 (tangentNumerator_add tangentNumerator_mul)
+
+
+
+open Polynomial
+open K1_13_5_4_3_1 (flat_rowToGeo rowToGeo_eq tangent_self)
+open K1_13_5_4_3_3 (generic_cut_regular)
+attribute [local instance] MvPolynomial.algebraMvPolynomial
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_2
+end
+section
+set_option autoImplicit false
+set_option maxHeartbeats 800000
+namespace Low6960Leading_1_2
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Row Geom)
+open K1_13_5 (separant)
+open K1_13_5_4 (GeoRow GeometricX genericRow regularLocus extendedAtJet)
+open K1_13_5_4_3 (TangentStable trajectory pointEval taylorAt)
+open K1_13_5_4_3_2
+
+
+open Polynomial
+open K1_13_5_4_3_2 (fresh_identity initial_residual)
+open K1_13_5_4_3_2 (specialize specialize_trajectory specialize_taylor)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_2
+end
+section
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+namespace Low6960Leading_1_2
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Geom)
+open K1_13_5 (RegularAt separant)
+open K1_13_5_4 (GeoRow GeometricX extendedAtJet genericCoeff genericCoeff_injective
+  genericRow jetPoint regularLocus eval_genericRow_at_point)
+open K1_13_5_4_3 (coefficientImage coefficientPolynomial_reconstructAt curveIdeal
+  eval_trajectory_at_centre pointEval reconstructAt reconstructAt_mark regularLocus_nonempty
+  solves_on_closure taylorAt)
+open K1_13_5_4_3_2 (jetPolynomial coeff_jetPolynomial)
+
+
+open Polynomial MvPolynomial
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_2
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_3
+noncomputable section
+variable {top : Fin 15}
+open K1_13_5_4 (GeometricX)
+open MvPolynomial
+open scoped BigOperators
+open P0_9_5_1_4 (restrictVariables restrict_rename padded_hilbert sum_monomial_eq_of_tail_zero)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_3
+end
+section
+set_option autoImplicit false
+namespace Low6960Leading_1_3
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Geom Row embed)
+open K1_13_5 (separant)
+open K1_13_5_4 (GeometricX extendedAtJet)
+open K1_13_5_4_4
+
+
+
+open MvPolynomial Finset
+open scoped BigOperators Polynomial
+open K1_13_5_4_4 (flat_of_injective regular_cut_of_flat_map)
+open K1_13_5_4_4 (curve_minimal)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_1_3
+end
+section
+set_option maxRecDepth 6000
+set_option maxHeartbeats 1000000
+namespace Low6960Leading_2
+noncomputable section
+variable {top : Fin 15}
+open P3 (K I node)
+
+open K1_13 (Geom embed extend taylorLength)
+open K1_13_5 (NodeCapacity)
+open K1_13_5_5 (CoeffRing CoeffIndex coeffPoint)
+open Finset MvPolynomial
+open scoped BigOperators Polynomial
+open K1_13_5_5 (valueCut valueCut_degree valueCut_eval nodeCapacity_of_sections curve_degree_nat)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_2
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace Low6960Leading_2
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Geom embed Row atJet)
+open K1_13_5 (RegularAt separant compatibilityNumerator)
+open K1_13_5_5 K1_13_5_5_1
+
+
+open scoped Polynomial
+open P0_9_5_2 (chart_trajectory)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_2
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+namespace Low6960Leading_2
+noncomputable section
+variable {top : Fin 15}
+open K1_13 (Geom)
+open K1_13_5_5 K1_13_5_5_2 K1_13_5_5_2_1
+
+open MvPolynomial
+open scoped BigOperators Polynomial TensorProduct
+attribute [local instance] MvPolynomial.gradedAlgebra
+open K1_13_5_5_2_1 (monic_chart_aux)
+open K1_13_5_5_2_1 (commonFactor_monic trimmedValue_monic trimmedValue_dvd)
+open P0_9_5_2 (eval_divisions)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_2
+end
+section
+set_option maxHeartbeats 1000000
+namespace Low6960Leading_2
+noncomputable section
+variable {top : Fin 15}
+open P3 (K)
+
+open K1_13 (Row Geom extend)
+open K1_13_5 (RegularAt NodeCapacity NodeFamily)
+open K1_13_5_5 (freshRow FreshField)
+open Finset MvPolynomial
+open scoped BigOperators Polynomial
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960Leading_2
+end
+
+namespace Low6960Leading
+variable {top : Fin 15}
+
+
+
+
+
+
+
+
+
+
+
+end Low6960Leading
+
+end Merged_R6960Low6960Leading
+
+-- merged module R6960Low6960FatCount
+section Merged_R6960Low6960FatCount
+
+set_option Elab.async false
+set_option maxRecDepth 200000
+
+set_option Elab.async false
+set_option autoImplicit true
+section
+namespace Low6960FatCount
+noncomputable section
+open K1_13 (Shape chart ceilDiv mixed32 Row)
+open K1_13_7 (LowerPoint pointIdeal pairIdeal tripleIdeal localColength)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount
+end
+section
+namespace Low6960FatCount
+noncomputable section
+open Polynomial K1_13 MvPolynomial UniqueFactorizationMonoid
+open K1_13_4 (Lower inclX inclConst GenericX lowerIndex LowerOrder trajectory translate)
+open K1_13_7 (LowerCaps ProperLowerPair)
+open K1_13_7_3 (inclX_injective support_toGeneric clear_denominators eval_toGeneric order_toGeneric
+  order_cancel order_clear)
+
+open K1_13_7_3_2 (Exponent iterPartial source_support translate_iter exact_iter_not_dvd exists_separant)
+open K1_13_7_3 (caps_of_support ne_of_support caps_mul proper_clear)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount
+end
+section
+namespace Low6960FatCount
+noncomputable section
+open Polynomial K1_13 K1_13_7_4
+open K1_13_7 (Lower LowerCaps ProperLowerPair genericRow lowerPoint pairIdeal tripleIdeal
+  localColength)
+
+open scoped BigOperators
+open K1_13_7_4 (hasse_caps)
+open K1_13_7_4 (support_mul_C_subset)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount
+end
+section
+namespace Low6960FatCount
+noncomputable section
+open K1_13 (Row ceilDiv)
+open K1_13_7 (Lower LowerCaps LowerPoint GeometricX genericRow localColength pointIdeal)
+open K1_13_7_6
+open MvPolynomial (affineDegree_nonneg)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount
+end
+section
+namespace Low6960FatCount
+noncomputable section
+open Polynomial
+open P3 (K)
+
+open K1_13 (FatEligible Row atJet embed extend OnFactor shape)
+open K1_13_7 (RegularAt LowerCaps ProperLowerPair lowerPoint
+  lowerPoint_injective)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount
+end
+section
+namespace Low6960FatCount_1
+noncomputable section
+open Polynomial K1_13 K1_13_6 K1_13_7_1
+open P3 (K)
+open K1_13_1 (topView topView_degree)
+open K1_13_7 (RegularAt)
+open P0_9_7_1 (sparse_bound surface_sections)
+open K1_13_7_1 (topAt eval_topAt topAt_coeff topView_separant)
+open P0_9_7_1 (derivativeBox derivative_box)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_1
+end
+section
+namespace Low6960FatCount_2
+noncomputable section
+open Polynomial
+open K1_13 (Geom Row Shape InBox shape mixed32 atJet)
+open K1_13_6 (GeoJets toGeneric separant cycleLength intersectionIdeal Invariant)
+open K1_13_7 (LowerCaps genericRow)
+open K1_13_7_2 (evalTrajectory LiftedSurface lowerFlow liftLower)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2
+end
+section
+namespace Low6960FatCount_2_1
+noncomputable section
+open Polynomial MvPolynomial K1_13 K1_13_6
+open K1 (K)
+open K1_13_7 (LowerCaps RegularAt)
+open K1_13_7_1 (Chamber GeoFits chart_chamber toGeneric_fits weight_const_mul_le
+  evalGeneric_toGeneric)
+open K1_13_7_2 (liftLower lowerFlow evalTrajectory_geom)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_1
+end
+section
+namespace Low6960FatCount_2
+noncomputable section
+open K1_13 K1_13_6 K1_13_7 K1_13_7_2 K1_13_7_2_1
+open K1_13_1 (indexDegree_eq)
+
+open MvPolynomial UniqueFactorizationMonoid
+open scoped Polynomial
+open K1_13_7_2_1 (geometric_injective liftLower_ne_zero)
+open K1_13_7_2_1 (local_length_one tangent_invariant)
+open K1_13_7_2_1 (partialFlow_weight)
+open P0_9_7_2 (local_generators)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2
+end
+section
+namespace Low6960FatCount_2
+noncomputable section
+open Polynomial MvPolynomial K1_13 K1_13_6
+open K1_13_7_2_2 (stride raw topLinear denominator numerator hasseNumerator)
+open K1_13_7_1 (weight_const_mul_le top_le_index shape_chamber Chamber)
+open K1_13_1 (indexDegree_eq)
+open K1_13_7_2_2 (raw_false raw_true_compare)
+open K1_13_7_2_2 (raw_bound sep_pow_bound)
+open K1_13_7_2_2 (specializes topLinear_regular)
+local notation "W" => MvPolynomial.weightedTotalDegree
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2
+end
+section
+namespace Low6960FatCount_2
+noncomputable section
+open Polynomial
+open P3 (K I node)
+
+
+open K1_13 (Geom Row Shape extend shape OnFactor FatEligible ceilDiv)
+open K1_13_6 (GeoJets toGeneric separant Invariant markIdeal Pieces)
+open K1_13_7 (LowerCaps RegularAt)
+open K1_13_7_2 (ProperMark ThreefoldSections ThreefoldPieces lowerFlow)
+open K1_13_7_2 (lifted_at_mark)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2
+end
+section
+namespace Low6960FatCount_2_1
+noncomputable section
+open Polynomial K1_13 K1_13_6 K1_13_6_1 K1_13_7_1
+open K1 (K)
+open K1_13_7 (RegularAt)
+open K1_13_7_2 (ProperMark LiftedSurface lowerFlow liftLower eval_liftLower eval_lowerFlow)
+open K1_13_7_2_3 (ProperComponent)
+
+
+open scoped BigOperators
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_1
+end
+section
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 200000
+set_option backward.isDefEq.respectTransparency false
+namespace Low6960FatCount_2_2
+noncomputable section
+open Polynomial K1_13 K1_13_6 K1_13_6_3 K1_13_7
+open K1_13_7_2_4 K1_13_7_2_4_2
+
+open K1_13_7_2_4_2 (intDerivation coeffDeriv coeffDeriv_zero_of_shift zero_of_stationary_eval rowTrajectory rowTrajectory_stationary eval_chartTrajectory)
+open K1_13_7_2_4 (sum_monomial_eq_of_coeffs)
+open K1_13_7_2_4 (trajectory_at_component component_ne_zero)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_2
+end
+section
+set_option autoImplicit false
+namespace Low6960FatCount_2_3
+noncomputable section
+open Polynomial MvPolynomial
+open K1_13 (Geom Row)
+open K1_13_6 (GeoField GeoJets toGeneric separant)
+open K1_13_6_3 (JetIdeal dimension geomConstants genericArgument)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3
+end
+section
+namespace Low6960FatCount_2_3
+noncomputable section
+open Polynomial MvPolynomial
+open K1_13 (Geom Row shape)
+open K1_13_6 (GeoJets toGeneric divisorIdeal)
+open K1_13_6_3 (geomConstants)
+open K1_13_7_2_5 (wholeComponents properComponents)
+open P0_9_7_2_3 (whole_sum)
+
+
+open scoped BigOperators
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 200000
+namespace Low6960FatCount_2_3
+noncomputable section
+open Polynomial
+open K1_13 (Geom Row)
+open K1_13_6 (GeoField GeoJets GenericField genericCoeffs toGeneric separant)
+open K1_13_6_3 (geomConstants genericArgument)
+open K1_13_7_2 (evalTrajectory)
+
+
+open scoped BigOperators
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3
+end
+section
+set_option autoImplicit false
+namespace Low6960FatCount_2_3
+noncomputable section
+open MvPolynomial
+open K1_13 (Geom Row)
+open K1_13_6 (GeoField GeoJets)
+open K1_13_6_3 (dimension geomConstants genericArgument)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3
+end
+section
+set_option autoImplicit false
+namespace Low6960FatCount_2_3
+noncomputable section
+open P3 (K)
+
+
+open K1_13 (Geom embed extend)
+open K1_13_6 (Pieces CurveSections SurfaceSections)
+open K1_13_6_3 (dimension)
+open K1_13_7_2 (ThreefoldSections)
+open Polynomial MvPolynomial
+open scoped BigOperators
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3
+end
+section
+set_option autoImplicit false
+namespace Low6960FatCount_2_3
+noncomputable section
+open Polynomial
+open P3 (K)
+
+
+
+
+open K1_13 (Row Geom extend shape)
+open K1_13_6 (Pieces toGeneric separant divisorIdeal)
+open K1_13_6_3 (JetIdeal dimension)
+open K1_13_7_2_5 (wholeComponents properComponents)
+open P0_9_7_2_3 (whole_dimension whole_sum)
+open scoped BigOperators
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+open MvPolynomial
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3
+end
+section
+set_option autoImplicit false
+set_option maxHeartbeats 600000
+namespace Low6960FatCount_2_3_1
+noncomputable section
+open Polynomial
+open K1_13 (Row)
+open K1_13_6 (GeoField GeoJets toGeneric separant Invariant flowNumerator)
+open K1_13_6_3 (JetIdeal JetField dimension geomConstants genericArgument
+  onComponent componentConstants trajectory)
+open K1_13_7_2_4 (contraction chartPolynomial genericLift genericLift_onChart chartCenter
+  eval_hasse_chartPolynomial)
+
+
+
+open P0_9_7_2_3 (generic_ne_zero whole_dimension)
+
+open K1_13_7_2_4 (trajectory_at_component component_ne_zero)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3_1
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 200000
+namespace Low6960FatCount_2_3_2
+noncomputable section
+open MvPolynomial
+open K1_13 (Geom)
+open K1_13_6 (GeoField)
+open K1_13_6_3 (dimension geomConstants genericArgument)
+
+
+open scoped BigOperators
+open P0_9_5_1_4 (restrictVariables restrict_rename padded_hilbert)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3_2
+end
+section
+set_option autoImplicit false
+namespace Low6960FatCount_2_3_3
+noncomputable section
+open MvPolynomial
+open K1_13 (Geom)
+open K1_13_6_3 (dimension geomConstants)
+open K1_13_6_3_4 (boundaryChart)
+open K1_13_7_2_5_4 (cut saturate)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3_3
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 200000
+namespace Low6960FatCount_2_3_3
+noncomputable section
+open MvPolynomial
+open K1_13 (Geom)
+open K1_13_6 (GeoField)
+open K1_13_6_3 (dimension geomConstants)
+open K1_13_6_3_4 (boundaryIdeal)
+open K1_13_7_2_5_4 (cut)
+open K1_13_7_2_5_4_1 (regular_of_avoids_associated denominator_regular_after_cut
+  saturate_eq_of_regular boundary_homogeneous boundary_charts_of_curve)
+
+
+open K1_13_7_2_5_4_1 (slopeMap formMap slopeMap_apply formMap_apply exists_parameters linearForm_homogeneous)
+open K1_13_7_2_5_4_1 (backwardDifference_degree)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3_3
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 200000
+namespace Low6960FatCount_2_3_3
+noncomputable section
+open MvPolynomial
+open K1_13 (Geom)
+open K1_13_6 (GeoField GeoJets GenericField genericCoeffs)
+open K1_13_6_3 (dimension geomConstants genericArgument)
+open K1_13_6_3_4 (boundaryIdeal boundaryChart NoBoundaryZero ValueReduction)
+open K1_13_7_2_5_4 (le_saturate)
+
+
+open K1_13_6_3_4 (eval₂_scale eval_scale_zero map_boundary_generator linear_sum_homogeneous finite_chart_coordinates polynomial_value_ne_zero)
+open K1_13_6_3_4_3 (value_reduction)
+open K1_13_7_2_5_4_2 (hilbert_le_shift degree_le_of_shift)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3_3
+end
+section
+set_option autoImplicit false
+namespace Low6960FatCount_2_3_3
+noncomputable section
+open MvPolynomial
+open K1_13 (Row shape)
+open K1_13_6 (GeoField GeoJets toGeneric genericCoeffs)
+open K1_13_6_3 (dimension geomConstants)
+open K1_13_7_2_5_4 (cut le_cut mem_cut le_saturate saturate_mono regular_saturate regular_cut_bound)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_2_3_3
+end
+section
+namespace Low6960FatCount_3
+noncomputable section
+open Polynomial K1_13 K1_13_7 K1_13_7_1 K1_13_7_5 K1_13_7_5_1 K1_13_7_5_3
+
+
+open scoped BigOperators
+open K1_13_7_5_1 (lift_length_ge lift_length_finite)
+open K1_13_7_5_3 (supported_anchor supported_coordinate mixed_matches)
+open P0_9_7_3 (common_section sparse_length)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_3
+end
+section
+namespace Low6960FatCount_3
+noncomputable section
+open Polynomial MvPolynomial K1 K1_13 K1_13_6 K1_13_7 K1_13_7_1 K1_13_7_5
+open K1_13_1 (indexDegree_eq)
+
+section
+open K1_13_7_5_2 (denominator)
+open P0_9_7_3_1 (numerator numerator_bound denominator_bound coefficients_recover)
+local notation "W" => MvPolynomial.weightedTotalDegree
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+section
+open K1_13_7_1 (denominator)
+open P0_9_7_3_2 (coefficientNumerator coefficients_fit coefficients_recover)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end
+end Low6960FatCount_3
+end
+section
+namespace Low6960FatCount_3
+noncomputable section
+open Polynomial Finset K1 K1_13 K1_13_7 K1_13_7_5 K1_13_7_1
+
+
+open scoped BigOperators
+open K1_13_7_5 (supported_C jetPoint_injective chart_section eval_chart_section weighted_ceil)
+open P0_9_7_3 (choose_linear_cut)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+end Low6960FatCount_3
+end
+
+namespace Low6960FatCount
+
+
+
+
+
+
+
+
+end Low6960FatCount
+
+
+end Merged_R6960Low6960FatCount
+
+-- merged module R6960Front6960Rank2
+section Merged_R6960Front6960Rank2
 
 set_option Elab.async false
 
@@ -13,18 +8464,6 @@ open ProximityPrize.Benchmark ToyProblem CoreDefinitions ProximityGap
 open scoped NNReal
 abbrev p : ℕ := 2896623800957216602
 abbrev q : ℕ := 9223372036854599207
-theorem larger_radius :
-    claimedRadius 337211391 1073741824 < claimedRadius p q := by
-  norm_num [claimedRadius]
-theorem maximal_in_cell (a b : ℕ) (size : b ≤ 9223372036854775807)
-    (below : a * 262144 < 82327 * b) : a * q ≤ p * b := by
-  by_contra! above
-  have h₁ : (p : ℤ) * b + 1 ≤ (a : ℤ) * q := by exact_mod_cast above
-  have h₂ : (a : ℤ) * 262144 + 1 ≤ 82327 * (b : ℤ) := by exact_mod_cast below
-  have join := add_le_add (mul_le_mul_of_nonneg_left h₁ (by decide : (0 : ℤ) ≤ 262144))
-    (mul_le_mul_of_nonneg_left h₂ (by decide : (0 : ℤ) ≤ q))
-  norm_num [p, q] at join
-  omega
 private theorem of_cross_power {x : ℝ≥0} {a d : ℕ} (hd : 0 < d)
     (h : x ^ d * 2 ^ a ≤ 1) : x ≤ (2 : ℝ≥0) ^ (-(a : ℝ) / d) := by
   have hd' : 0 < (d : ℝ) := by exact_mod_cast hd
@@ -401,14 +8840,12 @@ def Nonparallel {u T R D} (B : RankThree u T R D) : Prop :=
 def UnitNorm {u T R D} (B : RankThree u T R D) : Prop :=
   sixNorm B.a = sixNorm B.b
 abbrev ModelAt := P1.ModelAt
-abbrev MarkAt := @P1.MarkAt
 abbrev FamilyAt := @P1.FamilyAt
 abbrev ModelAt.overhead := @P1.ModelAt.overhead
 abbrev ModelAt.label := @P1.ModelAt.label
 abbrev ModelAt.amplitude := @P1.ModelAt.amplitude
 abbrev ModelAt.decoder := @P1.ModelAt.decoder
 abbrev AnchorModel := ModelAt heightCap
-abbrev AnchorMark {u deleted} (M : AnchorModel u deleted) := MarkAt (A := agreement) M
 abbrev AnchoredFamily {u deleted} (M : AnchorModel u deleted) := FamilyAt agreement M
 abbrev AnchorModel.overhead {u deleted} (M : AnchorModel u deleted) := ModelAt.overhead M
 abbrev AnchorModel.label {u deleted} (M : AnchorModel u deleted) := ModelAt.label M
@@ -667,8 +9104,6 @@ def relation_of_two_active {u : Words} (hu : FrontRemainder u) (T : TwoActive u)
   exact (Nat.mul_le_mul_right p (show 2 * T.height + 2 ≤ 2 * heightCap + 2 by omega)).trans_lt
     (by decide)
 theorem rank_fee_exact : L + p * heightCap = rankFee := by decide
-theorem anchor_fee_exact : p * heightCap + 2 * heightCap + blockLength + 2 = anchorFee := by
-  decide
 theorem rank_exceptions (u : Words) (hu : FrontRemainder u) (Γ : Finset K) :
     (abnormalSlopes u Γ).card ≤ rankFee := by
   classical
@@ -1764,5 +10199,7 @@ theorem proof : Front6960.c2 := by
 end
 end Front6960_2
 end
+
+end Merged_R6960Front6960Rank2
 
 end Merged_R6960Front6960Rank2

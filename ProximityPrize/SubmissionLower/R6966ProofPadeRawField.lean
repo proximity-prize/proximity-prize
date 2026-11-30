@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.R6966ProofPadeFiltered
 import ProximityPrize.SubmissionLower.R6966ProofRawPhysicalDegree
 
 set_option Elab.async false

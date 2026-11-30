@@ -5,7 +5,7 @@ import Mathlib.NumberTheory.RatFunc.Ostrowski
 import Mathlib.RingTheory.Artinian.Algebra
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.Localization.NormTrace
-import ProximityPrize.SubmissionLower.Fast042
+import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 
 set_option Elab.async false
 

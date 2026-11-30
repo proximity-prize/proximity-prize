@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.DdB6
-import ProximityPrize.SubmissionLower.DdZENrqsd
+import ProximityPrize.SubmissionLower.DdA3
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic
@@ -44,7 +44,7 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.DdAE
+import ProximityPrize.SubmissionLower.DdCP
 import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import Mathlib.LinearAlgebra.FreeModule.Norm
@@ -55,10 +55,8 @@ import Mathlib.RingTheory.Localization.NormTrace
 import Mathlib.Algebra.MvPolynomial.Coeff
 import ProximityPrize.SubmissionLower.DdAA
 import ProximityPrize.SubmissionLower.DdZ3EWiUc
-import ProximityPrize.SubmissionLower.DdZgdIx1d
 import ProximityPrize.SubmissionLower.DdBG
 import ProximityPrize.SubmissionLower.RingHomShortcuts
-import ProximityPrize.SubmissionLower.DdZZ0RELd
 set_option Elab.async false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 12000
@@ -79,7 +77,7 @@ noncomputable section
 open i4 PolynomialDifferential Finset
 open scoped Polynomial
 def c1 :Prop :=
- aWw small 84≤232369∧Moments small 12850 610160 205216
+ aWw legacySmall 84≤232369∧Moments legacySmall 12850 610160 205216
 def c2 :Prop :=
   aWw bo8 6252≤0x62703852f02 ∧
     Moments bo8 0x12e20e912 0x1098bf757c00 0x5e143ee4d6c

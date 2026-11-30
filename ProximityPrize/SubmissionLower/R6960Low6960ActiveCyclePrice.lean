@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionLower.Low49ActiveLattice
+import ProximityPrize.SubmissionLower.Low48BentCycle
 import ProximityPrize.SubmissionLower.Low48BentCyclePrice
-import ProximityPrize.SubmissionLower.R6960Low6960ActiveCycleCaps
 import Mathlib.Algebra.MvPolynomial.Coeff
 
 set_option Elab.async false

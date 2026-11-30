@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionLower.Fast042
+import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import ProximityPrize.SubmissionLower.SoloK1_13_1_1ArithmeticLogic
-import ProximityPrize.SubmissionLower.Final50Order
+import ProximityPrize.SubmissionLower.R6960Low6960Retained
 import ProximityPrize.SubmissionLower.Fat6966Defs
-import ProximityPrize.SubmissionLower.UpperBranch5
+import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
 
@@ -104,42 +104,10 @@ set_option Elab.async false
 namespace LowProfile6966
 open P3 (I K node)
 open K1_13 (Row Geom Shape shape InBox Contact)
-open Wide50EulerPrimary (primary_family sourceRank layerNeed)
 open scoped Polynomial
 
 abbrev agreement : ℕ := 179769
 abbrev physicalDegree : ℕ := 133400
-
-
-abbrev need : ℕ := layerNeed agreement physicalDegree
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 end LowProfile6966
