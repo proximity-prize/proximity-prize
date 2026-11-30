@@ -1876,15 +1876,6 @@ lemma wdegBi_coeff_le {wY W : ℕ} {Fpoly : ContactPoly F} (hW : wdeg wY Fpoly �
   have hle := (wdeg_le_iff wY W Fpoly).mp hW k j i hnz
   omega
 
-lemma natDegree_leadingCoeff_le_wdegBi {wY W df : ℕ} {f : BiPoly F}
-    (hf : wdegBi wY f ≤ W) (hd : f.natDegree = df) :
-    f.leadingCoeff.natDegree ≤ W - df * wY := by
-  by_cases hf0 : f = 0
-  · simp [hf0]
-  · have hnz : (f.coeff df).coeff (f.coeff df).natDegree ≠ 0 :=
-      Polynomial.leadingCoeff_ne_zero.mpr (by rw [← hd]; exact Polynomial.leadingCoeff_ne_zero.mpr hf0)
-    have hle := (wdegBi_le_iff wY W f).mp hf df _ hnz
-    rw [Polynomial.leadingCoeff, hd]; omega
 
 /-- For any `f : BiPoly F` with `f.natDegree = df` and `biMultGE x0 y0 f m`,
 `(X - C x0) ^ (m - df) ∣ f.leadingCoeff`! -/

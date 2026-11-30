@@ -14,28 +14,28 @@ def t4a_0_det_bins : List T4BinCert := [
       ⟨0,1,1,1,40,8,10000000000,[(0,3771977065),(1,196977065),(7,3255),(10,1642136468)],[(0,12196977065)],243833,50000000,⟨false,0,0,0,0,0,0,0,2177788126734,55272894006591⟩,⟨false,0,0,0,0,0,0,0,2177788126734,110544284039201⟩⟩]⟩,
 ]
 
-theorem t4a_0_det_ok : checkT4GridBranch (t4aNumVars (.det)) (buildT4ARows (.det)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_0_det_bins = true := by decide
+theorem t4a_0_det_ok : checkT4GridBranch (t4aNumVars (.det)) (buildT4ARows (.det)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_0_det_bins = true := by decide +kernel
 
 def t4a_1_p0_zero_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,20,4,10000000000,[(0,4691672778),(1,1508338889),(4,3016667778),(6,398373651),(8,10000),(9,166666111),(10,754169444)],[(0,13341672781)],17551021,1000000000,⟨false,0,0,0,0,0,0,0,146545513786,3674572720466⟩,⟨false,0,0,0,0,0,0,0,146545513786,7348401049767⟩⟩]⟩,
 ]
 
-theorem t4a_1_p0_zero_ok : checkT4GridBranch (t4aNumVars (.p0Zero)) (buildT4ARows (.p0Zero)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_1_p0_zero_bins = true := by decide
+theorem t4a_1_p0_zero_ok : checkT4GridBranch (t4aNumVars (.p0Zero)) (buildT4ARows (.p0Zero)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_1_p0_zero_bins = true := by decide +kernel
 
 def t4a_2_P0_M21_eq_0_r_le_d_plus_0p5_M10D4_M20sq_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,12,2,10000000000,[(0,2430578889),(1,3333),(5,198910486),(7,6667),(11,40000),(12,50000),(13,50000),(14,10000),(15,10000),(19,10000),(20,10000),(26,20000),(27,1111084444),(28,5000),(31,10000),(33,5000)],[(0,11666690001)],1052333,50000000,⟨false,0,0,0,0,0,0,0,32389853412,945291013274⟩,⟨false,0,0,0,0,0,0,0,32389853412,1890151596281⟩⟩]⟩,
 ]
 
-theorem t4a_2_P0_M21_eq_0_r_le_d_plus_0p5_M10D4_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 false false true false)) (buildT4ARows (.p0 false false true false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_2_P0_M21_eq_0_r_le_d_plus_0p5_M10D4_M20sq_bins = true := by decide
+theorem t4a_2_P0_M21_eq_0_r_le_d_plus_0p5_M10D4_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 false false true false)) (buildT4ARows (.p0 false false true false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_2_P0_M21_eq_0_r_le_d_plus_0p5_M10D4_M20sq_bins = true := by decide +kernel
 
 def t4a_3_P0_M21_eq_0_r_gt_d_plus_0p5_M10D4_M20sq_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,12,2,10000000000,[(0,2430578889),(1,3333),(5,198910486),(7,6667),(11,40000),(12,50000),(13,50000),(14,10000),(15,10000),(19,10000),(20,10000),(26,10000),(27,1111084444),(28,15000),(29,10000),(32,5000)],[(0,11666690001),(1,-10000)],1052333,50000000,⟨false,0,0,0,0,0,0,0,32389853412,945291013274⟩,⟨false,0,0,0,0,0,0,0,32389853412,1890151596281⟩⟩]⟩,
 ]
 
-theorem t4a_3_P0_M21_eq_0_r_gt_d_plus_0p5_M10D4_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 false true true false)) (buildT4ARows (.p0 false true true false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_3_P0_M21_eq_0_r_gt_d_plus_0p5_M10D4_M20sq_bins = true := by decide
+theorem t4a_3_P0_M21_eq_0_r_gt_d_plus_0p5_M10D4_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 false true true false)) (buildT4ARows (.p0 false true true false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_3_P0_M21_eq_0_r_gt_d_plus_0p5_M10D4_M20sq_bins = true := by decide +kernel
 
 def t4a_4_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M20sq_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -46,7 +46,7 @@ def t4a_4_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M20sq_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,5122931579),(1,1597453691),(4,2396169400),(9,798726846),(11,5568),(12,612491552),(13,978686795),(14,978686795),(15,5568),(19,5568),(20,5568),(21,5568),(25,162027680),(27,8352),(29,42134314),(30,126397375),(31,126394590),(33,5568),(35,84263060)],[(0,13435431587)],555503,200000000,⟨false,0,0,0,0,0,0,0,15592557273933,395183131875642⟩,⟨false,0,0,0,0,0,0,0,15592557273933,790363240611665⟩⟩]⟩,
 ]
 
-theorem t4a_4_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 true false false false)) (buildT4ARows (.p0 true false false false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_4_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M20sq_bins = true := by decide
+theorem t4a_4_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 true false false false)) (buildT4ARows (.p0 true false false false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_4_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M20sq_bins = true := by decide +kernel
 
 def t4a_5_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M21M10_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -57,7 +57,7 @@ def t4a_5_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M21M10_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,5122931579),(1,1597453691),(4,2396169400),(9,798726846),(10,5568),(12,612491552),(13,978686795),(14,978686795),(15,5568),(19,5568),(20,5568),(21,5568),(25,162027680),(27,8352),(29,105331609),(30,63200079),(31,126394590),(33,5568),(35,84263060)],[(0,13435431587)],555503,200000000,⟨false,0,0,0,0,0,0,0,15592557273933,395183131875642⟩,⟨false,0,0,0,0,0,0,0,15592557273933,790363240611665⟩⟩]⟩,
 ]
 
-theorem t4a_5_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M21M10_ok : checkT4GridBranch (t4aNumVars (.p0 true false false true)) (buildT4ARows (.p0 true false false true)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_5_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M21M10_bins = true := by decide
+theorem t4a_5_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M21M10_ok : checkT4GridBranch (t4aNumVars (.p0 true false false true)) (buildT4ARows (.p0 true false false true)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_5_P0_M21_ne_0_r_le_d_plus_0p5_M21r2_M21M10_bins = true := by decide +kernel
 
 def t4a_6_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M20sq_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -68,7 +68,7 @@ def t4a_6_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M20sq_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,5122931579),(1,1597448120),(4,2396169396),(9,798726844),(11,84268634),(12,612497122),(13,978686794),(14,978686794),(15,5568),(16,5568),(20,5568),(21,5568),(25,162027678),(27,126402950),(29,2784),(30,2784),(33,5568),(36,84263065)],[(0,13435431581)],694409,250000000,⟨false,0,0,0,0,0,0,0,15591880134585,395165916965113⟩,⟨false,0,0,0,0,0,0,0,15591880134585,790328810790608⟩⟩]⟩,
 ]
 
-theorem t4a_6_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 true false true false)) (buildT4ARows (.p0 true false true false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_6_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M20sq_bins = true := by decide
+theorem t4a_6_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 true false true false)) (buildT4ARows (.p0 true false true false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_6_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M20sq_bins = true := by decide +kernel
 
 def t4a_7_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M21M10_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -79,7 +79,7 @@ def t4a_7_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M21M10_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,5122931579),(1,1597453688),(4,2396169396),(9,798726844),(10,5568),(11,84263065),(12,612491553),(13,978686794),(14,978686794),(15,5568),(19,5568),(20,5568),(21,5568),(25,162027678),(27,126402950),(29,2784),(30,2784),(33,5568),(36,84263065)],[(0,13435431581)],694409,250000000,⟨false,0,0,0,0,0,0,0,15591880134585,395165916965113⟩,⟨false,0,0,0,0,0,0,0,15591880134585,790328810790608⟩⟩]⟩,
 ]
 
-theorem t4a_7_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M21M10_ok : checkT4GridBranch (t4aNumVars (.p0 true false true true)) (buildT4ARows (.p0 true false true true)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_7_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M21M10_bins = true := by decide
+theorem t4a_7_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M21M10_ok : checkT4GridBranch (t4aNumVars (.p0 true false true true)) (buildT4ARows (.p0 true false true true)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_7_P0_M21_ne_0_r_le_d_plus_0p5_M10D4_M21M10_bins = true := by decide +kernel
 
 def t4a_8_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M20sq_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -90,7 +90,7 @@ def t4a_8_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M20sq_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,5122931579),(1,1597453691),(4,2396169400),(9,798726846),(11,5568),(12,612491552),(13,978686795),(14,978686795),(15,5568),(19,5568),(20,5568),(21,5568),(25,162027680),(27,2784),(29,42134314),(30,126402943),(31,126400159),(34,84263060)],[(0,13435431583),(1,-5568)],694379,250000000,⟨false,0,0,0,0,0,0,0,15592551677499,395182989597507⟩,⟨false,0,0,0,0,0,0,0,15592551677499,790362956055396⟩⟩]⟩,
 ]
 
-theorem t4a_8_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 true true false false)) (buildT4ARows (.p0 true true false false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_8_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M20sq_bins = true := by decide
+theorem t4a_8_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 true true false false)) (buildT4ARows (.p0 true true false false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_8_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M20sq_bins = true := by decide +kernel
 
 def t4a_9_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M21M10_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -101,7 +101,7 @@ def t4a_9_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M21M10_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,5122931579),(1,1597453691),(4,2396169400),(9,798726846),(10,5568),(12,612491552),(13,978686795),(14,978686795),(15,5568),(19,5568),(20,5568),(21,5568),(25,162027680),(27,2784),(29,105334394),(30,63202863),(31,126400159),(34,84263060)],[(0,13435431583),(1,-5568)],694379,250000000,⟨false,0,0,0,0,0,0,0,15592551677499,395182989597507⟩,⟨false,0,0,0,0,0,0,0,15592551677499,790362956055396⟩⟩]⟩,
 ]
 
-theorem t4a_9_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M21M10_ok : checkT4GridBranch (t4aNumVars (.p0 true true false true)) (buildT4ARows (.p0 true true false true)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_9_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M21M10_bins = true := by decide
+theorem t4a_9_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M21M10_ok : checkT4GridBranch (t4aNumVars (.p0 true true false true)) (buildT4ARows (.p0 true true false true)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_9_P0_M21_ne_0_r_gt_d_plus_0p5_M21r2_M21M10_bins = true := by decide +kernel
 
 def t4a_10_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M20sq_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -112,7 +112,7 @@ def t4a_10_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M20sq_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,5122931579),(1,1597448120),(4,2396169396),(9,798726844),(12,612497122),(13,978686794),(14,978681226),(16,5568),(20,5568),(21,5568),(25,162024894),(27,126414087),(29,2784),(30,2784),(32,42117611),(33,2784),(34,42134317),(35,84263065)],[(0,13435431579),(1,-5568)],2777637,1000000000,⟨false,0,0,0,0,0,0,0,15591874538638,395165774699374⟩,⟨false,0,0,0,0,0,0,0,15591874538638,790328526259130⟩⟩]⟩,
 ]
 
-theorem t4a_10_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 true true true false)) (buildT4ARows (.p0 true true true false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_10_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M20sq_bins = true := by decide
+theorem t4a_10_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M20sq_ok : checkT4GridBranch (t4aNumVars (.p0 true true true false)) (buildT4ARows (.p0 true true true false)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_10_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M20sq_bins = true := by decide +kernel
 
 def t4a_11_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M21M10_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -123,21 +123,21 @@ def t4a_11_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M21M10_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,5122931579),(1,1597453688),(4,2396169396),(9,798726844),(10,5568),(12,612491553),(13,978686794),(14,978681226),(19,5568),(20,5568),(21,5568),(25,162024894),(27,126414087),(29,2784),(30,42134317),(32,42114827),(33,2784),(35,84263065)],[(0,13435431579),(1,-5568)],2777637,1000000000,⟨false,0,0,0,0,0,0,0,15591874538638,395165774699374⟩,⟨false,0,0,0,0,0,0,0,15591874538638,790328526259130⟩⟩]⟩,
 ]
 
-theorem t4a_11_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M21M10_ok : checkT4GridBranch (t4aNumVars (.p0 true true true true)) (buildT4ARows (.p0 true true true true)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_11_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M21M10_bins = true := by decide
+theorem t4a_11_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M21M10_ok : checkT4GridBranch (t4aNumVars (.p0 true true true true)) (buildT4ARows (.p0 true true true true)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_11_P0_M21_ne_0_r_gt_d_plus_0p5_M10D4_M21M10_bins = true := by decide +kernel
 
 def t4a_12_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(1,4000),(6,7143569007),(7,2000),(11,10000),(13,4464693880),(21,4000),(22,1250114926),(26,3571781004),(27,10000),(28,14000),(29,25002448025),(32,11429699612),(33,10715332011),(34,3571771004),(36,714377601)],[(0,-75007304077),(1,-10000929410)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_12_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 0)) (buildT4ARows (.b1c1 false false 0)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_12_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_holds_bins = true := by decide
+theorem t4a_12_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 0)) (buildT4ARows (.b1c1 false false 0)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_12_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_holds_bins = true := by decide +kernel
 
 def t4a_13_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,12,2,10000000000,[(0,3090312778),(3,3090312778),(4,3090302778),(6,686518681),(12,10000),(17,1441004722),(21,3090312778),(27,10000),(28,3090322778),(29,1441004722),(30,329878611),(32,1440994722)],[(0,8906157502),(1,659747222)],49695469,500000000,⟨false,0,0,0,0,0,0,0,7537324269,200546178174⟩,⟨false,0,0,0,0,0,0,0,7537324269,400661926081⟩⟩]⟩,
 ]
 
-theorem t4a_13_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 1)) (buildT4ARows (.b1c1 false false 1)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_13_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_fail_bins = true := by decide
+theorem t4a_13_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 1)) (buildT4ARows (.b1c1 false false 1)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_13_b1c1_r_le_d_plus_0p5_D8g0_B1_D2_fail_bins = true := by decide +kernel
 
 def t4a_14_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -148,42 +148,42 @@ def t4a_14_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_holds_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,3194920546),(1,1597460273),(4,2396185776),(9,798730136),(10,46809531),(12,4634),(15,9267),(16,199468612),(18,199487147),(19,9267),(20,4634),(21,4634),(27,4634)],[(0,13444796560),(1,97306)],2311053,1000000000,⟨false,0,0,0,0,0,0,0,18729989680319,474946061429291⟩,⟨false,0,0,0,0,0,0,0,18729989680319,949889099718963⟩⟩]⟩,
 ]
 
-theorem t4a_14_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 2)) (buildT4ARows (.b1c1 false false 2)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_14_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_holds_bins = true := by decide
+theorem t4a_14_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 2)) (buildT4ARows (.b1c1 false false 2)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_14_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_holds_bins = true := by decide +kernel
 
 def t4a_15_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,80,16,10000000000,[(0,2213),(1,453375518),(7,738),(11,2213),(14,250303345),(17,477856367),(19,2213),(20,2213),(26,250300579),(29,113774851),(31,113775405)],[(0,12544401154),(1,2002433398)],1103967,1000000000,⟨false,0,0,0,0,0,0,0,39156615921066,994252085853349⟩,⟨false,0,0,0,0,0,0,0,39156615921066,1988501148567080⟩⟩]⟩,
 ]
 
-theorem t4a_15_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 3)) (buildT4ARows (.b1c1 false false 3)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_15_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_fail_bins = true := by decide
+theorem t4a_15_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 3)) (buildT4ARows (.b1c1 false false 3)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_15_b1c1_r_le_d_plus_0p5_D8g0_B2_ODE_fail_bins = true := by decide +kernel
 
 def t4a_16_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(3,10000),(6,25003864331),(12,10000),(17,25003854331),(21,10000),(27,10000),(28,20000),(29,25003854331),(30,25003844331),(31,25003844331)],[(0,-150023055986),(1,50007678662)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_16_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 4)) (buildT4ARows (.b1c1 false false 4)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_16_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_holds_bins = true := by decide
+theorem t4a_16_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 4)) (buildT4ARows (.b1c1 false false 4)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_16_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_holds_bins = true := by decide +kernel
 
 def t4a_17_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(3,10000),(6,25003864331),(12,10000),(17,25003854331),(21,10000),(27,10000),(28,20000),(29,25003854331),(30,25003844331),(31,25003844331)],[(0,-150023055986),(1,50007678662)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_17_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 5)) (buildT4ARows (.b1c1 false false 5)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_17_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_fail_bins = true := by decide
+theorem t4a_17_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false false 5)) (buildT4ARows (.b1c1 false false 5)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_17_b1c1_r_le_d_plus_0p5_D8g0_B2_W2b_ODE_fail_bins = true := by decide +kernel
 
 def t4a_18_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(1,4000),(6,1449642514),(7,2000),(12,10000),(13,7248045571),(17,13771360385),(21,4000),(27,86976840854),(28,14000),(29,21744207713),(32,8697696085),(33,10872097357),(36,5798456057)],[(0,-65232583139),(1,-10000)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_18_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 0)) (buildT4ARows (.b1c1 false true 0)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_18_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_holds_bins = true := by decide
+theorem t4a_18_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 0)) (buildT4ARows (.b1c1 false true 0)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_18_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_holds_bins = true := by decide +kernel
 
 def t4a_19_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,12,2,10000000000,[(0,3090312778),(3,3090312778),(4,3090302778),(6,686518681),(12,10000),(17,2882009444),(21,3090312778),(27,5764028889),(28,3090322778),(29,1441004722),(30,329878611),(32,1440994722)],[(0,8906157502),(1,659747222)],99380631,1000000000,⟨false,0,0,0,0,0,0,0,7538016700,200566927974⟩,⟨false,0,0,0,0,0,0,0,7538016700,400703425682⟩⟩]⟩,
 ]
 
-theorem t4a_19_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 1)) (buildT4ARows (.b1c1 false true 1)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_19_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_fail_bins = true := by decide
+theorem t4a_19_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 1)) (buildT4ARows (.b1c1 false true 1)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_19_b1c1_r_le_d_plus_0p5_r4g4_B1_D2_fail_bins = true := by decide +kernel
 
 def t4a_20_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -194,42 +194,42 @@ def t4a_20_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_holds_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,3194920546),(1,1597460273),(4,2396185776),(9,798730136),(10,46809531),(12,4634),(15,9267),(16,199468612),(18,199487147),(19,9267),(20,4634),(21,4634),(27,4634)],[(0,13444796560),(1,97306)],2311053,1000000000,⟨false,0,0,0,0,0,0,0,18729989680319,474946061429291⟩,⟨false,0,0,0,0,0,0,0,18729989680319,949889099718963⟩⟩]⟩,
 ]
 
-theorem t4a_20_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 2)) (buildT4ARows (.b1c1 false true 2)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_20_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_holds_bins = true := by decide
+theorem t4a_20_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 2)) (buildT4ARows (.b1c1 false true 2)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_20_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_holds_bins = true := by decide +kernel
 
 def t4a_21_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,80,16,10000000000,[(0,2211),(1,453375506),(7,737),(11,2211),(14,250304452),(17,591631218),(26,250300582),(27,455097194),(28,2211),(29,113773746),(31,113775404)],[(0,12544401138),(1,2002433404)],220631,200000000,⟨false,0,0,0,0,0,0,0,39185402352254,994983923160293⟩,⟨false,0,0,0,0,0,0,0,39185402352254,1989964823180967⟩⟩]⟩,
 ]
 
-theorem t4a_21_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 3)) (buildT4ARows (.b1c1 false true 3)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_21_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_fail_bins = true := by decide
+theorem t4a_21_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 3)) (buildT4ARows (.b1c1 false true 3)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_21_b1c1_r_le_d_plus_0p5_r4g4_B2_ODE_fail_bins = true := by decide +kernel
 
 def t4a_22_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(3,10000),(6,25008336808),(12,10000),(17,50016653616),(21,10000),(27,100033317233),(28,20000),(29,25008326808),(30,25008316808),(31,25008316808)],[(0,-150049890848),(1,50016623616)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_22_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 4)) (buildT4ARows (.b1c1 false true 4)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_22_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_holds_bins = true := by decide
+theorem t4a_22_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 4)) (buildT4ARows (.b1c1 false true 4)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_22_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_holds_bins = true := by decide +kernel
 
 def t4a_23_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(3,10000),(6,25008336808),(12,10000),(17,50016653616),(21,10000),(27,100033317233),(28,20000),(29,25008326808),(30,25008316808),(31,25008316808)],[(0,-150049890848),(1,50016623616)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_23_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 5)) (buildT4ARows (.b1c1 false true 5)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_23_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_fail_bins = true := by decide
+theorem t4a_23_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 false true 5)) (buildT4ARows (.b1c1 false true 5)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_23_b1c1_r_le_d_plus_0p5_r4g4_B2_W2b_ODE_fail_bins = true := by decide +kernel
 
 def t4a_24_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(1,6667),(6,7143599008),(7,3333),(11,10000),(19,20000),(26,3571797004),(28,25002490695),(31,14287121350),(32,10715356012),(33,3571787004),(34,1785891419),(35,1785883919)],[(0,-75007472084),(1,30000),(2,-10000)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_24_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 0)) (buildT4ARows (.b1c1 true false 0)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_24_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_holds_bins = true := by decide
+theorem t4a_24_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 0)) (buildT4ARows (.b1c1 true false 0)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_24_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_holds_bins = true := by decide +kernel
 
 def t4a_25_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,12,2,10000000000,[(0,10000),(1,6667),(6,245534125),(7,3333),(11,10000),(13,222198556),(17,888894222),(19,20000),(26,10000),(28,1111102778),(31,888884222)],[(0,10555580556),(1,30000),(2,-10000)],61867993,1000000000,⟨false,0,0,0,0,0,0,0,11586600307,321889056309⟩,⟨false,0,0,0,0,0,0,0,11586600307,643347682352⟩⟩]⟩,
 ]
 
-theorem t4a_25_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 1)) (buildT4ARows (.b1c1 true false 1)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_25_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_fail_bins = true := by decide
+theorem t4a_25_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 1)) (buildT4ARows (.b1c1 true false 1)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_25_b1c1_r_gt_d_plus_0p5_D8g0_B1_D2_fail_bins = true := by decide +kernel
 
 def t4a_26_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -240,28 +240,28 @@ def t4a_26_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_holds_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,3194920546),(1,1644269804),(4,2396185776),(9,798730136),(12,4634),(15,9267),(16,199468612),(18,199482513),(20,13901),(27,4634),(28,4634)],[(0,13444796560),(1,97306),(2,-4634)],2311053,1000000000,⟨false,0,0,0,0,0,0,0,18729989680319,474946061429291⟩,⟨false,0,0,0,0,0,0,0,18729989680319,949889099718963⟩⟩]⟩,
 ]
 
-theorem t4a_26_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 2)) (buildT4ARows (.b1c1 true false 2)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_26_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_holds_bins = true := by decide
+theorem t4a_26_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 2)) (buildT4ARows (.b1c1 true false 2)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_26_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_holds_bins = true := by decide +kernel
 
 def t4a_27_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,80,16,10000000000,[(0,2213),(1,453375518),(7,738),(11,2213),(14,250303345),(17,477856367),(19,4426),(24,250298365),(26,2213),(28,113774851),(30,113775405)],[(0,12544401155),(1,1251538302),(2,-2213)],1103967,1000000000,⟨false,0,0,0,0,0,0,0,39156615921066,994252085853349⟩,⟨false,0,0,0,0,0,0,0,39156615921066,1988501148567080⟩⟩]⟩,
 ]
 
-theorem t4a_27_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 3)) (buildT4ARows (.b1c1 true false 3)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_27_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_fail_bins = true := by decide
+theorem t4a_27_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 3)) (buildT4ARows (.b1c1 true false 3)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_27_b1c1_r_gt_d_plus_0p5_D8g0_B2_ODE_fail_bins = true := by decide +kernel
 
 def t4a_28_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(1,8000),(2,4000),(6,25003966843),(7,2000),(12,10000),(17,25003935843),(19,20000),(28,25003935843),(29,25003942843),(30,25003925843)],[(0,-150023615057),(1,50007915685),(2,-10000)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_28_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 4)) (buildT4ARows (.b1c1 true false 4)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_28_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_holds_bins = true := by decide
+theorem t4a_28_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 4)) (buildT4ARows (.b1c1 true false 4)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_28_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_holds_bins = true := by decide +kernel
 
 def t4a_29_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,0,0,10000000000,[(0,10000),(1,8000),(2,4000),(6,25003966843),(7,2000),(12,10000),(17,25003935843),(19,20000),(28,25003935843),(29,25003942843),(30,25003925843)],[(0,-150023615057),(1,50007915685),(2,-10000)],0,1,⟨false,0,0,0,0,0,0,0,0,0⟩,⟨false,0,0,0,0,0,0,0,0,0⟩⟩]⟩,
 ]
 
-theorem t4a_29_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 5)) (buildT4ARows (.b1c1 true false 5)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_29_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_fail_bins = true := by decide
+theorem t4a_29_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true false 5)) (buildT4ARows (.b1c1 true false 5)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_29_b1c1_r_gt_d_plus_0p5_D8g0_B2_W2b_ODE_fail_bins = true := by decide +kernel
 
 def t4a_30_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -272,14 +272,14 @@ def t4a_30_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_holds_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,3194939080),(1,1597469540),(4,2396199676),(9,798734770),(13,4634),(15,6024),(16,199472216),(18,199484264),(20,9267),(32,1390)],[(0,13444801863),(1,62091),(2,-4634)],288899,125000000,⟨false,0,0,0,0,0,0,0,18728866128012,474917497364193⟩,⟨false,0,0,0,0,0,0,0,18728866128012,949831971588767⟩⟩]⟩,
 ]
 
-theorem t4a_30_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 0)) (buildT4ARows (.b1c1 true true 0)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_30_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_holds_bins = true := by decide
+theorem t4a_30_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 0)) (buildT4ARows (.b1c1 true true 0)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_30_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_holds_bins = true := by decide +kernel
 
 def t4a_31_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,20,4,10000000000,[(0,4271),(1,2847),(7,1424),(12,4271),(14,176928274),(17,575009950),(19,8541),(31,176924003),(32,221153402)],[(0,13228788990),(1,1415439001),(2,-4271)],2129801,1000000000,⟨false,0,0,0,0,0,0,0,1186075933989,30275047742248⟩,⟨false,0,0,0,0,0,0,0,1186075933989,60549351093332⟩⟩]⟩,
 ]
 
-theorem t4a_31_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 1)) (buildT4ARows (.b1c1 true true 1)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_31_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_fail_bins = true := by decide
+theorem t4a_31_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 1)) (buildT4ARows (.b1c1 true true 1)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_31_b1c1_r_gt_d_plus_0p5_r4g4_B1_D2_fail_bins = true := by decide +kernel
 
 def t4a_32_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
@@ -290,28 +290,28 @@ def t4a_32_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_holds_bins : List T4BinCert := [
       ⟨1,10,1,1,80,16,10000000000,[(0,3194920546),(1,1597460273),(4,2396185776),(9,798730136),(10,46809531),(12,4634),(15,9267),(16,199468612),(18,199482513),(20,13901),(27,4634),(28,4634)],[(0,13444796560),(1,97306),(2,-4634)],2311053,1000000000,⟨false,0,0,0,0,0,0,0,18729989680319,474946061429291⟩,⟨false,0,0,0,0,0,0,0,18729989680319,949889099718963⟩⟩]⟩,
 ]
 
-theorem t4a_32_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 2)) (buildT4ARows (.b1c1 true true 2)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_32_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_holds_bins = true := by decide
+theorem t4a_32_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 2)) (buildT4ARows (.b1c1 true true 2)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_32_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_holds_bins = true := by decide +kernel
 
 def t4a_33_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,200,38,100000000000,[(0,9090),(1,4217090018),(7,3030),(11,9090),(13,1712629300),(14,2623636565),(17,4445623825),(19,18180),(26,9090),(29,728789450),(30,910989085)],[(0,127152576683),(1,19531540893),(2,-9090)],113363,250000000,⟨false,0,0,0,0,0,0,0,568181562293398,14826852660816514⟩,⟨false,0,0,0,0,0,0,0,568181562293398,29653697832146440⟩⟩]⟩,
 ]
 
-theorem t4a_33_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 3)) (buildT4ARows (.b1c1 true true 3)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_33_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_fail_bins = true := by decide
+theorem t4a_33_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 3)) (buildT4ARows (.b1c1 true true 3)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_33_b1c1_r_gt_d_plus_0p5_r4g4_B2_ODE_fail_bins = true := by decide +kernel
 
 def t4a_34_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_holds_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,20,4,10000000000,[(0,10000),(1,963442746),(7,3333),(12,10000),(14,221155325),(17,442310651),(19,20000),(29,3000),(30,221145325)],[(0,12521140097),(1,1769278603),(2,-10000)],1309133,200000000,⟨false,0,0,0,0,0,0,0,387929145604,9851322475979⟩,⟨false,0,0,0,0,0,0,0,387929145604,19701900560794⟩⟩]⟩,
 ]
 
-theorem t4a_34_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 4)) (buildT4ARows (.b1c1 true true 4)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_34_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_holds_bins = true := by decide
+theorem t4a_34_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_holds_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 4)) (buildT4ARows (.b1c1 true true 4)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_34_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_holds_bins = true := by decide +kernel
 
 def t4a_35_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_fail_bins : List T4BinCert := [
   ⟨5242874,1048575,28,5,[
       ⟨0,1,1,1,20,4,10000000000,[(0,10000),(1,6667),(7,3333),(9,963436079),(12,10000),(14,221155325),(17,442310651),(19,20000),(29,3000),(30,221145325)],[(0,12521140097),(1,1769278603),(2,-10000)],1309133,200000000,⟨false,0,0,0,0,0,0,0,387929145604,9851322475979⟩,⟨false,0,0,0,0,0,0,0,387929145604,19701900560794⟩⟩]⟩,
 ]
 
-theorem t4a_35_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 5)) (buildT4ARows (.b1c1 true true 5)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_35_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_fail_bins = true := by decide
+theorem t4a_35_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_fail_ok : checkT4GridBranch (t4aNumVars (.b1c1 true true 5)) (buildT4ARows (.b1c1 true true 5)) T4_START_N T4_START_D T4_END_N T4_END_D t4a_35_b1c1_r_gt_d_plus_0p5_r4g4_B2_W2b_ODE_fail_bins = true := by decide +kernel
 
 def t4aBins : T4ABranch → List T4BinCert
   | .det => t4a_0_det_bins

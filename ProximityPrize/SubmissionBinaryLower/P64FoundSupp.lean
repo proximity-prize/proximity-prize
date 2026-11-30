@@ -1,4 +1,16 @@
-import ProximityPrize.SubmissionBinaryLower.P64Algebra
+import Mathlib.Algebra.Polynomial.Bivariate
+import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.Algebra.Polynomial.Taylor
+import Mathlib.RingTheory.Polynomial.GaussLemma
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Mathlib.Tactic
+import CompPoly.ToMathlib.Polynomial.BivariateMultiplicity
+set_option Elab.async false
 
 /-!
 # Shared foundations: trivariates supported on a finite exponent set
@@ -119,8 +131,6 @@ def supp (T : Finset (ℕ × ℕ × ℕ)) : Submodule F (Polynomial (Polynomial 
     AddCommGroup (supp (F := F) T) :=
   @Submodule.addCommGroup F (Polynomial (Polynomial (Polynomial F))) _ _ _ (supp T)
 
-lemma mem_supp {T : Finset (ℕ × ℕ × ℕ)} {f : Polynomial (Polynomial (Polynomial F))} :
-    f ∈ supp T ↔ ∀ a b l, (a, b, l) ∉ T → c3 f a b l = 0 := Iff.rfl
 
 lemma supp_mono {T T' : Finset (ℕ × ℕ × ℕ)} (h : T ⊆ T') : supp (F := F) T ≤ supp T' :=
   fun _ hf a b l hn => hf a b l (fun hm => hn (h hm))

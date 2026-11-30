@@ -32,7 +32,7 @@ def certsT3_2B : List T3_2BCert := [
   ⟨502267341,44739200,24793721,2164800,14,2,0,0,0,0,122,26,66,0,66,10000,8,17,4148292,183609,200000000,⟨false,0,0,0,0,0,0,0,1154413364577,184946322686048⟩⟩,
 ]
 
-theorem certsT3_2B_ok : certsT3_2B.all checkT3_2BEntry = true := by decide
+theorem certsT3_2B_ok : certsT3_2B.all checkT3_2BEntry = true := by decide +kernel
 
 def certsT3All : List T3Cert :=
   B6401CertsT3Part0.certsT3_0 ++ B6401CertsT3Part1.certsT3_1 ++ B6401CertsT3Part2.certsT3_2 ++ B6401CertsT3Part3.certsT3_3 ++ B6401CertsT3Part4.certsT3_4 ++ B6401CertsT3Part5.certsT3_5 ++ B6401CertsT3Part6.certsT3_6 ++ B6401CertsT3Part7.certsT3_7 ++ B6401CertsT3Part8.certsT3_8 ++ B6401CertsT3Part9.certsT3_9

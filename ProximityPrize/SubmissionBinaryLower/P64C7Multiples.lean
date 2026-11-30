@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.P64C7Boxes
+import ProximityPrize.SubmissionBinaryLower.P64C7Lift
+set_option Elab.async false
 
 /-!
 # The dimension contribution of multiples of the local equation

@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.P64C6Uniform
+import ProximityPrize.SubmissionBinaryLower.P64C6Retained
+set_option Elab.async false
 
 /-!
 # Integer profile identities for the positive-bias application

@@ -251,7 +251,7 @@ def certsT2 : List T2Cert := [
   ⟨24,22,26214373,1048575,51,2,8,2,0,0,0,0,0,0,1000,157000,834511,200000000,⟨false,0,0,0,0,0,0,0,251706870011,24014778359787⟩⟩,
 ]
 
-theorem certsT2_ok : certsT2.all checkT2Entry = true := by decide
+theorem certsT2_ok : certsT2.all checkT2Entry = true := by decide +kernel
 
 end B6401CertsT2
 end ProximityPrize.SubmissionBinaryLower

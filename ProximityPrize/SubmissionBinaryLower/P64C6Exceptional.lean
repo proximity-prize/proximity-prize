@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64C6Incidence
 import ProximityPrize.SubmissionBinaryLower.P64C6Geometry
+set_option Elab.async false
 
 /-!
 # Curves on which the outer derivative vanishes

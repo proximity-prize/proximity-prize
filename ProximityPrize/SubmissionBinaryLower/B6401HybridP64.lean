@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
-import ProximityPrize.SubmissionBinaryLower.P64Shorten
 import ProximityPrize.SubmissionBinaryLower.P64Light
 import ProximityPrize.SubmissionBinaryLower.P64Aux
 import ProximityPrize.SubmissionBinaryLower.P64Charging

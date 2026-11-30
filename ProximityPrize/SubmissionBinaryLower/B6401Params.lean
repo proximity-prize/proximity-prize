@@ -30,7 +30,6 @@ abbrev Idx := BinaryIRSProfile.Index
 
 def radNum : ℕ := 78633206
 def radDen : ℕ := 268435456
-def centiBits : ℕ := 6401
 def N : ℕ := 2097152
 def D : ℕ := 1048575
 def wY : ℕ := 1048575
@@ -39,116 +38,9 @@ def A : ℕ := 1482831
 /-- The exact 64.01-bit radius `δ = 78633206 / 2^28`. -/
 noncomputable def radius : ℝ≥0 := claimedRadius radNum radDen
 
-theorem radius_admissible :
-    radius ∈ Set.Ioo (0 : ℝ≥0) BinaryIRSProfile.minRelativeDistance := by
-  constructor <;> norm_num [radius, claimedRadius, radNum, radDen,
-    BinaryIRSProfile.minRelativeDistance]
 
-theorem agreement_ge_A {k : ℕ} (hk : (Fintype.card Idx : ℝ) * (1 - (radius : ℝ)) ≤ k) :
-    A ≤ k := by
-  rw [BinaryIRSProfile.card_index] at hk
-  have hr : ((radius : ℝ≥0) : ℝ) = (78633206 : ℝ) / 268435456 := by
-    simp [radius, claimedRadius, radNum, radDen]
-  rw [hr] at hk
-  have hlt : (1482830 : ℝ) < (k : ℝ) := by norm_num at hk; linarith
-  have : 1482830 < k := by exact_mod_cast hlt
-  unfold A
-  omega
 
-/-- Auxiliary two-term binomial lower bound `(1 + u)^n ≥ 1 + n u + n(n-1)/2 · u^2` for `u ≥ 0`. -/
-lemma one_add_pow_ge_quad {u : ℝ} (hu : 0 ≤ u) (n : ℕ) :
-    1 + (n : ℝ) * u + ((n * (n - 1) / 2 : ℕ) : ℝ) * u ^ 2 ≤ (1 + u) ^ n := by
-  induction n with
-  | zero => norm_num
-  | succ k ih =>
-      have h1 : (k + 1) * k / 2 = k * (k - 1) / 2 + k := by
-        cases k with
-        | zero => simp
-        | succ m =>
-            simp only [Nat.add_sub_cancel]
-            rw [show (m + 1 + 1) * (m + 1) = (m + 1) * m + 2 * (m + 1) by ring]
-            omega
-      have hcast : (((k + 1) * k / 2 : ℕ) : ℝ) = ((k * (k - 1) / 2 : ℕ) : ℝ) + (k : ℝ) := by
-        rw [h1]; push_cast; ring
-      have hmul := mul_le_mul_of_nonneg_right ih (by linarith : (0 : ℝ) ≤ 1 + u)
-      have hnonneg : (0 : ℝ) ≤ ((k * (k - 1) / 2 : ℕ) : ℝ) * u ^ 3 := by positivity
-      have hexp : (1 + (k : ℝ) * u + ((k * (k - 1) / 2 : ℕ) : ℝ) * u ^ 2) * (1 + u) =
-          1 + ((k : ℝ) + 1) * u + (((k * (k - 1) / 2 : ℕ) : ℝ) + (k : ℝ)) * u ^ 2 +
-            ((k * (k - 1) / 2 : ℕ) : ℝ) * u ^ 3 := by ring
-      rw [pow_succ (1 + u) k, Nat.add_sub_cancel, hcast]
-      push_cast
-      linarith [hmul, hnonneg, hexp]
 
-/-- Score proof: `(1 - 78633206 / 2^28)^128 ≤ 2^(-64.01)`. -/
-theorem radius_score :
-    (1 - radius) ^ BinaryIRSProfile.repetitions ≤ claimedError centiBits := by
-  change (1 - radius) ^ (128 : ℕ) ≤ claimedError centiBits
-  have hr1 : radius ≤ 1 := by
-    rw [← NNReal.coe_le_coe]
-    norm_num [radius, claimedRadius, radNum, radDen]
-  have hrad : ((radius : ℝ≥0) : ℝ) = 78633206 / 268435456 := by
-    simp [radius, claimedRadius, radNum, radDen]
-  have h128 : (1 - radius) ^ (128 : ℕ) ≤ (1 / 2 : ℝ≥0) ^ (64 : ℕ) * (9231 / 9232 : ℝ≥0) ^ (64 : ℕ) := by
-    rw [← NNReal.coe_le_coe]
-    push_cast [NNReal.coe_sub hr1]
-    rw [hrad, show (128 : ℕ) = 2 * 64 by norm_num, pow_mul, ← mul_pow]
-    exact pow_le_pow_left₀ (by positivity) (by norm_num) 64
-  have htail_pow : ((9231 / 9232 : ℝ≥0) ^ (64 : ℕ)) ^ (100 : ℕ) ≤ ((2 : ℝ≥0) ^ (-(1 : ℝ) / 100)) ^ (100 : ℕ) := by
-    have hE1 : ((2 : ℝ≥0) ^ (-(1 : ℝ) / 100)) ^ (100 : ℕ) = (1 / 2 : ℝ≥0) := by
-      rw [← NNReal.rpow_natCast, ← NNReal.rpow_mul,
-        show (-(1 : ℝ) / 100) * (100 : ℕ) = -1 by norm_num, NNReal.rpow_neg_one, one_div]
-    rw [hE1, ← NNReal.coe_le_coe]
-    push_cast
-    have hbin : (1010891153 / 1000000000 : ℝ) ≤ (9232 / 9231 : ℝ) ^ (100 : ℕ) := by
-      have hb := one_add_pow_ge_quad (u := (1 / 9231 : ℝ)) (by positivity) 100
-      rw [show (1 : ℝ) + 1 / 9231 = 9232 / 9231 by norm_num] at hb
-      exact le_trans (by norm_num) hb
-    have hsq1 : (1021900923 / 1000000000 : ℝ) ≤ ((9232 / 9231 : ℝ) ^ (100 : ℕ)) ^ 2 := by
-      calc (1021900923 / 1000000000 : ℝ) ≤ (1010891153 / 1000000000 : ℝ) ^ 2 := by norm_num
-        _ ≤ _ := pow_le_pow_left₀ (by positivity) hbin 2
-    have hsq2 : (1044281496 / 1000000000 : ℝ) ≤ ((9232 / 9231 : ℝ) ^ (100 : ℕ)) ^ 4 := by
-      rw [show (4 : ℕ) = 2 * 2 by norm_num, pow_mul]
-      calc (1044281496 / 1000000000 : ℝ) ≤ (1021900923 / 1000000000 : ℝ) ^ 2 := by norm_num
-        _ ≤ _ := pow_le_pow_left₀ (by positivity) hsq1 2
-    have hsq3 : (1090523842 / 1000000000 : ℝ) ≤ ((9232 / 9231 : ℝ) ^ (100 : ℕ)) ^ 8 := by
-      rw [show (8 : ℕ) = 4 * 2 by norm_num, pow_mul]
-      calc (1090523842 / 1000000000 : ℝ) ≤ (1044281496 / 1000000000 : ℝ) ^ 2 := by norm_num
-        _ ≤ _ := pow_le_pow_left₀ (by positivity) hsq2 2
-    have hsq4 : (1189242249 / 1000000000 : ℝ) ≤ ((9232 / 9231 : ℝ) ^ (100 : ℕ)) ^ 16 := by
-      rw [show (16 : ℕ) = 8 * 2 by norm_num, pow_mul]
-      calc (1189242249 / 1000000000 : ℝ) ≤ (1090523842 / 1000000000 : ℝ) ^ 2 := by norm_num
-        _ ≤ _ := pow_le_pow_left₀ (by positivity) hsq3 2
-    have hsq5 : (1414297126 / 1000000000 : ℝ) ≤ ((9232 / 9231 : ℝ) ^ (100 : ℕ)) ^ 32 := by
-      rw [show (32 : ℕ) = 16 * 2 by norm_num, pow_mul]
-      calc (1414297126 / 1000000000 : ℝ) ≤ (1189242249 / 1000000000 : ℝ) ^ 2 := by norm_num
-        _ ≤ _ := pow_le_pow_left₀ (by positivity) hsq4 2
-    have hsq6 : (2 : ℝ) ≤ ((9232 / 9231 : ℝ) ^ (100 : ℕ)) ^ 64 := by
-      rw [show (64 : ℕ) = 32 * 2 by norm_num, pow_mul]
-      calc (2 : ℝ) ≤ (1414297126 / 1000000000 : ℝ) ^ 2 := by norm_num
-        _ ≤ _ := pow_le_pow_left₀ (by positivity) hsq5 2
-    have hx0 : (0 : ℝ) ≤ ((9231 / 9232 : ℝ) ^ (64 : ℕ)) ^ (100 : ℕ) := by positivity
-    have hprod : ((9231 / 9232 : ℝ) ^ (64 : ℕ)) ^ (100 : ℕ) *
-        ((9232 / 9231 : ℝ) ^ (100 : ℕ)) ^ (64 : ℕ) = 1 := by
-      rw [pow_right_comm (9231 / 9232 : ℝ) 64 100, ← mul_pow, ← mul_pow,
-        show (9231 / 9232 : ℝ) * (9232 / 9231 : ℝ) = 1 by norm_num, one_pow, one_pow]
-    have hmul := mul_le_mul_of_nonneg_left hsq6 hx0
-    rw [hprod] at hmul
-    exact (le_div_iff₀ (by norm_num)).mpr hmul
-  have htail : (9231 / 9232 : ℝ≥0) ^ (64 : ℕ) ≤ (2 : ℝ≥0) ^ (-(1 : ℝ) / 100) :=
-    le_of_pow_le_pow_left₀ (by norm_num : (100 : ℕ) ≠ 0) zero_le htail_pow
-  have hhalf : (1 / 2 : ℝ≥0) ^ (64 : ℕ) = (2 : ℝ≥0) ^ (-(64 : ℝ)) := by
-    rw [show -(64 : ℝ) = -((64 : ℕ) : ℝ) by norm_num, NNReal.rpow_neg, NNReal.rpow_natCast,
-      ← inv_pow, one_div]
-  calc (1 - radius) ^ (128 : ℕ)
-      ≤ (1 / 2 : ℝ≥0) ^ (64 : ℕ) * (9231 / 9232 : ℝ≥0) ^ (64 : ℕ) := h128
-    _ ≤ (1 / 2 : ℝ≥0) ^ (64 : ℕ) * (2 : ℝ≥0) ^ (-(1 : ℝ) / 100) :=
-        mul_le_mul_of_nonneg_left htail zero_le
-    _ = (2 : ℝ≥0) ^ (-(64 : ℝ)) * (2 : ℝ≥0) ^ (-(1 : ℝ) / 100) := by rw [hhalf]
-    _ = (2 : ℝ≥0) ^ (-(64 : ℝ) + -(1 : ℝ) / 100) := (NNReal.rpow_add (by norm_num) _ _).symm
-    _ = claimedError centiBits := by
-        unfold claimedError centiBits
-        congr 1
-        norm_num
 
 /-! ### Linearized vanishing polynomial of the additive binary domain -/
 

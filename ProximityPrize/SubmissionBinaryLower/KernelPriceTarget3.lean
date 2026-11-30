@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.KernelPriceTarget2
-import ProximityPrize.SubmissionBinaryLower.B6402PriceAtoms
+import ProximityPrize.SubmissionBinaryLower.PriceAtoms
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6401ContactKerD B6402LocalMoments B6402DimensionBudget B6402EndpointBudget B6402PriceTarget B6402PriceAtoms
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 12000
@@ -8,21 +9,17 @@ open Binary6402MomentBook
 def data96 : Shape := ⟨⟨848682050117462966,13283490776015018537824⟩,⟨847967820589323005,13270452455068713371170⟩,⟨392174378927,4373416384378434⟩,⟨397350123056,4458129850173320⟩,⟨391946231265,4370736860436142⟩,⟨391895686987,4369912199464168⟩,⟨397017137215,4453727984448842⟩,⟨391794608220,4368263188745160⟩,391845145972,(7113454552436698605076327/8388600),(129332052015613955391809/152520)⟩
 theorem data96_ok : shapeAt 47547802715 5872020 16000 1632 102 (5242874/1048575) (28/5)=data96 := by
   apply shape_eq
-  · exact moment_eq _ _ g495.1 g495.2
-  · exact moment_eq _ _ g494.1 g494.2
-  · exact moment_eq _ _ l104.1 l104.2
-  · exact moment_eq _ _ l112.1 l112.2
-  · exact moment_eq _ _ l103.1 l103.2
-  · exact moment_eq _ _ l102.1 l102.2
-  · exact moment_eq _ _ l110.1 l110.2
-  · exact moment_eq _ _ l101.1 l101.2
-  · exact t11.1
-  · change varsKerDUpperQ 1048575 ((47547802715:ℚ)-(5242874/1048575)*1048575) 1631=(7113454552436698605076327/8388600)
-    rw [show ((47547802715:ℚ)-(5242874/1048575)*1048575)=47542559841 by norm_num]
-    exact u497
-  · change varsKerDUpperQ 1048575 ((47547802715:ℚ)-(28/5)*1048575) 1631=(129332052015613955391809/152520)
-    rw [show ((47547802715:ℚ)-(28/5)*1048575)=47541930695 by norm_num]
-    exact u496
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g495
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g494
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l104
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l112
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l103
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l102
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l110
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l101
+  · exact fm_prev _ _ _ _ _ _ (by norm_num) (by norm_num) t11
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u497
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u496
 def plan96 : Plan := ⟨47547802715,5872020,16000,1632,102,45345,1,1495852983,(5242874/1048575),(28/5)⟩
 def target96 : Values := ⟨(341272779517615521/256000000),(416878351233039229/256000000),(500393438593963653/256000000),(284037426075089197/128000000),(1181197417903057/4000000),(-7121281632476963966897/67108864000000),(-7024315120479/1024000),(892878458352689608101481049/639715246080000000)⟩
 theorem target96_ok : values plan96 5=target96 := by
@@ -50,21 +47,17 @@ theorem target99_ok : values plan99 1813=target99 := by
 def data100 : Shape := ⟨⟨116089924419185390,961289104571359304520⟩,⟨115893083302159355,959404972954144188120⟩,⟨54114409738,319907820435302⟩,⟨54546734785,323662714390895⟩,⟨54049088457,319503065234928⟩,⟨54036030719,319389879642135⟩,⟨54454661519,323025096713047⟩,⟨54009919980,319163588660275⟩,54022974560,(972230017326220733760833/8388600),(972180719091871911663089/8388600)⟩
 theorem data100_ok : shapeAt 25230777629 5872020 8500 790 33 (5242874/1048575) (28/5)=data100 := by
   apply shape_eq
-  · exact moment_eq _ _ g278.1 g278.2
-  · exact moment_eq _ _ g266.1 g266.2
-  · exact moment_eq _ _ l74.1 l74.2
-  · exact moment_eq _ _ l82.1 l82.2
-  · exact moment_eq _ _ l73.1 l73.2
-  · exact moment_eq _ _ l72.1 l72.2
-  · exact moment_eq _ _ l77.1 l77.2
-  · exact moment_eq _ _ l71.1 l71.2
-  · exact t8.1
-  · change varsKerDUpperQ 1048575 ((25230777629:ℚ)-(5242874/1048575)*1048575) 789=(972230017326220733760833/8388600)
-    rw [show ((25230777629:ℚ)-(5242874/1048575)*1048575)=25225534755 by norm_num]
-    exact u272
-  · change varsKerDUpperQ 1048575 ((25230777629:ℚ)-(28/5)*1048575) 789=(972180719091871911663089/8388600)
-    rw [show ((25230777629:ℚ)-(28/5)*1048575)=25224905609 by norm_num]
-    exact u271
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g278
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g266
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l74
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l82
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l73
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l72
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l77
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l71
+  · exact fm_prev _ _ _ _ _ _ (by norm_num) (by norm_num) t8
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u272
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u271
 def plan100 : Plan := ⟨25230777629,5872020,8500,790,33,24061,1,3103197012,(5242874/1048575),(28/5)⟩
 def target100 : Values := ⟨(101352205777857807/36125000),(389159968455849/115600),(286528119967849741/72250000),(324251417997973627/72250000),(2025544104818927/3612500),(-30394761082763987997279/151519232000000),(-39720122005344/4515625),(3696217110033613254583920806753/1271034229555200000000)⟩
 theorem target100_ok : values plan100 5=target100 := by
@@ -92,21 +85,17 @@ theorem target103_ok : values plan103 1813=target103 := by
 def data104 : Shape := ⟨⟨115935409061172384,959400452948164970052⟩,⟨115738796647023899,957519586644222283400⟩,⟨54114409738,319907820435302⟩,⟨54546734785,323662714390895⟩,⟨54049088457,319503065234928⟩,⟨54036030719,319389879642135⟩,⟨54454661519,323025096713047⟩,⟨54009919980,319163588660275⟩,54022974560,(194187147090704305409533/1677720),(194177294009543427707149/1677720)⟩
 theorem data104_ok : shapeAt 25214254661 5872020 8500 790 33 (5242874/1048575) (28/5)=data104 := by
   apply shape_eq
-  · exact moment_eq _ _ g252.1 g252.2
-  · exact moment_eq _ _ g247.1 g247.2
-  · exact moment_eq _ _ l74.1 l74.2
-  · exact moment_eq _ _ l82.1 l82.2
-  · exact moment_eq _ _ l73.1 l73.2
-  · exact moment_eq _ _ l72.1 l72.2
-  · exact moment_eq _ _ l77.1 l77.2
-  · exact moment_eq _ _ l71.1 l71.2
-  · exact t8.1
-  · change varsKerDUpperQ 1048575 ((25214254661:ℚ)-(5242874/1048575)*1048575) 789=(194187147090704305409533/1677720)
-    rw [show ((25214254661:ℚ)-(5242874/1048575)*1048575)=25209011787 by norm_num]
-    exact u252
-  · change varsKerDUpperQ 1048575 ((25214254661:ℚ)-(28/5)*1048575) 789=(194177294009543427707149/1677720)
-    rw [show ((25214254661:ℚ)-(28/5)*1048575)=25208382641 by norm_num]
-    exact u251
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g252
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g247
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l74
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l82
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l73
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l72
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l77
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l71
+  · exact fm_prev _ _ _ _ _ _ (by norm_num) (by norm_num) t8
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u252
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u251
 def plan104 : Plan := ⟨25214254661,5872020,8500,790,33,24046,1,3103197012,(5242874/1048575),(28/5)⟩
 def target104 : Values := ⟨(101352205777857807/36125000),(389159968455849/115600),(143263291942664153/36125000),(324251417997973627/72250000),(2025544104818927/3612500),(-6074904137436237580269/30303846400000),(-633985873717119/72250000),(738242901627030748636993625773/254206845911040000000)⟩
 theorem target104_ok : values plan104 5=target104 := by
@@ -134,21 +123,17 @@ theorem target107_ok : values plan107 1813=target107 := by
 def data108 : Shape := ⟨⟨115626687022202744,955630570592427232788⟩,⟨115430531636233485,953756224113528860010⟩,⟨54114409738,319907820435302⟩,⟨54546734785,323662714390895⟩,⟨54049088457,319503065234928⟩,⟨54036030719,319389879642135⟩,⟨54454661519,323025096713047⟩,⟨54009919980,319163588660275⟩,54022974560,(193669951638076475918941/1677720),(968300558441666858254433/8388600)⟩
 theorem data108_ok : shapeAt 25181208725 5872020 8500 790 33 (5242874/1048575) (28/5)=data108 := by
   apply shape_eq
-  · exact moment_eq _ _ g222.1 g222.2
-  · exact moment_eq _ _ g220.1 g220.2
-  · exact moment_eq _ _ l74.1 l74.2
-  · exact moment_eq _ _ l82.1 l82.2
-  · exact moment_eq _ _ l73.1 l73.2
-  · exact moment_eq _ _ l72.1 l72.2
-  · exact moment_eq _ _ l77.1 l77.2
-  · exact moment_eq _ _ l71.1 l71.2
-  · exact t8.1
-  · change varsKerDUpperQ 1048575 ((25181208725:ℚ)-(5242874/1048575)*1048575) 789=(193669951638076475918941/1677720)
-    rw [show ((25181208725:ℚ)-(5242874/1048575)*1048575)=25175965851 by norm_num]
-    exact u224
-  · change varsKerDUpperQ 1048575 ((25181208725:ℚ)-(28/5)*1048575) 789=(968300558441666858254433/8388600)
-    rw [show ((25181208725:ℚ)-(28/5)*1048575)=25175336705 by norm_num]
-    exact u223
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g222
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g220
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l74
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l82
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l73
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l72
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l77
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l71
+  · exact fm_prev _ _ _ _ _ _ (by norm_num) (by norm_num) t8
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u224
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u223
 def plan108 : Plan := ⟨25181208725,5872020,8500,790,33,24014,1,3103197012,(5242874/1048575),(28/5)⟩
 def target108 : Values := ⟨(101352205777857807/36125000),(389159968455849/115600),(143261653454641289/36125000),(324251417997973627/72250000),(2025544104818927/3612500),(-30334039896015587709477/151519232000000),(-630708906531231/72250000),(3681218260373072199192741416801/1271034229555200000000)⟩
 theorem target108_ok : values plan108 5=target108 := by
@@ -176,21 +161,17 @@ theorem target111_ok : values plan111 1813=target111 := by
 def data112 : Shape := ⟨⟨115010478436109710,948120455590077428570⟩,⟨114815235618004025,946259106136854147880⟩,⟨54114409738,319907820435302⟩,⟨54546734785,323662714390895⟩,⟨54049088457,319503065234928⟩,⟨54036030719,319389879642135⟩,⟨54454661519,323025096713047⟩,⟨54009919980,319163588660275⟩,54022974560,(963188154740687082746153/8388600),(963139086306018164106689/8388600)⟩
 theorem data112_ok : shapeAt 25115116919 5872020 8500 790 33 (5242874/1048575) (28/5)=data112 := by
   apply shape_eq
-  · exact moment_eq _ _ g204.1 g204.2
-  · exact moment_eq _ _ g199.1 g199.2
-  · exact moment_eq _ _ l74.1 l74.2
-  · exact moment_eq _ _ l82.1 l82.2
-  · exact moment_eq _ _ l73.1 l73.2
-  · exact moment_eq _ _ l72.1 l72.2
-  · exact moment_eq _ _ l77.1 l77.2
-  · exact moment_eq _ _ l71.1 l71.2
-  · exact t8.1
-  · change varsKerDUpperQ 1048575 ((25115116919:ℚ)-(5242874/1048575)*1048575) 789=(963188154740687082746153/8388600)
-    rw [show ((25115116919:ℚ)-(5242874/1048575)*1048575)=25109874045 by norm_num]
-    exact u206
-  · change varsKerDUpperQ 1048575 ((25115116919:ℚ)-(28/5)*1048575) 789=(963139086306018164106689/8388600)
-    rw [show ((25115116919:ℚ)-(28/5)*1048575)=25109244899 by norm_num]
-    exact u205
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g204
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g199
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l74
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l82
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l73
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l72
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l77
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l71
+  · exact fm_prev _ _ _ _ _ _ (by norm_num) (by norm_num) t8
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u206
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u205
 def plan112 : Plan := ⟨25115116919,5872020,8500,790,33,23951,1,3103197012,(5242874/1048575),(28/5)⟩
 def target112 : Values := ⟨(101352205777857807/36125000),(389159968455849/115600),(286516855362692551/72250000),(324251417997973627/72250000),(2025544104818927/3612500),(-60506156789066855585223/303038464000000),(-312128688692007/36125000),(215368588856129792832585845809/74766719385600000000)⟩
 theorem target112_ok : values plan112 5=target112 := by
@@ -218,21 +199,17 @@ theorem target115_ok : values plan115 1813=target115 := by
 def data116 : Shape := ⟨⟨2260186330847585,5255800157113702210⟩,⟨2245018061790581,5215602302250376246⟩,⟨1065974416,1774180190960⟩,⟨1065974416,1774180190960⟩,⟨1060654480,1764962570480⟩,⟨1059753616,1762757391344⟩,⟨1058853135,1760554049842⟩,⟨1057953037,1758352545208⟩,1058853135,(3767187618262204378787/1677720),(18832558687179680215439/8388600)⟩
 theorem data116_ok : shapeAt 7117199999 5872020 2400 192 0 (5242874/1048575) (28/5)=data116 := by
   apply shape_eq
-  · exact moment_eq _ _ g17.1 g17.2
-  · exact moment_eq _ _ g13.1 g13.2
-  · exact moment_eq _ _ l29.1 l29.2
-  · exact moment_eq _ _ l29.1 l29.2
-  · exact moment_eq _ _ l28.1 l28.2
-  · exact moment_eq _ _ l27.1 l27.2
-  · exact moment_eq _ _ l24.1 l24.2
-  · exact moment_eq _ _ l23.1 l23.2
-  · exact l24.1
-  · change varsKerDUpperQ 1048575 ((7117199999:ℚ)-(5242874/1048575)*1048575) 191=(3767187618262204378787/1677720)
-    rw [show ((7117199999:ℚ)-(5242874/1048575)*1048575)=7111957125 by norm_num]
-    exact u17
-  · change varsKerDUpperQ 1048575 ((7117199999:ℚ)-(28/5)*1048575) 191=(18832558687179680215439/8388600)
-    rw [show ((7117199999:ℚ)-(28/5)*1048575)=7111327979 by norm_num]
-    exact u14
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g17
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g13
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l29
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l29
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l28
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l27
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l24
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l23
+  · exact fm_prev _ _ _ _ _ _ (by norm_num) (by norm_num) l24
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u17
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u14
 def plan116 : Plan := ⟨7117199999,5872020,2400,192,0,6787,1,2873861721,(5242874/1048575),(28/5)⟩
 def target116 : Values := ⟨(955546963275197/360000),(1117356681513629/360000),(6821853903066893/1920000),(23052315827350231/5760000),(646689081038669/1440000),(-482396819061252487741/3019898880000),0,(137513128304094650482579085921/50665447489536000000)⟩
 theorem target116_ok : values plan116 5=target116 := by
@@ -260,21 +237,17 @@ theorem target119_ok : values plan119 1813=target119 := by
 def data120 : Shape := ⟨⟨455743117933190504,5798703291377025286600⟩,⟨455271180452311409,5791700297850395419372⟩,⟨210366374917,1906043763945138⟩,⟨213146910275,1943020378824525⟩,⟨210215762578,1904606567726032⟩,⟨210182398086,1904164284685785⟩,⟨212927090401,1940659405317973⟩,⟨210115677055,1903279924041885⟩,210149036245,(3819214429234744916406337/8388600),(763817565161914497070477/1677720)⟩
 theorem data120_ok : shapeAt 38653166201 5872020 13000 1326 83 (5242874/1048575) (28/5)=data120 := by
   apply shape_eq
-  · exact moment_eq _ _ g479.1 g479.2
-  · exact moment_eq _ _ g461.1 g461.2
-  · exact moment_eq _ _ l87.1 l87.2
-  · exact moment_eq _ _ l100.1 l100.2
-  · exact moment_eq _ _ l86.1 l86.2
-  · exact moment_eq _ _ l85.1 l85.2
-  · exact moment_eq _ _ l95.1 l95.2
-  · exact moment_eq _ _ l84.1 l84.2
-  · exact t9.1
-  · change varsKerDUpperQ 1048575 ((38653166201:ℚ)-(5242874/1048575)*1048575) 1325=(3819214429234744916406337/8388600)
-    rw [show ((38653166201:ℚ)-(5242874/1048575)*1048575)=38647923327 by norm_num]
-    exact u481
-  · change varsKerDUpperQ 1048575 ((38653166201:ℚ)-(28/5)*1048575) 1325=(763817565161914497070477/1677720)
-    rw [show ((38653166201:ℚ)-(28/5)*1048575)=38647294181 by norm_num]
-    exact u472
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g479
+  · exact fm_gl _ _ _ _ _ _ (by norm_num) (by norm_num) g461
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l87
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l100
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l86
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l85
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l95
+  · exact fm_lo _ _ _ _ _ _ (by norm_num) (by norm_num) l84
+  · exact fm_prev _ _ _ _ _ _ (by norm_num) (by norm_num) t9
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u481
+  · exact fm_uppr _ _ _ _ _ _ (by norm_num) (by norm_num [B6401Params.wY]) u472
 def plan120 : Plan := ⟨38653166201,5872020,13000,1326,83,36862,1,1834990570,(5242874/1048575),(28/5)⟩
 def target120 : Values := ⟨(276370837264041783/169000000),(5274901591153157/2640625),(40523356741621839/16900000),(115006209387879041/42250000),(6121357793476779/16900000),(-5769608029848351473953/44302336000000),(-1427198452958803/169000000),(203847748490773687839210493739/118923064246272000000)⟩
 theorem target120_ok : values plan120 5=target120 := by

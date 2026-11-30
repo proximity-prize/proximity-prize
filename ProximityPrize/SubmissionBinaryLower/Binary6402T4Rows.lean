@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.Binary6402IntFarkas
+import ProximityPrize.SubmissionBinaryLower.Native6402Caps
 
 set_option Elab.async false
 
@@ -400,49 +400,8 @@ def buildT4BRows (br : T4BBranch) (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiG
 
 /-! ### Part 3: Bin-level bucket-ladder checker (`checkT4Bin`) -/
 
-/-- One bin `[cLo, cHi]` covered by a contiguous partition of `g ∈ [0, 1]` into buckets! -/
-structure T4BinCert where
-  cLoNum : Nat
-  cLoDen : Nat
-  cHiNum : Nat
-  cHiDen : Nat
-  buckets : List T4BucketCert
-  deriving Repr
 
-/-- Check that `buckets` form a contiguous partition `[0/1 = lo_0 < hi_0 = lo_1 < ... < hi_{k-1} = 1/1]`,
-every bucket passes `checkT4Bucket`, AND the summed integer caps stay below our global `2^64` budgets! -/
-def checkT4Bin (nv : Nat)
-    (rowBuilder : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Array SparseRow × Array SparseRow)
-    (c1Cap c0Cap q2Cap : Nat) (bin : T4BinCert) : Bool :=
-  let rec go (curN curD : Nat) (sumC1 sumC0 sumQ2 : Nat) : List T4BucketCert → Bool
-    | [] => curN == curD && curD > 0 && sumC1 ≤ c1Cap && sumC0 ≤ c0Cap && sumQ2 ≤ q2Cap
-    | b :: rest =>
-      if b.loGDen == 0 || b.hiGDen == 0 then false
-      else if curN * b.loGDen != b.loGNum * curD then false
-      else if !(b.loGNum * b.hiGDen < b.hiGNum * b.loGDen) then false
-      else if b.hiGNum > b.hiGDen then false
-      else
-        let (ub, eq) := rowBuilder bin.cLoNum bin.cLoDen bin.cHiNum bin.cHiDen b.loGNum b.loGDen b.hiGNum b.hiGDen
-        if !checkT4Bucket nv ub eq bin.cLoNum bin.cLoDen bin.cHiNum bin.cHiDen b then false
-        else
-          let (c1', c0', q2') :=
-            if b.m == 0 then (0, 0, 0)
-            else (b.cap1.c1Bkt, b.cap1.c0Bkt, b.cap2.c1Bkt * 3850 + b.cap2.c0Bkt)
-          go b.hiGNum b.hiGDen (sumC1 + c1') (sumC0 + c0') (sumQ2 + q2') rest
-  go 0 1 0 0 0 bin.buckets
 
-/-- Check that a list of `T4BinCert`s forms a contiguous cover of `[startLo, endHi]` and every bin passes `checkT4Bin`! -/
-def checkT4Branch (nv : Nat)
-    (rowBuilder : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Array SparseRow × Array SparseRow)
-    (startN startD endN endD c1Cap c0Cap q2Cap : Nat) (bins : List T4BinCert) : Bool :=
-  let rec go (curN curD : Nat) : List T4BinCert → Bool
-    | [] => curN * endD == endN * curD
-    | bin :: rest =>
-      if bin.cLoDen == 0 || bin.cHiDen == 0 then false
-      else if curN * bin.cLoDen != bin.cLoNum * curD then false
-      else if !checkT4Bin nv rowBuilder c1Cap c0Cap q2Cap bin then false
-      else go bin.cHiNum bin.cHiDen rest
-  go startN startD bins
 
 end B6402T4Rows
 end ProximityPrize.SubmissionBinaryLower

@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import ProximityPrize.SubmissionBinaryLower.B6401KerDOrders
 import ProximityPrize.SubmissionBinaryLower.B6401HybridP64
 import ProximityPrize.SubmissionBinaryLower.B6401IntFarkas
-import ProximityPrize.SubmissionBinaryLower.P64Resultant
+import ProximityPrize.SubmissionBinaryLower.P64Incidence
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.Tactic
@@ -796,10 +796,6 @@ lemma biOrdGE_add {A : Type*} [CommRing A] {S1 S2 : BiPoly A} {r : ℕ}
   intro a b hab
   rw [Polynomial.coeff_add, Polynomial.coeff_add, h1 a b hab, h2 a b hab, add_zero]
 
-lemma biOrdGE_sub {A : Type*} [CommRing A] {S1 S2 : BiPoly A} {r : ℕ}
-    (h1 : BiOrdGE S1 r) (h2 : BiOrdGE S2 r) : BiOrdGE (S1 - S2) r := by
-  intro a b hab
-  rw [Polynomial.coeff_sub, Polynomial.coeff_sub, h1 a b hab, h2 a b hab, sub_zero]
 
 lemma biOrdGE_sum {A α : Type*} [CommRing A] (T : Finset α) (f : α → BiPoly A) (r : ℕ)
     (hf : ∀ x ∈ T, BiOrdGE (f x) r) : BiOrdGE (∑ x ∈ T, f x) r := by
@@ -851,14 +847,6 @@ lemma biOrdGE_X_sq {A : Type*} [CommRing A] : BiOrdGE (Polynomial.X ^ 2 : BiPoly
   · omega
   · simp
 
-lemma biOrdGE_X_mul_add_CX_mul {A : Type*} [CommRing A] (S1 S2 : BiPoly A) :
-    BiOrdGE (Polynomial.X * S1 + Polynomial.C Polynomial.X * S2) 1 := by
-  intro a b hab
-  have ha0 : a = 0 := by omega
-  have hb0 : b = 0 := by omega
-  subst ha0; subst hb0
-  rw [Polynomial.coeff_add, Polynomial.coeff_X_mul_zero, zero_add, Polynomial.coeff_C_mul,
-    Polynomial.coeff_X_mul_zero]
 
 /-- Invariant `j ≤ 2 * p + d` on monomials `t^p w^q R^j` of `LocalPoly A`. -/
 def RLeTwoPAdd {A : Type*} [CommRing A] (H : LocalPoly A) (d : ℕ) : Prop :=
@@ -1847,8 +1835,6 @@ private lemma mul_sub_ring {R : Type*} [CommRing R] (a b c : R) :
 private lemma sub_mul_ring {R : Type*} [CommRing R] (a b c : R) :
     (a - b) * c = a * c - b * c := sub_mul a b c
 
-private lemma sub_sub_cancel_ring {R : Type*} [CommRing R] (a b c : R) :
-    (a - c) - (b - c) = a - b := sub_sub_sub_cancel_right a b c
 
 private noncomputable def prodNFEntry (m s : ℕ) (x0 : F) (y0 : Polynomial F)
     (e1 e2 : ℕ × ℕ × ℕ × ℕ) (idx : LocalBasisIdx m s) : Polynomial F :=

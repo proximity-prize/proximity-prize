@@ -197,7 +197,7 @@ def certsT3_1 : List T3Cert := [
   ⟨8,4,5,true,16,0,16777198,1048575,51,2,8,2,0,0,0,0,0,96,0,0,6,10000,0,1489344,1499417,250000000,⟨false,0,0,0,0,0,0,0,175675511003,16707584050663⟩⟩,
 ]
 
-theorem certsT3_1_ok : certsT3_1.all checkT3Entry = true := by decide
+theorem certsT3_1_ok : certsT3_1.all checkT3Entry = true := by decide +kernel
 
 end B6401CertsT3Part1
 end ProximityPrize.SubmissionBinaryLower
