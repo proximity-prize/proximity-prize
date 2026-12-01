@@ -177,7 +177,7 @@ theorem geometry_supplied : GeometrySupply ι := by
 
 theorem protocol_of_remaining (labels : B6407RectangularLabel.RemainingLabels)
     (otherScalar : OutsideStressScalar) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_exterior_geometry ι geometry_supplied labels otherScalar
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative

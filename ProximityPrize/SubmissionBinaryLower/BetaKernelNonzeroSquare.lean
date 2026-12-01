@@ -248,9 +248,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active0 i = true → Hol
 private theorem mono : ∀ i, common i = true → active0 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active0 (wb0 ++ (wb1 ++ (wb2)))
+  checked_lin2_ge rows active0 (wb0 ++ (wb1 ++ (wb2)))
     (wb0q ++ (wb1q ++ (wb2q)))
-    303328387 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, valid_mono rows mono wb1 wb1_valid_common, wb2_valid_active0⟩)
     (by simp only [pairs_append, wb0q_eq, wb1q_eq, wb2q_eq])
     (by decide +kernel)
@@ -260,9 +260,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active1 i = true → Hol
 private theorem mono : ∀ i, common i = true → active1 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active1 (wb0 ++ (wb1 ++ (wb2)))
+  checked_lin2_ge rows active1 (wb0 ++ (wb1 ++ (wb2)))
     (wb0q ++ (wb1q ++ (wb2q)))
-    303328387 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, valid_mono rows mono wb1 wb1_valid_common, wb2_valid_active1⟩)
     (by simp only [pairs_append, wb0q_eq, wb1q_eq, wb2q_eq])
     (by decide +kernel)
@@ -272,9 +272,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active2 i = true → Hol
 private theorem mono : ∀ i, common i = true → active2 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active2 (wb0 ++ (wb1 ++ (wb2)))
+  checked_lin2_ge rows active2 (wb0 ++ (wb1 ++ (wb2)))
     (wb0q ++ (wb1q ++ (wb2q)))
-    303328387 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, valid_mono rows mono wb1 wb1_valid_common, wb2_valid_active2⟩)
     (by simp only [pairs_append, wb0q_eq, wb1q_eq, wb2q_eq])
     (by decide +kernel)
@@ -284,9 +284,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active3 i = true → Hol
 private theorem mono : ∀ i, common i = true → active3 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active3 (wb0 ++ (wb1 ++ (wb2)))
+  checked_lin2_ge rows active3 (wb0 ++ (wb1 ++ (wb2)))
     (wb0q ++ (wb1q ++ (wb2q)))
-    303328387 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, valid_mono rows mono wb1 wb1_valid_common, wb2_valid_active3⟩)
     (by simp only [pairs_append, wb0q_eq, wb1q_eq, wb2q_eq])
     (by decide +kernel)
@@ -296,9 +296,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active4 i = true → Hol
 private theorem mono : ∀ i, common i = true → active4 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active4 (wb3 ++ (wb4 ++ (wb5)))
+  checked_lin2_ge rows active4 (wb3 ++ (wb4 ++ (wb5)))
     (wb3q ++ (wb4q ++ (wb5q)))
-    303328388 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb3 wb3_valid_common, valid_mono rows mono wb4 wb4_valid_common, wb5_valid_active4⟩)
     (by simp only [pairs_append, wb3q_eq, wb4q_eq, wb5q_eq])
     (by decide +kernel)
@@ -308,9 +308,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active5 i = true → Hol
 private theorem mono : ∀ i, common i = true → active5 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active5 (wb3 ++ (wb4 ++ (wb5)))
+  checked_lin2_ge rows active5 (wb3 ++ (wb4 ++ (wb5)))
     (wb3q ++ (wb4q ++ (wb5q)))
-    303328388 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb3 wb3_valid_common, valid_mono rows mono wb4 wb4_valid_common, wb5_valid_active5⟩)
     (by simp only [pairs_append, wb3q_eq, wb4q_eq, wb5q_eq])
     (by decide +kernel)
@@ -320,9 +320,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active6 i = true → Hol
 private theorem mono : ∀ i, common i = true → active6 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active6 (wb3 ++ (wb4 ++ (wb5)))
+  checked_lin2_ge rows active6 (wb3 ++ (wb4 ++ (wb5)))
     (wb3q ++ (wb4q ++ (wb5q)))
-    303328388 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb3 wb3_valid_common, valid_mono rows mono wb4 wb4_valid_common, wb5_valid_active6⟩)
     (by simp only [pairs_append, wb3q_eq, wb4q_eq, wb5q_eq])
     (by decide +kernel)
@@ -332,9 +332,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active7 i = true → Hol
 private theorem mono : ∀ i, common i = true → active7 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active7 (wb3 ++ (wb4 ++ (wb5)))
+  checked_lin2_ge rows active7 (wb3 ++ (wb4 ++ (wb5)))
     (wb3q ++ (wb4q ++ (wb5q)))
-    303328388 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb3 wb3_valid_common, valid_mono rows mono wb4 wb4_valid_common, wb5_valid_active7⟩)
     (by simp only [pairs_append, wb3q_eq, wb4q_eq, wb5q_eq])
     (by decide +kernel)
@@ -362,9 +362,9 @@ private theorem b3w_scan_active8 : scanOk active8 rows.toList 0 b3w b3wq = true 
 private theorem b3w_valid_active8 : valid rows active8 b3w = true := (scan_valid_pairs rows active8 b3w b3wq b3w_scan_active8).1
 private theorem b3wq_eq : pairs rows b3w = b3wq := (scan_valid_pairs rows active8 b3w b3wq b3w_scan_active8).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active8 (b0w ++ (b1w ++ (b2w ++ (b3w))))
+  checked_lin2_ge rows active8 (b0w ++ (b1w ++ (b2w ++ (b3w))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq))))
-    357854130280183868864697445 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active8, b1w_valid_active8, b2w_valid_active8, b3w_valid_active8⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq])
     (by decide +kernel)
@@ -374,9 +374,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active9 i = true → Hol
 private theorem mono : ∀ i, common i = true → active9 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active9 (wb6 ++ (wb7 ++ (wb8 ++ (wb9))))
+  checked_lin2_ge rows active9 (wb6 ++ (wb7 ++ (wb8 ++ (wb9))))
     (wb6q ++ (wb7q ++ (wb8q ++ (wb9q))))
-    53185624627205491462 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb6 wb6_valid_common, valid_mono rows mono wb7 wb7_valid_common, valid_mono rows mono wb8 wb8_valid_common, wb9_valid_active9⟩)
     (by simp only [pairs_append, wb6q_eq, wb7q_eq, wb8q_eq, wb9q_eq])
     (by decide +kernel)
@@ -404,9 +404,9 @@ private theorem b3w_scan_active10 : scanOk active10 rows.toList 0 b3w b3wq = tru
 private theorem b3w_valid_active10 : valid rows active10 b3w = true := (scan_valid_pairs rows active10 b3w b3wq b3w_scan_active10).1
 private theorem b3wq_eq : pairs rows b3w = b3wq := (scan_valid_pairs rows active10 b3w b3wq b3w_scan_active10).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active10 (b0w ++ (b1w ++ (b2w ++ (b3w))))
+  checked_lin2_ge rows active10 (b0w ++ (b1w ++ (b2w ++ (b3w))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq))))
-    561940155762569497305922657 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active10, b1w_valid_active10, b2w_valid_active10, b3w_valid_active10⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq])
     (by decide +kernel)
@@ -416,9 +416,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active11 i = true → Ho
 private theorem mono : ∀ i, common i = true → active11 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active11 (wb6 ++ (wb7 ++ (wb8 ++ (wb9))))
+  checked_lin2_ge rows active11 (wb6 ++ (wb7 ++ (wb8 ++ (wb9))))
     (wb6q ++ (wb7q ++ (wb8q ++ (wb9q))))
-    53185624627205491462 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb6 wb6_valid_common, valid_mono rows mono wb7 wb7_valid_common, valid_mono rows mono wb8 wb8_valid_common, wb9_valid_active11⟩)
     (by simp only [pairs_append, wb6q_eq, wb7q_eq, wb8q_eq, wb9q_eq])
     (by decide +kernel)
@@ -446,9 +446,9 @@ private theorem b3w_scan_active12 : scanOk active12 rows.toList 0 b3w b3wq = tru
 private theorem b3w_valid_active12 : valid rows active12 b3w = true := (scan_valid_pairs rows active12 b3w b3wq b3w_scan_active12).1
 private theorem b3wq_eq : pairs rows b3w = b3wq := (scan_valid_pairs rows active12 b3w b3wq b3w_scan_active12).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active12 (b0w ++ (b1w ++ (b2w ++ (b3w))))
+  checked_lin2_ge rows active12 (b0w ++ (b1w ++ (b2w ++ (b3w))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq))))
-    14969125907659418905151285 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active12, b1w_valid_active12, b2w_valid_active12, b3w_valid_active12⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq])
     (by decide +kernel)
@@ -458,9 +458,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active13 i = true → Ho
 private theorem mono : ∀ i, common i = true → active13 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active13 (wb10 ++ (wb11 ++ (wb12 ++ (wb13))))
+  checked_lin2_ge rows active13 (wb10 ++ (wb11 ++ (wb12 ++ (wb13))))
     (wb10q ++ (wb11q ++ (wb12q ++ (wb13q))))
-    66504440965718293450 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb10 wb10_valid_common, valid_mono rows mono wb11 wb11_valid_common, valid_mono rows mono wb12 wb12_valid_common, wb13_valid_active13⟩)
     (by simp only [pairs_append, wb10q_eq, wb11q_eq, wb12q_eq, wb13q_eq])
     (by decide +kernel)
@@ -488,9 +488,9 @@ private theorem b3w_scan_active14 : scanOk active14 rows.toList 0 b3w b3wq = tru
 private theorem b3w_valid_active14 : valid rows active14 b3w = true := (scan_valid_pairs rows active14 b3w b3wq b3w_scan_active14).1
 private theorem b3wq_eq : pairs rows b3w = b3wq := (scan_valid_pairs rows active14 b3w b3wq b3w_scan_active14).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active14 (b0w ++ (b1w ++ (b2w ++ (b3w))))
+  checked_lin2_ge rows active14 (b0w ++ (b1w ++ (b2w ++ (b3w))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq))))
-    140655839343143104450809181 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active14, b1w_valid_active14, b2w_valid_active14, b3w_valid_active14⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq])
     (by decide +kernel)
@@ -500,9 +500,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active15 i = true → Ho
 private theorem mono : ∀ i, common i = true → active15 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active15 (wb10 ++ (wb11 ++ (wb12 ++ (wb13))))
+  checked_lin2_ge rows active15 (wb10 ++ (wb11 ++ (wb12 ++ (wb13))))
     (wb10q ++ (wb11q ++ (wb12q ++ (wb13q))))
-    66504440965718293450 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb10 wb10_valid_common, valid_mono rows mono wb11 wb11_valid_common, valid_mono rows mono wb12 wb12_valid_common, wb13_valid_active15⟩)
     (by simp only [pairs_append, wb10q_eq, wb11q_eq, wb12q_eq, wb13q_eq])
     (by decide +kernel)
@@ -530,9 +530,9 @@ private theorem b3w_scan_active16 : scanOk active16 rows.toList 0 b3w b3wq = tru
 private theorem b3w_valid_active16 : valid rows active16 b3w = true := (scan_valid_pairs rows active16 b3w b3wq b3w_scan_active16).1
 private theorem b3wq_eq : pairs rows b3w = b3wq := (scan_valid_pairs rows active16 b3w b3wq b3w_scan_active16).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active16 (b0w ++ (b1w ++ (b2w ++ (b3w))))
+  checked_lin2_ge rows active16 (b0w ++ (b1w ++ (b2w ++ (b3w))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq))))
-    238569418644108539312876995 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active16, b1w_valid_active16, b2w_valid_active16, b3w_valid_active16⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq])
     (by decide +kernel)
@@ -542,9 +542,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active17 i = true → Ho
 private theorem mono : ∀ i, common i = true → active17 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active17 (wb14 ++ (wb15 ++ (wb16 ++ (wb17))))
+  checked_lin2_ge rows active17 (wb14 ++ (wb15 ++ (wb16 ++ (wb17))))
     (wb14q ++ (wb15q ++ (wb16q ++ (wb17q))))
-    531856242863590135310 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb14 wb14_valid_common, valid_mono rows mono wb15 wb15_valid_common, valid_mono rows mono wb16 wb16_valid_common, wb17_valid_active17⟩)
     (by simp only [pairs_append, wb14q_eq, wb15q_eq, wb16q_eq, wb17q_eq])
     (by decide +kernel)
@@ -572,9 +572,9 @@ private theorem b3w_scan_active18 : scanOk active18 rows.toList 0 b3w b3wq = tru
 private theorem b3w_valid_active18 : valid rows active18 b3w = true := (scan_valid_pairs rows active18 b3w b3wq b3w_scan_active18).1
 private theorem b3wq_eq : pairs rows b3w = b3wq := (scan_valid_pairs rows active18 b3w b3wq b3w_scan_active18).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active18 (b0w ++ (b1w ++ (b2w ++ (b3w))))
+  checked_lin2_ge rows active18 (b0w ++ (b1w ++ (b2w ++ (b3w))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq))))
-    1123880304307779402892048217 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active18, b1w_valid_active18, b2w_valid_active18, b3w_valid_active18⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq])
     (by decide +kernel)
@@ -584,9 +584,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active19 i = true → Ho
 private theorem mono : ∀ i, common i = true → active19 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active19 (wb14 ++ (wb15 ++ (wb16 ++ (wb17))))
+  checked_lin2_ge rows active19 (wb14 ++ (wb15 ++ (wb16 ++ (wb17))))
     (wb14q ++ (wb15q ++ (wb16q ++ (wb17q))))
-    531856242863590135310 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb14 wb14_valid_common, valid_mono rows mono wb15 wb15_valid_common, valid_mono rows mono wb16 wb16_valid_common, wb17_valid_active19⟩)
     (by simp only [pairs_append, wb14q_eq, wb15q_eq, wb16q_eq, wb17q_eq])
     (by decide +kernel)
@@ -614,9 +614,9 @@ private theorem b3w_scan_active20 : scanOk active20 rows.toList 0 b3w b3wq = tru
 private theorem b3w_valid_active20 : valid rows active20 b3w = true := (scan_valid_pairs rows active20 b3w b3wq b3w_scan_active20).1
 private theorem b3wq_eq : pairs rows b3w = b3wq := (scan_valid_pairs rows active20 b3w b3wq b3w_scan_active20).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active20 (b0w ++ (b1w ++ (b2w ++ (b3w))))
+  checked_lin2_ge rows active20 (b0w ++ (b1w ++ (b2w ++ (b3w))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq))))
-    718518038939609987656497775 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active20, b1w_valid_active20, b2w_valid_active20, b3w_valid_active20⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq])
     (by decide +kernel)
@@ -626,9 +626,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active21 i = true → Ho
 private theorem mono : ∀ i, common i = true → active21 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active21 (wb18 ++ (wb19 ++ (wb20 ++ (wb21))))
+  checked_lin2_ge rows active21 (wb18 ++ (wb19 ++ (wb20 ++ (wb21))))
     (wb18q ++ (wb19q ++ (wb20q ++ (wb21q))))
-    532035524317281568290 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb18 wb18_valid_common, valid_mono rows mono wb19 wb19_valid_common, valid_mono rows mono wb20 wb20_valid_common, wb21_valid_active21⟩)
     (by simp only [pairs_append, wb18q_eq, wb19q_eq, wb20q_eq, wb21q_eq])
     (by decide +kernel)
@@ -656,9 +656,9 @@ private theorem b3w_scan_active22 : scanOk active22 rows.toList 0 b3w b3wq = tru
 private theorem b3w_valid_active22 : valid rows active22 b3w = true := (scan_valid_pairs rows active22 b3w b3wq b3w_scan_active22).1
 private theorem b3wq_eq : pairs rows b3w = b3wq := (scan_valid_pairs rows active22 b3w b3wq b3w_scan_active22).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active22 (b0w ++ (b1w ++ (b2w ++ (b3w))))
+  checked_lin2_ge rows active22 (b0w ++ (b1w ++ (b2w ++ (b3w))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq))))
-    1125246707527785243886676351 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active22, b1w_valid_active22, b2w_valid_active22, b3w_valid_active22⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq])
     (by decide +kernel)
@@ -668,9 +668,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active23 i = true → Ho
 private theorem mono : ∀ i, common i = true → active23 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active23 (wb18 ++ (wb19 ++ (wb20 ++ (wb21))))
+  checked_lin2_ge rows active23 (wb18 ++ (wb19 ++ (wb20 ++ (wb21))))
     (wb18q ++ (wb19q ++ (wb20q ++ (wb21q))))
-    532035524317281568290 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb18 wb18_valid_common, valid_mono rows mono wb19 wb19_valid_common, valid_mono rows mono wb20 wb20_valid_common, wb21_valid_active23⟩)
     (by simp only [pairs_append, wb18q_eq, wb19q_eq, wb20q_eq, wb21q_eq])
     (by decide +kernel)

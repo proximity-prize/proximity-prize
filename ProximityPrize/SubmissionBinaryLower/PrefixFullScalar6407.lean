@@ -149,7 +149,7 @@ theorem native_center_supply : NativeCenterSupply := by
 
 
 theorem protocol (labels : B6407TotalDegreeLabel.RemainingLabels) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_center labels native_center_supply
 
 end ProximityPrize.SubmissionBinaryLower.B6407PrefixProfile

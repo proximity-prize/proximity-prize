@@ -165,7 +165,7 @@ theorem labels_reduction (rest : RemainingLabels) : B6407GradedShear.CombinedRem
   · exact rest hq f lo hi seed ht outside stationary spatial charge notSquare notHigh notWide kind
       S P Az deg van many agree bad gap dense
 
-theorem protocol (labels : RemainingLabels) : ProtocolClaim 6407 78694863 268435456 :=
+theorem protocol (labels : RemainingLabels) : ProtocolClaim 6408 78705151 268435456 :=
   B6407GradedShear.combined_protocol (labels_reduction labels)
 
 

@@ -85,7 +85,7 @@ theorem profile_bounds_for_model {u : I→K} (F : ContactPoly K)
     have h := cap i
     rw [kd] at h ⊢
     omega
-  have t3 : 3*D.n3≤28072 := by
+  have t3 : 3*D.n3≤32012 := by
     rw [n3]
     exact (Nat.le_add_left _ _).trans alph
   exact ⟨D,wf,Fd,kd,v.property.2.2.1,feas,native_envelopes D feas t3⟩
@@ -134,7 +134,7 @@ structure CenterReceipt (u : I→K) (S : Finset (K[X])) (v : Counts) where
   fitNorm : ∀ P,(fits u P.val).card≤@dot J finite (raw P) (raw P)
   pair : ∀ P Q,P≠Q → @dot J finite (raw P) (raw Q)≤1048575
   cross : ∀ P,@dot J finite (raw P) center=referenceCross+
-    (p-3*t)*(((fits u P.val).card:ℝ)-1482349)
+    (p-3*t)*(((fits u P.val).card:ℝ)-1482269)
   bound : ∀ b,1048575-2*referenceCross+@dot J finite center center+
     multiplier b*((@Fintype.card J finite:ℝ)-2359047)≤elementary_envelope v.n0 v.n1 v.n3 v.W b
 
@@ -177,7 +177,7 @@ theorem strict_scalar_of_center (supply : NativeCenterSupply) :
       exact list_of_center r dual shell
 
 theorem protocol_of_center (labels : B6407TotalDegreeLabel.RemainingLabels)
-    (supply : NativeCenterSupply) : ProtocolClaim 6407 78694863 268435456 :=
+    (supply : NativeCenterSupply) : ProtocolClaim 6408 78705151 268435456 :=
   B6407PricedScalarProtocol.protocol_of_strict (B6407TotalDegreeLabel.labels_reduction labels)
     (strict_scalar_of_center supply)
 
@@ -219,7 +219,7 @@ theorem center_from_keys (ι : K→+*L) (u : I→K) (S : Finset (K[X])) (v : Cou
     (cu : ∀ j,|c j|≤2) (cl : ∀ i,0<c (origin i))
     (di : Fintype.card J≤100000000)
     (cross : ∀ P∈S,(∑ j,if eventMatches ι 1048575 places keys P j then c j else 0) =
-      μ+(p-3*t)*(((fits u P).card:ℝ)-1482349))
+      μ+(p-3*t)*(((fits u P).card:ℝ)-1482269))
     (receipts : ∀ b,1048575-2*μ+dot c c+
       multiplier b*((Fintype.card J:ℝ)-2359047)≤elementary_envelope v.n0 v.n1 v.n3 v.W b) :
     Nonempty (CenterReceipt u S v) := by
@@ -281,7 +281,7 @@ theorem center_from_keys (ι : K→+*L) (u : I→K) (S : Finset (K[X])) (v : Cou
     unfold dot
     simp only [raw,indicator_product,indicator_sum]
     exact_mod_cast hi
-  have cr (P : S) : dot (raw P) c=μ+(p-3*t)*(((fits u P.val).card:ℝ)-1482349) := by
+  have cr (P : S) : dot (raw P) c=μ+(p-3*t)*(((fits u P.val).card:ℝ)-1482269) := by
     rw [←cross P.val P.property]
     unfold dot
     apply Finset.sum_congr rfl
@@ -366,7 +366,7 @@ theorem center_from_blocks (ι : K→+*L) (u : I→K) (S : Finset (K[X])) (v : C
   let c (j : J) := (B j.1).center j.2
   let sumShift := ∑ s,(B s).shift
   let H : ℝ := (v.W:ℝ)-1048575+1
-  let μ : ℝ := t*H+(p-3*t)*1482349+sumShift
+  let μ : ℝ := t*H+(p-3*t)*1482269+sumShift
   have unique : Function.Injective (fun j : J => (places j,keys j)) := by
     rintro ⟨s,i⟩ ⟨q,j⟩ e
     have eq : s=q := whereAt.injective (congrArg Prod.fst e)
@@ -388,7 +388,7 @@ theorem center_from_blocks (ι : K→+*L) (u : I→K) (S : Finset (K[X])) (v : C
     omega
   have cross (P : K[X]) (hP : P∈S) :
       (∑ j : J,if eventMatches ι 1048575 places keys P j then c j else 0) =
-        μ+(p-3*t)*(((fits u P).card:ℝ)-1482349) := by
+        μ+(p-3*t)*(((fits u P).card:ℝ)-1482269) := by
     rw [Fintype.sum_sigma]
     have e (s : V) : (∑ j : (B s).keys,
         if eventMatches ι 1048575 places keys P ⟨s,j⟩ then c ⟨s,j⟩ else 0)=

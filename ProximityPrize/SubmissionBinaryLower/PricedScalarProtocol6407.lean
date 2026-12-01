@@ -85,7 +85,7 @@ def OutsideStressScalar : Prop :=
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 → B6407UniformProtocol.Outside f → ¬ B6407SpatialStationary.SpatialStationary f →
     B6407ScalarShell.SmallAlphabet F₀ f → ¬B6407RegularMissProtocol.UniformEven F₀ f → ¬B6407UniformUpperScalar.UpperUniform f → ¬B6407AdaptiveScalar.Covered f → ¬B6407RectangularScalar.CappedRegular F₀ f → ¬SmallDenominator F₀ f → ¬B6407WideDenominatorProtocol.Covered F₀ f → ¬StressProfile F₀ f →
     ∀ (S : Finset (K[X])) (anchor : K[X]),
-      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤578 →
+      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤660 →
       (∀ P∈S,P.natDegree≤wY) → (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,B6407ScalarShell.LowFits u P) →
       (∀ P∈S,evalContact F₀ P=0) → (∀ P∈S,G_val f.WF f.k (fits u P)<20972) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (fits u P)) → False
@@ -171,7 +171,7 @@ theorem scalar_list_of_strict (strict : B6407Density.StrictScalarOnAt LowFactorC
 
 theorem protocol_of_strict (labels : B6407RectangularLabel.RemainingLabels)
     (scalar : B6407Density.StrictScalarOnAt LowFactorCap LowFits) :
-    ProtocolClaim 6407 78694863 268435456 := by
+    ProtocolClaim 6408 78705151 268435456 := by
   have label : B6407SpatialStationary.RemainingLabels :=
     B6407LabelAlphabet.labels_reduction (B6407RectangularLabel.labels_reduction labels)
   have strict : B6407Density.StrictLabels := B6407UniformProtocol.labels_reduction
@@ -180,13 +180,13 @@ theorem protocol_of_strict (labels : B6407RectangularLabel.RemainingLabels)
     B6407HardFactorResidual.of_remaining (B6407Density.labels_reduction strict)
   have factors : B6407FactorAssembly.PositiveFactorCount := B6407FactorCases.positive
     (B6407LinearSplit.linear_of_hard linear) B6407QuadraticCase.quadratic
-  exact B6407Protocol.protocolClaim6407_of_lineAndList
+  exact B6407Protocol.protocolClaim6408_of_lineAndList
     (mcaCap:=18400000000000000000) (listCap:=ListCap)
     (by decide) (by decide) (B6407FactorAssembly.line_bound_of_factors factors) (scalar_list_of_strict scalar)
 
 theorem protocol (labels : B6407RectangularLabel.RemainingLabels)
     (outside : OutsideStressScalar) (stress : StressList) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_strict labels (strict_scalar outside stress)
 
 end ProximityPrize.SubmissionBinaryLower.B6407PricedScalarProtocol

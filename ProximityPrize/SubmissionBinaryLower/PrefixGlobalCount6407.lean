@@ -28,7 +28,7 @@ combinatorial count. -/
 theorem native_prefix_count_from_places (ι : K→+*L) (u : I→K) (S : Finset (K[X]))
     (WF : ℕ) (lower : 5504993≤WF) (upper : WF≤5511879)
     (degree : ∀ P∈S,P.natDegree≤1048575)
-    (shell : ∀ P∈S,1482349≤(fits u P).card ∧ (fits u P).card≤1482749)
+    (shell : ∀ P∈S,1482269≤(fits u P).card ∧ (fits u P).card≤1482749)
     (places : Finset (Option L)) (events : places→List (Event L))
     (distinct : ∀ b,(events b).Pairwise (fun a c => a.1≠c.1))
     (pos : ∀ b,∀ e∈events b,0<e.2)

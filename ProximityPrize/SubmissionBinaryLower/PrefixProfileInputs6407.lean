@@ -26,7 +26,7 @@ def Counts.gap (v : Counts) : ℤ := (v.W:ℤ)-1048574-v.a1-3*v.a2-5*v.a3+v.a0
 def Counts.feasible (v : Counts) : Prop :=
   v.n0+v.n1+v.n2+v.n3=2097152 ∧
   v.a0≤v.n0 ∧ v.a1≤v.n1 ∧ v.a2≤v.n2 ∧ v.a3=v.n3 ∧ v.nt=0 ∧
-  1482349≤v.a0+v.a1+v.a2+v.a3 ∧ v.a0+v.a1+v.a2+v.a3≤1482749 ∧
+  1482269≤v.a0+v.a1+v.a2+v.a3 ∧ v.a0+v.a1+v.a2+v.a3≤1482749 ∧
   0≤v.gap ∧ v.gap≤20971 ∧
   2*(v.W:ℤ)-6*1048575+2≤v.a1+2*v.a2+4*v.a3+v.n2+2*v.n3 ∧
   11009985+3*v.n2≤2*v.W+3*2097152 ∧
@@ -55,7 +55,7 @@ theorem common_rows_valid {n : ℕ} (all : 9<n) (v : Counts) (x : Fin n→ℚ)
   rcases h with ⟨_,_,_,_,a3,nt,al,au,gl,gu,dense,aff,_,_⟩
   have a3q : (v.a3:ℚ)=v.n3 := by exact_mod_cast a3
   have ntq : (v.nt:ℚ)=0 := by exact_mod_cast nt
-  have alq : (1482349:ℚ)≤v.a0+v.a1+v.a2+v.a3 := by exact_mod_cast al
+  have alq : (1482269:ℚ)≤v.a0+v.a1+v.a2+v.a3 := by exact_mod_cast al
   have auq : (v.a0:ℚ)+v.a1+v.a2+v.a3≤1482749 := by exact_mod_cast au
   have glq : (0:ℚ)≤(v.W:ℚ)-1048574-v.a1-3*v.a2-5*v.a3+v.a0 := by
     unfold Counts.gap at gl
@@ -99,7 +99,7 @@ theorem escapePoint_nonneg (v : Counts) (j : Fin 10) : 0≤escapePoint v j := by
   fin_cases j <;> simp [escapePoint] <;> positivity
 
 theorem escapePoint_sat (v : Counts) (h : v.feasible)
-    (three : 3*v.n3≤28072) (esc : 48*v.n2+80*1048575≤32*v.W+20) :
+    (three : 3*v.n3≤32012) (esc : 48*v.n2+80*1048575≤32*v.W+20) :
     ∀ r∈escapeSource.toList,lhs r (escapePoint v)≤r.bound := by
   intro r hr
   have hcopy := h
@@ -110,7 +110,7 @@ theorem escapePoint_sat (v : Counts) (h : v.feasible)
   have p2 : (v.a2:ℚ)≤v.n2 := by exact_mod_cast a2
   have p3 : (v.a3:ℚ)=v.n3 := by exact_mod_cast a3
   have lq : (5242874:ℚ)≤v.W := by exact_mod_cast lo
-  have t3 : 3*(v.n3:ℚ)≤28072 := by exact_mod_cast three
+  have t3 : 3*(v.n3:ℚ)≤32012 := by exact_mod_cast three
   have tE : 48*(v.n2:ℚ)+80*1048575≤32*v.W+20 := by exact_mod_cast esc
   simp only [escapeSource,Array.toList_append,List.mem_append] at hr
   rcases hr with (h₀ | h₁) | h₂

@@ -77,9 +77,9 @@ theorem native_feasible (D : KerD45Data) (cap : ∀ i,D.k i≤3)
   have dens := native_density D cap
   rw [dens] at density
   have az := D.hAz_card
-  change 1482349≤D.Az.card at az
+  change 1482269≤D.Az.card at az
   change D.n0+D.n1+D.n2+D.n3=2097152 ∧ _ ∧ _ ∧ _ ∧ D.a3=D.n3 ∧ D.nt=0 ∧
-    1482349≤D.a0+D.a1+D.a2+D.a3 ∧ D.a0+D.a1+D.a2+D.a3≤1482749 ∧
+    1482269≤D.a0+D.a1+D.a2+D.a3 ∧ D.a0+D.a1+D.a2+D.a3≤1482749 ∧
     0≤(countsOf D).gap ∧ (countsOf D).gap≤20971 ∧
     2*(D.W_F:ℤ)-6*1048575+2≤D.a1+2*D.a2+4*D.a3+D.n2+2*D.n3 ∧
     11009985+3*D.n2≤2*D.W_F+3*2097152 ∧ 5242874≤D.W_F ∧ (D.W_F:ℚ)/1048575≤28/5
@@ -111,7 +111,7 @@ private theorem native_point_bound (D : KerD45Data) (h : (countsOf D).feasible)
   exact lhs_implies_envelope size _ _ coords s (checked_le _ s snd x nn all)
 
 private theorem escape_point_bound (D : KerD45Data) (h : (countsOf D).feasible)
-    (e : EscapeUZero D) (three : 3*D.n3≤28072) (s : Bool) :
+    (e : EscapeUZero D) (three : 3*D.n3≤32012) (s : Bool) :
     envelope D.n0 D.n1 D.n3 D.W_F s≤458 := by
   let v := countsOf D
   have t := B6407UniformEscape.escape_affine D e
@@ -124,7 +124,7 @@ private theorem escape_point_bound (D : KerD45Data) (h : (countsOf D).feasible)
 
 /-- Apply the two checked affine certificates to the actual native branch.
 The fit coordinates are those of the same witness used by the row proof. -/
-theorem native_envelopes (D : KerD45Data) (h : (countsOf D).feasible) (three : 3*D.n3≤28072) :
+theorem native_envelopes (D : KerD45Data) (h : (countsOf D).feasible) (three : 3*D.n3≤32012) :
     ∀ s : Bool,envelope D.n0 D.n1 D.n3 D.W_F s≤458 := by
   intro s
   rcases h with ⟨a,b,c,d,e,f,g,j,gl,k,l,m,n,z⟩

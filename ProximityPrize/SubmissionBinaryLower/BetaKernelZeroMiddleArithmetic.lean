@@ -38,8 +38,8 @@ theorem holds6 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(1 : ℚ)) 
   norm_num [row6, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row7 : Row := ⟨(.node 1482349 (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero))) (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero)))), .le⟩
-theorem holds7 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x 11)) + ((-(2097152 : ℚ)) * (x 12)) + ((-(2097152 : ℚ)) * (x 13)) + ((-(2097152 : ℚ)) * (x 14))) ≤ (-(1482349 : ℚ)))) : row7.Holds x := by
+def row7 : Row := ⟨(.node 1482269 (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero))) (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero)))), .le⟩
+theorem holds7 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x 11)) + ((-(2097152 : ℚ)) * (x 12)) + ((-(2097152 : ℚ)) * (x 13)) + ((-(2097152 : ℚ)) * (x 14))) ≤ (-(1482269 : ℚ)))) : row7.Holds x := by
   norm_num [row7, Row.Holds, Form.eval, one]
   linarith only [h]
 
@@ -309,8 +309,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h19 : row19.Holds x)
     (h20 : row20.Holds x)
     : False := by
-  apply positive_constant x one 34806664671678 (by decide)
-  apply checked_nonpos inputs (fun j => j < 21) weights (.node 34806664671678 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 34806468937678 (by decide)
+  apply checked_nonpos inputs (fun j => j < 21) weights (.node 34806468937678 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -363,8 +363,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h19 : row19.Holds x)
     (h20 : row20.Holds x)
     : False := by
-  apply positive_constant x one 2457420312990 (by decide)
-  apply checked_nonpos inputs (fun j => j < 21) weights (.node 2457420312990 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2457168654990 (by decide)
+  apply checked_nonpos inputs (fun j => j < 21) weights (.node 2457168654990 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -692,8 +692,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h18 : row19.Holds x)
     (h19 : row20.Holds x)
     : False := by
-  apply positive_constant x one 8262347107530 (by decide)
-  apply checked_nonpos inputs (fun j => j < 20) weights (.node 8262347107530 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 8262263221530 (by decide)
+  apply checked_nonpos inputs (fun j => j < 20) weights (.node 8262263221530 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -744,8 +744,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h18 : row19.Holds x)
     (h19 : row20.Holds x)
     : False := by
-  apply positive_constant x one 8262347107530 (by decide)
-  apply checked_nonpos inputs (fun j => j < 20) weights (.node 8262347107530 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 8262263221530 (by decide)
+  apply checked_nonpos inputs (fun j => j < 20) weights (.node 8262263221530 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -844,8 +844,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h20 : row19.Holds x)
     (h21 : row20.Holds x)
     : False := by
-  apply positive_constant x one 2457105740490 (by decide)
-  apply checked_nonpos inputs (fun j => j < 22) weights (.node 2457105740490 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2456854082490 (by decide)
+  apply checked_nonpos inputs (fun j => j < 22) weights (.node 2456854082490 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1183,8 +1183,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h19 : row19.Holds x)
     (h20 : row20.Holds x)
     : False := by
-  apply positive_constant x one 8261717962530 (by decide)
-  apply checked_nonpos inputs (fun j => j < 21) weights (.node 8261717962530 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 8261634076530 (by decide)
+  apply checked_nonpos inputs (fun j => j < 21) weights (.node 8261634076530 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1237,8 +1237,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h19 : row19.Holds x)
     (h20 : row20.Holds x)
     : False := by
-  apply positive_constant x one 8261717962530 (by decide)
-  apply checked_nonpos inputs (fun j => j < 21) weights (.node 8261717962530 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 8261634076530 (by decide)
+  apply checked_nonpos inputs (fun j => j < 21) weights (.node 8261634076530 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1657,8 +1657,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row20.Holds x)
     : False := by
-  apply positive_constant x one 1536877750680 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1536877750680 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 1536860973480 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1536860973480 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1707,8 +1707,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row20.Holds x)
     : False := by
-  apply positive_constant x one 1536877750680 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1536877750680 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 1536860973480 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1536860973480 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j

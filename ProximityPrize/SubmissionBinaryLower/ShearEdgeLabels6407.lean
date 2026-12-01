@@ -80,7 +80,7 @@ theorem labels_reduction (rest : RemainingLabels) : B6407QuarticPencil.Remaining
   · exact rest hq f lo hi seed ht outside stationary spatial charge notSquare notHigh notWide notZero
       notPencil cut S P Az deg van many agree bad gap dense
 
-theorem protocol (labels : RemainingLabels) : ProtocolClaim 6407 78694863 268435456 :=
+theorem protocol (labels : RemainingLabels) : ProtocolClaim 6408 78705151 268435456 :=
   B6407QuarticPencil.protocol (labels_reduction labels)
 
 end ProximityPrize.SubmissionBinaryLower.B6407ShearEdge

@@ -185,7 +185,7 @@ theorem labels_of_native_pricing (pricing : NativeRepresentativePricing) :
   change S.card≤available f
   omega
 
-theorem protocol (pricing : NativeRepresentativePricing) : ProtocolClaim 6407 78694863 268435456 :=
+theorem protocol (pricing : NativeRepresentativePricing) : ProtocolClaim 6408 78705151 268435456 :=
   B6407ZeroP0Protocol.protocol (labels_of_native_pricing pricing)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

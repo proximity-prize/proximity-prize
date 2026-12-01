@@ -169,10 +169,10 @@ theorem high_fit_list_over {L : Type*} [Field L] (ι : K→+*L)
     (x : J↪L) (u : I→K) (v : J→L)
     (apart : ∀ i j,ι (BinaryIRSProfile.domain i)≠x j)
     (n r : ℕ) (nJ : Fintype.card J=n) (np : 0<n) (nmax : n≤267126)
-    (vp : 0<variance 2097152 n 1482349 r)
-    (math : (1048575:ℝ)≤mean 2097152 n 1482349 r ∨
-      ((2097152+n:ℕ):ℝ)*(1048575-mean 2097152 n 1482349 r)^2 ≤
-        (33/20:ℝ)^2*(variance 2097152 n 1482349 r)^2)
+    (vp : 0<variance 2097152 n 1482269 r)
+    (math : (1048575:ℝ)≤mean 2097152 n 1482269 r ∨
+      ((2097152+n:ℕ):ℝ)*(1048575-mean 2097152 n 1482269 r)^2 ≤
+        (33/20:ℝ)^2*(variance 2097152 n 1482269 r)^2)
     (S : Finset (K[X])) (pd : ∀ P∈S,P.natDegree≤wY)
     (pa : ∀ P∈S,A≤(fits u P).card)
     (pe : ∀ P∈S,r≤(exteriorFitsOver ι x v P).card) :
@@ -188,7 +188,7 @@ theorem high_fit_list_over {L : Type*} [Field L] (ι : K→+*L)
     have full := combined_overlap_over ι x u v apart P.val Q.val (pd _ P.property) (pd _ Q.property) hn
     exact (Nat.add_le_add (Finset.card_le_card (Finset.inter_subset_inter (ss P) (ss Q)))
       (Finset.card_le_card (Finset.inter_subset_inter (tt P) (tt Q)))).trans full
-  have out := count_of_subsets s t 2097152 n 1482349 r 1048575 hN nJ np (by omega)
+  have out := count_of_subsets s t 2097152 n 1482269 r 1048575 hN nJ np (by omega)
     (by omega) (by decide) hsCard htCard overlap vp math
   simpa only [Fintype.card_coe] using out
 
@@ -209,10 +209,10 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
 def HighArithmetic (n r : ℕ) : Prop :=
-  0<n ∧ n≤267126 ∧ 0<variance 2097152 n 1482349 r ∧
-    ((1048575:ℝ)≤mean 2097152 n 1482349 r ∨
-      ((2097152+n:ℕ):ℝ)*(1048575-mean 2097152 n 1482349 r)^2 ≤
-        (33/20:ℝ)^2*(variance 2097152 n 1482349 r)^2)
+  0<n ∧ n≤267126 ∧ 0<variance 2097152 n 1482269 r ∧
+    ((1048575:ℝ)≤mean 2097152 n 1482269 r ∨
+      ((2097152+n:ℕ):ℝ)*(1048575-mean 2097152 n 1482269 r)^2 ≤
+        (33/20:ℝ)^2*(variance 2097152 n 1482269 r)^2)
 
 /-- The shared high-fit cutoff intervals and original exterior-node counts. -/
 def highCells : List (ℕ×ℕ×ℕ×ℕ) :=

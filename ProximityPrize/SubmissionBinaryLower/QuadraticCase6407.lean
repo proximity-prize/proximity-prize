@@ -287,7 +287,7 @@ theorem quadratic : QuadraticCount := by
   obtain ⟨c,ec,_⟩ := (mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W) (s:=2) (by decide) F).mp ⟨dF,hd.le,le_rfl⟩
   have hW : (W:ℚ)/(wY:ℚ)≤51/2 := by
     rw [div_le_iff₀ (by decide : (0:ℚ)<wY)]
-    have hc : (W:ℚ)≤26682281 := by exact_mod_cast hw
+    have hc : (W:ℚ)≤26680841 := by exact_mod_cast hw
     norm_num [wY]; linarith
   have cost := deg2_factor_card_le u₀ u₁ hW le_rfl c (ec ▸ hirr) (ec ▸ dF)
     (ec ▸ B6401Main.irreducible_liftCRat_of_irred hirr (by omega)) (ec ▸ hd)

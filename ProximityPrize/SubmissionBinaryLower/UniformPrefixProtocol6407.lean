@@ -30,7 +30,7 @@ def OutsideUniformScalar : Prop :=
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 → B6407UniformProtocol.Outside f → ¬ B6407SpatialStationary.SpatialStationary f →
     B6407ScalarShell.SmallAlphabet F₀ f → ¬B6407RegularMissProtocol.UniformEven F₀ f → ¬B6407UniformUpperScalar.UpperUniform f → ¬B6407AdaptiveScalar.Covered f → ¬B6407RectangularScalar.CappedRegular F₀ f → ¬SmallDenominator F₀ f → ¬B6407WideDenominatorProtocol.Covered F₀ f → ¬UniformRegular F₀ f →
     ∀ (S : Finset (K[X])) (anchor : K[X]),
-      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤578 →
+      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤660 →
       (∀ P∈S,P.natDegree≤wY) → (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,B6407ScalarShell.LowFits u P) →
       (∀ P∈S,evalContact F₀ P=0) → (∀ P∈S,G_val f.WF f.k (fits u P)<20972) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (fits u P)) → False
@@ -92,7 +92,7 @@ theorem strict_scalar (outside : OutsideUniformScalar) :
   · exact (strict_outside outside F₀ f lift lo hi res covered S deg many roots gap dense shell).trans (by decide)
 
 theorem protocol (labels : B6407TotalDegreeLabel.RemainingLabels)
-    (outside : OutsideUniformScalar) : ProtocolClaim 6407 78694863 268435456 :=
+    (outside : OutsideUniformScalar) : ProtocolClaim 6408 78705151 268435456 :=
   B6407PricedScalarProtocol.protocol_of_strict (B6407TotalDegreeLabel.labels_reduction labels)
     (strict_scalar outside)
 

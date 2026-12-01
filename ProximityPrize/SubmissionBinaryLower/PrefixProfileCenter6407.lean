@@ -200,7 +200,7 @@ profile geometry. A nonpositive overlap needs no uniform norm lower bound. -/
 theorem profile_gram_count (x : U→I→ℝ) (B : ℝ)
     (big : 2097152≤Fintype.card I) (small : Fintype.card I≤100000000)
     (nPos : ∀ u,0<dot (x u) (x u))
-    (nLow : 0<B → ∀ u,(433374:ℝ)≤dot (x u) (x u))
+    (nLow : 0<B → ∀ u,(433214:ℝ)≤dot (x u) (x u))
     (nHigh : ∀ u,dot (x u) (x u)≤9*(Fintype.card I:ℝ))
     (overlap : ∀ u v,u≠v → dot (x u) (x v)≤B)
     (a : B≤458)
@@ -220,17 +220,17 @@ theorem profile_gram_count (x : U→I→ℝ) (B : ℝ)
     change dot (x v) (x v)/(Real.sqrt (dot (x v) (x v)))^2=1
     rw [Real.sq_sqrt (nPos v).le,div_self (nPos v).ne']
   have ratio (D K M : ℝ) (db : Real.sqrt (Fintype.card I)≤D)
-      (Kpos : 0<K) (limit : 0≤M) (bl : B≤K) (cap : D*K/433374≤M)
+      (Kpos : 0<K) (limit : 0≤M) (bl : B≤K) (cap : D*K/433214≤M)
       (v w : U) (ne : v≠w) :
       Real.sqrt (Fintype.card I)*dot (u v) (u w)≤M := by
     rw [dotnorm]
     have pos : 0<n v*n w := mul_pos (np v) (np w)
     by_cases ep : 0<B
-    · have lo (a : U) : Real.sqrt (433374:ℝ)≤n a := Real.sqrt_le_sqrt (nLow ep a)
-      have dd : (433374:ℝ)≤n v*n w := by
+    · have lo (a : U) : Real.sqrt (433214:ℝ)≤n a := Real.sqrt_le_sqrt (nLow ep a)
+      have dd : (433214:ℝ)≤n v*n w := by
         have e := mul_le_mul (lo v) (lo w) (Real.sqrt_nonneg _) (np v).le
         rwa [←pow_two,Real.sq_sqrt (by norm_num)] at e
-      have L : dot (x v) (x w)/(n v*n w)≤K/433374 := by
+      have L : dot (x v) (x w)/(n v*n w)≤K/433214 := by
         apply (div_le_div_iff₀ pos (by norm_num)).mpr
         exact (mul_le_mul_of_nonneg_right ((overlap v w ne).trans bl) (by norm_num)).trans
           (mul_le_mul_of_nonneg_left dd Kpos.le)
@@ -310,13 +310,13 @@ theorem count_from_common_center (raw : U→I→ℝ) (c : I→ℝ)
     (fits : U→ℕ) (μ β : ℝ)
     (big : 2097152≤Fintype.card I) (dim : Fintype.card I≤100000000)
     (beta : 0≤β ∧ β≤1)
-    (shell : ∀ u,1482349≤fits u ∧ fits u≤1482749)
+    (shell : ∀ u,1482269≤fits u ∧ fits u≤1482749)
     (raw01 : ∀ u j,raw u j=0 ∨ raw u j=1)
     (center : ∀ j,|c j|≤2)
     (distinct : ∀ u,∃ i,raw u i≠c i)
     (base_norm : ∀ u,(fits u:ℝ)≤dot (raw u) (raw u))
     (base_pair : ∀ u v,u≠v → dot (raw u) (raw v)≤1048575)
-    (cross : ∀ u,dot (raw u) c=μ+β*((fits u:ℝ)-1482349))
+    (cross : ∀ u,dot (raw u) c=μ+β*((fits u:ℝ)-1482269))
     (price : 1048575-2*μ+dot c c≤458)
     (priceD : 1048575-2*μ+dot c c+((Fintype.card I:ℝ)-2359047)/200≤458) :
     Fintype.card U≤19248242900000000 := by
@@ -346,8 +346,8 @@ theorem count_from_common_center (raw : U→I→ℝ) (c : I→ℝ)
     have I := Finset.single_le_sum
       (f := fun j => y u j*y u j) (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
     exact (mul_self_pos.mpr g).trans_le I
-  have lo (ub : 0<B) (u : U) : (433374:ℝ)≤dot (y u) (y u) := by
-    have lo : (1482349:ℝ)≤fits u := by exact_mod_cast (shell u).1
+  have lo (ub : 0<B) (u : U) : (433214:ℝ)≤dot (y u) (y u) := by
+    have lo : (1482269:ℝ)≤fits u := by exact_mod_cast (shell u).1
     have up : (fits u:ℝ)≤1482749 := by exact_mod_cast (shell u).2
     have z := mul_nonneg (sub_nonneg.mpr beta.2) (sub_nonneg.mpr lo)
     change 0<1048575-2*μ+dot c c at ub
@@ -355,8 +355,8 @@ theorem count_from_common_center (raw : U→I→ℝ) (c : I→ℝ)
     rw [centered_gram,cross]
     nlinarith only [z,ub,up,base_norm u]
   have pair (u v : U) (ne : u≠v) : dot (y u) (y v)≤B := by
-    have loU : (1482349:ℝ)≤fits u := by exact_mod_cast (shell u).1
-    have loV : (1482349:ℝ)≤fits v := by exact_mod_cast (shell v).1
+    have loU : (1482269:ℝ)≤fits u := by exact_mod_cast (shell u).1
+    have loV : (1482269:ℝ)≤fits v := by exact_mod_cast (shell v).1
     have un := mul_nonneg beta.1 (sub_nonneg.mpr loU)
     have vn := mul_nonneg beta.1 (sub_nonneg.mpr loV)
     unfold y B

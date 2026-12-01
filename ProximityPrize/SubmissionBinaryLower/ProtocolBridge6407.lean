@@ -196,10 +196,10 @@ theorem lambda_squaredCode_le_of_scalarList {L : ℕ} (hScalar : ScalarListBound
           rw [div_le_iff₀ (by norm_num)] at hdist
           rw [show ((2097152 : ℕ) : ℝ) = (N : ℝ) by norm_num [N], mul_comm] at hdist
           exact hdist
-        have hd_nat : hammingDist received c ≤ 614803 := by
-          have : (N : ℝ) * ((radNum : ℝ) / (radDen : ℝ)) < 614804 := by
+        have hd_nat : hammingDist received c ≤ 614883 := by
+          have : (N : ℝ) * ((radNum : ℝ) / (radDen : ℝ)) < 614884 := by
             norm_num [N, radNum, radDen]
-          have : hammingDist received c < 614804 := by exact_mod_cast (lt_of_le_of_lt hd_le this)
+          have : hammingDist received c < 614884 := by exact_mod_cast (lt_of_le_of_lt hd_le this)
           omega
         have hcard_ag : (Finset.univ.filter fun i : Idx => c i = received i).card =
             2097152 - hammingDist received c := by
@@ -223,12 +223,12 @@ theorem lambda_squaredCode_le_of_scalarList {L : ℕ} (hScalar : ScalarListBound
   omega
 
 
-theorem protocolClaim6407_of_lineAndList {mcaCap listCap : ℕ}
+theorem protocolClaim6408_of_lineAndList {mcaCap listCap : ℕ}
     (hpos : 0 < mcaCap + listCap)
     (hbudget : mcaCap + listCap ≤ 2 ^ 64)
     (hLine : LineExactAgreementBound BinaryIRSProfile.domain (wY + 1) A (mcaCap : ℝ))
     (hList : ScalarListBound listCap) :
-    ProtocolClaim 6407 radNum radDen where
+    ProtocolClaim 6408 radNum radDen where
   admissible := B6407Radius.admissible
   reduction := by
     have hLsmall : (listCap + 1) * listCap < Fintype.card Fld := by

@@ -25,7 +25,7 @@ def Profile.counts (a : Profile) : Fin 6→ℤ :=
 
 def planWidth (tag : Bool) (n : Fin 6→ℤ) : ℤ :=
   let p := selectedPlan tag
-  2*(p.base*1482349+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
+  2*(p.base*1482269+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
 
 def momentFormula (M : Fin 8→ℕ) (W T q h tau a : ℤ) : ℤ :=
   (W+a)*((T+1)*M 0-q*M 1-h*M 2)-(T+1)*M 3+q*M 4+h*M 5-

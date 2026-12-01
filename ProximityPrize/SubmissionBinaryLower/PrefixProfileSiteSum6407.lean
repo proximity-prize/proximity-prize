@@ -105,7 +105,7 @@ noncomputable def siteCenterBudget (j : Fin 4) (b : Bool) : ℝ :=
 
 theorem center_site_sum (n0 n1 n2 n3 W : ℕ) (mass : n0+n1+n2+n3=2097152)
     (b : Bool) :
-    1048575-2*(t*((W:ℝ)-1048575+1)+(p-3*t)*1482349)+
+    1048575-2*(t*((W:ℝ)-1048575+1)+(p-3*t)*1482269)+
       (t^2+multiplier b)*(9*(W:ℝ)-25*1048575+5)-multiplier b*2359047+
       (siteCenterBudget 0 b)*n0+(siteCenterBudget 1 b)*n1+
       (siteCenterBudget 2 b)*n2+(siteCenterBudget 3 b)*n3 =

@@ -23,7 +23,7 @@ theorem native_positive_beta_coverage : CorrectedCoverageAfterAlphaTerminal := b
   · exact Or.inl (native_higher_levels_payment hq f window gates gate S P Az native gap
       d low s p0 data G F (by omega) den red (stable z hz d) tangent alphabet)
 
-theorem native_protocol_6407 : ProtocolClaim 6407 78694863 268435456 :=
+theorem native_protocol_6407 : ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_corrected_after_alpha_terminal native_positive_beta_coverage
 
 

@@ -79,7 +79,7 @@ theorem coverage_after_first_discriminant_and_level_zero
   · exact h.1 pn nonsquare Tn flat qd ⟨p,Q,r,qn,p2,q2,r2,A,Ysf,B⟩
 
 theorem protocol_of_corrected_after_first_discriminant_and_level_zero
-    (core : CorrectedCoverageAfterFirstDiscriminantAndLevelZero) : ProtocolClaim 6407 78694863 268435456 :=
+    (core : CorrectedCoverageAfterFirstDiscriminantAndLevelZero) : ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_corrected_after_level_zero (coverage_after_first_discriminant_and_level_zero core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

@@ -104,7 +104,7 @@ theorem coverage_after_second_companion (core : CorrectedCoverageAfterSecondComp
       p Q r qn p2 q2 r2 On R T Tn normal A B Φzero unpaid).elim
 
 theorem protocol_of_corrected_after_second_companion (core : CorrectedCoverageAfterSecondCompanion) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_corrected_after_first_discriminant_and_level_zero (coverage_after_second_companion core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

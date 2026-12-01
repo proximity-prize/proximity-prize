@@ -10,7 +10,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 and the low-gap scalar-list estimate. -/
 theorem protocol_of_remaining
     (labels : B6407HardFactorResidual.RemainingLabels)
-    (list : B6407HardScalarResidual.RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
+    (list : B6407HardScalarResidual.RemainingScalar) : ProtocolClaim 6408 78705151 268435456 :=
   B6407HardReduction.protocol (B6407HardFactorResidual.of_remaining labels)
     (B6407HardScalarResidual.of_remaining list)
 

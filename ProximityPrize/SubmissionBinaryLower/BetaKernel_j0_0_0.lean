@@ -284,6 +284,60 @@ theorem checked_lin2 (rows : Array Row) (active : ℕ → Bool) (ws : Weights)
   subst hp
   exact checked_lin rows active ws c x hx input hc hv hl
 
+def linCheckGe : ℕ → List (ℤ × Form) → ℤ → Bool
+  | 0, ps, c => ps.isEmpty && decide (c ≤ 0)
+  | n + 1, ps, c =>
+    if ps.isEmpty then decide (c ≤ 0)
+    else decide (c ≤ rootSum ps) && linCheck n (children Form.odd ps) .zero &&
+      linCheck n (children Form.even ps) .zero
+
+theorem linCheckGe_zero_of_children (x : ℕ → ℚ) (ps : List (ℤ × Form)) (n : ℕ)
+    (hodd : linCheck n (children Form.odd ps) .zero = true)
+    (heven : linCheck n (children Form.even ps) .zero = true) :
+    wsum x ps = (rootSum ps : ℚ) * x 0 := by
+  rw [wsum_split]
+  have ho := linCheck_sound n _ .zero (fun i => x (2 * i + 1)) hodd
+  have he := linCheck_sound n _ .zero (fun i => x (2 * i + 2)) heven
+  rw [ho, he]
+  simp [Form.eval]
+
+theorem linCheckGe_sound : ∀ (n : ℕ) (ps : List (ℤ × Form)) (c : ℤ) (x : ℕ → ℚ),
+    0 ≤ x 0 → linCheckGe n ps c = true → (c : ℚ) * x 0 ≤ wsum x ps := by
+  intro n
+  induction n with
+  | zero =>
+    intro ps c x hx h
+    simp only [linCheckGe, Bool.and_eq_true, List.isEmpty_iff, decide_eq_true_eq] at h
+    rw [h.1]; simp [wsum]
+    have hc : (c : ℚ) ≤ 0 := by exact_mod_cast h.2
+    nlinarith
+  | succ n ih =>
+    intro ps c x hx h
+    simp only [linCheckGe] at h
+    split at h
+    · next he =>
+      rw [List.isEmpty_iff.mp he]
+      simp only [wsum]
+      have hc : (c : ℚ) ≤ 0 := by exact_mod_cast of_decide_eq_true h
+      nlinarith
+    · simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+      have hz := linCheckGe_zero_of_children x ps n h.1.2 h.2
+      have hroot : (c : ℚ) ≤ (rootSum ps : ℚ) := by exact_mod_cast h.1.1
+      rw [hz]
+      exact mul_le_mul_of_nonneg_right hroot hx
+
+theorem checked_lin2_ge (rows : Array Row) (active : ℕ → Bool) (ws : Weights)
+    (ps : List (ℤ × Form)) (c : ℤ) (x : ℕ → ℚ) (hx : x 0 = 1)
+    (input : ∀ i, active i = true → (sourceRow rows i).Holds x) (hc : 0 < c)
+    (hv : valid rows active ws = true) (hp : pairs rows ws = ps)
+    (hl : linCheckGe 64 ps c = true) : False := by
+  subst hp
+  have h1 := wsum_pairs_nonpos rows active ws x input hv
+  have hx0 : (0 : ℚ) ≤ x 0 := hx ▸ zero_le_one
+  have h2 := linCheckGe_sound 64 _ c x hx0 hl
+  rw [hx, mul_one] at h2
+  exact not_lt_of_ge (le_trans h2 h1) (by exact_mod_cast hc)
+
 def Form.beq : Form → Form → Bool
   | .zero, .zero => true
   | .node a l r, .node b l' r' => a == b && Form.beq l l' && Form.beq r r'
@@ -1315,7 +1369,7 @@ def r930 : Row := ⟨(n 0 (n 0 (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-1) z
 def r931 : Row := ⟨(n 0 (n 0 (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-1) z z)))))) z) z) (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n 1 z z))))))) z)), .le⟩
 def r932 : Row := ⟨(n 0 (n 0 (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-1) z z)))))) z) z) (n 0 (n 0 (n 0 z (n 0 (n 0 (n 0 (n 0 (n 0 (n 1 z z) z) z) z) z) z)) (n 0 z (n 0 (n 0 (n 0 (n 0 (n 0 (n (-1) z z) z) z) z) z) (n 0 z (n 0 z (n 0 z (n 1 z z))))))) z)), .le⟩
 def r933 : Row := ⟨(n 0 (n 0 z (n 0 (n 0 z (n 0 (n 0 (n 0 (n 0 (n 0 (n 1 z z) z) z) z) z) z)) z)) (n 0 (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-1) z z)))))) z) z)), .le⟩
-def r934 : Row := ⟨(n 1482349 (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-2097152) z z))))))) (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-2097152) z z)))))) z)) (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-2097152) z z))))))) (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-2097152) z z)))))) z))), .le⟩
+def r934 : Row := ⟨(n 1482269 (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-2097152) z z))))))) (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-2097152) z z)))))) z)) (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-2097152) z z))))))) (n 0 (n 0 z (n 0 z (n 0 z (n 0 z (n 0 z (n (-2097152) z z)))))) z))), .le⟩
 def r935 : Row := ⟨(n 0 z (n 0 z (n 0 (n 0 z (n 0 (n 0 (n 0 (n 0 (n 0 (n 1 z z) z) z) z) z) (n 0 z (n 0 z (n 0 z (n (-1) z z)))))) z))), .le⟩
 def r936 : Row := ⟨(n 0 (n 0 (n 0 z (n 0 z (n 0 (n 0 (n 0 (n 0 (n 0 (n 1 z z) z) z) z) z) (n 0 z (n 0 z (n 0 z (n (-1) z z))))))) z) z), .le⟩
 def r937 : Row := ⟨(n 0 z (n 0 (n 0 z (n 0 z (n 0 (n 0 (n 0 (n 0 (n 0 (n 1 z z) z) z) z) z) (n 0 z (n 0 z (n 0 z (n (-1) z z))))))) z)), .le⟩
@@ -1822,9 +1876,9 @@ private theorem b27wq_eq : pairs rows b27w = b27wq := (scan_valid_pairs rows act
 private theorem mono : ∀ i, common i = true → active0_0 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active0_0 (wb0 ++ (wb1 ++ (wb2 ++ (wb3 ++ (wb4 ++ (wb5 ++ (wb6 ++ (wb7 ++ (wb8 ++ (wb9 ++ (wb10 ++ (wb11 ++ (wb12 ++ (wb13 ++ (wb14 ++ (wb15 ++ (wb16 ++ (wb17 ++ (wb18 ++ (wb19 ++ (wb20 ++ (wb21 ++ (wb22 ++ (wb23 ++ (wb24 ++ (wb25 ++ (wb26 ++ (b27w ++ (wb27 ++ (wb28))))))))))))))))))))))))))))))
+  checked_lin2_ge rows active0_0 (wb0 ++ (wb1 ++ (wb2 ++ (wb3 ++ (wb4 ++ (wb5 ++ (wb6 ++ (wb7 ++ (wb8 ++ (wb9 ++ (wb10 ++ (wb11 ++ (wb12 ++ (wb13 ++ (wb14 ++ (wb15 ++ (wb16 ++ (wb17 ++ (wb18 ++ (wb19 ++ (wb20 ++ (wb21 ++ (wb22 ++ (wb23 ++ (wb24 ++ (wb25 ++ (wb26 ++ (b27w ++ (wb27 ++ (wb28))))))))))))))))))))))))))))))
     (wb0q ++ (wb1q ++ (wb2q ++ (wb3q ++ (wb4q ++ (wb5q ++ (wb6q ++ (wb7q ++ (wb8q ++ (wb9q ++ (wb10q ++ (wb11q ++ (wb12q ++ (wb13q ++ (wb14q ++ (wb15q ++ (wb16q ++ (wb17q ++ (wb18q ++ (wb19q ++ (wb20q ++ (wb21q ++ (wb22q ++ (wb23q ++ (wb24q ++ (wb25q ++ (wb26q ++ (b27wq ++ (wb27q ++ (wb28q))))))))))))))))))))))))))))))
-    7588434177693120 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, valid_mono rows mono wb1 wb1_valid_common, valid_mono rows mono wb2 wb2_valid_common, valid_mono rows mono wb3 wb3_valid_common, valid_mono rows mono wb4 wb4_valid_common, valid_mono rows mono wb5 wb5_valid_common, valid_mono rows mono wb6 wb6_valid_common, valid_mono rows mono wb7 wb7_valid_common, valid_mono rows mono wb8 wb8_valid_common, valid_mono rows mono wb9 wb9_valid_common, valid_mono rows mono wb10 wb10_valid_common, valid_mono rows mono wb11 wb11_valid_common, valid_mono rows mono wb12 wb12_valid_common, valid_mono rows mono wb13 wb13_valid_common, valid_mono rows mono wb14 wb14_valid_common, valid_mono rows mono wb15 wb15_valid_common, valid_mono rows mono wb16 wb16_valid_common, valid_mono rows mono wb17 wb17_valid_common, valid_mono rows mono wb18 wb18_valid_common, valid_mono rows mono wb19 wb19_valid_common, valid_mono rows mono wb20 wb20_valid_common, valid_mono rows mono wb21 wb21_valid_common, valid_mono rows mono wb22 wb22_valid_common, valid_mono rows mono wb23 wb23_valid_common, valid_mono rows mono wb24 wb24_valid_common, valid_mono rows mono wb25 wb25_valid_common, valid_mono rows mono wb26 wb26_valid_common, b27w_valid_active0_0, valid_mono rows mono wb27 wb27_valid_common, wb28_valid_active0_0⟩)
     (by simp only [pairs_append, wb0q_eq, wb1q_eq, wb2q_eq, wb3q_eq, wb4q_eq, wb5q_eq, wb6q_eq, wb7q_eq, wb8q_eq, wb9q_eq, wb10q_eq, wb11q_eq, wb12q_eq, wb13q_eq, wb14q_eq, wb15q_eq, wb16q_eq, wb17q_eq, wb18q_eq, wb19q_eq, wb20q_eq, wb21q_eq, wb22q_eq, wb23q_eq, wb24q_eq, wb25q_eq, wb26q_eq, b27wq_eq, wb27q_eq, wb28q_eq])
     (by decide +kernel)
@@ -1850,9 +1904,9 @@ private theorem b27wq_eq : pairs rows b27w = b27wq := (scan_valid_pairs rows act
 private theorem mono : ∀ i, common i = true → active0_1 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active0_1 (wb0 ++ (wb1 ++ (wb2 ++ (wb3 ++ (wb4 ++ (b5w ++ (b6w ++ (wb7 ++ (wb8 ++ (wb9 ++ (wb10 ++ (wb11 ++ (wb12 ++ (wb13 ++ (wb14 ++ (wb15 ++ (wb16 ++ (wb17 ++ (wb18 ++ (wb19 ++ (wb20 ++ (wb21 ++ (wb22 ++ (wb23 ++ (wb24 ++ (wb25 ++ (wb26 ++ (b27w ++ (wb27 ++ (wb28))))))))))))))))))))))))))))))
+  checked_lin2_ge rows active0_1 (wb0 ++ (wb1 ++ (wb2 ++ (wb3 ++ (wb4 ++ (b5w ++ (b6w ++ (wb7 ++ (wb8 ++ (wb9 ++ (wb10 ++ (wb11 ++ (wb12 ++ (wb13 ++ (wb14 ++ (wb15 ++ (wb16 ++ (wb17 ++ (wb18 ++ (wb19 ++ (wb20 ++ (wb21 ++ (wb22 ++ (wb23 ++ (wb24 ++ (wb25 ++ (wb26 ++ (b27w ++ (wb27 ++ (wb28))))))))))))))))))))))))))))))
     (wb0q ++ (wb1q ++ (wb2q ++ (wb3q ++ (wb4q ++ (b5wq ++ (b6wq ++ (wb7q ++ (wb8q ++ (wb9q ++ (wb10q ++ (wb11q ++ (wb12q ++ (wb13q ++ (wb14q ++ (wb15q ++ (wb16q ++ (wb17q ++ (wb18q ++ (wb19q ++ (wb20q ++ (wb21q ++ (wb22q ++ (wb23q ++ (wb24q ++ (wb25q ++ (wb26q ++ (b27wq ++ (wb27q ++ (wb28q))))))))))))))))))))))))))))))
-    7588434177693120 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, valid_mono rows mono wb1 wb1_valid_common, valid_mono rows mono wb2 wb2_valid_common, valid_mono rows mono wb3 wb3_valid_common, valid_mono rows mono wb4 wb4_valid_common, b5w_valid_active0_1, b6w_valid_active0_1, valid_mono rows mono wb7 wb7_valid_common, valid_mono rows mono wb8 wb8_valid_common, valid_mono rows mono wb9 wb9_valid_common, valid_mono rows mono wb10 wb10_valid_common, valid_mono rows mono wb11 wb11_valid_common, valid_mono rows mono wb12 wb12_valid_common, valid_mono rows mono wb13 wb13_valid_common, valid_mono rows mono wb14 wb14_valid_common, valid_mono rows mono wb15 wb15_valid_common, valid_mono rows mono wb16 wb16_valid_common, valid_mono rows mono wb17 wb17_valid_common, valid_mono rows mono wb18 wb18_valid_common, valid_mono rows mono wb19 wb19_valid_common, valid_mono rows mono wb20 wb20_valid_common, valid_mono rows mono wb21 wb21_valid_common, valid_mono rows mono wb22 wb22_valid_common, valid_mono rows mono wb23 wb23_valid_common, valid_mono rows mono wb24 wb24_valid_common, valid_mono rows mono wb25 wb25_valid_common, valid_mono rows mono wb26 wb26_valid_common, b27w_valid_active0_1, valid_mono rows mono wb27 wb27_valid_common, wb28_valid_active0_1⟩)
     (by simp only [pairs_append, wb0q_eq, wb1q_eq, wb2q_eq, wb3q_eq, wb4q_eq, b5wq_eq, b6wq_eq, wb7q_eq, wb8q_eq, wb9q_eq, wb10q_eq, wb11q_eq, wb12q_eq, wb13q_eq, wb14q_eq, wb15q_eq, wb16q_eq, wb17q_eq, wb18q_eq, wb19q_eq, wb20q_eq, wb21q_eq, wb22q_eq, wb23q_eq, wb24q_eq, wb25q_eq, wb26q_eq, b27wq_eq, wb27q_eq, wb28q_eq])
     (by decide +kernel)
@@ -1863,9 +1917,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active1_0 i = true → H
 private theorem mono : ∀ i, common i = true → active1_0 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active1_0 (wb29 ++ (wb1 ++ (wb2 ++ (wb3 ++ (wb4 ++ (wb5 ++ (wb6 ++ (wb7 ++ (wb8 ++ (wb9 ++ (wb10 ++ (wb11 ++ (wb12 ++ (wb13 ++ (wb14 ++ (wb15 ++ (wb16 ++ (wb17 ++ (wb18 ++ (wb19 ++ (wb20 ++ (wb21 ++ (wb22 ++ (wb23 ++ (wb24 ++ (wb25 ++ (wb26 ++ (wb30 ++ (wb27 ++ (wb31))))))))))))))))))))))))))))))
+  checked_lin2_ge rows active1_0 (wb29 ++ (wb1 ++ (wb2 ++ (wb3 ++ (wb4 ++ (wb5 ++ (wb6 ++ (wb7 ++ (wb8 ++ (wb9 ++ (wb10 ++ (wb11 ++ (wb12 ++ (wb13 ++ (wb14 ++ (wb15 ++ (wb16 ++ (wb17 ++ (wb18 ++ (wb19 ++ (wb20 ++ (wb21 ++ (wb22 ++ (wb23 ++ (wb24 ++ (wb25 ++ (wb26 ++ (wb30 ++ (wb27 ++ (wb31))))))))))))))))))))))))))))))
     (wb29q ++ (wb1q ++ (wb2q ++ (wb3q ++ (wb4q ++ (wb5q ++ (wb6q ++ (wb7q ++ (wb8q ++ (wb9q ++ (wb10q ++ (wb11q ++ (wb12q ++ (wb13q ++ (wb14q ++ (wb15q ++ (wb16q ++ (wb17q ++ (wb18q ++ (wb19q ++ (wb20q ++ (wb21q ++ (wb22q ++ (wb23q ++ (wb24q ++ (wb25q ++ (wb26q ++ (wb30q ++ (wb27q ++ (wb31q))))))))))))))))))))))))))))))
-    7588434177693120 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb29 wb29_valid_common, valid_mono rows mono wb1 wb1_valid_common, valid_mono rows mono wb2 wb2_valid_common, valid_mono rows mono wb3 wb3_valid_common, valid_mono rows mono wb4 wb4_valid_common, valid_mono rows mono wb5 wb5_valid_common, valid_mono rows mono wb6 wb6_valid_common, valid_mono rows mono wb7 wb7_valid_common, valid_mono rows mono wb8 wb8_valid_common, valid_mono rows mono wb9 wb9_valid_common, valid_mono rows mono wb10 wb10_valid_common, valid_mono rows mono wb11 wb11_valid_common, valid_mono rows mono wb12 wb12_valid_common, valid_mono rows mono wb13 wb13_valid_common, valid_mono rows mono wb14 wb14_valid_common, valid_mono rows mono wb15 wb15_valid_common, valid_mono rows mono wb16 wb16_valid_common, valid_mono rows mono wb17 wb17_valid_common, valid_mono rows mono wb18 wb18_valid_common, valid_mono rows mono wb19 wb19_valid_common, valid_mono rows mono wb20 wb20_valid_common, valid_mono rows mono wb21 wb21_valid_common, valid_mono rows mono wb22 wb22_valid_common, valid_mono rows mono wb23 wb23_valid_common, valid_mono rows mono wb24 wb24_valid_common, valid_mono rows mono wb25 wb25_valid_common, valid_mono rows mono wb26 wb26_valid_common, valid_mono rows mono wb30 wb30_valid_common, valid_mono rows mono wb27 wb27_valid_common, wb31_valid_active1_0⟩)
     (by simp only [pairs_append, wb29q_eq, wb1q_eq, wb2q_eq, wb3q_eq, wb4q_eq, wb5q_eq, wb6q_eq, wb7q_eq, wb8q_eq, wb9q_eq, wb10q_eq, wb11q_eq, wb12q_eq, wb13q_eq, wb14q_eq, wb15q_eq, wb16q_eq, wb17q_eq, wb18q_eq, wb19q_eq, wb20q_eq, wb21q_eq, wb22q_eq, wb23q_eq, wb24q_eq, wb25q_eq, wb26q_eq, wb30q_eq, wb27q_eq, wb31q_eq])
     (by decide +kernel)
@@ -1876,9 +1930,9 @@ abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active1_1 i = true → H
 private theorem mono : ∀ i, common i = true → active1_1 i = true := by
   intro i hi; change (common i || _) = true; simp [hi]
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active1_1 (wb29 ++ (wb1 ++ (wb2 ++ (wb3 ++ (wb4 ++ (wb5 ++ (wb6 ++ (wb7 ++ (wb8 ++ (wb9 ++ (wb10 ++ (wb11 ++ (wb12 ++ (wb13 ++ (wb14 ++ (wb15 ++ (wb16 ++ (wb17 ++ (wb18 ++ (wb19 ++ (wb20 ++ (wb21 ++ (wb22 ++ (wb23 ++ (wb24 ++ (wb25 ++ (wb26 ++ (wb30 ++ (wb27 ++ (wb32))))))))))))))))))))))))))))))
+  checked_lin2_ge rows active1_1 (wb29 ++ (wb1 ++ (wb2 ++ (wb3 ++ (wb4 ++ (wb5 ++ (wb6 ++ (wb7 ++ (wb8 ++ (wb9 ++ (wb10 ++ (wb11 ++ (wb12 ++ (wb13 ++ (wb14 ++ (wb15 ++ (wb16 ++ (wb17 ++ (wb18 ++ (wb19 ++ (wb20 ++ (wb21 ++ (wb22 ++ (wb23 ++ (wb24 ++ (wb25 ++ (wb26 ++ (wb30 ++ (wb27 ++ (wb32))))))))))))))))))))))))))))))
     (wb29q ++ (wb1q ++ (wb2q ++ (wb3q ++ (wb4q ++ (wb5q ++ (wb6q ++ (wb7q ++ (wb8q ++ (wb9q ++ (wb10q ++ (wb11q ++ (wb12q ++ (wb13q ++ (wb14q ++ (wb15q ++ (wb16q ++ (wb17q ++ (wb18q ++ (wb19q ++ (wb20q ++ (wb21q ++ (wb22q ++ (wb23q ++ (wb24q ++ (wb25q ++ (wb26q ++ (wb30q ++ (wb27q ++ (wb32q))))))))))))))))))))))))))))))
-    7588434177693120 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb29 wb29_valid_common, valid_mono rows mono wb1 wb1_valid_common, valid_mono rows mono wb2 wb2_valid_common, valid_mono rows mono wb3 wb3_valid_common, valid_mono rows mono wb4 wb4_valid_common, valid_mono rows mono wb5 wb5_valid_common, valid_mono rows mono wb6 wb6_valid_common, valid_mono rows mono wb7 wb7_valid_common, valid_mono rows mono wb8 wb8_valid_common, valid_mono rows mono wb9 wb9_valid_common, valid_mono rows mono wb10 wb10_valid_common, valid_mono rows mono wb11 wb11_valid_common, valid_mono rows mono wb12 wb12_valid_common, valid_mono rows mono wb13 wb13_valid_common, valid_mono rows mono wb14 wb14_valid_common, valid_mono rows mono wb15 wb15_valid_common, valid_mono rows mono wb16 wb16_valid_common, valid_mono rows mono wb17 wb17_valid_common, valid_mono rows mono wb18 wb18_valid_common, valid_mono rows mono wb19 wb19_valid_common, valid_mono rows mono wb20 wb20_valid_common, valid_mono rows mono wb21 wb21_valid_common, valid_mono rows mono wb22 wb22_valid_common, valid_mono rows mono wb23 wb23_valid_common, valid_mono rows mono wb24 wb24_valid_common, valid_mono rows mono wb25 wb25_valid_common, valid_mono rows mono wb26 wb26_valid_common, valid_mono rows mono wb30 wb30_valid_common, valid_mono rows mono wb27 wb27_valid_common, wb32_valid_active1_1⟩)
     (by simp only [pairs_append, wb29q_eq, wb1q_eq, wb2q_eq, wb3q_eq, wb4q_eq, wb5q_eq, wb6q_eq, wb7q_eq, wb8q_eq, wb9q_eq, wb10q_eq, wb11q_eq, wb12q_eq, wb13q_eq, wb14q_eq, wb15q_eq, wb16q_eq, wb17q_eq, wb18q_eq, wb19q_eq, wb20q_eq, wb21q_eq, wb22q_eq, wb23q_eq, wb24q_eq, wb25q_eq, wb26q_eq, wb30q_eq, wb27q_eq, wb32q_eq])
     (by decide +kernel)

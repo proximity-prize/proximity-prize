@@ -23,7 +23,7 @@ abbrev factorCap : ℕ := 8167616324360948337+700000000000000000+100000000000000
 
 def PositiveFactorCount : Prop :=
   ∀ (u₀ u₁ : Idx → Fld) (Q F : Poly), Q ≠ 0 → contactDeriv Q=0 →
-    Q.natDegree≤2 → wdeg wY Q ≤ 26682281 → wYZ 1 Q ≤ 1755 →
+    Q.natDegree≤2 → wdeg wY Q ≤ 26680841 → wYZ 1 Q ≤ 1755 →
     F ∣ Q → Irreducible F → 1 ≤ F.natDegree →
     ∀ (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx),
       (∀ z∈S, (P z).natDegree≤wY ∧ A≤(Az z).card ∧ BadOn6407 u₀ u₁ (Az z)) →
@@ -118,7 +118,7 @@ theorem line_bound_of_factors (count : PositiveFactorCount) :
       have h1 : wdegBiDom wY G0 ≤ W0 := by simpa using wdegBiDom_le_of_wdeg_coeff hG0_wdeg 0
       have h2 := wdegBiDom_ge_natDegree_mul wY G0 hG0_ne
       have hle := h2.trans h1
-      have hW0 : W0 = 26682281 := by norm_num [W0, A]
+      have hW0 : W0 = 26680841 := by norm_num [W0, A]
       have hw : wY = 1048575 := rfl
       rw [hw] at hle; omega
     have hG0_wYZ : wYZ 1 (Polynomial.C G0) ≤ 1755 := by
@@ -247,8 +247,8 @@ theorem line_bound_of_factors (count : PositiveFactorCount) :
 
 theorem protocol_from_factor_and_scalar (factors : PositiveFactorCount)
     (scalar : B6407Protocol.ScalarListBound 10000000) :
-    ProtocolClaim 6407 78694863 268435456 :=
-  B6407Protocol.protocolClaim6407_of_lineAndList (mcaCap:=18400000000000000000) (listCap:=10000000)
+    ProtocolClaim 6408 78705151 268435456 :=
+  B6407Protocol.protocolClaim6408_of_lineAndList (mcaCap:=18400000000000000000) (listCap:=10000000)
     (by decide) (by decide) (line_bound_of_factors factors) scalar
 
 end ProximityPrize.SubmissionBinaryLower.B6407FactorAssembly

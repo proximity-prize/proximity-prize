@@ -50,7 +50,7 @@ noncomputable def tailPower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q
   if f.k i=1 then 1 else 4
 
 noncomputable def spatialCap {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
-  2*(p.base*1482349+(∑ i,missed p f i)+(p.b+p.boost)*(B6407MixedTotal.three f).card)-1
+  2*(p.base*1482269+(∑ i,missed p f i)+(p.b+p.boost)*(B6407MixedTotal.three f).card)-1
 
 theorem missed_site {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I)
     (n : missed p f i≠0) : i∈regularSites f ∨ i∈exceptionalSites f := by
@@ -63,8 +63,8 @@ theorem missed_site {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u�
   · exact Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ _,possible,a⟩)
 
 private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
-    (subset : B⊆A) (fit : 1482349≤A.card) (base boost : ℕ) (pos : 0<base) (miss : J→ℕ) :
-    2*(base*1482349+(∑ i,miss i)+boost*B.card)-1 <
+    (subset : B⊆A) (fit : 1482269≤A.card) (base boost : ℕ) (pos : 0<base) (miss : J→ℕ) :
+    2*(base*1482269+(∑ i,miss i)+boost*B.card)-1 <
       ∑ i,if i∈A then 2*(base+miss i+(if i∈B then boost else 0)) else 2*miss i := by
   have h (i : J) :
       (if i∈A then 2*(base+miss i+(if i∈B then boost else 0)) else 2*miss i) =
@@ -77,7 +77,7 @@ private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
   simp only [h,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter,
     Finset.sum_const,Finset.mul_sum,nsmul_eq_mul,Nat.cast_id]
   calc
-    _ < 2*(base*1482349+(∑ i,miss i)+boost*B.card) := by
+    _ < 2*(base*1482269+(∑ i,miss i)+boost*B.card) := by
       apply Nat.sub_lt _ (by decide)
       positivity
     _ ≤ 2*(base*A.card+(∑ i,miss i)+boost*B.card) :=

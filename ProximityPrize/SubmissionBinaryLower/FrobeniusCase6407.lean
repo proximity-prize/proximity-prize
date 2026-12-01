@@ -148,7 +148,7 @@ def linearPrice (q : ℕ) : ℕ := if q=1 then 8167616324360948337+7000000000000
 def LinearFactorBound : Prop :=
   ∀ (u₀ u₁ : Idx → Fld) (q : ℕ), (q=1 ∨ q=2) → ∀ (F : ContactPoly (Polynomial Fld)),
     Irreducible F → contactDeriv F=0 → F.natDegree=1 →
-    wdeg wY F≤26682281 → (q=2 → wdeg wY F≤13345478) → wYZ q F≤1755 →
+    wdeg wY F≤26680841 → (q=2 → wdeg wY F≤13345478) → wYZ q F≤1755 →
     ∀ (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx),
       (∀ z∈S,(P z).natDegree≤wY) → (∀ z∈S,evalContact (evalZContact F z) (P z)=0) →
       (∀ z∈S,A≤(Az z).card) →
@@ -339,7 +339,7 @@ theorem descended_bound (linear : LinearFactorBound)
       exact (wdeg_le_iff wY _ F).mp hWF k j i hnz'
     have hmul := wdeg_mul wY hH_ne hH_ne
     rw [← sq, ← hH_sq] at hmul
-    have hN : 2 * A * 9 - 1 = 26682281 := by norm_num [A]
+    have hN : 2 * A * 9 - 1 = 26680841 := by norm_num [A]
     omega
   have hH_wYZ : wYZ 2 H ≤ 1755 := wYZ_frobenius_descent hH_sq hWYZ
   -- Lift `S` via `sqrtF` to `SW` with `P_W w := P (w^2)` and `Az_W w := Az (w^2)`!

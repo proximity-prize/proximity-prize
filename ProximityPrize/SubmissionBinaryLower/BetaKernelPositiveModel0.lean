@@ -892,9 +892,9 @@ private theorem b20w_scan_activeall : scanOk activeall rows.toList 0 b20w b20wq 
 private theorem b20w_valid_activeall : valid rows activeall b20w = true := (scan_valid_pairs rows activeall b20w b20wq b20w_scan_activeall).1
 private theorem b20wq_eq : pairs rows b20w = b20wq := (scan_valid_pairs rows activeall b20w b20wq b20w_scan_activeall).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows activeall (b0w ++ (b1w ++ (b2w ++ (b3w ++ (b4w ++ (b5w ++ (b6w ++ (b7w ++ (b8w ++ (b9w ++ (b10w ++ (b11w ++ (b12w ++ (b13w ++ (b14w ++ (b15w ++ (b16w ++ (b17w ++ (b18w ++ (b19w ++ (b20w)))))))))))))))))))))
+  checked_lin2_ge rows activeall (b0w ++ (b1w ++ (b2w ++ (b3w ++ (b4w ++ (b5w ++ (b6w ++ (b7w ++ (b8w ++ (b9w ++ (b10w ++ (b11w ++ (b12w ++ (b13w ++ (b14w ++ (b15w ++ (b16w ++ (b17w ++ (b18w ++ (b19w ++ (b20w)))))))))))))))))))))
     (b0wq ++ (b1wq ++ (b2wq ++ (b3wq ++ (b4wq ++ (b5wq ++ (b6wq ++ (b7wq ++ (b8wq ++ (b9wq ++ (b10wq ++ (b11wq ++ (b12wq ++ (b13wq ++ (b14wq ++ (b15wq ++ (b16wq ++ (b17wq ++ (b18wq ++ (b19wq ++ (b20wq)))))))))))))))))))))
-    38294915937340295004521876806680 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_activeall, b1w_valid_activeall, b2w_valid_activeall, b3w_valid_activeall, b4w_valid_activeall, b5w_valid_activeall, b6w_valid_activeall, b7w_valid_activeall, b8w_valid_activeall, b9w_valid_activeall, b10w_valid_activeall, b11w_valid_activeall, b12w_valid_activeall, b13w_valid_activeall, b14w_valid_activeall, b15w_valid_activeall, b16w_valid_activeall, b17w_valid_activeall, b18w_valid_activeall, b19w_valid_activeall, b20w_valid_activeall⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq, b3wq_eq, b4wq_eq, b5wq_eq, b6wq_eq, b7wq_eq, b8wq_eq, b9wq_eq, b10wq_eq, b11wq_eq, b12wq_eq, b13wq_eq, b14wq_eq, b15wq_eq, b16wq_eq, b17wq_eq, b18wq_eq, b19wq_eq, b20wq_eq])
     (by decide +kernel)

@@ -45,7 +45,7 @@ def EncodedPass (WF n₀ n₁ n₃ nₑ : ℤ) : Prop :=
 
 private theorem encoded_room (WF n₀ n₁ n₃ nr ne : ℕ)
     (part : n₀+n₁+n₃+nr+ne=2097152) :
-    let W := 2*(2093*1482349+107*nr+576*n₃)-1
+    let W := 2*(2093*1482269+107*nr+576*n₃)-1
     (wY*6006≤W ∧ wY*6001≤W-WF) ↔
       (0≤356161991-214*((n₀:ℤ)+n₁+ne)+938*n₃ ∧
        0≤361404866-(WF:ℤ)-214*((n₀:ℤ)+n₁+ne)+938*n₃) := by

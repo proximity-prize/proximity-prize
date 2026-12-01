@@ -67,7 +67,7 @@ theorem payment_of_surplus_at {u₀ u₁ : I→K} {q : ℕ} {marks : Bool}
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(base:ℤ)*((Az z).card-1482349)≤priceGap := by
+        2*(base:ℤ)*((Az z).card-1482269)≤priceGap := by
     obtain ⟨d⟩ := native z hz
     exact cleaned_deficit _ f.WF _ _ _ _ _ _ _ _
       weight wf nFinite (gap z hz) (charge_identity d cap)

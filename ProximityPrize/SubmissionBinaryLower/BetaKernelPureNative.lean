@@ -69,9 +69,9 @@ private theorem b2w_scan_active0 : scanOk active0 rows.toList 0 b2w b2wq = true 
 private theorem b2w_valid_active0 : valid rows active0 b2w = true := (scan_valid_pairs rows active0 b2w b2wq b2w_scan_active0).1
 private theorem b2wq_eq : pairs rows b2w = b2wq := (scan_valid_pairs rows active0 b2w b2wq b2w_scan_active0).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active0 (b0w ++ (b1w ++ (b2w)))
+  checked_lin2_ge rows active0 (b0w ++ (b1w ++ (b2w)))
     (b0wq ++ (b1wq ++ (b2wq)))
-    29496493 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active0, b1w_valid_active0, b2w_valid_active0⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq])
     (by decide +kernel)
@@ -94,9 +94,9 @@ private theorem b2w_scan_active1 : scanOk active1 rows.toList 0 b2w b2wq = true 
 private theorem b2w_valid_active1 : valid rows active1 b2w = true := (scan_valid_pairs rows active1 b2w b2wq b2w_scan_active1).1
 private theorem b2wq_eq : pairs rows b2w = b2wq := (scan_valid_pairs rows active1 b2w b2wq b2w_scan_active1).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active1 (b0w ++ (b1w ++ (b2w)))
+  checked_lin2_ge rows active1 (b0w ++ (b1w ++ (b2w)))
     (b0wq ++ (b1wq ++ (b2wq)))
-    80276741 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active1, b1w_valid_active1, b2w_valid_active1⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq])
     (by decide +kernel)
@@ -119,9 +119,9 @@ private theorem b2w_scan_active2 : scanOk active2 rows.toList 0 b2w b2wq = true 
 private theorem b2w_valid_active2 : valid rows active2 b2w = true := (scan_valid_pairs rows active2 b2w b2wq b2w_scan_active2).1
 private theorem b2wq_eq : pairs rows b2w = b2wq := (scan_valid_pairs rows active2 b2w b2wq b2w_scan_active2).2
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active2 (b0w ++ (b1w ++ (b2w)))
+  checked_lin2_ge rows active2 (b0w ++ (b1w ++ (b2w)))
     (b0wq ++ (b1wq ++ (b2wq)))
-    343932587189062786 x hx h (by decide)
+    1 x hx h (by decide)
     (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active2, b1w_valid_active2, b2w_valid_active2⟩)
     (by simp only [pairs_append, b0wq_eq, b1wq_eq, b2wq_eq])
     (by decide +kernel)
