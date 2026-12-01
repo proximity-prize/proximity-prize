@@ -27,7 +27,7 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.DdAE
+import ProximityPrize.SubmissionLower.DdCP
 import ProximityPrize.SubmissionLower.DdAA
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Finset.PairwiseIntersection
@@ -55,11 +55,8 @@ import Mathlib.RingTheory.RingHom.Unramified
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
 import ProximityPrize.SubmissionLower.DdZ3EWiUc
-import ProximityPrize.SubmissionLower.DdZgdIx1d
 import ProximityPrize.SubmissionLower.RingHomShortcuts
-import ProximityPrize.SubmissionLower.DdA2
 import ProximityPrize.SubmissionLower.DdA3
-import ProximityPrize.SubmissionLower.DdB4
 import ProximityPrize.SubmissionLower.DdZW31ykd
 import ProximityPrize.SubmissionLower.DdZZ4xzRc
 set_option Elab.async false

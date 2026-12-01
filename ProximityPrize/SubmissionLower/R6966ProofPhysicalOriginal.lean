@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionLower.R6966ProofIntegralGraphModels
-import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional
 import ProximityPrize.SubmissionLower.R6966ProofFixedNodeTariff
+import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 set_option Elab.async false

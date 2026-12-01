@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6960MonicChartInfinityRing
+import ProximityPrize.SubmissionLower.Final50Price
 import Mathlib.FieldTheory.KummerPolynomial
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.Algebra.Polynomial.Expand

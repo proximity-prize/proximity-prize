@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.R6960CollisionMarkedCommonAxis
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedAxisField
 import ProximityPrize.SubmissionLower.R6960MarkedTranslatedEquation
 import ProximityPrize.SubmissionLower.RingHomShortcuts

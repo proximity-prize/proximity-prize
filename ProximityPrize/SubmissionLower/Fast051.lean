@@ -23,7 +23,6 @@ import Mathlib.RingTheory.KrullDimension.LocalRing
 import Mathlib.RingTheory.RingHom.Unramified
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
-import ProximityPrize.SubmissionLower.Fast042
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import ProximityPrize.SubmissionLower.Fast049
 import ProximityPrize.SubmissionLower.SoloK1_13_1_1ArithmeticLogic

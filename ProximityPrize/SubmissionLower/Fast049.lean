@@ -2,7 +2,6 @@ import ArkLib.ToMathlib.RingTheory.MvPolynomial.StandardMonomials
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import ProximityPrize.SubmissionLower.Fast029
-import ProximityPrize.SubmissionLower.Fast042
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic

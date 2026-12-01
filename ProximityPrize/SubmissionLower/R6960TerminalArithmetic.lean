@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionLower.FrontCore82258Model
+import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.UpperBranch6
-import ProximityPrize.SubmissionLower.KoalaRectCutoff
 set_option Elab.async false
 set_option autoImplicit true
 set_option maxRecDepth 18000

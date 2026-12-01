@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6960MarkedMatrixNorm
+import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.TensorProduct.Basic
 import ProximityPrize.SubmissionLower.R6960RetainedCrossingLift

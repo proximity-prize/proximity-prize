@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6966ProofFarSourceArithmetic
+import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
 import ProximityPrize.SubmissionLower.R6960RescueGeometryBills
 
 set_option Elab.async false
