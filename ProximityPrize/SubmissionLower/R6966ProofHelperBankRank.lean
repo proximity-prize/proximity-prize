@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6966ProofHelperPhysicalModel
+import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
 import ProximityPrize.SubmissionLower.R6966ProofPadeResidualBank
 import ProximityPrize.SubmissionLower.R6966ProofWordSurfaceInterpolation
 

@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
-import ProximityPrize.SubmissionLower.R6960MarkedMatrixNorm
+import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import ProximityPrize.SubmissionLower.R6960MarkedPhysicalRows
 import ProximityPrize.SubmissionLower.R6960MarkedTranslatedEquation
 

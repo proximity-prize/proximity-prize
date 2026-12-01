@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6960HelperSourceArithmetic
+import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.R6960HelperPrefix
 
 set_option Elab.async false
