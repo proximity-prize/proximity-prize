@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.R6966ProofNearBook
 import Mathlib.Tactic
-import ProximityPrize.SubmissionLower.R6966ProofHelperWindowNative
-import ProximityPrize.SubmissionLower.R6966ProofHelperWindowCertificate
-import ProximityPrize.SubmissionLower.R6966ProofHelperWindowMoment1
 import ProximityPrize.SubmissionLower.R6966ProofSpreadInterval
+import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
+import ProximityPrize.SubmissionLower.Z6969Pack0642
 
 set_option Elab.async false
 

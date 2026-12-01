@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6960CollisionMarkedCommonAxis
+import ProximityPrize.SubmissionLower.R6960CollisionMarkedAxisField
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedTwoChart
 
 set_option Elab.async false

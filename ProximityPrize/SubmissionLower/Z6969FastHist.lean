@@ -215,17 +215,85 @@ theorem pairedG_eq (s t : K1_14.Shape) (reserve : ℕ) (sq : Bool) (k : Fin 4) :
   unfold pairedG pairedF
   simp only [cornerG_eq]
 
+private theorem foldMin_le_start (rows : List ℕ) (cost : ℕ → ℚ) (a : ℚ) :
+    rows.foldl (fun acc r => min acc (cost r)) a ≤ a := by
+  induction rows generalizing a with
+  | nil => exact le_rfl
+  | cons r rows ih => exact (ih _).trans (min_le_left _ _)
+
+private theorem foldMin_le_member (rows : List ℕ) (cost : ℕ → ℚ) (a : ℚ) {r : ℕ}
+    (hr : r ∈ rows) : rows.foldl (fun acc j => min acc (cost j)) a ≤ cost r := by
+  induction rows generalizing a with
+  | nil => simp at hr
+  | cons j rows ih =>
+    rcases List.mem_cons.mp hr with rfl | hr
+    · exact (foldMin_le_start rows cost _).trans (min_le_right _ _)
+    · exact ih _ hr
+
+private def lePair (a b : ℕ × ℕ) : Bool :=
+  Nat.ble (Nat.mul a.1 b.2) (Nat.mul b.1 a.2)
+
+private theorem lePair_sound {a b : ℕ × ℕ} (ha : 0 < a.2) (hb : 0 < b.2)
+    (h : lePair a b = true) : qf a ≤ qf b :=
+  (qf_le ha hb).2 (Nat.le_of_ble_eq_true h)
+
+/-- Propose a split by comparing the two costs at the midpoint. -/
+private def chooseSplit (cost : ℕ → ℕ × ℕ) : ℕ → ℕ → ℕ → ℕ
+  | 0, lo, _ => lo
+  | fuel + 1, lo, hi =>
+    if Nat.ble hi lo then lo
+    else
+      let mid := Nat.div (Nat.add lo hi) 2
+      if lePair (cost mid) (cost (mid + 1)) then chooseSplit cost fuel lo mid
+      else chooseSplit cost fuel (mid + 1) hi
+
+private def splitOK (cost : ℕ → ℕ × ℕ) (m : ℕ) (ceiling : ℕ × ℕ) : Bool :=
+  let r := chooseSplit cost 16 0 (m - 1)
+  (Nat.blt r m && lePair (cost r) ceiling) ||
+    (List.range m).any (fun r => lePair (cost r) ceiling)
+
+private theorem splitOK_witness {cost : ℕ → ℕ × ℕ} {m : ℕ} {ceiling : ℕ × ℕ}
+    (h : splitOK cost m ceiling = true) :
+    ∃ r, r < m ∧ lePair (cost r) ceiling = true := by
+  unfold splitOK at h
+  rcases Bool.or_eq_true_iff.mp h with h | h
+  · have ⟨hr, hc⟩ := Bool.and_eq_true_iff.mp h
+    exact ⟨_, by simpa only [Nat.blt_eq] using hr, hc⟩
+  · obtain ⟨r, hr, h⟩ := List.any_eq_true.mp h
+    exact ⟨r, List.mem_range.mp hr, h⟩
+
+private def splitCost (s t : K1_14.Shape) (m : ℕ) (square : Bool) (k : Fin 4)
+    (r : ℕ) : ℕ × ℕ :=
+  cornerG (cornerList s t k) (hsF (r + 1) k) (dF square k m (r + 1))
+
+private theorem paired_le_split (s t : K1_14.Shape) (reserve : ℕ) (square : Bool) (k : Fin 4)
+    {r : ℕ} (hr : r < reserve + 1) {ceiling : ℕ × ℕ} (hc : 0 < ceiling.2)
+    (h : lePair (splitCost s t (reserve + 1) square k r) ceiling = true) :
+    pairedCap s t reserve square k ≤ qf ceiling := by
+  unfold splitCost at h
+  rw [cornerG_eq] at h
+  obtain ⟨he, hd⟩ := corner_eq s t (r + 1) (reserve + 1) square k (by omega) (by omega)
+  have hm : pairedCap s t reserve square k ≤ cornerBound s t (r + 1) (reserve + 1) square k :=
+    foldMin_le_member (List.range (reserve + 1)) (fun j => cornerBound s t (j+1) (reserve+1) square k)
+      (cornerBound s t 1 (reserve+1) square k) (List.mem_range.mpr hr)
+  rw [he] at hm
+  exact hm.trans (lePair_sound hd hc h)
+
 open Lower6960.Prefix6969Main in
-/-- Kernel-fast check of `Plan.Valid.history_step`. -/
-def histOK (s : Plan) : Bool :=
+/-- A history entry bounds the previous entry or a single reserve split. -/
+def histOKUsing (s : Plan) (hints : Array ℕ) : Bool :=
   (List.finRange s.last).all fun i =>
     (List.finRange 4).all fun k =>
       let j : Fin s.count := ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩
       let h := s.history i.val k
       let h' := s.history (i.val + 1) k
-      let P := pairedG (s.freeShape j) (s.movingShape j) (s.reserve j) true k
-      let M := fmin (h.num.toNat, h.den) P
-      decide (0 ≤ h.num) && decide (0 ≤ h'.num) && (h'.num.toNat * M.2 == M.1 * h'.den)
+      let ceiling := (h'.num.toNat, h'.den)
+      decide (0 ≤ h.num) && decide (0 ≤ h'.num) &&
+        (lePair (h.num.toNat, h.den) ceiling ||
+          (let m := s.reserve j + 1
+           let cost := splitCost (s.freeShape j) (s.movingShape j) m true k
+           let r := hints[4 * i.val + k.val]?.getD m
+           (Nat.blt r m && lePair (cost r) ceiling) || splitOK cost m ceiling))
 
 theorem rat_eq_qf (h : ℚ) (hn : 0 ≤ h.num) : h = qf (h.num.toNat, h.den) := by
   unfold qf
@@ -236,31 +304,43 @@ theorem rat_eq_qf (h : ℚ) (hn : 0 ≤ h.num) : h = qf (h.num.toNat, h.den) := 
   exact (Rat.num_div_den h).symm
 
 open Lower6960.Prefix6969Main in
-theorem history_step_of_fast (s : Plan) (h : histOK s = true) :
+theorem history_step_of_fast_using (s : Plan) (hints : Array ℕ)
+    (h : histOKUsing s hints = true) :
     ∀ (i : Fin s.last) (k : Fin 4),
       let j : Fin s.count := ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩
-      s.history (i.val + 1) k = min (s.history i.val k)
-        (pairedCap (s.freeShape j) (s.movingShape j) (s.reserve j) true k) := by
+      min (s.history i.val k)
+        (pairedCap (s.freeShape j) (s.movingShape j) (s.reserve j) true k) ≤
+          s.history (i.val + 1) k := by
   intro i k j
-  unfold histOK at h
+  unfold histOKUsing at h
   rw [List.all_eq_true] at h
   have h1 := h i (List.mem_finRange i)
   rw [List.all_eq_true] at h1
   have h2 := h1 k (List.mem_finRange k)
-  simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h2
-  obtain ⟨⟨hn, hn'⟩, he⟩ := h2
-  rw [pairedG_eq] at he
-  obtain ⟨hp, hpos⟩ := paired_eq (s.freeShape j) (s.movingShape j) (s.reserve j) true k
-  have hh : 0 < (s.history i.val k).den := Rat.den_pos _
-  have hh' : 0 < (s.history (i.val + 1) k).den := Rat.den_pos _
-  rw [hp, rat_eq_qf (s.history i.val k) hn, min_qf hh hpos]
-  set M := fmin ((s.history i.val k).num.toNat, (s.history i.val k).den)
-    (pairedF (s.freeShape j) (s.movingShape j) (s.reserve j) true k) with hM
-  have hMpos : 0 < M.2 := fmin_pos hh hpos
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h2
+  obtain ⟨⟨hn, hn'⟩, check⟩ := h2
   rw [rat_eq_qf _ hn']
-  unfold qf
-  simp only
-  rw [div_eq_div_iff (by exact_mod_cast hh'.ne') (by exact_mod_cast hMpos.ne')]
-  exact_mod_cast he
+  rcases Bool.or_eq_true_iff.mp check with first | split
+  · apply (min_le_left _ _).trans
+    rw [rat_eq_qf _ hn]
+    exact lePair_sound (Rat.den_pos _) (Rat.den_pos _) first
+  · rcases Bool.or_eq_true_iff.mp split with hint | fallback
+    · have ⟨hr, pass⟩ := Bool.and_eq_true_iff.mp hint
+      have hr' := Nat.le_of_ble_eq_true hr
+      exact (min_le_right _ _).trans (paired_le_split (s.freeShape j) (s.movingShape j) (s.reserve j) true k hr' (Rat.den_pos _) pass)
+    · obtain ⟨r, hr, pass⟩ := splitOK_witness fallback
+      exact (min_le_right _ _).trans (paired_le_split (s.freeShape j) (s.movingShape j) (s.reserve j) true k hr (Rat.den_pos _) pass)
+
+open Lower6960.Prefix6969Main in
+abbrev histOK (s : Plan) : Bool := histOKUsing s #[]
+
+open Lower6960.Prefix6969Main in
+theorem history_step_of_fast (s : Plan) (h : histOK s = true) :
+    ∀ (i : Fin s.last) (k : Fin 4),
+      let j : Fin s.count := ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩
+      min (s.history i.val k)
+        (pairedCap (s.freeShape j) (s.movingShape j) (s.reserve j) true k) ≤
+          s.history (i.val + 1) k :=
+  history_step_of_fast_using s #[] h
 
 end ZGen.Hist

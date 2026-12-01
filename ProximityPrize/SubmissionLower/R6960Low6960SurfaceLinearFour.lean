@@ -1,9 +1,8 @@
-import ProximityPrize.SubmissionLower.GoldBranch6N8
+import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.Final50Price
-import ProximityPrize.SubmissionLower.KoalaRetainedCut
-import ProximityPrize.SubmissionLower.R6960Low6960AnchorColumns
+import ProximityPrize.SubmissionLower.AnchorNinth82190
+import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
 import ProximityPrize.SubmissionLower.R6960Low6960Retained
-import ProximityPrize.SubmissionLower.UpperBranch5
 import ProximityPrize.SubmissionLower.RingHomShortcuts
 
 set_option Elab.async false

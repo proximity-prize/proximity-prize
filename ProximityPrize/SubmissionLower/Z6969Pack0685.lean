@@ -27,8 +27,7 @@ set_option maxHeartbeats 1600000
 set_option maxRecDepth 16000
 theorem counted (r : Region) (grade : r.gradeHi ≤ 30) : Done (13 : Fin 18) r := by
   apply small r 30 grade (by decide) (by decide +kernel) (by decide +kernel)
-  change ∀ i j : Fin 31, i.val + j.val ≤ 30 → JointLedger.Pass SmallCertificates.primary14 SmallCertificates.rescue14
-    (JointRouted.seedWeight 133460 14) (JointRouted.ordWeight 133460 1) CertifiedCell.target i.val j.val
+  rw [show Research6969.TransitionPacket.NormalCatalogue.seed (13 : Fin 18) = 14 from rfl]
   rw [SmallCertificates.seed_price14, SmallCertificates.ordinate_price]
   exact ExtendedJointBills.bill14
 end Research6969.SharedGradeInvoice14
@@ -75,99 +74,6 @@ open CertifiedCell
 open MeasuredChoices
 set_option maxRecDepth 16000
 set_option maxHeartbeats 900000
-def cell2016: Row := ⟨23,24,9,3,65,some 512,[test1147],.marked⟩
-theorem checked2016: cell2016.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2017: Row := ⟨23,24,9,3,513,some 2048,[test1154,test1155],.marked⟩
-theorem checked2017: cell2017.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2018: Row := ⟨23,24,9,3,2049,some 4096,[test1158,test1159],.marked⟩
-theorem checked2018: cell2018.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2019: Row := ⟨23,24,9,3,4097,none,[test1161],.excluded⟩
-theorem checked2019: cell2019.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2020: Row := ⟨23,24,9,4,0,some 3,[],.surface⟩
-theorem checked2020: cell2020.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2021: Row := ⟨23,24,9,4,4,some 128,[test1237],.marked⟩
-theorem checked2021: cell2021.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2022: Row := ⟨23,24,9,4,129,some 1024,[test1374],.marked⟩
-theorem checked2022: cell2022.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2023: Row := ⟨23,24,9,4,1025,some 2048,[test1379,test1380],.marked⟩
-theorem checked2023: cell2023.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2024: Row := ⟨23,24,9,4,2049,some 4096,[test1381,test1382],.marked⟩
-theorem checked2024: cell2024.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2025: Row := ⟨23,24,9,5,0,some 3,[],.surface⟩
-theorem checked2025: cell2025.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2026: Row := ⟨23,24,9,6,0,some 3,[],.surface⟩
-theorem checked2026: cell2026.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2027: Row := ⟨25,27,9,1,0,some 128,[],.affine⟩
-theorem checked2027: cell2027.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2028: Row := ⟨25,27,9,1,129,some 1024,[test11,test12],.marked⟩
-theorem checked2028: cell2028.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2029: Row := ⟨25,27,9,1,1025,none,[test18],.excluded⟩
-theorem checked2029: cell2029.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2030: Row := ⟨25,27,9,2,0,some 16,[],.surface⟩
-theorem checked2030: cell2030.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2031: Row := ⟨25,27,9,2,25,some 28,[test36],.surface⟩
-theorem checked2031: cell2031.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2032: Row := ⟨25,27,9,2,29,some 64,[test39],.marked⟩
-theorem checked2032: cell2032.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2033: Row := ⟨25,27,9,2,65,some 512,[test86],.marked⟩
-theorem checked2033: cell2033.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2034: Row := ⟨25,27,9,2,513,none,[test94],.excluded⟩
-theorem checked2034: cell2034.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2035: Row := ⟨25,27,9,3,0,some 8,[],.surface⟩
-theorem checked2035: cell2035.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2036: Row := ⟨25,27,9,3,9,some 16,[test724],.surface⟩
-theorem checked2036: cell2036.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2037: Row := ⟨25,27,9,3,17,some 48,[test821],.marked⟩
-theorem checked2037: cell2037.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2038: Row := ⟨25,27,9,3,49,some 256,[test1142],.marked⟩
-theorem checked2038: cell2038.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2039: Row := ⟨25,27,9,3,257,some 1024,[test1152,test1153],.marked⟩
-theorem checked2039: cell2039.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2040: Row := ⟨25,27,9,3,1025,none,[test1156],.excluded⟩
-theorem checked2040: cell2040.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2041: Row := ⟨25,27,9,4,0,some 3,[],.surface⟩
-theorem checked2041: cell2041.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2042: Row := ⟨25,27,9,4,4,some 128,[test1237],.marked⟩
-theorem checked2042: cell2042.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2043: Row := ⟨25,27,9,4,129,some 1024,[test1374],.marked⟩
-theorem checked2043: cell2043.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2044: Row := ⟨25,27,9,4,1025,some 2048,[test1379,test1380],.marked⟩
-theorem checked2044: cell2044.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2045: Row := ⟨25,27,9,4,2049,none,[test1382],.excluded⟩
-theorem checked2045: cell2045.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2046: Row := ⟨25,27,9,5,0,some 3,[],.surface⟩
-theorem checked2046: cell2046.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
 def cell2047: Row := ⟨28,32,9,1,0,some 128,[],.affine⟩
 theorem checked2047: cell2047.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
   FastCell.checked (by decide +kernel)
@@ -285,61 +191,40 @@ end Z6969Source1290
 section Z6969Source1291
 set_option autoImplicit true
 namespace Research6969.HighDispatch14Band3
-open NormalRoute
+open NormalRoute WholeRows
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 16000
 set_option linter.unusedVariables false
-private theorem leaf1_1025:Done (13:Fin 18) ⟨28,32,9,1,1025,none⟩:=entire WholeRows.cell2049 WholeRows.checked2049
-private theorem tail1_1025 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 1 1025:=leaf1_1025
-private theorem leaf1_129:Done (13:Fin 18) ⟨28,32,9,1,129,some 1024⟩:=entire WholeRows.cell2048 WholeRows.checked2048
-private theorem tail1_129 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 1 129:=join (leaf1_129) (tail1_1025 needed)
-private theorem leaf1_0:Done (13:Fin 18) ⟨28,32,9,1,0,some 128⟩:=entire WholeRows.cell2047 WholeRows.checked2047
-private theorem tail1_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 1 0:=join (leaf1_0) (tail1_129 needed)
-private theorem leaf2_257:Done (13:Fin 18) ⟨28,32,9,2,257,none⟩:=entire WholeRows.cell2054 WholeRows.checked2054
-private theorem tail2_257 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 2 257:=leaf2_257
-private theorem leaf2_49:Done (13:Fin 18) ⟨28,32,9,2,49,some 256⟩:=entire WholeRows.cell2053 WholeRows.checked2053
-private theorem tail2_49 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 2 49:=join (leaf2_49) (tail2_257 needed)
-private theorem leaf2_29:Done (13:Fin 18) ⟨28,32,9,2,29,some 48⟩:=entire WholeRows.cell2052 WholeRows.checked2052
-private theorem tail2_29 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 2 29:=join (leaf2_29) (tail2_49 needed)
-private theorem leaf2_25:Done (13:Fin 18) ⟨28,32,9,2,25,some 28⟩:=entire WholeRows.cell2051 WholeRows.checked2051
-private theorem tail2_25 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 2 25:=join (leaf2_25) (tail2_29 needed)
-private theorem leaf2_21 (needed:HighPendingSeed14.Required):Done (13:Fin 18) ⟨28,32,9,2,21,some 24⟩:=needed ⟨1,by decide⟩
-private theorem tail2_21 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 2 21:=join (leaf2_21 needed) (tail2_25 needed)
-private theorem leaf2_17 (needed:HighPendingSeed14.Required):Done (13:Fin 18) ⟨28,32,9,2,17,some 20⟩:=needed ⟨0,by decide⟩
-private theorem tail2_17 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 2 17:=join (leaf2_17 needed) (tail2_21 needed)
-private theorem leaf2_0:Done (13:Fin 18) ⟨28,32,9,2,0,some 16⟩:=entire WholeRows.cell2050 WholeRows.checked2050
-private theorem tail2_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 2 0:=join (leaf2_0) (tail2_17 needed)
-private theorem leaf3_1025:Done (13:Fin 18) ⟨28,32,9,3,1025,none⟩:=entire WholeRows.cell2061 WholeRows.checked2061
-private theorem tail3_1025 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 3 1025:=leaf3_1025
-private theorem leaf3_257:Done (13:Fin 18) ⟨28,32,9,3,257,some 1024⟩:=entire WholeRows.cell2060 WholeRows.checked2060
-private theorem tail3_257 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 3 257:=join (leaf3_257) (tail3_1025 needed)
-private theorem leaf3_65:Done (13:Fin 18) ⟨28,32,9,3,65,some 256⟩:=entire WholeRows.cell2059 WholeRows.checked2059
-private theorem tail3_65 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 3 65:=join (leaf3_65) (tail3_257 needed)
-private theorem leaf3_25:Done (13:Fin 18) ⟨28,32,9,3,25,some 64⟩:=entire WholeRows.cell2058 WholeRows.checked2058
-private theorem tail3_25 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 3 25:=join (leaf3_25) (tail3_65 needed)
-private theorem leaf3_17:Done (13:Fin 18) ⟨28,32,9,3,17,some 24⟩:=entire WholeRows.cell2057 WholeRows.checked2057
-private theorem tail3_17 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 3 17:=join (leaf3_17) (tail3_25 needed)
-private theorem leaf3_9:Done (13:Fin 18) ⟨28,32,9,3,9,some 16⟩:=entire WholeRows.cell2056 WholeRows.checked2056
-private theorem tail3_9 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 3 9:=join (leaf3_9) (tail3_17 needed)
-private theorem leaf3_0:Done (13:Fin 18) ⟨28,32,9,3,0,some 8⟩:=entire WholeRows.cell2055 WholeRows.checked2055
-private theorem tail3_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 3 0:=join (leaf3_0) (tail3_9 needed)
-private theorem leaf4_1025:Done (13:Fin 18) ⟨28,32,9,4,1025,none⟩:=entire WholeRows.cell2066 WholeRows.checked2066
-private theorem tail4_1025 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 4 1025:=leaf4_1025
-private theorem leaf4_257:Done (13:Fin 18) ⟨28,32,9,4,257,some 1024⟩:=entire WholeRows.cell2065 WholeRows.checked2065
-private theorem tail4_257 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 4 257:=join (leaf4_257) (tail4_1025 needed)
-private theorem leaf4_65:Done (13:Fin 18) ⟨28,32,9,4,65,some 256⟩:=entire WholeRows.cell2064 WholeRows.checked2064
-private theorem tail4_65 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 4 65:=join (leaf4_65) (tail4_257 needed)
-private theorem leaf4_4:Done (13:Fin 18) ⟨28,32,9,4,4,some 64⟩:=entire WholeRows.cell2063 WholeRows.checked2063
-private theorem tail4_4 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 4 4:=join (leaf4_4) (tail4_65 needed)
-private theorem leaf4_0:Done (13:Fin 18) ⟨28,32,9,4,0,some 3⟩:=entire WholeRows.cell2062 WholeRows.checked2062
-private theorem tail4_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 28 32 9 4 0:=join (leaf4_0) (tail4_4 needed)
+
 theorem allDegrees (needed:HighPendingSeed14.Required) (a:ℕ) (lo:0<a) (hi:a≤4):
     Tail (13:Fin 18) 28 32 9 a 0:=by
   interval_cases a
-  · exact tail1_0 needed
-  · exact tail2_0 needed
-  · exact tail3_0 needed
-  · exact tail4_0 needed
+  · exact
+      join (entire cell2047 checked2047) <|
+      join (entire cell2048 checked2048) <|
+      entire cell2049 checked2049
+  · exact
+      join (entire cell2050 checked2050) <|
+      join (needed ⟨0,by decide⟩) <|
+      join (needed ⟨1,by decide⟩) <|
+      join (entire cell2051 checked2051) <|
+      join (entire cell2052 checked2052) <|
+      join (entire cell2053 checked2053) <|
+      entire cell2054 checked2054
+  · exact
+      join (entire cell2055 checked2055) <|
+      join (entire cell2056 checked2056) <|
+      join (entire cell2057 checked2057) <|
+      join (entire cell2058 checked2058) <|
+      join (entire cell2059 checked2059) <|
+      join (entire cell2060 checked2060) <|
+      entire cell2061 checked2061
+  · exact
+      join (entire cell2062 checked2062) <|
+      join (entire cell2063 checked2063) <|
+      join (entire cell2064 checked2064) <|
+      join (entire cell2065 checked2065) <|
+      entire cell2066 checked2066
 end Research6969.HighDispatch14Band3
 end Z6969Source1291
 
@@ -454,59 +339,39 @@ end Z6969Source1292
 section Z6969Source1293
 set_option autoImplicit true
 namespace Research6969.HighDispatch14Band4
-open NormalRoute
+open NormalRoute WholeRows
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 16000
 set_option linter.unusedVariables false
-private theorem leaf1_129:Done (13:Fin 18) ⟨33,40,9,1,129,none⟩:=entire WholeRows.cell2068 WholeRows.checked2068
-private theorem tail1_129 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 1 129:=leaf1_129
-private theorem leaf1_0:Done (13:Fin 18) ⟨33,40,9,1,0,some 128⟩:=entire WholeRows.cell2067 WholeRows.checked2067
-private theorem tail1_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 1 0:=join (leaf1_0) (tail1_129 needed)
-private theorem leaf2_129:Done (13:Fin 18) ⟨33,40,9,2,129,none⟩:=entire WholeRows.cell2073 WholeRows.checked2073
-private theorem tail2_129 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 2 129:=leaf2_129
-private theorem leaf2_49:Done (13:Fin 18) ⟨33,40,9,2,49,some 128⟩:=entire WholeRows.cell2072 WholeRows.checked2072
-private theorem tail2_49 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 2 49:=join (leaf2_49) (tail2_129 needed)
-private theorem leaf2_29:Done (13:Fin 18) ⟨33,40,9,2,29,some 48⟩:=entire WholeRows.cell2071 WholeRows.checked2071
-private theorem tail2_29 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 2 29:=join (leaf2_29) (tail2_49 needed)
-private theorem leaf2_25:Done (13:Fin 18) ⟨33,40,9,2,25,some 28⟩:=entire WholeRows.cell2070 WholeRows.checked2070
-private theorem tail2_25 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 2 25:=join (leaf2_25) (tail2_29 needed)
-private theorem leaf2_21 (needed:HighPendingSeed14.Required):Done (13:Fin 18) ⟨33,40,9,2,21,some 24⟩:=needed ⟨3,by decide⟩
-private theorem tail2_21 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 2 21:=join (leaf2_21 needed) (tail2_25 needed)
-private theorem leaf2_17 (needed:HighPendingSeed14.Required):Done (13:Fin 18) ⟨33,40,9,2,17,some 20⟩:=needed ⟨2,by decide⟩
-private theorem tail2_17 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 2 17:=join (leaf2_17 needed) (tail2_21 needed)
-private theorem leaf2_0:Done (13:Fin 18) ⟨33,40,9,2,0,some 16⟩:=entire WholeRows.cell2069 WholeRows.checked2069
-private theorem tail2_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 2 0:=join (leaf2_0) (tail2_17 needed)
-private theorem leaf3_257:Done (13:Fin 18) ⟨33,40,9,3,257,none⟩:=entire WholeRows.cell2080 WholeRows.checked2080
-private theorem tail3_257 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 3 257:=leaf3_257
-private theorem leaf3_65:Done (13:Fin 18) ⟨33,40,9,3,65,some 256⟩:=entire WholeRows.cell2079 WholeRows.checked2079
-private theorem tail3_65 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 3 65:=join (leaf3_65) (tail3_257 needed)
-private theorem leaf3_33:Done (13:Fin 18) ⟨33,40,9,3,33,some 64⟩:=entire WholeRows.cell2078 WholeRows.checked2078
-private theorem tail3_33 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 3 33:=join (leaf3_33) (tail3_65 needed)
-private theorem leaf3_25:Done (13:Fin 18) ⟨33,40,9,3,25,some 32⟩:=entire WholeRows.cell2077 WholeRows.checked2077
-private theorem tail3_25 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 3 25:=join (leaf3_25) (tail3_33 needed)
-private theorem leaf3_17:Done (13:Fin 18) ⟨33,40,9,3,17,some 24⟩:=entire WholeRows.cell2076 WholeRows.checked2076
-private theorem tail3_17 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 3 17:=join (leaf3_17) (tail3_25 needed)
-private theorem leaf3_9:Done (13:Fin 18) ⟨33,40,9,3,9,some 16⟩:=entire WholeRows.cell2075 WholeRows.checked2075
-private theorem tail3_9 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 3 9:=join (leaf3_9) (tail3_17 needed)
-private theorem leaf3_0:Done (13:Fin 18) ⟨33,40,9,3,0,some 8⟩:=entire WholeRows.cell2074 WholeRows.checked2074
-private theorem tail3_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 3 0:=join (leaf3_0) (tail3_9 needed)
-private theorem leaf4_257:Done (13:Fin 18) ⟨33,40,9,4,257,none⟩:=entire WholeRows.cell2085 WholeRows.checked2085
-private theorem tail4_257 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 4 257:=leaf4_257
-private theorem leaf4_65:Done (13:Fin 18) ⟨33,40,9,4,65,some 256⟩:=entire WholeRows.cell2084 WholeRows.checked2084
-private theorem tail4_65 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 4 65:=join (leaf4_65) (tail4_257 needed)
-private theorem leaf4_25:Done (13:Fin 18) ⟨33,40,9,4,25,some 64⟩:=entire WholeRows.cell2083 WholeRows.checked2083
-private theorem tail4_25 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 4 25:=join (leaf4_25) (tail4_65 needed)
-private theorem leaf4_4:Done (13:Fin 18) ⟨33,40,9,4,4,some 24⟩:=entire WholeRows.cell2082 WholeRows.checked2082
-private theorem tail4_4 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 4 4:=join (leaf4_4) (tail4_25 needed)
-private theorem leaf4_0:Done (13:Fin 18) ⟨33,40,9,4,0,some 3⟩:=entire WholeRows.cell2081 WholeRows.checked2081
-private theorem tail4_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 33 40 9 4 0:=join (leaf4_0) (tail4_4 needed)
+
 theorem allDegrees (needed:HighPendingSeed14.Required) (a:ℕ) (lo:0<a) (hi:a≤4):
     Tail (13:Fin 18) 33 40 9 a 0:=by
   interval_cases a
-  · exact tail1_0 needed
-  · exact tail2_0 needed
-  · exact tail3_0 needed
-  · exact tail4_0 needed
+  · exact
+      join (entire cell2067 checked2067) <|
+      entire cell2068 checked2068
+  · exact
+      join (entire cell2069 checked2069) <|
+      join (needed ⟨2,by decide⟩) <|
+      join (needed ⟨3,by decide⟩) <|
+      join (entire cell2070 checked2070) <|
+      join (entire cell2071 checked2071) <|
+      join (entire cell2072 checked2072) <|
+      entire cell2073 checked2073
+  · exact
+      join (entire cell2074 checked2074) <|
+      join (entire cell2075 checked2075) <|
+      join (entire cell2076 checked2076) <|
+      join (entire cell2077 checked2077) <|
+      join (entire cell2078 checked2078) <|
+      join (entire cell2079 checked2079) <|
+      entire cell2080 checked2080
+  · exact
+      join (entire cell2081 checked2081) <|
+      join (entire cell2082 checked2082) <|
+      join (entire cell2083 checked2083) <|
+      join (entire cell2084 checked2084) <|
+      entire cell2085 checked2085
 end Research6969.HighDispatch14Band4
 end Z6969Source1293
 
@@ -514,50 +379,34 @@ end Z6969Source1293
 section Z6969Source1294
 set_option autoImplicit true
 namespace Research6969.HighDispatch14Band5
-open NormalRoute
+open NormalRoute WholeRows
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 16000
 set_option linter.unusedVariables false
-private theorem leaf1_129:Done (13:Fin 18) ⟨41,49,9,1,129,none⟩:=entire WholeRows.cell2087 WholeRows.checked2087
-private theorem tail1_129 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 1 129:=leaf1_129
-private theorem leaf1_0:Done (13:Fin 18) ⟨41,49,9,1,0,some 128⟩:=entire WholeRows.cell2086 WholeRows.checked2086
-private theorem tail1_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 1 0:=join (leaf1_0) (tail1_129 needed)
-private theorem leaf2_129:Done (13:Fin 18) ⟨41,49,9,2,129,none⟩:=entire WholeRows.cell2093 WholeRows.checked2093
-private theorem tail2_129 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 2 129:=leaf2_129
-private theorem leaf2_65:Done (13:Fin 18) ⟨41,49,9,2,65,some 128⟩:=entire WholeRows.cell2092 WholeRows.checked2092
-private theorem tail2_65 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 2 65:=join (leaf2_65) (tail2_129 needed)
-private theorem leaf2_41:Done (13:Fin 18) ⟨41,49,9,2,41,some 64⟩:=entire WholeRows.cell2091 WholeRows.checked2091
-private theorem tail2_41 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 2 41:=join (leaf2_41) (tail2_65 needed)
-private theorem leaf2_29:Done (13:Fin 18) ⟨41,49,9,2,29,some 40⟩:=entire WholeRows.cell2090 WholeRows.checked2090
-private theorem tail2_29 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 2 29:=join (leaf2_29) (tail2_41 needed)
-private theorem leaf2_25:Done (13:Fin 18) ⟨41,49,9,2,25,some 28⟩:=entire WholeRows.cell2089 WholeRows.checked2089
-private theorem tail2_25 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 2 25:=join (leaf2_25) (tail2_29 needed)
-private theorem leaf2_21 (needed:HighPendingSeed14.Required):Done (13:Fin 18) ⟨41,49,9,2,21,some 24⟩:=needed ⟨5,by decide⟩
-private theorem tail2_21 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 2 21:=join (leaf2_21 needed) (tail2_25 needed)
-private theorem leaf2_17 (needed:HighPendingSeed14.Required):Done (13:Fin 18) ⟨41,49,9,2,17,some 20⟩:=needed ⟨4,by decide⟩
-private theorem tail2_17 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 2 17:=join (leaf2_17 needed) (tail2_21 needed)
-private theorem leaf2_0:Done (13:Fin 18) ⟨41,49,9,2,0,some 16⟩:=entire WholeRows.cell2088 WholeRows.checked2088
-private theorem tail2_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 2 0:=join (leaf2_0) (tail2_17 needed)
-private theorem leaf3_97:Done (13:Fin 18) ⟨41,49,9,3,97,none⟩:=entire WholeRows.cell2100 WholeRows.checked2100
-private theorem tail3_97 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 3 97:=leaf3_97
-private theorem leaf3_49:Done (13:Fin 18) ⟨41,49,9,3,49,some 96⟩:=entire WholeRows.cell2099 WholeRows.checked2099
-private theorem tail3_49 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 3 49:=join (leaf3_49) (tail3_97 needed)
-private theorem leaf3_33:Done (13:Fin 18) ⟨41,49,9,3,33,some 48⟩:=entire WholeRows.cell2098 WholeRows.checked2098
-private theorem tail3_33 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 3 33:=join (leaf3_33) (tail3_49 needed)
-private theorem leaf3_25:Done (13:Fin 18) ⟨41,49,9,3,25,some 32⟩:=entire WholeRows.cell2097 WholeRows.checked2097
-private theorem tail3_25 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 3 25:=join (leaf3_25) (tail3_33 needed)
-private theorem leaf3_17:Done (13:Fin 18) ⟨41,49,9,3,17,some 24⟩:=entire WholeRows.cell2096 WholeRows.checked2096
-private theorem tail3_17 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 3 17:=join (leaf3_17) (tail3_25 needed)
-private theorem leaf3_9:Done (13:Fin 18) ⟨41,49,9,3,9,some 16⟩:=entire WholeRows.cell2095 WholeRows.checked2095
-private theorem tail3_9 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 3 9:=join (leaf3_9) (tail3_17 needed)
-private theorem leaf3_0:Done (13:Fin 18) ⟨41,49,9,3,0,some 8⟩:=entire WholeRows.cell2094 WholeRows.checked2094
-private theorem tail3_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 41 49 9 3 0:=join (leaf3_0) (tail3_9 needed)
+
 theorem allDegrees (needed:HighPendingSeed14.Required) (a:ℕ) (lo:0<a) (hi:a≤3):
     Tail (13:Fin 18) 41 49 9 a 0:=by
   interval_cases a
-  · exact tail1_0 needed
-  · exact tail2_0 needed
-  · exact tail3_0 needed
+  · exact
+      join (entire cell2086 checked2086) <|
+      entire cell2087 checked2087
+  · exact
+      join (entire cell2088 checked2088) <|
+      join (needed ⟨4,by decide⟩) <|
+      join (needed ⟨5,by decide⟩) <|
+      join (entire cell2089 checked2089) <|
+      join (entire cell2090 checked2090) <|
+      join (entire cell2091 checked2091) <|
+      join (entire cell2092 checked2092) <|
+      entire cell2093 checked2093
+  · exact
+      join (entire cell2094 checked2094) <|
+      join (entire cell2095 checked2095) <|
+      join (entire cell2096 checked2096) <|
+      join (entire cell2097 checked2097) <|
+      join (entire cell2098 checked2098) <|
+      join (entire cell2099 checked2099) <|
+      entire cell2100 checked2100
 end Research6969.HighDispatch14Band5
 end Z6969Source1294
 
@@ -598,72 +447,6 @@ theorem checked2120: cell2120.check SmallCertificates.primary14 SmallCertificate
   FastCell.checked (by decide +kernel)
 def cell2121: Row := ⟨64,628,12,2,65,none,[test86],.excluded⟩
 theorem checked2121: cell2121.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
-  FastCell.checked (by decide +kernel)
-def cell2122: Row := ⟨22,22,9,1,0,some 128,[],.affine⟩
-theorem checked2122: cell2122.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2123: Row := ⟨22,22,9,1,129,some 1024,[test11,test12],.marked⟩
-theorem checked2123: cell2123.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2124: Row := ⟨22,22,9,1,1025,none,[test18],.excluded⟩
-theorem checked2124: cell2124.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2125: Row := ⟨22,22,9,2,0,some 16,[],.surface⟩
-theorem checked2125: cell2125.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2126: Row := ⟨22,22,9,2,25,some 40,[test36],.marked⟩
-theorem checked2126: cell2126.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2127: Row := ⟨22,22,9,2,41,some 512,[test49],.marked⟩
-theorem checked2127: cell2127.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2128: Row := ⟨22,22,9,2,513,none,[test94],.marked⟩
-theorem checked2128: cell2128.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2129: Row := ⟨22,22,9,3,0,some 8,[],.surface⟩
-theorem checked2129: cell2129.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2130: Row := ⟨22,22,9,3,9,some 48,[test724],.marked⟩
-theorem checked2130: cell2130.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2131: Row := ⟨22,22,9,3,49,some 512,[test1142],.marked⟩
-theorem checked2131: cell2131.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2132: Row := ⟨22,22,9,3,513,some 2048,[test1154,test1155],.marked⟩
-theorem checked2132: cell2132.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2133: Row := ⟨22,22,9,3,2049,none,[test1158],.marked⟩
-theorem checked2133: cell2133.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2134: Row := ⟨22,22,9,4,0,some 3,[],.surface⟩
-theorem checked2134: cell2134.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2135: Row := ⟨22,22,9,4,4,some 256,[test1237],.marked⟩
-theorem checked2135: cell2135.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2136: Row := ⟨22,22,9,4,257,some 2048,[test1376],.marked⟩
-theorem checked2136: cell2136.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2137: Row := ⟨22,22,9,4,2049,some 4096,[test1381,test1382],.marked⟩
-theorem checked2137: cell2137.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2138: Row := ⟨22,22,9,5,0,some 3,[],.surface⟩
-theorem checked2138: cell2138.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2139: Row := ⟨22,22,9,6,0,some 3,[],.surface⟩
-theorem checked2139: cell2139.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2140: Row := ⟨23,24,9,1,0,some 128,[],.affine⟩
-theorem checked2140: cell2140.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2141: Row := ⟨23,24,9,1,129,some 1024,[test11,test12],.marked⟩
-theorem checked2141: cell2141.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2142: Row := ⟨23,24,9,1,1025,none,[test18],.excluded⟩
-theorem checked2142: cell2142.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
-  FastCell.checked (by decide +kernel)
-def cell2143: Row := ⟨23,24,9,2,0,some 16,[],.surface⟩
-theorem checked2143: cell2143.check SmallCertificates.primary15 SmallCertificates.rescue15 :=
   FastCell.checked (by decide +kernel)
 end Research6969.WholeRows
 end Z6969Source1295

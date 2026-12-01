@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.FrontCore82258Model
+import ProximityPrize.SubmissionLower.HighCore82258Source
 set_option Elab.async false
 set_option autoImplicit true
 section

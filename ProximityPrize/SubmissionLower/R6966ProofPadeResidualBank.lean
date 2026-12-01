@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.R6966ProofPadePhysicalQuotient
 import ProximityPrize.SubmissionLower.R6966ProofPadeCutoff
 
 set_option Elab.async false

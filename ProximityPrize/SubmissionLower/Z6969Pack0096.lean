@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional
 import ProximityPrize.SubmissionLower.R6966ProofPadeRawField
-import ProximityPrize.SubmissionLower.KoalaRectCutoff
+import ProximityPrize.SubmissionLower.HighCore82258Source
 
 set_option Elab.async false
 

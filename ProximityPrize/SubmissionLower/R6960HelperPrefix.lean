@@ -1,8 +1,4 @@
-import ProximityPrize.SubmissionLower.KoalaRectPoleBalance
-import ProximityPrize.SubmissionLower.KoalaRectCutoff
-import ProximityPrize.SubmissionLower.KoalaRectRank
 import ProximityPrize.SubmissionLower.HighCore82258Source
-import ProximityPrize.SubmissionLower.R6960HelperSourceArithmetic
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 
 set_option Elab.async false

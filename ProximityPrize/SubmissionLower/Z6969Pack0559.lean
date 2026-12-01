@@ -1,5 +1,6 @@
+import ProximityPrize.SubmissionLower.Z6969MomFast
 import ProximityPrize.SubmissionLower.Z6969Pack0558
-import ProximityPrize.SubmissionLower.R6960HelperSourceArithmetic
+import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.R6960HelperPrefix
 
 set_option Elab.async false
@@ -14,279 +15,237 @@ namespace Research6969.TransitionBanks
 open P1_7_1_3 (momentEstimate)
 open P1_7_1_3_2 (moment_from_blocks)
 
-private theorem pole144 : momentEstimate 665 149 = 5571898574 := by
-  refine moment_from_blocks [(128,203833760),(128,1047368465),(128,1605652800),(128,1535611200),(128,916630470),(128,257053969),(46,5747910)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole144 : momentEstimate 665 149 = 5571898574 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank144 (u : ℕ) : P3_7_1.BankOK (bank144 u) :=
   P3_7_1.checked (bank144 u) (m:=480) (B:=665) (J:=149) (N:=3425114521600) (M:=5571898574) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole144
-theorem free144_0 : TransitionSources.Free 2293 30 (bank144 4704) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 30 (bank144 4704)) 2293 = 13109567899755 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 30 (bank144 4704)) 2294 = 263377039605165 := by decide +kernel
+theorem free144_0 : TransitionSources.Free 2314 30 (bank144 4704) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank144 4704)) 2314 = 553866487513365 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank144 4704)) 2315 = 804133959218775 := by decide +kernel
   refine ⟨rank144 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free144_1 : TransitionSources.Free 2390 30 (bank144 3940) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 30 (bank144 3940)) 2390 = 1692798439955 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 30 (bank144 3940)) 2391 = 170159459656137 := by decide +kernel
+theorem free144_1 : TransitionSources.Free 2412 30 (bank144 3940) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank144 3940)) 2412 = 399846584515959 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank144 3940)) 2413 = 568313245732141 := by decide +kernel
   refine ⟨rank144 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole145 : momentEstimate 670 149 = 5707728199 := by
-  refine moment_from_blocks [(128,205622560),(128,1058704165),(128,1629268800),(128,1571515200),(128,955538956),(128,279284498),(51,7794020)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole145 : momentEstimate 670 149 = 5707728199 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank145 (u : ℕ) : P3_7_1.BankOK (bank145 u) :=
   P3_7_1.checked (bank145 u) (m:=483) (B:=670) (J:=149) (N:=3473185177600) (M:=5707728199) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole145
-theorem free145_0 : TransitionSources.Free 2293 41 (bank145 7920) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank145 7920)) 2293 = 11620958396606 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank145 7920)) 2294 = 731601782957548 := by decide +kernel
+theorem free145_0 : TransitionSources.Free 2314 41 (bank145 7920) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank145 7920)) 2314 = 1572029925122138 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank145 7920)) 2315 = 2292010749683080 := by decide +kernel
   refine ⟨rank145 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free145_1 : TransitionSources.Free 2390 41 (bank145 5985) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank145 5985)) 2390 = 2022551954680 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank145 5985)) 2391 = 396530790940752 := by decide +kernel
+theorem free145_1 : TransitionSources.Free 2412 41 (bank145 5985) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank145 5985)) 2412 = 937213286951514 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank145 5985)) 2413 = 1331721525937586 := by decide +kernel
   refine ⟨rank145 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole146 : momentEstimate 701 157 = 6873381450 := by
-  refine moment_from_blocks [(128,216713120),(128,1149358751),(128,1839529536),(128,1869299264),(128,1273103352),(128,483286300),(90,42091127)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole146 : momentEstimate 701 157 = 6873381450 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank146 (u : ℕ) : P3_7_1.BankOK (bank146 u) :=
   P3_7_1.checked (bank146 u) (m:=506) (B:=701) (J:=157) (N:=4009024552960) (M:=6873381450) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole146
-theorem free146_0 : TransitionSources.Free 2293 40 (bank146 6858) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank146 6858)) 2293 = 12984797249450 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank146 6858)) 2294 = 632722538653290 := by decide +kernel
-  refine ⟨rank146 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
-  · rw [left]; decide
-  · rw [left,right]; decide
-private theorem pole147 : momentEstimate 740 166 = 8540674317 := by
-  refine moment_from_blocks [(128,230665760),(128,1260185825),(128,2105610816),(128,2256097856),(128,1717901941),(128,817302159),(128,152817968),(10,91992)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole147 : momentEstimate 740 166 = 8540674317 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank147 (u : ℕ) : P3_7_1.BankOK (bank147 u) :=
   P3_7_1.checked (bank147 u) (m:=534) (B:=740) (J:=166) (N:=4716471779328) (M:=8540674317) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole147
-theorem free147_0 : TransitionSources.Free 2293 40 (bank147 6388) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2293 = 20927474114742 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2294 = 651416876899641 := by decide +kernel
+theorem free147_0 : TransitionSources.Free 2314 40 (bank147 6388) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2314 = 1283120435207421 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2315 = 1913609837992320 := by decide +kernel
   refine ⟨rank147 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free147_1 : TransitionSources.Free 2390 40 (bank147 5174) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank147 5174)) 2390 = 1917425557800 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank147 5174)) 2391 = 398788467976350 := by decide +kernel
+theorem free147_1 : TransitionSources.Free 2412 40 (bank147 5174) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 5174)) 2412 = 874243960569900 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 5174)) 2413 = 1271115002988450 := by decide +kernel
   refine ⟨rank147 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free147_2 : TransitionSources.Free 2390 40 (bank147 6388) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2390 = 61178399544249945 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2391 = 61808888947034844 := by decide +kernel
+theorem free147_2 : TransitionSources.Free 2412 40 (bank147 6388) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2412 = 63071081908127523 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2413 = 63701571310912422 := by decide +kernel
   refine ⟨rank147 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole148 : momentEstimate 741 166 = 8577852024 := by
-  refine moment_from_blocks [(128,231023520),(128,1262535636),(128,2110687616),(128,2263910784),(128,1727926398),(128,825423035),(128,156226464),(11,118571)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole148 : momentEstimate 741 166 = 8577852024 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank148 (u : ℕ) : P3_7_1.BankOK (bank148 u) :=
   P3_7_1.checked (bank148 u) (m:=534) (B:=741) (J:=166) (N:=4716471779328) (M:=8577852024) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole148
-theorem free148_0 : TransitionSources.Free 2293 41 (bank148 6656) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2293 = 19990525227309 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2294 = 706321995461481 := by decide +kernel
+theorem free148_0 : TransitionSources.Free 2314 41 (bank148 6656) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2314 = 1409218078422861 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2315 = 2095549548657033 := by decide +kernel
   refine ⟨rank148 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free148_1 : TransitionSources.Free 2390 41 (bank148 5351) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank148 5351)) 2390 = 33464663926068 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank148 5351)) 2391 = 459102118642980 := by decide +kernel
+theorem free148_1 : TransitionSources.Free 2412 41 (bank148 5351) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank148 5351)) 2412 = 979148024281572 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank148 5351)) 2413 = 1404785478998484 := by decide +kernel
   refine ⟨rank148 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole149 : momentEstimate 751 169 = 9080555850 := by
-  refine moment_from_blocks [(128,234601120),(128,1292202030),(128,2186200000),(128,2374206400),(128,1857131143),(128,931152299),(128,204042592),(24,1020266)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole149 : momentEstimate 751 169 = 9080555850 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank149 (u : ℕ) : P3_7_1.BankOK (bank149 u) :=
   P3_7_1.checked (bank149 u) (m:=542) (B:=751) (J:=169) (N:=4942312243200) (M:=9080555850) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole149
-theorem free149_0 : TransitionSources.Free 2293 40 (bank149 6281) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank149 6281)) 2293 = 12698589290085 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank149 6281)) 2294 = 650934195607125 := by decide +kernel
+theorem free149_0 : TransitionSources.Free 2314 40 (bank149 6281) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank149 6281)) 2314 = 1278000122794425 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank149 6281)) 2315 = 1916235729111465 := by decide +kernel
   refine ⟨rank149 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free149_1 : TransitionSources.Free 2390 40 (bank149 5119) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank149 5119)) 2390 = 33346971532800 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank149 5119)) 2391 = 440125533273600 := by decide +kernel
+theorem free149_1 : TransitionSources.Free 2412 40 (bank149 5119) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank149 5119)) 2412 = 919520643110400 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank149 5119)) 2413 = 1326299204851200 := by decide +kernel
   refine ⟨rank149 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole150 : momentEstimate 755 169 = 9237048500 := by
-  refine moment_from_blocks [(128,236032160),(128,1301648270),(128,2206741440),(128,2405888960),(128,1898428388),(128,966101400),(128,220622592),(28,1585290)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole150 : momentEstimate 755 169 = 9237048500 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank150 (u : ℕ) : P3_7_1.BankOK (bank150 u) :=
   P3_7_1.checked (bank150 u) (m:=544) (B:=755) (J:=169) (N:=4983222435840) (M:=9237048500) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole150
-theorem free150_0 : TransitionSources.Free 2293 41 (bank150 6517) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank150 6517)) 2293 = 2240395818445 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank150 6517)) 2294 = 696612559156595 := by decide +kernel
+theorem free150_0 : TransitionSources.Free 2314 41 (bank150 6517) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank150 6517)) 2314 = 1390581399572395 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank150 6517)) 2315 = 2084953562910545 := by decide +kernel
   refine ⟨rank150 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free150_1 : TransitionSources.Free 2390 41 (bank150 5281) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank150 5281)) 2390 = 16817502110285 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank150 5281)) 2391 = 454328022069735 := by decide +kernel
+theorem free150_1 : TransitionSources.Free 2412 41 (bank150 5281) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank150 5281)) 2412 = 977562030528585 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank150 5281)) 2413 = 1415072550488035 := by decide +kernel
   refine ⟨rank150 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole151 : momentEstimate 765 172 = 9768274947 := by
-  refine moment_from_blocks [(128,239609760),(128,1331163635),(128,2283146048),(128,2518403904),(128,2032267314),(128,1080170494),(128,278743312),(41,4770480)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole151 : momentEstimate 765 172 = 9768274947 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank151 (u : ℕ) : P3_7_1.BankOK (bank151 u) :=
   P3_7_1.checked (bank151 u) (m:=552) (B:=765) (J:=172) (N:=5217441021952) (M:=9768274947) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole151
-theorem free151_0 : TransitionSources.Free 2293 40 (bank151 6174) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank151 6174)) 2293 = 30651141738750 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank151 6174)) 2294 = 680927173150900 := by decide +kernel
+theorem free151_0 : TransitionSources.Free 2314 40 (bank151 6174) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank151 6174)) 2314 = 1303947501873900 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank151 6174)) 2315 = 1954223533286050 := by decide +kernel
   refine ⟨rank151 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free151_1 : TransitionSources.Free 2390 40 (bank151 5065) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank151 5065)) 2390 = 1671719762727 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank151 5065)) 2391 = 421592664365802 := by decide +kernel
+theorem free151_1 : TransitionSources.Free 2412 40 (bank151 5065) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank151 5065)) 2412 = 905420281769577 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank151 5065)) 2413 = 1325341226372652 := by decide +kernel
   refine ⟨rank151 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole152 : momentEstimate 769 173 = 9978111377 := by
-  refine moment_from_blocks [(128,241040800),(128,1342540827),(128,2312228928),(128,2561675328),(128,2084773232),(128,1125910256),(128,303266000),(46,6676006)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole152 : momentEstimate 769 173 = 9978111377 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank152 (u : ℕ) : P3_7_1.BankOK (bank152 u) :=
   P3_7_1.checked (bank152 u) (m:=555) (B:=769) (J:=173) (N:=5304235851776) (M:=9978111377) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole152
-theorem free152_0 : TransitionSources.Free 2293 41 (bank152 6378) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank152 6378)) 2293 = 4585712223892 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank152 6378)) 2294 = 709563708870206 := by decide +kernel
+theorem free152_0 : TransitionSources.Free 2314 41 (bank152 6378) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank152 6378)) 2314 = 1377638514686986 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank152 6378)) 2315 = 2082616511333300 := by decide +kernel
   refine ⟨rank152 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free152_1 : TransitionSources.Free 2390 41 (bank152 5208) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank152 5208)) 2390 = 41923435226465 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank152 5208)) 2391 = 492964593845439 := by decide +kernel
+theorem free152_1 : TransitionSources.Free 2412 41 (bank152 5208) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank152 5208)) 2412 = 1008236014396143 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank152 5208)) 2413 = 1459277173015117 := by decide +kernel
   refine ⟨rank152 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole153 : momentEstimate 769 174 = 10022613078 := by
-  refine moment_from_blocks [(128,241040800),(128,1344381850),(128,2320483200),(128,2572796800),(128,2094799146),(128,1134055354),(128,307953472),(47,7102456)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole153 : momentEstimate 769 174 = 10022613078 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank153 (u : ℕ) : P3_7_1.BankOK (bank153 u) :=
   P3_7_1.checked (bank153 u) (m:=555) (B:=769) (J:=174) (N:=5327303475200) (M:=10022613078) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole153
-theorem free153_0 : TransitionSources.Free 2293 41 (bank153 6368) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank153 6368)) 2293 = 454787469873 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank153 6368)) 2294 = 707167361905059 := by decide +kernel
+theorem free153_0 : TransitionSources.Free 2314 41 (bank153 6368) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank153 6368)) 2314 = 1384909390465029 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank153 6368)) 2315 = 2091621964900215 := by decide +kernel
   refine ⟨rank153 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free153_1 : TransitionSources.Free 2390 41 (bank153 5200) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank153 5200)) 2390 = 27868448788635 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank153 5200)) 2391 = 480043473013629 := by decide +kernel
+theorem free153_1 : TransitionSources.Free 2412 41 (bank153 5200) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank153 5200)) 2412 = 1001866181124753 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank153 5200)) 2413 = 1454041205349747 := by decide +kernel
   refine ⟨rank153 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole154 : momentEstimate 772 170 = 9968090926 := by
-  refine moment_from_blocks [(128,242114080),(128,1343834882),(128,2302584768),(128,2551932864),(128,2086306826),(128,1130030069),(128,304584659),(46,6702778)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole154 : momentEstimate 772 170 = 9968090926 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank154 (u : ℕ) : P3_7_1.BankOK (bank154 u) :=
   P3_7_1.checked (bank154 u) (m:=556) (B:=772) (J:=170) (N:=5255817068544) (M:=9968090926) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole154
-private theorem pole155 : momentEstimate 781 169 = 10299257375 := by
-  refine moment_from_blocks [(128,245333920),(128,1363048830),(128,2340260800),(128,2611825600),(128,2171271272),(128,1209061940),(128,347686136),(54,10768877)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole155 : momentEstimate 781 169 = 10299257375 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank155 (u : ℕ) : P3_7_1.BankOK (bank155 u) :=
   P3_7_1.checked (bank155 u) (m:=560) (B:=781) (J:=169) (N:=5316921262080) (M:=10299257375) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole155
-private theorem pole156 : momentEstimate 781 172 = 10440670587 := by
-  refine moment_from_blocks [(128,245333920),(128,1369124051),(128,2366230336),(128,2646839104),(128,2203058852),(128,1234517412),(128,362978262),(57,12588650)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole156 : momentEstimate 781 172 = 10440670587 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank156 (u : ℕ) : P3_7_1.BankOK (bank156 u) :=
   P3_7_1.checked (bank156 u) (m:=560) (B:=781) (J:=172) (N:=5388141854720) (M:=10440670587) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole156
-private theorem pole157 : momentEstimate 781 176 = 10627925923 := by
-  refine moment_from_blocks [(128,245333920),(128,1376559796),(128,2400029376),(128,2692926144),(128,2245172681),(128,1268727256),(128,383862374),(61,15314376)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole157 : momentEstimate 781 176 = 10627925923 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank157 (u : ℕ) : P3_7_1.BankOK (bank157 u) :=
   P3_7_1.checked (bank157 u) (m:=560) (B:=781) (J:=176) (N:=5482316038144) (M:=10627925923) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole157
-private theorem pole158 : momentEstimate 780 179 = 10723114255 := by
-  refine moment_from_blocks [(128,244976160),(128,1379264235),(128,2419436160),(128,2718771840),(128,2265519266),(128,1284401035),(128,393956295),(63,16789264)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole158 : momentEstimate 780 179 = 10723114255 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank158 (u : ℕ) : P3_7_1.BankOK (bank158 u) :=
   P3_7_1.checked (bank158 u) (m:=563) (B:=780) (J:=179) (N:=5619261112320) (M:=10723114255) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole158
-theorem free158_0 : TransitionSources.Free 2293 65 (bank158 51722) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank158 51722)) 2293 = 42082435372950 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank158 51722)) 2294 = 49348216454318460 := by decide +kernel
+theorem free158_0 : TransitionSources.Free 2314 65 (bank158 51722) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank158 51722)) 2314 = 98083957134090060 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank158 51722)) 2315 = 147390091153035570 := by decide +kernel
   refine ⟨rank158 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free158_1 : TransitionSources.Free 2390 65 (bank158 18445) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank158 18445)) 2390 = 35789328924820 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank158 18445)) 2391 = 6052514400841800 := by decide +kernel
+theorem free158_1 : TransitionSources.Free 2412 65 (bank158 18445) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank158 18445)) 2412 = 13177722499784280 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank158 18445)) 2413 = 19194447571701260 := by decide +kernel
   refine ⟨rank158 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole159 : momentEstimate 781 175 = 10581248240 := by
-  refine moment_from_blocks [(128,245333920),(128,1374770236),(128,2391668224),(128,2681468416),(128,2234672603),(128,1260146337),(128,378588744),(60,14599760)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole159 : momentEstimate 781 175 = 10581248240 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank159 (u : ℕ) : P3_7_1.BankOK (bank159 u) :=
   P3_7_1.checked (bank159 u) (m:=563) (B:=781) (J:=175) (N:=5524531707904) (M:=10581248240) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole159
-theorem free159_0 : TransitionSources.Free 2293 40 (bank159 6076) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank159 6076)) 2293 = 254540687224 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank159 6076)) 2294 = 667132241646872 := by decide +kernel
+theorem free159_0 : TransitionSources.Free 2314 40 (bank159 6076) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank159 6076)) 2314 = 1295631553461352 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank159 6076)) 2315 = 1962509254421000 := by decide +kernel
   refine ⟨rank159 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free159_1 : TransitionSources.Free 2390 40 (bank159 5020) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 40 (bank159 5020)) 2390 = 38459723044760 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 40 (bank159 5020)) 2391 = 475262383325496 := by decide +kernel
+theorem free159_1 : TransitionSources.Free 2412 40 (bank159 5020) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank159 5020)) 2412 = 971904420637992 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank159 5020)) 2413 = 1408707080918728 := by decide +kernel
   refine ⟨rank159 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole160 : momentEstimate 786 178 = 10943454095 := by
-  refine moment_from_blocks [(128,247122720),(128,1391964886),(128,2443095104),(128,2756897856),(128,2321249629),(128,1337291253),(128,424725022),(68,21107625)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole160 : momentEstimate 786 178 = 10943454095 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank160 (u : ℕ) : P3_7_1.BankOK (bank160 u) :=
   P3_7_1.checked (bank160 u) (m:=568) (B:=786) (J:=178) (N:=5707573493760) (M:=10943454095) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole160
-theorem free160_0 : TransitionSources.Free 2293 65 (bank160 43523) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank160 43523)) 2293 = 24714382207320 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank160 43523)) 2294 = 35236525912880760 := by decide +kernel
+theorem free160_0 : TransitionSources.Free 2314 65 (bank160 43523) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank160 43523)) 2314 = 67279153645861560 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank160 43523)) 2315 = 102490965176535000 := by decide +kernel
   refine ⟨rank160 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free160_1 : TransitionSources.Free 2390 65 (bank160 17407) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank160 17407)) 2390 = 24271792068608 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank160 17407)) 2391 = 5428707160332288 := by decide +kernel
+theorem free160_1 : TransitionSources.Free 2412 65 (bank160 17407) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank160 17407)) 2412 = 11386934697105408 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank160 17407)) 2413 = 16791370065369088 := by decide +kernel
   refine ⟨rank160 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole161 : momentEstimate 787 177 = 10940615189 := by
-  refine moment_from_blocks [(128,247480480),(128,1392638932),(128,2440046784),(128,2753554624),(128,2321576771),(128,1338865383),(128,425316625),(68,21135590)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole161 : momentEstimate 787 177 = 10940615189 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank161 (u : ℕ) : P3_7_1.BankOK (bank161 u) :=
   P3_7_1.checked (bank161 u) (m:=568) (B:=787) (J:=177) (N:=5683410108416) (M:=10940615189) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole161
-theorem free161_0 : TransitionSources.Free 2293 41 (bank161 6246) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank161 6246)) 2293 = 16065719863646 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank161 6246)) 2294 = 739228457340448 := by decide +kernel
+theorem free161_0 : TransitionSources.Free 2314 41 (bank161 6246) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank161 6246)) 2314 = 1400592373959048 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank161 6246)) 2315 = 2123755111435850 := by decide +kernel
   refine ⟨rank161 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free161_1 : TransitionSources.Free 2390 41 (bank161 5142) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank161 5142)) 2390 = 32617602362200 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank161 5142)) 2391 = 502896560095722 := by decide +kernel
+theorem free161_1 : TransitionSources.Free 2412 41 (bank161 5142) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank161 5142)) 2412 = 1023759980445604 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank161 5142)) 2413 = 1494038938179126 := by decide +kernel
   refine ⟨rank161 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -300,7 +259,7 @@ set_option Elab.async false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 namespace Lower6960.Prefix6969Helper
-open Research6969.FarProfileArithmetic (value value_eq)
+open Research6969.TransitionArithmetic (value value_eq)
 open Research6966.FarSourceArithmetic (Request)
 open Research6969.TransitionBanks (bank154 rank154)
 open HelperSource
@@ -338,56 +297,56 @@ private def helperRequest (test : HelperTest) : Request :=
 private abbrev compressedSurplus (h : ℕ) (test : HelperTest) : ℤ :=
   value (helperRequest test) h
 
-private theorem compressedSurplus_eq (h : ℕ) (test : HelperTest) (hi : h ≤ 2294) :
-    compressedSurplus h test = surplus (bankAt test.cap) 179740 h 10 test.slope test.excess test.seed :=
+private theorem compressedSurplus_eq (h : ℕ) (test : HelperTest) (hi : h ≤ 2315) :
+    compressedSurplus h test = surplus (bankAt test.cap) 179730 h 10 test.slope test.excess test.seed :=
   value_eq (helperRequest test) h (by cases test <;> decide)
     (by change 170 < 131071 - h; omega)
 
-private theorem twoSlopes_first : compressedSurplus 2293 .twoSlopes = 18657742651906 := by decide +kernel
-private theorem twoSlopes_next : compressedSurplus 2294 .twoSlopes = 1741377828513512 := by decide +kernel
-private theorem seedBoundary_first : compressedSurplus 2293 .seedBoundary = 16900402650256202 := by decide +kernel
-private theorem seedBoundary_next : compressedSurplus 2294 .seedBoundary = 18630221563424000 := by decide +kernel
-private theorem mixedBoundary_first : compressedSurplus 2293 .mixedBoundary = 14816851828953426 := by decide +kernel
-private theorem mixedBoundary_next : compressedSurplus 2294 .mixedBoundary = 16546025553753672 := by decide +kernel
-private theorem jetBoundary_first : compressedSurplus 2293 .jetBoundary = 88326333131993666 := by decide +kernel
-private theorem jetBoundary_next : compressedSurplus 2294 .jetBoundary = 90087565069311592 := by decide +kernel
+private theorem twoSlopes_first : compressedSurplus 2314 .twoSlopes = 3434011552521952 := by decide +kernel
+private theorem twoSlopes_next : compressedSurplus 2315 .twoSlopes = 5156731638383558 := by decide +kernel
+private theorem seedBoundary_first : compressedSurplus 2314 .seedBoundary = 20467603127518077 := by decide +kernel
+private theorem seedBoundary_next : compressedSurplus 2315 .seedBoundary = 22197436231097673 := by decide +kernel
+private theorem mixedBoundary_first : compressedSurplus 2314 .mixedBoundary = 18367732056534912 := by decide +kernel
+private theorem mixedBoundary_next : compressedSurplus 2315 .mixedBoundary = 20096905781335158 := by decide +kernel
+private theorem jetBoundary_first : compressedSurplus 2314 .jetBoundary = 92550435822446432 := by decide +kernel
+private theorem jetBoundary_next : compressedSurplus 2315 .jetBoundary = 94311667759764358 := by decide +kernel
 
-theorem helper_surplus (test : HelperTest) {h : ℕ} (lo : 2293≤h) (hi : h≤33735) :
-    debit h (bankAt test.cap) < gain (bankAt test.cap).shape 179740 h 10 test.slope test.excess test.seed := by
-  apply surplus_positive _ _ 2293 _ _ _ _ _ lo (by omega)
+theorem helper_surplus (test : HelperTest) {h : ℕ} (lo : 2314≤h) (hi : h≤33755) :
+    debit h (bankAt test.cap) < gain (bankAt test.cap).shape 179730 h 10 test.slope test.excess test.seed := by
+  apply surplus_positive _ _ 2314 _ _ _ _ _ lo (by omega)
   · rw [← compressedSurplus_eq _ _ (by decide)]
     cases test
     · rw [twoSlopes_first]; decide
     · rw [seedBoundary_first]; decide
     · rw [mixedBoundary_first]; decide
     · rw [jetBoundary_first]; decide
-  · change surplus (bankAt test.cap) 179740 2293 10 test.slope test.excess test.seed ≤
-      surplus (bankAt test.cap) 179740 2294 10 test.slope test.excess test.seed
-    rw [← compressedSurplus_eq 2293 test (by decide), ← compressedSurplus_eq 2294 test (by decide)]
+  · change surplus (bankAt test.cap) 179730 2314 10 test.slope test.excess test.seed ≤
+      surplus (bankAt test.cap) 179730 2315 10 test.slope test.excess test.seed
+    rw [← compressedSurplus_eq 2314 test (by decide), ← compressedSurplus_eq 2315 test (by decide)]
     cases test
     · rw [twoSlopes_first, twoSlopes_next]; decide
     · rw [seedBoundary_first, seedBoundary_next]; decide
     · rw [mixedBoundary_first, mixedBoundary_next]; decide
     · rw [jetBoundary_first, jetBoundary_next]; decide
-theorem helper_width {h : ℕ} (lo : 2293≤h) (hi : h≤33735) :
-    WidthGuard helperBank 179740 h 10 :=
-  width_at_height _ _ 2293 _ _ lo (by omega) (by decide) (by unfold WidthGuard; decide +kernel)
-def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape 179740 h 10-1
+theorem helper_width {h : ℕ} (lo : 2314≤h) (hi : h≤33755) :
+    WidthGuard helperBank 179730 h 10 :=
+  width_at_height _ _ 2314 _ _ lo (by omega) (by decide) (by unfold WidthGuard; decide +kernel)
+def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape 179730 h 10-1
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2293≤h) (hi : h≤33735) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 2314≤h) (hi : h≤33755) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬ G∣Q := by
-  obtain ⟨Q,inside,avoids⟩ := crt_avoiding_row Crt word (bankAt test.cap) 179740 10 test.slope test.excess test.seed
+  obtain ⟨Q,inside,avoids⟩ := crt_avoiding_row Crt word (bankAt test.cap) 179730 10 test.slope test.excess test.seed
     (by omega) (by omega) (by cases test <;> decide)
     (checked test.cap).nodes (checked test.cap).moment.1 (checked test.cap).moment.2
     (by cases test <;> decide) (helper_width lo hi) (helper_surplus test lo hi) irr seeded slope seed excess
   exact ⟨Q, K1_14_1.evaluated_mono Crt word (s:=(bankAt test.cap).shape) (s':=helperBank.shape)
     rfl rfl rfl (by cases test <;> decide) le_rfl inside, avoids⟩
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2293≤h) (hi : h≤33735) :
+    (lo : 2314≤h) (hi : h≤33755) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
-  have sup := crt_supply Crt word helperBank 179740 10 2 0 1 (by omega) (by omega) (by decide)
+  have sup := crt_supply Crt word helperBank 179730 10 2 0 1 (by omega) (by omega) (by decide)
     helper_bank_checked.nodes helper_bank_checked.moment.1 helper_bank_checked.moment.2
     (helper_width lo hi) (helper_surplus .twoSlopes lo hi)
   exact nonzero_of_supply Crt word helperBank.shape _ (lt_of_le_of_lt (Nat.zero_le _) sup)
@@ -398,7 +357,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   have cap := (jetDegree_le G _).1 le_rfl _ _ coeff
   omega
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2293≤h) (hi : h≤33735) {G : Jet} (irr : Irreducible G)
+    (lo : 2314≤h) (hi : h≤33755) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -427,12 +386,12 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     exact not_test .mixedBoundary (by change 1≤G.natDegree; omega) (by change 57≤seedDegree G; omega)
       (by change G.natDegree+1≤jetDegree G; omega)
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2293≤h) (hi : h≤33735) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 2314≤h) (hi : h≤33755) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
     (allH : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), H∣Q) : False := by
-  have supply := crt_supply Crt word helperBank 179740 10 2 0 1 (by omega) (by omega) (by decide)
+  have supply := crt_supply Crt word helperBank 179730 10 2 0 1 (by omega) (by omega) (by decide)
     helper_bank_checked.nodes helper_bank_checked.moment.1 helper_bank_checked.moment.2
     (helper_width lo hi) (helper_surplus .twoSlopes lo hi)
   obtain ⟨P,hP,np⟩ := helper_nonzero Crt word lo hi
@@ -440,7 +399,7 @@ theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I
     by_cases zero : ((P.coeff j).coeff i)=0
     · simp [zero]
     · exact (evaluated_shape Crt word hP j i zero).2.2
-  exact HelperPrefix.not_two_common helperBank.shape h (cutoffCount helperBank.shape 179740 h 10)
+  exact HelperPrefix.not_two_common helperBank.shape h (cutoffCount helperBank.shape 179730 h 10)
     (by omega) (evaluated Crt word helperBank.shape) G H P g i cop gs hs gu hu np hP
     (by decide) hpc (fun _ _ _ hR => evaluated_shape Crt word hR)
     (fun W _ R hR hnR => P0_10_1.leading_bound (by omega) (by omega) Crt word helperBank.shape W R hR hnR)
@@ -460,321 +419,285 @@ namespace Research6969.TransitionBanks
 open P1_7_1_3 (momentEstimate)
 open P1_7_1_3_2 (moment_from_blocks)
 
-private theorem pole162 : momentEstimate 789 179 = 11126431075 := by
-  refine moment_from_blocks [(128,248196000),(128,1400821215),(128,2467336320),(128,2793214080),(128,2365212827),(128,1377478988),(128,449167563),(72,25004082)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole162 : momentEstimate 789 179 = 11126431075 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank162 (u : ℕ) : P3_7_1.BankOK (bank162 u) :=
   P3_7_1.checked (bank162 u) (m:=570) (B:=789) (J:=179) (N:=5776980049920) (M:=11126431075) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole162
-theorem free162_0 : TransitionSources.Free 2293 65 (bank162 40650) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank162 40650)) 2293 = 36638064582730 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank162 40650)) 2294 = 31150366655379920 := by decide +kernel
+theorem free162_0 : TransitionSources.Free 2314 65 (bank162 40650) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank162 40650)) 2314 = 59572348106185720 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank162 40650)) 2315 = 90686076696982910 := by decide +kernel
   refine ⟨rank162 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free162_1 : TransitionSources.Free 2390 65 (bank162 16965) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank162 16965)) 2390 = 6929160152510 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank162 16965)) 2391 = 5206764651226350 := by decide +kernel
+theorem free162_1 : TransitionSources.Free 2412 65 (bank162 16965) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank162 16965)) 2412 = 10958185319283990 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank162 16965)) 2413 = 16158020810357830 := by decide +kernel
   refine ⟨rank162 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole163 : momentEstimate 792 174 = 11019070253 := by
-  refine moment_from_blocks [(128,249269280),(128,1399108395),(128,2440782400),(128,2759041600),(128,2343740636),(128,1364417924),(128,439572581),(70,23137437)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole163 : momentEstimate 792 174 = 11019070253 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank163 (u : ℕ) : P3_7_1.BankOK (bank163 u) :=
   P3_7_1.checked (bank163 u) (m:=570) (B:=792) (J:=174) (N:=5654852403200) (M:=11019070253) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole163
-private theorem pole164 : momentEstimate 804 181 = 11923349975 := by
-  refine moment_from_blocks [(128,253562400),(128,1440063989),(128,2564184896),(128,2941393728),(128,2555443784),(128,1558608390),(128,562977081),(89,47115707)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole164 : momentEstimate 804 181 = 11923349975 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank164 (u : ℕ) : P3_7_1.BankOK (bank164 u) :=
   P3_7_1.checked (bank164 u) (m:=580) (B:=804) (J:=181) (N:=6056834760704) (M:=11923349975) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole164
-theorem free164_0 : TransitionSources.Free 2293 41 (bank164 6138) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank164 6138)) 2293 = 37386695827530 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank164 6138)) 2294 = 781416155546740 := by decide +kernel
+theorem free164_0 : TransitionSources.Free 2314 41 (bank164 6138) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank164 6138)) 2314 = 1447307799604940 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank164 6138)) 2315 = 2191337259324150 := by decide +kernel
   refine ⟨rank164 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free164_1 : TransitionSources.Free 2390 41 (bank164 5088) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank164 5088)) 2390 = 21869550532900 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank164 5088)) 2391 = 512414826958160 := by decide +kernel
+theorem free164_1 : TransitionSources.Free 2412 41 (bank164 5088) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank164 5088)) 2412 = 1045501231457620 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank164 5088)) 2413 = 1536046507882880 := by decide +kernel
   refine ⟨rank164 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole165 : momentEstimate 804 182 = 11974188965 := by
-  refine moment_from_blocks [(128,253562400),(128,1441654989),(128,2572599360),(128,2953379904),(128,2566844226),(128,1568048663),(128,569434321),(90,48665102)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole165 : momentEstimate 804 182 = 11974188965 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank165 (u : ℕ) : P3_7_1.BankOK (bank165 u) :=
   P3_7_1.checked (bank165 u) (m:=580) (B:=804) (J:=182) (N:=6082014740480) (M:=11974188965) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole165
-theorem free165_0 : TransitionSources.Free 2293 41 (bank165 6130) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank165 6130)) 2293 = 3807925388866 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank165 6130)) 2294 = 749898963498326 := by decide +kernel
+theorem free165_0 : TransitionSources.Free 2314 41 (bank165 6130) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank165 6130)) 2314 = 1426119200105926 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank165 6130)) 2315 = 2172210238215386 := by decide +kernel
   refine ⟨rank165 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free165_1 : TransitionSources.Free 2390 41 (bank165 5082) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank165 5082)) 2390 = 25806784536026 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank165 5082)) 2391 = 517844881910226 := by decide +kernel
+theorem free165_1 : TransitionSources.Free 2412 41 (bank165 5082) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank165 5082)) 2412 = 1058610064922826 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank165 5082)) 2413 = 1550648162297026 := by decide +kernel
   refine ⟨rank165 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole166 : momentEstimate 818 185 = 12818954657 := by
-  refine moment_from_blocks [(128,258571040),(128,1479933698),(128,2673465792),(128,3107723712),(128,2761856574),(128,1758632067),(128,696983158),(107,81788616)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole166 : momentEstimate 818 185 = 12818954657 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank166 (u : ℕ) : P3_7_1.BankOK (bank166 u) :=
   P3_7_1.checked (bank166 u) (m:=590) (B:=818) (J:=185) (N:=6397599416320) (M:=12818954657) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole166
-theorem free166_0 : TransitionSources.Free 2293 41 (bank166 6058) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank166 6058)) 2293 = 55964878333642 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank166 6058)) 2294 = 821662025870876 := by decide +kernel
+theorem free166_0 : TransitionSources.Free 2314 41 (bank166 6058) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank166 6058)) 2314 = 1498871811768556 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank166 6058)) 2315 = 2264568959305790 := by decide +kernel
   refine ⟨rank166 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free166_1 : TransitionSources.Free 2390 41 (bank166 5048) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 41 (bank166 5048)) 2390 = 52792672891860 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 41 (bank166 5048)) 2391 = 562934950560774 := by decide +kernel
+theorem free166_1 : TransitionSources.Free 2412 41 (bank166 5048) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank166 5048)) 2412 = 1111860264510468 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank166 5048)) 2413 = 1622002542179382 := by decide +kernel
   refine ⟨rank166 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole167 : momentEstimate 823 185 = 13072778317 := by
-  refine moment_from_blocks [(128,260359840),(128,1491991978),(128,2700606912),(128,3150101952),(128,2819456903),(128,1818380487),(128,737930641),(112,93949604)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole167 : momentEstimate 823 185 = 13072778317 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank167 (u : ℕ) : P3_7_1.BankOK (bank167 u) :=
   P3_7_1.checked (bank167 u) (m:=594) (B:=823) (J:=185) (N:=6495116984320) (M:=13072778317) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole167
-theorem free167_0 : TransitionSources.Free 2293 65 (bank167 24691) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank167 24691)) 2293 = 22802104901042 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank167 24691)) 2294 = 12890194578654142 := by decide +kernel
+theorem free167_0 : TransitionSources.Free 2314 65 (bank167 24691) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank167 24691)) 2314 = 23853279836398262 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank167 24691)) 2315 = 36720672310151362 := by decide +kernel
   refine ⟨rank167 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free167_1 : TransitionSources.Free 2390 65 (bank167 13649) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank167 13649)) 2390 = 30633120533925 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank167 13649)) 2391 = 3803442252839775 := by decide +kernel
+theorem free167_1 : TransitionSources.Free 2412 65 (bank167 13649) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank167 13649)) 2412 = 7734884639698125 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank167 13649)) 2413 = 11507693772003975 := by decide +kernel
   refine ⟨rank167 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole168 : momentEstimate 824 185 = 13123950482 := by
-  refine moment_from_blocks [(128,260717600),(128,1494403634),(128,2706035136),(128,3158577600),(128,2830979520),(128,1830444715),(128,746270707),(113,96521570)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole168 : momentEstimate 824 185 = 13123950482 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank168 (u : ℕ) : P3_7_1.BankOK (bank168 u) :=
   P3_7_1.checked (bank168 u) (m:=594) (B:=824) (J:=185) (N:=6495116984320) (M:=13123950482) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole168
-theorem free168_0 : TransitionSources.Free 2293 30 (bank168 4492) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 30 (bank168 4492)) 2293 = 52735959953704 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 30 (bank168 4492)) 2294 = 479889557038112 := by decide +kernel
+theorem free168_0 : TransitionSources.Free 2314 30 (bank168 4492) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank168 4492)) 2314 = 852501478549972 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank168 4492)) 2315 = 1279655075634380 := by decide +kernel
   refine ⟨rank168 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free168_1 : TransitionSources.Free 2390 30 (bank168 3916) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 30 (bank168 3916)) 2390 = 37823826121760 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 30 (bank168 3916)) 2391 = 349309029184152 := by decide +kernel
+theorem free168_1 : TransitionSources.Free 2412 30 (bank168 3916) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank168 3916)) 2412 = 680449310588484 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank168 3916)) 2413 = 991934513650876 := by decide +kernel
   refine ⟨rank168 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole169 : momentEstimate 867 191 = 15843358730 := by
-  refine moment_from_blocks [(128,276101280),(128,1606907472),(128,2993903616),(128,3605747712),(128,3412285440),(128,2452105648),(128,1207957022),(128,285179600),(34,3170940)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole169 : momentEstimate 867 191 = 15843358730 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank169 (u : ℕ) : P3_7_1.BankOK (bank169 u) :=
   P3_7_1.checked (bank169 u) (m:=626) (B:=867) (J:=191) (N:=7482311180288) (M:=15843358730) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole169
-theorem free169_0 : TransitionSources.Free 2293 76 (bank169 292467) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2293 = 5806074736 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2294 = 2066712364786833632 := by decide +kernel
+theorem free169_0 : TransitionSources.Free 2314 76 (bank169 292467) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2314 = 3690743505958344352 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2315 = 5757455864939103248 := by decide +kernel
   refine ⟨rank169 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free169_1 : TransitionSources.Free 2390 76 (bank169 29097) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank169 29097)) 2390 = 45802255571888 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank169 29097)) 2391 = 19673511819885864 := by decide +kernel
+theorem free169_1 : TransitionSources.Free 2412 76 (bank169 29097) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank169 29097)) 2412 = 38771510737676160 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank169 29097)) 2413 = 58399220301990136 := by decide +kernel
   refine ⟨rank169 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole170 : momentEstimate 870 191 = 16020316298 := by
-  refine moment_from_blocks [(128,277174560),(128,1614184080),(128,3010492416),(128,3631773696),(128,3447748608),(128,2493361562),(128,1240451495),(128,301076656),(37,4053225)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole170 : momentEstimate 870 191 = 16020316298 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank170 (u : ℕ) : P3_7_1.BankOK (bank170 u) :=
   P3_7_1.checked (bank170 u) (m:=626) (B:=870) (J:=191) (N:=7482311180288) (M:=16020316298) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole170
-theorem free170_0 : TransitionSources.Free 2293 76 (bank170 227095) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank170 227095)) 2293 = 34873921844128 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank170 227095)) 2294 = 1255066476690084800 := by decide +kernel
+theorem free170_0 : TransitionSources.Free 2314 76 (bank170 227095) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank170 227095)) 2314 = 2320470307615420480 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank170 227095)) 2315 = 3575501910383661152 := by decide +kernel
   refine ⟨rank170 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free170_1 : TransitionSources.Free 2390 76 (bank170 28384) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank170 28384)) 2390 = 1499222353160 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank170 28384)) 2391 = 18813415617476340 := by decide +kernel
+theorem free170_1 : TransitionSources.Free 2412 76 (bank170 28384) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank170 28384)) 2412 = 38354560490650320 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank170 28384)) 2413 = 57166476885773500 := by decide +kernel
   refine ⟨rank170 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole171 : momentEstimate 869 188 = 15766391116 := by
-  refine moment_from_blocks [(128,276816800),(128,1607541487),(128,2977950528),(128,3581782848),(128,3392891712),(128,2444089043),(128,1201344129),(128,281055824),(33,2918745)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole171 : momentEstimate 869 188 = 15766391116 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank171 (u : ℕ) : P3_7_1.BankOK (bank171 u) :=
   P3_7_1.checked (bank171 u) (m:=627) (B:=869) (J:=188) (N:=7419528216576) (M:=15766391116) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole171
-theorem free171_0 : TransitionSources.Free 2293 75 (bank171 201573) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2293 = 8904979750576 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2294 = 975690631704592433 := by decide +kernel
+theorem free171_0 : TransitionSources.Free 2314 75 (bank171 201573) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2314 = 1806942944864287573 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2315 = 2782624671589129430 := by decide +kernel
   refine ⟨rank171 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free171_1 : TransitionSources.Free 2390 75 (bank171 27879) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank171 27879)) 2390 = 36560117784260 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank171 27879)) 2391 = 17944458764132040 := by decide +kernel
+theorem free171_1 : TransitionSources.Free 2412 75 (bank171 27879) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 27879)) 2412 = 36604044407696220 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 27879)) 2413 = 54511943054044000 := by decide +kernel
   refine ⟨rank171 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free171_2 : TransitionSources.Free 2390 75 (bank171 201573) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2390 = 94641136397289410705 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2391 = 95616818124014252562 := by decide +kernel
+theorem free171_2 : TransitionSources.Free 2412 75 (bank171 201573) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2412 = 97423752163898789559 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2413 = 98399433890623631416 := by decide +kernel
   refine ⟨rank171 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole172 : momentEstimate 869 199 = 16475620761 := by
-  refine moment_from_blocks [(128,276816800),(128,1621206050),(128,3073900800),(128,3730899200),(128,3549036800),(128,2574309626),(128,1306057613),(128,336734912),(44,6658960)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole172 : momentEstimate 869 199 = 16475620761 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank172 (u : ℕ) : P3_7_1.BankOK (bank172 u) :=
   P3_7_1.checked (bank172 u) (m:=627) (B:=869) (J:=199) (N:=7745044480000) (M:=16475620761) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole172
-theorem free172_0 : TransitionSources.Free 2293 75 (bank172 88577) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank172 88577)) 2293 = 63097192268712 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank172 88577)) 2294 = 197906152954525596 := by decide +kernel
+theorem free172_0 : TransitionSources.Free 2314 75 (bank172 88577) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank172 88577)) 2314 = 364264421860146276 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank172 88577)) 2315 = 562107477622403160 := by decide +kernel
   refine ⟨rank172 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free172_1 : TransitionSources.Free 2390 75 (bank172 23613) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank172 23613)) 2390 = 42749549879380 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank172 23613)) 2391 = 13533258862031872 := by decide +kernel
+theorem free172_1 : TransitionSources.Free 2412 75 (bank172 23613) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank172 23613)) 2412 = 27433891570099204 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank172 23613)) 2413 = 40924400882251696 := by decide +kernel
   refine ⟨rank172 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole173 : momentEstimate 872 192 = 16204478458 := by
-  refine moment_from_blocks [(128,277890080),(128,1620362192),(128,3030464384),(128,3662886784),(128,3485808512),(128,2532955534),(128,1271947032),(128,317083200),(40,5080740)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole173 : momentEstimate 872 192 = 16204478458 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank173 (u : ℕ) : P3_7_1.BankOK (bank173 u) :=
   P3_7_1.checked (bank173 u) (m:=630) (B:=872) (J:=192) (N:=7619678044160) (M:=16204478458) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole173
-theorem free173_0 : TransitionSources.Free 2293 76 (bank173 184768) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2293 = 48561958986788 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2294 = 838806552183406924 := by decide +kernel
+theorem free173_0 : TransitionSources.Free 2314 76 (bank173 184768) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2314 = 1487119985761580144 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2315 = 2325877975986000280 := by decide +kernel
   refine ⟨rank173 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free173_1 : TransitionSources.Free 2390 76 (bank173 27639) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank173 27639)) 2390 = 58714760278320 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank173 27639)) 2391 = 18067094010348000 := by decide +kernel
+theorem free173_1 : TransitionSources.Free 2412 76 (bank173 27639) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank173 27639)) 2412 = 35348219422745280 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank173 27639)) 2413 = 53356598672814960 := by decide +kernel
   refine ⟨rank173 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole174 : momentEstimate 876 192 = 16444710190 := by
-  refine moment_from_blocks [(128,279321120),(128,1630072656),(128,3052648576),(128,3697719424),(128,3533289600),(128,2588703286),(128,1316515235),(128,339726432),(44,6713861)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole174 : momentEstimate 876 192 = 16444710190 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank174 (u : ℕ) : P3_7_1.BankOK (bank174 u) :=
   P3_7_1.checked (bank174 u) (m:=630) (B:=876) (J:=192) (N:=7619678044160) (M:=16444710190) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole174
-theorem free174_0 : TransitionSources.Free 2293 76 (bank174 148759) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank174 148759)) 2293 = 6071931862160 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank174 148759)) 2294 = 548856683244382840 := by decide +kernel
+theorem free174_0 : TransitionSources.Free 2314 76 (bank174 148759) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank174 148759)) 2314 = 1018495765073874440 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank174 148759)) 2315 = 1567346376386395120 := by decide +kernel
   refine ⟨rank174 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free174_1 : TransitionSources.Free 2390 76 (bank174 26788) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank174 26788)) 2390 = 7055425091470 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank174 26788)) 2391 = 17084163859861980 := by decide +kernel
+theorem free174_1 : TransitionSources.Free 2412 76 (bank174 26788) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank174 26788)) 2412 = 34943830990118190 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank174 26788)) 2413 = 52020939424888700 := by decide +kernel
   refine ⟨rank174 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole175 : momentEstimate 878 193 = 16632572003 := by
-  refine moment_from_blocks [(128,280036640),(128,1636225520),(128,3072680640),(128,3729040064),(128,3571704512),(128,2628937635),(128,1348950316),(128,356858720),(47,8137956)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole175 : momentEstimate 878 193 = 16632572003 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank175 (u : ℕ) : P3_7_1.BankOK (bank175 u) :=
   P3_7_1.checked (bank175 u) (m:=634) (B:=878) (J:=193) (N:=7758708736000) (M:=16632572003) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole175
-theorem free175_0 : TransitionSources.Free 2293 76 (bank175 125592) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank175 125592)) 2293 = 51018917457716 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank175 125592)) 2294 = 394857040159544768 := by decide +kernel
+theorem free175_0 : TransitionSources.Free 2314 76 (bank175 125592) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank175 125592)) 2314 = 700315260210648108 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank175 125592)) 2315 = 1095121281452735160 := by decide +kernel
   refine ⟨rank175 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free175_1 : TransitionSources.Free 2390 76 (bank175 25973) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank175 25973)) 2390 = 63043921631340 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank175 25973)) 2391 = 16264373976622746 := by decide +kernel
+theorem free175_1 : TransitionSources.Free 2412 76 (bank175 25973) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank175 25973)) 2412 = 31824121910339772 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank175 25973)) 2413 = 48025451965331178 := by decide +kernel
   refine ⟨rank175 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole176 : momentEstimate 882 194 = 16945191716 := by
-  refine moment_from_blocks [(128,281467680),(128,1647208290),(128,3103863360),(128,3777983040),(128,3634213440),(128,2697828556),(128,1404897745),(128,386783904),(52,10945701)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole176 : momentEstimate 882 194 = 16945191716 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank176 (u : ℕ) : P3_7_1.BankOK (bank176 u) :=
   P3_7_1.checked (bank176 u) (m:=636) (B:=882) (J:=194) (N:=7844154572800) (M:=16945191716) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole176
-theorem free176_0 : TransitionSources.Free 2293 76 (bank176 98699) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank176 98699)) 2293 = 2433116275800 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank176 98699)) 2294 = 247117281062345400 := by decide +kernel
+theorem free176_0 : TransitionSources.Free 2314 76 (bank176 98699) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank176 98699)) 2314 = 441280066107917400 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank176 98699)) 2315 = 688394914053987000 := by decide +kernel
   refine ⟨rank176 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free176_1 : TransitionSources.Free 2390 76 (bank176 24684) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank176 24684)) 2390 = 34746577859100 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank176 24684)) 2391 = 14865068189114580 := by decide +kernel
+theorem free176_1 : TransitionSources.Free 2412 76 (bank176 24684) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank176 24684)) 2412 = 29293831414953660 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank176 24684)) 2413 = 44124153026209140 := by decide +kernel
   refine ⟨rank176 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole177 : momentEstimate 885 194 = 17131221716 := by
-  refine moment_from_blocks [(128,282540960),(128,1654503045),(128,3120599040),(128,3804303360),(128,3670118400),(128,2740588370),(128,1439954097),(128,405697344),(55,12917100)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole177 : momentEstimate 885 194 = 17131221716 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank177 (u : ℕ) : P3_7_1.BankOK (bank177 u) :=
   P3_7_1.checked (bank177 u) (m:=638) (B:=885) (J:=194) (N:=7899413217280) (M:=17131221716) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole177
-theorem free177_0 : TransitionSources.Free 2293 76 (bank177 92547) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank177 92547)) 2293 = 64167766774482 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank177 92547)) 2294 = 218937707954035146 := by decide +kernel
+theorem free177_0 : TransitionSources.Free 2314 76 (bank177 92547) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank177 92547)) 2314 = 392617995661021026 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank177 92547)) 2315 = 611491535848281690 := by decide +kernel
   refine ⟨rank177 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free177_1 : TransitionSources.Free 2390 76 (bank177 24344) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank177 24344)) 2390 = 24283754918325 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank177 24344)) 2391 = 14555377098277785 := by decide +kernel
+theorem free177_1 : TransitionSources.Free 2412 76 (bank177 24344) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank177 24344)) 2412 = 28811034706419945 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank177 24344)) 2413 = 43342128049779405 := by decide +kernel
   refine ⟨rank177 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole178 : momentEstimate 888 195 = 17387809020 := by
-  refine moment_from_blocks [(128,283614240),(128,1663032623),(128,3146292352),(128,3844742272),(128,3721108608),(128,2796194301),(128,1485759778),(128,431183616),(59,15881230)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole178 : momentEstimate 888 195 = 17387809020 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank178 (u : ℕ) : P3_7_1.BankOK (bank178 u) :=
   P3_7_1.checked (bank178 u) (m:=640) (B:=888) (J:=195) (N:=7985899765760) (M:=17387809020) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole178
-theorem free178_0 : TransitionSources.Free 2293 76 (bank178 80371) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank178 80371)) 2293 = 18343455231264 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank178 80371)) 2294 = 166947140772707448 := by decide +kernel
+theorem free178_0 : TransitionSources.Free 2314 76 (bank178 80371) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank178 80371)) 2314 = 298722728167658328 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank178 80371)) 2315 = 465651525485134512 := by decide +kernel
   refine ⟨rank178 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free178_1 : TransitionSources.Free 2390 76 (bank178 23472) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank178 23472)) 2390 = 26788644532204 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank178 23472)) 2391 = 13687663034116272 := by decide +kernel
+theorem free178_1 : TransitionSources.Free 2412 76 (bank178 23472) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank178 23472)) 2412 = 27031173992764100 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank178 23472)) 2413 = 40692048382348168 := by decide +kernel
   refine ⟨rank178 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole179 : momentEstimate 891 195 = 17577396586 := by
-  refine moment_from_blocks [(128,284687520),(128,1670333051),(128,3163076224),(128,3871159936),(128,3757160064),(128,2839489948),(128,1521804891),(128,451287440),(62,18397512)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole179 : momentEstimate 891 195 = 17577396586 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank179 (u : ℕ) : P3_7_1.BankOK (bank179 u) :=
   P3_7_1.checked (bank179 u) (m:=642) (B:=891) (J:=195) (N:=8041801449472) (M:=17577396586) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole179
-theorem free179_0 : TransitionSources.Free 2293 76 (bank179 76613) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2293 = 38425762349346 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2294 = 152841848474365998 := by decide +kernel
+theorem free179_0 : TransitionSources.Free 2314 76 (bank179 76613) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2314 = 274796539404230838 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2315 = 427599962116247490 := by decide +kernel
   refine ⟨rank179 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free179_1 : TransitionSources.Free 2390 76 (bank179 23197) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank179 23197)) 2390 = 41487096946582 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank179 23197)) 2391 = 13482673843571058 := by decide +kernel
+theorem free179_1 : TransitionSources.Free 2412 76 (bank179 23197) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank179 23197)) 2412 = 26733637520501814 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank179 23197)) 2413 = 40174824267126290 := by decide +kernel
   refine ⟨rank179 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -791,255 +714,219 @@ namespace Research6969.TransitionBanks
 open P1_7_1_3 (momentEstimate)
 open P1_7_1_3_2 (moment_from_blocks)
 
-private theorem pole180 : momentEstimate 896 197 = 18038668599 := by
-  refine moment_from_blocks [(128,286476320),(128,1684878241),(128,3209000256),(128,3943773504),(128,3848074560),(128,2938062298),(128,1604184795),(128,498989168),(69,25229457)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole180 : momentEstimate 896 197 = 18038668599 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank180 (u : ℕ) : P3_7_1.BankOK (bank180 u) :=
   P3_7_1.checked (bank180 u) (m:=646) (B:=896) (J:=197) (N:=8217479086080) (M:=18038668599) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole180
-theorem free180_0 : TransitionSources.Free 2293 76 (bank180 62680) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank180 62680)) 2293 = 61985028912858 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank180 62680)) 2294 = 104396803445286576 := by decide +kernel
+theorem free180_0 : TransitionSources.Free 2314 76 (bank180 62680) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank180 62680)) 2314 = 184675267226131956 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank180 62680)) 2315 = 289010085642505674 := by decide +kernel
   refine ⟨rank180 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free180_1 : TransitionSources.Free 2390 76 (bank180 21819) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank180 21819)) 2390 = 2891807698440 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank180 21819)) 2391 = 12133595176430040 := by decide +kernel
+theorem free180_1 : TransitionSources.Free 2412 76 (bank180 21819) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank180 21819)) 2412 = 23729622991341840 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank180 21819)) 2413 = 35860326360073440 := by decide +kernel
   refine ⟨rank180 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole181 : momentEstimate 897 197 = 18103487397 := by
-  refine moment_from_blocks [(128,286834080),(128,1687315317),(128,3214626624),(128,3952643904),(128,3860188992),(128,2952731164),(128,1616614341),(128,506198288),(70,26334687)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole181 : momentEstimate 897 197 = 18103487397 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank181 (u : ℕ) : P3_7_1.BankOK (bank181 u) :=
   P3_7_1.checked (bank181 u) (m:=646) (B:=897) (J:=197) (N:=8217479086080) (M:=18103487397) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole181
-theorem free181_0 : TransitionSources.Free 2293 76 (bank181 61748) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank181 61748)) 2293 = 24605369976267 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank181 61748)) 2294 = 101519918135851311 := by decide +kernel
+theorem free181_0 : TransitionSources.Free 2314 76 (bank181 61748) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank181 61748)) 2314 = 181792256979179691 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank181 61748)) 2315 = 283287569745054735 := by decide +kernel
   refine ⟨rank181 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free181_1 : TransitionSources.Free 2390 76 (bank181 21723) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank181 21723)) 2390 = 76264034404110 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank181 21723)) 2391 = 12129008039163954 := by decide +kernel
+theorem free181_1 : TransitionSources.Free 2412 76 (bank181 21723) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank181 21723)) 2412 = 23920831072923678 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank181 21723)) 2413 = 35973575077683522 := by decide +kernel
   refine ⟨rank181 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole182 : momentEstimate 900 198 = 18370859424 := by
-  refine moment_from_blocks [(128,287907360),(128,1695762649),(128,3240433216),(128,3993589312),(128,3912078912),(128,3010027213),(128,1665065993),(128,534946945),(74,31047824)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole182 : momentEstimate 900 198 = 18370859424 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank182 (u : ℕ) : P3_7_1.BankOK (bank182 u) :=
   P3_7_1.checked (bank182 u) (m:=650) (B:=900) (J:=198) (N:=8363671289856) (M:=18370859424) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole182
-theorem free182_0 : TransitionSources.Free 2293 76 (bank182 57760) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank182 57760)) 2293 = 55335602671536 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank182 57760)) 2294 = 89903973164709363 := by decide +kernel
+theorem free182_0 : TransitionSources.Free 2314 76 (bank182 57760) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank182 57760)) 2314 = 156312460452798903 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank182 57760)) 2315 = 246161098014836730 := by decide +kernel
   refine ⟨rank182 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free182_1 : TransitionSources.Free 2390 76 (bank182 21248) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank182 21248)) 2390 = 46782332918595 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank182 21248)) 2391 = 11713233486939318 := by decide +kernel
+theorem free182_1 : TransitionSources.Free 2412 76 (bank182 21248) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank182 21248)) 2412 = 22497196364499501 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank182 21248)) 2413 = 34163647518520224 := by decide +kernel
   refine ⟨rank182 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole183 : momentEstimate 903 198 = 18568500055 := by
-  refine moment_from_blocks [(128,288980640),(128,1703079010),(128,3257359360),(128,4020296704),(128,3948567552),(128,3054464893),(128,1703204376),(128,557584470),(77,34963050)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole183 : momentEstimate 903 198 = 18568500055 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank183 (u : ℕ) : P3_7_1.BankOK (bank183 u) :=
   P3_7_1.checked (bank183 u) (m:=650) (B:=903) (J:=198) (N:=8363671289856) (M:=18568500055) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole183
-theorem free183_0 : TransitionSources.Free 2293 76 (bank183 54742) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank183 54742)) 2293 = 17670462204434 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank183 54742)) 2294 = 81266721139370884 := by decide +kernel
+theorem free183_0 : TransitionSources.Free 2314 76 (bank183 54742) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank183 54742)) 2314 = 145986068653269884 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank183 54742)) 2315 = 227235119330436334 := by decide +kernel
   refine ⟨rank183 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free183_1 : TransitionSources.Free 2390 76 (bank183 20877) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank183 20877)) 2390 = 43035607567524 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank183 20877)) 2391 = 11381612888266049 := by decide +kernel
+theorem free183_1 : TransitionSources.Free 2412 76 (bank183 20877) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank183 20877)) 2412 = 22541360463767574 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank183 20877)) 2413 = 33879937744466099 := by decide +kernel
   refine ⟨rank183 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole184 : momentEstimate 906 199 = 18841034461 := by
-  refine moment_from_blocks [(128,290053920),(128,1711502330),(128,3283232000),(128,4061472000),(128,4000851200),(128,3112514597),(128,1752913429),(128,587856569),(81,40638416)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole184 : momentEstimate 906 199 = 18841034461 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank184 (u : ℕ) : P3_7_1.BankOK (bank184 u) :=
   P3_7_1.checked (bank184 u) (m:=654) (B:=906) (J:=199) (N:=8511579750400) (M:=18841034461) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole184
-theorem free184_0 : TransitionSources.Free 2293 76 (bank184 51224) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank184 51224)) 2293 = 58000902336150 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank184 51224)) 2294 = 72011590431146700 := by decide +kernel
+theorem free184_0 : TransitionSources.Free 2314 76 (bank184 51224) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank184 51224)) 2314 = 125308478763107700 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank184 51224)) 2315 = 197262068291918250 := by decide +kernel
   refine ⟨rank184 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free184_1 : TransitionSources.Free 2390 76 (bank184 20384) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank184 20384)) 2390 = 78516590978700 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank184 20384)) 2391 = 11011283626607730 := by decide +kernel
+theorem free184_1 : TransitionSources.Free 2412 76 (bank184 20384) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank184 20384)) 2412 = 21135530590767360 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank184 20384)) 2413 = 32068297626396390 := by decide +kernel
   refine ⟨rank184 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole185 : momentEstimate 908 200 = 19048970063 := by
-  refine moment_from_blocks [(128,290769440),(128,1717454658),(128,3303449472),(128,4093813632),(128,4041122688),(128,3155966873),(128,1790189243),(128,610937570),(84,45266487)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole185 : momentEstimate 908 200 = 19048970063 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank185 (u : ℕ) : P3_7_1.BankOK (bank185 u) :=
   P3_7_1.checked (bank185 u) (m:=656) (B:=908) (J:=200) (N:=8602464026624) (M:=19048970063) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole185
-theorem free185_0 : TransitionSources.Free 2293 76 (bank185 48641) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank185 48641)) 2293 = 69799259528856 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank185 48641)) 2294 = 65532000881455218 := by decide +kernel
+theorem free185_0 : TransitionSources.Free 2314 76 (bank185 48641) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank185 48641)) 2314 = 112802642221981338 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank185 48641)) 2315 = 178264843843907700 := by decide +kernel
   refine ⟨rank185 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free185_1 : TransitionSources.Free 2390 76 (bank185 19986) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank185 19986)) 2390 = 62269161918920 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank185 19986)) 2391 = 10666588666321962 := by decide +kernel
+theorem free185_1 : TransitionSources.Free 2412 76 (bank185 19986) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank185 19986)) 2412 = 20280885815012724 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank185 19986)) 2413 = 30885205319415766 := by decide +kernel
   refine ⟨rank185 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole186 : momentEstimate 910 200 = 19184229663 := by
-  refine moment_from_blocks [(128,291484960),(128,1722338730),(128,3314795520),(128,4111746048),(128,4065641472),(128,3186053050),(128,1816500465),(128,627091603),(86,48577815)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole186 : momentEstimate 910 200 = 19184229663 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank186 (u : ℕ) : P3_7_1.BankOK (bank186 u) :=
   P3_7_1.checked (bank186 u) (m:=656) (B:=910) (J:=200) (N:=8602464026624) (M:=19184229663) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole186
-theorem free186_0 : TransitionSources.Free 2293 76 (bank186 46700) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank186 46700)) 2293 = 58435103160612 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank186 46700)) 2294 = 60648993906103269 := by decide +kernel
+theorem free186_0 : TransitionSources.Free 2314 76 (bank186 46700) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank186 46700)) 2314 = 106315544665596249 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank186 46700)) 2315 = 166906103468538906 := by decide +kernel
   refine ⟨rank186 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free186_1 : TransitionSources.Free 2390 76 (bank186 19684) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank186 19684)) 2390 = 45688563996705 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank186 19684)) 2391 = 10374324579773910 := by decide +kernel
+theorem free186_1 : TransitionSources.Free 2412 76 (bank186 19684) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank186 19684)) 2412 = 20078589186422415 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank186 19684)) 2413 = 30407225202199620 := by decide +kernel
   refine ⟨rank186 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole187 : momentEstimate 918 206 = 20188806092 := by
-  refine moment_from_blocks [(128,294347040),(128,1747612533),(128,3412910016),(128,4270956480),(128,4260782016),(128,3390916902),(128,1993958856),(128,741367524),(100,75954725)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole187 : momentEstimate 918 206 = 20188806092 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank187 (u : ℕ) : P3_7_1.BankOK (bank187 u) :=
   P3_7_1.checked (bank187 u) (m:=662) (B:=918) (J:=206) (N:=8977766154240) (M:=20188806092) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole187
-theorem free187_0 : TransitionSources.Free 2293 75 (bank187 32183) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank187 32183)) 2293 = 14724110740032 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank187 32183)) 2294 = 30061454732926416 := by decide +kernel
+theorem free187_0 : TransitionSources.Free 2314 75 (bank187 32183) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank187 32183)) 2314 = 51858108490465296 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank187 32183)) 2315 = 81904839112651680 := by decide +kernel
   refine ⟨rank187 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free187_1 : TransitionSources.Free 2390 75 (bank187 16602) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank187 16602)) 2390 = 17852956058056 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank187 16602)) 2391 = 7689868372083576 := by decide +kernel
+theorem free187_1 : TransitionSources.Free 2412 75 (bank187 16602) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank187 16602)) 2412 = 14671974844970856 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank187 16602)) 2413 = 22343990260996376 := by decide +kernel
   refine ⟨rank187 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole188 : momentEstimate 920 202 = 20024299600 := by
-  refine moment_from_blocks [(128,295062560),(128,1748824670),(128,3389469888),(128,4230935744),(128,4220957888),(128,3365663585),(128,1974441190),(128,727150800),(98,71793275)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole188 : momentEstimate 920 202 = 20024299600 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank188 (u : ℕ) : P3_7_1.BankOK (bank188 u) :=
   P3_7_1.checked (bank188 u) (m:=664) (B:=920) (J:=202) (N:=8905622290432) (M:=20024299600) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole188
-theorem free188_0 : TransitionSources.Free 2293 76 (bank188 40375) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank188 40375)) 2293 = 62363187022304 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank188 40375)) 2294 = 46804923058159588 := by decide +kernel
+theorem free188_0 : TransitionSources.Free 2314 76 (bank188 40375) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank188 40375)) 2314 = 80696527971010868 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank188 40375)) 2315 = 127439087842148152 := by decide +kernel
   refine ⟨rank188 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free188_1 : TransitionSources.Free 2390 76 (bank188 18578) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank188 18578)) 2390 = 67782988755570 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank188 18578)) 2391 = 9563557560797460 := by decide +kernel
+theorem free188_1 : TransitionSources.Free 2412 76 (bank188 18578) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank188 18578)) 2412 = 18202214904573150 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank188 18578)) 2413 = 27697989476615040 := by decide +kernel
   refine ⟨rank188 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole189 : momentEstimate 924 203 = 20383503144 := by
-  refine moment_from_blocks [(128,296493600),(128,1759587057),(128,3421200768),(128,4281852288),(128,4286865792),(128,3441328255),(128,2041817143),(128,771029879),(103,83328362)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole189 : momentEstimate 924 203 = 20383503144 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank189 (u : ℕ) : P3_7_1.BankOK (bank189 u) :=
   P3_7_1.checked (bank189 u) (m:=666) (B:=924) (J:=203) (N:=8999288700928) (M:=20383503144) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole189
-theorem free189_0 : TransitionSources.Free 2293 76 (bank189 37687) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank189 37687)) 2293 = 44521979662944 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank189 37687)) 2294 = 41298415588524528 := by decide +kernel
+theorem free189_0 : TransitionSources.Free 2314 76 (bank189 37687) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank189 37687)) 2314 = 71763206795855568 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank189 37687)) 2315 = 113017100404717152 := by decide +kernel
   refine ⟨rank189 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free189_1 : TransitionSources.Free 2390 76 (bank189 18034) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank189 18034)) 2390 = 90876791915160 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank189 18034)) 2391 = 9154699106091120 := by decide +kernel
+theorem free189_1 : TransitionSources.Free 2412 76 (bank189 18034) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank189 18034)) 2412 = 17527237569001080 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank189 18034)) 2413 = 26591059883177040 := by decide +kernel
   refine ⟨rank189 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole190 : momentEstimate 927 203 = 20597080434 := by
-  refine moment_from_blocks [(128,297566880),(128,1766926533),(128,3438356352),(128,4309034880),(128,4324075392),(128,3487658161),(128,2084014306),(128,798569287),(106,90878643)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole190 : momentEstimate 927 203 = 20597080434 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank190 (u : ℕ) : P3_7_1.BankOK (bank190 u) :=
   P3_7_1.checked (bank190 u) (m:=668) (B:=927) (J:=203) (N:=9059825090560) (M:=20597080434) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole190
-theorem free190_0 : TransitionSources.Free 2293 76 (bank190 37026) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank190 37026)) 2293 = 5416869112024 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank190 37026)) 2294 = 40107368452677476 := by decide +kernel
+theorem free190_0 : TransitionSources.Free 2314 76 (bank190 37026) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank190 37026)) 2314 = 70055785505692276 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank190 37026)) 2315 = 110157737089257728 := by decide +kernel
   refine ⟨rank190 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free190_1 : TransitionSources.Free 2390 76 (bank190 17912) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank190 17912)) 2390 = 56071467529266 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank190 17912)) 2391 = 9061095633249618 := by decide +kernel
+theorem free190_1 : TransitionSources.Free 2412 76 (bank190 17912) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank190 17912)) 2412 = 17457351250229730 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank190 17912)) 2413 = 26462375415950082 := by decide +kernel
   refine ⟨rank190 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole191 : momentEstimate 930 204 = 20891646965 := by
-  refine moment_from_blocks [(128,298640160),(128,1775219585),(128,3464440960),(128,4351143040),(128,4378012800),(128,3548683927),(128,2138835832),(128,835134219),(110,101536442)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole191 : momentEstimate 930 204 = 20891646965 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank191 (u : ℕ) : P3_7_1.BankOK (bank191 u) :=
   P3_7_1.checked (bank191 u) (m:=670) (B:=930) (J:=204) (N:=9154580971520) (M:=20891646965) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole191
-theorem free191_0 : TransitionSources.Free 2293 76 (bank191 35220) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank191 35220)) 2293 = 27162902934880 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank191 35220)) 2294 = 36703186697883125 := by decide +kernel
+theorem free191_0 : TransitionSources.Free 2314 76 (bank191 35220) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank191 35220)) 2314 = 63956696373771525 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank191 35220)) 2315 = 100632720168719770 := by decide +kernel
   refine ⟨rank191 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free191_1 : TransitionSources.Free 2390 76 (bank191 17509) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank191 17509)) 2390 = 46371151186475 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank191 17509)) 2391 = 8743394323497300 := by decide +kernel
+theorem free191_1 : TransitionSources.Free 2412 76 (bank191 17509) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank191 17509)) 2412 = 16818646341667125 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank191 17509)) 2413 = 25515669513977950 := by decide +kernel
   refine ⟨rank191 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole192 : momentEstimate 962 208 = 23645774460 := by
-  refine moment_from_blocks [(128,310088480),(128,1857168788),(128,3684713472),(128,4705141760),(128,4848960512),(128,4116311184),(128,2675051808),(128,1209222293),(128,238529328),(18,586835)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole192 : momentEstimate 962 208 = 23645774460 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank192 (u : ℕ) : P3_7_1.BankOK (bank192 u) :=
   P3_7_1.checked (bank192 u) (m:=690) (B:=962) (J:=208) (N:=9921631092736) (M:=23645774460) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole192
-private theorem pole193 : momentEstimate 962 212 = 23997864317 := by
-  refine moment_from_blocks [(128,310088480),(128,1860225107),(128,3720200064),(128,4767137664),(128,4920688512),(128,4181145468),(128,2729359010),(128,1250460165),(128,257533232),(22,1026615)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole193 : momentEstimate 962 212 = 23997864317 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank193 (u : ℕ) : P3_7_1.BankOK (bank193 u) :=
   P3_7_1.checked (bank193 u) (m:=690) (B:=962) (J:=212) (N:=10065769922560) (M:=23997864317) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole193
-private theorem pole194 : momentEstimate 962 217 = 24434817260 := by
-  refine moment_from_blocks [(128,310088480),(128,1863329882),(128,3762707904),(128,4843150784),(128,5009235392),(128,4261558346),(128,2797670533),(128,1302808995),(128,282438208),(27,1828736)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole194 : momentEstimate 962 217 = 24434817260 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank194 (u : ℕ) : P3_7_1.BankOK (bank194 u) :=
   P3_7_1.checked (bank194 u) (m:=690) (B:=962) (J:=217) (N:=10244384358400) (M:=24434817260) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole194
-private theorem pole195 : momentEstimate 963 208 = 23724874690 := by
-  refine moment_from_blocks [(128,310446240),(128,1859621660),(128,3690505280),(128,4714357824),(128,4861600832),(128,4132348229),(128,2691041452),(128,1220795242),(128,243475296),(19,682635)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole195 : momentEstimate 963 208 = 23724874690 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank195 (u : ℕ) : P3_7_1.BankOK (bank195 u) :=
   P3_7_1.checked (bank195 u) (m:=690) (B:=963) (J:=208) (N:=9921631092736) (M:=23724874690) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole195
-private theorem pole196 : momentEstimate 963 212 = 24078187611 := by
-  refine moment_from_blocks [(128,310446240),(128,1862682213),(128,3726048192),(128,4776475584),(128,4933516224),(128,4197417732),(128,2745503490),(128,1262226848),(128,262706688),(23,1164400)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole196 : momentEstimate 963 212 = 24078187611 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank196 (u : ℕ) : P3_7_1.BankOK (bank196 u) :=
   P3_7_1.checked (bank196 u) (m:=690) (B:=963) (J:=212) (N:=10065769922560) (M:=24078187611) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole196
-private theorem pole197 : momentEstimate 963 217 = 24516657294 := by
-  refine moment_from_blocks [(128,310446240),(128,1865791298),(128,3768623552),(128,4852638144),(128,5022294464),(128,4278115958),(128,2814006983),(128,1314816501),(128,287894784),(28,2029370)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole197 : momentEstimate 963 217 = 24516657294 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank197 (u : ℕ) : P3_7_1.BankOK (bank197 u) :=
   P3_7_1.checked (bank197 u) (m:=690) (B:=963) (J:=217) (N:=10244384358400) (M:=24516657294) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole197
@@ -1056,261 +943,225 @@ namespace Research6969.TransitionBanks
 open P1_7_1_3 (momentEstimate)
 open P1_7_1_3_2 (moment_from_blocks)
 
-private theorem pole198 : momentEstimate 1079 242 = 38464827595 := by
-  refine moment_from_blocks [(128,351946400),(128,2159171779),(128,4670421120),(128,6390347904),(128,7091058816),(128,6772553856),(128,5446417777),(128,3502766654),(128,1666942787),(128,406423248),(41,6777254)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole198 : momentEstimate 1079 242 = 38464827595 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank198 (u : ℕ) : P3_7_1.BankOK (bank198 u) :=
   P3_7_1.checked (bank198 u) (m:=777) (B:=1079) (J:=242) (N:=14510937341952) (M:=38464827595) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole198
-theorem free198_0 : TransitionSources.Free 2293 65 (bank198 9780) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2293 = 106936096624891 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2294 = 4565552825133260 := by decide +kernel
+theorem free198_0 : TransitionSources.Free 2314 65 (bank198 9780) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2314 = 7116163751166850 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2315 = 11574780479675219 := by decide +kernel
   refine ⟨rank198 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free198_1 : TransitionSources.Free 2390 65 (bank198 7884) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank198 7884)) 2390 = 144154520710220 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank198 7884)) 2391 = 2924243702035665 := by decide +kernel
+theorem free198_1 : TransitionSources.Free 2412 65 (bank198 7884) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank198 7884)) 2412 = 5010526608663060 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank198 7884)) 2413 = 7790615789988505 := by decide +kernel
   refine ⟨rank198 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole199 : momentEstimate 1139 255 = 47675541672 := by
-  refine moment_from_blocks [(128,373412000),(128,2307825824),(128,5137965056),(128,7228825600),(128,8245944320),(128,8189321216),(128,7059059664),(128,5035185818),(128,2863339848),(128,1095209040),(114,139453286)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole199 : momentEstimate 1139 255 = 47675541672 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank199 (u : ℕ) : P3_7_1.BankOK (bank199 u) :=
   P3_7_1.checked (bank199 u) (m:=820) (B:=1139) (J:=255) (N:=17030719733760) (M:=47675541672) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole199
-theorem free199_0 : TransitionSources.Free 2293 65 (bank199 9241) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank199 9241)) 2293 = 99242915076576 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank199 9241)) 2294 = 4759594010025408 := by decide +kernel
+theorem free199_0 : TransitionSources.Free 2314 65 (bank199 9241) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank199 9241)) 2314 = 7185028796682048 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank199 9241)) 2315 = 11845379891630880 := by decide +kernel
   refine ⟨rank199 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free199_1 : TransitionSources.Free 2390 65 (bank199 7608) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank199 7608)) 2390 = 137358945094560 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank199 7608)) 2391 = 3168194097773264 := by decide +kernel
+theorem free199_1 : TransitionSources.Free 2412 65 (bank199 7608) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank199 7608)) 2412 = 5279472691226048 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank199 7608)) 2413 = 8310307843904752 := by decide +kernel
   refine ⟨rank199 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole200 : momentEstimate 1150 248 = 48121815022 := by
-  refine moment_from_blocks [(128,377347360),(128,2334934774),(128,5157782016),(128,7222067712),(128,8241971712),(128,8217494016),(128,7148634624),(128,5155905316),(128,2957634817),(128,1152294320),(118,155748355)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole200 : momentEstimate 1150 248 = 48121815022 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank200 (u : ℕ) : P3_7_1.BankOK (bank200 u) :=
   P3_7_1.checked (bank200 u) (m:=825) (B:=1150) (J:=248) (N:=16903818182656) (M:=48121815022) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole200
-private theorem pole201 : momentEstimate 1150 253 = 48873782027 := by
-  refine moment_from_blocks [(128,377347360),(128,2335006499),(128,5193848896),(128,7309989952),(128,8360777792),(128,8346212416),(128,7266293824),(128,5256098130),(128,3042419258),(128,1210035136),(123,175752764)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole201 : momentEstimate 1150 253 = 48873782027 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank201 (u : ℕ) : P3_7_1.BankOK (bank201 u) :=
   P3_7_1.checked (bank201 u) (m:=825) (B:=1150) (J:=253) (N:=17161575202816) (M:=48873782027) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole201
-private theorem pole202 : momentEstimate 1150 260 = 49918096074 := by
-  refine moment_from_blocks [(128,377347360),(128,2335010080),(128,5239886695),(128,7429304448),(128,8524017792),(128,8524017792),(128,7429318448),(128,5397111024),(128,3162592170),(128,1293013808),(128,206473008),(2,3449)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole202 : momentEstimate 1150 260 = 49918096074 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank202 (u : ℕ) : P3_7_1.BankOK (bank202 u) :=
   P3_7_1.checked (bank202 u) (m:=825) (B:=1150) (J:=260) (N:=17518948515840) (M:=49918096074) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole202
-private theorem pole203 : momentEstimate 1151 248 = 48256472894 := by
-  refine moment_from_blocks [(128,377705120),(128,2337405986),(128,5164044864),(128,7232410176),(128,8256393792),(128,8235995712),(128,7171215936),(128,5179630887),(128,2977028765),(128,1164872576),(119,159769080)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole203 : momentEstimate 1151 248 = 48256472894 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank203 (u : ℕ) : P3_7_1.BankOK (bank203 u) :=
   P3_7_1.checked (bank203 u) (m:=825) (B:=1151) (J:=248) (N:=16903818182656) (M:=48256472894) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole203
-private theorem pole204 : momentEstimate 1151 253 = 49010625289 := by
-  refine moment_from_blocks [(128,377705120),(128,2337477791),(128,5200156224),(128,7320458816),(128,8375408192),(128,8365004352),(128,7289247296),(128,5280051138),(128,3062077002),(128,1222929792),(124,180109566)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole204 : momentEstimate 1151 253 = 49010625289 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank204 (u : ℕ) : P3_7_1.BankOK (bank204 u) :=
   P3_7_1.checked (bank204 u) (m:=825) (B:=1151) (J:=253) (N:=17161575202816) (M:=49010625289) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole204
-private theorem pole205 : momentEstimate 1151 260 = 50057971890 := by
-  refine moment_from_blocks [(128,377705120),(128,2337481376),(128,5246250929),(128,7439944896),(128,8538934464),(128,8543210688),(128,7452781839),(128,5421370860),(128,3182616403),(128,1306349024),(128,211318240),(3,8051)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole205 : momentEstimate 1151 260 = 50057971890 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank205 (u : ℕ) : P3_7_1.BankOK (bank205 u) :=
   P3_7_1.checked (bank205 u) (m:=825) (B:=1151) (J:=260) (N:=17518948515840) (M:=50057971890) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole205
-private theorem pole206 : momentEstimate 1201 269 = 58933082332 := by
-  refine moment_from_blocks [(128,395593120),(128,2461046176),(128,5619582979),(128,8129678400),(128,9507654720),(128,9753168960),(128,8866221120),(128,6897200651),(128,4445945515),(128,2205893739),(128,626087760),(62,25009192)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole206 : momentEstimate 1201 269 = 58933082332 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank206 (u : ℕ) : P3_7_1.BankOK (bank206 u) :=
   P3_7_1.checked (bank206 u) (m:=865) (B:=1201) (J:=269) (N:=19985667194880) (M:=58933082332) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole206
-theorem free206_0 : TransitionSources.Free 2293 65 (bank206 8864) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank206 8864)) 2293 = 248759818155945 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank206 8864)) 2294 = 5262646130869185 := by decide +kernel
+theorem free206_0 : TransitionSources.Free 2314 65 (bank206 8864) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank206 8864)) 2314 = 7563352287927735 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank206 8864)) 2315 = 12577238600640975 := by decide +kernel
   refine ⟨rank206 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free206_1 : TransitionSources.Free 2390 65 (bank206 7419) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 65 (bank206 7419)) 2390 = 233119831900550 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 65 (bank206 7419)) 2391 = 3603226746694470 := by decide +kernel
+theorem free206_1 : TransitionSources.Free 2412 65 (bank206 7419) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank206 7419)) 2412 = 5734393785529290 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank206 7419)) 2413 = 9104500700323210 := by decide +kernel
   refine ⟨rank206 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole207 : momentEstimate 1217 272 = 62028176139 := by
-  refine moment_from_blocks [(128,401317280),(128,2500586912),(128,5739277084),(128,8355232704),(128,9826794432),(128,10153311168),(128,9334782912),(128,7403030173),(128,4896417276),(128,2547145051),(128,815093840),(81,55187307)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole207 : momentEstimate 1217 272 = 62028176139 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank207 (u : ℕ) : P3_7_1.BankOK (bank207 u) :=
   P3_7_1.checked (bank207 u) (m:=877) (B:=1217) (J:=272) (N:=20785262231552) (M:=62028176139) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole207
-theorem free207_0 : TransitionSources.Free 2293 76 (bank207 11435) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2293 = 48725902154508 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2294 = 8706495101065266 := by decide +kernel
+theorem free207_0 : TransitionSources.Free 2314 76 (bank207 11435) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2314 = 12449253482181906 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2315 = 21107022681092664 := by decide +kernel
   refine ⟨rank207 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free207_1 : TransitionSources.Free 2390 76 (bank207 9165) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank207 9165)) 2390 = 140682595862239 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank207 9165)) 2391 = 5476939122968652 := by decide +kernel
+theorem free207_1 : TransitionSources.Free 2412 76 (bank207 9165) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank207 9165)) 2412 = 8703825346348905 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank207 9165)) 2413 = 14040081873455318 := by decide +kernel
   refine ⟨rank207 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole208 : momentEstimate 1229 274 = 64382650838 := by
-  refine moment_from_blocks [(128,405610400),(128,2530242464),(128,5827524561),(128,8520934400),(128,10061849600),(128,10449331200),(128,9683379200),(128,7785172146),(128,5242642745),(128,2815103370),(128,972127424),(95,88733328)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole208 : momentEstimate 1229 274 = 64382650838 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank208 (u : ℕ) : P3_7_1.BankOK (bank208 u) :=
   P3_7_1.checked (bank208 u) (m:=886) (B:=1229) (J:=274) (N:=21383938048000) (M:=64382650838) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole208
-theorem free208_0 : TransitionSources.Free 2293 76 (bank208 11310) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank208 11310)) 2293 = 50175332815652 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank208 11310)) 2294 = 8749028275379216 := by decide +kernel
+theorem free208_0 : TransitionSources.Free 2314 76 (bank208 11310) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank208 11310)) 2314 = 12354573879638496 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank208 11310)) 2315 = 21053426822202060 := by decide +kernel
   refine ⟨rank208 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free208_1 : TransitionSources.Free 2390 76 (bank208 9103) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank208 9103)) 2390 = 49607827302440 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank208 9103)) 2391 = 5456410476092136 := by decide +kernel
+theorem free208_1 : TransitionSources.Free 2412 76 (bank208 9103) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank208 9103)) 2412 = 8624757977455752 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank208 9103)) 2413 = 14031560626245448 := by decide +kernel
   refine ⟨rank208 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole209 : momentEstimate 1229 276 = 64746366769 := by
-  refine moment_from_blocks [(128,405610400),(128,2530242464),(128,5838001641),(128,8555195968),(128,10111856192),(128,10506694208),(128,9739710016),(128,7833908835),(128,5286241607),(128,2850345829),(128,994267984),(97,94291625)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole209 : momentEstimate 1229 276 = 64746366769 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank209 (u : ℕ) : P3_7_1.BankOK (bank209 u) :=
   P3_7_1.checked (bank209 u) (m:=886) (B:=1229) (J:=276) (N:=21501770989568) (M:=64746366769) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole209
-theorem free209_0 : TransitionSources.Free 2293 76 (bank209 11249) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank209 11249)) 2293 = 2287786185000 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank209 11249)) 2294 = 8664096101596875 := by decide +kernel
+theorem free209_0 : TransitionSources.Free 2314 76 (bank209 11249) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank209 11249)) 2314 = 12290915925984375 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank209 11249)) 2315 = 20952724241396250 := by decide +kernel
   refine ⟨rank209 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free209_1 : TransitionSources.Free 2390 76 (bank209 9062) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank209 9062)) 2390 = 71283722080536 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank209 9062)) 2391 = 5464716916939974 := by decide +kernel
+theorem free209_1 : TransitionSources.Free 2412 76 (bank209 9062) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank209 9062)) 2412 = 8649452683216332 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank209 9062)) 2413 = 14042885878075770 := by decide +kernel
   refine ⟨rank209 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole210 : momentEstimate 1250 280 = 69141668633 := by
-  refine moment_from_blocks [(128,413123360),(128,2582139680),(128,5994182670),(128,8855537408),(128,10540566272),(128,11046995712),(128,10374825728),(128,8534167027),(128,5933298837),(128,3364260267),(128,1315251568),(122,187320104)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole210 : momentEstimate 1250 280 = 69141668633 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank210 (u : ℕ) : P3_7_1.BankOK (bank210 u) :=
   P3_7_1.checked (bank210 u) (m:=901) (B:=1250) (J:=280) (N:=22569516007424) (M:=69141668633) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole210
-theorem free210_0 : TransitionSources.Free 2293 76 (bank210 11036) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank210 11036)) 2293 = 199542452055024 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank210 11036)) 2294 = 8942984302079451 := by decide +kernel
+theorem free210_0 : TransitionSources.Free 2314 76 (bank210 11036) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank210 11036)) 2314 = 12472671945033261 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank210 11036)) 2315 = 21216113795057688 := by decide +kernel
   refine ⟨rank210 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free210_1 : TransitionSources.Free 2390 76 (bank210 8954) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank210 8954)) 2390 = 219708783483390 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank210 8954)) 2391 = 5742132552225630 := by decide +kernel
+theorem free210_1 : TransitionSources.Free 2412 76 (bank210 8954) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank210 8954)) 2412 = 8916732912766770 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank210 8954)) 2413 = 14439156681509010 := by decide +kernel
   refine ⟨rank210 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole211 : momentEstimate 1267 284 = 73012155113 := by
-  refine moment_from_blocks [(128,419205280),(128,2624151712),(128,6123682923),(128,9113123520),(128,10910857920),(128,11513215680),(128,10920196800),(128,9136231668),(128,6501351016),(128,3826799122),(128,1621485184),(128,301385344),(15,468944)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole211 : momentEstimate 1267 284 = 73012155113 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank211 (u : ℕ) : P3_7_1.BankOK (bank211 u) :=
   P3_7_1.checked (bank211 u) (m:=912) (B:=1267) (J:=284) (N:=23441086873600) (M:=73012155113) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole211
-theorem free211_0 : TransitionSources.Free 2293 75 (bank211 10626) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2293 = 61667005568574 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2294 = 8504263017549552 := by decide +kernel
+theorem free211_0 : TransitionSources.Free 2314 75 (bank211 10626) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2314 = 12079983092071512 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2315 = 20522579104052490 := by decide +kernel
   refine ⟨rank211 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free211_1 : TransitionSources.Free 2390 75 (bank211 8704) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank211 8704)) 2390 = 141677803827650 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank211 8704)) 2391 = 5576817704582220 := by decide +kernel
+theorem free211_1 : TransitionSources.Free 2412 75 (bank211 8704) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 8704)) 2412 = 8813737939220190 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 8704)) 2413 = 14248877839974760 := by decide +kernel
   refine ⟨rank211 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free211_2 : TransitionSources.Free 2390 75 (bank211 10626) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2390 = 818993480167723440 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2391 = 827436076179704418 := by decide +kernel
+theorem free211_2 : TransitionSources.Free 2412 75 (bank211 10626) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2412 = 839454392266207356 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2413 = 847896988278188334 := by decide +kernel
   refine ⟨rank211 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole212 : momentEstimate 1275 287 = 75115353358 := by
-  refine moment_from_blocks [(128,422067360),(128,2643922080),(128,6189258408),(128,9253684224),(128,11115168768),(128,11768693760),(128,11214259200),(128,9454864145),(128,6804374453),(128,4077871091),(128,1794123920),(128,374881424),(26,2184525)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole212 : momentEstimate 1275 287 = 75115353358 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank212 (u : ℕ) : P3_7_1.BankOK (bank212 u) :=
   P3_7_1.checked (bank212 u) (m:=919) (B:=1275) (J:=287) (N:=24035953999872) (M:=75115353358) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole212
-theorem free212_0 : TransitionSources.Free 2293 76 (bank212 10770) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank212 10770)) 2293 = 1840548006076 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank212 10770)) 2294 = 8869910185046504 := by decide +kernel
+theorem free212_0 : TransitionSources.Free 2314 76 (bank212 10770) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank212 10770)) 2314 = 12343714370352664 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank212 10770)) 2315 = 21211784007393092 := by decide +kernel
   refine ⟨rank212 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free212_1 : TransitionSources.Free 2390 76 (bank212 8810) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank212 8810)) 2390 = 9991603441512 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank212 8810)) 2391 = 5703537779444340 := by decide +kernel
+theorem free212_1 : TransitionSources.Free 2412 76 (bank212 8810) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank212 8810)) 2412 = 8904741025937328 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank212 8810)) 2413 = 14598287201940156 := by decide +kernel
   refine ⟨rank212 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole213 : momentEstimate 1288 286 = 77398939333 := by
-  refine moment_from_blocks [(128,426718240),(128,2676048928),(128,6269693391),(128,9382649920),(128,11296448576),(128,12006481984),(128,11512750144),(128,9815953404),(128,7162937194),(128,4374740908),(128,2000352947),(128,467644272),(38,6519425)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole213 : momentEstimate 1288 286 = 77398939333 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank213 (u : ℕ) : P3_7_1.BankOK (bank213 u) :=
   P3_7_1.checked (bank213 u) (m:=928) (B:=1288) (J:=286) (N:=24501513093120) (M:=77398939333) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole213
-theorem free213_0 : TransitionSources.Free 2293 76 (bank213 10766) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank213 10766)) 2293 = 30465472655154 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank213 10766)) 2294 = 9050514154458036 := by decide +kernel
+theorem free213_0 : TransitionSources.Free 2314 76 (bank213 10766) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank213 10766)) 2314 = 12516282270699996 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank213 10766)) 2315 = 21536330952502878 := by decide +kernel
   refine ⟨rank213 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free213_1 : TransitionSources.Free 2390 76 (bank213 8827) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank213 8827)) 2390 = 97275588673006 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank213 8827)) 2391 = 5915112131678916 := by decide +kernel
+theorem free213_1 : TransitionSources.Free 2412 76 (bank213 8827) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank213 8827)) 2412 = 9141353045667666 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank213 8827)) 2413 = 14959189588673576 := by decide +kernel
   refine ⟨rank213 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole214 : momentEstimate 1317 296 = 85393696802 := by
-  refine moment_from_blocks [(128,437093280),(128,2747716512),(128,6500673246),(128,9881099712),(128,12027026880),(128,12927245760),(128,12581756352),(128,10990560840),(128,8318125554),(128,5361927401),(128,2724113855),(128,844710160),(77,51647250)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole214 : momentEstimate 1317 296 = 85393696802 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank214 (u : ℕ) : P3_7_1.BankOK (bank214 u) :=
   P3_7_1.checked (bank214 u) (m:=949) (B:=1317) (J:=296) (N:=26438419611648) (M:=85393696802) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole214
-theorem free214_0 : TransitionSources.Free 2293 76 (bank214 10456) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank214 10456)) 2293 = 270941445155914 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank214 10456)) 2294 = 9455198019168149 := by decide +kernel
+theorem free214_0 : TransitionSources.Free 2314 76 (bank214 10456) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank214 10456)) 2314 = 12824325926407549 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank214 10456)) 2315 = 22008582500419784 := by decide +kernel
   refine ⟨rank214 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free214_1 : TransitionSources.Free 2390 76 (bank214 8650) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 76 (bank214 8650)) 2390 = 120414121625258 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 76 (bank214 8650)) 2391 = 6151219029420900 := by decide +kernel
+theorem free214_1 : TransitionSources.Free 2412 76 (bank214 8650) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank214 8650)) 2412 = 9384996755026782 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank214 8650)) 2413 = 15415801662822424 := by decide +kernel
   refine ⟨rank214 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-private theorem pole215 : momentEstimate 1337 299 = 90341964896 := by
-  refine moment_from_blocks [(128,444248480),(128,2797142432),(128,6643067413),(128,10160457600),(128,12433737600),(128,13448726400),(128,13205424000),(128,11703830400),(128,9052014142),(128,6002010468),(128,3211545701),(128,1127300160),(100,112460100)] ?_ rfl rfl
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,True.intro⟩
+private theorem pole215 : momentEstimate 1337 299 = 90341964896 := _root_.ZMom.moment_of_fast _ _ _ (by decide +kernel)
 theorem rank215 (u : ℕ) : P3_7_1.BankOK (bank215 u) :=
   P3_7_1.checked (bank215 u) (m:=962) (B:=1337) (J:=299) (N:=27464892416000) (M:=90341964896) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole215
-theorem free215_0 : TransitionSources.Free 2293 75 (bank215 10166) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank215 10166)) 2293 = 348508435295448 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank215 10166)) 2294 = 9386778540952584 := by decide +kernel
+theorem free215_0 : TransitionSources.Free 2314 75 (bank215 10166) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank215 10166)) 2314 = 12858246034787304 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank215 10166)) 2315 = 21896516140444440 := by decide +kernel
   refine ⟨rank215 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free215_1 : TransitionSources.Free 2390 75 (bank215 8473) := by
-  have left : FarProfileArithmetic.value (TransitionSources.request 75 (bank215 8473)) 2390 = 3019320053630 := by decide +kernel
-  have right : FarProfileArithmetic.value (TransitionSources.request 75 (bank215 8473)) 2391 = 6027006834418722 := by decide +kernel
+theorem free215_1 : TransitionSources.Free 2412 75 (bank215 8473) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank215 8473)) 2412 = 9363937391760654 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank215 8473)) 2413 = 15387924906125746 := by decide +kernel
   refine ⟨rank215 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1333,9 +1184,9 @@ open Lower6960.HelperSource
 open P1_7_4 (Mass)
 
 abbrev count : ℕ := 21
-abbrev firstHeight : ℕ := 2293
-abbrev lastHeight : ℕ := 2389
-abbrev agreement : ℕ := 179740
+abbrev firstHeight : ℕ := 2314
+abbrev lastHeight : ℕ := 2411
+abbrev agreement : ℕ := 179730
 
 def reserve (i : Fin count) : ℕ := ![0, 1, 2, 3, 5, 8, 10, 8, 10, 20, 14, 21, 21, 36, 41, 41, 65, 76, 76, 76, 76] i
 def bank (i : Fin count) : P1_7.Bank :=
@@ -1403,9 +1254,9 @@ def suppliedHistory : List Mass :=
    ![459151/1369, 16330489/2738, 49014791/972, 160202063/605]]
 
 def suppliedDegreeRates : List ℕ := [389083703, 388126102, 388260904, 388304270, 386845787, 389010179, 388311592, 388691591, 162716559, 163566869, 163638726, 163457698, 87370845, 87370845, 80626634, 107152128, 115478646, 115428840, 148643765, 183775545, 243003640]
-def suppliedHeightRates : List ℕ := [880149, 882774, 882404, 882285, 886282, 880351, 882265, 881224, 2355449, 2341311, 2340116, 2343126, 4547911, 4547911, 4944769, 3676880, 3389896, 3391288, 2589427, 2066153, 1505721]
+def suppliedHeightRates : List ℕ := [880343, 882968, 882599, 882480, 886478, 880545, 882460, 881418, 2355968, 2341827, 2340632, 2343643, 4548914, 4548914, 4945860, 3677691, 3390643, 3392036, 2589998, 2066608, 1506053]
 def retainedCredit (i : Fin 4) : ℕ := ![128991192184800, 1597290774980, 218703276000, 4035632720] i
-abbrev prefixCap : ℕ := 222663779244259824
+abbrev prefixCap : ℕ := 222678544403927220
 
 end Lower6960.Prefix6969Wide
 end Z6969Source0601
@@ -1511,11 +1362,11 @@ structure Rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
 
 theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2293≤M.overhead.toNat) (hi : M.overhead.toNat≤2389)
+    (lo : 2314≤M.overhead.toNat) (hi : M.overhead.toNat≤2411)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     Nonempty (Rows F Crt) := by
-  have hiAll : M.overhead.toNat ≤ 33735 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33755 := hi.trans (by decide)
   choose P inside nz using free_rows Crt (word M) lo hi
   obtain ⟨out⟩ := PrefixRows.prepare P freeShape copies _ _ nz
     (fun i => evaluated_shape Crt (word M) (inside i))
@@ -1535,8 +1386,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (cutoff_fit lo hi i) γ mem
     · intro H hm
       have wh := Prefix6969Helper.helper_width lo hiAll
-      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179740 :=
-        FreeSource.buffered_fit helperBank 179740 _ 10 wh
+      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179730 :=
+        FreeSource.buffered_fit helperBank 179730 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -1909,17 +1760,17 @@ open HighCore82258_3 (envelope_caps)
 open Lower6960.Far6969RescueGeometry (proper_cut)
 open scoped Classical BigOperators
 
-def terminalCutoff : ℕ := terminalShape.m*179740-1
+def terminalCutoff : ℕ := terminalShape.m*179730-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179740-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179730-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179740-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179730-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1931,7 +1782,7 @@ theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L
   exact ⟨b.trans sb,v.trans sj,u.trans su⟩
 
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179740-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179730-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -2051,7 +1902,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179740)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179730)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
@@ -2247,7 +2098,7 @@ theorem Initial.content_count {u deleted} {M : Model u deleted} {Γ} {F : Family
     |>.trans (Nat.mul_le_mul_left _ ini.content_cap)
 
 theorem Rows.fixed_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt) (hi : M.overhead.toNat≤2389) :
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt) (hi : M.overhead.toNat≤2411) :
     R.fixedMarks.card≤fixedLimit := by
   calc
     _ ≤ ∑ i : Fin 21, (R.fixedMarksOf (R.fixedFree i).equation ∪ R.fixedMarksOf (R.fixedMoving i).equation).card :=
@@ -2384,8 +2235,8 @@ open scoped Classical BigOperators
 abbrev degreeRates := suppliedDegreeRates
 abbrev heightRates := suppliedHeightRates
 
-def lambda : ℚ := ((262144 : ℚ) / 179740) * endpointDegree
-def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179740 - endpointDegree : ℕ)
+def lambda : ℚ := ((262144 : ℚ) / 179730) * endpointDegree
+def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179730 - endpointDegree : ℕ)
 def tau : ℚ := 1 / 2
 
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0
@@ -2502,7 +2353,7 @@ def Initial.rankMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) : Finset K :=
   R.marks.filter (fun γ=>∃ J∈ini.rankExit,OnMark R.family J γ)
 theorem Initial.rank_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) (hi : M.overhead.toNat≤2389) :
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) (hi : M.overhead.toNat≤2411) :
     (ini.rankMarks.card : ℚ)≤dotQ rankWeight (massQ ini.rankExit)+rankRound := by
   let S := ini.rankExit
   let B := max 2 (mass S 2)
@@ -2553,7 +2404,7 @@ private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ)≤q) : a≤q.c
   exact_mod_cast bound.trans (Rat.le_ceil.trans ceil_cast)
 theorem CutBooks.curve_bin_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hiM : M.overhead.toNat≤2389) {i : ℕ} (hi : i<21) :
+    (C : CutBooks ini) (hiM : M.overhead.toNat≤2411) {i : ℕ} (hi : i<21) :
     ((curveMarks R.family (C.cover i)).card : ℚ)≤
       dotQ (lossWeight i) (massQ (ini.lost i))+((C.cover i).cost 0 : ℚ) := by
   have global : ((C.cover i).cost 0 : ℚ)≤seedLimit :=
@@ -2592,7 +2443,7 @@ theorem retainedCharge_cast_le (S : Finset (Ideal Ambient)) :
 
 theorem CutBooks.loss_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hi : M.overhead.toNat≤2389) : C.lossMarks.card + retainedCharge ini.final ≤ lossLimit.ceil.toNat := by
+    (C : CutBooks ini) (hi : M.overhead.toNat≤2411) : C.lossMarks.card + retainedCharge ini.final ≤ lossLimit.ceil.toNat := by
   apply card_round
   have cum : (C.lossMarks.card : ℚ) ≤ (ini.rankMarks.card : ℚ) +
       ∑ i∈range 21,((curveMarks R.family (C.cover i)).card : ℚ) := by
@@ -2625,7 +2476,7 @@ def CutBooks.paid {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   (C.lossMarks ∪ C.pointMarks) ∪ (ini.seedMarks ∪ ini.ordinateMarks) ∪ (R.fixedMarks ∪ ini.contentMarks)
 theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hi : M.overhead.toNat≤2389) : C.paid.card + retainedCharge ini.final ≤ mainFee := by
+    (C : CutBooks ini) (hi : M.overhead.toNat≤2411) : C.paid.card + retainedCharge ini.final ≤ mainFee := by
   have combined := card_union_le
     ((C.lossMarks ∪ C.pointMarks) ∪ (ini.seedMarks ∪ ini.ordinateMarks)) (R.fixedMarks ∪ ini.contentMarks)
   have left := card_union_le (C.lossMarks ∪ C.pointMarks) (ini.seedMarks ∪ ini.ordinateMarks)
@@ -2642,7 +2493,7 @@ theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M
   omega
 theorem Rows.main_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt)
-    (hi : M.overhead.toNat≤2389) (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
+    (hi : M.overhead.toNat≤2411) (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (ini : Initial R) (C : CutBooks ini) (S : Finset Surface),
       C.paid.card + retainedCharge ini.final ≤ prefixCap ∧
@@ -2675,7 +2526,7 @@ theorem Rows.main_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ
 /-- Construct the actual wide prefix from the model's CRT data and the verified banks. -/
 theorem main_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2293 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2389)
+    (lo : 2314 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2411)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (R : Rows F Crt) (ini : Initial R) (C : CutBooks ini) (S : Finset Surface),
@@ -2726,9 +2577,9 @@ open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
 
-private abbrev agreement : ℕ := 179740
+private abbrev agreement : ℕ := 179730
 private abbrev blockLength : ℕ := 262144
-abbrev endpointDegree : ℕ := 133605
+abbrev endpointDegree : ℕ := 133628
 
 structure FixedWord (w : I → K) (U : Finset K) (s : K → (Polynomial K)) (d : ℕ) : Prop where
   distinct : Set.InjOn s (U : Set K)
@@ -2817,7 +2668,7 @@ private theorem weights {s d : ℕ} (hs : s ≤ d) (hd : d < agreement)
     _ ≤ (blockLength : ℚ) * ((d : ℚ) / agreement) :=
       mul_le_mul (by exact_mod_cast Nat.sub_le blockLength s) hfrac (by positivity) (by positivity)
     _ = density * d := by ring
-private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133605) :
+private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133628) :
     rho d ≤ density * d := by
   have hdA : d < agreement := hh.trans_lt (by decide)
   have hdN : d ≤ blockLength := hh.trans (by decide)
@@ -2826,8 +2677,8 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133605
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((179740 : ℚ) - d)
-    have hQ : (d : ℚ) ≤ 133605 := by exact_mod_cast hh
+    change (262144 : ℚ) - d ≤ 17 * ((179730 : ℚ) - d)
+    have hQ : (d : ℚ) ≤ 133628 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by
     apply (le_div_iff₀ (show (0 : ℚ) < (agreement : ℚ) by positivity)).mpr
@@ -2845,7 +2696,7 @@ private theorem taylorPower_cast {g : ℕ} (hg : 0 < g) :
   rfl
 private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomial K} {w}
     (A : K1_14_2_4.RegularChart U s g H n) (hw : FixedWord w U s d)
-    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 133605) :
+    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 133628) :
     (U.card : ℚ) ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * H + 1 := by
   have hbound : 0 ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * (H : ℚ) := by
     unfold rho
@@ -2901,7 +2752,7 @@ private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomi
 /-- Degree and agreement at the new upper height, for an arbitrary set
 of marks from the actual anchored family. -/
 theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2534) {T : Finset K} (hT : T⊆Γ) :
+    (hi : M.overhead.toNat≤2557) {T : Finset K} (hT : T⊆Γ) :
     FixedWord M.word T F.scalar endpointDegree where
   distinct := F.distinct.mono hT
   degree := by
@@ -2909,7 +2760,7 @@ theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     rcases (F.mark γ (hT hγ)).scalar_degree with zero | bound
     · simp [zero]
     · change ((F.scalar γ).natDegree : ℤ)≤131071+M.overhead at bound
-      change (F.scalar γ).natDegree≤133605
+      change (F.scalar γ).natDegree≤133628
       omega
   hits := by
     intro γ hγ
@@ -2927,7 +2778,7 @@ def CurveTariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ) : Prop 
     (T.card : ℚ)≤curveUnit g*H+g
 
 theorem curve_tariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2534) : CurveTariff F := by
+    (hi : M.overhead.toNat≤2557) : CurveTariff F := by
   intro T hT J g H hg hgLimit hcurve _ hmarks
   obtain ⟨U,hU,hexc,n,⟨A⟩⟩ := regular_chart T M.label F.scalar J g H hg
     (hgLimit.trans_lt (by decide)) hcurve (label_injective M).injOn hmarks
@@ -3057,7 +2908,7 @@ def persistentTop (d B J : ℕ) : ℚ :=
 private theorem persistentTotal_nonneg (d B : ℕ) : 0 ≤ persistentTotal d B := by
   unfold persistentTotal siteRatio
   positivity
-private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133605)
+private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133628)
     (hm : m ≤ d) (hJ : 0 < J) :
     let t := max 1 (d-m)
     siteRatio m * totalCap t B ≤ persistentTotal d B ∧
@@ -3094,7 +2945,7 @@ private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 13
       _ = (siteRatio m * t) * (2*J-1 : ℕ) := by push_cast; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hLambda (Nat.cast_nonneg _)
 private theorem persistent_regular {w T s d B J} (hw : FixedWord w T s d)
-    (hl : 131071 ≤ d) (hh : d ≤ 133605) (hJ : 0 < J)
+    (hl : 131071 ≤ d) (hh : d ≤ 133628) (hJ : 0 < J)
     (f : Row 2) (hf : Irreducible f) (hfpos : 0 < f.degreeOf 1)
     (hb : f.totalDegree ≤ B) (hj : f.degreeOf 1 ≤ J)
     (hreg : ∀ γ ∈ T, RegularAt 1 f (extend (s γ))) :
@@ -3152,7 +3003,7 @@ def fixedFee (B J : ℕ) : ℕ :=
   (mix B J (persistentTotal endpointDegree B) (persistentTop endpointDegree B J)).ceil.toNat+B^2
 
 theorem fixed_count {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2534) {B J : ℕ} (guard : ODEGuard B J)
+    (hi : M.overhead.toNat≤2557) {B J : ℕ} (guard : ODEGuard B J)
     (G : ODE) (caps : ODECaps G B J) {T : Finset K} (hT : T⊆Γ)
     (roots : ∀ γ∈T,fixedAt G (F.scalar γ)=0) :
     T.card≤fixedFee B J := by
@@ -3370,9 +3221,9 @@ open Lower6960.HelperSource
 open P1_7_4 (Mass)
 
 abbrev count : ℕ := 14
-abbrev firstHeight : ℕ := 2390
-abbrev lastHeight : ℕ := 2534
-abbrev agreement : ℕ := 179740
+abbrev firstHeight : ℕ := 2412
+abbrev lastHeight : ℕ := 2557
+abbrev agreement : ℕ := 179730
 
 def reserve (i : Fin count) : ℕ := ![0, 1, 2, 3, 5, 7, 10, 15, 21, 18, 40, 40, 75, 75] i
 def bank (i : Fin count) : P1_7.Bank :=
@@ -3426,9 +3277,9 @@ def suppliedHistory : List Mass :=
    ![1826342/5329, 32538856/5329, 1170708/23, 67667334/275]]
 
 def suppliedDegreeRates : List ℕ := [396913411, 395939454, 396740372, 394810557, 394959385, 395653093, 175140468, 174974230, 178018559, 90482674, 90682971, 127660375, 169448931, 247783754]
-def suppliedHeightRates : List ℕ := [859624, 862296, 860099, 865393, 864985, 863082, 2172638, 2174645, 2137894, 4395761, 4385650, 3052680, 2245952, 1468013]
+def suppliedHeightRates : List ℕ := [859820, 862493, 860295, 865590, 865182, 863278, 2173133, 2175140, 2138381, 4396763, 4386649, 3053375, 2246463, 1468347]
 def retainedCredit (i : Fin 4) : ℕ := ![131528572298280, 1592972508796, 223005378600, 3632689200] i
-abbrev prefixCap : ℕ := 231373953658241386
+abbrev prefixCap : ℕ := 231398186961850395
 
 end Lower6960.Prefix6969Middle
 end Z6969Source0605

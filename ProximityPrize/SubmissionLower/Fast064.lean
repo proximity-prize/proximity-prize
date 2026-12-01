@@ -997,7 +997,7 @@ open scoped Polynomial
 private theorem specialize_ordinate {n : ℕ} (P : FamilyEquation n) (t : Fin n → L) :
     MvPolynomial.eval (algebraMap L SeedField ∘ t) (ordinateForm P) =
       ((specialize P t).map (algebraMap (Polynomial L) FX)).eval₂
-        (algebraMap FX SeedField) (generic 1) := by
+        (algebraMap FX SeedField) (K1_14_2.generic 1) := by
   let e := MvPolynomial.eval (algebraMap L SeedField ∘ t)
   let m := MvPolynomial.map (algebraMap FX SeedField) (σ := Fin n)
   let v := e.comp m
@@ -1023,23 +1023,23 @@ private theorem specialize_ordinate {n : ℕ} (P : FamilyEquation n) (t : Fin n 
         algebraMap FX SeedField (algebraMap (Polynomial L) FX (algebraMap L (Polynomial L) (MvPolynomial.eval t a)))
       rw [← IsScalarTower.algebraMap_apply L (Polynomial L) FX, ← IsScalarTower.algebraMap_apply L FX SeedField]
     · simp [v, m, e, ξ, α]
-  change e ((equationAtX P).eval₂ m (MvPolynomial.C (generic 1))) = _
+  change e ((equationAtX P).eval₂ m (MvPolynomial.C (K1_14_2.generic 1))) = _
   rw [Polynomial.hom_eval₂]
-  rw [show e (MvPolynomial.C (generic 1)) = generic 1 by simp [e]]
-  change (equationAtX P).eval₂ v (generic 1) = _
+  rw [show e (MvPolynomial.C (K1_14_2.generic 1)) = K1_14_2.generic 1 by simp [e]]
+  change (equationAtX P).eval₂ v (K1_14_2.generic 1) = _
   unfold equationAtX specialize
   rw [Polynomial.eval₂_map]
   change P.eval₂ (v.comp (Polynomial.eval₂RingHom (MvPolynomial.map (algebraMap L FX))
-    (MvPolynomial.C ξ))) (generic 1) = _
+    (MvPolynomial.C ξ))) (K1_14_2.generic 1) = _
   rw [hX, Polynomial.eval₂_map, Polynomial.eval₂_map]
 private theorem generic_ordinate_injective :
-    Function.Injective (Polynomial.eval₂RingHom (algebraMap FX SeedField) (generic 1)) := by
+    Function.Injective (Polynomial.eval₂RingHom (algebraMap FX SeedField) (K1_14_2.generic 1)) := by
   let ι := (algebraMap Seeds SeedField).comp (Polynomial.toMvPolynomial (R := FX)
     (1 : Fin 2)).toRingHom
-  have he : Polynomial.eval₂RingHom (algebraMap FX SeedField) (generic 1) = ι := by
+  have he : Polynomial.eval₂RingHom (algebraMap FX SeedField) (K1_14_2.generic 1) = ι := by
     apply Polynomial.ringHom_ext
     · intro a
-      change (Polynomial.C a).eval₂ (algebraMap FX SeedField) (generic 1) =
+      change (Polynomial.C a).eval₂ (algebraMap FX SeedField) (K1_14_2.generic 1) =
         algebraMap Seeds SeedField ((Polynomial.toMvPolynomial (1 : Fin 2)) (Polynomial.C a))
       rw [Polynomial.eval₂_C, Polynomial.toMvPolynomial_C]
       exact IsScalarTower.algebraMap_apply FX Seeds SeedField a
@@ -1232,11 +1232,11 @@ theorem of_children (h1 : c1) (h2 : c2) (h3 : c3) :
         change f (a (algebraMap FX SeedField x)) = _
         rw [show a (algebraMap FX SeedField x) = _ from ha x]
         exact mapSpare_constant _ _
-      · change f (a (generic 1)) = _
-        rw [show a (generic 1) = _ from hy]
+      · change f (a (K1_14_2.generic 1)) = _
+        rw [show a (K1_14_2.generic 1) = _ from hy]
         exact mapSpare_constant _ _
-      · change f (a (generic 0)) = _
-        rw [show a (generic 0) = _ from hs]
+      · change f (a (K1_14_2.generic 0)) = _
+        rw [show a (K1_14_2.generic 0) = _ from hs]
         exact mapSpare_variable _
     obtain ⟨e', he'⟩ := h2 C₀ J g R hroot b hb
     have hd : fieldDegree f = seedDegree A := h3 C₀ J g n R A hg
@@ -4398,20 +4398,20 @@ private theorem independent_powers {k E : Type*} [Field k] [Field E] [Algebra k 
   simpa [Function.comp_def, ← Polynomial.C_mul_X_pow_eq_monomial] using h'
 private def xValue : FX := algebraMap (Polynomial L) FX Polynomial.X
 private def ordinateWeight {a b : ℕ} (s : Fin a × Fin b) : SeedField :=
-  algebraMap FX SeedField (xValue ^ s.2.val) * generic 1 ^ s.1.val
+  algebraMap FX SeedField (xValue ^ s.2.val) * K1_14_2.generic 1 ^ s.1.val
 private theorem ordinateWeight_independent (a b : ℕ) :
     LinearIndependent L (ordinateWeight (a := a) (b := b)) := by
   have hx : Transcendental L xValue :=
     (transcendental_algebraMap_iff (IsFractionRing.injective (Polynomial L) FX)).2
       (Polynomial.transcendental_X L)
-  have hy : Transcendental FX (generic 1) :=
+  have hy : Transcendental FX (K1_14_2.generic 1) :=
     (transcendental_algebraMap_iff (IsFractionRing.injective Seeds SeedField)).2
       (MvPolynomial.transcendental_X FX 1)
   have hX := (independent_powers hx).comp (fun i : Fin b => i.val) Fin.val_injective
   have hY := (independent_powers hy).comp (fun j : Fin a => j.val) Fin.val_injective
   apply Fintype.linearIndependent_iff.mpr
   intro c hc s
-  have he : ∑ j : Fin a, (∑ i : Fin b, c (j, i) • xValue ^ i.val) • generic 1 ^ j.val = 0 := by
+  have he : ∑ j : Fin a, (∑ i : Fin b, c (j, i) • xValue ^ i.val) • K1_14_2.generic 1 ^ j.val = 0 := by
     rw [Fintype.sum_prod_type] at hc
     simpa only [ordinateWeight, Algebra.smul_def, map_sum, map_mul,
       IsScalarTower.algebraMap_apply L FX SeedField, Finset.sum_mul, mul_assoc] using hc
@@ -4432,7 +4432,7 @@ private theorem ordinateForm_sum {n : ℕ} (f : FamilyEquation n) :
     Polynomial.eval₂RingHom (map (algebraMap L FX)) (MvPolynomial.C xValue)
   let ψ : ParameterGeometry n →+* MvPolynomial (Fin n) SeedField :=
     map (algebraMap FX SeedField)
-  let y : MvPolynomial (Fin n) SeedField := MvPolynomial.C (generic 1)
+  let y : MvPolynomial (Fin n) SeedField := MvPolynomial.C (K1_14_2.generic 1)
   have hC (q : ParameterRing n) : ψ (χ (Polynomial.C q)) = map (algebraMap L SeedField) q := by
     change (map (algebraMap FX SeedField))
       ((Polynomial.C q).eval₂ (map (algebraMap L FX)) (MvPolynomial.C xValue)) = _

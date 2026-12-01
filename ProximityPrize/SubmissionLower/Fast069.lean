@@ -1494,12 +1494,6 @@ open scoped BigOperators
 noncomputable section
 private abbrev Coord := Option (Option (Fin 2))
 private def seedCoord (i : Fin 2) : Coord := some (some i)
-private def nest (F : Type) [CommRing F] :
-    MvPolynomial Coord F ≃ₐ[F] Polynomial (Polynomial (MvPolynomial (Fin 2) F)) :=
-  (optionEquivLeft F (Option (Fin 2))).trans (Polynomial.mapAlgEquiv (optionEquivLeft F (Fin 2)))
-private def rawIdeal (I : Ideal Jet) : Ideal (Raw Coord) :=
-  I.comap (nest FX).toRingHom
-private abbrev jetSlice (I : Ideal Jet) := sliceIdeal (rawIdeal I) (seedCoord 0) (seedCoord 1)
 end
 end K1_14_3R_3_3
 end
@@ -1512,12 +1506,12 @@ def toGenericClosure : Seeds →+* GenericClosure :=
   (algebraMap SeedField GenericClosure).comp (algebraMap Seeds SeedField)
 def genericSeedPoint (y v : GenericClosure) : Ambient →+* GenericClosure :=
   MvPolynomial.eval₂Hom (algebraMap FX GenericClosure)
-    ![algebraMap SeedField GenericClosure (generic 0),
-      algebraMap SeedField GenericClosure (generic 1), y, v]
+    ![algebraMap SeedField GenericClosure (K1_14_2.generic 0),
+      algebraMap SeedField GenericClosure (K1_14_2.generic 1), y, v]
 def genericJetPoint (a b : GenericClosure) : Ambient →+* GenericClosure :=
   MvPolynomial.eval₂Hom (algebraMap FX GenericClosure)
-    ![a, b, algebraMap SeedField GenericClosure (generic 0),
-      algebraMap SeedField GenericClosure (generic 1)]
+    ![a, b, algebraMap SeedField GenericClosure (K1_14_2.generic 0),
+      algebraMap SeedField GenericClosure (K1_14_2.generic 1)]
 def OnSeedFibre (I : Ideal Ambient) (y v : GenericClosure) : Prop :=
   RingHom.ker (genericSeedPoint y v) = I
 def SeparableJetFibre (I : Ideal Ambient) : Prop :=
@@ -1763,7 +1757,7 @@ private theorem liftPoint (a b : GenericClosure)
     Algebra.FormallySmooth.liftOfSurjective_apply E.val red hred hnil x
   let point : Ambient →+* E :=
     MvPolynomial.eval₂Hom (algebraMap FX E)
-      ![a', b', algebraMap SeedField E (generic 0), algebraMap SeedField E (generic 1)]
+      ![a', b', algebraMap SeedField E (K1_14_2.generic 0), algebraMap SeedField E (K1_14_2.generic 1)]
   have hpoint : E.val.toRingHom.comp point = genericJetPoint a b := by
     apply MvPolynomial.ringHom_ext
     · intro x
@@ -1780,15 +1774,15 @@ private theorem liftPoint (a b : GenericClosure)
       IsScalarTower.algebraMap_apply FX SeedField E, AlgHom.commutes]
     exact baseLift_C j x
   · change (ext (point (MvPolynomial.X 2))).snd = _
-    rw [show point (MvPolynomial.X 2) = algebraMap SeedField E (generic 0) by simp [point],
+    rw [show point (MvPolynomial.X 2) = algebraMap SeedField E (K1_14_2.generic 0) by simp [point],
       AlgHom.commutes]
-    change (baseLift j (generic 0)).snd = _
+    change (baseLift j (K1_14_2.generic 0)).snd = _
     rw [baseLift_generic]
     simp [eq_comm]
   · change (ext (point (MvPolynomial.X 3))).snd = _
-    rw [show point (MvPolynomial.X 3) = algebraMap SeedField E (generic 1) by simp [point],
+    rw [show point (MvPolynomial.X 3) = algebraMap SeedField E (K1_14_2.generic 1) by simp [point],
       AlgHom.commutes]
-    change (baseLift j (generic 1)).snd = _
+    change (baseLift j (K1_14_2.generic 1)).snd = _
     rw [baseLift_generic]
     simp [eq_comm]
   · intro Q hQ
@@ -1928,12 +1922,12 @@ theorem seed_iter (i : Fin 2) (r : ℕ) (P : Jet) :
     Nat.descFactorial_self, translation_toJet] using hc
 private def yFibre (v : GenericClosure) : Ambient →+* (Polynomial GenericClosure) :=
   MvPolynomial.eval₂Hom (C.comp (algebraMap FX GenericClosure))
-    ![C (algebraMap SeedField GenericClosure (generic 0)),
-      C (algebraMap SeedField GenericClosure (generic 1)), Polynomial.X, C v]
+    ![C (algebraMap SeedField GenericClosure (K1_14_2.generic 0)),
+      C (algebraMap SeedField GenericClosure (K1_14_2.generic 1)), Polynomial.X, C v]
 private def vFibre : Ambient →+* Polynomial (Polynomial GenericClosure) :=
   MvPolynomial.eval₂Hom (C.comp (C.comp (algebraMap FX GenericClosure)))
-    ![C (C (algebraMap SeedField GenericClosure (generic 0))),
-      C (C (algebraMap SeedField GenericClosure (generic 1))), C (Polynomial.X (R := GenericClosure)), Polynomial.X]
+    ![C (C (algebraMap SeedField GenericClosure (K1_14_2.generic 0))),
+      C (C (algebraMap SeedField GenericClosure (K1_14_2.generic 1))), C (Polynomial.X (R := GenericClosure)), Polynomial.X]
 private theorem yFibre_derivative (v : GenericClosure) :
     Function.Semiconj (yFibre v) (coordDeriv 2) derivative := by
   apply derivative_eval
@@ -2244,12 +2238,12 @@ open scoped BigOperators
 private abbrev liftCoeffs : Seeds →+* MvPolynomial (Fin 2) SeedField :=
   MvPolynomial.map (algebraMap FX SeedField)
 private def intercept : (Polynomial SeedField) :=
-  Polynomial.C (generic 1) - Polynomial.C (generic 0) * Polynomial.X
+  Polynomial.C (K1_14_2.generic 1) - Polynomial.C (K1_14_2.generic 0) * Polynomial.X
 private def substitute : MvPolynomial (Fin 2) SeedField →ₐ[SeedField] (Polynomial SeedField) :=
   MvPolynomial.aeval ![intercept, Polynomial.X]
 private def sliced (P : Seeds) : (Polynomial SeedField) := substitute (liftCoeffs P)
 private theorem slope_eval_injective :
-    Function.Injective (Polynomial.eval₂RingHom (algebraMap FX SeedField) (-generic 0)) := by
+    Function.Injective (Polynomial.eval₂RingHom (algebraMap FX SeedField) (-K1_14_2.generic 0)) := by
   let f : (Polynomial FX) →+* Seeds := Polynomial.eval₂RingHom MvPolynomial.C (-MvPolynomial.X 0)
   let g : Seeds →+* (Polynomial FX) :=
     MvPolynomial.eval₂Hom Polynomial.C ![-Polynomial.X, 0]
@@ -2260,7 +2254,7 @@ private theorem slope_eval_injective :
     · simp [f, g, Polynomial.coe_eval₂RingHom]
   have hf : Function.LeftInverse g f := fun x => RingHom.congr_fun hfg x
   have he : (algebraMap Seeds SeedField).comp f =
-      Polynomial.eval₂RingHom (algebraMap FX SeedField) (-generic 0) := by
+      Polynomial.eval₂RingHom (algebraMap FX SeedField) (-K1_14_2.generic 0) := by
     apply Polynomial.ringHom_ext
     · intro r
       simp only [RingHom.comp_apply, f, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C]
@@ -2288,11 +2282,11 @@ private theorem sliced_natDegree (P : Seeds) (hP : P ≠ 0) :
     simp [mul_assoc]
   have hi : intercept.natDegree ≤ 1 := by
     unfold intercept
-    have hm : (Polynomial.C (generic 0) * Polynomial.X).natDegree ≤ 1 :=
+    have hm : (Polynomial.C (K1_14_2.generic 0) * Polynomial.X).natDegree ≤ 1 :=
       (Polynomial.natDegree_C_mul_le _ _).trans (by simp)
-    simpa using Polynomial.natDegree_sub_le_of_le (p := Polynomial.C (generic 1))
-      (show (Polynomial.C (generic 1)).natDegree ≤ 1 from by simp) hm
-  have hi₁ : intercept.coeff 1 = -generic 0 := by
+    simpa using Polynomial.natDegree_sub_le_of_le (p := Polynomial.C (K1_14_2.generic 1))
+      (show (Polynomial.C (K1_14_2.generic 1)).natDegree ≤ 1 from by simp) hm
+  have hi₁ : intercept.coeff 1 = -K1_14_2.generic 0 := by
     simp [intercept]
   have hterm (m : Fin 2 →₀ ℕ) : (term m).natDegree ≤ m 0 + m 1 := by
     apply Polynomial.natDegree_mul_le_of_le
@@ -2307,7 +2301,7 @@ private theorem sliced_natDegree (P : Seeds) (hP : P ≠ 0) :
   let top := P.support.filter (fun m => m 0 + m 1 = d)
   let slopePoly : (Polynomial FX) := ∑ m ∈ top, Polynomial.C (P.coeff m) * Polynomial.X ^ m 0
   have hcoeff :
-      (sliced P).coeff d = Polynomial.eval₂RingHom (algebraMap FX SeedField) (-generic 0) slopePoly := by
+      (sliced P).coeff d = Polynomial.eval₂RingHom (algebraMap FX SeedField) (-K1_14_2.generic 0) slopePoly := by
     dsimp only [slopePoly, top]
     rw [hsum, Polynomial.finsetSum_coeff, map_sum, Finset.sum_filter]
     apply Finset.sum_congr rfl
@@ -2357,7 +2351,7 @@ theorem genericSeedLine_degree (P : Seeds) (nz : P ≠ 0) :
 @[simp] theorem genericSeedLine_C (x:FX) : genericSeedLineMap (MvPolynomial.C x)=C (algebraMap FX SeedField x) := by
   simp [genericSeedLineMap,substitute,liftCoeffs]
 
-@[simp] theorem genericSeedLine_X0 : genericSeedLineMap (MvPolynomial.X 0)=C (generic 1)-C (generic 0)*Polynomial.X := by
+@[simp] theorem genericSeedLine_X0 : genericSeedLineMap (MvPolynomial.X 0)=C (K1_14_2.generic 1)-C (K1_14_2.generic 0)*Polynomial.X := by
   simp [genericSeedLineMap,substitute,liftCoeffs,intercept]
 
 @[simp] theorem genericSeedLine_X1 : genericSeedLineMap (MvPolynomial.X 1)=Polynomial.X := by
