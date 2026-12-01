@@ -216,12 +216,12 @@ private theorem gap_bounds (WF : ℕ) (lower : 5504993≤WF) (upper : WF≤55118
   omega
 
 private theorem mean_weight_bounds (WF : ℕ) (lower : 5504993≤WF) (upper : WF≤5511879) :
-    let p : ℝ := 1482349/2097152
+    let p : ℝ := 1482269/2097152
     let b : ℝ := (gap WF:ℝ)/squaredBudget WF
-    p*2097152=1482349 ∧ b*squaredBudget WF=gap WF ∧ 3*b≤p ∧
-    (1048575:ℝ)-(p*1482349+b*gap WF)≤458 ∧
-    (433500:ℝ)≤1482349-(p*1482349+b*gap WF)-400*max 0 (2*p-6*b-1) := by
-  let p : ℝ := 1482349/2097152
+    p*2097152=1482269 ∧ b*squaredBudget WF=gap WF ∧ 3*b≤p ∧
+    (1048575:ℝ)-(p*1482269+b*gap WF)≤458 ∧
+    (433500:ℝ)≤1482269-(p*1482269+b*gap WF)-400*max 0 (2*p-6*b-1) := by
+  let p : ℝ := 1482269/2097152
   let g : ℝ := gap WF
   let L : ℝ := squaredBudget WF
   let b := g/L
@@ -254,12 +254,12 @@ private theorem mean_weight_bounds (WF : ℕ) (lower : 5504993≤WF) (upper : WF
   · change 3*b≤p
     norm_num [p]
     linarith
-  · change (1048575:ℝ)-(p*1482349+b*g)≤458
+  · change (1048575:ℝ)-(p*1482269+b*g)≤458
     norm_num [p]
     linarith
-  · change (433500:ℝ)≤1482349-(p*1482349+b*g)-400*max 0 (2*p-6*b-1)
-    have numeric : (433500:ℝ)≤1482349-(p*1482349+817)-400*(2*p-1) := by norm_num [p]
-    have portion : (1482349:ℝ)-(p*1482349+817)≤1482349-(p*1482349+b*g) := by
+  · change (433500:ℝ)≤1482269-(p*1482269+b*g)-400*max 0 (2*p-6*b-1)
+    have numeric : (433500:ℝ)≤1482269-(p*1482269+817)-400*(2*p-1) := by norm_num [p]
+    have portion : (1482269:ℝ)-(p*1482269+817)≤1482269-(p*1482269+b*g) := by
       linarith only [hi]
     have tax : (400:ℝ)*max 0 (2*p-6*b-1)≤400*(2*p-1) :=
       mul_le_mul_of_nonneg_left v (by norm_num)
@@ -273,14 +273,14 @@ theorem uniform_prefix_count {I J U : Type*} [Fintype I] [Fintype J] [Fintype U]
     (s : U→Finset I) (t : U→Finset J) (m : J→ℕ) (WF : ℕ)
     (lower : 5504993≤WF) (upper : WF≤5511879) (nI : Fintype.card I=2097152)
     (weights : (∑ j,m j^2)≤squaredBudget WF) (mpos : ∀ j,1≤m j)
-    (shell : ∀ u,1482349≤(s u).card ∧ (s u).card≤1482749)
+    (shell : ∀ u,1482269≤(s u).card ∧ (s u).card≤1482749)
     (earn : ∀ u,(∑ j,(m j:ℝ)*indicator (t u) j)=((WF-1048575+1:ℕ):ℝ)-3*(s u).card)
     (overlap : ∀ u v,u≠v → (s u∩s v).card+(t u∩t v).card≤1048575) :
     Fintype.card U≤19124761562659934 := by
   have dims := (gap_bounds WF lower upper).2.2.2
   obtain ⟨peq,beq,pLarge,num,variance⟩ := mean_weight_bounds WF lower upper
-  have height : WF-1048575+1=gap WF+3*1482349 := by unfold gap; omega
-  apply count_padded_weights s t m 1482349 (gap WF) (squaredBudget WF) 1048575
+  have height : WF-1048575+1=gap WF+3*1482269 := by unfold gap; omega
+  apply count_padded_weights s t m 1482269 (gap WF) (squaredBudget WF) 1048575
     nI weights mpos dims shell _ overlap _ _ peq beq pLarge num variance
   intro u
   rw [earn u,height]
@@ -298,7 +298,7 @@ theorem native_prefix_count {J : Type*} [Fintype J] [DecidableEq J]
     (u : I→K) (S : Finset (K[X])) (WF : ℕ) (lower : 5504993≤WF) (upper : WF≤5511879)
     (prefixFits : S→Finset J) (weight : J→ℕ) (wpos : ∀ j,1≤weight j)
     (budget : (∑ j,weight j^2)≤squaredBudget WF)
-    (shell : ∀ P : S,1482349≤(fits u P.val).card ∧ (fits u P.val).card≤1482749)
+    (shell : ∀ P : S,1482269≤(fits u P.val).card ∧ (fits u P.val).card≤1482749)
     (reward : ∀ P : S,(∑ j,(weight j:ℝ)*indicator (prefixFits P) j)=
       ((WF-1048575+1:ℕ):ℝ)-3*(fits u P.val).card)
     (pair : ∀ P Q : S,P≠Q →

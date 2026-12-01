@@ -182,7 +182,7 @@ theorem labels_reduction (rest : RemainingLabels) : B6407RectangularLabel.Remain
 
 
 theorem protocol (labels : RemainingLabels) (scalar : B6407PricedScalarProtocol.OutsideStressScalar) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   B6407ExteriorNative.protocol_of_remaining (labels_reduction labels) scalar
 
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegreeLabel

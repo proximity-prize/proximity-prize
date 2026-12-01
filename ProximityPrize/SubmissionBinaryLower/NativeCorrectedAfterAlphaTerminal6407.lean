@@ -74,7 +74,7 @@ theorem coverage_after_alpha_terminal (core : CorrectedCoverageAfterAlphaTermina
     width low.orderCap d.primitiveFibre rows j jlo J e Jn en gd ed diff).elim
 
 theorem protocol_of_corrected_after_alpha_terminal (core : CorrectedCoverageAfterAlphaTerminal) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_corrected_after_second_companion (coverage_after_alpha_terminal core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

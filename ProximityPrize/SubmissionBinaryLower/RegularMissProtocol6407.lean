@@ -104,7 +104,7 @@ theorem scalar_reduction (rest : RemainingScalar) : B6407ScalarShell.RemainingSc
   · exact rest u F₀ f lift lo hi res outside spatial small kind S anchor size mem close deg many shell roots gap den
 
 theorem protocol_outside_uniform_even (labels : B6407LabelAlphabet.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
+    (scalar : RemainingScalar) : ProtocolClaim 6408 78705151 268435456 :=
   B6407LabelAlphabet.protocol_low_charge labels (scalar_reduction scalar)
 
 end ProximityPrize.SubmissionBinaryLower.B6407RegularMissProtocol

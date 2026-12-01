@@ -24,7 +24,7 @@ caps of the slope-linear graph equation, over the algebraic closure. -/
 theorem uniform_list_from_geometry (ι : K→+*L) (u : I→K) (S : Finset (K[X]))
     (WF : ℕ) (lower : 5504993≤WF) (upper : WF≤5511879)
     (pd : ∀ P∈S,P.natDegree≤1048575)
-    (shell : ∀ P∈S,1482349≤(fits u P).card ∧ (fits u P).card≤1482749)
+    (shell : ∀ P∈S,1482269≤(fits u P).card ∧ (fits u P).card≤1482749)
     (f h : BiPoly L) (fc : f.natDegree≤5) (hc : h.natDegree=4)
     (ir : Irreducible (C f+C h*X : ContactPoly L))
     (fw : WeightedCap 1048575 WF f) (hw : WeightedCap 1048575 (WF-1048575+1) h)

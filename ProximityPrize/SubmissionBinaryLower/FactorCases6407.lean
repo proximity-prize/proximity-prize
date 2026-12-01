@@ -17,7 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 
 def QuadraticCount : Prop :=
   ∀ (u₀ u₁ : I → K) (F : ContactPoly (Polynomial K)), Irreducible F → contactDeriv F=0 →
-    F.natDegree=2 → F.coeff 1≠0 → wdeg wY F≤26682281 → wYZ 1 F≤1755 →
+    F.natDegree=2 → F.coeff 1≠0 → wdeg wY F≤26680841 → wYZ 1 F≤1755 →
     ∀ (S : Finset K) (P : K → Polynomial K) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY ∧ A≤(Az z).card ∧ BadOn6407 u₀ u₁ (Az z)) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
@@ -31,7 +31,7 @@ theorem positive (linear : LinearFactorBound) (quad : QuadraticCount) : Positive
   have hw := wdeg_mul wY hirr.ne_zero hr
   have hz := wYZ_mul 1 hirr.ne_zero hr
   rw [←eq] at hs hw hz
-  have fw : wdeg wY F≤26682281 := by omega
+  have fw : wdeg wY F≤26680841 := by omega
   have fz : wYZ 1 F≤1755 := by omega
   by_cases hD : contactDeriv F=0
   · rcases (show F.natDegree=1 ∨ F.natDegree=2 by omega) with d|d

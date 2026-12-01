@@ -179,7 +179,7 @@ theorem scalar_reduction (rest : RemainingScalar) : B6407AdaptiveScalar.Remainin
       S anchor size mem near pd pa shell roots gap dense
 
 theorem protocol_outside_rectangular (labels : B6407LabelAlphabet.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
+    (scalar : RemainingScalar) : ProtocolClaim 6408 78705151 268435456 :=
   B6407AdaptiveScalar.protocol_of_uncovered_scalar labels (scalar_reduction scalar)
 
 end ProximityPrize.SubmissionBinaryLower.B6407RectangularScalar

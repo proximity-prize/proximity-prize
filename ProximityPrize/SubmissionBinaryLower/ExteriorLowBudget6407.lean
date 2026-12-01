@@ -188,10 +188,10 @@ private theorem row00Cofactor_count : fastShearCount 1048575 6320369059 773 5118
 
 private def plan0 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row00_endpoint : plan0.numeric 1048575 5510000 1482349 2097152 181106 7492 225335 := by
+private theorem row00_endpoint : plan0.numeric 1048575 5510000 1482269 2097152 181106 7492 225335 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan0.weight 1482349 2097152 181106 7492=6325879059 by decide,
+  rw [show plan0.weight 1482269 2097152 181106 7492=6325879059 by decide,
     show 6325879059-5510000=6320369059 by decide,
     show plan0.s=774 by rfl, show plan0.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -366,10 +366,10 @@ private theorem row01Cofactor_count : fastShearCount 1048575 6324490827 773 5118
 
 private def plan1 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row01_endpoint : plan1.numeric 1048575 5510000 1482349 2097152 190062 7684 231305 := by
+private theorem row01_endpoint : plan1.numeric 1048575 5510000 1482269 2097152 190062 7684 231305 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan1.weight 1482349 2097152 190062 7684=6330000827 by decide,
+  rw [show plan1.weight 1482269 2097152 190062 7684=6330000827 by decide,
     show 6330000827-5510000=6324490827 by decide,
     show plan1.s=774 by rfl, show plan1.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -544,10 +544,10 @@ private theorem row02Cofactor_count : fastShearCount 1048575 6328613949 773 5118
 
 private def plan2 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row02_endpoint : plan2.numeric 1048575 5510000 1482349 2097152 199017 7872 234290 := by
+private theorem row02_endpoint : plan2.numeric 1048575 5510000 1482269 2097152 199017 7872 234290 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan2.weight 1482349 2097152 199017 7872=6334123949 by decide,
+  rw [show plan2.weight 1482269 2097152 199017 7872=6334123949 by decide,
     show 6334123949-5510000=6328613949 by decide,
     show plan2.s=774 by rfl, show plan2.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -722,10 +722,10 @@ private theorem row03Cofactor_count : fastShearCount 1048575 6330676201 773 5118
 
 private def plan3 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row03_endpoint : plan3.numeric 1048575 5510000 1482349 2097152 203495 7965 237275 := by
+private theorem row03_endpoint : plan3.numeric 1048575 5510000 1482269 2097152 203495 7965 237275 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan3.weight 1482349 2097152 203495 7965=6336186201 by decide,
+  rw [show plan3.weight 1482269 2097152 203495 7965=6336186201 by decide,
     show 6336186201-5510000=6330676201 by decide,
     show plan3.s=774 by rfl, show plan3.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -900,10 +900,10 @@ private theorem row04Cofactor_count : fastShearCount 1048575 6332738439 773 5118
 
 private def plan4 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row04_endpoint : plan4.numeric 1048575 5510000 1482349 2097152 207972 8057 240260 := by
+private theorem row04_endpoint : plan4.numeric 1048575 5510000 1482269 2097152 207972 8057 240260 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan4.weight 1482349 2097152 207972 8057=6338248439 by decide,
+  rw [show plan4.weight 1482269 2097152 207972 8057=6338248439 by decide,
     show 6338248439-5510000=6332738439 by decide,
     show plan4.s=774 by rfl, show plan4.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -1078,10 +1078,10 @@ private theorem row05Cofactor_count : fastShearCount 1048575 6334801603 773 5118
 
 private def plan5 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row05_endpoint : plan5.numeric 1048575 5510000 1482349 2097152 212450 8148 243245 := by
+private theorem row05_endpoint : plan5.numeric 1048575 5510000 1482269 2097152 212450 8148 243245 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan5.weight 1482349 2097152 212450 8148=6340311603 by decide,
+  rw [show plan5.weight 1482269 2097152 212450 8148=6340311603 by decide,
     show 6340311603-5510000=6334801603 by decide,
     show plan5.s=774 by rfl, show plan5.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -1256,10 +1256,10 @@ private theorem row06Cofactor_count : fastShearCount 1048575 6336864753 773 5118
 
 private def plan6 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row06_endpoint : plan6.numeric 1048575 5510000 1482349 2097152 216927 8238 246231 := by
+private theorem row06_endpoint : plan6.numeric 1048575 5510000 1482269 2097152 216927 8238 246231 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan6.weight 1482349 2097152 216927 8238=6342374753 by decide,
+  rw [show plan6.weight 1482269 2097152 216927 8238=6342374753 by decide,
     show 6342374753-5510000=6336864753 by decide,
     show plan6.s=774 by rfl, show plan6.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -1434,10 +1434,10 @@ private theorem row07Cofactor_count : fastShearCount 1048575 6338928843 773 5118
 
 private def plan7 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row07_endpoint : plan7.numeric 1048575 5510000 1482349 2097152 221406 8328 249216 := by
+private theorem row07_endpoint : plan7.numeric 1048575 5510000 1482269 2097152 221406 8328 249216 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan7.weight 1482349 2097152 221406 8328=6344438843 by decide,
+  rw [show plan7.weight 1482269 2097152 221406 8328=6344438843 by decide,
     show 6344438843-5510000=6338928843 by decide,
     show plan7.s=774 by rfl, show plan7.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -1612,10 +1612,10 @@ private theorem row08Cofactor_count : fastShearCount 1048575 6340992919 773 5118
 
 private def plan8 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row08_endpoint : plan8.numeric 1048575 5510000 1482349 2097152 225884 8417 250709 := by
+private theorem row08_endpoint : plan8.numeric 1048575 5510000 1482269 2097152 225884 8417 250709 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan8.weight 1482349 2097152 225884 8417=6346502919 by decide,
+  rw [show plan8.weight 1482269 2097152 225884 8417=6346502919 by decide,
     show 6346502919-5510000=6340992919 by decide,
     show plan8.s=774 by rfl, show plan8.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -1790,10 +1790,10 @@ private theorem row09Cofactor_count : fastShearCount 1048575 6342025185 773 5118
 
 private def plan9 : ExteriorPlan := ⟨2000,774,256,7,235,5122⟩
 
-private theorem row09_endpoint : plan9.numeric 1048575 5510000 1482349 2097152 228123 8461 252201 := by
+private theorem row09_endpoint : plan9.numeric 1048575 5510000 1482269 2097152 228123 8461 252201 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan9.weight 1482349 2097152 228123 8461=6347535185 by decide,
+  rw [show plan9.weight 1482269 2097152 228123 8461=6347535185 by decide,
     show 6347535185-5510000=6342025185 by decide,
     show plan9.s=774 by rfl, show plan9.J=5122 by rfl,
     show 774-1=773 by decide, show 5122-4=5118 by decide]
@@ -1974,10 +1974,10 @@ private theorem row10Cofactor_count : fastShearCount 1048575 6366256273 821 5106
 
 private def plan10 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row10_endpoint : plan10.numeric 1048575 5510000 1482349 2097152 230361 8505 253694 := by
+private theorem row10_endpoint : plan10.numeric 1048575 5510000 1482269 2097152 230361 8505 253694 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan10.weight 1482349 2097152 230361 8505=6371766273 by decide,
+  rw [show plan10.weight 1482269 2097152 230361 8505=6371766273 by decide,
     show 6371766273-5510000=6366256273 by decide,
     show plan10.s=822 by rfl, show plan10.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -2158,10 +2158,10 @@ private theorem row11Cofactor_count : fastShearCount 1048575 6367421543 821 5106
 
 private def plan11 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row11_endpoint : plan11.numeric 1048575 5510000 1482349 2097152 232601 8548 255186 := by
+private theorem row11_endpoint : plan11.numeric 1048575 5510000 1482269 2097152 232601 8548 255186 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan11.weight 1482349 2097152 232601 8548=6372931543 by decide,
+  rw [show plan11.weight 1482269 2097152 232601 8548=6372931543 by decide,
     show 6372931543-5510000=6367421543 by decide,
     show plan11.s=822 by rfl, show plan11.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -2342,10 +2342,10 @@ private theorem row12Cofactor_count : fastShearCount 1048575 6368585243 821 5106
 
 private def plan12 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row12_endpoint : plan12.numeric 1048575 5510000 1482349 2097152 234839 8592 256679 := by
+private theorem row12_endpoint : plan12.numeric 1048575 5510000 1482269 2097152 234839 8592 256679 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan12.weight 1482349 2097152 234839 8592=6374095243 by decide,
+  rw [show plan12.weight 1482269 2097152 234839 8592=6374095243 by decide,
     show 6374095243-5510000=6368585243 by decide,
     show plan12.s=822 by rfl, show plan12.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -2526,10 +2526,10 @@ private theorem row13Cofactor_count : fastShearCount 1048575 6369749983 821 5106
 
 private def plan13 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row13_endpoint : plan13.numeric 1048575 5510000 1482349 2097152 237078 8635 258171 := by
+private theorem row13_endpoint : plan13.numeric 1048575 5510000 1482269 2097152 237078 8635 258171 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan13.weight 1482349 2097152 237078 8635=6375259983 by decide,
+  rw [show plan13.weight 1482269 2097152 237078 8635=6375259983 by decide,
     show 6375259983-5510000=6369749983 by decide,
     show plan13.s=822 by rfl, show plan13.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -2710,10 +2710,10 @@ private theorem row14Cofactor_count : fastShearCount 1048575 6370914193 821 5106
 
 private def plan14 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row14_endpoint : plan14.numeric 1048575 5510000 1482349 2097152 239316 8678 259664 := by
+private theorem row14_endpoint : plan14.numeric 1048575 5510000 1482269 2097152 239316 8678 259664 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan14.weight 1482349 2097152 239316 8678=6376424193 by decide,
+  rw [show plan14.weight 1482269 2097152 239316 8678=6376424193 by decide,
     show 6376424193-5510000=6370914193 by decide,
     show plan14.s=822 by rfl, show plan14.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -2894,10 +2894,10 @@ private theorem row15Cofactor_count : fastShearCount 1048575 6372079463 821 5106
 
 private def plan15 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row15_endpoint : plan15.numeric 1048575 5510000 1482349 2097152 241556 8721 261156 := by
+private theorem row15_endpoint : plan15.numeric 1048575 5510000 1482269 2097152 241556 8721 261156 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan15.weight 1482349 2097152 241556 8721=6377589463 by decide,
+  rw [show plan15.weight 1482269 2097152 241556 8721=6377589463 by decide,
     show 6377589463-5510000=6372079463 by decide,
     show plan15.s=822 by rfl, show plan15.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -3078,10 +3078,10 @@ private theorem row16Cofactor_count : fastShearCount 1048575 6373243673 821 5106
 
 private def plan16 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row16_endpoint : plan16.numeric 1048575 5510000 1482349 2097152 243794 8764 262649 := by
+private theorem row16_endpoint : plan16.numeric 1048575 5510000 1482269 2097152 243794 8764 262649 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan16.weight 1482349 2097152 243794 8764=6378753673 by decide,
+  rw [show plan16.weight 1482269 2097152 243794 8764=6378753673 by decide,
     show 6378753673-5510000=6373243673 by decide,
     show plan16.s=822 by rfl, show plan16.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -3262,10 +3262,10 @@ private theorem row17Cofactor_count : fastShearCount 1048575 6374408413 821 5106
 
 private def plan17 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row17_endpoint : plan17.numeric 1048575 5510000 1482349 2097152 246033 8807 264141 := by
+private theorem row17_endpoint : plan17.numeric 1048575 5510000 1482269 2097152 246033 8807 264141 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan17.weight 1482349 2097152 246033 8807=6379918413 by decide,
+  rw [show plan17.weight 1482269 2097152 246033 8807=6379918413 by decide,
     show 6379918413-5510000=6374408413 by decide,
     show plan17.s=822 by rfl, show plan17.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -3446,10 +3446,10 @@ private theorem row18Cofactor_count : fastShearCount 1048575 6375573133 821 5106
 
 private def plan18 : ExteriorPlan := ⟨2000,822,264,10,265,5110⟩
 
-private theorem row18_endpoint : plan18.numeric 1048575 5510000 1482349 2097152 248271 8849 264888 := by
+private theorem row18_endpoint : plan18.numeric 1048575 5510000 1482269 2097152 248271 8849 264888 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan18.weight 1482349 2097152 248271 8849=6381083133 by decide,
+  rw [show plan18.weight 1482269 2097152 248271 8849=6381083133 by decide,
     show 6381083133-5510000=6375573133 by decide,
     show plan18.s=822 by rfl, show plan18.J=5110 by rfl,
     show 822-1=821 by decide, show 5110-4=5106 by decide]
@@ -3636,10 +3636,10 @@ private theorem row19Cofactor_count : fastShearCount 1048575 6423129541 850 5130
 
 private def plan19 : ExteriorPlan := ⟨2000,851,259,103,372,5134⟩
 
-private theorem row19_endpoint : plan19.numeric 1048575 5510000 1482349 2097152 249392 8871 265634 := by
+private theorem row19_endpoint : plan19.numeric 1048575 5510000 1482269 2097152 249392 8871 265634 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan19.weight 1482349 2097152 249392 8871=6428639541 by decide,
+  rw [show plan19.weight 1482269 2097152 249392 8871=6428639541 by decide,
     show 6428639541-5510000=6423129541 by decide,
     show plan19.s=851 by rfl, show plan19.J=5134 by rfl,
     show 851-1=850 by decide, show 5134-4=5130 by decide]
@@ -3862,10 +3862,10 @@ private theorem row20Cofactor_count : fastShearCount 1048575 6163065511 1037 587
 
 private def plan20 : ExteriorPlan := ⟨2000,1038,12,120,460,5879⟩
 
-private theorem row20_endpoint : plan20.numeric 1048575 5510000 1482349 2097152 250511 8892 267126 := by
+private theorem row20_endpoint : plan20.numeric 1048575 5510000 1482269 2097152 250511 8892 267126 := by
   unfold ExteriorPlan.numeric
   dsimp only
-  rw [show plan20.weight 1482349 2097152 250511 8892=6168575511 by decide,
+  rw [show plan20.weight 1482269 2097152 250511 8892=6168575511 by decide,
     show 6168575511-5510000=6163065511 by decide,
     show plan20.s=1038 by rfl, show plan20.J=5879 by rfl,
     show 1038-1=1037 by decide, show 5879-4=5875 by decide]
@@ -3880,9 +3880,9 @@ structure ExteriorPlan.Good (T : ExteriorPlan) (n r t : ℕ) : Prop where
   bsmall : T.b≤T.m
   psmall : T.p≤T.d
   rsmall : r-1≤n
-  load_pos : 0<(T.m-T.b)*1482349+T.b*2097152+T.p*(r-1)+T.d*(n-(r-1))
+  load_pos : 0<(T.m-T.b)*1482269+T.b*2097152+T.p*(r-1)+T.d*(n-(r-1))
   cap : T.J+4*T.s≤10031
-  budget : T.numeric 1048575 5510000 1482349 2097152 n r t
+  budget : T.numeric 1048575 5510000 1482269 2097152 n r t
 
 theorem exterior_ticket_of_cell {l h n r t : ℕ} (row : (l,h,n,r)∈highCells) (hi : t≤h) :
     ∃ T : ExteriorPlan, T.Good n r t := by

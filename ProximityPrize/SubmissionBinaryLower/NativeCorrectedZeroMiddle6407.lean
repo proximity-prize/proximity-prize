@@ -66,7 +66,7 @@ theorem coverage_after_zero_middle (core : CorrectedCoverageAfterZeroMiddle) : C
   · exact h.2 p0 middleZero (nonpure.resolve_left middleZero) tan marks trueMargin affine
 
 theorem protocol_of_corrected_zero_middle (core : CorrectedCoverageAfterZeroMiddle) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_corrected_after_jets (coverage_after_zero_middle core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

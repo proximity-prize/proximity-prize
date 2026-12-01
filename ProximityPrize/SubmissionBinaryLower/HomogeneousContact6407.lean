@@ -11,7 +11,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407RectangularProtocol
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
 theorem protocol (labels : B6407RectangularLabel.RemainingLabels)
-    (scalar : B6407RectangularScalar.RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
+    (scalar : B6407RectangularScalar.RemainingScalar) : ProtocolClaim 6408 78705151 268435456 :=
   B6407RectangularScalar.protocol_outside_rectangular (B6407RectangularLabel.labels_reduction labels) scalar
 
 end ProximityPrize.SubmissionBinaryLower.B6407RectangularProtocol

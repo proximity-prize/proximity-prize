@@ -288,7 +288,7 @@ theorem linear_of_hard (hard : HardLinear) : LinearFactorBound := by
   obtain ⟨c,he,_⟩ := (mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W) (s:=1) (by decide) F).mp ⟨invariant,slope.le,le_rfl⟩
   have hW : (W:ℚ)/wY≤51/2 := by
     rw [div_le_iff₀ (by decide : (0:ℚ)<wY)]
-    have h : (W:ℚ)≤26682281 := by exact_mod_cast hw
+    have h : (W:ℚ)≤26680841 := by exact_mod_cast hw
     norm_num [wY]; linarith
   have hq2 (eq : q=2) : (W:ℚ)/wY<13 ∧ 1755≤1755 := by
     refine ⟨(div_lt_iff₀ (by decide : (0:ℚ)<wY)).mpr ?_,le_rfl⟩

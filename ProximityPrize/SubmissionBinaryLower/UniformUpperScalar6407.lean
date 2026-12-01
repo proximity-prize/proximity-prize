@@ -151,7 +151,7 @@ theorem scalar_reduction (rest : RemainingScalar) : B6407RegularMissProtocol.Rem
       shell roots gap dense
 
 theorem protocol_outside_uniform_tickets (labels : B6407LabelAlphabet.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
+    (scalar : RemainingScalar) : ProtocolClaim 6408 78705151 268435456 :=
   B6407RegularMissProtocol.protocol_outside_uniform_even labels (scalar_reduction scalar)
 
 end ProximityPrize.SubmissionBinaryLower.B6407UniformUpperScalar

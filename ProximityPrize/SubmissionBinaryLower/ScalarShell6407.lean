@@ -104,13 +104,13 @@ theorem scalar_list (rest : RemainingScalar) : B6407Protocol.ScalarListBound 200
   exact (Finset.card_le_card cover).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add lower upper))
 
 theorem protocol_on_shell (labels : B6407SpatialStationary.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 := by
+    (scalar : RemainingScalar) : ProtocolClaim 6408 78705151 268435456 := by
   have strict : StrictLabels := B6407UniformProtocol.labels_reduction
     (B6407StationaryQuartic.labels_reduction (B6407SpatialStationary.labels_reduction labels))
   have linear : B6407LinearSplit.HardLinear := B6407HardFactorResidual.of_remaining (B6407Density.labels_reduction strict)
   have factors : B6407FactorAssembly.PositiveFactorCount := B6407FactorCases.positive
     (B6407LinearSplit.linear_of_hard linear) B6407QuadraticCase.quadratic
-  exact B6407Protocol.protocolClaim6407_of_lineAndList (mcaCap:=18400000000000000000) (listCap:=20000000)
+  exact B6407Protocol.protocolClaim6408_of_lineAndList (mcaCap:=18400000000000000000) (listCap:=20000000)
     (by decide) (by decide) (B6407FactorAssembly.line_bound_of_factors factors) (scalar_list scalar)
 
 end ProximityPrize.SubmissionBinaryLower.B6407ScalarShell

@@ -137,9 +137,9 @@ theorem low_filter_of_cell_over (ι : K→+*L) (u : I→K) (F₀ : ContactPoly K
   have ordCap := changedOrdinate_factor fl f5 f4 (log_relation F fl.le fi) a an log
   let M : I⊕E→ℕ := Sum.elim (fun _ => T.m) (fun _ => T.p)
   let B : I⊕E→ℕ := Sum.elim (fun _ => T.b) (fun _ => T.d)
-  let W := T.weight 1482349 2097152 n r
+  let W := T.weight 1482269 2097152 n r
   have nI : Fintype.card I=2097152 := BinaryLargeGap.index_card
-  have bgt : T.numeric wY 5510000 1482349 2097152 n r a.natDegree := by
+  have bgt : T.numeric wY 5510000 1482269 2097152 n r a.natDegree := by
     rw [ad]
     exact good.budget
   have mb : mixedBudget wY W 5510000 T.s T.J a.natDegree M orderKinds B :=
@@ -157,7 +157,7 @@ theorem low_filter_of_cell_over (ι : K→+*L) (u : I→K) (F₀ : ContactPoly K
     obtain ⟨hS,hr⟩ := Finset.mem_filter.mp hP
     apply zero _ (natDegree_map_le.trans (pd P hS))
     · rw [map_evalContact,onF P hS,Polynomial.map_zero]
-    · have original : 1482349≤(Finset.univ.filter fun i : I =>
+    · have original : 1482269≤(Finset.univ.filter fun i : I =>
           (P.map ι).eval (ι (BinaryIRSProfile.domain i))=ι (u i)).card := by
         have e : (Finset.univ.filter fun i : I =>
             (P.map ι).eval (ι (BinaryIRSProfile.domain i))=ι (u i))=fits u P := by
@@ -165,7 +165,7 @@ theorem low_filter_of_cell_over (ι : K→+*L) (u : I→K) (F₀ : ContactPoly K
           simp only [fits,Finset.mem_filter,Finset.mem_univ,true_and,eval_map_apply,ι.injective.eq_iff]
         rw [e]
         exact pa P hS
-      have load := T.load 1482349 2097152 n r nI nE
+      have load := T.load 1482269 2097152 n r nI nE
         (fun i : I => (P.map ι).eval (ι (BinaryIRSProfile.domain i))=ι (u i))
         (fun i : E => (P.map ι).eval (ξ i)=v i) original hr good.rsmall good.bsmall good.psmall good.load_pos
       apply load.trans_le

@@ -36,7 +36,7 @@ private theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
   have f3 := forced_a3 d kcap
   have load : spatial d.D.W_F d.D.n3<
       d.D.a0*primary 0+d.D.a1*primary 1+d.D.a2*primary 2+d.D.n3*primary 3 := by
-    change 1482349≤d.D.Az.card at many
+    change 1482269≤d.D.Az.card at many
     norm_num [wY,primary,spatial] at l ⊢
     omega
   rw [fit_counts_sum d kcap primary]

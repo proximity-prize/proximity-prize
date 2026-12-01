@@ -92,7 +92,7 @@ theorem strict_scalar (outside : OutsideUniformScalar) :
   · exact (strict_outside outside F₀ f lift lo hi res covered S deg many roots gap dense shell).trans (by decide)
 
 theorem protocol (labels : B6407TotalDegreeLabel.RemainingLabels)
-    (outside : OutsideUniformScalar) : ProtocolClaim 6407 78694863 268435456 :=
+    (outside : OutsideUniformScalar) : ProtocolClaim 6408 78705151 268435456 :=
   B6407PricedScalarProtocol.protocol_of_strict (B6407TotalDegreeLabel.labels_reduction labels)
     (strict_scalar outside)
 

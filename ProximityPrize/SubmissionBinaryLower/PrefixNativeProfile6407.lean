@@ -77,9 +77,9 @@ theorem native_feasible (D : KerD45Data) (cap : ∀ i,D.k i≤3)
   have dens := native_density D cap
   rw [dens] at density
   have az := D.hAz_card
-  change 1482349≤D.Az.card at az
+  change 1482269≤D.Az.card at az
   change D.n0+D.n1+D.n2+D.n3=2097152 ∧ _ ∧ _ ∧ _ ∧ D.a3=D.n3 ∧ D.nt=0 ∧
-    1482349≤D.a0+D.a1+D.a2+D.a3 ∧ D.a0+D.a1+D.a2+D.a3≤1482749 ∧
+    1482269≤D.a0+D.a1+D.a2+D.a3 ∧ D.a0+D.a1+D.a2+D.a3≤1482749 ∧
     0≤(countsOf D).gap ∧ (countsOf D).gap≤20971 ∧
     2*(D.W_F:ℤ)-6*1048575+2≤D.a1+2*D.a2+4*D.a3+D.n2+2*D.n3 ∧
     11009985+3*D.n2≤2*D.W_F+3*2097152 ∧ 5242874≤D.W_F ∧ (D.W_F:ℚ)/1048575≤28/5

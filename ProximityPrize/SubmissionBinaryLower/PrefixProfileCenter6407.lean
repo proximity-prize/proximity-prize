@@ -310,13 +310,13 @@ theorem count_from_common_center (raw : U→I→ℝ) (c : I→ℝ)
     (fits : U→ℕ) (μ β : ℝ)
     (big : 2097152≤Fintype.card I) (dim : Fintype.card I≤100000000)
     (beta : 0≤β ∧ β≤1)
-    (shell : ∀ u,1482349≤fits u ∧ fits u≤1482749)
+    (shell : ∀ u,1482269≤fits u ∧ fits u≤1482749)
     (raw01 : ∀ u j,raw u j=0 ∨ raw u j=1)
     (center : ∀ j,|c j|≤2)
     (distinct : ∀ u,∃ i,raw u i≠c i)
     (base_norm : ∀ u,(fits u:ℝ)≤dot (raw u) (raw u))
     (base_pair : ∀ u v,u≠v → dot (raw u) (raw v)≤1048575)
-    (cross : ∀ u,dot (raw u) c=μ+β*((fits u:ℝ)-1482349))
+    (cross : ∀ u,dot (raw u) c=μ+β*((fits u:ℝ)-1482269))
     (price : 1048575-2*μ+dot c c≤458)
     (priceD : 1048575-2*μ+dot c c+((Fintype.card I:ℝ)-2359047)/200≤458) :
     Fintype.card U≤19248242900000000 := by
@@ -347,7 +347,7 @@ theorem count_from_common_center (raw : U→I→ℝ) (c : I→ℝ)
       (f := fun j => y u j*y u j) (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
     exact (mul_self_pos.mpr g).trans_le I
   have lo (ub : 0<B) (u : U) : (433374:ℝ)≤dot (y u) (y u) := by
-    have lo : (1482349:ℝ)≤fits u := by exact_mod_cast (shell u).1
+    have lo : (1482269:ℝ)≤fits u := by exact_mod_cast (shell u).1
     have up : (fits u:ℝ)≤1482749 := by exact_mod_cast (shell u).2
     have z := mul_nonneg (sub_nonneg.mpr beta.2) (sub_nonneg.mpr lo)
     change 0<1048575-2*μ+dot c c at ub
@@ -355,8 +355,8 @@ theorem count_from_common_center (raw : U→I→ℝ) (c : I→ℝ)
     rw [centered_gram,cross]
     nlinarith only [z,ub,up,base_norm u]
   have pair (u v : U) (ne : u≠v) : dot (y u) (y v)≤B := by
-    have loU : (1482349:ℝ)≤fits u := by exact_mod_cast (shell u).1
-    have loV : (1482349:ℝ)≤fits v := by exact_mod_cast (shell v).1
+    have loU : (1482269:ℝ)≤fits u := by exact_mod_cast (shell u).1
+    have loV : (1482269:ℝ)≤fits v := by exact_mod_cast (shell v).1
     have un := mul_nonneg beta.1 (sub_nonneg.mpr loU)
     have vn := mul_nonneg beta.1 (sub_nonneg.mpr loV)
     unfold y B

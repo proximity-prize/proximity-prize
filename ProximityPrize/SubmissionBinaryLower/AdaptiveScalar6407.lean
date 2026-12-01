@@ -96,11 +96,11 @@ theorem list_of_covered {u : I→K} (F₀ : ContactPoly K) (f : Model u (fun _=>
     have h := Finset.card_le_univ (marked f.k)
     rwa [BinaryLargeGap.index_card] at h
   have w : width n≤W := by
-    change 2*(6336*1482349+64*n)-1≤19052761983
+    change 2*(6336*1482269+64*n)-1≤19052761983
     omega
   have j : width n/(wY-1)≤J := (Nat.div_le_div_right w).trans (by decide +kernel)
   have load : width n<2*((M-B)*A+B*n) := by
-    change 2*(6336*1482349+64*n)-1<2*(6336*1482349+64*n)
+    change 2*(6336*1482269+64*n)-1<2*(6336*1482269+64*n)
     omega
   exact list_with_budget F₀ f lift _ j load (pays f covered) S degree many roots
 
@@ -124,7 +124,7 @@ theorem scalar_reduction (rest : RemainingScalar) : B6407UniformUpperScalar.Rema
       shell roots gap dense
 
 theorem protocol_of_uncovered_scalar (labels : B6407LabelAlphabet.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
+    (scalar : RemainingScalar) : ProtocolClaim 6408 78705151 268435456 :=
   B6407UniformUpperScalar.protocol_outside_uniform_tickets labels (scalar_reduction scalar)
 
 end ProximityPrize.SubmissionBinaryLower.B6407AdaptiveScalar

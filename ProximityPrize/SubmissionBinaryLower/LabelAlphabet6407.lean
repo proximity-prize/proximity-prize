@@ -242,7 +242,7 @@ theorem labels_reduction (rest : RemainingLabels) : B6407SpatialStationary.Remai
       S P Az deg van many agree bad gap dense
 
 theorem protocol_low_charge (labels : RemainingLabels) (scalar : B6407ScalarShell.RemainingScalar) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   B6407ScalarShell.protocol_on_shell (labels_reduction labels) scalar
 
 end ProximityPrize.SubmissionBinaryLower.B6407LabelAlphabet

@@ -114,7 +114,7 @@ theorem combined_labels_reduction (rest : CombinedRemainingLabels) :
 /-- The protocol retains the unconditional scalar bound and both the exact
 graded shear and the unrestricted high-weight uniform label bounds. -/
 theorem combined_protocol (labels : CombinedRemainingLabels) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   B6407TotalDegreeMixedLabel.protocol (combined_labels_reduction labels)
 
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear

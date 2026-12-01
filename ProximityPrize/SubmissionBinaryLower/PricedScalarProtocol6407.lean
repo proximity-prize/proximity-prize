@@ -171,7 +171,7 @@ theorem scalar_list_of_strict (strict : B6407Density.StrictScalarOnAt LowFactorC
 
 theorem protocol_of_strict (labels : B6407RectangularLabel.RemainingLabels)
     (scalar : B6407Density.StrictScalarOnAt LowFactorCap LowFits) :
-    ProtocolClaim 6407 78694863 268435456 := by
+    ProtocolClaim 6408 78705151 268435456 := by
   have label : B6407SpatialStationary.RemainingLabels :=
     B6407LabelAlphabet.labels_reduction (B6407RectangularLabel.labels_reduction labels)
   have strict : B6407Density.StrictLabels := B6407UniformProtocol.labels_reduction
@@ -180,13 +180,13 @@ theorem protocol_of_strict (labels : B6407RectangularLabel.RemainingLabels)
     B6407HardFactorResidual.of_remaining (B6407Density.labels_reduction strict)
   have factors : B6407FactorAssembly.PositiveFactorCount := B6407FactorCases.positive
     (B6407LinearSplit.linear_of_hard linear) B6407QuadraticCase.quadratic
-  exact B6407Protocol.protocolClaim6407_of_lineAndList
+  exact B6407Protocol.protocolClaim6408_of_lineAndList
     (mcaCap:=18400000000000000000) (listCap:=ListCap)
     (by decide) (by decide) (B6407FactorAssembly.line_bound_of_factors factors) (scalar_list_of_strict scalar)
 
 theorem protocol (labels : B6407RectangularLabel.RemainingLabels)
     (outside : OutsideStressScalar) (stress : StressList) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_strict labels (strict_scalar outside stress)
 
 end ProximityPrize.SubmissionBinaryLower.B6407PricedScalarProtocol

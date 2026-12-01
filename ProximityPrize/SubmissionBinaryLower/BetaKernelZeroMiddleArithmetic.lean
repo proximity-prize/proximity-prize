@@ -38,8 +38,8 @@ theorem holds6 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(1 : ℚ)) 
   norm_num [row6, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row7 : Row := ⟨(.node 1482349 (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero))) (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero)))), .le⟩
-theorem holds7 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x 11)) + ((-(2097152 : ℚ)) * (x 12)) + ((-(2097152 : ℚ)) * (x 13)) + ((-(2097152 : ℚ)) * (x 14))) ≤ (-(1482349 : ℚ)))) : row7.Holds x := by
+def row7 : Row := ⟨(.node 1482269 (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero))) (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero)))), .le⟩
+theorem holds7 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x 11)) + ((-(2097152 : ℚ)) * (x 12)) + ((-(2097152 : ℚ)) * (x 13)) + ((-(2097152 : ℚ)) * (x 14))) ≤ (-(1482269 : ℚ)))) : row7.Holds x := by
   norm_num [row7, Row.Holds, Form.eval, one]
   linarith only [h]
 

@@ -366,7 +366,7 @@ theorem labels_reduction (rest : RemainingLabels) : B6407ZeroP0P64.RemainingLabe
   · have h := next S P Az deg van many agree bad gap dense (fun b => (band b).elim)
     simpa only [if_neg band,Nat.sub_zero] using h
 
-theorem protocol (labels : RemainingLabels) : ProtocolClaim 6407 78694863 268435456 :=
+theorem protocol (labels : RemainingLabels) : ProtocolClaim 6408 78705151 268435456 :=
   B6407ZeroP0P64.protocol (labels_reduction labels)
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroP0Protocol

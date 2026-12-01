@@ -37,12 +37,12 @@ theorem native0_0 (x : Fin 21 → ℚ)
   norm_num [projected0_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected0_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected0_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked0_1 : checkPick (rows false false 0) projected0_1 (0,4) = true := by decide +kernel
 theorem native0_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked0_1
   norm_num [projected0_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -265,12 +265,12 @@ theorem native1_2 (x : Fin 21 → ℚ)
   norm_num [projected1_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected1_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected1_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked1_3 : checkPick (rows false false 1) projected1_3 (0,4) = true := by decide +kernel
 theorem native1_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked1_3
   norm_num [projected1_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -985,12 +985,12 @@ theorem native4_0 (x : Fin 21 → ℚ)
   norm_num [projected4_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected4_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected4_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked4_1 : checkPick (rows false false 4) projected4_1 (0,4) = true := by decide +kernel
 theorem native4_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked4_1
   norm_num [projected4_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1171,12 +1171,12 @@ theorem native5_0 (x : Fin 21 → ℚ)
   norm_num [projected5_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected5_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected5_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked5_1 : checkPick (rows false false 5) projected5_1 (0,4) = true := by decide +kernel
 theorem native5_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked5_1
   norm_num [projected5_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1546,12 +1546,12 @@ theorem native7_2 (x : Fin 21 → ℚ)
   norm_num [projected7_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected7_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected7_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked7_3 : checkPick (rows false true 1) projected7_3 (0,4) = true := by decide +kernel
 theorem native7_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked7_3
   norm_num [projected7_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -2301,12 +2301,12 @@ theorem native10_0 (x : Fin 21 → ℚ)
   norm_num [projected10_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected10_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected10_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked10_1 : checkPick (rows false true 4) projected10_1 (0,4) = true := by decide +kernel
 theorem native10_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked10_1
   norm_num [projected10_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -2500,12 +2500,12 @@ theorem native11_0 (x : Fin 21 → ℚ)
   norm_num [projected11_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected11_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected11_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked11_1 : checkPick (rows false true 5) projected11_1 (0,4) = true := by decide +kernel
 theorem native11_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked11_1
   norm_num [projected11_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -3543,12 +3543,12 @@ theorem native16_2 (x : Fin 21 → ℚ)
   norm_num [projected16_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected16_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected16_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked16_3 : checkPick (rows true false 4) projected16_3 (0,4) = true := by decide +kernel
 theorem native16_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked16_3
   norm_num [projected16_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -3726,12 +3726,12 @@ theorem native17_2 (x : Fin 21 → ℚ)
   norm_num [projected17_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected17_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected17_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked17_3 : checkPick (rows true false 5) projected17_3 (0,4) = true := by decide +kernel
 theorem native17_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked17_3
   norm_num [projected17_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]

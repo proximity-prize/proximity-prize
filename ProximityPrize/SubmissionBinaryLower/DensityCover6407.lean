@@ -72,7 +72,7 @@ set_option autoImplicit false
 
 def profileBase : Array Row := #[
   ⟨[(0,-1),(5,1)],0⟩, ⟨[(1,-1),(6,1)],0⟩, ⟨[(2,-1),(7,1)],0⟩, ⟨[(3,-1),(8,1)],0⟩,
-  ⟨[(5,-1),(6,-1),(7,-1),(8,-1)],-1482349/2097152⟩,
+  ⟨[(5,-1),(6,-1),(7,-1),(8,-1)],-1482269/2097152⟩,
   ⟨[(5,-1),(6,1),(7,3),(8,5),(22,-1048575/2097152)],-1069546/2097152⟩,
   ⟨[(0,1),(1,1),(2,1),(3,1)],1⟩, ⟨[(0,-1),(1,-1),(2,-1),(3,-1)],-1⟩]
 
@@ -167,7 +167,7 @@ noncomputable def profile (k : I → ℕ) (S : Finset I) (W : ℕ) : Fin 23 → 
   profileOf (count k) (fittedCount k S) W
 
 private theorem valid_rows (sites fitted : ℕ → ℕ) (W : ℕ) (size : ℕ)
-    (sub : ∀ j : ℕ, (fitted j:ℚ) ≤ sites j) (a : (1482349:ℚ)≤size)
+    (sub : ∀ j : ℕ, (fitted j:ℚ) ≤ sites j) (a : (1482269:ℚ)≤size)
     (b : (size:ℚ)=(fitted 0:ℚ)+fitted 1+fitted 2+fitted 3)
     (c : (2097152:ℚ)=(sites 0:ℚ)+sites 1+sites 2+sites 3)
     (h : (20972:ℚ)≤(W:ℚ)-1048574-(-(fitted 0:ℚ)+fitted 1+3*fitted 2+5*fitted 3)) :
@@ -204,7 +204,7 @@ theorem valid_profile (k : I → ℕ) (S : Finset I) (W : ℕ) (many : A≤S.car
   have h : (20972:ℚ)≤(W:ℚ)-(wY-1:ℕ)-
       (-(fittedCount k S 0:ℚ)+fittedCount k S 1+3*fittedCount k S 2+5*fittedCount k S 3) := by
     exact_mod_cast gap
-  change (1482349:ℚ)≤_ at a
+  change (1482269:ℚ)≤_ at a
   change (2097152:ℚ)=_ at c
   change (20972:ℚ)≤(W:ℚ)-1048574-_ at h
   exact valid_rows (count k) (fittedCount k S) W S.card sub a b c h

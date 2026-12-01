@@ -130,7 +130,7 @@ theorem pricing_after_jet_payment (core : CorrectedCoverageAfterJetPricing) : Je
     exact (SupportSingle.excludeSupported s G x i (BetaKernel.Table.nativeWindow low) zero affineLoad rows).elim
 
 theorem protocol_of_corrected_after_jets (core : CorrectedCoverageAfterJetPricing) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_jet_stabilized (pricing_after_jet_payment core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

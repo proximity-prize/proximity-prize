@@ -7,7 +7,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407ScalarAlphabetCount
 open scoped BigOperators
 set_option autoImplicit false
 
-abbrev p : ℚ := 1482349/2097152
+abbrev p : ℚ := 1482269/2097152
 abbrev c : ℚ := (1-p)^2/3
 
 theorem local_two_wrong (x : ℚ) : 2*p*x-p^2+c≤x^2+(1-x)^2/2 := by
@@ -25,7 +25,7 @@ the diagonal. The exceptional premise comes from at most two wrong values. -/
 theorem exceptional_count {I : Type*} [Fintype I] [DecidableEq I]
     (sites : Fintype.card I=2097152) (E B : Finset I) (disjoint : Disjoint E B)
     (x score : I→ℚ)
-    (fits : (1482349:ℚ)≤∑ i,x i)
+    (fits : (1482269:ℚ)≤∑ i,x i)
     (pairs : (∑ i,score i)≤(91680*1048575+2097152)/91681)
     (floorScore : ∀ i,(x i)^2≤score i)
     (exceptional : ∀ i∈E,(x i)^2+(1-x i)^2/2≤score i)

@@ -99,8 +99,8 @@ theorem native_exceptional_count {u : I→K} {F₀ : ContactPoly K} (f : Model u
     have a := (Finset.mem_filter.mp ie).2.1
     have b := (Finset.mem_filter.mp ib).2
     omega
-  have mass : (1482349:ℚ)≤∑ i,x i := by
-    have m (P : K[X]) (hP : P∈S) : (1482349:ℚ)≤(fits u P).card := by
+  have mass : (1482269:ℚ)≤∑ i,x i := by
+    have m (P : K[X]) (hP : P∈S) : (1482269:ℚ)≤(fits u P).card := by
       exact_mod_cast many P hP
     have sum := Finset.sum_le_sum m
     simp only [Finset.sum_const,nsmul_eq_mul,size,Nat.cast_ofNat] at sum
@@ -108,7 +108,7 @@ theorem native_exceptional_count {u : I→K} {F₀ : ContactPoly K} (f : Model u
       simp only [n,←sum_ind]
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl (fun P _ => sum_ind Finset.univ (fun i => val i P=u i))
-    change (1482349:ℚ)≤∑ i,n i (u i)/L
+    change (1482269:ℚ)≤∑ i,n i (u i)/L
     rw [←Finset.sum_div,eq]
     apply (le_div_iff₀ (show 0<L by decide)).mpr
     rw [mul_comm]

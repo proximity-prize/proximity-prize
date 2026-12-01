@@ -60,7 +60,7 @@ def encodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ 
 theorem exact_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀+n₁+n₃+nᵣ+nₑ=2097152)
-    (weight : W=2*(2093*1482349+107*(nᵣ:ℤ)+576*(n₃:ℤ))-1) :
+    (weight : W=2*(2093*1482269+107*(nᵣ:ℤ)+576*(n₃:ℤ))-1) :
     exactMargin q W WF ((if upper then 106 else 5)*q) n₀ n₁ n₃ nᵣ=
       encodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [weight]
@@ -207,14 +207,14 @@ private theorem mixed_lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q
   omega
 
 private theorem weight_int_aux (reg n3 : ℕ) :
-    ((2*(2093*1482349+107*reg+576*n3)-1:ℕ):ℤ)=
-      2*(2093*1482349+107*(reg:ℤ)+576*(n3:ℤ))-1 := by
-  have ap : 1≤2*(2093*1482349+107*reg+576*n3) := by omega
+    ((2*(2093*1482269+107*reg+576*n3)-1:ℕ):ℤ)=
+      2*(2093*1482269+107*(reg:ℤ)+576*(n3:ℤ))-1 := by
+  have ap : 1≤2*(2093*1482269+107*reg+576*n3) := by omega
   rw [Nat.cast_sub ap]
   push_cast <;> rfl
 
 private theorem weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (weight f:ℤ)=2*(2093*1482349+107*((regular f).card:ℤ)+576*(count f.k 3:ℤ))-1 :=
+    (weight f:ℤ)=2*(2093*1482269+107*((regular f).card:ℤ)+576*(count f.k 3:ℤ))-1 :=
   weight_int_aux (regular f).card (three f).card
 
 private theorem exceptional_part {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -239,7 +239,7 @@ attribute [local irreducible] exactMargin encodedMargin Surplus
 
 private theorem endpoint_bridge (q W WF H n0 n1 n3 nr ne : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5*q≤H) (hi : H≤106*q) (part : n0+n1+n3+nr+ne=2097152)
-    (weight : (W:ℤ)=2*(2093*1482349+107*(nr:ℤ)+576*(n3:ℤ))-1)
+    (weight : (W:ℤ)=2*(2093*1482269+107*(nr:ℤ)+576*(n3:ℤ))-1)
     (positive : ∀ upper : Bool,0<encodedMargin q upper WF n0 n1 n3 ne) :
     0<exactMargin q W WF H n0 n1 n3 nr := by
   have atEnd (upper : Bool) :

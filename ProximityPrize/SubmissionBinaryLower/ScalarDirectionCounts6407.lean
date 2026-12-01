@@ -57,8 +57,8 @@ The assumed ordered-pair inequality is obtained by combining the second
 moment with a 126373 loss for each low-overlap peer. -/
 theorem anchor_exists (low : Fin 91681→ℕ)
     (ordered :
-      (91681*1482349)^2 + 2097152*126373*(∑ i,low i) ≤
-        2097152*91681*(1482349+91680*1048575)) :
+      (91681*1482269)^2 + 2097152*126373*(∑ i,low i) ≤
+        2097152*91681*(1482269+91680*1048575)) :
     ∃ i,low i≤578 := by
   by_contra no
   push Not at no
@@ -96,7 +96,7 @@ private theorem full_moment {I J : Type*} [Fintype J] [DecidableEq I]
 subsets of a common cardinality. -/
 theorem anchor_of_fits {I : Type*} [DecidableEq I] (sites : Finset I)
     (fits full : Fin 91681→Finset I) (u_le : sites.card≤2097152)
-    (cover : ∀ j,fits j⊆sites) (sub : ∀ j,fits j⊆full j) (exactA : ∀ j,(fits j).card=1482349)
+    (cover : ∀ j,fits j⊆sites) (sub : ∀ j,fits j⊆full j) (exactA : ∀ j,(fits j).card=1482269)
     (overlap : ∀ j l,j≠l → (full j∩full l).card≤1048575) :
     ∃ i, (Finset.univ.filter fun j => j≠i ∧ (full i∩full j).card≤1048575-126373).card≤578 := by
   classical
@@ -108,9 +108,9 @@ theorem anchor_of_fits {I : Type*} [DecidableEq I] (sites : Finset I)
     simp only [Finset.mem_inter] at hx ⊢
     exact ⟨sub i hx.1,sub j hx.2⟩
   have row (i : Fin 91681) :
-      (∑ j,(fits i∩fits j).card)+126373*bad i≤1482349+91680*1048575 := by
+      (∑ j,(fits i∩fits j).card)+126373*bad i≤1482269+91680*1048575 := by
     have row' := row_cap i (fun j => (fits i∩fits j).card+(if low i j then 126373 else 0))
-      1482349 1048575 (by simp [low,exactA]) (by
+      1482269 1048575 (by simp [low,exactA]) (by
         intro j ne
         by_cases h : low i j
         · rw [ite_eq_left h]
@@ -126,23 +126,23 @@ theorem anchor_of_fits {I : Type*} [DecidableEq I] (sites : Finset I)
   have rows := Finset.sum_le_sum (fun i (_ : i∈Finset.univ) => row i)
   simp only [Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
     nsmul_eq_mul] at rows
-  have moment := (full_moment sites fits 1482349 cover exactA).trans
+  have moment := (full_moment sites fits 1482269 cover exactA).trans
     (Nat.mul_le_mul_right _ u_le)
   simp only [Fintype.card_fin] at moment
   have bound := (Nat.add_le_add_right moment (2097152*(126373*(∑ i,bad i)))).trans
     (by simpa only [Nat.mul_add] using Nat.mul_le_mul_left 2097152 rows)
   change ∃ i,bad i≤578
   apply anchor_exists bad
-  have transfer (x : ℕ) (h : (91681*1482349)^2+2097152*(126373*x)≤
-        2097152*(91681*1482349)+2097152*(91680*(91681*1048575))) :
-      (91681*1482349)^2+2097152*126373*x≤2097152*91681*(1482349+91680*1048575) := by
+  have transfer (x : ℕ) (h : (91681*1482269)^2+2097152*(126373*x)≤
+        2097152*(91681*1482269)+2097152*(91680*(91681*1048575))) :
+      (91681*1482269)^2+2097152*126373*x≤2097152*91681*(1482269+91680*1048575) := by
     omega
   exact transfer _ bound
 
 
 theorem anchor_of_full_fits {I : Type*} [DecidableEq I] (sites : Finset I)
     (fits : Fin 91681→Finset I) (u_le : sites.card≤2097152)
-    (cover : ∀ j,fits j⊆sites) (many : ∀ j,1482349≤(fits j).card)
+    (cover : ∀ j,fits j⊆sites) (many : ∀ j,1482269≤(fits j).card)
     (overlap : ∀ j l,j≠l → (fits j∩fits l).card≤1048575) :
     ∃ i, (Finset.univ.filter fun j => j≠i ∧ (fits i∩fits j).card≤1048575-126373).card≤578 := by
   classical

@@ -72,7 +72,7 @@ theorem coverage_after_field_split (core : CorrectedCoverageAfterFieldSplit) : C
     · exact h.2 p0 bn p Q r qn p2 q2 r2 flat tan marks trueMargin affine
 
 theorem protocol_of_corrected_field_split (core : CorrectedCoverageAfterFieldSplit) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   protocol_of_corrected_zero_middle (coverage_after_field_split core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

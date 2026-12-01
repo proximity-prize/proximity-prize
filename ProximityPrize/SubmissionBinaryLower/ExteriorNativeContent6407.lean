@@ -73,7 +73,7 @@ theorem content_degree_general (D : KerD45Data) (uniform : ∀ i,D.k i=2)
   have w := D.natDegree_f1_eval_P_le
   norm_num [wY] at w
   have h := D.hAz_card
-  change 1482349≤D.Az.card at h
+  change 1482269≤D.Az.card at h
   omega
 
 theorem content_degree (D : KerD45Data) (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)

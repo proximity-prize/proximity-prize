@@ -110,7 +110,7 @@ theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzy
   have cost := native_nonflat_plane_cost S q data bn qn p r n d dn cop rep p2 q2 r2 centre small
   have count := plane_agreement_count S n d dn rep
   have fit := D.hAz_card
-  change 1482349≤D.Az.card at fit
+  change 1482269≤D.Az.card at fit
   have lo := D.hWF_lo
   change 5242875≤D.W_F+1 at lo
   change D.W_F+1-5242875+2*(D.n0+D.n1)<433774 at width

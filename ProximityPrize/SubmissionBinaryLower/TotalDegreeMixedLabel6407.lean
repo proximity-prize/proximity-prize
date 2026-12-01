@@ -137,7 +137,7 @@ theorem labels_reduction (rest : RemainingLabels) : B6407GradedShear.RemainingLa
       S P Az deg van many agree bad gap dense
 
 theorem protocol (labels : RemainingLabels) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    ProtocolClaim 6408 78705151 268435456 :=
   B6407GradedShear.protocol (labels_reduction labels)
 
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegreeMixedLabel
