@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt1
 import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
 import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt3
 import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt4
@@ -759,8 +758,6 @@ def seedLimit (rect : Fin 4) : ℚ := weightedBill 17 (cutWeight rect 0) (histor
 def pointLimit (rect : Fin 4) : ℚ := weightedBill 17 (cutWeight rect 2) (fun _ => initialMass rect)
 def initialSeedLimit (rect : Fin 4) : ℕ := (K1.p+1)*initialCap rect 2+initialCap rect 3
 theorem seed_limit_small (rect : Fin 4) : seedLimit rect < (K1.p : ℚ) := by
-  fin_cases rect <;> decide +kernel
-theorem point_limit_bound (rect : Fin 4) : pointLimit rect ≤ 206700957314 := by
   fin_cases rect <;> decide +kernel
 def Initial.seedMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {G Q₀ : Jet} {rect : Fin 4} (ini : Initial F G Q₀ rect) : Finset K :=

@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Z6969Pack0096
-import ProximityPrize.SubmissionLower.Z6969Pack0427
+import ProximityPrize.SubmissionLower.R6966ProofNearBook
 import ProximityPrize.SubmissionLower.R6966ProofNativeSeedDegree
 import ProximityPrize.SubmissionLower.R6966ProofNearTerminalFacts
 import ProximityPrize.SubmissionLower.Fast070

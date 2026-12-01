@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6966ProofHelperPhysicalModel
+import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
 import Mathlib.RingTheory.Localization.Away.Basic
 
 set_option Elab.async false

@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.R6960MarkedMatrixNorm
 import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import ProximityPrize.SubmissionLower.R6960ChartImage

@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.R6960MarkedWordResidues
 import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
-import ProximityPrize.SubmissionLower.R6960MarkedMatrixNorm
+import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 
 set_option Elab.async false
 

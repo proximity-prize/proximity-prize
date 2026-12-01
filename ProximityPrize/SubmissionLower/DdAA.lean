@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionLower.DdAE
-import Mathlib.Algebra.AffineMonoid.UniqueSums
 import ProximityPrize.SubmissionLower.DdCP
+import Mathlib.Algebra.AffineMonoid.UniqueSums
 set_option Elab.async false
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Code.closeCodewordsRel→ oq,Finset→mD,Finset.card_image_of_injective→ oj,Finset.range→lJ,Fintype.card→n5,IsCoprime→lV,Nat.add→cy,Nat.div→nI,Nat.land→nX,Nat.mul→lI,Nat.shiftRight→nq,Nat.sub→c9
@@ -9,9 +8,6 @@ section
 namespace acY.Compact
 set_option maxHeartbeats 2000000
 open xE
-private def ahf (s :Nat) (f :Nat→Nat) :Nat→Nat
- | 0=>0
- | n+1=>Nat.add (ahf s f n) (f (Nat.add s n))
 end acY.Compact
 end
 section

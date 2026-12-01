@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.R6966ProofHelperWindowPrefix
+import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
 import ProximityPrize.SubmissionLower.R6966ProofHelperWeightCap
 import ProximityPrize.SubmissionLower.R6960PrefixReceipt
 

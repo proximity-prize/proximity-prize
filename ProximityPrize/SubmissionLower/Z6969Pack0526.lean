@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkDegrees
-import ProximityPrize.SubmissionLower.UpperBranch3
+import ProximityPrize.SubmissionLower.FrontBranch3
 
 set_option Elab.async false
 

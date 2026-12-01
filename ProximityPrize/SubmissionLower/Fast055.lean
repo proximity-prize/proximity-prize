@@ -23,7 +23,7 @@ import Mathlib.RingTheory.KrullDimension.LocalRing
 import Mathlib.RingTheory.RingHom.Unramified
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
-import ProximityPrize.SubmissionLower.Fast042
+import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import ProximityPrize.SubmissionLower.SoloK1_13_1_1ArithmeticLogic
 set_option Elab.async false
 set_option autoImplicit true
@@ -1649,8 +1649,8 @@ def mapSpare {E F : Type} [Field E] [Field F] (i : E →+* F) :
 def IsOrdinateMap {E : Type} [Field E] (i : FX →+* E) (y : E)
     (b : SeedField →+* SpareField E) : Prop :=
   (∀ a, b (algebraMap FX SeedField a) = spareConstant E (i a)) ∧
-  b (generic 1) = spareConstant E y ∧
-  b (generic 0) = spareVariable E
+  b (K1_14_2.generic 1) = spareConstant E y ∧
+  b (K1_14_2.generic 0) = spareVariable E
 def fieldDegree {E F : Type} [Field E] [Field F] (i : E →+* F) : ℕ :=
   letI : Algebra E F := i.toAlgebra
   Module.finrank E F

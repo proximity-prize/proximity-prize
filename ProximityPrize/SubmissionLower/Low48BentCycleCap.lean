@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.GoldBranch6N8
+import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.Low48BentCycle
 import ProximityPrize.SubmissionLower.Low48BentSupport
 

@@ -1,6 +1,359 @@
-import ProximityPrize.SubmissionLower.Z6969Pack0528
-import ProximityPrize.SubmissionLower.Z6969Pack0427
+import ProximityPrize.SubmissionLower.Z6969Pack0526
+import ProximityPrize.SubmissionLower.Z6969Pack0527
+import ArkLib.ToMathlib.RingTheory.MvPolynomial.CappedBidegree
+import Mathlib.LinearAlgebra.Lagrange
 import ProximityPrize.SubmissionLower.Z6969Pack0520
+import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertBidegree
+import ProximityPrize.SubmissionLower.R6966ProofNearBook
+set_option Elab.async false
+
+-- merged module Z6969Pack0528
+section Merged_Z6969Pack0528
+
+set_option Elab.async false
+
+-- Source: Research6969.OdeEmbedding
+section Z6969Source0541
+set_option autoImplicit true
+namespace Research6969.OdeEmbedding
+noncomputable section
+open K1 (K I p node)
+open K1_14 (FX atX)
+open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
+open MvPolynomial Finset Polynomial
+open scoped Polynomial Differential BigOperators
+attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
+
+def point {σ:Type*} (z:σ→FX) (y:FX) : Option σ→FX := fun i=>i.elim y z
+def poly {σ:Type*} (Q:Eqn σ FX) : MvPolynomial (Option σ) FX :=
+  (optionEquivLeft FX σ).symm Q
+
+theorem evaluate_poly {σ:Type*} (Q:Eqn σ FX) (z:σ→FX) (y:FX) :
+    MvPolynomial.aeval (point z y) (poly Q)=evaluate z y Q := by
+  change MvPolynomial.eval (fun i=>i.elim y z) (poly Q)=_
+  rw [optionEquivLeft_elim_eval]
+  simp only [poly,AlgEquiv.apply_symm_apply,Polynomial.eval_map]
+  rfl
+
+theorem poly_bound {σ:Type*} {Q:Eqn σ FX} {h v:ℕ} (y:Q.natDegree≤h)
+    (seed:cap (fun _=>1) v Q) : poly Q∈restrictBidegree σ FX h v := by
+  apply mem_restrictBidegree.mpr
+  intro m hm
+  have nz : (Q.coeff (m none)).coeff m.some≠0 := by
+    have eq:=optionEquivLeft_coeff_some_coeff_none FX σ m (poly Q)
+    simpa [poly] using (eq.trans_ne (MvPolynomial.mem_support_iff.mp hm))
+  have coeff_ne : Q.coeff (m none)≠0 :=fun eq=>nz (by simp [eq])
+  have weight:=MvPolynomial.mem_restrictWeightAtMost.mp (seed (m none)) m.some
+    (MvPolynomial.mem_support_iff.mpr nz)
+  refine ⟨(Polynomial.le_natDegree_of_ne_zero coeff_ne).trans y,?_⟩
+  simpa [Finsupp.weight_apply,Finsupp.degree_apply,Finsupp.sum] using weight
+
+theorem exists_cut (sites:Finset I) (recv:I→K) (d t:ℕ) (short:d≤sites.card+t)
+    (tame:t<p) {r u:ℕ} (rp:1≤r) (A B:Eqn (Fin 2) FX)
+    (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
+    (az:cap (fun _=>1) u A) (bz:cap (fun _=>1) u B) (i:I) :
+    ∃ cut:MvPolynomial (bidegreeExponents (Fin 2) r u) FX, cut.totalDegree≤max 1 (2*t) ∧
+      ∀ (z:Fin 2→FX) (S:Polynomial K), (∀ j,Differential.deriv (z j)=0) → S.natDegree≤d →
+        (∀ k∈sites,S.eval (node k)=recv k) →
+        evaluate z (atX S) A * atX S.derivative = evaluate z (atX S) B →
+        evaluate z (atX S) A ≠ 0 →
+        (MvPolynomial.aeval (monomialPoint (bidegreeExponents (Fin 2) r u) (point z (atX S))) cut=0 ↔
+          S.eval (node i)=recv i) := by
+  obtain ⟨Q,degree,axes,detect⟩:=ShortenedOdeRows.exists_test sites recv d t short tame rp A B ay byDeg i
+  have y : (2*t-1)*r+1≤r*max 1 (2*t) := by
+    cases t with
+    | zero=>simpa using rp
+    | succ t=>
+      rw [max_eq_right (by omega:1≤2*(t+1)),Nat.mul_comm r]
+      have eq:2*(t+1)=(2*(t+1)-1)+1:=by omega
+      calc _ ≤ (2*(t+1)-1)*r+r := by omega
+        _ = (2*(t+1))*r := by
+          rw [← Nat.succ_mul]
+          exact congrArg (fun s=>s*r) (by omega)
+  have seeds : (2*t-1)*u≤u*max 1 (2*t) :=
+    (Nat.mul_le_mul_right _ ((Nat.sub_le ..).trans (le_max_right 1 (2*t)))).trans_eq (Nat.mul_comm ..)
+  have box:=mem_restrictBidegree_mono (poly_bound degree (axes _ _ az bz)) y seeds
+  obtain ⟨cut,hcut,image⟩:=ScaledBidegree.exists_lift r u (max 1 (2*t)) (poly Q) box
+  refine ⟨cut,hcut,?_⟩
+  intro z S fixed deg common law regular
+  rw [MvPolynomial.aeval_monomialPoint]
+  rw [← bidegreeMap_eq_monomialMap r u, image, evaluate_poly]
+  exact detect z S fixed deg common law regular
+
+end
+end Research6969.OdeEmbedding
+end Z6969Source0541
+
+-- Source: Research6969.KnownGraphShortening
+section Z6969Source0542
+set_option autoImplicit true
+namespace Research6969.KnownGraphShortening
+noncomputable section
+open Polynomial Finset
+open scoped Polynomial
+
+variable {K I : Type*} [Field K] {nodes : I → K} (T : Finset I)
+
+/-- Remove the evaluations shared with one fixed word on the chosen nodes. -/
+def residual (nodes : I → K) (base word : K[X]) : K[X] :=
+  (word-base) /ₘ Lagrange.nodal T nodes
+
+theorem recover (inj : Function.Injective nodes) (base word : K[X])
+    (same : ∀ i ∈ T, word.eval (nodes i) = base.eval (nodes i)) :
+    word = base + Lagrange.nodal T nodes * residual T nodes base word := by
+  let D := Lagrange.nodal T nodes
+  have zero : (word-base) %ₘ D = 0 := by
+    apply Polynomial.eq_zero_of_degree_lt_of_eval_index_eq_zero T inj.injOn
+    · simpa [D, Lagrange.degree_nodal] using
+        (degree_modByMonic_lt (word-base) (Lagrange.nodal_monic (s:=T) (v:=nodes)))
+    · intro i hi
+      rw [modByMonic_eq_sub_mul_div, eval_sub, eval_mul]
+      simp [D, Lagrange.eval_nodal_at_node hi, same i hi]
+  have factor := modByMonic_add_div (word-base) D
+  rw [zero, zero_add] at factor
+  change word = base + D * ((word-base) /ₘ D)
+  rw [factor]
+  abel
+
+theorem degree_bound (base word : K[X]) {d : ℕ}
+    (hb : base.natDegree ≤ d) (hw : word.natDegree ≤ d) :
+    (residual T nodes base word).natDegree ≤ d-T.card := by
+  unfold residual
+  rw [natDegree_divByMonic _ Lagrange.nodal_monic, Lagrange.natDegree_nodal]
+  exact Nat.sub_le_sub_right ((natDegree_sub_le ..).trans (max_le hw hb)) _
+
+
+theorem common_card_le (inj : Function.Injective nodes) {base word : K[X]}
+    (distinct : word ≠ base) (same : ∀ i ∈ T, word.eval (nodes i) = base.eval (nodes i))
+    {d : ℕ} (hb : base.natDegree ≤ d) (hw : word.natDegree ≤ d) : T.card ≤ d := by
+  have dvd : Lagrange.nodal T nodes ∣ word-base := by
+    refine ⟨residual T nodes base word, ?_⟩
+    have h := recover T inj base word same
+    exact sub_eq_iff_eq_add.mpr (h.trans (add_comm ..))
+  have h := natDegree_le_of_dvd dvd (sub_ne_zero.mpr distinct)
+  rw [Lagrange.natDegree_nodal] at h
+  exact h.trans ((natDegree_sub_le ..).trans (max_le hw hb))
+
+
+
+end
+end Research6969.KnownGraphShortening
+end Z6969Source0542
+
+-- Source: Research6969.MarkedAdaptive
+section Z6969Source0543
+set_option autoImplicit true
+namespace Research6969.MarkedAdaptive
+noncomputable section
+open K1 (K I node p)
+open K1_14 (FX atX)
+open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
+open MvPolynomial Finset
+open scoped BigOperators Classical Differential
+attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
+set_option maxRecDepth 6000
+set_option maxHeartbeats 900000
+
+def price (n d A:ℕ) : ℚ := 2*(n:ℚ)*d/A
+
+theorem ratio {n d A l:ℕ} (dp:0<d) (gap:d<A) (ld:l≤d) :
+    ((n-l:ℕ):ℚ)*(max 1 (2*(d-l)):ℕ)≤price n d A*(A-l:ℕ) := by
+  have apos : (0:ℚ)<A := by exact_mod_cast dp.trans gap
+  dsimp [price]
+  rw [div_mul_eq_mul_div,le_div_iff₀ apos]
+  suffices h:(n-l)*max 1 (2*(d-l))*A≤2*n*d*(A-l) by exact_mod_cast h
+  by_cases atEnd:l=d
+  · subst l
+    simp only [Nat.sub_self,Nat.mul_zero,Nat.max_zero,mul_one]
+    have rest : 0<A-d := by omega
+    have left : d≤d*(A-d) := Nat.le_mul_of_pos_right _ rest
+    have right : A-d≤d*(A-d) := Nat.le_mul_of_pos_left _ dp
+    have bound : A≤2*d*(A-d) := by
+      have id:=Nat.sub_add_cancel (Nat.le_of_lt gap)
+      nlinarith only [left,right,id]
+    calc (n-d)*A ≤ n*A := Nat.mul_le_mul_right _ (Nat.sub_le ..)
+      _ ≤ n*(2*d*(A-d)) := Nat.mul_le_mul_left n bound
+      _ = _ := by ring
+  · have t:1≤2*(d-l):=by omega
+    rw [max_eq_right t]
+    have scaled : (d-l)*A≤d*(A-l) := by
+      rw [Nat.sub_mul,Nat.mul_sub]
+      apply Nat.sub_le_sub_left
+      simpa [Nat.mul_comm] using Nat.mul_le_mul_left l gap.le
+    calc (n-l)*(2*(d-l))*A = 2*((n-l)*((d-l)*A)) := by ring
+      _ ≤ 2*(n*(d*(A-l))) := Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.sub_le ..) scaled)
+      _ = _ := by ring
+
+abbrev Coordinates (r u:ℕ) := bidegreeExponents (Fin 2) r u → FX
+
+/-- Common-node counting for a bounded-degree readout in any one fixed embedding. -/
+theorem supplies_from_nodes {σ:Type*} {d agreement:ℕ} (dp:0<d) (gap:d<agreement)
+    (W:Finset (σ→FX)) (words:(σ→FX)→Polynomial K) (received:I→K)
+    (distinct:Set.InjOn words (W:Set _)) (degree:∀ x∈W,(words x).natDegree≤d)
+    (enough:∀ x∈W,agreement≤(univ.filter (fun i=>(words x).eval (node i)=received i)).card)
+    (make:∀ (sites:Finset I) (t:ℕ), d≤sites.card+t → t≤d → ∀ i:I,
+      ∃ cut:MvPolynomial σ FX, cut.totalDegree≤max 1 (2*t) ∧
+        ∀ x∈W,(∀ k∈sites,(words x).eval (node k)=received k) →
+        (aeval x cut=0 ↔ (words x).eval (node i)=received i)) :
+    AdaptiveIncidence.Tests (ι:=I) W (price (Fintype.card I) d agreement) := by
+  classical
+  intro T sub large
+  let sites:Finset I:=univ.filter (fun i=>∀ x∈T,(words x).eval (node i)=received i)
+  have common {x} (hx:x∈T) (i) (hi:i∈sites) : (words x).eval (node i)=received i :=
+    (mem_filter.mp hi).2 x hx
+  obtain ⟨x,hx,y,hy,ne⟩:=Finset.one_lt_card.mp large
+  have diff : words x ≠ words y := fun eq=>ne (distinct (sub hx) (sub hy) eq)
+  have ld : sites.card≤d :=
+    KnownGraphShortening.common_card_le sites ProximityPrize.Benchmark.IRSProfile.domain.injective diff
+      (fun i hi=>(common hx i hi).trans (common hy i hi).symm) (degree y (sub hy)) (degree x (sub hx))
+  let t:=d-sites.card
+  have short : d≤sites.card+t := by dsimp [t];omega
+  choose cut bound detect using fun i=>make sites t short (Nat.sub_le ..) i
+  have actual {x} (hx:x∈T) (i:I) : aeval x (cut i)=0 ↔ (words x).eval (node i)=received i :=
+    detect i x (sub hx) (common hx)
+  refine ⟨sitesᶜ,agreement-sites.card,max 1 (2*t),cut,by omega,?_,?_,?_⟩
+  · rw [card_compl]
+    exact ratio dp gap ld
+  · intro i hi
+    have no:=mem_compl.mp hi
+    have ex : ∃ x∈T,(words x).eval (node i)≠received i := by
+      by_contra! same
+      exact no (mem_filter.mpr ⟨mem_univ i,same⟩)
+    obtain ⟨x,hx,miss⟩:=ex
+    exact ⟨bound i,x,hx,fun zero=>miss ((actual hx i).mp zero)⟩
+  · intro x hx
+    let hits:Finset I:=univ.filter (fun i=>(words x).eval (node i)=received i)
+    have required : agreement≤hits.card:=enough x (sub hx)
+    have h : hits.card≤(hits \ sites).card+sites.card:=card_le_card_sdiff_add_card
+    have left : agreement-sites.card≤(hits \ sites).card:=Nat.sub_le_of_le_add (required.trans h)
+    apply left.trans
+    apply card_le_card
+    intro i hi
+    obtain ⟨yes,no⟩:=mem_sdiff.mp hi
+    apply (@Finset.mem_filter I (fun j=>aeval x (cut j)=0)
+      (fun _=>Classical.propDecidable _) sitesᶜ i).mpr
+    exact ⟨mem_compl.mpr no,(actual hx i).mpr (mem_filter.mp yes).2⟩
+
+/-- Every finite subset of genuine regular marked words supplies the proper
+cuts needed by the dimension induction, with price 2*n*d/agreement. -/
+theorem supplies_tests {r u d agreement:ℕ} (rp:1≤r) (dp:0<d) (gap:d<agreement) (tame:d<p)
+    (A B:Eqn (Fin 2) FX) (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
+    (az:cap (fun _=>1) u A) (bz:cap (fun _=>1) u B)
+    (W:Finset (Coordinates r u)) (words:Coordinates r u→Polynomial K)
+    (params:Coordinates r u→Fin 2→FX) (received:I→K)
+    (original:∀ x∈W,x=monomialPoint (bidegreeExponents (Fin 2) r u)
+      (OdeEmbedding.point (params x) (atX (words x))))
+    (distinct:Set.InjOn words (W:Set _)) (degree:∀ x∈W,(words x).natDegree≤d)
+    (fixed:∀ x∈W,∀ j,Differential.deriv (params x j)=0)
+    (law:∀ x∈W,evaluate (params x) (atX (words x)) A * atX (words x).derivative =
+      evaluate (params x) (atX (words x)) B)
+    (regular:∀ x∈W,evaluate (params x) (atX (words x)) A≠0)
+    (enough:∀ x∈W,agreement≤(univ.filter (fun i=> (words x).eval (node i)=received i)).card) :
+    AdaptiveIncidence.Tests (ι:=I) W (price (Fintype.card I) d agreement) := by
+  apply supplies_from_nodes dp gap W words received distinct degree enough
+  intro sites t short td i
+  obtain ⟨cut,bound,detect⟩:=OdeEmbedding.exists_cut sites received d t short
+    (td.trans_lt tame) rp A B ay byDeg az bz i
+  refine ⟨cut,bound,?_⟩
+  intro x hx common
+  have eq:=detect (params x) (words x) (fixed x hx) (degree x hx) common (law x hx) (regular x hx)
+  rwa [← original x hx] at eq
+
+end
+end Research6969.MarkedAdaptive
+end Z6969Source0543
+
+-- Source: Research6969.NonlinearSurface
+section Z6969Source0544
+set_option autoImplicit true
+namespace Research6969.NonlinearSurface
+noncomputable section
+open K1 (K I p node)
+open K1_14 (FX atX)
+open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
+open Research6969.MarkedAdaptive
+open MvPolynomial Finset
+open scoped BigOperators Classical Differential
+attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
+set_option maxRecDepth 6000
+set_option maxHeartbeats 900000
+
+/-- The coefficient of a hypersurface in the fixed embedding counts the
+whole regular marked family, including constant-seed components of its cuts. -/
+theorem count {r u d agreement g v:ℕ} (rp:1≤r) (up:0<u) (dp:0<d) (gap:d<agreement)
+    (possible:agreement≤Fintype.card I) (tame:d<p)
+    (A B H:Eqn (Fin 2) FX) (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
+    (az:cap (fun _=>1) u A) (bz:cap (fun _=>1) u B)
+    (nonzero:H≠0) (hy:H.natDegree≤g) (hz:cap (fun _=>1) v H)
+    (W:Finset (Coordinates r u)) (words:Coordinates r u→Polynomial K)
+    (params:Coordinates r u→Fin 2→FX) (received:I→K)
+    (original:∀ x∈W,x=monomialPoint (bidegreeExponents (Fin 2) r u)
+      (OdeEmbedding.point (params x) (atX (words x))))
+    (distinct:Set.InjOn words (W:Set _)) (degree:∀ x∈W,(words x).natDegree≤d)
+    (fixed:∀ x∈W,∀ j,Differential.deriv (params x j)=0)
+    (law:∀ x∈W,evaluate (params x) (atX (words x)) A * atX (words x).derivative =
+      evaluate (params x) (atX (words x)) B)
+    (regular:∀ x∈W,evaluate (params x) (atX (words x)) A≠0)
+    (surface:∀ x∈W,evaluate (params x) (atX (words x)) H=0)
+    (enough:∀ x∈W,agreement≤(univ.filter (fun i=> (words x).eval (node i)=received i)).card) :
+    (W.card:ℚ) ≤ ((g*u^2+2*v*r*u:ℕ):ℚ) * price (Fintype.card I) d agreement ^ 2 := by
+  classical
+  let R:=price (Fintype.card I) d agreement
+  have apos : (0:ℚ)<agreement:=by exact_mod_cast dp.trans gap
+  have one : 1≤R := by
+    change 1≤2*(Fintype.card I:ℚ)*d/agreement
+    rw [le_div_iff₀ apos,one_mul]
+    exact_mod_cast (show agreement≤2*Fintype.card I*d from
+      possible.trans ((Nat.le_mul_of_pos_left _ (by decide:0<2)).trans (Nat.le_mul_of_pos_right _ dp)))
+  rcases W.eq_empty_or_nonempty with empty|⟨x₀,h₀⟩
+  · rw [empty,card_empty,Nat.cast_zero]
+    positivity
+  let raw:=OdeEmbedding.poly H
+  let J:Ideal (MvPolynomial (Option (Fin 2)) FX):=Ideal.span {raw}
+  let M:=bidegreeMap (Fin 2) FX r u
+  let D:=J.comap M
+  have actual (x) (hx:x∈W) : OdeEmbedding.point (params x) (atX (words x))∈zeroLocus FX J := by
+    apply mem_zeroLocus_iff_le_ker_aeval.mpr
+    apply (Ideal.span_singleton_le_iff_mem _).mpr
+    exact RingHom.mem_ker.mpr ((OdeEmbedding.evaluate_poly H ..).trans (surface x hx))
+  have proper : J≠⊤ := by
+    intro top
+    have zero:=actual x₀ h₀ (1:MvPolynomial (Option (Fin 2)) FX) (by simp [top])
+    simpa using zero
+  have nz : raw≠0 := fun eq=>nonzero ((optionEquivLeft FX (Fin 2)).symm.injective (by simpa [raw,OdeEmbedding.poly] using eq))
+  have dims : (affineHilbertPolynomial D).natDegree=2 := by
+    have h:=natDegree_affineHilbertPolynomial_comap_bidegreeMap_span_singleton (σ:=Fin 2) rp up nz proper
+    simpa [D,J,M,Nat.card_eq_fintype_card] using h
+  have sumBound : (∑ Q∈D.minimalPrimesFinset,affineDegree Q)≤((g*u^2+2*v*r*u:ℕ):ℚ) := by
+    apply (sum_affineDegree_minimalPrimes_comap_bidegreeMap_span_singleton_le rp up raw).trans
+    have bound:=affineDegree_comap_bidegreeMap_span_singleton_le rp up nz (OdeEmbedding.poly_bound hy hz)
+    simpa [Nat.card_eq_fintype_card] using bound
+  have tests:=supplies_tests rp dp gap tame A B ay byDeg az bz W words params received
+    original distinct degree fixed law regular enough
+  apply card_le_mul_pow_of_forall_mem_zeroLocus D.minimalPrimesFinset
+    (fun Q hQ=>(natDegree_affineHilbertPolynomial_le_of_le (Ideal.mem_minimalPrimesFinset.mp hQ).le).trans_eq dims)
+    sumBound one W
+  · intro x hx
+    have on : x∈zeroLocus FX D := by
+      intro f hf
+      rw [original x hx,aeval_monomialPoint,←bidegreeMap_eq_monomialMap r u]
+      exact actual x hx _ hf
+    obtain ⟨Q,hQ,yes⟩:=exists_retainedMinimalPrime_of_mem_zeroLocus D 1 x on (by simp)
+    exact ⟨Q,Ideal.mem_minimalPrimesFinset.mpr (Ideal.mem_retainedMinimalPrimes.mp hQ).1,yes⟩
+  · intro Q hQ
+    have : Q.IsPrime := (Ideal.mem_minimalPrimesFinset.mp hQ).isPrime
+    rw [K1_11.ncard_inter_filter]
+    exact AdaptiveIncidence.prime_count W one tests Q _ (filter_subset _ _)
+      (fun x hx=>(mem_filter.mp hx).2)
+
+end
+end Research6969.NonlinearSurface
+end Z6969Source0544
+
+end Merged_Z6969Pack0528
+
+-- merged module Z6969Pack0534
+section Merged_Z6969Pack0534
 
 set_option Elab.async false
 
@@ -215,9 +568,9 @@ open scoped Classical Differential
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1100000
 
-abbrev seedWeight (d U:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179740*U⌉₊+4
-abbrev ordWeight (d r:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179740*r+
-  ((Fintype.card I-d:ℕ):ℚ)/(179740-d:ℕ)⌉₊+4
+abbrev seedWeight (d U:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179730*U⌉₊+4
+abbrev ordWeight (d r:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179730*r+
+  ((Fintype.card I-d:ℕ):ℚ)/(179730-d:ℕ)⌉₊+4
 
 theorem natCeil_div (a b : ℕ) (hb : 0 < b) : ⌈(a : ℚ) / (b : ℚ)⌉₊ = (a + b - 1) / b := by
   have hbq : (0 : ℚ) < b := by exact_mod_cast hb
@@ -239,24 +592,24 @@ theorem natCeil_div (a b : ℕ) (hb : 0 < b) : ⌈(a : ℚ) / (b : ℚ)⌉₊ = 
     omega
 
 theorem seedWeight_eq (d U : ℕ) :
-    seedWeight d U = (2 * 262144 * d * U + 179740 - 1) / 179740 + 4 := by
+    seedWeight d U = (2 * 262144 * d * U + 179730 - 1) / 179730 + 4 := by
   unfold seedWeight
   rw [show Fintype.card K1.I = 262144 from Fintype.card_fin (2^18)]
   unfold Research6969.MarkedAdaptive.price
-  have : (2 * ((262144 : ℕ) : ℚ) * d / (179740 : ℕ) * U) = ((2 * 262144 * d * U : ℕ) : ℚ) / ((179740 : ℕ) : ℚ) := by
+  have : (2 * ((262144 : ℕ) : ℚ) * d / (179730 : ℕ) * U) = ((2 * 262144 * d * U : ℕ) : ℚ) / ((179730 : ℕ) : ℚ) := by
     push_cast; ring
   rw [this, natCeil_div _ _ (by norm_num)]
 
 
 /-- At a regular rescue mark the exclusive polynomial and the graph law
 hold on the same word. Either counting theorem applies to this same set. -/
-theorem invoice_optional {u del} {M:P1.ModelAt 33735 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179740 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2534)
+theorem invoice_optional {u del} {M:P1.ModelAt 33755 u del} {Γ S:Finset K}
+    (F:P1.FamilyAt 179730 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2557)
     {A B:Finset Surface} {f g h:Equation} (main:JointProjection.Product A f)
     (rescue:JointProjection.Product B g) (union:JointProjection.Product (A∪B) h)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179740) (tame:degree<p)
+    (gap:degree<179730) (tame:degree<p)
     (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (grade:h.natDegree<64)
     (smallF:(2*h.natDegree-1)*K1_14_4.seedDegree f<p)
@@ -298,13 +651,13 @@ theorem invoice_optional {u del} {M:P1.ModelAt 33735 u del} {Γ S:Finset K}
   have priceE:=JointMarked.owned_count F (esub.trans sub) hi e prim sep (le'.trans_lt grade) le_rfl
     ((Nat.mul_le_mul (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 le') 1) seed).trans_lt smallG)
     (fun z hz=>(read z e).symm.trans (cell z hz))
-  have fit:179740≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]; decide
+  have fit:179730≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]; decide
   have charged:=regular_equation F (esub.trans sub) enz N gp nonlinear pos width
     ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) phys dp gap fit tame
     (fun z hz=>law z (esub hz) (outside z hz)) (fun z hz=>cell z hz)
     (fun z hz=>regular z (esub hz) (outside z hz))
   have q:=round_price (bad:=0) (g:=e.natDegree) (v:=K1_14_4.seedDegree e) (r:=G.graphDegree-1) (u:=U)
-    (n:=Fintype.card I) (a:=179740) (d:=degree) (by simpa using charged)
+    (n:=Fintype.card I) (a:=179730) (d:=degree) (by simpa using charged)
   simp only [Nat.zero_add] at q
   have priceBoth:=le_min priceE q
   refine ⟨_,_,sum,natDegree_le_of_dvd dvd rescue.primitive.ne_zero,seed,?_⟩
@@ -312,13 +665,13 @@ theorem invoice_optional {u del} {M:P1.ModelAt 33735 u del} {Γ S:Finset K}
   rw [←part,Nat.add_comm E.card]
   exact Nat.add_le_add priceP priceBoth
 
-theorem invoice {u del} {M:P1.ModelAt 33735 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179740 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2534)
+theorem invoice {u del} {M:P1.ModelAt 33755 u del} {Γ S:Finset K}
+    (F:P1.FamilyAt 179730 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2557)
     {A B:Finset Surface} {f g h:Equation} (main:ProjectedProduct A f)
     (rescue:ProjectedProduct B g) (union:ProjectedProduct (A∪B) h)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179740) (tame:degree<p)
+    (gap:degree<179730) (tame:degree<p)
     (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (grade:h.natDegree<64)
     (smallF:(2*h.natDegree-1)*K1_14_4.seedDegree f<p)
@@ -452,115 +805,115 @@ open JointRouted (seedWeight ordWeight)
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1500000
 
-abbrev primary1 : Book := ⟨205764847783078227,5503,126979896095280,1816676828996⟩
-abbrev rescue1 : Book := ⟨34848927525703159,24839,206646633540,208389551481⟩
-theorem seed_price1 : seedWeight 133460 1=389297 := by
+abbrev primary1 : Book := ⟨205786607349302799,5503,126979896095280,1816676828996⟩
+abbrev rescue1 : Book := ⟨34856458124440570,24839,206646633540,208389551481⟩
+theorem seed_price1 : seedWeight 133482 1=389383 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill1 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary1 rescue1 389297 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill1 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary1 rescue1 389383 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary2 : Book := ⟨203623142476321729,5458,126881882836380,1816710589896⟩
-abbrev rescue2 : Book := ⟨33036341832539669,21876,413291143800,215369846589⟩
-theorem seed_price2 : seedWeight 133460 2=778590 := by
+abbrev primary2 : Book := ⟨203627057392393535,5458,126881882836380,1816710589896⟩
+abbrev rescue2 : Book := ⟨33043478944012779,21876,413291143800,215369846589⟩
+theorem seed_price2 : seedWeight 133482 2=778762 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill2 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary2 rescue2 778590 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill2 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary2 rescue2 778762 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary3 : Book := ⟨202026846775169117,5429,126684668343420,1816777241024⟩
-abbrev rescue3 : Book := ⟨31074122775277824,20959,619935654060,216390639020⟩
-theorem seed_price3 : seedWeight 133460 3=1167883 := by
+abbrev primary3 : Book := ⟨202030739200029160,5429,126684668343420,1816777241024⟩
+abbrev rescue3 : Book := ⟨31080831599657387,20959,619935654060,216390639020⟩
+theorem seed_price3 : seedWeight 133482 3=1168140 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill3 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary3 rescue3 1167883 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill3 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary3 rescue3 1168140 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary4 : Book := ⟨200489216485889094,5388,126469137375540,1816850271928⟩
-abbrev rescue4 : Book := ⟨29197303702490968,20046,826579633500,217412440380⟩
-theorem seed_price4 : seedWeight 133460 4=1557175 := by
+abbrev primary4 : Book := ⟨200511084029632841,5388,126469137375540,1816850271928⟩
+abbrev rescue4 : Book := ⟨29203605066442791,20046,826579633500,217412440380⟩
+theorem seed_price4 : seedWeight 133482 4=1557519 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill4 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary4 rescue4 1557175 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill4 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary4 rescue4 1557519 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary5 : Book := ⟨199154573704011765,5350,126245256078240,1816926490928⟩
-abbrev rescue5 : Book := ⟨27501369032801000,17929,1033224143760,218435218305⟩
-theorem seed_price5 : seedWeight 133460 5=1946468 := by
+abbrev primary5 : Book := ⟨199176348375005480,5350,126245256078240,1816926490928⟩
+abbrev rescue5 : Book := ⟨27507301354127021,17929,1033224143760,218435218305⟩
+theorem seed_price5 : seedWeight 133482 5=1946897 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill5 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary5 rescue5 1946468 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill5 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary5 rescue5 1946897 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary6 : Book := ⟨197571264505672176,5312,126021374780940,1817002709928⟩
-abbrev rescue6 : Book := ⟨25703534277495936,17082,1239868654020,219459008444⟩
-theorem seed_price6 : seedWeight 133460 6=2335761 := by
+abbrev primary6 : Book := ⟨197589459237142777,5312,126021374780940,1817002709928⟩
+abbrev rescue6 : Book := ⟨25709075698271047,17082,1239868654020,219459008444⟩
+theorem seed_price6 : seedWeight 133482 6=2336276 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill6 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary6 rescue6 2335761 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill6 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary6 rescue6 2336276 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary7 : Book := ⟨196390635614266072,5274,125801717218380,1817077186896⟩
-abbrev rescue7 : Book := ⟨26075806386532736,16728,1446513164280,220786655515⟩
-theorem seed_price7 : seedWeight 133460 7=2725054 := by
+abbrev primary7 : Book := ⟨196411447952779468,5274,125801717218380,1817077186896⟩
+abbrev rescue7 : Book := ⟨26081428904694984,16728,1446513164280,220786655515⟩
+theorem seed_price7 : seedWeight 133482 7=2725655 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill7 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary7 rescue7 2725054 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill7 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary7 rescue7 2725655 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary8 : Book := ⟨195177924874418294,5237,125582060186640,1817151668048⟩
-abbrev rescue8 : Book := ⟨22557237352261468,16463,1653157143720,221547035032⟩
-theorem seed_price8 : seedWeight 133460 8=3114346 := by
+abbrev primary8 : Book := ⟨195199211400478228,5237,125582060186640,1817151668048⟩
+abbrev rescue8 : Book := ⟨22562095260867864,16463,1653157143720,221547035032⟩
+theorem seed_price8 : seedWeight 133482 8=3115033 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill8 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary8 rescue8 3114346 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill8 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary8 rescue8 3115033 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary9 : Book := ⟨193312820225067037,5200,125364515287680,1817225811096⟩
-abbrev rescue9 : Book := ⟨22431832087008914,16521,1859801653980,223132847495⟩
-theorem seed_price9 : seedWeight 133460 9=3503639 := by
+abbrev primary9 : Book := ⟨193333885834127928,5200,125364515287680,1817225811096⟩
+abbrev rescue9 : Book := ⟨22436662858301116,16521,1859801653980,223132847495⟩
+theorem seed_price9 : seedWeight 133482 9=3504412 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill9 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary9 rescue9 3503639 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill9 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary9 rescue9 3504412 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary10 : Book := ⟨191972345836058179,5164,125149081990680,1817299081036⟩
-abbrev rescue10 : Book := ⟨19757791676453168,14832,2066446164240,225057901428⟩
-theorem seed_price10 : seedWeight 133460 10=3892932 := by
+abbrev primary10 : Book := ⟨191993281415171292,5164,125149081990680,1817299081036⟩
+abbrev rescue10 : Book := ⟨19762041271603195,14832,2066446164240,225057901428⟩
+theorem seed_price10 : seedWeight 133482 10=3893790 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill10 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary10 rescue10 3892932 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill10 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary10 rescue10 3893790 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary11 : Book := ⟨191189708424265424,5128,124935761357280,1817371486236⟩
-abbrev rescue11 : Book := ⟨19509119143794733,13578,2273090674500,228059351000⟩
-theorem seed_price11 : seedWeight 133460 11=4282225 := by
+abbrev primary11 : Book := ⟨191210590053437783,5128,124935761357280,1817371486236⟩
+abbrev rescue11 : Book := ⟨19513314941434316,13578,2273090674500,228059351000⟩
+theorem seed_price11 : seedWeight 133482 11=4283169 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill11 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary11 rescue11 4282225 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill11 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary11 rescue11 4283169 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary12 : Book := ⟨189899439526341313,5092,124722440193060,1817443887252⟩
-abbrev rescue12 : Book := ⟨17507280825119066,12216,2479734653940,230005811000⟩
-theorem seed_price12 : seedWeight 133460 12=4671517 := by
+abbrev primary12 : Book := ⟨189920062983760142,5092,124722440193060,1817443887252⟩
+abbrev rescue12 : Book := ⟨17511042678032626,12216,2479734653940,230005811000⟩
+theorem seed_price12 : seedWeight 133482 12=4672547 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill12 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary12 rescue12 4671517 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill12 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary12 rescue12 4672547 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary13 : Book := ⟨188682103096635776,5056,124511231692440,1817515423528⟩
-abbrev rescue13 : Book := ⟨15286339105750627,12070,2686379164200,230580796490⟩
-theorem seed_price13 : seedWeight 133460 13=5060810 := by
+abbrev primary13 : Book := ⟨188702832136578163,5056,124511231692440,1817515423528⟩
+abbrev rescue13 : Book := ⟨15289619798520233,12070,2686379164200,230580796490⟩
+theorem seed_price13 : seedWeight 133482 13=5061926 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill13 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary13 rescue13 5060810 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill13 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary13 rescue13 5061926 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary14 : Book := ⟨186679027578918589,5028,124287098786460,1817591782592⟩
-abbrev rescue14 : Book := ⟨14867945835023022,10854,2893023674460,233898741000⟩
-theorem seed_price14 : seedWeight 133460 14=5450103 := by
+abbrev primary14 : Book := ⟨186699331201095497,5028,124287098786460,1817591782592⟩
+abbrev rescue14 : Book := ⟨14871135711312628,10854,2893023674460,233898741000⟩
+theorem seed_price14 : seedWeight 133482 14=5451305 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill14 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary14 rescue14 5450103 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill14 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary14 rescue14 5451305 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary15 : Book := ⟨186320372405965399,4992,124198287823080,1817621639236⟩
-abbrev rescue15 : Book := ⟨13112079970355718,9781,3099668184720,235845206000⟩
-theorem seed_price15 : seedWeight 133460 15=5839396 := by
+abbrev primary15 : Book := ⟨186340940017700043,4992,124198287823080,1817621639236⟩
+abbrev rescue15 : Book := ⟨13114889771632282,9781,3099668184720,235845206000⟩
+theorem seed_price15 : seedWeight 133482 15=5840683 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill15 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary15 rescue15 5839396 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill15 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary15 rescue15 5840683 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary16 : Book := ⟨185228290944896622,4956,124136252482140,1817642785728⟩
-abbrev rescue16 : Book := ⟨11568344374968281,8833,3306312164160,237791666000⟩
-theorem seed_price16 : seedWeight 133460 16=6228688 := by
+abbrev primary16 : Book := ⟨185248783257479838,4956,124136252482140,1817642785728⟩
+abbrev rescue16 : Book := ⟨11570820812603638,8833,3306312164160,237791666000⟩
+theorem seed_price16 : seedWeight 133482 16=6230062 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill16 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary16 rescue16 6228688 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill16 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary16 rescue16 6230062 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary17 : Book := ⟨182978269490810060,4921,124074217672020,1817663936404⟩
-abbrev rescue17 : Book := ⟨10976346647019908,7996,3512956674420,239738131000⟩
-theorem seed_price17 : seedWeight 133460 17=6617981 := by
+abbrev primary17 : Book := ⟨182998256555064463,4921,124074217672020,1817663936404⟩
+abbrev rescue17 : Book := ⟨10978694466497497,7996,3512956674420,239738131000⟩
+theorem seed_price17 : seedWeight 133482 17=6619440 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill17 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary17 rescue17 6617981 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill17 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary17 rescue17 6619440 389386 274779381266040419 i.val j.val := by decide +kernel
 
-abbrev primary18 : Book := ⟨182711329596118984,4886,124013461076460,1817684545752⟩
-abbrev rescue18 : Book := ⟨9262048418821099,7257,3719601184680,241684596000⟩
-theorem seed_price18 : seedWeight 133460 18=7007274 := by
+abbrev primary18 : Book := ⟨182731348849387046,4886,124013461076460,1817684545752⟩
+abbrev rescue18 : Book := ⟨9264026684615287,7257,3719601184680,241684596000⟩
+theorem seed_price18 : seedWeight 133482 18=7008819 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill18 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary18 rescue18 7007274 389300 274784969259510674 i.val j.val := by decide +kernel
+theorem bill18 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary18 rescue18 7008819 389386 274779381266040419 i.val j.val := by decide +kernel
 
-theorem ordinate_price : ordWeight 133460 1=389300 := by
+theorem ordinate_price : ordWeight 133482 1=389386 := by
   unfold ordWeight MarkedAdaptive.price
   rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18)]
   decide +kernel
@@ -575,59 +928,61 @@ open JointLedger
 set_option maxHeartbeats 0
 set_option maxRecDepth 10000
 
-theorem bill1:∀ i j:Fin 22,i.val+j.val≤21→Pass SmallCertificates.primary1 SmallCertificates.rescue1 389297 389300 274784969259510674 i.val j.val:=by
+theorem bill1:∀ i j:Fin 22,i.val+j.val≤21→Pass SmallCertificates.primary1 SmallCertificates.rescue1 389383 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=21) (by decide +kernel)
 
-theorem bill2:∀ i j:Fin 23,i.val+j.val≤22→Pass SmallCertificates.primary2 SmallCertificates.rescue2 778590 389300 274784969259510674 i.val j.val:=by
+theorem bill2:∀ i j:Fin 23,i.val+j.val≤22→Pass SmallCertificates.primary2 SmallCertificates.rescue2 778762 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=22) (by decide +kernel)
 
-theorem bill3:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary3 SmallCertificates.rescue3 1167883 389300 274784969259510674 i.val j.val:=by
+theorem bill3:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary3 SmallCertificates.rescue3 1168140 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=23) (by decide +kernel)
 
-theorem bill4:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary4 SmallCertificates.rescue4 1557175 389300 274784969259510674 i.val j.val:=by
+theorem bill4:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary4 SmallCertificates.rescue4 1557519 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=23) (by decide +kernel)
 
-theorem bill5:∀ i j:Fin 25,i.val+j.val≤24→Pass SmallCertificates.primary5 SmallCertificates.rescue5 1946468 389300 274784969259510674 i.val j.val:=by
+theorem bill5:∀ i j:Fin 25,i.val+j.val≤24→Pass SmallCertificates.primary5 SmallCertificates.rescue5 1946897 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=24) (by decide +kernel)
 
-theorem bill6:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary6 SmallCertificates.rescue6 2335761 389300 274784969259510674 i.val j.val:=by
+theorem bill6:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary6 SmallCertificates.rescue6 2336276 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=25) (by decide +kernel)
 
-theorem bill7:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary7 SmallCertificates.rescue7 2725054 389300 274784969259510674 i.val j.val:=by
+theorem bill7:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary7 SmallCertificates.rescue7 2725655 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=25) (by decide +kernel)
 
-theorem bill8:∀ i j:Fin 27,i.val+j.val≤26→Pass SmallCertificates.primary8 SmallCertificates.rescue8 3114346 389300 274784969259510674 i.val j.val:=by
+theorem bill8:∀ i j:Fin 27,i.val+j.val≤26→Pass SmallCertificates.primary8 SmallCertificates.rescue8 3115033 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=26) (by decide +kernel)
 
-theorem bill9:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary9 SmallCertificates.rescue9 3503639 389300 274784969259510674 i.val j.val:=by
+theorem bill9:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary9 SmallCertificates.rescue9 3504412 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=27) (by decide +kernel)
 
-theorem bill10:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary10 SmallCertificates.rescue10 3892932 389300 274784969259510674 i.val j.val:=by
+theorem bill10:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary10 SmallCertificates.rescue10 3893790 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=27) (by decide +kernel)
 
-theorem bill11:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary11 SmallCertificates.rescue11 4282225 389300 274784969259510674 i.val j.val:=by
+theorem bill11:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary11 SmallCertificates.rescue11 4283169 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=28) (by decide +kernel)
 
-theorem bill12:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary12 SmallCertificates.rescue12 4671517 389300 274784969259510674 i.val j.val:=by
+theorem bill12:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary12 SmallCertificates.rescue12 4672547 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=28) (by decide +kernel)
 
-theorem bill13:∀ i j:Fin 30,i.val+j.val≤29→Pass SmallCertificates.primary13 SmallCertificates.rescue13 5060810 389300 274784969259510674 i.val j.val:=by
+theorem bill13:∀ i j:Fin 30,i.val+j.val≤29→Pass SmallCertificates.primary13 SmallCertificates.rescue13 5061926 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=29) (by decide +kernel)
 
-theorem bill14:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary14 SmallCertificates.rescue14 5450103 389300 274784969259510674 i.val j.val:=by
+theorem bill14:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary14 SmallCertificates.rescue14 5451305 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=30) (by decide +kernel)
 
-theorem bill15:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary15 SmallCertificates.rescue15 5839396 389300 274784969259510674 i.val j.val:=by
+theorem bill15:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary15 SmallCertificates.rescue15 5840683 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=30) (by decide +kernel)
 
-theorem bill16:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary16 SmallCertificates.rescue16 6228688 389300 274784969259510674 i.val j.val:=by
+theorem bill16:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary16 SmallCertificates.rescue16 6230062 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=31) (by decide +kernel)
 
-theorem bill17:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary17 SmallCertificates.rescue17 6617981 389300 274784969259510674 i.val j.val:=by
+theorem bill17:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary17 SmallCertificates.rescue17 6619440 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=31) (by decide +kernel)
 
-theorem bill18:∀ i j:Fin 33,i.val+j.val≤32→Pass SmallCertificates.primary18 SmallCertificates.rescue18 7007274 389300 274784969259510674 i.val j.val:=by
+theorem bill18:∀ i j:Fin 33,i.val+j.val≤32→Pass SmallCertificates.primary18 SmallCertificates.rescue18 7008819 389386 274779381266040419 i.val j.val:=by
   exact GradeTable.checked (n:=32) (by decide +kernel)
 
 end Research6969.ExtendedJointBills
 end Z6969Source0555
+
+end Merged_Z6969Pack0534
