@@ -1,5 +1,4 @@
-import ProximityPrize.SubmissionLower.Z6970GateLeadingSparse
-import ProximityPrize.SubmissionLower.Z6970GateDefaultTail
+import ProximityPrize.SubmissionLower.Bundle6970_fd7def4c9adb48bd
 
 section Pack_Z6970H2307GateNumeric036Receipt000
 

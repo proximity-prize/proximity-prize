@@ -13,10 +13,7 @@ import ProximityPrize.SubmissionLower.AnchorNinth82190
 import ProximityPrize.SubmissionLower.R6960Low6960SurfaceLinearFour
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.Final50Price
-import ProximityPrize.SubmissionLower.R6960Anchor6966Local
 import ProximityPrize.SubmissionLower.Low50Euler2367JetDegree
-import ProximityPrize.SubmissionLower.Low6966Order
-import ProximityPrize.SubmissionLower.Low6966Retained
 import ProximityPrize.SubmissionLower.R6960Front6960Rank2
 import ProximityPrize.SubmissionLower.Fast063
 import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization

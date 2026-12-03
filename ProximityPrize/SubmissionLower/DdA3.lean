@@ -1,14 +1,50 @@
-import ProximityPrize.SubmissionLower.DdBG
-import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
+import ArkLib.Data.CodingTheory.ListDecodability.AgreementRadius
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.TotallySplit
+import ProximityPrize.Benchmark.TargetLower
+import ProximityPrize.SubmissionLower.DdBD
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.GCDMonoid.FinsetLemmas
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.NNRat.Floor
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.LocalProperties.Reduced
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
+import ArkLib.Data.Finset.PairwiseIntersection
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Monoid.Prod
+import Mathlib.Algebra.Polynomial.Basis
+import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
+import Mathlib.Analysis.BoxIntegral.UnitPartition
+import Mathlib.Analysis.Convex.Intrinsic
+import Mathlib.Analysis.Convex.Measure
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Combinatorics.Nullstellensatz
+import Mathlib.Combinatorics.Pigeonhole
+import Mathlib.Data.Finsupp.Interval
+import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.Data.Sym.NatCard
 import Mathlib.LinearAlgebra.FreeModule.Norm
+import Mathlib.LinearAlgebra.TensorProduct.Free
 import Mathlib.NumberTheory.RatFunc.Ostrowski
 import Mathlib.RingTheory.Artinian.Algebra
 import Mathlib.RingTheory.DedekindDomain.Factorization
+import Mathlib.RingTheory.Finiteness.Descent
+import Mathlib.RingTheory.Flat.Equalizer
+import Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient
+import Mathlib.RingTheory.KrullDimension.LocalRing
 import Mathlib.RingTheory.Localization.NormTrace
+import Mathlib.RingTheory.RingHom.Unramified
+import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
+import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Algebra.MvPolynomial.Coeff
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
-import Mathlib.Algebra.AffineMonoid.UniqueSums
 import Mathlib.Algebra.DualNumber
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib.Algebra.Module.LocalizedModule.Exact
@@ -26,35 +62,1887 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.DdCP
-import ProximityPrize.SubmissionLower.DdAA
-import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
-import ArkLib.Data.Finset.PairwiseIntersection
-import Mathlib.Algebra.AffineMonoid.Basic
-import Mathlib.Algebra.Order.Monoid.Prod
-import Mathlib.Algebra.Polynomial.Basis
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.BoxIntegral.UnitPartition
-import Mathlib.Analysis.Convex.Intrinsic
-import Mathlib.Analysis.Convex.Measure
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Finsupp.Interval
-import Mathlib.Data.Set.Card.Arithmetic
-import Mathlib.Data.Sym.NatCard
-import Mathlib.LinearAlgebra.TensorProduct.Free
-import Mathlib.RingTheory.Finiteness.Descent
-import Mathlib.RingTheory.Flat.Equalizer
-import Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient
-import Mathlib.RingTheory.KrullDimension.LocalRing
-import Mathlib.RingTheory.RingHom.Unramified
-import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
-import Mathlib.Topology.Algebra.MvPolynomial
-import ProximityPrize.SubmissionLower.DdZ3EWiUc
+import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 import ProximityPrize.SubmissionLower.RingHomShortcuts
+set_option Elab.async false
+
+-- merge9 module DdAD
+section Merged_DdAD
+set_option Elab.async false
+set_option synthInstance.maxHeartbeats 400000
+open _root_ renaming AddHom.coe_mk→Ar,Algebra.algebraMap→vG,Classical.decEq→t9,Classical.propDecidable→zi,CompPoly.Extension.Ext.ofBase→z9,CompPoly.Extension.Ext.ofBaseRingHom→EK,Decidable→xm,DecidableEq→lz,EuclideanDomain.mul_div_cancel'→uW,ExpChar→ oy,Field→lI,Fin.castSucc→zS,Fin.sum_univ_castSucc→GB,Fin.sum_univ_three→Gr,Fin.sum_univ_two→zh,Finset→lJ,Finset.card_image_of_injective→Ea,Finset.card_sdiff_of_subset→ Il,Finset.card_univ→uh,Finset.mem_univ→qU,Finset.mul_sum→wB,Finset.subset_univ→zg,Finset.sum_add_distrib→Ef,Finset.sum_coe_sort→Av,Finset.sum_congr→pG,Finset.sum_subset→G2,Finset.univ→ oY,Fintype→c9,Fintype.card→aU,Fintype.card_coe→vl,Fintype.card_fin→sS,Fintype.card_prod→HZ,Fintype.card_subtype_compl→Gn,Fintype.sum_option→JK,Fintype.sum_prod_type→ IU,Function.Injective→cy,Function.Surjective→vh,GCDMonoid.gcd→ oj,GCDMonoid.gcd_dvd_left→v9,GCDMonoid.gcd_dvd_right→yB,IsCoprime→pz,KoalaBear.Field→FQ,KoalaBear.card_ext6→ Iw,KoalaBear.ext6Params→Aa,Lagrange.degree_interpolate_lt→GY,Lagrange.eval_interpolate_at_node→G8,Lagrange.interpolate→GR,LinearMap.coe_mk→Eg
+open _root_ renaming LinearMap.comp_apply→ In,LinearMap.finrank_range_add_finrank_ker→t8,LinearMap.finrank_range_of_inj→FV,LinearMap.ker→n5,LinearMap.range→p7,LinearMap.range_comp_of_range_eq_top→Gi,Matrix→ oD,Matrix.cons_val_one→Gj,Matrix.cons_val_two→ IT,Matrix.cons_val_zero→G9,Matrix.det_diagonal→xI,Matrix.diagonal→yU,Matrix.map_apply→xu,Matrix.mulVec→p9,Matrix.mulVecLin_apply→G6,Matrix.mul_diagonal→Cy,Matrix.of→pL,Matrix.of_apply→Au,Matrix.rank_eq_finrank_span_row→zk,Matrix.rank_le_card_width→G4,Matrix.rank_mul_eq_left_of_det_ne_zero→G1,Matrix.rank_transpose→G5,Matrix.transpose_apply→wA,Module.finrank→nI,Module.finrank_fintype_fun_eq_card→t3,Multiset.le_iff_subset→Hw,Nat.add_le_add_left→JM,Pi.smul_apply→xL,Pi.zero_apply→zc,Polynomial→p6,Polynomial.C→lV,Polynomial.X→nq,Polynomial.card_le_degree_of_subset_roots→Ee,Polynomial.coe_evalRingHom→qz,Polynomial.coeff_map→wR,Polynomial.degreeLT→ ox,Polynomial.degreeLTEquiv→z8,Polynomial.degree_add_le→vZ,Polynomial.degree_sub_le→yJ,Polynomial.eq_C_of_natDegree_eq_zero→ II,Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero→GF,Polynomial.eval→EP,Polynomial.evalRingHom→nX,Polynomial.eval_C→pC,Polynomial.eval_X→qy,Polynomial.eval_add→qm,Polynomial.eval_finsetSum→qx,Polynomial.eval_map_apply→Dz
+open _root_ renaming Polynomial.eval_mul→ oq,Polynomial.eval_pow→t7,Polynomial.eval_smul→C9,Polynomial.eval_sub→ze,Polynomial.map_map→Fa,Polynomial.map_mul→Bf,Polynomial.mem_roots→t5,Polynomial.natDegree_lt_iff_degree_lt→qJ,Polynomial.natDegree_map_eq_of_injective→FK,Polynomial.natDegree_mul→uz,Polynomial.natDegree_smul_le→G3,Polynomial.smul_eq_C_mul→C5,ProximityPrize.Benchmark.IRSProfile.Field→zm,ProximityPrize.Benchmark.IRSProfile.Index→vw,ProximityPrize.Benchmark.IRSProfile.domain→uJ,ProximityPrize.Benchmark.IRSProfile.interleaving→Dw,ReedSolomon.code→yo,RingHom.id_apply→z7,Set.range→t4,Submodule→th,Submodule.coe_add→Gk,Submodule.coe_smul→G7,Submodule.map_comp→F9,Submodule.span→qM,Subtype.ext→u8,Subtype.val→zE,Subtype.val_injective→FR,add_comm→y5,add_zero→wY,congrArg→ oz,congrFun→ ov,dotProduct→p5,frobenius→qG,gcd_ne_zero_of_right→Fz,isCoprime_div_gcd_div_gcd→G0
+open _root_ renaming le_antisymm→Du,left_div_gcd_ne_zero→Df,map_add→vi,map_mul→pU,map_ne_zero→FU,map_zero→zf,max_lt→u9,mul_add→vH,mul_assoc→vk,mul_comm→xW,mul_inv_cancel₀→Dv,mul_ne_zero→pQ,one_mul→ oZ,one_ne_zero→C4,right_div_gcd_ne_zero→zR,smul_eq_mul→vj
+set_option autoImplicit true
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset CoreDefinitions Code LinearCode
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 4096
+namespace gR.kL
+noncomputable section
+open Polynomial Finset
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset
+open scoped BigOperators
+variable {F:Type} [lI F]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset
+open scoped BigOperators
+variable {F:Type} [lI F] [lz F]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset
+open scoped BigOperators
+variable {F:Type} [lI F] [lz F]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι β:Type} [lI F] [c9 ι] [c9 β]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [lz F] [c9 ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.kL
+noncomputable section
+open Matrix Polynomial Finset
+open scoped BigOperators
+variable {F row col:Type} [lI F] [c9 row] [c9 col]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [lz F] [c9 ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F V W:Type} [lI F] [AddCommGroup V] [Module F V]
+ [AddCommGroup W] [Module F W] [FiniteDimensional F V]
+section Coordinates
+variable {ι:Type} [c9 ι] [lz ι]
+end Coordinates
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [lz F] [c9 ι] [lz ι]
+theorem agd (x :ι→F) (hx :cy x) (P:(Polynomial F)) (hP:P≠0)
+  (S:lJ ι) (hS : ∀ i∈S,P.eval (x i)=0) :S.card≤P.natDegree := by
+ have h: (S.image x).card≤P.natDegree :=Ee
+  (fun a ha=>(t5 hP).mpr (by
+    obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp ha
+    exact hS i hi))
+ simpa only [Ea S hx] using h
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι β:Type} [lI F] [lz F] [c9 ι] [lz ι] [c9 β]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F β:Type} [lI F] [lz F]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F β:Type} [lI F] [lz F] [c9 β]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [lz F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι β:Type} [lI F] [lz F] [c9 ι] [lz ι] [c9 β]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset
+open scoped BigOperators
+variable {F J:Type*} [lI F]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset CoreDefinitions Code LinearCode
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 F] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+namespace gR.kL
+noncomputable section
+open Polynomial Matrix
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace bz4
+noncomputable section
+open Polynomial Matrix Finset gR
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end bz4
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι K:Type} [lI F] [lI K] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F K ι:Type} [lI F] [lI K] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F K ι:Type} [lI F] [lI K] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F K ι:Type} [lI F] [lI K] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.Principal
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F K ι:Type} [lI F] [lI K] [c9 ι] [lz ι]
+end
+end gR.Principal
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+namespace gR.kL
+noncomputable section
+open Polynomial Finset Matrix
+open scoped BigOperators
+variable {F ι:Type} [lI F] [c9 ι] [lz ι]
+end
+end gR.kL
+end
+section
+namespace yP.FM
+open Polynomial Code LinearCode CoreDefinitions
+open ProximityPrize.Benchmark
+noncomputable section
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+end
+end yP.FM
+end
+section
+namespace yP.C42
+noncomputable section
+open ProximityPrize.Benchmark
+open scoped NNReal
+end
+end yP.C42
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 1000000
+set_option linter.constructorNameAsVariable false
+namespace gR.Native
+noncomputable section
+open Polynomial Finset Matrix CoreDefinitions Code
+open ProximityPrize.Benchmark
+open scoped BigOperators
+abbrev K:=zm
+abbrev I:=vw
+abbrev p:ℕ:=2130706433
+instance gRe :CharP K p :=
+ charP_of_injective_algebraMap
+  (R:=FQ) (A:=K) (vG FQ K).injective p
+end
+end gR.Native
+end
+section
+namespace amZ
+universe u
+open Polynomial PolynomialDifferential ReedSolomon.HiddenDerivative MvPolynomial
+open yP.C42
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 10000
+attribute [local instance] Classical.propDecidable
+theorem ef8 {R E κ:Type*} [CommSemiring R] [CommSemiring E] [c9 κ]
+  {d:ℕ} (psi:R →+* E) (cols :κ→SourceColumn d) (v :κ→R)
+  (u:JetVariable d →₀ ℕ)
+  (hu:u∈(MvPolynomial.map psi (SourceColumn.interpolant cols v)).support) :
+  ∃ j:κ,u=(cols j).exponent:= by
+ classical
+ have hs :=MvPolynomial.support_map_subset psi (SourceColumn.interpolant cols v) hu
+ obtain ⟨j,_,hj⟩:=Finset.mem_biUnion.mp (MvPolynomial.support_sum hs)
+ exact ⟨j,by simpa [SourceColumn.interpolant] using MvPolynomial.support_monomial_subset hj⟩
+end
+end amZ
+end
+section
+namespace yP.aLT.Native
+set_option maxRecDepth 10000
+noncomputable section
+open Polynomial Code LinearCode CoreDefinitions
+open ProximityPrize.Benchmark
+end
+end yP.aLT.Native
+end
+section
+namespace yP.baR
+noncomputable section
+open Polynomial Code LinearCode CoreDefinitions
+open ProximityPrize.Benchmark
+open yP.aLT yP.a92
+end
+end yP.baR
+end
+section
+namespace yP.baR
+noncomputable section
+open Polynomial Code LinearCode CoreDefinitions
+open ProximityPrize.Benchmark
+open yP.a92
+end
+end yP.baR
+end
+
+end Merged_DdAD
+
+-- merge9 module DdCP
+section Merged_DdCP
+set_option Elab.async false
+
+-- merged module DdAE
+section Merged_DdAE
+set_option Elab.async false
+set_option synthInstance.maxHeartbeats 400000
+open _root_ renaming Finset→cy,Finset.range→lI,IsCoprime→aU,MvPolynomial.eval₂→mD,MvPolynomial.restrictSupport→lV,MvPolynomial.restrictSupport_finite→lJ,Polynomial.Bivariate.swap→nq,Polynomial.C→c9,Polynomial.X→lz
+set_option autoImplicit true
+section
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+namespace DdK1
+noncomputable section
+open Polynomial Matrix CoreDefinitions Code
+open gR
+open ProximityPrize.Benchmark
+open scoped BigOperators
+abbrev K:=Native.K
+abbrev I:=Native.I
+end
+end DdK1
+end
+section
+namespace aR
+noncomputable section
+open Polynomial DdK1
+open scoped BigOperators
+abbrev ao:=AlgebraicClosure K
+abbrev embed:=algebraMap K ao
+abbrev extend (S:(Polynomial K)) :=S.map embed
+abbrev af (n:ℕ) :=MvPolynomial (Fin n) (Polynomial ao)
+def jet (S:(Polynomial ao)) {n:ℕ} (i:Fin n) :(Polynomial ao) :=hasseDeriv i.val S
+def cK {n:ℕ} (P:af n) (S:(Polynomial ao)) :(Polynomial ao) :=
+ MvPolynomial.eval (jet S) P
+def Z8 {n:ℕ} (P:af n) (S:(Polynomial ao)) :af n :=
+ mD MvPolynomial.C (fun i=>MvPolynomial.X i+MvPolynomial.C (jet S i)) P
+def wU {n:ℕ} (P:af n) (S:(Polynomial ao)) (d:ℕ) :Prop :=
+ ∀ m∈(Z8 P S).support,d≤ m.sum (fun _ a=>a)
+end
+end aR
+end
+section
+namespace aR
+noncomputable section
+open Polynomial DdK1
+open scoped BigOperators
+end
+end aR
+end
+section
+namespace xE
+noncomputable section
+open aR PolynomialDifferential ReedSolomon.HiddenDerivative
+open scoped BigOperators
+end
+end xE
+end
+section
+namespace xE
+noncomputable section
+open DdK1 aR Polynomial PolynomialDifferential ReedSolomon.HiddenDerivative
+open scoped BigOperators
+
+end
+end xE
+end
+
+end Merged_DdAE
+
+-- merged module DdCP
+section Merged_DdCP
+set_option Elab.async false
+set_option synthInstance.maxHeartbeats 400000
+set_option maxRecDepth 12000
+open _root_ renaming Algebra.algebraMap→c9,Fin.last→lI,Finset→cy,Finset.range→lz,IsCoprime→lJ,MvPolynomial→aU,MvPolynomial.eval→mD,Polynomial.Bivariate.swap→ oj,Polynomial.C→nq,PolynomialDifferential.DifferentialPolynomial→lV,ProximityPrize.Benchmark.IRSProfile.domain→nI,ReedSolomon.closePolynomialSet→nX,add_sub_cancel_right→n5
+set_option autoImplicit true
+section
+namespace bar
+noncomputable section
+open MvPolynomial
+open scoped MonomialOrder BigOperators
+variable {k σ:Type*} [Field k] [Finite σ]
+end
+end bar
+end
+section
+namespace i4
+noncomputable section
+open Polynomial PolynomialDifferential ReedSolomon.HiddenDerivative
+open scoped BigOperators
+abbrev K:=gR.Native.K
+abbrev Node :=gR.Native.I
+abbrev node :=nI
+abbrev p:ℕ:=2130706433
+abbrev n:ℕ:=262144
+abbrev k :ℕ:=131072
+abbrev N :ℕ:=131071
+abbrev Jet:=Sigma fun _:ℕ=>Sigma fun _:ℕ=>ℕ
+def Jet.a (j:Jet) :ℕ:=j.2.2
+def Jet.b (j:Jet) :ℕ:=j.2.1
+def Jet.c (j:Jet) :ℕ:=j.1
+def Jet.q (j:Jet) :ℕ:=j.a+j.b+j.c
+def Jet.v (j:Jet) :ℕ:=j.b+2*j.c
+structure Source where
+ m:ℕ
+ B:ℕ
+ J:ℕ
+ C:ℕ
+ E :cy Jet
+def aH1 (B J C:ℕ) :cy Jet :=
+  (lz (C+1)).sigma fun c =>
+    (lz (J - 2*c+1)).sigma fun b=>lz (B-(b+c)+1)
+structure Rz (s :Source) :Prop where
+ multiplicity :0<s.m
+ top_pos :0<s.C
+ index_top:2*s.C≤ s.J
+ aQV:s.J≤ s.B
+ characteristic:max N (s.B*(s.B-1))<p
+ support : ∀ j∈s.E,j.q≤ s.B∧j.v≤ s.J∧j.c≤ s.C
+ lower : ∀ j∈s.E,0<j.a→(⟨j.c,j.b,j.a-1⟩:Jet)∈s.E
+def errors (A:ℕ) :=n - A
+def gap (A:ℕ) :=A-N
+structure aRk (A:ℕ) :Prop where
+ gt_degree :N<A
+ lt_length:A<n
+ one_le_beta :gap A≤errors A
+ beta_lt_two:errors A<2*gap A
+def width (A:ℕ) (s :Source) (j:Jet) :=s.m*A-N*j.q+j.v
+abbrev apU (A:ℕ) (s :Source) :=(j:s.E)×Fin (width A s j.val)
+def column (A:ℕ) (s :Source) (i:apU A s) :SourceColumn 2 :=
+ ⟨i.2.val,i.1.val.a,![i.1.val.b,i.1.val.c]⟩
+def aWf (A:ℕ) (s :Source) :ℕ :=
+ (localConstraintMatrix s.m (fun _:Unit=>(0:ZMod p)) (fun _=>0) (column A s)).rank
+def Vv (A:ℕ) (s :Source) (w:Node→K) :ℕ :=
+ (localConstraintMatrix s.m (fun i=>node i) w (column A s)).rank
+def aCq (m q:ℕ) (g:ℤ) :cy Jet :=
+  ((lz (q+1)).sigma fun c =>
+    (lz (q-c+1)).sigma fun b => {q-(b+c)}).filter fun j:Jet =>
+      0≤g+(j.v :ℤ)+3*(j.a :ℤ)∧g+(j.v :ℤ)+3*(j.a :ℤ)<(m:ℤ)
+def aTf (s :Source) (q:ℕ) (g:ℤ) :cy Jet :=
+ s.E.filter fun j=>j.q=q∧0≤g+(j.v :ℤ)
+def alu (row col:Jet) :ZMod p :=
+ if col.b≤ row.b∧col.c≤ row.c∧row.a+(row.b-col.b)+(row.c-col.c)=col.a
+ then (-1)^(row.c-col.c)*(col.a.choose row.a :ℕ)*((col.a-row.a).choose (row.b-col.b) :ℕ)
+ else 0
+def GU (s :Source) (q:ℕ) (g:ℤ) :
+    Matrix (aCq s.m q g) (aTf s q g) (ZMod p) :=
+  fun r c=>alu r.val c.val
+def aWw (s :Source) (cut:ℕ) :ℕ :=
+  ∑ q∈lz cut,∑ u∈lz (s.m+s.J-q),
+    (GU s q ((u:ℤ) - s.J)).rank
+def axY (s :Source) (cut:ℕ) :Prop :=
+ ∀ j∈s.E,cut≤j.q→s.m≤j.a
+def t:ℕ:=max (2*k-7) (k-2)
+def t₁:ℕ:=2*k-5
+def a₀ (s :Source) :=1+t*(s.B-1)
+def D (s :Source) :=t*(s.J-2)+k-1
+def e (s :Source) :=min (t*(s.C-1)+k-2) (D s/2)
+def R₂ (s :Source) :=
+  (s.C*D s+e s*s.J - 2*s.C*e s)*(2*a₀ s - D s) +
+    e s*(D s-e s)*(2*s.B-s.J)
+def H (s :Source) :=max s.B ((2*s.C-1)*s.B - s.C^2)
+def I₁ (s :Source) :=max s.J ((2*s.C-1)*s.J - 2*s.C^2)
+def a₁ (s :Source) :=1+t₁*(H s-1)
+def d₁ (s :Source) :=min (a₁ s) (t₁*(I₁ s-1)+k-1)
+def R₁ (s :Source) :=H s*d₁ s+I₁ s*a₁ s - I₁ s*d₁ s
+abbrev close (A:ℕ) (w:Node→K) :=nX node w k A
+def axW (A cap:ℕ) :Prop :=
+ ∀ w:Node→K,(close A w).Finite∧(close A w).ncard≤ cap
+def indexWeight {r :ℕ} : JetVariable r→ℕ:= fun j=>j.elim 0 Fin.val
+def ato (s :Source) (Q:lV K 2) :Prop :=
+  Q≠0∧jetTotalDegree Q≤ s.B∧Q.weightedTotalDegree indexWeight≤ s.J ∧
+    jetDegree Q (lI 2)≤ s.C
+def bRZ (s :Source) (Q:lV K 1) :Prop :=
+ Q≠0∧jetTotalDegree Q≤H s∧jetDegree Q (lI 1)≤I₁ s
+def ae8 {r :ℕ} (Q:lV K r) (f :(Polynomial K)) :Prop :=
+  ∃ G:lV K r,Irreducible G∧G∣Q ∧
+    differentialSpecialization G f=0∧differentialSpecialization (separant G (lI r)) f≠0
+abbrev FX:=FractionRing (Polynomial K)
+abbrev nU:=AlgebraicClosure FX
+abbrev jo:=aU (Fin k) nU
+abbrev BL (r :ℕ) :=aU (Fin (r+1)) nU
+def embed:K →+* nU :=
+ (c9 FX nU).comp ((c9 (Polynomial K) FX).comp nq)
+def center :nU:=c9 FX nU (c9 (Polynomial K) FX Polynomial.X)
+def Gp (f :(Polynomial K)) (i:Fin k) :nU:=embed (f.coeff i.val)
+def awb (y :Fin k→nU) (j:ℕ) :nU :=
+ ∑ i:Fin k,(i.val.choose j:nU)*center^(i.val-j)*y i
+structure Chart (r :ℕ) where
+ equation :BL r
+ denominator :BL r
+ numerator :Fin k→BL r
+def Chart.aa0 {r} (T:Chart r) :Set (Fin (r+1)→nU) :=
+ {u | mD u T.equation=0∧mD u T.denominator≠0}
+def Chart.output {r} (T:Chart r) (u:Fin (r+1)→nU) (i:Fin k) :nU :=
+ mD u (T.numerator i)/mD u T.denominator
+def Chart.aN8 {r} (T:Chart r) :=T.output '' T.aa0
+def Chart.ideal {r} (T:Chart r) :Ideal jo:=MvPolynomial.vanishingIdeal nU T.aN8
+structure aAQ {r} (T:Chart r) :Prop where
+ irreducible :Irreducible T.equation
+ nonvanishing : ¬ T.equation∣T.denominator
+ recover : ∀ u∈T.aa0,∀ j:Fin (r+1),awb (T.output u) j.val=u j
+structure Family (r :ℕ) where
+ count:ℕ
+ bY:Fin count→Chart r
+def bHP (s :Source) (P:BL 2) :Prop :=
+ P.totalDegree≤a₀ s∧P.weightedTotalDegree Fin.val≤D s∧P.degreeOf (lI 2)≤e s
+def aOa (s :Source) (P:BL 1) :Prop :=
+ P.totalDegree≤a₁ s∧P.degreeOf (lI 1)≤d₁ s
+structure bQQ (s :Source) (F:Family 2) :Prop where
+ count:F.count≤ s.B
+ bct : ∀ i,aAQ (F.bY i)
+ total: (∑ i,(F.bY i).equation.totalDegree)≤ s.B
+ index : (∑ i,(F.bY i).equation.weightedTotalDegree Fin.val)≤ s.J
+ top: (∑ i,(F.bY i).equation.degreeOf (lI 2))≤ s.C
+ bands : ∀ i,bHP s (F.bY i).denominator ∧ ∀ j,bHP s ((F.bY i).numerator j)
+structure cxu (s :Source) (F:Family 1) :Prop where
+ count:F.count≤H s
+ bct : ∀ i,aAQ (F.bY i)
+ total: (∑ i,(F.bY i).equation.totalDegree)≤H s
+ index : (∑ i,(F.bY i).equation.degreeOf (lI 1))≤I₁ s
+ bands : ∀ i,aOa s (F.bY i).denominator ∧ ∀ j,aOa s ((F.bY i).numerator j)
+def cxn {r} (F:Family r) (Q:lV K r) :Prop :=
+ ∀ f :(Polynomial K),f.degree<k→ae8 Q f → ∃ i,Gp f∈(F.bY i).aN8
+structure bQ7 {r} (F:Family r) (budget:ℕ) :Prop where
+ prime : ∀ i,(F.bY i).ideal.IsPrime
+ dimension : ∀ i,(MvPolynomial.affineHilbertPolynomial (F.bY i).ideal).natDegree=r
+ total: (∑ i,MvPolynomial.affineDegree (F.bY i).ideal)≤(budget:ℚ)
+end
+end i4
+end
+section
+namespace i4
+noncomputable section
+open Finset
+open scoped BigOperators
+theorem b8U {B J C:ℕ} (hBJ:J≤B) (hJC:2*C≤J) (j:Jet) :
+  j∈aH1 B J C↔j.q≤B∧j.v≤J∧j.c≤C:= by
+ rcases j with ⟨c,b,a⟩
+ simp only [aH1,mem_sigma,mem_range,Jet.q,Jet.v,Jet.c,Jet.b,Jet.a]
+ omega
+end
+end i4
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace DdP0
+noncomputable section
+open Polynomial Matrix CoreDefinitions Code
+open gR
+open ProximityPrize.Benchmark
+open scoped BigOperators NNReal
+end
+end DdP0
+end
+section
+set_option linter.constructorNameAsVariable false
+set_option backward.isDefEq.respectTransparency false
+namespace DdP0
+noncomputable section
+open Polynomial Code LinearCode CoreDefinitions ToyProblem
+open gR ProximityPrize.Benchmark
+open yP.baR yP.a92
+open scoped NNReal
+end
+end DdP0
+end
+
+end Merged_DdCP
+
+end Merged_DdCP
+
+-- merge9 module DdAA
+section Merged_DdAA
+set_option Elab.async false
+set_option synthInstance.maxHeartbeats 400000
+open _root_ renaming Code.closeCodewordsRel→ oq,Finset→mD,Finset.card_image_of_injective→ oj,Finset.range→lJ,Fintype.card→n5,IsCoprime→lV,Nat.add→cy,Nat.div→nI,Nat.land→nX,Nat.mul→lI,Nat.shiftRight→nq,Nat.sub→c9
+set_option autoImplicit true
+section
+namespace acY.Compact
+set_option maxHeartbeats 2000000
+open xE
+end acY.Compact
+end
+section
+namespace ju
+end ju
+end
+section
+namespace ju
+def total {α:Type*} [AddMonoid α] (f :ℕ→α) :ℕ→α
+ | 0=>0
+ | n+1=>total f n+f n
+end ju
+end
+section
+namespace ju
+open scoped BigOperators
+
+theorem abt {α:Type*} [AddCommMonoid α] (f :ℕ→α) (n:ℕ) :
+   total f n = ∑ i∈lJ n,f i:= by
+ induction n with
+ | zero=>simp [total]
+ | succ n ih=>rw [total,Finset.sum_range_succ,ih]
+end ju
+end
+section
+namespace i4
+noncomputable section
+open Polynomial Code LinearCode CoreDefinitions ToyProblem ProximityPrize.Benchmark
+open yP.a92
+open scoped NNReal
+end
+end i4
+end
+section
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+namespace DdP1
+noncomputable section
+open Polynomial Matrix CoreDefinitions Code gR ProximityPrize.Benchmark
+open scoped BigOperators NNReal
+structure a08 where
+ dw:ℕ
+ numerator :ℕ
+ denominator :ℕ
+ aou:ℕ
+ mcaBound:ℕ
+ listBound:ℕ
+end
+end DdP1
+end
+section
+namespace bzq
+open xE Finset
+open scoped BigOperators
+end bzq
+end
+
+end Merged_DdAA
+
+-- merge9 module DdBG
+section Merged_DdBG
+set_option Elab.async false
+set_option synthInstance.maxHeartbeats 400000
+set_option maxRecDepth 10000
+set_option maxHeartbeats 2500000
+open _root_ renaming AlgEquiv.apply_symm_apply→zIH,AlgHom.pi→Kz,AlgHom.toLinearMap_apply→FV,Algebra→ oD,Algebra.EssFiniteType→Df,Algebra.FormallyEtale→Vq,Algebra.IsAlgebraic→MS,Algebra.IsSeparable→N0,Algebra.algebraMap→cy,Algebra.algebraMap_self_apply→zEi,Algebra.smul_def→TI,Algebra.trdeg→u5,Cardinal.mk→JK,CharP→u9,CharP.cast_eq_zero_iff→S1,CommRing→nq,DFunLike.congr_fun→Nr,ENNReal.ofReal→Au,Equiv.refl→Xu,Equiv.sumCongr→P7,EquivLike.apply_eq_iff_eq→zNr,Field→lV,Fin.castSucc→pU,Fin.castSucc_injective→xI,Fin.castSucc_ne_last→zm4,Fin.last→ II,Fin.lastCases→WK,Fin.snoc→yB,Fin.snoc_castSucc→FQ,Fin.snoc_comp_castSucc→ZK,Fin.snoc_last→Dz,Fin.sum_univ_eq_sum_range→Up,Fin.sum_univ_four→zmL,Fin.sum_univ_three→Kh,Finite→vj,Finset→aU,Finset.card_insert_of_notMem→Xo,Finset.filter_subset→zT0,Finset.induction_on→Cy,Finset.le_sup→zk,Finset.mem_insert→Y4,Finset.mem_univ→vi,Finset.mul_sum→ Iw,Finset.prod_eq_zero→zue,Finset.range→Pc,Finset.smul_sum→UP,Finset.sum_add_distrib→zm,Finset.sum_attach→zKB
+open _root_ renaming Finset.sum_congr→sH,Finset.sum_eq_single→G3,Finset.sum_erase_add→zvm,Finset.sum_insert→yo,Finset.sum_ite_eq'→G0,Finset.sum_le_sum→KI,Finset.sum_mul→Nq,Finset.sum_powerset_insert→EK,Finset.univ→th,Finsupp.degree_eq_sum→Qx,Finsupp.induction_linear→Zh,Finsupp.mapDomain→JQ,Finsupp.mapDomain_apply_of_injective→Vz,Finsupp.single→t3,Finsupp.sum_fintype→Z0,Finsupp.weight→t4,Finsupp.weight_single→LP,Fintype.card→G1,FractionRing→vh,Function.Injective→qG,Function.Surjective→t8,Function.iterate_one→zS5,Function.iterate_succ_apply'→Rm,Function.update→GR,Function.update_of_ne→zBg,Ideal→c9,Ideal.Quotient.eq_zero_iff_mem→Ye,Ideal.Quotient.lift→R9,Ideal.Quotient.mk→nI,Ideal.Quotient.mk_eq_mk_iff_sub_mem→Mz,Ideal.Quotient.mk_surjective→vH,Ideal.Quotient.mkₐ→Ee,Ideal.kerLiftAlg→TZ,Ideal.kerLiftAlg_injective→zvo,Ideal.kerLiftAlg_mk→Kv,Ideal.map→zE,Ideal.map_le_iff_le_comap→zo0,Ideal.map_map→Oc,Ideal.map_span→zc,Ideal.mem_map_of_mem→EP,Ideal.mem_span_singleton_self→Pf,Ideal.mem_sup_left→zKg,Ideal.quotientEquivAlg→zpY,Ideal.quotientKerAlgEquivOfSurjective→Qw,Ideal.quotientMap→Yo,Ideal.quotientMap_injective→zmq,Ideal.quotientMapₐ→zwL,Ideal.span→n5
+open _root_ renaming Ideal.span_insert→zf9,Ideal.span_mono→Pr,Ideal.span_singleton_le_iff_mem→ In,Ideal.subset_span→sI,Insert.insert→sS,IntermediateField.adjoin→NY,Irreducible→ze,IsAlgClosed→G8,IsDomain→HZ,IsFractionRing.injective→z7,IsLocalRing.ResidueField→G2,IsLocalRing.maximalIdeal→zR,IsLocalRing.quotient_artinian_of_mem_minimalPrimes_of_isLocalRing→ztC,IsLocalization→RD,IsLocalization.AtPrime.under_maximalIdeal→znW,IsLocalization.Away.algebraMap_isUnit→Ze,IsLocalization.Away.invSelf→Un,IsLocalization.Away.lift→ztx,IsLocalization.Away.lift_eq→Ts,IsLocalization.algebraMap_mem_map_algebraMap_iff→Te,IsLocalization.exists_mk'_eq→zcf,IsLocalization.isPrime_of_isPrime_disjoint→VH,IsLocalization.minimalPrimes_map→zMt,IsLocalization.mk'→zzm,IsLocalization.mk'_spec→zOg,IsLocalization.ringHom_ext→zuW,IsScalarTower→yl,IsScalarTower.algebraMap_apply→zg,IsScalarTower.algebraMap_eq→S2,IsScalarTower.of_algebraMap_eq→zsL,IsScalarTower.toAlgHom→zE2,IsUnit→qU,LinearIndependent→X8,LinearMap.congr_fun→Zg,LinearMap.finrank_range_of_inj→XJ,LinearMap.mulLeft→XB,Localization.AtPrime→C9,Localization.AtPrime.map_eq_maximalIdeal→zRt,Localization.Away→LQ,MeasurableSet→yJ,Module.Finite→qm,Module.Flat→G6,Module.finrank→pz,Module.length→u8,Module.length_eq_finrank→Yc,MulZeroClass.mul_zero→p9,MvPolynomial→lz,MvPolynomial.C→pQ
+open _root_ renaming MvPolynomial.IsPrime.vanishingIdeal_zeroLocus→QL,MvPolynomial.X→lI,MvPolynomial.X_pow_eq_monomial→zp9,MvPolynomial.aeval→ oy,MvPolynomial.aeval_X→wY,MvPolynomial.aeval_eq_eval→x7,MvPolynomial.affineDegree→uJ,MvPolynomial.affineHilbertPolynomial→p7,MvPolynomial.algHom_ext→Dv,MvPolynomial.algebraMap_def→WX,MvPolynomial.algebraMap_eq→F9,MvPolynomial.algebraMvPolynomial→Zf,MvPolynomial.algebraTensorAlgEquiv→Wm,MvPolynomial.basisMonomials→FU,MvPolynomial.coeff_C→zG0,MvPolynomial.coeff_monomial→ IT,MvPolynomial.coeff_mul_X'→X4,MvPolynomial.coeff_sum→NX,MvPolynomial.degreeOf_def→Zi,MvPolynomial.eval→nX,MvPolynomial.eval_C→Fa,MvPolynomial.eval_X→xm,MvPolynomial.eval_map→NI,MvPolynomial.eval₂→SD,MvPolynomial.eventually_eval_affineHilbertPolynomial→zaL,MvPolynomial.ext→Kl,MvPolynomial.hom_eval₂→zUe,MvPolynomial.induction_on→JM,MvPolynomial.isLocalization→zEY,MvPolynomial.isWeightedHomogeneous_monomial→UZ,MvPolynomial.map→ ox,MvPolynomial.map_eval→WW,MvPolynomial.map_injective→RC,MvPolynomial.mem_vanishingIdeal_iff→Ok,MvPolynomial.mem_vanishingIdeal_singleton_iff→v9,MvPolynomial.monomial→ ov,MvPolynomial.monomial_mul_monomial→Kp,MvPolynomial.natDegree_affineHilbertPolynomial_le_of_injective→zGE,MvPolynomial.optionEquivLeft→G7,MvPolynomial.pderiv→ oZ,MvPolynomial.pderiv_mul→Qy,MvPolynomial.quotientDegreeLE→zf,MvPolynomial.rename→p6,MvPolynomial.renameEquiv_apply→Ob,MvPolynomial.ringHom_ext→Mw,MvPolynomial.totalDegree_C→UY,MvPolynomial.totalDegree_X→RJ,MvPolynomial.totalDegree_finsetSum_le→SM
+open _root_ renaming MvPolynomial.totalDegree_mul→yU,MvPolynomial.totalDegree_sub_C_le→ZJ,MvPolynomial.trdeg_of_isDomain→zUx,MvPolynomial.vanishingIdeal→uh,MvPolynomial.weightedHomogeneousComponent→yQ,MvPolynomial.weightedHomogeneousComponent_eq_self→zfp,MvPolynomial.weightedHomogeneousComponent_mem→zbF,MvPolynomial.weightedHomogeneousComponent_of_mem→Zt,MvPolynomial.zeroLocus→qM,Nat.add_le_add→Aa,Nat.cast_add→Pk,Nat.cast_mul→ IU,Nat.cast_nonneg→NW,Nat.cast_sub→Vl,Nat.choose_one_right→zk4,Nat.le_add_right→JW,Nat.lt_succ_of_le→PD,Nat.mul_le_mul_left→Kc,Nat.mul_le_mul_right→Hw,Nat.sub_add_cancel→z8,Nat.zero_le→v8,Option→zi,Pi.add_apply→Av,Pi.single→vZ,Pi.single_apply→RP,Pi.single_eq_of_ne→C5,Pi.smul_apply→PM,Polynomial→ oz,Polynomial.C→ oY,Polynomial.C_eq_natCast→Np,Polynomial.C_injective→VC,Polynomial.X→pL,Polynomial.X_dvd_iff→zIa,Polynomial.as_sum_range'→Vs,Polynomial.coeff_map→Eg,Polynomial.coeff_zero→KH,Polynomial.coeff_zero_eq_eval_zero→zTt,Polynomial.derivative→mD,Polynomial.derivative_mul→Fz,Polynomial.evalRingHom→y5,Polynomial.eval_C→FR,Polynomial.eval_map→zhI,Polynomial.eval₂RingHom→WD,Polynomial.hasseDeriv→p5,Polynomial.hasseDeriv_map→NZ,Polynomial.mapRingHom→MO,Polynomial.map_monomial→zA0,Polynomial.map_sum→zWf
+open _root_ renaming Polynomial.monomial→vl,Polynomial.natDegree_taylor→SC,Polynomial.ringHom_ext→Pv,Polynomial.taylor→xL,Polynomial.taylor_coeff→SW,Polynomial.taylor_taylor→Yi,Polynomial.taylor_zero→z9k,RingHom.comp_apply→Gn,RingHom.congr_fun→Gi,RingHom.ext→Ef,RingHom.injective→Xx,RingHom.ker→ oK,RingHom.ker_isPrime→zgL,RingHom.mem_ker→zS,Set.Subset.antisymm→G5,Set.add_subset_add→zgS,Set.eq_univ_of_forall→zps,Set.image_image→Sv,Set.mem_insert_iff→Sd,Set.mem_preimage→SU,Set.mem_range_self→zWL,Set.mem_singleton_iff→Ww,Set.range→qJ,Set.range_comp'→Xp,Set.univ→z9,Submodule→zd,Submodule.map_mono→zzl,Submodule.mem_top→PA,Submodule.span→Re,Submodule.sum_mem→Wl,Submonoid.powers→LO,Subtype.ext→vG,Subtype.val→XG,Transcendental→VO,TrivSqZeroExt.ext→Gk,add_comm→LR,add_neg_cancel→OJ,add_nonneg→SL,charP_of_injective_ringHom→vw,congrArg→ oj,congrFun→wR,convexHull→xW,convexHull_min→Mk,convexHull_mono→Ml,convex_convexHull→WY,div_mul_cancel₀→TH
+open _root_ renaming faithfulSMul_iff_algebraMap_injective→zSO,finSuccEquivLast→wA,inferInstance→xu,le_antisymm→yL,le_rfl→t9,map_add→pG,map_mul→lJ,map_natCast→zh,map_ne_zero_iff→Xg,map_neg→ Il,map_ofNat→uW,map_one→vk,map_pow→t7,map_prod→Lf,map_smul→KA,map_sub→qx,map_sum→t5,map_zero→ oq,measurableSet_Icc→MK,measurableSet_le→C4,measurable_const→Gj,measurable_pi_apply→Nj,mul_add→GF,mul_assoc→qy,mul_comm→uz,mul_le_mul_of_nonneg_left→qz,mul_ne_zero→FK,mul_nonneg→Et,mul_one→Dw,nonZeroDivisors→GY,not_le_of_gt→G4,nsmul_eq_mul→Mj,one_mul→t6,pow_ne_zero→Du,pow_succ→GB,smul_eq_mul→G9,sub_eq_zero→Ar,sub_self→Ea,sub_zero→Gr,subset_convexHull→VS,subsingleton_iff_forall_eq→zAZ,succ_nsmul→J4,trdeg_add_eq→Pj,zero_add→wB
+set_option autoImplicit true
+section
+namespace oR
+noncomputable section
+open DdK1 aR Polynomial
+open scoped BigOperators
+end
+end oR
+end
+section
+namespace we
+noncomputable section
+open DdK1 aR oR Polynomial
+open scoped BigOperators
+end
+end we
+end
+section
+namespace we
+noncomputable section
+open DdK1 aR oR Polynomial
+open scoped BigOperators
+end
+end we
+end
+section
+namespace yz
+noncomputable section
+open aR oR we MvPolynomial
+open scoped BigOperators Pointwise
+end
+end yz
+end
+section
+namespace yz
+noncomputable section
+open aR oR we MvPolynomial
+open scoped BigOperators
+end
+end yz
+end
+section
+namespace zP
+noncomputable section
+open aR oR we yz MvPolynomial
+open scoped Pointwise
+end
+end zP
+end
+section
+namespace zP
+noncomputable section
+open aR we yz MvPolynomial
+end
+end zP
+end
+section
+namespace yz
+noncomputable section
+open aR oR we MvPolynomial
+open scoped BigOperators Pointwise
+private theorem dsq {k σ:Type} [lV k] [vj σ] (x :σ→k) :
+  uJ (uh k {x})=1 := by
+ have hker :uh k {x} = oK (oy x :lz σ k →ₐ[k] k) := by
+  ext p
+  rw [zS ,v9]
+ rw [hker]
+ have hs :t8 (oy x :lz σ k →ₐ[k] k) :=
+  fun b=>⟨C b,by simp⟩
+ let e := Qw hs
+ let:=Module.Finite.of_surjective e.symm.toLinearMap e.symm.surjective
+ rw [affineDegree_eq_finrank,e.toLinearEquiv.finrank_eq,Module.finrank_self,Nat.cast_one]
+theorem bK6 {k σ τ:Type} [lV k] [vj σ] [vj τ]
+    (A:Set (σ→k)) (I:c9 (lz σ k)) (hI:I=uh k A)
+    (hprime :I.IsPrime) (hdim: (p7 I).natDegree=1)
+    (hone :1≤uJ I) (D:lz σ k) (N :τ→lz σ k)
+    (hD:D.totalDegree≤1) (hN : ∀ i,(N i).totalDegree≤1)
+    (hnonzero : ∀ x∈A,eval x D ≠0) :
+    ∃ Q:c9 (lz τ k),Q.IsPrime∧(p7 Q).natDegree≤1 ∧
+      uJ Q≤uJ I ∧
+      ∀ x∈A,(fun i=>eval x (N i)/eval x D)∈qM k Q:= by
+  have hA:A.Nonempty := by
+    by_contra! h
+    exact hprime.ne_top (by rw [hI,h,vanishingIdeal_empty])
+  obtain ⟨x₀,hx₀⟩:=hA
+  let e :lz σ k →ₐ[k] (A→k) :=Kz fun x=>oy x.val
+  have he :I=oK e := by
+    ext p
+    rw [hI,Ok,zS ,_root_.funext_iff]
+    exact ⟨fun h x=>h x.val x.property,fun h x hx=>h ⟨x,hx⟩⟩
+  clear hI
+  subst I
+  let I:=oK e
+  let:I.IsPrime :=hprime
+  change (p7 I).natDegree=1 at hdim
+  change 1≤uJ I at hone
+  let R:=lz σ k ⧸ I
+  let j:R →ₐ[k] (A→k) :=TZ e
+  have hj:qG j:=zvo e
+  let dr :R:=nI I D
+  let d:A→k :=e D
+  have hjd:j dr=d:=rfl
+  have hd:qU d:=Pi.isUnit_iff.mpr fun x=>isUnit_iff_ne_zero.mpr (hnonzero _ x.property)
+  let y (i:τ) (x :A) :k :=eval x.val (N i)/eval x.val D
+  let φ:lz τ k →ₐ[k] (A→k) :=oy y
+  let Q:=oK φ
+  have hφ (p:lz τ k) (x :A) :
+      φ p x=oy (fun i=>y i x) p:= by
+    let π:=Pi.evalAlgHom k (fun _:A=>k) x
+    have h:π.comp φ=oy (fun i=>y i x) := by
+      apply Dv
+      intro i
+      simp [φ,π]
+    exact Nr h p
+  have hy (i:τ) :d*y i=e (N i) := by
+    ext x
+    change eval x.val D *(eval x.val (N i)/eval x.val D)=eval x.val (N i)
+    rw [uz ,TH _ (hnonzero _ x.property)]
+  let V (m:ℕ) :zd k (A→k) :=(zf I m).map j.toLinearMap
+  let W (m:ℕ) :zd k (A→k) :=(V m).comap (XB k (d^m))
+  have hW (m:ℕ) (z :A→k) :
+      z∈W m ↔ ∃ r∈zf I m,j r=d^m*z := by
+    simp only [W,V,Submodule.mem_comap,Submodule.mem_map,LinearMap.mulLeft_apply,
+      FV]
+    rfl
+  have hdr_pow (n:ℕ) :dr^n∈zf I n:= by
+    dsimp only [dr]
+    rw [← t7]
+    exact mk_mem_quotientDegreeLE ((totalDegree_pow _ _).trans (by simpa using Kc n hD))
+  have hmono:Monotone W:= by
+    intro m n hmn z hz
+    obtain ⟨r,hr,heq⟩:=(hW _ _).mp hz
+    refine (hW _ _).mpr ⟨dr^(n - m)*r,?_,?_⟩
+    · simpa only [z8 hmn] using
+        mul_mem_quotientDegreeLE (hdr_pow (n - m)) hr
+    · rw [lJ,t7,hjd,heq,← qy ,← pow_add,z8 hmn]
+  have hmul (i:τ) (m:ℕ) (z :A→k) (hz :z∈W m) :
+      y i*z∈W (m+1) := by
+    obtain ⟨r,hr,heq⟩:=(hW _ _).mp hz
+    refine (hW _ _).mpr ⟨r* nI I (N i),
+      mul_mem_quotientDegreeLE hr (mk_mem_quotientDegreeLE (hN i)),?_⟩
+    rw [lJ,heq,Kv,GB,← hy]
+    ring
+  have hclear (p:lz τ k) (m:ℕ) (hp:p.totalDegree≤ m) :
+      ∃ r∈zf I m,j r=d^m*φ p:= by
+    have hz : (1 :A→k)∈W 0 :=
+      (hW _ _).mpr ⟨1,one_mem_quotientDegreeLE I _,by simp⟩
+    have h:=aeval_mem_of_forall_mul_mem y hmono hz hmul hp
+    rw [t6] at h
+    exact (hW _ _).mp h
+  have hQ:Q.IsPrime := by
+    apply Ideal.isPrime_iff.mpr
+    constructor
+    · intro htop
+      have hz :φ 1=0:=RingHom.mem_ker.mp (show 1∈Q from htop ▸ PA)
+      rw [vk] at hz
+      exact one_ne_zero (wR hz ⟨x₀,hx₀⟩)
+    · intro p q hpq
+      have hz :=RingHom.mem_ker.mp hpq
+      change φ (p*q)=0 at hz
+      rw [lJ] at hz
+      obtain ⟨r,_,hr⟩:=hclear p _ t9
+      obtain ⟨s,_,hs⟩:=hclear q _ t9
+      have hrs :r*s=0:=hj (by
+        rw [lJ,hr,hs,oq]
+        calc
+          _=(d^p.totalDegree*d^q.totalDegree)*(φ p*φ q) := by ring
+          _=0:= by rw [hz,p9])
+      rcases mul_eq_zero.mp hrs with hr₀ | hs₀
+      · left
+        apply RingHom.mem_ker.mpr
+        exact (hd.pow _).mul_left_cancel (by rw [← hr,hr₀,oq,p9])
+      · right
+        apply RingHom.mem_ker.mpr
+        exact (hd.pow _).mul_left_cancel (by rw [← hs,hs₀,oq,p9])
+  have hgrowth (m:ℕ) :affineHilbertFunction Q m≤affineHilbertFunction I m:= by
+    let ι:=TZ φ
+    have hm (a :zf Q m) :d^m*ι a.1∈V m:= by
+      obtain ⟨p,hp,hp'⟩:=mem_quotientDegreeLE.mp a.2
+      obtain ⟨r,hr,heq⟩:=hclear p m hp
+      refine Submodule.mem_map.mpr ⟨r,hr,?_⟩
+      rw [FV,← hp',Kv,heq]
+    let l:zf Q m →ₗ[k] V m :=
+      (((XB k (d^m)).comp ι.toLinearMap).domRestrict
+        (zf Q m)).codRestrict (V m) hm
+    have hl:qG l:= by
+      intro a b hab
+      have h:d^m*ι a.1=d^m*ι b.1 :=oj XG hab
+      exact vG (zvo φ ((hd.pow _).mul_left_cancel h))
+    exact (LinearMap.finrank_le_finrank_of_injective hl).trans (Submodule.finrank_map_le _ _)
+  have hle : ∀ᶠ m:ℕ in Filter.atTop,
+      (p7 Q).eval (m:ℚ)≤(p7 I).eval (m:ℚ) := by
+    filter_upwards [zaL Q,
+      zaL I] with m hq hi
+    rw [hq,hi]
+    exact_mod_cast hgrowth m
+  obtain ⟨hdegree,hcoeff⟩:=Polynomial.natDegree_le_of_eventually_eval_natCast_le
+    (eventually_eval_affineHilbertPolynomial_nonneg Q) hle
+  have hcover (x :A) : (fun i=>y i x)∈qM k Q:= by
+    intro p hp
+    rw [← hφ p x,RingHom.mem_ker.mp hp]
+    rfl
+  refine ⟨Q,hQ,hdegree.trans_eq hdim,?_,fun x hx=>hcover ⟨x,hx⟩⟩
+  by_cases heq : (p7 Q).natDegree=(p7 I).natDegree
+  · rw [uJ,uJ,heq]
+    exact qz (hcoeff heq) (NW _)
+  · have hzero : (affineHilbertPolynomial Q).natDegree=0:= by omega
+    let:=hQ
+    let:=natDegree_affineHilbertPolynomial_eq_zero_iff.mp hzero
+    have hmax :=Ideal.Quotient.maximal_of_isField Q (IsField.of_isDomain_of_finite k _)
+    have hpoint :Q≤uh  k {(fun i=>y i ⟨x₀,hx₀⟩)} := by
+      intro p hp
+      exact (v9  _ _).mpr (hcover ⟨x₀,hx₀⟩ p hp)
+    have hprime' : (uh  k {(fun i=>y i ⟨x₀,hx₀⟩)}).IsPrime :=xu
+    rw [hmax.eq_of_le hprime'.ne_top hpoint,dsq]
+    exact hone
+end
+end yz
+end
+section
+namespace yz
+noncomputable section
+open aR oR we MvPolynomial
+open scoped BigOperators
+end
+end yz
+end
+section
+namespace zP
+noncomputable section
+open aR oR we yz MvPolynomial Filter MeasureTheory
+open scoped BigOperators Pointwise Topology
+end
+end zP
+end
+section
+namespace aaq
+noncomputable section
+open zP MvPolynomial
+open scoped Pointwise
+end
+end aaq
+end
+section
+namespace aaq
+noncomputable section
+open zP MvPolynomial
+open scoped Pointwise
+variable {A:Fin 4→aU Exponent}
+end
+end aaq
+end
+section
+namespace aaq
+noncomputable section
+end
+end aaq
+end
+section
+namespace aeC
+noncomputable section
+open aR oR we Polynomial
+open scoped BigOperators
+end
+end aeC
+end
+section
+namespace aeC
+noncomputable section
+open aR oR we Polynomial
+open scoped BigOperators
+end
+end aeC
+end
+section
+namespace aaq
+noncomputable section
+open zP
+variable {A:Fin 4→aU Exponent}
+end
+end aaq
+end
+section
+namespace aA2
+noncomputable section
+open aR oR we
+end
+end aA2
+end
+section
+namespace aeC
+noncomputable section
+open aR oR we Polynomial
+open scoped BigOperators
+end
+end aeC
+end
+section
+namespace aA2
+noncomputable section
+open aR oR we yz MvPolynomial
+end
+end aA2
+end
+section
+namespace as3
+noncomputable section
+open zP aaq MvPolynomial
+open scoped Pointwise
+variable {A:Fin 4→aU Exponent}
+end
+end as3
+end
+section
+namespace dm9
+noncomputable section
+open aR oR we yz MvPolynomial
+open RingTheory.Sequence
+open scoped Polynomial
+attribute [local instance] MvPolynomial.algebraMvPolynomial
+end
+end dm9
+end
+section
+namespace Qp
+open aR yz
+end Qp
+end
+section
+namespace Qp
+noncomputable section
+open aR yz MeasureTheory Set
+end
+end Qp
+end
+section
+namespace as3
+noncomputable section
+open zP aaq MvPolynomial
+attribute [local instance] MvPolynomial.weightedGradedAlgebra
+variable {A:Fin 4→aU Exponent}
+end
+end as3
+end
+section
+namespace abG
+noncomputable section
+open we yz zP MvPolynomial
+end
+end abG
+end
+section
+namespace aA1
+noncomputable section
+open aR oR we Polynomial
+open scoped BigOperators
+end
+end aA1
+end
+section
+namespace aeC
+noncomputable section
+open aR oR we Polynomial
+open scoped BigOperators
+end
+end aeC
+end
+section
+namespace Qp
+noncomputable section
+open aR oR we yz MvPolynomial
+open scoped BigOperators Pointwise
+end
+end Qp
+end
+section
+namespace Qp
+noncomputable section
+open aR oR yz MeasureTheory
+open scoped BigOperators Pointwise
+end
+end Qp
+end
+section
+namespace aA1
+noncomputable section
+open aR oR Polynomial MvPolynomial
+end
+end aA1
+end
+section
+namespace abG
+noncomputable section
+open MvPolynomial
+open scoped nonZeroDivisors
+section Branch
+variable {L:Type} [lV L]
+end Branch
+section Rank
+variable {L:Type} [lV L]
+end Rank
+section IsolatedPoints
+open scoped Function
+variable {L:Type} [lV L]
+end IsolatedPoints
+end
+end abG
+end
+section
+namespace bjy
+noncomputable section
+open aR oR we aeC Polynomial
+attribute [local instance] MvPolynomial.algebraMvPolynomial
+end
+end bjy
+end
+section
+namespace aY0
+noncomputable section
+open aaq as3 MvPolynomial
+end
+end aY0
+end
+section
+namespace ac0
+noncomputable section
+open MvPolynomial
+open scoped BigOperators
+variable {k σ:Type} [lV k] [vj σ]
+end
+end ac0
+end
+section
+namespace abG
+noncomputable section
+open we zP MvPolynomial
+open scoped TensorProduct
+end
+end abG
+end
+section
+namespace aA1
+noncomputable section
+open aR oR we Polynomial
+open scoped BigOperators
+end
+end aA1
+end
+section
+namespace ac0
+noncomputable section
+open MvPolynomial
+open scoped BigOperators Function
+variable {k σ:Type} [lV k] [vj σ]
+end
+end ac0
+end
+section
+namespace ana
+noncomputable section
+open DdK1 aR oR Polynomial PolynomialDifferential
+open scoped BigOperators nonZeroDivisors
+attribute [local instance] MvPolynomial.algebraMvPolynomial
+end
+end ana
+end
+section
+namespace aA2
+noncomputable section
+open aR oR we yz MvPolynomial
+end
+end aA2
+end
+section
+namespace aeB
+noncomputable section
+open aR oR yz MeasureTheory
+open scoped BigOperators Pointwise
+end
+end aeB
+end
+section
+namespace ac0
+noncomputable section
+open aR oR we yz MvPolynomial
+open scoped BigOperators Pointwise
+end
+end ac0
+end
+section
+namespace aeB
+noncomputable section
+open yz MeasureTheory MvPolynomial
+open scoped BigOperators Pointwise
+end
+end aeB
+end
+section
+namespace aY0
+noncomputable section
+open as3 MvPolynomial
+end
+end aY0
+end
+section
+namespace aA1
+noncomputable section
+open aR oR MvPolynomial
+open scoped Polynomial
+end
+end aA1
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace aA9
+noncomputable section
+open zP MvPolynomial
+attribute [local instance] MvPolynomial.algebraMvPolynomial
+end
+end aA9
+end
+section
+namespace bRg
+noncomputable section
+open Algebra KaehlerDifferential MvPolynomial
+open scoped BigOperators IntermediateField.algebraAdjoinAdjoin
+end
+end bRg
+end
+section
+namespace aeB
+noncomputable section
+open aR oR yz Qp MeasureTheory Filter
+open scoped BigOperators Pointwise Topology
+end
+end aeB
+end
+section
+namespace bz3
+noncomputable section
+open aR oR MvPolynomial UniqueFactorizationMonoid
+open scoped BigOperators Polynomial
+end
+end bz3
+end
+section
+namespace abG
+noncomputable section
+open we yz zP MvPolynomial
+end
+end abG
+end
+section
+namespace aFQ
+noncomputable section
+open aR oR we aeC Polynomial
+end
+end aFQ
+end
+section
+namespace aF0
+noncomputable section
+open DdK1 aR cu Polynomial
+open ana
+end
+end aF0
+end
+section
+namespace cxS
+noncomputable section
+open we yz abG MvPolynomial IsLocalRing
+open scoped TensorProduct
+end
+end cxS
+end
+section
+namespace aFQ
+noncomputable section
+open aR oR we aeC Polynomial
+open scoped BigOperators
+end
+end aFQ
+end
+section
+namespace Mc
+noncomputable section
+open Polynomial Matrix
+end
+end Mc
+end
+
+end Merged_DdBG
+
+-- merge9 module DdZ3EWiUc
+section Merged_DdZ3EWiUc
+set_option Elab.async false
+
+-- merged module DdZgdIx1d
+section Merged_DdZgdIx1d
+set_option Elab.async false
+set_option synthInstance.maxHeartbeats 400000
+open _root_ renaming AddCommGroup→vi,AdjoinRoot.algebraMap_eq'→zm,AdjoinRoot.mk→pQ,AdjoinRoot.mk_C→zi,AdjoinRoot.of→t7,Algebra→lI,Algebra.IsAlgebraic→v8,Algebra.TensorProduct.includeRight→t5,Algebra.TensorProduct.tensorQuotientEquiv→C9,Algebra.algebraMap→lz,Algebra.trdeg→ oy,CommRing→n5,DFunLike.congr_fun→pU,FaithfulSMul→wA,Field→c9,Finset→pz,Finset.le_sup→y5,Finset.sum_congr→uJ,Finset.sum_le_sum→th,FractionRing→ oD,Function.Injective→ oz,Function.Injective.isDomain→zc,Function.Surjective→Fa,Ideal→cy,Ideal.Quotient.eq_zero_iff_mem→vh,Ideal.Quotient.factor→vk,Ideal.Quotient.factor_mk→xI,Ideal.Quotient.factorₐ→z8,Ideal.Quotient.liftₐ→C5,Ideal.Quotient.mk→lJ,Ideal.Quotient.mk_surjective→u5,Ideal.Quotient.mkₐ→FQ,Ideal.map_map→xu,Ideal.mem_span_singleton_self→z9,Ideal.quotientEquivAlg→EP,Ideal.span→ oj,IntermediateField.adjoin→FR,Irreducible→nI,IsDomain→ oK,IsFractionRing→sI,IsFractionRing.lift_algebraMap→Et,IsFractionRing.map→pL,IsLocalRing.residue→vZ,IsLocalization.map_eq→qM,IsScalarTower→sH,IsScalarTower.algebraMap_apply→uh,IsScalarTower.of_algHom→Cy,IsScalarTower.of_algebraMap_eq→FK
+open _root_ renaming LinearMap.finrank_range_of_inj→zR,LinearMap.ker→t8,LinearMap.mulLeft→zE,LinearMap.range→vG,Module.Finite→ ox,Module.Flat→zh,Module.Flat.lTensor_preserves_injective_linearMap→Dz,Module.finrank→ ov,MvPolynomial→aU,MvPolynomial.C→mD,MvPolynomial.X→nq,MvPolynomial.aeval→qy,MvPolynomial.affineDegree→uz,MvPolynomial.affineHilbertPolynomial→ oq,MvPolynomial.algebraTensorAlgEquiv→wB,MvPolynomial.algebraTensorAlgEquiv_tmul→vw,MvPolynomial.eval→qJ,MvPolynomial.eval₂Hom→ oZ,MvPolynomial.eval₂Hom_C→t3,MvPolynomial.eval₂Hom_X'→Fz,MvPolynomial.map→lV,MvPolynomial.mapAlgHom→Dw,MvPolynomial.map_C→wR,MvPolynomial.map_X→x7,MvPolynomial.mk_mem_quotientDegreeLE→zf,MvPolynomial.natDegree_affineHilbertPolynomial_eq_card_of_finite_of_injective→zk,MvPolynomial.quotientBidegreeLE→yJ,MvPolynomial.quotientDegreeLE→ oY,MvPolynomial.rename→Bf,MvPolynomial.restrictBidegree→t4,MvPolynomial.ringHom_ext→yU,MvPolynomial.support_map_subset→Ar,MvPolynomial.totalDegree_C→zg,MvPolynomial.totalDegree_finsetSum_le→Du,MvPolynomial.totalDegree_mul→ze,MvPolynomial.trdeg_of_isDomain→yQ,MvPolynomial.weightedHomogeneousComponent→uW,MvPolynomial.zeroLocus→qG,Nat.card_fin→yB,Option→nX,Option.some_ne_none→Ee,Polynomial→vj,Polynomial.C→pG,Polynomial.C_mul_X_pow_eq_monomial→Eg,Polynomial.X→qx,Polynomial.coe_eval₂RingHom→xW,Polynomial.coe_mapRingHom→sS,Polynomial.coeff_map→zS
+open _root_ renaming Polynomial.eval_map_apply→Ea,Polynomial.eval₂_C→yo,Polynomial.induction_on'→Av,Polynomial.mapRingHom→t6,Polynomial.map_C→wY,Polynomial.map_injective→Df,Polynomial.map_map→EK,Polynomial.ringHom_ext→Aa,Polynomial.sylvester→zd,Polynomial.trdeg_of_isDomain→Au,RingHom.comp_apply→p6,RingHom.ext→xm,RingHom.ker→p7,RingHom.ker_isPrime→Ef,Submodule→u8,Subtype.ext→v9,Subtype.val_injective→FU,Sum.inr→p9,TensorProduct.AlgebraTensorModule.lTensor→yl,TensorProduct.inductionOn→z7,add_zero→p5,congrArg→qz,exists_finite_inj_algHom_of_fg→xL,faithfulSMul_iff_algebraMap_injective→vl,inferInstance→vH,injective_iff_map_eq_zero→C4,le_sup_left→yL,map_add→qU,map_mul→pC,smul_eq_mul→u9,trdeg_add_eq→qm,trdeg_eq_zero→t9,trdeg_le_of_injective→Dv
+set_option autoImplicit true
+section
+namespace DQ
+noncomputable section
+open DdK1 cu Polynomial
+open scoped BigOperators
+end
+end DQ
+end
+section
+namespace Cu
+noncomputable section
+open DdK1 cu DQ
+open scoped Polynomial BigOperators
+end
+end Cu
+end
+section
+namespace Cu
+noncomputable section
+open DdK1 cu DQ
+open scoped Polynomial BigOperators
+end
+end Cu
+end
+section
+namespace ane
+noncomputable section
+open cu DQ MvPolynomial
+end
+end ane
+end
+section
+namespace ane
+noncomputable section
+open cu DQ MvPolynomial
+open scoped TensorProduct
+end
+end ane
+end
+section
+namespace aqe
+noncomputable section
+open cu DQ MvPolynomial
+end
+end aqe
+end
+section
+namespace aqe
+noncomputable section
+open cu DQ ane MvPolynomial
+open scoped TensorProduct
+end
+end aqe
+end
+section
+namespace aqe
+noncomputable section
+open MvPolynomial
+end
+end aqe
+end
+section
+namespace MN
+noncomputable section
+open DdK1 cu Polynomial
+open scoped BigOperators
+end
+end MN
+end
+section
+namespace MN
+noncomputable section
+open Polynomial Finset DdK1 ProximityPrize.Benchmark
+open scoped BigOperators
+theorem aDW {α ι:Type*} [DecidableEq α] [DecidableEq ι]
+    (marks :pz α) (nodes :pz ι) (B:α→pz ι) (x t cap:ℕ)
+    (hB : ∀ a∈marks,B a⊆nodes∧(B a).card=x)
+    (hpair : ∀ a∈marks,∀ b∈marks,a≠b→(B a∩B b).card≤t)
+    (hocc : ∀ i∈nodes,(marks.filter fun a=>i∈B a).card≤ cap) :
+    (marks.card*x)^2≤nodes.card*(marks.card*(x+(marks.card - 1)*t)) ∧
+      marks.card*x≤nodes.card*cap:= by
+  classical
+  let occ (i:ι) :=(marks.filter fun a=>i∈B a).card
+  have section_eq (V:pz ι) (hV:V⊆nodes) :
+      (nodes.filter fun i=>i∈V)=V:= by
+    ext i
+    exact mem_filter.trans ⟨And.right,fun hi=>⟨hV hi,hi⟩⟩
+  have first : ∑ i∈nodes,occ i=marks.card*x := by
+    calc
+      _ = ∑ a∈marks,(B a).card:= by
+        simp only [occ,card_filter]
+        rw [sum_comm]
+        refine uJ rfl fun a ha => ?_
+        rw [sum_boole,Nat.cast_id,section_eq _ (hB a ha).1]
+      _ = _:= by rw [uJ rfl (fun a ha=>(hB a ha).2),sum_const,u9]
+  have second : ∑ i∈nodes,occ i^2 =
+      ∑ a∈marks,∑ b∈marks,(B a∩B b).card:= by
+    simp only [occ,sq,card_filter]
+    simp_rw [sum_mul_sum]
+    rw [sum_comm]
+    refine uJ rfl fun a ha => ?_
+    rw [sum_comm]
+    refine uJ rfl fun b _ => ?_
+    have identity (i:ι) :
+        (if i∈B a then 1 else 0:ℕ)*(if i∈B b then 1 else 0) =
+          if i∈B a∩B b then 1 else 0:= by
+      by_cases h₁:i∈B a <;> by_cases h₂:i∈B b <;> simp [h₁,h₂]
+    simp_rw [identity]
+    rw [sum_boole,Nat.cast_id,section_eq _ (inter_subset_left.trans (hB a ha).1)]
+  have row (a :α) (ha :a∈marks) :
+      ∑ b∈marks,(B a∩B b).card≤x+(marks.card - 1)*t:= by
+    rw [← add_sum_erase marks _ ha,inter_self,(hB a ha).2]
+    refine Nat.add_le_add_left ?_ _
+    calc
+      _ ≤ ∑ b∈marks.erase a,t:=th fun b hb =>
+        hpair a ha b (mem_of_mem_erase hb) (ne_of_mem_erase hb).symm
+      _ = _:= by rw [sum_const,card_erase_of_mem ha,u9]
+  have second_le : ∑ i∈nodes,occ i^2≤ marks.card*(x+(marks.card - 1)*t) := by
+    rw [second]
+    exact (th row).trans_eq (by rw [sum_const,u9])
+  have cs :=sq_sum_le_card_mul_sum_sq (s :=nodes) (f :=occ)
+  rw [first] at cs
+  refine ⟨cs.trans (Nat.mul_le_mul_left _ second_le),?_⟩
+  rw [← first,← u9,← sum_const]
+  exact th hocc
+end
+end MN
+end
+section
+namespace DQ
+noncomputable section
+open DdK1 cu Polynomial MvPolynomial Finset
+open scoped BigOperators
+end
+end DQ
+end
+section
+namespace Cu
+noncomputable section
+open DdK1 cu DQ
+open scoped Polynomial
+end
+end Cu
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 800000
+namespace aiO
+noncomputable section
+open DdK1 cu DQ Cu
+open scoped Polynomial
+open scoped TensorProduct
+end
+end aiO
+end
+section
+set_option maxHeartbeats 800000
+namespace aiO
+noncomputable section
+open DdK1 cu DQ Cu
+open scoped Polynomial
+end
+end aiO
+end
+section
+namespace XW
+noncomputable section
+open cu DQ Cu
+open scoped BigOperators Polynomial
+end
+end XW
+end
+section
+namespace XW
+noncomputable section
+open Algebra MvPolynomial cu DQ Cu
+open scoped Polynomial
+end
+end XW
+end
+section
+namespace XW
+noncomputable section
+open MvPolynomial
+variable {k σ:Type*} [c9 k]
+variable [Finite σ]
+end
+end XW
+end
+section
+namespace UI
+noncomputable section
+open DdK1 cu DQ Cu
+open scoped Polynomial
+end
+end UI
+end
+section
+namespace aiO
+noncomputable section
+open DdK1 cu DQ Cu
+open scoped TensorProduct
+end
+end aiO
+end
+section
+namespace aiN
+noncomputable section
+open cu DQ Cu UI
+open scoped Polynomial
+end
+end aiN
+end
+section
+namespace akS
+noncomputable section
+open cu Cu MvPolynomial
+open scoped TensorProduct
+variable {F A:Type} [c9 F] [n5 A] [lI F A]
+end
+end akS
+end
+section
+set_option maxHeartbeats 2000000
+namespace aiO
+noncomputable section
+open DdK1 cu DQ Cu
+end
+end aiO
+end
+
+end Merged_DdZgdIx1d
+
+-- merged module DdZ3EWiUc
+section Merged_DdZ3EWiUc
+set_option Elab.async false
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 1600000
+open _root_ renaming AddCommGroup→vj,AddMonoidAlgebra.single→t9,AddMonoidAlgebra.single_mul_single→Av,AlgEquiv.apply_symm_apply→qy,AlgHom.coe_ringHom_injective→G7,AlgHom.commutes→yo,AlgHom.id→wB,Algebra→c9,Algebra.IsAlgebraic→GB,Algebra.TensorProduct.cancelBaseChange→GR,Algebra.TensorProduct.comm→yJ,Algebra.TensorProduct.comm_tmul→G5,Algebra.TensorProduct.includeRight→Gn,Algebra.TensorProduct.lift_tmul→Cy,Algebra.TensorProduct.map→zm,Algebra.TensorProduct.tmul_mul_tmul→zi,Algebra.algebraMap→aU,Algebra.ofId→yB,AlgebraicIndependent→zg,CommRing→n5,DFunLike.congr_fun→zh,Field→mD,Finset.mem_image_of_mem→Fz,Finset.mem_singleton→Et,Finset.mem_univ→yU,Finset.smul_sum→wA,Finset.sum_congr→uz,Finsupp.comapDomain_sumElim_comapDomain→G0,Finsupp.optionElim_some→FV,Finsupp.single→zf,Finsupp.weight→ oY,Finsupp.weight_apply→Du,Finsupp.weight_eq_sum→Aa,Fintype.sum_option→z7,Fintype.sum_sum_type→Gk,Fintype.univ_bool→Ef,Function.Injective→sS,Function.Surjective→G2,Function.iterate_succ_apply'→EK,Ideal→ oD,Ideal.Quotient.eq_zero_iff_mem→Ar,Ideal.Quotient.mk→ ox,Ideal.Quotient.mkₐ→G9,Ideal.map_map→wY,Ideal.mem_span_singleton_sup→Gr,Ideal.span→t3
+open _root_ renaming IsAlgebraic→zS,IsDomain→th,IsFractionRing→t4,IsFractionRing.injective→wR,IsLocalization→uh,IsLocalization.mk'_mem_map_algebraMap_iff→Fa,IsLocalization.mul_mk'_eq_mk'_of_mul→FK,IsScalarTower→vh,IsScalarTower.algebraMap_apply→Dz,IsScalarTower.of_algebraMap_eq→u9,IsScalarTower.toAlgHom→vk,LinearMap.finrank_le_finrank_of_surjective→G6,Module.Finite→ oZ,Module.Finite.equiv→y5,Module.Finite.of_surjective→Ea,Module.finBasis→xL,Module.finrank→pG,MvPolynomial→lJ,MvPolynomial.C→nq,MvPolynomial.X→cy,MvPolynomial.affineHilbertPolynomial→vl,MvPolynomial.algebraMap_eq→t7,MvPolynomial.algebraMvPolynomial→Bf,MvPolynomial.algebraTensorAlgEquiv→u5,MvPolynomial.algebraTensorAlgEquiv_tmul→FR,MvPolynomial.coeff_weightedHomogeneousComponent→Eg,MvPolynomial.commAlgEquiv→t5,MvPolynomial.eval→qz,MvPolynomial.eval₂Hom_C→vH,MvPolynomial.eval₂Hom_X'→G4,MvPolynomial.induction_on'→EP,MvPolynomial.isLocalization→Dw,MvPolynomial.isWeightedHomogeneous_X→zk,MvPolynomial.map→lI,MvPolynomial.map_X→qm,MvPolynomial.map_map→C4,MvPolynomial.mem_restrictBidegree→qG,MvPolynomial.mem_restrictBidegree_iff_weightedTotalDegree_le→Au,MvPolynomial.mem_support_iff→G8,MvPolynomial.monomial→ oj,MvPolynomial.monomial_add_single→xu,MvPolynomial.mul_mem_restrictBidegree→pL,MvPolynomial.optionEquivLeft→u8,MvPolynomial.pderiv_eq_zero_of_degreeOf_eq_zero→G3,MvPolynomial.quotientBidegreeLE→vG,MvPolynomial.renameEquiv_apply→z8,MvPolynomial.restrictBidegree→sH,MvPolynomial.ringHom_ext→v8
+open _root_ renaming MvPolynomial.smul_eq_C_mul→GF,MvPolynomial.support_X→Dv,MvPolynomial.support_map_subset→C9,MvPolynomial.weightedHomogeneousComponent→uJ,MvPolynomial.weightedTotalDegree_pderiv_le_sub→F9,Nat.add_comm→p5,Nat.add_left_comm→FU,Nat.add_sub_of_le→G1,Nat.eq_zero_of_le_zero→Gj,Nat.mul_le_mul_left→Df,Nat.sub_le_sub_right→Ee,Nat.zero_add→uW,Option→lV,Polynomial→ oq,Polynomial.C→ ov,Polynomial.X→pQ,Polynomial.aeval→ oy,Polynomial.aeval_C→xI,Polynomial.aeval_X→zE,Polynomial.degreeLT→xm,Polynomial.derivative_map→FQ,Polynomial.eval_map→ze,Polynomial.le_natDegree_of_ne_zero→Gi,Polynomial.map→x7,Polynomial.ringHom_ext→C5,Prod.mk_add_mk→yL,Prod.snd_sum→zc,RingHom.congr_fun→t8,RingHom.ext→vi,Set.range→p9,Submodule.span→vw,Submodule.subset_span→xW,Submodule.sum_mem→GY,Submonoid→v9,Submonoid.powers→yQ,Subsingleton.elim→yl,congrArg→ oz,inferInstance→vZ,map_add→pC,map_mul→nI,map_ne_zero_iff→zR,map_one→pU,map_pow→sI,map_sub→p7,map_sum→pz,map_zero→ oK
+open _root_ renaming mul_assoc→qJ,mul_comm→qx,mul_one→qM,nonZeroDivisors→zd,nonZeroDivisors.ne_zero→z9,one_mul→p6
+set_option autoImplicit true
+section
+namespace aqf
+noncomputable section
+open DQ ane
+end
+end aqf
+end
+section
+namespace aR1
+noncomputable section
+open akS
+open scoped Polynomial TensorProduct
+variable {F A:Type} [mD F] [n5 A] [c9 F A]
+end
+end aR1
+end
+section
+namespace czC
+noncomputable section
+open cu DQ ane aqf MvPolynomial
+open scoped BigOperators TensorProduct
+end
+end czC
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option maxSynthPendingDepth 8
+namespace czy
+open aiO
+open scoped TensorProduct
+noncomputable section
+end
+end czy
+end
+section
+namespace vq
+noncomputable section
+open DdK1 cu MN MvPolynomial
+open scoped Polynomial BigOperators
+end
+end vq
+end
+section
+namespace aZa
+noncomputable section
+open DdK1 cu DQ vq MvPolynomial
+open scoped Polynomial
+variable {n:ℕ}
+end
+end aZa
+end
+section
+namespace czx
+open aiO
+open scoped TensorProduct nonZeroDivisors
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+end
+end czx
+end
+section
+namespace czr
+noncomputable section
+open cu Cu
+open MvPolynomial
+variable (C₀:sQ)
+end
+end czr
+end
+section
+namespace MN
+noncomputable section
+open Finset DdK1 MvPolynomial
+open scoped BigOperators Polynomial
+theorem aM6 {k σ:Type*} [mD k] [Finite σ]
+  (P:oD (lJ σ k)) (hP:P.IsPrime)
+  (hdim: (vl P).natDegree=1) :
+  ∃ δ:ℕ,0<δ∧affineDegree P=(δ:ℚ) := by
+ let H :=vl P
+ have hlin:H=ov (H.coeff 0)+Polynomial.C (H.coeff 1)*Polynomial.X:= by
+  have hH :H.natDegree<2 := by change (vl P).natDegree<2; omega
+  simpa [Finset.sum_range_succ] using H.as_sum_range_C_mul_X_pow' hH
+ have evalH (u:ℚ) :H.eval u=H.coeff 0+H.coeff 1*u:= by
+  conv_lhs=>rw [hlin]
+  simp
+ obtain ⟨N,hN⟩:=exists_eval_affineHilbertPolynomial P
+ let m:=affineHilbertFunction P (N+1)
+ let n:=affineHilbertFunction P N
+ have hdiff :affineDegree P=(m:ℚ)-(n:ℚ) := by
+  rw [affineDegree,hdim,Nat.factorial_one,Nat.cast_one,p6,Polynomial.leadingCoeff,hdim]
+  dsimp only [m,n]
+  rw [← hN (N+1) (by omega),← hN N le_rfl]
+  change H.coeff 1=H.eval ((N+1 :ℕ) :ℚ) - H.eval (N :ℚ)
+  rw [evalH,evalH,Nat.cast_add,Nat.cast_one]
+  ring
+ have hmn:n< m:= by
+  have hpos :=affineDegree_pos hP.ne_top
+  rw [hdiff] at hpos
+  exact_mod_cast sub_pos.mp hpos
+ exact ⟨m-n,Nat.sub_pos_of_lt hmn,hdiff.trans (Nat.cast_sub hmn.le).symm⟩
+end
+end MN
+end
+section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+namespace czB
+noncomputable section
+open cu DQ aqf MvPolynomial
+end
+end czB
+end
+section
+namespace aZa
+noncomputable section
+open DdK1 cu DQ MvPolynomial
+open scoped Polynomial BigOperators
+variable {n:ℕ}
+end
+end aZa
+end
+section
+namespace aqe
+noncomputable section
+open cu DQ ane MvPolynomial
+end
+end aqe
+end
+section
+namespace vq
+noncomputable section
+open cu MN MvPolynomial
+end
+end vq
+end
+section
+namespace czA
+noncomputable section
+open cu DQ aqe MvPolynomial
+open scoped nonZeroDivisors
+attribute [local instance] MvPolynomial.algebraMvPolynomial Polynomial.algebra
+end
+end czA
+end
+section
+namespace czz
+noncomputable section
+open aqe MvPolynomial
+variable {n:ℕ} {k :Type} [mD k]
+variable (I:oD (lJ (lV (Fin n)) k))
+end
+end czz
+end
+section
+namespace baF
+noncomputable section
+open DdK1 cu MN MvPolynomial
+open scoped Polynomial
+end
+end baF
+end
+section
+namespace aR1
+open DQ Cu akS
+open scoped Polynomial
+end aR1
+end
+
+end Merged_DdZ3EWiUc
+
+end Merged_DdZ3EWiUc
+
+-- merge9 module DdA3
+section Merged_DdA3
 set_option Elab.async false
 
 -- merged module DdA2
@@ -4096,5 +5984,7 @@ namespace baD
 open Polynomial
 end baD
 end
+
+end Merged_DdA3
 
 end Merged_DdA3

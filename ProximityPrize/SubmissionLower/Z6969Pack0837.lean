@@ -1,5 +1,5 @@
+import ProximityPrize.SubmissionLower.Z6970H2307Inventory
 import ProximityPrize.SubmissionLower.Z6970ExpandedRankBudget
-import ProximityPrize.SubmissionLower.Z6969Pack0836
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.Low48BentCycle
 import ProximityPrize.SubmissionLower.Low48BentCyclePrice
@@ -7,6 +7,336 @@ import ProximityPrize.SubmissionLower.Low48BentSupport
 import ProximityPrize.SubmissionLower.Low48BentCycleCap
 import ProximityPrize.SubmissionLower.R6960Low6960ActiveCyclePrice
 import Mathlib.Algebra.MvPolynomial.Coeff
+set_option Elab.async false
+
+-- merge9 module CP_LowJoinInventory
+section Merged_CP_LowJoinInventory
+
+set_option Elab.async false
+set_option autoImplicit false
+set_option maxHeartbeats 2200000
+
+namespace LowJoinBank
+noncomputable section
+open P3 (I K node)
+open K1_13 (Row Geom Shape shape InBox atJet extend OrderAt embed indexDegree)
+open K1_13_3 (symbolAt symbolIndex cofactor_rank)
+open Low6969Prices (SmallFactor ActiveFits)
+open LowJoinOrder (Messages primaryBox primaryCutoff layerWidth TrueWeightLE)
+open Low6969Prices (layerNeed)
+open scoped Polynomial BigOperators
+open P0_9_3 (exists_fresh specialization_bounds sum_by_layer)
+def levelOrder (T : ℕ) : ℕ := (primaryCutoff-T)/layerWidth+1
+structure Bank (Γ : Finset K) (s : K → (Polynomial K)) where
+  row : ℕ → Row 4 → Prop
+  bounds : ∀ T ≤ primaryCutoff, ∀ P, row T P →
+    InBox (shape P) primaryBox ∧ TrueWeightLE P primaryCutoff ∧ ActiveFits P 5192
+  order : ∀ T ≤ primaryCutoff, ∀ P, row T P → ∀ γ ∈ Γ, OrderAt P (extend (s γ)) (levelOrder T)
+variable {Γ : Finset K} {s : K → (Polynomial K)}
+def Bank.Ranked (D : Bank Γ s) : Prop :=
+  ∀ x : Geom, (∀ i : I, x ≠ embed (node i)) →
+    ∃ r : ℕ → ℕ, layerWidth*(layerNeed-1) < ∑ T ∈ Finset.range (primaryCutoff+1), r T ∧
+      ∀ T ≤ primaryCutoff, r T ≤ Low6969Prices.symbolCount ∧ ∃ e : Fin (r T) → Row 4,
+        (∀ i, D.row T (e i)) ∧ LinearIndependent Geom (fun i => symbolAt x (e i))
+def Bank.Admissible (D : Bank Γ s) (f : Row 4) (l : ℕ) : Prop :=
+  ∀ T ≤ primaryCutoff, ∀ P, D.row T P → f^(levelOrder T-l) ∣ P
+private theorem some_admissible (D : Bank Γ s) (f : Row 4) : ∃ l, D.Admissible f l := by
+  refine ⟨primaryCutoff/layerWidth+1, fun T _ P _ => ?_⟩
+  have hle : levelOrder T ≤ primaryCutoff/layerWidth+1 :=
+    Nat.add_le_add_right (Nat.div_le_div_right (Nat.sub_le _ _)) _
+  rw [Nat.sub_eq_zero_of_le hle,pow_zero]
+  exact one_dvd P
+def Bank.availability (D : Bank Γ s) (f : Row 4) : ℕ := by
+  classical
+  exact Nat.find (some_admissible D f)
+theorem Bank.available (D : Bank Γ s) (f : Row 4) : D.Admissible f (D.availability f) := by
+  classical
+  exact Nat.find_spec (some_admissible D f)
+theorem Bank.extremal (D : Bank Γ s) (f : Row 4) (hp : 0 < D.availability f) :
+    ∃ T ≤ primaryCutoff, ∃ P, D.row T P ∧ D.availability f ≤ levelOrder T ∧
+      f^(levelOrder T - D.availability f) ∣ P ∧ ¬ f^(levelOrder T - D.availability f+1) ∣ P := by
+  classical
+  let l := D.availability f
+  have hbad : ¬ D.Admissible f (l-1) := Nat.find_min (some_admissible D f) (by
+    change l-1 < l
+    dsimp only [l]
+    omega)
+  dsimp only [Bank.Admissible] at hbad
+  push Not at hbad
+  obtain ⟨T,hT,P,hP,hn⟩ := hbad
+  have hl : l ≤ levelOrder T := by
+    by_contra! hh
+    have heq : levelOrder T-(l-1)=0 := by omega
+    exact hn (by rw [heq,pow_zero]; exact one_dvd P)
+  have heq : levelOrder T-(l-1)=levelOrder T-l+1 := by dsimp only [l] at *; omega
+  exact ⟨T,hT,P,hP,hl,D.available f T hT P hP,by rwa [heq] at hn⟩
+end
+end LowJoinBank
+
+namespace LowJoinInventory
+noncomputable section
+
+open P3 (I K node)
+open K1_13 (Geom Row Shape shape extend indexDegree InBox)
+open K1_13_2_2 (JetExp gradeWeight oldWeight)
+open K1_13_3 (symbolAt)
+open LowJoinOrder (Messages primaryCutoff)
+open Low6969Prices (symbolCount)
+open LowJoinBank (Bank levelOrder)
+open Height2307Cofactor (remaining)
+open ExpandedColumns6970 (jetColumns jetExponents)
+open P0_9_3 (exists_fresh sum_by_layer)
+open scoped BigOperators
+
+abbrev layerWidth : ℕ := LowJoinOrder.layerWidth
+abbrev layerNeed : ℕ := Low6969Prices.layerNeed
+abbrev layerCount : ℕ := 1+primaryCutoff/layerWidth
+
+def LayerBudget {n : ℕ} (a : Fin n → Shape) (l : Fin n → ℕ) : Prop :=
+  layerNeed ≤ ∑ k ∈ Finset.range layerCount,
+    remaining (∑ i, (k+1-l i)*(a i).b) (∑ i, (k+1-l i)*(a i).j)
+
+private theorem cap_active {P : Row 4} (h : ExpandedPrimary6970.JetsBounded P) :
+    Final50Price.ActiveFits P 5192 := by
+  intro m hm
+  obtain ⟨hB,hJ,hT,hD⟩ := h m hm
+  change m.weight gradeWeight ≤ 4024 at hB
+  change m 1 + m 2 + m 3 ≤ ExpandedTaper6970.cap (m.weight gradeWeight) at hD
+  rw [TaperColumns.sumGrade] at hB hD
+  unfold ExpandedTaper6970.cap at hD
+  split at hD <;> omega
+
+
+def bank {w Γ s} (hm : Messages w Γ s) : Bank Γ s where
+  row := LowJoinOrder.BankRow w
+  bounds := by
+    intro T hT P hP
+    refine ⟨hP.1,?_,cap_active hP.2.2.1⟩
+    intro m hm
+    exact (hP.2.1 m hm).trans hT
+  order := by
+    intro T hT P hP γ hγ
+    obtain ⟨S,hS,hval⟩ := hm.hits γ hγ
+    exact LowJoinOrder.order_of_contact w P hT hP.2.1 hP.2.2.2
+      (Polynomial.natDegree_map_le.trans (hm.degree γ hγ)) hS
+      (fun i hi => by rw [Polynomial.eval_map,Polynomial.eval₂_hom,hval i hi])
+
+
+theorem remaining_anti {b j B J : ℕ} (hb : b≤B) (hj : j≤J) :
+    remaining B J ≤ remaining b j := by
+  by_cases h : B≤4024 ∧ J≤1679
+  · unfold Height2307Cofactor.remaining
+    rw [if_pos h, if_pos ⟨hb.trans h.1,hj.trans h.2⟩]
+    exact ExpandedGateBox6970.ambCount_mono
+      (Nat.sub_le_sub_left hb _) (Nat.sub_le_sub_left hj _) le_rfl
+  · simp [Height2307Cofactor.remaining,h]
+
+theorem layer_budget {w Γ s} (hm : Messages w Γ s)
+    (hceil : layerWidth*(layerNeed-1) < LowJoinOrder.sourceRank)
+    {n : ℕ} (f : Fin n → Row 4)
+    (hirr : ∀ i, Irreducible (f i)) (hdiff : ∀ i j, i≠j → ¬ Associated (f i) (f j)) :
+    LayerBudget (fun i => shape (f i)) (fun i => (bank hm).availability (f i)) := by
+  classical
+  let l (i : Fin n) := (bank hm).availability (f i)
+  obtain ⟨x,hx,hsup⟩ := exists_fresh f
+  obtain ⟨r,hrank,hfamilies⟩ :=
+    LowJoinOrder.symbol_families w x (LowJoinOrder.primary_rank w) hx
+  have hnz : ∀ i, symbolAt x (f i) ≠ 0 := by
+    intro i hz
+    have hzero := hsup i
+    rw [hz,MvPolynomial.support_zero,eq_comm,MvPolynomial.support_eq_empty] at hzero
+    exact (hirr i).ne_zero hzero
+  let cost (k : ℕ) := remaining (∑ i, (k+1-l i)*(shape (f i)).b)
+    (∑ i, (k+1-l i)*(shape (f i)).j)
+  have hcost (T : ℕ) (hT : T ≤ primaryCutoff) : r T ≤ cost ((primaryCutoff-T)/layerWidth) := by
+    obtain ⟨e,he,hei⟩ := hfamilies T hT
+    let a (i : Fin n) := levelOrder T-l i
+    let product := ∏ i, symbolAt x (f i) ^ a i
+    have hproduct : product ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun i _ => pow_ne_zero _ (hnz i))
+    have hdiv (i : Fin (r T)) : (∏ j, f j ^ a j) ∣ e i := by
+      apply Fintype.prod_dvd_of_isRelPrime
+      · intro j k hjk
+        exact ((hirr j).isRelPrime_iff_not_dvd.mpr
+          (fun h => hdiff j k hjk ((hirr j).associated_of_dvd (hirr k) h))).pow
+      · intro j
+        exact (bank hm).available (f j) T hT _ (he i)
+    have weight_pow (wgt : Fin 4 → ℕ) (i : Fin n) (k : ℕ) :
+        MvPolynomial.weightedTotalDegree wgt (symbolAt x (f i) ^ k) =
+          k*MvPolynomial.weightedTotalDegree wgt (symbolAt x (f i)) := by
+      induction k with
+      | zero => rw [pow_zero,zero_mul,← MvPolynomial.C_1,MvPolynomial.weightedTotalDegree_C]
+      | succ k ih =>
+        rw [pow_succ,MvPolynomial.weightedTotalDegree_mul _ _ _ (pow_ne_zero _ (hnz i)) (hnz i),
+          ih,Nat.succ_mul]
+    have wd (wgt : Fin 4 → ℕ) : MvPolynomial.weightedTotalDegree wgt product =
+        ∑ i, a i * MvPolynomial.weightedTotalDegree wgt (symbolAt x (f i)) := by
+      unfold product
+      rw [MvPolynomial.weightedTotalDegree_prod wgt Finset.univ _ (fun i _ => pow_ne_zero _ (hnz i))]
+      exact Finset.sum_congr rfl (fun i _ => weight_pow wgt i (a i))
+    have hb (i : Fin n) : (symbolAt x (f i)).totalDegree = (shape (f i)).b := by
+      change (symbolAt x (f i)).totalDegree = (f i).totalDegree
+      unfold MvPolynomial.totalDegree
+      rw [hsup]
+    have hj (i : Fin n) : MvPolynomial.weightedTotalDegree oldWeight (symbolAt x (f i)) =
+        (shape (f i)).j := by
+      change MvPolynomial.weightedTotalDegree Fin.val (symbolAt x (f i)) = indexDegree (f i)
+      rw [K1_13_1.indexDegree_eq]
+      unfold MvPolynomial.weightedTotalDegree
+      rw [hsup]
+    have hbP : product.totalDegree = ∑ i, a i * (shape (f i)).b := by
+      simpa only [MvPolynomial.weightedTotalDegree_one,hb] using wd (1 : Fin 4 → ℕ)
+    have hjP : MvPolynomial.weightedTotalDegree oldWeight product =
+        ∑ i, a i * (shape (f i)).j := by rw [wd]; simp only [hj]
+    have hsupport (i : Fin (r T)) (m : JetExp) (hm : m ∈ (symbolAt x (e i)).support) :
+        m ∈ jetExponents := (he i).2.2.1 m (MvPolynomial.support_map_subset _ _ hm)
+    have hk := Height2307Cofactor.rank product hproduct hbP hjP (fun i => symbolAt x (e i)) hei
+      hsupport (fun i => by simpa only [product,map_prod,map_pow] using map_dvd (symbolAt x) (hdiv i))
+    exact hk
+  have hsum := hrank.trans ((Finset.sum_le_sum fun T hT =>
+    hcost T (Nat.le_of_lt_succ (Finset.mem_range.mp hT))).trans
+    (sum_by_layer primaryCutoff layerWidth (by decide) cost))
+  change layerNeed ≤ ∑ k ∈ Finset.range layerCount, cost k
+  by_contra! small
+  have cap : (∑ k ∈ Finset.range layerCount,cost k) ≤ layerNeed-1 := by omega
+  exact (not_lt_of_ge (hsum.trans (Nat.mul_le_mul_left layerWidth cap))) hceil
+
+
+/-- Feed the new availability orders into the original allocation floor.
+The larger stock summation range only contributes extra nonnegative terms. -/
+theorem stock_floor {w Γ s} (hm : Messages w Γ s)
+    (hceil : layerWidth*(layerNeed-1) < LowJoinOrder.sourceRank)
+    {n : ℕ} (f : Fin n → Row 4)
+    (hirr : ∀ i, Irreducible (f i)) (hdiff : ∀ i j, i≠j → ¬ Associated (f i) (f j)) :
+    Height2307Inventory.LayerBudget (fun i => shape (f i)) (fun i => (bank hm).availability (f i)) := by
+  have new := layer_budget hm hceil f hirr hdiff
+  exact new.trans (Finset.sum_le_sum_of_subset (Finset.range_mono
+    (show layerCount ≤ Height2307Inventory.layerCount by decide)))
+
+#print axioms stock_floor
+end
+end LowJoinInventory
+
+end Merged_CP_LowJoinInventory
+
+-- merge9 module CP_LowJoinWeight
+section Merged_CP_LowJoinWeight
+
+set_option Elab.async false
+set_option autoImplicit false
+set_option maxRecDepth 14000
+set_option maxHeartbeats 1100000
+
+namespace LowJoinWeight
+noncomputable section
+open PolynomialDifferential ReedSolomon.HiddenDerivative
+open K1_13 (Geom Row Shape shape InBox indexDegree)
+open K1_13_1 (anchorLead anchorLead_ne anchorLead_term indexDegree_eq coeff_flatten)
+open LowJoinOrder (TrueWeightLE physicalDegree agreement)
+open Low6969Prices (fullCap)
+open scoped Polynomial BigOperators
+
+abbrev anchorCutoff : ℕ := 107 * agreement - 1 + 60
+
+def LowerRow (top : ℕ) (g : Row 3) : Prop :=
+  g≠0 ∧ g.totalDegree≤143-top ∧ indexDegree g≤60-3*top ∧ TrueWeightLE g anchorCutoff
+def SmallFactor (f : Row 4) : Prop :=
+  Irreducible f ∧ 0<(shape f).t ∧ InBox (shape f) (fullCap 16) ∧ TrueWeightLE f anchorCutoff
+theorem trueWeight_iff {n D : ℕ} (P : Row n) :
+    TrueWeightLE P D ↔
+      ((MvPolynomial.optionEquivRight Geom (Fin n)).symm P).weightedTotalDegree
+        (fun v => v.elim 1 (fun i => physicalDegree - i.val)) ≤ D := by
+  classical
+  rw [MvPolynomial.weightedTotalDegree, Finset.sup_le_iff]
+  constructor
+  · intro h u hu
+    have hc : (P.coeff u.some).coeff (u none) ≠ 0 := by
+      rw [← coeff_flatten, Finsupp.optionElim_some]
+      exact MvPolynomial.mem_support_iff.mp hu
+    have hm : u.some ∈ P.support :=
+      MvPolynomial.mem_support_iff.mpr (fun hz => hc (by simp [hz]))
+    have hi := Polynomial.le_natDegree_of_ne_zero hc
+    rw [← Finsupp.optionElim_some u, Finsupp.weight_optionElim, one_mul]
+    apply (Nat.add_le_add_right hi _).trans
+    simpa only [Finsupp.weight_apply, smul_eq_mul, Nat.mul_comm] using h _ hm
+  · intro h m hm
+    let d := (P.coeff m).natDegree
+    have hc : (P.coeff m).coeff d ≠ 0 :=
+      Polynomial.leadingCoeff_ne_zero.mpr (MvPolynomial.mem_support_iff.mp hm)
+    have hu : m.optionElim d ∈ ((MvPolynomial.optionEquivRight Geom (Fin n)).symm P).support :=
+      MvPolynomial.mem_support_iff.mpr (by rwa [coeff_flatten])
+    have hb := h _ hu
+    rw [Finsupp.weight_optionElim, one_mul] at hb
+    simpa only [Finsupp.weight_apply, smul_eq_mul, Nat.mul_comm] using hb
+theorem differentialWeight_eq : differentialWeight (d := 3) physicalDegree =
+    fun v => v.elim 1 (fun i => physicalDegree - i.val) := by
+  funext v
+  cases v <;> rfl
+section FactorCover
+open MvPolynomial UniqueFactorizationMonoid
+theorem lower_of_anchor (P : Row 4) (hP : P ≠ 0)
+    (hbox : InBox (shape P) ⟨143, 60, 16⟩) (hw : TrueWeightLE P anchorCutoff) :
+    LowerRow (shape P).t (anchorLead P) := by
+  refine ⟨anchorLead_ne hP, ?_, ?_, ?_⟩
+  · have hb := (Euler50GeoLead.lead_degree P hP).trans hbox.1
+    change (anchorLead P).totalDegree + (shape P).t ≤ 143 at hb
+    change (anchorLead P).totalDegree ≤ 143 - (shape P).t
+    omega
+  · have hj := (Euler50GeoLead.lead_index P hP).trans hbox.2.1
+    change indexDegree (anchorLead P) + 3 * (shape P).t ≤ 60 at hj
+    change indexDegree (anchorLead P) ≤ 60 - 3 * (shape P).t
+    omega
+  · intro m hm
+    obtain ⟨u, hu, hc, h⟩ := anchorLead_term P m hm
+    have hle := h (fun i => physicalDegree - i.val)
+    rw [← hc]
+    apply (Nat.add_le_add_left _ _).trans (hw u hu)
+    simpa only [Finsupp.weight_apply, smul_eq_mul, Nat.mul_comm, Fin.val_castSucc] using hle
+theorem factor_small {P f : Row 4} (hP : P ≠ 0)
+    (hbox : InBox (shape P) ⟨143, 60, 16⟩) (hw : TrueWeightLE P anchorCutoff)
+    (hf : Irreducible f) (ht : 0 < (shape f).t) (hd : f ∣ P) : SmallFactor f := by
+  refine ⟨hf, ht, ⟨?_, ?_, ?_⟩, ?_⟩
+  · have h := weightedTotalDegree_le_of_dvd (1 : Fin 4 → ℕ) hd hP
+    rw [weightedTotalDegree_one, weightedTotalDegree_one] at h
+    exact h.trans hbox.1
+  · have h := weightedTotalDegree_le_of_dvd (fun i => i.val) hd hP
+    rw [← indexDegree_eq, ← indexDegree_eq] at h
+    exact h.trans hbox.2.1
+  · have h := weightedTotalDegree_le_of_dvd (Pi.single (3 : Fin 4) 1) hd hP
+    simp only [weightedTotalDegree_piSingle] at h
+    exact h.trans hbox.2.2
+  · let e := MvPolynomial.optionEquivRight Geom (Fin 4)
+    have hd' : e.symm f ∣ e.symm P := _root_.map_dvd e.symm hd
+    have hP' : e.symm P ≠ 0 := fun h => hP (e.symm.injective (h.trans (map_zero _).symm))
+    exact (trueWeight_iff f).mpr
+      ((weightedTotalDegree_le_of_dvd _ hd' hP').trans ((trueWeight_iff P).mp hw))
+end FactorCover
+
+/-- The bounded retained factors still satisfy the stock structural weight cap. -/
+theorem retained_small {f : Row 4} (h : SmallFactor f) (width : (shape f).b ≤ 60) :
+    Low6969Prices.SmallFactor f := by
+  refine ⟨h.1,h.2.1,h.2.2.1,?_⟩
+  intro m hm
+  have old := h.2.2.2 m hm
+  have total := (MvPolynomial.le_totalDegree hm).trans width
+  have weight : (∑ i ∈ m.support, (133378-i.val)*m i) ≤
+      (∑ i ∈ m.support, (133365-i.val)*m i)+13*(∑ i ∈ m.support,m i) := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    have eq : 133378-i.val = (133365-i.val)+13 := by have := i.isLt; omega
+    rw [eq,Nat.add_mul]
+  change (f.coeff m).natDegree + (∑ i ∈ m.support,(133378-i.val)*m i) ≤ 19231169
+  change (f.coeff m).natDegree + (∑ i ∈ m.support,(133365-i.val)*m i) ≤ 19230099 at old
+  change (∑ i ∈ m.support,m i) ≤ 60 at total
+  omega
+
+end
+end LowJoinWeight
+
+end Merged_CP_LowJoinWeight
+
+-- merge9 module Z6969Pack0837
+section Merged_Z6969Pack0837
 
 set_option Elab.async false
 set_option maxRecDepth 50000
@@ -5198,3 +5528,5 @@ end
 
 end Low6969SharedCycleBound
 end Z6969Source2291
+
+end Merged_Z6969Pack0837

@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Z6970H2307LeadingBase
-import ProximityPrize.SubmissionLower.A6966FinalRankBlocks
+import ProximityPrize.SubmissionLower.Z6969Pack0832
 import ProximityPrize.SubmissionLower.Fast075
 set_option Elab.async false
 

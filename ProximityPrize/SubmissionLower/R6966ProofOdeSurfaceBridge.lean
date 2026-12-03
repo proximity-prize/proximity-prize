@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionLower.Z6969Pack0560
 import ProximityPrize.SubmissionLower.Z6969Pack0561
-import ProximityPrize.SubmissionLower.R6966ProofPhysicalHelperTariff
+import ProximityPrize.SubmissionLower.Z6969Pack0526
 import ProximityPrize.SubmissionLower.Z6969Pack0559
 import ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkDegrees
 import ProximityPrize.SubmissionLower.R6966ProofWordSurfacePrice
