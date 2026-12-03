@@ -37,7 +37,7 @@ open Prefix6969Main (Band)
 open Research6969 Research6966
 open scoped Classical BigOperators
 
-abbrev ordinaryNearFee : ℕ := 234329630343844473
+abbrev ordinaryNearFee : ℕ := 234388212751430435
 abbrev ordinaryNearOrd : ℕ := 133994566145700
 abbrev ordinaryNearSeed : ℕ := 1590006772040
 
@@ -45,7 +45,7 @@ abbrev ordinaryNearSeed : ℕ := 1590006772040
 all original helper zeros directly before the ordinary near terminal count. -/
 theorem light_packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2314≤M.overhead.toNat) (hi : M.overhead.toNat≤2411)
+    (lo : 2336≤M.overhead.toNat) (hi : M.overhead.toNat≤2433)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -59,7 +59,7 @@ theorem light_packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
   have prime := Prefix6969MiddleTransfer.prime_of_irred known.1
   have lower := HelperWeightCap.weight_lower phys prime.ne_zero (131071-M.overhead.toNat) (by omega)
   rw [quad,slope] at lower
-  have floor : 257319≤RawPhysicalDegree.weight (131071-M.overhead.toNat)
+  have floor : 257275≤RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw := by omega
   obtain ⟨R,J,C,A,same,pay,ms,mg,mo,covered⟩ := Prefix6969Main.main_prefix F Crt
     Prefix6969MainCases.NearLight0.plan Prefix6969MainCases.NearLight0.valid Band.near
@@ -121,38 +121,38 @@ open PhysicalWindow
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 
-def src1173 : Request := ⟨⟨⟨556,772,170,5648⟩,5255817068544,9968090926⟩,10,3,2,433856,34⟩
-theorem cover1173 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1173) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1174 : Request := ⟨⟨⟨556,772,170,5725⟩,5255817068544,9968090926⟩,10,3,2,434049,33⟩
-theorem cover1174 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1174) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1175 : Request := ⟨⟨⟨556,772,170,5803⟩,5255817068544,9968090926⟩,10,3,2,434235,32⟩
-theorem cover1175 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1175) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1176 : Request := ⟨⟨⟨556,772,170,5882⟩,5255817068544,9968090926⟩,10,3,2,434416,31⟩
-theorem cover1176 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1176) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1177 : Request := ⟨⟨⟨556,772,170,5963⟩,5255817068544,9968090926⟩,10,3,2,434591,30⟩
-theorem cover1177 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1177) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1178 : Request := ⟨⟨⟨556,772,170,6045⟩,5255817068544,9968090926⟩,10,3,2,434759,29⟩
-theorem cover1178 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1178) 2411 2314 [2318, 2333, 2381, 2411] := triangleCover (by decide +kernel)
-def src1179 : Request := ⟨⟨⟨556,772,170,6129⟩,5255817068544,9968090926⟩,10,3,2,434922,28⟩
-theorem cover1179 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1179) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1180 : Request := ⟨⟨⟨556,772,170,6214⟩,5255817068544,9968090926⟩,10,3,2,435079,27⟩
-theorem cover1180 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1180) 2411 2314 [2318, 2333, 2381, 2411] := triangleCover (by decide +kernel)
-def src1181 : Request := ⟨⟨⟨556,772,170,6301⟩,5255817068544,9968090926⟩,10,3,2,435230,26⟩
-theorem cover1181 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1181) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1182 : Request := ⟨⟨⟨556,772,170,6389⟩,5255817068544,9968090926⟩,10,3,2,435375,25⟩
-theorem cover1182 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1182) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1183 : Request := ⟨⟨⟨556,772,170,6477⟩,5255817068544,9968090926⟩,10,3,2,435514,24⟩
-theorem cover1183 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1183) 2411 2314 [2318, 2333, 2381, 2411] := triangleCover (by decide +kernel)
-def src1184 : Request := ⟨⟨⟨556,772,170,6567⟩,5255817068544,9968090926⟩,10,3,2,435648,23⟩
-theorem cover1184 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1184) 2411 2314 [2318, 2333, 2381, 2411] := triangleCover (by decide +kernel)
-def src1185 : Request := ⟨⟨⟨556,772,170,6658⟩,5255817068544,9968090926⟩,10,3,2,435775,22⟩
-theorem cover1185 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1185) 2411 2314 [2318, 2333, 2381, 2411] := triangleCover (by decide +kernel)
-def src1186 : Request := ⟨⟨⟨556,772,170,6751⟩,5255817068544,9968090926⟩,10,3,2,435896,21⟩
-theorem cover1186 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1186) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
-def src1187 : Request := ⟨⟨⟨556,772,170,6844⟩,5255817068544,9968090926⟩,10,3,2,436012,20⟩
-theorem cover1187 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1187) 2411 2314 [2318, 2333, 2381, 2411] := triangleCover (by decide +kernel)
-def src1188 : Request := ⟨⟨⟨556,772,170,6939⟩,5255817068544,9968090926⟩,10,3,2,436121,19⟩
-theorem cover1188 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1188) 2411 2314 [2318, 2334, 2384, 2411] := triangleCover (by decide +kernel)
+def src1173 : Request := ⟨⟨⟨556,772,170,5648⟩,5255817068544,9968090926⟩,10,3,2,433790,34⟩
+theorem cover1173 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1173) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1174 : Request := ⟨⟨⟨556,772,170,5725⟩,5255817068544,9968090926⟩,10,3,2,433983,33⟩
+theorem cover1174 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1174) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1175 : Request := ⟨⟨⟨556,772,170,5803⟩,5255817068544,9968090926⟩,10,3,2,434169,32⟩
+theorem cover1175 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1175) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1176 : Request := ⟨⟨⟨556,772,170,5882⟩,5255817068544,9968090926⟩,10,3,2,434350,31⟩
+theorem cover1176 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1176) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1177 : Request := ⟨⟨⟨556,772,170,5963⟩,5255817068544,9968090926⟩,10,3,2,434525,30⟩
+theorem cover1177 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1177) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1178 : Request := ⟨⟨⟨556,772,170,6045⟩,5255817068544,9968090926⟩,10,3,2,434693,29⟩
+theorem cover1178 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1178) 2433 2336 [2340, 2355, 2403, 2433] := triangleCover (by decide +kernel)
+def src1179 : Request := ⟨⟨⟨556,772,170,6129⟩,5255817068544,9968090926⟩,10,3,2,434856,28⟩
+theorem cover1179 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1179) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1180 : Request := ⟨⟨⟨556,772,170,6214⟩,5255817068544,9968090926⟩,10,3,2,435013,27⟩
+theorem cover1180 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1180) 2433 2336 [2340, 2355, 2403, 2433] := triangleCover (by decide +kernel)
+def src1181 : Request := ⟨⟨⟨556,772,170,6301⟩,5255817068544,9968090926⟩,10,3,2,435164,26⟩
+theorem cover1181 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1181) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1182 : Request := ⟨⟨⟨556,772,170,6389⟩,5255817068544,9968090926⟩,10,3,2,435309,25⟩
+theorem cover1182 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1182) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1183 : Request := ⟨⟨⟨556,772,170,6477⟩,5255817068544,9968090926⟩,10,3,2,435448,24⟩
+theorem cover1183 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1183) 2433 2336 [2340, 2355, 2403, 2433] := triangleCover (by decide +kernel)
+def src1184 : Request := ⟨⟨⟨556,772,170,6567⟩,5255817068544,9968090926⟩,10,3,2,435582,23⟩
+theorem cover1184 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1184) 2433 2336 [2340, 2355, 2403, 2433] := triangleCover (by decide +kernel)
+def src1185 : Request := ⟨⟨⟨556,772,170,6658⟩,5255817068544,9968090926⟩,10,3,2,435709,22⟩
+theorem cover1185 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1185) 2433 2336 [2340, 2355, 2403, 2433] := triangleCover (by decide +kernel)
+def src1186 : Request := ⟨⟨⟨556,772,170,6751⟩,5255817068544,9968090926⟩,10,3,2,435830,21⟩
+theorem cover1186 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1186) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
+def src1187 : Request := ⟨⟨⟨556,772,170,6844⟩,5255817068544,9968090926⟩,10,3,2,435946,20⟩
+theorem cover1187 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1187) 2433 2336 [2340, 2355, 2403, 2433] := triangleCover (by decide +kernel)
+def src1188 : Request := ⟨⟨⟨556,772,170,6939⟩,5255817068544,9968090926⟩,10,3,2,436055,19⟩
+theorem cover1188 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1188) 2433 2336 [2340, 2356, 2406, 2433] := triangleCover (by decide +kernel)
 end Research6969.PhysicalCatalogue
 end Z6969Source0693
 
@@ -206,7 +206,7 @@ theorem valid : plan.Valid := by
   · decide +kernel
   · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 4, 0, 0, 5, 5, 0, 1, 7, 0, 0, 0, 0, 5, 0, 0, 7, 7, 1, 0, 0, 0, 0, 1, 13, 13, 0, 3, 21, 21, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 0, 3, 24, 24] (by decide +kernel)
 
-theorem sources : plan.Sources 2314 (Band.near).last Prefix6969Helper.helperBank 128659 2 19 307353 := by
+theorem sources : plan.Sources 2336 (Band.near).last Prefix6969Helper.helperBank 128637 2 19 307309 := by
   refine ⟨?_, rank154 6844, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1187⟩⟩
   · intro i; fin_cases i
@@ -231,8 +231,8 @@ theorem sources : plan.Sources 2314 (Band.near).last Prefix6969Helper.helperBank
     · exact free212_0
   · unfold HelperSource.WidthGuard; decide +kernel
 
-def price : Pricing := ⟨55/100, 90/100, [333197174, 332700328, 331974128, 332068544, 331551260, 331747343, 331972242, 146240031, 146597514, 146789285, 146522942, 73032174, 73063202, 87065647, 101033294, 108473872, 151195476, 101057369, 233857807], [1033540, 1034902, 1036892, 1036633, 1038051, 1037514, 1036897, 2633709, 2625870, 2621664, 2627505, 5486330, 5483864, 4564307, 3911904, 3631798, 2547563, 3910888, 1581264],
-  ![124136401111740, 1607170869308, 210472026300, 4654567020], 181571188063194285⟩
+def price : Pricing := ⟨55/100, 90/100, [333197174, 332700328, 331974128, 332068544, 331551260, 331747343, 331972242, 146240031, 146597514, 146789285, 146522942, 73032174, 73063202, 87065647, 101033294, 108473872, 151195476, 101057369, 233857807], [1033767, 1035130, 1037121, 1036862, 1038280, 1037743, 1037126, 2634290, 2626449, 2622242, 2628084, 5487540, 5485073, 4565313, 3912767, 3632598, 2548125, 3911750, 1581613],
+  ![124136401111740, 1607170869308, 210472026300, 4654567020], 181616580860210084⟩
 
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
@@ -260,15 +260,15 @@ private theorem pole216 : momentEstimate 1342 302 = 92143933560 := _root_.ZMom.m
 theorem rank216 (u : ℕ) : P3_7_1.BankOK (bank216 u) :=
   P3_7_1.checked (bank216 u) (m:=967) (B:=1342) (J:=302) (N:=27995979907072) (M:=92143933560) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole216
-theorem free216_0 : TransitionSources.Free 2314 76 (bank216 10294) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank216 10294)) 2314 = 12958766186258880 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank216 10294)) 2315 = 22379919391783440 := by decide +kernel
+theorem free216_0 : TransitionSources.Free 2336 76 (bank216 10294) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank216 10294)) 2336 = 35122504994172000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank216 10294)) 2337 = 44543658199696560 := by decide +kernel
   refine ⟨rank216 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free216_1 : TransitionSources.Free 2412 76 (bank216 8567) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank216 8567)) 2412 = 9664011457230816 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank216 8567)) 2413 = 15924736389244032 := by decide +kernel
+theorem free216_1 : TransitionSources.Free 2434 76 (bank216 8567) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank216 8567)) 2434 = 19189055777377248 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank216 8567)) 2435 = 25449780709390464 := by decide +kernel
   refine ⟨rank216 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -328,15 +328,15 @@ private theorem pole230 : momentEstimate 1749 391 = 264101254943 := _root_.ZMom.
 theorem rank230 (u : ℕ) : P3_7_1.BankOK (bank230 u) :=
   P3_7_1.checked (bank230 u) (m:=1258) (B:=1749) (J:=391) (N:=61347730554880) (M:=264101254943) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole230
-theorem free230_0 : TransitionSources.Free 2314 105 (bank230 14067) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 105 (bank230 14067)) 2314 = 45886384533355592 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 105 (bank230 14067)) 2315 = 84173584451305824 := by decide +kernel
+theorem free230_0 : TransitionSources.Free 2336 105 (bank230 14067) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 105 (bank230 14067)) 2336 = 129586983647445176 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 105 (bank230 14067)) 2337 = 167874183565395408 := by decide +kernel
   refine ⟨rank230 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free230_1 : TransitionSources.Free 2412 105 (bank230 11634) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 105 (bank230 11634)) 2412 = 34524736892542000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 105 (bank230 11634)) 2413 = 59651505993466790 := by decide +kernel
+theorem free230_1 : TransitionSources.Free 2434 105 (bank230 11634) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 105 (bank230 11634)) 2434 = 68397086788225780 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 105 (bank230 11634)) 2435 = 93523855889150570 := by decide +kernel
   refine ⟨rank230 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2414,22 +2414,22 @@ set_option autoImplicit false
 
 namespace Research6969.JointRouted
 
-theorem ordWeight_eq (d r : ℕ) (hd : d < 179730) :
+theorem ordWeight_eq (d r : ℕ) (hd : d < 179720) :
     ordWeight d r =
-      (((2 * 262144 * d * r * (179730 - d) + (262144 - d) * 179730 : ℕ)) + 179730 * (179730 - d) - 1) /
-        (179730 * (179730 - d)) + 4 := by
+      (((2 * 262144 * d * r * (179720 - d) + (262144 - d) * 179720 : ℕ)) + 179720 * (179720 - d) - 1) /
+        (179720 * (179720 - d)) + 4 := by
   unfold ordWeight
   rw [show Fintype.card K1.I = 262144 from Fintype.card_fin (2^18)]
   unfold Research6969.MarkedAdaptive.price
-  have hy : ((179730 - d : ℕ) : ℚ) ≠ 0 := by
-    have : 0 < 179730 - d := by omega
+  have hy : ((179720 - d : ℕ) : ℚ) ≠ 0 := by
+    have : 0 < 179720 - d := by omega
     exact_mod_cast this.ne'
-  have : (2 * ((262144 : ℕ) : ℚ) * d / (179730 : ℕ) * r + ((262144 - d : ℕ) : ℚ) / ((179730 - d : ℕ) : ℚ)) =
-      ((2 * 262144 * d * r * (179730 - d) + (262144 - d) * 179730 : ℕ) : ℚ) / ((179730 * (179730 - d) : ℕ) : ℚ) := by
+  have : (2 * ((262144 : ℕ) : ℚ) * d / (179720 : ℕ) * r + ((262144 - d : ℕ) : ℚ) / ((179720 - d : ℕ) : ℚ)) =
+      ((2 * 262144 * d * r * (179720 - d) + (262144 - d) * 179720 : ℕ) : ℚ) / ((179720 * (179720 - d) : ℕ) : ℚ) := by
     push_cast
     field_simp
     ring
-  have hpos : 0 < 179730 * (179730 - d) := Nat.mul_pos (by norm_num) (by omega)
+  have hpos : 0 < 179720 * (179720 - d) := Nat.mul_pos (by norm_num) (by omega)
   rw [this, natCeil_div _ _ hpos]
 
 end Research6969.JointRouted
@@ -2441,16 +2441,16 @@ open Research6969
 lemma (instead of unfolding `Exit.extra` and letting the kernel evaluate `Nat.ceil` over
 `Fintype.card K1.I`) avoids a 14 s kernel evaluation per use. -/
 theorem extra_eq (x : Exit) (band : Prefix6969Main.Band) (rp : Prefix6969Rescue.EarlyPrice)
-    (hd : 131071 + band.last < 179730) :
+    (hd : 131071 + band.last < 179720) :
     x.extra band rp =
       if x.marked then
         (JointLedger.coefficient x.rDegree - rp.credit 1) * x.rWidth + 2 * x.rDegree ^ 2
       else
-        (((2 * 262144 * (131071 + band.last) * rp.seed + 179730 - 1) / 179730 + 4) ^ 2 - rp.credit 0) * x.rDegree +
-          (2 * ((2 * 262144 * (131071 + band.last) * rp.seed + 179730 - 1) / 179730 + 4) *
-              ((((2 * 262144 * (131071 + band.last) * (rp.degree - 1) * (179730 - (131071 + band.last)) +
-                  (262144 - (131071 + band.last)) * 179730 : ℕ)) + 179730 * (179730 - (131071 + band.last)) - 1) /
-                (179730 * (179730 - (131071 + band.last))) + 4) - rp.credit 1) * x.rWidth := by
+        (((2 * 262144 * (131071 + band.last) * rp.seed + 179720 - 1) / 179720 + 4) ^ 2 - rp.credit 0) * x.rDegree +
+          (2 * ((2 * 262144 * (131071 + band.last) * rp.seed + 179720 - 1) / 179720 + 4) *
+              ((((2 * 262144 * (131071 + band.last) * (rp.degree - 1) * (179720 - (131071 + band.last)) +
+                  (262144 - (131071 + band.last)) * 179720 : ℕ)) + 179720 * (179720 - (131071 + band.last)) - 1) /
+                (179720 * (179720 - (131071 + band.last))) + 4) - rp.credit 1) * x.rWidth := by
   unfold Exit.extra
   dsimp only
   rw [JointRouted.seedWeight_eq, JointRouted.ordWeight_eq _ _ hd]

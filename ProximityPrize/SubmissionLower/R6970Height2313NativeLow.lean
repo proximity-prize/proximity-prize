@@ -24,22 +24,22 @@ open Research6966
 
 open _root_.Lower6960.Prefix6969Early (seed threshold lowFee)
 
-private def votes (i : Fin 56) : ℕ := 179730-(threshold i-1-128659)
+private def votes (i : Fin 56) : ℕ := 179720-(threshold i-1-128637)
 private def bad (i : Fin 56) : ℕ := 3*(seed i+p*seed i)
 private def upper (i : Fin 56) : ℕ :=
-  ((262144-179730)*((2*133482-1)*seed i)+179730)^2/(179730-133482)^2
+  ((262144-179720)*((2*133504-1)*seed i)+179720)^2/(179720-133504)^2
 
 private theorem receipt (i : Fin 56) :
     0<votes i ∧ bad i≤lowFee ∧ 262144*upper i≤(lowFee-bad i)*votes i := by
   fin_cases i <;> decide +kernel
 
-private theorem per_node {d : ℕ} (hd : d≤133482) (i : Fin 56) :
-    ((262144-179730)*((2*d-1)*seed i)+(179730-d))^2/(179730-d)^2≤upper i := by
-  have power:(2*d-1)*seed i≤(2*133482-1)*seed i:=Nat.mul_le_mul_right _ (by omega)
-  have top:(262144-179730)*((2*d-1)*seed i)+(179730-d)≤
-      (262144-179730)*((2*133482-1)*seed i)+179730 :=
+private theorem per_node {d : ℕ} (hd : d≤133504) (i : Fin 56) :
+    ((262144-179720)*((2*d-1)*seed i)+(179720-d))^2/(179720-d)^2≤upper i := by
+  have power:(2*d-1)*seed i≤(2*133504-1)*seed i:=Nat.mul_le_mul_right _ (by omega)
+  have top:(262144-179720)*((2*d-1)*seed i)+(179720-d)≤
+      (262144-179720)*((2*133504-1)*seed i)+179720 :=
     Nat.add_le_add (Nat.mul_le_mul_left _ power) (Nat.sub_le ..)
-  have bottom:(179730-133482)^2≤(179730-d)^2:=Nat.pow_le_pow_left (by omega) 2
+  have bottom:(179720-133504)^2≤(179720-d)^2:=Nat.pow_le_pow_left (by omega) 2
   exact (Nat.div_le_div_right (Nat.pow_le_pow_left top 2)).trans
     (Nat.div_le_div_left bottom (by decide))
 
@@ -48,7 +48,7 @@ weight interval directly on the production word family. -/
 theorem count {u del} {M : Model u del} {Γ T : Finset K}
     (F : Family M Γ) (sub : T⊆Γ)
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (lo : 2308≤M.overhead.toNat) (hi : M.overhead.toNat≤2411)
+    (lo : 2330≤M.overhead.toNat) (hi : M.overhead.toNat≤2433)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈T,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
@@ -61,10 +61,10 @@ theorem count {u del} {M : Model u del} {Γ T : Finset K}
   let h := M.overhead.toNat
   let d : ℕ := 131071+h
   let W := RawPhysicalDegree.weight (131071-h) (131071-h-1) phys.raw
-  let v := 179730-(W-(131071-h-1))
+  let v := 179720-(W-(131071-h-1))
   have hp : 0<h := by omega
   have hs : h≤131070 := by omega
-  have hd : d≤133482 := by dsimp [d,h]; omega
+  have hd : d≤133504 := by dsimp [d,h]; omega
   have sw : seed i≤56 := by have := i.isLt; dsimp [seed]; omega
   have nodes (j : I) : (poleProduct D).eval (algebraMap K L (K1.node j))≠0 := by
     rw [poleProduct,eval_mul]
@@ -75,13 +75,13 @@ theorem count {u del} {M : Model u del} {Γ T : Finset K}
     height le_rfl (hd.trans_lt (by decide)) (hd.trans_lt (by decide)) nodes residues root
   rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)] at cnt
   change T.card*v≤bad i*v+262144*
-    (((262144-179730)*((2*d-1)*seed i)+(179730-d))^2/(179730-d)^2) at cnt
+    (((262144-179720)*((2*d-1)*seed i)+(179720-d))^2/(179720-d)^2) at cnt
   have vv : votes i≤v := by
     unfold votes v W
     dsimp [h]
     omega
   obtain ⟨pos,feeFit,paid⟩ := receipt i
-  have bill : 262144*(((262144-179730)*((2*d-1)*seed i)+(179730-d))^2/(179730-d)^2)
+  have bill : 262144*(((262144-179720)*((2*d-1)*seed i)+(179720-d))^2/(179720-d)^2)
       ≤(lowFee-bad i)*v :=
     (Nat.mul_le_mul_left _ (per_node hd i)).trans
       (paid.trans (Nat.mul_le_mul_left _ vv))

@@ -29,8 +29,8 @@ set_option maxHeartbeats 8000000
 
 theorem small_bill (i : Fin 18) :
     ∀ j k : Fin 22, j.val+k.val ≤ 21 →
-      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133384 (seed i))
-      (JointRouted.ordWeight 133384 1) 274779381266040419 j.val k.val := by
+      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133406 (seed i))
+      (JointRouted.ordWeight 133406 1) 274817704529640950 j.val k.val := by
   fin_cases i
   · intro j k h
     exact Research6970.Height2313.Research6969.ExtendedJointBills.bill1
@@ -90,10 +90,10 @@ theorem small_bill (i : Fin 18) :
 theorem reduce {u del} {M : Model u del} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet}
     (i : Fin 18) (P : Pair F Crt G (mainBook i) (rescueBook i))
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (prime : Prime G) (slope : G.natDegree = 1) (degree : 2 ≤ jetDegree G)
     (caps : RowCaps G (Prefix6969Rescue.graphShape 2 (seed i))) :
-    Γ.card≤274779381266040419 ∨ ∃ (f : Equation) (H : Pade.Row SeedField),
+    Γ.card≤274817704529640950 ∨ ∃ (f : Equation) (H : Pade.Row SeedField),
       ProjectedProduct (P.main∪P.rescue) f ∧ 22≤f.natDegree ∧ H.primitive ∧
       H.graphDegree≤TransitionClassification.maxGraph (TransitionClassification.band f.natDegree) ∧
       Pade.Controls (H.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets (P.main∪P.rescue))
@@ -104,15 +104,15 @@ theorem reduce {u del} {M : Model u del} {Γ} {F : Family M Γ}
     by_cases zero : (G.coeff j).coeff k = 0
     · simp [zero]
     · exact (caps j k zero).2.2
-  have phys : 131071+M.overhead ≤ (133384 : ℤ) := by omega
+  have phys : 131071+M.overhead ≤ (133406 : ℤ) := by omega
   have msmall : 41*(mainBook i).seedMass < K1.p := by fin_cases i <;> decide +kernel
   have rsmall : 41*(rescueBook i).seedMass < K1.p := by fin_cases i <;> decide +kernel
   have table : ∀ j k : Fin 22, j.val+k.val ≤ 21 →
-      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133384 (seed i))
-      (JointRouted.ordWeight 133384 (jetDegree G-1)) 274779381266040419 j.val k.val := by
+      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133406 (seed i))
+      (JointRouted.ordWeight 133406 (jetDegree G-1)) 274817704529640950 j.val k.val := by
     simpa only [equal, show 2-1=1 by decide] using small_bill i
   exact Research6970.Height2313.Research6969.TransitionPacket.reduce_singleton P lo (hi.trans (by decide)) prime slope degree (Nat.succ_pos i.val) width
-    (by decide : 0<133384) phys (by decide) (by decide) msmall rsmall table
+    (by decide : 0<133406) phys (by decide) (by decide) msmall rsmall table
 
 
 

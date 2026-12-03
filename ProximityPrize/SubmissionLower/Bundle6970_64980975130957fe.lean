@@ -41,7 +41,7 @@ private theorem leaf3_129:Done (9:Fin 18) ⟨50,63,10,3,129,none⟩:=entire Comp
 private theorem tail3_129 (needed:HighPendingSeed10.Required):Tail (9:Fin 18) 50 63 10 3 129:=leaf3_129
 private theorem leaf3_65:Done (9:Fin 18) ⟨50,63,10,3,65,some 128⟩:=entire CompressedReceipts.cell1543 CompressedReceipts.checked1543
 private theorem tail3_65 (needed:HighPendingSeed10.Required):Tail (9:Fin 18) 50 63 10 3 65:=join (leaf3_65) (tail3_129 needed)
-private theorem pack_R6970Height2313Dispatch0681_leaf3_49:Done (9:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385979 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
+private theorem pack_R6970Height2313Dispatch0681_leaf3_49:Done (9:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385913 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
 private theorem tail3_49 (needed:HighPendingSeed10.Required):Tail (9:Fin 18) 50 63 10 3 49:=join (pack_R6970Height2313Dispatch0681_leaf3_49) (tail3_65 needed)
 private theorem leaf3_41:Done (9:Fin 18) ⟨50,63,10,3,41,some 48⟩:=entire CompressedReceipts.cell1542 CompressedReceipts.checked1542
 private theorem tail3_41 (needed:HighPendingSeed10.Required):Tail (9:Fin 18) 50 63 10 3 41:=join (leaf3_41) (tail3_49 needed)
@@ -306,7 +306,7 @@ private theorem pack_R6970Height2313Dispatch0686_tail2_0 (needed:HighPendingSeed
     entire CompressedReceipts.cell2106 CompressedReceipts.checked2106,
     entire CompressedReceipts.cell2107 CompressedReceipts.checked2107,
     entire CompressedReceipts.cell2108 CompressedReceipts.checked2108⟩
-private theorem pack_R6970Height2313Dispatch0686_leaf3_49:Done (13:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385979 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
+private theorem pack_R6970Height2313Dispatch0686_leaf3_49:Done (13:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385913 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
 private theorem pack_R6970Height2313Dispatch0686_tail3_0 (needed:HighPendingSeed14.Required):Tail (13:Fin 18) 50 63 10 3 0:=
   NormalRoute.tailOfRun [8, 16, 24, 32, 48, 64, 128] ⟨
     PaidRows.c2109,

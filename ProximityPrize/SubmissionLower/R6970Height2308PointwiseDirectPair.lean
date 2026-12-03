@@ -26,8 +26,8 @@ noncomputable section
 theorem normal_prefix_direct {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     {plan : Plan} {x : NormalPrice}
-    {first : ℕ} (S : plan.Sources first 2313) (cert : x.Valid plan)
-    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    {first : ℕ} (S : plan.Sources first 2335) (cert : x.Valid plan)
+    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
@@ -114,19 +114,19 @@ theorem of_rank_pointwise_with_direct_rescue {u del} {M : Model u del} {Γ} (F :
     (mainValid : main.Valid) (mainPrice : mp.Valid main Band.near)
     {first extra low floor : ℕ} {outer : P1_7.Bank}
     {lossCap : ℕ}
-    (mainSource : main.Sources first 2313 outer extra 2 low floor)
+    (mainSource : main.Sources first 2335 outer extra 2 low floor)
     {rescue : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan} {rp : Research6970.Height2313.Lower6960.Prefix6969Rescue.NormalPrice}
-    (rescueSource : rescue.Sources first 2313) (rescuePrice : rp.Valid rescue)
+    (rescueSource : rescue.Sources first 2335) (rescuePrice : rp.Valid rescue)
     (mainBill : Prefix6969Main.RankBill.Pointwise main mp .near lossCap)
     {m r : JointLedger.Book} (checked : RankBoundedNormalBounds main mp rescue (directLedger rp) m r lossCap)
     (firstPos : 0 < first)
-    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G rescue.primeShape)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179720 M.overhead.toNat 10-1)) G)
     (mainDegree : 2 ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
     (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw)

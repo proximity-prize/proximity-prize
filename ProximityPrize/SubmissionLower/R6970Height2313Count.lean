@@ -8,7 +8,7 @@ namespace Research6970.Height2313
 set_option autoImplicit true in
 theorem count {u del} (M : _root_.Lower6960.Far6969RescueGeometry.Model u del) {Γ}
     (F : _root_.Lower6960.Far6969RescueGeometry.Family M Γ)
-    (lo : 2308 ≤ M.overhead) (hi : M.overhead ≤ 2313) : Γ.card ≤ 274779381266040419 :=
+    (lo : 2330 ≤ M.overhead) (hi : M.overhead ≤ 2335) : Γ.card ≤ 274817704529640950 :=
   Research6970.Height2313.Research6969.HighEndpoint.count
     Research6970.Height2313.Research6969.HighTerminal.count
     Research6970.Height2313.Research6969.TransitionPacket.NormalCatalogue.reduce M F lo hi

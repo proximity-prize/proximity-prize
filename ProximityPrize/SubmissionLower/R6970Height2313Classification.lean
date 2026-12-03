@@ -15,12 +15,12 @@ open _root_.Research6969
 open Research6969.TransitionClassification (agreement grade content maxGraph band classify lower_bound)
 
 theorem classify_from2313 {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
-    (lo:2308≤h) (hi:h≤2557) (b:Fin 8) (S:Finset Surface) (live:S.Nonempty)
+    (lo:2330≤h) (hi:h≤2579) (b:Fin 8) (S:Finset Surface) (live:S.Nonempty)
     (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word agreement SpreadCatalogue.shape q)
     {f:Equation} (whole:ProjectedProduct S f) (large:grade b≤f.natDegree) :
     ∃ G:Pade.Row SeedField, G.primitive ∧ G.graphDegree≤maxGraph b ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) (content b) := by
-  by_cases inBand : h ≤ 2313
+  by_cases inBand : h ≤ 2335
   · fin_cases b
     · exact SpreadWide6970.classify22 lo inBand Crt word S live geo pass whole (large.trans' (by decide))
     · exact SpreadWide6970.classify22 lo inBand Crt word S live geo pass whole (large.trans' (by decide))
@@ -38,7 +38,7 @@ theorem classify_from2313 {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
   exact classify Crt word (by omega) hi b S live geo pass whole large
 
 theorem graph_above_twenty_one_from2313 {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
-    (lo:2308≤h) (hi:h≤2557) (S:Finset Surface) (live:S.Nonempty)
+    (lo:2330≤h) (hi:h≤2579) (S:Finset Surface) (live:S.Nonempty)
     (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word agreement SpreadCatalogue.shape q)
     {f:Equation} (whole:ProjectedProduct S f) (large:22≤f.natDegree) :
     ∃ G:Pade.Row SeedField,G.primitive ∧ G.graphDegree≤maxGraph (band f.natDegree) ∧

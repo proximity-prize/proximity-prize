@@ -69,7 +69,7 @@ theorem settle {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G rescue.primeShape)
     (known : PrefixRows.Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179720 M.overhead.toNat 10-1)) G)
     (nonlinear : 2 ≤ jetDegree G)
     (mainDegree : a ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
     (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
@@ -94,7 +94,7 @@ theorem settle {u del} {M : Model u del} {Γ} (F : Family M Γ)
   have ton : ∀γ∈T,∃q∈S,OnSurface F q γ := fun _ h => (mem_filter.mp h).2.2.2
   have rd := cap_nat (rs 0) checks.rDegree
   have rw := cap_nat (rs 1) checks.rWidth
-  have hiAll : M.overhead.toNat≤2557 := hi.trans (by cases band <;> decide)
+  have hiAll : M.overhead.toNat≤2579 := hi.trans (by cases band <;> decide)
   have exit : T.card ≤ Prefix6969Rescue.Invoice.charge B rp.credit+x.extra band rp := by
     cases hm : x.marked
     · have cc : RowCaps G (graphShape rp.degree rp.seed) := rescuePrice.graph_shape ▸ caps
@@ -126,16 +126,16 @@ theorem settle {u del} {M : Model u del} {Γ} (F : Family M Γ)
     · exact Or.inl (mem_union_right _ (mem_filter.mpr ⟨mem,resc⟩))
 
 theorem extra_eq (x : Exit) (band : Prefix6969Main.Band) (rp : Prefix6969Rescue.EarlyPrice)
-    (hd : 131071 + band.last < 179730) :
+    (hd : 131071 + band.last < 179720) :
     x.extra band rp =
       if x.marked then
         (JointLedger.coefficient x.rDegree - rp.credit 1) * x.rWidth + 2 * x.rDegree ^ 2
       else
-        (((2 * 262144 * (131071 + band.last) * rp.seed + 179730 - 1) / 179730 + 4) ^ 2 - rp.credit 0) * x.rDegree +
-          (2 * ((2 * 262144 * (131071 + band.last) * rp.seed + 179730 - 1) / 179730 + 4) *
-              ((((2 * 262144 * (131071 + band.last) * (rp.degree - 1) * (179730 - (131071 + band.last)) +
-                  (262144 - (131071 + band.last)) * 179730 : ℕ)) + 179730 * (179730 - (131071 + band.last)) - 1) /
-                (179730 * (179730 - (131071 + band.last))) + 4) - rp.credit 1) * x.rWidth := by
+        (((2 * 262144 * (131071 + band.last) * rp.seed + 179720 - 1) / 179720 + 4) ^ 2 - rp.credit 0) * x.rDegree +
+          (2 * ((2 * 262144 * (131071 + band.last) * rp.seed + 179720 - 1) / 179720 + 4) *
+              ((((2 * 262144 * (131071 + band.last) * (rp.degree - 1) * (179720 - (131071 + band.last)) +
+                  (262144 - (131071 + band.last)) * 179720 : ℕ)) + 179720 * (179720 - (131071 + band.last)) - 1) /
+                (179720 * (179720 - (131071 + band.last))) + 4) - rp.credit 1) * x.rWidth := by
   unfold Exit.extra
   dsimp only
   rw [JointRouted.seedWeight_eq, JointRouted.ordWeight_eq _ _ hd]
@@ -146,15 +146,15 @@ structure NearCase (a l u w : ℕ) where
   mp : Prefix6969Main.Pricing
   valid : main.Valid
   mainPrice : mp.Valid main Band.near
-  mainSource : main.Sources 2308 2313 Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank 128659 a l w
+  mainSource : main.Sources 2330 2335 Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank 128637 a l w
   rescue : Prefix6969Rescue.Plan
   rp : Prefix6969Rescue.EarlyPrice
-  rescueSource : rescue.Sources 2308 2313
+  rescueSource : rescue.Sources 2330 2335
   rescuePrice : rp.Valid rescue Band.near
   rdegree : rescue.degree=a
   rshape : rescue.primeShape=graphShape a u
   rseed : rescue.seedFloor=l
-  rfloor : rescue.physicalFloor ≤ max w ((131071-2313)*a-1)
+  rfloor : rescue.physicalFloor ≤ max w ((131071-2335)*a-1)
   exit : Exit
   checks : exit.Valid main rescue rp
   mainFee : ℕ
@@ -166,7 +166,7 @@ def NearCase.fee {a l u w} (c : NearCase a l u w) : ℕ :=
 theorem NearCase.run {a l u w : ℕ} (c : NearCase a l u w)
     {u₀ del} {M : Model u₀ del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -186,9 +186,9 @@ theorem NearCase.run {a l u w : ℕ} (c : NearCase a l u w)
       (K1_14_2_2_2_1.seedDegree_le G u).mp upper j i⟩
   have base := HelperWeightCap.weight_lower phys known.1.ne_zero (131071-M.overhead.toNat) (by omega)
   rw [degree, slope] at base
-  have endpoint : 128758 ≤ 131071-M.overhead.toNat := by omega
+  have endpoint : 128736 ≤ 131071-M.overhead.toNat := by omega
   have mul := Nat.mul_le_mul_right a endpoint
-  have nativeFloor : (131071-2313)*a-1 ≤ RawPhysicalDegree.weight
+  have nativeFloor : (131071-2335)*a-1 ≤ RawPhysicalDegree.weight
       (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw := by
     omega
   exact settle F Crt c.valid c.mainPrice c.mainBill c.mainSource c.rescueSource c.rescuePrice

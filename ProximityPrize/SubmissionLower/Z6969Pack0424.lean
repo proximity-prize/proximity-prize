@@ -30,9 +30,77 @@ open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
 
-abbrev agreement : ℕ := 179730
-abbrev wordDegree : ℕ := 133628
+abbrev agreement : ℕ := 179720
+abbrev wordDegree : ℕ := 133650
 abbrev rate := MarkedEvaluation.rate
+
+private theorem node_coefficient_6971 (P : Ordinate) (i : I) (j : ℕ) :
+    ((RetainedCompression.atNode P i).coeff j).natDegree≤(zView P).natDegree := by
+  rw [RetainedCompression.atNode,coeff_map,coe_evalRingHom]
+  exact (CurvatureSquares.node_height ..).trans (CurvatureSquares.coeff_caps P j).2
+
+private theorem root_at_node_6971 {P : Ordinate} {z : L} {S : (Polynomial K)}
+    (mark : MarkedFiber P z (liftPoly S)) (i : I) :
+    ((RetainedCompression.atNode P i).map (evalRingHom z)).eval (algebraMap K L (S.eval (K1.node i)))=0 := by
+  let x := algebraMap K L (K1.node i)
+  have commute : (specialize P z).map (evalRingHom x)=(RetainedCompression.atNode P i).map (evalRingHom z) := by
+    apply Polynomial.ext
+    intro n
+    simp only [specialize,RetainedCompression.atNode,x,coeff_map,coe_mapRingHom,coe_evalRingHom]
+    exact (CurvatureSquares.node_eval (P.coeff n) (algebraMap K L (K1.node i)) z).symm
+  have value : (liftPoly S).eval x=algebraMap K L (S.eval (K1.node i)) := by
+    rw [liftPoly,show x=algebraMap K L (K1.node i) from rfl,Polynomial.eval_map_apply]
+  have h := congrArg (Polynomial.eval x) mark.root
+  have eq := Polynomial.eval_map_apply (f:=evalRingHom x)
+    (p:=specialize P z) (x:=liftPoly S)
+  rw [commute,coe_evalRingHom,value] at eq
+  exact eq.trans (h.trans eval_zero)
+
+private theorem pure_node_price_6971 {w s T} (W : Word 179720 133650 w s T)
+    (z : K → L) (inj : Set.InjOn z (T:Set K)) (P : Ordinate) (irr : Irreducible P)
+    (pos : 0<P.natDegree) (pure : RetainedCompression.PureNodes w P)
+    (marks : ∀ γ∈T, MarkedFiber P (z γ) (liftPoly (s γ))) :
+    T.card≤18*(zView P).natDegree+1 := by
+  classical
+  apply CurvatureVotes.minority_count W (by decide) (Or.inl (by decide +kernel))
+  intro i
+  let Q := RetainedCompression.atNode P i
+  let a := Q.leadingCoeff
+  let g := Q.eval (C (algebraMap K L (w i)))
+  have cn (j : ℕ) : (Q.coeff j).natDegree≤(zView P).natDegree := node_coefficient_6971 P i j
+  have fits : g.natDegree≤(zView P).natDegree := by
+    dsimp only [g]
+    rw [eval_eq_sum,Polynomial.sum_def]
+    apply Polynomial.natDegree_sum_le_of_forall_le
+    intro j _
+    rw [← C_pow]
+    exact (natDegree_mul_C_le ..).trans (cn j)
+  by_cases nonzero : g≠0
+  · left
+    apply (CurvatureSquares.root_count (inj.mono (filter_subset _ _)) g nonzero _).trans fits
+    intro γ hγ
+    obtain ⟨active,hit⟩ := mem_filter.mp hγ
+    have hz := root_at_node_6971 (marks γ active) i
+    have eq := Polynomial.eval_map_apply (f:=evalRingHom (z γ))
+      (p:=Q) (x:=C (algebraMap K L (w i)))
+    rw [coe_evalRingHom,eval_C] at eq
+    rw [hit] at hz
+    exact eq.symm.trans hz
+  · right
+    have qn : Q≠0 := CurvatureSquares.node_ne P irr pos _
+    have an : a≠0 := leadingCoeff_ne_zero.mpr qn
+    apply (CurvatureSquares.root_count (inj.mono (filter_subset _ _)) a an _).trans
+      (by simpa only [a,coeff_natDegree] using cn Q.natDegree)
+    intro γ hγ
+    obtain ⟨active,miss⟩ := mem_filter.mp hγ
+    have hz := root_at_node_6971 (marks γ active) i
+    have packed := pure i (not_ne_iff.mp nonzero)
+    change Q=C a*(Polynomial.X-C (C (algebraMap K L (w i))))^P.natDegree at packed
+    change (Q.map (evalRingHom (z γ))).eval (algebraMap K L ((s γ).eval (K1.node i)))=0 at hz
+    rw [packed,Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow,Polynomial.map_sub,
+      Polynomial.map_X,Polynomial.map_C,eval_mul,eval_pow,eval_sub,eval_X,eval_C,
+      eval_C,coe_evalRingHom,eval_C] at hz
+    exact (mul_eq_zero.mp hz).resolve_right (pow_ne_zero _ (sub_ne_zero.mpr ((algebraMap K L).injective.ne miss)))
 
 theorem rate_mono : Monotone rate := by
   intro e n le
@@ -126,8 +194,8 @@ theorem factor {w : I → K} {s : K → K[X]} {T : Finset K}
       · have irr : Irreducible (view q) := (MulEquiv.irreducible_iff view).mpr qp
         have pos' : 0<(view q).natDegree := by rw [view_y];omega
         have nodes := RetainedLinear.pure_of_geometrically_linear w (view q) irr pos' pure
-        have bound := pure_node_price_6969 (w:=w) (s:=s) (T:=T)
-          ⟨words.distinct, fun j hj=>(words.degree j hj).trans (by decide : wordDegree≤164806), words.hits⟩ label inj (view q) irr pos' nodes mark'
+        have bound := pure_node_price_6971 (w:=w) (s:=s) (T:=T)
+          words label inj (view q) irr pos' nodes mark'
         rw [view_z] at bound
         exact bound.trans (Nat.add_le_add (Nat.mul_le_mul_right _ ((by decide : 18≤rate 3).trans (rate_mono three)))
           (Nat.one_le_iff_ne_zero.mpr (mul_ne_zero (by omega) (by omega))))

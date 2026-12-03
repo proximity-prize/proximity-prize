@@ -49,7 +49,7 @@ theorem produce_allowed {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G rescue.primeShape)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179720 M.overhead.toNat 10-1)) G)
     (mainDegree : a ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
     (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw)

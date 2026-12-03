@@ -568,9 +568,9 @@ open scoped Classical Differential
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1100000
 
-abbrev seedWeight (d U:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179730*U⌉₊+4
-abbrev ordWeight (d r:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179730*r+
-  ((Fintype.card I-d:ℕ):ℚ)/(179730-d:ℕ)⌉₊+4
+abbrev seedWeight (d U:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179720*U⌉₊+4
+abbrev ordWeight (d r:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179720*r+
+  ((Fintype.card I-d:ℕ):ℚ)/(179720-d:ℕ)⌉₊+4
 
 theorem natCeil_div (a b : ℕ) (hb : 0 < b) : ⌈(a : ℚ) / (b : ℚ)⌉₊ = (a + b - 1) / b := by
   have hbq : (0 : ℚ) < b := by exact_mod_cast hb
@@ -592,24 +592,24 @@ theorem natCeil_div (a b : ℕ) (hb : 0 < b) : ⌈(a : ℚ) / (b : ℚ)⌉₊ = 
     omega
 
 theorem seedWeight_eq (d U : ℕ) :
-    seedWeight d U = (2 * 262144 * d * U + 179730 - 1) / 179730 + 4 := by
+    seedWeight d U = (2 * 262144 * d * U + 179720 - 1) / 179720 + 4 := by
   unfold seedWeight
   rw [show Fintype.card K1.I = 262144 from Fintype.card_fin (2^18)]
   unfold Research6969.MarkedAdaptive.price
-  have : (2 * ((262144 : ℕ) : ℚ) * d / (179730 : ℕ) * U) = ((2 * 262144 * d * U : ℕ) : ℚ) / ((179730 : ℕ) : ℚ) := by
+  have : (2 * ((262144 : ℕ) : ℚ) * d / (179720 : ℕ) * U) = ((2 * 262144 * d * U : ℕ) : ℚ) / ((179720 : ℕ) : ℚ) := by
     push_cast; ring
   rw [this, natCeil_div _ _ (by norm_num)]
 
 
 /-- At a regular rescue mark the exclusive polynomial and the graph law
 hold on the same word. Either counting theorem applies to this same set. -/
-theorem invoice_optional {u del} {M:P1.ModelAt 33755 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179730 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2557)
+theorem invoice_optional {u del} {M:P1.ModelAt 33775 u del} {Γ S:Finset K}
+    (F:P1.FamilyAt 179720 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2579)
     {A B:Finset Surface} {f g h:Equation} (main:JointProjection.Product A f)
     (rescue:JointProjection.Product B g) (union:JointProjection.Product (A∪B) h)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179730) (tame:degree<p)
+    (gap:degree<179720) (tame:degree<p)
     (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (grade:h.natDegree<64)
     (smallF:(2*h.natDegree-1)*K1_14_4.seedDegree f<p)
@@ -651,13 +651,13 @@ theorem invoice_optional {u del} {M:P1.ModelAt 33755 u del} {Γ S:Finset K}
   have priceE:=JointMarked.owned_count F (esub.trans sub) hi e prim sep (le'.trans_lt grade) le_rfl
     ((Nat.mul_le_mul (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 le') 1) seed).trans_lt smallG)
     (fun z hz=>(read z e).symm.trans (cell z hz))
-  have fit:179730≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]; decide
+  have fit:179720≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]; decide
   have charged:=regular_equation F (esub.trans sub) enz N gp nonlinear pos width
     ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) phys dp gap fit tame
     (fun z hz=>law z (esub hz) (outside z hz)) (fun z hz=>cell z hz)
     (fun z hz=>regular z (esub hz) (outside z hz))
   have q:=round_price (bad:=0) (g:=e.natDegree) (v:=K1_14_4.seedDegree e) (r:=G.graphDegree-1) (u:=U)
-    (n:=Fintype.card I) (a:=179730) (d:=degree) (by simpa using charged)
+    (n:=Fintype.card I) (a:=179720) (d:=degree) (by simpa using charged)
   simp only [Nat.zero_add] at q
   have priceBoth:=le_min priceE q
   refine ⟨_,_,sum,natDegree_le_of_dvd dvd rescue.primitive.ne_zero,seed,?_⟩
@@ -665,13 +665,13 @@ theorem invoice_optional {u del} {M:P1.ModelAt 33755 u del} {Γ S:Finset K}
   rw [←part,Nat.add_comm E.card]
   exact Nat.add_le_add priceP priceBoth
 
-theorem invoice {u del} {M:P1.ModelAt 33755 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179730 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2557)
+theorem invoice {u del} {M:P1.ModelAt 33775 u del} {Γ S:Finset K}
+    (F:P1.FamilyAt 179720 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2579)
     {A B:Finset Surface} {f g h:Equation} (main:ProjectedProduct A f)
     (rescue:ProjectedProduct B g) (union:ProjectedProduct (A∪B) h)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179730) (tame:degree<p)
+    (gap:degree<179720) (tame:degree<p)
     (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (grade:h.natDegree<64)
     (smallF:(2*h.natDegree-1)*K1_14_4.seedDegree f<p)
@@ -805,115 +805,115 @@ open JointRouted (seedWeight ordWeight)
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1500000
 
-abbrev primary1 : Book := ⟨205786607349302799,5503,126979896095280,1816676828996⟩
-abbrev rescue1 : Book := ⟨34856458124440570,24839,206646633540,208389551481⟩
-theorem seed_price1 : seedWeight 133482 1=389383 := by
+abbrev primary1 : Book := ⟨205838054001140125,5503,126979896095280,1816676828996⟩
+abbrev rescue1 : Book := ⟨34865172238971681,24839,206646633540,208389551481⟩
+theorem seed_price1 : seedWeight 133504 1=389469 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill1 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary1 rescue1 389383 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill1 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary1 rescue1 389469 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary2 : Book := ⟨203627057392393535,5458,126881882836380,1816710589896⟩
-abbrev rescue2 : Book := ⟨33043478944012779,21876,413291143800,215369846589⟩
-theorem seed_price2 : seedWeight 133482 2=778762 := by
+abbrev primary2 : Book := ⟨203677964156741634,5458,126881882836380,1816710589896⟩
+abbrev rescue2 : Book := ⟨33051739813748783,21876,413291143800,215369846589⟩
+theorem seed_price2 : seedWeight 133504 2=778933 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill2 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary2 rescue2 778762 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill2 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary2 rescue2 778933 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary3 : Book := ⟨202030739200029160,5429,126684668343420,1816777241024⟩
-abbrev rescue3 : Book := ⟨31080831599657387,20959,619935654060,216390639020⟩
-theorem seed_price3 : seedWeight 133482 3=1168140 := by
+abbrev primary3 : Book := ⟨202081246884829168,5429,126684668343420,1816777241024⟩
+abbrev rescue3 : Book := ⟨31088601807557302,20959,619935654060,216390639020⟩
+theorem seed_price3 : seedWeight 133504 3=1168398 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill3 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary3 rescue3 1168140 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill3 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary3 rescue3 1168398 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary4 : Book := ⟨200511084029632841,5388,126469137375540,1816850271928⟩
-abbrev rescue4 : Book := ⟨29203605066442791,20046,826579633500,217412440380⟩
-theorem seed_price4 : seedWeight 133482 4=1557519 := by
+abbrev primary4 : Book := ⟨200561211800640250,5388,126469137375540,1816850271928⟩
+abbrev rescue4 : Book := ⟨29210905967709402,20046,826579633500,217412440380⟩
+theorem seed_price4 : seedWeight 133504 4=1557862 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill4 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary4 rescue4 1557519 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill4 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary4 rescue4 1557862 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary5 : Book := ⟨199176348375005480,5350,126245256078240,1816926490928⟩
-abbrev rescue5 : Book := ⟨27507301354127021,17929,1033224143760,218435218305⟩
-theorem seed_price5 : seedWeight 133482 5=1946897 := by
+abbrev primary5 : Book := ⟨199226142462099232,5350,126245256078240,1816926490928⟩
+abbrev rescue5 : Book := ⟨27514178179465553,17929,1033224143760,218435218305⟩
+theorem seed_price5 : seedWeight 133504 5=1947327 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill5 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary5 rescue5 1946897 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill5 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary5 rescue5 1947327 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary6 : Book := ⟨197589459237142777,5312,126021374780940,1817002709928⟩
-abbrev rescue6 : Book := ⟨25709075698271047,17082,1239868654020,219459008444⟩
-theorem seed_price6 : seedWeight 133482 6=2336276 := by
+abbrev primary6 : Book := ⟨197638856601952063,5312,126021374780940,1817002709928⟩
+abbrev rescue6 : Book := ⟨25715502967195615,17082,1239868654020,219459008444⟩
+theorem seed_price6 : seedWeight 133504 6=2336791 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill6 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary6 rescue6 2336276 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill6 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary6 rescue6 2336791 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary7 : Book := ⟨196411447952779468,5274,125801717218380,1817077186896⟩
-abbrev rescue7 : Book := ⟨26081428904694984,16728,1446513164280,220786655515⟩
-theorem seed_price7 : seedWeight 133482 7=2725655 := by
+abbrev primary7 : Book := ⟨196460550814767663,5274,125801717218380,1817077186896⟩
+abbrev rescue7 : Book := ⟨26087949261921158,16728,1446513164280,220786655515⟩
+theorem seed_price7 : seedWeight 133504 7=2726255 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill7 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary7 rescue7 2725655 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill7 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary7 rescue7 2726255 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary8 : Book := ⟨195199211400478228,5237,125582060186640,1817151668048⟩
-abbrev rescue8 : Book := ⟨22562095260867864,16463,1653157143720,221547035032⟩
-theorem seed_price8 : seedWeight 133482 8=3115033 := by
+abbrev primary8 : Book := ⟨195248011203328348,5237,125582060186640,1817151668048⟩
+abbrev rescue8 : Book := ⟨22567735784683081,16463,1653157143720,221547035032⟩
+theorem seed_price8 : seedWeight 133504 8=3115720 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill8 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary8 rescue8 3115033 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill8 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary8 rescue8 3115720 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary9 : Book := ⟨193333885834127928,5200,125364515287680,1817225811096⟩
-abbrev rescue9 : Book := ⟨22436662858301116,16521,1859801653980,223132847495⟩
-theorem seed_price9 : seedWeight 133482 9=3504412 := by
+abbrev primary9 : Book := ⟨193382219305586460,5200,125364515287680,1817225811096⟩
+abbrev rescue9 : Book := ⟨22442272024015692,16521,1859801653980,223132847495⟩
+theorem seed_price9 : seedWeight 133504 9=3505184 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill9 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary9 rescue9 3504412 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill9 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary9 rescue9 3505184 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary10 : Book := ⟨191993281415171292,5164,125149081990680,1817299081036⟩
-abbrev rescue10 : Book := ⟨19762041271603195,14832,2066446164240,225057901428⟩
-theorem seed_price10 : seedWeight 133482 10=3893790 := by
+abbrev primary10 : Book := ⟨192041279735525085,5164,125149081990680,1817299081036⟩
+abbrev rescue10 : Book := ⟨19766981781921096,14832,2066446164240,225057901428⟩
+theorem seed_price10 : seedWeight 133504 10=3894649 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill10 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary10 rescue10 3893790 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill10 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary10 rescue10 3894649 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary11 : Book := ⟨191210590053437783,5128,124935761357280,1817371486236⟩
-abbrev rescue11 : Book := ⟨19513314941434316,13578,2273090674500,228059351000⟩
-theorem seed_price11 : seedWeight 133482 11=4283169 := by
+abbrev primary11 : Book := ⟨191258392700951143,5128,124935761357280,1817371486236⟩
+abbrev rescue11 : Book := ⟨19518193270169675,13578,2273090674500,228059351000⟩
+theorem seed_price11 : seedWeight 133504 11=4284113 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill11 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary11 rescue11 4283169 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill11 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary11 rescue11 4284113 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary12 : Book := ⟨189920062983760142,5092,124722440193060,1817443887252⟩
-abbrev rescue12 : Book := ⟨17511042678032626,12216,2479734653940,230005811000⟩
-theorem seed_price12 : seedWeight 133482 12=4672547 := by
+abbrev primary12 : Book := ⟨189967542999506083,5092,124722440193060,1817443887252⟩
+abbrev rescue12 : Book := ⟨17515420438702135,12216,2479734653940,230005811000⟩
+theorem seed_price12 : seedWeight 133504 12=4673578 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill12 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary12 rescue12 4672547 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill12 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary12 rescue12 4673578 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary13 : Book := ⟨188702832136578163,5056,124511231692440,1817515423528⟩
-abbrev rescue13 : Book := ⟨15289619798520233,12070,2686379164200,230580796490⟩
-theorem seed_price13 : seedWeight 133482 13=5061926 := by
+abbrev primary13 : Book := ⟨188750007844612308,5056,124511231692440,1817515423528⟩
+abbrev rescue13 : Book := ⟨15293442203469864,12070,2686379164200,230580796490⟩
+theorem seed_price13 : seedWeight 133504 13=5063042 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill13 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary13 rescue13 5061926 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill13 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary13 rescue13 5063042 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary14 : Book := ⟨186699331201095497,5028,124287098786460,1817591782592⟩
-abbrev rescue14 : Book := ⟨14871135711312628,10854,2893023674460,233898741000⟩
-theorem seed_price14 : seedWeight 133482 14=5451305 := by
+abbrev primary14 : Book := ⟨186746006033895771,5028,124287098786460,1817591782592⟩
+abbrev rescue14 : Book := ⟨14874853495240457,10854,2893023674460,233898741000⟩
+theorem seed_price14 : seedWeight 133504 14=5452506 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill14 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary14 rescue14 5451305 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill14 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary14 rescue14 5452506 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary15 : Book := ⟨186340940017700043,4992,124198287823080,1817621639236⟩
-abbrev rescue15 : Book := ⟨13114889771632282,9781,3099668184720,235845206000⟩
-theorem seed_price15 : seedWeight 133482 15=5840683 := by
+abbrev primary15 : Book := ⟨186387525252704469,4992,124198287823080,1817621639236⟩
+abbrev rescue15 : Book := ⟨13118168494075191,9781,3099668184720,235845206000⟩
+theorem seed_price15 : seedWeight 133504 15=5841971 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill15 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary15 rescue15 5840683 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill15 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary15 rescue15 5841971 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary16 : Book := ⟨185248783257479838,4956,124136252482140,1817642785728⟩
-abbrev rescue16 : Book := ⟨11570820812603638,8833,3306312164160,237791666000⟩
-theorem seed_price16 : seedWeight 133482 16=6230062 := by
+abbrev primary16 : Book := ⟨185295095453294208,4956,124136252482140,1817642785728⟩
+abbrev rescue16 : Book := ⟨11573713517806789,8833,3306312164160,237791666000⟩
+theorem seed_price16 : seedWeight 133504 16=6231435 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill16 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary16 rescue16 6230062 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill16 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary16 rescue16 6231435 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary17 : Book := ⟨182998256555064463,4921,124074217672020,1817663936404⟩
-abbrev rescue17 : Book := ⟨10978694466497497,7996,3512956674420,239738131000⟩
-theorem seed_price17 : seedWeight 133482 17=6619440 := by
+abbrev primary17 : Book := ⟨183044006119203230,4921,124074217672020,1817663936404⟩
+abbrev rescue17 : Book := ⟨10981439140114122,7996,3512956674420,239738131000⟩
+theorem seed_price17 : seedWeight 133504 17=6620900 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill17 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary17 rescue17 6619440 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill17 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary17 rescue17 6620900 389472 274817704529640950 i.val j.val := by decide +kernel
 
-abbrev primary18 : Book := ⟨182731348849387046,4886,124013461076460,1817684545752⟩
-abbrev rescue18 : Book := ⟨9264026684615287,7257,3719601184680,241684596000⟩
-theorem seed_price18 : seedWeight 133482 18=7008819 := by
+abbrev primary18 : Book := ⟨182777031686599393,4886,124013461076460,1817684545752⟩
+abbrev rescue18 : Book := ⟨9266342691286441,7257,3719601184680,241684596000⟩
+theorem seed_price18 : seedWeight 133504 18=7010364 := by
   rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill18 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary18 rescue18 7008819 389386 274779381266040419 i.val j.val := by decide +kernel
+theorem bill18 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary18 rescue18 7010364 389472 274817704529640950 i.val j.val := by decide +kernel
 
-theorem ordinate_price : ordWeight 133482 1=389386 := by
+theorem ordinate_price : ordWeight 133504 1=389472 := by
   unfold ordWeight MarkedAdaptive.price
   rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18)]
   decide +kernel
@@ -928,58 +928,58 @@ open JointLedger
 set_option maxHeartbeats 0
 set_option maxRecDepth 10000
 
-theorem bill1:∀ i j:Fin 22,i.val+j.val≤21→Pass SmallCertificates.primary1 SmallCertificates.rescue1 389383 389386 274779381266040419 i.val j.val:=by
+theorem bill1:∀ i j:Fin 22,i.val+j.val≤21→Pass SmallCertificates.primary1 SmallCertificates.rescue1 389469 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=21) (by decide +kernel)
 
-theorem bill2:∀ i j:Fin 23,i.val+j.val≤22→Pass SmallCertificates.primary2 SmallCertificates.rescue2 778762 389386 274779381266040419 i.val j.val:=by
+theorem bill2:∀ i j:Fin 23,i.val+j.val≤22→Pass SmallCertificates.primary2 SmallCertificates.rescue2 778933 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=22) (by decide +kernel)
 
-theorem bill3:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary3 SmallCertificates.rescue3 1168140 389386 274779381266040419 i.val j.val:=by
+theorem bill3:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary3 SmallCertificates.rescue3 1168398 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=23) (by decide +kernel)
 
-theorem bill4:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary4 SmallCertificates.rescue4 1557519 389386 274779381266040419 i.val j.val:=by
+theorem bill4:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary4 SmallCertificates.rescue4 1557862 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=23) (by decide +kernel)
 
-theorem bill5:∀ i j:Fin 25,i.val+j.val≤24→Pass SmallCertificates.primary5 SmallCertificates.rescue5 1946897 389386 274779381266040419 i.val j.val:=by
+theorem bill5:∀ i j:Fin 25,i.val+j.val≤24→Pass SmallCertificates.primary5 SmallCertificates.rescue5 1947327 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=24) (by decide +kernel)
 
-theorem bill6:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary6 SmallCertificates.rescue6 2336276 389386 274779381266040419 i.val j.val:=by
+theorem bill6:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary6 SmallCertificates.rescue6 2336791 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=25) (by decide +kernel)
 
-theorem bill7:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary7 SmallCertificates.rescue7 2725655 389386 274779381266040419 i.val j.val:=by
+theorem bill7:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary7 SmallCertificates.rescue7 2726255 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=25) (by decide +kernel)
 
-theorem bill8:∀ i j:Fin 27,i.val+j.val≤26→Pass SmallCertificates.primary8 SmallCertificates.rescue8 3115033 389386 274779381266040419 i.val j.val:=by
+theorem bill8:∀ i j:Fin 27,i.val+j.val≤26→Pass SmallCertificates.primary8 SmallCertificates.rescue8 3115720 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=26) (by decide +kernel)
 
-theorem bill9:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary9 SmallCertificates.rescue9 3504412 389386 274779381266040419 i.val j.val:=by
+theorem bill9:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary9 SmallCertificates.rescue9 3505184 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=27) (by decide +kernel)
 
-theorem bill10:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary10 SmallCertificates.rescue10 3893790 389386 274779381266040419 i.val j.val:=by
+theorem bill10:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary10 SmallCertificates.rescue10 3894649 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=27) (by decide +kernel)
 
-theorem bill11:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary11 SmallCertificates.rescue11 4283169 389386 274779381266040419 i.val j.val:=by
+theorem bill11:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary11 SmallCertificates.rescue11 4284113 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=28) (by decide +kernel)
 
-theorem bill12:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary12 SmallCertificates.rescue12 4672547 389386 274779381266040419 i.val j.val:=by
+theorem bill12:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary12 SmallCertificates.rescue12 4673578 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=28) (by decide +kernel)
 
-theorem bill13:∀ i j:Fin 30,i.val+j.val≤29→Pass SmallCertificates.primary13 SmallCertificates.rescue13 5061926 389386 274779381266040419 i.val j.val:=by
+theorem bill13:∀ i j:Fin 30,i.val+j.val≤29→Pass SmallCertificates.primary13 SmallCertificates.rescue13 5063042 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=29) (by decide +kernel)
 
-theorem bill14:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary14 SmallCertificates.rescue14 5451305 389386 274779381266040419 i.val j.val:=by
+theorem bill14:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary14 SmallCertificates.rescue14 5452506 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=30) (by decide +kernel)
 
-theorem bill15:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary15 SmallCertificates.rescue15 5840683 389386 274779381266040419 i.val j.val:=by
+theorem bill15:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary15 SmallCertificates.rescue15 5841971 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=30) (by decide +kernel)
 
-theorem bill16:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary16 SmallCertificates.rescue16 6230062 389386 274779381266040419 i.val j.val:=by
+theorem bill16:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary16 SmallCertificates.rescue16 6231435 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=31) (by decide +kernel)
 
-theorem bill17:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary17 SmallCertificates.rescue17 6619440 389386 274779381266040419 i.val j.val:=by
+theorem bill17:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary17 SmallCertificates.rescue17 6620900 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=31) (by decide +kernel)
 
-theorem bill18:∀ i j:Fin 33,i.val+j.val≤32→Pass SmallCertificates.primary18 SmallCertificates.rescue18 7008819 389386 274779381266040419 i.val j.val:=by
+theorem bill18:∀ i j:Fin 33,i.val+j.val≤32→Pass SmallCertificates.primary18 SmallCertificates.rescue18 7010364 389472 274817704529640950 i.val j.val:=by
   exact GradeTable.checked (n:=32) (by decide +kernel)
 
 end Research6969.ExtendedJointBills

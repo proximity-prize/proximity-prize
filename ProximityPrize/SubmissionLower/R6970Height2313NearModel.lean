@@ -59,11 +59,11 @@ choose between the native light/ordinary, early, and normal packets. -/
 theorem route_using
     (choose : ∀ (a : Fin 6) (j : Fin 56), UniformAllowed (a.val+2) (seed j) →
       ∃ l u w : ℕ, l≤seed j ∧ seed j≤u ∧
-        w≤(if a.val=0 then threshold j else (a.val+2)*128758-1) ∧
+        w≤(if a.val=0 then threshold j else (a.val+2)*128736-1) ∧
         ∃ c : NearCase (a.val+2) l u w, c.uniform)
     {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     Nonempty (Outcome F Crt) := by
@@ -111,7 +111,7 @@ theorem route_using
       exact ⟨.normal i G prime slope quad.ge shape ise.symm P mr rr⟩
     by_cases seed19 : seedDegree G=19
     · have j19 : j=(18:Fin 56) := by apply Fin.ext; dsimp [j]; omega
-      have physical : 307353≤W := by rw [j19] at enough; exact enough
+      have physical : 307309≤W := by rw [j19] at enough; exact enough
       obtain ⟨P⟩ := NearSavedQuadraticSingletons0.data.run F Crt lo hi noPole residues
         phys common slope quad (by decide) seed19.ge seed19.le physical
       rw [NearSavedQuadraticSingletons0.fee_exact] at P
@@ -145,13 +145,13 @@ theorem route_using
       exact ⟨.ordinary P⟩
     · exact high quad (Nat.le_of_not_gt low)
   by_cases cubic : jetDegree G=3 ∧ 41≤seedDegree G
-  · have fw : 385979≤W := by have t:=floor; change jetDegree G*128758-1≤W at t; rw [cubic.1] at t; omega
+  · have fw : 385913≤W := by have t:=floor; change jetDegree G*128736-1≤W at t; rw [cubic.1] at t; omega
     obtain ⟨P⟩ := NearSavedRepricedHelperCases0.data.run F Crt lo hi noPole residues phys common slope
       cubic.1 (by decide) cubic.2 sm fw
     rw [NearSavedRepricedHelperCases0.fee_exact] at P
     exact ⟨.cubicWide P⟩
   by_cases quintic : jetDegree G=5 ∧ 26≤seedDegree G ∧ seedDegree G≤40
-  · have fw : 643299≤W := by have t:=floor; change jetDegree G*128758-1≤W at t; rw [quintic.1] at t; omega
+  · have fw : 643189≤W := by have t:=floor; change jetDegree G*128736-1≤W at t; rw [quintic.1] at t; omega
     obtain ⟨P⟩ := NearSavedRepricedHelperCases1.data.run F Crt lo hi noPole residues phys common slope
       quintic.1 (by decide) quintic.2.1 quintic.2.2 fw
     rw [NearSavedRepricedHelperCases1.fee_exact] at P

@@ -17,39 +17,39 @@ namespace Research6969.PairReceipts
 open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
-def cell6660:PairCell.Row:=⟨50,50,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩
+def cell6660:PairCell.Row:=⟨50,50,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩
 theorem check6660:ThreeRule.check cell6660 (2:Fin 18)=true:=by decide +kernel
-def cell6661:PairCell.Row:=⟨50,50,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
+def cell6661:PairCell.Row:=⟨50,50,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
 theorem check6661:ThreeRule.check cell6661 (2:Fin 18)=true:=by decide +kernel
-def cell6662:PairCell.Row:=⟨50,50,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6662:PairCell.Row:=⟨50,50,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6662:ThreeRule.check cell6662 (2:Fin 18)=true:=by decide +kernel
-def cell6663:PairCell.Row:=⟨50,50,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6663:PairCell.Row:=⟨50,50,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6663:ThreeRule.check cell6663 (2:Fin 18)=true:=by decide +kernel
-def cell6664:PairCell.Row:=⟨50,50,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6664:PairCell.Row:=⟨50,50,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6664:ThreeRule.check cell6664 (2:Fin 18)=true:=by decide +kernel
 private def rows6665 : List StockPairs.Receipt := [
-  ⟨⟨51,51,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨51,51,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩]
+  ⟨⟨51,51,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨51,51,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩]
 private theorem paid6665 : StockPairs.checked rows6665 = true := by decide +kernel
 theorem route6665 (i : Fin 11) : (rows6665.get i).Done :=
   StockPairs.doneAt paid6665 i
 
-def cell6676:PairCell.Row:=⟨51,51,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
+def cell6676:PairCell.Row:=⟨51,51,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
 theorem check6676:ThreeRule.check cell6676 (2:Fin 18)=true:=by decide +kernel
-def cell6677:PairCell.Row:=⟨51,51,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6677:PairCell.Row:=⟨51,51,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6677:ThreeRule.check cell6677 (2:Fin 18)=true:=by decide +kernel
-def cell6678:PairCell.Row:=⟨51,51,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6678:PairCell.Row:=⟨51,51,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6678:ThreeRule.check cell6678 (2:Fin 18)=true:=by decide +kernel
-def cell6679:PairCell.Row:=⟨51,51,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6679:PairCell.Row:=⟨51,51,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6679:ThreeRule.check cell6679 (2:Fin 18)=true:=by decide +kernel
 end Research6969.PairReceipts
 end Z6969Source2807
@@ -62,33 +62,33 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6680 : List StockPairs.Receipt := [
-  ⟨⟨52,52,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨52,52,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩]
+  ⟨⟨52,52,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨52,52,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩]
 private theorem paid6680 : StockPairs.checked rows6680 = true := by decide +kernel
 theorem route6680 (i : Fin 16) : (rows6680.get i).Done :=
   StockPairs.doneAt paid6680 i
 
-def cell6691:PairCell.Row:=⟨52,52,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
+def cell6691:PairCell.Row:=⟨52,52,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
 theorem check6691:ThreeRule.check cell6691 (2:Fin 18)=true:=by decide +kernel
-def cell6692:PairCell.Row:=⟨52,52,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6692:PairCell.Row:=⟨52,52,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6692:ThreeRule.check cell6692 (2:Fin 18)=true:=by decide +kernel
-def cell6693:PairCell.Row:=⟨52,52,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6693:PairCell.Row:=⟨52,52,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6693:ThreeRule.check cell6693 (2:Fin 18)=true:=by decide +kernel
-def cell6694:PairCell.Row:=⟨52,52,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6694:PairCell.Row:=⟨52,52,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6694:ThreeRule.check cell6694 (2:Fin 18)=true:=by decide +kernel
 
 end Research6969.PairReceipts
@@ -102,33 +102,33 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6700 : List StockPairs.Receipt := [
-  ⟨⟨53,53,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨53,53,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨54,54,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩]
+  ⟨⟨53,53,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨53,53,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨54,54,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩]
 private theorem paid6700 : StockPairs.checked rows6700 = true := by decide +kernel
 theorem route6700 (i : Fin 16) : (rows6700.get i).Done :=
   StockPairs.doneAt paid6700 i
 
-def cell6706:PairCell.Row:=⟨53,53,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
+def cell6706:PairCell.Row:=⟨53,53,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
 theorem check6706:ThreeRule.check cell6706 (2:Fin 18)=true:=by decide +kernel
-def cell6707:PairCell.Row:=⟨53,53,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6707:PairCell.Row:=⟨53,53,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6707:ThreeRule.check cell6707 (2:Fin 18)=true:=by decide +kernel
-def cell6708:PairCell.Row:=⟨53,53,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6708:PairCell.Row:=⟨53,53,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6708:ThreeRule.check cell6708 (2:Fin 18)=true:=by decide +kernel
-def cell6709:PairCell.Row:=⟨53,53,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6709:PairCell.Row:=⟨53,53,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6709:ThreeRule.check cell6709 (2:Fin 18)=true:=by decide +kernel
 
 end Research6969.PairReceipts
@@ -142,37 +142,37 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6720 : List StockPairs.Receipt := [
-  ⟨⟨54,54,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨55,55,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩]
+  ⟨⟨54,54,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨55,55,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩]
 private theorem paid6720 : StockPairs.checked rows6720 = true := by decide +kernel
 theorem route6720 (i : Fin 12) : (rows6720.get i).Done :=
   StockPairs.doneAt paid6720 i
-def cell6721:PairCell.Row:=⟨54,54,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
+def cell6721:PairCell.Row:=⟨54,54,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
 theorem check6721:ThreeRule.check cell6721 (2:Fin 18)=true:=by decide +kernel
-def cell6722:PairCell.Row:=⟨54,54,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6722:PairCell.Row:=⟨54,54,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6722:ThreeRule.check cell6722 (2:Fin 18)=true:=by decide +kernel
-def cell6723:PairCell.Row:=⟨54,54,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6723:PairCell.Row:=⟨54,54,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6723:ThreeRule.check cell6723 (2:Fin 18)=true:=by decide +kernel
-def cell6724:PairCell.Row:=⟨54,54,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6724:PairCell.Row:=⟨54,54,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6724:ThreeRule.check cell6724 (2:Fin 18)=true:=by decide +kernel
 
-def cell6736:PairCell.Row:=⟨55,55,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
+def cell6736:PairCell.Row:=⟨55,55,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩
 theorem check6736:ThreeRule.check cell6736 (2:Fin 18)=true:=by decide +kernel
-def cell6737:PairCell.Row:=⟨55,55,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6737:PairCell.Row:=⟨55,55,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6737:ThreeRule.check cell6737 (2:Fin 18)=true:=by decide +kernel
-def cell6738:PairCell.Row:=⟨55,55,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6738:PairCell.Row:=⟨55,55,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6738:ThreeRule.check cell6738 (2:Fin 18)=true:=by decide +kernel
-def cell6739:PairCell.Row:=⟨55,55,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6739:PairCell.Row:=⟨55,55,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6739:ThreeRule.check cell6739 (2:Fin 18)=true:=by decide +kernel
 end Research6969.PairReceipts
 end Z6969Source2810
@@ -185,32 +185,32 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6740 : List StockPairs.Receipt := [
-  ⟨⟨56,56,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨56,56,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩]
+  ⟨⟨56,56,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨56,56,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩]
 private theorem paid6740 : StockPairs.checked rows6740 = true := by decide +kernel
 theorem route6740 (i : Fin 17) : (rows6740.get i).Done :=
   StockPairs.doneAt paid6740 i
 
-def cell6752:PairCell.Row:=⟨56,56,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6752:PairCell.Row:=⟨56,56,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6752:ThreeRule.check cell6752 (2:Fin 18)=true:=by decide +kernel
-def cell6753:PairCell.Row:=⟨56,56,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6753:PairCell.Row:=⟨56,56,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6753:ThreeRule.check cell6753 (2:Fin 18)=true:=by decide +kernel
-def cell6754:PairCell.Row:=⟨56,56,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6754:PairCell.Row:=⟨56,56,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6754:ThreeRule.check cell6754 (2:Fin 18)=true:=by decide +kernel
 
 end Research6969.PairReceipts
@@ -224,32 +224,32 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6760 : List StockPairs.Receipt := [
-  ⟨⟨57,57,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨57,57,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩]
+  ⟨⟨57,57,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨57,57,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩]
 private theorem paid6760 : StockPairs.checked rows6760 = true := by decide +kernel
 theorem route6760 (i : Fin 17) : (rows6760.get i).Done :=
   StockPairs.doneAt paid6760 i
 
-def cell6767:PairCell.Row:=⟨57,57,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6767:PairCell.Row:=⟨57,57,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6767:ThreeRule.check cell6767 (2:Fin 18)=true:=by decide +kernel
-def cell6768:PairCell.Row:=⟨57,57,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6768:PairCell.Row:=⟨57,57,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6768:ThreeRule.check cell6768 (2:Fin 18)=true:=by decide +kernel
-def cell6769:PairCell.Row:=⟨57,57,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6769:PairCell.Row:=⟨57,57,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6769:ThreeRule.check cell6769 (2:Fin 18)=true:=by decide +kernel
 
 end Research6969.PairReceipts
@@ -263,36 +263,36 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6780 : List StockPairs.Receipt := [
-  ⟨⟨58,58,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨58,58,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨59,59,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩]
+  ⟨⟨58,58,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨58,58,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨59,59,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩]
 private theorem paid6780 : StockPairs.checked rows6780 = true := by decide +kernel
 theorem route6780 (i : Fin 14) : (rows6780.get i).Done :=
   StockPairs.doneAt paid6780 i
 
-def cell6782:PairCell.Row:=⟨58,58,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6782:PairCell.Row:=⟨58,58,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6782:ThreeRule.check cell6782 (2:Fin 18)=true:=by decide +kernel
-def cell6783:PairCell.Row:=⟨58,58,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6783:PairCell.Row:=⟨58,58,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6783:ThreeRule.check cell6783 (2:Fin 18)=true:=by decide +kernel
-def cell6784:PairCell.Row:=⟨58,58,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6784:PairCell.Row:=⟨58,58,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6784:ThreeRule.check cell6784 (2:Fin 18)=true:=by decide +kernel
 
-def cell6797:PairCell.Row:=⟨59,59,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6797:PairCell.Row:=⟨59,59,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6797:ThreeRule.check cell6797 (2:Fin 18)=true:=by decide +kernel
-def cell6798:PairCell.Row:=⟨59,59,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6798:PairCell.Row:=⟨59,59,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6798:ThreeRule.check cell6798 (2:Fin 18)=true:=by decide +kernel
-def cell6799:PairCell.Row:=⟨59,59,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6799:PairCell.Row:=⟨59,59,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6799:ThreeRule.check cell6799 (2:Fin 18)=true:=by decide +kernel
 end Research6969.PairReceipts
 end Z6969Source2813
@@ -305,32 +305,32 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6800 : List StockPairs.Receipt := [
-  ⟨⟨60,60,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨60,60,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩]
+  ⟨⟨60,60,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨60,60,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩]
 private theorem paid6800 : StockPairs.checked rows6800 = true := by decide +kernel
 theorem route6800 (i : Fin 17) : (rows6800.get i).Done :=
   StockPairs.doneAt paid6800 i
 
-def cell6812:PairCell.Row:=⟨60,60,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6812:PairCell.Row:=⟨60,60,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6812:ThreeRule.check cell6812 (2:Fin 18)=true:=by decide +kernel
-def cell6813:PairCell.Row:=⟨60,60,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6813:PairCell.Row:=⟨60,60,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6813:ThreeRule.check cell6813 (2:Fin 18)=true:=by decide +kernel
-def cell6814:PairCell.Row:=⟨60,60,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6814:PairCell.Row:=⟨60,60,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6814:ThreeRule.check cell6814 (2:Fin 18)=true:=by decide +kernel
 
 end Research6969.PairReceipts
@@ -344,32 +344,32 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6820 : List StockPairs.Receipt := [
-  ⟨⟨61,61,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨61,61,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩]
+  ⟨⟨61,61,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨61,61,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩]
 private theorem paid6820 : StockPairs.checked rows6820 = true := by decide +kernel
 theorem route6820 (i : Fin 17) : (rows6820.get i).Done :=
   StockPairs.doneAt paid6820 i
 
-def cell6827:PairCell.Row:=⟨61,61,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6827:PairCell.Row:=⟨61,61,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6827:ThreeRule.check cell6827 (2:Fin 18)=true:=by decide +kernel
-def cell6828:PairCell.Row:=⟨61,61,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6828:PairCell.Row:=⟨61,61,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6828:ThreeRule.check cell6828 (2:Fin 18)=true:=by decide +kernel
-def cell6829:PairCell.Row:=⟨61,61,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6829:PairCell.Row:=⟨61,61,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6829:ThreeRule.check cell6829 (2:Fin 18)=true:=by decide +kernel
 
 end Research6969.PairReceipts
@@ -383,36 +383,36 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows6840 : List StockPairs.Receipt := [
-  ⟨⟨62,62,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨62,62,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,0,some 0,385979,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,1,some 1,385979,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,2,some 2,385979,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,3,some 3,385979,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,4,some 4,385979,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,5,some 5,385979,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,6,some 6,385979,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,7,some 7,385979,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,8,some 8,385979,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,9,some 9,385979,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,10,some 10,385979,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨63,63,10,3,14,some 14,11,some 11,385979,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩]
+  ⟨⟨62,62,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨62,62,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,0,some 0,385913,[MeasuredChoices.test785],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,1,some 1,385913,[MeasuredChoices.test785],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,2,some 2,385913,[MeasuredChoices.test785],[AxisChoices.test1823]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,3,some 3,385913,[MeasuredChoices.test785],[AxisChoices.test1824]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,4,some 4,385913,[MeasuredChoices.test785],[AxisChoices.test1825]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,5,some 5,385913,[MeasuredChoices.test785],[AxisChoices.test1826]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,6,some 6,385913,[MeasuredChoices.test785],[AxisChoices.test1827]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,7,some 7,385913,[MeasuredChoices.test785],[AxisChoices.test1828]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,8,some 8,385913,[MeasuredChoices.test785],[AxisChoices.test1829]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,9,some 9,385913,[MeasuredChoices.test785],[AxisChoices.test1830]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,10,some 10,385913,[MeasuredChoices.test785],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨63,63,10,3,14,some 14,11,some 11,385913,[MeasuredChoices.test785],[AxisChoices.test1832]⟩,2,separateIntersection⟩]
 private theorem paid6840 : StockPairs.checked rows6840 = true := by decide +kernel
 theorem route6840 (i : Fin 14) : (rows6840.get i).Done :=
   StockPairs.doneAt paid6840 i
 
-def cell6842:PairCell.Row:=⟨62,62,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6842:PairCell.Row:=⟨62,62,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6842:ThreeRule.check cell6842 (2:Fin 18)=true:=by decide +kernel
-def cell6843:PairCell.Row:=⟨62,62,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6843:PairCell.Row:=⟨62,62,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6843:ThreeRule.check cell6843 (2:Fin 18)=true:=by decide +kernel
-def cell6844:PairCell.Row:=⟨62,62,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6844:PairCell.Row:=⟨62,62,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6844:ThreeRule.check cell6844 (2:Fin 18)=true:=by decide +kernel
 
-def cell6857:PairCell.Row:=⟨63,63,10,3,14,some 14,12,some 12,385979,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
+def cell6857:PairCell.Row:=⟨63,63,10,3,14,some 14,12,some 12,385913,[MeasuredChoices.test785],[AxisChoices.test1833]⟩
 theorem check6857:ThreeRule.check cell6857 (2:Fin 18)=true:=by decide +kernel
-def cell6858:PairCell.Row:=⟨63,63,10,3,14,some 14,13,some 13,385979,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
+def cell6858:PairCell.Row:=⟨63,63,10,3,14,some 14,13,some 13,385913,[MeasuredChoices.test785],[AxisChoices.test1834]⟩
 theorem check6858:ThreeRule.check cell6858 (2:Fin 18)=true:=by decide +kernel
-def cell6859:PairCell.Row:=⟨63,63,10,3,14,some 14,14,some 14,385979,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
+def cell6859:PairCell.Row:=⟨63,63,10,3,14,some 14,14,some 14,385913,[MeasuredChoices.test785],[AxisChoices.test1835]⟩
 theorem check6859:ThreeRule.check cell6859 (2:Fin 18)=true:=by decide +kernel
 end Research6969.PairReceipts
 end Z6969Source2816
@@ -423,7 +423,7 @@ set_option autoImplicit true
 namespace Research6969.HardFit3At130
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem allAxes111:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,55,some 55⟩,0,none,257319,none⟩:=
+private theorem allAxes111:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,55,some 55⟩,0,none,257275,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 55 ⟨
     (PairReceipts.route3010 0),
     (PairReceipts.route3010 1),
@@ -483,7 +483,7 @@ private theorem allAxes111:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,55,some 55
     PairLeaves.excluded PairReceipts.cell3065 PairReceipts.check3065 (none),
     trivial⟩)
 theorem case130: NormalRoute.Done (2:Fin 18) ⟨50,63,10,2,55,some 55⟩:=PairRoute.start _ allAxes111
-private theorem allAxes225:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,56,some 56⟩,0,none,257319,none⟩:=
+private theorem allAxes225:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,56,some 56⟩,0,none,257275,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 56 ⟨
     (PairReceipts.route2953 0),
     (PairReceipts.route2953 1),
@@ -544,7 +544,7 @@ private theorem allAxes225:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,56,some 56
     PairLeaves.excluded PairReceipts.cell3009 PairReceipts.check3009 (none),
     trivial⟩)
 theorem case131: NormalRoute.Done (2:Fin 18) ⟨50,63,10,2,56,some 56⟩:=PairRoute.start _ allAxes225
-private theorem allAxes341:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,57,some 57⟩,0,none,257319,none⟩:=
+private theorem allAxes341:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,57,some 57⟩,0,none,257275,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 57 ⟨
     (PairReceipts.route2880 15),
     (PairReceipts.route2880 16),
@@ -608,7 +608,7 @@ private theorem allAxes341:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,2,57,some 57
 theorem case132: NormalRoute.Done (2:Fin 18) ⟨50,63,10,2,57,some 57⟩:=PairRoute.start _ allAxes341
 private def leaf342 := (PairReceipts.route2880 13)
 private def leaf343 := (PairReceipts.route2880 14)
-private def weight344 := PairRoute.weight 283522 leaf342 leaf343
+private def weight344 := PairRoute.weight 283478 leaf342 leaf343
 theorem case133: NormalRoute.Done (2:Fin 18) ⟨50,63,10,2,58,some 58⟩:=PairRoute.start _ weight344
 private def leaf345 := (PairReceipts.route2880 12)
 theorem case134: NormalRoute.Done (2:Fin 18) ⟨50,63,10,2,59,some 60⟩:=PairRoute.start _ leaf345
@@ -620,7 +620,7 @@ private def leaf348 := (PairReceipts.route3380 7)
 theorem case137: NormalRoute.Done (2:Fin 18) ⟨50,63,10,3,9,some 12⟩:=PairRoute.start _ leaf348
 private def leaf349 := (PairReceipts.route3380 6)
 theorem case138: NormalRoute.Done (2:Fin 18) ⟨50,63,10,3,13,some 13⟩:=PairRoute.start _ leaf349
-private theorem allAxes379:PairRoute.Done (2:Fin 18) ⟨⟨50,50,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes379:PairRoute.Done (2:Fin 18) ⟨⟨50,50,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6640 6),
     (PairReceipts.route6640 7),
@@ -638,7 +638,7 @@ private theorem allAxes379:PairRoute.Done (2:Fin 18) ⟨⟨50,50,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6663 PairReceipts.check6663 (by decide) (none),
     PairLeaves.three PairReceipts.cell6664 PairReceipts.check6664 (by decide) (none),
     trivial⟩)
-private theorem allAxes409:PairRoute.Done (2:Fin 18) ⟨⟨51,51,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes409:PairRoute.Done (2:Fin 18) ⟨⟨51,51,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6665 0),
     (PairReceipts.route6665 1),
@@ -656,7 +656,7 @@ private theorem allAxes409:PairRoute.Done (2:Fin 18) ⟨⟨51,51,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6678 PairReceipts.check6678 (by decide) (none),
     PairLeaves.three PairReceipts.cell6679 PairReceipts.check6679 (by decide) (none),
     trivial⟩)
-private theorem allAxes439:PairRoute.Done (2:Fin 18) ⟨⟨52,52,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes439:PairRoute.Done (2:Fin 18) ⟨⟨52,52,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6680 0),
     (PairReceipts.route6680 1),
@@ -674,7 +674,7 @@ private theorem allAxes439:PairRoute.Done (2:Fin 18) ⟨⟨52,52,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6693 PairReceipts.check6693 (by decide) (none),
     PairLeaves.three PairReceipts.cell6694 PairReceipts.check6694 (by decide) (none),
     trivial⟩)
-private theorem allAxes469:PairRoute.Done (2:Fin 18) ⟨⟨53,53,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes469:PairRoute.Done (2:Fin 18) ⟨⟨53,53,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6680 11),
     (PairReceipts.route6680 12),
@@ -692,7 +692,7 @@ private theorem allAxes469:PairRoute.Done (2:Fin 18) ⟨⟨53,53,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6708 PairReceipts.check6708 (by decide) (none),
     PairLeaves.three PairReceipts.cell6709 PairReceipts.check6709 (by decide) (none),
     trivial⟩)
-private theorem allAxes499:PairRoute.Done (2:Fin 18) ⟨⟨54,54,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes499:PairRoute.Done (2:Fin 18) ⟨⟨54,54,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6700 6),
     (PairReceipts.route6700 7),
@@ -710,7 +710,7 @@ private theorem allAxes499:PairRoute.Done (2:Fin 18) ⟨⟨54,54,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6723 PairReceipts.check6723 (by decide) (none),
     PairLeaves.three PairReceipts.cell6724 PairReceipts.check6724 (by decide) (none),
     trivial⟩)
-private theorem allAxes529:PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes529:PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6720 1),
     (PairReceipts.route6720 2),
@@ -728,7 +728,7 @@ private theorem allAxes529:PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6738 PairReceipts.check6738 (by decide) (none),
     PairLeaves.three PairReceipts.cell6739 PairReceipts.check6739 (by decide) (none),
     trivial⟩)
-private theorem allAxes559:PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes559:PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6740 0),
     (PairReceipts.route6740 1),
@@ -746,7 +746,7 @@ private theorem allAxes559:PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6753 PairReceipts.check6753 (by decide) (none),
     PairLeaves.three PairReceipts.cell6754 PairReceipts.check6754 (by decide) (none),
     trivial⟩)
-private theorem allAxes589:PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes589:PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6740 12),
     (PairReceipts.route6740 13),
@@ -764,7 +764,7 @@ private theorem allAxes589:PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6768 PairReceipts.check6768 (by decide) (none),
     PairLeaves.three PairReceipts.cell6769 PairReceipts.check6769 (by decide) (none),
     trivial⟩)
-private theorem allAxes619:PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes619:PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6760 7),
     (PairReceipts.route6760 8),
@@ -782,7 +782,7 @@ private theorem allAxes619:PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6783 PairReceipts.check6783 (by decide) (none),
     PairLeaves.three PairReceipts.cell6784 PairReceipts.check6784 (by decide) (none),
     trivial⟩)
-private theorem allAxes649:PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes649:PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6780 2),
     (PairReceipts.route6780 3),
@@ -800,7 +800,7 @@ private theorem allAxes649:PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6798 PairReceipts.check6798 (by decide) (none),
     PairLeaves.three PairReceipts.cell6799 PairReceipts.check6799 (by decide) (none),
     trivial⟩)
-private theorem allAxes679:PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes679:PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6800 0),
     (PairReceipts.route6800 1),
@@ -818,7 +818,7 @@ private theorem allAxes679:PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6813 PairReceipts.check6813 (by decide) (none),
     PairLeaves.three PairReceipts.cell6814 PairReceipts.check6814 (by decide) (none),
     trivial⟩)
-private theorem allAxes709:PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes709:PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6800 12),
     (PairReceipts.route6800 13),
@@ -836,7 +836,7 @@ private theorem allAxes709:PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6828 PairReceipts.check6828 (by decide) (none),
     PairLeaves.three PairReceipts.cell6829 PairReceipts.check6829 (by decide) (none),
     trivial⟩)
-private theorem allAxes739:PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes739:PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6820 7),
     (PairReceipts.route6820 8),
@@ -854,7 +854,7 @@ private theorem allAxes739:PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,some 14
     PairLeaves.three PairReceipts.cell6843 PairReceipts.check6843 (by decide) (none),
     PairLeaves.three PairReceipts.cell6844 PairReceipts.check6844 (by decide) (none),
     trivial⟩)
-private theorem allAxes769:PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,some 14⟩,0,none,385979,none⟩:=
+private theorem allAxes769:PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,some 14⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 14 ⟨
     (PairReceipts.route6840 2),
     (PairReceipts.route6840 3),
@@ -897,26 +897,26 @@ open StockPairs
 set_option maxHeartbeats 0
 set_option maxRecDepth 15000
 private def rows3240 : List StockPairs.Receipt := [
-  ⟨⟨50,63,10,3,25,some 25,10,some 10,385979,[MeasuredChoices.test924],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,11,some 11,385979,[MeasuredChoices.test924],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,12,some 12,385979,[MeasuredChoices.test924],[AxisChoices.test1833]⟩,2,separateIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,13,some 13,385979,[MeasuredChoices.test924],[AxisChoices.test1834]⟩,2,separateIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,14,some 14,385979,[MeasuredChoices.test924],[AxisChoices.test1835]⟩,2,separateIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,15,some 15,385979,[MeasuredChoices.test924],[AxisChoices.test1836]⟩,2,separateIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,16,some 16,385979,[MeasuredChoices.test924],[AxisChoices.test1837]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,17,some 17,385979,[MeasuredChoices.test924],[AxisChoices.test1838]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,18,some 18,385979,[MeasuredChoices.test924],[AxisChoices.test1839]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,19,some 19,385979,[MeasuredChoices.test924],[AxisChoices.test1840]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,20,some 20,385979,[MeasuredChoices.test924],[AxisChoices.test1841]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,21,some 21,385979,[MeasuredChoices.test924],[AxisChoices.test1842]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,22,some 22,385979,[MeasuredChoices.test924],[AxisChoices.test1843]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,23,some 23,385979,[MeasuredChoices.test924],[AxisChoices.test1844]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,24,some 24,385979,[MeasuredChoices.test924],[AxisChoices.test1845]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,25,some 25,25,some 25,385979,[MeasuredChoices.test924],[AxisChoices.test1845,AxisChoices.test1846]⟩,2,markedAxisIntersection⟩,
-  ⟨⟨50,63,10,3,24,some 24,0,none,385979,[MeasuredChoices.test910],[]⟩,2,surfaceIntersection⟩,
-  ⟨⟨50,63,10,3,23,some 23,0,some 0,385979,[MeasuredChoices.test896],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
-  ⟨⟨50,63,10,3,23,some 23,1,some 1,385979,[MeasuredChoices.test896],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
-  ⟨⟨50,63,10,3,23,some 23,2,some 2,385979,[MeasuredChoices.test896],[AxisChoices.test1823]⟩,2,separateIntersection⟩]
+  ⟨⟨50,63,10,3,25,some 25,10,some 10,385913,[MeasuredChoices.test924],[AxisChoices.test1831]⟩,2,separateIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,11,some 11,385913,[MeasuredChoices.test924],[AxisChoices.test1832]⟩,2,separateIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,12,some 12,385913,[MeasuredChoices.test924],[AxisChoices.test1833]⟩,2,separateIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,13,some 13,385913,[MeasuredChoices.test924],[AxisChoices.test1834]⟩,2,separateIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,14,some 14,385913,[MeasuredChoices.test924],[AxisChoices.test1835]⟩,2,separateIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,15,some 15,385913,[MeasuredChoices.test924],[AxisChoices.test1836]⟩,2,separateIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,16,some 16,385913,[MeasuredChoices.test924],[AxisChoices.test1837]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,17,some 17,385913,[MeasuredChoices.test924],[AxisChoices.test1838]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,18,some 18,385913,[MeasuredChoices.test924],[AxisChoices.test1839]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,19,some 19,385913,[MeasuredChoices.test924],[AxisChoices.test1840]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,20,some 20,385913,[MeasuredChoices.test924],[AxisChoices.test1841]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,21,some 21,385913,[MeasuredChoices.test924],[AxisChoices.test1842]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,22,some 22,385913,[MeasuredChoices.test924],[AxisChoices.test1843]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,23,some 23,385913,[MeasuredChoices.test924],[AxisChoices.test1844]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,24,some 24,385913,[MeasuredChoices.test924],[AxisChoices.test1845]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,25,some 25,25,some 25,385913,[MeasuredChoices.test924],[AxisChoices.test1845,AxisChoices.test1846]⟩,2,markedAxisIntersection⟩,
+  ⟨⟨50,63,10,3,24,some 24,0,none,385913,[MeasuredChoices.test910],[]⟩,2,surfaceIntersection⟩,
+  ⟨⟨50,63,10,3,23,some 23,0,some 0,385913,[MeasuredChoices.test896],[AxisChoices.test1821]⟩,2,separateIntersection⟩,
+  ⟨⟨50,63,10,3,23,some 23,1,some 1,385913,[MeasuredChoices.test896],[AxisChoices.test1822]⟩,2,separateIntersection⟩,
+  ⟨⟨50,63,10,3,23,some 23,2,some 2,385913,[MeasuredChoices.test896],[AxisChoices.test1823]⟩,2,separateIntersection⟩]
 private theorem paid3240 : StockPairs.checked rows3240 = true := by decide +kernel
 theorem route3240 (i : Fin 20) : (rows3240.get i).Done :=
   StockPairs.doneAt paid3240 i

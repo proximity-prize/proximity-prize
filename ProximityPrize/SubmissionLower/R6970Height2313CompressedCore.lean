@@ -38,9 +38,9 @@ structure Row where
   tests:List _root_.Research6970.Height2313.Research6969.MeasuredBound.Test
   method:Method
 
-abbrev target:ℕ:=274779381266040419
-abbrev d:ℕ:=133384
-def Row.weight (b:Row):ℕ:=b.graph*(131071-2313)-1
+abbrev target:ℕ:=274817704529640950
+abbrev d:ℕ:=133406
+def Row.weight (b:Row):ℕ:=b.graph*(131071-2335)-1
 def Row.off (b:Row):ℕ:=b.content-b.graph
 def Row.lower (b:Row):ℕ:=b.minGrade-b.off
 def Row.cap (b:Row) (m r:Book):_root_.Research6970.Height2313.Research6969.CaseBounds.Cap:=
@@ -68,7 +68,7 @@ instance (b:Row) (m r:Book):Decidable (b.check m r):=by
 
 theorem Row.proves (b:Row) {m r:Book} (ok:b.check m r)
     {u del} {M:Model u del} {Γ} {F:Family M Γ} {D:PoleData M.overhead.toNat}
-    {Crt:CRTLift D} {H:Jet} (P:Pair F Crt H m r) (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    {Crt:CRTLift D} {H:Jet} (P:Pair F Crt H m r) (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     {f:Equation} (pr:ProjectedProduct (P.main∪P.rescue) f) (minGrade:b.minGrade≤f.natDegree) (maxGrade:f.natDegree≤b.maxGrade)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (degree:G.graphDegree=b.graph)
     (control:Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets (P.main∪P.rescue)) b.content)
@@ -77,7 +77,7 @@ theorem Row.proves (b:Row) {m r:Book} (ok:b.check m r)
   classical
   let S:=P.main∪P.rescue
   have geo q (hq:q∈S):Parent q:=(mem_union.mp hq).elim (fun h=>(P.mainGeo q h).1) (fun h=>(P.rescueGeo q h).1)
-  have pass q (hq:q∈S):TerminalBanks.Pass Crt (word M) 179730 SpreadCatalogue.shape q:=
+  have pass q (hq:q∈S):TerminalBanks.Pass Crt (word M) 179720 SpreadCatalogue.shape q:=
     (mem_union.mp hq).elim (fun h=>(P.mainGeo q h).2.1) (fun h=>(P.rescueGeo q h).2.1)
   obtain ⟨gc,offSmall,guardM,guardR,pay⟩:=ok
   obtain ⟨onEq,offEq,seen,off,offCap,total⟩:=NearTerminal.partition geo pr b.content (gc.trans_le minGrade) N gp control
@@ -106,9 +106,9 @@ theorem Row.proves (b:Row) {m r:Book} (ok:b.check m r)
   have small: b.content-G.graphDegree<64:=degree ▸ offSmall
   have guards:(2*(b.content-G.graphDegree)-1)*m.seedMass<p ∧ (2*(b.content-G.graphDegree)-1)*r.seedMass<p:=degree ▸ ⟨guardM,guardR⟩
   have budget:=WholeGraph.count P N data (hi.trans (by decide)) small guards.1 guards.2 lower gcap vcap
-  have dh:131071+M.overhead≤(d:ℤ):=by change 131071+M.overhead≤(133384:ℤ);omega
+  have dh:131071+M.overhead≤(d:ℤ):=by change 131071+M.overhead≤(133406:ℤ);omega
   have ds:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tp:d<p:=by decide
   let t:=UnionTariffs.group F N S
   have close (k y z:ℤ) (cp:(t.card:ℤ)≤k+y*onEq.natDegree+z*K1_14_4.seedDegree onEq)
@@ -173,8 +173,8 @@ theorem ratio (n d:ℕ) : ceilRatio n d=⌈(n:ℚ)/d⌉₊:=by
   rw [←Int.ceil_toNat,Rat.ceil_natCast_div_natCast]
   rfl
 
-def side (u:ℕ):ℕ:=ceilRatio (2*262144*133384*u) 179730+4
-def ordinate (r:ℕ):ℕ:=ceilRatio (2*262144*133384*r*(179730-133384)+(262144-133384)*179730) (179730*(179730-133384))+4
+def side (u:ℕ):ℕ:=ceilRatio (2*262144*133406*u) 179720+4
+def ordinate (r:ℕ):ℕ:=ceilRatio (2*262144*133406*r*(179720-133406)+(262144-133406)*179720) (179720*(179720-133406))+4
 
 theorem side_eq (u:ℕ):seedWeight _root_.Research6970.Height2313.Research6969.CertifiedCell.d u=side u:=by
   unfold seedWeight side MarkedAdaptive.price
@@ -258,18 +258,18 @@ theorem entire {i} (b:_root_.Research6970.Height2313.Research6969.CertifiedCell.
 theorem small {i} (r:Region) (maxGrade:ℕ) (limit:r.gradeHi≤maxGrade) (feasible:maxGrade<64)
     (safeM:(2*maxGrade-1)*(mainBook i).seedMass<p) (safeR:(2*maxGrade-1)*(rescueBook i).seedMass<p)
     (table:∀a b:Fin (maxGrade+1),a.val+b.val≤maxGrade→JointLedger.Pass (mainBook i) (rescueBook i)
-      (JointRouted.seedWeight 133384 (seed i)) (JointRouted.ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val):Done i r:=by
+      (JointRouted.seedWeight 133406 (seed i)) (JointRouted.ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val):Done i r:=by
   intro s h
   let N:=_root_.Research6970.Height2313.Research6969.NormalGeometry.nativeHelper s
   have gp:=PhysicalHelperTariff.primitive s.prime s.slope
   have deg:=_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_degree s
-  have phys:131071+s.model.overhead≤(133384:ℤ):=by have hi:=s.higher;omega
+  have phys:131071+s.model.overhead≤(133406:ℤ):=by have hi:=s.higher;omega
   have sp:0<seed i:=by dsimp [seed];omega
   apply JointClosure.bounded s.F (s.higher.trans (by decide)) s.pair.paid s.pair.main s.pair.rescue
     (fun q h=>(s.pair.mainGeo q h).1) (fun q h=>(s.pair.rescueGeo q h).1) s.pair.aSrc s.pair.bSrc s.pair.mainActive
     s.pair.rescueActive s.pair.mainOrigin s.pair.rescueOrigin (mainBook i) (rescueBook i) s.pair.wm s.pair.wr
     s.pair.mainOrd s.pair.mainSeed s.pair.rescueOrd s.pair.rescueSeed s.pair.bill s.pair.boundsM s.pair.boundsR N gp deg.ge
-    sp (by decide:0<133384) phys (by decide:133384<179730) (by decide:133384<p) (_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_cap s) _ (maxDegree:=maxGrade) feasible (h:=s.f) (Or.inl s.product)
+    sp (by decide:0<133406) phys (by decide:133406<179720) (by decide:133406<p) (_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_cap s) _ (maxDegree:=maxGrade) feasible (h:=s.f) (Or.inl s.product)
     (h.2.1.trans limit) safeM safeR (by simpa only [deg,show 2-1=1 by decide] using table)
   intro z hz
   rcases s.pair.cover z hz with taken|⟨_,atQ⟩|⟨root,reg,atQ⟩

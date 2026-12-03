@@ -17,12 +17,12 @@ theorem exit_checked : terminalExit.Valid Research6970.Height2313.Lower6960.Pref
   intro yes
   exact ⟨by decide, by decide +kernel⟩
 
-def data : NearCase 4 53 56 514639 :=
+def data : NearCase 4 53 56 514551 :=
   ⟨Research6970.Height2313.Lower6960.Prefix6969MainCases.QuarticIntervals7.plan, Research6970.Height2313.Lower6960.Prefix6969MainCases.QuarticIntervals7.price, Research6970.Height2313.Lower6960.Prefix6969MainCases.QuarticIntervals7.valid, Research6970.Height2313.Lower6960.Prefix6969MainCases.QuarticIntervals7.priced, Research6970.Height2313.Lower6960.Prefix6969MainCases.QuarticIntervals7.sources,
    Research6970.Height2313.Lower6960.Prefix6969RescueData.QuarticIntervals7.plan, Research6970.Height2313.Lower6960.Prefix6969RescueData.QuarticIntervals7.price, Research6970.Height2313.Lower6960.Prefix6969RescueData.QuarticIntervals7.sources, Research6970.Height2313.Lower6960.Prefix6969RescueData.QuarticIntervals7.priced,
    rfl,rfl,rfl,by decide,terminalExit,exit_checked,Research6970.Height2313.Lower6960.Prefix6969MainCases.QuarticIntervals7.price.fee, .standard⟩
 
-theorem fee_exact : data.fee = 200831419760682826 := by
+theorem fee_exact : data.fee = 200869764803121516 := by
   unfold NearCase.fee
   unfold Exit.extra
   decide +kernel
@@ -46,12 +46,12 @@ theorem exit_checked : terminalExit.Valid Research6970.Height2313.Lower6960.Pref
   intro yes
   exact ⟨by decide, by decide +kernel⟩
 
-def data : NearCase 5 41 56 643299 :=
+def data : NearCase 5 41 56 643189 :=
   ⟨Research6970.Height2313.Lower6960.Prefix6969MainCases.RepricedHelperCases2.plan, Research6970.Height2313.Lower6960.Prefix6969MainCases.RepricedHelperCases2.price, Research6970.Height2313.Lower6960.Prefix6969MainCases.RepricedHelperCases2.valid, Research6970.Height2313.Lower6960.Prefix6969MainCases.RepricedHelperCases2.priced, Research6970.Height2313.Lower6960.Prefix6969MainCases.RepricedHelperCases2.sources,
    Research6970.Height2313.Lower6960.Prefix6969RescueData.RepricedHelperCases2.plan, Research6970.Height2313.Lower6960.Prefix6969RescueData.RepricedHelperCases2.price, Research6970.Height2313.Lower6960.Prefix6969RescueData.RepricedHelperCases2.sources, Research6970.Height2313.Lower6960.Prefix6969RescueData.RepricedHelperCases2.priced,
    rfl,rfl,rfl,by decide,terminalExit,exit_checked,Research6970.Height2313.Lower6960.Prefix6969MainCases.RepricedHelperCases2.price.fee, .standard⟩
 
-theorem fee_exact : data.fee = 223268475779427542 := by
+theorem fee_exact : data.fee = 223308364863026509 := by
   unfold NearCase.fee
   unfold Exit.extra
   decide +kernel

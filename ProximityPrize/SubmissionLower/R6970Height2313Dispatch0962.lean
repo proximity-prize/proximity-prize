@@ -14,9 +14,9 @@ namespace Research6970.Height2313.Research6969.HardFit3At160
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,36,some 36⟩,0,none,385979,none⟩:=PaidRows.p3220
+private theorem leaf0:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,36,some 36⟩,0,none,385913,none⟩:=PaidRows.p3220
 theorem case160: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨50,63,10,3,36,some 36⟩:=PairRoute.start _ leaf0
-private theorem allAxes76:PairRoute.Done (2:Fin 18) ⟨⟨50,50,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes76:PairRoute.Done (2:Fin 18) ⟨⟨50,50,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5404 0),
     (PairReceipts.route5404 1),
@@ -57,7 +57,7 @@ private theorem allAxes76:PairRoute.Done (2:Fin 18) ⟨⟨50,50,10,3,37,some 37�
     (PairReceipts.route5420 19),
     (PairReceipts.route5420 20),
     trivial⟩)
-private theorem allAxes152:PairRoute.Done (2:Fin 18) ⟨⟨51,51,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes152:PairRoute.Done (2:Fin 18) ⟨⟨51,51,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5442 0),
     (PairReceipts.route5442 1),
@@ -98,7 +98,7 @@ private theorem allAxes152:PairRoute.Done (2:Fin 18) ⟨⟨51,51,10,3,37,some 37
     (PairReceipts.route5470 8),
     (PairReceipts.route5470 9),
     trivial⟩)
-private theorem allAxes228:PairRoute.Done (2:Fin 18) ⟨⟨52,52,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes228:PairRoute.Done (2:Fin 18) ⟨⟨52,52,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5480 0),
     (PairReceipts.route5480 1),
@@ -139,7 +139,7 @@ private theorem allAxes228:PairRoute.Done (2:Fin 18) ⟨⟨52,52,10,3,37,some 37
     (PairReceipts.route5508 8),
     (PairReceipts.route5508 9),
     trivial⟩)
-private theorem allAxes304:PairRoute.Done (2:Fin 18) ⟨⟨53,53,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes304:PairRoute.Done (2:Fin 18) ⟨⟨53,53,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5518 0),
     (PairReceipts.route5518 1),
@@ -180,7 +180,7 @@ private theorem allAxes304:PairRoute.Done (2:Fin 18) ⟨⟨53,53,10,3,37,some 37
     (PairReceipts.route5546 8),
     (PairReceipts.route5546 9),
     trivial⟩)
-private theorem allAxes380:PairRoute.Done (2:Fin 18) ⟨⟨54,54,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes380:PairRoute.Done (2:Fin 18) ⟨⟨54,54,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5556 0),
     (PairReceipts.route5556 1),
@@ -221,7 +221,7 @@ private theorem allAxes380:PairRoute.Done (2:Fin 18) ⟨⟨54,54,10,3,37,some 37
     (PairReceipts.route5584 8),
     (PairReceipts.route5584 9),
     trivial⟩)
-private theorem allAxes456:PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes456:PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5594 0),
     (PairReceipts.route5594 1),
@@ -262,7 +262,7 @@ private theorem allAxes456:PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,37,some 37
     (PairReceipts.route5618 12),
     (PairReceipts.route5618 13),
     trivial⟩)
-private theorem allAxes532:PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes532:PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5632 0),
     (PairReceipts.route5632 1),
@@ -303,7 +303,7 @@ private theorem allAxes532:PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,37,some 37
     (PairReceipts.route5660 8),
     (PairReceipts.route5660 9),
     trivial⟩)
-private theorem allAxes608:PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes608:PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5670 0),
     (PairReceipts.route5670 1),
@@ -344,7 +344,7 @@ private theorem allAxes608:PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,37,some 37
     (PairReceipts.route5698 8),
     (PairReceipts.route5698 9),
     trivial⟩)
-private theorem allAxes684:PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes684:PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5708 0),
     (PairReceipts.route5708 1),
@@ -385,7 +385,7 @@ private theorem allAxes684:PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,37,some 37
     (PairReceipts.route5720 23),
     (PairReceipts.route5745 0),
     trivial⟩)
-private theorem allAxes760:PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes760:PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5746 0),
     (PairReceipts.route5746 1),
@@ -426,7 +426,7 @@ private theorem allAxes760:PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,37,some 37
     (PairReceipts.route5774 8),
     (PairReceipts.route5774 9),
     trivial⟩)
-private theorem allAxes836:PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes836:PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5784 0),
     (PairReceipts.route5784 1),
@@ -467,7 +467,7 @@ private theorem allAxes836:PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,37,some 37
     (PairReceipts.route5818 2),
     (PairReceipts.route5818 3),
     trivial⟩)
-private theorem allAxes912:PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes912:PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5822 0),
     (PairReceipts.route5822 1),
@@ -508,7 +508,7 @@ private theorem allAxes912:PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,37,some 37
     (PairReceipts.route5850 8),
     (PairReceipts.route5850 9),
     trivial⟩)
-private theorem allAxes988:PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes988:PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5860 0),
     (PairReceipts.route5860 1),
@@ -549,7 +549,7 @@ private theorem allAxes988:PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,37,some 37
     (PairReceipts.route5888 8),
     (PairReceipts.route5888 9),
     trivial⟩)
-private theorem allAxes1064:PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,37,some 37⟩,0,none,385979,none⟩:=
+private theorem allAxes1064:PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,37,some 37⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 37 ⟨
     (PairReceipts.route5898 0),
     (PairReceipts.route5898 1),
@@ -590,21 +590,21 @@ private theorem allAxes1064:PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,37,some 3
     (PairReceipts.route5920 14),
     (PairReceipts.route5920 15),
     trivial⟩)
-private theorem grade1065:PairRoute.Done (2:Fin 18) ⟨⟨62,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 62 allAxes988 allAxes1064
-private theorem grade1066:PairRoute.Done (2:Fin 18) ⟨⟨61,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 61 allAxes912 grade1065
-private theorem grade1067:PairRoute.Done (2:Fin 18) ⟨⟨60,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 60 allAxes836 grade1066
-private theorem grade1068:PairRoute.Done (2:Fin 18) ⟨⟨59,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 59 allAxes760 grade1067
-private theorem grade1069:PairRoute.Done (2:Fin 18) ⟨⟨58,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 58 allAxes684 grade1068
-private theorem grade1070:PairRoute.Done (2:Fin 18) ⟨⟨57,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 57 allAxes608 grade1069
-private theorem grade1071:PairRoute.Done (2:Fin 18) ⟨⟨56,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 56 allAxes532 grade1070
-private theorem grade1072:PairRoute.Done (2:Fin 18) ⟨⟨55,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 55 allAxes456 grade1071
-private theorem grade1073:PairRoute.Done (2:Fin 18) ⟨⟨54,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 54 allAxes380 grade1072
-private theorem grade1074:PairRoute.Done (2:Fin 18) ⟨⟨53,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 53 allAxes304 grade1073
-private theorem grade1075:PairRoute.Done (2:Fin 18) ⟨⟨52,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 52 allAxes228 grade1074
-private theorem grade1076:PairRoute.Done (2:Fin 18) ⟨⟨51,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 51 allAxes152 grade1075
-private theorem grade1077:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,37,some 37⟩,0,none,385979,none⟩:=PairRoute.grade 50 allAxes76 grade1076
+private theorem grade1065:PairRoute.Done (2:Fin 18) ⟨⟨62,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 62 allAxes988 allAxes1064
+private theorem grade1066:PairRoute.Done (2:Fin 18) ⟨⟨61,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 61 allAxes912 grade1065
+private theorem grade1067:PairRoute.Done (2:Fin 18) ⟨⟨60,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 60 allAxes836 grade1066
+private theorem grade1068:PairRoute.Done (2:Fin 18) ⟨⟨59,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 59 allAxes760 grade1067
+private theorem grade1069:PairRoute.Done (2:Fin 18) ⟨⟨58,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 58 allAxes684 grade1068
+private theorem grade1070:PairRoute.Done (2:Fin 18) ⟨⟨57,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 57 allAxes608 grade1069
+private theorem grade1071:PairRoute.Done (2:Fin 18) ⟨⟨56,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 56 allAxes532 grade1070
+private theorem grade1072:PairRoute.Done (2:Fin 18) ⟨⟨55,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 55 allAxes456 grade1071
+private theorem grade1073:PairRoute.Done (2:Fin 18) ⟨⟨54,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 54 allAxes380 grade1072
+private theorem grade1074:PairRoute.Done (2:Fin 18) ⟨⟨53,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 53 allAxes304 grade1073
+private theorem grade1075:PairRoute.Done (2:Fin 18) ⟨⟨52,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 52 allAxes228 grade1074
+private theorem grade1076:PairRoute.Done (2:Fin 18) ⟨⟨51,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 51 allAxes152 grade1075
+private theorem grade1077:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,37,some 37⟩,0,none,385913,none⟩:=PairRoute.grade 50 allAxes76 grade1076
 theorem case161: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨50,63,10,3,37,some 37⟩:=PairRoute.start _ grade1077
-private theorem allAxes1155:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,38,some 38⟩,0,none,385979,none⟩:=
+private theorem allAxes1155:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,38,some 38⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 38 ⟨
     (PairReceipts.route3176 5),
     (PairReceipts.route3176 6),
@@ -647,7 +647,7 @@ private theorem allAxes1155:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,38,some 3
     (PairReceipts.route3204 15),
     trivial⟩)
 theorem case162: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨50,63,10,3,38,some 38⟩:=PairRoute.start _ allAxes1155
-private theorem allAxes1235:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,39,some 39⟩,0,none,385979,none⟩:=
+private theorem allAxes1235:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,39,some 39⟩,0,none,385913,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 39 ⟨
     (PairReceipts.route3141 0),
     (PairReceipts.route3141 1),
@@ -691,17 +691,17 @@ private theorem allAxes1235:PairRoute.Done (2:Fin 18) ⟨⟨50,63,10,3,39,some 3
     (PairReceipts.route3176 4),
     trivial⟩)
 theorem case163: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨50,63,10,3,39,some 39⟩:=PairRoute.start _ allAxes1235
-private theorem leaf1236:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,0,some 0⟩,0,none,128659,none⟩:=(PairReceipts.route3400 1)
+private theorem leaf1236:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,0,some 0⟩,0,none,128637,none⟩:=(PairReceipts.route3400 1)
 theorem case164: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,0,some 0⟩:=PairRoute.start _ leaf1236
-private theorem leaf1237:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,1,some 1⟩,0,none,128659,none⟩:=(PairReceipts.route3400 0)
+private theorem leaf1237:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,1,some 1⟩,0,none,128637,none⟩:=(PairReceipts.route3400 0)
 theorem case165: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,1,some 1⟩:=PairRoute.start _ leaf1237
-private theorem leaf1238:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,2,some 3⟩,0,none,128659,none⟩:=(PairReceipts.route3389 10)
+private theorem leaf1238:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,2,some 3⟩,0,none,128637,none⟩:=(PairReceipts.route3389 10)
 theorem case166: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,2,some 3⟩:=PairRoute.start _ leaf1238
-private theorem leaf1239:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,4,some 8⟩,0,none,128659,none⟩:=(PairReceipts.route3389 9)
+private theorem leaf1239:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,4,some 8⟩,0,none,128637,none⟩:=(PairReceipts.route3389 9)
 theorem case167: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,4,some 8⟩:=PairRoute.start _ leaf1239
-private theorem leaf1240:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,9,some 12⟩,0,none,128659,none⟩:=(PairReceipts.route3389 8)
+private theorem leaf1240:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,9,some 12⟩,0,none,128637,none⟩:=(PairReceipts.route3389 8)
 theorem case168: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,9,some 12⟩:=PairRoute.start _ leaf1240
-private theorem leaf1241:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,13,some 16⟩,0,none,128659,none⟩:=(PairReceipts.route3389 7)
+private theorem leaf1241:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,13,some 16⟩,0,none,128637,none⟩:=(PairReceipts.route3389 7)
 theorem case169: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,13,some 16⟩:=PairRoute.start _ leaf1241
 end Research6970.Height2313.Research6969.HardFit3At160
 end Z6969Source2893
@@ -712,25 +712,25 @@ namespace Research6970.Height2313.Research6969.HardFit3At170
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,17,some 20⟩,0,none,128659,none⟩:=(PairReceipts.route3389 6)
+private theorem leaf0:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,17,some 20⟩,0,none,128637,none⟩:=(PairReceipts.route3389 6)
 theorem case170: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,17,some 20⟩:=PairRoute.start _ leaf0
-private theorem leaf1:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,21,some 24⟩,0,none,128659,none⟩:=(PairReceipts.route3389 5)
+private theorem leaf1:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,21,some 24⟩,0,none,128637,none⟩:=(PairReceipts.route3389 5)
 theorem case171: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,21,some 24⟩:=PairRoute.start _ leaf1
-private theorem leaf2:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,25,some 28⟩,0,none,128659,none⟩:=(PairReceipts.route3389 4)
+private theorem leaf2:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,25,some 28⟩,0,none,128637,none⟩:=(PairReceipts.route3389 4)
 theorem case172: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,25,some 28⟩:=PairRoute.start _ leaf2
-private theorem leaf3:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,29,some 32⟩,0,none,128659,none⟩:=(PairReceipts.route3389 3)
+private theorem leaf3:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,29,some 32⟩,0,none,128637,none⟩:=(PairReceipts.route3389 3)
 theorem case173: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,29,some 32⟩:=PairRoute.start _ leaf3
-private theorem leaf4:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,33,some 40⟩,0,none,128659,none⟩:=(PairReceipts.route3389 2)
+private theorem leaf4:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,33,some 40⟩,0,none,128637,none⟩:=(PairReceipts.route3389 2)
 theorem case174: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,33,some 40⟩:=PairRoute.start _ leaf4
-private theorem leaf5:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,41,some 48⟩,0,none,128659,none⟩:=(PairReceipts.route3389 1)
+private theorem leaf5:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,41,some 48⟩,0,none,128637,none⟩:=(PairReceipts.route3389 1)
 theorem case175: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,41,some 48⟩:=PairRoute.start _ leaf5
-private theorem leaf6:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,49,some 64⟩,0,none,128659,none⟩:=(PairReceipts.route3389 0)
+private theorem leaf6:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,1,49,some 64⟩,0,none,128637,none⟩:=(PairReceipts.route3389 0)
 theorem case176: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,1,49,some 64⟩:=PairRoute.start _ leaf6
-private theorem leaf7:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,2,4,some 8⟩,0,none,257319,none⟩:=(PairReceipts.route3420 2)
+private theorem leaf7:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,2,4,some 8⟩,0,none,257275,none⟩:=(PairReceipts.route3420 2)
 theorem case177: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,2,4,some 8⟩:=PairRoute.start _ leaf7
-private theorem leaf8:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,2,9,some 12⟩,0,none,257319,none⟩:=(PairReceipts.route3420 1)
+private theorem leaf8:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,2,9,some 12⟩,0,none,257275,none⟩:=(PairReceipts.route3420 1)
 theorem case178: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,2,9,some 12⟩:=PairRoute.start _ leaf8
-private theorem leaf9:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,2,13,some 16⟩,0,none,257319,none⟩:=(PairReceipts.route3420 0)
+private theorem leaf9:PairRoute.Done (2:Fin 18) ⟨⟨64,722,12,2,13,some 16⟩,0,none,257275,none⟩:=(PairReceipts.route3420 0)
 theorem case179: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (2:Fin 18) ⟨64,722,12,2,13,some 16⟩:=PairRoute.start _ leaf9
 end Research6970.Height2313.Research6969.HardFit3At170
 end Z6969Source2895

@@ -110,8 +110,8 @@ private theorem tail2_0 (needed:HighPendingSeed3.Required):Tail (2:Fin 18) 50 63
     needed ⟨134,by decide⟩,
     needed ⟨135,by decide⟩,
     entire CompressedReceipts.cell451 CompressedReceipts.checked451⟩
-private theorem leaf3_65:Done (2:Fin 18) ⟨50,63,10,3,65,some 96⟩:=power _ 385979 (by decide) PowerReceipts.power49 (by decide) (by decide) (by decide)
-private theorem leaf3_49:Done (2:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385979 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
+private theorem leaf3_65:Done (2:Fin 18) ⟨50,63,10,3,65,some 96⟩:=power _ 385913 (by decide) PowerReceipts.power49 (by decide) (by decide) (by decide)
+private theorem leaf3_49:Done (2:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385913 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
 private theorem tail3_0 (needed:HighPendingSeed3.Required):Tail (2:Fin 18) 50 63 10 3 0:=
   NormalRoute.tailOfRun [3, 8, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 48, 64, 96] ⟨
     entire CompressedReceipts.cell452 CompressedReceipts.checked452,
@@ -282,7 +282,7 @@ private theorem tail2_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 23 24
     entire CompressedReceipts.cell491 CompressedReceipts.checked491,
     entire CompressedReceipts.cell492 CompressedReceipts.checked492,
     entire CompressedReceipts.cell493 CompressedReceipts.checked493⟩
-private theorem leaf3_2049:Done (3:Fin 18) ⟨23,24,9,3,2049,some 4096⟩:=power _ 385979 (by decide) PowerReceipts.power20 (by decide) (by decide) (by decide)
+private theorem leaf3_2049:Done (3:Fin 18) ⟨23,24,9,3,2049,some 4096⟩:=power _ 385913 (by decide) PowerReceipts.power20 (by decide) (by decide) (by decide)
 private theorem tail3_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 23 24 9 3 0:=
   NormalRoute.tailOfRun [3, 8, 12, 16, 20, 32, 128, 512, 1024, 2048, 4096] ⟨
     entire CompressedReceipts.cell494 CompressedReceipts.checked494,
@@ -297,11 +297,11 @@ private theorem tail3_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 23 24
     entire CompressedReceipts.cell500 CompressedReceipts.checked500,
     leaf3_2049,
     entire CompressedReceipts.cell501 CompressedReceipts.checked501⟩
-private theorem leaf4_32769:Done (3:Fin 18) ⟨23,24,9,4,32769,none⟩:=power _ 514639 (by decide) PowerReceipts.power25 (by decide) (by decide) (by decide)
-private theorem leaf4_8193:Done (3:Fin 18) ⟨23,24,9,4,8193,some 32768⟩:=power _ 514639 (by decide) PowerReceipts.power24 (by decide) (by decide) (by decide)
-private theorem leaf4_4097:Done (3:Fin 18) ⟨23,24,9,4,4097,some 8192⟩:=power _ 514639 (by decide) PowerReceipts.power23 (by decide) (by decide) (by decide)
-private theorem leaf4_2049:Done (3:Fin 18) ⟨23,24,9,4,2049,some 4096⟩:=power _ 514639 (by decide) PowerReceipts.power22 (by decide) (by decide) (by decide)
-private theorem leaf4_1025:Done (3:Fin 18) ⟨23,24,9,4,1025,some 2048⟩:=power _ 514639 (by decide) PowerReceipts.power21 (by decide) (by decide) (by decide)
+private theorem leaf4_32769:Done (3:Fin 18) ⟨23,24,9,4,32769,none⟩:=power _ 514551 (by decide) PowerReceipts.power25 (by decide) (by decide) (by decide)
+private theorem leaf4_8193:Done (3:Fin 18) ⟨23,24,9,4,8193,some 32768⟩:=power _ 514551 (by decide) PowerReceipts.power24 (by decide) (by decide) (by decide)
+private theorem leaf4_4097:Done (3:Fin 18) ⟨23,24,9,4,4097,some 8192⟩:=power _ 514551 (by decide) PowerReceipts.power23 (by decide) (by decide) (by decide)
+private theorem leaf4_2049:Done (3:Fin 18) ⟨23,24,9,4,2049,some 4096⟩:=power _ 514551 (by decide) PowerReceipts.power22 (by decide) (by decide) (by decide)
+private theorem leaf4_1025:Done (3:Fin 18) ⟨23,24,9,4,1025,some 2048⟩:=power _ 514551 (by decide) PowerReceipts.power21 (by decide) (by decide) (by decide)
 private theorem tail4_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 23 24 9 4 0:=
   NormalRoute.tailOfRun [1, 48, 256, 1024, 2048, 4096, 8192, 32768] ⟨
     entire CompressedReceipts.cell502 CompressedReceipts.checked502,
@@ -313,11 +313,11 @@ private theorem tail4_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 23 24
     leaf4_4097,
     leaf4_8193,
     leaf4_32769⟩
-private theorem leaf5_32769:Done (3:Fin 18) ⟨23,24,9,5,32769,none⟩:=power _ 643299 (by decide) PowerReceipts.power30 (by decide) (by decide) (by decide)
-private theorem leaf5_8193:Done (3:Fin 18) ⟨23,24,9,5,8193,some 32768⟩:=power _ 643299 (by decide) PowerReceipts.power29 (by decide) (by decide) (by decide)
-private theorem leaf5_4097:Done (3:Fin 18) ⟨23,24,9,5,4097,some 8192⟩:=power _ 643299 (by decide) PowerReceipts.power28 (by decide) (by decide) (by decide)
-private theorem leaf5_2049:Done (3:Fin 18) ⟨23,24,9,5,2049,some 4096⟩:=power _ 643299 (by decide) PowerReceipts.power27 (by decide) (by decide) (by decide)
-private theorem leaf5_1025:Done (3:Fin 18) ⟨23,24,9,5,1025,some 2048⟩:=power _ 643299 (by decide) PowerReceipts.power26 (by decide) (by decide) (by decide)
+private theorem leaf5_32769:Done (3:Fin 18) ⟨23,24,9,5,32769,none⟩:=power _ 643189 (by decide) PowerReceipts.power30 (by decide) (by decide) (by decide)
+private theorem leaf5_8193:Done (3:Fin 18) ⟨23,24,9,5,8193,some 32768⟩:=power _ 643189 (by decide) PowerReceipts.power29 (by decide) (by decide) (by decide)
+private theorem leaf5_4097:Done (3:Fin 18) ⟨23,24,9,5,4097,some 8192⟩:=power _ 643189 (by decide) PowerReceipts.power28 (by decide) (by decide) (by decide)
+private theorem leaf5_2049:Done (3:Fin 18) ⟨23,24,9,5,2049,some 4096⟩:=power _ 643189 (by decide) PowerReceipts.power27 (by decide) (by decide) (by decide)
+private theorem leaf5_1025:Done (3:Fin 18) ⟨23,24,9,5,1025,some 2048⟩:=power _ 643189 (by decide) PowerReceipts.power26 (by decide) (by decide) (by decide)
 private theorem tail5_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 23 24 9 5 0:=
   NormalRoute.tailOfRun [1, 128, 512, 1024, 2048, 4096, 8192, 32768] ⟨
     entire CompressedReceipts.cell506 CompressedReceipts.checked506,
@@ -329,11 +329,11 @@ private theorem tail5_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 23 24
     leaf5_4097,
     leaf5_8193,
     leaf5_32769⟩
-private theorem leaf6_32769:Done (3:Fin 18) ⟨23,24,9,6,32769,none⟩:=power _ 771959 (by decide) PowerReceipts.power35 (by decide) (by decide) (by decide)
-private theorem leaf6_8193:Done (3:Fin 18) ⟨23,24,9,6,8193,some 32768⟩:=power _ 771959 (by decide) PowerReceipts.power34 (by decide) (by decide) (by decide)
-private theorem leaf6_4097:Done (3:Fin 18) ⟨23,24,9,6,4097,some 8192⟩:=power _ 771959 (by decide) PowerReceipts.power33 (by decide) (by decide) (by decide)
-private theorem leaf6_2049:Done (3:Fin 18) ⟨23,24,9,6,2049,some 4096⟩:=power _ 771959 (by decide) PowerReceipts.power32 (by decide) (by decide) (by decide)
-private theorem leaf6_1025:Done (3:Fin 18) ⟨23,24,9,6,1025,some 2048⟩:=power _ 771959 (by decide) PowerReceipts.power31 (by decide) (by decide) (by decide)
+private theorem leaf6_32769:Done (3:Fin 18) ⟨23,24,9,6,32769,none⟩:=power _ 771827 (by decide) PowerReceipts.power35 (by decide) (by decide) (by decide)
+private theorem leaf6_8193:Done (3:Fin 18) ⟨23,24,9,6,8193,some 32768⟩:=power _ 771827 (by decide) PowerReceipts.power34 (by decide) (by decide) (by decide)
+private theorem leaf6_4097:Done (3:Fin 18) ⟨23,24,9,6,4097,some 8192⟩:=power _ 771827 (by decide) PowerReceipts.power33 (by decide) (by decide) (by decide)
+private theorem leaf6_2049:Done (3:Fin 18) ⟨23,24,9,6,2049,some 4096⟩:=power _ 771827 (by decide) PowerReceipts.power32 (by decide) (by decide) (by decide)
+private theorem leaf6_1025:Done (3:Fin 18) ⟨23,24,9,6,1025,some 2048⟩:=power _ 771827 (by decide) PowerReceipts.power31 (by decide) (by decide) (by decide)
 private theorem tail6_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 23 24 9 6 0:=
   NormalRoute.tailOfRun [1, 256, 1024, 2048, 4096, 8192, 32768] ⟨
     entire CompressedReceipts.cell510 CompressedReceipts.checked510,
@@ -399,7 +399,7 @@ private theorem tail3_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 25 27
     PaidRows.c526,
     entire CompressedReceipts.cell527 CompressedReceipts.checked527,
     entire CompressedReceipts.cell528 CompressedReceipts.checked528⟩
-private theorem leaf4_1025:Done (3:Fin 18) ⟨25,27,9,4,1025,some 2048⟩:=power _ 514639 (by decide) PowerReceipts.power38 (by decide) (by decide) (by decide)
+private theorem leaf4_1025:Done (3:Fin 18) ⟨25,27,9,4,1025,some 2048⟩:=power _ 514551 (by decide) PowerReceipts.power38 (by decide) (by decide) (by decide)
 private theorem tail4_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 25 27 9 4 0:=
   NormalRoute.tailOfRun [1, 12, 64, 256, 512, 1024, 2048] ⟨
     entire CompressedReceipts.cell529 CompressedReceipts.checked529,
@@ -410,8 +410,8 @@ private theorem tail4_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 25 27
     entire CompressedReceipts.cell534 CompressedReceipts.checked534,
     leaf4_1025,
     entire CompressedReceipts.cell535 CompressedReceipts.checked535⟩
-private theorem leaf5_2049:Done (3:Fin 18) ⟨25,27,9,5,2049,some 4096⟩:=power _ 643299 (by decide) PowerReceipts.power41 (by decide) (by decide) (by decide)
-private theorem leaf5_1025:Done (3:Fin 18) ⟨25,27,9,5,1025,some 2048⟩:=power _ 643299 (by decide) PowerReceipts.power40 (by decide) (by decide) (by decide)
+private theorem leaf5_2049:Done (3:Fin 18) ⟨25,27,9,5,2049,some 4096⟩:=power _ 643189 (by decide) PowerReceipts.power41 (by decide) (by decide) (by decide)
+private theorem leaf5_1025:Done (3:Fin 18) ⟨25,27,9,5,1025,some 2048⟩:=power _ 643189 (by decide) PowerReceipts.power40 (by decide) (by decide) (by decide)
 private theorem tail5_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 25 27 9 5 0:=
   NormalRoute.tailOfRun [1, 96, 512, 1024, 2048, 4096] ⟨
     entire CompressedReceipts.cell536 CompressedReceipts.checked536,

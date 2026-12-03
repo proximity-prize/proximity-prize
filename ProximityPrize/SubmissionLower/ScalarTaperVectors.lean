@@ -1,0 +1,2 @@
+import ProximityPrize.SubmissionLower.ScalarTaperBlock45
+set_option Elab.async false

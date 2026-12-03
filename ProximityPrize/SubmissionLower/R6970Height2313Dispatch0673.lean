@@ -242,8 +242,8 @@ private theorem tail2_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 50 63
     needed ⟨101,by decide⟩,
     needed ⟨102,by decide⟩,
     entire CompressedReceipts.cell602 CompressedReceipts.checked602⟩
-private theorem leaf3_65:Done (3:Fin 18) ⟨50,63,10,3,65,some 96⟩:=power _ 385979 (by decide) PowerReceipts.power49 (by decide) (by decide) (by decide)
-private theorem leaf3_49:Done (3:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385979 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
+private theorem leaf3_65:Done (3:Fin 18) ⟨50,63,10,3,65,some 96⟩:=power _ 385913 (by decide) PowerReceipts.power49 (by decide) (by decide) (by decide)
+private theorem leaf3_49:Done (3:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385913 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
 private theorem tail3_0 (needed:HighPendingSeed4.Required):Tail (3:Fin 18) 50 63 10 3 0:=
   NormalRoute.tailOfRun [3, 8, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 26, 28, 30, 32, 36, 38, 40, 48, 64, 96] ⟨
     entire CompressedReceipts.cell603 CompressedReceipts.checked603,

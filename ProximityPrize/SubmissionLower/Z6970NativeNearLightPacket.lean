@@ -25,13 +25,13 @@ open scoped Classical BigOperators
 theorem native_light_fee_exact_2308 :
     Prefix6969MainCases.NativeLight2308.price.fee +
     ((ordinaryNearOrd-Prefix6969MainCases.NativeLight2308.price.retainedCredit 0)*338 +
-      (ordinaryNearSeed-Prefix6969MainCases.NativeLight2308.price.retainedCredit 1)*5697) + lowFee = 233390644175971991 := by decide +kernel
+      (ordinaryNearSeed-Prefix6969MainCases.NativeLight2308.price.retainedCredit 1)*5697) + lowFee ≤ ordinaryNearFee := by decide +kernel
 
 
 
 theorem native_light_packet_2308 {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308≤M.overhead.toNat) (hi : M.overhead.toNat≤2411)
+    (lo : 2330≤M.overhead.toNat) (hi : M.overhead.toNat≤2433)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -45,7 +45,7 @@ theorem native_light_packet_2308 {u del} {M : Model u del} {Γ} (F : Family M Γ
   have prime := Prefix6969MiddleTransfer.prime_of_irred known.1
   have lower := HelperWeightCap.weight_lower phys prime.ne_zero (131071-M.overhead.toNat) (by omega)
   rw [quad,slope] at lower
-  have floor : 257319≤RawPhysicalDegree.weight (131071-M.overhead.toNat)
+  have floor : 257275≤RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw := by omega
   obtain ⟨R,J,C,A,same,pay,ms,mg,mo,covered⟩ := Prefix6969Main.main_prefix F Crt
     Prefix6969MainCases.NativeLight2308.plan Prefix6969MainCases.NativeLight2308.valid Band.near
@@ -80,10 +80,7 @@ theorem native_light_packet_2308 {u del} {M : Model u del} {Γ} (F : Family M Γ
     unfold Prefix6969Main.Pricing.charge extra
     simp only [Fin.sum_univ_four]
     omega
-  have bill : price.fee+extra+lowFee≤ordinaryNearFee := by
-    change Prefix6969MainCases.NativeLight2308.price.fee +     ((ordinaryNearOrd-Prefix6969MainCases.NativeLight2308.price.retainedCredit 0)*338 +       (ordinaryNearSeed-Prefix6969MainCases.NativeLight2308.price.retainedCredit 1)*5697) + lowFee ≤ ordinaryNearFee
-    rw [native_light_fee_exact_2308]
-    decide
+  have bill : price.fee+extra+lowFee≤ordinaryNearFee := native_light_fee_exact_2308
   change C.paid.card+price.charge J.final≤price.fee at pay
   refine ⟨⟨C.paid∪T,A,f,project,fun q h=>(mg q h).1,fun q h=>(mg q h).2,
     (measures.1.trans md).trans (by decide),(measures.2.trans mv).trans (by decide),?_,?_⟩⟩

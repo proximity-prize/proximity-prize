@@ -246,8 +246,8 @@ set_option maxHeartbeats 1100000
 
 /-- Regular marked words counted with separate positive bounds on the
 two seed coordinates, for an arbitrary genuine retained equation. -/
-theorem regular {u₀ del} {M:P1.ModelAt 33755 u₀ del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ) (sub:T⊆Γ)
-    {r g d:ℕ} (U V:Fin 2→ℕ) (rp:0<r) (up:∀i,0<U i) (dp:0<d) (gap:d<179730) (tame:d<p)
+theorem regular {u₀ del} {M:P1.ModelAt 33775 u₀ del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ) (sub:T⊆Γ)
+    {r g d:ℕ} (U V:Fin 2→ℕ) (rp:0<r) (up:∀i,0<U i) (dp:0<d) (gap:d<179720) (tame:d<p)
     (A B H:Eqn (Fin 2) FX) (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
     (az:∀j i,(A.coeff i).degreeOf j≤U j) (bz:∀j i,(B.coeff i).degreeOf j≤U j)
     (hn:H≠0) (hy:H.natDegree≤g) (hz:∀j i,(H.coeff i).degreeOf j≤V j)
@@ -255,7 +255,7 @@ theorem regular {u₀ del} {M:P1.ModelAt 33755 u₀ del} {Γ T:Finset K} (F:P1.F
     (laws:∀z∈T,let ev:=evaluate (label (M.label z)) (atX (F.scalar z))
       (ev A*atX (F.scalar z).derivative=ev B) ∧ ev A≠0 ∧ ev H=0) :
     (T.card:ℚ)≤((2*RectangularDegree.mixed (sides g V) (sides r U):ℕ):ℚ)*
-      MarkedAdaptive.price (Fintype.card I) d 179730^2 := by
+      MarkedAdaptive.price (Fintype.card I) d 179720^2 := by
   classical
   let encode (z:K):RectangularSurface.Coord r U:=monomialPoint (BoxEmbedding.exps (sides r U))
     (point (label (M.label z)) (atX (F.scalar z)))
@@ -268,7 +268,7 @@ theorem regular {u₀ del} {M:P1.ModelAt 33755 u₀ del} {Γ T:Finset K} (F:P1.F
   let back (x:RectangularSurface.Coord r U):K:=if h:x∈S then Classical.choose (mem_image.mp h) else 0
   have belongs (x) (hx:x∈S):back x∈T ∧ encode (back x)=x:=by
     dsimp [back];rw [dite_eq_left hx];exact Classical.choose_spec (mem_image.mp hx)
-  have fit:179730≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  have fit:179720≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
   have count:=RectangularSurface.count U V rp up dp gap fit tame A B H ay byDeg
     (fun j=>(OdeSurfaceBridge.axis_cap ..).mpr (az j)) (fun j=>(OdeSurfaceBridge.axis_cap ..).mpr (bz j))
     hn hy (fun j=>(OdeSurfaceBridge.axis_cap ..).mpr (hz j)) S (fun x=>F.scalar (back x))
@@ -345,11 +345,11 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1800000
 
 theorem ceil_sides (d u r:ℕ):
-    MarkedAdaptive.price (Fintype.card I) d 179730*u≤(seedWeight d u:ℚ) ∧
-    MarkedAdaptive.price (Fintype.card I) d 179730*r≤(ordWeight d r:ℚ):=by
-  let R:=MarkedAdaptive.price (Fintype.card I) d 179730
+    MarkedAdaptive.price (Fintype.card I) d 179720*u≤(seedWeight d u:ℚ) ∧
+    MarkedAdaptive.price (Fintype.card I) d 179720*r≤(ordWeight d r:ℚ):=by
+  let R:=MarkedAdaptive.price (Fintype.card I) d 179720
   have x:=Nat.le_ceil (R*u)
-  let ext:ℚ:=((Fintype.card I-d:ℕ):ℚ)/(179730-d:ℕ)
+  let ext:ℚ:=((Fintype.card I-d:ℕ):ℚ)/(179720-d:ℕ)
   have t:=Nat.le_ceil (R*r+ext)
   have en:0≤ext:=by dsimp [ext];positivity
   constructor
@@ -357,9 +357,9 @@ theorem ceil_sides (d u r:ℕ):
   · change R*r≤((⌈R*r+ext⌉₊+4:ℕ):ℚ);push_cast;linarith
 
 private theorem round_area {t d r u s g v x:ℕ}
-    (cost:(t:ℚ)≤((2*(g*u*s+v*r*s+x*r*u):ℕ):ℚ)*MarkedAdaptive.price (Fintype.card I) d 179730^2):
+    (cost:(t:ℚ)≤((2*(g*u*s+v*r*s+x*r*u):ℕ):ℚ)*MarkedAdaptive.price (Fintype.card I) d 179720^2):
     t≤2*g*seedWeight d u*seedWeight d s+2*ordWeight d r*(v*seedWeight d s+x*seedWeight d u):=by
-  let R:=MarkedAdaptive.price (Fintype.card I) d 179730
+  let R:=MarkedAdaptive.price (Fintype.card I) d 179720
   have rn:0≤R:=by dsimp [R,MarkedAdaptive.price];positivity
   have ⟨ub,rb⟩:=ceil_sides d u r
   have sb:=(ceil_sides d s r).1
@@ -378,12 +378,12 @@ private theorem round_area {t d r u s g v x:ℕ}
     linarith only [cost,x1,x2,x3]
   exact_mod_cast upper
 
-theorem price {u₀ del} {M:P1.ModelAt 33755 u₀ del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem price {u₀ del} {M:P1.ModelAt 33775 u₀ del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {d u s:ℕ} (char:(2*G.graphDegree-1)*u<p)
     (total:∀j i,((N.poly.coeff j).coeff i).totalDegree≤u)
     (one:∀j i,((N.poly.coeff j).coeff i).degreeOf 1≤s)
-    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179730) (tame:d<p)
+    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179720) (tame:d<p)
     {H:Equation} (hn:H≠0) (laws:∀z∈T,WordRates.law F N z) (surf:∀z∈T,WordRates.ev F z H=0):
     T.card≤(2*G.graphDegree-1)*((p+1)*u)+2*H.natDegree*seedWeight d u*seedWeight d s+
       2*ordWeight d (G.graphDegree-1)*(K1_14_4.seedDegree H*seedWeight d s+KoalaRect.axisDegree H 1*seedWeight d u):=by
@@ -396,7 +396,7 @@ theorem price {u₀ del} {M:P1.ModelAt 33755 u₀ del} {Γ T:Finset K} (F:P1.Fam
   let V:=K1_14_4.seedDegree H
   let X₁:=KoalaRect.axisDegree H 1
   obtain ⟨S,part,good,fail⟩:=WordRates.good F N gp total char laws
-  have fit:179730≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  have fit:179720≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
   have deg z (hz:z∈S):(F.scalar z).natDegree≤d:=by
     rcases (F.mark z (sub (part hz))).scalar_degree with zero|h
     · simp [zero]
@@ -437,7 +437,7 @@ theorem price {u₀ del} {M:P1.ModelAt 33755 u₀ del} {Γ T:Finset K} (F:P1.Fam
         have kk:k=1:=by fin_cases k <;>simp_all
         rw [kk]
         exact Nat.eq_zero_of_le_zero (((KoalaRect.axisDegree_le_iff H 1 X₁).mp le_rfl i).trans zero)
-      have nn:0≤MarkedAdaptive.price (Fintype.card I) d 179730:=by unfold MarkedAdaptive.price;positivity
+      have nn:0≤MarkedAdaptive.price (Fintype.card I) d 179720:=by unfold MarkedAdaptive.price;positivity
       exact RectNative.one_axis_price (OneSeed.supportedOn 0 H) nn c notzero _ _ (ceil_sides d u r).1 (ceil_sides d u r).2 ref
     let U:Fin 2→ℕ:=![u,s]
     let W:Fin 2→ℕ:=![V,X₁]
@@ -515,8 +515,8 @@ def Rate.pay (t:Rate) (f:Equation):ℕ:=
   t.cash+t.y*f.natDegree+t.seed*K1_14_4.seedDegree f+t.axis*KoalaRect.axisDegree f 1
 
 /-- The native root tariff and both of its possible seed-width bounds. -/
-theorem marked {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
-    (sub:T⊆Γ) (hi:M.overhead.toNat≤2557) {f:Equation} (prim:f.IsPrimitive)
+theorem marked {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
+    (sub:T⊆Γ) (hi:M.overhead.toNat≤2579) {f:Equation} (prim:f.IsPrimitive)
     (sep:(f.map (algebraMap K1_14.Seeds SeedField)).Separable) {k cap:ℕ} (small:k<64) (grade:f.natDegree≤k)
     (mass:K1_14_4.seedDegree f≤cap) (safe:(2*k-1)*cap<p) (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
     (d a v side:ℕ):
@@ -532,10 +532,10 @@ theorem marked {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt
   · have cost:=h.2.trans (Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul coef mass) (Nat.mul_le_mul_right _ density)) tail)
     simpa [rates,Rate.pay,Nat.add_comm,Nat.add_left_comm,Nat.add_assoc] using cost
 
-theorem nonlinear {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ) (sub:T⊆Γ)
+theorem nonlinear {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ) (sub:T⊆Γ)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (large:2≤G.graphDegree) {d v s:ℕ} (char:(2*G.graphDegree-1)*v<p)
     (top:∀j i,((N.poly.coeff j).coeff i).totalDegree≤v) (narrow:∀j i,((N.poly.coeff j).coeff i).degreeOf 1≤s)
-    (ph:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179730) (tame:d<p) {f:Equation} (fn:f≠0)
+    (ph:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179720) (tame:d<p) {f:Equation} (fn:f≠0)
     (laws:∀z∈T,WordRates.law F N z) (roots:∀ z∈T,WordRates.ev F z f=0) (k cap:ℕ):
     T.card≤(rates .surface d G.graphDegree v s k cap).pay f ∧
     T.card≤(rates .separate d G.graphDegree v s k cap).pay f ∧
@@ -580,7 +580,7 @@ variable {u del} {M:Model u del} {Γ} {F:Family M Γ} {D:PoleData M.overhead.toN
 variable {m r:Book} (P:Pair F Crt H m r) {G:Pade.Row SeedField} (B:Native G)
 variable {f onEq offEq:Equation} (C:PairedComparison.Base P B f onEq offEq)
 
-theorem shared_invoice (extra:ℕ) {off low hi seedMax axisMax:ℕ} (high:M.overhead.toNat≤2557) (three:3≤P.mainGrade)
+theorem shared_invoice (extra:ℕ) {off low hi seedMax axisMax:ℕ} (high:M.overhead.toNat≤2579) (three:3≤P.mainGrade)
     (small:off<64) (safe:(2*off-1)*m.seedMass<p) (offCap:C.main.offEq.natDegree≤off)
     (lowG:low≤C.main.onEq.natDegree) (highG:C.main.onEq.natDegree≤hi)
     (maxSeed:K1_14_4.seedDegree C.main.onEq≤seedMax) (maxAxis:KoalaRect.axisDegree C.main.onEq 1≤axisMax)
@@ -611,7 +611,7 @@ theorem shared_invoice (extra:ℕ) {off low hi seedMax axisMax:ℕ} (high:M.over
       r.seedCredit*(K1_14_4.seedDegree C.rescueFull:ℤ)+rcost:=by exact_mod_cast rescue
   linarith only [step,funds,total,rp]
 
-theorem invoice {off low hi seedMax axisMax:ℕ} (high:M.overhead.toNat≤2557) (three:3≤P.mainGrade)
+theorem invoice {off low hi seedMax axisMax:ℕ} (high:M.overhead.toNat≤2579) (three:3≤P.mainGrade)
     (small:off<64) (safe:(2*off-1)*m.seedMass<p) (offCap:C.main.offEq.natDegree≤off)
     (lowG:low≤C.main.onEq.natDegree) (highG:C.main.onEq.natDegree≤hi)
     (maxSeed:K1_14_4.seedDegree C.main.onEq≤seedMax) (maxAxis:KoalaRect.axisDegree C.main.onEq 1≤axisMax)
@@ -777,7 +777,7 @@ def NodeGuard (how:Mode) (act cutoff:ℕ):Prop:=match how with | .node _=>act<cu
 theorem selected {u:Option ℕ} (yes:u.isSome=true):u=some (u.getD 0):=by
   cases u <;> simp_all
 
-theorem degree_bound {h:ℤ} (bound:h.toNat≤2411):131071+h≤(133482:ℤ):=by omega
+theorem degree_bound {h:ℤ} (bound:h.toNat≤2433):131071+h≤(133504:ℤ):=by omega
 
 end
 end Research6969.OnTariff
@@ -807,7 +807,7 @@ structure Decision where
   same:Same
   cutoff:ℕ
 
-abbrev d:ℕ:=133482
+abbrev d:ℕ:=133504
 def sx (i:Fin 18):=FastHeight.side d (seed i)
 def sy:=FastHeight.ordinate d 1
 def modeNode:Mode→Bool | .node _=>true | _=>false
@@ -829,7 +829,7 @@ def rescueCharge (b:Row) (i:Fin 18) (p:Decision):ℕ:=
 
 def distinctOK (b:Row) (i:Fin 18) (p:Decision):Prop:=
   savedMainGrade i<b.loPrimary ∨
-  (OnTariff.Legal p.main b.graph b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2411 p.cutoff ∧
+  (OnTariff.Legal p.main b.graph b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2433 p.cutoff ∧
     (match p.rescue with | .whole=>True | .intersection=>modeNode p.main=true ∨ b.seedHi.isSome=true) ∧
     ((mainBook i).fee:ℤ)+(rescueBook i).fee+primaryCharge b i p+rescueCharge b i p≤CertifiedCell.target)
 
@@ -844,7 +844,7 @@ def sameOK (b:Row) (i:Fin 18) (p:Decision):Prop:=
   | .marked=>(b.gr i)<64 ∧ (2*b.gr i-1)*b.vr i<K1.p ∧
       pay (ThreeLedger.tail (b.gr i)) 0 (JointLedger.coefficient (b.gr i))≤CertifiedCell.target
   | .surface=>pay 0 ((sx i)^2:ℕ) (2*sx i*sy:ℕ)≤CertifiedCell.target
-  | .node fee=>b.graph=2 ∧ b.seedHi.isSome=true ∧ 3*b.seedHi.getD 0<K1.p ∧ NodeBudget.Valid 2411 (b.seedHi.getD 0) p.cutoff fee ∧
+  | .node fee=>b.graph=2 ∧ b.seedHi.isSome=true ∧ 3*b.seedHi.getD 0<K1.p ∧ NodeBudget.Valid 2433 (b.seedHi.getD 0) p.cutoff fee ∧
       pay fee 0 0≤CertifiedCell.target
 
 def valid (b:Row) (i:Fin 18) (p:Decision):Prop:=
@@ -942,7 +942,7 @@ theorem splitSeed {i e top c a lo hi l u w wh} (cut:ℕ)
       simpa [←same] using lower⟩,h.al,h.ah,h.wl,h.wh⟩
   · exact right s ⟨⟨gl,gh,ct,d,by change cut+1≤_;omega,up⟩,h.al,h.ah,h.wl,h.wh⟩
 
-theorem start {i} (r:Region) (all:Done i ⟨r,0,none,r.graph*(131071-2411)-1,none⟩):NormalRoute.Done i r:=by
+theorem start {i} (r:Region) (all:Done i ⟨r,0,none,r.graph*(131071-2433)-1,none⟩):NormalRoute.Done i r:=by
   intro s h
   have degree:=h.2.2.2.1
   exact all s ⟨h,Nat.zero_le _,by simp,degree ▸ NormalGeometry.base s,by simp⟩
@@ -970,23 +970,23 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem marked_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem marked_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .marked G.graphDegree width axis grade v 2411 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .marked G.graphDegree width axis grade v 2433 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2314≤M.overhead.toNat) (hi:M.overhead.toNat≤2411)
+    (lo:2336≤M.overhead.toNat) (hi:M.overhead.toNat≤2433)
     (nodeGuard:NodeGuard .marked (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .marked 133482 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .marked 133504 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   exact (PriceMethod.marked F sub (hi.trans (by decide)) prim sep legal.1 limit seed legal.2 roots
-    133482 G.graphDegree (width.getD 0) (axis.getD 0)).1
+    133504 G.graphDegree (width.getD 0) (axis.getD 0)).1
 
 end
 end Research6969.OnTariff
@@ -1016,23 +1016,23 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem markedAxis_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem markedAxis_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .markedAxis G.graphDegree width axis grade v 2411 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .markedAxis G.graphDegree width axis grade v 2433 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2314≤M.overhead.toNat) (hi:M.overhead.toNat≤2411)
+    (lo:2336≤M.overhead.toNat) (hi:M.overhead.toNat≤2433)
     (nodeGuard:NodeGuard .markedAxis (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .markedAxis 133482 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .markedAxis 133504 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   exact (PriceMethod.marked F sub (hi.trans (by decide)) prim sep legal.1 limit seed legal.2 roots
-    133482 G.graphDegree (width.getD 0) (axis.getD 0)).2
+    133504 G.graphDegree (width.getD 0) (axis.getD 0)).2
 
 end
 end Research6969.OnTariff
@@ -1064,21 +1064,21 @@ private theorem affine_pay (d a w x g u:ℕ) (f:Equation):
   simp only [PriceMethod.rates,PriceMethod.Rate.pay,Nat.zero_mul,Nat.add_zero]
 
 set_option maxHeartbeats 100000
-theorem affine_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem affine_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .affine G.graphDegree width axis grade v 2411 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .affine G.graphDegree width axis grade v 2433 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2314≤M.overhead.toNat) (hi:M.overhead.toNat≤2411)
+    (lo:2336≤M.overhead.toNat) (hi:M.overhead.toNat≤2433)
     (nodeGuard:NodeGuard .affine (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .affine 133482 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .affine 133504 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   rw [affine_pay]
   obtain ⟨linear,present,small⟩:=legal
   have member:T⊆UnionTariffs.group F N parents:=by
@@ -1087,9 +1087,9 @@ theorem affine_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.Fa
     exact Finset.mem_filter.mpr ⟨sub hz,q,Finset.mem_filter.mpr ⟨hq,contains⟩,vanishes⟩
   have widthCap:K1_14_2_2_2_1.seedDegree N.poly≤max 1 (width.getD 0):=
     (trueWidth _ (selected present)).trans (le_max_right ..)
-  exact (Finset.card_le_card member).trans (UnionTariffs.affine (d:=133482) (w:=max 1 (width.getD 0))
+  exact (Finset.card_le_card member).trans (UnionTariffs.affine (d:=133504) (w:=max 1 (width.getD 0))
     F N parents gp linear (Nat.zero_lt_one.trans_le (le_max_left ..)) small widthCap (degree_bound hi)
-    (by decide:0<133482) (by decide:133482<179730) (by decide:133482<K1.p))
+    (by decide:0<133504) (by decide:133504<179720) (by decide:133504<K1.p))
 
 end
 end Research6969.OnTariff
@@ -1114,28 +1114,28 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem surface_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem surface_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .surface G.graphDegree width axis grade v 2411 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .surface G.graphDegree width axis grade v 2433 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2314≤M.overhead.toNat) (hi:M.overhead.toNat≤2411)
+    (lo:2336≤M.overhead.toNat) (hi:M.overhead.toNat≤2433)
     (nodeGuard:NodeGuard .surface (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .surface 133482 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .surface 133504 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   classical
-  let d:=133482
+  let d:=133504
   have ph:131071+M.overhead≤(d:ℤ):=degree_bound hi
   have dp:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tame:d<p:=by decide
-  have age:0<M.overhead.toNat:=(by decide:0<2314).trans_le lo
+  have age:0<M.overhead.toNat:=(by decide:0<2336).trans_le lo
   have bounds (yes:width.isSome=true):∀j k,((N.poly.coeff j).coeff k).totalDegree≤width.getD 0:=
     (K1_14_2_2_2_1.seedDegree_le N.poly (width.getD 0)).mp (trueWidth _ (selected yes))
   have laws z (hz:z∈T):WordRates.law F N z:=by
@@ -1172,28 +1172,28 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem ambient_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem ambient_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .ambient G.graphDegree width axis grade v 2411 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .ambient G.graphDegree width axis grade v 2433 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2314≤M.overhead.toNat) (hi:M.overhead.toNat≤2411)
+    (lo:2336≤M.overhead.toNat) (hi:M.overhead.toNat≤2433)
     (nodeGuard:NodeGuard .ambient (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .ambient 133482 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .ambient 133504 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   classical
-  let d:=133482
+  let d:=133504
   have ph:131071+M.overhead≤(d:ℤ):=degree_bound hi
   have dp:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tame:d<p:=by decide
-  have age:0<M.overhead.toNat:=(by decide:0<2314).trans_le lo
+  have age:0<M.overhead.toNat:=(by decide:0<2336).trans_le lo
   have bounds (yes:width.isSome=true):∀j k,((N.poly.coeff j).coeff k).totalDegree≤width.getD 0:=
     (K1_14_2_2_2_1.seedDegree_le N.poly (width.getD 0)).mp (trueWidth _ (selected yes))
   have laws z (hz:z∈T):WordRates.law F N z:=by
@@ -1226,28 +1226,28 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem separate_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem separate_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .separate G.graphDegree width axis grade v 2411 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .separate G.graphDegree width axis grade v 2433 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2314≤M.overhead.toNat) (hi:M.overhead.toNat≤2411)
+    (lo:2336≤M.overhead.toNat) (hi:M.overhead.toNat≤2433)
     (nodeGuard:NodeGuard .separate (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .separate 133482 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .separate 133504 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   classical
-  let d:=133482
+  let d:=133504
   have ph:131071+M.overhead≤(d:ℤ):=degree_bound hi
   have dp:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tame:d<p:=by decide
-  have age:0<M.overhead.toNat:=(by decide:0<2314).trans_le lo
+  have age:0<M.overhead.toNat:=(by decide:0<2336).trans_le lo
   have bounds (yes:width.isSome=true):∀j k,((N.poly.coeff j).coeff k).totalDegree≤width.getD 0:=
     (K1_14_2_2_2_1.seedDegree_le N.poly (width.getD 0)).mp (trueWidth _ (selected yes))
   have laws z (hz:z∈T):WordRates.law F N z:=by
@@ -1284,28 +1284,28 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem node_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem node_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ) (fee:ℕ) (legal:Legal (.node fee) G.graphDegree width axis grade v 2411 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ) (fee:ℕ) (legal:Legal (.node fee) G.graphDegree width axis grade v 2433 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2314≤M.overhead.toNat) (hi:M.overhead.toNat≤2411)
+    (lo:2336≤M.overhead.toNat) (hi:M.overhead.toNat≤2433)
     (nodeGuard:NodeGuard (.node fee) (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates (.node fee) 133482 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates (.node fee) 133504 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   classical
-  let d:=133482
+  let d:=133504
   have ph:131071+M.overhead≤(d:ℤ):=degree_bound hi
   have dp:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tame:d<p:=by decide
-  have age:0<M.overhead.toNat:=(by decide:0<2314).trans_le lo
+  have age:0<M.overhead.toNat:=(by decide:0<2336).trans_le lo
   have bounds (yes:width.isSome=true):∀j k,((N.poly.coeff j).coeff k).totalDegree≤width.getD 0:=
     (K1_14_2_2_2_1.seedDegree_le N.poly (width.getD 0)).mp (trueWidth _ (selected yes))
   obtain ⟨q,yes,char,ok⟩:=legal
@@ -1337,21 +1337,21 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem on_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem on_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ) (how:Mode) (legal:Legal how G.graphDegree width axis grade v 2411 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ) (how:Mode) (legal:Legal how G.graphDegree width axis grade v 2433 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2314≤M.overhead.toNat) (hi:M.overhead.toNat≤2411)
+    (lo:2336≤M.overhead.toNat) (hi:M.overhead.toNat≤2433)
     (nodeGuard:NodeGuard how (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates how 133482 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates how 133504 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   cases how with
   | marked=>exact marked_marks F sub Crt N gp phys owners prim sep roots grade v cap width axis legal limit seed trueWidth trueAxis lo hi nodeGuard nodes res
   | markedAxis=>exact markedAxis_marks F sub Crt N gp phys owners prim sep roots grade v cap width axis legal limit seed trueWidth trueAxis lo hi nodeGuard nodes res
@@ -1440,7 +1440,7 @@ theorem whole {i} (s : State i) (b : Row) (z : Geometry s) (p₀ : Decision)
     (PhysicalHelperTariff.primitive s.prime s.slope) rfl degree.ge pos (NormalGeometry.helper_cap s)
     (OnTariff.degree_bound s.higher) (by decide) (by decide) (by decide)
     (s.higher.trans (by decide)) cap small safe
-  rw [degree,FastHeight.side_eq,FastHeight.ordinate_eq 133482 _ (by decide)] at result
+  rw [degree,FastHeight.side_eq,FastHeight.ordinate_eq 133504 _ (by decide)] at result
   rw [wholeCharge mode]
   exact result
 
@@ -1462,7 +1462,7 @@ theorem outside {i} (s : State i) (b : Row) (h : PairCell.Facts s b) (z : Geomet
     (PhysicalHelperTariff.primitive s.prime s.slope) rfl degree.ge pos (NormalGeometry.helper_cap s)
     (OnTariff.degree_bound s.higher) (by decide) (by decide) (by decide)
     (s.higher.trans (by decide)) offRes (le.trans_lt small) sR
-  rw [degree,FastHeight.side_eq,FastHeight.ordinate_eq 133482 _ (by decide)] at result
+  rw [degree,FastHeight.side_eq,FastHeight.ordinate_eq 133504 _ (by decide)] at result
   exact result
 
 
@@ -1557,7 +1557,7 @@ theorem graph_rescue {i} (s : State i) (b : Row) (h : PairCell.Facts s b) (z : G
     (PhysicalHelperTariff.primitive s.prime s.slope) s.gp rfl degree.ge positive pos
     (NormalGeometry.helper_cap s) bound different (OnTariff.degree_bound s.higher)
     (by decide) (by decide) (by decide)
-  rw [degree,h.degree,FastHeight.side_eq,FastHeight.ordinate_eq 133482 _ (by decide)] at inter
+  rw [degree,h.degree,FastHeight.side_eq,FastHeight.ordinate_eq 133504 _ (by decide)] at inter
   have cross : z.pairData.rescue.onLabels.card≤PairPrices.crossCharge b i := by
     rw [PairPrices.crossCharge,PairCell.Row.cross,PairPrices.sx,PairPrices.sy]
     exact inter
@@ -1602,7 +1602,7 @@ private theorem node_mode (m : PriceMethod.Mode) (h : PairPrices.modeNode m = tr
 
 theorem pays {i} (s : State i) (b : Row) (h : PairCell.Facts s b) (z : Geometry s) (p₀ : Decision)
     (node : PairPrices.modeNode p₀.main = true)
-    (legal : OnTariff.Legal p₀.main b.graph b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2411 p₀.cutoff)
+    (legal : OnTariff.Legal p₀.main b.graph b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2433 p₀.cutoff)
     (nodeGuard : OnTariff.NodeGuard p₀.main (NormalGeometry.weight s) p₀.cutoff) :
     z.pairData.main.onLabels.card+z.pairData.rescue.onLabels.card≤
       (PairPrices.primaryRate b i p₀).pay z.pairData.main.onEq := by
@@ -1619,7 +1619,7 @@ theorem pays {i} (s : State i) (b : Row) (h : PairCell.Facts s b) (z : Geometry 
     rcases mem_union.mp hy with m|r
     · obtain ⟨q,hq,atQ⟩:=C.main.onMarks y m;exact atQ s.native.poly (mem_filter.mp hq).2
     · obtain ⟨q,hq,atQ⟩:=C.rescue.onMarks y r;exact atQ s.native.poly (mem_filter.mp hq).2
-  have count:=NodeBudget.family s.F sub rfl ((by decide:0<2314).trans_le s.lower) s.higher (by decide)
+  have count:=NodeBudget.family s.F sub rfl ((by decide:0<2336).trans_le s.lower) s.higher (by decide)
     s.physical (OrdinaryCell.native_prime s.native s.gp) (NativeGraphMarks.slope_degree s.native s.gp)
     ((HelperWeightCap.native_degree s.native s.gp).trans (h.degree.trans q)) char
     ((K1_14_2_2_2_1.seedDegree_le ..).mp (h.seedHigh _ (OnTariff.selected yes)))
@@ -1680,7 +1680,7 @@ theorem proves {i} (s:State i) (b:Row) (h:PairCell.Facts s b) (z:Geometry s) (p�
   · exact (Nat.not_lt_of_ge (lg.trans (g.trans (min_le_right ..))) impossible).elim
   let rate:=PairPrices.primaryRate b i p₀
   have owner:=OwnedTariffs.owners s.F s.native C.main
-  have actualLegal:OnTariff.Legal p₀.main s.graph.graphDegree b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2411 p₀.cutoff:=by
+  have actualLegal:OnTariff.Legal p₀.main s.graph.graphDegree b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2433 p₀.cutoff:=by
     rw [h.degree];exact legal
   have nativeFee:(C.main.onLabels).card≤rate.pay C.main.onEq:=by
     have counted:=OnTariff.on_marks s.F (C.main.onSub.trans (PairedMarks.main_sub s.pair)) s.crt s.native s.gp s.physical owner
@@ -1771,7 +1771,7 @@ theorem proves {i} (s:State i) (b:Row) (h:PairCell.Facts s b) (z:Geometry s) (p�
     (((JointProjection.remainder (Or.inl z.onWitness.1) rdiv).2).trans sc) (rs.2.trans s.pair.boundsR)
   have lower:b.lowerGrade-b.off≤C.rescueFull.natDegree:=by have e:=h.gradeLow;omega
   have inc:=SameCore.invoice s.pair s.native C (s.higher.trans (by decide)) low safe md lower grade rv
-  have ph:131071+s.model.overhead≤(133482:ℤ):=OnTariff.degree_bound s.higher
+  have ph:131071+s.model.overhead≤(133504:ℤ):=OnTariff.degree_bound s.higher
   cases tag:p₀.same with
   | impossible=>
     rw [PairPrices.sameOK,tag] at pay
@@ -1805,18 +1805,18 @@ theorem proves {i} (s:State i) (b:Row) (h:PairCell.Facts s b) (z:Geometry s) (p�
     exact_mod_cast cd.trans paid
   | surface=>
     rw [PairPrices.sameOK,tag] at pay
-    have fit:179730≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+    have fit:179720≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
     have sp:0<seed i:=by unfold seed;omega
     have sc:=NativeSurfaceCount.regular_equation s.F (PairedMarks.rescue_sub s.pair) C.rescuePr.primitive.ne_zero A gp d0.ge sp
-      (NormalGeometry.helper_cap s) ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) ph (by decide:0<133482)
+      (NormalGeometry.helper_cap s) ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) ph (by decide:0<133504)
       (by decide) fit (by decide) (fun y hy=>(PairedMarks.rescue_law s.pair A gp original hy).1)
       (fun y hy=>by simpa [NonlinearMarkRows.evaluate,NativeSurfaceCount.label,K1_14.graphEval,Polynomial.eval_map] using PairedMarks.native_rescue s.pair C.rescuePr y hy)
       (fun y hy=>(PairedMarks.rescue_law s.pair A gp original hy).2)
     have amount:=NativeSurfaceCount.round_price (bad:=0) (g:=C.rescueFull.natDegree) (v:=K1_14_4.seedDegree C.rescueFull)
-      (u:=seed i) (r:=(helper s).graphDegree-1) (d:=133482) (a:=179730) (n:=Fintype.card I) (by simpa using sc)
-    change (rescueLabels s.pair).card≤0+C.rescueFull.natDegree*(JointRouted.seedWeight 133482 (seed i))^2+
-      2*K1_14_4.seedDegree C.rescueFull*JointRouted.seedWeight 133482 (seed i)*JointRouted.ordWeight 133482 ((helper s).graphDegree-1) at amount
-    rw [d0,FastHeight.side_eq,FastHeight.ordinate_eq 133482 _ (by decide)] at amount
+      (u:=seed i) (r:=(helper s).graphDegree-1) (d:=133504) (a:=179720) (n:=Fintype.card I) (by simpa using sc)
+    change (rescueLabels s.pair).card≤0+C.rescueFull.natDegree*(JointRouted.seedWeight 133504 (seed i))^2+
+      2*K1_14_4.seedDegree C.rescueFull*JointRouted.seedWeight 133504 (seed i)*JointRouted.ordWeight 133504 ((helper s).graphDegree-1) at amount
+    rw [d0,FastHeight.side_eq,FastHeight.ordinate_eq 133504 _ (by decide)] at amount
     have cd:=inc 0 ((PairPrices.sx i)^2:ℕ) (2*PairPrices.sx i*PairPrices.sy:ℕ) (by
       simp only [Int.zero_add]
       exact_mod_cast amount.trans_eq (by dsimp [PairPrices.sx,PairPrices.sy,PairPrices.d];ring))
@@ -1824,7 +1824,7 @@ theorem proves {i} (s:State i) (b:Row) (h:PairCell.Facts s b) (z:Geometry s) (p�
   | node fee=>
     rw [PairPrices.sameOK,tag] at pay
     obtain ⟨quad,yes,char,ok,paid⟩:=pay
-    have cert:=NodeBudget.family s.F (PairedMarks.rescue_sub s.pair) rfl ((by decide:0<2314).trans_le s.lower) s.higher
+    have cert:=NodeBudget.family s.F (PairedMarks.rescue_sub s.pair) rfl ((by decide:0<2336).trans_le s.lower) s.higher
       (by decide) s.physical (OrdinaryCell.native_prime s.native s.gp) (NativeGraphMarks.slope_degree s.native s.gp)
       ((HelperWeightCap.native_degree s.native s.gp).trans (h.degree.trans quad)) char
       ((K1_14_2_2_2_1.seedDegree_le ..).mp (h.seedHigh _ (OnTariff.selected yes))) s.nodes (fun z hz=>s.residues z (PairedMarks.rescue_sub s.pair hz))
@@ -1902,13 +1902,13 @@ theorem proves {n} (s:State n) (b:Row) (h:PairCell.Facts s b) (ok:check b n=true
     · omega
     · omega
     · exact x
-  have ph:131071+s.model.overhead≤(133482:ℤ):=by have d:=s.higher;omega
+  have ph:131071+s.model.overhead≤(133504:ℤ):=by have d:=s.higher;omega
   have amount:=ThreeInvoice.charge s.pair (nativeHelper s) s.native C (PhysicalHelperTariff.primitive s.prime s.slope)
     rfl d0.ge un (NormalGeometry.helper_cap s) s.product (h.gradeHigh.trans_lt small)
     ((Nat.mul_le_mul_right _ (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 h.gradeHigh) _)).trans_lt mg)
     ((Nat.mul_le_mul_right _ (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 h.gradeHigh) _)).trans_lt rg)
     (s.higher.trans (by decide)) ph (by decide) (by decide) (by decide) gv ax
-  rw [d0,FastHeight.side_eq,FastHeight.ordinate_eq 133482 _ (by decide)] at amount
+  rw [d0,FastHeight.side_eq,FastHeight.ordinate_eq 133504 _ (by decide)] at amount
   exact_mod_cast amount.trans cost
 
 end Research6969.ThreeRule
@@ -2004,38 +2004,38 @@ open PhysicalWindow
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 
-def src1784 : Request := ⟨⟨⟨2600,3625,819,530820⟩,546063062138880,4901614794409⟩,85,2,1,257319,21⟩
-theorem cover1784 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1784 7207) 2411 2314 [2319, 2336, 2384, 2411] := rectangleCover (by decide +kernel)
-def src1785 : Request := ⟨⟨⟨2600,3625,793,530820⟩,532875289296896,4780245027563⟩,85,2,1,257319,22⟩
-theorem cover1785 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1785 6653) 2411 2314 [2320, 2339, 2393, 2411] := rectangleCover (by decide +kernel)
-def src1786 : Request := ⟨⟨⟨2600,3625,793,530820⟩,532875289296896,4780245027563⟩,85,2,1,257319,23⟩
-theorem cover1786 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1786 6142) 2411 2314 [2324, 2355, 2411] := rectangleCover (by decide +kernel)
-def src1787 : Request := ⟨⟨⟨2300,3207,702,530820⟩,369170633195520,2930605494152⟩,85,2,1,257319,24⟩
-theorem cover1787 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1787 6653) 2411 2314 [2322, 2347, 2411] := rectangleCover (by decide +kernel)
-def src1788 : Request := ⟨⟨⟨2800,3903,882,530820⟩,681932636815360,6587245977411⟩,115,2,1,257319,25⟩
-theorem cover1788 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1788 9161) 2411 2314 [2316, 2325, 2350, 2411] := rectangleCover (by decide +kernel)
-def src1789 : Request := ⟨⟨⟨2800,3903,854,530820⟩,665461916958720,6424126719762⟩,115,2,1,257319,26⟩
-theorem cover1789 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1789 8457) 2411 2314 [2323, 2351, 2411] := rectangleCover (by decide +kernel)
-def src1790 : Request := ⟨⟨⟨2800,3903,854,530820⟩,665461916958720,6424126719762⟩,115,2,1,257319,27⟩
-theorem cover1790 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1790 7807) 2411 2314 [2334, 2394, 2411] := rectangleCover (by decide +kernel)
-def src1791 : Request := ⟨⟨⟨2600,3624,819,530820⟩,546063062138880,4897259437389⟩,115,2,1,257319,28⟩
-theorem cover1791 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1791 7207) 2411 2314 [2316, 2325, 2350, 2411] := rectangleCover (by decide +kernel)
-def src1792 : Request := ⟨⟨⟨2600,3624,793,530820⟩,532875289296896,4776001446129⟩,115,2,1,257319,29⟩
-theorem cover1792 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1792 7207) 2411 2314 [2319, 2336, 2384, 2411] := rectangleCover (by decide +kernel)
-def src1793 : Request := ⟨⟨⟨2600,3624,775,530820⟩,523640687820800,4691256264577⟩,115,2,1,257319,30⟩
-theorem cover1793 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1793 7807) 2411 2314 [2321, 2344, 2410, 2411] := rectangleCover (by decide +kernel)
-def src1794 : Request := ⟨⟨⟨2600,3624,775,530820⟩,523640687820800,4691256264577⟩,115,2,1,257319,31⟩
-theorem cover1794 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1794 7207) 2411 2314 [2322, 2348, 2411] := rectangleCover (by decide +kernel)
-def src1795 : Request := ⟨⟨⟨2300,3206,724,530820⟩,377903408742400,2998712046218⟩,115,2,1,257319,32⟩
-theorem cover1795 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1795 7807) 2411 2314 [2322, 2347, 2411] := rectangleCover (by decide +kernel)
-def src1796 : Request := ⟨⟨⟨2300,3206,702,530820⟩,369170633195520,2927665016684⟩,115,2,1,257319,33⟩
-theorem cover1796 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1796 7207) 2411 2314 [2316, 2324, 2347, 2411] := rectangleCover (by decide +kernel)
-def src1797 : Request := ⟨⟨⟨2300,3206,702,530820⟩,369170633195520,2927665016684⟩,115,2,1,257319,34⟩
-theorem cover1797 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1797 6653) 2411 2314 [2316, 2325, 2350, 2411] := rectangleCover (by decide +kernel)
-def src1798 : Request := ⟨⟨⟨2800,3902,882,530820⟩,681932636815360,6581809445307⟩,150,2,1,257319,35⟩
-theorem cover1798 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1798 9161) 2411 2314 [2325, 2359, 2411] := rectangleCover (by decide +kernel)
-def src1799 : Request := ⟨⟨⟨2800,3902,854,530820⟩,665461916958720,6418829718882⟩,150,2,1,257319,36⟩
-theorem cover1799 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1799 9161) 2411 2314 [2323, 2351, 2411] := rectangleCover (by decide +kernel)
+def src1784 : Request := ⟨⟨⟨2600,3625,819,530820⟩,546063062138880,4901614794409⟩,85,2,1,257275,21⟩
+theorem cover1784 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1784 7207) 2433 2336 [2341, 2358, 2406, 2433] := rectangleCover (by decide +kernel)
+def src1785 : Request := ⟨⟨⟨2600,3625,793,530820⟩,532875289296896,4780245027563⟩,85,2,1,257275,22⟩
+theorem cover1785 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1785 6653) 2433 2336 [2342, 2361, 2415, 2433] := rectangleCover (by decide +kernel)
+def src1786 : Request := ⟨⟨⟨2600,3625,793,530820⟩,532875289296896,4780245027563⟩,85,2,1,257275,23⟩
+theorem cover1786 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1786 6142) 2433 2336 [2346, 2377, 2433] := rectangleCover (by decide +kernel)
+def src1787 : Request := ⟨⟨⟨2300,3207,702,530820⟩,369170633195520,2930605494152⟩,85,2,1,257275,24⟩
+theorem cover1787 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1787 6653) 2433 2336 [2344, 2369, 2433] := rectangleCover (by decide +kernel)
+def src1788 : Request := ⟨⟨⟨2800,3903,882,530820⟩,681932636815360,6587245977411⟩,115,2,1,257275,25⟩
+theorem cover1788 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1788 9161) 2433 2336 [2338, 2347, 2372, 2433] := rectangleCover (by decide +kernel)
+def src1789 : Request := ⟨⟨⟨2800,3903,854,530820⟩,665461916958720,6424126719762⟩,115,2,1,257275,26⟩
+theorem cover1789 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1789 8457) 2433 2336 [2345, 2373, 2433] := rectangleCover (by decide +kernel)
+def src1790 : Request := ⟨⟨⟨2800,3903,854,530820⟩,665461916958720,6424126719762⟩,115,2,1,257275,27⟩
+theorem cover1790 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1790 7807) 2433 2336 [2356, 2416, 2433] := rectangleCover (by decide +kernel)
+def src1791 : Request := ⟨⟨⟨2600,3624,819,530820⟩,546063062138880,4897259437389⟩,115,2,1,257275,28⟩
+theorem cover1791 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1791 7207) 2433 2336 [2338, 2347, 2372, 2433] := rectangleCover (by decide +kernel)
+def src1792 : Request := ⟨⟨⟨2600,3624,793,530820⟩,532875289296896,4776001446129⟩,115,2,1,257275,29⟩
+theorem cover1792 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1792 7207) 2433 2336 [2341, 2358, 2406, 2433] := rectangleCover (by decide +kernel)
+def src1793 : Request := ⟨⟨⟨2600,3624,775,530820⟩,523640687820800,4691256264577⟩,115,2,1,257275,30⟩
+theorem cover1793 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1793 7807) 2433 2336 [2343, 2366, 2432, 2433] := rectangleCover (by decide +kernel)
+def src1794 : Request := ⟨⟨⟨2600,3624,775,530820⟩,523640687820800,4691256264577⟩,115,2,1,257275,31⟩
+theorem cover1794 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1794 7207) 2433 2336 [2344, 2370, 2433] := rectangleCover (by decide +kernel)
+def src1795 : Request := ⟨⟨⟨2300,3206,724,530820⟩,377903408742400,2998712046218⟩,115,2,1,257275,32⟩
+theorem cover1795 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1795 7807) 2433 2336 [2344, 2369, 2433] := rectangleCover (by decide +kernel)
+def src1796 : Request := ⟨⟨⟨2300,3206,702,530820⟩,369170633195520,2927665016684⟩,115,2,1,257275,33⟩
+theorem cover1796 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1796 7207) 2433 2336 [2338, 2346, 2369, 2433] := rectangleCover (by decide +kernel)
+def src1797 : Request := ⟨⟨⟨2300,3206,702,530820⟩,369170633195520,2927665016684⟩,115,2,1,257275,34⟩
+theorem cover1797 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1797 6653) 2433 2336 [2338, 2347, 2372, 2433] := rectangleCover (by decide +kernel)
+def src1798 : Request := ⟨⟨⟨2800,3902,882,530820⟩,681932636815360,6581809445307⟩,150,2,1,257275,35⟩
+theorem cover1798 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1798 9161) 2433 2336 [2347, 2381, 2433] := rectangleCover (by decide +kernel)
+def src1799 : Request := ⟨⟨⟨2800,3902,854,530820⟩,665461916958720,6418829718882⟩,150,2,1,257275,36⟩
+theorem cover1799 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1799 9161) 2433 2336 [2345, 2373, 2433] := rectangleCover (by decide +kernel)
 end Research6969.PhysicalCatalogue
 end Z6969Source2572
 
@@ -2048,32 +2048,32 @@ open PhysicalWindow
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 
-def src1800 : Request := ⟨⟨⟨2800,3902,854,530820⟩,665461916958720,6418829718882⟩,150,2,1,257319,37⟩
-theorem cover1800 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1800 8457) 2411 2314 [2323, 2351, 2411] := rectangleCover (by decide +kernel)
-def src1802 : Request := ⟨⟨⟨2600,3623,819,530820⟩,546063062138880,4892906717079⟩,150,2,1,257319,39⟩
-theorem cover1802 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1802 9161) 2411 2314 [2322, 2348, 2411] := rectangleCover (by decide +kernel)
-def src1803 : Request := ⟨⟨⟨2600,3623,793,530820⟩,532875289296896,4771760428124⟩,150,2,1,257319,40⟩
-theorem cover1803 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1803 9161) 2411 2314 [2318, 2333, 2375, 2411] := rectangleCover (by decide +kernel)
-def src1804 : Request := ⟨⟨⟨2600,3623,793,530820⟩,532875289296896,4771760428124⟩,150,2,1,257319,41⟩
-theorem cover1804 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1804 8457) 2411 2314 [2320, 2340, 2396, 2411] := rectangleCover (by decide +kernel)
-def src1806 : Request := ⟨⟨⟨2600,3623,793,530820⟩,532875289296896,4771760428124⟩,150,2,1,257319,43⟩
-theorem cover1806 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1806 7807) 2411 2314 [2324, 2355, 2411] := rectangleCover (by decide +kernel)
-def src1807 : Request := ⟨⟨⟨2600,3623,775,530820⟩,523640687820800,4687093383477⟩,150,2,1,257319,44⟩
-theorem cover1807 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1807 8457) 2411 2314 [2320, 2340, 2397, 2411] := rectangleCover (by decide +kernel)
-def src1808 : Request := ⟨⟨⟨2600,3623,793,530820⟩,532875289296896,4771760428124⟩,150,2,1,257319,45⟩
-theorem cover1808 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1808 7207) 2411 2314 [2315, 2321, 2338, 2386, 2411] := rectangleCover (by decide +kernel)
-def src1809 : Request := ⟨⟨⟨2600,3623,775,530820⟩,523640687820800,4687093383477⟩,150,2,1,257319,46⟩
-theorem cover1809 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1809 7807) 2411 2314 [2318, 2333, 2376, 2411] := rectangleCover (by decide +kernel)
-def src1811 : Request := ⟨⟨⟨1450,2020,442,530820⟩,92522927882240,461852681878⟩,85,2,1,257319,48⟩
-theorem cover1811 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1811 4461) 2411 2314 [2318, 2332, 2373, 2411] := rectangleCover (by decide +kernel)
-def src1812 : Request := ⟨⟨⟨2300,3204,724,530820⟩,377903408742400,2992689220368⟩,150,2,1,257319,49⟩
-theorem cover1812 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1812 8457) 2411 2314 [2316, 2324, 2347, 2411] := rectangleCover (by decide +kernel)
-def src1813 : Request := ⟨⟨⟨2300,3204,702,530820⟩,369170633195520,2921790084349⟩,150,2,1,257319,50⟩
-theorem cover1813 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1813 9161) 2411 2314 [2316, 2324, 2347, 2411] := rectangleCover (by decide +kernel)
-def src1814 : Request := ⟨⟨⟨2300,3204,702,530820⟩,369170633195520,2921790084349⟩,150,2,1,257319,51⟩
-theorem cover1814 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1814 8457) 2411 2314 [2317, 2329, 2363, 2411] := rectangleCover (by decide +kernel)
-def src1815 : Request := ⟨⟨⟨2300,3204,702,530820⟩,369170633195520,2921790084349⟩,150,2,1,257319,52⟩
-theorem cover1815 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1815 8457) 2411 2314 [2327, 2367, 2411] := rectangleCover (by decide +kernel)
+def src1800 : Request := ⟨⟨⟨2800,3902,854,530820⟩,665461916958720,6418829718882⟩,150,2,1,257275,37⟩
+theorem cover1800 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1800 8457) 2433 2336 [2345, 2373, 2433] := rectangleCover (by decide +kernel)
+def src1802 : Request := ⟨⟨⟨2600,3623,819,530820⟩,546063062138880,4892906717079⟩,150,2,1,257275,39⟩
+theorem cover1802 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1802 9161) 2433 2336 [2344, 2370, 2433] := rectangleCover (by decide +kernel)
+def src1803 : Request := ⟨⟨⟨2600,3623,793,530820⟩,532875289296896,4771760428124⟩,150,2,1,257275,40⟩
+theorem cover1803 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1803 9161) 2433 2336 [2340, 2355, 2397, 2433] := rectangleCover (by decide +kernel)
+def src1804 : Request := ⟨⟨⟨2600,3623,793,530820⟩,532875289296896,4771760428124⟩,150,2,1,257275,41⟩
+theorem cover1804 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1804 8457) 2433 2336 [2342, 2362, 2418, 2433] := rectangleCover (by decide +kernel)
+def src1806 : Request := ⟨⟨⟨2600,3623,793,530820⟩,532875289296896,4771760428124⟩,150,2,1,257275,43⟩
+theorem cover1806 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1806 7807) 2433 2336 [2346, 2377, 2433] := rectangleCover (by decide +kernel)
+def src1807 : Request := ⟨⟨⟨2600,3623,775,530820⟩,523640687820800,4687093383477⟩,150,2,1,257275,44⟩
+theorem cover1807 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1807 8457) 2433 2336 [2342, 2362, 2419, 2433] := rectangleCover (by decide +kernel)
+def src1808 : Request := ⟨⟨⟨2600,3623,793,530820⟩,532875289296896,4771760428124⟩,150,2,1,257275,45⟩
+theorem cover1808 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1808 7207) 2433 2336 [2337, 2343, 2360, 2408, 2433] := rectangleCover (by decide +kernel)
+def src1809 : Request := ⟨⟨⟨2600,3623,775,530820⟩,523640687820800,4687093383477⟩,150,2,1,257275,46⟩
+theorem cover1809 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1809 7807) 2433 2336 [2340, 2355, 2398, 2433] := rectangleCover (by decide +kernel)
+def src1811 : Request := ⟨⟨⟨1450,2020,442,530820⟩,92522927882240,461852681878⟩,85,2,1,257275,48⟩
+theorem cover1811 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1811 4461) 2433 2336 [2340, 2354, 2395, 2433] := rectangleCover (by decide +kernel)
+def src1812 : Request := ⟨⟨⟨2300,3204,724,530820⟩,377903408742400,2992689220368⟩,150,2,1,257275,49⟩
+theorem cover1812 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1812 8457) 2433 2336 [2338, 2346, 2369, 2433] := rectangleCover (by decide +kernel)
+def src1813 : Request := ⟨⟨⟨2300,3204,702,530820⟩,369170633195520,2921790084349⟩,150,2,1,257275,50⟩
+theorem cover1813 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1813 9161) 2433 2336 [2338, 2346, 2369, 2433] := rectangleCover (by decide +kernel)
+def src1814 : Request := ⟨⟨⟨2300,3204,702,530820⟩,369170633195520,2921790084349⟩,150,2,1,257275,51⟩
+theorem cover1814 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1814 8457) 2433 2336 [2339, 2351, 2385, 2433] := rectangleCover (by decide +kernel)
+def src1815 : Request := ⟨⟨⟨2300,3204,702,530820⟩,369170633195520,2921790084349⟩,150,2,1,257275,52⟩
+theorem cover1815 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1815 8457) 2433 2336 [2349, 2389, 2433] := rectangleCover (by decide +kernel)
 end Research6969.PhysicalCatalogue
 end Z6969Source2573
 
@@ -2083,150 +2083,150 @@ set_option autoImplicit true
 namespace Research6969.TerminalFits
 open PhysicalCatalogue
 set_option maxHeartbeats 800000
-theorem fit1780: TerminalWitness.Fits src1780 2314 2411 SpreadCatalogue.shape := by
+theorem fit1780: TerminalWitness.Fits src1780 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks64To67.rank67 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1781: TerminalWitness.Fits src1781 2314 2411 SpreadCatalogue.shape := by
+theorem fit1781: TerminalWitness.Fits src1781 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks48To51.rank48 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1782: TerminalWitness.Fits src1782 2314 2411 SpreadCatalogue.shape := by
+theorem fit1782: TerminalWitness.Fits src1782 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks32To35.rank32 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1783: TerminalWitness.Fits src1783 2314 2411 SpreadCatalogue.shape := by
+theorem fit1783: TerminalWitness.Fits src1783 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks64To67.rank67 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1784: TerminalWitness.Fits src1784 2314 2411 SpreadCatalogue.shape := by
+theorem fit1784: TerminalWitness.Fits src1784 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.TransitionBanks.rank263 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1785: TerminalWitness.Fits src1785 2314 2411 SpreadCatalogue.shape := by
+theorem fit1785: TerminalWitness.Fits src1785 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks44To47.rank46 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1786: TerminalWitness.Fits src1786 2314 2411 SpreadCatalogue.shape := by
+theorem fit1786: TerminalWitness.Fits src1786 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks44To47.rank46 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1787: TerminalWitness.Fits src1787 2314 2411 SpreadCatalogue.shape := by
+theorem fit1787: TerminalWitness.Fits src1787 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks28To31.rank31 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1788: TerminalWitness.Fits src1788 2314 2411 SpreadCatalogue.shape := by
+theorem fit1788: TerminalWitness.Fits src1788 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks64To67.rank65 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1789: TerminalWitness.Fits src1789 2314 2411 SpreadCatalogue.shape := by
+theorem fit1789: TerminalWitness.Fits src1789 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks64To67.rank64 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1790: TerminalWitness.Fits src1790 2314 2411 SpreadCatalogue.shape := by
+theorem fit1790: TerminalWitness.Fits src1790 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks64To67.rank64 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1791: TerminalWitness.Fits src1791 2314 2411 SpreadCatalogue.shape := by
+theorem fit1791: TerminalWitness.Fits src1791 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks44To47.rank44 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1792: TerminalWitness.Fits src1792 2314 2411 SpreadCatalogue.shape := by
+theorem fit1792: TerminalWitness.Fits src1792 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks40To43.rank43 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1793: TerminalWitness.Fits src1793 2314 2411 SpreadCatalogue.shape := by
+theorem fit1793: TerminalWitness.Fits src1793 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks40To43.rank42 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1794: TerminalWitness.Fits src1794 2314 2411 SpreadCatalogue.shape := by
+theorem fit1794: TerminalWitness.Fits src1794 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks40To43.rank42 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1795: TerminalWitness.Fits src1795 2314 2411 SpreadCatalogue.shape := by
+theorem fit1795: TerminalWitness.Fits src1795 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks28To31.rank29 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1796: TerminalWitness.Fits src1796 2314 2411 SpreadCatalogue.shape := by
+theorem fit1796: TerminalWitness.Fits src1796 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks28To31.rank28 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1797: TerminalWitness.Fits src1797 2314 2411 SpreadCatalogue.shape := by
+theorem fit1797: TerminalWitness.Fits src1797 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks28To31.rank28 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1798: TerminalWitness.Fits src1798 2314 2411 SpreadCatalogue.shape := by
+theorem fit1798: TerminalWitness.Fits src1798 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks60To63.rank63 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1799: TerminalWitness.Fits src1799 2314 2411 SpreadCatalogue.shape := by
+theorem fit1799: TerminalWitness.Fits src1799 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks60To63.rank62 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1800: TerminalWitness.Fits src1800 2314 2411 SpreadCatalogue.shape := by
+theorem fit1800: TerminalWitness.Fits src1800 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks60To63.rank62 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
-theorem fit1802: TerminalWitness.Fits src1802 2314 2411 SpreadCatalogue.shape := by
+theorem fit1802: TerminalWitness.Fits src1802 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.TransitionBanks.rank259 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1803: TerminalWitness.Fits src1803 2314 2411 SpreadCatalogue.shape := by
+theorem fit1803: TerminalWitness.Fits src1803 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks40To43.rank40 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1804: TerminalWitness.Fits src1804 2314 2411 SpreadCatalogue.shape := by
+theorem fit1804: TerminalWitness.Fits src1804 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks40To43.rank40 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
-theorem fit1806: TerminalWitness.Fits src1806 2314 2411 SpreadCatalogue.shape := by
+theorem fit1806: TerminalWitness.Fits src1806 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks40To43.rank40 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1807: TerminalWitness.Fits src1807 2314 2411 SpreadCatalogue.shape := by
+theorem fit1807: TerminalWitness.Fits src1807 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks36To39.rank39 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1808: TerminalWitness.Fits src1808 2314 2411 SpreadCatalogue.shape := by
+theorem fit1808: TerminalWitness.Fits src1808 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks40To43.rank40 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1809: TerminalWitness.Fits src1809 2314 2411 SpreadCatalogue.shape := by
+theorem fit1809: TerminalWitness.Fits src1809 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks36To39.rank39 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
-theorem fit1811: TerminalWitness.Fits src1811 2314 2411 SpreadCatalogue.shape := by
+theorem fit1811: TerminalWitness.Fits src1811 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks4To7.rank6 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
@@ -2243,36 +2243,36 @@ open PhysicalWindow
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 
-def src1816 : Request := ⟨⟨⟨2300,3204,702,530820⟩,369170633195520,2921790084349⟩,150,2,1,257319,53⟩
-theorem cover1816 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1816 7807) 2411 2314 [2320, 2339, 2393, 2411] := rectangleCover (by decide +kernel)
-def src1817 : Request := ⟨⟨⟨3000,4180,894,530820⟩,804053213511680,8301255031708⟩,195,2,1,257319,54⟩
-theorem cover1817 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1817 10751) 2411 2314 [2320, 2340, 2397, 2411] := rectangleCover (by decide +kernel)
-def src1819 : Request := ⟨⟨⟨2800,3901,882,530820⟩,681932636815360,6576375970149⟩,195,2,1,257319,56⟩
-theorem cover1819 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1819 10751) 2411 2314 [2323, 2351, 2411] := rectangleCover (by decide +kernel)
-def src1820 : Request := ⟨⟨⟨2800,3901,854,530820⟩,665461916958720,6413535689982⟩,195,2,1,257319,57⟩
-theorem cover1820 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1820 11646) 2411 2314 [2320, 2340, 2396, 2411] := rectangleCover (by decide +kernel)
-def src1821 : Request := ⟨⟨⟨2800,3907,834,530820⟩,653560508579840,6327305614587⟩,22,3,1,385979,0⟩
-theorem cover1821 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1821 62519) 2411 2314 [2318, 2332, 2372, 2411] := rectangleCover (by decide +kernel)
-def src1822 : Request := ⟨⟨⟨2800,3907,834,530820⟩,653560508579840,6327305614587⟩,22,3,1,385979,1⟩
-theorem cover1822 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1822 57710) 2411 2314 [2318, 2332, 2372, 2411] := rectangleCover (by decide +kernel)
-def src1823 : Request := ⟨⟨⟨2600,3628,793,530820⟩,532875289296896,4792991160379⟩,22,3,1,385979,2⟩
-theorem cover1823 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1823 53271) 2411 2314 [2315, 2321, 2338, 2385, 2411] := rectangleCover (by decide +kernel)
-def src1824 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385979,3⟩
-theorem cover1824 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1824 45392) 2411 2314 [2316, 2324, 2346, 2408, 2411] := rectangleCover (by decide +kernel)
-def src1825 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385979,4⟩
-theorem cover1825 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1825 41901) 2411 2314 [2318, 2332, 2372, 2411] := rectangleCover (by decide +kernel)
-def src1826 : Request := ⟨⟨⟨2600,3628,793,530820⟩,532875289296896,4792991160379⟩,22,3,1,385979,5⟩
-theorem cover1826 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1826 38678) 2411 2314 [2316, 2324, 2347, 2411] := rectangleCover (by decide +kernel)
-def src1827 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385979,6⟩
-theorem cover1827 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1827 32957) 2411 2314 [2320, 2340, 2396, 2411] := rectangleCover (by decide +kernel)
-def src1828 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385979,7⟩
-theorem cover1828 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1828 28082) 2411 2314 [2320, 2340, 2396, 2411] := rectangleCover (by decide +kernel)
-def src1829 : Request := ⟨⟨⟨2600,3628,793,530820⟩,532875289296896,4792991160379⟩,22,3,1,385979,8⟩
-theorem cover1829 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1829 23928) 2411 2314 [2316, 2325, 2350, 2411] := rectangleCover (by decide +kernel)
-def src1830 : Request := ⟨⟨⟨2600,3628,793,530820⟩,532875289296896,4792991160379⟩,22,3,1,385979,9⟩
-theorem cover1830 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1830 18821) 2411 2314 [2315, 2321, 2337, 2382, 2411] := rectangleCover (by decide +kernel)
-def src1831 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385979,10⟩
-theorem cover1831 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1831 13667) 2411 2314 [2319, 2336, 2384, 2411] := rectangleCover (by decide +kernel)
+def src1816 : Request := ⟨⟨⟨2300,3204,702,530820⟩,369170633195520,2921790084349⟩,150,2,1,257275,53⟩
+theorem cover1816 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1816 7807) 2433 2336 [2342, 2361, 2415, 2433] := rectangleCover (by decide +kernel)
+def src1817 : Request := ⟨⟨⟨3000,4180,894,530820⟩,804053213511680,8301255031708⟩,195,2,1,257275,54⟩
+theorem cover1817 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1817 10751) 2433 2336 [2342, 2362, 2419, 2433] := rectangleCover (by decide +kernel)
+def src1819 : Request := ⟨⟨⟨2800,3901,882,530820⟩,681932636815360,6576375970149⟩,195,2,1,257275,56⟩
+theorem cover1819 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1819 10751) 2433 2336 [2345, 2373, 2433] := rectangleCover (by decide +kernel)
+def src1820 : Request := ⟨⟨⟨2800,3901,854,530820⟩,665461916958720,6413535689982⟩,195,2,1,257275,57⟩
+theorem cover1820 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1820 11646) 2433 2336 [2342, 2362, 2418, 2433] := rectangleCover (by decide +kernel)
+def src1821 : Request := ⟨⟨⟨2800,3907,834,530820⟩,653560508579840,6327305614587⟩,22,3,1,385913,0⟩
+theorem cover1821 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1821 62519) 2433 2336 [2340, 2354, 2394, 2433] := rectangleCover (by decide +kernel)
+def src1822 : Request := ⟨⟨⟨2800,3907,834,530820⟩,653560508579840,6327305614587⟩,22,3,1,385913,1⟩
+theorem cover1822 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1822 57710) 2433 2336 [2340, 2354, 2394, 2433] := rectangleCover (by decide +kernel)
+def src1823 : Request := ⟨⟨⟨2600,3628,793,530820⟩,532875289296896,4792991160379⟩,22,3,1,385913,2⟩
+theorem cover1823 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1823 53271) 2433 2336 [2337, 2343, 2360, 2407, 2433] := rectangleCover (by decide +kernel)
+def src1824 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385913,3⟩
+theorem cover1824 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1824 45392) 2433 2336 [2338, 2346, 2368, 2430, 2433] := rectangleCover (by decide +kernel)
+def src1825 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385913,4⟩
+theorem cover1825 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1825 41901) 2433 2336 [2340, 2354, 2394, 2433] := rectangleCover (by decide +kernel)
+def src1826 : Request := ⟨⟨⟨2600,3628,793,530820⟩,532875289296896,4792991160379⟩,22,3,1,385913,5⟩
+theorem cover1826 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1826 38678) 2433 2336 [2338, 2346, 2369, 2433] := rectangleCover (by decide +kernel)
+def src1827 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385913,6⟩
+theorem cover1827 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1827 32957) 2433 2336 [2342, 2362, 2418, 2433] := rectangleCover (by decide +kernel)
+def src1828 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385913,7⟩
+theorem cover1828 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1828 28082) 2433 2336 [2342, 2362, 2418, 2433] := rectangleCover (by decide +kernel)
+def src1829 : Request := ⟨⟨⟨2600,3628,793,530820⟩,532875289296896,4792991160379⟩,22,3,1,385913,8⟩
+theorem cover1829 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1829 23928) 2433 2336 [2338, 2347, 2372, 2433] := rectangleCover (by decide +kernel)
+def src1830 : Request := ⟨⟨⟨2600,3628,793,530820⟩,532875289296896,4792991160379⟩,22,3,1,385913,9⟩
+theorem cover1830 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1830 18821) 2433 2336 [2337, 2343, 2359, 2404, 2433] := rectangleCover (by decide +kernel)
+def src1831 : Request := ⟨⟨⟨2800,3907,854,530820⟩,665461916958720,6445344460182⟩,22,3,1,385913,10⟩
+theorem cover1831 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1831 13667) 2433 2336 [2341, 2358, 2406, 2433] := rectangleCover (by decide +kernel)
 end Research6969.PhysicalCatalogue
 end Z6969Source2575
 
@@ -2282,158 +2282,158 @@ set_option autoImplicit true
 namespace Research6969.TerminalFits
 open PhysicalCatalogue
 set_option maxHeartbeats 800000
-theorem fit1812: TerminalWitness.Fits src1812 2314 2411 SpreadCatalogue.shape := by
+theorem fit1812: TerminalWitness.Fits src1812 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks24To27.rank27 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1813: TerminalWitness.Fits src1813 2314 2411 SpreadCatalogue.shape := by
+theorem fit1813: TerminalWitness.Fits src1813 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks24To27.rank26 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1814: TerminalWitness.Fits src1814 2314 2411 SpreadCatalogue.shape := by
+theorem fit1814: TerminalWitness.Fits src1814 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks24To27.rank26 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1815: TerminalWitness.Fits src1815 2314 2411 SpreadCatalogue.shape := by
+theorem fit1815: TerminalWitness.Fits src1815 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks24To27.rank26 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1816: TerminalWitness.Fits src1816 2314 2411 SpreadCatalogue.shape := by
+theorem fit1816: TerminalWitness.Fits src1816 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks24To27.rank26 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1817: TerminalWitness.Fits src1817 2314 2411 SpreadCatalogue.shape := by
+theorem fit1817: TerminalWitness.Fits src1817 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks76To78.rank76 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
-theorem fit1819: TerminalWitness.Fits src1819 2314 2411 SpreadCatalogue.shape := by
+theorem fit1819: TerminalWitness.Fits src1819 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks60To63.rank60 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1820: TerminalWitness.Fits src1820 2314 2411 SpreadCatalogue.shape := by
+theorem fit1820: TerminalWitness.Fits src1820 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks56To59.rank59 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1821: TerminalWitness.Fits src1821 2314 2411 SpreadCatalogue.shape := by
+theorem fit1821: TerminalWitness.Fits src1821 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks68To71.rank71 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1822: TerminalWitness.Fits src1822 2314 2411 SpreadCatalogue.shape := by
+theorem fit1822: TerminalWitness.Fits src1822 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks68To71.rank71 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1823: TerminalWitness.Fits src1823 2314 2411 SpreadCatalogue.shape := by
+theorem fit1823: TerminalWitness.Fits src1823 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks52To55.rank53 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1824: TerminalWitness.Fits src1824 2314 2411 SpreadCatalogue.shape := by
+theorem fit1824: TerminalWitness.Fits src1824 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank72 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1825: TerminalWitness.Fits src1825 2314 2411 SpreadCatalogue.shape := by
+theorem fit1825: TerminalWitness.Fits src1825 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank72 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1826: TerminalWitness.Fits src1826 2314 2411 SpreadCatalogue.shape := by
+theorem fit1826: TerminalWitness.Fits src1826 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks52To55.rank53 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1827: TerminalWitness.Fits src1827 2314 2411 SpreadCatalogue.shape := by
+theorem fit1827: TerminalWitness.Fits src1827 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank72 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1828: TerminalWitness.Fits src1828 2314 2411 SpreadCatalogue.shape := by
+theorem fit1828: TerminalWitness.Fits src1828 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank72 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1829: TerminalWitness.Fits src1829 2314 2411 SpreadCatalogue.shape := by
+theorem fit1829: TerminalWitness.Fits src1829 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks52To55.rank53 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1830: TerminalWitness.Fits src1830 2314 2411 SpreadCatalogue.shape := by
+theorem fit1830: TerminalWitness.Fits src1830 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks52To55.rank53 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1831: TerminalWitness.Fits src1831 2314 2411 SpreadCatalogue.shape := by
+theorem fit1831: TerminalWitness.Fits src1831 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank72 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1832: TerminalWitness.Fits src1832 2314 2411 SpreadCatalogue.shape := by
+theorem fit1832: TerminalWitness.Fits src1832 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks52To55.rank53 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1833: TerminalWitness.Fits src1833 2314 2411 SpreadCatalogue.shape := by
+theorem fit1833: TerminalWitness.Fits src1833 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks68To71.rank70 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1834: TerminalWitness.Fits src1834 2314 2411 SpreadCatalogue.shape := by
+theorem fit1834: TerminalWitness.Fits src1834 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks36To39.rank37 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1835: TerminalWitness.Fits src1835 2314 2411 SpreadCatalogue.shape := by
+theorem fit1835: TerminalWitness.Fits src1835 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.TransitionBanks.rank268 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1836: TerminalWitness.Fits src1836 2314 2411 SpreadCatalogue.shape := by
+theorem fit1836: TerminalWitness.Fits src1836 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks32To35.rank34 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1837: TerminalWitness.Fits src1837 2314 2411 SpreadCatalogue.shape := by
+theorem fit1837: TerminalWitness.Fits src1837 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks64To67.rank67 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1838: TerminalWitness.Fits src1838 2314 2411 SpreadCatalogue.shape := by
+theorem fit1838: TerminalWitness.Fits src1838 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks48To51.rank48 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1839: TerminalWitness.Fits src1839 2314 2411 SpreadCatalogue.shape := by
+theorem fit1839: TerminalWitness.Fits src1839 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks32To35.rank32 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1840: TerminalWitness.Fits src1840 2314 2411 SpreadCatalogue.shape := by
+theorem fit1840: TerminalWitness.Fits src1840 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks64To67.rank67 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1841: TerminalWitness.Fits src1841 2314 2411 SpreadCatalogue.shape := by
+theorem fit1841: TerminalWitness.Fits src1841 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.TransitionBanks.rank263 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1842: TerminalWitness.Fits src1842 2314 2411 SpreadCatalogue.shape := by
+theorem fit1842: TerminalWitness.Fits src1842 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks44To47.rank46 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1843: TerminalWitness.Fits src1843 2314 2411 SpreadCatalogue.shape := by
+theorem fit1843: TerminalWitness.Fits src1843 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks32To35.rank32 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩

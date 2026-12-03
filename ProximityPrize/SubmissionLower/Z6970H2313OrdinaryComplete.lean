@@ -32,24 +32,24 @@ def Catalogue (first last:ℕ) (m:Book) (g:ℕ):Prop:=
     Tail first last m g (TransitionClassification.grade b) (upper g b) (TransitionClassification.content b) a 0
 
 def GraphClassifier : Prop :=
-  ∀ {h : ℕ} (lo : 2308 ≤ h) (hi : h ≤ 2313) {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+  ∀ {h : ℕ} (lo : 2330 ≤ h) (hi : h ≤ 2335) {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     (parents : Finset K1_14_3.Surface) (live : parents.Nonempty)
     (geo : ∀ q ∈ parents, K1_14_3.Parent q)
-    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179730 SpreadCatalogue.shape q)
+    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179720 SpreadCatalogue.shape q)
     {f : K1_14.Equation} (proj : K1_14_3.ProjectedProduct parents f) (large : 22 ≤ f.natDegree),
     ∃ G : Pade.Row SeedField, G.primitive ∧
       G.graphDegree ≤ TransitionClassification.maxGraph (TransitionClassification.band f.natDegree) ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets parents)
         (TransitionClassification.content (TransitionClassification.band f.natDegree))
 
-theorem count {m:Book} {g:ℕ} (classify : GraphClassifier) (valid:Catalogue 2308 2313 m g)
+theorem count {m:Book} {g:ℕ} (classify : GraphClassifier) (valid:Catalogue 2330 2335 m g)
     (small:OrdinaryPackets.prices m 21=true) (char:41*m.seedMass<p) 
     {u del} {M:Model u del} {Γ} (F:Family M Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D)
     (P:Prefix6969Early.Packet F Crt m.fee m.ordinateCredit m.seedCredit g m.seedMass)
-    (lo : 2308 ≤ M.overhead.toNat) (upper : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (upper : M.overhead.toNat ≤ 2335)
     (noPole:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈Γ,MarkResidues D (M.label z) (F.scalar z)) : Γ.card≤OrdinaryCell.target := by
-  have hi : M.overhead.toNat ≤ 2557 := by omega
+  have hi : M.overhead.toNat ≤ 2579 := by omega
   by_cases tiny : P.projected.natDegree ≤ 21
   · exact Research6969.Ordinary.small F hi P.paid P.project P.cover m P.bill P.seed_cap tiny
       (by decide) char (fun i => of_decide_eq_true (GradeTable.entry small i.isLt))
@@ -75,7 +75,7 @@ theorem count {m:Book} {g:ℕ} (classify : GraphClassifier) (valid:Catalogue 230
   obtain ⟨N⟩:=PadeNativeQuotient.exists_native gp
   obtain ⟨physical⟩:=HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
     (by rw [NativeGraphMarks.slope_degree N gp];decide)
-  let x:Context 2308 2313 m g:=⟨u,del,M,Γ,F,D,Crt,P,project,nonempty,G,N,gp,physical,
+  let x:Context 2330 2335 m g:=⟨u,del,M,Γ,F,D,Crt,P,project,nonempty,G,N,gp,physical,
     TransitionClassification.content b,ctrl,le_rfl,by decide,lo,upper,noPole,res⟩
   have positive:0<G.graphDegree:=by
     unfold Pade.Row.graphDegree

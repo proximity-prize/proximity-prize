@@ -30,7 +30,7 @@ private theorem geom {i} (s : _root_.Research6970.Height2313.Research6969.HighPa
   (mem_union.mp hq).elim (fun a => (s.pair.mainGeo q a).1) (fun a => (s.pair.rescueGeo q a).1)
 
 private theorem passes {i} (s : _root_.Research6970.Height2313.Research6969.HighPackets.State i) (q) (hq:q∈surfaces s) :
-    TerminalBanks.Pass s.crt (word s.model) 179730 SpreadCatalogue.shape q :=
+    TerminalBanks.Pass s.crt (word s.model) 179720 SpreadCatalogue.shape q :=
   (mem_union.mp hq).elim (fun a => (s.pair.mainGeo q a).2.1) (fun a => (s.pair.rescueGeo q a).2.1)
 
 private theorem NormalRoute.wideWithContent {i r} (c : ℕ) (room : c ≤ r.content)
@@ -56,7 +56,7 @@ private theorem PairRoute.wideWithContent {i w} (c : ℕ) (room : c ≤ w.region
 private theorem wide_nine_at {i c} (s : HighPackets.State i)
     (large : 22 ≤ s.f.natDegree) (room : 9 ≤ c) (gap : 2*c < s.f.natDegree)
     (weak : s.ControlAt c) : s.ControlAt 9 := by
-  have lower : 2308 ≤ s.model.overhead.toNat := by
+  have lower : 2330 ≤ s.model.overhead.toNat := by
     have bound := s.lower
     omega
   exact _root_.Research6969.SpreadWide6970.tighten_nine22 lower s.higher s.crt (word s.model)

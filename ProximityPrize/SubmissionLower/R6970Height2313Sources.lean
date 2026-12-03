@@ -18,7 +18,7 @@ namespace Research6970.Height2313.Physical
 open Research6969.PhysicalWindow.Compact
 open Research6969.PhysicalWindow
 
-def src998 : Request := ⟨⟨⟨690,960,208,8679⟩,9921631092736,23488112384⟩,2,3,1,385979,31⟩
+def src998 : Request := ⟨⟨⟨690,960,208,8679⟩,9921631092736,23488112384⟩,2,3,1,385913,31⟩
 
 theorem rank998 : P3_7_1.BankOK src998.bank := 
   _root_.Research6970.Height2313.CommonBankRanks.bank_690_960_208 8679
@@ -30,7 +30,7 @@ theorem rank998 : P3_7_1.BankOK src998.bank :=
 
 
 
-def src999 : Request := ⟨⟨⟨691,962,212,9763⟩,10098434375680,23997864317⟩,3,3,1,385979,31⟩
+def src999 : Request := ⟨⟨⟨691,962,212,9763⟩,10098434375680,23997864317⟩,3,3,1,385913,31⟩
 
 theorem rank999 : P3_7_1.BankOK src999.bank := 
   _root_.Research6970.Height2313.CommonBankRanks.bank_691_962_212 9763

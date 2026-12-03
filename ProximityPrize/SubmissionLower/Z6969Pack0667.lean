@@ -23,25 +23,25 @@ open PhysicalCatalogue
 set_option maxHeartbeats 800000
 
 
-theorem fit1436: TerminalWitness.Fits src1436 2314 2411 SpreadCatalogue.shape := by
+theorem fit1436: TerminalWitness.Fits src1436 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks32To35.rank33 62341, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
-theorem fit1448: TerminalWitness.Fits src1448 2314 2411 SpreadCatalogue.shape := by
+theorem fit1448: TerminalWitness.Fits src1448 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks32To35.rank33 60751, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
 
-theorem fit1461: TerminalWitness.Fits src1461 2314 2411 SpreadCatalogue.shape := by
+theorem fit1461: TerminalWitness.Fits src1461 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks28To31.rank31 475797, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1471: TerminalWitness.Fits src1471 2314 2411 SpreadCatalogue.shape := by
+theorem fit1471: TerminalWitness.Fits src1471 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks48To51.rank48 71134, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
@@ -63,19 +63,19 @@ theorem fit1471: TerminalWitness.Fits src1471 2314 2411 SpreadCatalogue.shape :=
 
 
 
-theorem fit1524: TerminalWitness.Fits src1524 2314 2411 SpreadCatalogue.shape := by
+theorem fit1524: TerminalWitness.Fits src1524 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks40To43.rank42 35655, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
 
-theorem fit1527: TerminalWitness.Fits src1527 2314 2411 SpreadCatalogue.shape := by
+theorem fit1527: TerminalWitness.Fits src1527 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.TransitionBanks.rank259 30471, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1528: TerminalWitness.Fits src1528 2314 2411 SpreadCatalogue.shape := by
+theorem fit1528: TerminalWitness.Fits src1528 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks60To63.rank60 43654, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
@@ -126,27 +126,27 @@ namespace Research6969.TerminalFits
 open PhysicalCatalogue
 set_option maxHeartbeats 800000
 
-theorem fit1531: TerminalWitness.Fits src1531 2314 2411 SpreadCatalogue.shape := by
+theorem fit1531: TerminalWitness.Fits src1531 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank75 54275, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1532: TerminalWitness.Fits src1532 2314 2411 SpreadCatalogue.shape := by
+theorem fit1532: TerminalWitness.Fits src1532 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks16To19.rank16 50419, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1533: TerminalWitness.Fits src1533 2314 2411 SpreadCatalogue.shape := by
+theorem fit1533: TerminalWitness.Fits src1533 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks36To39.rank38 59148, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1534: TerminalWitness.Fits src1534 2314 2411 SpreadCatalogue.shape := by
+theorem fit1534: TerminalWitness.Fits src1534 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks20To23.rank23 79852, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1535: TerminalWitness.Fits src1535 2314 2411 SpreadCatalogue.shape := by
+theorem fit1535: TerminalWitness.Fits src1535 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank74 109644, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
@@ -155,7 +155,7 @@ theorem fit1535: TerminalWitness.Fits src1535 2314 2411 SpreadCatalogue.shape :=
 
 
 
-theorem fit1540: TerminalWitness.Fits src1540 2314 2411 SpreadCatalogue.shape := by
+theorem fit1540: TerminalWitness.Fits src1540 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks56To59.rank56 153182, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
@@ -163,7 +163,7 @@ theorem fit1540: TerminalWitness.Fits src1540 2314 2411 SpreadCatalogue.shape :=
 
 
 
-theorem fit1566: TerminalWitness.Fits src1566 2314 2411 SpreadCatalogue.shape := by
+theorem fit1566: TerminalWitness.Fits src1566 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks64To67.rank66 71586, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
@@ -215,16 +215,16 @@ open PhysicalWindow
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 
-def src1662 : Request := ⟨⟨⟨2800,3901,854,44873⟩,665461916958720,6413535689982⟩,195,6,1,771959,129⟩
-theorem cover1662 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1662) 2411 2314 [2315, 2321, 2338, 2385, 2411] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src1665 : Request := ⟨⟨⟨3000,4178,894,53073⟩,804053213511680,8288484232853⟩,250,6,1,771959,257⟩
-theorem cover1665 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1665) 2411 2314 [2315, 2321, 2338, 2387, 2411] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src1667 : Request := ⟨⟨⟨2600,3620,775,58543⟩,523640687820800,4674619806217⟩,250,6,1,771959,513⟩
-theorem cover1667 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1667) 2411 2314 [2315, 2321, 2338, 2387, 2411] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src1669 : Request := ⟨⟨⟨3000,4175,894,107866⟩,804053213511680,8269353083383⟩,325,6,1,771959,1025⟩
-theorem cover1669 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1669) 2411 2314 [2315, 2321, 2338, 2387, 2411] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src1671 : Request := ⟨⟨⟨3000,4175,870,113454⟩,787488727367680,8095188217725⟩,325,6,1,771959,1537⟩
-theorem cover1671 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1671) 2411 2314 [2316, 2325, 2351, 2411] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src1662 : Request := ⟨⟨⟨2800,3901,854,44873⟩,665461916958720,6413535689982⟩,195,6,1,771827,129⟩
+theorem cover1662 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1662) 2433 2336 [2337, 2343, 2360, 2407, 2433] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src1665 : Request := ⟨⟨⟨3000,4178,894,53073⟩,804053213511680,8288484232853⟩,250,6,1,771827,257⟩
+theorem cover1665 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1665) 2433 2336 [2337, 2343, 2360, 2409, 2433] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src1667 : Request := ⟨⟨⟨2600,3620,775,58543⟩,523640687820800,4674619806217⟩,250,6,1,771827,513⟩
+theorem cover1667 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1667) 2433 2336 [2337, 2343, 2360, 2409, 2433] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src1669 : Request := ⟨⟨⟨3000,4175,894,107866⟩,804053213511680,8269353083383⟩,325,6,1,771827,1025⟩
+theorem cover1669 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1669) 2433 2336 [2337, 2343, 2360, 2409, 2433] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src1671 : Request := ⟨⟨⟨3000,4175,870,113454⟩,787488727367680,8095188217725⟩,325,6,1,771827,1537⟩
+theorem cover1671 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1671) 2433 2336 [2338, 2347, 2373, 2433] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
 end Research6969.PhysicalCatalogue
 end Z6969Source1073
 
@@ -237,26 +237,26 @@ open PhysicalWindow
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 
-def src1774 : Request := ⟨⟨⟨2600,3628,819,530820⟩,546063062138880,4914696693929⟩,4,2,1,257319,11⟩
-theorem cover1774 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1774 6653) 2411 2314 [2321, 2343, 2405, 2411] := rectangleCover (by decide +kernel)
-def src1775 : Request := ⟨⟨⟨2600,3628,819,530820⟩,546063062138880,4914696693929⟩,15,2,1,257319,12⟩
-theorem cover1775 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1775 6653) 2411 2314 [2322, 2347, 2411] := rectangleCover (by decide +kernel)
-def src1776 : Request := ⟨⟨⟨2300,3209,724,530820⟩,377903408742400,3007761756493⟩,22,2,1,257319,13⟩
-theorem cover1776 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1776 6142) 2411 2314 [2320, 2340, 2396, 2411] := rectangleCover (by decide +kernel)
-def src1777 : Request := ⟨⟨⟨2600,3627,819,530820⟩,546063062138880,4910333421859⟩,32,2,1,257319,14⟩
-theorem cover1777 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1777 6142) 2411 2314 [2329, 2374, 2411] := rectangleCover (by decide +kernel)
-def src1778 : Request := ⟨⟨⟨2600,3627,819,530820⟩,546063062138880,4910333421859⟩,45,2,1,257319,15⟩
-theorem cover1778 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1778 7207) 2411 2314 [2316, 2325, 2350, 2411] := rectangleCover (by decide +kernel)
-def src1779 : Request := ⟨⟨⟨2300,3208,724,530820⟩,377903408742400,3004743122568⟩,45,2,1,257319,16⟩
-theorem cover1779 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1779 6142) 2411 2314 [2322, 2347, 2411] := rectangleCover (by decide +kernel)
-def src1780 : Request := ⟨⟨⟨2800,3905,882,530820⟩,681932636815360,6598128215989⟩,63,2,1,257319,17⟩
-theorem cover1780 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1780 7207) 2411 2314 [2327, 2367, 2411] := rectangleCover (by decide +kernel)
-def src1781 : Request := ⟨⟨⟨2600,3626,793,530820⟩,532875289296896,4784491173220⟩,63,2,1,257319,18⟩
-theorem cover1781 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1781 6653) 2411 2314 [2321, 2343, 2405, 2411] := rectangleCover (by decide +kernel)
-def src1782 : Request := ⟨⟨⟨2300,3207,724,530820⟩,377903408742400,3001726552718⟩,63,2,1,257319,19⟩
-theorem cover1782 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1782 6142) 2411 2314 [2323, 2351, 2411] := rectangleCover (by decide +kernel)
-def src1783 : Request := ⟨⟨⟨2800,3905,882,530820⟩,681932636815360,6598128215989⟩,85,2,1,257319,20⟩
-theorem cover1783 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1783 7207) 2411 2314 [2315, 2321, 2337, 2382, 2411] := rectangleCover (by decide +kernel)
+def src1774 : Request := ⟨⟨⟨2600,3628,819,530820⟩,546063062138880,4914696693929⟩,4,2,1,257275,11⟩
+theorem cover1774 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1774 6653) 2433 2336 [2343, 2365, 2427, 2433] := rectangleCover (by decide +kernel)
+def src1775 : Request := ⟨⟨⟨2600,3628,819,530820⟩,546063062138880,4914696693929⟩,15,2,1,257275,12⟩
+theorem cover1775 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1775 6653) 2433 2336 [2344, 2369, 2433] := rectangleCover (by decide +kernel)
+def src1776 : Request := ⟨⟨⟨2300,3209,724,530820⟩,377903408742400,3007761756493⟩,22,2,1,257275,13⟩
+theorem cover1776 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1776 6142) 2433 2336 [2342, 2362, 2418, 2433] := rectangleCover (by decide +kernel)
+def src1777 : Request := ⟨⟨⟨2600,3627,819,530820⟩,546063062138880,4910333421859⟩,32,2,1,257275,14⟩
+theorem cover1777 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1777 6142) 2433 2336 [2351, 2396, 2433] := rectangleCover (by decide +kernel)
+def src1778 : Request := ⟨⟨⟨2600,3627,819,530820⟩,546063062138880,4910333421859⟩,45,2,1,257275,15⟩
+theorem cover1778 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1778 7207) 2433 2336 [2338, 2347, 2372, 2433] := rectangleCover (by decide +kernel)
+def src1779 : Request := ⟨⟨⟨2300,3208,724,530820⟩,377903408742400,3004743122568⟩,45,2,1,257275,16⟩
+theorem cover1779 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1779 6142) 2433 2336 [2344, 2369, 2433] := rectangleCover (by decide +kernel)
+def src1780 : Request := ⟨⟨⟨2800,3905,882,530820⟩,681932636815360,6598128215989⟩,63,2,1,257275,17⟩
+theorem cover1780 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1780 7207) 2433 2336 [2349, 2389, 2433] := rectangleCover (by decide +kernel)
+def src1781 : Request := ⟨⟨⟨2600,3626,793,530820⟩,532875289296896,4784491173220⟩,63,2,1,257275,18⟩
+theorem cover1781 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1781 6653) 2433 2336 [2343, 2365, 2427, 2433] := rectangleCover (by decide +kernel)
+def src1782 : Request := ⟨⟨⟨2300,3207,724,530820⟩,377903408742400,3001726552718⟩,63,2,1,257275,19⟩
+theorem cover1782 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1782 6142) 2433 2336 [2345, 2373, 2433] := rectangleCover (by decide +kernel)
+def src1783 : Request := ⟨⟨⟨2800,3905,882,530820⟩,681932636815360,6598128215989⟩,85,2,1,257275,20⟩
+theorem cover1783 : PhysicalWindow.Cover (PhysicalWindow.Rectangle src1783 7207) 2433 2336 [2337, 2343, 2359, 2404, 2433] := rectangleCover (by decide +kernel)
 end Research6969.PhysicalCatalogue
 end Z6969Source1074
 
@@ -276,32 +276,32 @@ set_option maxHeartbeats 800000
 
 
 
-theorem fit1662: TerminalWitness.Fits src1662 2314 2411 SpreadCatalogue.shape := by
+theorem fit1662: TerminalWitness.Fits src1662 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks56To59.rank59 44873, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
 
-theorem fit1665: TerminalWitness.Fits src1665 2314 2411 SpreadCatalogue.shape := by
+theorem fit1665: TerminalWitness.Fits src1665 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank75 53073, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
-theorem fit1667: TerminalWitness.Fits src1667 2314 2411 SpreadCatalogue.shape := by
+theorem fit1667: TerminalWitness.Fits src1667 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks36To39.rank38 58543, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
-theorem fit1669: TerminalWitness.Fits src1669 2314 2411 SpreadCatalogue.shape := by
+theorem fit1669: TerminalWitness.Fits src1669 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank74 107866, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
 
-theorem fit1671: TerminalWitness.Fits src1671 2314 2411 SpreadCatalogue.shape := by
+theorem fit1671: TerminalWitness.Fits src1671 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks72To75.rank73 113454, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
@@ -312,32 +312,32 @@ theorem fit1671: TerminalWitness.Fits src1671 2314 2411 SpreadCatalogue.shape :=
 
 
 
-theorem fit1774: TerminalWitness.Fits src1774 2314 2411 SpreadCatalogue.shape := by
+theorem fit1774: TerminalWitness.Fits src1774 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks52To55.rank54 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1775: TerminalWitness.Fits src1775 2314 2411 SpreadCatalogue.shape := by
+theorem fit1775: TerminalWitness.Fits src1775 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks52To55.rank54 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1776: TerminalWitness.Fits src1776 2314 2411 SpreadCatalogue.shape := by
+theorem fit1776: TerminalWitness.Fits src1776 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks36To39.rank37 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1777: TerminalWitness.Fits src1777 2314 2411 SpreadCatalogue.shape := by
+theorem fit1777: TerminalWitness.Fits src1777 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.TransitionBanks.rank268 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1778: TerminalWitness.Fits src1778 2314 2411 SpreadCatalogue.shape := by
+theorem fit1778: TerminalWitness.Fits src1778 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.TransitionBanks.rank268 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
 
-theorem fit1779: TerminalWitness.Fits src1779 2314 2411 SpreadCatalogue.shape := by
+theorem fit1779: TerminalWitness.Fits src1779 2336 2433 SpreadCatalogue.shape := by
   exact ⟨Research6969.PackedRanks.TerminalRanks32To35.rank34 530820, by unfold Research6966.TerminalBanks.inside; decide +kernel,
     by decide, rfl, by decide, by decide, by decide,
     by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
@@ -500,7 +500,7 @@ private theorem leaf1_0:Done (0:Fin 18) ⟨22,22,9,1,0,some 64⟩:=entire WholeR
 private theorem tail1_0 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 1 0:=join (leaf1_0) (tail1_65 needed)
 private theorem leaf2_2049:Done (0:Fin 18) ⟨22,22,9,2,2049,none⟩:=entire WholeRows.cell12 WholeRows.checked12
 private theorem tail2_2049 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 2 2049:=leaf2_2049
-private theorem leaf2_1025:Done (0:Fin 18) ⟨22,22,9,2,1025,some 2048⟩:=power _ 257319 (by decide) PowerReceipts.power0 (by decide) (by decide) (by decide)
+private theorem leaf2_1025:Done (0:Fin 18) ⟨22,22,9,2,1025,some 2048⟩:=power _ 257275 (by decide) PowerReceipts.power0 (by decide) (by decide) (by decide)
 private theorem tail2_1025 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 2 1025:=join (leaf2_1025) (tail2_2049 needed)
 private theorem leaf2_513:Done (0:Fin 18) ⟨22,22,9,2,513,some 1024⟩:=entire WholeRows.cell11 WholeRows.checked11
 private theorem tail2_513 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 2 513:=join (leaf2_513) (tail2_1025 needed)
@@ -530,11 +530,11 @@ private theorem leaf2_0:Done (0:Fin 18) ⟨22,22,9,2,0,some 3⟩:=entire WholeRo
 private theorem tail2_0 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 2 0:=join (leaf2_0) (tail2_4 needed)
 private theorem leaf3_8193:Done (0:Fin 18) ⟨22,22,9,3,8193,none⟩:=entire WholeRows.cell18 WholeRows.checked18
 private theorem tail3_8193 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 3 8193:=leaf3_8193
-private theorem leaf3_4097:Done (0:Fin 18) ⟨22,22,9,3,4097,some 8192⟩:=power _ 385979 (by decide) PowerReceipts.power3 (by decide) (by decide) (by decide)
+private theorem leaf3_4097:Done (0:Fin 18) ⟨22,22,9,3,4097,some 8192⟩:=power _ 385913 (by decide) PowerReceipts.power3 (by decide) (by decide) (by decide)
 private theorem tail3_4097 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 3 4097:=join (leaf3_4097) (tail3_8193 needed)
-private theorem leaf3_2049:Done (0:Fin 18) ⟨22,22,9,3,2049,some 4096⟩:=power _ 385979 (by decide) PowerReceipts.power2 (by decide) (by decide) (by decide)
+private theorem leaf3_2049:Done (0:Fin 18) ⟨22,22,9,3,2049,some 4096⟩:=power _ 385913 (by decide) PowerReceipts.power2 (by decide) (by decide) (by decide)
 private theorem tail3_2049 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 3 2049:=join (leaf3_2049) (tail3_4097 needed)
-private theorem leaf3_1025:Done (0:Fin 18) ⟨22,22,9,3,1025,some 2048⟩:=power _ 385979 (by decide) PowerReceipts.power1 (by decide) (by decide) (by decide)
+private theorem leaf3_1025:Done (0:Fin 18) ⟨22,22,9,3,1025,some 2048⟩:=power _ 385913 (by decide) PowerReceipts.power1 (by decide) (by decide) (by decide)
 private theorem tail3_1025 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 3 1025:=join (leaf3_1025) (tail3_2049 needed)
 private theorem leaf3_513 (needed:HighPendingSeed1.Required):Done (0:Fin 18) ⟨22,22,9,3,513,some 1024⟩:=needed ⟨14,by decide⟩
 private theorem tail3_513 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 3 513:=join (leaf3_513 needed) (tail3_1025 needed)
@@ -560,15 +560,15 @@ private theorem leaf3_2:Done (0:Fin 18) ⟨22,22,9,3,2,some 3⟩:=entire WholeRo
 private theorem tail3_2 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 3 2:=join (leaf3_2) (tail3_4 needed)
 private theorem leaf3_0:Done (0:Fin 18) ⟨22,22,9,3,0,some 1⟩:=entire WholeRows.cell13 WholeRows.checked13
 private theorem tail3_0 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 3 0:=join (leaf3_0) (tail3_2 needed)
-private theorem leaf4_32769:Done (0:Fin 18) ⟨22,22,9,4,32769,none⟩:=power _ 514639 (by decide) PowerReceipts.power8 (by decide) (by decide) (by decide)
+private theorem leaf4_32769:Done (0:Fin 18) ⟨22,22,9,4,32769,none⟩:=power _ 514551 (by decide) PowerReceipts.power8 (by decide) (by decide) (by decide)
 private theorem tail4_32769 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 4 32769:=leaf4_32769
-private theorem leaf4_8193:Done (0:Fin 18) ⟨22,22,9,4,8193,some 32768⟩:=power _ 514639 (by decide) PowerReceipts.power7 (by decide) (by decide) (by decide)
+private theorem leaf4_8193:Done (0:Fin 18) ⟨22,22,9,4,8193,some 32768⟩:=power _ 514551 (by decide) PowerReceipts.power7 (by decide) (by decide) (by decide)
 private theorem tail4_8193 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 4 8193:=join (leaf4_8193) (tail4_32769 needed)
-private theorem leaf4_4097:Done (0:Fin 18) ⟨22,22,9,4,4097,some 8192⟩:=power _ 514639 (by decide) PowerReceipts.power6 (by decide) (by decide) (by decide)
+private theorem leaf4_4097:Done (0:Fin 18) ⟨22,22,9,4,4097,some 8192⟩:=power _ 514551 (by decide) PowerReceipts.power6 (by decide) (by decide) (by decide)
 private theorem tail4_4097 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 4 4097:=join (leaf4_4097) (tail4_8193 needed)
-private theorem leaf4_2049:Done (0:Fin 18) ⟨22,22,9,4,2049,some 4096⟩:=power _ 514639 (by decide) PowerReceipts.power5 (by decide) (by decide) (by decide)
+private theorem leaf4_2049:Done (0:Fin 18) ⟨22,22,9,4,2049,some 4096⟩:=power _ 514551 (by decide) PowerReceipts.power5 (by decide) (by decide) (by decide)
 private theorem tail4_2049 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 4 2049:=join (leaf4_2049) (tail4_4097 needed)
-private theorem leaf4_1025:Done (0:Fin 18) ⟨22,22,9,4,1025,some 2048⟩:=power _ 514639 (by decide) PowerReceipts.power4 (by decide) (by decide) (by decide)
+private theorem leaf4_1025:Done (0:Fin 18) ⟨22,22,9,4,1025,some 2048⟩:=power _ 514551 (by decide) PowerReceipts.power4 (by decide) (by decide) (by decide)
 private theorem tail4_1025 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 4 1025:=join (leaf4_1025) (tail4_2049 needed)
 private theorem leaf4_513 (needed:HighPendingSeed1.Required):Done (0:Fin 18) ⟨22,22,9,4,513,some 1024⟩:=needed ⟨15,by decide⟩
 private theorem tail4_513 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 4 513:=join (leaf4_513 needed) (tail4_1025 needed)
@@ -580,15 +580,15 @@ private theorem leaf4_2:Done (0:Fin 18) ⟨22,22,9,4,2,some 24⟩:=entire WholeR
 private theorem tail4_2 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 4 2:=join (leaf4_2) (tail4_25 needed)
 private theorem leaf4_0:Done (0:Fin 18) ⟨22,22,9,4,0,some 1⟩:=entire WholeRows.cell19 WholeRows.checked19
 private theorem tail4_0 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 4 0:=join (leaf4_0) (tail4_2 needed)
-private theorem leaf5_32769:Done (0:Fin 18) ⟨22,22,9,5,32769,none⟩:=power _ 643299 (by decide) PowerReceipts.power13 (by decide) (by decide) (by decide)
+private theorem leaf5_32769:Done (0:Fin 18) ⟨22,22,9,5,32769,none⟩:=power _ 643189 (by decide) PowerReceipts.power13 (by decide) (by decide) (by decide)
 private theorem tail5_32769 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 5 32769:=leaf5_32769
-private theorem leaf5_8193:Done (0:Fin 18) ⟨22,22,9,5,8193,some 32768⟩:=power _ 643299 (by decide) PowerReceipts.power12 (by decide) (by decide) (by decide)
+private theorem leaf5_8193:Done (0:Fin 18) ⟨22,22,9,5,8193,some 32768⟩:=power _ 643189 (by decide) PowerReceipts.power12 (by decide) (by decide) (by decide)
 private theorem tail5_8193 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 5 8193:=join (leaf5_8193) (tail5_32769 needed)
-private theorem leaf5_4097:Done (0:Fin 18) ⟨22,22,9,5,4097,some 8192⟩:=power _ 643299 (by decide) PowerReceipts.power11 (by decide) (by decide) (by decide)
+private theorem leaf5_4097:Done (0:Fin 18) ⟨22,22,9,5,4097,some 8192⟩:=power _ 643189 (by decide) PowerReceipts.power11 (by decide) (by decide) (by decide)
 private theorem tail5_4097 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 5 4097:=join (leaf5_4097) (tail5_8193 needed)
-private theorem leaf5_2049:Done (0:Fin 18) ⟨22,22,9,5,2049,some 4096⟩:=power _ 643299 (by decide) PowerReceipts.power10 (by decide) (by decide) (by decide)
+private theorem leaf5_2049:Done (0:Fin 18) ⟨22,22,9,5,2049,some 4096⟩:=power _ 643189 (by decide) PowerReceipts.power10 (by decide) (by decide) (by decide)
 private theorem tail5_2049 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 5 2049:=join (leaf5_2049) (tail5_4097 needed)
-private theorem leaf5_1537:Done (0:Fin 18) ⟨22,22,9,5,1537,some 2048⟩:=power _ 643299 (by decide) PowerReceipts.power9 (by decide) (by decide) (by decide)
+private theorem leaf5_1537:Done (0:Fin 18) ⟨22,22,9,5,1537,some 2048⟩:=power _ 643189 (by decide) PowerReceipts.power9 (by decide) (by decide) (by decide)
 private theorem tail5_1537 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 5 1537:=join (leaf5_1537) (tail5_2049 needed)
 private theorem leaf5_1025 (needed:HighPendingSeed1.Required):Done (0:Fin 18) ⟨22,22,9,5,1025,some 1536⟩:=needed ⟨16,by decide⟩
 private theorem tail5_1025 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 5 1025:=join (leaf5_1025 needed) (tail5_1537 needed)
@@ -600,15 +600,15 @@ private theorem leaf5_2:Done (0:Fin 18) ⟨22,22,9,5,2,some 128⟩:=entire Whole
 private theorem tail5_2 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 5 2:=join (leaf5_2) (tail5_129 needed)
 private theorem leaf5_0:Done (0:Fin 18) ⟨22,22,9,5,0,some 1⟩:=entire WholeRows.cell23 WholeRows.checked23
 private theorem tail5_0 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 5 0:=join (leaf5_0) (tail5_2 needed)
-private theorem leaf6_32769:Done (0:Fin 18) ⟨22,22,9,6,32769,none⟩:=power _ 771959 (by decide) PowerReceipts.power18 (by decide) (by decide) (by decide)
+private theorem leaf6_32769:Done (0:Fin 18) ⟨22,22,9,6,32769,none⟩:=power _ 771827 (by decide) PowerReceipts.power18 (by decide) (by decide) (by decide)
 private theorem tail6_32769 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 6 32769:=leaf6_32769
-private theorem leaf6_8193:Done (0:Fin 18) ⟨22,22,9,6,8193,some 32768⟩:=power _ 771959 (by decide) PowerReceipts.power17 (by decide) (by decide) (by decide)
+private theorem leaf6_8193:Done (0:Fin 18) ⟨22,22,9,6,8193,some 32768⟩:=power _ 771827 (by decide) PowerReceipts.power17 (by decide) (by decide) (by decide)
 private theorem tail6_8193 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 6 8193:=join (leaf6_8193) (tail6_32769 needed)
-private theorem leaf6_4097:Done (0:Fin 18) ⟨22,22,9,6,4097,some 8192⟩:=power _ 771959 (by decide) PowerReceipts.power16 (by decide) (by decide) (by decide)
+private theorem leaf6_4097:Done (0:Fin 18) ⟨22,22,9,6,4097,some 8192⟩:=power _ 771827 (by decide) PowerReceipts.power16 (by decide) (by decide) (by decide)
 private theorem tail6_4097 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 6 4097:=join (leaf6_4097) (tail6_8193 needed)
-private theorem leaf6_2049:Done (0:Fin 18) ⟨22,22,9,6,2049,some 4096⟩:=power _ 771959 (by decide) PowerReceipts.power15 (by decide) (by decide) (by decide)
+private theorem leaf6_2049:Done (0:Fin 18) ⟨22,22,9,6,2049,some 4096⟩:=power _ 771827 (by decide) PowerReceipts.power15 (by decide) (by decide) (by decide)
 private theorem tail6_2049 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 6 2049:=join (leaf6_2049) (tail6_4097 needed)
-private theorem leaf6_1537:Done (0:Fin 18) ⟨22,22,9,6,1537,some 2048⟩:=power _ 771959 (by decide) PowerReceipts.power14 (by decide) (by decide) (by decide)
+private theorem leaf6_1537:Done (0:Fin 18) ⟨22,22,9,6,1537,some 2048⟩:=power _ 771827 (by decide) PowerReceipts.power14 (by decide) (by decide) (by decide)
 private theorem tail6_1537 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 6 1537:=join (leaf6_1537) (tail6_2049 needed)
 private theorem leaf6_1025 (needed:HighPendingSeed1.Required):Done (0:Fin 18) ⟨22,22,9,6,1025,some 1536⟩:=needed ⟨17,by decide⟩
 private theorem tail6_1025 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 22 22 9 6 1025:=join (leaf6_1025 needed) (tail6_1537 needed)

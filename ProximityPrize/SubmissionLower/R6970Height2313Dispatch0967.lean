@@ -17,27 +17,27 @@ namespace Research6970.Height2313.Research6969.HardFit4At120
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (3:Fin 18) ⟨⟨50,63,10,3,37,some 38⟩,0,none,385979,none⟩:=PaidRows.p4017
+private theorem leaf0:PairRoute.Done (3:Fin 18) ⟨⟨50,63,10,3,37,some 38⟩,0,none,385913,none⟩:=PaidRows.p4017
 theorem case120: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨50,63,10,3,37,some 38⟩:=PairRoute.start _ leaf0
-private theorem leaf1:PairRoute.Done (3:Fin 18) ⟨⟨50,63,10,3,39,some 40⟩,0,none,385979,none⟩:=PaidRows.p4016
+private theorem leaf1:PairRoute.Done (3:Fin 18) ⟨⟨50,63,10,3,39,some 40⟩,0,none,385913,none⟩:=PaidRows.p4016
 theorem case121: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨50,63,10,3,39,some 40⟩:=PairRoute.start _ leaf1
-private theorem leaf2:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,1,41,some 48⟩,0,none,128659,none⟩:=SeedFourGrade656.billcell4072
+private theorem leaf2:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,1,41,some 48⟩,0,none,128637,none⟩:=SeedFourGrade656.billcell4072
 theorem case122: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,1,41,some 48⟩:=PairRoute.start _ leaf2
-private theorem leaf3:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,1,49,some 64⟩,0,none,128659,none⟩:=SeedFourGrade656.billcell4071
+private theorem leaf3:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,1,49,some 64⟩,0,none,128637,none⟩:=SeedFourGrade656.billcell4071
 theorem case123: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,1,49,some 64⟩:=PairRoute.start _ leaf3
-private theorem leaf4:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,4,some 8⟩,0,none,257319,none⟩:=SeedFourGrade656.billcell4201
+private theorem leaf4:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,4,some 8⟩,0,none,257275,none⟩:=SeedFourGrade656.billcell4201
 theorem case124: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,4,some 8⟩:=PairRoute.start _ leaf4
-private theorem leaf5:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,9,some 12⟩,0,none,257319,none⟩:=SeedFourGrade656.billcell4200
+private theorem leaf5:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,9,some 12⟩,0,none,257275,none⟩:=SeedFourGrade656.billcell4200
 theorem case125: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,9,some 12⟩:=PairRoute.start _ leaf5
-private theorem leaf6:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,13,some 16⟩,0,none,257319,none⟩:=SeedFourGrade656.billcell4199
+private theorem leaf6:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,13,some 16⟩,0,none,257275,none⟩:=SeedFourGrade656.billcell4199
 theorem case126: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,13,some 16⟩:=PairRoute.start _ leaf6
-private theorem leaf7:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,17,some 20⟩,0,none,257319,none⟩:=SeedFourGrade656.billcell4198
+private theorem leaf7:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,17,some 20⟩,0,none,257275,none⟩:=SeedFourGrade656.billcell4198
 theorem case127: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,17,some 20⟩:=PairRoute.start _ leaf7
-private theorem leaf8:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,21,some 22⟩,0,none,257319,none⟩:=SeedFourGrade656.billp4197
+private theorem leaf8:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,21,some 22⟩,0,none,257275,none⟩:=SeedFourGrade656.billp4197
 theorem case128: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,21,some 22⟩:=PairRoute.start _ leaf8
-private theorem leaf9:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,23,some 24⟩,0,none,257319,some 307280⟩:=SeedFourGrade656.billp4195
+private theorem leaf9:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,23,some 24⟩,0,none,257275,some 307280⟩:=SeedFourGrade656.billp4195
 private theorem leaf10:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,23,some 24⟩,0,none,307280,none⟩:=SeedFourGrade656.billp4196
-private theorem weight11:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,23,some 24⟩,0,none,257319,none⟩:=PairRoute.weight 307280 leaf9 leaf10
+private theorem weight11:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,23,some 24⟩,0,none,257275,none⟩:=PairRoute.weight 307280 leaf9 leaf10
 theorem case129: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,23,some 24⟩:=PairRoute.start _ weight11
 end Research6970.Height2313.Research6969.HardFit4At120
 end Z6969Source2946
@@ -48,41 +48,41 @@ namespace Research6970.Height2313.Research6969.HardFit4At130
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,25,some 26⟩,0,none,257319,some 303418⟩:=SeedFourGrade656.billcell4193
+private theorem leaf0:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,25,some 26⟩,0,none,257275,some 303418⟩:=SeedFourGrade656.billcell4193
 private theorem leaf1:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,25,some 26⟩,0,none,303418,none⟩:=SeedFourGrade656.billp4194
-private theorem weight2:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,25,some 26⟩,0,none,257319,none⟩:=PairRoute.weight 303418 leaf0 leaf1
+private theorem weight2:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,25,some 26⟩,0,none,257275,none⟩:=PairRoute.weight 303418 leaf0 leaf1
 theorem case130: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,25,some 26⟩:=PairRoute.start _ weight2
-private theorem leaf3:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,27,some 28⟩,0,none,257319,some 302619⟩:=SeedFourGrade656.billcell4191
+private theorem leaf3:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,27,some 28⟩,0,none,257275,some 302619⟩:=SeedFourGrade656.billcell4191
 private theorem leaf4:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,27,some 28⟩,0,none,302619,none⟩:=SeedFourGrade656.billcell4192
-private theorem weight5:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,27,some 28⟩,0,none,257319,none⟩:=PairRoute.weight 302619 leaf3 leaf4
+private theorem weight5:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,27,some 28⟩,0,none,257275,none⟩:=PairRoute.weight 302619 leaf3 leaf4
 theorem case131: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,27,some 28⟩:=PairRoute.start _ weight5
-private theorem leaf6:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,29,some 32⟩,0,none,257319,some 300842⟩:=SeedFourGrade656.billcell4189
+private theorem leaf6:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,29,some 32⟩,0,none,257275,some 300842⟩:=SeedFourGrade656.billcell4189
 private theorem leaf7:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,29,some 32⟩,0,none,300842,none⟩:=SeedFourGrade656.billp4190
-private theorem weight8:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,29,some 32⟩,0,none,257319,none⟩:=PairRoute.weight 300842 leaf6 leaf7
+private theorem weight8:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,29,some 32⟩,0,none,257275,none⟩:=PairRoute.weight 300842 leaf6 leaf7
 theorem case132: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,29,some 32⟩:=PairRoute.start _ weight8
-private theorem leaf9:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,33,some 36⟩,0,none,257319,some 298829⟩:=SeedFourGrade656.billcell4187
+private theorem leaf9:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,33,some 36⟩,0,none,257275,some 298829⟩:=SeedFourGrade656.billcell4187
 private theorem leaf10:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,33,some 36⟩,0,none,298829,none⟩:=SeedFourGrade656.billp4188
-private theorem weight11:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,33,some 36⟩,0,none,257319,none⟩:=PairRoute.weight 298829 leaf9 leaf10
+private theorem weight11:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,33,some 36⟩,0,none,257275,none⟩:=PairRoute.weight 298829 leaf9 leaf10
 theorem case133: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,33,some 36⟩:=PairRoute.start _ weight11
-private theorem leaf12:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,37,some 40⟩,0,none,257319,some 296579⟩:=SeedFourGrade656.billcell4185
+private theorem leaf12:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,37,some 40⟩,0,none,257275,some 296579⟩:=SeedFourGrade656.billcell4185
 private theorem leaf13:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,37,some 40⟩,0,none,296579,none⟩:=SeedFourGrade656.billp4186
-private theorem weight14:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,37,some 40⟩,0,none,257319,none⟩:=PairRoute.weight 296579 leaf12 leaf13
+private theorem weight14:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,37,some 40⟩,0,none,257275,none⟩:=PairRoute.weight 296579 leaf12 leaf13
 theorem case134: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,37,some 40⟩:=PairRoute.start _ weight14
-private theorem leaf15:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,41,some 44⟩,0,none,257319,some 294092⟩:=SeedFourGrade656.billcell4183
+private theorem leaf15:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,41,some 44⟩,0,none,257275,some 294092⟩:=SeedFourGrade656.billcell4183
 private theorem leaf16:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,41,some 44⟩,0,none,294092,none⟩:=SeedFourGrade656.billp4184
-private theorem weight17:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,41,some 44⟩,0,none,257319,none⟩:=PairRoute.weight 294092 leaf15 leaf16
+private theorem weight17:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,41,some 44⟩,0,none,257275,none⟩:=PairRoute.weight 294092 leaf15 leaf16
 theorem case135: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,41,some 44⟩:=PairRoute.start _ weight17
-private theorem leaf18:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,45,some 46⟩,0,none,257319,none⟩:=SeedFourGrade656.billp4182
+private theorem leaf18:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,45,some 46⟩,0,none,257275,none⟩:=SeedFourGrade656.billp4182
 theorem case136: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,45,some 46⟩:=PairRoute.start _ leaf18
-private theorem leaf19:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,47,some 48⟩,0,none,257319,some 303874⟩:=SeedFourGrade656.billp4180
+private theorem leaf19:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,47,some 48⟩,0,none,257275,some 303874⟩:=SeedFourGrade656.billp4180
 private theorem leaf20:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,47,some 48⟩,0,none,303874,none⟩:=SeedFourGrade656.billp4181
-private theorem weight21:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,47,some 48⟩,0,none,257319,none⟩:=PairRoute.weight 303874 leaf19 leaf20
+private theorem weight21:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,47,some 48⟩,0,none,257275,none⟩:=PairRoute.weight 303874 leaf19 leaf20
 theorem case137: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,47,some 48⟩:=PairRoute.start _ weight21
-private theorem leaf22:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,49,some 49⟩,0,none,257319,some 290650⟩:=SeedFourGrade656.billcell4178
+private theorem leaf22:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,49,some 49⟩,0,none,257275,some 290650⟩:=SeedFourGrade656.billcell4178
 private theorem leaf23:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,49,some 49⟩,0,none,290650,none⟩:=SeedFourGrade656.billp4179
-private theorem weight24:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,49,some 49⟩,0,none,257319,none⟩:=PairRoute.weight 290650 leaf22 leaf23
+private theorem weight24:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,49,some 49⟩,0,none,257275,none⟩:=PairRoute.weight 290650 leaf22 leaf23
 theorem case138: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,49,some 49⟩:=PairRoute.start _ weight24
-private theorem allAxes126:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,50,some 50⟩,0,none,257319,none⟩:=
+private theorem allAxes126:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,50,some 50⟩,0,none,257275,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 50 ⟨
     SeedFourGrade656.billcell4127,
     SeedFourGrade656.billcell4128,
@@ -146,7 +146,7 @@ namespace Research6970.Height2313.Research6969.HardFit4At140
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem allAxes103:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,51,some 51⟩,0,none,257319,none⟩:=
+private theorem allAxes103:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,51,some 51⟩,0,none,257275,none⟩:=
   PairRoute.axes_of_total (PairRoute.axesOfRun 0 51 ⟨
     SeedFourGrade656.billcell4075,
     SeedFourGrade656.billcell4076,
@@ -202,9 +202,9 @@ private theorem allAxes103:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,51,some 5
     SeedFourGrade656.billp4126,
     trivial⟩)
 theorem case140: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,51,some 51⟩:=PairRoute.start _ allAxes103
-private theorem leaf104:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,52,some 52⟩,0,none,257319,some 288407⟩:=SeedFourGrade656.billcell4073
+private theorem leaf104:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,52,some 52⟩,0,none,257275,some 288407⟩:=SeedFourGrade656.billcell4073
 private theorem leaf105:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,52,some 52⟩,0,none,288407,none⟩:=SeedFourGrade656.billcell4074
-private theorem weight106:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,52,some 52⟩,0,none,257319,none⟩:=PairRoute.weight 288407 leaf104 leaf105
+private theorem weight106:PairRoute.Done (3:Fin 18) ⟨⟨64,656,12,2,52,some 52⟩,0,none,257275,none⟩:=PairRoute.weight 288407 leaf104 leaf105
 theorem case141: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (3:Fin 18) ⟨64,656,12,2,52,some 52⟩:=PairRoute.start _ weight106
 end Research6970.Height2313.Research6969.HardFit4At140
 end Z6969Source2953

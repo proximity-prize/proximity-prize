@@ -12,28 +12,28 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows00_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨22,22,9,3,15,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows00_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨22,22,9,3,13,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test770],rect⟩
-private def pack_R6970Height2313ExplicitRows00_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows00_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows00_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨22,22,9,3,15,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows00_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨22,22,9,3,13,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test770],rect⟩
+private def pack_R6970Height2313ExplicitRows00_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows00_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
 private def pack_R6970Height2313ExplicitRows00_decision0 : PairPrices.Decision := ⟨.marked,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows00_decision1 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows00_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
 
 private def rows0 : List IndexedReceipts.Receipt := [
-  ⟨⟨22,22,9,1,129,some 256,0,none,128659,[MeasuredChoices.test11],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
+  ⟨⟨22,22,9,1,129,some 256,0,none,128637,[MeasuredChoices.test11],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
 private theorem paid0 : IndexedReceipts.checked rows0 = true := by decide +kernel
 theorem route0 (i : Fin 1) : (rows0.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid0 ⟨i.val,i.isLt⟩
 
 private def rows1 : List IndexedReceipts.Receipt := [
-  ⟨⟨22,22,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
-  ⟨⟨22,22,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 8059959167344767),.whole,.impossible,302619⟩⟩,
-  ⟨⟨22,22,9,2,21,some 24,0,none,257319,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨22,22,9,2,17,some 20,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨22,22,9,2,13,some 16,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨22,22,9,2,9,some 12,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨22,22,9,2,4,some 8,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩]
+  ⟨⟨22,22,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
+  ⟨⟨22,22,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 7939010928457011),.whole,.impossible,302619⟩⟩,
+  ⟨⟨22,22,9,2,21,some 24,0,none,257275,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨22,22,9,2,17,some 20,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨22,22,9,2,13,some 16,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨22,22,9,2,9,some 12,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨22,22,9,2,4,some 8,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩]
 private theorem paid1 : IndexedReceipts.checked rows1 = true := by decide +kernel
 theorem route1 (i : Fin 7) : (rows1.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1 ⟨i.val,i.isLt⟩
@@ -45,8 +45,8 @@ theorem route3 (i : Fin 1) : (rows3.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid3 ⟨i.val,i.isLt⟩
 
 private def rows9 : List IndexedReceipts.Receipt := [
-  ⟨⟨22,22,9,3,513,some 1024,0,none,385979,[MeasuredChoices.test1154,MeasuredChoices.test1155],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
-  ⟨⟨22,22,9,3,21,some 24,0,none,385979,[MeasuredChoices.test869],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
+  ⟨⟨22,22,9,3,513,some 1024,0,none,385913,[MeasuredChoices.test1154,MeasuredChoices.test1155],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
+  ⟨⟨22,22,9,3,21,some 24,0,none,385913,[MeasuredChoices.test869],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow0 0 [AxisChoices.test1821],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow0 1 [AxisChoices.test1822],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow0 2 [AxisChoices.test1823],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
@@ -54,8 +54,8 @@ private def rows9 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows00_pairRow1 12 [AxisChoices.test1833],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow1 13 [AxisChoices.test1834],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow1 14 [AxisChoices.test1835],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
-  ⟨⟨22,22,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨22,22,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨22,22,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨22,22,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow0 8 [AxisChoices.test1829],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow0 9 [AxisChoices.test1830],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow0 12 [AxisChoices.test1833],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
@@ -74,32 +74,32 @@ theorem route9 (i : Fin 24) : (rows9.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid9 ⟨i.val,i.isLt⟩
 
 private def rows46 : List IndexedReceipts.Receipt := [
-  ⟨⟨22,22,9,4,513,some 1024,0,none,514639,[MeasuredChoices.test1378],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
+  ⟨⟨22,22,9,4,513,some 1024,0,none,514551,[MeasuredChoices.test1378],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
 private theorem paid46 : IndexedReceipts.checked rows46 = true := by decide +kernel
 theorem route46 (i : Fin 1) : (rows46.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid46 ⟨i.val,i.isLt⟩
 
 private def rows48 : List IndexedReceipts.Receipt := [
-  ⟨⟨22,22,9,6,1025,some 1536,0,none,771959,[MeasuredChoices.test1669],[]⟩,0,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
+  ⟨⟨22,22,9,6,1025,some 1536,0,none,771827,[MeasuredChoices.test1669],[]⟩,0,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
 private theorem paid48 : IndexedReceipts.checked rows48 = true := by decide +kernel
 theorem route48 (i : Fin 1) : (rows48.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid48 ⟨i.val,i.isLt⟩
 
 private def rows49 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,1,129,some 256,0,none,128659,[MeasuredChoices.test11],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
+  ⟨⟨23,24,9,1,129,some 256,0,none,128637,[MeasuredChoices.test11],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
 private theorem paid49 : IndexedReceipts.checked rows49 = true := by decide +kernel
 theorem route49 (i : Fin 1) : (rows49.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid49 ⟨i.val,i.isLt⟩
 
 private def rows50 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,2,33,some 40,0,none,257319,[MeasuredChoices.test44],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
-  ⟨⟨23,24,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨23,24,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 8059959167344767),.whole,.impossible,302619⟩⟩,
-  ⟨⟨23,24,9,2,21,some 24,0,none,257319,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨23,24,9,2,17,some 20,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨23,24,9,2,13,some 16,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨23,24,9,2,9,some 12,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨23,24,9,2,4,some 8,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩]
+  ⟨⟨23,24,9,2,33,some 40,0,none,257275,[MeasuredChoices.test44],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
+  ⟨⟨23,24,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨23,24,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 7939010928457011),.whole,.impossible,302619⟩⟩,
+  ⟨⟨23,24,9,2,21,some 24,0,none,257275,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨23,24,9,2,17,some 20,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨23,24,9,2,13,some 16,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨23,24,9,2,9,some 12,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨23,24,9,2,4,some 8,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩]
 private theorem paid50 : IndexedReceipts.checked rows50 = true := by decide +kernel
 theorem route50 (i : Fin 8) : (rows50.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid50 ⟨i.val,i.isLt⟩
@@ -111,7 +111,7 @@ theorem route53 (i : Fin 1) : (rows53.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid53 ⟨i.val,i.isLt⟩
 
 private def rows59 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,3,513,some 1024,0,none,385979,[MeasuredChoices.test1154,MeasuredChoices.test1155],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
+  ⟨⟨23,24,9,3,513,some 1024,0,none,385913,[MeasuredChoices.test1154,MeasuredChoices.test1155],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow2 5 [AxisChoices.test1826],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow2 8 [AxisChoices.test1829],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow2 9 [AxisChoices.test1830],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
@@ -119,10 +119,10 @@ private def rows59 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows00_pairRow2 13 [AxisChoices.test1834],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow2 14 [AxisChoices.test1835],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow2 15 [AxisChoices.test1836],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
-  ⟨⟨23,24,9,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨23,24,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨23,24,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
-  ⟨⟨23,24,9,3,21,some 24,0,none,385979,[MeasuredChoices.test869],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
+  ⟨⟨23,24,9,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨23,24,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨23,24,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision2⟩,
+  ⟨⟨23,24,9,3,21,some 24,0,none,385913,[MeasuredChoices.test869],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow3 0 [AxisChoices.test1821],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow3 1 [AxisChoices.test1822],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows00_pairRow3 2 [AxisChoices.test1823],0,.pair pack_R6970Height2313ExplicitRows00_decision1⟩,
@@ -139,25 +139,25 @@ theorem route59 (i : Fin 23) : (rows59.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid59 ⟨i.val,i.isLt⟩
 
 private def rows136 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,4,513,some 1024,0,none,514639,[MeasuredChoices.test1377,MeasuredChoices.test1378],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
+  ⟨⟨23,24,9,4,513,some 1024,0,none,514551,[MeasuredChoices.test1377,MeasuredChoices.test1378],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
 private theorem paid136 : IndexedReceipts.checked rows136 = true := by decide +kernel
 theorem route136 (i : Fin 1) : (rows136.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid136 ⟨i.val,i.isLt⟩
 
 private def rows137 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,5,513,some 1024,0,none,643299,[MeasuredChoices.test1533],[]⟩,0,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
+  ⟨⟨23,24,9,5,513,some 1024,0,none,643189,[MeasuredChoices.test1533],[]⟩,0,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
 private theorem paid137 : IndexedReceipts.checked rows137 = true := by decide +kernel
 theorem route137 (i : Fin 1) : (rows137.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid137 ⟨i.val,i.isLt⟩
 
 private def rows138 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,6,513,some 1024,0,none,771959,[MeasuredChoices.test1667],[]⟩,0,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
+  ⟨⟨23,24,9,6,513,some 1024,0,none,771827,[MeasuredChoices.test1667],[]⟩,0,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
 private theorem paid138 : IndexedReceipts.checked rows138 = true := by decide +kernel
 theorem route138 (i : Fin 1) : (rows138.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid138 ⟨i.val,i.isLt⟩
 
 private def rows139 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,1,129,some 256,0,none,128659,[MeasuredChoices.test11],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
+  ⟨⟨25,27,9,1,129,some 256,0,none,128637,[MeasuredChoices.test11],[]⟩,0,.pair pack_R6970Height2313ExplicitRows00_decision0⟩]
 private theorem paid139 : IndexedReceipts.checked rows139 = true := by decide +kernel
 theorem route139 (i : Fin 1) : (rows139.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid139 ⟨i.val,i.isLt⟩
@@ -173,19 +173,19 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows01_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows01_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows01_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows01_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,21,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows01_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows01_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows01_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows01_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows01_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows01_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows01_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,21,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows01_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows01_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows01_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
 private def pack_R6970Height2313ExplicitRows01_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows01_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows01_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
 
 private def rows80 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,3,18,some 18,18,some 18,385979,[MeasuredChoices.test831],[AxisChoices.test1839]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision0⟩,
+  ⟨⟨23,24,9,3,18,some 18,18,some 18,385913,[MeasuredChoices.test831],[AxisChoices.test1839]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows01_pairRow0 0 [AxisChoices.test1821],0,.pair pack_R6970Height2313ExplicitRows01_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows01_pairRow0 1 [AxisChoices.test1822],0,.pair pack_R6970Height2313ExplicitRows01_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows01_pairRow0 2 [AxisChoices.test1823],0,.pair pack_R6970Height2313ExplicitRows01_decision0⟩,
@@ -221,20 +221,20 @@ theorem route117 (i : Fin 2) : (rows117.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid117 ⟨i.val,i.isLt⟩
 
 private def rows140 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,1,65,some 96,0,none,128659,[MeasuredChoices.test7],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
+  ⟨⟨25,27,9,1,65,some 96,0,none,128637,[MeasuredChoices.test7],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
 private theorem paid140 : IndexedReceipts.checked rows140 = true := by decide +kernel
 theorem route140 (i : Fin 1) : (rows140.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid140 ⟨i.val,i.isLt⟩
 
 private def rows141 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,2,33,some 40,0,none,257319,[MeasuredChoices.test44],[]⟩,0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
-  ⟨⟨25,27,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
-  ⟨⟨25,27,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 8059959167344767),.whole,.impossible,302619⟩⟩,
-  ⟨⟨25,27,9,2,21,some 24,0,none,257319,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
-  ⟨⟨25,27,9,2,17,some 20,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
-  ⟨⟨25,27,9,2,13,some 16,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
-  ⟨⟨25,27,9,2,9,some 12,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
-  ⟨⟨25,27,9,2,4,some 8,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩]
+  ⟨⟨25,27,9,2,33,some 40,0,none,257275,[MeasuredChoices.test44],[]⟩,0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨25,27,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
+  ⟨⟨25,27,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 7939010928457011),.whole,.impossible,302619⟩⟩,
+  ⟨⟨25,27,9,2,21,some 24,0,none,257275,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
+  ⟨⟨25,27,9,2,17,some 20,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
+  ⟨⟨25,27,9,2,13,some 16,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
+  ⟨⟨25,27,9,2,9,some 12,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩,
+  ⟨⟨25,27,9,2,4,some 8,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows01_decision2⟩]
 private theorem paid141 : IndexedReceipts.checked rows141 = true := by decide +kernel
 theorem route141 (i : Fin 8) : (rows141.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid141 ⟨i.val,i.isLt⟩
@@ -246,7 +246,7 @@ theorem route144 (i : Fin 1) : (rows144.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid144 ⟨i.val,i.isLt⟩
 
 private def rows150 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,3,25,some 28,0,none,385979,[MeasuredChoices.test924],[]⟩,0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨25,27,9,3,25,some 28,0,none,385913,[MeasuredChoices.test924],[]⟩,0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows01_pairRow3 0 [AxisChoices.test1821],0,.pair pack_R6970Height2313ExplicitRows01_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows01_pairRow3 1 [AxisChoices.test1822],0,.pair pack_R6970Height2313ExplicitRows01_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows01_pairRow3 2 [AxisChoices.test1823],0,.pair pack_R6970Height2313ExplicitRows01_decision0⟩,
@@ -298,12 +298,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows02_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows02_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows02_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows02_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows02_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,21,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows02_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows02_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows02_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows02_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows02_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows02_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,21,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows02_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
 private def pack_R6970Height2313ExplicitRows02_decision0 : PairPrices.Decision := ⟨.marked,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows02_decision1 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows02_decision2 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
@@ -356,9 +356,9 @@ private def rows261 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows02_pairRow3 13 [AxisChoices.test1834],0,.pair pack_R6970Height2313ExplicitRows02_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows02_pairRow3 14 [AxisChoices.test1835],0,.pair pack_R6970Height2313ExplicitRows02_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows02_pairRow3 15 [AxisChoices.test1836],0,.pair pack_R6970Height2313ExplicitRows02_decision1⟩,
-  ⟨⟨25,27,9,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
-  ⟨⟨25,27,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
-  ⟨⟨25,27,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
+  ⟨⟨25,27,9,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
+  ⟨⟨25,27,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
+  ⟨⟨25,27,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows02_pairRow4 8 [AxisChoices.test1829],0,.pair pack_R6970Height2313ExplicitRows02_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows02_pairRow4 9 [AxisChoices.test1830],0,.pair pack_R6970Height2313ExplicitRows02_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows02_pairRow4 12 [AxisChoices.test1833],0,.pair pack_R6970Height2313ExplicitRows02_decision1⟩,
@@ -384,20 +384,20 @@ theorem route166 (i : Fin 11) : (rows166.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid166 ⟨i.val,i.isLt⟩
 
 private def rows290 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,1,129,some 256,0,none,128659,[MeasuredChoices.test11],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision0⟩,
-  ⟨⟨28,32,9,1,65,some 96,0,none,128659,[MeasuredChoices.test7],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
+  ⟨⟨28,32,9,1,129,some 256,0,none,128637,[MeasuredChoices.test11],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision0⟩,
+  ⟨⟨28,32,9,1,65,some 96,0,none,128637,[MeasuredChoices.test7],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
 private theorem paid290 : IndexedReceipts.checked rows290 = true := by decide +kernel
 theorem route290 (i : Fin 2) : (rows290.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid290 ⟨i.val,i.isLt⟩
 
 private def rows292 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,2,65,some 96,0,none,257319,[MeasuredChoices.test87],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision0⟩,
-  ⟨⟨28,32,9,2,49,some 64,0,none,257319,[MeasuredChoices.test62],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision0⟩,
-  ⟨⟨28,32,9,2,41,some 48,0,none,257319,[MeasuredChoices.test50],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision0⟩,
-  ⟨⟨28,32,9,2,33,some 40,0,none,257319,[MeasuredChoices.test44],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
-  ⟨⟨28,32,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
-  ⟨⟨28,32,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 8059959167344767),.whole,.impossible,302619⟩⟩,
-  ⟨⟨28,32,9,2,21,some 24,0,none,257319,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩]
+  ⟨⟨28,32,9,2,65,some 96,0,none,257275,[MeasuredChoices.test87],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision0⟩,
+  ⟨⟨28,32,9,2,49,some 64,0,none,257275,[MeasuredChoices.test62],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision0⟩,
+  ⟨⟨28,32,9,2,41,some 48,0,none,257275,[MeasuredChoices.test50],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision0⟩,
+  ⟨⟨28,32,9,2,33,some 40,0,none,257275,[MeasuredChoices.test44],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
+  ⟨⟨28,32,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩,
+  ⟨⟨28,32,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 7939010928457011),.whole,.impossible,302619⟩⟩,
+  ⟨⟨28,32,9,2,21,some 24,0,none,257275,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows02_decision3⟩]
 private theorem paid292 : IndexedReceipts.checked rows292 = true := by decide +kernel
 theorem route292 (i : Fin 7) : (rows292.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid292 ⟨i.val,i.isLt⟩
@@ -419,30 +419,30 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows03_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
-private def pack_R6970Height2313ExplicitRows03_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows03_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows03_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows03_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows03_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows03_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows03_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows03_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows03_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
 private def pack_R6970Height2313ExplicitRows03_decision0 : PairPrices.Decision := ⟨.marked,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows03_decision1 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows03_decision2 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows03_decision3 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
 
 private def rows300 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,2,17,some 20,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨28,32,9,2,13,some 16,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨28,32,9,2,9,some 12,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨28,32,9,2,4,some 8,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩]
+  ⟨⟨28,32,9,2,17,some 20,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,2,13,some 16,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,2,9,some 12,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,2,4,some 8,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩]
 private theorem paid300 : IndexedReceipts.checked rows300 = true := by decide +kernel
 theorem route300 (i : Fin 4) : (rows300.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid300 ⟨i.val,i.isLt⟩
 
 private def rows304 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,3,33,some 40,0,none,385979,[MeasuredChoices.test1029],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
-  ⟨⟨28,32,9,3,29,some 32,0,none,385979,[MeasuredChoices.test977],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
-  ⟨⟨28,32,9,3,27,some 28,0,none,385979,[MeasuredChoices.test952],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨28,32,9,3,25,some 26,0,none,385979,[MeasuredChoices.test924],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,3,33,some 40,0,none,385913,[MeasuredChoices.test1029],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
+  ⟨⟨28,32,9,3,29,some 32,0,none,385913,[MeasuredChoices.test977],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
+  ⟨⟨28,32,9,3,27,some 28,0,none,385913,[MeasuredChoices.test952],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,3,25,some 26,0,none,385913,[MeasuredChoices.test924],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows03_pairRow0 0 [AxisChoices.test1821],0,.pair pack_R6970Height2313ExplicitRows03_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows03_pairRow0 1 [AxisChoices.test1822],0,.pair pack_R6970Height2313ExplicitRows03_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows03_pairRow0 2 [AxisChoices.test1823],0,.pair pack_R6970Height2313ExplicitRows03_decision2⟩,
@@ -453,9 +453,9 @@ private def rows304 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows03_pairRow1 13 [AxisChoices.test1834],0,.pair pack_R6970Height2313ExplicitRows03_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows03_pairRow1 14 [AxisChoices.test1835],0,.pair pack_R6970Height2313ExplicitRows03_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows03_pairRow1 15 [AxisChoices.test1836],0,.pair pack_R6970Height2313ExplicitRows03_decision1⟩,
-  ⟨⟨28,32,9,3,13,some 14,0,none,385979,[MeasuredChoices.test770],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨28,32,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨28,32,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,3,13,some 14,0,none,385913,[MeasuredChoices.test770],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows03_pairRow0 12 [AxisChoices.test1833],0,.pair pack_R6970Height2313ExplicitRows03_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows03_pairRow0 13 [AxisChoices.test1834],0,.pair pack_R6970Height2313ExplicitRows03_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows03_pairRow0 14 [AxisChoices.test1835],0,.pair pack_R6970Height2313ExplicitRows03_decision1⟩,
@@ -513,27 +513,27 @@ theorem route366 (i : Fin 11) : (rows366.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid366 ⟨i.val,i.isLt⟩
 
 private def rows468 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,4,21,some 24,0,none,514639,[MeasuredChoices.test1270],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
-  ⟨⟨28,32,9,4,17,some 20,0,none,514639,[MeasuredChoices.test1268],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨28,32,9,4,13,some 16,0,none,514639,[MeasuredChoices.test1256],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩]
+  ⟨⟨28,32,9,4,21,some 24,0,none,514551,[MeasuredChoices.test1270],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
+  ⟨⟨28,32,9,4,17,some 20,0,none,514551,[MeasuredChoices.test1268],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨28,32,9,4,13,some 16,0,none,514551,[MeasuredChoices.test1256],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩]
 private theorem paid468 : IndexedReceipts.checked rows468 = true := by decide +kernel
 theorem route468 (i : Fin 3) : (rows468.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid468 ⟨i.val,i.isLt⟩
 
 private def rows471 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,1,65,some 96,0,none,128659,[MeasuredChoices.test7],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
+  ⟨⟨33,40,9,1,65,some 96,0,none,128637,[MeasuredChoices.test7],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
 private theorem paid471 : IndexedReceipts.checked rows471 = true := by decide +kernel
 theorem route471 (i : Fin 1) : (rows471.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid471 ⟨i.val,i.isLt⟩
 
 private def rows472 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,2,65,some 96,0,none,257319,[MeasuredChoices.test87],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
-  ⟨⟨33,40,9,2,49,some 64,0,none,257319,[MeasuredChoices.test62],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
-  ⟨⟨33,40,9,2,41,some 48,0,none,257319,[MeasuredChoices.test50],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨33,40,9,2,33,some 40,0,none,257319,[MeasuredChoices.test44],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨33,40,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
-  ⟨⟨33,40,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 8059959167344767),.whole,.impossible,302619⟩⟩,
-  ⟨⟨33,40,9,2,21,some 24,0,none,257319,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩]
+  ⟨⟨33,40,9,2,65,some 96,0,none,257275,[MeasuredChoices.test87],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
+  ⟨⟨33,40,9,2,49,some 64,0,none,257275,[MeasuredChoices.test62],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision0⟩,
+  ⟨⟨33,40,9,2,41,some 48,0,none,257275,[MeasuredChoices.test50],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨33,40,9,2,33,some 40,0,none,257275,[MeasuredChoices.test44],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨33,40,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩,
+  ⟨⟨33,40,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,0,.pair ⟨(.node 7939010928457011),.whole,.impossible,302619⟩⟩,
+  ⟨⟨33,40,9,2,21,some 24,0,none,257275,[MeasuredChoices.test25],[]⟩,0,.pair pack_R6970Height2313ExplicitRows03_decision3⟩]
 private theorem paid472 : IndexedReceipts.checked rows472 = true := by decide +kernel
 theorem route472 (i : Fin 7) : (rows472.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid472 ⟨i.val,i.isLt⟩
@@ -555,12 +555,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows04_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows04_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows04_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows04_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows04_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows04_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows04_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows04_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows04_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows04_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows04_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows04_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
 private def pack_R6970Height2313ExplicitRows04_decision0 : PairPrices.Decision := ⟨.marked,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows04_decision1 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows04_decision2 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
@@ -632,22 +632,22 @@ theorem route457 (i : Fin 2) : (rows457.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid457 ⟨i.val,i.isLt⟩
 
 private def rows480 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,2,17,some 20,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
-  ⟨⟨33,40,9,2,13,some 16,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
-  ⟨⟨33,40,9,2,9,some 12,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
-  ⟨⟨33,40,9,2,4,some 8,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩]
+  ⟨⟨33,40,9,2,17,some 20,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
+  ⟨⟨33,40,9,2,13,some 16,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
+  ⟨⟨33,40,9,2,9,some 12,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
+  ⟨⟨33,40,9,2,4,some 8,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩]
 private theorem paid480 : IndexedReceipts.checked rows480 = true := by decide +kernel
 theorem route480 (i : Fin 4) : (rows480.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid480 ⟨i.val,i.isLt⟩
 
 private def rows484 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,3,65,some 96,0,none,385979,[MeasuredChoices.test1147],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision0⟩,
-  ⟨⟨33,40,9,3,49,some 64,0,none,385979,[MeasuredChoices.test1143],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision0⟩,
-  ⟨⟨33,40,9,3,41,some 48,0,none,385979,[MeasuredChoices.test1133],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision0⟩,
-  ⟨⟨33,40,9,3,37,some 40,0,none,385979,[MeasuredChoices.test1079],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision0⟩,
-  ⟨⟨33,40,9,3,33,some 36,0,none,385979,[MeasuredChoices.test1029],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
-  ⟨⟨33,40,9,3,27,some 28,0,none,385979,[MeasuredChoices.test952],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
-  ⟨⟨33,40,9,3,25,some 26,0,none,385979,[MeasuredChoices.test924],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
+  ⟨⟨33,40,9,3,65,some 96,0,none,385913,[MeasuredChoices.test1147],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision0⟩,
+  ⟨⟨33,40,9,3,49,some 64,0,none,385913,[MeasuredChoices.test1143],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision0⟩,
+  ⟨⟨33,40,9,3,41,some 48,0,none,385913,[MeasuredChoices.test1133],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision0⟩,
+  ⟨⟨33,40,9,3,37,some 40,0,none,385913,[MeasuredChoices.test1079],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision0⟩,
+  ⟨⟨33,40,9,3,33,some 36,0,none,385913,[MeasuredChoices.test1029],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
+  ⟨⟨33,40,9,3,27,some 28,0,none,385913,[MeasuredChoices.test952],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
+  ⟨⟨33,40,9,3,25,some 26,0,none,385913,[MeasuredChoices.test924],[]⟩,0,.pair pack_R6970Height2313ExplicitRows04_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows04_pairRow5 0 [AxisChoices.test1821],0,.pair pack_R6970Height2313ExplicitRows04_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows04_pairRow5 1 [AxisChoices.test1822],0,.pair pack_R6970Height2313ExplicitRows04_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows04_pairRow5 2 [AxisChoices.test1823],0,.pair pack_R6970Height2313ExplicitRows04_decision2⟩,
@@ -667,13 +667,13 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows05_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows05_pairRow1 (axisLo : ℕ) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257319,[MeasuredChoices.test79],[]⟩
-private def pack_R6970Height2313ExplicitRows05_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows05_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows05_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows05_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows05_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows05_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows05_pairRow1 (axisLo : ℕ) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257275,[MeasuredChoices.test79],[]⟩
+private def pack_R6970Height2313ExplicitRows05_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows05_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows05_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows05_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows05_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
 private def pack_R6970Height2313ExplicitRows05_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows05_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows05_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
@@ -684,9 +684,9 @@ private def rows620 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows05_pairRow0 13 [AxisChoices.test1834],0,.pair pack_R6970Height2313ExplicitRows05_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows05_pairRow0 14 [AxisChoices.test1835],0,.pair pack_R6970Height2313ExplicitRows05_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows05_pairRow0 15 [AxisChoices.test1836],0,.pair pack_R6970Height2313ExplicitRows05_decision0⟩,
-  ⟨⟨33,40,9,3,13,some 14,0,none,385979,[MeasuredChoices.test770],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
-  ⟨⟨33,40,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
-  ⟨⟨33,40,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
+  ⟨⟨33,40,9,3,13,some 14,0,none,385913,[MeasuredChoices.test770],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
+  ⟨⟨33,40,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
+  ⟨⟨33,40,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows05_pairRow2 8 [AxisChoices.test1829],0,.pair pack_R6970Height2313ExplicitRows05_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows05_pairRow2 9 [AxisChoices.test1830],0,.pair pack_R6970Height2313ExplicitRows05_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows05_pairRow2 12 [AxisChoices.test1833],0,.pair pack_R6970Height2313ExplicitRows05_decision0⟩,
@@ -755,22 +755,22 @@ theorem route559 (i : Fin 13) : (rows559.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid559 ⟨i.val,i.isLt⟩
 
 private def rows630 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,4,33,some 40,0,none,514639,[MeasuredChoices.test1298],[]⟩,0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
-  ⟨⟨33,40,9,4,21,some 24,0,none,514639,[MeasuredChoices.test1270],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
-  ⟨⟨33,40,9,4,17,some 20,0,none,514639,[MeasuredChoices.test1268],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
-  ⟨⟨33,40,9,4,13,some 16,0,none,514639,[MeasuredChoices.test1256],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩]
+  ⟨⟨33,40,9,4,33,some 40,0,none,514551,[MeasuredChoices.test1298],[]⟩,0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨33,40,9,4,21,some 24,0,none,514551,[MeasuredChoices.test1270],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
+  ⟨⟨33,40,9,4,17,some 20,0,none,514551,[MeasuredChoices.test1268],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩,
+  ⟨⟨33,40,9,4,13,some 16,0,none,514551,[MeasuredChoices.test1256],[]⟩,0,.pair pack_R6970Height2313ExplicitRows05_decision2⟩]
 private theorem paid630 : IndexedReceipts.checked rows630 = true := by decide +kernel
 theorem route630 (i : Fin 4) : (rows630.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid630 ⟨i.val,i.isLt⟩
 
 private def rows635 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,1,65,some 96,0,none,128659,[MeasuredChoices.test7],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
+  ⟨⟨41,49,9,1,65,some 96,0,none,128637,[MeasuredChoices.test7],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
 private theorem paid635 : IndexedReceipts.checked rows635 = true := by decide +kernel
 theorem route635 (i : Fin 1) : (rows635.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid635 ⟨i.val,i.isLt⟩
 
 private def rows636 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,2,65,some 96,0,none,257319,[MeasuredChoices.test86,MeasuredChoices.test87],[]⟩,0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨41,49,9,2,65,some 96,0,none,257275,[MeasuredChoices.test86,MeasuredChoices.test87],[]⟩,0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows05_pairRow1 0,0,.pair pack_R6970Height2313ExplicitRows05_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows05_pairRow1 1,0,.pair pack_R6970Height2313ExplicitRows05_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows05_pairRow1 2,0,.pair pack_R6970Height2313ExplicitRows05_decision1⟩]
@@ -789,13 +789,13 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows06_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows06_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows06_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows06_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257319,[MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows06_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,47,some 48,axisLo,some axisLo,385979,[MeasuredChoices.test1141],rect⟩
-private def pack_R6970Height2313ExplicitRows06_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows06_pairRow6 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨41,49,9,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows06_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows06_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows06_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows06_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257275,[MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows06_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,47,some 48,axisLo,some axisLo,385913,[MeasuredChoices.test1141],rect⟩
+private def pack_R6970Height2313ExplicitRows06_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows06_pairRow6 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨41,49,9,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows06_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows06_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows06_decision2 : PairPrices.Decision := ⟨.surface,.intersection,.impossible,0⟩
@@ -833,11 +833,11 @@ theorem route581 (i : Fin 24) : (rows581.get ⟨i.val,i.isLt⟩).Done :=
 private def rows700 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows06_pairRow3 63 [AxisChoices.test1819,AxisChoices.test1820],0,.excluded none⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow3 64 [AxisChoices.test1819,AxisChoices.test1820],0,.excluded none⟩,
-  ⟨pack_R6970Height2313ExplicitRows06_pairRow6 49 (some 56) [MeasuredChoices.test62],0,.pair ⟨(.node 8026411704957730),.whole,.impossible,285209⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows06_pairRow6 49 (some 56) [MeasuredChoices.test62],0,.pair ⟨(.node 7973680727497517),.whole,.impossible,285209⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow6 41 (some 48) [MeasuredChoices.test50],0,.pair pack_R6970Height2313ExplicitRows06_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow6 33 (some 40) [MeasuredChoices.test44],0,.pair pack_R6970Height2313ExplicitRows06_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow6 29 (some 32) [MeasuredChoices.test39],0,.pair pack_R6970Height2313ExplicitRows06_decision3⟩,
-  ⟨pack_R6970Height2313ExplicitRows06_pairRow6 25 (some 28) [MeasuredChoices.test36],0,.pair ⟨(.node 8059959167344767),.whole,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows06_pairRow6 25 (some 28) [MeasuredChoices.test36],0,.pair ⟨(.node 7939010928457011),.whole,.impossible,302619⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow6 21 (some 24) [MeasuredChoices.test25],0,.pair pack_R6970Height2313ExplicitRows06_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow6 17 (some 20) [],0,.pair pack_R6970Height2313ExplicitRows06_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow6 13 (some 16) [],0,.pair pack_R6970Height2313ExplicitRows06_decision3⟩,
@@ -885,8 +885,8 @@ private def rows714 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows06_pairRow4 3 [AxisChoices.test1824],0,.pair pack_R6970Height2313ExplicitRows06_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow4 4 [AxisChoices.test1825],0,.pair pack_R6970Height2313ExplicitRows06_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows06_pairRow4 5 [AxisChoices.test1826],0,.pair pack_R6970Height2313ExplicitRows06_decision1⟩,
-  ⟨⟨41,49,9,3,65,some 96,0,none,385979,[MeasuredChoices.test1146,MeasuredChoices.test1147],[]⟩,0,.three none⟩,
-  ⟨⟨41,49,9,3,57,some 64,0,none,385979,[MeasuredChoices.test1144],[]⟩,0,.three none⟩]
+  ⟨⟨41,49,9,3,65,some 96,0,none,385913,[MeasuredChoices.test1146,MeasuredChoices.test1147],[]⟩,0,.three none⟩,
+  ⟨⟨41,49,9,3,57,some 64,0,none,385913,[MeasuredChoices.test1144],[]⟩,0,.three none⟩]
 private theorem paid714 : IndexedReceipts.checked rows714 = true := by decide +kernel
 theorem route714 (i : Fin 8) : (rows714.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid714 ⟨i.val,i.isLt⟩
@@ -898,36 +898,36 @@ theorem route5160 (i : Fin 1) : (rows5160.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5160 ⟨i.val,i.isLt⟩
 
 private def rows5161 : List IndexedReceipts.Receipt := [
-  ⟨⟨64,654,12,2,21,some 24,0,none,257319,[MeasuredChoices.test26],[]⟩,8,.pair pack_R6970Height2313ExplicitRows06_decision2⟩,
-  ⟨⟨64,654,12,2,17,some 20,0,none,257319,[],[]⟩,8,.pair pack_R6970Height2313ExplicitRows06_decision2⟩,
-  ⟨⟨64,654,12,2,13,some 16,0,none,257319,[],[]⟩,8,.pair pack_R6970Height2313ExplicitRows06_decision2⟩,
-  ⟨⟨64,654,12,2,9,some 12,0,none,257319,[],[]⟩,8,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
+  ⟨⟨64,654,12,2,21,some 24,0,none,257275,[MeasuredChoices.test26],[]⟩,8,.pair pack_R6970Height2313ExplicitRows06_decision2⟩,
+  ⟨⟨64,654,12,2,17,some 20,0,none,257275,[],[]⟩,8,.pair pack_R6970Height2313ExplicitRows06_decision2⟩,
+  ⟨⟨64,654,12,2,13,some 16,0,none,257275,[],[]⟩,8,.pair pack_R6970Height2313ExplicitRows06_decision2⟩,
+  ⟨⟨64,654,12,2,9,some 12,0,none,257275,[],[]⟩,8,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
 private theorem paid5161 : IndexedReceipts.checked rows5161 = true := by decide +kernel
 theorem route5161 (i : Fin 4) : (rows5161.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5161 ⟨i.val,i.isLt⟩
 
 private def rows5169 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,3,21,some 24,0,none,385979,[MeasuredChoices.test869],[]⟩,1,.three none⟩]
+  ⟨⟨25,27,9,3,21,some 24,0,none,385913,[MeasuredChoices.test869],[]⟩,1,.three none⟩]
 private theorem paid5169 : IndexedReceipts.checked rows5169 = true := by decide +kernel
 theorem route5169 (i : Fin 1) : (rows5169.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5169 ⟨i.val,i.isLt⟩
 
 private def rows5170 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,3,25,some 28,0,none,385979,[MeasuredChoices.test924],[]⟩,1,.three none⟩]
+  ⟨⟨28,32,9,3,25,some 28,0,none,385913,[MeasuredChoices.test924],[]⟩,1,.three none⟩]
 private theorem paid5170 : IndexedReceipts.checked rows5170 = true := by decide +kernel
 theorem route5170 (i : Fin 1) : (rows5170.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5170 ⟨i.val,i.isLt⟩
 
 private def rows5171 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,3,33,some 40,0,none,385979,[MeasuredChoices.test1029],[]⟩,1,.three none⟩]
+  ⟨⟨33,40,9,3,33,some 40,0,none,385913,[MeasuredChoices.test1029],[]⟩,1,.three none⟩]
 private theorem paid5171 : IndexedReceipts.checked rows5171 = true := by decide +kernel
 theorem route5171 (i : Fin 1) : (rows5171.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5171 ⟨i.val,i.isLt⟩
 
 private def rows5172 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,3,65,some 96,0,none,385979,[MeasuredChoices.test1146,MeasuredChoices.test1147],[]⟩,1,.three none⟩,
-  ⟨⟨41,49,9,3,49,some 64,0,none,385979,[MeasuredChoices.test1143],[]⟩,1,.three none⟩,
-  ⟨⟨41,49,9,3,45,some 48,0,none,385979,[MeasuredChoices.test1139],[]⟩,1,.three none⟩]
+  ⟨⟨41,49,9,3,65,some 96,0,none,385913,[MeasuredChoices.test1146,MeasuredChoices.test1147],[]⟩,1,.three none⟩,
+  ⟨⟨41,49,9,3,49,some 64,0,none,385913,[MeasuredChoices.test1143],[]⟩,1,.three none⟩,
+  ⟨⟨41,49,9,3,45,some 48,0,none,385913,[MeasuredChoices.test1139],[]⟩,1,.three none⟩]
 private theorem paid5172 : IndexedReceipts.checked rows5172 = true := by decide +kernel
 theorem route5172 (i : Fin 3) : (rows5172.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5172 ⟨i.val,i.isLt⟩
@@ -951,11 +951,11 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows07_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257319,[MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows07_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows07_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,45,some 46,axisLo,some axisLo,385979,[MeasuredChoices.test1139],rect⟩
-private def pack_R6970Height2313ExplicitRows07_pairRow3 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨41,49,9,3,seedLo,seedHi,0,none,385979,tests,[]⟩
-private def pack_R6970Height2313ExplicitRows07_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows07_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257275,[MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows07_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows07_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,45,some 46,axisLo,some axisLo,385913,[MeasuredChoices.test1139],rect⟩
+private def pack_R6970Height2313ExplicitRows07_pairRow3 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨41,49,9,3,seedLo,seedHi,0,none,385913,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows07_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows07_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows07_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows07_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
@@ -1041,8 +1041,8 @@ theorem route811 (i : Fin 6) : (rows811.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid811 ⟨i.val,i.isLt⟩
 
 private def rows902 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,1,49,some 64,0,none,128659,[MeasuredChoices.test5,MeasuredChoices.test6],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩,
-  ⟨⟨50,63,10,1,41,some 48,0,none,128659,[MeasuredChoices.test4],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
+  ⟨⟨50,63,10,1,49,some 64,0,none,128637,[MeasuredChoices.test5,MeasuredChoices.test6],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩,
+  ⟨⟨50,63,10,1,41,some 48,0,none,128637,[MeasuredChoices.test4],[]⟩,0,.pair ⟨.affine,.whole,.impossible,0⟩⟩]
 private theorem paid902 : IndexedReceipts.checked rows902 = true := by decide +kernel
 theorem route902 (i : Fin 2) : (rows902.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid902 ⟨i.val,i.isLt⟩
@@ -1050,12 +1050,12 @@ theorem route902 (i : Fin 2) : (rows902.get ⟨i.val,i.isLt⟩).Done :=
 private def rows904 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 61 (some 64) [MeasuredChoices.test82,MeasuredChoices.test85],0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 59 (some 60) [MeasuredChoices.test82],0,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
-  ⟨⟨50,63,10,2,58,some 58,0,none,257319,[MeasuredChoices.test70,MeasuredChoices.test81],[]⟩,0,.pair ⟨(.node 8025893007439878),.whole,.impossible,283522⟩⟩,
+  ⟨⟨50,63,10,2,58,some 58,0,none,257275,[MeasuredChoices.test70,MeasuredChoices.test81],[]⟩,0,.pair ⟨(.node 7974701360020091),.whole,.impossible,283522⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 49 (some 52) [MeasuredChoices.test58,MeasuredChoices.test62],0,.pair pack_R6970Height2313ExplicitRows07_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 41 (some 48) [MeasuredChoices.test50],0,.pair pack_R6970Height2313ExplicitRows07_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 33 (some 40) [MeasuredChoices.test44],0,.pair pack_R6970Height2313ExplicitRows07_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 29 (some 32) [MeasuredChoices.test39],0,.pair pack_R6970Height2313ExplicitRows07_decision2⟩,
-  ⟨pack_R6970Height2313ExplicitRows07_pairRow4 25 (some 28) [MeasuredChoices.test36],0,.pair ⟨(.node 8059959167344767),.whole,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows07_pairRow4 25 (some 28) [MeasuredChoices.test36],0,.pair ⟨(.node 7939010928457011),.whole,.impossible,302619⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 21 (some 24) [MeasuredChoices.test25],0,.pair pack_R6970Height2313ExplicitRows07_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 17 (some 20) [],0,.pair pack_R6970Height2313ExplicitRows07_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows07_pairRow4 13 (some 16) [],0,.pair pack_R6970Height2313ExplicitRows07_decision2⟩,
@@ -1087,10 +1087,10 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows08_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows08_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows08_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows08_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,47,some 48,axisLo,some axisLo,385979,[MeasuredChoices.test1141],rect⟩
+private def pack_R6970Height2313ExplicitRows08_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows08_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows08_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows08_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,47,some 48,axisLo,some axisLo,385913,[MeasuredChoices.test1141],rect⟩
 private def pack_R6970Height2313ExplicitRows08_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows08_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 
@@ -1202,11 +1202,11 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows09_pairRow0 (axisLo : ℕ) : PairCell.Row := ⟨41,49,9,3,47,some 48,axisLo,some axisLo,385979,[MeasuredChoices.test1141],[AxisChoices.test1859,AxisChoices.test1860]⟩
-private def pack_R6970Height2313ExplicitRows09_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,45,some 46,axisLo,some axisLo,385979,[MeasuredChoices.test1139],rect⟩
-private def pack_R6970Height2313ExplicitRows09_pairRow2 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,3,seedLo,seedHi,0,none,385979,tests,[]⟩
-private def pack_R6970Height2313ExplicitRows09_pairRow3 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨64,721,12,1,seedLo,seedHi,0,none,128659,tests,[]⟩
-private def pack_R6970Height2313ExplicitRows09_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨64,721,12,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows09_pairRow0 (axisLo : ℕ) : PairCell.Row := ⟨41,49,9,3,47,some 48,axisLo,some axisLo,385913,[MeasuredChoices.test1141],[AxisChoices.test1859,AxisChoices.test1860]⟩
+private def pack_R6970Height2313ExplicitRows09_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,45,some 46,axisLo,some axisLo,385913,[MeasuredChoices.test1139],rect⟩
+private def pack_R6970Height2313ExplicitRows09_pairRow2 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,3,seedLo,seedHi,0,none,385913,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows09_pairRow3 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨64,721,12,1,seedLo,seedHi,0,none,128637,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows09_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨64,721,12,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows09_decision0 : PairPrices.Decision := ⟨.affine,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows09_decision1 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows09_decision2 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
@@ -1263,7 +1263,7 @@ theorem route785 (i : Fin 15) : (rows785.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid785 ⟨i.val,i.isLt⟩
 
 private def rows920 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,4,some 8,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩]
+  ⟨⟨50,63,10,2,4,some 8,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩]
 private theorem paid920 : IndexedReceipts.checked rows920 = true := by decide +kernel
 theorem route920 (i : Fin 1) : (rows920.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid920 ⟨i.val,i.isLt⟩
@@ -1275,7 +1275,7 @@ private def rows921 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows09_pairRow2 29 (some 30) [MeasuredChoices.test977],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow2 27 (some 28) [MeasuredChoices.test952],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow2 25 (some 26) [MeasuredChoices.test924],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
-  ⟨⟨50,63,10,3,22,some 22,0,none,385979,[MeasuredChoices.test882],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
+  ⟨⟨50,63,10,3,22,some 22,0,none,385913,[MeasuredChoices.test882],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow2 13 (some 14) [MeasuredChoices.test770],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow2 9 (some 12) [MeasuredChoices.test724],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow2 4 (some 8) [MeasuredChoices.test671],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩]
@@ -1295,26 +1295,26 @@ private def rows940 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows09_pairRow3 9 (some 12) [],0,.pair pack_R6970Height2313ExplicitRows09_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow3 4 (some 8) [],0,.pair pack_R6970Height2313ExplicitRows09_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow3 2 (some 3) [],0,.pair pack_R6970Height2313ExplicitRows09_decision0⟩,
-  ⟨⟨64,721,12,1,1,some 1,0,none,128659,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision0⟩,
-  ⟨⟨64,721,12,1,0,some 0,0,none,128659,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision0⟩]
+  ⟨⟨64,721,12,1,1,some 1,0,none,128637,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision0⟩,
+  ⟨⟨64,721,12,1,0,some 0,0,none,128637,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision0⟩]
 private theorem paid940 : IndexedReceipts.checked rows940 = true := by decide +kernel
 theorem route940 (i : Fin 13) : (rows940.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid940 ⟨i.val,i.isLt⟩
 
 private def rows953 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 49 (some 52) [MeasuredChoices.test58,MeasuredChoices.test62],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
-  ⟨pack_R6970Height2313ExplicitRows09_pairRow4 41 (some 48) [MeasuredChoices.test49,MeasuredChoices.test50],0,.pair ⟨(.node 8030575396047635),.whole,.impossible,291368⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows09_pairRow4 41 (some 48) [MeasuredChoices.test49,MeasuredChoices.test50],0,.pair ⟨(.node 7969630230788147),.whole,.impossible,291368⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 37 (some 40) [MeasuredChoices.test45,MeasuredChoices.test46],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 33 (some 36) [MeasuredChoices.test43,MeasuredChoices.test44],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
-  ⟨pack_R6970Height2313ExplicitRows09_pairRow4 25 (some 28) [MeasuredChoices.test35,MeasuredChoices.test36],0,.pair ⟨(.node 8059959167344767),.whole,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows09_pairRow4 25 (some 28) [MeasuredChoices.test35,MeasuredChoices.test36],0,.pair ⟨(.node 7939010928457011),.whole,.impossible,302619⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 21 (some 24) [MeasuredChoices.test25,MeasuredChoices.test26],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 17 (some 20) [],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 13 (some 16) [],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 9 (some 12) [],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 4 (some 8) [],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
   ⟨pack_R6970Height2313ExplicitRows09_pairRow4 2 (some 3) [],0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩,
-  ⟨⟨64,721,12,2,1,some 1,0,none,257319,[],[]⟩,0,.pair ⟨.surface,.whole,.surface,0⟩⟩,
-  ⟨⟨64,721,12,2,0,some 0,0,none,257319,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩]
+  ⟨⟨64,721,12,2,1,some 1,0,none,257275,[],[]⟩,0,.pair ⟨.surface,.whole,.surface,0⟩⟩,
+  ⟨⟨64,721,12,2,0,some 0,0,none,257275,[],[]⟩,0,.pair pack_R6970Height2313ExplicitRows09_decision4⟩]
 private theorem paid953 : IndexedReceipts.checked rows953 = true := by decide +kernel
 theorem route953 (i : Fin 13) : (rows953.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid953 ⟨i.val,i.isLt⟩
@@ -1326,27 +1326,27 @@ theorem route960 (i : Fin 1) : (rows960.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid960 ⟨i.val,i.isLt⟩
 
 private def rows969 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
-  ⟨⟨28,32,9,2,21,some 24,0,none,257319,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
-  ⟨⟨28,32,9,2,17,some 20,0,none,257319,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
-  ⟨⟨28,32,9,2,13,some 16,0,none,257319,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
-  ⟨⟨28,32,9,2,9,some 12,0,none,257319,[],[]⟩,9,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
+  ⟨⟨28,32,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
+  ⟨⟨28,32,9,2,21,some 24,0,none,257275,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
+  ⟨⟨28,32,9,2,17,some 20,0,none,257275,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
+  ⟨⟨28,32,9,2,13,some 16,0,none,257275,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
+  ⟨⟨28,32,9,2,9,some 12,0,none,257275,[],[]⟩,9,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
 private theorem paid969 : IndexedReceipts.checked rows969 = true := by decide +kernel
 theorem route969 (i : Fin 5) : (rows969.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid969 ⟨i.val,i.isLt⟩
 
 private def rows974 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
-  ⟨⟨33,40,9,2,21,some 24,0,none,257319,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
-  ⟨⟨33,40,9,2,17,some 20,0,none,257319,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
-  ⟨⟨33,40,9,2,13,some 16,0,none,257319,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
-  ⟨⟨33,40,9,2,9,some 12,0,none,257319,[],[]⟩,9,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
+  ⟨⟨33,40,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
+  ⟨⟨33,40,9,2,21,some 24,0,none,257275,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
+  ⟨⟨33,40,9,2,17,some 20,0,none,257275,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
+  ⟨⟨33,40,9,2,13,some 16,0,none,257275,[],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩,
+  ⟨⟨33,40,9,2,9,some 12,0,none,257275,[],[]⟩,9,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
 private theorem paid974 : IndexedReceipts.checked rows974 = true := by decide +kernel
 theorem route974 (i : Fin 5) : (rows974.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid974 ⟨i.val,i.isLt⟩
 
 private def rows979 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩]
+  ⟨⟨41,49,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,9,.pair pack_R6970Height2313ExplicitRows09_decision3⟩]
 private theorem paid979 : IndexedReceipts.checked rows979 = true := by decide +kernel
 theorem route979 (i : Fin 1) : (rows979.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid979 ⟨i.val,i.isLt⟩
@@ -1362,102 +1362,102 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows10_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,17,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows10_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows10_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows10_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows10_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,17,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows10_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows10_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows10_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
 private def pack_R6970Height2313ExplicitRows10_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows10_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows10_decision2 : PairPrices.Decision := ⟨.surface,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows10_decision3 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
 
 private def rows1100 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,17,some 20,0,none,257319,[],[]⟩,15,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
+  ⟨⟨50,63,10,2,17,some 20,0,none,257275,[],[]⟩,15,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
 private theorem paid1100 : IndexedReceipts.checked rows1100 = true := by decide +kernel
 theorem route1100 (i : Fin 1) : (rows1100.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1100 ⟨i.val,i.isLt⟩
 
 private def rows1101 : List IndexedReceipts.Receipt := [
-  ⟨⟨64,628,12,2,25,some 28,0,none,257319,[MeasuredChoices.test35,MeasuredChoices.test36],[]⟩,15,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
-  ⟨⟨64,628,12,2,21,some 24,0,none,257319,[MeasuredChoices.test26],[]⟩,15,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
-  ⟨⟨64,628,12,2,17,some 20,0,none,257319,[],[]⟩,15,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
-  ⟨⟨64,628,12,2,13,some 16,0,none,257319,[],[]⟩,15,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
+  ⟨⟨64,628,12,2,25,some 28,0,none,257275,[MeasuredChoices.test35,MeasuredChoices.test36],[]⟩,15,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
+  ⟨⟨64,628,12,2,21,some 24,0,none,257275,[MeasuredChoices.test26],[]⟩,15,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
+  ⟨⟨64,628,12,2,17,some 20,0,none,257275,[],[]⟩,15,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
+  ⟨⟨64,628,12,2,13,some 16,0,none,257275,[],[]⟩,15,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
 private theorem paid1101 : IndexedReceipts.checked rows1101 = true := by decide +kernel
 theorem route1101 (i : Fin 4) : (rows1101.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1101 ⟨i.val,i.isLt⟩
 
 private def rows1105 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,2,21,some 24,0,none,257319,[],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
+  ⟨⟨28,32,9,2,21,some 24,0,none,257275,[],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
 private theorem paid1105 : IndexedReceipts.checked rows1105 = true := by decide +kernel
 theorem route1105 (i : Fin 1) : (rows1105.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1105 ⟨i.val,i.isLt⟩
 
 private def rows1106 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,2,21,some 24,0,none,257319,[],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
+  ⟨⟨33,40,9,2,21,some 24,0,none,257275,[],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
 private theorem paid1106 : IndexedReceipts.checked rows1106 = true := by decide +kernel
 theorem route1106 (i : Fin 1) : (rows1106.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1106 ⟨i.val,i.isLt⟩
 
 private def rows1107 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,2,21,some 24,0,none,257319,[],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
+  ⟨⟨41,49,9,2,21,some 24,0,none,257275,[],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
 private theorem paid1107 : IndexedReceipts.checked rows1107 = true := by decide +kernel
 theorem route1107 (i : Fin 1) : (rows1107.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1107 ⟨i.val,i.isLt⟩
 
 private def rows1108 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,21,some 24,0,none,257319,[],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
+  ⟨⟨50,63,10,2,21,some 24,0,none,257275,[],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
 private theorem paid1108 : IndexedReceipts.checked rows1108 = true := by decide +kernel
 theorem route1108 (i : Fin 1) : (rows1108.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1108 ⟨i.val,i.isLt⟩
 
 private def rows1109 : List IndexedReceipts.Receipt := [
-  ⟨⟨64,628,12,2,25,some 28,0,none,257319,[MeasuredChoices.test35,MeasuredChoices.test36],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
-  ⟨⟨64,628,12,2,21,some 24,0,none,257319,[MeasuredChoices.test26],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
-  ⟨⟨64,628,12,2,17,some 20,0,none,257319,[],[]⟩,16,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
+  ⟨⟨64,628,12,2,25,some 28,0,none,257275,[MeasuredChoices.test35,MeasuredChoices.test36],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
+  ⟨⟨64,628,12,2,21,some 24,0,none,257275,[MeasuredChoices.test26],[]⟩,16,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
+  ⟨⟨64,628,12,2,17,some 20,0,none,257275,[],[]⟩,16,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
 private theorem paid1109 : IndexedReceipts.checked rows1109 = true := by decide +kernel
 theorem route1109 (i : Fin 3) : (rows1109.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1109 ⟨i.val,i.isLt⟩
 
 private def rows1112 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,2,21,some 24,0,none,257319,[],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
+  ⟨⟨33,40,9,2,21,some 24,0,none,257275,[],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
 private theorem paid1112 : IndexedReceipts.checked rows1112 = true := by decide +kernel
 theorem route1112 (i : Fin 1) : (rows1112.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1112 ⟨i.val,i.isLt⟩
 
 private def rows1113 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,2,21,some 24,0,none,257319,[],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
+  ⟨⟨41,49,9,2,21,some 24,0,none,257275,[],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
 private theorem paid1113 : IndexedReceipts.checked rows1113 = true := by decide +kernel
 theorem route1113 (i : Fin 1) : (rows1113.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1113 ⟨i.val,i.isLt⟩
 
 private def rows1114 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,21,some 24,0,none,257319,[],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
+  ⟨⟨50,63,10,2,21,some 24,0,none,257275,[],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩]
 private theorem paid1114 : IndexedReceipts.checked rows1114 = true := by decide +kernel
 theorem route1114 (i : Fin 1) : (rows1114.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1114 ⟨i.val,i.isLt⟩
 
 private def rows1115 : List IndexedReceipts.Receipt := [
-  ⟨⟨64,581,12,2,25,some 28,0,none,257319,[MeasuredChoices.test35,MeasuredChoices.test36],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
-  ⟨⟨64,581,12,2,21,some 24,0,none,257319,[MeasuredChoices.test26],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
-  ⟨⟨64,581,12,2,17,some 20,0,none,257319,[],[]⟩,17,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
+  ⟨⟨64,581,12,2,25,some 28,0,none,257275,[MeasuredChoices.test35,MeasuredChoices.test36],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
+  ⟨⟨64,581,12,2,21,some 24,0,none,257275,[MeasuredChoices.test26],[]⟩,17,.pair pack_R6970Height2313ExplicitRows10_decision2⟩,
+  ⟨⟨64,581,12,2,17,some 20,0,none,257275,[],[]⟩,17,.pair ⟨.surface,.intersection,.surface,0⟩⟩]
 private theorem paid1115 : IndexedReceipts.checked rows1115 = true := by decide +kernel
 theorem route1115 (i : Fin 3) : (rows1115.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1115 ⟨i.val,i.isLt⟩
 
 private def rows1118 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
-  ⟨⟨23,24,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,1,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
-  ⟨⟨23,24,9,2,21,some 24,0,none,257319,[MeasuredChoices.test25],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
-  ⟨⟨23,24,9,2,17,some 20,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
-  ⟨⟨23,24,9,2,13,some 16,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
-  ⟨⟨23,24,9,2,9,some 12,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
-  ⟨⟨23,24,9,2,4,some 8,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩]
+  ⟨⟨23,24,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
+  ⟨⟨23,24,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,1,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
+  ⟨⟨23,24,9,2,21,some 24,0,none,257275,[MeasuredChoices.test25],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
+  ⟨⟨23,24,9,2,17,some 20,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
+  ⟨⟨23,24,9,2,13,some 16,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
+  ⟨⟨23,24,9,2,9,some 12,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
+  ⟨⟨23,24,9,2,4,some 8,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩]
 private theorem paid1118 : IndexedReceipts.checked rows1118 = true := by decide +kernel
 theorem route1118 (i : Fin 7) : (rows1118.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1118 ⟨i.val,i.isLt⟩
 
 private def rows1126 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,3,21,some 24,0,none,385979,[MeasuredChoices.test869],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨23,24,9,3,21,some 24,0,none,385913,[MeasuredChoices.test869],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows10_pairRow0 0 [AxisChoices.test1821],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows10_pairRow0 1 [AxisChoices.test1822],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows10_pairRow0 2 [AxisChoices.test1823],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩,
@@ -1475,9 +1475,9 @@ private def rows1126 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows10_pairRow2 12 [AxisChoices.test1833],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows10_pairRow2 13 [AxisChoices.test1834],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows10_pairRow2 14 [AxisChoices.test1835],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩,
-  ⟨⟨23,24,9,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
-  ⟨⟨23,24,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
-  ⟨⟨23,24,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
+  ⟨⟨23,24,9,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
+  ⟨⟨23,24,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
+  ⟨⟨23,24,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows10_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows10_pairRow0 13 [AxisChoices.test1834],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows10_pairRow0 14 [AxisChoices.test1835],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows10_pairRow0 15 [AxisChoices.test1836],1,.pair pack_R6970Height2313ExplicitRows10_decision0⟩]
@@ -1515,7 +1515,7 @@ theorem route1143 (i : Fin 24) : (rows1143.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1143 ⟨i.val,i.isLt⟩
 
 private def rows1199 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,2,33,some 40,0,none,257319,[MeasuredChoices.test44],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩]
+  ⟨⟨25,27,9,2,33,some 40,0,none,257275,[MeasuredChoices.test44],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩]
 private theorem paid1199 : IndexedReceipts.checked rows1199 = true := by decide +kernel
 theorem route1199 (i : Fin 1) : (rows1199.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1199 ⟨i.val,i.isLt⟩
@@ -1531,30 +1531,30 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows11_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows11_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows11_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows11_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows11_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows11_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows11_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows11_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows11_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows11_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows11_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows11_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
 private def pack_R6970Height2313ExplicitRows11_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows11_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows11_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
 
 private def rows1200 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
-  ⟨⟨25,27,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,1,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
-  ⟨⟨25,27,9,2,21,some 24,0,none,257319,[MeasuredChoices.test25],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
-  ⟨⟨25,27,9,2,17,some 20,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
-  ⟨⟨25,27,9,2,13,some 16,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
-  ⟨⟨25,27,9,2,9,some 12,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
-  ⟨⟨25,27,9,2,4,some 8,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩]
+  ⟨⟨25,27,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
+  ⟨⟨25,27,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,1,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
+  ⟨⟨25,27,9,2,21,some 24,0,none,257275,[MeasuredChoices.test25],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
+  ⟨⟨25,27,9,2,17,some 20,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
+  ⟨⟨25,27,9,2,13,some 16,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
+  ⟨⟨25,27,9,2,9,some 12,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
+  ⟨⟨25,27,9,2,4,some 8,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩]
 private theorem paid1200 : IndexedReceipts.checked rows1200 = true := by decide +kernel
 theorem route1200 (i : Fin 7) : (rows1200.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1200 ⟨i.val,i.isLt⟩
 
 private def rows1208 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,3,25,some 28,0,none,385979,[MeasuredChoices.test924],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨25,27,9,3,25,some 28,0,none,385913,[MeasuredChoices.test924],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows11_pairRow0 0 [AxisChoices.test1821],1,.pair pack_R6970Height2313ExplicitRows11_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows11_pairRow0 1 [AxisChoices.test1822],1,.pair pack_R6970Height2313ExplicitRows11_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows11_pairRow0 2 [AxisChoices.test1823],1,.pair pack_R6970Height2313ExplicitRows11_decision1⟩,
@@ -1618,16 +1618,16 @@ private def rows1325 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows11_pairRow5 12 [AxisChoices.test1833],1,.pair pack_R6970Height2313ExplicitRows11_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows11_pairRow5 13 [AxisChoices.test1834],1,.pair pack_R6970Height2313ExplicitRows11_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows11_pairRow5 14 [AxisChoices.test1835],1,.pair pack_R6970Height2313ExplicitRows11_decision0⟩,
-  ⟨⟨25,27,9,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
-  ⟨⟨25,27,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
-  ⟨⟨25,27,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩]
+  ⟨⟨25,27,9,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
+  ⟨⟨25,27,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
+  ⟨⟨25,27,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩]
 private theorem paid1325 : IndexedReceipts.checked rows1325 = true := by decide +kernel
 theorem route1325 (i : Fin 9) : (rows1325.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1325 ⟨i.val,i.isLt⟩
 
 private def rows1338 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,2,33,some 40,0,none,257319,[MeasuredChoices.test44],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
-  ⟨⟨28,32,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩]
+  ⟨⟨28,32,9,2,33,some 40,0,none,257275,[MeasuredChoices.test44],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩,
+  ⟨⟨28,32,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,1,.pair pack_R6970Height2313ExplicitRows11_decision2⟩]
 private theorem paid1338 : IndexedReceipts.checked rows1338 = true := by decide +kernel
 theorem route1338 (i : Fin 2) : (rows1338.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1338 ⟨i.val,i.isLt⟩
@@ -1643,13 +1643,13 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows12_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows12_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows12_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows12_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
-private def pack_R6970Height2313ExplicitRows12_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows12_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows12_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows12_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows12_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows12_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows12_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows12_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows12_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows12_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
 private def pack_R6970Height2313ExplicitRows12_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows12_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows12_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
@@ -1692,18 +1692,18 @@ theorem route1255 (i : Fin 3) : (rows1255.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1255 ⟨i.val,i.isLt⟩
 
 private def rows1340 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,1,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
-  ⟨⟨28,32,9,2,21,some 24,0,none,257319,[MeasuredChoices.test25],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩,
-  ⟨⟨28,32,9,2,17,some 20,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩,
-  ⟨⟨28,32,9,2,13,some 16,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩,
-  ⟨⟨28,32,9,2,9,some 12,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩,
-  ⟨⟨28,32,9,2,4,some 8,0,none,257319,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩]
+  ⟨⟨28,32,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,1,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
+  ⟨⟨28,32,9,2,21,some 24,0,none,257275,[MeasuredChoices.test25],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩,
+  ⟨⟨28,32,9,2,17,some 20,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩,
+  ⟨⟨28,32,9,2,13,some 16,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩,
+  ⟨⟨28,32,9,2,9,some 12,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩,
+  ⟨⟨28,32,9,2,4,some 8,0,none,257275,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows12_decision2⟩]
 private theorem paid1340 : IndexedReceipts.checked rows1340 = true := by decide +kernel
 theorem route1340 (i : Fin 6) : (rows1340.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1340 ⟨i.val,i.isLt⟩
 
 private def rows1347 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,3,29,some 32,0,none,385979,[MeasuredChoices.test977],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨28,32,9,3,29,some 32,0,none,385913,[MeasuredChoices.test977],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows12_pairRow3 5 [AxisChoices.test1826],1,.pair pack_R6970Height2313ExplicitRows12_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows12_pairRow3 8 [AxisChoices.test1829],1,.pair pack_R6970Height2313ExplicitRows12_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows12_pairRow3 9 [AxisChoices.test1830],1,.pair pack_R6970Height2313ExplicitRows12_decision0⟩,
@@ -1751,13 +1751,13 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows13_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows13_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows13_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows13_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
-private def pack_R6970Height2313ExplicitRows13_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows13_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows13_pairRow6 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨33,40,9,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows13_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows13_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows13_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows13_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows13_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows13_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows13_pairRow6 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨33,40,9,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows13_decision0 : PairPrices.Decision := ⟨.marked,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows13_decision1 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows13_decision2 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
@@ -1795,9 +1795,9 @@ theorem route1481 (i : Fin 24) : (rows1481.get ⟨i.val,i.isLt⟩).Done :=
 private def rows1519 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows13_pairRow2 13 [AxisChoices.test1834],1,.pair pack_R6970Height2313ExplicitRows13_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow2 14 [AxisChoices.test1835],1,.pair pack_R6970Height2313ExplicitRows13_decision1⟩,
-  ⟨⟨28,32,9,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
-  ⟨⟨28,32,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
-  ⟨⟨28,32,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
+  ⟨⟨28,32,9,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
+  ⟨⟨28,32,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
+  ⟨⟨28,32,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow3 12 [AxisChoices.test1833],1,.pair pack_R6970Height2313ExplicitRows13_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow3 13 [AxisChoices.test1834],1,.pair pack_R6970Height2313ExplicitRows13_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow3 14 [AxisChoices.test1835],1,.pair pack_R6970Height2313ExplicitRows13_decision1⟩,
@@ -1841,7 +1841,7 @@ private def rows1524 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows13_pairRow6 41 (some 48) [MeasuredChoices.test50],1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow6 33 (some 40) [MeasuredChoices.test44],1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow6 29 (some 32) [MeasuredChoices.test39],1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
-  ⟨pack_R6970Height2313ExplicitRows13_pairRow6 25 (some 28) [MeasuredChoices.test36],1,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows13_pairRow6 25 (some 28) [MeasuredChoices.test36],1,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow6 21 (some 24) [MeasuredChoices.test25],1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow6 17 (some 20) [],1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows13_pairRow6 13 (some 16) [],1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
@@ -1852,10 +1852,10 @@ theorem route1524 (i : Fin 11) : (rows1524.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1524 ⟨i.val,i.isLt⟩
 
 private def rows1536 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,3,49,some 64,0,none,385979,[MeasuredChoices.test1143],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision0⟩,
-  ⟨⟨33,40,9,3,41,some 48,0,none,385979,[MeasuredChoices.test1133],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision0⟩,
-  ⟨⟨33,40,9,3,31,some 32,0,none,385979,[MeasuredChoices.test1005],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
-  ⟨⟨33,40,9,3,29,some 30,0,none,385979,[MeasuredChoices.test977],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩]
+  ⟨⟨33,40,9,3,49,some 64,0,none,385913,[MeasuredChoices.test1143],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision0⟩,
+  ⟨⟨33,40,9,3,41,some 48,0,none,385913,[MeasuredChoices.test1133],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision0⟩,
+  ⟨⟨33,40,9,3,31,some 32,0,none,385913,[MeasuredChoices.test1005],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩,
+  ⟨⟨33,40,9,3,29,some 30,0,none,385913,[MeasuredChoices.test977],[]⟩,1,.pair pack_R6970Height2313ExplicitRows13_decision3⟩]
 private theorem paid1536 : IndexedReceipts.checked rows1536 = true := by decide +kernel
 theorem route1536 (i : Fin 4) : (rows1536.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1536 ⟨i.val,i.isLt⟩
@@ -1871,13 +1871,13 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows14_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows14_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows14_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows14_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows14_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows14_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows14_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows14_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows14_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows14_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows14_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows14_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows14_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows14_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
 private def pack_R6970Height2313ExplicitRows14_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows14_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 
@@ -1977,12 +1977,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows15_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows15_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows15_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows15_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows15_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows15_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows15_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows15_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows15_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows15_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows15_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows15_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
 private def pack_R6970Height2313ExplicitRows15_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows15_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows15_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
@@ -2046,12 +2046,12 @@ theorem route1680 (i : Fin 24) : (rows1680.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1680 ⟨i.val,i.isLt⟩
 
 private def rows1716 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
-  ⟨⟨33,40,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
-  ⟨⟨33,40,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
-  ⟨⟨33,40,9,3,27,some 28,0,none,385979,[MeasuredChoices.test952],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
-  ⟨⟨33,40,9,3,26,some 26,0,none,385979,[MeasuredChoices.test939],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
-  ⟨⟨33,40,9,3,25,some 25,0,none,385979,[MeasuredChoices.test924],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
+  ⟨⟨33,40,9,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
+  ⟨⟨33,40,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
+  ⟨⟨33,40,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
+  ⟨⟨33,40,9,3,27,some 28,0,none,385913,[MeasuredChoices.test952],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
+  ⟨⟨33,40,9,3,26,some 26,0,none,385913,[MeasuredChoices.test939],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
+  ⟨⟨33,40,9,3,25,some 25,0,none,385913,[MeasuredChoices.test924],[]⟩,1,.pair pack_R6970Height2313ExplicitRows15_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows15_pairRow5 2 [AxisChoices.test1823],1,.pair pack_R6970Height2313ExplicitRows15_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows15_pairRow5 5 [AxisChoices.test1826],1,.pair pack_R6970Height2313ExplicitRows15_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows15_pairRow5 8 [AxisChoices.test1829],1,.pair pack_R6970Height2313ExplicitRows15_decision1⟩,
@@ -2064,7 +2064,7 @@ theorem route1716 (i : Fin 13) : (rows1716.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1716 ⟨i.val,i.isLt⟩
 
 private def rows1719 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,4,29,some 32,0,none,514639,[MeasuredChoices.test1285],[]⟩,1,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
+  ⟨⟨33,40,9,4,29,some 32,0,none,514551,[MeasuredChoices.test1285],[]⟩,1,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
 private theorem paid1719 : IndexedReceipts.checked rows1719 = true := by decide +kernel
 theorem route1719 (i : Fin 1) : (rows1719.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1719 ⟨i.val,i.isLt⟩
@@ -2080,10 +2080,10 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows16_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
-private def pack_R6970Height2313ExplicitRows16_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows16_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257319,[MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows16_pairRow3 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨41,49,9,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows16_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows16_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows16_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257275,[MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows16_pairRow3 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨41,49,9,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows16_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows16_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows16_decision2 : PairPrices.Decision := ⟨.surface,.intersection,.impossible,0⟩
@@ -2108,9 +2108,9 @@ theorem route1560 (i : Fin 13) : (rows1560.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1560 ⟨i.val,i.isLt⟩
 
 private def rows1720 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,4,25,some 28,0,none,514639,[MeasuredChoices.test1272],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision2⟩,
-  ⟨⟨33,40,9,4,21,some 24,0,none,514639,[MeasuredChoices.test1270],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision2⟩,
-  ⟨⟨33,40,9,4,17,some 20,0,none,514639,[MeasuredChoices.test1268],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision2⟩]
+  ⟨⟨33,40,9,4,25,some 28,0,none,514551,[MeasuredChoices.test1272],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision2⟩,
+  ⟨⟨33,40,9,4,21,some 24,0,none,514551,[MeasuredChoices.test1270],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision2⟩,
+  ⟨⟨33,40,9,4,17,some 20,0,none,514551,[MeasuredChoices.test1268],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision2⟩]
 private theorem paid1720 : IndexedReceipts.checked rows1720 = true := by decide +kernel
 theorem route1720 (i : Fin 3) : (rows1720.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1720 ⟨i.val,i.isLt⟩
@@ -2133,11 +2133,11 @@ private def rows1723 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows16_pairRow2 13 [AxisChoices.test1776],1,.pair pack_R6970Height2313ExplicitRows16_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows16_pairRow2 14 [AxisChoices.test1777],1,.pair pack_R6970Height2313ExplicitRows16_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows16_pairRow2 15 [AxisChoices.test1778],1,.pair pack_R6970Height2313ExplicitRows16_decision0⟩,
-  ⟨⟨41,49,9,2,49,some 56,56,some 56,257319,[MeasuredChoices.test62],[AxisChoices.test1819]⟩,1,.excluded none⟩,
+  ⟨⟨41,49,9,2,49,some 56,56,some 56,257275,[MeasuredChoices.test62],[AxisChoices.test1819]⟩,1,.excluded none⟩,
   ⟨pack_R6970Height2313ExplicitRows16_pairRow3 41 (some 48) [MeasuredChoices.test50],1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows16_pairRow3 33 (some 40) [MeasuredChoices.test44],1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows16_pairRow3 29 (some 32) [MeasuredChoices.test39],1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
-  ⟨pack_R6970Height2313ExplicitRows16_pairRow3 25 (some 28) [MeasuredChoices.test36],1,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows16_pairRow3 25 (some 28) [MeasuredChoices.test36],1,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows16_pairRow3 21 (some 24) [MeasuredChoices.test25],1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows16_pairRow3 17 (some 20) [],1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩]
 private theorem paid1723 : IndexedReceipts.checked rows1723 = true := by decide +kernel
@@ -2188,10 +2188,10 @@ theorem route1763 (i : Fin 9) : (rows1763.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1763 ⟨i.val,i.isLt⟩
 
 private def rows1856 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,3,39,some 40,0,none,385979,[MeasuredChoices.test1105],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
-  ⟨⟨41,49,9,3,37,some 38,0,none,385979,[MeasuredChoices.test1079],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
-  ⟨⟨41,49,9,3,35,some 36,0,none,385979,[MeasuredChoices.test1055],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
-  ⟨⟨41,49,9,3,33,some 34,0,none,385979,[MeasuredChoices.test1029],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩]
+  ⟨⟨41,49,9,3,39,some 40,0,none,385913,[MeasuredChoices.test1105],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
+  ⟨⟨41,49,9,3,37,some 38,0,none,385913,[MeasuredChoices.test1079],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
+  ⟨⟨41,49,9,3,35,some 36,0,none,385913,[MeasuredChoices.test1055],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩,
+  ⟨⟨41,49,9,3,33,some 34,0,none,385913,[MeasuredChoices.test1029],[]⟩,1,.pair pack_R6970Height2313ExplicitRows16_decision3⟩]
 private theorem paid1856 : IndexedReceipts.checked rows1856 = true := by decide +kernel
 theorem route1856 (i : Fin 4) : (rows1856.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1856 ⟨i.val,i.isLt⟩
@@ -2207,11 +2207,11 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows17_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257319,[MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows17_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,49,some 56,axisLo,some axisLo,257319,[MeasuredChoices.test62],rect⟩
-private def pack_R6970Height2313ExplicitRows17_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows17_pairRow3 (axisLo : ℕ) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test79],[]⟩
-private def pack_R6970Height2313ExplicitRows17_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows17_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,57,some 64,axisLo,some axisLo,257275,[MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows17_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,49,some 56,axisLo,some axisLo,257275,[MeasuredChoices.test62],rect⟩
+private def pack_R6970Height2313ExplicitRows17_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows17_pairRow3 (axisLo : ℕ) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test79],[]⟩
+private def pack_R6970Height2313ExplicitRows17_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
 private def pack_R6970Height2313ExplicitRows17_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows17_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows17_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
@@ -2290,14 +2290,14 @@ private def rows2020 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows17_pairRow2 13 [AxisChoices.test1834],1,.pair pack_R6970Height2313ExplicitRows17_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows17_pairRow2 14 [AxisChoices.test1835],1,.pair pack_R6970Height2313ExplicitRows17_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows17_pairRow2 15 [AxisChoices.test1836],1,.pair pack_R6970Height2313ExplicitRows17_decision0⟩,
-  ⟨⟨41,49,9,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
-  ⟨⟨41,49,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
-  ⟨⟨41,49,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
-  ⟨⟨41,49,9,3,31,some 32,0,none,385979,[MeasuredChoices.test1005],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
-  ⟨⟨41,49,9,3,29,some 30,0,none,385979,[MeasuredChoices.test977],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
-  ⟨⟨41,49,9,3,27,some 28,0,none,385979,[MeasuredChoices.test952],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
-  ⟨⟨41,49,9,3,26,some 26,0,none,385979,[MeasuredChoices.test939],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
-  ⟨⟨41,49,9,3,25,some 25,0,none,385979,[MeasuredChoices.test924],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
+  ⟨⟨41,49,9,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
+  ⟨⟨41,49,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
+  ⟨⟨41,49,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
+  ⟨⟨41,49,9,3,31,some 32,0,none,385913,[MeasuredChoices.test1005],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
+  ⟨⟨41,49,9,3,29,some 30,0,none,385913,[MeasuredChoices.test977],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
+  ⟨⟨41,49,9,3,27,some 28,0,none,385913,[MeasuredChoices.test952],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
+  ⟨⟨41,49,9,3,26,some 26,0,none,385913,[MeasuredChoices.test939],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
+  ⟨⟨41,49,9,3,25,some 25,0,none,385913,[MeasuredChoices.test924],[]⟩,1,.pair pack_R6970Height2313ExplicitRows17_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows17_pairRow4 0 [AxisChoices.test1821],1,.pair pack_R6970Height2313ExplicitRows17_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows17_pairRow4 1 [AxisChoices.test1822],1,.pair pack_R6970Height2313ExplicitRows17_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows17_pairRow4 2 [AxisChoices.test1823],1,.pair pack_R6970Height2313ExplicitRows17_decision1⟩,
@@ -2310,9 +2310,9 @@ theorem route2020 (i : Fin 18) : (rows2020.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2020 ⟨i.val,i.isLt⟩
 
 private def rows2027 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,61,some 64,0,none,257319,[MeasuredChoices.test82,MeasuredChoices.test85],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
-  ⟨⟨50,63,10,2,59,some 60,0,none,257319,[MeasuredChoices.test82],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
-  ⟨⟨50,63,10,2,58,some 58,0,none,257319,[MeasuredChoices.test70,MeasuredChoices.test81],[]⟩,1,.pair ⟨(.node 8025893007439878),.intersection,.impossible,283522⟩⟩,
+  ⟨⟨50,63,10,2,61,some 64,0,none,257275,[MeasuredChoices.test82,MeasuredChoices.test85],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨50,63,10,2,59,some 60,0,none,257275,[MeasuredChoices.test82],[]⟩,1,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨50,63,10,2,58,some 58,0,none,257275,[MeasuredChoices.test70,MeasuredChoices.test81],[]⟩,1,.pair ⟨(.node 7974701360020091),.intersection,.impossible,283522⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows17_pairRow3 0,1,.pair pack_R6970Height2313ExplicitRows17_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows17_pairRow3 1,1,.pair pack_R6970Height2313ExplicitRows17_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows17_pairRow3 2,1,.pair pack_R6970Height2313ExplicitRows17_decision1⟩,
@@ -2343,12 +2343,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows18_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
-private def pack_R6970Height2313ExplicitRows18_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows18_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows18_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows18_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows18_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows18_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows18_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows18_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows18_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows18_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows18_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
 private def pack_R6970Height2313ExplicitRows18_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows18_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 
@@ -2381,6 +2381,16 @@ private theorem paid1880 : IndexedReceipts.checked rows1880 = true := by decide 
 theorem route1880 (i : Fin 24) : (rows1880.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid1880 ⟨i.val,i.isLt⟩
 
+private def src843e : _root_.Research6969.PhysicalWindow.Request :=
+  ⟨⟨⟨2789,3873,854,71081⟩,659623697448960,6266506033362⟩,23,3,1,385913,19⟩
+private theorem fit843e : _root_.Research6969.TerminalWitness.Fits src843e 2330 2335 _root_.Research6969.SpreadCatalogue.shape :=
+  ⟨_root_.Research6970.Height2313.CommonBankRanks.bank_2789_3873_854 71081, by unfold Research6966.TerminalBanks.inside; decide +kernel,
+    by decide, rfl, by decide, by decide, by decide,
+    by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
+private theorem cover843e : _root_.Research6969.PhysicalWindow.Cover (_root_.Research6969.PhysicalWindow.Triangular src843e) 2335 2330 [2335] :=
+  ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩
+private def test843e : MeasuredBound.Test := ⟨src843e,.triangle,fit843e,[2335],cover843e⟩
+
 private def rows1912 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows18_pairRow2 0 [AxisChoices.test1821],1,.pair pack_R6970Height2313ExplicitRows18_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows18_pairRow2 1 [AxisChoices.test1822],1,.pair pack_R6970Height2313ExplicitRows18_decision1⟩,
@@ -2399,7 +2409,7 @@ private def rows1912 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows18_pairRow3 2 [AxisChoices.test1823],1,.pair pack_R6970Height2313ExplicitRows18_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows18_pairRow3 5 [AxisChoices.test1826],1,.pair pack_R6970Height2313ExplicitRows18_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows18_pairRow3 8 [AxisChoices.test1829],1,.pair pack_R6970Height2313ExplicitRows18_decision1⟩,
-  ⟨pack_R6970Height2313ExplicitRows18_pairRow3 9 [AxisChoices.test1830],1,.pair pack_R6970Height2313ExplicitRows18_decision1⟩,
+  ⟨⟨41,49,9,3,19,some 19,9,some 9,385913,[MeasuredChoices.test843,test843e],[AxisChoices.test1830]⟩,1,.pair pack_R6970Height2313ExplicitRows18_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows18_pairRow3 12 [AxisChoices.test1833],1,.pair pack_R6970Height2313ExplicitRows18_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows18_pairRow3 13 [AxisChoices.test1834],1,.pair pack_R6970Height2313ExplicitRows18_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows18_pairRow3 14 [AxisChoices.test1835],1,.pair pack_R6970Height2313ExplicitRows18_decision0⟩,
@@ -2443,14 +2453,14 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows19_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows19_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows19_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows19_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
-private def pack_R6970Height2313ExplicitRows19_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows19_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257319,[MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows19_pairRow6 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,2,seedLo,seedHi,0,none,257319,tests,[]⟩
-private def pack_R6970Height2313ExplicitRows19_pairRow7 (seedLo : ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,3,seedLo,some seedLo,0,none,385979,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows19_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows19_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows19_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows19_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows19_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows19_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257275,[MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows19_pairRow6 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,2,seedLo,seedHi,0,none,257275,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows19_pairRow7 (seedLo : ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,3,seedLo,some seedLo,0,none,385913,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows19_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows19_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows19_decision2 : PairPrices.Decision := ⟨.surface,.whole,.impossible,0⟩
@@ -2491,13 +2501,13 @@ theorem route2019 (i : Fin 1) : (rows2019.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2019 ⟨i.val,i.isLt⟩
 
 private def rows2145 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,56,some 56,56,some 56,257319,[MeasuredChoices.test77],[AxisChoices.test1819]⟩,1,.excluded none⟩,
+  ⟨⟨50,63,10,2,56,some 56,56,some 56,257275,[MeasuredChoices.test77],[AxisChoices.test1819]⟩,1,.excluded none⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow6 53 (some 54) [MeasuredChoices.test70,MeasuredChoices.test71],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
-  ⟨pack_R6970Height2313ExplicitRows19_pairRow6 49 (some 52) [MeasuredChoices.test58,MeasuredChoices.test62],1,.pair ⟨(.node 8028273500198129),.intersection,.impossible,288407⟩⟩,
-  ⟨pack_R6970Height2313ExplicitRows19_pairRow6 41 (some 48) [MeasuredChoices.test50],1,.pair ⟨(.node 8030575396047635),.intersection,.impossible,291368⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows19_pairRow6 49 (some 52) [MeasuredChoices.test58,MeasuredChoices.test62],1,.pair ⟨(.node 7971908201905264),.intersection,.impossible,288407⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows19_pairRow6 41 (some 48) [MeasuredChoices.test50],1,.pair ⟨(.node 7969630230788147),.intersection,.impossible,291368⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow6 33 (some 40) [MeasuredChoices.test44],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow6 29 (some 32) [MeasuredChoices.test39],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
-  ⟨pack_R6970Height2313ExplicitRows19_pairRow6 25 (some 28) [MeasuredChoices.test36],1,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows19_pairRow6 25 (some 28) [MeasuredChoices.test36],1,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow6 21 (some 24) [MeasuredChoices.test25],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow6 17 (some 20) [],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow6 13 (some 16) [],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
@@ -2547,10 +2557,10 @@ private def rows2161 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows19_pairRow7 39 [MeasuredChoices.test1105],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow7 37 [MeasuredChoices.test1080],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow7 38 [MeasuredChoices.test1093],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
-  ⟨⟨50,63,10,3,33,some 34,0,none,385979,[MeasuredChoices.test1029],[]⟩,1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
-  ⟨⟨50,63,10,3,31,some 32,0,none,385979,[MeasuredChoices.test1005],[]⟩,1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
-  ⟨⟨50,63,10,3,29,some 30,0,none,385979,[MeasuredChoices.test977],[]⟩,1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
-  ⟨⟨50,63,10,3,27,some 28,0,none,385979,[MeasuredChoices.test952],[]⟩,1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
+  ⟨⟨50,63,10,3,33,some 34,0,none,385913,[MeasuredChoices.test1029],[]⟩,1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
+  ⟨⟨50,63,10,3,31,some 32,0,none,385913,[MeasuredChoices.test1005],[]⟩,1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
+  ⟨⟨50,63,10,3,29,some 30,0,none,385913,[MeasuredChoices.test977],[]⟩,1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
+  ⟨⟨50,63,10,3,27,some 28,0,none,385913,[MeasuredChoices.test952],[]⟩,1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow7 26 [MeasuredChoices.test939],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow7 25 [MeasuredChoices.test924],1,.pair pack_R6970Height2313ExplicitRows19_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows19_pairRow3 0 [AxisChoices.test1821],1,.pair pack_R6970Height2313ExplicitRows19_decision1⟩,
@@ -2572,10 +2582,10 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows20_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257319,[MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows20_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test77],rect⟩
-private def pack_R6970Height2313ExplicitRows20_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257319,[MeasuredChoices.test77],rect⟩
-private def pack_R6970Height2313ExplicitRows20_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows20_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257275,[MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows20_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test77],rect⟩
+private def pack_R6970Height2313ExplicitRows20_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257275,[MeasuredChoices.test77],rect⟩
+private def pack_R6970Height2313ExplicitRows20_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
 private def pack_R6970Height2313ExplicitRows20_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows20_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 
@@ -2670,7 +2680,7 @@ private def rows2240 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows20_pairRow3 16 [AxisChoices.test1837],1,.pair pack_R6970Height2313ExplicitRows20_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows20_pairRow3 18 [AxisChoices.test1839],1,.pair pack_R6970Height2313ExplicitRows20_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows20_pairRow3 19 [AxisChoices.test1840],1,.pair pack_R6970Height2313ExplicitRows20_decision0⟩,
-  ⟨⟨50,63,10,3,18,some 18,0,some 0,385979,[MeasuredChoices.test831],[AxisChoices.test1821]⟩,1,.pair pack_R6970Height2313ExplicitRows20_decision1⟩]
+  ⟨⟨50,63,10,3,18,some 18,0,some 0,385913,[MeasuredChoices.test831],[AxisChoices.test1821]⟩,1,.pair pack_R6970Height2313ExplicitRows20_decision1⟩]
 private theorem paid2240 : IndexedReceipts.checked rows2240 = true := by decide +kernel
 theorem route2240 (i : Fin 10) : (rows2240.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2240 ⟨i.val,i.isLt⟩
@@ -2686,12 +2696,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows21_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows21_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows21_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows21_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows21_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨51,51,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows21_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows21_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows21_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows21_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows21_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows21_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨51,51,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows21_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
 private def pack_R6970Height2313ExplicitRows21_decision0 : PairPrices.Decision := ⟨.affine,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows21_decision1 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows21_decision2 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
@@ -2730,19 +2740,19 @@ private def rows2309 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows21_pairRow2 14 [AxisChoices.test1835],1,.pair pack_R6970Height2313ExplicitRows21_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows21_pairRow2 15 [AxisChoices.test1836],1,.pair pack_R6970Height2313ExplicitRows21_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows21_pairRow2 16 [AxisChoices.test1837],1,.pair pack_R6970Height2313ExplicitRows21_decision1⟩,
-  ⟨⟨50,63,10,3,14,some 14,0,none,385979,[MeasuredChoices.test785],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision3⟩,
-  ⟨⟨50,63,10,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision3⟩,
-  ⟨⟨50,63,10,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision3⟩,
-  ⟨⟨50,63,10,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision3⟩]
+  ⟨⟨50,63,10,3,14,some 14,0,none,385913,[MeasuredChoices.test785],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision3⟩,
+  ⟨⟨50,63,10,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision3⟩,
+  ⟨⟨50,63,10,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision3⟩,
+  ⟨⟨50,63,10,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision3⟩]
 private theorem paid2309 : IndexedReceipts.checked rows2309 = true := by decide +kernel
 theorem route2309 (i : Fin 7) : (rows2309.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2309 ⟨i.val,i.isLt⟩
 
 private def rows2316 : List IndexedReceipts.Receipt := [
-  ⟨⟨64,722,12,1,49,some 64,0,none,128659,[MeasuredChoices.test5,MeasuredChoices.test6],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision0⟩,
-  ⟨⟨64,722,12,1,41,some 48,0,none,128659,[MeasuredChoices.test3,MeasuredChoices.test4],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision0⟩,
-  ⟨⟨64,722,12,1,33,some 40,0,none,128659,[MeasuredChoices.test1,MeasuredChoices.test2],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision0⟩,
-  ⟨⟨64,722,12,1,29,some 32,0,none,128659,[MeasuredChoices.test0],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision0⟩]
+  ⟨⟨64,722,12,1,49,some 64,0,none,128637,[MeasuredChoices.test5,MeasuredChoices.test6],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision0⟩,
+  ⟨⟨64,722,12,1,41,some 48,0,none,128637,[MeasuredChoices.test3,MeasuredChoices.test4],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision0⟩,
+  ⟨⟨64,722,12,1,33,some 40,0,none,128637,[MeasuredChoices.test1,MeasuredChoices.test2],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision0⟩,
+  ⟨⟨64,722,12,1,29,some 32,0,none,128637,[MeasuredChoices.test0],[]⟩,1,.pair pack_R6970Height2313ExplicitRows21_decision0⟩]
 private theorem paid2316 : IndexedReceipts.checked rows2316 = true := by decide +kernel
 theorem route2316 (i : Fin 4) : (rows2316.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2316 ⟨i.val,i.isLt⟩
@@ -2796,13 +2806,13 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows22_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows22_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨53,53,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows22_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows22_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows22_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨56,56,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows22_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨57,57,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows22_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows22_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows22_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨53,53,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows22_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows22_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows22_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨56,56,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows22_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨57,57,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows22_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
 private def pack_R6970Height2313ExplicitRows22_decision0 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 
 private def rows5220 : List IndexedReceipts.Receipt := [
@@ -2914,18 +2924,18 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows23_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨59,59,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows23_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨60,60,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows23_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows23_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨62,62,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows23_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows23_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
-private def pack_R6970Height2313ExplicitRows23_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows23_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨59,59,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows23_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨60,60,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows23_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows23_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨62,62,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows23_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows23_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows23_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
 private def pack_R6970Height2313ExplicitRows23_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows23_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 
 private def rows5319 : List IndexedReceipts.Receipt := [
-  ⟨⟨58,58,10,3,15,some 15,15,some 15,385979,[MeasuredChoices.test797],[AxisChoices.test1836]⟩,1,.three none⟩]
+  ⟨⟨58,58,10,3,15,some 15,15,some 15,385913,[MeasuredChoices.test797],[AxisChoices.test1836]⟩,1,.three none⟩]
 private theorem paid5319 : IndexedReceipts.checked rows5319 = true := by decide +kernel
 theorem route5319 (i : Fin 1) : (rows5319.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5319 ⟨i.val,i.isLt⟩
@@ -3036,12 +3046,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows24_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows24_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows24_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,17,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows24_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows24_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) : PairCell.Row := ⟨64,722,12,1,seedLo,seedHi,0,none,128659,[],[]⟩
-private def pack_R6970Height2313ExplicitRows24_pairRow5 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨64,722,12,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows24_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows24_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows24_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,17,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows24_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows24_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) : PairCell.Row := ⟨64,722,12,1,seedLo,seedHi,0,none,128637,[],[]⟩
+private def pack_R6970Height2313ExplicitRows24_pairRow5 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨64,722,12,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows24_decision0 : PairPrices.Decision := ⟨.affine,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows24_decision1 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows24_decision2 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
@@ -3073,13 +3083,13 @@ private def rows2200 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows24_pairRow1 18 [AxisChoices.test1839],1,.pair pack_R6970Height2313ExplicitRows24_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow1 19 [AxisChoices.test1840],1,.pair pack_R6970Height2313ExplicitRows24_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow1 20 [AxisChoices.test1841],1,.pair pack_R6970Height2313ExplicitRows24_decision2⟩,
-  ⟨⟨50,63,10,3,19,some 19,0,some 0,385979,[MeasuredChoices.test843],[AxisChoices.test1821]⟩,1,.pair pack_R6970Height2313ExplicitRows24_decision3⟩]
+  ⟨⟨50,63,10,3,19,some 19,0,some 0,385913,[MeasuredChoices.test843],[AxisChoices.test1821]⟩,1,.pair pack_R6970Height2313ExplicitRows24_decision3⟩]
 private theorem paid2200 : IndexedReceipts.checked rows2200 = true := by decide +kernel
 theorem route2200 (i : Fin 24) : (rows2200.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2200 ⟨i.val,i.isLt⟩
 
 private def rows2239 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,3,19,some 19,1,some 1,385979,[MeasuredChoices.test843],[AxisChoices.test1822]⟩,1,.pair pack_R6970Height2313ExplicitRows24_decision3⟩]
+  ⟨⟨50,63,10,3,19,some 19,1,some 1,385913,[MeasuredChoices.test843],[AxisChoices.test1822]⟩,1,.pair pack_R6970Height2313ExplicitRows24_decision3⟩]
 private theorem paid2239 : IndexedReceipts.checked rows2239 = true := by decide +kernel
 theorem route2239 (i : Fin 1) : (rows2239.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2239 ⟨i.val,i.isLt⟩
@@ -3092,20 +3102,20 @@ private def rows2320 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows24_pairRow4 9 (some 12),1,.pair pack_R6970Height2313ExplicitRows24_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow4 4 (some 8),1,.pair pack_R6970Height2313ExplicitRows24_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow4 2 (some 3),1,.pair pack_R6970Height2313ExplicitRows24_decision0⟩,
-  ⟨⟨64,722,12,1,1,some 1,0,none,128659,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows24_decision0⟩,
-  ⟨⟨64,722,12,1,0,some 0,0,none,128659,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows24_decision0⟩]
+  ⟨⟨64,722,12,1,1,some 1,0,none,128637,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows24_decision0⟩,
+  ⟨⟨64,722,12,1,0,some 0,0,none,128637,[],[]⟩,1,.pair pack_R6970Height2313ExplicitRows24_decision0⟩]
 private theorem paid2320 : IndexedReceipts.checked rows2320 = true := by decide +kernel
 theorem route2320 (i : Fin 9) : (rows2320.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2320 ⟨i.val,i.isLt⟩
 
 private def rows2329 : List IndexedReceipts.Receipt := [
-  ⟨pack_R6970Height2313ExplicitRows24_pairRow5 49 (some 52) [MeasuredChoices.test58,MeasuredChoices.test62],1,.pair ⟨(.node 8028273500198129),.intersection,.impossible,288407⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows24_pairRow5 49 (some 52) [MeasuredChoices.test58,MeasuredChoices.test62],1,.pair ⟨(.node 7971908201905264),.intersection,.impossible,288407⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow5 45 (some 48) [MeasuredChoices.test55,MeasuredChoices.test56],1,.pair decision5⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow5 41 (some 44) [MeasuredChoices.test49,MeasuredChoices.test50],1,.pair decision5⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow5 37 (some 40) [MeasuredChoices.test45,MeasuredChoices.test46],1,.pair decision5⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow5 33 (some 36) [MeasuredChoices.test43,MeasuredChoices.test44],1,.pair decision5⟩,
-  ⟨pack_R6970Height2313ExplicitRows24_pairRow5 29 (some 32) [MeasuredChoices.test39],1,.pair ⟨(.node 8048914296280450),.intersection,.impossible,300842⟩⟩,
-  ⟨pack_R6970Height2313ExplicitRows24_pairRow5 25 (some 28) [MeasuredChoices.test35,MeasuredChoices.test36],1,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows24_pairRow5 29 (some 32) [MeasuredChoices.test39],1,.pair ⟨(.node 7949292741430930),.intersection,.impossible,300842⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows24_pairRow5 25 (some 28) [MeasuredChoices.test35,MeasuredChoices.test36],1,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow5 21 (some 24) [MeasuredChoices.test25,MeasuredChoices.test26],1,.pair decision5⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow5 17 (some 20) [],1,.pair decision5⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow5 13 (some 16) [],1,.pair decision5⟩,
@@ -3128,14 +3138,14 @@ theorem route2336 (i : Fin 1) : (rows2336.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2336 ⟨i.val,i.isLt⟩
 
 private def rows2344 : List IndexedReceipts.Receipt := [
-  ⟨⟨23,24,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
-  ⟨⟨23,24,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,2,.pair ⟨(.node 10087576824704342),.intersection,.impossible,303779⟩⟩,
-  ⟨⟨23,24,9,2,23,some 24,0,none,257319,[MeasuredChoices.test29],[]⟩,2,.pair ⟨(.node 16272920511362425),.intersection,.impossible,306290⟩⟩,
-  ⟨⟨23,24,9,2,21,some 22,0,none,257319,[MeasuredChoices.test25],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
-  ⟨⟨23,24,9,2,17,some 20,0,none,257319,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
-  ⟨⟨23,24,9,2,13,some 16,0,none,257319,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
-  ⟨⟨23,24,9,2,9,some 12,0,none,257319,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
-  ⟨⟨23,24,9,2,4,some 8,0,none,257319,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩]
+  ⟨⟨23,24,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
+  ⟨⟨23,24,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,2,.pair ⟨(.node 9908017783486989),.intersection,.impossible,303779⟩⟩,
+  ⟨⟨23,24,9,2,23,some 24,0,none,257275,[MeasuredChoices.test29],[]⟩,2,.pair ⟨(.node 15718044727082759),.intersection,.impossible,306290⟩⟩,
+  ⟨⟨23,24,9,2,21,some 22,0,none,257275,[MeasuredChoices.test25],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
+  ⟨⟨23,24,9,2,17,some 20,0,none,257275,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
+  ⟨⟨23,24,9,2,13,some 16,0,none,257275,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
+  ⟨⟨23,24,9,2,9,some 12,0,none,257275,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
+  ⟨⟨23,24,9,2,4,some 8,0,none,257275,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩]
 private theorem paid2344 : IndexedReceipts.checked rows2344 = true := by decide +kernel
 theorem route2344 (i : Fin 8) : (rows2344.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2344 ⟨i.val,i.isLt⟩
@@ -3159,17 +3169,17 @@ private def rows2354 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows24_pairRow3 14 [AxisChoices.test1835],2,.pair pack_R6970Height2313ExplicitRows24_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow3 15 [AxisChoices.test1836],2,.pair pack_R6970Height2313ExplicitRows24_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows24_pairRow3 16 [AxisChoices.test1837],2,.pair pack_R6970Height2313ExplicitRows24_decision1⟩,
-  ⟨⟨23,24,9,3,13,some 14,0,none,385979,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
-  ⟨⟨23,24,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
-  ⟨⟨23,24,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩]
+  ⟨⟨23,24,9,3,13,some 14,0,none,385913,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
+  ⟨⟨23,24,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
+  ⟨⟨23,24,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩]
 private theorem paid2354 : IndexedReceipts.checked rows2354 = true := by decide +kernel
 theorem route2354 (i : Fin 15) : (rows2354.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2354 ⟨i.val,i.isLt⟩
 
 private def rows2395 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,2,29,some 32,0,none,257319,[MeasuredChoices.test39],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
-  ⟨⟨25,27,9,2,25,some 28,0,none,257319,[MeasuredChoices.test36],[]⟩,2,.pair ⟨(.node 10087576824704342),.intersection,.impossible,303779⟩⟩,
-  ⟨⟨25,27,9,2,23,some 24,0,none,257319,[MeasuredChoices.test29],[]⟩,2,.pair ⟨(.node 16272920511362425),.intersection,.impossible,306290⟩⟩]
+  ⟨⟨25,27,9,2,29,some 32,0,none,257275,[MeasuredChoices.test39],[]⟩,2,.pair pack_R6970Height2313ExplicitRows24_decision4⟩,
+  ⟨⟨25,27,9,2,25,some 28,0,none,257275,[MeasuredChoices.test36],[]⟩,2,.pair ⟨(.node 9908017783486989),.intersection,.impossible,303779⟩⟩,
+  ⟨⟨25,27,9,2,23,some 24,0,none,257275,[MeasuredChoices.test29],[]⟩,2,.pair ⟨(.node 15718044727082759),.intersection,.impossible,306290⟩⟩]
 private theorem paid2395 : IndexedReceipts.checked rows2395 = true := by decide +kernel
 theorem route2395 (i : Fin 3) : (rows2395.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2395 ⟨i.val,i.isLt⟩
@@ -3185,12 +3195,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows25_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,17,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows25_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows25_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,21,some 24,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows25_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,19,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows25_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows25_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows25_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,17,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows25_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨23,24,9,3,15,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows25_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,21,some 24,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows25_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,19,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows25_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows25_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
 private def pack_R6970Height2313ExplicitRows25_decision0 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows25_decision1 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows25_decision2 : PairPrices.Decision := ⟨.surface,.intersection,.impossible,0⟩
@@ -3220,11 +3230,11 @@ theorem route2362 (i : Fin 13) : (rows2362.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2362 ⟨i.val,i.isLt⟩
 
 private def rows2400 : List IndexedReceipts.Receipt := [
-  ⟨⟨25,27,9,2,21,some 22,0,none,257319,[MeasuredChoices.test25],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩,
-  ⟨⟨25,27,9,2,17,some 20,0,none,257319,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩,
-  ⟨⟨25,27,9,2,13,some 16,0,none,257319,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩,
-  ⟨⟨25,27,9,2,9,some 12,0,none,257319,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩,
-  ⟨⟨25,27,9,2,4,some 8,0,none,257319,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩]
+  ⟨⟨25,27,9,2,21,some 22,0,none,257275,[MeasuredChoices.test25],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩,
+  ⟨⟨25,27,9,2,17,some 20,0,none,257275,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩,
+  ⟨⟨25,27,9,2,13,some 16,0,none,257275,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩,
+  ⟨⟨25,27,9,2,9,some 12,0,none,257275,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩,
+  ⟨⟨25,27,9,2,4,some 8,0,none,257275,[],[]⟩,2,.pair pack_R6970Height2313ExplicitRows25_decision2⟩]
 private theorem paid2400 : IndexedReceipts.checked rows2400 = true := by decide +kernel
 theorem route2400 (i : Fin 5) : (rows2400.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2400 ⟨i.val,i.isLt⟩
@@ -3304,12 +3314,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows26_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows26_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows26_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows26_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows26_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows26_pairRow5 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨28,32,9,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows26_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows26_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows26_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨25,27,9,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows26_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows26_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows26_pairRow5 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨28,32,9,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows26_decision0 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows26_decision1 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows26_decision2 : PairPrices.Decision := ⟨.surface,.intersection,.impossible,0⟩
@@ -3347,9 +3357,9 @@ private def rows2518 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows26_pairRow2 13 [AxisChoices.test1834],2,.pair pack_R6970Height2313ExplicitRows26_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow2 14 [AxisChoices.test1835],2,.pair pack_R6970Height2313ExplicitRows26_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow2 15 [AxisChoices.test1836],2,.pair pack_R6970Height2313ExplicitRows26_decision0⟩,
-  ⟨⟨25,27,9,3,13,some 14,0,none,385979,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
-  ⟨⟨25,27,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
-  ⟨⟨25,27,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩]
+  ⟨⟨25,27,9,3,13,some 14,0,none,385913,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
+  ⟨⟨25,27,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
+  ⟨⟨25,27,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩]
 private theorem paid2518 : IndexedReceipts.checked rows2518 = true := by decide +kernel
 theorem route2518 (i : Fin 6) : (rows2518.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2518 ⟨i.val,i.isLt⟩
@@ -3357,8 +3367,8 @@ theorem route2518 (i : Fin 6) : (rows2518.get ⟨i.val,i.isLt⟩).Done :=
 private def rows2524 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows26_pairRow5 33 (some 40) [MeasuredChoices.test44],2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow5 29 (some 32) [MeasuredChoices.test39],2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
-  ⟨pack_R6970Height2313ExplicitRows26_pairRow5 25 (some 28) [MeasuredChoices.test36],2,.pair ⟨(.node 10087576824704342),.intersection,.impossible,303779⟩⟩,
-  ⟨pack_R6970Height2313ExplicitRows26_pairRow5 23 (some 24) [MeasuredChoices.test29],2,.pair ⟨(.node 12156969814651320),.intersection,.impossible,305579⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows26_pairRow5 25 (some 28) [MeasuredChoices.test36],2,.pair ⟨(.node 9908017783486989),.intersection,.impossible,303779⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows26_pairRow5 23 (some 24) [MeasuredChoices.test29],2,.pair ⟨(.node 11833644057693787),.intersection,.impossible,305579⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow5 21 (some 22) [MeasuredChoices.test25],2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow5 17 (some 20) [],2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow5 13 (some 16) [],2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
@@ -3375,7 +3385,7 @@ theorem route2529 (i : Fin 1) : (rows2529.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2529 ⟨i.val,i.isLt⟩
 
 private def rows2536 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,3,22,some 22,0,none,385979,[MeasuredChoices.test882],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
+  ⟨⟨28,32,9,3,22,some 22,0,none,385913,[MeasuredChoices.test882],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow3 0 [AxisChoices.test1821],2,.pair pack_R6970Height2313ExplicitRows26_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow3 1 [AxisChoices.test1822],2,.pair pack_R6970Height2313ExplicitRows26_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow4 2 [AxisChoices.test1823],2,.pair pack_R6970Height2313ExplicitRows26_decision1⟩,
@@ -3387,9 +3397,9 @@ private def rows2536 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows26_pairRow4 14 [AxisChoices.test1835],2,.pair pack_R6970Height2313ExplicitRows26_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow4 15 [AxisChoices.test1836],2,.pair pack_R6970Height2313ExplicitRows26_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow4 16 [AxisChoices.test1837],2,.pair pack_R6970Height2313ExplicitRows26_decision0⟩,
-  ⟨⟨28,32,9,3,13,some 14,0,none,385979,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
-  ⟨⟨28,32,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
-  ⟨⟨28,32,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
+  ⟨⟨28,32,9,3,13,some 14,0,none,385913,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
+  ⟨⟨28,32,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
+  ⟨⟨28,32,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows26_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow3 2 [AxisChoices.test1823],2,.pair pack_R6970Height2313ExplicitRows26_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow3 5 [AxisChoices.test1826],2,.pair pack_R6970Height2313ExplicitRows26_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows26_pairRow3 8 [AxisChoices.test1829],2,.pair pack_R6970Height2313ExplicitRows26_decision0⟩,
@@ -3412,7 +3422,7 @@ theorem route2556 (i : Fin 3) : (rows2556.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2556 ⟨i.val,i.isLt⟩
 
 private def rows2619 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,2,65,some 96,0,none,257319,[MeasuredChoices.test87],[]⟩,2,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
+  ⟨⟨33,40,9,2,65,some 96,0,none,257275,[MeasuredChoices.test87],[]⟩,2,.pair ⟨.marked,.intersection,.impossible,0⟩⟩]
 private theorem paid2619 : IndexedReceipts.checked rows2619 = true := by decide +kernel
 theorem route2619 (i : Fin 1) : (rows2619.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2619 ⟨i.val,i.isLt⟩
@@ -3428,11 +3438,11 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows27_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows27_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows27_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,37,some 37,axisLo,some axisLo,385979,[MeasuredChoices.test1079],rect⟩
-private def pack_R6970Height2313ExplicitRows27_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows27_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨33,40,9,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows27_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows27_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨28,32,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows27_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,37,some 37,axisLo,some axisLo,385913,[MeasuredChoices.test1079],rect⟩
+private def pack_R6970Height2313ExplicitRows27_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows27_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨33,40,9,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows27_decision0 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows27_decision1 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows27_decision2 : PairPrices.Decision := ⟨.surface,.intersection,.impossible,0⟩
@@ -3467,20 +3477,20 @@ theorem route2559 (i : Fin 24) : (rows2559.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2559 ⟨i.val,i.isLt⟩
 
 private def rows2598 : List IndexedReceipts.Receipt := [
-  ⟨⟨28,32,9,3,16,some 16,0,some 0,385979,[MeasuredChoices.test807],[AxisChoices.test1821]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision1⟩,
-  ⟨⟨28,32,9,3,16,some 16,1,some 1,385979,[MeasuredChoices.test807],[AxisChoices.test1822]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision1⟩,
-  ⟨⟨28,32,9,3,25,some 28,0,none,385979,[MeasuredChoices.test924],[]⟩,2,.three none⟩]
+  ⟨⟨28,32,9,3,16,some 16,0,some 0,385913,[MeasuredChoices.test807],[AxisChoices.test1821]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision1⟩,
+  ⟨⟨28,32,9,3,16,some 16,1,some 1,385913,[MeasuredChoices.test807],[AxisChoices.test1822]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision1⟩,
+  ⟨⟨28,32,9,3,25,some 28,0,none,385913,[MeasuredChoices.test924],[]⟩,2,.three none⟩]
 private theorem paid2598 : IndexedReceipts.checked rows2598 = true := by decide +kernel
 theorem route2598 (i : Fin 3) : (rows2598.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2598 ⟨i.val,i.isLt⟩
 
 private def rows2620 : List IndexedReceipts.Receipt := [
-  ⟨pack_R6970Height2313ExplicitRows27_pairRow4 49 (some 64) [MeasuredChoices.test62],2,.pair ⟨(.node 8023872256819695),.intersection,.impossible,278103⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows27_pairRow4 49 (some 64) [MeasuredChoices.test62],2,.pair ⟨(.node 7976471234197532),.intersection,.impossible,278103⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow4 41 (some 48) [MeasuredChoices.test50],2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow4 33 (some 40) [MeasuredChoices.test44],2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow4 29 (some 32) [MeasuredChoices.test39],2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
-  ⟨pack_R6970Height2313ExplicitRows27_pairRow4 25 (some 28) [MeasuredChoices.test36],2,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
-  ⟨pack_R6970Height2313ExplicitRows27_pairRow4 23 (some 24) [MeasuredChoices.test29],2,.pair ⟨(.node 12156969814651320),.intersection,.impossible,305579⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows27_pairRow4 25 (some 28) [MeasuredChoices.test36],2,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows27_pairRow4 23 (some 24) [MeasuredChoices.test29],2,.pair ⟨(.node 11833644057693787),.intersection,.impossible,305579⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow4 21 (some 22) [MeasuredChoices.test25],2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow4 17 (some 20) [],2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow4 13 (some 16) [],2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
@@ -3510,12 +3520,12 @@ theorem route2628 (i : Fin 1) : (rows2628.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2628 ⟨i.val,i.isLt⟩
 
 private def rows2634 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,3,29,some 32,0,none,385979,[MeasuredChoices.test977],[]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
-  ⟨⟨33,40,9,3,27,some 28,0,none,385979,[MeasuredChoices.test952],[]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
-  ⟨⟨33,40,9,3,25,some 26,0,none,385979,[MeasuredChoices.test924],[]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
-  ⟨⟨33,40,9,3,22,some 22,0,none,385979,[MeasuredChoices.test882],[]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
-  ⟨⟨33,40,9,3,33,some 40,0,none,385979,[MeasuredChoices.test1029],[]⟩,2,.three none⟩,
-  ⟨⟨33,40,9,3,19,some 19,19,some 19,385979,[MeasuredChoices.test843],[AxisChoices.test1840]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision0⟩,
+  ⟨⟨33,40,9,3,29,some 32,0,none,385913,[MeasuredChoices.test977],[]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
+  ⟨⟨33,40,9,3,27,some 28,0,none,385913,[MeasuredChoices.test952],[]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
+  ⟨⟨33,40,9,3,25,some 26,0,none,385913,[MeasuredChoices.test924],[]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
+  ⟨⟨33,40,9,3,22,some 22,0,none,385913,[MeasuredChoices.test882],[]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision2⟩,
+  ⟨⟨33,40,9,3,33,some 40,0,none,385913,[MeasuredChoices.test1029],[]⟩,2,.three none⟩,
+  ⟨⟨33,40,9,3,19,some 19,19,some 19,385913,[MeasuredChoices.test843],[AxisChoices.test1840]⟩,2,.pair pack_R6970Height2313ExplicitRows27_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow3 0 [AxisChoices.test1821],2,.pair pack_R6970Height2313ExplicitRows27_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow3 1 [AxisChoices.test1822],2,.pair pack_R6970Height2313ExplicitRows27_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows27_pairRow3 2 [AxisChoices.test1823],2,.pair pack_R6970Height2313ExplicitRows27_decision1⟩,
@@ -3531,8 +3541,8 @@ theorem route2634 (i : Fin 16) : (rows2634.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2634 ⟨i.val,i.isLt⟩
 
 private def rows5402 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,3,65,some 96,0,none,385979,[MeasuredChoices.test1146,MeasuredChoices.test1147],[]⟩,2,.three none⟩,
-  ⟨⟨41,49,9,3,49,some 64,0,none,385979,[MeasuredChoices.test1143],[]⟩,2,.three none⟩]
+  ⟨⟨41,49,9,3,65,some 96,0,none,385913,[MeasuredChoices.test1146,MeasuredChoices.test1147],[]⟩,2,.three none⟩,
+  ⟨⟨41,49,9,3,49,some 64,0,none,385913,[MeasuredChoices.test1143],[]⟩,2,.three none⟩]
 private theorem paid5402 : IndexedReceipts.checked rows5402 = true := by decide +kernel
 theorem route5402 (i : Fin 2) : (rows5402.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5402 ⟨i.val,i.isLt⟩
@@ -3566,16 +3576,16 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows28_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows28_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,49,some 64,axisLo,some axisLo,257319,[MeasuredChoices.test62],rect⟩
-private def pack_R6970Height2313ExplicitRows28_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows28_pairRow3 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨41,49,9,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows28_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows28_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,49,some 64,axisLo,some axisLo,257275,[MeasuredChoices.test62],rect⟩
+private def pack_R6970Height2313ExplicitRows28_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨33,40,9,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows28_pairRow3 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨41,49,9,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows28_decision0 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows28_decision1 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows28_decision2 : PairPrices.Decision := ⟨.surface,.intersection,.impossible,0⟩
 
 private def rows2678 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,3,17,some 17,16,some 16,385979,[MeasuredChoices.test821],[AxisChoices.test1837]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision0⟩,
+  ⟨⟨33,40,9,3,17,some 17,16,some 16,385913,[MeasuredChoices.test821],[AxisChoices.test1837]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow0 0 [AxisChoices.test1821],2,.pair pack_R6970Height2313ExplicitRows28_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow0 1 [AxisChoices.test1822],2,.pair pack_R6970Height2313ExplicitRows28_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow0 2 [AxisChoices.test1823],2,.pair pack_R6970Height2313ExplicitRows28_decision1⟩,
@@ -3587,9 +3597,9 @@ private def rows2678 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows28_pairRow0 14 [AxisChoices.test1835],2,.pair pack_R6970Height2313ExplicitRows28_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow0 15 [AxisChoices.test1836],2,.pair pack_R6970Height2313ExplicitRows28_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow0 16 [AxisChoices.test1837],2,.pair pack_R6970Height2313ExplicitRows28_decision0⟩,
-  ⟨⟨33,40,9,3,13,some 14,0,none,385979,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
-  ⟨⟨33,40,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
-  ⟨⟨33,40,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
+  ⟨⟨33,40,9,3,13,some 14,0,none,385913,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
+  ⟨⟨33,40,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
+  ⟨⟨33,40,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow2 0 [AxisChoices.test1821],2,.pair pack_R6970Height2313ExplicitRows28_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow2 1 [AxisChoices.test1822],2,.pair pack_R6970Height2313ExplicitRows28_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow2 2 [AxisChoices.test1823],2,.pair pack_R6970Height2313ExplicitRows28_decision1⟩,
@@ -3612,7 +3622,7 @@ theorem route2656 (i : Fin 3) : (rows2656.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2656 ⟨i.val,i.isLt⟩
 
 private def rows2701 : List IndexedReceipts.Receipt := [
-  ⟨⟨33,40,9,4,25,some 28,0,none,514639,[MeasuredChoices.test1272],[]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩]
+  ⟨⟨33,40,9,4,25,some 28,0,none,514551,[MeasuredChoices.test1272],[]⟩,2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩]
 private theorem paid2701 : IndexedReceipts.checked rows2701 = true := by decide +kernel
 theorem route2701 (i : Fin 1) : (rows2701.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2701 ⟨i.val,i.isLt⟩
@@ -3650,8 +3660,8 @@ private def rows2768 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows28_pairRow3 41 (some 48) [MeasuredChoices.test50],2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow3 33 (some 40) [MeasuredChoices.test44],2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow3 29 (some 32) [MeasuredChoices.test39],2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
-  ⟨pack_R6970Height2313ExplicitRows28_pairRow3 25 (some 28) [MeasuredChoices.test36],2,.pair ⟨(.node 8059959167344767),.intersection,.impossible,302619⟩⟩,
-  ⟨pack_R6970Height2313ExplicitRows28_pairRow3 23 (some 24) [MeasuredChoices.test29],2,.pair ⟨(.node 12156969814651320),.intersection,.impossible,305579⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows28_pairRow3 25 (some 28) [MeasuredChoices.test36],2,.pair ⟨(.node 7939010928457011),.intersection,.impossible,302619⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows28_pairRow3 23 (some 24) [MeasuredChoices.test29],2,.pair ⟨(.node 11833644057693787),.intersection,.impossible,305579⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow3 21 (some 22) [MeasuredChoices.test25],2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow3 17 (some 20) [],2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows28_pairRow3 13 (some 16) [],2,.pair pack_R6970Height2313ExplicitRows28_decision2⟩,
@@ -3699,10 +3709,10 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows29_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,49,some 64,axisLo,some axisLo,257319,[MeasuredChoices.test62],rect⟩
-private def pack_R6970Height2313ExplicitRows29_pairRow1 (axisLo : ℕ) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test79],[]⟩
-private def pack_R6970Height2313ExplicitRows29_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,41,some 44,axisLo,some axisLo,385979,[MeasuredChoices.test1133],rect⟩
-private def pack_R6970Height2313ExplicitRows29_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,45,some 48,axisLo,some axisLo,385979,[MeasuredChoices.test1139],rect⟩
+private def pack_R6970Height2313ExplicitRows29_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,2,49,some 64,axisLo,some axisLo,257275,[MeasuredChoices.test62],rect⟩
+private def pack_R6970Height2313ExplicitRows29_pairRow1 (axisLo : ℕ) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test79],[]⟩
+private def pack_R6970Height2313ExplicitRows29_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,41,some 44,axisLo,some axisLo,385913,[MeasuredChoices.test1133],rect⟩
+private def pack_R6970Height2313ExplicitRows29_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,45,some 48,axisLo,some axisLo,385913,[MeasuredChoices.test1139],rect⟩
 private def pack_R6970Height2313ExplicitRows29_decision0 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows29_decision1 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows29_decision2 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
@@ -3728,10 +3738,10 @@ theorem route2738 (i : Fin 14) : (rows2738.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2738 ⟨i.val,i.isLt⟩
 
 private def rows2880 : List IndexedReceipts.Receipt := [
-  ⟨⟨41,49,9,3,22,some 22,0,none,385979,[MeasuredChoices.test882],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
-  ⟨⟨41,49,9,3,13,some 14,0,none,385979,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
-  ⟨⟨41,49,9,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
-  ⟨⟨41,49,9,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,22,some 22,0,none,385913,[MeasuredChoices.test882],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,13,some 14,0,none,385913,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow2 31 [AxisChoices.test1852],2,.pair pack_R6970Height2313ExplicitRows29_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow2 32 [AxisChoices.test1853],2,.pair pack_R6970Height2313ExplicitRows29_decision0⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow2 33 [AxisChoices.test1854],2,.pair pack_R6970Height2313ExplicitRows29_decision0⟩,
@@ -3746,11 +3756,11 @@ private def rows2880 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows29_pairRow2 42 [AxisChoices.test1859,AxisChoices.test1860],2,.excluded none⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow2 43 [AxisChoices.test1859,AxisChoices.test1860],2,.excluded none⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow2 44 [AxisChoices.test1859,AxisChoices.test1860],2,.excluded none⟩,
-  ⟨⟨41,49,9,3,37,some 40,0,none,385979,[MeasuredChoices.test1079],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
-  ⟨⟨41,49,9,3,33,some 36,0,none,385979,[MeasuredChoices.test1029],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
-  ⟨⟨41,49,9,3,29,some 32,0,none,385979,[MeasuredChoices.test977],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
-  ⟨⟨41,49,9,3,27,some 28,0,none,385979,[MeasuredChoices.test952],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
-  ⟨⟨41,49,9,3,25,some 26,0,none,385979,[MeasuredChoices.test924],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,37,some 40,0,none,385913,[MeasuredChoices.test1079],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,33,some 36,0,none,385913,[MeasuredChoices.test1029],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,29,some 32,0,none,385913,[MeasuredChoices.test977],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,27,some 28,0,none,385913,[MeasuredChoices.test952],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
+  ⟨⟨41,49,9,3,25,some 26,0,none,385913,[MeasuredChoices.test924],[]⟩,2,.pair pack_R6970Height2313ExplicitRows29_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow3 0 [AxisChoices.test1821],2,.pair pack_R6970Height2313ExplicitRows29_decision1⟩]
 private theorem paid2880 : IndexedReceipts.checked rows2880 = true := by decide +kernel
 theorem route2880 (i : Fin 24) : (rows2880.get ⟨i.val,i.isLt⟩).Done :=
@@ -3802,9 +3812,9 @@ theorem route2807 (i : Fin 11) : (rows2807.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2807 ⟨i.val,i.isLt⟩
 
 private def rows2891 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,61,some 64,0,none,257319,[MeasuredChoices.test82,MeasuredChoices.test85],[]⟩,2,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
-  ⟨⟨50,63,10,2,59,some 60,0,none,257319,[MeasuredChoices.test82],[]⟩,2,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
-  ⟨⟨50,63,10,2,58,some 58,0,none,257319,[MeasuredChoices.test70,MeasuredChoices.test81],[]⟩,2,.pair ⟨(.node 8025893007439878),.intersection,.impossible,283522⟩⟩,
+  ⟨⟨50,63,10,2,61,some 64,0,none,257275,[MeasuredChoices.test82,MeasuredChoices.test85],[]⟩,2,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨50,63,10,2,59,some 60,0,none,257275,[MeasuredChoices.test82],[]⟩,2,.pair ⟨.marked,.whole,.impossible,0⟩⟩,
+  ⟨⟨50,63,10,2,58,some 58,0,none,257275,[MeasuredChoices.test70,MeasuredChoices.test81],[]⟩,2,.pair ⟨(.node 7974701360020091),.intersection,.impossible,283522⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow1 0,2,.pair pack_R6970Height2313ExplicitRows29_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow1 1,2,.pair pack_R6970Height2313ExplicitRows29_decision2⟩,
   ⟨pack_R6970Height2313ExplicitRows29_pairRow1 2,2,.pair pack_R6970Height2313ExplicitRows29_decision2⟩,
@@ -3831,11 +3841,11 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows30_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,45,some 48,axisLo,some axisLo,385979,[MeasuredChoices.test1139],rect⟩
-private def pack_R6970Height2313ExplicitRows30_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,41,some 44,axisLo,some axisLo,385979,[MeasuredChoices.test1133],rect⟩
-private def pack_R6970Height2313ExplicitRows30_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,39,some 39,axisLo,some axisLo,385979,[MeasuredChoices.test1105],rect⟩
-private def pack_R6970Height2313ExplicitRows30_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,54,some 54,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test73],rect⟩
-private def pack_R6970Height2313ExplicitRows30_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,2,seedLo,seedHi,0,none,257319,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows30_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,45,some 48,axisLo,some axisLo,385913,[MeasuredChoices.test1139],rect⟩
+private def pack_R6970Height2313ExplicitRows30_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨41,49,9,3,41,some 44,axisLo,some axisLo,385913,[MeasuredChoices.test1133],rect⟩
+private def pack_R6970Height2313ExplicitRows30_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,39,some 39,axisLo,some axisLo,385913,[MeasuredChoices.test1105],rect⟩
+private def pack_R6970Height2313ExplicitRows30_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,54,some 54,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test73],rect⟩
+private def pack_R6970Height2313ExplicitRows30_pairRow4 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨50,63,10,2,seedLo,seedHi,0,none,257275,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows30_decision0 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows30_decision1 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows30_decision2 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
@@ -3892,13 +3902,13 @@ theorem route2843 (i : Fin 16) : (rows2843.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid2843 ⟨i.val,i.isLt⟩
 
 private def rows3121 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,53,some 53,0,none,257319,[MeasuredChoices.test70,MeasuredChoices.test71],[]⟩,2,.pair ⟨(.node 8027880449706932),.intersection,.impossible,287630⟩⟩,
-  ⟨⟨50,63,10,2,52,some 52,0,none,257319,[MeasuredChoices.test64,MeasuredChoices.test69],[]⟩,2,.pair ⟨(.node 8028273500198129),.intersection,.impossible,288407⟩⟩,
-  ⟨pack_R6970Height2313ExplicitRows30_pairRow4 49 (some 50) [MeasuredChoices.test58,MeasuredChoices.test62],2,.pair ⟨(.node 8029306683929914),.intersection,.impossible,289917⟩⟩,
+  ⟨⟨50,63,10,2,53,some 53,0,none,257275,[MeasuredChoices.test70,MeasuredChoices.test71],[]⟩,2,.pair ⟨(.node 7972500203526365),.intersection,.impossible,287630⟩⟩,
+  ⟨⟨50,63,10,2,52,some 52,0,none,257275,[MeasuredChoices.test64,MeasuredChoices.test69],[]⟩,2,.pair ⟨(.node 7971908201905264),.intersection,.impossible,288407⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows30_pairRow4 49 (some 50) [MeasuredChoices.test58,MeasuredChoices.test62],2,.pair ⟨(.node 7970789301797422),.intersection,.impossible,289917⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows30_pairRow4 41 (some 44) [MeasuredChoices.test50],2,.pair pack_R6970Height2313ExplicitRows30_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows30_pairRow4 29 (some 32) [MeasuredChoices.test39],2,.pair pack_R6970Height2313ExplicitRows30_decision3⟩,
-  ⟨pack_R6970Height2313ExplicitRows30_pairRow4 25 (some 28) [MeasuredChoices.test36],2,.pair ⟨(.node 12122407664504094),.intersection,.impossible,304553⟩⟩,
-  ⟨pack_R6970Height2313ExplicitRows30_pairRow4 23 (some 24) [MeasuredChoices.test29],2,.pair ⟨(.node 12156969814651320),.intersection,.impossible,305579⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows30_pairRow4 25 (some 28) [MeasuredChoices.test36],2,.pair ⟨(.node 11872831320358476),.intersection,.impossible,304553⟩⟩,
+  ⟨pack_R6970Height2313ExplicitRows30_pairRow4 23 (some 24) [MeasuredChoices.test29],2,.pair ⟨(.node 11833644057693787),.intersection,.impossible,305579⟩⟩,
   ⟨pack_R6970Height2313ExplicitRows30_pairRow4 21 (some 22) [MeasuredChoices.test25],2,.pair pack_R6970Height2313ExplicitRows30_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows30_pairRow4 17 (some 20) [],2,.pair pack_R6970Height2313ExplicitRows30_decision3⟩,
   ⟨pack_R6970Height2313ExplicitRows30_pairRow4 13 (some 16) [],2,.pair pack_R6970Height2313ExplicitRows30_decision3⟩,
@@ -3920,8 +3930,23 @@ private theorem paid3121 : IndexedReceipts.checked rows3121 = true := by decide 
 theorem route3121 (i : Fin 24) : (rows3121.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid3121 ⟨i.val,i.isLt⟩
 
+private def src117e : _root_.Research6969.PhysicalWindow.Request :=
+  ⟨⟨⟨2789,3873,854,28867⟩,659623697448960,6266506033362⟩,87,2,1,288407,52⟩
+private theorem fit117e : _root_.Research6969.TerminalWitness.Fits src117e 2330 2335 _root_.Research6969.SpreadCatalogue.shape :=
+  ⟨_root_.Research6970.Height2313.CommonBankRanks.bank_2789_3873_854 28867, by unfold Research6966.TerminalBanks.inside; decide +kernel,
+    by decide, rfl, by decide, by decide, by decide,
+    by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩
+private theorem cover117e : _root_.Research6969.PhysicalWindow.Cover (_root_.Research6969.PhysicalWindow.Triangular src117e) 2335 2330 [2330, 2331, 2332, 2333, 2334, 2335] :=
+  ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel),
+   by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel),
+   by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel),
+   by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel),
+   by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel),
+   by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩
+private def test117e : MeasuredBound.Test := ⟨src117e,.triangle,fit117e,[2330, 2331, 2332, 2333, 2334, 2335],cover117e⟩
+
 private def rows3124 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,63,10,2,52,some 52,0,none,288407,[MeasuredChoices.test116,MeasuredChoices.test117],[]⟩,2,.pair pack_R6970Height2313ExplicitRows30_decision3⟩]
+  ⟨⟨50,63,10,2,52,some 52,0,none,288407,[MeasuredChoices.test116,MeasuredChoices.test117,test117e],[]⟩,2,.pair pack_R6970Height2313ExplicitRows30_decision3⟩]
 private theorem paid3124 : IndexedReceipts.checked rows3124 = true := by decide +kernel
 theorem route3124 (i : Fin 1) : (rows3124.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid3124 ⟨i.val,i.isLt⟩
@@ -3970,11 +3995,11 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows31_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,54,some 54,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test73],rect⟩
-private def pack_R6970Height2313ExplicitRows31_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,54,some 54,axisLo,some axisLo,257319,[MeasuredChoices.test73],rect⟩
-private def pack_R6970Height2313ExplicitRows31_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows31_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257319,[MeasuredChoices.test79],rect⟩
-private def pack_R6970Height2313ExplicitRows31_pairRow4 (axisLo : ℕ) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test77],[]⟩
+private def pack_R6970Height2313ExplicitRows31_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,54,some 54,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test73],rect⟩
+private def pack_R6970Height2313ExplicitRows31_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,54,some 54,axisLo,some axisLo,257275,[MeasuredChoices.test73],rect⟩
+private def pack_R6970Height2313ExplicitRows31_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows31_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,57,some 57,axisLo,some axisLo,257275,[MeasuredChoices.test79],rect⟩
+private def pack_R6970Height2313ExplicitRows31_pairRow4 (axisLo : ℕ) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test77],[]⟩
 private def pack_R6970Height2313ExplicitRows31_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows31_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 
@@ -4091,10 +4116,10 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows32_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test77],rect⟩
-private def pack_R6970Height2313ExplicitRows32_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257319,[MeasuredChoices.test77],rect⟩
-private def pack_R6970Height2313ExplicitRows32_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,55,some 55,axisLo,some axisLo,257319,[MeasuredChoices.test70,MeasuredChoices.test74],rect⟩
-private def pack_R6970Height2313ExplicitRows32_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,55,some 55,axisLo,some axisLo,257319,[MeasuredChoices.test74],rect⟩
+private def pack_R6970Height2313ExplicitRows32_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test77],rect⟩
+private def pack_R6970Height2313ExplicitRows32_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,56,some 56,axisLo,some axisLo,257275,[MeasuredChoices.test77],rect⟩
+private def pack_R6970Height2313ExplicitRows32_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,55,some 55,axisLo,some axisLo,257275,[MeasuredChoices.test70,MeasuredChoices.test74],rect⟩
+private def pack_R6970Height2313ExplicitRows32_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,2,55,some 55,axisLo,some axisLo,257275,[MeasuredChoices.test74],rect⟩
 private def pack_R6970Height2313ExplicitRows32_decision0 : PairPrices.Decision := ⟨.markedAxis,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows32_decision1 : PairPrices.Decision := ⟨.separate,.whole,.impossible,0⟩
 
@@ -4217,14 +4242,14 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows33_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows33_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
-private def pack_R6970Height2313ExplicitRows33_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows33_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨51,51,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows33_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows33_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨53,53,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows33_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows33_pairRow7 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨64,722,12,1,seedLo,seedHi,0,none,128659,tests,[]⟩
+private def pack_R6970Height2313ExplicitRows33_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows33_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows33_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows33_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨51,51,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows33_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows33_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨53,53,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows33_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows33_pairRow7 (seedLo : ℕ) (seedHi : Option ℕ) (tests : List MeasuredBound.Test) : PairCell.Row := ⟨64,722,12,1,seedLo,seedHi,0,none,128637,tests,[]⟩
 private def pack_R6970Height2313ExplicitRows33_decision0 : PairPrices.Decision := ⟨.affine,.whole,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows33_decision1 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows33_decision2 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
@@ -4235,9 +4260,9 @@ private def rows3381 : List IndexedReceipts.Receipt := [
   ⟨pack_R6970Height2313ExplicitRows33_pairRow0 15 [AxisChoices.test1836],2,.pair pack_R6970Height2313ExplicitRows33_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows33_pairRow0 16 [AxisChoices.test1837],2,.pair pack_R6970Height2313ExplicitRows33_decision1⟩,
   ⟨pack_R6970Height2313ExplicitRows33_pairRow0 18 [AxisChoices.test1839],2,.pair pack_R6970Height2313ExplicitRows33_decision1⟩,
-  ⟨⟨50,63,10,3,13,some 13,0,none,385979,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows33_decision3⟩,
-  ⟨⟨50,63,10,3,9,some 12,0,none,385979,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows33_decision3⟩,
-  ⟨⟨50,63,10,3,4,some 8,0,none,385979,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows33_decision3⟩]
+  ⟨⟨50,63,10,3,13,some 13,0,none,385913,[MeasuredChoices.test770],[]⟩,2,.pair pack_R6970Height2313ExplicitRows33_decision3⟩,
+  ⟨⟨50,63,10,3,9,some 12,0,none,385913,[MeasuredChoices.test724],[]⟩,2,.pair pack_R6970Height2313ExplicitRows33_decision3⟩,
+  ⟨⟨50,63,10,3,4,some 8,0,none,385913,[MeasuredChoices.test671],[]⟩,2,.pair pack_R6970Height2313ExplicitRows33_decision3⟩]
 private theorem paid3381 : IndexedReceipts.checked rows3381 = true := by decide +kernel
 theorem route3381 (i : Fin 7) : (rows3381.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid3381 ⟨i.val,i.isLt⟩
@@ -4345,14 +4370,14 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows34_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows34_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows34_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨56,56,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows34_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨57,57,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows34_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows34_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨59,59,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows34_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨60,60,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows34_pairRow7 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows34_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows34_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows34_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨56,56,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows34_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨57,57,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows34_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows34_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨59,59,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows34_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨60,60,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows34_pairRow7 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
 private def pack_R6970Height2313ExplicitRows34_decision0 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 
 private def rows6718 : List IndexedReceipts.Receipt := [
@@ -4468,12 +4493,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows35_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows35_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨62,62,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows35_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,14,some 14,axisLo,some axisLo,385979,[MeasuredChoices.test785],rect⟩
-private def pack_R6970Height2313ExplicitRows35_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,25,some 25,axisLo,some axisLo,385979,[MeasuredChoices.test924],rect⟩
-private def pack_R6970Height2313ExplicitRows35_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,23,some 23,axisLo,some axisLo,385979,[MeasuredChoices.test896],rect⟩
-private def pack_R6970Height2313ExplicitRows35_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows35_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows35_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨62,62,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows35_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,14,some 14,axisLo,some axisLo,385913,[MeasuredChoices.test785],rect⟩
+private def pack_R6970Height2313ExplicitRows35_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,25,some 25,axisLo,some axisLo,385913,[MeasuredChoices.test924],rect⟩
+private def pack_R6970Height2313ExplicitRows35_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,23,some 23,axisLo,some axisLo,385913,[MeasuredChoices.test896],rect⟩
+private def pack_R6970Height2313ExplicitRows35_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
 private def pack_R6970Height2313ExplicitRows35_decision0 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows35_decision1 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 
@@ -4565,12 +4590,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows36_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,22,some 22,axisLo,some axisLo,385979,[MeasuredChoices.test882],rect⟩
-private def pack_R6970Height2313ExplicitRows36_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,21,some 21,axisLo,some axisLo,385979,[MeasuredChoices.test869],rect⟩
-private def pack_R6970Height2313ExplicitRows36_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,20,some 20,axisLo,some axisLo,385979,[MeasuredChoices.test856],rect⟩
-private def pack_R6970Height2313ExplicitRows36_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,19,some 19,axisLo,some axisLo,385979,[MeasuredChoices.test843],rect⟩
-private def pack_R6970Height2313ExplicitRows36_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,18,some 18,axisLo,some axisLo,385979,[MeasuredChoices.test831],rect⟩
-private def pack_R6970Height2313ExplicitRows36_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,37,some 37,axisLo,some axisLo,385979,[MeasuredChoices.test1079],rect⟩
+private def pack_R6970Height2313ExplicitRows36_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,22,some 22,axisLo,some axisLo,385913,[MeasuredChoices.test882],rect⟩
+private def pack_R6970Height2313ExplicitRows36_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,21,some 21,axisLo,some axisLo,385913,[MeasuredChoices.test869],rect⟩
+private def pack_R6970Height2313ExplicitRows36_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,20,some 20,axisLo,some axisLo,385913,[MeasuredChoices.test856],rect⟩
+private def pack_R6970Height2313ExplicitRows36_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,19,some 19,axisLo,some axisLo,385913,[MeasuredChoices.test843],rect⟩
+private def pack_R6970Height2313ExplicitRows36_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,63,10,3,18,some 18,axisLo,some axisLo,385913,[MeasuredChoices.test831],rect⟩
+private def pack_R6970Height2313ExplicitRows36_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,37,some 37,axisLo,some axisLo,385913,[MeasuredChoices.test1079],rect⟩
 private def pack_R6970Height2313ExplicitRows36_decision0 : PairPrices.Decision := ⟨.markedAxis,.intersection,.impossible,0⟩
 private def pack_R6970Height2313ExplicitRows36_decision1 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 
@@ -4650,8 +4675,8 @@ theorem route5920 (i : Fin 16) : (rows5920.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5920 ⟨i.val,i.isLt⟩
 
 private def rows5936 : List IndexedReceipts.Receipt := [
-  ⟨⟨50,50,10,3,17,some 17,0,some 0,385979,[MeasuredChoices.test821],[AxisChoices.test1821]⟩,2,.pair pack_R6970Height2313ExplicitRows36_decision1⟩,
-  ⟨⟨50,50,10,3,17,some 17,1,some 1,385979,[MeasuredChoices.test821],[AxisChoices.test1822]⟩,2,.pair pack_R6970Height2313ExplicitRows36_decision1⟩]
+  ⟨⟨50,50,10,3,17,some 17,0,some 0,385913,[MeasuredChoices.test821],[AxisChoices.test1821]⟩,2,.pair pack_R6970Height2313ExplicitRows36_decision1⟩,
+  ⟨⟨50,50,10,3,17,some 17,1,some 1,385913,[MeasuredChoices.test821],[AxisChoices.test1822]⟩,2,.pair pack_R6970Height2313ExplicitRows36_decision1⟩]
 private theorem paid5936 : IndexedReceipts.checked rows5936 = true := by decide +kernel
 theorem route5936 (i : Fin 2) : (rows5936.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid5936 ⟨i.val,i.isLt⟩
@@ -4667,12 +4692,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows37_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows37_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨51,51,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows37_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows37_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨53,53,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows37_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows37_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows37_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows37_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨51,51,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows37_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows37_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨53,53,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows37_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows37_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
 private def pack_R6970Height2313ExplicitRows37_decision0 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 
 private def rows5938 : List IndexedReceipts.Receipt := [
@@ -4775,13 +4800,13 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows38_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows38_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨56,56,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows38_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨57,57,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows38_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows38_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨59,59,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows38_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨60,60,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows38_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows38_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows38_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨56,56,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows38_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨57,57,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows38_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows38_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨59,59,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows38_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨60,60,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows38_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
 private def pack_R6970Height2313ExplicitRows38_decision0 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 
 private def rows6038 : List IndexedReceipts.Receipt := [
@@ -4893,12 +4918,12 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows39_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows39_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨62,62,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows39_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,17,some 17,axisLo,some axisLo,385979,[MeasuredChoices.test821],rect⟩
-private def pack_R6970Height2313ExplicitRows39_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows39_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨51,51,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows39_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows39_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows39_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨62,62,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows39_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,17,some 17,axisLo,some axisLo,385913,[MeasuredChoices.test821],rect⟩
+private def pack_R6970Height2313ExplicitRows39_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows39_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨51,51,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows39_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨52,52,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
 private def pack_R6970Height2313ExplicitRows39_decision0 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 
 private def rows6139 : List IndexedReceipts.Receipt := [
@@ -5004,16 +5029,16 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows40_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨53,53,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows40_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows40_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows40_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨56,56,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows40_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨57,57,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows40_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows40_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨53,53,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows40_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨54,54,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows40_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨55,55,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows40_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨56,56,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows40_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨57,57,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows40_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
 private def pack_R6970Height2313ExplicitRows40_decision0 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 
 private def rows6238 : List IndexedReceipts.Receipt := [
-  ⟨⟨52,52,10,3,16,some 16,16,some 16,385979,[MeasuredChoices.test807],[AxisChoices.test1837]⟩,2,.three none⟩]
+  ⟨⟨52,52,10,3,16,some 16,16,some 16,385913,[MeasuredChoices.test807],[AxisChoices.test1837]⟩,2,.three none⟩]
 private theorem paid6238 : IndexedReceipts.checked rows6238 = true := by decide +kernel
 theorem route6238 (i : Fin 1) : (rows6238.get ⟨i.val,i.isLt⟩).Done :=
   IndexedReceipts.doneAt paid6238 ⟨i.val,i.isLt⟩
@@ -5122,13 +5147,13 @@ set_option maxRecDepth 25000
 
 namespace Research6970.Height2313.Research6969.PairReceipts
 
-private def pack_R6970Height2313ExplicitRows41_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows41_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨59,59,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows41_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨60,60,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows41_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows41_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨62,62,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows41_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,16,some 16,axisLo,some axisLo,385979,[MeasuredChoices.test807],rect⟩
-private def pack_R6970Height2313ExplicitRows41_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,15,some 15,axisLo,some axisLo,385979,[MeasuredChoices.test797],rect⟩
+private def pack_R6970Height2313ExplicitRows41_pairRow0 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨58,58,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows41_pairRow1 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨59,59,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows41_pairRow2 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨60,60,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows41_pairRow3 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨61,61,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows41_pairRow4 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨62,62,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows41_pairRow5 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨63,63,10,3,16,some 16,axisLo,some axisLo,385913,[MeasuredChoices.test807],rect⟩
+private def pack_R6970Height2313ExplicitRows41_pairRow6 (axisLo : ℕ) (rect : List AxisTests.Test) : PairCell.Row := ⟨50,50,10,3,15,some 15,axisLo,some axisLo,385913,[MeasuredChoices.test797],rect⟩
 private def pack_R6970Height2313ExplicitRows41_decision0 : PairPrices.Decision := ⟨.separate,.intersection,.impossible,0⟩
 
 private def rows6338 : List IndexedReceipts.Receipt := [

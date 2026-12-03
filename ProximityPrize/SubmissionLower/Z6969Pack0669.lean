@@ -212,7 +212,7 @@ private theorem leaf3_0:Done (0:Fin 18) ⟨28,32,9,3,0,some 1⟩:=entire WholeRo
 private theorem tail3_0 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 28 32 9 3 0:=join (leaf3_0) (tail3_2 needed)
 private theorem leaf4_1025:Done (0:Fin 18) ⟨28,32,9,4,1025,none⟩:=entire WholeRows.cell117 WholeRows.checked117
 private theorem tail4_1025 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 28 32 9 4 1025:=leaf4_1025
-private theorem leaf4_513:Done (0:Fin 18) ⟨28,32,9,4,513,some 1024⟩:=power _ 514639 (by decide) PowerReceipts.power43 (by decide) (by decide) (by decide)
+private theorem leaf4_513:Done (0:Fin 18) ⟨28,32,9,4,513,some 1024⟩:=power _ 514551 (by decide) PowerReceipts.power43 (by decide) (by decide) (by decide)
 private theorem tail4_513 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 28 32 9 4 513:=join (leaf4_513) (tail4_1025 needed)
 private theorem leaf4_257:Done (0:Fin 18) ⟨28,32,9,4,257,some 512⟩:=entire WholeRows.cell116 WholeRows.checked116
 private theorem tail4_257 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 28 32 9 4 257:=join (leaf4_257) (tail4_513 needed)
@@ -254,24 +254,24 @@ open PowerSheets PowerExclusion PhysicalWindow
 set_option maxRecDepth 20000
 set_option maxHeartbeats 0
 
-private theorem shiftPower45_2314 : Positive (entry 33 4 5 129 514639) 2314 2411 := by decide +kernel
-theorem power45 : Cover (Positive (entry 33 4 5 129 514639)) 2411 2314 [2411] :=
+private theorem shiftPower45_2314 : Positive (entry 33 4 5 129 514551) 2336 2433 := by decide +kernel
+theorem power45 : Cover (Positive (entry 33 4 5 129 514551)) 2433 2336 [2433] :=
   ⟨by decide, by decide, shiftPower45_2314, rfl⟩
 
-private theorem shiftPower46_2314 : Positive (entry 50 3 7 40 385979) 2314 2411 := by decide +kernel
-theorem power46 : Cover (Positive (entry 50 3 7 40 385979)) 2411 2314 [2411] :=
+private theorem shiftPower46_2314 : Positive (entry 50 3 7 40 385913) 2336 2433 := by decide +kernel
+theorem power46 : Cover (Positive (entry 50 3 7 40 385913)) 2433 2336 [2433] :=
   ⟨by decide, by decide, shiftPower46_2314, rfl⟩
 
-private theorem shiftPower47_2314 : Positive (entry 50 3 7 41 385979) 2314 2411 := by decide +kernel
-theorem power47 : Cover (Positive (entry 50 3 7 41 385979)) 2411 2314 [2411] :=
+private theorem shiftPower47_2314 : Positive (entry 50 3 7 41 385913) 2336 2433 := by decide +kernel
+theorem power47 : Cover (Positive (entry 50 3 7 41 385913)) 2433 2336 [2433] :=
   ⟨by decide, by decide, shiftPower47_2314, rfl⟩
 
-private theorem shiftPower48_2314 : Positive (entry 50 3 7 49 385979) 2314 2411 := by decide +kernel
-theorem power48 : Cover (Positive (entry 50 3 7 49 385979)) 2411 2314 [2411] :=
+private theorem shiftPower48_2314 : Positive (entry 50 3 7 49 385913) 2336 2433 := by decide +kernel
+theorem power48 : Cover (Positive (entry 50 3 7 49 385913)) 2433 2336 [2433] :=
   ⟨by decide, by decide, shiftPower48_2314, rfl⟩
 
-private theorem shiftPower49_2314 : Positive (entry 50 3 7 65 385979) 2314 2411 := by decide +kernel
-theorem power49 : Cover (Positive (entry 50 3 7 65 385979)) 2411 2314 [2411] :=
+private theorem shiftPower49_2314 : Positive (entry 50 3 7 65 385913) 2336 2433 := by decide +kernel
+theorem power49 : Cover (Positive (entry 50 3 7 65 385913)) 2433 2336 [2433] :=
   ⟨by decide, by decide, shiftPower49_2314, rfl⟩
 
 end Research6969.PowerReceipts
@@ -459,7 +459,7 @@ private theorem leaf3_0:Done (0:Fin 18) ⟨33,40,9,3,0,some 1⟩:=entire WholeRo
 private theorem tail3_0 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 33 40 9 3 0:=join (leaf3_0) (tail3_2 needed)
 private theorem leaf4_257:Done (0:Fin 18) ⟨33,40,9,4,257,none⟩:=entire WholeRows.cell136 WholeRows.checked136
 private theorem tail4_257 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 33 40 9 4 257:=leaf4_257
-private theorem leaf4_129:Done (0:Fin 18) ⟨33,40,9,4,129,some 256⟩:=power _ 514639 (by decide) PowerReceipts.power45 (by decide) (by decide) (by decide)
+private theorem leaf4_129:Done (0:Fin 18) ⟨33,40,9,4,129,some 256⟩:=power _ 514551 (by decide) PowerReceipts.power45 (by decide) (by decide) (by decide)
 private theorem tail4_129 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 33 40 9 4 129:=join (leaf4_129) (tail4_257 needed)
 private theorem leaf4_97:Done (0:Fin 18) ⟨33,40,9,4,97,some 128⟩:=entire WholeRows.cell135 WholeRows.checked135
 private theorem tail4_97 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 33 40 9 4 97:=join (leaf4_97) (tail4_129 needed)
@@ -612,11 +612,11 @@ private theorem leaf2_0:Done (0:Fin 18) ⟨50,63,10,2,0,some 3⟩:=entire WholeR
 private theorem tail2_0 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 50 63 10 2 0:=join (leaf2_0) (tail2_4 needed)
 private theorem leaf3_97:Done (0:Fin 18) ⟨50,63,10,3,97,none⟩:=entire WholeRows.cell150 WholeRows.checked150
 private theorem tail3_97 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 50 63 10 3 97:=leaf3_97
-private theorem leaf3_65:Done (0:Fin 18) ⟨50,63,10,3,65,some 96⟩:=power _ 385979 (by decide) PowerReceipts.power49 (by decide) (by decide) (by decide)
+private theorem leaf3_65:Done (0:Fin 18) ⟨50,63,10,3,65,some 96⟩:=power _ 385913 (by decide) PowerReceipts.power49 (by decide) (by decide) (by decide)
 private theorem tail3_65 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 50 63 10 3 65:=join (leaf3_65) (tail3_97 needed)
-private theorem leaf3_49:Done (0:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385979 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
+private theorem leaf3_49:Done (0:Fin 18) ⟨50,63,10,3,49,some 64⟩:=power _ 385913 (by decide) PowerReceipts.power48 (by decide) (by decide) (by decide)
 private theorem tail3_49 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 50 63 10 3 49:=join (leaf3_49) (tail3_65 needed)
-private theorem leaf3_41:Done (0:Fin 18) ⟨50,63,10,3,41,some 48⟩:=power _ 385979 (by decide) PowerReceipts.power47 (by decide) (by decide) (by decide)
+private theorem leaf3_41:Done (0:Fin 18) ⟨50,63,10,3,41,some 48⟩:=power _ 385913 (by decide) PowerReceipts.power47 (by decide) (by decide) (by decide)
 private theorem tail3_41 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 50 63 10 3 41:=join (leaf3_41) (tail3_49 needed)
 private theorem leaf3_39 (needed:HighPendingSeed1.Required):Done (0:Fin 18) ⟨50,63,10,3,39,some 40⟩:=needed ⟨207,by decide⟩
 private theorem tail3_39 (needed:HighPendingSeed1.Required):Tail (0:Fin 18) 50 63 10 3 39:=join (leaf3_39 needed) (tail3_41 needed)

@@ -22,8 +22,8 @@ open scoped Classical BigOperators
 abbrev degreeRates := suppliedDegreeRates
 abbrev heightRates := suppliedHeightRates
 
-def lambda : ℚ := ((262144 : ℚ) / 179730) * endpointDegree
-def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179730 - endpointDegree : ℕ)
+def lambda : ℚ := ((262144 : ℚ) / 179720) * endpointDegree
+def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179720 - endpointDegree : ℕ)
 def tau : ℚ := 478/917
 
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0

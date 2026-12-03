@@ -50,7 +50,7 @@ private theorem rank_chord {L μ B₀ J₀ B J s : ℚ}
 variable {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
 variable {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} {plan : Plan}
 
-theorem rank_count_transfer (R : Run F Crt G plan) (hi : M.overhead.toNat ≤ 2313)
+theorem rank_count_transfer (R : Run F Crt G plan) (hi : M.overhead.toNat ≤ 2335)
     (box : rankJ plan ≤ rankB plan) (small : rankB plan < p) :
     ((rankMarks R).card : ℚ) + rankTransfer plan * (mass R.initial.parents 1 : ℚ) ≤
       rankBase plan := by
@@ -182,7 +182,7 @@ private theorem sum_lost_mass (n : ℕ) (hn : n ≤ B.steps) :
 
 theorem transferred_count {a u : ℕ} (ha : 2 ≤ a) (hu : 0 < u)
     (prime : Prime G) (slope : G.natDegree = 1) (caps : RowCaps G (graphShape a u))
-    (small : (2*a-1)*u < p) (hi : M.overhead.toNat ≤ 2313)
+    (small : (2*a-1)*u < p) (hi : M.overhead.toNat ≤ 2335)
     (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
     (box : rankJ plan ≤ rankB plan) (rankSmall : rankB plan < p)
     (credit : Fin 4 → ℕ)
@@ -263,7 +263,7 @@ theorem transferred_count {a u : ℕ} (ha : 2 ≤ a) (hu : 0 < u)
 theorem transferred_normal_event (R : Run F Crt G plan) {a u bound : ℕ}
     (ha : 2 ≤ a) (hu : 0 < u) (prime : Prime G) (slope : G.natDegree = 1)
     (caps : RowCaps G (graphShape a u)) (small : (2*a-1)*u < p)
-    (hi : M.overhead.toNat ≤ 2313)
+    (hi : M.overhead.toNat ≤ 2335)
     (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
     (box : rankJ plan ≤ rankB plan) (rankSmall : rankB plan < p)
     (credit : Fin 4 → ℕ)
@@ -291,7 +291,7 @@ def creditAdjustment (plan : Plan) (a u : ℕ) (credit : Fin 4 → ℕ) : ℕ :=
 theorem transferred_normal_event_adjusted (R : Run F Crt G plan) {a u bound : ℕ}
     (ha : 2 ≤ a) (hu : 0 < u) (prime : Prime G) (slope : G.natDegree = 1)
     (caps : RowCaps G (graphShape a u)) (small : (2*a-1)*u < p)
-    (hi : M.overhead.toNat ≤ 2313)
+    (hi : M.overhead.toNat ≤ 2335)
     (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
     (box : rankJ plan ≤ rankB plan) (rankSmall : rankB plan < p)
     (credit : Fin 4 → ℕ)
@@ -378,8 +378,8 @@ end TransferPrice
 theorem normal_prefix_transferred {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     {plan : Plan} {x : TransferPrice}
-    {first : ℕ} (S : plan.Sources first 2313) (cert : x.Valid plan)
-    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    {first : ℕ} (S : plan.Sources first 2335) (cert : x.Valid plan)
+    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)

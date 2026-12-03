@@ -35,10 +35,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307353
+  physicalFloor := 307309
   seedFloor := 19
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank433
@@ -69,7 +69,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover440⟩
     · exact ⟨_, Physical.cover442⟩
 
-def price : EarlyPrice := ⟨2, 19, 10, 12948618096103994374637355/15275167234430842565558272, 331765/411909, ![18255385864228, 1017766281532, 22252225660, 1171191000], 17652989435445939⟩
+def price : EarlyPrice := ⟨2, 19, 10, 12948618096103994374637355/15275167234430842565558272, 331765/411909, ![18255385864228, 1017766281532, 22252225660, 1171191000], 17657402682804801⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -105,10 +105,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 41
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1123
@@ -139,7 +139,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1134⟩
     · exact ⟨_, Physical.cover1135⟩
 
-def price : EarlyPrice := ⟨3, 56, 10, 477776671191143/759737234751488, 125130242636332799247229/191264967181896658190336, ![1771701315956, 225583372027, 47369712104, 1691791582], 1217068502238461⟩
+def price : EarlyPrice := ⟨3, 56, 10, 477776671191143/759737234751488, 125130242636332799247229/191264967181896658190336, ![1771701315956, 225583372027, 47369712104, 1691791582], 1217372769364021⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -175,10 +175,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 5
   slopeFloor := 1
-  physicalFloor := 643299
+  physicalFloor := 643189
   seedFloor := 26
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1495
@@ -209,7 +209,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1504⟩
     · exact ⟨_, Physical.cover1503⟩
 
-def price : EarlyPrice := ⟨5, 40, 10, 638806005110186125179081/956982965417427668566016, 129633/194408, ![6671136129408, 748078957476, 33835509888, 3383565772], 2198442696904781⟩
+def price : EarlyPrice := ⟨5, 40, 10, 638806005110186125179081/956982965417427668566016, 129633/194408, ![6671136129408, 748078957476, 33835509888, 3383565772], 2198992307579008⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -245,10 +245,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 296085
+  physicalFloor := 296041
   seedFloor := 41
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank145
@@ -279,7 +279,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover154⟩
     · exact ⟨_, Physical.cover155⟩
 
-def price : EarlyPrice := ⟨2, 50, 10, 2757063905367609392135/4197135571673986105344, 1015/1656, ![2002037990212, 250112694722, 61282112850, 1225665000], 1198337445150958⟩
+def price : EarlyPrice := ⟨2, 50, 10, 2757063905367609392135/4197135571673986105344, 1015/1656, ![2002037990212, 250112694722, 61282112850, 1225665000], 1198637029512246⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -315,10 +315,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 292947
+  physicalFloor := 292903
   seedFloor := 51
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank128
@@ -349,7 +349,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover137⟩
     · exact ⟨_, Physical.cover138⟩
 
-def price : EarlyPrice := ⟨2, 56, 10, 180599819074499/301020703883264, 8197578280062499103673/15013133451571730317312, ![1405250617628, 158749154564, 38131093000, 680925000], 692887821668901⟩
+def price : EarlyPrice := ⟨2, 56, 10, 180599819074499/301020703883264, 8197578280062499103673/15013133451571730317312, ![1405250617628, 158749154564, 38131093000, 680925000], 693061043624319⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -385,10 +385,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307237
+  physicalFloor := 307193
   seedFloor := 20
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank414
@@ -419,7 +419,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover423⟩
     · exact ⟨_, Physical.cover424⟩
 
-def price : EarlyPrice := ⟨2, 20, 10, 174297432205027/198850591588352, 274334/358281, ![15916553223578, 855778053416, 23423392580, 1171191000], 14595710439522512⟩
+def price : EarlyPrice := ⟨2, 20, 10, 174297432205027/198850591588352, 274334/358281, ![15916553223578, 855778053416, 23423392580, 1171191000], 14599359367132393⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -455,10 +455,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 305932
+  physicalFloor := 305888
   seedFloor := 29
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank314
@@ -489,7 +489,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover324⟩
     · exact ⟨_, Physical.cover323⟩
 
-def price : EarlyPrice := ⟨2, 29, 10, 179464334752055703812147/253073385932532568031232, 144031/212076, ![1653309265746, 167846927019, 34640937510, 1194537000], 1822914397815437⟩
+def price : EarlyPrice := ⟨2, 29, 10, 179464334752055703812147/253073385932532568031232, 144031/212076, ![1653309265746, 167846927019, 34640937510, 1194537000], 1823370126414891⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -525,10 +525,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 305757
+  physicalFloor := 305713
   seedFloor := 30
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank301
@@ -559,7 +559,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover311⟩
     · exact ⟨_, Physical.cover310⟩
 
-def price : EarlyPrice := ⟨2, 30, 10, 468834005442233987220619/669692157154952436776960, 46873/64285, ![2164612923185, 205528334510, 37621386055, 1254069300], 1843722562944650⟩
+def price : EarlyPrice := ⟨2, 30, 10, 468834005442233987220619/669692157154952436776960, 46873/64285, ![2164612923185, 205528334510, 37621386055, 1254069300], 1844183493585387⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -595,10 +595,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 305576
+  physicalFloor := 305532
   seedFloor := 31
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank289
@@ -629,7 +629,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover297⟩
     · exact ⟨_, Physical.cover298⟩
 
-def price : EarlyPrice := ⟨2, 31, 10, 244610562659713/355532409929728, 2710815717835095054767/4053466247368380776448, ![1551133387044, 180908858100, 37029965460, 1194537000], 1516980725951880⟩
+def price : EarlyPrice := ⟨2, 31, 10, 244610562659713/355532409929728, 2710815717835095054767/4053466247368380776448, ![1551133387044, 180908858100, 37029965460, 1194537000], 1517359971133368⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -665,10 +665,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 305390
+  physicalFloor := 305346
   seedFloor := 32
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank278
@@ -699,7 +699,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover288⟩
     · exact ⟨_, Physical.cover287⟩
 
-def price : EarlyPrice := ⟨2, 32, 10, 3102938333580265568075/4435040565641271508992, 5300/7641, ![1291240398526, 174847393342, 39220558650, 1225665000], 1374766969834707⟩
+def price : EarlyPrice := ⟨2, 32, 10, 3102938333580265568075/4435040565641271508992, 5300/7641, ![1291240398526, 174847393342, 39220558650, 1225665000], 1375110661577166⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -735,10 +735,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 305197
+  physicalFloor := 305153
   seedFloor := 33
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank265
@@ -769,7 +769,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover274⟩
     · exact ⟨_, Physical.cover275⟩
 
-def price : EarlyPrice := ⟨2, 33, 10, 135395425109197/193780548370432, 51217/69275, ![1043717442304, 127826142088, 27195255552, 824113800], 1152127828199729⟩
+def price : EarlyPrice := ⟨2, 33, 10, 135395425109197/193780548370432, 51217/69275, ![1043717442304, 127826142088, 27195255552, 824113800], 1152415860156779⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -805,10 +805,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 304999
+  physicalFloor := 304955
   seedFloor := 34
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank254
@@ -839,7 +839,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover263⟩
     · exact ⟨_, Physical.cover264⟩
 
-def price : EarlyPrice := ⟨2, 34, 10, 146962202169751/222155307483136, 23198/38121, ![1220892348928, 154495415184, 34594242940, 1017496500], 1098908191274566⟩
+def price : EarlyPrice := ⟨2, 34, 10, 146962202169751/222155307483136, 23198/38121, ![1220892348928, 154495415184, 34594242940, 1017496500], 1099182918322385⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -886,10 +886,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 304795
+  physicalFloor := 304751
   seedFloor := 35
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank243
@@ -920,7 +920,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover252⟩
     · exact ⟨_, Physical.cover253⟩
 
-def price : EarlyPrice := ⟨2, 35, 10, 6838771785691/10000223174656, 10971/16016, ![1613612705761, 194270619020, 42025916414, 1200762600], 1146877106994805⟩
+def price : EarlyPrice := ⟨2, 35, 10, 6838771785691/10000223174656, 10971/16016, ![1613612705761, 194270619020, 42025916414, 1200762600], 1147163826271554⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -956,10 +956,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 304585
+  physicalFloor := 304541
   seedFloor := 36
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank232
@@ -990,7 +990,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover241⟩
     · exact ⟨_, Physical.cover242⟩
 
-def price : EarlyPrice := ⟨2, 36, 10, 269448275519567/406023047217152, 2493241063571265070273/3414208166049046593536, ![1455362833800, 192715312224, 43114598676, 1197649800], 1084846164229191⟩
+def price : EarlyPrice := ⟨2, 36, 10, 269448275519567/406023047217152, 2493241063571265070273/3414208166049046593536, ![1455362833800, 192715312224, 43114598676, 1197649800], 1085117375770249⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1026,10 +1026,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 304368
+  physicalFloor := 304324
   seedFloor := 37
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank219
@@ -1060,7 +1060,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover229⟩
     · exact ⟨_, Physical.cover228⟩
 
-def price : EarlyPrice := ⟨2, 37, 10, 2027639264605141188930359/2992878995829525477064704, 62654/105267, ![1322269273598, 191219154900, 45348767100, 1225665000], 1000702415788310⟩
+def price : EarlyPrice := ⟨2, 37, 10, 2027639264605141188930359/2992878995829525477064704, 62654/105267, ![1322269273598, 191219154900, 45348767100, 1225665000], 1000952591392258⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1096,10 +1096,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 304146
+  physicalFloor := 304102
   seedFloor := 38
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank204
@@ -1130,7 +1130,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover213⟩
     · exact ⟨_, Physical.cover214⟩
 
-def price : EarlyPrice := ⟨2, 38, 10, 61017529668342826949437/89556393873009354473472, 30569/51504, ![1072616056215, 138275936961, 31315746186, 824113800], 810266731372866⟩
+def price : EarlyPrice := ⟨2, 38, 10, 61017529668342826949437/89556393873009354473472, 30569/51504, ![1072616056215, 138275936961, 31315746186, 824113800], 810469298055710⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1166,10 +1166,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307116
+  physicalFloor := 307072
   seedFloor := 21
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank403
@@ -1200,7 +1200,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover412⟩
     · exact ⟨_, Physical.cover413⟩
 
-def price : EarlyPrice := ⟨2, 21, 10, 1275383277281203/1567622397165568, 108755/134499, ![13080107386506, 685806279202, 25084819570, 1194537000], 11925621900224605⟩
+def price : EarlyPrice := ⟨2, 21, 10, 1275383277281203/1567622397165568, 108755/134499, ![13080107386506, 685806279202, 25084819570, 1194537000], 11928603305699662⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1236,10 +1236,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 303918
+  physicalFloor := 303874
   seedFloor := 39
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank193
@@ -1270,7 +1270,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover202⟩
     · exact ⟨_, Physical.cover203⟩
 
-def price : EarlyPrice := ⟨2, 39, 10, 163221454436231/243222211198976, 1206/1739, ![1392559702780, 172476167960, 38907725680, 997652400], 883279957779231⟩
+def price : EarlyPrice := ⟨2, 39, 10, 163221454436231/243222211198976, 1206/1739, ![1392559702780, 172476167960, 38907725680, 997652400], 883500777768676⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1306,10 +1306,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 303684
+  physicalFloor := 303640
   seedFloor := 40
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank176
@@ -1340,7 +1340,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover185⟩
     · exact ⟨_, Physical.cover186⟩
 
-def price : EarlyPrice := ⟨2, 40, 10, 228083542999583/351161683017728, 3555997163054874105079/5107788000122663206912, ![1826479421760, 214715870244, 48029615232, 1200762600], 963190528588129⟩
+def price : EarlyPrice := ⟨2, 40, 10, 228083542999583/351161683017728, 3555997163054874105079/5107788000122663206912, ![1826479421760, 214715870244, 48029615232, 1200762600], 963431326220277⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1376,10 +1376,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 306989
+  physicalFloor := 306945
   seedFloor := 22
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank392
@@ -1410,7 +1410,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover400⟩
     · exact ⟨_, Physical.cover401⟩
 
-def price : EarlyPrice := ⟨2, 22, 10, 16174315993433/20210241241088, 80561/101150, ![9776905614864, 510342358488, 26039653848, 1183642200], 8879743767141528⟩
+def price : EarlyPrice := ⟨2, 22, 10, 16174315993433/20210241241088, 80561/101150, ![9776905614864, 510342358488, 26039653848, 1183642200], 8881963703083314⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1446,10 +1446,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 306855
+  physicalFloor := 306811
   seedFloor := 23
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank381
@@ -1480,7 +1480,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover389⟩
     · exact ⟨_, Physical.cover391⟩
 
-def price : EarlyPrice := ⟨2, 23, 10, 1070485255351580414906783/1348279848075788648710144, 83523/107926, ![47013056248594, 2129440022906, 27473850590, 1194537000], 20291819181167840⟩
+def price : EarlyPrice := ⟨2, 23, 10, 1070485255351580414906783/1348279848075788648710144, 83523/107926, ![47013056248594, 2129440022906, 27473850590, 1194537000], 20296892135963132⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1516,10 +1516,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 306716
+  physicalFloor := 306672
   seedFloor := 24
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank371
@@ -1550,7 +1550,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover380⟩
     · exact ⟨_, Physical.cover378⟩
 
-def price : EarlyPrice := ⟨2, 24, 10, 1561440628642951/2102704268640256, 54523/75170, ![10664248179771, 533419839102, 24484836438, 1020220200], 6819980618237811⟩
+def price : EarlyPrice := ⟨2, 24, 10, 1561440628642951/2102704268640256, 54523/75170, ![10664248179771, 533419839102, 24484836438, 1020220200], 6821685613392371⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1586,10 +1586,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 306571
+  physicalFloor := 306527
   seedFloor := 25
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank360
@@ -1620,7 +1620,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover369⟩
     · exact ⟨_, Physical.cover370⟩
 
-def price : EarlyPrice := ⟨2, 25, 10, 145992439583713/188745470967808, 101114715243351319587207/129853712535703231922176, ![3015664366440, 213281524050, 29862878540, 1194537000], 3764546395184066⟩
+def price : EarlyPrice := ⟨2, 25, 10, 145992439583713/188745470967808, 101114715243351319587207/129853712535703231922176, ![3015664366440, 213281524050, 29862878540, 1194537000], 3765487531782863⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1656,10 +1656,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 306420
+  physicalFloor := 306376
   seedFloor := 26
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank349
@@ -1690,7 +1690,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover358⟩
     · exact ⟨_, Physical.cover357⟩
 
-def price : EarlyPrice := ⟨2, 26, 10, 3310112020726777395510531/4662955174793410814935040, 122361/169630, ![2671087634525, 218336292705, 32605205545, 1254069300], 3092137251141907⟩
+def price : EarlyPrice := ⟨2, 26, 10, 3310112020726777395510531/4662955174793410814935040, 122361/169630, ![2671087634525, 218336292705, 32605205545, 1254069300], 3092910285454693⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1737,10 +1737,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 306263
+  physicalFloor := 306219
   seedFloor := 27
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank336
@@ -1771,7 +1771,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover345⟩
     · exact ⟨_, Physical.cover346⟩
 
-def price : EarlyPrice := ⟨2, 27, 10, 12099161710964701026762303/16039364520028609068400640, 225192/314605, ![1916320037377, 184971376557, 32251906490, 1194537000], 2418976636192664⟩
+def price : EarlyPrice := ⟨2, 27, 10, 12099161710964701026762303/16039364520028609068400640, 225192/314605, ![1916320037377, 184971376557, 32251906490, 1194537000], 2419581380351713⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1807,10 +1807,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 306100
+  physicalFloor := 306056
   seedFloor := 28
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank325
@@ -1841,7 +1841,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover334⟩
     · exact ⟨_, Physical.cover335⟩
 
-def price : EarlyPrice := ⟨2, 28, 10, 67685978241651963799735/95949204800848646897664, 104501/143955, ![1454211208000, 170154372600, 33620735600, 1200762600], 2044109803419815⟩
+def price : EarlyPrice := ⟨2, 28, 10, 67685978241651963799735/95949204800848646897664, 104501/143955, ![1454211208000, 170154372600, 33620735600, 1200762600], 2044620830870670⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1877,10 +1877,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 4
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank665
@@ -1901,13 +1901,13 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover666⟩
     · exact ⟨_, Physical.cover667⟩
     · exact ⟨_, Physical.cover668⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover672⟩
     · exact ⟨_, Physical.cover670⟩
     · exact ⟨_, Physical.cover674⟩
     · exact ⟨_, Physical.cover675⟩
 
-def price : EarlyPrice := ⟨3, 4, 8, 4099618046273429/4173309918838784, 533784/656447, ![1123251401250, 578561473655, 4684688750, 2342360930], 11635298150963924⟩
+def price : EarlyPrice := ⟨3, 4, 8, 4099618046273429/4173309918838784, 533784/656447, ![1123251401250, 578561473655, 4684688750, 2342360930], 11638206975501665⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -1943,10 +1943,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 5
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank676
@@ -1965,19 +1965,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover678⟩
     · exact ⟨_, Physical.cover679⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover681⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover684⟩
     · exact ⟨_, Physical.cover685⟩
     · exact ⟨_, Physical.cover686⟩
 
-def price : EarlyPrice := ⟨3, 5, 10, 545585345161012401419983967/566081058828121304815632384, 1622639/1960233, ![966887868660, 407924721875, 5855858680, 2342360930], 10493473415005272⟩
+def price : EarlyPrice := ⟨3, 5, 10, 545585345161012401419983967/566081058828121304815632384, 1622639/1960233, ![966887868660, 407924721875, 5855858680, 2342360930], 10496096783359024⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2013,10 +2013,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 14
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank777
@@ -2035,19 +2035,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover778⟩
     · exact ⟨_, Physical.cover779⟩
     · exact ⟨_, Physical.cover780⟩
     · exact ⟨_, Physical.cover781⟩
     · exact ⟨_, Physical.cover782⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover788⟩
     · exact ⟨_, Physical.cover789⟩
 
-def price : EarlyPrice := ⟨3, 14, 10, 16306768187029/17819453620224, 197963/256851, ![4489993146520, 675370053640, 13607360396, 1943926114], 7612109216259726⟩
+def price : EarlyPrice := ⟨3, 14, 10, 16306768187029/17819453620224, 197963/256851, ![4489993146520, 675370053640, 13607360396, 1943926114], 7614012243563791⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2083,10 +2083,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 15
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank790
@@ -2105,19 +2105,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover791⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover794⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover801⟩
     · exact ⟨_, Physical.cover802⟩
 
-def price : EarlyPrice := ⟨3, 15, 10, 29298068851997124155762885/32401502052857173071888384, 138166/173181, ![4299467922675, 609593268825, 17917732650, 2389052510], 7227456608946945⟩
+def price : EarlyPrice := ⟨3, 15, 10, 29298068851997124155762885/32401502052857173071888384, 138166/173181, ![4299467922675, 609593268825, 17917732650, 2389052510], 7229263473099182⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2153,10 +2153,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 16
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank803
@@ -2173,17 +2173,17 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover808⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover812⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 16, 8, 285885074281429921976263/317739451003392428605440, 42407/59040, ![8214880043328, 1073765843412, 18937934496, 2367263106], 8741957710220074⟩
+def price : EarlyPrice := ⟨3, 16, 8, 285885074281429921976263/317739451003392428605440, 42407/59040, ![8214880043328, 1073765843412, 18937934496, 2367263106], 8744143199647630⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2219,10 +2219,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 17
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank814
@@ -2241,19 +2241,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover817⟩
     · exact ⟨_, Physical.cover818⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover823⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover825⟩
 
-def price : EarlyPrice := ⟨3, 17, 10, 78762326030429/89783472226304, 55789/71897, ![3927082760580, 503262483173, 20306760600, 2389052510], 5797801486894048⟩
+def price : EarlyPrice := ⟨3, 17, 10, 78762326030429/89783472226304, 55789/71897, ![3927082760580, 503262483173, 20306760600, 2389052510], 5799250937265772⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2289,10 +2289,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 18
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank826
@@ -2311,17 +2311,17 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
     · exact ⟨_, Physical.cover826⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover830⟩
     · exact ⟨_, Physical.cover833⟩
     · exact ⟨_, Physical.cover835⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover836⟩
     · exact ⟨_, Physical.cover835⟩
 
-def price : EarlyPrice := ⟨3, 18, 9, 442546978054753/527039733956608, 108577/150730, ![8063910029759, 948868918396, 17845358804, 1982835764], 7209963381940014⟩
+def price : EarlyPrice := ⟨3, 18, 9, 442546978054753/527039733956608, 108577/150730, ![8063910029759, 948868918396, 17845358804, 1982835764], 7211765872785500⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2357,10 +2357,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 19
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank837
@@ -2381,17 +2381,17 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i
     · exact ⟨_, Physical.cover837⟩
     · exact ⟨_, Physical.cover838⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover841⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover847⟩
     · exact ⟨_, Physical.cover849⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 19, 10, 183101320148801/215948875268096, 107368193502725913947219/139076261900842262593536, ![7539549368930, 849452012549, 15657878388, 1648212774], 6301476494136658⟩
+def price : EarlyPrice := ⟨3, 19, 10, 183101320148801/215948875268096, 107368193502725913947219/139076261900842262593536, ![7539549368930, 849452012549, 15657878388, 1648212774], 6303051863260193⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2427,10 +2427,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 20
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank850
@@ -2449,19 +2449,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover854⟩
     · exact ⟨_, Physical.cover855⟩
     · exact ⟨_, Physical.cover857⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover860⟩
     · exact ⟨_, Physical.cover861⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 20, 10, 5468835896771/6612909817856, 6097641457285596190617/7883021423638487760896, ![6924382848838, 751189937565, 23547902308, 2354812018], 5777485312252742⟩
+def price : EarlyPrice := ⟨3, 20, 10, 5468835896771/6612909817856, 6097641457285596190617/7883021423638487760896, ![6924382848838, 751189937565, 23547902308, 2354812018], 5778929683580806⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2497,10 +2497,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 21
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank863
@@ -2519,19 +2519,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover868⟩
     · exact ⟨_, Physical.cover870⟩
     · exact ⟨_, Physical.cover872⟩
     · exact ⟨_, Physical.cover873⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover875⟩
 
-def price : EarlyPrice := ⟨3, 21, 10, 4327341933858941117562919/5302229749823072358105088, 59231/80894, ![50721897376188, 4906389047597, 24725297726, 2354812018], 21085058683255992⟩
+def price : EarlyPrice := ⟨3, 21, 10, 4327341933858941117562919/5302229749823072358105088, 59231/80894, ![50721897376188, 4906389047597, 24725297726, 2354812018], 21090329947926806⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2578,10 +2578,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 22
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank876
@@ -2600,19 +2600,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover881⟩
     · exact ⟨_, Physical.cover883⟩
     · exact ⟨_, Physical.cover885⟩
     · exact ⟨_, Physical.cover886⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover888⟩
 
-def price : EarlyPrice := ⟨3, 22, 10, 634702895307217/805857145126912, 84878/115235, ![43429100752548, 4027428192703, 25902693144, 2354812018], 17130576950271923⟩
+def price : EarlyPrice := ⟨3, 22, 10, 634702895307217/805857145126912, 84878/115235, ![43429100752548, 4027428192703, 25902693144, 2354812018], 17134859594509491⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2648,10 +2648,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 23
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank889
@@ -2670,19 +2670,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover894⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover900⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover901⟩
     · exact ⟨_, Physical.cover903⟩
 
-def price : EarlyPrice := ⟨3, 23, 10, 4371346805871225472074963/5513918276640103265730560, 135527/184460, ![35338701201943, 3155854723958, 27473850590, 2389052510], 13168813258998821⟩
+def price : EarlyPrice := ⟨3, 23, 10, 4371346805871225472074963/5513918276640103265730560, 135527/184460, ![35338701201943, 3155854723958, 27473850590, 2389052510], 13172105462313571⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2718,10 +2718,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 6
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank687
@@ -2741,10 +2741,10 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
     · exact ⟨_, Physical.cover687⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover692⟩
     · exact ⟨_, Physical.cover693⟩
     · exact ⟨_, Physical.cover694⟩
@@ -2752,7 +2752,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover695⟩
     · exact ⟨_, Physical.cover697⟩
 
-def price : EarlyPrice := ⟨3, 6, 10, 415768508745067/428051510853632, 54843/67331, ![1173945671655, 412373646674, 5831733378, 1943926114], 9523638781079003⟩
+def price : EarlyPrice := ⟨3, 6, 10, 415768508745067/428051510853632, 54843/67331, ![1173945671655, 412373646674, 5831733378, 1943926114], 9526019690774273⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2788,10 +2788,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 24
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank904
@@ -2810,19 +2810,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover918⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 24, 10, 507426941440477/694141365256192, 36419/49630, ![14428077407595, 1291390999130, 28668363030, 2389052510], 6285671603876149⟩
+def price : EarlyPrice := ⟨3, 24, 10, 507426941440477/694141365256192, 36419/49630, ![14428077407595, 1291390999130, 28668363030, 2389052510], 6287243021777119⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2858,10 +2858,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 25
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank919
@@ -2880,19 +2880,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover928⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover930⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 25, 10, 25306652693209/33392353607680, 14121/19100, ![9382702436184, 843373193666, 29862878540, 2389052510], 4455611757597307⟩
+def price : EarlyPrice := ⟨3, 25, 10, 25306652693209/33392353607680, 14121/19100, ![9382702436184, 843373193666, 29862878540, 2389052510], 4456725660536707⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2928,10 +2928,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 26
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank931
@@ -2950,19 +2950,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover936⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover942⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 26, 10, 109312514724599/144199022280704, 59107/82480, ![5024388324655, 479687415781, 31138325370, 2395278054], 2982228084686982⟩
+def price : EarlyPrice := ⟨3, 26, 10, 109312514724599/144199022280704, 59107/82480, ![5024388324655, 479687415781, 31138325370, 2395278054], 2982973641708154⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -2998,10 +2998,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 27
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank944
@@ -3020,19 +3020,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover955⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 27, 10, 793274305752091/1083101094608896, 55491/77440, ![2773821540745, 302246919239, 32251906490, 2389052510], 2152314020788253⟩
+def price : EarlyPrice := ⟨3, 27, 10, 793274305752091/1083101094608896, 55491/77440, ![2773821540745, 302246919239, 32251906490, 2389052510], 2152852099293451⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3068,10 +3068,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 28
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank957
@@ -3102,7 +3102,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover968⟩
     · exact ⟨_, Physical.cover969⟩
 
-def price : EarlyPrice := ⟨3, 28, 10, 423441031275785758827321/569071495601818362707968, 38218/53003, ![2063023245200, 245749315466, 33446422000, 2389052510], 1877808752861352⟩
+def price : EarlyPrice := ⟨3, 28, 10, 423441031275785758827321/569071495601818362707968, 38218/53003, ![2063023245200, 245749315466, 33446422000, 2389052510], 1878278205049568⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3138,10 +3138,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 29
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank970
@@ -3160,19 +3160,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover979⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 29, 10, 1547487664455187669294069/2113613942158218659627008, 17246/25537, ![1469610743706, 212881329029, 34640937510, 2389052510], 1589554554458369⟩
+def price : EarlyPrice := ⟨3, 29, 10, 1547487664455187669294069/2113613942158218659627008, 17246/25537, ![1469610743706, 212881329029, 34640937510, 2389052510], 1589951943096984⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3208,10 +3208,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 30
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank983
@@ -3242,7 +3242,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover995⟩
     · exact ⟨_, Physical.cover994⟩
 
-def price : EarlyPrice := ⟨3, 30, 10, 1057336534749314294891331/1513829074133402244874240, 178936/246415, ![2212191194845, 274107174461, 36208979070, 2413954686], 1685401756593359⟩
+def price : EarlyPrice := ⟨3, 30, 10, 1057336534749314294891331/1513829074133402244874240, 178936/246415, ![2212191194845, 274107174461, 36208979070, 2413954686], 1685823107032508⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3278,10 +3278,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 31
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank996
@@ -3300,19 +3300,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1007⟩
 
-def price : EarlyPrice := ⟨3, 31, 10, 622745112039187/852536508547072, 32429/48764, ![1396415677938, 189013105462, 30733665144, 1982835764], 1278871587520948⟩
+def price : EarlyPrice := ⟨3, 31, 10, 622745112039187/852536508547072, 32429/48764, ![1396415677938, 189013105462, 30733665144, 1982835764], 1279191305417829⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3348,10 +3348,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 32
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1009
@@ -3382,7 +3382,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1018⟩
     · exact ⟨_, Physical.cover1017⟩
 
-def price : EarlyPrice := ⟨3, 32, 10, 581904898351603/820228095213568, 8428/11729, ![1138940121254, 183173128229, 31725074108, 1982835764], 1182227745950883⟩
+def price : EarlyPrice := ⟨3, 32, 10, 581904898351603/820228095213568, 8428/11729, ![1138940121254, 183173128229, 31725074108, 1982835764], 1182523302887371⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3429,10 +3429,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 33
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1020
@@ -3463,7 +3463,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1031⟩
     · exact ⟨_, Physical.cover1032⟩
 
-def price : EarlyPrice := ⟨3, 33, 10, 571764876764183/816381855531008, 8539/11674, ![1486507049344, 229792078123, 39418996480, 2389052510], 1300537093371953⟩
+def price : EarlyPrice := ⟨3, 33, 10, 571764876764183/816381855531008, 8539/11674, ![1486507049344, 229792078123, 39418996480, 2389052510], 1300862227645296⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3499,10 +3499,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 7
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank698
@@ -3522,14 +3522,14 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover698⟩
     · exact ⟨_, Physical.cover699⟩
     · exact ⟨_, Physical.cover700⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover703⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover706⟩
 
-def price : EarlyPrice := ⟨3, 7, 8, 594660187740209/616237528776704, 236981/290796, ![1716279977767, 520174693606, 8198195530, 2342360930], 9981756426606969⟩
+def price : EarlyPrice := ⟨3, 7, 8, 594660187740209/616237528776704, 236981/290796, ![1716279977767, 520174693606, 8198195530, 2342360930], 9984251865713621⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3565,10 +3565,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 34
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1033
@@ -3599,7 +3599,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1045⟩
     · exact ⟨_, Physical.cover1044⟩
 
-def price : EarlyPrice := ⟨3, 34, 10, 16147761937093/24023700471808, 14953/21986, ![1360420257260, 223747027939, 40613508920, 2389052510], 1182411962147603⟩
+def price : EarlyPrice := ⟨3, 34, 10, 16147761937093/24023700471808, 14953/21986, ![1360420257260, 223747027939, 40613508920, 2389052510], 1182707565138140⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3635,10 +3635,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 35
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1046
@@ -3669,7 +3669,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1057⟩
     · exact ⟨_, Physical.cover1058⟩
 
-def price : EarlyPrice := ⟨3, 35, 10, 78653878479452434516465/116631196957853658120192, 71929/117552, ![1576598304979, 212138929341, 35611721135, 2034974695], 1092319675896287⟩
+def price : EarlyPrice := ⟨3, 35, 10, 78653878479452434516465/116631196957853658120192, 71929/117552, ![1576598304979, 212138929341, 35611721135, 2034974695], 1092592755815262⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3705,10 +3705,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 36
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1059
@@ -3737,7 +3737,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1069⟩
     · exact ⟨_, Physical.cover1070⟩
 
-def price : EarlyPrice := ⟨3, 36, 9, 20079258400001/29100299780096, 4483/6658, ![1011638253924, 161131653768, 29667550356, 1648212774], 917462720961849⟩
+def price : EarlyPrice := ⟨3, 36, 9, 20079258400001/29100299780096, 4483/6658, ![1011638253924, 161131653768, 29667550356, 1648212774], 917692086642090⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3773,10 +3773,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 37
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1071
@@ -3807,7 +3807,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1082⟩
     · exact ⟨_, Physical.cover1083⟩
 
-def price : EarlyPrice := ⟨3, 37, 10, 20291970315043/29563596832768, 643/890, ![1874358121064, 257691681936, 44197052380, 2389052510], 1147360411718556⟩
+def price : EarlyPrice := ⟨3, 37, 10, 20291970315043/29563596832768, 643/890, ![1874358121064, 257691681936, 44197052380, 2389052510], 1147647251821486⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3843,10 +3843,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 38
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1084
@@ -3877,7 +3877,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1095⟩
     · exact ⟨_, Physical.cover1096⟩
 
-def price : EarlyPrice := ⟨3, 38, 10, 73207284670679/110631839596544, 15051012848170745308939/24334371007270018351104, ![1352491296798, 195783543997, 38664153105, 2034974695], 938246221073386⟩
+def price : EarlyPrice := ⟨3, 38, 10, 73207284670679/110631839596544, 15051012848170745308939/24334371007270018351104, ![1352491296798, 195783543997, 38664153105, 2034974695], 938480782628655⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3913,10 +3913,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 39
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1097
@@ -3947,7 +3947,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1108⟩
     · exact ⟨_, Physical.cover1107⟩
 
-def price : EarlyPrice := ⟨3, 39, 10, 204306776929337/321580603277312, 16556/27591, ![1561589794960, 243937832004, 47800053000, 2451307950], 1046299348056105⟩
+def price : EarlyPrice := ⟨3, 39, 10, 204306776929337/321580603277312, 16556/27591, ![1561589794960, 243937832004, 47800053000, 2451307950], 1046560922893120⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -3983,10 +3983,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 385979
+  physicalFloor := 385913
   seedFloor := 40
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1110
@@ -4017,7 +4017,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1121⟩
     · exact ⟨_, Physical.cover1122⟩
 
-def price : EarlyPrice := ⟨3, 40, 10, 124575035913415625701507/187898163038044853108736, 64853/105504, ![1423674991488, 187118517170, 33835509888, 1691791582], 873687683284398⟩
+def price : EarlyPrice := ⟨3, 40, 10, 124575035913415625701507/187898163038044853108736, 64853/105504, ![1423674991488, 187118517170, 33835509888, 1691791582], 873906105205220⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4053,10 +4053,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 8
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank707
@@ -4074,18 +4074,18 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover708⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover712⟩
     · exact ⟨_, Physical.cover714⟩
     · exact ⟨_, Physical.cover713⟩
     · exact ⟨_, Physical.cover715⟩
     · exact ⟨_, Physical.cover716⟩
 
-def price : EarlyPrice := ⟨3, 8, 9, 104834302863143/111471019163648, 240884/289311, ![1388652020028, 370308301857, 9369365460, 2342360930], 8867219286289252⟩
+def price : EarlyPrice := ⟨3, 8, 9, 104834302863143/111471019163648, 240884/289311, ![1388652020028, 370308301857, 9369365460, 2342360930], 8869436091110825⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4121,10 +4121,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 9
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank717
@@ -4143,19 +4143,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover718⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover727⟩
     · exact ⟨_, Physical.cover728⟩
     · exact ⟨_, Physical.cover729⟩
 
-def price : EarlyPrice := ⟨3, 9, 10, 1063804334981413/1119185815994368, 1003554137149399578823019/1245186078588767953747968, ![2147772408353, 495622407115, 10540535390, 2342360930], 8787192329703230⟩
+def price : EarlyPrice := ⟨3, 9, 10, 1063804334981413/1119185815994368, 1003554137149399578823019/1245186078588767953747968, ![2147772408353, 495622407115, 10540535390, 2342360930], 8789389127785656⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4191,10 +4191,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 10
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank730
@@ -4212,18 +4212,18 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover734⟩
     · exact ⟨_, Physical.cover735⟩
     · exact ⟨_, Physical.cover736⟩
     · exact ⟨_, Physical.cover737⟩
     · exact ⟨_, Physical.cover738⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 10, 9, 102834899920315/111960540577792, 351067/432270, ![4137230823231, 851670549637, 11742829758, 2348586474], 10931403868289327⟩
+def price : EarlyPrice := ⟨3, 10, 9, 102834899920315/111960540577792, 351067/432270, ![4137230823231, 851670549637, 11742829758, 2348586474], 10934136719256400⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4270,10 +4270,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 11
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank740
@@ -4292,19 +4292,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover741⟩
     · exact ⟨_, Physical.cover742⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover747⟩
     · exact ⟨_, Physical.cover750⟩
     · exact ⟨_, Physical.cover748⟩
     · exact ⟨_, Physical.cover749⟩
 
-def price : EarlyPrice := ⟨3, 11, 10, 283231293769073/303538242584576, 5720745505439882549025/7632651725984358465536, ![8947073450224, 1659064781394, 12882872240, 2342360930], 14461870963149186⟩
+def price : EarlyPrice := ⟨3, 11, 10, 283231293769073/303538242584576, 5720745505439882549025/7632651725984358465536, ![8947073450224, 1659064781394, 12882872240, 2342360930], 14465486430889974⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4340,10 +4340,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 12
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank751
@@ -4362,19 +4362,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover758⟩
     · exact ⟨_, Physical.cover759⟩
     · exact ⟨_, Physical.cover760⟩
     · exact ⟨_, Physical.cover761⟩
 
-def price : EarlyPrice := ⟨3, 12, 10, 3381312064199997649102957/3779842350832107508989952, 1251277/1502611, ![4339855538277, 752357515573, 14054042170, 2342360930], 9330414569784417⟩
+def price : EarlyPrice := ⟨3, 12, 10, 3381312064199997649102957/3779842350832107508989952, 1251277/1502611, ![4339855538277, 752357515573, 14054042170, 2342360930], 9332747173426864⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4410,10 +4410,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 13
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank762
@@ -4432,19 +4432,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover764⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover768⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover775⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨3, 13, 10, 40866712431495041994579233/44383594408341465687130112, 338929/437857, ![4569278363190, 734515083987, 15387074820, 2367263106], 8561430781605200⟩
+def price : EarlyPrice := ⟨3, 13, 10, 40866712431495041994579233/44383594408341465687130112, 338929/437857, ![4569278363190, 734515083987, 15387074820, 2367263106], 8563571139300602⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4480,10 +4480,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 1
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank640
@@ -4503,16 +4503,16 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i
     · exact ⟨_, Physical.cover640⟩
     · exact ⟨_, Physical.cover641⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover644⟩
     · exact ⟨_, Physical.cover646⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover647⟩
     · exact ⟨_, Physical.cover648⟩
     · exact ⟨_, Physical.cover651⟩
 
-def price : EarlyPrice := ⟨3, 1, 9, 2320287954989047/2329492546650112, 297794/366421, ![149341654152, 301109722477, 667690452, 1335379188], 11075098983657405⟩
+def price : EarlyPrice := ⟨3, 1, 9, 2320287954989047/2329492546650112, 297794/366421, ![149341654152, 301109722477, 667690452, 1335379188], 11077867758403320⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4548,10 +4548,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 3
   slopeFloor := 1
-  physicalFloor := 386273
+  physicalFloor := 386207
   seedFloor := 2
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank652
@@ -4570,19 +4570,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover653⟩
     · exact ⟨_, Physical.cover654⟩
     · exact ⟨_, Physical.cover655⟩
     · exact ⟨_, Physical.cover657⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover659⟩
     · exact ⟨_, Physical.cover661⟩
     · exact ⟨_, Physical.cover663⟩
     · exact ⟨_, Physical.cover664⟩
 
-def price : EarlyPrice := ⟨3, 3, 10, 320220676290181/324168073609216, 580962/713867, ![923788933483, 628636296262, 3513521830, 2342360930], 13508539388765422⟩
+def price : EarlyPrice := ⟨3, 3, 10, 320220676290181/324168073609216, 580962/713867, ![923788933483, 628636296262, 3513521830, 2342360930], 13511916523612614⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4618,10 +4618,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 515031
+  physicalFloor := 514943
   seedFloor := 1
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1206
@@ -4640,19 +4640,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1212⟩
     · exact ⟨_, Physical.cover1213⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1217⟩
     · exact ⟨_, Physical.cover1218⟩
 
-def price : EarlyPrice := ⟨4, 1, 10, 88159310106719/92799273795584, 21025/25213, ![104986152540, 317878178976, 981120374, 2472309630], 2769344246723246⟩
+def price : EarlyPrice := ⟨4, 1, 10, 88159310106719/92799273795584, 21025/25213, ![104986152540, 317878178976, 981120374, 2472309630], 2770036582784927⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4688,10 +4688,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 515031
+  physicalFloor := 514943
   seedFloor := 2
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1219
@@ -4710,17 +4710,17 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
     · exact ⟨_, Physical.cover1219⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1222⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1224⟩
     · exact ⟨_, Physical.cover1225⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨4, 3, 9, 790074171108271/806171837464576, 165659/207504, ![399704546709, 412465969311, 3518190962, 3518196990], 2838359312697056⟩
+def price : EarlyPrice := ⟨4, 3, 9, 790074171108271/806171837464576, 165659/207504, ![399704546709, 412465969311, 3518190962, 3518196990], 2839068902525231⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4756,10 +4756,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 515031
+  physicalFloor := 514943
   seedFloor := 4
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1231
@@ -4777,18 +4777,18 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1232⟩
     · exact ⟨_, Physical.cover1233⟩
     · exact ⟨_, Physical.cover1234⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1236⟩
     · exact ⟨_, Physical.cover1240⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1241⟩
     · exact ⟨_, Physical.cover1242⟩
 
-def price : EarlyPrice := ⟨4, 8, 9, 195355063389119/206088515354624, 85488478830147062273017/112591647784988261220352, ![3733785518190, 1411011335601, 9556130220, 3583564950], 5932357530467308⟩
+def price : EarlyPrice := ⟨4, 8, 9, 195355063389119/206088515354624, 85488478830147062273017/112591647784988261220352, ![3733785518190, 1411011335601, 9556130220, 3583564950], 5933840619849925⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4824,10 +4824,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 515031
+  physicalFloor := 514943
   seedFloor := 9
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1243
@@ -4847,18 +4847,18 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
     · exact ⟨_, Physical.cover1243⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1249⟩
     · exact ⟨_, Physical.cover1250⟩
     · exact ⟨_, Physical.cover1254⟩
     · exact ⟨_, Physical.cover1253⟩
     · exact ⟨_, Physical.cover1255⟩
 
-def price : EarlyPrice := ⟨4, 15, 10, 634650699761993/713582358560768, 18445/22959, ![5708046837555, 1161931726560, 14871134460, 2974242180], 5167000516323300⟩
+def price : EarlyPrice := ⟨4, 15, 10, 634650699761993/713582358560768, 18445/22959, ![5708046837555, 1161931726560, 14871134460, 2974242180], 5168292266452381⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4894,10 +4894,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 515031
+  physicalFloor := 514943
   seedFloor := 16
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1258
@@ -4915,18 +4915,18 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1263⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1266⟩
     · exact ⟨_, Physical.cover1267⟩
 
-def price : EarlyPrice := ⟨4, 25, 9, 7135471118425248354499969/8753770194357534005919744, 53774/73497, ![47707689658288, 5813385035942, 24824125744, 2978911320], 15967783190128462⟩
+def price : EarlyPrice := ⟨4, 25, 9, 7135471118425248354499969/8753770194357534005919744, 53774/73497, ![47707689658288, 5813385035942, 24824125744, 2978911320], 15971775135925995⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -4962,10 +4962,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 515031
+  physicalFloor := 514943
   seedFloor := 26
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1274
@@ -4984,19 +4984,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1283⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨4, 29, 10, 205553836084343/277208983666688, 16168523138698766541061/25463799618006350299136, ![25146183765606, 2703201545181, 35543632950, 3676947750], 6462166323273275⟩
+def price : EarlyPrice := ⟨4, 29, 10, 205553836084343/277208983666688, 16168523138698766541061/25463799618006350299136, ![25146183765606, 2703201545181, 35543632950, 3676947750], 6463781864854094⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5032,10 +5032,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 515031
+  physicalFloor := 514943
   seedFloor := 30
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1286
@@ -5054,19 +5054,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1293⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1296⟩
 
-def price : EarlyPrice := ⟨4, 33, 10, 65439026731387/95439192850432, 30281/43672, ![9219730914816, 954069248268, 32716483072, 2974242180], 2671174079020074⟩
+def price : EarlyPrice := ⟨4, 33, 10, 65439026731387/95439192850432, 30281/43672, ![9219730914816, 954069248268, 32716483072, 2974242180], 2671841872539830⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5113,10 +5113,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 514639
+  physicalFloor := 514551
   seedFloor := 34
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1299
@@ -5147,7 +5147,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1308⟩
     · exact ⟨_, Physical.cover1307⟩
 
-def price : EarlyPrice := ⟨4, 37, 10, 451378310882693570501139/645490645755468210765824, 108281/159664, ![2374936527678, 321670724707, 44197052380, 3583564950], 1329479325067766⟩
+def price : EarlyPrice := ⟨4, 37, 10, 451378310882693570501139/645490645755468210765824, 108281/159664, ![2374936527678, 321670724707, 44197052380, 3583564950], 1329811694899033⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5183,10 +5183,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 514639
+  physicalFloor := 514551
   seedFloor := 38
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1310
@@ -5217,7 +5217,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1319⟩
     · exact ⟨_, Physical.cover1320⟩
 
-def price : EarlyPrice := ⟨4, 40, 10, 207628664826943/308328559280128, 20771628925065468883475/31501853977810772688896, ![1601630474496, 259573824300, 40699106880, 3052450275], 1008957023947794⟩
+def price : EarlyPrice := ⟨4, 40, 10, 207628664826943/308328559280128, 20771628925065468883475/31501853977810772688896, ![1601630474496, 259573824300, 40699106880, 3052450275], 1009209263203781⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5253,10 +5253,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 514639
+  physicalFloor := 514551
   seedFloor := 41
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1321
@@ -5287,7 +5287,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1332⟩
     · exact ⟨_, Physical.cover1331⟩
 
-def price : EarlyPrice := ⟨4, 44, 10, 329992582573/498262867968, 22001/32832, ![1566042472342, 261319217331, 43621971484, 2974242180], 1002835157223128⟩
+def price : EarlyPrice := ⟨4, 44, 10, 329992582573/498262867968, 22001/32832, ![1566042472342, 261319217331, 43621971484, 2974242180], 1003085866012434⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5323,10 +5323,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 514639
+  physicalFloor := 514551
   seedFloor := 45
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1334
@@ -5357,7 +5357,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1343⟩
     · exact ⟨_, Physical.cover1344⟩
 
-def price : EarlyPrice := ⟨4, 48, 10, 22452619200893/35354809991168, 11085/16178, ![1708409953196, 245859781028, 40602610996, 2537677590], 901791226057692⟩
+def price : EarlyPrice := ⟨4, 48, 10, 22452619200893/35354809991168, 11085/16178, ![1708409953196, 245859781028, 40602610996, 2537677590], 902016673864207⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5393,10 +5393,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 514639
+  physicalFloor := 514551
   seedFloor := 49
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1345
@@ -5427,7 +5427,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1356⟩
     · exact ⟨_, Physical.cover1355⟩
 
-def price : EarlyPrice := ⟨4, 52, 10, 59454035278367/89757247864832, 14096/23103, ![1462367892525, 235041705720, 43986161550, 2537677590], 840546290641692⟩
+def price : EarlyPrice := ⟨4, 52, 10, 59454035278367/89757247864832, 14096/23103, ![1462367892525, 235041705720, 43986161550, 2537677590], 840756427214353⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5463,10 +5463,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 4
   slopeFloor := 1
-  physicalFloor := 514639
+  physicalFloor := 514551
   seedFloor := 53
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1358
@@ -5497,7 +5497,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1367⟩
     · exact ⟨_, Physical.cover1368⟩
 
-def price : EarlyPrice := ⟨4, 56, 10, 164026061413517/263887008038912, 13796/22641, ![1244359194364, 179530514345, 32945264352, 1764934920], 706908671806125⟩
+def price : EarlyPrice := ⟨4, 56, 10, 164026061413517/263887008038912, 13796/22641, ![1244359194364, 179530514345, 32945264352, 1764934920], 707085398974077⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5533,10 +5533,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 5
   slopeFloor := 1
-  physicalFloor := 643299
+  physicalFloor := 643189
   seedFloor := 9
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1465
@@ -5565,7 +5565,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1474⟩
     · exact ⟨_, Physical.cover1475⟩
 
-def price : EarlyPrice := ⟨5, 15, 9, 700650059677183/811836299542528, 12372526266469390956091/16799725534384008200192, ![4999321719915, 1363646925586, 17917732650, 4778080460], 2974183999602261⟩
+def price : EarlyPrice := ⟨5, 15, 9, 700650059677183/811836299542528, 12372526266469390956091/16799725534384008200192, ![4999321719915, 1363646925586, 17917732650, 4778080460], 2974927545602162⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5601,10 +5601,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 5
   slopeFloor := 1
-  physicalFloor := 643299
+  physicalFloor := 643189
   seedFloor := 16
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1478
@@ -5635,7 +5635,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1487⟩
     · exact ⟨_, Physical.cover1488⟩
 
-def price : EarlyPrice := ⟨5, 25, 10, 63257559805863/83848025079808, 3526/4905, ![6505107678212, 1091578728184, 29862878540, 4778080460], 2741924216667929⟩
+def price : EarlyPrice := ⟨5, 25, 10, 63257559805863/83848025079808, 3526/4905, ![6505107678212, 1091578728184, 29862878540, 4778080460], 2742609697722096⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5671,10 +5671,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 5
   slopeFloor := 1
-  physicalFloor := 643299
+  physicalFloor := 643189
   seedFloor := 1
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1427
@@ -5703,7 +5703,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1435⟩
     · exact ⟨_, Physical.cover1438⟩
 
-def price : EarlyPrice := ⟨5, 1, 9, 431078796559469/436338409078784, 9982/12479, ![91608997680, 369956909655, 978189858, 3912734292], 1196690241378392⟩
+def price : EarlyPrice := ⟨5, 1, 9, 431078796559469/436338409078784, 9982/12479, ![91608997680, 369956909655, 978189858, 3912734292], 1196989413938737⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5739,10 +5739,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 5
   slopeFloor := 1
-  physicalFloor := 643299
+  physicalFloor := 643189
   seedFloor := 2
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1439
@@ -5773,7 +5773,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1449⟩
     · exact ⟨_, Physical.cover1451⟩
 
-def price : EarlyPrice := ⟨5, 3, 10, 282210927773843/292943600549888, 38336/46079, ![171032639726, 230708524405, 2052083514, 2736112524], 1058796185340470⟩
+def price : EarlyPrice := ⟨5, 3, 10, 282210927773843/292943600549888, 38336/46079, ![171032639726, 230708524405, 2052083514, 2736112524], 1059060884386806⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5809,10 +5809,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 5
   slopeFloor := 1
-  physicalFloor := 643789
+  physicalFloor := 643679
   seedFloor := 4
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1452
@@ -5831,19 +5831,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1456⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨5, 8, 10, 745756168574597/848690268864512, 87553/109224, ![821873890110, 421770621310, 7931276808, 3965651144], 1461039327890192⟩
+def price : EarlyPrice := ⟨5, 8, 10, 745756168574597/848690268864512, 87553/109224, ![821873890110, 421770621310, 7931276808, 3965651144], 1461404587722165⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5879,10 +5879,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 5
   slopeFloor := 1
-  physicalFloor := 643789
+  physicalFloor := 643679
   seedFloor := 41
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1510
@@ -5901,19 +5901,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1521⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨5, 56, 10, 44809862592617762930887/73780518486195018137600, 12189/26990, ![7281252048928, 655990938956, 38218249784, 2729887012], 1817056158430414⟩
+def price : EarlyPrice := ⟨5, 56, 10, 44809862592617762930887/73780518486195018137600, 12189/26990, ![7281252048928, 655990938956, 38218249784, 2729887012], 1817510422470022⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -5960,10 +5960,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 6
   slopeFloor := 1
-  physicalFloor := 772547
+  physicalFloor := 772415
   seedFloor := 1
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1557
@@ -5982,19 +5982,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1558⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1560⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1562⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨6, 1, 10, 539176990642637/546585624707072, 56273/70344, ![72154536777, 364282466330, 991419156, 4957060108], 674951070756829⟩
+def price : EarlyPrice := ⟨6, 1, 10, 539176990642637/546585624707072, 56273/70344, ![72154536777, 364282466330, 991419156, 4957060108], 675119808524519⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6030,10 +6030,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 6
   slopeFloor := 1
-  physicalFloor := 771959
+  physicalFloor := 771827
   seedFloor := 2
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1570
@@ -6064,7 +6064,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1581⟩
     · exact ⟨_, Physical.cover1582⟩
 
-def price : EarlyPrice := ⟨6, 3, 10, 59908561830197/61959424704512, 14345/18606, ![216462126803, 371307151352, 2974237084, 4957060108], 747992901978189⟩
+def price : EarlyPrice := ⟨6, 3, 10, 59908561830197/61959424704512, 14345/18606, ![216462126803, 371307151352, 2974237084, 4957060108], 748179900203684⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6100,10 +6100,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 6
   slopeFloor := 1
-  physicalFloor := 771959
+  physicalFloor := 771827
   seedFloor := 4
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1583
@@ -6134,7 +6134,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1592⟩
     · exact ⟨_, Physical.cover1595⟩
 
-def price : EarlyPrice := ⟨6, 8, 10, 26756061942193/29720943001600, 15581/18700, ![663176760792, 419404626172, 5447305500, 3404574250], 922803735530644⟩
+def price : EarlyPrice := ⟨6, 8, 10, 26756061942193/29720943001600, 15581/18700, ![663176760792, 419404626172, 5447305500, 3404574250], 923034436464527⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6170,10 +6170,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 6
   slopeFloor := 1
-  physicalFloor := 771959
+  physicalFloor := 771827
   seedFloor := 9
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1596
@@ -6204,7 +6204,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1607⟩
     · exact ⟨_, Physical.cover1608⟩
 
-def price : EarlyPrice := ⟨6, 15, 10, 492252986270093/582460551200768, 45160/58303, ![4901690504355, 1664309491829, 10482165420, 3494065916], 2282994108276612⟩
+def price : EarlyPrice := ⟨6, 15, 10, 492252986270093/582460551200768, 45160/58303, ![4901690504355, 1664309491829, 10482165420, 3494065916], 2283564856803682⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6240,10 +6240,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 6
   slopeFloor := 1
-  physicalFloor := 771959
+  physicalFloor := 771827
   seedFloor := 16
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1611
@@ -6274,7 +6274,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1619⟩
     · exact ⟨_, Physical.cover1620⟩
 
-def price : EarlyPrice := ⟨6, 25, 10, 50403705873899/69197348470784, 5653/7916, ![7535124077470, 1557738457671, 25436947030, 5087406665], 2469108784260077⟩
+def price : EarlyPrice := ⟨6, 25, 10, 50403705873899/69197348470784, 5653/7916, ![7535124077470, 1557738457671, 25436947030, 5087406665], 2469726061456143⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6310,10 +6310,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 6
   slopeFloor := 1
-  physicalFloor := 771959
+  physicalFloor := 771827
   seedFloor := 26
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1628
@@ -6344,7 +6344,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1638⟩
     · exact ⟨_, Physical.cover1637⟩
 
-def price : EarlyPrice := ⟨6, 40, 10, 200600843561437/284516839063552, 34381590828488638379633/53648125586449421565952, ![8220099002496, 1108353992546, 32963942016, 4120507578], 2223097539616331⟩
+def price : EarlyPrice := ⟨6, 40, 10, 200600843561437/284516839063552, 34381590828488638379633/53648125586449421565952, ![8220099002496, 1108353992546, 32963942016, 4120507578], 2223653314001236⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6380,10 +6380,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 6
   slopeFloor := 1
-  physicalFloor := 772547
+  physicalFloor := 772415
   seedFloor := 41
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1643
@@ -6402,19 +6402,19 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
   · intro i; fin_cases i <;> decide +kernel
   · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
   · intro i; fin_cases i
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
     · exact ⟨_, Physical.cover1644⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
-    · exact ⟨[2308,2309,2310,2311,2312,2313], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
+    · exact ⟨[2330,2331,2332,2333,2334,2335], ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), ⟨by decide, by decide, _root_.Research6969.PhysicalWindow.triangular_of_fast _ _ _ (by decide +kernel), rfl⟩⟩⟩⟩⟩⟩⟩
 
-def price : EarlyPrice := ⟨6, 56, 10, 182977965457373/280880394272768, 11125/16066, ![5040865127012, 563600590597, 32945264352, 2941552152], 1473346405253630⟩
+def price : EarlyPrice := ⟨6, 56, 10, 182977965457373/280880394272768, 11125/16066, ![5040865127012, 563600590597, 32945264352, 2941552152], 1473714741854944⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6450,10 +6450,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 7
   slopeFloor := 1
-  physicalFloor := 900619
+  physicalFloor := 900465
   seedFloor := 1
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1685
@@ -6484,7 +6484,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1694⟩
     · exact ⟨_, Physical.cover1695⟩
 
-def price : EarlyPrice := ⟨7, 1, 10, 98597191615/100526718976, 7949/9936, ![50675215086, 307528899562, 1017488655, 6104882245], 430219887017309⟩
+def price : EarlyPrice := ⟨7, 1, 10, 98597191615/100526718976, 7949/9936, ![50675215086, 307528899562, 1017488655, 6104882245], 430327441989064⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6520,10 +6520,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 7
   slopeFloor := 1
-  physicalFloor := 900619
+  physicalFloor := 900465
   seedFloor := 2
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1696
@@ -6552,7 +6552,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1704⟩
     · exact ⟨_, Physical.cover1705⟩
 
-def price : EarlyPrice := ⟨7, 3, 9, 37819369768819/40000892698624, 41273/51480, ![152029272486, 312750910747, 2537673242, 5075339962], 483380265004276⟩
+def price : EarlyPrice := ⟨7, 3, 9, 37819369768819/40000892698624, 41273/51480, ![152029272486, 312750910747, 2537673242, 5075339962], 483501110070528⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6588,10 +6588,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 7
   slopeFloor := 1
-  physicalFloor := 900619
+  physicalFloor := 900465
   seedFloor := 4
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1706
@@ -6622,7 +6622,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1714⟩
     · exact ⟨_, Physical.cover1716⟩
 
-def price : EarlyPrice := ⟨7, 8, 10, 7217424508937498372725315/8171912338142894644789248, 98470/122997, ![832914800172, 633468093132, 6592796028, 4944604434], 826197504156308⟩
+def price : EarlyPrice := ⟨7, 8, 10, 7217424508937498372725315/8171912338142894644789248, 98470/122997, ![832914800172, 633468093132, 6592796028, 4944604434], 826404053532348⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6658,10 +6658,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 7
   slopeFloor := 1
-  physicalFloor := 900619
+  physicalFloor := 900465
   seedFloor := 9
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1717
@@ -6690,7 +6690,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1724⟩
     · exact ⟨_, Physical.cover1726⟩
 
-def price : EarlyPrice := ⟨7, 15, 9, 5058437678093/6136500584448, 16945/25272, ![12317308936245, 4951983933993, 10213691250, 4085485250], 4215154100686744⟩
+def price : EarlyPrice := ⟨7, 15, 9, 5058437678093/6136500584448, 16945/25272, ![12317308936245, 4951983933993, 10213691250, 4085485250], 4216207889211916⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6726,10 +6726,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 7
   slopeFloor := 1
-  physicalFloor := 900619
+  physicalFloor := 900465
   seedFloor := 16
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1727
@@ -6760,7 +6760,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1736⟩
     · exact ⟨_, Physical.cover1737⟩
 
-def price : EarlyPrice := ⟨7, 25, 10, 6052217274973/8321864040448, 8248/11305, ![4645759259878, 1148709579611, 21147198028, 5075339962], 1626566585763846⟩
+def price : EarlyPrice := ⟨7, 25, 10, 6052217274973/8321864040448, 8248/11305, ![4645759259878, 1148709579611, 21147198028, 5075339962], 1626973227410287⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6808,10 +6808,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 7
   slopeFloor := 1
-  physicalFloor := 900619
+  physicalFloor := 900465
   seedFloor := 26
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1738
@@ -6842,7 +6842,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1748⟩
     · exact ⟨_, Physical.cover1746⟩
 
-def price : EarlyPrice := ⟨7, 40, 10, 44083624858637/61566059282432, 19357/28172, ![22961875808064, 3511089970265, 23532332544, 3529859256], 4459253244284812⟩
+def price : EarlyPrice := ⟨7, 40, 10, 44083624858637/61566059282432, 19357/28172, ![22961875808064, 3511089970265, 23532332544, 3529859256], 4460368057595884⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -6878,10 +6878,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 7
   slopeFloor := 1
-  physicalFloor := 900619
+  physicalFloor := 900465
   seedFloor := 41
 
-theorem sources : plan.Sources 2308 (Band.near).last := by
+theorem sources : plan.Sources 2330 (Band.near).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank1749
@@ -6912,7 +6912,7 @@ theorem sources : plan.Sources 2308 (Band.near).last := by
     · exact ⟨_, Physical.cover1759⟩
     · exact ⟨_, Physical.cover1758⟩
 
-def price : EarlyPrice := ⟨7, 56, 10, 1360503545473632727635065/2070476470749970103795712, 75725/123822, ![20077306027064, 2244664952574, 39133396016, 4192875148], 3490991259973785⟩
+def price : EarlyPrice := ⟨7, 56, 10, 1360503545473632727635065/2070476470749970103795712, 75725/123822, ![20077306027064, 2244664952574, 39133396016, 4192875148], 3491864007788779⟩
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩

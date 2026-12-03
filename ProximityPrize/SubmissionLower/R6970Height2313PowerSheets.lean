@@ -23,7 +23,7 @@ def entry (e a off lower wt:ℕ):Case:=
   e,a,e-off,wt,lower⟩
 
 theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ}
-    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) lastHeight firstHeight ends) (start:2308≤firstHeight) (finish:lastHeight≤2557)
+    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) lastHeight firstHeight ends) (start:2330≤firstHeight) (finish:lastHeight≤2579)
     (ep:0<e) (many:2*a-1<e-off) {h} {D:PoleData h} (Crt:CRTLift D) (word:I→L)
     (lo:firstHeight≤h) (hi:h≤lastHeight) (S:Finset Surface) (has:S.Nonempty) (geo:∀q∈S,Parent q)
     (pass:∀q∈S,TerminalBanks.Pass Crt word A Research6969.SpreadCatalogue.shape q)
@@ -59,14 +59,14 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ
     by change 4184<K1.p;decide⟩
   obtain ⟨l,r,first,lh,hr,rhi,pos⟩:=PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B*(131071-l)≤b.N := by
-    change 4184*(131071-l)≤3000*179730
+    change 4184*(131071-l)≤3000*179720
     exact (Nat.mul_le_mul_left 4184 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow:b.shape.J<131071-r:=by change 900<131071-r;omega
   have fits:TerminalBanks.inside b.shape Research6969.SpreadCatalogue.shape:=by
     change 0<3000 ∧ 4184≤4184 ∧ 900≤900 ∧ 530820≤530820
     decide
-  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179730<K1.p;decide)
-    (by change 0<3000*179730;decide) rank (by change 265410+265410≤530820;decide)
+  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179720<K1.p;decide)
+    (by change 0<3000*179720;decide) rank (by change 265410+265410≤530820;decide)
     ep pos Crt word fits geo pass whole degree gp grade native physical weight seed pts velocity n many ?_
   intro y hy
   obtain ⟨z,hz,rfl⟩:=mem_image.mp hy
@@ -85,9 +85,9 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ
   rwa [lifted,lifted] at law
 
 theorem prohibit {e a off lower wt:ℕ} {ends:List ℕ}
-    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) 2313 2308 ends)
+    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) 2335 2330 ends)
     (ep:0<e) (many:2*a-1<e-off) {h} {D:PoleData h} (Crt:CRTLift D) (word:I→L)
-    (lo:2308≤h) (hi:h≤2313) (S:Finset Surface) (has:S.Nonempty) (geo:∀q∈S,Parent q)
+    (lo:2330≤h) (hi:h≤2335) (S:Finset Surface) (has:S.Nonempty) (geo:∀q∈S,Parent q)
     (pass:∀q∈S,TerminalBanks.Pass Crt word A Research6969.SpreadCatalogue.shape q)
     {f:Equation} (whole:ProjectedProduct S f) (degree:e≤f.natDegree)
     {G:Pade.Row SeedField} (native:PadeNativeQuotient.Native G) (gp:G.primitive) (grade:G.graphDegree=a)

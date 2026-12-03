@@ -894,7 +894,7 @@ theorem surplus : Surplus 179730 source 253996 := by
   rw [hT, hQ, hV]
   exact (by decide : 262144*253996+131071*667280 < 62*179730*13824+228784)
 
-private def allowance : ℕ → ℕ → ℕ
+def allowance : ℕ → ℕ → ℕ
   | 14, 49 => 113
   | 15, 47 => 125
   | 15, 48 => 123
@@ -1031,7 +1031,7 @@ private def allowance : ℕ → ℕ → ℕ
   | 84, 0 => 4
   | q, u => nominal q u
 
-private theorem bound (q u : ℕ) : (CJ0.blockMatrix source q ((u : ℤ)-26)).rank ≤ allowance q u := by
+theorem bound (q u : ℕ) : (CJ0.blockMatrix source q ((u : ℤ)-26)).rank ≤ allowance q u := by
   unfold allowance
   split
   · exact (Beyond70Slice.block_rank_le_slices_nat source native_shape 14 49 (by decide)).trans (by decide +kernel)

@@ -47,10 +47,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307912
+  physicalFloor := 307868
   seedFloor := 13
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank498
@@ -79,7 +79,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, Physical.cover506⟩
     · exact ⟨_, Physical.cover507⟩
 
-def price : NormalPrice := ⟨13, 6225506901011179/6663225626066944, 860115/1048102, ![2684999032200, 223153223640, 7309113450, 562249500], 17254611247749744⟩
+def price : NormalPrice := ⟨13, 6225506901011179/6663225626066944, 860115/1048102, ![2684999032200, 223153223640, 7309113450, 562249500], 17258924900561682⟩
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
     by decide +kernel, by decide +kernel, ?_⟩
@@ -112,10 +112,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307836
+  physicalFloor := 307792
   seedFloor := 14
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank487
@@ -146,7 +146,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, Physical.cover496⟩
     · exact ⟨_, Physical.cover497⟩
 
-def price : NormalPrice := ⟨14, 200918836244299/220319602180096, 865721/1039665, ![2891536847640, 224431001768, 9347570232, 667695600], 16664588119877961⟩
+def price : NormalPrice := ⟨14, 200918836244299/220319602180096, 865721/1039665, ![2891536847640, 224431001768, 9347570232, 667695600], 16668754266907931⟩
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
     by decide +kernel, by decide +kernel, ?_⟩
@@ -179,10 +179,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307754
+  physicalFloor := 307710
   seedFloor := 15
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank476
@@ -213,7 +213,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, Physical.cover485⟩
     · exact ⟨_, Physical.cover486⟩
 
-def price : NormalPrice := ⟨15, 5563322728555097/6068387176251392, 198119/238634, ![3098075193900, 225708783180, 10015253820, 667695600], 14949526028609773⟩
+def price : NormalPrice := ⟨15, 5563322728555097/6068387176251392, 198119/238634, ![3098075193900, 225708783180, 10015253820, 667695600], 14953263410116926⟩
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
     by decide +kernel, by decide +kernel, ?_⟩
@@ -246,10 +246,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307664
+  physicalFloor := 307620
   seedFloor := 16
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank465
@@ -280,7 +280,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, Physical.cover474⟩
     · exact ⟨_, Physical.cover475⟩
 
-def price : NormalPrice := ⟨16, 2493245173832569/2762614100721664, 261373280092821131207941/316125164402176917372928, ![3304613540160, 226986564592, 10682937408, 667695600], 13268884849188488⟩
+def price : NormalPrice := ⟨16, 2493245173832569/2762614100721664, 261373280092821131207941/316125164402176917372928, ![3304613540160, 226986564592, 10682937408, 667695600], 13272202070400786⟩
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
     by decide +kernel, by decide +kernel, ?_⟩
@@ -313,10 +313,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307566
+  physicalFloor := 307522
   seedFloor := 17
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank454
@@ -347,7 +347,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, Physical.cover463⟩
     · exact ⟨_, Physical.cover464⟩
 
-def price : NormalPrice := ⟨17, 1746890482697078306266547/1960804737984294889193472, 48379/60249, ![3511151355600, 228264342720, 11350619280, 667695600], 11655159682270253⟩
+def price : NormalPrice := ⟨17, 1746890482697078306266547/1960804737984294889193472, 48379/60249, ![3511151355600, 228264342720, 11350619280, 667695600], 11658073472190821⟩
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
     by decide +kernel, by decide +kernel, ?_⟩
@@ -380,10 +380,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307462
+  physicalFloor := 307418
   seedFloor := 18
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact Physical.rank443
@@ -414,7 +414,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, Physical.cover453⟩
     · exact ⟨_, Physical.cover452⟩
 
-def price : NormalPrice := ⟨18, 3873805721900947/4479890187354112, 464054/576549, ![3717689701860, 229542124132, 12018302868, 667695600], 10354916837205900⟩
+def price : NormalPrice := ⟨18, 3873805721900947/4479890187354112, 464054/576549, ![3717689701860, 229542124132, 12018302868, 667695600], 10357505566415202⟩
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
     by decide +kernel, by decide +kernel, ?_⟩
@@ -468,19 +468,19 @@ theorem of_rank_pointwise_with_grades {u del} {M : Model u del} {Γ} (F : Family
     (mainValid : main.Valid) (mainPrice : mp.Valid main Band.near)
     {first extra low floor : ℕ} {outer : P1_7.Bank}
     {lossCap : ℕ}
-    (mainSource : main.Sources first 2313 outer extra 2 low floor)
+    (mainSource : main.Sources first 2335 outer extra 2 low floor)
     {rescue : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan} {rp : Research6970.Height2313.Lower6960.Prefix6969Rescue.TransferPrice}
-    (rescueSource : rescue.Sources first 2313) (rescuePrice : rp.Valid rescue)
+    (rescueSource : rescue.Sources first 2335) (rescuePrice : rp.Valid rescue)
     (mainBill : Prefix6969Main.RankBill.Pointwise main mp .near lossCap)
     {m r : JointLedger.Book} (checked : RankBoundedNormalBounds main mp rescue rp m r lossCap)
     (firstPos : 0 < first)
-    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G rescue.primeShape)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179720 M.overhead.toNat 10-1)) G)
     (mainDegree : 2 ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
     (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw)
@@ -551,22 +551,22 @@ open _root_.Research6969
 open _root_.Research6969.PhysicalWindow
 
 def head : Request :=
-  ⟨_root_.Research6969.TransitionBanks.bank154 9594,12,3,2,437023,4⟩
+  ⟨_root_.Research6969.TransitionBanks.bank154 9594,12,3,2,436957,4⟩
 
-private theorem headAt2308 : (Triangular head) 2308 2308 :=
+private theorem headAt2308 : (Triangular head) 2330 2330 :=
   triangular_of_fast _ _ _ (by decide +kernel)
-private theorem headAt2309 : (Triangular head) 2309 2309 :=
+private theorem headAt2309 : (Triangular head) 2331 2331 :=
   triangular_of_fast _ _ _ (by decide +kernel)
-private theorem headAt2310 : (Triangular head) 2310 2310 :=
+private theorem headAt2310 : (Triangular head) 2332 2332 :=
   triangular_of_fast _ _ _ (by decide +kernel)
-private theorem headAt2311 : (Triangular head) 2311 2311 :=
+private theorem headAt2311 : (Triangular head) 2333 2333 :=
   triangular_of_fast _ _ _ (by decide +kernel)
-private theorem headAt2312 : (Triangular head) 2312 2312 :=
+private theorem headAt2312 : (Triangular head) 2334 2334 :=
   triangular_of_fast _ _ _ (by decide +kernel)
-private theorem headAt2313 : (Triangular head) 2313 2313 :=
+private theorem headAt2313 : (Triangular head) 2335 2335 :=
   triangular_of_fast _ _ _ (by decide +kernel)
 
-private theorem headCover : (Cover (Triangular head) 2313 2308 [2308, 2309, 2310, 2311, 2312, 2313]) :=
+private theorem headCover : (Cover (Triangular head) 2335 2330 [2330, 2331, 2332, 2333, 2334, 2335]) :=
   ⟨by decide, by decide, headAt2308, by decide, by decide, headAt2309, by decide, by decide, headAt2310, by decide, by decide, headAt2311, by decide, by decide, headAt2312, by decide, by decide, headAt2313, rfl⟩
 
 def plan : Plan where
@@ -612,7 +612,7 @@ theorem valid : plan.Valid := by
 
 
 theorem sources (U : ℕ) (hU : 9594 ≤ U) :
-    plan.Sources 2308 (Band.near).last (_root_.Research6969.TransitionBanks.bank154 U) 128659 2 3 308364 := by
+    plan.Sources 2330 (Band.near).last (_root_.Research6969.TransitionBanks.bank154 U) 128637 2 3 308320 := by
   refine {
     free := ?_
     rank := _root_.Research6969.TransitionBanks.rank154 9594
@@ -658,7 +658,7 @@ theorem sources (U : ℕ) (hU : 9594 ≤ U) :
   · unfold HelperSource.WidthGuard; decide +kernel
 
 def price : Pricing :=
-  ⟨3270857999921527/6181851246886912, 9337228786227734231711581/12663265364600944235380736, [381098484, 328782945, 207908708, 124001601, 71600492, 30542722, 26305018, 26305018, 44985702, 44985702, 44985702, 43589491, 61840421, 48842348, 79791675, 89864953, 136100062, 34502067, 49828593, 29832851, 120318874, 206428075], [901570, 1044872, 1793342, 3150025, 5596030, 13377844, 15563750, 15563750, 9020939, 9020939, 9020939, 9314609, 6504813, 8293444, 4997709, 4419868, 2853978, 11820453, 8123069, 13700944, 3252919, 1805509], ![109576150771500, 1636310085680, 185785267500, 4976966070], 202542552327794479⟩
+  ⟨3270857999921527/6181851246886912, 9337228786227734231711581/12663265364600944235380736, [381098484, 328782945, 207908708, 124001601, 71600492, 30542722, 26305018, 26305018, 44985702, 44985702, 44985702, 43589491, 61840421, 48842348, 79791675, 89864953, 136100062, 34502067, 49828593, 29832851, 120318874, 206428075], [901769, 1045103, 1793738, 3150720, 5597265, 13380795, 15567183, 15567183, 9022929, 9022929, 9022929, 9316663, 6506248, 8295274, 4998811, 4420843, 2854608, 11823061, 8124861, 13703966, 3253637, 1805908], ![109576150771500, 1636310085680, 185785267500, 4976966070], 202593187965876428⟩
 
 theorem priced : price.Valid plan Band.near := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
@@ -732,57 +732,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src552 := _root_.Research6970.Height2313.Physical.src552
 private theorem rank552 : P3_7_1.BankOK src552.bank := _root_.Research6970.Height2313.Physical.rank552
-private theorem cover552 : Cover (Triangular src552) 2313 2308 _root_.Research6970.Height2313.Physical.ends552 :=
+private theorem cover552 : Cover (Triangular src552) 2335 2330 _root_.Research6970.Height2313.Physical.ends552 :=
   _root_.Research6970.Height2313.Physical.cover552
 
 private abbrev src553 := _root_.Research6970.Height2313.Physical.src553
 private theorem rank553 : P3_7_1.BankOK src553.bank := _root_.Research6970.Height2313.Physical.rank553
-private theorem cover553 : Cover (Triangular src553) 2313 2308 _root_.Research6970.Height2313.Physical.ends553 :=
+private theorem cover553 : Cover (Triangular src553) 2335 2330 _root_.Research6970.Height2313.Physical.ends553 :=
   _root_.Research6970.Height2313.Physical.cover553
 
 private abbrev src554 := _root_.Research6970.Height2313.Physical.src554
 private theorem rank554 : P3_7_1.BankOK src554.bank := _root_.Research6970.Height2313.Physical.rank554
-private theorem cover554 : Cover (Triangular src554) 2313 2308 _root_.Research6970.Height2313.Physical.ends554 :=
+private theorem cover554 : Cover (Triangular src554) 2335 2330 _root_.Research6970.Height2313.Physical.ends554 :=
   _root_.Research6970.Height2313.Physical.cover554
 
 private abbrev src555 := _root_.Research6970.Height2313.Physical.src555
 private theorem rank555 : P3_7_1.BankOK src555.bank := _root_.Research6970.Height2313.Physical.rank555
-private theorem cover555 : Cover (Triangular src555) 2313 2308 _root_.Research6970.Height2313.Physical.ends555 :=
+private theorem cover555 : Cover (Triangular src555) 2335 2330 _root_.Research6970.Height2313.Physical.ends555 :=
   _root_.Research6970.Height2313.Physical.cover555
 
 private abbrev src557 := _root_.Research6970.Height2313.Physical.src557
 private theorem rank557 : P3_7_1.BankOK src557.bank := _root_.Research6970.Height2313.Physical.rank557
-private theorem cover557 : Cover (Triangular src557) 2313 2308 _root_.Research6970.Height2313.Physical.ends557 :=
+private theorem cover557 : Cover (Triangular src557) 2335 2330 _root_.Research6970.Height2313.Physical.ends557 :=
   _root_.Research6970.Height2313.Physical.cover557
 
 private abbrev src556 := _root_.Research6970.Height2313.Physical.src556
 private theorem rank556 : P3_7_1.BankOK src556.bank := _root_.Research6970.Height2313.Physical.rank556
-private theorem cover556 : Cover (Triangular src556) 2313 2308 _root_.Research6970.Height2313.Physical.ends556 :=
+private theorem cover556 : Cover (Triangular src556) 2335 2330 _root_.Research6970.Height2313.Physical.ends556 :=
   _root_.Research6970.Height2313.Physical.cover556
 
 private abbrev src558 := _root_.Research6970.Height2313.Physical.src558
 private theorem rank558 : P3_7_1.BankOK src558.bank := _root_.Research6970.Height2313.Physical.rank558
-private theorem cover558 : Cover (Triangular src558) 2313 2308 _root_.Research6970.Height2313.Physical.ends558 :=
+private theorem cover558 : Cover (Triangular src558) 2335 2330 _root_.Research6970.Height2313.Physical.ends558 :=
   _root_.Research6970.Height2313.Physical.cover558
 
 private abbrev src559 := _root_.Research6970.Height2313.Physical.src559
 private theorem rank559 : P3_7_1.BankOK src559.bank := _root_.Research6970.Height2313.Physical.rank559
-private theorem cover559 : Cover (Triangular src559) 2313 2308 _root_.Research6970.Height2313.Physical.ends559 :=
+private theorem cover559 : Cover (Triangular src559) 2335 2330 _root_.Research6970.Height2313.Physical.ends559 :=
   _root_.Research6970.Height2313.Physical.cover559
 
 private abbrev src560 := _root_.Research6970.Height2313.Physical.src560
 private theorem rank560 : P3_7_1.BankOK src560.bank := _root_.Research6970.Height2313.Physical.rank560
-private theorem cover560 : Cover (Triangular src560) 2313 2308 _root_.Research6970.Height2313.Physical.ends560 :=
+private theorem cover560 : Cover (Triangular src560) 2335 2330 _root_.Research6970.Height2313.Physical.ends560 :=
   _root_.Research6970.Height2313.Physical.cover560
 
 private abbrev src561 := _root_.Research6970.Height2313.Physical.src561
 private theorem rank561 : P3_7_1.BankOK src561.bank := _root_.Research6970.Height2313.Physical.rank561
-private theorem cover561 : Cover (Triangular src561) 2313 2308 _root_.Research6970.Height2313.Physical.ends561 :=
+private theorem cover561 : Cover (Triangular src561) 2335 2330 _root_.Research6970.Height2313.Physical.ends561 :=
   _root_.Research6970.Height2313.Physical.cover561
 
 private abbrev src562 := _root_.Research6970.Height2313.Physical.src562
 private theorem rank562 : P3_7_1.BankOK src562.bank := _root_.Research6970.Height2313.Physical.rank562
-private theorem cover562 : Cover (Triangular src562) 2313 2308 _root_.Research6970.Height2313.Physical.ends562 :=
+private theorem cover562 : Cover (Triangular src562) 2335 2330 _root_.Research6970.Height2313.Physical.ends562 :=
   _root_.Research6970.Height2313.Physical.cover562
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -798,10 +798,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308209
+  physicalFloor := 308165
   seedFloor := 8
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank552
@@ -832,7 +832,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover561⟩
     · exact ⟨_, cover562⟩
 
-def price : TransferPrice := ⟨8, ![1652307831720, 216764319864, 4668896543, 562249500], 25581769669513138⟩
+def price : TransferPrice := ⟨8, ![1652307831720, 216764319864, 4668896543, 562249500], 25588165111930517⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -858,57 +858,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src596 := _root_.Research6970.Height2313.Physical.src596
 private theorem rank596 : P3_7_1.BankOK src596.bank := _root_.Research6970.Height2313.Physical.rank596
-private theorem cover596 : Cover (Triangular src596) 2313 2308 _root_.Research6970.Height2313.Physical.ends596 :=
+private theorem cover596 : Cover (Triangular src596) 2335 2330 _root_.Research6970.Height2313.Physical.ends596 :=
   _root_.Research6970.Height2313.Physical.cover596
 
 private abbrev src597 := _root_.Research6970.Height2313.Physical.src597
 private theorem rank597 : P3_7_1.BankOK src597.bank := _root_.Research6970.Height2313.Physical.rank597
-private theorem cover597 : Cover (Triangular src597) 2313 2308 _root_.Research6970.Height2313.Physical.ends597 :=
+private theorem cover597 : Cover (Triangular src597) 2335 2330 _root_.Research6970.Height2313.Physical.ends597 :=
   _root_.Research6970.Height2313.Physical.cover597
 
 private abbrev src598 := _root_.Research6970.Height2313.Physical.src598
 private theorem rank598 : P3_7_1.BankOK src598.bank := _root_.Research6970.Height2313.Physical.rank598
-private theorem cover598 : Cover (Triangular src598) 2313 2308 _root_.Research6970.Height2313.Physical.ends598 :=
+private theorem cover598 : Cover (Triangular src598) 2335 2330 _root_.Research6970.Height2313.Physical.ends598 :=
   _root_.Research6970.Height2313.Physical.cover598
 
 private abbrev src599 := _root_.Research6970.Height2313.Physical.src599
 private theorem rank599 : P3_7_1.BankOK src599.bank := _root_.Research6970.Height2313.Physical.rank599
-private theorem cover599 : Cover (Triangular src599) 2313 2308 _root_.Research6970.Height2313.Physical.ends599 :=
+private theorem cover599 : Cover (Triangular src599) 2335 2330 _root_.Research6970.Height2313.Physical.ends599 :=
   _root_.Research6970.Height2313.Physical.cover599
 
 private abbrev src601 := _root_.Research6970.Height2313.Physical.src601
 private theorem rank601 : P3_7_1.BankOK src601.bank := _root_.Research6970.Height2313.Physical.rank601
-private theorem cover601 : Cover (Triangular src601) 2313 2308 _root_.Research6970.Height2313.Physical.ends601 :=
+private theorem cover601 : Cover (Triangular src601) 2335 2330 _root_.Research6970.Height2313.Physical.ends601 :=
   _root_.Research6970.Height2313.Physical.cover601
 
 private abbrev src600 := _root_.Research6970.Height2313.Physical.src600
 private theorem rank600 : P3_7_1.BankOK src600.bank := _root_.Research6970.Height2313.Physical.rank600
-private theorem cover600 : Cover (Triangular src600) 2313 2308 _root_.Research6970.Height2313.Physical.ends600 :=
+private theorem cover600 : Cover (Triangular src600) 2335 2330 _root_.Research6970.Height2313.Physical.ends600 :=
   _root_.Research6970.Height2313.Physical.cover600
 
 private abbrev src602 := _root_.Research6970.Height2313.Physical.src602
 private theorem rank602 : P3_7_1.BankOK src602.bank := _root_.Research6970.Height2313.Physical.rank602
-private theorem cover602 : Cover (Triangular src602) 2313 2308 _root_.Research6970.Height2313.Physical.ends602 :=
+private theorem cover602 : Cover (Triangular src602) 2335 2330 _root_.Research6970.Height2313.Physical.ends602 :=
   _root_.Research6970.Height2313.Physical.cover602
 
 private abbrev src604 := _root_.Research6970.Height2313.Physical.src604
 private theorem rank604 : P3_7_1.BankOK src604.bank := _root_.Research6970.Height2313.Physical.rank604
-private theorem cover604 : Cover (Triangular src604) 2313 2308 _root_.Research6970.Height2313.Physical.ends604 :=
+private theorem cover604 : Cover (Triangular src604) 2335 2330 _root_.Research6970.Height2313.Physical.ends604 :=
   _root_.Research6970.Height2313.Physical.cover604
 
 private abbrev src605 := _root_.Research6970.Height2313.Physical.src605
 private theorem rank605 : P3_7_1.BankOK src605.bank := _root_.Research6970.Height2313.Physical.rank605
-private theorem cover605 : Cover (Triangular src605) 2313 2308 _root_.Research6970.Height2313.Physical.ends605 :=
+private theorem cover605 : Cover (Triangular src605) 2335 2330 _root_.Research6970.Height2313.Physical.ends605 :=
   _root_.Research6970.Height2313.Physical.cover605
 
 private abbrev src603 := _root_.Research6970.Height2313.Physical.src603
 private theorem rank603 : P3_7_1.BankOK src603.bank := _root_.Research6970.Height2313.Physical.rank603
-private theorem cover603 : Cover (Triangular src603) 2313 2308 _root_.Research6970.Height2313.Physical.ends603 :=
+private theorem cover603 : Cover (Triangular src603) 2335 2330 _root_.Research6970.Height2313.Physical.ends603 :=
   _root_.Research6970.Height2313.Physical.cover603
 
 private abbrev src606 := _root_.Research6970.Height2313.Physical.src606
 private theorem rank606 : P3_7_1.BankOK src606.bank := _root_.Research6970.Height2313.Physical.rank606
-private theorem cover606 : Cover (Triangular src606) 2313 2308 _root_.Research6970.Height2313.Physical.ends606 :=
+private theorem cover606 : Cover (Triangular src606) 2335 2330 _root_.Research6970.Height2313.Physical.ends606 :=
   _root_.Research6970.Height2313.Physical.cover606
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -924,10 +924,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308344
+  physicalFloor := 308300
   seedFloor := 4
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank596
@@ -958,7 +958,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover603⟩
     · exact ⟨_, cover606⟩
 
-def price : TransferPrice := ⟨4, ![907900461625, 236474205175, 5647548337, 651742500], 34068436498023103⟩
+def price : TransferPrice := ⟨4, ![907900461625, 236474205175, 5647548337, 651742500], 34076953607147609⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -984,57 +984,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src563 := _root_.Research6970.Height2313.Physical.src563
 private theorem rank563 : P3_7_1.BankOK src563.bank := _root_.Research6970.Height2313.Physical.rank563
-private theorem cover563 : Cover (Triangular src563) 2313 2308 _root_.Research6970.Height2313.Physical.ends563 :=
+private theorem cover563 : Cover (Triangular src563) 2335 2330 _root_.Research6970.Height2313.Physical.ends563 :=
   _root_.Research6970.Height2313.Physical.cover563
 
 private abbrev src564 := _root_.Research6970.Height2313.Physical.src564
 private theorem rank564 : P3_7_1.BankOK src564.bank := _root_.Research6970.Height2313.Physical.rank564
-private theorem cover564 : Cover (Triangular src564) 2313 2308 _root_.Research6970.Height2313.Physical.ends564 :=
+private theorem cover564 : Cover (Triangular src564) 2335 2330 _root_.Research6970.Height2313.Physical.ends564 :=
   _root_.Research6970.Height2313.Physical.cover564
 
 private abbrev src565 := _root_.Research6970.Height2313.Physical.src565
 private theorem rank565 : P3_7_1.BankOK src565.bank := _root_.Research6970.Height2313.Physical.rank565
-private theorem cover565 : Cover (Triangular src565) 2313 2308 _root_.Research6970.Height2313.Physical.ends565 :=
+private theorem cover565 : Cover (Triangular src565) 2335 2330 _root_.Research6970.Height2313.Physical.ends565 :=
   _root_.Research6970.Height2313.Physical.cover565
 
 private abbrev src566 := _root_.Research6970.Height2313.Physical.src566
 private theorem rank566 : P3_7_1.BankOK src566.bank := _root_.Research6970.Height2313.Physical.rank566
-private theorem cover566 : Cover (Triangular src566) 2313 2308 _root_.Research6970.Height2313.Physical.ends566 :=
+private theorem cover566 : Cover (Triangular src566) 2335 2330 _root_.Research6970.Height2313.Physical.ends566 :=
   _root_.Research6970.Height2313.Physical.cover566
 
 private abbrev src568 := _root_.Research6970.Height2313.Physical.src568
 private theorem rank568 : P3_7_1.BankOK src568.bank := _root_.Research6970.Height2313.Physical.rank568
-private theorem cover568 : Cover (Triangular src568) 2313 2308 _root_.Research6970.Height2313.Physical.ends568 :=
+private theorem cover568 : Cover (Triangular src568) 2335 2330 _root_.Research6970.Height2313.Physical.ends568 :=
   _root_.Research6970.Height2313.Physical.cover568
 
 private abbrev src567 := _root_.Research6970.Height2313.Physical.src567
 private theorem rank567 : P3_7_1.BankOK src567.bank := _root_.Research6970.Height2313.Physical.rank567
-private theorem cover567 : Cover (Triangular src567) 2313 2308 _root_.Research6970.Height2313.Physical.ends567 :=
+private theorem cover567 : Cover (Triangular src567) 2335 2330 _root_.Research6970.Height2313.Physical.ends567 :=
   _root_.Research6970.Height2313.Physical.cover567
 
 private abbrev src569 := _root_.Research6970.Height2313.Physical.src569
 private theorem rank569 : P3_7_1.BankOK src569.bank := _root_.Research6970.Height2313.Physical.rank569
-private theorem cover569 : Cover (Triangular src569) 2313 2308 _root_.Research6970.Height2313.Physical.ends569 :=
+private theorem cover569 : Cover (Triangular src569) 2335 2330 _root_.Research6970.Height2313.Physical.ends569 :=
   _root_.Research6970.Height2313.Physical.cover569
 
 private abbrev src570 := _root_.Research6970.Height2313.Physical.src570
 private theorem rank570 : P3_7_1.BankOK src570.bank := _root_.Research6970.Height2313.Physical.rank570
-private theorem cover570 : Cover (Triangular src570) 2313 2308 _root_.Research6970.Height2313.Physical.ends570 :=
+private theorem cover570 : Cover (Triangular src570) 2335 2330 _root_.Research6970.Height2313.Physical.ends570 :=
   _root_.Research6970.Height2313.Physical.cover570
 
 private abbrev src571 := _root_.Research6970.Height2313.Physical.src571
 private theorem rank571 : P3_7_1.BankOK src571.bank := _root_.Research6970.Height2313.Physical.rank571
-private theorem cover571 : Cover (Triangular src571) 2313 2308 _root_.Research6970.Height2313.Physical.ends571 :=
+private theorem cover571 : Cover (Triangular src571) 2335 2330 _root_.Research6970.Height2313.Physical.ends571 :=
   _root_.Research6970.Height2313.Physical.cover571
 
 private abbrev src572 := _root_.Research6970.Height2313.Physical.src572
 private theorem rank572 : P3_7_1.BankOK src572.bank := _root_.Research6970.Height2313.Physical.rank572
-private theorem cover572 : Cover (Triangular src572) 2313 2308 _root_.Research6970.Height2313.Physical.ends572 :=
+private theorem cover572 : Cover (Triangular src572) 2335 2330 _root_.Research6970.Height2313.Physical.ends572 :=
   _root_.Research6970.Height2313.Physical.cover572
 
 private abbrev src573 := _root_.Research6970.Height2313.Physical.src573
 private theorem rank573 : P3_7_1.BankOK src573.bank := _root_.Research6970.Height2313.Physical.rank573
-private theorem cover573 : Cover (Triangular src573) 2313 2308 _root_.Research6970.Height2313.Physical.ends573 :=
+private theorem cover573 : Cover (Triangular src573) 2335 2330 _root_.Research6970.Height2313.Physical.ends573 :=
   _root_.Research6970.Height2313.Physical.cover573
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -1050,10 +1050,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308251
+  physicalFloor := 308207
   seedFloor := 7
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank563
@@ -1084,7 +1084,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover572⟩
     · exact ⟨_, cover573⟩
 
-def price : TransferPrice := ⟨7, ![1522334094943, 236608267119, 5259373943, 751352100], 30754142137729235⟩
+def price : TransferPrice := ⟨7, ![1522334094943, 236608267119, 5259373943, 751352100], 30761830673263668⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -1110,57 +1110,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src607 := _root_.Research6970.Height2313.Physical.src607
 private theorem rank607 : P3_7_1.BankOK src607.bank := _root_.Research6970.Height2313.Physical.rank607
-private theorem cover607 : Cover (Triangular src607) 2313 2308 _root_.Research6970.Height2313.Physical.ends607 :=
+private theorem cover607 : Cover (Triangular src607) 2335 2330 _root_.Research6970.Height2313.Physical.ends607 :=
   _root_.Research6970.Height2313.Physical.cover607
 
 private abbrev src608 := _root_.Research6970.Height2313.Physical.src608
 private theorem rank608 : P3_7_1.BankOK src608.bank := _root_.Research6970.Height2313.Physical.rank608
-private theorem cover608 : Cover (Triangular src608) 2313 2308 _root_.Research6970.Height2313.Physical.ends608 :=
+private theorem cover608 : Cover (Triangular src608) 2335 2330 _root_.Research6970.Height2313.Physical.ends608 :=
   _root_.Research6970.Height2313.Physical.cover608
 
 private abbrev src609 := _root_.Research6970.Height2313.Physical.src609
 private theorem rank609 : P3_7_1.BankOK src609.bank := _root_.Research6970.Height2313.Physical.rank609
-private theorem cover609 : Cover (Triangular src609) 2313 2308 _root_.Research6970.Height2313.Physical.ends609 :=
+private theorem cover609 : Cover (Triangular src609) 2335 2330 _root_.Research6970.Height2313.Physical.ends609 :=
   _root_.Research6970.Height2313.Physical.cover609
 
 private abbrev src610 := _root_.Research6970.Height2313.Physical.src610
 private theorem rank610 : P3_7_1.BankOK src610.bank := _root_.Research6970.Height2313.Physical.rank610
-private theorem cover610 : Cover (Triangular src610) 2313 2308 _root_.Research6970.Height2313.Physical.ends610 :=
+private theorem cover610 : Cover (Triangular src610) 2335 2330 _root_.Research6970.Height2313.Physical.ends610 :=
   _root_.Research6970.Height2313.Physical.cover610
 
 private abbrev src612 := _root_.Research6970.Height2313.Physical.src612
 private theorem rank612 : P3_7_1.BankOK src612.bank := _root_.Research6970.Height2313.Physical.rank612
-private theorem cover612 : Cover (Triangular src612) 2313 2308 _root_.Research6970.Height2313.Physical.ends612 :=
+private theorem cover612 : Cover (Triangular src612) 2335 2330 _root_.Research6970.Height2313.Physical.ends612 :=
   _root_.Research6970.Height2313.Physical.cover612
 
 private abbrev src611 := _root_.Research6970.Height2313.Physical.src611
 private theorem rank611 : P3_7_1.BankOK src611.bank := _root_.Research6970.Height2313.Physical.rank611
-private theorem cover611 : Cover (Triangular src611) 2313 2308 _root_.Research6970.Height2313.Physical.ends611 :=
+private theorem cover611 : Cover (Triangular src611) 2335 2330 _root_.Research6970.Height2313.Physical.ends611 :=
   _root_.Research6970.Height2313.Physical.cover611
 
 private abbrev src613 := _root_.Research6970.Height2313.Physical.src613
 private theorem rank613 : P3_7_1.BankOK src613.bank := _root_.Research6970.Height2313.Physical.rank613
-private theorem cover613 : Cover (Triangular src613) 2313 2308 _root_.Research6970.Height2313.Physical.ends613 :=
+private theorem cover613 : Cover (Triangular src613) 2335 2330 _root_.Research6970.Height2313.Physical.ends613 :=
   _root_.Research6970.Height2313.Physical.cover613
 
 private abbrev src614 := _root_.Research6970.Height2313.Physical.src614
 private theorem rank614 : P3_7_1.BankOK src614.bank := _root_.Research6970.Height2313.Physical.rank614
-private theorem cover614 : Cover (Triangular src614) 2313 2308 _root_.Research6970.Height2313.Physical.ends614 :=
+private theorem cover614 : Cover (Triangular src614) 2335 2330 _root_.Research6970.Height2313.Physical.ends614 :=
   _root_.Research6970.Height2313.Physical.cover614
 
 private abbrev src615 := _root_.Research6970.Height2313.Physical.src615
 private theorem rank615 : P3_7_1.BankOK src615.bank := _root_.Research6970.Height2313.Physical.rank615
-private theorem cover615 : Cover (Triangular src615) 2313 2308 _root_.Research6970.Height2313.Physical.ends615 :=
+private theorem cover615 : Cover (Triangular src615) 2335 2330 _root_.Research6970.Height2313.Physical.ends615 :=
   _root_.Research6970.Height2313.Physical.cover615
 
 private abbrev src616 := _root_.Research6970.Height2313.Physical.src616
 private theorem rank616 : P3_7_1.BankOK src616.bank := _root_.Research6970.Height2313.Physical.rank616
-private theorem cover616 : Cover (Triangular src616) 2313 2308 _root_.Research6970.Height2313.Physical.ends616 :=
+private theorem cover616 : Cover (Triangular src616) 2335 2330 _root_.Research6970.Height2313.Physical.ends616 :=
   _root_.Research6970.Height2313.Physical.cover616
 
 private abbrev src617 := _root_.Research6970.Height2313.Physical.src617
 private theorem rank617 : P3_7_1.BankOK src617.bank := _root_.Research6970.Height2313.Physical.rank617
-private theorem cover617 : Cover (Triangular src617) 2313 2308 _root_.Research6970.Height2313.Physical.ends617 :=
+private theorem cover617 : Cover (Triangular src617) 2335 2330 _root_.Research6970.Height2313.Physical.ends617 :=
   _root_.Research6970.Height2313.Physical.cover617
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -1176,10 +1176,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308364
+  physicalFloor := 308320
   seedFloor := 3
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank607
@@ -1210,7 +1210,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover616⟩
     · exact ⟨_, cover617⟩
 
-def price : TransferPrice := ⟨3, ![714709871655, 245361687083, 5904050040, 651353400], 36413616117674388⟩
+def price : TransferPrice := ⟨3, ![714709871655, 245361687083, 5904050040, 651353400], 36422719521703807⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -1236,57 +1236,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src541 := _root_.Research6970.Height2313.Physical.src541
 private theorem rank541 : P3_7_1.BankOK src541.bank := _root_.Research6970.Height2313.Physical.rank541
-private theorem cover541 : Cover (Triangular src541) 2313 2308 _root_.Research6970.Height2313.Physical.ends541 :=
+private theorem cover541 : Cover (Triangular src541) 2335 2330 _root_.Research6970.Height2313.Physical.ends541 :=
   _root_.Research6970.Height2313.Physical.cover541
 
 private abbrev src542 := _root_.Research6970.Height2313.Physical.src542
 private theorem rank542 : P3_7_1.BankOK src542.bank := _root_.Research6970.Height2313.Physical.rank542
-private theorem cover542 : Cover (Triangular src542) 2313 2308 _root_.Research6970.Height2313.Physical.ends542 :=
+private theorem cover542 : Cover (Triangular src542) 2335 2330 _root_.Research6970.Height2313.Physical.ends542 :=
   _root_.Research6970.Height2313.Physical.cover542
 
 private abbrev src543 := _root_.Research6970.Height2313.Physical.src543
 private theorem rank543 : P3_7_1.BankOK src543.bank := _root_.Research6970.Height2313.Physical.rank543
-private theorem cover543 : Cover (Triangular src543) 2313 2308 _root_.Research6970.Height2313.Physical.ends543 :=
+private theorem cover543 : Cover (Triangular src543) 2335 2330 _root_.Research6970.Height2313.Physical.ends543 :=
   _root_.Research6970.Height2313.Physical.cover543
 
 private abbrev src544 := _root_.Research6970.Height2313.Physical.src544
 private theorem rank544 : P3_7_1.BankOK src544.bank := _root_.Research6970.Height2313.Physical.rank544
-private theorem cover544 : Cover (Triangular src544) 2313 2308 _root_.Research6970.Height2313.Physical.ends544 :=
+private theorem cover544 : Cover (Triangular src544) 2335 2330 _root_.Research6970.Height2313.Physical.ends544 :=
   _root_.Research6970.Height2313.Physical.cover544
 
 private abbrev src546 := _root_.Research6970.Height2313.Physical.src546
 private theorem rank546 : P3_7_1.BankOK src546.bank := _root_.Research6970.Height2313.Physical.rank546
-private theorem cover546 : Cover (Triangular src546) 2313 2308 _root_.Research6970.Height2313.Physical.ends546 :=
+private theorem cover546 : Cover (Triangular src546) 2335 2330 _root_.Research6970.Height2313.Physical.ends546 :=
   _root_.Research6970.Height2313.Physical.cover546
 
 private abbrev src545 := _root_.Research6970.Height2313.Physical.src545
 private theorem rank545 : P3_7_1.BankOK src545.bank := _root_.Research6970.Height2313.Physical.rank545
-private theorem cover545 : Cover (Triangular src545) 2313 2308 _root_.Research6970.Height2313.Physical.ends545 :=
+private theorem cover545 : Cover (Triangular src545) 2335 2330 _root_.Research6970.Height2313.Physical.ends545 :=
   _root_.Research6970.Height2313.Physical.cover545
 
 private abbrev src547 := _root_.Research6970.Height2313.Physical.src547
 private theorem rank547 : P3_7_1.BankOK src547.bank := _root_.Research6970.Height2313.Physical.rank547
-private theorem cover547 : Cover (Triangular src547) 2313 2308 _root_.Research6970.Height2313.Physical.ends547 :=
+private theorem cover547 : Cover (Triangular src547) 2335 2330 _root_.Research6970.Height2313.Physical.ends547 :=
   _root_.Research6970.Height2313.Physical.cover547
 
 private abbrev src548 := _root_.Research6970.Height2313.Physical.src548
 private theorem rank548 : P3_7_1.BankOK src548.bank := _root_.Research6970.Height2313.Physical.rank548
-private theorem cover548 : Cover (Triangular src548) 2313 2308 _root_.Research6970.Height2313.Physical.ends548 :=
+private theorem cover548 : Cover (Triangular src548) 2335 2330 _root_.Research6970.Height2313.Physical.ends548 :=
   _root_.Research6970.Height2313.Physical.cover548
 
 private abbrev src549 := _root_.Research6970.Height2313.Physical.src549
 private theorem rank549 : P3_7_1.BankOK src549.bank := _root_.Research6970.Height2313.Physical.rank549
-private theorem cover549 : Cover (Triangular src549) 2313 2308 _root_.Research6970.Height2313.Physical.ends549 :=
+private theorem cover549 : Cover (Triangular src549) 2335 2330 _root_.Research6970.Height2313.Physical.ends549 :=
   _root_.Research6970.Height2313.Physical.cover549
 
 private abbrev src551 := _root_.Research6970.Height2313.Physical.src551
 private theorem rank551 : P3_7_1.BankOK src551.bank := _root_.Research6970.Height2313.Physical.rank551
-private theorem cover551 : Cover (Triangular src551) 2313 2308 _root_.Research6970.Height2313.Physical.ends551 :=
+private theorem cover551 : Cover (Triangular src551) 2335 2330 _root_.Research6970.Height2313.Physical.ends551 :=
   _root_.Research6970.Height2313.Physical.cover551
 
 private abbrev src550 := _root_.Research6970.Height2313.Physical.src550
 private theorem rank550 : P3_7_1.BankOK src550.bank := _root_.Research6970.Height2313.Physical.rank550
-private theorem cover550 : Cover (Triangular src550) 2313 2308 _root_.Research6970.Height2313.Physical.ends550 :=
+private theorem cover550 : Cover (Triangular src550) 2335 2330 _root_.Research6970.Height2313.Physical.ends550 :=
   _root_.Research6970.Height2313.Physical.cover550
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -1302,10 +1302,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308161
+  physicalFloor := 308117
   seedFloor := 9
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank541
@@ -1336,7 +1336,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover551⟩
     · exact ⟨_, cover550⟩
 
-def price : TransferPrice := ⟨9, ![1858846177980, 218042101276, 5802547223, 644738700], 26583047950369669⟩
+def price : TransferPrice := ⟨9, ![1858846177980, 218042101276, 5802547223, 644738700], 26589693712357262⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -1362,57 +1362,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src618 := _root_.Research6970.Height2313.Physical.src618
 private theorem rank618 : P3_7_1.BankOK src618.bank := _root_.Research6970.Height2313.Physical.rank618
-private theorem cover618 : Cover (Triangular src618) 2313 2308 _root_.Research6970.Height2313.Physical.ends618 :=
+private theorem cover618 : Cover (Triangular src618) 2335 2330 _root_.Research6970.Height2313.Physical.ends618 :=
   _root_.Research6970.Height2313.Physical.cover618
 
 private abbrev src619 := _root_.Research6970.Height2313.Physical.src619
 private theorem rank619 : P3_7_1.BankOK src619.bank := _root_.Research6970.Height2313.Physical.rank619
-private theorem cover619 : Cover (Triangular src619) 2313 2308 _root_.Research6970.Height2313.Physical.ends619 :=
+private theorem cover619 : Cover (Triangular src619) 2335 2330 _root_.Research6970.Height2313.Physical.ends619 :=
   _root_.Research6970.Height2313.Physical.cover619
 
 private abbrev src620 := _root_.Research6970.Height2313.Physical.src620
 private theorem rank620 : P3_7_1.BankOK src620.bank := _root_.Research6970.Height2313.Physical.rank620
-private theorem cover620 : Cover (Triangular src620) 2313 2308 _root_.Research6970.Height2313.Physical.ends620 :=
+private theorem cover620 : Cover (Triangular src620) 2335 2330 _root_.Research6970.Height2313.Physical.ends620 :=
   _root_.Research6970.Height2313.Physical.cover620
 
 private abbrev src621 := _root_.Research6970.Height2313.Physical.src621
 private theorem rank621 : P3_7_1.BankOK src621.bank := _root_.Research6970.Height2313.Physical.rank621
-private theorem cover621 : Cover (Triangular src621) 2313 2308 _root_.Research6970.Height2313.Physical.ends621 :=
+private theorem cover621 : Cover (Triangular src621) 2335 2330 _root_.Research6970.Height2313.Physical.ends621 :=
   _root_.Research6970.Height2313.Physical.cover621
 
 private abbrev src623 := _root_.Research6970.Height2313.Physical.src623
 private theorem rank623 : P3_7_1.BankOK src623.bank := _root_.Research6970.Height2313.Physical.rank623
-private theorem cover623 : Cover (Triangular src623) 2313 2308 _root_.Research6970.Height2313.Physical.ends623 :=
+private theorem cover623 : Cover (Triangular src623) 2335 2330 _root_.Research6970.Height2313.Physical.ends623 :=
   _root_.Research6970.Height2313.Physical.cover623
 
 private abbrev src622 := _root_.Research6970.Height2313.Physical.src622
 private theorem rank622 : P3_7_1.BankOK src622.bank := _root_.Research6970.Height2313.Physical.rank622
-private theorem cover622 : Cover (Triangular src622) 2313 2308 _root_.Research6970.Height2313.Physical.ends622 :=
+private theorem cover622 : Cover (Triangular src622) 2335 2330 _root_.Research6970.Height2313.Physical.ends622 :=
   _root_.Research6970.Height2313.Physical.cover622
 
 private abbrev src624 := _root_.Research6970.Height2313.Physical.src624
 private theorem rank624 : P3_7_1.BankOK src624.bank := _root_.Research6970.Height2313.Physical.rank624
-private theorem cover624 : Cover (Triangular src624) 2313 2308 _root_.Research6970.Height2313.Physical.ends624 :=
+private theorem cover624 : Cover (Triangular src624) 2335 2330 _root_.Research6970.Height2313.Physical.ends624 :=
   _root_.Research6970.Height2313.Physical.cover624
 
 private abbrev src625 := _root_.Research6970.Height2313.Physical.src625
 private theorem rank625 : P3_7_1.BankOK src625.bank := _root_.Research6970.Height2313.Physical.rank625
-private theorem cover625 : Cover (Triangular src625) 2313 2308 _root_.Research6970.Height2313.Physical.ends625 :=
+private theorem cover625 : Cover (Triangular src625) 2335 2330 _root_.Research6970.Height2313.Physical.ends625 :=
   _root_.Research6970.Height2313.Physical.cover625
 
 private abbrev src626 := _root_.Research6970.Height2313.Physical.src626
 private theorem rank626 : P3_7_1.BankOK src626.bank := _root_.Research6970.Height2313.Physical.rank626
-private theorem cover626 : Cover (Triangular src626) 2313 2308 _root_.Research6970.Height2313.Physical.ends626 :=
+private theorem cover626 : Cover (Triangular src626) 2335 2330 _root_.Research6970.Height2313.Physical.ends626 :=
   _root_.Research6970.Height2313.Physical.cover626
 
 private abbrev src627 := _root_.Research6970.Height2313.Physical.src627
 private theorem rank627 : P3_7_1.BankOK src627.bank := _root_.Research6970.Height2313.Physical.rank627
-private theorem cover627 : Cover (Triangular src627) 2313 2308 _root_.Research6970.Height2313.Physical.ends627 :=
+private theorem cover627 : Cover (Triangular src627) 2335 2330 _root_.Research6970.Height2313.Physical.ends627 :=
   _root_.Research6970.Height2313.Physical.cover627
 
 private abbrev src628 := _root_.Research6970.Height2313.Physical.src628
 private theorem rank628 : P3_7_1.BankOK src628.bank := _root_.Research6970.Height2313.Physical.rank628
-private theorem cover628 : Cover (Triangular src628) 2313 2308 _root_.Research6970.Height2313.Physical.ends628 :=
+private theorem cover628 : Cover (Triangular src628) 2335 2330 _root_.Research6970.Height2313.Physical.ends628 :=
   _root_.Research6970.Height2313.Physical.cover628
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -1428,10 +1428,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308378
+  physicalFloor := 308334
   seedFloor := 2
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank618
@@ -1462,7 +1462,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover627⟩
     · exact ⟨_, cover628⟩
 
-def price : TransferPrice := ⟨2, ![499017450260, 254259668590, 6161563435, 651353400], 38879759036669888⟩
+def price : TransferPrice := ⟨2, ![499017450260, 254259668590, 6161563435, 651353400], 38889478976429056⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -1488,57 +1488,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src585 := _root_.Research6970.Height2313.Physical.src585
 private theorem rank585 : P3_7_1.BankOK src585.bank := _root_.Research6970.Height2313.Physical.rank585
-private theorem cover585 : Cover (Triangular src585) 2313 2308 _root_.Research6970.Height2313.Physical.ends585 :=
+private theorem cover585 : Cover (Triangular src585) 2335 2330 _root_.Research6970.Height2313.Physical.ends585 :=
   _root_.Research6970.Height2313.Physical.cover585
 
 private abbrev src586 := _root_.Research6970.Height2313.Physical.src586
 private theorem rank586 : P3_7_1.BankOK src586.bank := _root_.Research6970.Height2313.Physical.rank586
-private theorem cover586 : Cover (Triangular src586) 2313 2308 _root_.Research6970.Height2313.Physical.ends586 :=
+private theorem cover586 : Cover (Triangular src586) 2335 2330 _root_.Research6970.Height2313.Physical.ends586 :=
   _root_.Research6970.Height2313.Physical.cover586
 
 private abbrev src587 := _root_.Research6970.Height2313.Physical.src587
 private theorem rank587 : P3_7_1.BankOK src587.bank := _root_.Research6970.Height2313.Physical.rank587
-private theorem cover587 : Cover (Triangular src587) 2313 2308 _root_.Research6970.Height2313.Physical.ends587 :=
+private theorem cover587 : Cover (Triangular src587) 2335 2330 _root_.Research6970.Height2313.Physical.ends587 :=
   _root_.Research6970.Height2313.Physical.cover587
 
 private abbrev src588 := _root_.Research6970.Height2313.Physical.src588
 private theorem rank588 : P3_7_1.BankOK src588.bank := _root_.Research6970.Height2313.Physical.rank588
-private theorem cover588 : Cover (Triangular src588) 2313 2308 _root_.Research6970.Height2313.Physical.ends588 :=
+private theorem cover588 : Cover (Triangular src588) 2335 2330 _root_.Research6970.Height2313.Physical.ends588 :=
   _root_.Research6970.Height2313.Physical.cover588
 
 private abbrev src589 := _root_.Research6970.Height2313.Physical.src589
 private theorem rank589 : P3_7_1.BankOK src589.bank := _root_.Research6970.Height2313.Physical.rank589
-private theorem cover589 : Cover (Triangular src589) 2313 2308 _root_.Research6970.Height2313.Physical.ends589 :=
+private theorem cover589 : Cover (Triangular src589) 2335 2330 _root_.Research6970.Height2313.Physical.ends589 :=
   _root_.Research6970.Height2313.Physical.cover589
 
 private abbrev src590 := _root_.Research6970.Height2313.Physical.src590
 private theorem rank590 : P3_7_1.BankOK src590.bank := _root_.Research6970.Height2313.Physical.rank590
-private theorem cover590 : Cover (Triangular src590) 2313 2308 _root_.Research6970.Height2313.Physical.ends590 :=
+private theorem cover590 : Cover (Triangular src590) 2335 2330 _root_.Research6970.Height2313.Physical.ends590 :=
   _root_.Research6970.Height2313.Physical.cover590
 
 private abbrev src591 := _root_.Research6970.Height2313.Physical.src591
 private theorem rank591 : P3_7_1.BankOK src591.bank := _root_.Research6970.Height2313.Physical.rank591
-private theorem cover591 : Cover (Triangular src591) 2313 2308 _root_.Research6970.Height2313.Physical.ends591 :=
+private theorem cover591 : Cover (Triangular src591) 2335 2330 _root_.Research6970.Height2313.Physical.ends591 :=
   _root_.Research6970.Height2313.Physical.cover591
 
 private abbrev src592 := _root_.Research6970.Height2313.Physical.src592
 private theorem rank592 : P3_7_1.BankOK src592.bank := _root_.Research6970.Height2313.Physical.rank592
-private theorem cover592 : Cover (Triangular src592) 2313 2308 _root_.Research6970.Height2313.Physical.ends592 :=
+private theorem cover592 : Cover (Triangular src592) 2335 2330 _root_.Research6970.Height2313.Physical.ends592 :=
   _root_.Research6970.Height2313.Physical.cover592
 
 private abbrev src593 := _root_.Research6970.Height2313.Physical.src593
 private theorem rank593 : P3_7_1.BankOK src593.bank := _root_.Research6970.Height2313.Physical.rank593
-private theorem cover593 : Cover (Triangular src593) 2313 2308 _root_.Research6970.Height2313.Physical.ends593 :=
+private theorem cover593 : Cover (Triangular src593) 2335 2330 _root_.Research6970.Height2313.Physical.ends593 :=
   _root_.Research6970.Height2313.Physical.cover593
 
 private abbrev src594 := _root_.Research6970.Height2313.Physical.src594
 private theorem rank594 : P3_7_1.BankOK src594.bank := _root_.Research6970.Height2313.Physical.rank594
-private theorem cover594 : Cover (Triangular src594) 2313 2308 _root_.Research6970.Height2313.Physical.ends594 :=
+private theorem cover594 : Cover (Triangular src594) 2335 2330 _root_.Research6970.Height2313.Physical.ends594 :=
   _root_.Research6970.Height2313.Physical.cover594
 
 private abbrev src595 := _root_.Research6970.Height2313.Physical.src595
 private theorem rank595 : P3_7_1.BankOK src595.bank := _root_.Research6970.Height2313.Physical.rank595
-private theorem cover595 : Cover (Triangular src595) 2313 2308 _root_.Research6970.Height2313.Physical.ends595 :=
+private theorem cover595 : Cover (Triangular src595) 2335 2330 _root_.Research6970.Height2313.Physical.ends595 :=
   _root_.Research6970.Height2313.Physical.cover595
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -1554,10 +1554,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308319
+  physicalFloor := 308275
   seedFloor := 5
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank585
@@ -1588,7 +1588,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover594⟩
     · exact ⟨_, cover595⟩
 
-def price : TransferPrice := ⟨5, ![1208361302288, 255457930912, 3785880728, 757188600], 32508988962298312⟩
+def price : TransferPrice := ⟨5, ![1208361302288, 255457930912, 3785880728, 757188600], 32517116209538887⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -1614,57 +1614,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src530 := _root_.Research6970.Height2313.Physical.src530
 private theorem rank530 : P3_7_1.BankOK src530.bank := _root_.Research6970.Height2313.Physical.rank530
-private theorem cover530 : Cover (Triangular src530) 2313 2308 _root_.Research6970.Height2313.Physical.ends530 :=
+private theorem cover530 : Cover (Triangular src530) 2335 2330 _root_.Research6970.Height2313.Physical.ends530 :=
   _root_.Research6970.Height2313.Physical.cover530
 
 private abbrev src531 := _root_.Research6970.Height2313.Physical.src531
 private theorem rank531 : P3_7_1.BankOK src531.bank := _root_.Research6970.Height2313.Physical.rank531
-private theorem cover531 : Cover (Triangular src531) 2313 2308 _root_.Research6970.Height2313.Physical.ends531 :=
+private theorem cover531 : Cover (Triangular src531) 2335 2330 _root_.Research6970.Height2313.Physical.ends531 :=
   _root_.Research6970.Height2313.Physical.cover531
 
 private abbrev src532 := _root_.Research6970.Height2313.Physical.src532
 private theorem rank532 : P3_7_1.BankOK src532.bank := _root_.Research6970.Height2313.Physical.rank532
-private theorem cover532 : Cover (Triangular src532) 2313 2308 _root_.Research6970.Height2313.Physical.ends532 :=
+private theorem cover532 : Cover (Triangular src532) 2335 2330 _root_.Research6970.Height2313.Physical.ends532 :=
   _root_.Research6970.Height2313.Physical.cover532
 
 private abbrev src533 := _root_.Research6970.Height2313.Physical.src533
 private theorem rank533 : P3_7_1.BankOK src533.bank := _root_.Research6970.Height2313.Physical.rank533
-private theorem cover533 : Cover (Triangular src533) 2313 2308 _root_.Research6970.Height2313.Physical.ends533 :=
+private theorem cover533 : Cover (Triangular src533) 2335 2330 _root_.Research6970.Height2313.Physical.ends533 :=
   _root_.Research6970.Height2313.Physical.cover533
 
 private abbrev src535 := _root_.Research6970.Height2313.Physical.src535
 private theorem rank535 : P3_7_1.BankOK src535.bank := _root_.Research6970.Height2313.Physical.rank535
-private theorem cover535 : Cover (Triangular src535) 2313 2308 _root_.Research6970.Height2313.Physical.ends535 :=
+private theorem cover535 : Cover (Triangular src535) 2335 2330 _root_.Research6970.Height2313.Physical.ends535 :=
   _root_.Research6970.Height2313.Physical.cover535
 
 private abbrev src534 := _root_.Research6970.Height2313.Physical.src534
 private theorem rank534 : P3_7_1.BankOK src534.bank := _root_.Research6970.Height2313.Physical.rank534
-private theorem cover534 : Cover (Triangular src534) 2313 2308 _root_.Research6970.Height2313.Physical.ends534 :=
+private theorem cover534 : Cover (Triangular src534) 2335 2330 _root_.Research6970.Height2313.Physical.ends534 :=
   _root_.Research6970.Height2313.Physical.cover534
 
 private abbrev src536 := _root_.Research6970.Height2313.Physical.src536
 private theorem rank536 : P3_7_1.BankOK src536.bank := _root_.Research6970.Height2313.Physical.rank536
-private theorem cover536 : Cover (Triangular src536) 2313 2308 _root_.Research6970.Height2313.Physical.ends536 :=
+private theorem cover536 : Cover (Triangular src536) 2335 2330 _root_.Research6970.Height2313.Physical.ends536 :=
   _root_.Research6970.Height2313.Physical.cover536
 
 private abbrev src538 := _root_.Research6970.Height2313.Physical.src538
 private theorem rank538 : P3_7_1.BankOK src538.bank := _root_.Research6970.Height2313.Physical.rank538
-private theorem cover538 : Cover (Triangular src538) 2313 2308 _root_.Research6970.Height2313.Physical.ends538 :=
+private theorem cover538 : Cover (Triangular src538) 2335 2330 _root_.Research6970.Height2313.Physical.ends538 :=
   _root_.Research6970.Height2313.Physical.cover538
 
 private abbrev src539 := _root_.Research6970.Height2313.Physical.src539
 private theorem rank539 : P3_7_1.BankOK src539.bank := _root_.Research6970.Height2313.Physical.rank539
-private theorem cover539 : Cover (Triangular src539) 2313 2308 _root_.Research6970.Height2313.Physical.ends539 :=
+private theorem cover539 : Cover (Triangular src539) 2335 2330 _root_.Research6970.Height2313.Physical.ends539 :=
   _root_.Research6970.Height2313.Physical.cover539
 
 private abbrev src537 := _root_.Research6970.Height2313.Physical.src537
 private theorem rank537 : P3_7_1.BankOK src537.bank := _root_.Research6970.Height2313.Physical.rank537
-private theorem cover537 : Cover (Triangular src537) 2313 2308 _root_.Research6970.Height2313.Physical.ends537 :=
+private theorem cover537 : Cover (Triangular src537) 2335 2330 _root_.Research6970.Height2313.Physical.ends537 :=
   _root_.Research6970.Height2313.Physical.cover537
 
 private abbrev src540 := _root_.Research6970.Height2313.Physical.src540
 private theorem rank540 : P3_7_1.BankOK src540.bank := _root_.Research6970.Height2313.Physical.rank540
-private theorem cover540 : Cover (Triangular src540) 2313 2308 _root_.Research6970.Height2313.Physical.ends540 :=
+private theorem cover540 : Cover (Triangular src540) 2335 2330 _root_.Research6970.Height2313.Physical.ends540 :=
   _root_.Research6970.Height2313.Physical.cover540
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -1680,10 +1680,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308107
+  physicalFloor := 308063
   seedFloor := 10
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank530
@@ -1714,7 +1714,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover537⟩
     · exact ⟨_, cover540⟩
 
-def price : TransferPrice := ⟨10, ![2065383993420, 219319879404, 5622395295, 562249500], 22078481995425635⟩
+def price : TransferPrice := ⟨10, ![2065383993420, 219319879404, 5622395295, 562249500], 22084001615924492⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -1739,8 +1739,8 @@ open Research6970.Height2313.Lower6960.Prefix6969Main
 open Research6970.Height2308.SeedThreePrimary (plan price)
 
 private def prepared : Frame :=
-  ⟨17482907648/89865,64380/23173,176796,824580,
-    [(176796,238070949948),
+  ⟨4371447808/22465,64369/23157,176796,824580,
+    [(176796,238072859154),
     (155900,0),
     (676012/9,0),
     (363059/8,0),
@@ -1752,16 +1752,16 @@ private def prepared : Frame :=
     (1218892/169,0),
     (1218892/169,0),
     (1218892/169,0),
-    (1218892/169,60834378144),
-    (15437573/2738,28005857604),
-    (15437573/2738,161038172856),
-    (15437573/2738,91068133236),
-    (6955971/1369,553451435746),
+    (1218892/169,60873771108),
+    (15437573/2738,28017226494),
+    (15437573/2738,161040136752),
+    (15437573/2738,91069623180),
+    (6955971/1369,553500608416),
     (6955971/1369,0),
     (6955971/1369,0),
     (6955971/1369,0),
     (6955971/1369,0),
-    (6678610/1369,503841158146)],
+    (6678610/1369,503947657756)],
     [(824580,64786742280),
     (705712,0),
     (630208,0),
@@ -1785,17 +1785,18 @@ private def prepared : Frame :=
     (124910004/2809,0),
     (135928269/3200,689183180)]⟩
 
-private def first : Vertex := ⟨0,0,1620531461217116/2082441645⟩
+private def first : Vertex := ⟨0,0,404919913609009/520222005⟩
 
 private def rest : List Vertex :=
-  [⟨130757907/169,468629875/2738,225915185908763807713191004/481795781428845⟩,
-   ⟨2191335216/2809,468629875/2738,758973555696947201849169260/1601614615424409⟩,
-   ⟨2502727731/3200,468629875/2738,33884569553584020535178908/71271565300125⟩,
-   ⟨824580,468629875/2738,1449619287520766558736124/2850862612005⟩]
+  [
+   ⟨130757907/169,468629875/2738,4342239171467034082320757/9258391022985⟩,
+   ⟨2191335216/2809,468629875/2738,189643653104471140875581837/400104928977921⟩,
+   ⟨2502727731/3200,468629875/2738,8466689657076888316487137/17804598121125⟩,
+   ⟨824580,468629875/2738,362214329119404652225801/712183924845⟩]
 
-private def limit : ℚ := 7180804939334223525717814422883758935885/65696454800229213035616
+private def limit : ℚ := 1794214630535329639128604660649952490181/16411860336939773246304
 
-def lossCap : ℕ := 195095318864241249
+def lossCap : ℕ := 195117644363293155
 
 private theorem checked' : ExactRank.checked prepared limit first rest := by decide +kernel
 private theorem fit : RankBill.frame plan price .near = prepared := by decide +kernel
@@ -1804,7 +1805,7 @@ private theorem payLimit : limit + RankBill.commonLoss plan price + plan.seedLim
 theorem pointwise : RankBill.Pointwise plan price .near lossCap :=
   RankBill.exact_of_checked plan price .near prepared first rest limit lossCap fit checked' payLimit
 
-theorem fee_eq : RankBill.fee plan .near lossCap = 196881618245884581 := by decide +kernel
+theorem fee_eq : RankBill.fee plan .near lossCap = 196903949387162541 := by decide +kernel
 
 end Research6970.Height2308.ExactPrimary.Seed03
 
@@ -1824,57 +1825,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src574 := _root_.Research6970.Height2313.Physical.src574
 private theorem rank574 : P3_7_1.BankOK src574.bank := _root_.Research6970.Height2313.Physical.rank574
-private theorem cover574 : Cover (Triangular src574) 2313 2308 _root_.Research6970.Height2313.Physical.ends574 :=
+private theorem cover574 : Cover (Triangular src574) 2335 2330 _root_.Research6970.Height2313.Physical.ends574 :=
   _root_.Research6970.Height2313.Physical.cover574
 
 private abbrev src575 := _root_.Research6970.Height2313.Physical.src575
 private theorem rank575 : P3_7_1.BankOK src575.bank := _root_.Research6970.Height2313.Physical.rank575
-private theorem cover575 : Cover (Triangular src575) 2313 2308 _root_.Research6970.Height2313.Physical.ends575 :=
+private theorem cover575 : Cover (Triangular src575) 2335 2330 _root_.Research6970.Height2313.Physical.ends575 :=
   _root_.Research6970.Height2313.Physical.cover575
 
 private abbrev src576 := _root_.Research6970.Height2313.Physical.src576
 private theorem rank576 : P3_7_1.BankOK src576.bank := _root_.Research6970.Height2313.Physical.rank576
-private theorem cover576 : Cover (Triangular src576) 2313 2308 _root_.Research6970.Height2313.Physical.ends576 :=
+private theorem cover576 : Cover (Triangular src576) 2335 2330 _root_.Research6970.Height2313.Physical.ends576 :=
   _root_.Research6970.Height2313.Physical.cover576
 
 private abbrev src577 := _root_.Research6970.Height2313.Physical.src577
 private theorem rank577 : P3_7_1.BankOK src577.bank := _root_.Research6970.Height2313.Physical.rank577
-private theorem cover577 : Cover (Triangular src577) 2313 2308 _root_.Research6970.Height2313.Physical.ends577 :=
+private theorem cover577 : Cover (Triangular src577) 2335 2330 _root_.Research6970.Height2313.Physical.ends577 :=
   _root_.Research6970.Height2313.Physical.cover577
 
 private abbrev src578 := _root_.Research6970.Height2313.Physical.src578
 private theorem rank578 : P3_7_1.BankOK src578.bank := _root_.Research6970.Height2313.Physical.rank578
-private theorem cover578 : Cover (Triangular src578) 2313 2308 _root_.Research6970.Height2313.Physical.ends578 :=
+private theorem cover578 : Cover (Triangular src578) 2335 2330 _root_.Research6970.Height2313.Physical.ends578 :=
   _root_.Research6970.Height2313.Physical.cover578
 
 private abbrev src579 := _root_.Research6970.Height2313.Physical.src579
 private theorem rank579 : P3_7_1.BankOK src579.bank := _root_.Research6970.Height2313.Physical.rank579
-private theorem cover579 : Cover (Triangular src579) 2313 2308 _root_.Research6970.Height2313.Physical.ends579 :=
+private theorem cover579 : Cover (Triangular src579) 2335 2330 _root_.Research6970.Height2313.Physical.ends579 :=
   _root_.Research6970.Height2313.Physical.cover579
 
 private abbrev src580 := _root_.Research6970.Height2313.Physical.src580
 private theorem rank580 : P3_7_1.BankOK src580.bank := _root_.Research6970.Height2313.Physical.rank580
-private theorem cover580 : Cover (Triangular src580) 2313 2308 _root_.Research6970.Height2313.Physical.ends580 :=
+private theorem cover580 : Cover (Triangular src580) 2335 2330 _root_.Research6970.Height2313.Physical.ends580 :=
   _root_.Research6970.Height2313.Physical.cover580
 
 private abbrev src581 := _root_.Research6970.Height2313.Physical.src581
 private theorem rank581 : P3_7_1.BankOK src581.bank := _root_.Research6970.Height2313.Physical.rank581
-private theorem cover581 : Cover (Triangular src581) 2313 2308 _root_.Research6970.Height2313.Physical.ends581 :=
+private theorem cover581 : Cover (Triangular src581) 2335 2330 _root_.Research6970.Height2313.Physical.ends581 :=
   _root_.Research6970.Height2313.Physical.cover581
 
 private abbrev src582 := _root_.Research6970.Height2313.Physical.src582
 private theorem rank582 : P3_7_1.BankOK src582.bank := _root_.Research6970.Height2313.Physical.rank582
-private theorem cover582 : Cover (Triangular src582) 2313 2308 _root_.Research6970.Height2313.Physical.ends582 :=
+private theorem cover582 : Cover (Triangular src582) 2335 2330 _root_.Research6970.Height2313.Physical.ends582 :=
   _root_.Research6970.Height2313.Physical.cover582
 
 private abbrev src583 := _root_.Research6970.Height2313.Physical.src583
 private theorem rank583 : P3_7_1.BankOK src583.bank := _root_.Research6970.Height2313.Physical.rank583
-private theorem cover583 : Cover (Triangular src583) 2313 2308 _root_.Research6970.Height2313.Physical.ends583 :=
+private theorem cover583 : Cover (Triangular src583) 2335 2330 _root_.Research6970.Height2313.Physical.ends583 :=
   _root_.Research6970.Height2313.Physical.cover583
 
 private abbrev src584 := _root_.Research6970.Height2313.Physical.src584
 private theorem rank584 : P3_7_1.BankOK src584.bank := _root_.Research6970.Height2313.Physical.rank584
-private theorem cover584 : Cover (Triangular src584) 2313 2308 _root_.Research6970.Height2313.Physical.ends584 :=
+private theorem cover584 : Cover (Triangular src584) 2335 2330 _root_.Research6970.Height2313.Physical.ends584 :=
   _root_.Research6970.Height2313.Physical.cover584
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -1890,10 +1891,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308288
+  physicalFloor := 308244
   seedFloor := 6
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank574
@@ -1924,7 +1925,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover583⟩
     · exact ⟨_, cover584⟩
 
-def price : TransferPrice := ⟨6, ![1374932697267, 245697307824, 5137502189, 757188600], 30312519092147357⟩
+def price : TransferPrice := ⟨6, ![1374932697267, 245697307824, 5137502189, 757188600], 30320097221920394⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -1950,57 +1951,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src519 := _root_.Research6970.Height2313.Physical.src519
 private theorem rank519 : P3_7_1.BankOK src519.bank := _root_.Research6970.Height2313.Physical.rank519
-private theorem cover519 : Cover (Triangular src519) 2313 2308 _root_.Research6970.Height2313.Physical.ends519 :=
+private theorem cover519 : Cover (Triangular src519) 2335 2330 _root_.Research6970.Height2313.Physical.ends519 :=
   _root_.Research6970.Height2313.Physical.cover519
 
 private abbrev src520 := _root_.Research6970.Height2313.Physical.src520
 private theorem rank520 : P3_7_1.BankOK src520.bank := _root_.Research6970.Height2313.Physical.rank520
-private theorem cover520 : Cover (Triangular src520) 2313 2308 _root_.Research6970.Height2313.Physical.ends520 :=
+private theorem cover520 : Cover (Triangular src520) 2335 2330 _root_.Research6970.Height2313.Physical.ends520 :=
   _root_.Research6970.Height2313.Physical.cover520
 
 private abbrev src522 := _root_.Research6970.Height2313.Physical.src522
 private theorem rank522 : P3_7_1.BankOK src522.bank := _root_.Research6970.Height2313.Physical.rank522
-private theorem cover522 : Cover (Triangular src522) 2313 2308 _root_.Research6970.Height2313.Physical.ends522 :=
+private theorem cover522 : Cover (Triangular src522) 2335 2330 _root_.Research6970.Height2313.Physical.ends522 :=
   _root_.Research6970.Height2313.Physical.cover522
 
 private abbrev src521 := _root_.Research6970.Height2313.Physical.src521
 private theorem rank521 : P3_7_1.BankOK src521.bank := _root_.Research6970.Height2313.Physical.rank521
-private theorem cover521 : Cover (Triangular src521) 2313 2308 _root_.Research6970.Height2313.Physical.ends521 :=
+private theorem cover521 : Cover (Triangular src521) 2335 2330 _root_.Research6970.Height2313.Physical.ends521 :=
   _root_.Research6970.Height2313.Physical.cover521
 
 private abbrev src523 := _root_.Research6970.Height2313.Physical.src523
 private theorem rank523 : P3_7_1.BankOK src523.bank := _root_.Research6970.Height2313.Physical.rank523
-private theorem cover523 : Cover (Triangular src523) 2313 2308 _root_.Research6970.Height2313.Physical.ends523 :=
+private theorem cover523 : Cover (Triangular src523) 2335 2330 _root_.Research6970.Height2313.Physical.ends523 :=
   _root_.Research6970.Height2313.Physical.cover523
 
 private abbrev src524 := _root_.Research6970.Height2313.Physical.src524
 private theorem rank524 : P3_7_1.BankOK src524.bank := _root_.Research6970.Height2313.Physical.rank524
-private theorem cover524 : Cover (Triangular src524) 2313 2308 _root_.Research6970.Height2313.Physical.ends524 :=
+private theorem cover524 : Cover (Triangular src524) 2335 2330 _root_.Research6970.Height2313.Physical.ends524 :=
   _root_.Research6970.Height2313.Physical.cover524
 
 private abbrev src525 := _root_.Research6970.Height2313.Physical.src525
 private theorem rank525 : P3_7_1.BankOK src525.bank := _root_.Research6970.Height2313.Physical.rank525
-private theorem cover525 : Cover (Triangular src525) 2313 2308 _root_.Research6970.Height2313.Physical.ends525 :=
+private theorem cover525 : Cover (Triangular src525) 2335 2330 _root_.Research6970.Height2313.Physical.ends525 :=
   _root_.Research6970.Height2313.Physical.cover525
 
 private abbrev src527 := _root_.Research6970.Height2313.Physical.src527
 private theorem rank527 : P3_7_1.BankOK src527.bank := _root_.Research6970.Height2313.Physical.rank527
-private theorem cover527 : Cover (Triangular src527) 2313 2308 _root_.Research6970.Height2313.Physical.ends527 :=
+private theorem cover527 : Cover (Triangular src527) 2335 2330 _root_.Research6970.Height2313.Physical.ends527 :=
   _root_.Research6970.Height2313.Physical.cover527
 
 private abbrev src528 := _root_.Research6970.Height2313.Physical.src528
 private theorem rank528 : P3_7_1.BankOK src528.bank := _root_.Research6970.Height2313.Physical.rank528
-private theorem cover528 : Cover (Triangular src528) 2313 2308 _root_.Research6970.Height2313.Physical.ends528 :=
+private theorem cover528 : Cover (Triangular src528) 2335 2330 _root_.Research6970.Height2313.Physical.ends528 :=
   _root_.Research6970.Height2313.Physical.cover528
 
 private abbrev src526 := _root_.Research6970.Height2313.Physical.src526
 private theorem rank526 : P3_7_1.BankOK src526.bank := _root_.Research6970.Height2313.Physical.rank526
-private theorem cover526 : Cover (Triangular src526) 2313 2308 _root_.Research6970.Height2313.Physical.ends526 :=
+private theorem cover526 : Cover (Triangular src526) 2335 2330 _root_.Research6970.Height2313.Physical.ends526 :=
   _root_.Research6970.Height2313.Physical.cover526
 
 private abbrev src529 := _root_.Research6970.Height2313.Physical.src529
 private theorem rank529 : P3_7_1.BankOK src529.bank := _root_.Research6970.Height2313.Physical.rank529
-private theorem cover529 : Cover (Triangular src529) 2313 2308 _root_.Research6970.Height2313.Physical.ends529 :=
+private theorem cover529 : Cover (Triangular src529) 2335 2330 _root_.Research6970.Height2313.Physical.ends529 :=
   _root_.Research6970.Height2313.Physical.cover529
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -2016,10 +2017,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308048
+  physicalFloor := 308004
   seedFloor := 11
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank519
@@ -2050,7 +2051,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover526⟩
     · exact ⟨_, cover529⟩
 
-def price : TransferPrice := ⟨11, ![2271922339680, 220597660816, 7344521184, 667695600], 22308455022227211⟩
+def price : TransferPrice := ⟨11, ![2271922339680, 220597660816, 7344521184, 667695600], 22314032135982768⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -2076,57 +2077,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src629 := _root_.Research6970.Height2313.Physical.src629
 private theorem rank629 : P3_7_1.BankOK src629.bank := _root_.Research6970.Height2313.Physical.rank629
-private theorem cover629 : Cover (Triangular src629) 2313 2308 _root_.Research6970.Height2313.Physical.ends629 :=
+private theorem cover629 : Cover (Triangular src629) 2335 2330 _root_.Research6970.Height2313.Physical.ends629 :=
   _root_.Research6970.Height2313.Physical.cover629
 
 private abbrev src630 := _root_.Research6970.Height2313.Physical.src630
 private theorem rank630 : P3_7_1.BankOK src630.bank := _root_.Research6970.Height2313.Physical.rank630
-private theorem cover630 : Cover (Triangular src630) 2313 2308 _root_.Research6970.Height2313.Physical.ends630 :=
+private theorem cover630 : Cover (Triangular src630) 2335 2330 _root_.Research6970.Height2313.Physical.ends630 :=
   _root_.Research6970.Height2313.Physical.cover630
 
 private abbrev src631 := _root_.Research6970.Height2313.Physical.src631
 private theorem rank631 : P3_7_1.BankOK src631.bank := _root_.Research6970.Height2313.Physical.rank631
-private theorem cover631 : Cover (Triangular src631) 2313 2308 _root_.Research6970.Height2313.Physical.ends631 :=
+private theorem cover631 : Cover (Triangular src631) 2335 2330 _root_.Research6970.Height2313.Physical.ends631 :=
   _root_.Research6970.Height2313.Physical.cover631
 
 private abbrev src632 := _root_.Research6970.Height2313.Physical.src632
 private theorem rank632 : P3_7_1.BankOK src632.bank := _root_.Research6970.Height2313.Physical.rank632
-private theorem cover632 : Cover (Triangular src632) 2313 2308 _root_.Research6970.Height2313.Physical.ends632 :=
+private theorem cover632 : Cover (Triangular src632) 2335 2330 _root_.Research6970.Height2313.Physical.ends632 :=
   _root_.Research6970.Height2313.Physical.cover632
 
 private abbrev src633 := _root_.Research6970.Height2313.Physical.src633
 private theorem rank633 : P3_7_1.BankOK src633.bank := _root_.Research6970.Height2313.Physical.rank633
-private theorem cover633 : Cover (Triangular src633) 2313 2308 _root_.Research6970.Height2313.Physical.ends633 :=
+private theorem cover633 : Cover (Triangular src633) 2335 2330 _root_.Research6970.Height2313.Physical.ends633 :=
   _root_.Research6970.Height2313.Physical.cover633
 
 private abbrev src634 := _root_.Research6970.Height2313.Physical.src634
 private theorem rank634 : P3_7_1.BankOK src634.bank := _root_.Research6970.Height2313.Physical.rank634
-private theorem cover634 : Cover (Triangular src634) 2313 2308 _root_.Research6970.Height2313.Physical.ends634 :=
+private theorem cover634 : Cover (Triangular src634) 2335 2330 _root_.Research6970.Height2313.Physical.ends634 :=
   _root_.Research6970.Height2313.Physical.cover634
 
 private abbrev src635 := _root_.Research6970.Height2313.Physical.src635
 private theorem rank635 : P3_7_1.BankOK src635.bank := _root_.Research6970.Height2313.Physical.rank635
-private theorem cover635 : Cover (Triangular src635) 2313 2308 _root_.Research6970.Height2313.Physical.ends635 :=
+private theorem cover635 : Cover (Triangular src635) 2335 2330 _root_.Research6970.Height2313.Physical.ends635 :=
   _root_.Research6970.Height2313.Physical.cover635
 
 private abbrev src636 := _root_.Research6970.Height2313.Physical.src636
 private theorem rank636 : P3_7_1.BankOK src636.bank := _root_.Research6970.Height2313.Physical.rank636
-private theorem cover636 : Cover (Triangular src636) 2313 2308 _root_.Research6970.Height2313.Physical.ends636 :=
+private theorem cover636 : Cover (Triangular src636) 2335 2330 _root_.Research6970.Height2313.Physical.ends636 :=
   _root_.Research6970.Height2313.Physical.cover636
 
 private abbrev src638 := _root_.Research6970.Height2313.Physical.src638
 private theorem rank638 : P3_7_1.BankOK src638.bank := _root_.Research6970.Height2313.Physical.rank638
-private theorem cover638 : Cover (Triangular src638) 2313 2308 _root_.Research6970.Height2313.Physical.ends638 :=
+private theorem cover638 : Cover (Triangular src638) 2335 2330 _root_.Research6970.Height2313.Physical.ends638 :=
   _root_.Research6970.Height2313.Physical.cover638
 
 private abbrev src639 := _root_.Research6970.Height2313.Physical.src639
 private theorem rank639 : P3_7_1.BankOK src639.bank := _root_.Research6970.Height2313.Physical.rank639
-private theorem cover639 : Cover (Triangular src639) 2313 2308 _root_.Research6970.Height2313.Physical.ends639 :=
+private theorem cover639 : Cover (Triangular src639) 2335 2330 _root_.Research6970.Height2313.Physical.ends639 :=
   _root_.Research6970.Height2313.Physical.cover639
 
 private abbrev src637 := _root_.Research6970.Height2313.Physical.src637
 private theorem rank637 : P3_7_1.BankOK src637.bank := _root_.Research6970.Height2313.Physical.rank637
-private theorem cover637 : Cover (Triangular src637) 2313 2308 _root_.Research6970.Height2313.Physical.ends637 :=
+private theorem cover637 : Cover (Triangular src637) 2335 2330 _root_.Research6970.Height2313.Physical.ends637 :=
   _root_.Research6970.Height2313.Physical.cover637
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -2142,10 +2143,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 308385
+  physicalFloor := 308341
   seedFloor := 1
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank629
@@ -2176,7 +2177,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover639⟩
     · exact ⟨_, cover637⟩
 
-def price : TransferPrice := ⟨1, ![228797207037, 230814104463, 552517740, 552522000], 40234908873553696⟩
+def price : TransferPrice := ⟨1, ![228797207037, 230814104463, 552517740, 552522000], 40244967600772085⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -2202,57 +2203,57 @@ open Research6970.Height2313.Lower6960.Prefix6969Rescue
 
 private abbrev src508 := _root_.Research6970.Height2313.Physical.src508
 private theorem rank508 : P3_7_1.BankOK src508.bank := _root_.Research6970.Height2313.Physical.rank508
-private theorem cover508 : Cover (Triangular src508) 2313 2308 _root_.Research6970.Height2313.Physical.ends508 :=
+private theorem cover508 : Cover (Triangular src508) 2335 2330 _root_.Research6970.Height2313.Physical.ends508 :=
   _root_.Research6970.Height2313.Physical.cover508
 
 private abbrev src509 := _root_.Research6970.Height2313.Physical.src509
 private theorem rank509 : P3_7_1.BankOK src509.bank := _root_.Research6970.Height2313.Physical.rank509
-private theorem cover509 : Cover (Triangular src509) 2313 2308 _root_.Research6970.Height2313.Physical.ends509 :=
+private theorem cover509 : Cover (Triangular src509) 2335 2330 _root_.Research6970.Height2313.Physical.ends509 :=
   _root_.Research6970.Height2313.Physical.cover509
 
 private abbrev src510 := _root_.Research6970.Height2313.Physical.src510
 private theorem rank510 : P3_7_1.BankOK src510.bank := _root_.Research6970.Height2313.Physical.rank510
-private theorem cover510 : Cover (Triangular src510) 2313 2308 _root_.Research6970.Height2313.Physical.ends510 :=
+private theorem cover510 : Cover (Triangular src510) 2335 2330 _root_.Research6970.Height2313.Physical.ends510 :=
   _root_.Research6970.Height2313.Physical.cover510
 
 private abbrev src511 := _root_.Research6970.Height2313.Physical.src511
 private theorem rank511 : P3_7_1.BankOK src511.bank := _root_.Research6970.Height2313.Physical.rank511
-private theorem cover511 : Cover (Triangular src511) 2313 2308 _root_.Research6970.Height2313.Physical.ends511 :=
+private theorem cover511 : Cover (Triangular src511) 2335 2330 _root_.Research6970.Height2313.Physical.ends511 :=
   _root_.Research6970.Height2313.Physical.cover511
 
 private abbrev src512 := _root_.Research6970.Height2313.Physical.src512
 private theorem rank512 : P3_7_1.BankOK src512.bank := _root_.Research6970.Height2313.Physical.rank512
-private theorem cover512 : Cover (Triangular src512) 2313 2308 _root_.Research6970.Height2313.Physical.ends512 :=
+private theorem cover512 : Cover (Triangular src512) 2335 2330 _root_.Research6970.Height2313.Physical.ends512 :=
   _root_.Research6970.Height2313.Physical.cover512
 
 private abbrev src513 := _root_.Research6970.Height2313.Physical.src513
 private theorem rank513 : P3_7_1.BankOK src513.bank := _root_.Research6970.Height2313.Physical.rank513
-private theorem cover513 : Cover (Triangular src513) 2313 2308 _root_.Research6970.Height2313.Physical.ends513 :=
+private theorem cover513 : Cover (Triangular src513) 2335 2330 _root_.Research6970.Height2313.Physical.ends513 :=
   _root_.Research6970.Height2313.Physical.cover513
 
 private abbrev src514 := _root_.Research6970.Height2313.Physical.src514
 private theorem rank514 : P3_7_1.BankOK src514.bank := _root_.Research6970.Height2313.Physical.rank514
-private theorem cover514 : Cover (Triangular src514) 2313 2308 _root_.Research6970.Height2313.Physical.ends514 :=
+private theorem cover514 : Cover (Triangular src514) 2335 2330 _root_.Research6970.Height2313.Physical.ends514 :=
   _root_.Research6970.Height2313.Physical.cover514
 
 private abbrev src515 := _root_.Research6970.Height2313.Physical.src515
 private theorem rank515 : P3_7_1.BankOK src515.bank := _root_.Research6970.Height2313.Physical.rank515
-private theorem cover515 : Cover (Triangular src515) 2313 2308 _root_.Research6970.Height2313.Physical.ends515 :=
+private theorem cover515 : Cover (Triangular src515) 2335 2330 _root_.Research6970.Height2313.Physical.ends515 :=
   _root_.Research6970.Height2313.Physical.cover515
 
 private abbrev src516 := _root_.Research6970.Height2313.Physical.src516
 private theorem rank516 : P3_7_1.BankOK src516.bank := _root_.Research6970.Height2313.Physical.rank516
-private theorem cover516 : Cover (Triangular src516) 2313 2308 _root_.Research6970.Height2313.Physical.ends516 :=
+private theorem cover516 : Cover (Triangular src516) 2335 2330 _root_.Research6970.Height2313.Physical.ends516 :=
   _root_.Research6970.Height2313.Physical.cover516
 
 private abbrev src517 := _root_.Research6970.Height2313.Physical.src517
 private theorem rank517 : P3_7_1.BankOK src517.bank := _root_.Research6970.Height2313.Physical.rank517
-private theorem cover517 : Cover (Triangular src517) 2313 2308 _root_.Research6970.Height2313.Physical.ends517 :=
+private theorem cover517 : Cover (Triangular src517) 2335 2330 _root_.Research6970.Height2313.Physical.ends517 :=
   _root_.Research6970.Height2313.Physical.cover517
 
 private abbrev src518 := _root_.Research6970.Height2313.Physical.src518
 private theorem rank518 : P3_7_1.BankOK src518.bank := _root_.Research6970.Height2313.Physical.rank518
-private theorem cover518 : Cover (Triangular src518) 2313 2308 _root_.Research6970.Height2313.Physical.ends518 :=
+private theorem cover518 : Cover (Triangular src518) 2335 2330 _root_.Research6970.Height2313.Physical.ends518 :=
   _root_.Research6970.Height2313.Physical.cover518
 
 def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
@@ -2268,10 +2269,10 @@ def plan : Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 307983
+  physicalFloor := 307939
   seedFloor := 12
 
-theorem sources : plan.Sources 2308 2313 := by
+theorem sources : plan.Sources 2330 2335 := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f; fin_cases f
     · exact rank508
@@ -2302,7 +2303,7 @@ theorem sources : plan.Sources 2308 2313 := by
     · exact ⟨_, cover517⟩
     · exact ⟨_, cover518⟩
 
-def price : TransferPrice := ⟨12, ![2478460685940, 221875442228, 8012204772, 667695600], 18838642937097636⟩
+def price : TransferPrice := ⟨12, ![2478460685940, 221875442228, 8012204772, 667695600], 18843352597831911⟩
 
 theorem priced : price.Valid plan := by
   refine ⟨by decide, by decide, rfl, rfl, by decide +kernel,
@@ -2337,8 +2338,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨183537585168437776,5015,124609859640900,1834723644760⟩
-abbrev rescueBook : JointLedger.Book := ⟨13268884849188488,9893,3304613540160,237669502000⟩
+abbrev mainBook : JointLedger.Book := ⟨183557414156507652,5015,124609859640900,1834723644760⟩
+abbrev rescueBook : JointLedger.Book := ⟨13272202070400786,9893,3304613540160,237669502000⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal14.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal14.price _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed16.plan (directLedger _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed16.price)
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed16.lossCap where
@@ -2357,16 +2358,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 16))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 16 ≤ seedDegree G)
-    (floor : 307664 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 307620 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=292 :=
   of_rank_pointwise_with_direct_rescue F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal14.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal14.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal14.sources _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed16.sources
@@ -2400,8 +2401,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨180834599844121344,4943,124484714579340,1835116752198⟩
-abbrev rescueBook : JointLedger.Book := ⟨10354916837205900,8003,3717689701860,241560427000⟩
+abbrev mainBook : JointLedger.Book := ⟨180853963280086612,4943,124484714579340,1835116752198⟩
+abbrev rescueBook : JointLedger.Book := ⟨10357505566415202,8003,3717689701860,241560427000⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal16.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal16.price _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed18.plan (directLedger _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed18.price)
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed18.lossCap where
@@ -2420,16 +2421,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 18))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 18 ≤ seedDegree G)
-    (floor : 307462 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 307418 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=246 :=
   of_rank_pointwise_with_direct_rescue F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal16.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal16.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal16.sources _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed18.sources
@@ -2463,8 +2464,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨187932156759301875,5153,125229634456500,1835280891170⟩
-abbrev rescueBook : JointLedger.Book := ⟨18838642937097636,13346,2478460685940,229887647000⟩
+abbrev mainBook : JointLedger.Book := ⟨187952041806146266,5153,125229634456500,1835280891170⟩
+abbrev rescueBook : JointLedger.Book := ⟨18843352597831911,13346,2478460685940,229887647000⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal10.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal10.price _root_.Research6970.Height2308.Seed12Rescue.plan _root_.Research6970.Height2308.Seed12Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed12.lossCap where
@@ -2483,16 +2484,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 12))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 12 ≤ seedDegree G)
-    (floor : 307983 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 307939 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=319 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal10.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal10.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal10.sources _root_.Research6970.Height2308.Seed12Rescue.sources
@@ -2526,8 +2527,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨181043128054534460,4979,124546966494840,1834670642428⟩
-abbrev rescueBook : JointLedger.Book := ⟨11655159682270253,8935,3511151355600,239614962000⟩
+abbrev mainBook : JointLedger.Book := ⟨181062408962113898,4979,124546966494840,1834670642428⟩
+abbrev rescueBook : JointLedger.Book := ⟨11658073472190821,8935,3511151355600,239614962000⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal15.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal15.price _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed17.plan (directLedger _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed17.price)
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed17.lossCap where
@@ -2546,16 +2547,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 17))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 17 ≤ seedDegree G)
-    (floor : 307566 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 307522 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=292 :=
   of_rank_pointwise_with_direct_rescue F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal15.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal15.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal15.sources _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed17.sources
@@ -2589,8 +2590,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨197285373083582694,5416,126783414664740,1836690821418⟩
-abbrev rescueBook : JointLedger.Book := ⟨32508988962298312,19116,1208361302288,259243811640⟩
+abbrev mainBook : JointLedger.Book := ⟨197306393728694502,5416,126783414664740,1836690821418⟩
+abbrev rescueBook : JointLedger.Book := ⟨32517116209538887,19116,1208361302288,259243811640⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal3.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal3.price _root_.Research6970.Height2308.Seed5Rescue.plan _root_.Research6970.Height2308.Seed5Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed05.lossCap where
@@ -2609,16 +2610,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 5))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 5 ≤ seedDegree G)
-    (floor : 308319 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308275 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=319 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal3.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal3.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal3.sources _root_.Research6970.Height2308.Seed5Rescue.sources
@@ -2652,8 +2653,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨198623342302957480,5454,127012660428960,1836898814622⟩
-abbrev rescueBook : JointLedger.Book := ⟨34068436498023103,21072,907900461625,242121753512⟩
+abbrev mainBook : JointLedger.Book := ⟨198644457313583585,5454,127012660428960,1836898814622⟩
+abbrev rescueBook : JointLedger.Book := ⟨34076953607147609,21072,907900461625,242121753512⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal2.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal2.price _root_.Research6970.Height2308.Seed4Rescue.plan _root_.Research6970.Height2308.Seed4Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed04.lossCap where
@@ -2672,16 +2673,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 4))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 4 ≤ seedDegree G)
-    (floor : 308344 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308300 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=321 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal2.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal2.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal2.sources _root_.Research6970.Height2308.Seed4Rescue.sources
@@ -2715,8 +2716,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨193607753023022684,5302,126110534493060,1836080328992⟩
-abbrev rescueBook : JointLedger.Book := ⟨25581769669513138,18265,1652307831720,221433216407⟩
+abbrev mainBook : JointLedger.Book := ⟨193628334821343610,5302,126110534493060,1836080328992⟩
+abbrev rescueBook : JointLedger.Book := ⟨25588165111930517,18265,1652307831720,221433216407⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal6.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal6.price _root_.Research6970.Height2308.Seed8Rescue.plan _root_.Research6970.Height2308.Seed8Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed08.lossCap where
@@ -2735,16 +2736,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 8))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 8 ≤ seedDegree G)
-    (floor : 308209 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308165 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=387 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal6.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal6.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal6.sources _root_.Research6970.Height2308.Seed8Rescue.sources
@@ -2778,8 +2779,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨193647081422721663,5339,126333412540560,1836282766952⟩
-abbrev rescueBook : JointLedger.Book := ⟨30754142137729235,17346,1522334094943,241867641062⟩
+abbrev mainBook : JointLedger.Book := ⟨193667427927643945,5339,126333412540560,1836282766952⟩
+abbrev rescueBook : JointLedger.Book := ⟨30761830673263668,17346,1522334094943,241867641062⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal5.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal5.price _root_.Research6970.Height2308.Seed7Rescue.plan _root_.Research6970.Height2308.Seed7Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed07.lossCap where
@@ -2798,16 +2799,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 7))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 7 ≤ seedDegree G)
-    (floor : 308251 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308207 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=329 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal5.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal5.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal5.sources _root_.Research6970.Height2308.Seed7Rescue.sources
@@ -2841,8 +2842,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨190947889997281578,5264,125887655914740,1835878417378⟩
-abbrev rescueBook : JointLedger.Book := ⟨26583047950369669,16363,1858846177980,223844648499⟩
+abbrev mainBook : JointLedger.Book := ⟨190968187411022284,5264,125887655914740,1835878417378⟩
+abbrev rescueBook : JointLedger.Book := ⟨26589693712357262,16363,1858846177980,223844648499⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal7.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal7.price _root_.Research6970.Height2308.Seed9Rescue.plan _root_.Research6970.Height2308.Seed9Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed09.lossCap where
@@ -2861,16 +2862,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 9))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 9 ≤ seedDegree G)
-    (floor : 308161 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308117 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=319 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal7.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal7.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal7.sources _root_.Research6970.Height2308.Seed9Rescue.sources
@@ -2904,8 +2905,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨195750632915188709,5377,126558413337240,1836487057358⟩
-abbrev rescueBook : JointLedger.Book := ⟨30312519092147357,18200,1374932697267,250834810013⟩
+abbrev mainBook : JointLedger.Book := ⟨195771366410750687,5377,126558413337240,1836487057358⟩
+abbrev rescueBook : JointLedger.Book := ⟨30320097221920394,18200,1374932697267,250834810013⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal4.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal4.price _root_.Research6970.Height2308.Seed6Rescue.plan _root_.Research6970.Height2308.Seed6Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed06.lossCap where
@@ -2924,16 +2925,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 6))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 6 ≤ seedDegree G)
-    (floor : 308288 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308244 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=319 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal4.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal4.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal4.sources _root_.Research6970.Height2308.Seed6Rescue.sources
@@ -2967,8 +2968,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨189640637442865665,5190,125448267536460,1835479627522⟩
-abbrev rescueBook : JointLedger.Book := ⟨22308455022227211,14275,2271922339680,227942182000⟩
+abbrev mainBook : JointLedger.Book := ⟨189660842450665284,5190,125448267536460,1835479627522⟩
+abbrev rescueBook : JointLedger.Book := ⟨22314032135982768,14275,2271922339680,227942182000⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal9.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal9.price _root_.Research6970.Height2308.Seed11Rescue.plan _root_.Research6970.Height2308.Seed11Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed11.lossCap where
@@ -2987,16 +2988,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 11))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 11 ≤ seedDegree G)
-    (floor : 308048 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308004 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=319 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal9.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal9.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal9.sources _root_.Research6970.Height2308.Seed11Rescue.sources
@@ -3030,8 +3031,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨184642716453188364,5051,124673394548340,1834777156128⟩
-abbrev rescueBook : JointLedger.Book := ⟨14949526028609773,10853,3098075193900,235724037000⟩
+abbrev mainBook : JointLedger.Book := ⟨184662623195506296,5051,124673394548340,1834777156128⟩
+abbrev rescueBook : JointLedger.Book := ⟨14953263410116926,10853,3098075193900,235724037000⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal13.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal13.price _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed15.plan (directLedger _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed15.price)
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed15.lossCap where
@@ -3050,16 +3051,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 15))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 15 ≤ seedDegree G)
-    (floor : 307754 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 307710 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=292 :=
   of_rank_pointwise_with_direct_rescue F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal13.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal13.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal13.sources _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed15.sources
@@ -3093,8 +3094,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨187076397252030649,5116,125015246874900,1835086391720⟩
-abbrev rescueBook : JointLedger.Book := ⟨17254611247749744,13272,2684999032200,230462337090⟩
+abbrev mainBook : JointLedger.Book := ⟨187096457498717790,5116,125015246874900,1835086391720⟩
+abbrev rescueBook : JointLedger.Book := ⟨17258924900561682,13272,2684999032200,230462337090⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal11.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal11.price _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed13.plan (directLedger _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed13.price)
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed13.lossCap where
@@ -3113,16 +3114,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 13))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 13 ≤ seedDegree G)
-    (floor : 307912 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 307868 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=255 :=
   of_rank_pointwise_with_direct_rescue F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal11.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal11.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal11.sources _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed13.sources
@@ -3156,8 +3157,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨184418777415433058,5088,124789830446160,1834880489642⟩
-abbrev rescueBook : JointLedger.Book := ⟨16664588119877961,11532,2891536847640,233778572000⟩
+abbrev mainBook : JointLedger.Book := ⟨184438355493922663,5088,124789830446160,1834880489642⟩
+abbrev rescueBook : JointLedger.Book := ⟨16668754266907931,11532,2891536847640,233778572000⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal12.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal12.price _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed14.plan (directLedger _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed14.price)
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed14.lossCap where
@@ -3176,16 +3177,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 14))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 14 ≤ seedDegree G)
-    (floor : 307836 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 307792 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=293 :=
   of_rank_pointwise_with_direct_rescue F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal12.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal12.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal12.sources _root_.Research6970.Height2313.Research6969.NormalPrefixData.Seed14.sources
@@ -3219,8 +3220,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨196881618245884581,4878,109576150771500,1822095353180⟩
-abbrev rescueBook : JointLedger.Book := ⟨36413616117674388,22046,714709871655,251265737123⟩
+abbrev mainBook : JointLedger.Book := ⟨196903949387162541,4878,109576150771500,1822095353180⟩
+abbrev rescueBook : JointLedger.Book := ⟨36422719521703807,22046,714709871655,251265737123⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2308.SeedThreePrimary.plan _root_.Research6970.Height2308.SeedThreePrimary.price _root_.Research6970.Height2308.SeedThreeRescue.plan _root_.Research6970.Height2308.SeedThreeRescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed03.lossCap where
@@ -3239,7 +3240,7 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2308.SeedThreePri
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
@@ -3247,9 +3248,9 @@ theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 3))
     {U : ℕ} (fit : 9594 ≤ U)
     (known : Common (evaluated Crt (word M) (bank154 U).shape
-      (HelperSource.cutoffCount (bank154 U).shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount (bank154 U).shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 3 ≤ seedDegree G)
-    (floor : 308364 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308320 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=286 ∧ P.rescueGrade=337 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2308.SeedThreePrimary.valid _root_.Research6970.Height2308.SeedThreePrimary.priced (_root_.Research6970.Height2308.SeedThreePrimary.sources U fit) _root_.Research6970.Height2308.SeedThreeRescue.sources
@@ -3283,8 +3284,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨198354486275453699,4913,109783487471040,1822026209648⟩
-abbrev rescueBook : JointLedger.Book := ⟨38879759036669888,23021,499017450260,260421232025⟩
+abbrev mainBook : JointLedger.Book := ⟨198376894293469599,4913,109783487471040,1822026209648⟩
+abbrev rescueBook : JointLedger.Book := ⟨38889478976429056,23021,499017450260,260421232025⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2308.SeedTwoPrimary.plan _root_.Research6970.Height2308.SeedTwoPrimary.price _root_.Research6970.Height2308.SeedTwoRescue.plan _root_.Research6970.Height2308.SeedTwoRescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed02.lossCap where
@@ -3303,7 +3304,7 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2308.SeedTwoPrima
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
@@ -3311,9 +3312,9 @@ theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 2))
     {U : ℕ} (fit : 9716 ≤ U)
     (known : Common (evaluated Crt (word M) (bank154 U).shape
-      (HelperSource.cutoffCount (bank154 U).shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount (bank154 U).shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 2 ≤ seedDegree G)
-    (floor : 308378 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308334 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=286 ∧ P.rescueGrade=337 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2308.SeedTwoPrimary.valid _root_.Research6970.Height2308.SeedTwoPrimary.priced (_root_.Research6970.Height2308.SeedTwoPrimary.sources U fit) _root_.Research6970.Height2308.SeedTwoRescue.sources
@@ -3347,8 +3348,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨200903583451401575,4989,110458418200380,1822055956376⟩
-abbrev rescueBook : JointLedger.Book := ⟨40234908873553696,25627,228797207037,231366622203⟩
+abbrev mainBook : JointLedger.Book := ⟨200905928003358692,4989,110458418200380,1822055956376⟩
+abbrev rescueBook : JointLedger.Book := ⟨40244967600772085,25627,228797207037,231366622203⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2308.SeedOnePrimary.plan _root_.Research6970.Height2308.SeedOnePrimary.price _root_.Research6970.Height2308.SeedOneRescue.plan _root_.Research6970.Height2308.SeedOneRescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed01.lossCap where
@@ -3367,7 +3368,7 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2308.SeedOnePrima
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
@@ -3375,9 +3376,9 @@ theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 1))
     {U : ℕ} (fit : 9838 ≤ U)
     (known : Common (evaluated Crt (word M) (bank154 U).shape
-      (HelperSource.cutoffCount (bank154 U).shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount (bank154 U).shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 1 ≤ seedDegree G)
-    (floor : 308385 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308341 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=286 ∧ P.rescueGrade=348 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2308.SeedOnePrimary.valid _root_.Research6970.Height2308.SeedOnePrimary.priced (_root_.Research6970.Height2308.SeedOnePrimary.sources U fit) _root_.Research6970.Height2308.SeedOneRescue.sources
@@ -3411,8 +3412,8 @@ open Research6966
 open Polynomial
 
 
-abbrev mainBook : JointLedger.Book := ⟨189656364807848244,5227,125666900616420,1835677831864⟩
-abbrev rescueBook : JointLedger.Book := ⟨22078481995425635,16256,2065383993420,224942274699⟩
+abbrev mainBook : JointLedger.Book := ⟨189676543314287739,5227,125666900616420,1835677831864⟩
+abbrev rescueBook : JointLedger.Book := ⟨22084001615924492,16256,2065383993420,224942274699⟩
 
 def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal8.plan _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal8.price _root_.Research6970.Height2308.Seed10Rescue.plan _root_.Research6970.Height2308.Seed10Rescue.price
     mainBook rescueBook _root_.Research6970.Height2308.ExactPrimary.Seed10.lossCap where
@@ -3431,16 +3432,16 @@ def bounds : RankBoundedNormalBounds _root_.Research6970.Height2313.Lower6960.Pr
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G (_root_.Research6970.Height2313.Lower6960.Prefix6969Rescue.graphShape 2 10))
     (known : Common (evaluated Crt (word M) _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape
-      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount _root_.Research6970.Height2313.Lower6960.Prefix6969Helper.helperBank.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : 2 ≤ jetDegree G) (seed : 10 ≤ seedDegree G)
-    (floor : 308107 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
+    (floor : 308063 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
     ∃ P : Pair F Crt G mainBook rescueBook, P.mainGrade=335 ∧ P.rescueGrade=315 :=
   of_rank_pointwise_with_grades F Crt _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal8.valid _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal8.priced _root_.Research6970.Height2313.Lower6960.Prefix6969MainCases.HighQuadraticFinal8.sources _root_.Research6970.Height2308.Seed10Rescue.sources
@@ -3482,10 +3483,10 @@ set_option maxHeartbeats 2300000
 
 theorem reduce_singleton {u del} {M:Model u del} {Γ} {F:Family M Γ} {D:PoleData M.overhead.toNat}
     {Crt:CRTLift D} {H:Jet} {m r} (P:Pair F Crt H m r)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2557) {d U limit:ℕ}
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2579) {d U limit:ℕ}
     (prime:Prime H) (slope:H.natDegree=1) (nonlin:2≤jetDegree H) (pos:0<U)
     (width:∀ j i,((H.coeff j).coeff i).totalDegree≤U)
-    (dp:0<d) (phys:131071+M.overhead≤(d:ℤ)) (gap:d<179730) (tame:d<p)
+    (dp:0<d) (phys:131071+M.overhead≤(d:ℤ)) (gap:d<179720) (tame:d<p)
     (mg:41*m.seedMass<p) (rg:41*r.seedMass<p)
     (table:∀ i j:Fin 22,i.val+j.val≤21→JointLedger.Pass m r (JointRouted.seedWeight d U)
       (JointRouted.ordWeight d (jetDegree H-1)) limit i.val j.val) :
@@ -3520,7 +3521,7 @@ theorem reduce_singleton {u del} {M:Model u del} {Γ} {F:Family M Γ} {D:PoleDat
         have small:=natDegree_le_of_dvd unit (one_ne_zero: (1:Equation)≠0)
         simp only [natDegree_one] at small
         omega
-      have pass q (hq:q∈P.main∪P.rescue):TerminalBanks.Pass Crt (word M) 179730 SpreadCatalogue.shape q:=
+      have pass q (hq:q∈P.main∪P.rescue):TerminalBanks.Pass Crt (word M) 179720 SpreadCatalogue.shape q:=
         (mem_union.mp hq).elim (fun h=>(P.mainGeo q h).2.1) (fun h=>(P.rescueGeo q h).2.1)
       obtain ⟨G,gp,degree,control⟩:=Research6970.Height2313.Classification.graph_above_twenty_one_from2313 Crt (word M) lo hi _ live geom pass proj (by omega)
       exact ⟨f,G,proj,by omega,gp,degree,control⟩
@@ -3563,7 +3564,7 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 8000000
 
 abbrev seed (i : Fin 18) : ℕ := i.val+1
-def floor (i : Fin 18) : ℕ := ![308385, 308378, 308364, 308344, 308319, 308288, 308251, 308209, 308161, 308107, 308048, 307983, 307912, 307836, 307754, 307664, 307566, 307462] i
+def floor (i : Fin 18) : ℕ := ![308341, 308334, 308320, 308300, 308275, 308244, 308207, 308165, 308117, 308063, 308004, 307939, 307868, 307792, 307710, 307620, 307522, 307418] i
 abbrev savedMainGrade := Research6970.Height2313.Research6969.BookView.savedMainGrade
 abbrev savedRescueGrade := Research6970.Height2313.Research6969.BookView.savedRescueGrade
 abbrev mainBook := Research6970.Height2313.Research6969.BookView.mainBook
@@ -3587,7 +3588,7 @@ private theorem weaken_grades {u del} {M : Model u del} {Γ} {F : Family M Γ}
 
 theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D) (i : Fin 18)
-    (lo : 2308 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2330 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
@@ -3641,10 +3642,10 @@ def Reducer : Prop :=
   ∀ {u del} {M : Model u del} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet}
     (i : Fin 18) (P : Pair F Crt G (mainBook i) (rescueBook i)),
-    2308 ≤ M.overhead.toNat → M.overhead.toNat ≤ 2313 →
+    2330 ≤ M.overhead.toNat → M.overhead.toNat ≤ 2335 →
     Prime G → G.natDegree = 1 → 2 ≤ jetDegree G →
     RowCaps G (Prefix6969Rescue.graphShape 2 (seed i)) →
-    Γ.card≤274779381266040419 ∨ ∃ (f : Equation) (H : Pade.Row SeedField),
+    Γ.card≤274817704529640950 ∨ ∃ (f : Equation) (H : Pade.Row SeedField),
       ProjectedProduct (P.main∪P.rescue) f ∧ 22≤f.natDegree ∧ H.primitive ∧
       H.graphDegree≤TransitionClassification.maxGraph (TransitionClassification.band f.natDegree) ∧
       Pade.Controls (H.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets (P.main∪P.rescue))

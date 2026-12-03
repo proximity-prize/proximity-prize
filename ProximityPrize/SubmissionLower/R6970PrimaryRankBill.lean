@@ -289,7 +289,7 @@ theorem main_prefix_with_rank_payment {u deleted} {M : Model u deleted} {Γ} (F 
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : a ≤ jetDegree G) (seed : low ≤ seedDegree G)
     (physical : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
@@ -319,7 +319,7 @@ theorem main_prefix_rank_bounded {u deleted} {M : Model u deleted} {Γ} (F : Fam
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179720 M.overhead.toNat 10-1)) G)
     (degree : a ≤ jetDegree G) (seed : low ≤ seedDegree G)
     (physical : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :

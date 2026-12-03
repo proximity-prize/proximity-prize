@@ -13,50 +13,50 @@ set_option maxHeartbeats 0
 
 namespace Research6970.Height2313.Research6969.PaidRows
 
-theorem p6732 : PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨55,55,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6732 : PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨55,55,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6735 : PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨55,55,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6735 : PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨55,55,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6736 : PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨55,55,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6736 : PairRoute.Done (2:Fin 18) ⟨⟨55,55,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨55,55,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6743 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,3,(some 3),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),3,(some 3),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6743 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,3,(some 3),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),3,(some 3),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6744 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,4,(some 4),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),4,(some 4),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6744 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,4,(some 4),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),4,(some 4),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6746 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,6,(some 6),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),6,(some 6),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6746 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,6,(some 6),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),6,(some 6),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6747 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6747 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6750 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6750 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6751 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6751 : PairRoute.Done (2:Fin 18) ⟨⟨56,56,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨56,56,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6758 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,3,(some 3),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),3,(some 3),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6758 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,3,(some 3),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),3,(some 3),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6759 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,4,(some 4),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),4,(some 4),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6759 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,4,(some 4),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),4,(some 4),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6761 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,6,(some 6),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),6,(some 6),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6761 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,6,(some 6),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),6,(some 6),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6762 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6762 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6765 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6765 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6766 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6766 : PairRoute.Done (2:Fin 18) ⟨⟨57,57,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨57,57,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
 end Research6970.Height2313.Research6969.PaidRows
 end Pack_R6970Height2308PaidPair187
@@ -69,44 +69,44 @@ set_option maxHeartbeats 0
 
 namespace Research6970.Height2313.Research6969.PaidRows
 
-theorem p6773 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,3,(some 3),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),3,(some 3),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6773 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,3,(some 3),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),3,(some 3),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6774 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,4,(some 4),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),4,(some 4),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6774 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,4,(some 4),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),4,(some 4),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6776 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,6,(some 6),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),6,(some 6),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6776 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,6,(some 6),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),6,(some 6),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6777 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6777 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6780 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6780 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6781 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6781 : PairRoute.Done (2:Fin 18) ⟨⟨58,58,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨58,58,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6788 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,3,(some 3),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),3,(some 3),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6788 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,3,(some 3),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),3,(some 3),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6789 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,4,(some 4),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),4,(some 4),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6789 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,4,(some 4),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),4,(some 4),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6791 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,6,(some 6),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),6,(some 6),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6791 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,6,(some 6),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),6,(some 6),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6792 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6792 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6795 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6795 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6796 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6796 : PairRoute.Done (2:Fin 18) ⟨⟨59,59,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨59,59,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6803 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,3,(some 3),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),3,(some 3),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6803 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,3,(some 3),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),3,(some 3),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
 end Research6970.Height2313.Research6969.PaidRows
 end Pack_R6970Height2308PaidPair188
@@ -119,50 +119,50 @@ set_option maxHeartbeats 0
 
 namespace Research6970.Height2313.Research6969.PaidRows
 
-theorem p6804 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,4,(some 4),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),4,(some 4),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6804 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,4,(some 4),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),4,(some 4),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6806 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,6,(some 6),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),6,(some 6),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6806 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,6,(some 6),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),6,(some 6),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6807 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6807 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6810 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6810 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6811 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6811 : PairRoute.Done (2:Fin 18) ⟨⟨60,60,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨60,60,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6818 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,3,(some 3),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),3,(some 3),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6818 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,3,(some 3),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),3,(some 3),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6819 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,4,(some 4),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),4,(some 4),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6819 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,4,(some 4),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),4,(some 4),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6821 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,6,(some 6),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),6,(some 6),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6821 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,6,(some 6),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),6,(some 6),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6822 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6822 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6825 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6825 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6826 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6826 : PairRoute.Done (2:Fin 18) ⟨⟨61,61,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨61,61,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6833 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,3,(some 3),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),3,(some 3),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6833 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,3,(some 3),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),3,(some 3),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6834 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,4,(some 4),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),4,(some 4),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6834 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,4,(some 4),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),4,(some 4),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6836 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,6,(some 6),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),6,(some 6),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6836 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,6,(some 6),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),6,(some 6),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6837 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6837 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
 end Research6970.Height2313.Research6969.PaidRows
 end Pack_R6970Height2308PaidPair189
@@ -175,34 +175,34 @@ set_option maxHeartbeats 0
 
 namespace Research6970.Height2313.Research6969.PaidRows
 
-theorem p6840 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6840 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6841 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6841 : PairRoute.Done (2:Fin 18) ⟨⟨62,62,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨62,62,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6848 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,3,(some 3),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),3,(some 3),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6848 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,3,(some 3),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),3,(some 3),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1824]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6849 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,4,(some 4),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),4,(some 4),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6849 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,4,(some 4),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),4,(some 4),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1823,AxisChoices.test1825]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6851 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,6,(some 6),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),6,(some 6),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6851 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,6,(some 6),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),6,(some 6),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1827]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6852 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,7,(some 7),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),7,(some 7),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6852 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,7,(some 7),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),7,(some 7),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AxisChoices.test1826,AxisChoices.test1828]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6855 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,10,(some 10),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),10,(some 10),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6855 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,10,(some 10),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),10,(some 10),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26219]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6856 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,11,(some 11),385979,none⟩ :=
-  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),11,(some 11),386273,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+theorem p6856 : PairRoute.Done (2:Fin 18) ⟨⟨63,63,10,3,14,(some 14)⟩,11,(some 11),385913,none⟩ :=
+  PairRoute.withNineBelow (by decide) (by decide) (by decide) (AlternateDispatch.raiseWeight (by decide) (PairLeaves.paired ⟨63,63,9,3,14,(some 14),11,(some 11),386207,[MeasuredChoices.test773,MeasuredChoices.test785],[AlternateBanks.test26225]⟩ ⟨.separate,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
-theorem p6860 : PairRoute.Done (3:Fin 18) ⟨⟨41,49,9,3,49,(some 64)⟩,0,none,385979,none⟩ :=
+theorem p6860 : PairRoute.Done (3:Fin 18) ⟨⟨41,49,9,3,49,(some 64)⟩,0,none,385913,none⟩ :=
   AlternateDispatch.raiseWeight (by decide) (PairRoute.splitSeed 56
-    (PairLeaves.three ⟨41,49,9,3,49,(some 56),0,none,386273,[MeasuredChoices.test1142,MeasuredChoices.test1143],[]⟩ (by decide +kernel) (by decide) none)
-    (PairLeaves.paired ⟨41,49,9,3,57,(some 64),0,none,386273,[MeasuredChoices.test1144],[]⟩ ⟨.marked,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
+    (PairLeaves.three ⟨41,49,9,3,49,(some 56),0,none,386207,[MeasuredChoices.test1142,MeasuredChoices.test1143],[]⟩ (by decide +kernel) (by decide) none)
+    (PairLeaves.paired ⟨41,49,9,3,57,(some 64),0,none,386207,[MeasuredChoices.test1144],[]⟩ ⟨.marked,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide)))
 
 end Research6970.Height2313.Research6969.PaidRows
 end Pack_R6970Height2308PaidPair190
@@ -215,8 +215,8 @@ set_option maxHeartbeats 0
 
 namespace Research6970.Height2313.Research6969.PaidRows
 
-theorem p7000 : PairRoute.Done (3:Fin 18) ⟨⟨33,40,9,3,33,(some 39)⟩,0,none,385979,none⟩ :=
-  AlternateDispatch.raiseWeight (by decide) (PairLeaves.three ⟨33,40,9,3,33,(some 39),0,none,386273,[MeasuredChoices.test1028,MeasuredChoices.test1029],[]⟩ (by decide +kernel) (by decide) none)
+theorem p7000 : PairRoute.Done (3:Fin 18) ⟨⟨33,40,9,3,33,(some 39)⟩,0,none,385913,none⟩ :=
+  AlternateDispatch.raiseWeight (by decide) (PairLeaves.three ⟨33,40,9,3,33,(some 39),0,none,386207,[MeasuredChoices.test1028,MeasuredChoices.test1029],[]⟩ (by decide +kernel) (by decide) none)
 
 theorem p7010 : PairRoute.Done (4:Fin 18) ⟨⟨64,654,12,2,33,(some 35)⟩,0,none,298829,none⟩ :=
   PairRoute.withNineBelow (by decide) (by decide) (by decide) (PairLeaves.paired ⟨64,654,9,2,33,(some 35),0,none,298829,[MeasuredChoices.test161],[]⟩ ⟨.surface,.intersection,.impossible,0⟩ (by decide +kernel) none (by decide))

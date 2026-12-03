@@ -346,8 +346,8 @@ open scoped Classical Differential
 set_option maxRecDepth 9000
 set_option maxHeartbeats 1600000
 
-theorem bounded {u del} {M:P1.ModelAt 33755 u del} {Γ:Finset K} (F:P1.FamilyAt 179730 M Γ)
-    (hi:M.overhead.toNat≤2557) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
+theorem bounded {u del} {M:P1.ModelAt 33775 u del} {Γ:Finset K} (F:P1.FamilyAt 179720 M Γ)
+    (hi:M.overhead.toNat≤2579) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
     (mainSources rescueSources:Finset (Ideal Ambient)) (ma:∀Q∈mainSources,Active Q) (ra:∀Q∈rescueSources,Active Q)
     (mo:∀q∈A,∃Q∈mainSources,q.asIdeal=Q.comap toJet) (ro:∀q∈B,∃Q∈rescueSources,q.asIdeal=Q.comap toJet)
     (m r:Book) (wm wr:Fin 4→ℕ) (m0:m.ordinateCredit=wm 0) (m12:m.seedCredit=wm 1+wm 2)
@@ -356,7 +356,7 @@ theorem bounded {u del} {M:P1.ModelAt 33755 u del} {Γ:Finset K} (F:P1.FamilyAt 
     (sizeM:mass mainSources 1≤m.seedMass) (sizeR:mass rescueSources 1≤r.seedMass)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U limit:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179730) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
+    (gap:degree<179720) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (cover:∀ z∈Γ,z∈paid ∨ (∃q∈A,∀P∈q.asIdeal,jetAt P (M.label z) (F.scalar z)=0) ∨
       ((evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
         evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N)) ∧
@@ -398,8 +398,8 @@ theorem bounded {u del} {M:P1.ModelAt 33755 u del} {Γ:Finset K} (F:P1.FamilyAt 
     (surviving:=S.card) card_le_card_sdiff_add_card _ count mainSeed (wcap.trans rescueSeed) fair
   omega
 
-theorem small {u del} {M:P1.ModelAt 33755 u del} {Γ:Finset K} (F:P1.FamilyAt 179730 M Γ)
-    (hi:M.overhead.toNat≤2557) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
+theorem small {u del} {M:P1.ModelAt 33775 u del} {Γ:Finset K} (F:P1.FamilyAt 179720 M Γ)
+    (hi:M.overhead.toNat≤2579) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
     (mainSources rescueSources:Finset (Ideal Ambient)) (ma:∀Q∈mainSources,Active Q) (ra:∀Q∈rescueSources,Active Q)
     (mo:∀q∈A,∃Q∈mainSources,q.asIdeal=Q.comap toJet) (ro:∀q∈B,∃Q∈rescueSources,q.asIdeal=Q.comap toJet)
     (m r:Book) (wm wr:Fin 4→ℕ) (m0:m.ordinateCredit=wm 0) (m12:m.seedCredit=wm 1+wm 2)
@@ -408,7 +408,7 @@ theorem small {u del} {M:P1.ModelAt 33755 u del} {Γ:Finset K} (F:P1.FamilyAt 17
     (sizeM:mass mainSources 1≤m.seedMass) (sizeR:mass rescueSources 1≤r.seedMass)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U limit:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179730) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
+    (gap:degree<179720) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (cover:∀ z∈Γ,z∈paid ∨ (∃q∈A,∀P∈q.asIdeal,jetAt P (M.label z) (F.scalar z)=0) ∨
       ((evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
         evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N)) ∧
@@ -459,7 +459,7 @@ theorem compensate (w c n v : ℕ) (cap : n ≤ v) :
 theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
     (F : Family M Γ) (sub : T⊆Γ) {G : Jet} (prime : Prime G) (slope : G.natDegree=1)
     {a U d : ℕ} (low : 2≤K1_14_2_2_2_1.jetDegree G) (hp : 0<U) (caps : RowCaps G (graphShape a U))
-    (physical : 131071+M.overhead≤(d:ℤ)) (dp : 0<d) (gap : d<179730) (tame : d<p)
+    (physical : 131071+M.overhead≤(d:ℤ)) (dp : 0<d) (gap : d<179720) (tame : d<p)
     {S : Finset Surface} (geo : ∀q∈S,Parent q)
     (src : Finset (Ideal Ambient)) (active : ∀J∈src,Active J)
     (origin : ∀q∈S,∃J∈src,q.asIdeal=J.comap toJet)
@@ -481,7 +481,7 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
     by_cases hz : (G.coeff j).coeff i = 0
     · simp [hz]
     · exact (caps j i hz).2.2
-  have fit : 179730≤Fintype.card I := by
+  have fit : 179720≤Fintype.card I := by
     rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]
     decide
   have counted := NativeSurfaceCount.regular_equation F sub proj.primitive.ne_zero
@@ -496,7 +496,7 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
       NativeLostCurve.seed,NativeSurfaceCount.label] using reg γ mem)
   have rounded := NativeSurfaceCount.round_price (bad:=0) (marks:=T.card) (g:=f.natDegree)
     (v:=K1_14_4.seedDegree f) (r:=H.graphDegree-1) (u:=U) (n:=Fintype.card I)
-    (a:=179730) (d:=d) (by simpa using counted)
+    (a:=179720) (d:=d) (by simpa using counted)
   simp only [Nat.zero_add] at rounded
   change T.card≤f.natDegree*JointRouted.seedWeight d U^2+
     2*K1_14_4.seedDegree f*JointRouted.seedWeight d U*JointRouted.ordWeight d (H.graphDegree-1) at rounded
@@ -530,7 +530,7 @@ theorem coefficient_mono : Monotone JointLedger.coefficient := by
     (Nat.mul_le_mul_left _ le)
 
 theorem marked_exit {u del} {M : Model u del} {Γ T : Finset K}
-    (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2557)
+    (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2579)
     {S : Finset Surface} (geo : ∀q∈S,Parent q)
     (src : Finset (Ideal Ambient)) (active : ∀J∈src,Active J)
     (origin : ∀q∈S,∃J∈src,q.asIdeal=J.comap toJet)
@@ -615,1140 +615,1140 @@ open Research6966
 set_option maxRecDepth 24000
 set_option maxHeartbeats 0
 
-private theorem shiftedEdge64_3_55_2314_2365_cost : SpreadInterval.costSum shape 179730 64 3 55 2314 2365 ≤ 1332030853 := by
+private theorem shiftedEdge64_3_55_2314_2365_cost : SpreadInterval.costSum shape 179720 64 3 55 2336 2387 ≤ 1332149864 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_3_55_2314_2365 : SpreadInterval.Positive shape 179730 64 3 55 nodes moment 2314 2365 box := by
+theorem shiftedEdge64_3_55_2314_2365 : SpreadInterval.Positive shape 179720 64 3 55 nodes moment 2336 2387 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_3_55_2314_2365_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_3_55_2366_2557_cost : SpreadInterval.costSum shape 179730 64 3 55 2366 2557 ≤ 1334585080 := by
+private theorem shiftedEdge64_3_55_2366_2557_cost : SpreadInterval.costSum shape 179720 64 3 55 2388 2579 ≤ 1334649638 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_3_55_2366_2557 : SpreadInterval.Positive shape 179730 64 3 55 nodes moment 2366 2557 box := by
+theorem shiftedEdge64_3_55_2366_2557 : SpreadInterval.Positive shape 179720 64 3 55 nodes moment 2388 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_3_55_2366_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_32_41_2314_2465_cost : SpreadInterval.costSum shape 179730 41 32 41 2314 2465 ≤ 1332035192 := by
+private theorem shiftedEdge41_32_41_2314_2465_cost : SpreadInterval.costSum shape 179720 41 32 41 2336 2487 ≤ 1332111653 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_32_41_2314_2465 : SpreadInterval.Positive shape 179730 41 32 41 nodes moment 2314 2465 box := by
+theorem shiftedEdge41_32_41_2314_2465 : SpreadInterval.Positive shape 179720 41 32 41 nodes moment 2336 2487 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_32_41_2314_2465_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_32_41_2466_2557_cost : SpreadInterval.costSum shape 179730 41 32 41 2466 2557 ≤ 1331936362 := by
+private theorem shiftedEdge41_32_41_2466_2557_cost : SpreadInterval.costSum shape 179720 41 32 41 2488 2579 ≤ 1331993902 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_32_41_2466_2557 : SpreadInterval.Positive shape 179730 41 32 41 nodes moment 2466 2557 box := by
+theorem shiftedEdge41_32_41_2466_2557 : SpreadInterval.Positive shape 179720 41 32 41 nodes moment 2488 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_32_41_2466_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge22_7_20_2314_2557_cost : SpreadInterval.costSum shape 179730 22 7 20 2314 2557 ≤ 1312164065 := by
+private theorem shiftedEdge22_7_20_2314_2557_cost : SpreadInterval.costSum shape 179720 22 7 20 2336 2579 ≤ 1312256515 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge22_7_20_2314_2557 : SpreadInterval.Positive shape 179730 22 7 20 nodes moment 2314 2557 box := by
+theorem shiftedEdge22_7_20_2314_2557 : SpreadInterval.Positive shape 179720 22 7 20 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge22_7_20_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge22_8_21_2314_2557_cost : SpreadInterval.costSum shape 179730 22 8 21 2314 2557 ≤ 1273824428 := by
+private theorem shiftedEdge22_8_21_2314_2557_cost : SpreadInterval.costSum shape 179720 22 8 21 2336 2579 ≤ 1273910477 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge22_8_21_2314_2557 : SpreadInterval.Positive shape 179730 22 8 21 nodes moment 2314 2557 box := by
+theorem shiftedEdge22_8_21_2314_2557 : SpreadInterval.Positive shape 179720 22 8 21 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge22_8_21_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge22_9_22_2314_2557_cost : SpreadInterval.costSum shape 179730 22 9 22 2314 2557 ≤ 1246105497 := by
+private theorem shiftedEdge22_9_22_2314_2557_cost : SpreadInterval.costSum shape 179720 22 9 22 2336 2579 ≤ 1246185517 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge22_9_22_2314_2557 : SpreadInterval.Positive shape 179730 22 9 22 nodes moment 2314 2557 box := by
+theorem shiftedEdge22_9_22_2314_2557 : SpreadInterval.Positive shape 179720 22 9 22 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge22_9_22_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge22_12_22_2314_2557_cost : SpreadInterval.costSum shape 179730 22 12 22 2314 2557 ≤ 1297640081 := by
+private theorem shiftedEdge22_12_22_2314_2557_cost : SpreadInterval.costSum shape 179720 22 12 22 2336 2579 ≤ 1297715661 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge22_12_22_2314_2557 : SpreadInterval.Positive shape 179730 22 12 22 nodes moment 2314 2557 box := by
+theorem shiftedEdge22_12_22_2314_2557 : SpreadInterval.Positive shape 179720 22 12 22 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge22_12_22_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge22_13_22_2314_2557_cost : SpreadInterval.costSum shape 179730 22 13 22 2314 2557 ≤ 1328207456 := by
+private theorem shiftedEdge22_13_22_2314_2557_cost : SpreadInterval.costSum shape 179720 22 13 22 2336 2579 ≤ 1328282528 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge22_13_22_2314_2557 : SpreadInterval.Positive shape 179730 22 13 22 nodes moment 2314 2557 box := by
+theorem shiftedEdge22_13_22_2314_2557 : SpreadInterval.Positive shape 179720 22 13 22 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge22_13_22_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge23_7_21_2314_2557_cost : SpreadInterval.costSum shape 179730 23 7 21 2314 2557 ≤ 1286340623 := by
+private theorem shiftedEdge23_7_21_2314_2557_cost : SpreadInterval.costSum shape 179720 23 7 21 2336 2579 ≤ 1286430447 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge23_7_21_2314_2557 : SpreadInterval.Positive shape 179730 23 7 21 nodes moment 2314 2557 box := by
+theorem shiftedEdge23_7_21_2314_2557 : SpreadInterval.Positive shape 179720 23 7 21 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge23_7_21_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge23_8_22_2314_2557_cost : SpreadInterval.costSum shape 179730 23 8 22 2314 2557 ≤ 1247167331 := by
+private theorem shiftedEdge23_8_22_2314_2557_cost : SpreadInterval.costSum shape 179720 23 8 22 2336 2579 ≤ 1247250956 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge23_8_22_2314_2557 : SpreadInterval.Positive shape 179730 23 8 22 nodes moment 2314 2557 box := by
+theorem shiftedEdge23_8_22_2314_2557 : SpreadInterval.Positive shape 179720 23 8 22 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge23_8_22_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge23_9_23_2314_2557_cost : SpreadInterval.costSum shape 179730 23 9 23 2314 2557 ≤ 1218878502 := by
+private theorem shiftedEdge23_9_23_2314_2557_cost : SpreadInterval.costSum shape 179720 23 9 23 2336 2579 ≤ 1218956171 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge23_9_23_2314_2557 : SpreadInterval.Positive shape 179730 23 9 23 nodes moment 2314 2557 box := by
+theorem shiftedEdge23_9_23_2314_2557 : SpreadInterval.Positive shape 179720 23 9 23 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge23_9_23_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge23_12_23_2314_2557_cost : SpreadInterval.costSum shape 179730 23 12 23 2314 2557 ≤ 1262217557 := by
+private theorem shiftedEdge23_12_23_2314_2557_cost : SpreadInterval.costSum shape 179720 23 12 23 2336 2579 ≤ 1262290985 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge23_12_23_2314_2557 : SpreadInterval.Positive shape 179730 23 12 23 nodes moment 2314 2557 box := by
+theorem shiftedEdge23_12_23_2314_2557 : SpreadInterval.Positive shape 179720 23 12 23 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge23_12_23_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge23_13_23_2314_2557_cost : SpreadInterval.costSum shape 179730 23 13 23 2314 2557 ≤ 1290009672 := by
+private theorem shiftedEdge23_13_23_2314_2557_cost : SpreadInterval.costSum shape 179720 23 13 23 2336 2579 ≤ 1290081723 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge23_13_23_2314_2557 : SpreadInterval.Positive shape 179730 23 13 23 nodes moment 2314 2557 box := by
+theorem shiftedEdge23_13_23_2314_2557 : SpreadInterval.Positive shape 179720 23 13 23 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge23_13_23_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge23_14_23_2314_2557_cost : SpreadInterval.costSum shape 179730 23 14 23 2314 2557 ≤ 1322392455 := by
+private theorem shiftedEdge23_14_23_2314_2557_cost : SpreadInterval.costSum shape 179720 23 14 23 2336 2579 ≤ 1322464678 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge23_14_23_2314_2557 : SpreadInterval.Positive shape 179730 23 14 23 nodes moment 2314 2557 box := by
+theorem shiftedEdge23_14_23_2314_2557 : SpreadInterval.Positive shape 179720 23 14 23 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge23_14_23_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge25_6_22_2314_2557_cost : SpreadInterval.costSum shape 179730 25 6 22 2314 2557 ≤ 1297292490 := by
+private theorem shiftedEdge25_6_22_2314_2557_cost : SpreadInterval.costSum shape 179720 25 6 22 2336 2579 ≤ 1297385157 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge25_6_22_2314_2557 : SpreadInterval.Positive shape 179730 25 6 22 nodes moment 2314 2557 box := by
+theorem shiftedEdge25_6_22_2314_2557 : SpreadInterval.Positive shape 179720 25 6 22 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge25_6_22_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge25_7_23_2314_2557_cost : SpreadInterval.costSum shape 179730 25 7 23 2314 2557 ≤ 1241268569 := by
+private theorem shiftedEdge25_7_23_2314_2557_cost : SpreadInterval.costSum shape 179720 25 7 23 2336 2579 ≤ 1241354914 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge25_7_23_2314_2557 : SpreadInterval.Positive shape 179730 25 7 23 nodes moment 2314 2557 box := by
+theorem shiftedEdge25_7_23_2314_2557 : SpreadInterval.Positive shape 179720 25 7 23 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge25_7_23_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge25_8_24_2314_2557_cost : SpreadInterval.costSum shape 179730 25 8 24 2314 2557 ≤ 1200450253 := by
+private theorem shiftedEdge25_8_24_2314_2557_cost : SpreadInterval.costSum shape 179720 25 8 24 2336 2579 ≤ 1200530287 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge25_8_24_2314_2557 : SpreadInterval.Positive shape 179730 25 8 24 nodes moment 2314 2557 box := by
+theorem shiftedEdge25_8_24_2314_2557 : SpreadInterval.Positive shape 179720 25 8 24 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge25_8_24_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge25_9_25_2314_2557_cost : SpreadInterval.costSum shape 179730 25 9 25 2314 2557 ≤ 1170948237 := by
+private theorem shiftedEdge25_9_25_2314_2557_cost : SpreadInterval.costSum shape 179720 25 9 25 2336 2579 ≤ 1171022413 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge25_9_25_2314_2557 : SpreadInterval.Positive shape 179730 25 9 25 nodes moment 2314 2557 box := by
+theorem shiftedEdge25_9_25_2314_2557 : SpreadInterval.Positive shape 179720 25 9 25 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge25_9_25_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge25_13_25_2314_2557_cost : SpreadInterval.costSum shape 179730 25 13 25 2314 2557 ≤ 1222763867 := by
+private theorem shiftedEdge25_13_25_2314_2557_cost : SpreadInterval.costSum shape 179720 25 13 25 2336 2579 ≤ 1222830708 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge25_13_25_2314_2557 : SpreadInterval.Positive shape 179730 25 13 25 nodes moment 2314 2557 box := by
+theorem shiftedEdge25_13_25_2314_2557 : SpreadInterval.Positive shape 179720 25 13 25 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge25_13_25_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge25_14_25_2314_2557_cost : SpreadInterval.costSum shape 179730 25 14 25 2314 2557 ≤ 1250238025 := by
+private theorem shiftedEdge25_14_25_2314_2557_cost : SpreadInterval.costSum shape 179720 25 14 25 2336 2579 ≤ 1250305273 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge25_14_25_2314_2557 : SpreadInterval.Positive shape 179730 25 14 25 nodes moment 2314 2557 box := by
+theorem shiftedEdge25_14_25_2314_2557 : SpreadInterval.Positive shape 179720 25 14 25 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge25_14_25_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge25_15_25_2314_2557_cost : SpreadInterval.costSum shape 179730 25 15 25 2314 2557 ≤ 1281462886 := by
+private theorem shiftedEdge25_15_25_2314_2557_cost : SpreadInterval.costSum shape 179720 25 15 25 2336 2579 ≤ 1281530471 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge25_15_25_2314_2557 : SpreadInterval.Positive shape 179730 25 15 25 nodes moment 2314 2557 box := by
+theorem shiftedEdge25_15_25_2314_2557 : SpreadInterval.Positive shape 179720 25 15 25 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge25_15_25_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge25_16_25_2314_2557_cost : SpreadInterval.costSum shape 179730 25 16 25 2314 2557 ≤ 1315790611 := by
+private theorem shiftedEdge25_16_25_2314_2557_cost : SpreadInterval.costSum shape 179720 25 16 25 2336 2579 ≤ 1315859887 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge25_16_25_2314_2557 : SpreadInterval.Positive shape 179730 25 16 25 nodes moment 2314 2557 box := by
+theorem shiftedEdge25_16_25_2314_2557 : SpreadInterval.Positive shape 179720 25 16 25 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge25_16_25_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_5_24_2314_2557_cost : SpreadInterval.costSum shape 179730 28 5 24 2314 2557 ≤ 1322888802 := by
+private theorem shiftedEdge28_5_24_2314_2557_cost : SpreadInterval.costSum shape 179720 28 5 24 2336 2579 ≤ 1322980326 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_5_24_2314_2557 : SpreadInterval.Positive shape 179730 28 5 24 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_5_24_2314_2557 : SpreadInterval.Positive shape 179720 28 5 24 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_5_24_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_6_25_2314_2557_cost : SpreadInterval.costSum shape 179730 28 6 25 2314 2557 ≤ 1245221918 := by
+private theorem shiftedEdge28_6_25_2314_2557_cost : SpreadInterval.costSum shape 179720 28 6 25 2336 2579 ≤ 1245308762 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_6_25_2314_2557 : SpreadInterval.Positive shape 179730 28 6 25 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_6_25_2314_2557 : SpreadInterval.Positive shape 179720 28 6 25 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_6_25_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_7_26_2314_2557_cost : SpreadInterval.costSum shape 179730 28 7 26 2314 2557 ≤ 1186410855 := by
+private theorem shiftedEdge28_7_26_2314_2557_cost : SpreadInterval.costSum shape 179720 28 7 26 2336 2579 ≤ 1186491363 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_7_26_2314_2557 : SpreadInterval.Positive shape 179730 28 7 26 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_7_26_2314_2557 : SpreadInterval.Positive shape 179720 28 7 26 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_7_26_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_8_27_2314_2557_cost : SpreadInterval.costSum shape 179730 28 8 27 2314 2557 ≤ 1143245881 := by
+private theorem shiftedEdge28_8_27_2314_2557_cost : SpreadInterval.costSum shape 179720 28 8 27 2336 2579 ≤ 1143320317 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_8_27_2314_2557 : SpreadInterval.Positive shape 179730 28 8 27 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_8_27_2314_2557 : SpreadInterval.Positive shape 179720 28 8 27 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_8_27_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_9_28_2314_2557_cost : SpreadInterval.costSum shape 179730 28 9 28 2314 2557 ≤ 1111874088 := by
+private theorem shiftedEdge28_9_28_2314_2557_cost : SpreadInterval.costSum shape 179720 28 9 28 2336 2579 ≤ 1111942759 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_9_28_2314_2557 : SpreadInterval.Positive shape 179730 28 9 28 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_9_28_2314_2557 : SpreadInterval.Positive shape 179720 28 9 28 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_9_28_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_15_28_2314_2557_cost : SpreadInterval.costSum shape 179730 28 15 28 2314 2557 ≤ 1186449899 := by
+private theorem shiftedEdge28_15_28_2314_2557_cost : SpreadInterval.costSum shape 179720 28 15 28 2336 2579 ≤ 1186509273 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_15_28_2314_2557 : SpreadInterval.Positive shape 179730 28 15 28 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_15_28_2314_2557 : SpreadInterval.Positive shape 179720 28 15 28 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_15_28_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_16_28_2314_2557_cost : SpreadInterval.costSum shape 179730 28 16 28 2314 2557 ≤ 1214684284 := by
+private theorem shiftedEdge28_16_28_2314_2557_cost : SpreadInterval.costSum shape 179720 28 16 28 2336 2579 ≤ 1214745202 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_16_28_2314_2557 : SpreadInterval.Positive shape 179730 28 16 28 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_16_28_2314_2557 : SpreadInterval.Positive shape 179720 28 16 28 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_16_28_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_17_28_2314_2557_cost : SpreadInterval.costSum shape 179730 28 17 28 2314 2557 ≤ 1245526749 := by
+private theorem shiftedEdge28_17_28_2314_2557_cost : SpreadInterval.costSum shape 179720 28 17 28 2336 2579 ≤ 1245586401 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_17_28_2314_2557 : SpreadInterval.Positive shape 179730 28 17 28 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_17_28_2314_2557 : SpreadInterval.Positive shape 179720 28 17 28 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_17_28_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_18_28_2314_2557_cost : SpreadInterval.costSum shape 179730 28 18 28 2314 2557 ≤ 1278564610 := by
+private theorem shiftedEdge28_18_28_2314_2557_cost : SpreadInterval.costSum shape 179720 28 18 28 2336 2579 ≤ 1278627527 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_18_28_2314_2557 : SpreadInterval.Positive shape 179730 28 18 28 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_18_28_2314_2557 : SpreadInterval.Positive shape 179720 28 18 28 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_18_28_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge28_19_28_2314_2557_cost : SpreadInterval.costSum shape 179730 28 19 28 2314 2557 ≤ 1313456441 := by
+private theorem shiftedEdge28_19_28_2314_2557_cost : SpreadInterval.costSum shape 179720 28 19 28 2336 2579 ≤ 1313519604 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge28_19_28_2314_2557 : SpreadInterval.Positive shape 179730 28 19 28 nodes moment 2314 2557 box := by
+theorem shiftedEdge28_19_28_2314_2557 : SpreadInterval.Positive shape 179720 28 19 28 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge28_19_28_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_5_29_2314_2557_cost : SpreadInterval.costSum shape 179730 33 5 29 2314 2557 ≤ 1262780135 := by
+private theorem shiftedEdge33_5_29_2314_2557_cost : SpreadInterval.costSum shape 179720 33 5 29 2336 2579 ≤ 1262864538 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_5_29_2314_2557 : SpreadInterval.Positive shape 179730 33 5 29 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_5_29_2314_2557 : SpreadInterval.Positive shape 179720 33 5 29 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_5_29_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_6_30_2314_2557_cost : SpreadInterval.costSum shape 179730 33 6 30 2314 2557 ≤ 1180970615 := by
+private theorem shiftedEdge33_6_30_2314_2557_cost : SpreadInterval.costSum shape 179720 33 6 30 2336 2579 ≤ 1181050755 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_6_30_2314_2557 : SpreadInterval.Positive shape 179730 33 6 30 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_6_30_2314_2557 : SpreadInterval.Positive shape 179720 33 6 30 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_6_30_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_7_31_2314_2557_cost : SpreadInterval.costSum shape 179730 33 7 31 2314 2557 ≤ 1118233856 := by
+private theorem shiftedEdge33_7_31_2314_2557_cost : SpreadInterval.costSum shape 179720 33 7 31 2336 2579 ≤ 1118307562 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_7_31_2314_2557 : SpreadInterval.Positive shape 179730 33 7 31 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_7_31_2314_2557 : SpreadInterval.Positive shape 179720 33 7 31 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_7_31_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_8_32_2314_2557_cost : SpreadInterval.costSum shape 179730 33 8 32 2314 2557 ≤ 1071588587 := by
+private theorem shiftedEdge33_8_32_2314_2557_cost : SpreadInterval.costSum shape 179720 33 8 32 2336 2579 ≤ 1071655826 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_8_32_2314_2557 : SpreadInterval.Positive shape 179730 33 8 32 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_8_32_2314_2557 : SpreadInterval.Positive shape 179720 33 8 32 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_8_32_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_9_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 9 33 2314 2557 ≤ 1037253701 := by
+private theorem shiftedEdge33_9_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 9 33 2336 2579 ≤ 1037315322 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_9_33_2314_2557 : SpreadInterval.Positive shape 179730 33 9 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_9_33_2314_2557 : SpreadInterval.Positive shape 179720 33 9 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_9_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_17_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 17 33 2314 2557 ≤ 1110076546 := by
+private theorem shiftedEdge33_17_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 17 33 2336 2579 ≤ 1110125262 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_17_33_2314_2557 : SpreadInterval.Positive shape 179730 33 17 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_17_33_2314_2557 : SpreadInterval.Positive shape 179720 33 17 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_17_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_18_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 18 33 2314 2557 ≤ 1135381626 := by
+private theorem shiftedEdge33_18_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 18 33 2336 2579 ≤ 1135433237 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_18_33_2314_2557 : SpreadInterval.Positive shape 179730 33 18 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_18_33_2314_2557 : SpreadInterval.Positive shape 179720 33 18 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_18_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_19_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 19 33 2314 2557 ≤ 1162528627 := by
+private theorem shiftedEdge33_19_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 19 33 2336 2579 ≤ 1162579711 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_19_33_2314_2557 : SpreadInterval.Positive shape 179730 33 19 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_19_33_2314_2557 : SpreadInterval.Positive shape 179720 33 19 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_19_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_20_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 20 33 2314 2557 ≤ 1191296719 := by
+private theorem shiftedEdge33_20_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 20 33 2336 2579 ≤ 1191351355 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_20_33_2314_2557 : SpreadInterval.Positive shape 179730 33 20 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_20_33_2314_2557 : SpreadInterval.Positive shape 179720 33 20 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_20_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_21_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 21 33 2314 2557 ≤ 1221465956 := by
+private theorem shiftedEdge33_21_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 21 33 2336 2579 ≤ 1221519714 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_21_33_2314_2557 : SpreadInterval.Positive shape 179730 33 21 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_21_33_2314_2557 : SpreadInterval.Positive shape 179720 33 21 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_21_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_22_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 22 33 2314 2557 ≤ 1252818162 := by
+private theorem shiftedEdge33_22_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 22 33 2336 2579 ≤ 1252874358 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_22_33_2314_2557 : SpreadInterval.Positive shape 179730 33 22 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_22_33_2314_2557 : SpreadInterval.Positive shape 179720 33 22 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_22_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_23_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 23 33 2314 2557 ≤ 1285252778 := by
+private theorem shiftedEdge33_23_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 23 33 2336 2579 ≤ 1285307690 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_23_33_2314_2557 : SpreadInterval.Positive shape 179730 33 23 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_23_33_2314_2557 : SpreadInterval.Positive shape 179720 33 23 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_23_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge33_24_33_2314_2557_cost : SpreadInterval.costSum shape 179730 33 24 33 2314 2557 ≤ 1318661007 := by
+private theorem shiftedEdge33_24_33_2314_2557_cost : SpreadInterval.costSum shape 179720 33 24 33 2336 2579 ≤ 1318719650 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge33_24_33_2314_2557 : SpreadInterval.Positive shape 179730 33 24 33 nodes moment 2314 2557 box := by
+theorem shiftedEdge33_24_33_2314_2557 : SpreadInterval.Positive shape 179720 33 24 33 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge33_24_33_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_4_36_2314_2557_cost : SpreadInterval.costSum shape 179730 41 4 36 2314 2557 ≤ 1299827724 := by
+private theorem shiftedEdge41_4_36_2314_2557_cost : SpreadInterval.costSum shape 179720 41 4 36 2336 2579 ≤ 1299902856 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_4_36_2314_2557 : SpreadInterval.Positive shape 179730 41 4 36 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_4_36_2314_2557 : SpreadInterval.Positive shape 179720 41 4 36 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_4_36_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_5_37_2314_2557_cost : SpreadInterval.costSum shape 179730 41 5 37 2314 2557 ≤ 1199451341 := by
+private theorem shiftedEdge41_5_37_2314_2557_cost : SpreadInterval.costSum shape 179720 41 5 37 2336 2579 ≤ 1199526071 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_5_37_2314_2557 : SpreadInterval.Positive shape 179730 41 5 37 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_5_37_2314_2557 : SpreadInterval.Positive shape 179720 41 5 37 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_5_37_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_6_38_2314_2557_cost : SpreadInterval.costSum shape 179730 41 6 38 2314 2557 ≤ 1112728944 := by
+private theorem shiftedEdge41_6_38_2314_2557_cost : SpreadInterval.costSum shape 179720 41 6 38 2336 2579 ≤ 1112799893 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_6_38_2314_2557 : SpreadInterval.Positive shape 179730 41 6 38 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_6_38_2314_2557 : SpreadInterval.Positive shape 179720 41 6 38 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_6_38_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_7_39_2314_2557_cost : SpreadInterval.costSum shape 179730 41 7 39 2314 2557 ≤ 1045162012 := by
+private theorem shiftedEdge41_7_39_2314_2557_cost : SpreadInterval.costSum shape 179720 41 7 39 2336 2579 ≤ 1045225683 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_7_39_2314_2557 : SpreadInterval.Positive shape 179730 41 7 39 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_7_39_2314_2557 : SpreadInterval.Positive shape 179720 41 7 39 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_7_39_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_8_40_2314_2557_cost : SpreadInterval.costSum shape 179730 41 8 40 2314 2557 ≤ 994038473 := by
+private theorem shiftedEdge41_8_40_2314_2557_cost : SpreadInterval.costSum shape 179720 41 8 40 2336 2579 ≤ 994096063 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_8_40_2314_2557 : SpreadInterval.Positive shape 179730 41 8 40 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_8_40_2314_2557 : SpreadInterval.Positive shape 179720 41 8 40 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_8_40_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_9_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 9 41 2314 2557 ≤ 955681019 := by
+private theorem shiftedEdge41_9_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 9 41 2336 2579 ≤ 955732910 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_9_41_2314_2557 : SpreadInterval.Positive shape 179730 41 9 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_9_41_2314_2557 : SpreadInterval.Positive shape 179720 41 9 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_9_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_21_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 21 41 2314 2557 ≤ 1039450555 := by
+private theorem shiftedEdge41_21_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 21 41 2336 2579 ≤ 1039487037 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_21_41_2314_2557 : SpreadInterval.Positive shape 179730 41 21 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_21_41_2314_2557 : SpreadInterval.Positive shape 179720 41 21 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_21_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_22_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 22 41 2314 2557 ≤ 1062298489 := by
+private theorem shiftedEdge41_22_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 22 41 2336 2579 ≤ 1062337362 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_22_41_2314_2557 : SpreadInterval.Positive shape 179730 41 22 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_22_41_2314_2557 : SpreadInterval.Positive shape 179720 41 22 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_22_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_23_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 23 41 2314 2557 ≤ 1086221088 := by
+private theorem shiftedEdge41_23_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 23 41 2336 2579 ≤ 1086258059 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_23_41_2314_2557 : SpreadInterval.Positive shape 179730 41 23 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_23_41_2314_2557 : SpreadInterval.Positive shape 179720 41 23 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_23_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_24_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 24 41 2314 2557 ≤ 1111104928 := by
+private theorem shiftedEdge41_24_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 24 41 2336 2579 ≤ 1111144922 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_24_41_2314_2557 : SpreadInterval.Positive shape 179730 41 24 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_24_41_2314_2557 : SpreadInterval.Positive shape 179720 41 24 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_24_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_25_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 25 41 2314 2557 ≤ 1136779691 := by
+private theorem shiftedEdge41_25_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 25 41 2336 2579 ≤ 1136821260 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_25_41_2314_2557 : SpreadInterval.Positive shape 179730 41 25 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_25_41_2314_2557 : SpreadInterval.Positive shape 179720 41 25 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_25_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_26_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 26 41 2314 2557 ≤ 1163164122 := by
+private theorem shiftedEdge41_26_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 26 41 2336 2579 ≤ 1163205800 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_26_41_2314_2557 : SpreadInterval.Positive shape 179730 41 26 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_26_41_2314_2557 : SpreadInterval.Positive shape 179720 41 26 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_26_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_27_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 27 41 2314 2557 ≤ 1190237236 := by
+private theorem shiftedEdge41_27_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 27 41 2336 2579 ≤ 1190280127 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_27_41_2314_2557 : SpreadInterval.Positive shape 179730 41 27 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_27_41_2314_2557 : SpreadInterval.Positive shape 179720 41 27 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_27_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_28_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 28 41 2314 2557 ≤ 1217920889 := by
+private theorem shiftedEdge41_28_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 28 41 2336 2579 ≤ 1217966675 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_28_41_2314_2557 : SpreadInterval.Positive shape 179730 41 28 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_28_41_2314_2557 : SpreadInterval.Positive shape 179720 41 28 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_28_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_29_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 29 41 2314 2557 ≤ 1246109263 := by
+private theorem shiftedEdge41_29_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 29 41 2336 2579 ≤ 1246157007 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_29_41_2314_2557 : SpreadInterval.Positive shape 179730 41 29 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_29_41_2314_2557 : SpreadInterval.Positive shape 179720 41 29 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_29_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_30_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 30 41 2314 2557 ≤ 1274786937 := by
+private theorem shiftedEdge41_30_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 30 41 2336 2579 ≤ 1274835162 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_30_41_2314_2557 : SpreadInterval.Positive shape 179730 41 30 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_30_41_2314_2557 : SpreadInterval.Positive shape 179720 41 30 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_30_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge41_31_41_2314_2557_cost : SpreadInterval.costSum shape 179730 41 31 41 2314 2557 ≤ 1303914895 := by
+private theorem shiftedEdge41_31_41_2314_2557_cost : SpreadInterval.costSum shape 179720 41 31 41 2336 2579 ≤ 1303964146 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge41_31_41_2314_2557 : SpreadInterval.Positive shape 179730 41 31 41 nodes moment 2314 2557 box := by
+theorem shiftedEdge41_31_41_2314_2557 : SpreadInterval.Positive shape 179720 41 31 41 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge41_31_41_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_4_44_2314_2557_cost : SpreadInterval.costSum shape 179730 50 4 44 2314 2557 ≤ 1261417620 := by
+private theorem shiftedEdge50_4_44_2314_2557_cost : SpreadInterval.costSum shape 179720 50 4 44 2336 2579 ≤ 1261488475 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_4_44_2314_2557 : SpreadInterval.Positive shape 179730 50 4 44 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_4_44_2314_2557 : SpreadInterval.Positive shape 179720 50 4 44 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_4_44_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_5_45_2314_2557_cost : SpreadInterval.costSum shape 179730 50 5 45 2314 2557 ≤ 1157989697 := by
+private theorem shiftedEdge50_5_45_2314_2557_cost : SpreadInterval.costSum shape 179720 50 5 45 2336 2579 ≤ 1158060221 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_5_45_2314_2557 : SpreadInterval.Positive shape 179730 50 5 45 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_5_45_2314_2557 : SpreadInterval.Positive shape 179720 50 5 45 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_5_45_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_6_46_2314_2557_cost : SpreadInterval.costSum shape 179730 50 6 46 2314 2557 ≤ 1067736781 := by
+private theorem shiftedEdge50_6_46_2314_2557_cost : SpreadInterval.costSum shape 179720 50 6 46 2336 2579 ≤ 1067803042 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_6_46_2314_2557 : SpreadInterval.Positive shape 179730 50 6 46 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_6_46_2314_2557 : SpreadInterval.Positive shape 179720 50 6 46 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_6_46_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_7_47_2314_2557_cost : SpreadInterval.costSum shape 179730 50 7 47 2314 2557 ≤ 996611726 := by
+private theorem shiftedEdge50_7_47_2314_2557_cost : SpreadInterval.costSum shape 179720 50 7 47 2336 2579 ≤ 996671250 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_7_47_2314_2557 : SpreadInterval.Positive shape 179730 50 7 47 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_7_47_2314_2557 : SpreadInterval.Positive shape 179720 50 7 47 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_7_47_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_8_48_2314_2557_cost : SpreadInterval.costSum shape 179730 50 8 48 2314 2557 ≤ 942093193 := by
+private theorem shiftedEdge50_8_48_2314_2557_cost : SpreadInterval.costSum shape 179720 50 8 48 2336 2579 ≤ 942146804 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_8_48_2314_2557 : SpreadInterval.Positive shape 179730 50 8 48 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_8_48_2314_2557 : SpreadInterval.Positive shape 179720 50 8 48 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_8_48_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_9_49_2314_2557_cost : SpreadInterval.costSum shape 179730 50 9 49 2314 2557 ≤ 900587937 := by
+private theorem shiftedEdge50_9_49_2314_2557_cost : SpreadInterval.costSum shape 179720 50 9 49 2336 2579 ≤ 900635186 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_9_49_2314_2557 : SpreadInterval.Positive shape 179730 50 9 49 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_9_49_2314_2557 : SpreadInterval.Positive shape 179720 50 9 49 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_9_49_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_10_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 10 50 2314 2557 ≤ 869059923 := by
+private theorem shiftedEdge50_10_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 10 50 2336 2579 ≤ 869102041 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_10_50_2314_2557 : SpreadInterval.Positive shape 179730 50 10 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_10_50_2314_2557 : SpreadInterval.Positive shape 179720 50 10 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_10_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_26_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 26 50 2314 2557 ≤ 996262108 := by
+private theorem shiftedEdge50_26_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 26 50 2336 2579 ≤ 996290188 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_26_50_2314_2557 : SpreadInterval.Positive shape 179730 50 26 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_26_50_2314_2557 : SpreadInterval.Positive shape 179720 50 26 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_26_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_27_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 27 50 2314 2557 ≤ 1016991272 := by
+private theorem shiftedEdge50_27_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 27 50 2336 2579 ≤ 1017019742 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_27_50_2314_2557 : SpreadInterval.Positive shape 179730 50 27 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_27_50_2314_2557 : SpreadInterval.Positive shape 179720 50 27 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_27_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_28_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 28 50 2314 2557 ≤ 1038317124 := by
+private theorem shiftedEdge50_28_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 28 50 2336 2579 ≤ 1038347702 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_28_50_2314_2557 : SpreadInterval.Positive shape 179730 50 28 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_28_50_2314_2557 : SpreadInterval.Positive shape 179720 50 28 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_28_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_29_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 29 50 2314 2557 ≤ 1060162609 := by
+private theorem shiftedEdge50_29_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 29 50 2336 2579 ≤ 1060194986 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_29_50_2314_2557 : SpreadInterval.Positive shape 179730 50 29 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_29_50_2314_2557 : SpreadInterval.Positive shape 179720 50 29 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_29_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_30_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 30 50 2314 2557 ≤ 1082489504 := by
+private theorem shiftedEdge50_30_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 30 50 2336 2579 ≤ 1082522150 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_30_50_2314_2557 : SpreadInterval.Positive shape 179730 50 30 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_30_50_2314_2557 : SpreadInterval.Positive shape 179720 50 30 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_30_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_31_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 31 50 2314 2557 ≤ 1105258991 := by
+private theorem shiftedEdge50_31_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 31 50 2336 2579 ≤ 1105292151 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_31_50_2314_2557 : SpreadInterval.Positive shape 179730 50 31 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_31_50_2314_2557 : SpreadInterval.Positive shape 179720 50 31 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_31_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_32_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 32 50 2314 2557 ≤ 1128399304 := by
+private theorem shiftedEdge50_32_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 32 50 2336 2579 ≤ 1128436441 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_32_50_2314_2557 : SpreadInterval.Positive shape 179730 50 32 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_32_50_2314_2557 : SpreadInterval.Positive shape 179720 50 32 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_32_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_33_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 33 50 2314 2557 ≤ 1151925694 := by
+private theorem shiftedEdge50_33_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 33 50 2336 2579 ≤ 1151961899 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_33_50_2314_2557 : SpreadInterval.Positive shape 179730 50 33 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_33_50_2314_2557 : SpreadInterval.Positive shape 179720 50 33 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_33_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_34_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 34 50 2314 2557 ≤ 1175741089 := by
+private theorem shiftedEdge50_34_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 34 50 2336 2579 ≤ 1175783004 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_34_50_2314_2557 : SpreadInterval.Positive shape 179730 50 34 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_34_50_2314_2557 : SpreadInterval.Positive shape 179720 50 34 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_34_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_35_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 35 50 2314 2557 ≤ 1199927292 := by
+private theorem shiftedEdge50_35_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 35 50 2336 2579 ≤ 1199966937 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_35_50_2314_2557 : SpreadInterval.Positive shape 179730 50 35 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_35_50_2314_2557 : SpreadInterval.Positive shape 179720 50 35 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_35_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_36_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 36 50 2314 2557 ≤ 1224301794 := by
+private theorem shiftedEdge50_36_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 36 50 2336 2579 ≤ 1224348076 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_36_50_2314_2557 : SpreadInterval.Positive shape 179730 50 36 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_36_50_2314_2557 : SpreadInterval.Positive shape 179720 50 36 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_36_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_37_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 37 50 2314 2557 ≤ 1249038030 := by
+private theorem shiftedEdge50_37_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 37 50 2336 2579 ≤ 1249083785 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_37_50_2314_2557 : SpreadInterval.Positive shape 179730 50 37 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_37_50_2314_2557 : SpreadInterval.Positive shape 179720 50 37 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_37_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_38_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 38 50 2314 2557 ≤ 1273883800 := by
+private theorem shiftedEdge50_38_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 38 50 2336 2579 ≤ 1273935009 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_38_50_2314_2557 : SpreadInterval.Positive shape 179730 50 38 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_38_50_2314_2557 : SpreadInterval.Positive shape 179720 50 38 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_38_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_39_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 39 50 2314 2557 ≤ 1299135625 := by
+private theorem shiftedEdge50_39_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 39 50 2336 2579 ≤ 1299183571 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_39_50_2314_2557 : SpreadInterval.Positive shape 179730 50 39 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_39_50_2314_2557 : SpreadInterval.Positive shape 179720 50 39 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_39_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge50_40_50_2314_2557_cost : SpreadInterval.costSum shape 179730 50 40 50 2314 2557 ≤ 1324593148 := by
+private theorem shiftedEdge50_40_50_2314_2557_cost : SpreadInterval.costSum shape 179720 50 40 50 2336 2579 ≤ 1324638237 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge50_40_50_2314_2557 : SpreadInterval.Positive shape 179730 50 40 50 nodes moment 2314 2557 box := by
+theorem shiftedEdge50_40_50_2314_2557 : SpreadInterval.Positive shape 179720 50 40 50 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge50_40_50_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_4_56_2314_2557_cost : SpreadInterval.costSum shape 179730 64 4 56 2314 2557 ≤ 1224153024 := by
+private theorem shiftedEdge64_4_56_2314_2557_cost : SpreadInterval.costSum shape 179720 64 4 56 2336 2579 ≤ 1224215003 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_4_56_2314_2557 : SpreadInterval.Positive shape 179730 64 4 56 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_4_56_2314_2557 : SpreadInterval.Positive shape 179720 64 4 56 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_4_56_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_5_57_2314_2557_cost : SpreadInterval.costSum shape 179730 64 5 57 2314 2557 ≤ 1117478645 := by
+private theorem shiftedEdge64_5_57_2314_2557_cost : SpreadInterval.costSum shape 179720 64 5 57 2336 2579 ≤ 1117540385 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_5_57_2314_2557 : SpreadInterval.Positive shape 179730 64 5 57 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_5_57_2314_2557 : SpreadInterval.Positive shape 179720 64 5 57 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_5_57_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_6_58_2314_2557_cost : SpreadInterval.costSum shape 179730 64 6 58 2314 2557 ≤ 1023447056 := by
+private theorem shiftedEdge64_6_58_2314_2557_cost : SpreadInterval.costSum shape 179720 64 6 58 2336 2579 ≤ 1023504272 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_6_58_2314_2557 : SpreadInterval.Positive shape 179730 64 6 58 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_6_58_2314_2557 : SpreadInterval.Positive shape 179720 64 6 58 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_6_58_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_7_59_2314_2557_cost : SpreadInterval.costSum shape 179730 64 7 59 2314 2557 ≤ 948450676 := by
+private theorem shiftedEdge64_7_59_2314_2557_cost : SpreadInterval.costSum shape 179720 64 7 59 2336 2579 ≤ 948501750 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_7_59_2314_2557 : SpreadInterval.Positive shape 179730 64 7 59 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_7_59_2314_2557 : SpreadInterval.Positive shape 179720 64 7 59 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_7_59_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_8_60_2314_2557_cost : SpreadInterval.costSum shape 179730 64 8 60 2314 2557 ≤ 890159690 := by
+private theorem shiftedEdge64_8_60_2314_2557_cost : SpreadInterval.costSum shape 179720 64 8 60 2336 2579 ≤ 890203455 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_8_60_2314_2557 : SpreadInterval.Positive shape 179730 64 8 60 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_8_60_2314_2557 : SpreadInterval.Positive shape 179720 64 8 60 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_8_60_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_9_61_2314_2557_cost : SpreadInterval.costSum shape 179730 64 9 61 2314 2557 ≤ 845061620 := by
+private theorem shiftedEdge64_9_61_2314_2557_cost : SpreadInterval.costSum shape 179720 64 9 61 2336 2579 ≤ 845099859 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_9_61_2314_2557 : SpreadInterval.Positive shape 179730 64 9 61 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_9_61_2314_2557 : SpreadInterval.Positive shape 179720 64 9 61 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_9_61_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_10_62_2314_2557_cost : SpreadInterval.costSum shape 179730 64 10 62 2314 2557 ≤ 810161919 := by
+private theorem shiftedEdge64_10_62_2314_2557_cost : SpreadInterval.costSum shape 179720 64 10 62 2336 2579 ≤ 810194544 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_10_62_2314_2557 : SpreadInterval.Positive shape 179730 64 10 62 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_10_62_2314_2557 : SpreadInterval.Positive shape 179720 64 10 62 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_10_62_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_11_63_2314_2557_cost : SpreadInterval.costSum shape 179730 64 11 63 2314 2557 ≤ 783152583 := by
+private theorem shiftedEdge64_11_63_2314_2557_cost : SpreadInterval.costSum shape 179720 64 11 63 2336 2579 ≤ 783179751 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_11_63_2314_2557 : SpreadInterval.Positive shape 179730 64 11 63 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_11_63_2314_2557 : SpreadInterval.Positive shape 179720 64 11 63 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_11_63_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_12_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 12 64 2314 2557 ≤ 762292643 := by
+private theorem shiftedEdge64_12_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 12 64 2336 2579 ≤ 762314728 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_12_64_2314_2557 : SpreadInterval.Positive shape 179730 64 12 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_12_64_2314_2557 : SpreadInterval.Positive shape 179720 64 12 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_12_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_33_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 33 64 2314 2557 ≤ 941086276 := by
+private theorem shiftedEdge64_33_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 33 64 2336 2579 ≤ 941100709 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_33_64_2314_2557 : SpreadInterval.Positive shape 179730 64 33 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_33_64_2314_2557 : SpreadInterval.Positive shape 179720 64 33 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_33_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_34_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 34 64 2314 2557 ≤ 958545082 := by
+private theorem shiftedEdge64_34_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 34 64 2336 2579 ≤ 958565024 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_34_64_2314_2557 : SpreadInterval.Positive shape 179730 64 34 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_34_64_2314_2557 : SpreadInterval.Positive shape 179720 64 34 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_34_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_35_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 35 64 2314 2557 ≤ 976384639 := by
+private theorem shiftedEdge64_35_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 35 64 2336 2579 ≤ 976401926 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_35_64_2314_2557 : SpreadInterval.Positive shape 179730 64 35 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_35_64_2314_2557 : SpreadInterval.Positive shape 179720 64 35 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_35_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_36_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 36 64 2314 2557 ≤ 994415396 := by
+private theorem shiftedEdge64_36_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 36 64 2336 2579 ≤ 994439257 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_36_64_2314_2557 : SpreadInterval.Positive shape 179730 64 36 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_36_64_2314_2557 : SpreadInterval.Positive shape 179720 64 36 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_36_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_37_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 37 64 2314 2557 ≤ 1012800696 := by
+private theorem shiftedEdge64_37_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 37 64 2336 2579 ≤ 1012823153 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_37_64_2314_2557 : SpreadInterval.Positive shape 179730 64 37 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_37_64_2314_2557 : SpreadInterval.Positive shape 179720 64 37 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_37_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_38_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 38 64 2314 2557 ≤ 1031284250 := by
+private theorem shiftedEdge64_38_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 38 64 2336 2579 ≤ 1031313009 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_38_64_2314_2557 : SpreadInterval.Positive shape 179730 64 38 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_38_64_2314_2557 : SpreadInterval.Positive shape 179720 64 38 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_38_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_39_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 39 64 2314 2557 ≤ 1050174977 := by
+private theorem shiftedEdge64_39_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 39 64 2336 2579 ≤ 1050198988 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_39_64_2314_2557 : SpreadInterval.Positive shape 179730 64 39 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_39_64_2314_2557 : SpreadInterval.Positive shape 179720 64 39 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_39_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_40_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 40 64 2314 2557 ≤ 1069291209 := by
+private theorem shiftedEdge64_40_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 40 64 2336 2579 ≤ 1069311566 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_40_64_2314_2557 : SpreadInterval.Positive shape 179730 64 40 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_40_64_2314_2557 : SpreadInterval.Positive shape 179720 64 40 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_40_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_41_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 41 64 2314 2557 ≤ 1088372573 := by
+private theorem shiftedEdge64_41_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 41 64 2336 2579 ≤ 1088400227 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_41_64_2314_2557 : SpreadInterval.Positive shape 179730 64 41 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_41_64_2314_2557 : SpreadInterval.Positive shape 179720 64 41 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_41_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_42_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 42 64 2314 2557 ≤ 1107910328 := by
+private theorem shiftedEdge64_42_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 42 64 2336 2579 ≤ 1107931090 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_42_64_2314_2557 : SpreadInterval.Positive shape 179730 64 42 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_42_64_2314_2557 : SpreadInterval.Positive shape 179720 64 42 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_42_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_43_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 43 64 2314 2557 ≤ 1127360199 := by
+private theorem shiftedEdge64_43_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 43 64 2336 2579 ≤ 1127385805 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_43_64_2314_2557 : SpreadInterval.Positive shape 179730 64 43 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_43_64_2314_2557 : SpreadInterval.Positive shape 179720 64 43 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_43_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_44_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 44 64 2314 2557 ≤ 1146887018 := by
+private theorem shiftedEdge64_44_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 44 64 2336 2579 ≤ 1146921189 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_44_64_2314_2557 : SpreadInterval.Positive shape 179730 64 44 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_44_64_2314_2557 : SpreadInterval.Positive shape 179720 64 44 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_44_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_45_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 45 64 2314 2557 ≤ 1166548277 := by
+private theorem shiftedEdge64_45_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 45 64 2336 2579 ≤ 1166578317 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_45_64_2314_2557 : SpreadInterval.Positive shape 179730 64 45 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_45_64_2314_2557 : SpreadInterval.Positive shape 179720 64 45 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_45_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_46_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 46 64 2314 2557 ≤ 1186804889 := by
+private theorem shiftedEdge64_46_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 46 64 2336 2579 ≤ 1186840467 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_46_64_2314_2557 : SpreadInterval.Positive shape 179730 64 46 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_46_64_2314_2557 : SpreadInterval.Positive shape 179720 64 46 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_46_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_47_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 47 64 2314 2557 ≤ 1206701038 := by
+private theorem shiftedEdge64_47_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 47 64 2336 2579 ≤ 1206741829 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_47_64_2314_2557 : SpreadInterval.Positive shape 179730 64 47 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_47_64_2314_2557 : SpreadInterval.Positive shape 179720 64 47 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_47_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_48_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 48 64 2314 2557 ≤ 1227139818 := by
+private theorem shiftedEdge64_48_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 48 64 2336 2579 ≤ 1227187335 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_48_64_2314_2557 : SpreadInterval.Positive shape 179730 64 48 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_48_64_2314_2557 : SpreadInterval.Positive shape 179720 64 48 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_48_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_49_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 49 64 2314 2557 ≤ 1247466932 := by
+private theorem shiftedEdge64_49_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 49 64 2336 2579 ≤ 1247502429 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_49_64_2314_2557 : SpreadInterval.Positive shape 179730 64 49 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_49_64_2314_2557 : SpreadInterval.Positive shape 179720 64 49 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_49_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_50_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 50 64 2314 2557 ≤ 1268156280 := by
+private theorem shiftedEdge64_50_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 50 64 2336 2579 ≤ 1268181360 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_50_64_2314_2557 : SpreadInterval.Positive shape 179730 64 50 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_50_64_2314_2557 : SpreadInterval.Positive shape 179720 64 50 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_50_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_51_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 51 64 2314 2557 ≤ 1288123883 := by
+private theorem shiftedEdge64_51_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 51 64 2336 2579 ≤ 1288181705 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_51_64_2314_2557 : SpreadInterval.Positive shape 179730 64 51 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_51_64_2314_2557 : SpreadInterval.Positive shape 179720 64 51 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
     apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ shiftedEdge64_51_64_2314_2557_cost) _).trans_lt <;>
     decide +kernel
 
-private theorem shiftedEdge64_52_64_2314_2557_cost : SpreadInterval.costSum shape 179730 64 52 64 2314 2557 ≤ 1309119787 := by
+private theorem shiftedEdge64_52_64_2314_2557_cost : SpreadInterval.costSum shape 179720 64 52 64 2336 2579 ≤ 1309157878 := by
   exact ZSpreadFast.costSum_le_of_fast (by decide +kernel)
 
-theorem shiftedEdge64_52_64_2314_2557 : SpreadInterval.Positive shape 179730 64 52 64 nodes moment 2314 2557 box := by
+theorem shiftedEdge64_52_64_2314_2557 : SpreadInterval.Positive shape 179720 64 52 64 nodes moment 2336 2579 box := by
   unfold SpreadInterval.Positive
   dsimp only
   constructor <;>
@@ -1770,624 +1770,624 @@ namespace Research6969.SpreadCatalogue
 open Research6966
 set_option maxHeartbeats 1200000
 
-theorem case22_7_20 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 22 7 20 shape box nodes moment := by
+theorem case22_7_20 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 22 7 20 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge22_7_20_2314_2557
 
-theorem case22_8_21 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 22 8 21 shape box nodes moment := by
+theorem case22_8_21 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 22 8 21 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge22_8_21_2314_2557
 
-theorem case22_9_22 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 22 9 22 shape box nodes moment := by
+theorem case22_9_22 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 22 9 22 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge22_9_22_2314_2557
 
-theorem case22_12_22 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 22 12 22 shape box nodes moment := by
+theorem case22_12_22 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 22 12 22 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge22_12_22_2314_2557
 
-theorem case22_13_22 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 22 13 22 shape box nodes moment := by
+theorem case22_13_22 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 22 13 22 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge22_13_22_2314_2557
 
-theorem case23_7_21 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 23 7 21 shape box nodes moment := by
+theorem case23_7_21 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 23 7 21 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge23_7_21_2314_2557
 
-theorem case23_8_22 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 23 8 22 shape box nodes moment := by
+theorem case23_8_22 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 23 8 22 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge23_8_22_2314_2557
 
-theorem case23_9_23 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 23 9 23 shape box nodes moment := by
+theorem case23_9_23 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 23 9 23 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge23_9_23_2314_2557
 
-theorem case23_12_23 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 23 12 23 shape box nodes moment := by
+theorem case23_12_23 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 23 12 23 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge23_12_23_2314_2557
 
-theorem case23_13_23 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 23 13 23 shape box nodes moment := by
+theorem case23_13_23 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 23 13 23 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge23_13_23_2314_2557
 
-theorem case23_14_23 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 23 14 23 shape box nodes moment := by
+theorem case23_14_23 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 23 14 23 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge23_14_23_2314_2557
 
-theorem case25_6_22 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 25 6 22 shape box nodes moment := by
+theorem case25_6_22 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 25 6 22 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge25_6_22_2314_2557
 
-theorem case25_7_23 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 25 7 23 shape box nodes moment := by
+theorem case25_7_23 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 25 7 23 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge25_7_23_2314_2557
 
-theorem case25_8_24 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 25 8 24 shape box nodes moment := by
+theorem case25_8_24 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 25 8 24 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge25_8_24_2314_2557
 
-theorem case25_9_25 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 25 9 25 shape box nodes moment := by
+theorem case25_9_25 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 25 9 25 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge25_9_25_2314_2557
 
-theorem case25_13_25 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 25 13 25 shape box nodes moment := by
+theorem case25_13_25 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 25 13 25 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge25_13_25_2314_2557
 
-theorem case25_14_25 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 25 14 25 shape box nodes moment := by
+theorem case25_14_25 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 25 14 25 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge25_14_25_2314_2557
 
-theorem case25_15_25 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 25 15 25 shape box nodes moment := by
+theorem case25_15_25 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 25 15 25 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge25_15_25_2314_2557
 
-theorem case25_16_25 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 25 16 25 shape box nodes moment := by
+theorem case25_16_25 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 25 16 25 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge25_16_25_2314_2557
 
-theorem case28_5_24 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 5 24 shape box nodes moment := by
+theorem case28_5_24 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 5 24 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_5_24_2314_2557
 
-theorem case28_6_25 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 6 25 shape box nodes moment := by
+theorem case28_6_25 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 6 25 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_6_25_2314_2557
 
-theorem case28_7_26 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 7 26 shape box nodes moment := by
+theorem case28_7_26 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 7 26 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_7_26_2314_2557
 
-theorem case28_8_27 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 8 27 shape box nodes moment := by
+theorem case28_8_27 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 8 27 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_8_27_2314_2557
 
-theorem case28_9_28 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 9 28 shape box nodes moment := by
+theorem case28_9_28 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 9 28 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_9_28_2314_2557
 
-theorem case28_15_28 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 15 28 shape box nodes moment := by
+theorem case28_15_28 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 15 28 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_15_28_2314_2557
 
-theorem case28_16_28 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 16 28 shape box nodes moment := by
+theorem case28_16_28 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 16 28 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_16_28_2314_2557
 
-theorem case28_17_28 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 17 28 shape box nodes moment := by
+theorem case28_17_28 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 17 28 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_17_28_2314_2557
 
-theorem case28_18_28 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 18 28 shape box nodes moment := by
+theorem case28_18_28 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 18 28 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_18_28_2314_2557
 
-theorem case28_19_28 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 28 19 28 shape box nodes moment := by
+theorem case28_19_28 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 28 19 28 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge28_19_28_2314_2557
 
-theorem case33_5_29 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 5 29 shape box nodes moment := by
+theorem case33_5_29 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 5 29 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_5_29_2314_2557
 
-theorem case33_6_30 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 6 30 shape box nodes moment := by
+theorem case33_6_30 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 6 30 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_6_30_2314_2557
 
-theorem case33_7_31 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 7 31 shape box nodes moment := by
+theorem case33_7_31 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 7 31 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_7_31_2314_2557
 
-theorem case33_8_32 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 8 32 shape box nodes moment := by
+theorem case33_8_32 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 8 32 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_8_32_2314_2557
 
-theorem case33_9_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 9 33 shape box nodes moment := by
+theorem case33_9_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 9 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_9_33_2314_2557
 
-theorem case33_17_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 17 33 shape box nodes moment := by
+theorem case33_17_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 17 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_17_33_2314_2557
 
-theorem case33_18_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 18 33 shape box nodes moment := by
+theorem case33_18_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 18 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_18_33_2314_2557
 
-theorem case33_19_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 19 33 shape box nodes moment := by
+theorem case33_19_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 19 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_19_33_2314_2557
 
-theorem case33_20_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 20 33 shape box nodes moment := by
+theorem case33_20_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 20 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_20_33_2314_2557
 
-theorem case33_21_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 21 33 shape box nodes moment := by
+theorem case33_21_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 21 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_21_33_2314_2557
 
-theorem case33_22_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 22 33 shape box nodes moment := by
+theorem case33_22_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 22 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_22_33_2314_2557
 
-theorem case33_23_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 23 33 shape box nodes moment := by
+theorem case33_23_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 23 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_23_33_2314_2557
 
-theorem case33_24_33 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 33 24 33 shape box nodes moment := by
+theorem case33_24_33 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 33 24 33 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge33_24_33_2314_2557
 
-theorem case41_4_36 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 4 36 shape box nodes moment := by
+theorem case41_4_36 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 4 36 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_4_36_2314_2557
 
-theorem case41_5_37 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 5 37 shape box nodes moment := by
+theorem case41_5_37 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 5 37 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_5_37_2314_2557
 
-theorem case41_6_38 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 6 38 shape box nodes moment := by
+theorem case41_6_38 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 6 38 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_6_38_2314_2557
 
-theorem case41_7_39 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 7 39 shape box nodes moment := by
+theorem case41_7_39 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 7 39 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_7_39_2314_2557
 
-theorem case41_8_40 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 8 40 shape box nodes moment := by
+theorem case41_8_40 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 8 40 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_8_40_2314_2557
 
-theorem case41_9_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 9 41 shape box nodes moment := by
+theorem case41_9_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 9 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_9_41_2314_2557
 
-theorem case41_21_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 21 41 shape box nodes moment := by
+theorem case41_21_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 21 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_21_41_2314_2557
 
-theorem case41_22_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 22 41 shape box nodes moment := by
+theorem case41_22_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 22 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_22_41_2314_2557
 
-theorem case41_23_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 23 41 shape box nodes moment := by
+theorem case41_23_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 23 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_23_41_2314_2557
 
-theorem case41_24_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 24 41 shape box nodes moment := by
+theorem case41_24_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 24 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_24_41_2314_2557
 
-theorem case41_25_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 25 41 shape box nodes moment := by
+theorem case41_25_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 25 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_25_41_2314_2557
 
-theorem case41_26_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 26 41 shape box nodes moment := by
+theorem case41_26_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 26 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_26_41_2314_2557
 
-theorem case41_27_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 27 41 shape box nodes moment := by
+theorem case41_27_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 27 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_27_41_2314_2557
 
-theorem case41_28_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 28 41 shape box nodes moment := by
+theorem case41_28_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 28 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_28_41_2314_2557
 
-theorem case41_29_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 29 41 shape box nodes moment := by
+theorem case41_29_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 29 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_29_41_2314_2557
 
-theorem case41_30_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 30 41 shape box nodes moment := by
+theorem case41_30_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 30 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_30_41_2314_2557
 
-theorem case41_31_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 31 41 shape box nodes moment := by
+theorem case41_31_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 31 41 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_31_41_2314_2557
 
-theorem case41_32_41 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 41 32 41 shape box nodes moment := by
-  by_cases bound : h ≤ 2465
+theorem case41_32_41 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 41 32 41 shape box nodes moment := by
+  by_cases bound : h ≤ 2487
   · exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_32_41_2314_2465
   · exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge41_32_41_2466_2557
 
-theorem case50_4_44 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 4 44 shape box nodes moment := by
+theorem case50_4_44 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 4 44 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_4_44_2314_2557
 
-theorem case50_5_45 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 5 45 shape box nodes moment := by
+theorem case50_5_45 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 5 45 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_5_45_2314_2557
 
-theorem case50_6_46 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 6 46 shape box nodes moment := by
+theorem case50_6_46 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 6 46 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_6_46_2314_2557
 
-theorem case50_7_47 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 7 47 shape box nodes moment := by
+theorem case50_7_47 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 7 47 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_7_47_2314_2557
 
-theorem case50_8_48 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 8 48 shape box nodes moment := by
+theorem case50_8_48 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 8 48 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_8_48_2314_2557
 
-theorem case50_9_49 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 9 49 shape box nodes moment := by
+theorem case50_9_49 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 9 49 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_9_49_2314_2557
 
-theorem case50_10_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 10 50 shape box nodes moment := by
+theorem case50_10_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 10 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_10_50_2314_2557
 
-theorem case50_26_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 26 50 shape box nodes moment := by
+theorem case50_26_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 26 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_26_50_2314_2557
 
-theorem case50_27_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 27 50 shape box nodes moment := by
+theorem case50_27_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 27 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_27_50_2314_2557
 
-theorem case50_28_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 28 50 shape box nodes moment := by
+theorem case50_28_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 28 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_28_50_2314_2557
 
-theorem case50_29_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 29 50 shape box nodes moment := by
+theorem case50_29_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 29 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_29_50_2314_2557
 
-theorem case50_30_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 30 50 shape box nodes moment := by
+theorem case50_30_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 30 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_30_50_2314_2557
 
-theorem case50_31_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 31 50 shape box nodes moment := by
+theorem case50_31_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 31 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_31_50_2314_2557
 
-theorem case50_32_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 32 50 shape box nodes moment := by
+theorem case50_32_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 32 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_32_50_2314_2557
 
-theorem case50_33_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 33 50 shape box nodes moment := by
+theorem case50_33_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 33 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_33_50_2314_2557
 
-theorem case50_34_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 34 50 shape box nodes moment := by
+theorem case50_34_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 34 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_34_50_2314_2557
 
-theorem case50_35_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 35 50 shape box nodes moment := by
+theorem case50_35_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 35 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_35_50_2314_2557
 
-theorem case50_36_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 36 50 shape box nodes moment := by
+theorem case50_36_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 36 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_36_50_2314_2557
 
-theorem case50_37_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 37 50 shape box nodes moment := by
+theorem case50_37_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 37 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_37_50_2314_2557
 
-theorem case50_38_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 38 50 shape box nodes moment := by
+theorem case50_38_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 38 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_38_50_2314_2557
 
-theorem case50_39_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 39 50 shape box nodes moment := by
+theorem case50_39_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 39 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_39_50_2314_2557
 
-theorem case50_40_50 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 50 40 50 shape box nodes moment := by
+theorem case50_40_50 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 50 40 50 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge50_40_50_2314_2557
 
-theorem case64_3_55 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 3 55 shape box nodes moment := by
-  by_cases bound : h ≤ 2365
+theorem case64_3_55 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 3 55 shape box nodes moment := by
+  by_cases bound : h ≤ 2387
   · exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_3_55_2314_2365
   · exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_3_55_2366_2557
 
-theorem case64_4_56 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 4 56 shape box nodes moment := by
+theorem case64_4_56 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 4 56 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_4_56_2314_2557
 
-theorem case64_5_57 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 5 57 shape box nodes moment := by
+theorem case64_5_57 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 5 57 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_5_57_2314_2557
 
-theorem case64_6_58 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 6 58 shape box nodes moment := by
+theorem case64_6_58 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 6 58 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_6_58_2314_2557
 
-theorem case64_7_59 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 7 59 shape box nodes moment := by
+theorem case64_7_59 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 7 59 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_7_59_2314_2557
 
-theorem case64_8_60 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 8 60 shape box nodes moment := by
+theorem case64_8_60 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 8 60 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_8_60_2314_2557
 
-theorem case64_9_61 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 9 61 shape box nodes moment := by
+theorem case64_9_61 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 9 61 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_9_61_2314_2557
 
-theorem case64_10_62 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 10 62 shape box nodes moment := by
+theorem case64_10_62 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 10 62 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_10_62_2314_2557
 
-theorem case64_11_63 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 11 63 shape box nodes moment := by
+theorem case64_11_63 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 11 63 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_11_63_2314_2557
 
-theorem case64_12_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 12 64 shape box nodes moment := by
+theorem case64_12_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 12 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_12_64_2314_2557
 
-theorem case64_33_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 33 64 shape box nodes moment := by
+theorem case64_33_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 33 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_33_64_2314_2557
 
-theorem case64_34_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 34 64 shape box nodes moment := by
+theorem case64_34_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 34 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_34_64_2314_2557
 
-theorem case64_35_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 35 64 shape box nodes moment := by
+theorem case64_35_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 35 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_35_64_2314_2557
 
-theorem case64_36_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 36 64 shape box nodes moment := by
+theorem case64_36_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 36 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_36_64_2314_2557
 
-theorem case64_37_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 37 64 shape box nodes moment := by
+theorem case64_37_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 37 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_37_64_2314_2557
 
-theorem case64_38_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 38 64 shape box nodes moment := by
+theorem case64_38_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 38 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_38_64_2314_2557
 
-theorem case64_39_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 39 64 shape box nodes moment := by
+theorem case64_39_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 39 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_39_64_2314_2557
 
-theorem case64_40_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 40 64 shape box nodes moment := by
+theorem case64_40_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 40 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_40_64_2314_2557
 
-theorem case64_41_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 41 64 shape box nodes moment := by
+theorem case64_41_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 41 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_41_64_2314_2557
 
-theorem case64_42_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 42 64 shape box nodes moment := by
+theorem case64_42_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 42 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_42_64_2314_2557
 
-theorem case64_43_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 43 64 shape box nodes moment := by
+theorem case64_43_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 43 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_43_64_2314_2557
 
-theorem case64_44_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 44 64 shape box nodes moment := by
+theorem case64_44_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 44 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_44_64_2314_2557
 
-theorem case64_45_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 45 64 shape box nodes moment := by
+theorem case64_45_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 45 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_45_64_2314_2557
 
-theorem case64_46_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 46 64 shape box nodes moment := by
+theorem case64_46_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 46 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_46_64_2314_2557
 
-theorem case64_47_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 47 64 shape box nodes moment := by
+theorem case64_47_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 47 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_47_64_2314_2557
 
-theorem case64_48_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 48 64 shape box nodes moment := by
+theorem case64_48_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 48 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_48_64_2314_2557
 
-theorem case64_49_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 49 64 shape box nodes moment := by
+theorem case64_49_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 49 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_49_64_2314_2557
 
-theorem case64_50_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 50 64 shape box nodes moment := by
+theorem case64_50_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 50 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_50_64_2314_2557
 
-theorem case64_51_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 51 64 shape box nodes moment := by
+theorem case64_51_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 51 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_51_64_2314_2557
 
-theorem case64_52_64 {h : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557) :
-    PadeCutoff.excluded 179730 h 64 52 64 shape box nodes moment := by
+theorem case64_52_64 {h : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579) :
+    PadeCutoff.excluded 179720 h 64 52 64 shape box nodes moment := by
   exact SpreadInterval.excluded (by decide) (by omega) (by omega) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) shiftedEdge64_52_64_2314_2557
 
-theorem partial22 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem partial22 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 6 < a) (aHi : a ≤ 9) :
-    PadeCutoff.excluded 179730 h 22 a (22-9+a) shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 22 a (22-9+a) shape box nodes moment := by
   interval_cases a
   · exact case22_7_20 lo hi
   · exact case22_8_21 lo hi
   · exact case22_9_22 lo hi
 
-theorem full22 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem full22 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 12 ≤ a) (aHi : a ≤ 13) :
-    PadeCutoff.excluded 179730 h 22 a 22 shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 22 a 22 shape box nodes moment := by
   interval_cases a
   · exact case22_12_22 lo hi
   · exact case22_13_22 lo hi
 
-theorem partial23 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem partial23 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 6 < a) (aHi : a ≤ 9) :
-    PadeCutoff.excluded 179730 h 23 a (23-9+a) shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 23 a (23-9+a) shape box nodes moment := by
   interval_cases a
   · exact case23_7_21 lo hi
   · exact case23_8_22 lo hi
   · exact case23_9_23 lo hi
 
-theorem full23 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem full23 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 12 ≤ a) (aHi : a ≤ 14) :
-    PadeCutoff.excluded 179730 h 23 a 23 shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 23 a 23 shape box nodes moment := by
   interval_cases a
   · exact case23_12_23 lo hi
   · exact case23_13_23 lo hi
   · exact case23_14_23 lo hi
 
-theorem partial25 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem partial25 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 5 < a) (aHi : a ≤ 9) :
-    PadeCutoff.excluded 179730 h 25 a (25-9+a) shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 25 a (25-9+a) shape box nodes moment := by
   interval_cases a
   · exact case25_6_22 lo hi
   · exact case25_7_23 lo hi
   · exact case25_8_24 lo hi
   · exact case25_9_25 lo hi
 
-theorem full25 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem full25 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 13 ≤ a) (aHi : a ≤ 16) :
-    PadeCutoff.excluded 179730 h 25 a 25 shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 25 a 25 shape box nodes moment := by
   interval_cases a
   · exact case25_13_25 lo hi
   · exact case25_14_25 lo hi
   · exact case25_15_25 lo hi
   · exact case25_16_25 lo hi
 
-theorem partial28 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem partial28 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 4 < a) (aHi : a ≤ 9) :
-    PadeCutoff.excluded 179730 h 28 a (28-9+a) shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 28 a (28-9+a) shape box nodes moment := by
   interval_cases a
   · exact case28_5_24 lo hi
   · exact case28_6_25 lo hi
@@ -2395,9 +2395,9 @@ theorem partial28 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case28_8_27 lo hi
   · exact case28_9_28 lo hi
 
-theorem full28 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem full28 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 15 ≤ a) (aHi : a ≤ 19) :
-    PadeCutoff.excluded 179730 h 28 a 28 shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 28 a 28 shape box nodes moment := by
   interval_cases a
   · exact case28_15_28 lo hi
   · exact case28_16_28 lo hi
@@ -2405,9 +2405,9 @@ theorem full28 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case28_18_28 lo hi
   · exact case28_19_28 lo hi
 
-theorem partial33 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem partial33 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 4 < a) (aHi : a ≤ 9) :
-    PadeCutoff.excluded 179730 h 33 a (33-9+a) shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 33 a (33-9+a) shape box nodes moment := by
   interval_cases a
   · exact case33_5_29 lo hi
   · exact case33_6_30 lo hi
@@ -2415,9 +2415,9 @@ theorem partial33 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case33_8_32 lo hi
   · exact case33_9_33 lo hi
 
-theorem full33 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem full33 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 17 ≤ a) (aHi : a ≤ 24) :
-    PadeCutoff.excluded 179730 h 33 a 33 shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 33 a 33 shape box nodes moment := by
   interval_cases a
   · exact case33_17_33 lo hi
   · exact case33_18_33 lo hi
@@ -2428,9 +2428,9 @@ theorem full33 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case33_23_33 lo hi
   · exact case33_24_33 lo hi
 
-theorem partial41 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem partial41 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 3 < a) (aHi : a ≤ 9) :
-    PadeCutoff.excluded 179730 h 41 a (41-9+a) shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 41 a (41-9+a) shape box nodes moment := by
   interval_cases a
   · exact case41_4_36 lo hi
   · exact case41_5_37 lo hi
@@ -2439,9 +2439,9 @@ theorem partial41 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case41_8_40 lo hi
   · exact case41_9_41 lo hi
 
-theorem full41 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem full41 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 21 ≤ a) (aHi : a ≤ 32) :
-    PadeCutoff.excluded 179730 h 41 a 41 shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 41 a 41 shape box nodes moment := by
   interval_cases a
   · exact case41_21_41 lo hi
   · exact case41_22_41 lo hi
@@ -2456,9 +2456,9 @@ theorem full41 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case41_31_41 lo hi
   · exact case41_32_41 lo hi
 
-theorem partial50 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem partial50 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 3 < a) (aHi : a ≤ 10) :
-    PadeCutoff.excluded 179730 h 50 a (50-10+a) shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 50 a (50-10+a) shape box nodes moment := by
   interval_cases a
   · exact case50_4_44 lo hi
   · exact case50_5_45 lo hi
@@ -2468,9 +2468,9 @@ theorem partial50 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case50_9_49 lo hi
   · exact case50_10_50 lo hi
 
-theorem full50 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem full50 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 26 ≤ a) (aHi : a ≤ 40) :
-    PadeCutoff.excluded 179730 h 50 a 50 shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 50 a 50 shape box nodes moment := by
   interval_cases a
   · exact case50_26_50 lo hi
   · exact case50_27_50 lo hi
@@ -2488,9 +2488,9 @@ theorem full50 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case50_39_50 lo hi
   · exact case50_40_50 lo hi
 
-theorem partial64 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem partial64 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 2 < a) (aHi : a ≤ 12) :
-    PadeCutoff.excluded 179730 h 64 a (64-12+a) shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 64 a (64-12+a) shape box nodes moment := by
   interval_cases a
   · exact case64_3_55 lo hi
   · exact case64_4_56 lo hi
@@ -2503,9 +2503,9 @@ theorem partial64 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
   · exact case64_11_63 lo hi
   · exact case64_12_64 lo hi
 
-theorem full64 {h a : ℕ} (lo : 2314 ≤ h) (hi : h ≤ 2557)
+theorem full64 {h a : ℕ} (lo : 2336 ≤ h) (hi : h ≤ 2579)
     (aLo : 33 ≤ a) (aHi : a ≤ 52) :
-    PadeCutoff.excluded 179730 h 64 a 64 shape box nodes moment := by
+    PadeCutoff.excluded 179720 h 64 a 64 shape box nodes moment := by
   interval_cases a
   · exact case64_33_64 lo hi
   · exact case64_34_64 lo hi
@@ -2565,7 +2565,7 @@ structure Packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
   projected : Equation
   project : JointProjection.Product parents projected
   geo : ∀ q∈parents,Parent q
-  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179730 Research6969.SpreadCatalogue.shape q
+  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179720 Research6969.SpreadCatalogue.shape q
   degree_cap : projected.natDegree ≤ e
   seed_cap : K1_14_4.seedDegree projected ≤ v
   bill : paid.card+ord*projected.natDegree+seed*K1_14_4.seedDegree projected≤fee
@@ -2614,7 +2614,7 @@ theorem settle {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G rescue.primeShape)
     (known : PrefixRows.Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179730 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179720 M.overhead.toNat 10-1)) G)
     (nonlinear : 2 ≤ jetDegree G)
     (mainDegree : a ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
     (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
@@ -2639,7 +2639,7 @@ theorem settle {u del} {M : Model u del} {Γ} (F : Family M Γ)
   have ton : ∀γ∈T,∃q∈S,OnSurface F q γ := fun _ h => (mem_filter.mp h).2.2.2
   have rd := cap_nat (rs 0) checks.rDegree
   have rw := cap_nat (rs 1) checks.rWidth
-  have hiAll : M.overhead.toNat≤2557 := hi.trans (by cases band <;> decide)
+  have hiAll : M.overhead.toNat≤2579 := hi.trans (by cases band <;> decide)
   have exit : T.card ≤ Prefix6969Rescue.Invoice.charge B rp.credit+x.extra band rp := by
     cases hm : x.marked
     · have cc : RowCaps G (graphShape rp.degree rp.seed) := rescuePrice.graph_shape ▸ caps
@@ -2694,7 +2694,7 @@ open Research6966
 baseline of every nontrivial exception at the near endpoint. -/
 theorem split {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2314 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2411)
+    (lo : 2336 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2433)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ R : Prefix6969Wide.Rows F Crt, R.out.exception = 1 ∨
@@ -2705,20 +2705,20 @@ theorem split {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
         1 ≤ jetDegree R.out.exception ∧ jetDegree R.out.exception ≤ 7 ∧
         1 ≤ seedDegree R.out.exception ∧ seedDegree R.out.exception ≤ 61 ∧
         (2 ≤ jetDegree R.out.exception → seedDegree R.out.exception ≤ 56) ∧
-        jetDegree R.out.exception * 128660 - 1 ≤ RawPhysicalDegree.weight
+        jetDegree R.out.exception * 128638 - 1 ≤ RawPhysicalDegree.weight
           (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw := by
   obtain ⟨R⟩ := Prefix6969Wide.rows F Crt lo hi noPole residues
   refine ⟨R, ?_⟩
   rcases R.out.kind with unit | common
   · exact Or.inl unit
-  have hiAll : M.overhead.toNat ≤ 33755 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33775 := hi.trans (by decide)
   obtain ⟨line, jd, jmax, sd, smax, nonlinear⟩ :=
     Prefix6969Helper.helper_common_caps Crt (word M) lo hiAll
       common.1 common.2.2.1 common.2.1 common.2.2.2
   obtain ⟨phys⟩ := HelperPhysicalModel.exists_model Crt common.1 common.2.1
   have hraw : 0 < 131071-M.overhead.toNat := by omega
   have lower := HelperWeightCap.weight_lower phys common.1.ne_zero _ hraw
-  have endpoint : 128660 ≤ 131071-M.overhead.toNat := by omega
+  have endpoint : 128638 ≤ 131071-M.overhead.toNat := by omega
   have m := Nat.mul_le_mul_left (jetDegree R.out.exception) endpoint
   rw [Nat.mul_comm (jetDegree R.out.exception) (131071-M.overhead.toNat)] at m
   rw [line] at lower
@@ -2752,10 +2752,10 @@ open Research6969 Research6966
 open scoped Classical BigOperators Differential
 
 abbrev affineFee : ℕ :=
-  p*61+(3*(133482*61)^2*(262144-133482)^3)/(179730-133482)^3
+  p*61+(3*(133504*61)^2*(262144-133504)^3)/(179720-133504)^3
 
 private theorem affine_roots {u deleted} {M : Model u deleted} {Γ T : Finset K}
-    (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2411)
+    (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2433)
     {G : Jet} (prime : Prime G) (slope : G.natDegree=1) (affine : jetDegree G=1)
     (width : seedDegree G≤61) (roots : ∀γ∈T,jetAt G (M.label γ) (F.scalar γ)=0) :
     T.card≤affineFee := by
@@ -2775,19 +2775,19 @@ private theorem affine_roots {u deleted} {M : Model u deleted} {Γ T : Finset K}
     rw [←Finsupp.degree_eq_weight_one]
     exact (MvPolynomial.le_totalDegree hm).trans ((K1_14_2_2_2_1.seedDegree_le G 61).mp width j i)
   exact NativeAffineTariff.price_floor F sub N gp (deg.trans affine) 61 (by decide) cap
-    (by decide) 133482 (by omega) (by decide) (by decide) (by decide) (by decide) own
+    (by decide) 133504 (by omega) (by decide) (by decide) (by decide) (by decide) own
 
 /-- The refitted actual main packet transfers when the outer exception is
 a unit or its affine zero marks have been paid. -/
 theorem ordinary {u del} {M : Model u del} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (R : Prefix6969Wide.Rows F Crt)
-    (hi : M.overhead.toNat≤2411)
+    (hi : M.overhead.toNat≤2433)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (mode : R.out.exception=1 ∨ Prime R.out.exception ∧ R.out.exception.natDegree=1 ∧
       jetDegree R.out.exception=1 ∧ seedDegree R.out.exception≤61) :
-    Nonempty (Prefix6969Early.Packet F Crt 234329630343844473 133994566145700 1590006772040 351 6143) := by
+    Nonempty (Prefix6969Early.Packet F Crt 234388212751430435 133994566145700 1590006772040 351 6143) := by
   obtain ⟨J,C,A,pay,ms,mg,mo,covered⟩:=R.main_prefix hi noPole residues
   let T := Γ.filter (fun γ=>jetAt R.out.exception (M.label γ) (F.scalar γ)=0)
   have affinePay : T.card≤affineFee := by
@@ -2827,11 +2827,11 @@ theorem ordinary {u del} {M : Model u del} {Γ} {F : Family M Γ}
     change _ ≤ (∑k,w k*mass J.final k)+_
     simp only [Fin.sum_univ_four]
     omega
-  have total : Prefix6969Wide.prefixCap+adjust+affineFee≤234329630343844473 := by decide +kernel
+  have total : Prefix6969Wide.prefixCap+adjust+affineFee≤234388212751430435 := by decide +kernel
   refine ⟨⟨C.paid∪T,A,f,project,fun q h=>(mg q h).1,fun q h=>(mg q h).2,
     (measures.1.trans md).trans (by decide),(measures.2.trans mv).trans (by decide),?_,?_⟩⟩
   · have union := card_union_le C.paid T
-    change (C.paid∪T).card+ordCredit*f.natDegree+seedCredit*K1_14_4.seedDegree f≤234329630343844473
+    change (C.paid∪T).card+ordCredit*f.natDegree+seedCredit*K1_14_4.seedDegree f≤234388212751430435
     omega
   · intro γ mem
     by_cases root : jetAt R.out.exception (M.label γ) (F.scalar γ)=0
@@ -2889,56 +2889,56 @@ private def helperRequest (test : HelperTest) : Request :=
 private abbrev compressedSurplus (h : ℕ) (test : HelperTest) : ℤ :=
   value (helperRequest test) h
 
-private theorem compressedSurplus_eq (h : ℕ) (test : HelperTest) (hi : h ≤ 2413) :
-    compressedSurplus h test = surplus (bankAt test.cap) 179730 h 10 test.slope test.excess test.seed :=
+private theorem compressedSurplus_eq (h : ℕ) (test : HelperTest) (hi : h ≤ 2435) :
+    compressedSurplus h test = surplus (bankAt test.cap) 179720 h 10 test.slope test.excess test.seed :=
   value_eq (helperRequest test) h (by cases test <;> decide)
     (by change 170 < 131071 - h; omega)
 
-private theorem twoSlopes_first : compressedSurplus 2412 .twoSlopes = 1986924652913403 := by decide +kernel
-private theorem twoSlopes_next : compressedSurplus 2413 .twoSlopes = 2886931873436702 := by decide +kernel
-private theorem seedBoundary_first : compressedSurplus 2412 .seedBoundary = 133523645759465726 := by decide +kernel
-private theorem seedBoundary_next : compressedSurplus 2413 .seedBoundary = 134478186739129769 := by decide +kernel
-private theorem mixedBoundary_first : compressedSurplus 2412 .mixedBoundary = 122520781449920547 := by decide +kernel
-private theorem mixedBoundary_next : compressedSurplus 2413 .mixedBoundary = 123470761247888708 := by decide +kernel
-private theorem jetBoundary_first : compressedSurplus 2412 .jetBoundary = 52443720744349203 := by decide +kernel
-private theorem jetBoundary_next : compressedSurplus 2413 .jetBoundary = 53364647034562152 := by decide +kernel
+private theorem twoSlopes_first : compressedSurplus 2434 .twoSlopes = 3947317752147581 := by decide +kernel
+private theorem twoSlopes_next : compressedSurplus 2435 .twoSlopes = 4847324972670880 := by decide +kernel
+private theorem seedBoundary_first : compressedSurplus 2434 .seedBoundary = 136683789159034831 := by decide +kernel
+private theorem seedBoundary_next : compressedSurplus 2435 .seedBoundary = 137638330431339794 := by decide +kernel
+private theorem mixedBoundary_first : compressedSurplus 2434 .mixedBoundary = 125580571252941689 := by decide +kernel
+private theorem mixedBoundary_next : compressedSurplus 2435 .mixedBoundary = 126530551050909850 := by decide +kernel
+private theorem jetBoundary_first : compressedSurplus 2434 .jetBoundary = 54864333376755681 := by decide +kernel
+private theorem jetBoundary_next : compressedSurplus 2435 .jetBoundary = 55785259666968630 := by decide +kernel
 
-theorem helper_surplus (test : HelperTest) {h : ℕ} (lo : 2412≤h) (hi : h≤33755) :
-    debit h (bankAt test.cap) < gain (bankAt test.cap).shape 179730 h 10 test.slope test.excess test.seed := by
-  apply surplus_positive _ _ 2412 _ _ _ _ _ lo (by omega)
+theorem helper_surplus (test : HelperTest) {h : ℕ} (lo : 2434≤h) (hi : h≤33775) :
+    debit h (bankAt test.cap) < gain (bankAt test.cap).shape 179720 h 10 test.slope test.excess test.seed := by
+  apply surplus_positive _ _ 2434 _ _ _ _ _ lo (by omega)
   · rw [← compressedSurplus_eq _ _ (by decide)]
     cases test
     · rw [twoSlopes_first]; decide
     · rw [seedBoundary_first]; decide
     · rw [mixedBoundary_first]; decide
     · rw [jetBoundary_first]; decide
-  · change surplus (bankAt test.cap) 179730 2412 10 test.slope test.excess test.seed ≤
-      surplus (bankAt test.cap) 179730 2413 10 test.slope test.excess test.seed
-    rw [← compressedSurplus_eq 2412 test (by decide), ← compressedSurplus_eq 2413 test (by decide)]
+  · change surplus (bankAt test.cap) 179720 2434 10 test.slope test.excess test.seed ≤
+      surplus (bankAt test.cap) 179720 2435 10 test.slope test.excess test.seed
+    rw [← compressedSurplus_eq 2434 test (by decide), ← compressedSurplus_eq 2435 test (by decide)]
     cases test
     · rw [twoSlopes_first, twoSlopes_next]; decide
     · rw [seedBoundary_first, seedBoundary_next]; decide
     · rw [mixedBoundary_first, mixedBoundary_next]; decide
     · rw [jetBoundary_first, jetBoundary_next]; decide
-theorem helper_width {h : ℕ} (lo : 2412≤h) (hi : h≤33755) :
-    WidthGuard helperBank 179730 h 10 :=
-  width_at_height _ _ 2412 _ _ lo (by omega) (by decide) (by unfold WidthGuard; decide +kernel)
-def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape 179730 h 10-1
+theorem helper_width {h : ℕ} (lo : 2434≤h) (hi : h≤33775) :
+    WidthGuard helperBank 179720 h 10 :=
+  width_at_height _ _ 2434 _ _ lo (by omega) (by decide) (by unfold WidthGuard; decide +kernel)
+def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape 179720 h 10-1
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2412≤h) (hi : h≤33755) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 2434≤h) (hi : h≤33775) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬ G∣Q := by
-  obtain ⟨Q,inside,avoids⟩ := crt_avoiding_row Crt word (bankAt test.cap) 179730 10 test.slope test.excess test.seed
+  obtain ⟨Q,inside,avoids⟩ := crt_avoiding_row Crt word (bankAt test.cap) 179720 10 test.slope test.excess test.seed
     (by omega) (by omega) (by cases test <;> decide)
     (checked test.cap).nodes (checked test.cap).moment.1 (checked test.cap).moment.2
     (by cases test <;> decide) (helper_width lo hi) (helper_surplus test lo hi) irr seeded slope seed excess
   exact ⟨Q, K1_14_1.evaluated_mono Crt word (s:=(bankAt test.cap).shape) (s':=helperBank.shape)
     rfl rfl rfl (by cases test <;> decide) le_rfl inside, avoids⟩
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2412≤h) (hi : h≤33755) :
+    (lo : 2434≤h) (hi : h≤33775) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
-  have sup := crt_supply Crt word helperBank 179730 10 2 0 1 (by omega) (by omega) (by decide)
+  have sup := crt_supply Crt word helperBank 179720 10 2 0 1 (by omega) (by omega) (by decide)
     helper_bank_checked.nodes helper_bank_checked.moment.1 helper_bank_checked.moment.2
     (helper_width lo hi) (helper_surplus .twoSlopes lo hi)
   exact nonzero_of_supply Crt word helperBank.shape _ (lt_of_le_of_lt (Nat.zero_le _) sup)
@@ -2949,7 +2949,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   have cap := (jetDegree_le G _).1 le_rfl _ _ coeff
   omega
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2412≤h) (hi : h≤33755) {G : Jet} (irr : Irreducible G)
+    (lo : 2434≤h) (hi : h≤33775) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -2978,12 +2978,12 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     exact not_test .mixedBoundary (by change 1≤G.natDegree; omega) (by change 57≤seedDegree G; omega)
       (by change G.natDegree+1≤jetDegree G; omega)
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2412≤h) (hi : h≤33755) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 2434≤h) (hi : h≤33775) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
     (allH : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), H∣Q) : False := by
-  have supply := crt_supply Crt word helperBank 179730 10 2 0 1 (by omega) (by omega) (by decide)
+  have supply := crt_supply Crt word helperBank 179720 10 2 0 1 (by omega) (by omega) (by decide)
     helper_bank_checked.nodes helper_bank_checked.moment.1 helper_bank_checked.moment.2
     (helper_width lo hi) (helper_surplus .twoSlopes lo hi)
   obtain ⟨P,hP,np⟩ := helper_nonzero Crt word lo hi
@@ -2991,7 +2991,7 @@ theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I
     by_cases zero : ((P.coeff j).coeff i)=0
     · simp [zero]
     · exact (evaluated_shape Crt word hP j i zero).2.2
-  exact HelperPrefix.not_two_common helperBank.shape h (cutoffCount helperBank.shape 179730 h 10)
+  exact HelperPrefix.not_two_common helperBank.shape h (cutoffCount helperBank.shape 179720 h 10)
     (by omega) (evaluated Crt word helperBank.shape) G H P g i cop gs hs gu hu np hP
     (by decide) hpc (fun _ _ _ hR => evaluated_shape Crt word hR)
     (fun W _ R hR hnR => P0_10_1.leading_bound (by omega) (by omega) Crt word helperBank.shape W R hR hnR)

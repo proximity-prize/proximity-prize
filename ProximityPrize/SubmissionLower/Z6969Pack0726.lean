@@ -44,10 +44,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 257027
+  physicalFloor := 256983
   seedFloor := 21
 
-theorem sources : plan.Sources 2412 (Band.middle).last := by
+theorem sources : plan.Sources 2434 (Band.middle).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact rank246 17151
@@ -78,7 +78,7 @@ theorem sources : plan.Sources 2412 (Band.middle).last := by
     · exact ⟨_, cover2086⟩
     · exact ⟨_, cover2087⟩
 
-def price : EarlyPrice := ⟨2, 21, 10, 80/100, 80/100, ![886339066234, 131290600713, 25124984380, 1196449610], 3063514867344240⟩
+def price : EarlyPrice := ⟨2, 21, 10, 80/100, 80/100, ![886339066234, 131290600713, 25124984380, 1196449610], 3064280746061077⟩
 theorem priced : price.Valid plan Band.middle := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -104,7 +104,7 @@ theorem budget_checked : budget.Valid Lower6960.Prefix6969MainCases.Middle78.pla
   · intro yes
     cases yes
   · rw [Budget.extra, Budget.adjust]
-    rw [Research6969.JointRouted.seedWeight_eq, Research6969.JointRouted.ordWeight_eq 133628 _ (by norm_num)]; decide +kernel
+    rw [Research6969.JointRouted.seedWeight_eq, Research6969.JointRouted.ordWeight_eq 133650 _ (by norm_num)]; decide +kernel
 
 def data : Case 2 21 21 :=
   ⟨Lower6960.Prefix6969MainCases.Middle78.plan, Lower6960.Prefix6969MainCases.Middle78.price, Lower6960.Prefix6969MainCases.Middle78.valid, Lower6960.Prefix6969MainCases.Middle78.priced, Lower6960.Prefix6969MainCases.Middle78.sources,
@@ -163,7 +163,7 @@ theorem valid : plan.Valid := by
   · decide +kernel
   · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 4, 0, 0, 5, 0, 0, 1, 7, 8, 0, 0, 0, 6, 0, 0, 0, 7, 1, 0, 0, 0, 0, 1, 14, 14, 0, 3, 21, 21, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
 
-theorem sources : plan.Sources 2412 (Band.middle).last Prefix6969MiddleHelper.helperBank 128513 2 22 257027 := by
+theorem sources : plan.Sources 2434 (Band.middle).last Prefix6969MiddleHelper.helperBank 128491 2 22 256983 := by
   refine ⟨?_, rank154 5118, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover2764⟩⟩
   · intro i; fin_cases i
@@ -187,8 +187,8 @@ theorem sources : plan.Sources 2412 (Band.middle).last Prefix6969MiddleHelper.he
     · exact free170_1
   · unfold HelperSource.WidthGuard; decide +kernel
 
-def price : Pricing := ⟨55/100, 90/100, [251793370, 327444610, 327504831, 327445160, 326869614, 326782045, 327432412, 161646755, 161882086, 162184729, 162174565, 72248836, 72565310, 69300326, 86436716, 100000000, 100000000, 223505641], [1438828, 1051303, 1050995, 1051301, 1054249, 1054697, 1051366, 2376355, 2372437, 2367399, 2367568, 5554671, 5529485, 5795555, 4605815, 3959851, 3959851, 1668219],
-  ![118641264355620, 1619314823024, 201155076900, 5910119700], 137251415884350388⟩
+def price : Pricing := ⟨55/100, 90/100, [251793370, 327444610, 327504831, 327445160, 326869614, 326782045, 327432412, 161646755, 161882086, 162184729, 162174565, 72248836, 72565310, 69300326, 86436716, 100000000, 100000000, 223505641], [1439145, 1051535, 1051226, 1051532, 1054481, 1054930, 1051597, 2376879, 2372960, 2367920, 2368090, 5555894, 5530703, 5796832, 4606830, 3960723, 3960723, 1668587],
+  ![118641264355620, 1619314823024, 201155076900, 5910119700], 137285728738321476⟩
 
 theorem priced : price.Valid plan Band.middle := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
@@ -211,38 +211,38 @@ open PhysicalWindow
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 
-def src2096 : Request := ⟨⟨⟨6900,9628,2077,89672⟩,9849424459857920,234966243278304⟩,65,2,1,257027,22⟩
-theorem cover2096 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2096) 2557 2412 [2413, 2418, 2431, 2465, 2553, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2097 : Request := ⟨⟨⟨8300,11582,2548,89022⟩,17399709518790656,499541547131788⟩,65,2,1,257027,22⟩
-theorem cover2097 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2097) 2557 2412 [2413, 2418, 2431, 2464, 2549, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2098 : Request := ⟨⟨⟨10000,13955,3010,102261⟩,29974681586237440,1036603432174989⟩,65,2,1,257027,22⟩
-theorem cover2098 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2098) 2557 2412 [2413, 2418, 2431, 2465, 2553, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2099 : Request := ⟨⟨⟨1200,1674,368,11191⟩,52718727069696,218807905514⟩,0,2,1,257027,23⟩
-theorem cover2099 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2099) 2557 2412 [2414, 2422, 2444, 2503, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2100 : Request := ⟨⟨⟨1450,2023,445,13012⟩,92998964346880,466511127281⟩,1,2,1,257027,23⟩
-theorem cover2100 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2100) 2557 2412 [2414, 2422, 2443, 2499, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2101 : Request := ⟨⟨⟨1750,2442,527,16276⟩,161065121873920,975196209190⟩,3,2,1,257027,23⟩
-theorem cover2101 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2101) 2557 2412 [2414, 2422, 2443, 2499, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2102 : Request := ⟨⟨⟨1750,2442,527,16759⟩,161065121873920,975196209190⟩,4,2,1,257027,23⟩
-theorem cover2102 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2102) 2557 2412 [2414, 2422, 2443, 2499, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2103 : Request := ⟨⟨⟨2100,2930,632,19729⟩,278060332482560,2019119590628⟩,6,2,1,257027,23⟩
-theorem cover2103 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2103) 2557 2412 [2413, 2419, 2435, 2477, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2104 : Request := ⟨⟨⟨2100,2930,645,19778⟩,282396798484480,2051392203643⟩,8,2,1,257027,23⟩
-theorem cover2104 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2104) 2557 2412 [2413, 2419, 2434, 2474, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2105 : Request := ⟨⟨⟨2600,3628,798,24892⟩,535425056505856,4816500515660⟩,13,2,1,257027,23⟩
-theorem cover2105 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2105) 2557 2412 [2413, 2418, 2432, 2468, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2106 : Request := ⟨⟨⟨4800,6698,1474,45628⟩,3367547627110400,55918169002031⟩,32,2,1,257027,23⟩
-theorem cover2106 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2106) 2557 2412 [2413, 2418, 2431, 2465, 2553, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2107 : Request := ⟨⟨⟨6900,9628,2077,79188⟩,9849424459857920,234966243278304⟩,65,2,1,257027,23⟩
-theorem cover2107 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2107) 2557 2412 [2413, 2418, 2431, 2465, 2553, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2108 : Request := ⟨⟨⟨10000,13955,3070,89198⟩,30428373265940480,1052683166434338⟩,65,2,1,257027,23⟩
-theorem cover2108 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2108) 2557 2412 [2413, 2418, 2431, 2464, 2549, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2109 : Request := ⟨⟨⟨8300,11581,2498,99780⟩,17139238515245056,491743896877039⟩,85,2,1,257027,23⟩
-theorem cover2109 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2109) 2557 2412 [2413, 2418, 2431, 2465, 2553, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2110 : Request := ⟨⟨⟨1200,1674,368,10273⟩,52718727069696,218807905514⟩,0,2,1,257027,24⟩
-theorem cover2110 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2110) 2557 2412 [2414, 2422, 2444, 2503, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2111 : Request := ⟨⟨⟨1450,2023,445,12011⟩,92998964346880,466511127281⟩,1,2,1,257027,24⟩
-theorem cover2111 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2111) 2557 2412 [2414, 2422, 2443, 2500, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2096 : Request := ⟨⟨⟨6900,9628,2077,89672⟩,9849424459857920,234966243278304⟩,65,2,1,256983,22⟩
+theorem cover2096 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2096) 2579 2434 [2435, 2440, 2453, 2487, 2575, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2097 : Request := ⟨⟨⟨8300,11582,2548,89022⟩,17399709518790656,499541547131788⟩,65,2,1,256983,22⟩
+theorem cover2097 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2097) 2579 2434 [2435, 2440, 2453, 2486, 2571, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2098 : Request := ⟨⟨⟨10000,13955,3010,102261⟩,29974681586237440,1036603432174989⟩,65,2,1,256983,22⟩
+theorem cover2098 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2098) 2579 2434 [2435, 2440, 2453, 2487, 2575, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2099 : Request := ⟨⟨⟨1200,1674,368,11191⟩,52718727069696,218807905514⟩,0,2,1,256983,23⟩
+theorem cover2099 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2099) 2579 2434 [2436, 2444, 2466, 2525, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2100 : Request := ⟨⟨⟨1450,2023,445,13012⟩,92998964346880,466511127281⟩,1,2,1,256983,23⟩
+theorem cover2100 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2100) 2579 2434 [2436, 2444, 2465, 2521, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2101 : Request := ⟨⟨⟨1750,2442,527,16276⟩,161065121873920,975196209190⟩,3,2,1,256983,23⟩
+theorem cover2101 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2101) 2579 2434 [2436, 2444, 2465, 2521, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2102 : Request := ⟨⟨⟨1750,2442,527,16759⟩,161065121873920,975196209190⟩,4,2,1,256983,23⟩
+theorem cover2102 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2102) 2579 2434 [2436, 2444, 2465, 2521, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2103 : Request := ⟨⟨⟨2100,2930,632,19729⟩,278060332482560,2019119590628⟩,6,2,1,256983,23⟩
+theorem cover2103 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2103) 2579 2434 [2435, 2441, 2457, 2499, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2104 : Request := ⟨⟨⟨2100,2930,645,19778⟩,282396798484480,2051392203643⟩,8,2,1,256983,23⟩
+theorem cover2104 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2104) 2579 2434 [2435, 2441, 2456, 2496, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2105 : Request := ⟨⟨⟨2600,3628,798,24892⟩,535425056505856,4816500515660⟩,13,2,1,256983,23⟩
+theorem cover2105 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2105) 2579 2434 [2435, 2440, 2454, 2490, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2106 : Request := ⟨⟨⟨4800,6698,1474,45628⟩,3367547627110400,55918169002031⟩,32,2,1,256983,23⟩
+theorem cover2106 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2106) 2579 2434 [2435, 2440, 2453, 2487, 2575, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2107 : Request := ⟨⟨⟨6900,9628,2077,79188⟩,9849424459857920,234966243278304⟩,65,2,1,256983,23⟩
+theorem cover2107 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2107) 2579 2434 [2435, 2440, 2453, 2487, 2575, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2108 : Request := ⟨⟨⟨10000,13955,3070,89198⟩,30428373265940480,1052683166434338⟩,65,2,1,256983,23⟩
+theorem cover2108 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2108) 2579 2434 [2435, 2440, 2453, 2486, 2571, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2109 : Request := ⟨⟨⟨8300,11581,2498,99780⟩,17139238515245056,491743896877039⟩,85,2,1,256983,23⟩
+theorem cover2109 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2109) 2579 2434 [2435, 2440, 2453, 2487, 2575, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2110 : Request := ⟨⟨⟨1200,1674,368,10273⟩,52718727069696,218807905514⟩,0,2,1,256983,24⟩
+theorem cover2110 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2110) 2579 2434 [2436, 2444, 2466, 2525, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2111 : Request := ⟨⟨⟨1450,2023,445,12011⟩,92998964346880,466511127281⟩,1,2,1,256983,24⟩
+theorem cover2111 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2111) 2579 2434 [2436, 2444, 2465, 2522, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
 end Research6969.PhysicalCatalogue
 end Z6969Source1763
 
@@ -272,10 +272,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 257027
+  physicalFloor := 256983
   seedFloor := 22
 
-theorem sources : plan.Sources 2412 (Band.middle).last := by
+theorem sources : plan.Sources 2434 (Band.middle).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact rank227 12912
@@ -306,7 +306,7 @@ theorem sources : plan.Sources 2412 (Band.middle).last := by
     · exact ⟨_, cover2096⟩
     · exact ⟨_, cover2097⟩
 
-def price : EarlyPrice := ⟨2, 22, 10, 80/100, 80/100, ![876760248750, 133693157453, 25806987500, 1173066230], 2199383627306362⟩
+def price : EarlyPrice := ⟨2, 22, 10, 80/100, 80/100, ![876760248750, 133693157453, 25806987500, 1173066230], 2199933473213189⟩
 theorem priced : price.Valid plan Band.middle := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -332,7 +332,7 @@ theorem budget_checked : budget.Valid Lower6960.Prefix6969MainCases.Middle79.pla
   · intro yes
     cases yes
   · rw [Budget.extra, Budget.adjust]
-    rw [Research6969.JointRouted.seedWeight_eq, Research6969.JointRouted.ordWeight_eq 133628 _ (by norm_num)]; decide +kernel
+    rw [Research6969.JointRouted.seedWeight_eq, Research6969.JointRouted.ordWeight_eq 133650 _ (by norm_num)]; decide +kernel
 
 def data : Case 2 22 22 :=
   ⟨Lower6960.Prefix6969MainCases.Middle79.plan, Lower6960.Prefix6969MainCases.Middle79.price, Lower6960.Prefix6969MainCases.Middle79.valid, Lower6960.Prefix6969MainCases.Middle79.priced, Lower6960.Prefix6969MainCases.Middle79.sources,
@@ -391,7 +391,7 @@ theorem valid : plan.Valid := by
   · decide +kernel
   · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 4, 0, 0, 5, 0, 0, 1, 7, 8, 0, 0, 0, 6, 0, 0, 0, 7, 1, 0, 0, 0, 0, 1, 14, 14, 0, 3, 21, 22, 0, 3, 25, 25, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
 
-theorem sources : plan.Sources 2412 (Band.middle).last Prefix6969MiddleHelper.helperBank 128513 2 23 257027 := by
+theorem sources : plan.Sources 2434 (Band.middle).last Prefix6969MiddleHelper.helperBank 128491 2 23 256983 := by
   refine ⟨?_, rank154 5050, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover2765⟩⟩
   · intro i; fin_cases i
@@ -415,8 +415,8 @@ theorem sources : plan.Sources 2412 (Band.middle).last Prefix6969MiddleHelper.he
     · exact free170_1
   · unfold HelperSource.WidthGuard; decide +kernel
 
-def price : Pricing := ⟨55/100, 90/100, [251731286, 325412055, 324808844, 325036910, 326236397, 325089316, 325641040, 150704297, 150720313, 150661781, 150508697, 69211429, 65774562, 68468368, 96210179, 96202967, 100000000, 221597970], [1439146, 1061715, 1064805, 1063637, 1057492, 1063368, 1060542, 2558527, 2558260, 2559235, 2561783, 5803622, 6115489, 5871048, 4120011, 4120316, 3959851, 1683924],
-  ![117628634435400, 1621384967100, 199438173000, 5987105220], 136246520786061119⟩
+def price : Pricing := ⟨55/100, 90/100, [251731286, 325412055, 324808844, 325036910, 326236397, 325089316, 325641040, 150704297, 150720313, 150661781, 150508697, 69211429, 65774562, 68468368, 96210179, 96202967, 100000000, 221597970], [1439463, 1061949, 1065040, 1063871, 1057725, 1063603, 1060776, 2559090, 2558824, 2559798, 2562348, 5804900, 6116836, 5872342, 4120919, 4121223, 3960723, 1684295],
+  ![117628634435400, 1621384967100, 199438173000, 5987105220], 136280582416257635⟩
 
 theorem priced : price.Valid plan Band.middle := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
@@ -456,10 +456,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 257027
+  physicalFloor := 256983
   seedFloor := 23
 
-theorem sources : plan.Sources 2412 (Band.middle).last := by
+theorem sources : plan.Sources 2434 (Band.middle).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact rank228 11191
@@ -490,7 +490,7 @@ theorem sources : plan.Sources 2412 (Band.middle).last := by
     · exact ⟨_, cover2107⟩
     · exact ⟨_, cover2109⟩
 
-def price : EarlyPrice := ⟨2, 23, 10, 80/100, 70/100, ![894374537700, 132329828679, 27517837550, 1196449610], 2065094709632649⟩
+def price : EarlyPrice := ⟨2, 23, 10, 80/100, 70/100, ![894374537700, 132329828679, 27517837550, 1196449610], 2065610983310058⟩
 theorem priced : price.Valid plan Band.middle := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -516,7 +516,7 @@ theorem budget_checked : budget.Valid Lower6960.Prefix6969MainCases.Middle80.pla
   · intro yes
     cases yes
   · rw [Budget.extra, Budget.adjust]
-    rw [Research6969.JointRouted.seedWeight_eq, Research6969.JointRouted.ordWeight_eq 133628 _ (by norm_num)]; decide +kernel
+    rw [Research6969.JointRouted.seedWeight_eq, Research6969.JointRouted.ordWeight_eq 133650 _ (by norm_num)]; decide +kernel
 
 def data : Case 2 23 23 :=
   ⟨Lower6960.Prefix6969MainCases.Middle80.plan, Lower6960.Prefix6969MainCases.Middle80.price, Lower6960.Prefix6969MainCases.Middle80.valid, Lower6960.Prefix6969MainCases.Middle80.priced, Lower6960.Prefix6969MainCases.Middle80.sources,
@@ -575,7 +575,7 @@ theorem valid : plan.Valid := by
   · decide +kernel
   · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 2, 3, 0, 0, 4, 4, 0, 0, 0, 0, 0, 1, 7, 8, 0, 0, 0, 5, 0, 0, 0, 7, 1, 0, 0, 0, 0, 1, 14, 14, 0, 3, 22, 22, 0, 3, 25, 25, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
 
-theorem sources : plan.Sources 2412 (Band.middle).last Prefix6969MiddleHelper.helperBank 128513 2 24 257027 := by
+theorem sources : plan.Sources 2434 (Band.middle).last Prefix6969MiddleHelper.helperBank 128491 2 24 256983 := by
   refine ⟨?_, rank154 4983, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover2766⟩⟩
   · intro i; fin_cases i
@@ -599,8 +599,8 @@ theorem sources : plan.Sources 2412 (Band.middle).last Prefix6969MiddleHelper.he
     · exact free170_1
   · unfold HelperSource.WidthGuard; decide +kernel
 
-def price : Pricing := ⟨55/100, 90/100, [249983462, 323014400, 322282344, 323365757, 324432770, 323091553, 322588613, 147799495, 147888956, 147953756, 147937766, 68587763, 68284463, 67937951, 95794473, 95721273, 100000000, 221318217], [1450238, 1073997, 1077747, 1072197, 1066732, 1073602, 1076178, 2606886, 2605397, 2604318, 2604584, 5860214, 5887736, 5919179, 4137579, 4140672, 3959851, 1686227],
-  ![117480135947940, 1621688205888, 199186395300, 6036187620], 135070357819697772⟩
+def price : Pricing := ⟨55/100, 90/100, [249983462, 323014400, 322282344, 323365757, 324432770, 323091553, 322588613, 147799495, 147888956, 147953756, 147937766, 68587763, 68284463, 67937951, 95794473, 95721273, 100000000, 221318217], [1450557, 1074234, 1077985, 1072434, 1066967, 1073838, 1076415, 2607461, 2605971, 2604892, 2605158, 5861505, 5889033, 5920483, 4138490, 4141585, 3960723, 1686599],
+  ![117480135947940, 1621688205888, 199186395300, 6036187620], 135104125409152697⟩
 
 theorem priced : price.Valid plan Band.middle := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
@@ -623,38 +623,38 @@ open PhysicalWindow
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 
-def src2112 : Request := ⟨⟨⟨1450,2023,445,12372⟩,92998964346880,466511127281⟩,2,2,1,257027,24⟩
-theorem cover2112 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2112) 2557 2412 [2414, 2422, 2443, 2500, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2113 : Request := ⟨⟨⟨1750,2442,537,14771⟩,163381988556800,989573241440⟩,4,2,1,257027,24⟩
-theorem cover2113 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2113) 2557 2412 [2414, 2422, 2443, 2499, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2114 : Request := ⟨⟨⟨2100,2930,645,18126⟩,282396798484480,2051392203643⟩,8,2,1,257027,24⟩
-theorem cover2114 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2114) 2557 2412 [2413, 2419, 2434, 2474, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2115 : Request := ⟨⟨⟨2600,3628,798,22764⟩,535425056505856,4816500515660⟩,13,2,1,257027,24⟩
-theorem cover2115 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2115) 2557 2412 [2413, 2418, 2432, 2468, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2116 : Request := ⟨⟨⟨4800,6698,1474,41770⟩,3367547627110400,55918169002031⟩,32,2,1,257027,24⟩
-theorem cover2116 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2116) 2557 2412 [2413, 2418, 2431, 2465, 2553, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2117 : Request := ⟨⟨⟨6900,9628,2077,70939⟩,9849424459857920,234966243278304⟩,65,2,1,257027,24⟩
-theorem cover2117 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2117) 2557 2412 [2413, 2418, 2431, 2465, 2553, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2118 : Request := ⟨⟨⟨8300,11582,2548,73210⟩,17399709518790656,499541547131788⟩,65,2,1,257027,24⟩
-theorem cover2118 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2118) 2557 2412 [2413, 2418, 2431, 2464, 2549, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2119 : Request := ⟨⟨⟨8300,11581,2498,88701⟩,17139238515245056,491743896877039⟩,85,2,1,257027,24⟩
-theorem cover2119 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2119) 2557 2412 [2413, 2418, 2431, 2465, 2553, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2120 : Request := ⟨⟨⟨1000,1395,307,8526⟩,30557599170560,105715278267⟩,0,2,1,257027,25⟩
-theorem cover2120 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2120) 2557 2412 [2414, 2423, 2447, 2513, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2121 : Request := ⟨⟨⟨1200,1674,368,9876⟩,52718727069696,218807905514⟩,1,2,1,257027,25⟩
-theorem cover2121 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2121) 2557 2412 [2414, 2422, 2444, 2503, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2122 : Request := ⟨⟨⟨1450,2023,445,11510⟩,92998964346880,466511127281⟩,2,2,1,257027,25⟩
-theorem cover2122 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2122) 2557 2412 [2414, 2422, 2443, 2500, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2123 : Request := ⟨⟨⟨1450,2023,445,11827⟩,92998964346880,466511127281⟩,3,2,1,257027,25⟩
-theorem cover2123 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2123) 2557 2412 [2414, 2422, 2443, 2500, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2124 : Request := ⟨⟨⟨1450,2023,445,12176⟩,92998964346880,466511127281⟩,4,2,1,257027,25⟩
-theorem cover2124 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2124) 2557 2412 [2414, 2422, 2443, 2500, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2125 : Request := ⟨⟨⟨1750,2442,537,14397⟩,163381988556800,989573241440⟩,6,2,1,257027,25⟩
-theorem cover2125 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2125) 2557 2412 [2414, 2422, 2443, 2499, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2126 : Request := ⟨⟨⟨2100,2930,645,17502⟩,282396798484480,2051392203643⟩,10,2,1,257027,25⟩
-theorem cover2126 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2126) 2557 2412 [2413, 2419, 2434, 2474, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
-def src2127 : Request := ⟨⟨⟨3200,4465,982,26529⟩,997767489781760,11043969901736⟩,20,2,1,257027,25⟩
-theorem cover2127 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2127) 2557 2412 [2413, 2418, 2431, 2465, 2554, 2557] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2112 : Request := ⟨⟨⟨1450,2023,445,12372⟩,92998964346880,466511127281⟩,2,2,1,256983,24⟩
+theorem cover2112 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2112) 2579 2434 [2436, 2444, 2465, 2522, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2113 : Request := ⟨⟨⟨1750,2442,537,14771⟩,163381988556800,989573241440⟩,4,2,1,256983,24⟩
+theorem cover2113 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2113) 2579 2434 [2436, 2444, 2465, 2521, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2114 : Request := ⟨⟨⟨2100,2930,645,18126⟩,282396798484480,2051392203643⟩,8,2,1,256983,24⟩
+theorem cover2114 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2114) 2579 2434 [2435, 2441, 2456, 2496, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2115 : Request := ⟨⟨⟨2600,3628,798,22764⟩,535425056505856,4816500515660⟩,13,2,1,256983,24⟩
+theorem cover2115 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2115) 2579 2434 [2435, 2440, 2454, 2490, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2116 : Request := ⟨⟨⟨4800,6698,1474,41770⟩,3367547627110400,55918169002031⟩,32,2,1,256983,24⟩
+theorem cover2116 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2116) 2579 2434 [2435, 2440, 2453, 2487, 2575, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2117 : Request := ⟨⟨⟨6900,9628,2077,70939⟩,9849424459857920,234966243278304⟩,65,2,1,256983,24⟩
+theorem cover2117 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2117) 2579 2434 [2435, 2440, 2453, 2487, 2575, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2118 : Request := ⟨⟨⟨8300,11582,2548,73210⟩,17399709518790656,499541547131788⟩,65,2,1,256983,24⟩
+theorem cover2118 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2118) 2579 2434 [2435, 2440, 2453, 2486, 2571, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2119 : Request := ⟨⟨⟨8300,11581,2498,88701⟩,17139238515245056,491743896877039⟩,85,2,1,256983,24⟩
+theorem cover2119 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2119) 2579 2434 [2435, 2440, 2453, 2487, 2575, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2120 : Request := ⟨⟨⟨1000,1395,307,8526⟩,30557599170560,105715278267⟩,0,2,1,256983,25⟩
+theorem cover2120 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2120) 2579 2434 [2436, 2445, 2469, 2535, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2121 : Request := ⟨⟨⟨1200,1674,368,9876⟩,52718727069696,218807905514⟩,1,2,1,256983,25⟩
+theorem cover2121 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2121) 2579 2434 [2436, 2444, 2466, 2525, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2122 : Request := ⟨⟨⟨1450,2023,445,11510⟩,92998964346880,466511127281⟩,2,2,1,256983,25⟩
+theorem cover2122 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2122) 2579 2434 [2436, 2444, 2465, 2522, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2123 : Request := ⟨⟨⟨1450,2023,445,11827⟩,92998964346880,466511127281⟩,3,2,1,256983,25⟩
+theorem cover2123 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2123) 2579 2434 [2436, 2444, 2465, 2522, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2124 : Request := ⟨⟨⟨1450,2023,445,12176⟩,92998964346880,466511127281⟩,4,2,1,256983,25⟩
+theorem cover2124 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2124) 2579 2434 [2436, 2444, 2465, 2522, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2125 : Request := ⟨⟨⟨1750,2442,537,14397⟩,163381988556800,989573241440⟩,6,2,1,256983,25⟩
+theorem cover2125 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2125) 2579 2434 [2436, 2444, 2465, 2521, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2126 : Request := ⟨⟨⟨2100,2930,645,17502⟩,282396798484480,2051392203643⟩,10,2,1,256983,25⟩
+theorem cover2126 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2126) 2579 2434 [2435, 2441, 2456, 2496, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
+def src2127 : Request := ⟨⟨⟨3200,4465,982,26529⟩,997767489781760,11043969901736⟩,20,2,1,256983,25⟩
+theorem cover2127 : PhysicalWindow.Cover (PhysicalWindow.Triangular src2127) 2579 2434 [2435, 2440, 2453, 2487, 2576, 2579] := _root_.ZCover.triangleCover2 (by norm_num) (by decide +kernel)
 end Research6969.PhysicalCatalogue
 end Z6969Source1770
 
@@ -684,10 +684,10 @@ def plan : Plan where
   initial_small := by intro k; fin_cases k <;> decide +kernel
   degree := 2
   slopeFloor := 1
-  physicalFloor := 257027
+  physicalFloor := 256983
   seedFloor := 24
 
-theorem sources : plan.Sources 2412 (Band.middle).last := by
+theorem sources : plan.Sources 2434 (Band.middle).last := by
   refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i; fin_cases i
     · exact rank228 10273
@@ -718,7 +718,7 @@ theorem sources : plan.Sources 2412 (Band.middle).last := by
     · exact ⟨_, cover2119⟩
     · exact ⟨_, cover2117⟩
 
-def price : EarlyPrice := ⟨2, 24, 10, 75/100, 70/100, ![829636507881, 119523762846, 23831905188, 993014204], 1879209206882272⟩
+def price : EarlyPrice := ⟨2, 24, 10, 75/100, 70/100, ![829636507881, 119523762846, 23831905188, 993014204], 1879679009183993⟩
 theorem priced : price.Valid plan Band.middle := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩

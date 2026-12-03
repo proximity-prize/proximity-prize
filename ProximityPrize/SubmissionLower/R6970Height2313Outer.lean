@@ -26,7 +26,7 @@ open Research6966
 baseline of every nontrivial exception at the near endpoint. -/
 theorem split {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2305 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2313)
+    (lo : 2327 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2335)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ R : Research6970.Height2313.Lower6960.Prefix6969Wide.Rows F Crt, R.out.exception = 1 ∨
@@ -37,20 +37,20 @@ theorem split {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
         1 ≤ jetDegree R.out.exception ∧ jetDegree R.out.exception ≤ 7 ∧
         1 ≤ seedDegree R.out.exception ∧ seedDegree R.out.exception ≤ 56 ∧
         (2 ≤ jetDegree R.out.exception → seedDegree R.out.exception ≤ 56) ∧
-        jetDegree R.out.exception * 128758 - 1 ≤ RawPhysicalDegree.weight
+        jetDegree R.out.exception * 128736 - 1 ≤ RawPhysicalDegree.weight
           (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw := by
   obtain ⟨R⟩ := Research6970.Height2313.Lower6960.Prefix6969Wide.rows F Crt lo (hi.trans (by decide)) noPole residues
   refine ⟨R, ?_⟩
   rcases R.out.kind with unit | common
   · exact Or.inl unit
-  have hiAll : M.overhead.toNat ≤ 33755 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33775 := hi.trans (by decide)
   obtain ⟨line, jd, jmax, sd, smax, nonlinear⟩ :=
     Research6970.Height2313.Lower6960.Prefix6969Helper.helper_common_caps Crt (word M) lo hiAll
       common.1 common.2.2.1 common.2.1 common.2.2.2
   obtain ⟨phys⟩ := HelperPhysicalModel.exists_model Crt common.1 common.2.1
   have hraw : 0 < 131071-M.overhead.toNat := by omega
   have lower := HelperWeightCap.weight_lower phys common.1.ne_zero _ hraw
-  have endpoint : 128758 ≤ 131071-M.overhead.toNat := by omega
+  have endpoint : 128736 ≤ 131071-M.overhead.toNat := by omega
   have m := Nat.mul_le_mul_left (jetDegree R.out.exception) endpoint
   rw [Nat.mul_comm (jetDegree R.out.exception) (131071-M.overhead.toNat)] at m
   rw [line] at lower

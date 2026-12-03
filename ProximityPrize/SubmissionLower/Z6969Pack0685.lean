@@ -421,8 +421,11 @@ set_option maxHeartbeats 900000
 def cell2112: Row := ⟨50,63,10,3,25,some 32,[test924],.surface⟩
 theorem checked2112: cell2112.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
   FastCell.checked (by decide +kernel)
-def cell2113: Row := ⟨50,63,10,3,33,some 48,[test1029],.surface⟩
-theorem checked2113: cell2113.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
+def cell2113a: Row := ⟨50,63,10,3,33,some 40,[test1029],.surface⟩
+theorem checked2113a: cell2113a.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
+  FastCell.checked (by decide +kernel)
+def cell2113b: Row := ⟨50,63,10,3,41,some 48,[test1120],.surface⟩
+theorem checked2113b: cell2113b.check SmallCertificates.primary14 SmallCertificates.rescue14 :=
   FastCell.checked (by decide +kernel)
 def cell2114: Row := ⟨50,63,10,3,65,some 128,[test1146,test1147],.marked⟩
 theorem checked2114: cell2114.check SmallCertificates.primary14 SmallCertificates.rescue14 :=

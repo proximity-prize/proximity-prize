@@ -15,25 +15,25 @@ namespace Research6970.Height2313.Research6969.HardFit12At010
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (11:Fin 18) ⟨⟨50,63,10,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1035 3)
+private theorem leaf0:PairRoute.Done (11:Fin 18) ⟨⟨50,63,10,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1035 3)
 theorem case10: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨50,63,10,2,17,some 20⟩:=PairRoute.start _ leaf0
-private theorem leaf1:PairRoute.Done (11:Fin 18) ⟨⟨50,63,10,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1035 2)
+private theorem leaf1:PairRoute.Done (11:Fin 18) ⟨⟨50,63,10,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1035 2)
 theorem case11: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨50,63,10,2,21,some 24⟩:=PairRoute.start _ leaf1
-private theorem leaf2:PairRoute.Done (11:Fin 18) ⟨⟨50,63,10,2,25,some 28⟩,0,none,257319,none⟩:=(PairReceipts.route1035 1)
+private theorem leaf2:PairRoute.Done (11:Fin 18) ⟨⟨50,63,10,2,25,some 28⟩,0,none,257275,none⟩:=(PairReceipts.route1035 1)
 theorem case12: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨50,63,10,2,25,some 28⟩:=PairRoute.start _ leaf2
-private theorem leaf3:PairRoute.Done (11:Fin 18) ⟨⟨50,63,10,2,49,some 64⟩,0,none,257319,none⟩:=(PairReceipts.route1035 0)
+private theorem leaf3:PairRoute.Done (11:Fin 18) ⟨⟨50,63,10,2,49,some 64⟩,0,none,257275,none⟩:=(PairReceipts.route1035 0)
 theorem case13: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨50,63,10,2,49,some 64⟩:=PairRoute.start _ leaf3
-private theorem leaf4:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,13,some 16⟩,0,none,257319,none⟩:=(PairReceipts.route1040 6)
+private theorem leaf4:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,13,some 16⟩,0,none,257275,none⟩:=(PairReceipts.route1040 6)
 theorem case14: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨64,654,12,2,13,some 16⟩:=PairRoute.start _ leaf4
-private theorem leaf5:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1040 5)
+private theorem leaf5:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1040 5)
 theorem case15: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨64,654,12,2,17,some 20⟩:=PairRoute.start _ leaf5
-private theorem leaf6:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1040 4)
+private theorem leaf6:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1040 4)
 theorem case16: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨64,654,12,2,21,some 24⟩:=PairRoute.start _ leaf6
-private theorem leaf7:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,25,some 28⟩,0,none,257319,none⟩:=(PairReceipts.route1040 3)
+private theorem leaf7:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,25,some 28⟩,0,none,257275,none⟩:=(PairReceipts.route1040 3)
 theorem case17: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨64,654,12,2,25,some 28⟩:=PairRoute.start _ leaf7
-private theorem leaf8:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,29,some 32⟩,0,none,257319,none⟩:=(PairReceipts.route1040 2)
+private theorem leaf8:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,29,some 32⟩,0,none,257275,none⟩:=(PairReceipts.route1040 2)
 theorem case18: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨64,654,12,2,29,some 32⟩:=PairRoute.start _ leaf8
-private theorem leaf9:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,33,some 40⟩,0,none,257319,none⟩:=(PairReceipts.route1040 1)
+private theorem leaf9:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,33,some 40⟩,0,none,257275,none⟩:=(PairReceipts.route1040 1)
 theorem case19: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨64,654,12,2,33,some 40⟩:=PairRoute.start _ leaf9
 end Research6970.Height2313.Research6969.HardFit12At010
 end Z6969Source3053
@@ -44,9 +44,9 @@ namespace Research6970.Height2313.Research6969.HardFit12At020
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,49,some 64⟩,0,none,257319,some 278103⟩:=(PairReceipts.route1040 0)
+private theorem leaf0:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,49,some 64⟩,0,none,257275,some 278103⟩:=(PairReceipts.route1040 0)
 private theorem leaf1:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,49,some 64⟩,0,none,278103,none⟩:=(PairReceipts.route1041 0)
-private theorem weight2:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,49,some 64⟩,0,none,257319,none⟩:=PairRoute.weight 278103 leaf0 leaf1
+private theorem weight2:PairRoute.Done (11:Fin 18) ⟨⟨64,654,12,2,49,some 64⟩,0,none,257275,none⟩:=PairRoute.weight 278103 leaf0 leaf1
 theorem case20: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (11:Fin 18) ⟨64,654,12,2,49,some 64⟩:=PairRoute.start _ weight2
 end Research6970.Height2313.Research6969.HardFit12At020
 end Z6969Source3054
@@ -121,25 +121,25 @@ namespace Research6970.Height2313.Research6969.HardFit13At000
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (12:Fin 18) ⟨⟨28,32,9,2,13,some 16⟩,0,none,257319,none⟩:=(PairReceipts.route1048 2)
+private theorem leaf0:PairRoute.Done (12:Fin 18) ⟨⟨28,32,9,2,13,some 16⟩,0,none,257275,none⟩:=(PairReceipts.route1048 2)
 theorem case0: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨28,32,9,2,13,some 16⟩:=PairRoute.start _ leaf0
-private theorem leaf1:PairRoute.Done (12:Fin 18) ⟨⟨28,32,9,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1048 1)
+private theorem leaf1:PairRoute.Done (12:Fin 18) ⟨⟨28,32,9,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1048 1)
 theorem case1: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨28,32,9,2,17,some 20⟩:=PairRoute.start _ leaf1
-private theorem leaf2:PairRoute.Done (12:Fin 18) ⟨⟨28,32,9,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1048 0)
+private theorem leaf2:PairRoute.Done (12:Fin 18) ⟨⟨28,32,9,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1048 0)
 theorem case2: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨28,32,9,2,21,some 24⟩:=PairRoute.start _ leaf2
-private theorem leaf3:PairRoute.Done (12:Fin 18) ⟨⟨33,40,9,2,13,some 16⟩,0,none,257319,none⟩:=(PairReceipts.route1051 2)
+private theorem leaf3:PairRoute.Done (12:Fin 18) ⟨⟨33,40,9,2,13,some 16⟩,0,none,257275,none⟩:=(PairReceipts.route1051 2)
 theorem case3: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨33,40,9,2,13,some 16⟩:=PairRoute.start _ leaf3
-private theorem leaf4:PairRoute.Done (12:Fin 18) ⟨⟨33,40,9,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1051 1)
+private theorem leaf4:PairRoute.Done (12:Fin 18) ⟨⟨33,40,9,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1051 1)
 theorem case4: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨33,40,9,2,17,some 20⟩:=PairRoute.start _ leaf4
-private theorem leaf5:PairRoute.Done (12:Fin 18) ⟨⟨33,40,9,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1051 0)
+private theorem leaf5:PairRoute.Done (12:Fin 18) ⟨⟨33,40,9,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1051 0)
 theorem case5: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨33,40,9,2,21,some 24⟩:=PairRoute.start _ leaf5
-private theorem leaf6:PairRoute.Done (12:Fin 18) ⟨⟨41,49,9,2,13,some 16⟩,0,none,257319,none⟩:=(PairReceipts.route1054 2)
+private theorem leaf6:PairRoute.Done (12:Fin 18) ⟨⟨41,49,9,2,13,some 16⟩,0,none,257275,none⟩:=(PairReceipts.route1054 2)
 theorem case6: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨41,49,9,2,13,some 16⟩:=PairRoute.start _ leaf6
-private theorem leaf7:PairRoute.Done (12:Fin 18) ⟨⟨41,49,9,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1054 1)
+private theorem leaf7:PairRoute.Done (12:Fin 18) ⟨⟨41,49,9,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1054 1)
 theorem case7: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨41,49,9,2,17,some 20⟩:=PairRoute.start _ leaf7
-private theorem leaf8:PairRoute.Done (12:Fin 18) ⟨⟨41,49,9,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1054 0)
+private theorem leaf8:PairRoute.Done (12:Fin 18) ⟨⟨41,49,9,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1054 0)
 theorem case8: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨41,49,9,2,21,some 24⟩:=PairRoute.start _ leaf8
-private theorem leaf9:PairRoute.Done (12:Fin 18) ⟨⟨50,63,10,2,13,some 16⟩,0,none,257319,none⟩:=(PairReceipts.route1057 2)
+private theorem leaf9:PairRoute.Done (12:Fin 18) ⟨⟨50,63,10,2,13,some 16⟩,0,none,257275,none⟩:=(PairReceipts.route1057 2)
 theorem case9: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨50,63,10,2,13,some 16⟩:=PairRoute.start _ leaf9
 end Research6970.Height2313.Research6969.HardFit13At000
 end Z6969Source3056
@@ -150,23 +150,23 @@ namespace Research6970.Height2313.Research6969.HardFit13At010
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (12:Fin 18) ⟨⟨50,63,10,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1057 1)
+private theorem leaf0:PairRoute.Done (12:Fin 18) ⟨⟨50,63,10,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1057 1)
 theorem case10: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨50,63,10,2,17,some 20⟩:=PairRoute.start _ leaf0
-private theorem leaf1:PairRoute.Done (12:Fin 18) ⟨⟨50,63,10,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1057 0)
+private theorem leaf1:PairRoute.Done (12:Fin 18) ⟨⟨50,63,10,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1057 0)
 theorem case11: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨50,63,10,2,21,some 24⟩:=PairRoute.start _ leaf1
-private theorem leaf2:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,13,some 16⟩,0,none,257319,none⟩:=(PairReceipts.route1060 6)
+private theorem leaf2:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,13,some 16⟩,0,none,257275,none⟩:=(PairReceipts.route1060 6)
 theorem case12: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨64,591,12,2,13,some 16⟩:=PairRoute.start _ leaf2
-private theorem leaf3:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1060 5)
+private theorem leaf3:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1060 5)
 theorem case13: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨64,591,12,2,17,some 20⟩:=PairRoute.start _ leaf3
-private theorem leaf4:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1060 4)
+private theorem leaf4:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1060 4)
 theorem case14: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨64,591,12,2,21,some 24⟩:=PairRoute.start _ leaf4
-private theorem leaf5:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,25,some 28⟩,0,none,257319,none⟩:=(PairReceipts.route1060 3)
+private theorem leaf5:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,25,some 28⟩,0,none,257275,none⟩:=(PairReceipts.route1060 3)
 theorem case15: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨64,591,12,2,25,some 28⟩:=PairRoute.start _ leaf5
-private theorem leaf6:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,29,some 32⟩,0,none,257319,none⟩:=(PairReceipts.route1060 2)
+private theorem leaf6:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,29,some 32⟩,0,none,257275,none⟩:=(PairReceipts.route1060 2)
 theorem case16: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨64,591,12,2,29,some 32⟩:=PairRoute.start _ leaf6
-private theorem leaf7:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,33,some 40⟩,0,none,257319,none⟩:=(PairReceipts.route1060 1)
+private theorem leaf7:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,33,some 40⟩,0,none,257275,none⟩:=(PairReceipts.route1060 1)
 theorem case17: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨64,591,12,2,33,some 40⟩:=PairRoute.start _ leaf7
-private theorem leaf8:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,49,some 64⟩,0,none,257319,none⟩:=(PairReceipts.route1060 0)
+private theorem leaf8:PairRoute.Done (12:Fin 18) ⟨⟨64,591,12,2,49,some 64⟩,0,none,257275,none⟩:=(PairReceipts.route1060 0)
 theorem case18: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (12:Fin 18) ⟨64,591,12,2,49,some 64⟩:=PairRoute.start _ leaf8
 end Research6970.Height2313.Research6969.HardFit13At010
 end Z6969Source3058
@@ -239,25 +239,25 @@ namespace Research6970.Height2313.Research6969.HardFit14At000
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (13:Fin 18) ⟨⟨28,32,9,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1067 1)
+private theorem leaf0:PairRoute.Done (13:Fin 18) ⟨⟨28,32,9,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1067 1)
 theorem case0: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨28,32,9,2,17,some 20⟩:=PairRoute.start _ leaf0
-private theorem leaf1:PairRoute.Done (13:Fin 18) ⟨⟨28,32,9,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1067 0)
+private theorem leaf1:PairRoute.Done (13:Fin 18) ⟨⟨28,32,9,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1067 0)
 theorem case1: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨28,32,9,2,21,some 24⟩:=PairRoute.start _ leaf1
-private theorem leaf2:PairRoute.Done (13:Fin 18) ⟨⟨33,40,9,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1069 1)
+private theorem leaf2:PairRoute.Done (13:Fin 18) ⟨⟨33,40,9,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1069 1)
 theorem case2: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨33,40,9,2,17,some 20⟩:=PairRoute.start _ leaf2
-private theorem leaf3:PairRoute.Done (13:Fin 18) ⟨⟨33,40,9,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1069 0)
+private theorem leaf3:PairRoute.Done (13:Fin 18) ⟨⟨33,40,9,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1069 0)
 theorem case3: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨33,40,9,2,21,some 24⟩:=PairRoute.start _ leaf3
-private theorem leaf4:PairRoute.Done (13:Fin 18) ⟨⟨41,49,9,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1071 1)
+private theorem leaf4:PairRoute.Done (13:Fin 18) ⟨⟨41,49,9,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1071 1)
 theorem case4: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨41,49,9,2,17,some 20⟩:=PairRoute.start _ leaf4
-private theorem leaf5:PairRoute.Done (13:Fin 18) ⟨⟨41,49,9,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1071 0)
+private theorem leaf5:PairRoute.Done (13:Fin 18) ⟨⟨41,49,9,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1071 0)
 theorem case5: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨41,49,9,2,21,some 24⟩:=PairRoute.start _ leaf5
-private theorem leaf6:PairRoute.Done (13:Fin 18) ⟨⟨50,63,10,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1073 1)
+private theorem leaf6:PairRoute.Done (13:Fin 18) ⟨⟨50,63,10,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1073 1)
 theorem case6: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨50,63,10,2,17,some 20⟩:=PairRoute.start _ leaf6
-private theorem leaf7:PairRoute.Done (13:Fin 18) ⟨⟨50,63,10,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1073 0)
+private theorem leaf7:PairRoute.Done (13:Fin 18) ⟨⟨50,63,10,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1073 0)
 theorem case7: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨50,63,10,2,21,some 24⟩:=PairRoute.start _ leaf7
-private theorem leaf8:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,13,some 16⟩,0,none,257319,none⟩:=(PairReceipts.route1075 5)
+private theorem leaf8:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,13,some 16⟩,0,none,257275,none⟩:=(PairReceipts.route1075 5)
 theorem case8: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨64,628,12,2,13,some 16⟩:=PairRoute.start _ leaf8
-private theorem leaf9:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,17,some 20⟩,0,none,257319,none⟩:=(PairReceipts.route1075 4)
+private theorem leaf9:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,17,some 20⟩,0,none,257275,none⟩:=(PairReceipts.route1075 4)
 theorem case9: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨64,628,12,2,17,some 20⟩:=PairRoute.start _ leaf9
 end Research6970.Height2313.Research6969.HardFit14At000
 end Z6969Source3061
@@ -268,13 +268,13 @@ namespace Research6970.Height2313.Research6969.HardFit14At010
 open _root_.Research6970.Height2313.Research6969
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
-private theorem leaf0:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,21,some 24⟩,0,none,257319,none⟩:=(PairReceipts.route1075 3)
+private theorem leaf0:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,21,some 24⟩,0,none,257275,none⟩:=(PairReceipts.route1075 3)
 theorem case10: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨64,628,12,2,21,some 24⟩:=PairRoute.start _ leaf0
-private theorem leaf1:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,25,some 28⟩,0,none,257319,none⟩:=(PairReceipts.route1075 2)
+private theorem leaf1:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,25,some 28⟩,0,none,257275,none⟩:=(PairReceipts.route1075 2)
 theorem case11: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨64,628,12,2,25,some 28⟩:=PairRoute.start _ leaf1
-private theorem leaf2:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,29,some 32⟩,0,none,257319,none⟩:=(PairReceipts.route1075 1)
+private theorem leaf2:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,29,some 32⟩,0,none,257275,none⟩:=(PairReceipts.route1075 1)
 theorem case12: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨64,628,12,2,29,some 32⟩:=PairRoute.start _ leaf2
-private theorem leaf3:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,49,some 64⟩,0,none,257319,none⟩:=(PairReceipts.route1075 0)
+private theorem leaf3:PairRoute.Done (13:Fin 18) ⟨⟨64,628,12,2,49,some 64⟩,0,none,257275,none⟩:=(PairReceipts.route1075 0)
 theorem case13: _root_.Research6970.Height2313.Research6969.NormalRoute.Done (13:Fin 18) ⟨64,628,12,2,49,some 64⟩:=PairRoute.start _ leaf3
 end Research6970.Height2313.Research6969.HardFit14At010
 end Z6969Source3062

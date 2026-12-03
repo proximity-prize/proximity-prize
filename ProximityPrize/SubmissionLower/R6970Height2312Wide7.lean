@@ -20,10 +20,10 @@ open Research6969 Research6966
 open scoped Classical BigOperators Differential
 
 abbrev affineFee : ℕ :=
-  p*56+(3*(133482*56)^2*(262144-133482)^3)/(179730-133482)^3
+  p*56+(3*(133504*56)^2*(262144-133504)^3)/(179720-133504)^3
 
 private theorem affine_roots {u deleted} {M : Model u deleted} {Γ T : Finset K}
-    (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2411)
+    (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2433)
     {G : Jet} (prime : Prime G) (slope : G.natDegree=1) (affine : jetDegree G=1)
     (width : seedDegree G≤56) (roots : ∀γ∈T,jetAt G (M.label γ) (F.scalar γ)=0) :
     T.card≤affineFee := by
@@ -43,19 +43,19 @@ private theorem affine_roots {u deleted} {M : Model u deleted} {Γ T : Finset K}
     rw [←Finsupp.degree_eq_weight_one]
     exact (MvPolynomial.le_totalDegree hm).trans ((K1_14_2_2_2_1.seedDegree_le G 56).mp width j i)
   exact NativeAffineTariff.price_floor F sub N gp (deg.trans affine) 56 (by decide) cap
-    (by decide) 133482 (by omega) (by decide) (by decide) (by decide) (by decide) own
+    (by decide) 133504 (by omega) (by decide) (by decide) (by decide) (by decide) own
 
 /-- The refitted actual main packet transfers when the outer exception is
 a unit or its affine zero marks have been paid. -/
 theorem ordinary {u del} {M : Model u del} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (R : Research6970.Height2313.Lower6960.Prefix6969Wide.Rows F Crt)
-    (hi : M.overhead.toNat≤2411)
+    (hi : M.overhead.toNat≤2433)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (mode : R.out.exception=1 ∨ Prime R.out.exception ∧ R.out.exception.natDegree=1 ∧
       jetDegree R.out.exception=1 ∧ seedDegree R.out.exception≤56) :
-    Nonempty (Prefix6969Early.Packet F Crt 234329630343844473 133994566145700 1590006772040 351 6143) := by
+    Nonempty (Prefix6969Early.Packet F Crt 234388212751430435 133994566145700 1590006772040 351 6143) := by
   obtain ⟨J,C,A,pay,ms,mg,mo,covered⟩:=R.main_prefix hi noPole residues
   let T := Γ.filter (fun γ=>jetAt R.out.exception (M.label γ) (F.scalar γ)=0)
   have affinePay : T.card≤affineFee := by
@@ -95,11 +95,11 @@ theorem ordinary {u del} {M : Model u del} {Γ} {F : Family M Γ}
     change _ ≤ (∑k,w k*mass J.final k)+_
     simp only [Fin.sum_univ_four]
     omega
-  have total : Research6970.Height2313.Lower6960.Prefix6969Wide.prefixCap+adjust+affineFee≤234329630343844473 := by decide +kernel
+  have total : Research6970.Height2313.Lower6960.Prefix6969Wide.prefixCap+adjust+affineFee≤234388212751430435 := by decide +kernel
   refine ⟨⟨C.paid∪T,A,f,project,fun q h=>(mg q h).1,fun q h=>(mg q h).2,
     (measures.1.trans md).trans (by decide),(measures.2.trans mv).trans (by decide),?_,?_⟩⟩
   · have union := card_union_le C.paid T
-    change (C.paid∪T).card+ordCredit*f.natDegree+seedCredit*K1_14_4.seedDegree f≤234329630343844473
+    change (C.paid∪T).card+ordCredit*f.natDegree+seedCredit*K1_14_4.seedDegree f≤234388212751430435
     omega
   · intro γ mem
     by_cases root : jetAt R.out.exception (M.label γ) (F.scalar γ)=0

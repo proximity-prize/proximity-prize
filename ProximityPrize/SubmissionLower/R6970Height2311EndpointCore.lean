@@ -32,10 +32,10 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 16000
 
 theorem from_outcome (win:Goal) (reduce : Research6970.Height2313.Research6969.TransitionPacket.NormalCatalogue.Reducer) {u del} {M:Model u del} {Γ} (F:Family M Γ)
-    {D:PoleData M.overhead.toNat} (Crt:CRTLift D) (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    {D:PoleData M.overhead.toNat} (Crt:CRTLift D) (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodes:∀j:I,(poleProduct D).eval (algebraMap K L (K1.node j))≠0)
     (res:∀z∈Γ,MarkResidues D (M.label z) (F.scalar z))
-    (out:Research6970.Height2313.Lower6960.Prefix6969Early.Outcome F Crt):Γ.card≤274779381266040419:=by
+    (out:Research6970.Height2313.Lower6960.Prefix6969Early.Outcome F Crt):Γ.card≤274817704529640950:=by
   cases out with
   | ordinary P=>exact Research6970.Height2313.OrdinaryClaimNear.count F Crt P lo hi nodes res
   | quadratic19 P=>exact Research6970.Height2313.OrdinaryClaimNearQuadratic19.count F Crt P lo hi nodes res
@@ -66,8 +66,8 @@ open Polynomial
 /-- Everything outside the selected large-degree normal packets is
 discharged on the concrete lower-track model. -/
 theorem count (high:Research6970.Height2313.Research6969.HighPackets.Goal) (reduce : Research6970.Height2313.Research6969.TransitionPacket.NormalCatalogue.Reducer) {u del} (M:Model u del) {Γ}
-    (F:Family M Γ) (lo:2308≤M.overhead) (hi:M.overhead≤2313):
-    Γ.card≤274779381266040419 := by
+    (F:Family M Γ) (lo:2330≤M.overhead) (hi:M.overhead≤2335):
+    Γ.card≤274817704529640950 := by
   obtain ⟨D,⟨Crt⟩,safe,res⟩:=_root_.Lower6960.Far6969PoleChart.of_family M F
   obtain ⟨out⟩:=Research6970.Height2313.Lower6960.Prefix6969Early.route_using Research6970.Height2313.Lower6960.Prefix6969Early.choose F Crt (by omega) (by omega) safe res
   exact Research6970.Height2313.Research6969.HighPackets.from_outcome high reduce F Crt (by omega) (by omega) (fun i=>by

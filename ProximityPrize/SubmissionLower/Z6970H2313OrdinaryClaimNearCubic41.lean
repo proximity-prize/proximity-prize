@@ -14,7 +14,7 @@ open K1 (K I)
 open K1_14 (L)
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1500000
-theorem catalogue:Research6970.Height2313.OrdinaryComplete.Catalogue 2308 2313 Research6970.Height2313.OrdinaryBooks.nearCubic41 337:=by
+theorem catalogue:Research6970.Height2313.OrdinaryComplete.Catalogue 2330 2335 Research6970.Height2313.OrdinaryBooks.nearCubic41 337:=by
   intro b a lo hi
   fin_cases b
   · exact Research6970.Height2313.OrdRouteNearCubic410.allDegrees a lo hi
@@ -27,9 +27,9 @@ theorem catalogue:Research6970.Height2313.OrdinaryComplete.Catalogue 2308 2313 R
   · exact Research6970.Height2313.OrdRouteNearCubic417.allDegrees a lo hi
 theorem small:OrdinaryPackets.prices Research6970.Height2313.OrdinaryBooks.nearCubic41 21=true:=by decide +kernel
 theorem count {u del} {M:Model u del} {Γ} (F:Family M Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D)
-    (P:Prefix6969Early.Packet F Crt 233139746356250753 121454279123940 1818111173628 337 4193)
-    (lo : 2308 ≤ M.overhead.toNat) (upper : M.overhead.toNat ≤ 2313)
+    (P:Prefix6969Early.Packet F Crt 233211611814414613 121454279123940 1818111173628 337 4193)
+    (lo : 2330 ≤ M.overhead.toNat) (upper : M.overhead.toNat ≤ 2335)
     (noPole:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
-    (res:∀z∈Γ,MarkResidues D (M.label z) (F.scalar z)) : Γ.card≤274779381266040419 :=
+    (res:∀z∈Γ,MarkResidues D (M.label z) (F.scalar z)) : Γ.card≤274817704529640950 :=
   Research6970.Height2313.OrdinaryComplete.count Spread2313.graph_above_twenty_one catalogue small (by decide) F Crt P lo upper noPole res
 end Research6970.Height2313.OrdinaryClaimNearCubic41

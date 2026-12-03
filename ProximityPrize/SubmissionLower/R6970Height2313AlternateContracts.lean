@@ -8,18 +8,18 @@ namespace Research6970.Height2313.Research6969.AlternateDispatch
 
 theorem raiseWeight {i : Fin 18} {r : _root_.Research6970.Height2313.Research6969.NormalRoute.Region}
     {al w lo : ℕ} {ah hi : Option ℕ}
-    (lower : lo ≤ max w (r.graph*(131071-2313)-1))
+    (lower : lo ≤ max w (r.graph*(131071-2335)-1))
     (all : _root_.Research6970.Height2313.Research6969.PairRoute.Done i ⟨r,al,ah,lo,hi⟩) :
     _root_.Research6970.Height2313.Research6969.PairRoute.Done i ⟨r,al,ah,w,hi⟩ := by
   intro s h
   have graph := h.root.2.2.2.1
-  have native : r.graph*(131071-2313)-1 ≤ _root_.Research6970.Height2313.Research6969.NormalGeometry.weight s :=
+  have native : r.graph*(131071-2335)-1 ≤ _root_.Research6970.Height2313.Research6969.NormalGeometry.weight s :=
     graph ▸ _root_.Research6970.Height2313.Research6969.NormalGeometry.base s
   exact all s ⟨h.root,h.al,h.ah,lower.trans (max_le h.wl native),h.wh⟩
 
 
 theorem start {i : Fin 18} {r : _root_.Research6970.Height2313.Research6969.NormalRoute.Region}
-    (all : _root_.Research6970.Height2313.Research6969.PairRoute.Done i ⟨r,0,none,r.graph*(131071-2313)-1,none⟩) :
+    (all : _root_.Research6970.Height2313.Research6969.PairRoute.Done i ⟨r,0,none,r.graph*(131071-2335)-1,none⟩) :
     _root_.Research6970.Height2313.Research6969.NormalRoute.Done i r := by
   intro s h
   have graph := h.2.2.2.1

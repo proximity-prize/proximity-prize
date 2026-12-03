@@ -149,7 +149,7 @@ def NodeGuard (how:Mode) (act cutoff:ℕ):Prop:=match how with | .node _=>act<cu
 theorem selected {u:Option ℕ} (yes:u.isSome=true):u=some (u.getD 0):=by
   cases u <;> simp_all
 
-theorem degree_bound {h:ℤ} (bound:h.toNat≤2313):131071+h≤(133384:ℤ):=by omega
+theorem degree_bound {h:ℤ} (bound:h.toNat≤2335):131071+h≤(133406:ℤ):=by omega
 
 end
 end Research6970.Height2313.Research6969.OnTariff
@@ -180,7 +180,7 @@ structure Decision where
   same:Same
   cutoff:ℕ
 
-abbrev d:ℕ:=133384
+abbrev d:ℕ:=133406
 def sx (i:Fin 18):=FastHeight.side d (seed i)
 def sy:=FastHeight.ordinate d 1
 def modeNode:Mode→Bool | .node _=>true | _=>false
@@ -202,7 +202,7 @@ def rescueCharge (b:Row) (i:Fin 18) (p:Decision):ℕ:=
 
 def distinctOK (b:Row) (i:Fin 18) (p:Decision):Prop:=
   savedMainGrade i<b.loPrimary ∨
-  (_root_.Research6970.Height2313.Research6969.OnTariff.Legal p.main b.graph b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2313 p.cutoff ∧
+  (_root_.Research6970.Height2313.Research6969.OnTariff.Legal p.main b.graph b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2335 p.cutoff ∧
     (match p.rescue with | .whole=>True | .intersection=>modeNode p.main=true ∨ b.seedHi.isSome=true) ∧
     ((mainBook i).fee:ℤ)+(rescueBook i).fee+primaryCharge b i p+rescueCharge b i p≤_root_.Research6970.Height2313.Research6969.CertifiedCell.target)
 
@@ -217,7 +217,7 @@ def sameOK (b:Row) (i:Fin 18) (p:Decision):Prop:=
   | .marked=>(b.gr i)<64 ∧ (2*b.gr i-1)*b.vr i<K1.p ∧
       pay (ThreeLedger.tail (b.gr i)) 0 (JointLedger.coefficient (b.gr i))≤_root_.Research6970.Height2313.Research6969.CertifiedCell.target
   | .surface=>pay 0 ((sx i)^2:ℕ) (2*sx i*sy:ℕ)≤_root_.Research6970.Height2313.Research6969.CertifiedCell.target
-  | .node fee=>b.graph=2 ∧ b.seedHi.isSome=true ∧ 3*b.seedHi.getD 0<K1.p ∧ NodeBudget.Valid 2313 (b.seedHi.getD 0) p.cutoff fee ∧
+  | .node fee=>b.graph=2 ∧ b.seedHi.isSome=true ∧ 3*b.seedHi.getD 0<K1.p ∧ NodeBudget.Valid 2335 (b.seedHi.getD 0) p.cutoff fee ∧
       pay fee 0 0≤_root_.Research6970.Height2313.Research6969.CertifiedCell.target
 
 def valid (b:Row) (i:Fin 18) (p:Decision):Prop:=
@@ -316,10 +316,10 @@ theorem splitSeed {i e top c a lo hi l u w wh} (cut:ℕ)
       simpa [←same] using lower⟩,h.al,h.ah,h.wl,h.wh⟩
   · exact right s ⟨⟨gl,gh,ct,d,by change cut+1≤_;omega,up⟩,h.al,h.ah,h.wl,h.wh⟩
 
-theorem start {i} (r:Region) (all:Done i ⟨r,0,none,r.graph*(131071-2411)-1,none⟩):_root_.Research6970.Height2313.Research6969.NormalRoute.Done i r:=by
+theorem start {i} (r:Region) (all:Done i ⟨r,0,none,r.graph*(131071-2433)-1,none⟩):_root_.Research6970.Height2313.Research6969.NormalRoute.Done i r:=by
   intro s h
   have degree:=h.2.2.2.1
-  have mono : r.graph*(131071-2411)-1 ≤ r.graph*(131071-2313)-1 := by omega
+  have mono : r.graph*(131071-2433)-1 ≤ r.graph*(131071-2335)-1 := by omega
   exact all s ⟨h,Nat.zero_le _,by simp,mono.trans (degree ▸ _root_.Research6970.Height2313.Research6969.NormalGeometry.base s),by simp⟩
 
 end
@@ -346,23 +346,23 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem marked_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem marked_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .marked G.graphDegree width axis grade v 2313 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .marked G.graphDegree width axis grade v 2335 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodeGuard:NodeGuard .marked (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .marked 133384 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .marked 133406 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   exact (PriceMethod.marked F sub (hi.trans (by decide)) prim sep legal.1 limit seed legal.2 roots
-    133384 G.graphDegree (width.getD 0) (axis.getD 0)).1
+    133406 G.graphDegree (width.getD 0) (axis.getD 0)).1
 
 end
 end Research6970.Height2313.Research6969.OnTariff
@@ -388,23 +388,23 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem markedAxis_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem markedAxis_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .markedAxis G.graphDegree width axis grade v 2313 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .markedAxis G.graphDegree width axis grade v 2335 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodeGuard:NodeGuard .markedAxis (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .markedAxis 133384 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .markedAxis 133406 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   exact (PriceMethod.marked F sub (hi.trans (by decide)) prim sep legal.1 limit seed legal.2 roots
-    133384 G.graphDegree (width.getD 0) (axis.getD 0)).2
+    133406 G.graphDegree (width.getD 0) (axis.getD 0)).2
 
 end
 end Research6970.Height2313.Research6969.OnTariff
@@ -437,21 +437,21 @@ private theorem affine_pay (d a w x g u:ℕ) (f:Equation):
   simp only [PriceMethod.rates,PriceMethod.Rate.pay,Nat.zero_mul,Nat.add_zero]
 
 set_option maxHeartbeats 100000
-theorem affine_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem affine_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .affine G.graphDegree width axis grade v 2313 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .affine G.graphDegree width axis grade v 2335 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodeGuard:NodeGuard .affine (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .affine 133384 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .affine 133406 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   rw [affine_pay]
   obtain ⟨linear,present,small⟩:=legal
   have member:T⊆UnionTariffs.group F N parents:=by
@@ -460,9 +460,9 @@ theorem affine_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.Fa
     exact Finset.mem_filter.mpr ⟨sub hz,q,Finset.mem_filter.mpr ⟨hq,contains⟩,vanishes⟩
   have widthCap:K1_14_2_2_2_1.seedDegree N.poly≤max 1 (width.getD 0):=
     (trueWidth _ (selected present)).trans (le_max_right ..)
-  exact (Finset.card_le_card member).trans (UnionTariffs.affine (d:=133384) (w:=max 1 (width.getD 0))
+  exact (Finset.card_le_card member).trans (UnionTariffs.affine (d:=133406) (w:=max 1 (width.getD 0))
     F N parents gp linear (Nat.zero_lt_one.trans_le (le_max_left ..)) small widthCap (degree_bound hi)
-    (by decide:0<133384) (by decide:133384<179730) (by decide:133384<K1.p))
+    (by decide:0<133406) (by decide:133406<179720) (by decide:133406<K1.p))
 
 end
 end Research6970.Height2313.Research6969.OnTariff
@@ -488,28 +488,28 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem surface_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem surface_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .surface G.graphDegree width axis grade v 2313 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .surface G.graphDegree width axis grade v 2335 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodeGuard:NodeGuard .surface (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .surface 133384 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .surface 133406 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   classical
-  let d:=133384
+  let d:=133406
   have ph:131071+M.overhead≤(d:ℤ):=degree_bound hi
   have dp:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tame:d<p:=by decide
-  have age:0<M.overhead.toNat:=(by decide:0<2308).trans_le lo
+  have age:0<M.overhead.toNat:=(by decide:0<2330).trans_le lo
   have bounds (yes:width.isSome=true):∀j k,((N.poly.coeff j).coeff k).totalDegree≤width.getD 0:=
     (K1_14_2_2_2_1.seedDegree_le N.poly (width.getD 0)).mp (trueWidth _ (selected yes))
   have laws z (hz:z∈T):WordRates.law F N z:=by
@@ -547,28 +547,28 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem ambient_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem ambient_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .ambient G.graphDegree width axis grade v 2313 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .ambient G.graphDegree width axis grade v 2335 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodeGuard:NodeGuard .ambient (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .ambient 133384 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .ambient 133406 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   classical
-  let d:=133384
+  let d:=133406
   have ph:131071+M.overhead≤(d:ℤ):=degree_bound hi
   have dp:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tame:d<p:=by decide
-  have age:0<M.overhead.toNat:=(by decide:0<2308).trans_le lo
+  have age:0<M.overhead.toNat:=(by decide:0<2330).trans_le lo
   have bounds (yes:width.isSome=true):∀j k,((N.poly.coeff j).coeff k).totalDegree≤width.getD 0:=
     (K1_14_2_2_2_1.seedDegree_le N.poly (width.getD 0)).mp (trueWidth _ (selected yes))
   have laws z (hz:z∈T):WordRates.law F N z:=by
@@ -602,28 +602,28 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem separate_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem separate_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .separate G.graphDegree width axis grade v 2313 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ)  (legal:Legal .separate G.graphDegree width axis grade v 2335 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodeGuard:NodeGuard .separate (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates .separate 133384 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates .separate 133406 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   classical
-  let d:=133384
+  let d:=133406
   have ph:131071+M.overhead≤(d:ℤ):=degree_bound hi
   have dp:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tame:d<p:=by decide
-  have age:0<M.overhead.toNat:=(by decide:0<2308).trans_le lo
+  have age:0<M.overhead.toNat:=(by decide:0<2330).trans_le lo
   have bounds (yes:width.isSome=true):∀j k,((N.poly.coeff j).coeff k).totalDegree≤width.getD 0:=
     (K1_14_2_2_2_1.seedDegree_le N.poly (width.getD 0)).mp (trueWidth _ (selected yes))
   have laws z (hz:z∈T):WordRates.law F N z:=by
@@ -661,28 +661,28 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem node_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem node_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ) (fee:ℕ) (legal:Legal (.node fee) G.graphDegree width axis grade v 2313 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ) (fee:ℕ) (legal:Legal (.node fee) G.graphDegree width axis grade v 2335 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodeGuard:NodeGuard (.node fee) (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates (.node fee) 133384 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates (.node fee) 133406 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   classical
-  let d:=133384
+  let d:=133406
   have ph:131071+M.overhead≤(d:ℤ):=degree_bound hi
   have dp:0<d:=by decide
-  have gap:d<179730:=by decide
+  have gap:d<179720:=by decide
   have tame:d<p:=by decide
-  have age:0<M.overhead.toNat:=(by decide:0<2308).trans_le lo
+  have age:0<M.overhead.toNat:=(by decide:0<2330).trans_le lo
   have bounds (yes:width.isSome=true):∀j k,((N.poly.coeff j).coeff k).totalDegree≤width.getD 0:=
     (K1_14_2_2_2_1.seedDegree_le N.poly (width.getD 0)).mp (trueWidth _ (selected yes))
   obtain ⟨q,yes,char,ok⟩:=legal
@@ -715,21 +715,21 @@ open scoped Classical Differential
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 11000
 
-theorem on_marks {u del} {M:P1.ModelAt 33755 u del} {Γ T:Finset K} (F:P1.FamilyAt 179730 M Γ)
+theorem on_marks {u del} {M:P1.ModelAt 33775 u del} {Γ T:Finset K} (F:P1.FamilyAt 179720 M Γ)
     (sub:T⊆Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D) {G:Pade.Row SeedField} (N:Native G)
     (gp:G.primitive) (phys:HelperPhysicalModel.Model Crt N.poly)
     {parents:Finset Surface} (owners:NativeAffineRows.Owned F T parents N)
     {f:Equation} (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable)
     (roots:∀z∈T,(f.map (graphEval (M.label z))).eval (atX (F.scalar z))=0)
-    (grade v cap:ℕ) (width axis:Option ℕ) (how:Mode) (legal:Legal how G.graphDegree width axis grade v 2313 cap)
+    (grade v cap:ℕ) (width axis:Option ℕ) (how:Mode) (legal:Legal how G.graphDegree width axis grade v 2335 cap)
     (limit:f.natDegree≤grade) (seed:K1_14_4.seedDegree f≤v)
     (trueWidth:∀u,width=some u→K1_14_2_2_2_1.seedDegree N.poly≤u)
     (trueAxis:∀u,axis=some u→PadeNativeQuotient.axis N.poly 1≤u)
-    (lo:2308≤M.overhead.toNat) (hi:M.overhead.toNat≤2313)
+    (lo:2330≤M.overhead.toNat) (hi:M.overhead.toNat≤2335)
     (nodeGuard:NodeGuard how (RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw) cap)
     (nodes:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
     (res:∀z∈T,MarkResidues D (M.label z) (F.scalar z)):
-    T.card≤(PriceMethod.rates how 133384 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
+    T.card≤(PriceMethod.rates how 133406 G.graphDegree (width.getD 0) (axis.getD 0) grade v).pay f:=by
   cases how with
   | marked=>exact marked_marks F sub Crt N gp phys owners prim sep roots grade v cap width axis legal limit seed trueWidth trueAxis lo hi nodeGuard nodes res
   | markedAxis=>exact markedAxis_marks F sub Crt N gp phys owners prim sep roots grade v cap width axis legal limit seed trueWidth trueAxis lo hi nodeGuard nodes res
@@ -820,7 +820,7 @@ theorem whole {i} (s : State i) (b : Row) (z : Geometry s) (p₀ : Decision)
     (PhysicalHelperTariff.primitive s.prime s.slope) rfl degree.ge pos (_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_cap s)
     (_root_.Research6970.Height2313.Research6969.OnTariff.degree_bound s.higher) (by decide) (by decide) (by decide)
     (s.higher.trans (by decide)) cap small safe
-  rw [degree,FastHeight.side_eq,FastHeight.ordinate_eq 133384 _ (by decide)] at result
+  rw [degree,FastHeight.side_eq,FastHeight.ordinate_eq 133406 _ (by decide)] at result
   rw [wholeCharge mode]
   exact result
 
@@ -842,7 +842,7 @@ theorem outside {i} (s : State i) (b : Row) (h : _root_.Research6970.Height2313.
     (PhysicalHelperTariff.primitive s.prime s.slope) rfl degree.ge pos (_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_cap s)
     (_root_.Research6970.Height2313.Research6969.OnTariff.degree_bound s.higher) (by decide) (by decide) (by decide)
     (s.higher.trans (by decide)) offRes (le.trans_lt small) sR
-  rw [degree,FastHeight.side_eq,FastHeight.ordinate_eq 133384 _ (by decide)] at result
+  rw [degree,FastHeight.side_eq,FastHeight.ordinate_eq 133406 _ (by decide)] at result
   exact result
 
 
@@ -939,7 +939,7 @@ theorem graph_rescue {i} (s : State i) (b : Row) (h : _root_.Research6970.Height
     (PhysicalHelperTariff.primitive s.prime s.slope) s.gp rfl degree.ge positive pos
     (_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_cap s) bound different (_root_.Research6970.Height2313.Research6969.OnTariff.degree_bound s.higher)
     (by decide) (by decide) (by decide)
-  rw [degree,h.degree,FastHeight.side_eq,FastHeight.ordinate_eq 133384 _ (by decide)] at inter
+  rw [degree,h.degree,FastHeight.side_eq,FastHeight.ordinate_eq 133406 _ (by decide)] at inter
   have cross : z.pairData.rescue.onLabels.card≤_root_.Research6970.Height2313.Research6969.PairPrices.crossCharge b i := by
     rw [_root_.Research6970.Height2313.Research6969.PairPrices.crossCharge,_root_.Research6970.Height2313.Research6969.PairCell.Row.cross,_root_.Research6970.Height2313.Research6969.PairPrices.sx,_root_.Research6970.Height2313.Research6969.PairPrices.sy]
     exact inter
@@ -985,7 +985,7 @@ private theorem node_mode (m : PriceMethod.Mode) (h : _root_.Research6970.Height
 
 theorem pays {i} (s : State i) (b : Row) (h : _root_.Research6970.Height2313.Research6969.PairCell.Facts s b) (z : Geometry s) (p₀ : Decision)
     (node : _root_.Research6970.Height2313.Research6969.PairPrices.modeNode p₀.main = true)
-    (legal : _root_.Research6970.Height2313.Research6969.OnTariff.Legal p₀.main b.graph b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2313 p₀.cutoff)
+    (legal : _root_.Research6970.Height2313.Research6969.OnTariff.Legal p₀.main b.graph b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2335 p₀.cutoff)
     (nodeGuard : _root_.Research6970.Height2313.Research6969.OnTariff.NodeGuard p₀.main (_root_.Research6970.Height2313.Research6969.NormalGeometry.weight s) p₀.cutoff) :
     z.pairData.main.onLabels.card+z.pairData.rescue.onLabels.card≤
       (_root_.Research6970.Height2313.Research6969.PairPrices.primaryRate b i p₀).pay z.pairData.main.onEq := by
@@ -1002,7 +1002,7 @@ theorem pays {i} (s : State i) (b : Row) (h : _root_.Research6970.Height2313.Res
     rcases mem_union.mp hy with m|r
     · obtain ⟨q,hq,atQ⟩:=C.main.onMarks y m;exact atQ s.native.poly (mem_filter.mp hq).2
     · obtain ⟨q,hq,atQ⟩:=C.rescue.onMarks y r;exact atQ s.native.poly (mem_filter.mp hq).2
-  have count:=NodeBudget.family s.F sub rfl ((by decide:0<2308).trans_le s.lower) s.higher (by decide)
+  have count:=NodeBudget.family s.F sub rfl ((by decide:0<2330).trans_le s.lower) s.higher (by decide)
     s.physical (OrdinaryCell.native_prime s.native s.gp) (NativeGraphMarks.slope_degree s.native s.gp)
     ((HelperWeightCap.native_degree s.native s.gp).trans (h.degree.trans q)) char
     ((K1_14_2_2_2_1.seedDegree_le ..).mp (h.seedHigh _ (_root_.Research6970.Height2313.Research6969.OnTariff.selected yes)))
@@ -1057,7 +1057,7 @@ theorem proves {i} (s:State i) (b:Row) (h:_root_.Research6970.Height2313.Researc
   · exact (Nat.not_lt_of_ge (lg.trans (g.trans (min_le_right ..))) impossible).elim
   let rate:=_root_.Research6970.Height2313.Research6969.PairPrices.primaryRate b i p₀
   have owner:=OwnedTariffs.owners s.F s.native C.main
-  have actualLegal:_root_.Research6970.Height2313.Research6969.OnTariff.Legal p₀.main s.graph.graphDegree b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2313 p₀.cutoff:=by
+  have actualLegal:_root_.Research6970.Height2313.Research6969.OnTariff.Legal p₀.main s.graph.graphDegree b.seedHi b.axisHi (b.gm i) (mainBook i).seedMass 2335 p₀.cutoff:=by
     rw [h.degree];exact legal
   have nativeFee:(C.main.onLabels).card≤rate.pay C.main.onEq:=by
     have counted:=_root_.Research6970.Height2313.Research6969.OnTariff.on_marks s.F (C.main.onSub.trans (PairedMarks.main_sub s.pair)) s.crt s.native s.gp s.physical owner
@@ -1149,7 +1149,7 @@ theorem proves {i} (s:State i) (b:Row) (h:_root_.Research6970.Height2313.Researc
     (((JointProjection.remainder (Or.inl z.onWitness.1) rdiv).2).trans sc) (rs.2.trans s.pair.boundsR)
   have lower:b.lowerGrade-b.off≤C.rescueFull.natDegree:=by have e:=h.gradeLow;omega
   have inc:=SameCore.invoice s.pair s.native C (s.higher.trans (by decide)) low safe md lower grade rv
-  have ph:131071+s.model.overhead≤(133384:ℤ):=_root_.Research6970.Height2313.Research6969.OnTariff.degree_bound s.higher
+  have ph:131071+s.model.overhead≤(133406:ℤ):=_root_.Research6970.Height2313.Research6969.OnTariff.degree_bound s.higher
   cases tag:p₀.same with
   | impossible=>
     rw [_root_.Research6970.Height2313.Research6969.PairPrices.sameOK,tag] at pay
@@ -1183,18 +1183,18 @@ theorem proves {i} (s:State i) (b:Row) (h:_root_.Research6970.Height2313.Researc
     exact_mod_cast cd.trans paid
   | surface=>
     rw [_root_.Research6970.Height2313.Research6969.PairPrices.sameOK,tag] at pay
-    have fit:179730≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+    have fit:179720≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
     have sp:0<seed i:=by unfold seed;omega
     have sc:=NativeSurfaceCount.regular_equation s.F (PairedMarks.rescue_sub s.pair) C.rescuePr.primitive.ne_zero A gp d0.ge sp
-      (_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_cap s) ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) ph (by decide:0<133384)
+      (_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_cap s) ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) ph (by decide:0<133406)
       (by decide) fit (by decide) (fun y hy=>(PairedMarks.rescue_law s.pair A gp original hy).1)
       (fun y hy=>by simpa [NonlinearMarkRows.evaluate,NativeSurfaceCount.label,K1_14.graphEval,Polynomial.eval_map] using PairedMarks.native_rescue s.pair C.rescuePr y hy)
       (fun y hy=>(PairedMarks.rescue_law s.pair A gp original hy).2)
     have amount:=NativeSurfaceCount.round_price (bad:=0) (g:=C.rescueFull.natDegree) (v:=K1_14_4.seedDegree C.rescueFull)
-      (u:=seed i) (r:=(helper s).graphDegree-1) (d:=133384) (a:=179730) (n:=Fintype.card I) (by simpa using sc)
-    change (rescueLabels s.pair).card≤0+C.rescueFull.natDegree*(JointRouted.seedWeight 133384 (seed i))^2+
-      2*K1_14_4.seedDegree C.rescueFull*JointRouted.seedWeight 133384 (seed i)*JointRouted.ordWeight 133384 ((helper s).graphDegree-1) at amount
-    rw [d0,FastHeight.side_eq,FastHeight.ordinate_eq 133384 _ (by decide)] at amount
+      (u:=seed i) (r:=(helper s).graphDegree-1) (d:=133406) (a:=179720) (n:=Fintype.card I) (by simpa using sc)
+    change (rescueLabels s.pair).card≤0+C.rescueFull.natDegree*(JointRouted.seedWeight 133406 (seed i))^2+
+      2*K1_14_4.seedDegree C.rescueFull*JointRouted.seedWeight 133406 (seed i)*JointRouted.ordWeight 133406 ((helper s).graphDegree-1) at amount
+    rw [d0,FastHeight.side_eq,FastHeight.ordinate_eq 133406 _ (by decide)] at amount
     have cd:=inc 0 ((_root_.Research6970.Height2313.Research6969.PairPrices.sx i)^2:ℕ) (2*_root_.Research6970.Height2313.Research6969.PairPrices.sx i*_root_.Research6970.Height2313.Research6969.PairPrices.sy:ℕ) (by
       simp only [Int.zero_add]
       exact_mod_cast amount.trans_eq (by dsimp [_root_.Research6970.Height2313.Research6969.PairPrices.sx,_root_.Research6970.Height2313.Research6969.PairPrices.sy,_root_.Research6970.Height2313.Research6969.PairPrices.d];ring))
@@ -1202,7 +1202,7 @@ theorem proves {i} (s:State i) (b:Row) (h:_root_.Research6970.Height2313.Researc
   | node fee=>
     rw [_root_.Research6970.Height2313.Research6969.PairPrices.sameOK,tag] at pay
     obtain ⟨quad,yes,char,ok,paid⟩:=pay
-    have cert:=NodeBudget.family s.F (PairedMarks.rescue_sub s.pair) rfl ((by decide:0<2308).trans_le s.lower) s.higher
+    have cert:=NodeBudget.family s.F (PairedMarks.rescue_sub s.pair) rfl ((by decide:0<2330).trans_le s.lower) s.higher
       (by decide) s.physical (OrdinaryCell.native_prime s.native s.gp) (NativeGraphMarks.slope_degree s.native s.gp)
       ((HelperWeightCap.native_degree s.native s.gp).trans (h.degree.trans quad)) char
       ((K1_14_2_2_2_1.seedDegree_le ..).mp (h.seedHigh _ (_root_.Research6970.Height2313.Research6969.OnTariff.selected yes))) s.nodes (fun z hz=>s.residues z (PairedMarks.rescue_sub s.pair hz))
@@ -1281,13 +1281,13 @@ theorem proves {n} (s:State n) (b:Row) (h:_root_.Research6970.Height2313.Researc
     · omega
     · omega
     · exact x
-  have ph:131071+s.model.overhead≤(133384:ℤ):=by have d:=s.higher;omega
+  have ph:131071+s.model.overhead≤(133406:ℤ):=by have d:=s.higher;omega
   have amount:=ThreeInvoice.charge s.pair (nativeHelper s) s.native C (PhysicalHelperTariff.primitive s.prime s.slope)
     rfl d0.ge un (_root_.Research6970.Height2313.Research6969.NormalGeometry.helper_cap s) s.product (h.gradeHigh.trans_lt small)
     ((Nat.mul_le_mul_right _ (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 h.gradeHigh) _)).trans_lt mg)
     ((Nat.mul_le_mul_right _ (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 h.gradeHigh) _)).trans_lt rg)
     (s.higher.trans (by decide)) ph (by decide) (by decide) (by decide) gv ax
-  rw [d0,FastHeight.side_eq,FastHeight.ordinate_eq 133384 _ (by decide)] at amount
+  rw [d0,FastHeight.side_eq,FastHeight.ordinate_eq 133406 _ (by decide)] at amount
   exact_mod_cast amount.trans cost
 
 end Research6970.Height2313.Research6969.ThreeRule

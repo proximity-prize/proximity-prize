@@ -12,109 +12,109 @@ set_option maxRecDepth 10000
 abbrev primary1 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary1
 abbrev rescue1 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue1
 theorem bill1 : ∀ i j : Fin 22, i.val + j.val ≤ 21 →
-    Pass primary1 rescue1 389097 389100 274779381266040419 i.val j.val := by
+    Pass primary1 rescue1 389183 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 21) (by decide +kernel)
 
 abbrev primary2 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary2
 abbrev rescue2 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue2
 theorem bill2 : ∀ i j : Fin 23, i.val + j.val ≤ 22 →
-    Pass primary2 rescue2 778190 389100 274779381266040419 i.val j.val := by
+    Pass primary2 rescue2 778362 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 22) (by decide +kernel)
 
 abbrev primary3 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary3
 abbrev rescue3 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue3
 theorem bill3 : ∀ i j : Fin 23, i.val + j.val ≤ 22 →
-    Pass primary3 rescue3 1167283 389100 274779381266040419 i.val j.val := by
+    Pass primary3 rescue3 1167540 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 22) (by decide +kernel)
 
 abbrev primary4 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary4
 abbrev rescue4 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue4
 theorem bill4 : ∀ i j : Fin 23, i.val + j.val ≤ 22 →
-    Pass primary4 rescue4 1556375 389100 274779381266040419 i.val j.val := by
+    Pass primary4 rescue4 1556719 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 22) (by decide +kernel)
 
 abbrev primary5 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary5
 abbrev rescue5 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue5
 theorem bill5 : ∀ i j : Fin 24, i.val + j.val ≤ 23 →
-    Pass primary5 rescue5 1945468 389100 274779381266040419 i.val j.val := by
+    Pass primary5 rescue5 1945897 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 23) (by decide +kernel)
 
 abbrev primary6 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary6
 abbrev rescue6 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue6
 theorem bill6 : ∀ i j : Fin 25, i.val + j.val ≤ 24 →
-    Pass primary6 rescue6 2334561 389100 274779381266040419 i.val j.val := by
+    Pass primary6 rescue6 2335076 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 24) (by decide +kernel)
 
 abbrev primary7 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary7
 abbrev rescue7 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue7
 theorem bill7 : ∀ i j : Fin 25, i.val + j.val ≤ 24 →
-    Pass primary7 rescue7 2723653 389100 274779381266040419 i.val j.val := by
+    Pass primary7 rescue7 2724254 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 24) (by decide +kernel)
 
 abbrev primary8 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary8
 abbrev rescue8 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue8
 theorem bill8 : ∀ i j : Fin 25, i.val + j.val ≤ 24 →
-    Pass primary8 rescue8 3112746 389100 274779381266040419 i.val j.val := by
+    Pass primary8 rescue8 3113433 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 24) (by decide +kernel)
 
 abbrev primary9 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary9
 abbrev rescue9 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue9
 theorem bill9 : ∀ i j : Fin 27, i.val + j.val ≤ 26 →
-    Pass primary9 rescue9 3501839 389100 274779381266040419 i.val j.val := by
+    Pass primary9 rescue9 3502611 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 26) (by decide +kernel)
 
 abbrev primary10 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary10
 abbrev rescue10 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue10
 theorem bill10 : ∀ i j : Fin 28, i.val + j.val ≤ 27 →
-    Pass primary10 rescue10 3890931 389100 274779381266040419 i.val j.val := by
+    Pass primary10 rescue10 3891790 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 27) (by decide +kernel)
 
 abbrev primary11 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary11
 abbrev rescue11 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue11
 theorem bill11 : ∀ i j : Fin 28, i.val + j.val ≤ 27 →
-    Pass primary11 rescue11 4280024 389100 274779381266040419 i.val j.val := by
+    Pass primary11 rescue11 4280968 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 27) (by decide +kernel)
 
 abbrev primary12 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary12
 abbrev rescue12 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue12
 theorem bill12 : ∀ i j : Fin 28, i.val + j.val ≤ 27 →
-    Pass primary12 rescue12 4669117 389100 274779381266040419 i.val j.val := by
+    Pass primary12 rescue12 4670147 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 27) (by decide +kernel)
 
 abbrev primary13 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary13
 abbrev rescue13 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue13
 theorem bill13 : ∀ i j : Fin 28, i.val + j.val ≤ 27 →
-    Pass primary13 rescue13 5058210 389100 274779381266040419 i.val j.val := by
+    Pass primary13 rescue13 5059325 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 27) (by decide +kernel)
 
 abbrev primary14 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary14
 abbrev rescue14 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue14
 theorem bill14 : ∀ i j : Fin 28, i.val + j.val ≤ 27 →
-    Pass primary14 rescue14 5447302 389100 274779381266040419 i.val j.val := by
+    Pass primary14 rescue14 5448504 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 27) (by decide +kernel)
 
 abbrev primary15 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary15
 abbrev rescue15 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue15
 theorem bill15 : ∀ i j : Fin 28, i.val + j.val ≤ 27 →
-    Pass primary15 rescue15 5836395 389100 274779381266040419 i.val j.val := by
+    Pass primary15 rescue15 5837682 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 27) (by decide +kernel)
 
 abbrev primary16 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary16
 abbrev rescue16 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue16
 theorem bill16 : ∀ i j : Fin 28, i.val + j.val ≤ 27 →
-    Pass primary16 rescue16 6225488 389100 274779381266040419 i.val j.val := by
+    Pass primary16 rescue16 6226861 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 27) (by decide +kernel)
 
 abbrev primary17 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary17
 abbrev rescue17 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue17
 theorem bill17 : ∀ i j : Fin 28, i.val + j.val ≤ 27 →
-    Pass primary17 rescue17 6614580 389100 274779381266040419 i.val j.val := by
+    Pass primary17 rescue17 6616039 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 27) (by decide +kernel)
 
 abbrev primary18 : Book := Research6970.Height2313.Research6969.SmallCertificates.primary18
 abbrev rescue18 : Book := Research6970.Height2313.Research6969.SmallCertificates.rescue18
 theorem bill18 : ∀ i j : Fin 33, i.val + j.val ≤ 32 →
-    Pass primary18 rescue18 7003673 389100 274779381266040419 i.val j.val := by
+    Pass primary18 rescue18 7005218 389186 274817704529640950 i.val j.val := by
   exact _root_.Research6969.GradeTable.checked (n := 32) (by decide +kernel)
 
 end Research6970.Height2313.Research6969.GradeArithmetic
@@ -136,7 +136,7 @@ theorem small' {i} (r : _root_.Research6970.Height2313.Research6969.NormalRoute.
     (safeR : (2*maxGrade-1)*(rescueBook i).seedMass < K1.p) (sw : ℕ)
     (hs : _root_.Research6970.Height2313.Research6969.BookView.seed i = sw)
     (table : ∀ a b : Fin (maxGrade+1), a.val + b.val ≤ maxGrade →
-      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133384 sw) (JointRouted.ordWeight 133384 1)
+      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133406 sw) (JointRouted.ordWeight 133406 1)
         _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val) :
     _root_.Research6970.Height2313.Research6969.NormalRoute.Done i r := by
   subst hs
@@ -145,18 +145,18 @@ end MiscFast
 
 theorem bill1 : ∀ a b : Fin 22, a.val + b.val ≤ 21 →
     Pass (mainBook (0:Fin 18)) (rescueBook (0:Fin 18))
-      (seedWeight 133384 1) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 1 = 389097 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 1) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 1 = 389183 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill1
 
 
 theorem bill2 : ∀ a b : Fin 23, a.val + b.val ≤ 22 →
     Pass (mainBook (1:Fin 18)) (rescueBook (1:Fin 18))
-      (seedWeight 133384 2) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 2 = 778190 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 2) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 2 = 778362 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill2
 
@@ -167,9 +167,9 @@ theorem counted2 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.Re
 
 theorem bill3 : ∀ a b : Fin 23, a.val + b.val ≤ 22 →
     Pass (mainBook (2:Fin 18)) (rescueBook (2:Fin 18))
-      (seedWeight 133384 3) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 3 = 1167283 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 3) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 3 = 1167540 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill3
 
@@ -180,9 +180,9 @@ theorem counted3 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.Re
 
 theorem bill4 : ∀ a b : Fin 23, a.val + b.val ≤ 22 →
     Pass (mainBook (3:Fin 18)) (rescueBook (3:Fin 18))
-      (seedWeight 133384 4) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 4 = 1556375 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 4) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 4 = 1556719 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill4
 
@@ -193,9 +193,9 @@ theorem counted4 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.Re
 
 theorem bill5 : ∀ a b : Fin 24, a.val + b.val ≤ 23 →
     Pass (mainBook (4:Fin 18)) (rescueBook (4:Fin 18))
-      (seedWeight 133384 5) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 5 = 1945468 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 5) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 5 = 1945897 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill5
 
@@ -206,9 +206,9 @@ theorem counted5 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.Re
 
 theorem bill6 : ∀ a b : Fin 25, a.val + b.val ≤ 24 →
     Pass (mainBook (5:Fin 18)) (rescueBook (5:Fin 18))
-      (seedWeight 133384 6) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 6 = 2334561 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 6) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 6 = 2335076 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill6
 
@@ -219,9 +219,9 @@ theorem counted6 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.Re
 
 theorem bill7 : ∀ a b : Fin 25, a.val + b.val ≤ 24 →
     Pass (mainBook (6:Fin 18)) (rescueBook (6:Fin 18))
-      (seedWeight 133384 7) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 7 = 2723653 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 7) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 7 = 2724254 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill7
 
@@ -232,9 +232,9 @@ theorem counted7 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.Re
 
 theorem bill8 : ∀ a b : Fin 25, a.val + b.val ≤ 24 →
     Pass (mainBook (7:Fin 18)) (rescueBook (7:Fin 18))
-      (seedWeight 133384 8) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 8 = 3112746 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 8) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 8 = 3113433 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill8
 
@@ -245,9 +245,9 @@ theorem counted8 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.Re
 
 theorem bill9 : ∀ a b : Fin 27, a.val + b.val ≤ 26 →
     Pass (mainBook (8:Fin 18)) (rescueBook (8:Fin 18))
-      (seedWeight 133384 9) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 9 = 3501839 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 9) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 9 = 3502611 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill9
 
@@ -258,9 +258,9 @@ theorem counted9 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.Re
 
 theorem bill10 : ∀ a b : Fin 28, a.val + b.val ≤ 27 →
     Pass (mainBook (9:Fin 18)) (rescueBook (9:Fin 18))
-      (seedWeight 133384 10) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 10 = 3890931 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 10) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 10 = 3891790 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill10
 
@@ -271,9 +271,9 @@ theorem counted10 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.R
 
 theorem bill11 : ∀ a b : Fin 28, a.val + b.val ≤ 27 →
     Pass (mainBook (10:Fin 18)) (rescueBook (10:Fin 18))
-      (seedWeight 133384 11) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 11 = 4280024 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 11) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 11 = 4280968 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill11
 
@@ -284,9 +284,9 @@ theorem counted11 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.R
 
 theorem bill12 : ∀ a b : Fin 28, a.val + b.val ≤ 27 →
     Pass (mainBook (11:Fin 18)) (rescueBook (11:Fin 18))
-      (seedWeight 133384 12) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 12 = 4669117 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 12) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 12 = 4670147 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill12
 
@@ -297,9 +297,9 @@ theorem counted12 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.R
 
 theorem bill13 : ∀ a b : Fin 28, a.val + b.val ≤ 27 →
     Pass (mainBook (12:Fin 18)) (rescueBook (12:Fin 18))
-      (seedWeight 133384 13) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 13 = 5058210 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 13) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 13 = 5059325 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill13
 
@@ -310,9 +310,9 @@ theorem counted13 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.R
 
 theorem bill14 : ∀ a b : Fin 28, a.val + b.val ≤ 27 →
     Pass (mainBook (13:Fin 18)) (rescueBook (13:Fin 18))
-      (seedWeight 133384 14) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 14 = 5447302 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 14) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 14 = 5448504 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill14
 
@@ -323,9 +323,9 @@ theorem counted14 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.R
 
 theorem bill15 : ∀ a b : Fin 28, a.val + b.val ≤ 27 →
     Pass (mainBook (14:Fin 18)) (rescueBook (14:Fin 18))
-      (seedWeight 133384 15) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 15 = 5836395 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 15) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 15 = 5837682 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill15
 
@@ -336,9 +336,9 @@ theorem counted15 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.R
 
 theorem bill16 : ∀ a b : Fin 28, a.val + b.val ≤ 27 →
     Pass (mainBook (15:Fin 18)) (rescueBook (15:Fin 18))
-      (seedWeight 133384 16) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 16 = 6225488 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 16) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 16 = 6226861 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill16
 
@@ -349,9 +349,9 @@ theorem counted16 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.R
 
 theorem bill17 : ∀ a b : Fin 28, a.val + b.val ≤ 27 →
     Pass (mainBook (16:Fin 18)) (rescueBook (16:Fin 18))
-      (seedWeight 133384 17) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 17 = 6614580 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 17) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 17 = 6616039 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill17
 
@@ -362,9 +362,9 @@ theorem counted17 (r : _root_.Research6970.Height2313.Research6969.NormalRoute.R
 
 theorem bill18 : ∀ a b : Fin 33, a.val + b.val ≤ 32 →
     Pass (mainBook (17:Fin 18)) (rescueBook (17:Fin 18))
-      (seedWeight 133384 18) (ordWeight 133384 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
-  have x : seedWeight 133384 18 = 7003673 := by rw [seedWeight_eq]
-  have y : ordWeight 133384 1 = 389100 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
+      (seedWeight 133406 18) (ordWeight 133406 1) _root_.Research6970.Height2313.Research6969.CertifiedCell.target a.val b.val := by
+  have x : seedWeight 133406 18 = 7005218 := by rw [seedWeight_eq]
+  have y : ordWeight 133406 1 = 389186 := by rw [FastHeight.ordinate_eq _ _ (by decide)]; decide
   rw [x, y]
   exact _root_.Research6970.Height2313.Research6969.GradeArithmetic.bill18
 

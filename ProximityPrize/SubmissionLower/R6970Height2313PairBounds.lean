@@ -26,10 +26,10 @@ deriving DecidableEq
 structure Test where
   source:Request
   kind:Kind
-  fits:TerminalWitness.Fits source 2308 2313 SpreadCatalogue.shape
+  fits:TerminalWitness.Fits source 2330 2335 SpreadCatalogue.shape
   verified:match kind with
-    | .triangle=>∃ends,Cover (Triangular source) 2313 2308 ends
-    | .either side=>side≤source.shape.U ∧ ∃ends,Cover (Rectangle source side) 2313 2308 ends
+    | .triangle=>∃ends,Cover (Triangular source) 2335 2330 ends
+    | .either side=>side≤source.shape.U ∧ ∃ends,Cover (Rectangle source side) 2335 2330 ends
 
 def Test.seedFloor (t:Test):ℕ:=match t.kind with
   | .triangle=>t.source.seed
@@ -39,8 +39,8 @@ def Test.degreeCap (t:Test):ℕ:=(t.source.shape.B+(t.source.jet-1)*t.source.sha
 def Test.totalCap (t:Test) (u:ℕ):ℕ:=(t.source.shape.U+t.source.shape.J*u)/(t.source.reserve+1)
 
 theorem Test.bounds (t:Test) {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
-    (lo:2308≤h) (hi:h≤2313) {S:Finset Surface} (geo:∀q∈S,Parent q)
-    (pass:∀q∈S,TerminalBanks.Pass Crt word 179730 SpreadCatalogue.shape q)
+    (lo:2330≤h) (hi:h≤2335) {S:Finset Surface} (geo:∀q∈S,Parent q)
+    (pass:∀q∈S,TerminalBanks.Pass Crt word 179720 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (actual:G.graphDegree=t.source.jet)
     {H:Equation} (on:NativeWitnessBank.witnessed N S H) (low:t.seedFloor≤seedDegree N.poly)
     (positive:0<seedDegree N.poly) (phys:HelperPhysicalModel.Model Crt N.poly)
@@ -116,8 +116,8 @@ def run (a lo wt:ℕ) (high:Option ℕ) : List Test→Cap→Cap
   | t::rest,c=>run a lo wt high rest (c.step t a lo wt high)
 
 theorem sound (ts:List Test) {a lo wt h:ℕ} {high:Option ℕ} {D:PoleData h}
-    (Crt:CRTLift D) (word:K1.I→L) (floor:2308≤h) (ceil:h≤2313) {S:Finset Surface}
-    (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179730 SpreadCatalogue.shape q)
+    (Crt:CRTLift D) (word:K1.I→L) (floor:2330≤h) (ceil:h≤2335) {S:Finset Surface}
+    (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179720 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (deg:G.graphDegree=a)
     {H:Equation} (on:NativeWitnessBank.witnessed N S H) (low:lo≤seedDegree N.poly)
     (up:∀ v,high=some v→seedDegree N.poly≤v)
@@ -175,9 +175,9 @@ set_option maxRecDepth 10000
 structure Test where
   source:Request
   width:ℕ
-  fits:TerminalWitness.Fits source 2308 2313 SpreadCatalogue.shape
+  fits:TerminalWitness.Fits source 2330 2335 SpreadCatalogue.shape
   space:width≤source.shape.U
-  verified:∃ends,Cover (Rectangle source width) 2313 2308 ends
+  verified:∃ends,Cover (Rectangle source width) 2335 2330 ends
 
 def step (t:Test) (a lo low high weight:ℕ) (p:_root_.Research6970.Height2313.Research6969.CaseBounds.Cap):_root_.Research6970.Height2313.Research6969.CaseBounds.Cap:=
   if 0<lo ∧ t.source.jet=a ∧ t.source.seed≤low ∧ t.source.weight≤weight then
@@ -190,8 +190,8 @@ def run (a lo low high weight:ℕ):List Test→_root_.Research6970.Height2313.Re
   | t::ts,c=>run a lo low high weight ts (step t a lo low high weight c)
 
 theorem sound {h} {D:PoleData h} (ts:List Test) (Crt:CRTLift D) (word:K1.I→L)
-    (lo:2308≤h) (hi:h≤2313) {S:Finset Surface} (geo:∀q∈S,Parent q)
-    (pass:∀q∈S,TerminalBanks.Pass Crt word 179730 SpreadCatalogue.shape q)
+    (lo:2330≤h) (hi:h≤2335) {S:Finset Surface} (geo:∀q∈S,Parent q)
+    (pass:∀q∈S,TerminalBanks.Pass Crt word 179720 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) {H:Equation} (on:NativeWitnessBank.witnessed N S H)
     {degree totalLow low high wt:ℕ} (actual:G.graphDegree=degree) (positive:totalLow≤seedDegree N.poly)
     (lAxis:low≤PadeNativeQuotient.axis N.poly 1) (hAxis:PadeNativeQuotient.axis N.poly 1≤high)
