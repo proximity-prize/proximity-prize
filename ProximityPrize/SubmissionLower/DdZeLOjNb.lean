@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.DdA3
-import ProximityPrize.SubmissionLower.DdZCUPQZb
+import ProximityPrize.SubmissionLower.DdZqZuDUb
 set_option Elab.async false
 
 -- merged module DdZQtCuFa
