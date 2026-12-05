@@ -26,29 +26,20 @@ permissions:
   actions: read
 
 jobs:
-  benchmark:
-    name: benchmark (IRS reduction threshold — ${{ inputs.profile }})
+  # A verification may outlast GitHub's 360-minute cap on a hosted job, so the
+  # wait spans two jobs of one run. `submit` polls for POLL_BUDGET_SECONDS
+  # (5h20m, leaving its setup inside the cap) and hands the submission id to
+  # `verdict`, which resumes polling for up to another 360 minutes and then
+  # writes and uploads the score. The service accepts the second job's token
+  # because it binds a submission to the run and attempt, not the job. Together
+  # they cover about 11 hours: an 8-hour challenge timeout plus a wait for a
+  # verifier host. Each job withdraws the submission if it is itself cancelled.
+  submit:
+    name: submit (IRS reduction threshold — ${{ inputs.profile }})
     runs-on: ubuntu-24.04
-    # The only bound on how long a submission may take. `submit.py` keeps no
-    # deadline of its own: it waits for a verifier slot and then polls until the
-    # service reaches a terminal state, so this number alone decides when to
-    # stop. Two budgets in two files disagreed once already -- a 2400s poll
-    # sized for v3's 1200s challenge, inside a 50-minute cap -- which is the
-    # reason there is now one.
-    #
-    # It has to cover waiting for a slot and then a full-length verification.
-    # At v11's 14400s the run alone is 240 minutes, which fits: a queued
-    # submission trips the scale-out alarm after ten minutes and a new host is
-    # serving about ten minutes later, so the wait is ~20 and the total ~270
-    # against this ceiling.
-    #
-    # 360 is GitHub's limit on a job rather than a number chosen here, and the
-    # case it does not cover is a saturated fleet: autoscaling stops at three
-    # hosts, so a fourth concurrent submission can wait behind a whole
-    # verification -- 480 total. That case, and only that one, can fail here
-    # while the verifier would have finished. Check the submission's own status
-    # before reading a red benchmark as a proof failure.
     timeout-minutes: 360
+    outputs:
+      submission_id: ${{ steps.submit.outputs.submission_id }}
     env:
       BASE: https://autoresearch.zksecurity.xyz
       # The service still expects the old origin as the token audience.
@@ -71,10 +62,47 @@ jobs:
           echo "CHALLENGE=$challenge" >> "$GITHUB_ENV"
           echo "CHALLENGE_VERSION=$(python3 scripts/challenges.py version "$challenge")" >> "$GITHUB_ENV"
 
-      - name: Benchmark with independent verifier
+      - name: Submit to the independent verifier
+        id: submit
         env:
           REPOSITORY: ${{ github.repository }}
           COMMIT: ${{ github.sha }}
+          POLL_BUDGET_SECONDS: "19200"
+        run: python3 scripts/submit.py > /dev/null
+
+      - name: Withdraw the submission if this job is cancelled
+        if: cancelled()
+        run: python3 scripts/cancel.py
+
+  verdict:
+    name: benchmark (IRS reduction threshold — ${{ inputs.profile }})
+    needs: submit
+    if: needs.submit.result == 'success' && needs.submit.outputs.submission_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      BASE: https://autoresearch.zksecurity.xyz
+      OIDC_AUDIENCE: https://proximity-prize.zksecurity.xyz
+      PROFILE: ${{ inputs.profile }}
+      SUBMISSION_ID: ${{ needs.submit.outputs.submission_id }}
+
+    steps:
+      - name: Checkout dispatched commit
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          clean: true
+          persist-credentials: false
+
+      - name: Resolve immutable challenge policy
+        shell: bash
+        run: |
+          challenge="$(python3 scripts/benchmark_profiles.py challenge "$PROFILE")"
+          echo "CHALLENGE=$challenge" >> "$GITHUB_ENV"
+          echo "CHALLENGE_VERSION=$(python3 scripts/challenges.py version "$challenge")" >> "$GITHUB_ENV"
+
+      - name: Benchmark with independent verifier
         run: python3 scripts/submit.py > verifier-result.json
 
       - name: Withdraw the submission if this job is cancelled

@@ -21,6 +21,13 @@ verification:
 
 Exits non-zero only if the submission could not be resolved at all. A
 ``rejected`` verdict is a successful run of this script.
+
+GitHub stops a hosted job at six hours while a verification may run longer, so
+the workflow polls across chained jobs of one run, which the service accepts
+because it binds a submission to the run and attempt, not the job. With
+``POLL_BUDGET_SECONDS`` set this stops polling after that long and reports
+``done=false``; with ``SUBMISSION_ID`` set it resumes polling that submission
+instead of submitting.
 """
 
 from __future__ import annotations
@@ -114,28 +121,61 @@ def _call(url: str, tokens: TokenSource, payload: dict | None = None,
         raise SystemExit(f"{url} -> HTTP {exc.code}: {body}") from exc
 
 
-def _publish_submission_id(submission_id: str) -> None:
-    """Hand the id to later steps, before the wait that may be cancelled."""
-
-    path = os.environ.get("GITHUB_ENV")
+def _append(variable: str, line: str) -> None:
+    path = os.environ.get(variable)
     if not path:
         return
     try:
         with open(path, "a", encoding="utf-8") as handle:
-            handle.write(f"SUBMISSION_ID={submission_id}\n")
+            handle.write(line + "\n")
     except OSError as exc:
-        print(f"could not publish the submission id: {exc}", file=sys.stderr)
+        print(f"could not write {variable}: {exc}", file=sys.stderr)
+
+
+def _publish_submission_id(submission_id: str) -> None:
+    """Hand the id to later steps and jobs, before the wait that may be cancelled."""
+
+    _append("GITHUB_ENV", f"SUBMISSION_ID={submission_id}")
+    _append("GITHUB_OUTPUT", f"submission_id={submission_id}")
 
 
 def main() -> None:
     base = os.environ["BASE"].rstrip("/")
+    tokens = TokenSource(os.environ.get("OIDC_AUDIENCE") or base)
+    budget = float(os.environ.get("POLL_BUDGET_SECONDS", "").strip() or "inf")
+    started = time.monotonic()
+
+    submission_id = os.environ.get("SUBMISSION_ID", "").strip()
+    if submission_id:
+        print(f"resuming submission {submission_id}", file=sys.stderr)
+    else:
+        submission_id = _submit(base, tokens)
+
+    seen = ""
+    while True:
+        status = _call(f"{base}/v1/submissions/{submission_id}", tokens)
+        if status["status"] != seen:
+            seen = status["status"]
+            print(f"  {seen}", file=sys.stderr)
+        if seen in TERMINAL:
+            break
+        if time.monotonic() - started > budget:
+            print(f"  still {seen} after {budget:.0f}s; the next job resumes", file=sys.stderr)
+            break
+        time.sleep(POLL_SECONDS)
+
+    _append("GITHUB_OUTPUT", f"done={'true' if seen in TERMINAL else 'false'}")
+    json.dump(status, sys.stdout, indent=2, sort_keys=True)
+    print()
+
+
+def _submit(base: str, tokens: TokenSource) -> str:
     repository = os.environ["REPOSITORY"]
     commit = os.environ["COMMIT"]
     challenge = os.environ["CHALLENGE"]
     # Optional. Empty means the service picks the challenge's active version,
     # which is what every submission did before this existed.
     challenge_version = os.environ.get("CHALLENGE_VERSION", "").strip() or None
-    tokens = TokenSource(os.environ.get("OIDC_AUDIENCE") or base)
 
     # The key is required, and scoped to this run. The service binds a key to
     # one request including its run id and attempt, so a key reused across two
@@ -160,19 +200,7 @@ def main() -> None:
     if created.get("idempotent_replay"):
         print("replaying an earlier submission of these bytes", file=sys.stderr)
     print(f"submission {submission_id} for {commit[:12]}", file=sys.stderr)
-
-    seen = ""
-    while True:
-        status = _call(f"{base}/v1/submissions/{submission_id}", tokens)
-        if status["status"] != seen:
-            seen = status["status"]
-            print(f"  {seen}", file=sys.stderr)
-        if seen in TERMINAL:
-            break
-        time.sleep(POLL_SECONDS)
-
-    json.dump(status, sys.stdout, indent=2, sort_keys=True)
-    print()
+    return submission_id
 
 
 def _submit_when_there_is_room(
