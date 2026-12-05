@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Z6970H2307LeadingBase
-import ProximityPrize.SubmissionLower.Z6969Pack0832
+import ProximityPrize.SubmissionLower.A6966FinalRankBlocks
 import ProximityPrize.SubmissionLower.Fast075
 set_option Elab.async false
 
@@ -3997,9 +3997,392 @@ theorem priceSumP_eq (d : ℕ) (rs : List Row) :
     simp only [priceSumP, List.map_cons, List.sum_cons, ih]
     rfl
 
+private structure FacState where
+  ea : ℕ
+  eb : ℕ
+  ec : ℕ
+  ef : ℕ
+  deg : ℕ
+  lo : ℕ
+  hi : ℕ
+  top : ℕ
+  ord : ℕ
+  tag : ℕ
+  bits : ℕ
+
+private def facStep (idx k : ℕ) (st : FacState) (bits' : ℕ) : FacState :=
+  match idx with
+  | 0 => ⟨Nat.sub st.ea k, st.eb, st.ec, st.ef,
+          Nat.add st.deg k, st.lo, Nat.add st.hi k, st.top, Nat.add st.ord k,
+          Nat.add st.tag (Nat.mul 30000 k), bits'⟩
+  | 1 => ⟨Nat.sub st.ea k, st.eb, st.ec, st.ef,
+          Nat.add st.deg k, st.lo, Nat.add st.hi (Nat.mul 2 k), st.top, Nat.add st.ord (Nat.mul 2 k),
+          Nat.add st.tag (Nat.mul 30000 k), bits'⟩
+  | 2 => ⟨Nat.sub st.ea k, st.eb, st.ec, st.ef,
+          Nat.add st.deg k, st.lo, Nat.add st.hi (Nat.mul 3 k), Nat.add st.top k, Nat.add st.ord (Nat.mul 3 k),
+          Nat.add st.tag (Nat.mul 30000 k), bits'⟩
+  | 3 => ⟨Nat.sub st.ea k, Nat.sub st.eb k, st.ec, st.ef,
+          Nat.add st.deg (Nat.mul 2 k), Nat.add st.lo k, Nat.add st.hi (Nat.mul 2 k), st.top, Nat.add st.ord (Nat.mul 2 k),
+          Nat.add st.tag (Nat.mul 50000 k), bits'⟩
+  | 4 => ⟨Nat.sub st.ea k, Nat.sub st.eb k, st.ec, st.ef,
+          Nat.add st.deg (Nat.mul 2 k), Nat.add st.lo k, Nat.add st.hi (Nat.mul 3 k), Nat.add st.top k, Nat.add st.ord (Nat.mul 3 k),
+          Nat.add st.tag (Nat.mul 50000 k), bits'⟩
+  | 5 => ⟨Nat.sub st.ea k, st.eb, Nat.sub st.ec k, st.ef,
+          Nat.add st.deg (Nat.mul 2 k), Nat.add st.lo (Nat.mul 2 k), Nat.add st.hi (Nat.mul 4 k), Nat.add st.top k, Nat.add st.ord (Nat.mul 4 k),
+          Nat.add st.tag (Nat.mul 40001 k), bits'⟩
+  | 6 => ⟨Nat.sub st.ea (Nat.mul 2 k), st.eb, Nat.sub st.ec k, st.ef,
+          Nat.add st.deg (Nat.mul 3 k), Nat.add st.lo (Nat.mul 2 k), Nat.add st.hi (Nat.mul 3 k), Nat.add st.top k, Nat.add st.ord (Nat.mul 3 k),
+          Nat.add st.tag (Nat.mul 70001 k), bits'⟩
+  | 7 => ⟨Nat.sub st.ea k, Nat.sub st.eb (Nat.mul 3 k), st.ec, st.ef,
+          Nat.add st.deg (Nat.mul 4 k), Nat.add st.lo (Nat.mul 3 k), Nat.add st.hi (Nat.mul 4 k), Nat.add st.top k, Nat.add st.ord (Nat.mul 3 k),
+          Nat.add st.tag (Nat.mul 90000 k), bits'⟩
+  | _ => ⟨Nat.sub st.ea (Nat.mul 2 k), Nat.sub st.eb (Nat.mul 3 k), st.ec, st.ef,
+          Nat.add st.deg (Nat.mul 5 k), Nat.add st.lo (Nat.mul 3 k), Nat.add st.hi (Nat.mul 6 k), Nat.add st.top (Nat.mul 2 k), Nat.add st.ord (Nat.mul 6 k),
+          Nat.add st.tag (Nat.mul 120000 k), bits'⟩
+
+private def facLoop : ℕ → FacState → FacState
+  | 0, st => st
+  | m + 1, st =>
+    let raw := Nat.land st.bits 15
+    let idx := cond (Nat.ble 9 raw) (Nat.sub raw 9) raw
+    let k0 := Nat.land (Nat.shiftRight st.bits 4) 15
+    let rest := Nat.shiftRight st.bits 8
+    let k := cond (Nat.beq k0 0) (Nat.land rest 63) k0
+    let bits' := cond (Nat.beq k0 0) (Nat.shiftRight rest 6) rest
+    facLoop m (facStep idx k st bits')
+
+private structure PivState where
+  rem : ℕ
+  f : ℕ
+  s : ℕ
+
+private def skipPiv (d i : ℕ) : ℕ → ℕ → ℕ → PivState
+  | 0, f, s => ⟨0, f, s⟩
+  | r + 1, f, s =>
+    let bl := blockLenP d i f
+    cond (Nat.ble bl s) (skipPiv d i r (Nat.add f 1) (Nat.sub s bl)) ⟨r + 1, f, s⟩
+
+private def rowLoop (d i lLo lHi hi total : ℕ) : ℕ → ℕ → ℕ → ℕ → PivState → Bool
+  | 0, _, acc, _, _ => Nat.beq acc total
+  | n + 1, lower, acc, bits, ps =>
+    match ps.rem with
+    | 0 => false
+    | r + 1 =>
+      let f := ps.f
+      let s := ps.s
+      let loF := Nat.sub i (Nat.add d (Nat.mul 2 f))
+      let hiF := min (Nat.sub d f) (Nat.shiftRight (Nat.sub i (Nat.mul 3 f)) 1)
+      let bl := Nat.sub (Nat.add hiF 1) loF
+      let c := Nat.add loF s
+      let b := Nat.sub (Nat.sub i (Nat.mul 2 c)) (Nat.mul 3 f)
+      let a := Nat.sub (Nat.sub (Nat.sub d b) c) f
+      let m := Nat.land bits 7
+      let st := facLoop m ⟨a, b, c, f, 0, 0, 0, 0, 0, 0, Nat.shiftRight bits 3⟩
+      let idxM := Nat.add (Nat.add st.eb (Nat.mul 2 st.ec)) (Nat.mul 3 st.ef)
+      let xDeg := Nat.add (Nat.add (Nat.add (Nat.add st.ea st.eb) st.ec) st.ef) st.deg
+      let xLo := Nat.add idxM st.lo
+      let xHi := Nat.add idxM st.hi
+      let xTop := Nat.add st.ef st.top
+      let xOrd := Nat.add (Nat.add st.ec (Nat.mul 2 st.ef)) st.ord
+      let xTag := Nat.add (Nat.add (Nat.add (Nat.add (Nat.mul 30000 st.ea) (Nat.mul 20000 st.eb)) (Nat.mul 10001 st.ec)) (Nat.mul 64 st.ef)) st.tag
+      Nat.ble lower xTag && Nat.ble xTag hi && Nat.beq xLo i &&
+      Nat.beq xDeg d && Nat.ble xHi 60 && Nat.ble xTop 16 &&
+      (let f0 := Nat.sub (Nat.add 107 i) (Nat.add d xOrd)
+       let f1 := Nat.sub (Nat.add 107 i) (Nat.add lLo xOrd)
+       let f2 := Nat.sub (Nat.add 107 i) (Nat.add lHi xOrd)
+       let pr := Nat.add f0 (Nat.sub (Nat.shiftRight (Nat.mul f1 (Nat.add f1 1)) 1)
+                                     (Nat.shiftRight (Nat.mul f2 (Nat.add f2 1)) 1))
+       let s' := Nat.add s 1
+       let nextPs := cond (Nat.blt s' bl) ⟨r + 1, f, s'⟩ (skipPiv d i r (Nat.add f 1) 0)
+       rowLoop d i lLo lHi hi total n (Nat.add xTag 1) (Nat.add acc pr) st.bits nextPs)
+
 def fastOK (d i start lo hi n total bits : ℕ) : Bool :=
-  (fun rows => checkRowsF d i hi lo rows && Nat.beq (List.length rows) n &&
-    Nat.beq (priceSumP d (lateLo d) (lateHi d) rows) total) (decodeQ d i start n bits)
+  let numF := Nat.add (min (min d 16) (Nat.div i 3)) 1
+  rowLoop d i (lateLo d) (lateHi d) hi total n lo 0 bits (skipPiv d i numF 0 start)
+
+private theorem land_eq_mod_pow2 (x k : ℕ) : Nat.land x (2 ^ k - 1) = Nat.mod x (2 ^ k) :=
+  Nat.and_two_pow_sub_one_eq_mod x k
+
+private theorem shiftRight_eq_div_pow2 (x k : ℕ) : Nat.shiftRight x k = x / 2 ^ k :=
+  Nat.shiftRight_eq_div_pow x k
+
+private theorem mod9_of_lt16 (r : ℕ) (hr : r < 16) :
+    cond (Nat.ble 9 r) (Nat.sub r 9) r = r % 9 := by
+  interval_cases r <;> rfl
+
+private theorem facStep_eq (idx k : ℕ) (hidx : idx < 9) (st : FacState) (bits' : ℕ) :
+    let st' := facStep idx k st bits'
+    let e0 : E := ⟨st.ea, st.eb, st.ec, st.ef⟩
+    let d0 : Data := ⟨st.deg, st.lo, st.hi, st.top, st.ord, st.tag⟩
+    let f : Factor := (⟨idx, hidx⟩, k)
+    (⟨st'.ea, st'.eb, st'.ec, st'.ef⟩ : E) = subtractPivotP e0 f ∧
+    (⟨st'.deg, st'.lo, st'.hi, st'.top, st'.ord, st'.tag⟩ : Data) = plusF d0 (timesF k (dataN idx)) ∧
+    st'.bits = bits' := by
+  interval_cases idx <;>
+    refine ⟨?_, ?_, rfl⟩
+  all_goals
+    simp only [facStep, subtractPivotP, pivot, plusF, timesF, dataN,
+      AnchorPivot82180.data0, AnchorPivot82180.data1, AnchorPivot82180.data2,
+      AnchorPivot82180.data3, AnchorPivot82180.data4, AnchorPivot82180.data5,
+      AnchorPivot82180.data6, AnchorPivot82180.data7, AnchorPivot82190.data8,
+      Nat.add_eq, Nat.sub_eq, Nat.mul_eq]
+    congr 1 <;> omega
+
+private theorem plusF_assoc (a b c : Data) : plusF (plusF a b) c = plusF a (plusF b c) := by
+  rcases a; rcases b; rcases c; unfold plusF; simp only [Nat.add_eq, Nat.add_assoc]
+
+private theorem plusF_comm (a b : Data) : plusF a b = plusF b a := by
+  rcases a; rcases b; unfold plusF; simp only [Nat.add_eq, Nat.add_comm]
+
+private theorem plusF_unit (a : Data) : plusF a AnchorPivot82180.Data.unit = a := by
+  rcases a; unfold plusF AnchorPivot82180.Data.unit; simp only [Nat.add_eq, Nat.add_zero]
+
+private theorem facLoop_eq (m : ℕ) : ∀ (st : FacState),
+    let res := facLoop m st
+    let p := readFactorsP m st.bits
+    let e0 : E := ⟨st.ea, st.eb, st.ec, st.ef⟩
+    let d0 : Data := ⟨st.deg, st.lo, st.hi, st.top, st.ord, st.tag⟩
+    (⟨res.ea, res.eb, res.ec, res.ef⟩ : E) = p.1.foldl subtractPivotP e0 ∧
+    (⟨res.deg, res.lo, res.hi, res.top, res.ord, res.tag⟩ : Data) = plusF d0 (measureF p.1) ∧
+    res.bits = p.2 := by
+  induction m with
+  | zero =>
+    intro st
+    refine ⟨rfl, ?_, rfl⟩
+    exact (plusF_unit _).symm
+  | succ m ih =>
+    intro st
+    have hraw : Nat.land st.bits 15 = Nat.mod st.bits 16 := by
+      have := land_eq_mod_pow2 st.bits 4; simpa using this
+    have hidx_eq : cond (Nat.ble 9 (Nat.land st.bits 15)) (Nat.sub (Nat.land st.bits 15) 9) (Nat.land st.bits 15) =
+        Nat.mod (Nat.mod st.bits 16) 9 := by
+      rw [hraw]; exact mod9_of_lt16 _ (Nat.mod_lt _ (by decide))
+    have hk0 : Nat.land (Nat.shiftRight st.bits 4) 15 = Nat.mod (Nat.div st.bits 16) 16 := by
+      rw [shiftRight_eq_div_pow2 _ 4, show (2 ^ 4 : ℕ) = 16 by decide]
+      exact land_eq_mod_pow2 (Nat.div st.bits 16) 4
+    have hrest : Nat.shiftRight st.bits 8 = Nat.div st.bits 256 := by
+      rw [shiftRight_eq_div_pow2 _ 8]; rfl
+    have hland63 : Nat.land (Nat.div st.bits 256) 63 = Nat.mod (Nat.div st.bits 256) 64 := by
+      exact land_eq_mod_pow2 (Nat.div st.bits 256) 6
+    have hshr6 : Nat.shiftRight (Nat.div st.bits 256) 6 = Nat.div (Nat.div st.bits 256) 64 := by
+      rw [shiftRight_eq_div_pow2 _ 6]; rfl
+    have hidx_lt : Nat.mod (Nat.mod st.bits 16) 9 < 9 := Nat.mod_lt _ (by decide)
+    set idx := Nat.mod (Nat.mod st.bits 16) 9
+    set k0 := Nat.mod (Nat.div st.bits 16) 16
+    set rest := Nat.div st.bits 256
+    set k := cond (Nat.beq k0 0) (Nat.mod rest 64) k0
+    set bits' := cond (Nat.beq k0 0) (Nat.div rest 64) rest
+    have hstep_eq : facLoop (m + 1) st = facLoop m (facStep idx k st bits') := by
+      conv_lhs => unfold facLoop
+      dsimp only
+      rw [hidx_eq, hk0, hrest, hland63, hshr6]
+    rw [hstep_eq]
+    have hfs := facStep_eq idx k hidx_lt st bits'
+    have hih := ih (facStep idx k st bits')
+    dsimp only at hfs hih ⊢
+    rcases hfs with ⟨hfsE, hfsD, hfsB⟩
+    rcases hih with ⟨hihE, hihD, hihB⟩
+    have hrp : readFactorsP (m + 1) st.bits =
+        ((⟨idx, hidx_lt⟩, k) :: (readFactorsP m bits').1, (readFactorsP m bits').2) := rfl
+    rw [hfsB] at hihE hihD hihB
+    rw [hrp]
+    refine ⟨?_, ?_, hihB⟩
+    · simp only [List.foldl_cons, ← hfsE]; exact hihE
+    · rw [hihD, hfsD, plusF_assoc]; rfl
+
+private theorem skipPiv_eq (d i : ℕ) : ∀ (r f s : ℕ),
+    let ps := skipPiv d i r f s
+    goP d i r f s = goP d i ps.rem ps.f ps.s ∧
+    (ps.rem = 0 ∨ ps.s < blockLenP d i ps.f) := by
+  intro r
+  induction r with
+  | zero => intro f s; exact ⟨rfl, Or.inl rfl⟩
+  | succ r ih =>
+    intro f s
+    unfold skipPiv
+    cases h : Nat.ble (blockLenP d i f) s with
+    | true =>
+      dsimp only
+      rw [h, Bool.cond_true]
+      have h1 := ih (Nat.add f 1) (Nat.sub s (blockLenP d i f))
+      dsimp only at h1
+      refine ⟨?_, h1.2⟩
+      conv_lhs => unfold goP
+      rw [h, Bool.cond_true]
+      exact h1.1
+    | false =>
+      dsimp only
+      rw [h, Bool.cond_false]
+      refine ⟨rfl, Or.inr ?_⟩
+      by_contra hge
+      dsimp only at hge
+      have hle : blockLenP d i f ≤ s := by omega
+      rw [Nat.ble_eq_true_of_le hle] at h
+      exact Bool.noConfusion h
+
+private theorem blockP_drop_cons (d i f s : ℕ) (hs : s < blockLenP d i f) :
+    (blockP d i f).drop s =
+      (let loF := Nat.sub i (Nat.add d (Nat.mul 2 f))
+       let c := Nat.add loF s
+       let b := Nat.sub (Nat.sub i (Nat.mul 2 c)) (Nat.mul 3 f)
+       let a := Nat.sub (Nat.sub (Nat.sub d b) c) f
+       (⟨a, b, c, f⟩ : E)) :: (blockP d i f).drop (Nat.add s 1) := by
+  unfold blockP
+  rw [← List.map_drop, ← List.map_drop, List.range_eq_range', List.drop_range']
+  have h1 : blockLenP d i f - s = (blockLenP d i f - (s + 1)) + 1 := by omega
+  rw [h1, List.range'_succ, List.map_cons, List.drop_range']
+  simp only [Nat.zero_add, Nat.mul_one, Nat.add_eq]
+
+private theorem goP_cons (d i r f s : ℕ) (hs : s < blockLenP d i f) :
+    goP d i (r + 1) f s =
+      (let loF := Nat.sub i (Nat.add d (Nat.mul 2 f))
+       let c := Nat.add loF s
+       let b := Nat.sub (Nat.sub i (Nat.mul 2 c)) (Nat.mul 3 f)
+       let a := Nat.sub (Nat.sub (Nat.sub d b) c) f
+       (⟨a, b, c, f⟩ : E)) ::
+      (if s + 1 < blockLenP d i f then goP d i (r + 1) f (s + 1) else goP d i r (f + 1) 0) := by
+  have hb : Nat.ble (blockLenP d i f) s = false := by
+    cases e : Nat.ble (blockLenP d i f) s
+    · rfl
+    · exact absurd (Nat.le_of_ble_eq_true e) (by omega)
+  conv_lhs => unfold goP
+  rw [hb, Bool.cond_false, blockP_drop_cons d i f s hs, List.cons_append]
+  congr 1
+  by_cases hs1 : s + 1 < blockLenP d i f
+  · rw [if_pos hs1]
+    have hb1 : Nat.ble (blockLenP d i f) (s + 1) = false := by
+      cases e : Nat.ble (blockLenP d i f) (s + 1)
+      · rfl
+      · exact absurd (Nat.le_of_ble_eq_true e) (by omega)
+    conv_rhs => unfold goP
+    rw [hb1, Bool.cond_false]
+  · rw [if_neg hs1]
+    have hlen : (blockP d i f).length = blockLenP d i f := by simp [blockP]
+    have hnil : (blockP d i f).drop (Nat.add s 1) = [] :=
+      List.drop_of_length_le (by rw [hlen]; simp only [Nat.add_eq]; omega)
+    rw [hnil, List.nil_append]
+
+private theorem rowLoop_sound (d i hi total : ℕ) :
+    ∀ (n lower acc bits : ℕ) (ps : PivState),
+      (ps.rem = 0 ∨ ps.s < blockLenP d i ps.f) →
+      rowLoop d i (lateLo d) (lateHi d) hi total n lower acc bits ps = true →
+      let rows := (goP d i ps.rem ps.f ps.s).zipWith decodeRowP (readSchedulesP n bits)
+      checkRowsF d i hi lower rows = true ∧
+      rows.length = n ∧
+      acc + priceSumP d (lateLo d) (lateHi d) rows = total := by
+  intro n
+  induction n with
+  | zero =>
+    intro lower acc bits ps _ h
+    unfold rowLoop at h
+    refine ⟨by simp [readSchedulesP, checkRowsF], by simp [readSchedulesP], ?_⟩
+    simpa [priceSumP, readSchedulesP] using Nat.eq_of_beq_eq_true h
+  | succ n ih =>
+    intro lower acc bits ps hps h
+    rcases ps with ⟨rem, f, s⟩
+    cases rem with
+    | zero => simp [rowLoop] at h
+    | succ r =>
+      have hs : s < blockLenP d i f := by rcases hps with h0 | hlt; exact absurd h0 (Nat.succ_ne_zero r); exact hlt
+      have hbl_eq : Nat.sub (Nat.add (min (Nat.sub d f) (Nat.shiftRight (Nat.sub i (Nat.mul 3 f)) 1)) 1)
+          (Nat.sub i (Nat.add d (Nat.mul 2 f))) = blockLenP d i f := by
+        unfold blockLenP; rw [shiftRight_eq_div_pow2 _ 1]; rfl
+      have hgo := goP_cons d i r f s hs
+      set loF := Nat.sub i (Nat.add d (Nat.mul 2 f))
+      set c := Nat.add loF s
+      set b := Nat.sub (Nat.sub i (Nat.mul 2 c)) (Nat.mul 3 f)
+      set a := Nat.sub (Nat.sub (Nat.sub d b) c) f
+      set e : E := ⟨a, b, c, f⟩
+      have hm_eq : Nat.land bits 7 = Nat.mod bits 8 := by
+        have := land_eq_mod_pow2 bits 3; simpa using this
+      have hb3_eq : Nat.shiftRight bits 3 = Nat.div bits 8 := by
+        rw [shiftRight_eq_div_pow2 _ 3]; rfl
+      set st0 : FacState := ⟨a, b, c, f, 0, 0, 0, 0, 0, 0, Nat.div bits 8⟩
+      have hfl := facLoop_eq (Nat.mod bits 8) st0
+      dsimp only at hfl
+      rcases hfl with ⟨hflE, hflD, hflB⟩
+      set st := facLoop (Nat.mod bits 8) st0
+      set p := readFactorsP (Nat.mod bits 8) (Nat.div bits 8)
+      set row := decodeRowP e p.1
+      have hr_e : row.e = ⟨st.ea, st.eb, st.ec, st.ef⟩ := hflE.symm
+      have hm_d : measureF p.1 = ⟨st.deg, st.lo, st.hi, st.top, st.ord, st.tag⟩ := by
+        have h0 : (⟨0, 0, 0, 0, 0, 0⟩ : Data) = AnchorPivot82180.Data.unit := rfl
+        have h1 : plusF AnchorPivot82180.Data.unit (measureF p.1) = measureF p.1 := by
+          rw [plusF_comm, plusF_unit]
+        rw [h0, h1] at hflD
+        exact hflD.symm
+      set x := plusF (monoData row.e) (measureF p.1)
+      have hx_eq : x =
+          ⟨Nat.add (Nat.add (Nat.add (Nat.add st.ea st.eb) st.ec) st.ef) st.deg,
+           Nat.add (Nat.add (Nat.add st.eb (Nat.mul 2 st.ec)) (Nat.mul 3 st.ef)) st.lo,
+           Nat.add (Nat.add (Nat.add st.eb (Nat.mul 2 st.ec)) (Nat.mul 3 st.ef)) st.hi,
+           Nat.add st.ef st.top,
+           Nat.add (Nat.add st.ec (Nat.mul 2 st.ef)) st.ord,
+           Nat.add (Nat.add (Nat.add (Nat.add (Nat.mul 30000 st.ea) (Nat.mul 20000 st.eb)) (Nat.mul 10001 st.ec)) (Nat.mul 64 st.ef)) st.tag⟩ := by
+        dsimp only [x]; rw [hr_e, hm_d]
+        unfold plusF monoData AnchorPivot82180.E.deg AnchorPivot82180.E.index AnchorPivot82180.E.key
+        simp only [Nat.add_eq, Nat.mul_eq]
+      have hrow_tag : row.tag = x.tag := rfl
+      have hrow_idx : row.index = x.lo := rfl
+      have hrow_ord : row.ord = x.ord := rfl
+      have hrow_fac : row.factors = p.1 := rfl
+      unfold rowLoop at h
+      dsimp only at h
+      rw [hbl_eq, hm_eq, hb3_eq] at h
+      simp only [Bool.and_eq_true] at h
+      obtain ⟨⟨⟨⟨⟨⟨hlo_le, hhi_le⟩, hidx_eq⟩, hdeg_eq⟩, hxhi_le⟩, hxtop_le⟩, hrec⟩ := h
+      have hxlo : x.lo = i := by rw [hx_eq]; exact Nat.eq_of_beq_eq_true hidx_eq
+      have hxdeg : x.deg = d := by rw [hx_eq]; exact Nat.eq_of_beq_eq_true hdeg_eq
+      have hxhi : x.hi ≤ 60 := by rw [hx_eq]; exact Nat.le_of_ble_eq_true hxhi_le
+      have hxtop : x.top ≤ 16 := by rw [hx_eq]; exact Nat.le_of_ble_eq_true hxtop_le
+      have hlotag : lower ≤ x.tag := by rw [hx_eq]; exact Nat.le_of_ble_eq_true hlo_le
+      have hhitag : x.tag ≤ hi := by rw [hx_eq]; exact Nat.le_of_ble_eq_true hhi_le
+      have hpr_eq :
+          Nat.add (Nat.sub (Nat.add 107 i) (Nat.add d x.ord))
+            (Nat.sub (Nat.shiftRight (Nat.mul (Nat.sub (Nat.add 107 i) (Nat.add (lateLo d) x.ord))
+                        (Nat.add (Nat.sub (Nat.add 107 i) (Nat.add (lateLo d) x.ord)) 1)) 1)
+                     (Nat.shiftRight (Nat.mul (Nat.sub (Nat.add 107 i) (Nat.add (lateHi d) x.ord))
+                        (Nat.add (Nat.sub (Nat.add 107 i) (Nat.add (lateHi d) x.ord)) 1)) 1)) =
+          Nat.add (feeP d row) (Nat.sub (triP (feeP (lateLo d) row)) (triP (feeP (lateHi d) row))) := by
+        unfold feeP triP
+        rw [hrow_idx, hrow_ord, hxlo, shiftRight_eq_div_pow2 _ 1, shiftRight_eq_div_pow2 _ 1]
+        rfl
+      set nextPs := cond (Nat.blt (Nat.add s 1) (blockLenP d i f)) ⟨r + 1, f, Nat.add s 1⟩ (skipPiv d i r (Nat.add f 1) 0)
+      have hnext_ok : (nextPs.rem = 0 ∨ nextPs.s < blockLenP d i nextPs.f) ∧
+          goP d i nextPs.rem nextPs.f nextPs.s =
+          (if s + 1 < blockLenP d i f then goP d i (r + 1) f (s + 1) else goP d i r (f + 1) 0) := by
+        dsimp only [nextPs]
+        by_cases hs1 : s + 1 < blockLenP d i f
+        · rw [Nat.blt_eq.mpr hs1, Bool.cond_true, if_pos hs1]
+          exact ⟨Or.inr hs1, rfl⟩
+        · have hb : Nat.blt (Nat.add s 1) (blockLenP d i f) = false :=
+            Bool.eq_false_iff.mpr (fun hl => hs1 (Nat.blt_eq.mp hl))
+          rw [hb, Bool.cond_false, if_neg hs1]
+          have hsp := skipPiv_eq d i r (Nat.add f 1) 0
+          exact ⟨hsp.2, hsp.1.symm⟩
+      have hih := ih (Nat.add x.tag 1)
+        (Nat.add acc (Nat.add (feeP d row) (Nat.sub (triP (feeP (lateLo d) row)) (triP (feeP (lateHi d) row)))))
+        p.2 nextPs hnext_ok.1 (by
+          rw [← hflB, ← hpr_eq]
+          convert hrec using 2 <;> rw [hx_eq])
+      dsimp only at hih ⊢
+      rw [hgo, hnext_ok.2.symm]
+      have hrs : readSchedulesP (n + 1) bits = p.1 :: readSchedulesP n p.2 := rfl
+      rw [hrs, List.zipWith_cons_cons]
+      refine ⟨?_, ?_, ?_⟩
+      · unfold checkRowsF goodF
+        simp only [Bool.and_eq_true, decide_eq_true_eq]
+        refine ⟨⟨⟨hlotag, hhitag, hxlo⟩, ?_⟩, hih.1⟩
+        change x.deg = d ∧ x.lo ≤ x.lo ∧ x.hi ≤ 60 ∧ x.top ≤ 16 ∧ x.ord ≤ x.ord ∧ x.tag = x.tag
+        exact ⟨hxdeg, le_rfl, hxhi, hxtop, le_rfl, rfl⟩
+      · simp only [List.length_cons, hih.2.1]
+      · unfold priceSumP
+        have htot := hih.2.2
+        change acc + ((feeP d row).add ((triP (feeP (lateLo d) row)).sub (triP (feeP (lateHi d) row))) +
+          priceSumP d (lateLo d) (lateHi d)
+            (List.zipWith decodeRowP (goP d i nextPs.rem nextPs.f nextPs.s) (readSchedulesP n p.2))) = total
+        simp only [Nat.add_eq] at htot ⊢
+        omega
 
 theorem fastOK_sound (d i start lo hi n total bits : ℕ)
     (h : fastOK d i start lo hi n total bits = true) :
@@ -4007,12 +4390,17 @@ theorem fastOK_sound (d i start lo hi n total bits : ℕ)
       (decode d i start n bits).length = n ∧
       ((decode d i start n bits).map (price d)).sum = total := by
   unfold fastOK at h
-  simp only [Bool.and_eq_true] at h
-  obtain ⟨⟨h1, h2⟩, h3⟩ := h
-  rw [decodeQ_eq, checkRowsF_eq] at h1
-  rw [decodeQ_eq] at h2 h3
-  rw [priceSumP_eq] at h3
-  exact ⟨h1, Nat.eq_of_beq_eq_true h2, Nat.eq_of_beq_eq_true h3⟩
+  have hsp := skipPiv_eq d i (Nat.add (min (min d 16) (Nat.div i 3)) 1) 0 start
+  have hrl := rowLoop_sound d i hi total n lo 0 bits _ hsp.2 h
+  dsimp only at hrl
+  rw [← hsp.1] at hrl
+  have hdec : (goP d i (Nat.add (min (min d 16) (Nat.div i 3)) 1) 0 start).zipWith decodeRowP (readSchedulesP n bits) =
+      decode d i start n bits := by
+    rw [← decodeQ_eq]; rfl
+  rw [hdec] at hrl
+  rw [checkRowsF_eq] at hrl
+  rw [priceSumP_eq, Nat.zero_add] at hrl
+  exact hrl
 
 def witnessFast (d i start lo hi n total bits : ℕ)
     (h : fastOK d i start lo hi n total bits = true) : Chunk d :=

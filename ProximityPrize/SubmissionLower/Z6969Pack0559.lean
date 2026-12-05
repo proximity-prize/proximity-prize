@@ -1,1191 +1,7 @@
-import ProximityPrize.SubmissionLower.Z6969Pack0096
-import ProximityPrize.SubmissionLower.R6966ProofNearTerminalFacts
-import ProximityPrize.SubmissionLower.R6966ProofNativeSeedDegree
-import ProximityPrize.SubmissionLower.Fast070
-import ProximityPrize.SubmissionLower.Z6969Pack0526
-import ProximityPrize.SubmissionLower.Z6969Pack0527
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.CappedBidegree
-import Mathlib.LinearAlgebra.Lagrange
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertBidegree
 import ProximityPrize.SubmissionLower.Z6969MomFast
-import ProximityPrize.SubmissionLower.Z6969PoleFast
+import ProximityPrize.SubmissionLower.Z6969Pack0558
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.R6960HelperPrefix
-set_option Elab.async false
-
--- merge9 module Z6969Pack0520
-section Merged_Z6969Pack0520
-
-set_option Elab.async false
-
--- Source: Research6969.JointProjection
-section Z6969Source0532
-set_option autoImplicit true
-namespace Research6969.JointProjection
-noncomputable section
-open Finset Polynomial
-open K1_14 (Equation Seeds)
-open K1_14_2 (Ambient toJet)
-open K1_14_2_2 (Active mass)
-open K1_14_3 (Surface Parent ProjectedProduct SeedField)
-open Research6966
-open scoped Classical
-
-/-- An empty collection contributes the unit ordinate to both the degree
-sum and the marked-word invoice. -/
-def Product (S:Finset Surface) (f:Equation):Prop:=ProjectedProduct S f ∨ S=∅ ∧ f=1
-
-theorem exists_product (S:Finset Surface) (geo:∀q∈S, Parent q):∃ f,Product S f:=by
-  by_cases live:S.Nonempty
-  · obtain ⟨f,p⟩:=K1_14_3_7.proof S live geo
-    exact ⟨f,Or.inl p⟩
-  · exact ⟨1,Or.inr ⟨not_nonempty_iff_eq_empty.mp live,rfl⟩⟩
-
-theorem Product.primitive {S f} (a:Product S f):f.IsPrimitive:=by
-  rcases a with a|⟨_,rfl⟩
-  · exact a.primitive
-  · simp
-
-theorem Product.separable {S f} (a:Product S f):(f.map (algebraMap Seeds SeedField)).Separable:=by
-  rcases a with a|⟨_,rfl⟩
-  · exact a.separable
-  · simp
-
-theorem Product.vanishes {S f} (a:Product S f) {q} (m:q∈S):C f∈q.asIdeal:=by
-  rcases a with a|⟨rfl,_⟩
-  · exact a.vanishes q m
-  · simp at m
-
-theorem Product.divides {S f} (a:Product S f) {D:Equation} (vanish:∀q∈S,C D∈q.asIdeal) : f∣D:=by
-  rcases a with a|⟨_,rfl⟩
-  · exact NativeOrdinateMass.divides_of_member a vanish
-  · exact one_dvd _
-
-theorem exclusive {A B f g h} (a:Product A f) (b:Product B g) (c:Product (A∪B) h) :
-    ∃e:Equation,h=f*e ∧ e∣g ∧ e≠0 ∧ f.natDegree+e.natDegree=h.natDegree ∧
-      (e.map (algebraMap Seeds SeedField)).Separable := by
-  obtain ⟨e,eq⟩:=a.divides (fun q hq=>c.vanishes (mem_union_left B hq))
-  have dvd:h∣f*g:=c.divides (by
-    intro q hq
-    rw [map_mul]
-    rcases mem_union.mp hq with left|right
-    · exact q.asIdeal.mul_mem_right _ (a.vanishes left)
-    · exact q.asIdeal.mul_mem_left _ (b.vanishes right))
-  obtain ⟨x,hx⟩:=dvd
-  rw [eq,mul_assoc] at hx
-  have ne:e≠0:=right_ne_zero_of_mul (eq ▸ c.primitive.ne_zero)
-  have sp:=c.separable
-  rw [eq,Polynomial.map_mul] at sp
-  refine ⟨e,eq,⟨_,mul_left_cancel₀ a.primitive.ne_zero hx⟩,ne,?_,sp.of_mul_right⟩
-  rw [eq,natDegree_mul a.primitive.ne_zero ne]
-
-theorem remainder {f g:Equation} {S} (b:Product S g) (dvd:f∣g):
-    f.IsPrimitive ∧ K1_14_4.seedDegree f≤K1_14_4.seedDegree g := by
-  obtain ⟨q,eq⟩:=dvd
-  have ne:f*q≠0:=eq ▸ b.primitive.ne_zero
-  refine ⟨Polynomial.isPrimitive_of_dvd b.primitive ⟨q,eq⟩,?_⟩
-  rw [eq,K1_14_4.seedDegree_mul (left_ne_zero_of_mul ne) (right_ne_zero_of_mul ne)]
-  omega
-
-theorem measures {S f} (project:Product S f) (sources:Finset (Ideal Ambient))
-    (active:∀J∈sources,Active J) (origin:∀q∈S,∃J∈sources,q.asIdeal=J.comap toJet) :
-    f.natDegree≤mass sources 0 ∧ K1_14_4.seedDegree f≤mass sources 1 := by
-  rcases project with project|⟨rfl,rfl⟩
-  · exact ⟨NativeOrdinateMass.projected_degree project sources active origin,
-      (K1_14_4.seedDegree_le_iff ..).mpr (NativeSeedDegree.projected_seed project sources active origin)⟩
-  · simp [K1_14_4.seedDegree]
-
-theorem credit {S f} (project:Product S f) (sources:Finset (Ideal Ambient))
-    (active:∀J∈sources,Active J) (origin:∀q∈S,∃J∈sources,q.asIdeal=J.comap toJet)
-    (weights:Fin 4→ℕ) {e v:ℕ} (deg:e≤f.natDegree) (seed:v≤K1_14_4.seedDegree f) :
-    weights 0*e+(weights 1+weights 2)*v≤∑k,weights k*mass sources k := by
-  obtain ⟨d,s⟩:=measures project sources active origin
-  have m1:=seed.trans s
-  have m2:=m1.trans (MixedSectionCredit.mass_le sources active)
-  have d0:=Nat.mul_le_mul_left (weights 0) (deg.trans d)
-  have d1:=Nat.mul_le_mul_left (weights 1) m1
-  have d2:=Nat.mul_le_mul_left (weights 2) m2
-  rw [Nat.add_mul]
-  simp only [Fin.sum_univ_succ]
-  change _ ≤ weights 0*mass sources 0+(weights 1*mass sources 1+
-    (weights 2*mass sources 2+(weights 3*mass sources 3+0)))
-  omega
-
-end
-end Research6969.JointProjection
-end Z6969Source0532
-
--- Source: Research6969.AdaptiveIncidence
-section Z6969Source0533
-set_option autoImplicit true
-namespace Research6969.AdaptiveIncidence
-noncomputable section
-open Finset MvPolynomial
-open scoped BigOperators Classical
-
-variable {F σ ι : Type*} [Field F] [Finite σ]
-
-/-- Node tests may be rebuilt on each subset of words. The test fee is
-measured per surviving agreement node after shortening at that subset. -/
-def Tests (W:Finset (σ→F)) (R:ℚ) : Prop :=
-  ∀ T:Finset (σ→F), T⊆W → 1<T.card →
-    ∃ (nodes:Finset ι) (required b:ℕ) (row:ι→MvPolynomial σ F),
-      0<required ∧ (nodes.card:ℚ)*b≤R*required ∧
-      (∀ i∈nodes, (row i).totalDegree≤b ∧ ∃ x∈T, aeval x (row i)≠0) ∧
-      ∀ x∈T, required≤(nodes.filter (fun i=>aeval x (row i)=0)).card
-
-/-- Each proper cut spends one factor of R. This holds at every dimension
-and includes the components on which the seed coordinates are constant. -/
-theorem prime_count (W : Finset (σ→F)) {R:ℚ} (one:1≤R) (tests:Tests (ι:=ι) W R)
-    (P:Ideal (MvPolynomial σ F)) [P.IsPrime] (T:Finset (σ→F)) (sub:T⊆W)
-    (on:∀ x∈T,x∈zeroLocus F P) :
-    (T.card:ℚ)≤affineDegree P*R^(affineHilbertPolynomial P).natDegree := by
-  classical
-  have nonneg : 0≤R:=zero_le_one.trans one
-  generalize dim : (affineHilbertPolynomial P).natDegree = d
-  induction d using Nat.strong_induction_on generalizing P T with
-  | ind d ih =>
-    rcases T.eq_empty_or_nonempty with rfl|⟨x₀,hx₀⟩
-    · simpa using mul_nonneg (affineDegree_nonneg P) (pow_nonneg nonneg d)
-    by_cases small : T.card≤1
-    · calc (T.card:ℚ)≤1 := by exact_mod_cast small
-        _ ≤ affineDegree P * R^d := by
-          simpa using mul_le_mul (K1_11.one_le_degree_of_point P x₀ (on x₀ hx₀))
-            (one_le_pow₀ one (n:=d)) (by positivity) (affineDegree_nonneg P)
-    cases d with
-    | zero =>
-      have bound:=finite_zeroLocus_and_ncard_le_affineDegree (K:=F) P dim
-      have size:=Set.ncard_le_ncard (show (T:Set (σ→F))⊆_ from fun _ hx=>on _ hx) bound.1
-      rw [Set.ncard_coe_finset] at size
-      simpa using (show (T.card:ℚ)≤_ by exact_mod_cast size).trans bound.2
-    | succ d =>
-      obtain ⟨nodes,h,b,rows,hpos,ratio,source,enough⟩:=tests T sub (by omega)
-      let hit (i:ι):=T.filter (fun x=>aeval x (rows i)=0)
-      have per (i:ι) (hi:i∈nodes) : ((hit i).card:ℚ)≤b*affineDegree P*R^d := by
-        obtain ⟨bound,x,hx,miss⟩:=source i hi
-        have proper : rows i ∉ P := fun hmem=>miss (on x hx _ hmem)
-        have size : ((T:Set (σ→F))∩{x|aeval x (rows i)=0}).ncard=(hit i).card := by
-          rw [← Set.ncard_coe_finset,Finset.coe_filter]
-          rfl
-        rw [← size]
-        apply ncard_inter_cut_le_of_retained_le (1:MvPolynomial σ F) proper bound T
-          (fun x hx=>⟨on x hx,by simp⟩) (pow_nonneg nonneg d)
-        intro Q hQ
-        have minimal := (Ideal.mem_retainedMinimalPrimes.mp hQ).1
-        have : Q.IsPrime := minimal.isPrime
-        have reduced := principalCut_natDegree_affineHilbertPolynomial_add_one proper minimal
-        rw [K1_11.ncard_inter_filter]
-        exact ih d (by omega) Q (T.filter (·∈zeroLocus F Q))
-          (fun _ hx=>sub (mem_filter.mp hx).1) (fun _ hx=>(mem_filter.mp hx).2) (by omega)
-      have tally : T.card*h ≤ ∑ i∈nodes,(hit i).card := by
-        calc T.card*h = ∑ _x∈T,h := by simp
-          _ ≤ ∑ x∈T,(nodes.filter (fun i=>aeval x (rows i)=0)).card := sum_le_sum enough
-          _ = _ := by simp only [hit,card_filter];rw [sum_comm]
-      have start : (T.card:ℚ)*h≤∑ i∈nodes,((hit i).card:ℚ) := by exact_mod_cast tally
-      have step := start.trans (sum_le_sum per)
-      simp only [sum_const,nsmul_eq_mul] at step
-      have hcalc : (T.card:ℚ)*h ≤ (affineDegree P*R^(d+1))*h := calc
-        _ ≤ (nodes.card:ℚ)*(b*affineDegree P*R^d) := step
-        _ = ((nodes.card:ℚ)*b)*(affineDegree P*R^d) := by ring
-        _ ≤ R*h*(affineDegree P*R^d) := mul_le_mul_of_nonneg_right ratio
-          (mul_nonneg (affineDegree_nonneg _) (pow_nonneg nonneg _))
-        _ = _ := by ring
-      exact le_of_mul_le_mul_right hcalc (by exact_mod_cast hpos : (0:ℚ)<h)
-
-end
-end Research6969.AdaptiveIncidence
-end Z6969Source0533
-
-end Merged_Z6969Pack0520
-
--- merge9 module Z6969Pack0534
-section Merged_Z6969Pack0534
-set_option Elab.async false
-
--- merged module Z6969Pack0528
-section Merged_Z6969Pack0528
-
-set_option Elab.async false
-
--- Source: Research6969.OdeEmbedding
-section Z6969Source0541
-set_option autoImplicit true
-namespace Research6969.OdeEmbedding
-noncomputable section
-open K1 (K I p node)
-open K1_14 (FX atX)
-open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
-open MvPolynomial Finset Polynomial
-open scoped Polynomial Differential BigOperators
-attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
-
-def point {σ:Type*} (z:σ→FX) (y:FX) : Option σ→FX := fun i=>i.elim y z
-def poly {σ:Type*} (Q:Eqn σ FX) : MvPolynomial (Option σ) FX :=
-  (optionEquivLeft FX σ).symm Q
-
-theorem evaluate_poly {σ:Type*} (Q:Eqn σ FX) (z:σ→FX) (y:FX) :
-    MvPolynomial.aeval (point z y) (poly Q)=evaluate z y Q := by
-  change MvPolynomial.eval (fun i=>i.elim y z) (poly Q)=_
-  rw [optionEquivLeft_elim_eval]
-  simp only [poly,AlgEquiv.apply_symm_apply,Polynomial.eval_map]
-  rfl
-
-theorem poly_bound {σ:Type*} {Q:Eqn σ FX} {h v:ℕ} (y:Q.natDegree≤h)
-    (seed:cap (fun _=>1) v Q) : poly Q∈restrictBidegree σ FX h v := by
-  apply mem_restrictBidegree.mpr
-  intro m hm
-  have nz : (Q.coeff (m none)).coeff m.some≠0 := by
-    have eq:=optionEquivLeft_coeff_some_coeff_none FX σ m (poly Q)
-    simpa [poly] using (eq.trans_ne (MvPolynomial.mem_support_iff.mp hm))
-  have coeff_ne : Q.coeff (m none)≠0 :=fun eq=>nz (by simp [eq])
-  have weight:=MvPolynomial.mem_restrictWeightAtMost.mp (seed (m none)) m.some
-    (MvPolynomial.mem_support_iff.mpr nz)
-  refine ⟨(Polynomial.le_natDegree_of_ne_zero coeff_ne).trans y,?_⟩
-  simpa [Finsupp.weight_apply,Finsupp.degree_apply,Finsupp.sum] using weight
-
-theorem exists_cut (sites:Finset I) (recv:I→K) (d t:ℕ) (short:d≤sites.card+t)
-    (tame:t<p) {r u:ℕ} (rp:1≤r) (A B:Eqn (Fin 2) FX)
-    (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
-    (az:cap (fun _=>1) u A) (bz:cap (fun _=>1) u B) (i:I) :
-    ∃ cut:MvPolynomial (bidegreeExponents (Fin 2) r u) FX, cut.totalDegree≤max 1 (2*t) ∧
-      ∀ (z:Fin 2→FX) (S:Polynomial K), (∀ j,Differential.deriv (z j)=0) → S.natDegree≤d →
-        (∀ k∈sites,S.eval (node k)=recv k) →
-        evaluate z (atX S) A * atX S.derivative = evaluate z (atX S) B →
-        evaluate z (atX S) A ≠ 0 →
-        (MvPolynomial.aeval (monomialPoint (bidegreeExponents (Fin 2) r u) (point z (atX S))) cut=0 ↔
-          S.eval (node i)=recv i) := by
-  obtain ⟨Q,degree,axes,detect⟩:=ShortenedOdeRows.exists_test sites recv d t short tame rp A B ay byDeg i
-  have y : (2*t-1)*r+1≤r*max 1 (2*t) := by
-    cases t with
-    | zero=>simpa using rp
-    | succ t=>
-      rw [max_eq_right (by omega:1≤2*(t+1)),Nat.mul_comm r]
-      have eq:2*(t+1)=(2*(t+1)-1)+1:=by omega
-      calc _ ≤ (2*(t+1)-1)*r+r := by omega
-        _ = (2*(t+1))*r := by
-          rw [← Nat.succ_mul]
-          exact congrArg (fun s=>s*r) (by omega)
-  have seeds : (2*t-1)*u≤u*max 1 (2*t) :=
-    (Nat.mul_le_mul_right _ ((Nat.sub_le ..).trans (le_max_right 1 (2*t)))).trans_eq (Nat.mul_comm ..)
-  have box:=mem_restrictBidegree_mono (poly_bound degree (axes _ _ az bz)) y seeds
-  obtain ⟨cut,hcut,image⟩:=ScaledBidegree.exists_lift r u (max 1 (2*t)) (poly Q) box
-  refine ⟨cut,hcut,?_⟩
-  intro z S fixed deg common law regular
-  rw [MvPolynomial.aeval_monomialPoint]
-  rw [← bidegreeMap_eq_monomialMap r u, image, evaluate_poly]
-  exact detect z S fixed deg common law regular
-
-end
-end Research6969.OdeEmbedding
-end Z6969Source0541
-
--- Source: Research6969.KnownGraphShortening
-section Z6969Source0542
-set_option autoImplicit true
-namespace Research6969.KnownGraphShortening
-noncomputable section
-open Polynomial Finset
-open scoped Polynomial
-
-variable {K I : Type*} [Field K] {nodes : I → K} (T : Finset I)
-
-/-- Remove the evaluations shared with one fixed word on the chosen nodes. -/
-def residual (nodes : I → K) (base word : K[X]) : K[X] :=
-  (word-base) /ₘ Lagrange.nodal T nodes
-
-theorem recover (inj : Function.Injective nodes) (base word : K[X])
-    (same : ∀ i ∈ T, word.eval (nodes i) = base.eval (nodes i)) :
-    word = base + Lagrange.nodal T nodes * residual T nodes base word := by
-  let D := Lagrange.nodal T nodes
-  have zero : (word-base) %ₘ D = 0 := by
-    apply Polynomial.eq_zero_of_degree_lt_of_eval_index_eq_zero T inj.injOn
-    · simpa [D, Lagrange.degree_nodal] using
-        (degree_modByMonic_lt (word-base) (Lagrange.nodal_monic (s:=T) (v:=nodes)))
-    · intro i hi
-      rw [modByMonic_eq_sub_mul_div, eval_sub, eval_mul]
-      simp [D, Lagrange.eval_nodal_at_node hi, same i hi]
-  have factor := modByMonic_add_div (word-base) D
-  rw [zero, zero_add] at factor
-  change word = base + D * ((word-base) /ₘ D)
-  rw [factor]
-  abel
-
-theorem degree_bound (base word : K[X]) {d : ℕ}
-    (hb : base.natDegree ≤ d) (hw : word.natDegree ≤ d) :
-    (residual T nodes base word).natDegree ≤ d-T.card := by
-  unfold residual
-  rw [natDegree_divByMonic _ Lagrange.nodal_monic, Lagrange.natDegree_nodal]
-  exact Nat.sub_le_sub_right ((natDegree_sub_le ..).trans (max_le hw hb)) _
-
-
-theorem common_card_le (inj : Function.Injective nodes) {base word : K[X]}
-    (distinct : word ≠ base) (same : ∀ i ∈ T, word.eval (nodes i) = base.eval (nodes i))
-    {d : ℕ} (hb : base.natDegree ≤ d) (hw : word.natDegree ≤ d) : T.card ≤ d := by
-  have dvd : Lagrange.nodal T nodes ∣ word-base := by
-    refine ⟨residual T nodes base word, ?_⟩
-    have h := recover T inj base word same
-    exact sub_eq_iff_eq_add.mpr (h.trans (add_comm ..))
-  have h := natDegree_le_of_dvd dvd (sub_ne_zero.mpr distinct)
-  rw [Lagrange.natDegree_nodal] at h
-  exact h.trans ((natDegree_sub_le ..).trans (max_le hw hb))
-
-
-
-end
-end Research6969.KnownGraphShortening
-end Z6969Source0542
-
--- Source: Research6969.MarkedAdaptive
-section Z6969Source0543
-set_option autoImplicit true
-namespace Research6969.MarkedAdaptive
-noncomputable section
-open K1 (K I node p)
-open K1_14 (FX atX)
-open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
-open MvPolynomial Finset
-open scoped BigOperators Classical Differential
-attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
-set_option maxRecDepth 6000
-set_option maxHeartbeats 900000
-
-def price (n d A:ℕ) : ℚ := 2*(n:ℚ)*d/A
-
-theorem ratio {n d A l:ℕ} (dp:0<d) (gap:d<A) (ld:l≤d) :
-    ((n-l:ℕ):ℚ)*(max 1 (2*(d-l)):ℕ)≤price n d A*(A-l:ℕ) := by
-  have apos : (0:ℚ)<A := by exact_mod_cast dp.trans gap
-  dsimp [price]
-  rw [div_mul_eq_mul_div,le_div_iff₀ apos]
-  suffices h:(n-l)*max 1 (2*(d-l))*A≤2*n*d*(A-l) by exact_mod_cast h
-  by_cases atEnd:l=d
-  · subst l
-    simp only [Nat.sub_self,Nat.mul_zero,Nat.max_zero,mul_one]
-    have rest : 0<A-d := by omega
-    have left : d≤d*(A-d) := Nat.le_mul_of_pos_right _ rest
-    have right : A-d≤d*(A-d) := Nat.le_mul_of_pos_left _ dp
-    have bound : A≤2*d*(A-d) := by
-      have id:=Nat.sub_add_cancel (Nat.le_of_lt gap)
-      nlinarith only [left,right,id]
-    calc (n-d)*A ≤ n*A := Nat.mul_le_mul_right _ (Nat.sub_le ..)
-      _ ≤ n*(2*d*(A-d)) := Nat.mul_le_mul_left n bound
-      _ = _ := by ring
-  · have t:1≤2*(d-l):=by omega
-    rw [max_eq_right t]
-    have scaled : (d-l)*A≤d*(A-l) := by
-      rw [Nat.sub_mul,Nat.mul_sub]
-      apply Nat.sub_le_sub_left
-      simpa [Nat.mul_comm] using Nat.mul_le_mul_left l gap.le
-    calc (n-l)*(2*(d-l))*A = 2*((n-l)*((d-l)*A)) := by ring
-      _ ≤ 2*(n*(d*(A-l))) := Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.sub_le ..) scaled)
-      _ = _ := by ring
-
-abbrev Coordinates (r u:ℕ) := bidegreeExponents (Fin 2) r u → FX
-
-/-- Common-node counting for a bounded-degree readout in any one fixed embedding. -/
-theorem supplies_from_nodes {σ:Type*} {d agreement:ℕ} (dp:0<d) (gap:d<agreement)
-    (W:Finset (σ→FX)) (words:(σ→FX)→Polynomial K) (received:I→K)
-    (distinct:Set.InjOn words (W:Set _)) (degree:∀ x∈W,(words x).natDegree≤d)
-    (enough:∀ x∈W,agreement≤(univ.filter (fun i=>(words x).eval (node i)=received i)).card)
-    (make:∀ (sites:Finset I) (t:ℕ), d≤sites.card+t → t≤d → ∀ i:I,
-      ∃ cut:MvPolynomial σ FX, cut.totalDegree≤max 1 (2*t) ∧
-        ∀ x∈W,(∀ k∈sites,(words x).eval (node k)=received k) →
-        (aeval x cut=0 ↔ (words x).eval (node i)=received i)) :
-    AdaptiveIncidence.Tests (ι:=I) W (price (Fintype.card I) d agreement) := by
-  classical
-  intro T sub large
-  let sites:Finset I:=univ.filter (fun i=>∀ x∈T,(words x).eval (node i)=received i)
-  have common {x} (hx:x∈T) (i) (hi:i∈sites) : (words x).eval (node i)=received i :=
-    (mem_filter.mp hi).2 x hx
-  obtain ⟨x,hx,y,hy,ne⟩:=Finset.one_lt_card.mp large
-  have diff : words x ≠ words y := fun eq=>ne (distinct (sub hx) (sub hy) eq)
-  have ld : sites.card≤d :=
-    KnownGraphShortening.common_card_le sites ProximityPrize.Benchmark.IRSProfile.domain.injective diff
-      (fun i hi=>(common hx i hi).trans (common hy i hi).symm) (degree y (sub hy)) (degree x (sub hx))
-  let t:=d-sites.card
-  have short : d≤sites.card+t := by dsimp [t];omega
-  choose cut bound detect using fun i=>make sites t short (Nat.sub_le ..) i
-  have actual {x} (hx:x∈T) (i:I) : aeval x (cut i)=0 ↔ (words x).eval (node i)=received i :=
-    detect i x (sub hx) (common hx)
-  refine ⟨sitesᶜ,agreement-sites.card,max 1 (2*t),cut,by omega,?_,?_,?_⟩
-  · rw [card_compl]
-    exact ratio dp gap ld
-  · intro i hi
-    have no:=mem_compl.mp hi
-    have ex : ∃ x∈T,(words x).eval (node i)≠received i := by
-      by_contra! same
-      exact no (mem_filter.mpr ⟨mem_univ i,same⟩)
-    obtain ⟨x,hx,miss⟩:=ex
-    exact ⟨bound i,x,hx,fun zero=>miss ((actual hx i).mp zero)⟩
-  · intro x hx
-    let hits:Finset I:=univ.filter (fun i=>(words x).eval (node i)=received i)
-    have required : agreement≤hits.card:=enough x (sub hx)
-    have h : hits.card≤(hits \ sites).card+sites.card:=card_le_card_sdiff_add_card
-    have left : agreement-sites.card≤(hits \ sites).card:=Nat.sub_le_of_le_add (required.trans h)
-    apply left.trans
-    apply card_le_card
-    intro i hi
-    obtain ⟨yes,no⟩:=mem_sdiff.mp hi
-    apply (@Finset.mem_filter I (fun j=>aeval x (cut j)=0)
-      (fun _=>Classical.propDecidable _) sitesᶜ i).mpr
-    exact ⟨mem_compl.mpr no,(actual hx i).mpr (mem_filter.mp yes).2⟩
-
-/-- Every finite subset of genuine regular marked words supplies the proper
-cuts needed by the dimension induction, with price 2*n*d/agreement. -/
-theorem supplies_tests {r u d agreement:ℕ} (rp:1≤r) (dp:0<d) (gap:d<agreement) (tame:d<p)
-    (A B:Eqn (Fin 2) FX) (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
-    (az:cap (fun _=>1) u A) (bz:cap (fun _=>1) u B)
-    (W:Finset (Coordinates r u)) (words:Coordinates r u→Polynomial K)
-    (params:Coordinates r u→Fin 2→FX) (received:I→K)
-    (original:∀ x∈W,x=monomialPoint (bidegreeExponents (Fin 2) r u)
-      (OdeEmbedding.point (params x) (atX (words x))))
-    (distinct:Set.InjOn words (W:Set _)) (degree:∀ x∈W,(words x).natDegree≤d)
-    (fixed:∀ x∈W,∀ j,Differential.deriv (params x j)=0)
-    (law:∀ x∈W,evaluate (params x) (atX (words x)) A * atX (words x).derivative =
-      evaluate (params x) (atX (words x)) B)
-    (regular:∀ x∈W,evaluate (params x) (atX (words x)) A≠0)
-    (enough:∀ x∈W,agreement≤(univ.filter (fun i=> (words x).eval (node i)=received i)).card) :
-    AdaptiveIncidence.Tests (ι:=I) W (price (Fintype.card I) d agreement) := by
-  apply supplies_from_nodes dp gap W words received distinct degree enough
-  intro sites t short td i
-  obtain ⟨cut,bound,detect⟩:=OdeEmbedding.exists_cut sites received d t short
-    (td.trans_lt tame) rp A B ay byDeg az bz i
-  refine ⟨cut,bound,?_⟩
-  intro x hx common
-  have eq:=detect (params x) (words x) (fixed x hx) (degree x hx) common (law x hx) (regular x hx)
-  rwa [← original x hx] at eq
-
-end
-end Research6969.MarkedAdaptive
-end Z6969Source0543
-
--- Source: Research6969.NonlinearSurface
-section Z6969Source0544
-set_option autoImplicit true
-namespace Research6969.NonlinearSurface
-noncomputable section
-open K1 (K I p node)
-open K1_14 (FX atX)
-open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
-open Research6969.MarkedAdaptive
-open MvPolynomial Finset
-open scoped BigOperators Classical Differential
-attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
-set_option maxRecDepth 6000
-set_option maxHeartbeats 900000
-
-/-- The coefficient of a hypersurface in the fixed embedding counts the
-whole regular marked family, including constant-seed components of its cuts. -/
-theorem count {r u d agreement g v:ℕ} (rp:1≤r) (up:0<u) (dp:0<d) (gap:d<agreement)
-    (possible:agreement≤Fintype.card I) (tame:d<p)
-    (A B H:Eqn (Fin 2) FX) (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
-    (az:cap (fun _=>1) u A) (bz:cap (fun _=>1) u B)
-    (nonzero:H≠0) (hy:H.natDegree≤g) (hz:cap (fun _=>1) v H)
-    (W:Finset (Coordinates r u)) (words:Coordinates r u→Polynomial K)
-    (params:Coordinates r u→Fin 2→FX) (received:I→K)
-    (original:∀ x∈W,x=monomialPoint (bidegreeExponents (Fin 2) r u)
-      (OdeEmbedding.point (params x) (atX (words x))))
-    (distinct:Set.InjOn words (W:Set _)) (degree:∀ x∈W,(words x).natDegree≤d)
-    (fixed:∀ x∈W,∀ j,Differential.deriv (params x j)=0)
-    (law:∀ x∈W,evaluate (params x) (atX (words x)) A * atX (words x).derivative =
-      evaluate (params x) (atX (words x)) B)
-    (regular:∀ x∈W,evaluate (params x) (atX (words x)) A≠0)
-    (surface:∀ x∈W,evaluate (params x) (atX (words x)) H=0)
-    (enough:∀ x∈W,agreement≤(univ.filter (fun i=> (words x).eval (node i)=received i)).card) :
-    (W.card:ℚ) ≤ ((g*u^2+2*v*r*u:ℕ):ℚ) * price (Fintype.card I) d agreement ^ 2 := by
-  classical
-  let R:=price (Fintype.card I) d agreement
-  have apos : (0:ℚ)<agreement:=by exact_mod_cast dp.trans gap
-  have one : 1≤R := by
-    change 1≤2*(Fintype.card I:ℚ)*d/agreement
-    rw [le_div_iff₀ apos,one_mul]
-    exact_mod_cast (show agreement≤2*Fintype.card I*d from
-      possible.trans ((Nat.le_mul_of_pos_left _ (by decide:0<2)).trans (Nat.le_mul_of_pos_right _ dp)))
-  rcases W.eq_empty_or_nonempty with empty|⟨x₀,h₀⟩
-  · rw [empty,card_empty,Nat.cast_zero]
-    positivity
-  let raw:=OdeEmbedding.poly H
-  let J:Ideal (MvPolynomial (Option (Fin 2)) FX):=Ideal.span {raw}
-  let M:=bidegreeMap (Fin 2) FX r u
-  let D:=J.comap M
-  have actual (x) (hx:x∈W) : OdeEmbedding.point (params x) (atX (words x))∈zeroLocus FX J := by
-    apply mem_zeroLocus_iff_le_ker_aeval.mpr
-    apply (Ideal.span_singleton_le_iff_mem _).mpr
-    exact RingHom.mem_ker.mpr ((OdeEmbedding.evaluate_poly H ..).trans (surface x hx))
-  have proper : J≠⊤ := by
-    intro top
-    have zero:=actual x₀ h₀ (1:MvPolynomial (Option (Fin 2)) FX) (by simp [top])
-    simpa using zero
-  have nz : raw≠0 := fun eq=>nonzero ((optionEquivLeft FX (Fin 2)).symm.injective (by simpa [raw,OdeEmbedding.poly] using eq))
-  have dims : (affineHilbertPolynomial D).natDegree=2 := by
-    have h:=natDegree_affineHilbertPolynomial_comap_bidegreeMap_span_singleton (σ:=Fin 2) rp up nz proper
-    simpa [D,J,M,Nat.card_eq_fintype_card] using h
-  have sumBound : (∑ Q∈D.minimalPrimesFinset,affineDegree Q)≤((g*u^2+2*v*r*u:ℕ):ℚ) := by
-    apply (sum_affineDegree_minimalPrimes_comap_bidegreeMap_span_singleton_le rp up raw).trans
-    have bound:=affineDegree_comap_bidegreeMap_span_singleton_le rp up nz (OdeEmbedding.poly_bound hy hz)
-    simpa [Nat.card_eq_fintype_card] using bound
-  have tests:=supplies_tests rp dp gap tame A B ay byDeg az bz W words params received
-    original distinct degree fixed law regular enough
-  apply card_le_mul_pow_of_forall_mem_zeroLocus D.minimalPrimesFinset
-    (fun Q hQ=>(natDegree_affineHilbertPolynomial_le_of_le (Ideal.mem_minimalPrimesFinset.mp hQ).le).trans_eq dims)
-    sumBound one W
-  · intro x hx
-    have on : x∈zeroLocus FX D := by
-      intro f hf
-      rw [original x hx,aeval_monomialPoint,←bidegreeMap_eq_monomialMap r u]
-      exact actual x hx _ hf
-    obtain ⟨Q,hQ,yes⟩:=exists_retainedMinimalPrime_of_mem_zeroLocus D 1 x on (by simp)
-    exact ⟨Q,Ideal.mem_minimalPrimesFinset.mpr (Ideal.mem_retainedMinimalPrimes.mp hQ).1,yes⟩
-  · intro Q hQ
-    have : Q.IsPrime := (Ideal.mem_minimalPrimesFinset.mp hQ).isPrime
-    rw [K1_11.ncard_inter_filter]
-    exact AdaptiveIncidence.prime_count W one tests Q _ (filter_subset _ _)
-      (fun x hx=>(mem_filter.mp hx).2)
-
-end
-end Research6969.NonlinearSurface
-end Z6969Source0544
-
-end Merged_Z6969Pack0528
-
--- merged module Z6969Pack0534
-section Merged_Z6969Pack0534
-
-set_option Elab.async false
-
--- Source: Research6969.NativeSurfaceCount
-section Z6969Source0550
-set_option autoImplicit true
-namespace Research6969.NativeSurfaceCount
-noncomputable section
-open K1 (K I node p)
-open K1_14 (FX L Jet Equation atX liftPoly seedEmbedding graphEval jetAt)
-open K1_14_3 (Surface ProjectedProduct SeedField)
-open Research6966
-open Research6966.PadeNativeQuotient (Native)
-open Research6966.NativeGraphExceptional (den rhs)
-open Research6966.NonlinearMarkRows (evaluate)
-open Research6966.NonlinearMarkDegrees (cap)
-open Research6969.MarkedAdaptive (Coordinates price)
-open Finset Polynomial
-open scoped Classical BigOperators Differential
-attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
-set_option maxRecDepth 6000
-set_option maxHeartbeats 1000000
-
-def label (t:K) : Fin 2→FX := ![seedEmbedding t,seedEmbedding t^p]
-private theorem fixed_power {E:Type*} [Field E] [Differential E] (x:E)
-    (constant:Differential.deriv x=0) (n:ℕ) : Differential.deriv (x^n)=0 := by
-  induction n with
-  | zero=>simp
-  | succ n ih=>rw [pow_succ,Derivation.leibniz,constant,ih,smul_zero,smul_zero,add_zero]
-private theorem fixed_pair (v:FX) (n:ℕ) (hv:Differential.deriv v=0) (j:Fin 2) :
-    Differential.deriv ((![v,v^n]:Fin 2→FX) j)=0 := by
-  fin_cases j
-  · exact hv
-  · exact fixed_power v hv n
-theorem label_fixed (t:K) (j:Fin 2) : Differential.deriv (label t j)=0 := by
-  apply fixed_pair _ p _ j
-  change Differential.deriv (algebraMap (Polynomial L) FX (C (algebraMap K L t)))=0
-  rw [GenericPhysicalCentre.physical_poly,derivative_C,map_zero]
-
-private theorem total_cap {u:ℕ} {Q:Equation} (caps:∀ i,(Q.coeff i).totalDegree≤u) :
-    cap (fun _=>1) u Q := by
-  intro i
-  apply MvPolynomial.mem_restrictWeightAtMost.mpr
-  intro m hm
-  have d: m.degree≤u := (MvPolynomial.le_totalDegree hm).trans (caps i)
-  simpa [Finsupp.weight_apply,Finsupp.degree_apply,Finsupp.sum] using d
-
-/-- Price regular words on any nonzero ordinate equation over the native seeds. -/
-theorem regular_equation {a₀ : P1.Words} {deleted : Finset I} {maxHeight agreement d U V:ℕ}
-    {M:P1.ModelAt maxHeight a₀ deleted} {Γ T:Finset K} (F:P1.FamilyAt agreement M Γ)
-    (sub:T⊆Γ) {H:Equation} (hn:H≠0)
-    {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree) (up:0<U)
-    (hU:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
-    (hV:∀ i,(H.coeff i).totalDegree≤V)
-    (physical:(131071:ℤ)+M.overhead≤d) (dp:0<d) (gap:d<agreement)
-    (possible:agreement≤Fintype.card I) (tame:d<p)
-    (ode:∀ z∈T,evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
-      evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N))
-    (on:∀ z∈T,evaluate (label (M.label z)) (atX (F.scalar z)) H=0)
-    (regular:∀ z∈T,evaluate (label (M.label z)) (atX (F.scalar z)) (den N)≠0) :
-    (T.card:ℚ) ≤ ((H.natDegree*U^2+2*V*(G.graphDegree-1)*U:ℕ):ℚ)*price (Fintype.card I) d agreement^2 := by
-  classical
-  let r:=G.graphDegree-1
-  have rp:1≤r:=by dsimp [r];omega
-  have li : Function.Injective M.label := fun x y same=>sub_left_injective (b:=M.shift) same
-  let encode (z:K):Coordinates r U:=MvPolynomial.monomialPoint
-    (MvPolynomial.bidegreeExponents (Fin 2) r U) (OdeEmbedding.point (label (M.label z)) (atX (F.scalar z)))
-  have inject : Function.Injective encode := by
-    intro z y same
-    have eq:=MvPolynomial.monomialPoint_injective (fun i=>MvPolynomial.single_mem_bidegreeExponents rp up i)
-      (show encode z=encode y from same)
-    exact li (seedEmbedding.injective (congrFun eq (some 0)))
-  let W:=T.image encode
-  let back:=Function.invFun encode
-  have inverse (z:K):back (encode z)=z:=Function.leftInverse_invFun inject z
-  have membership {x} (hx:x∈W) : back x∈T ∧ encode (back x)=x := by
-    obtain ⟨z,hz,rfl⟩:=mem_image.mp hx
-    rw [inverse]
-    exact ⟨hz,rfl⟩
-  have fam {x} (hx:x∈W):back x∈Γ:=sub ((membership hx).1)
-  obtain ⟨dy,ny⟩:=NativeGraphMarks.equation_degrees N gp
-  have hdeg {x} (hx:x∈W) : (F.scalar (back x)).natDegree≤d := by
-    rcases (F.mark _ (fam hx)).scalar_degree with zero|bnd
-    · simp [zero]
-    · change ((F.scalar (back x)).natDegree:ℤ)≤131071+M.overhead at bnd
-      omega
-  have counted:=NonlinearSurface.count rp up dp gap possible tame (den N) (rhs N) H dy
-    (ny.trans (by dsimp [r];omega)) (total_cap (hU 1)) (total_cap (fun i=>by
-      simpa [rhs,coeff_neg] using hU 0 i)) hn le_rfl (total_cap hV)
-    W (fun x=>F.scalar (back x)) (fun x=>label (M.label (back x))) M.word
-    (fun _ hx=>(membership hx).2.symm) (by
-      intro x hx y hy eq
-      have same:=F.distinct (fam hx) (fam hy) eq
-      exact (membership hx).2.symm.trans ((congrArg encode same).trans (membership hy).2))
-    (fun _ hx=>hdeg hx) (fun _ _=>label_fixed _)
-    (fun _ hx=>ode _ ((membership hx).1)) (fun _ hx=>regular _ (membership hx).1)
-    (fun _ hx=>on _ ((membership hx).1)) (by
-      intro x hx
-      let mark:=F.mark _ (fam hx)
-      refine mark.bad.agreement.trans (card_le_card ?_)
-      intro i hi
-      exact mem_filter.mpr ⟨mem_univ _,mark.scalar_hits i hi⟩)
-  rwa [show W.card=T.card from card_image_of_injective _ inject] at counted
-
-theorem price_equation {a₀ : P1.Words} {deleted : Finset I} {maxHeight agreement d U V:ℕ}
-    {M:P1.ModelAt maxHeight a₀ deleted} {Γ T:Finset K} (F:P1.FamilyAt agreement M Γ)
-    (sub:T⊆Γ) {H:Equation} (hn:H≠0)
-    {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree) (up:0<U)
-    (hU:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
-    (hV:∀ i,(H.coeff i).totalDegree≤V) (small:(2*G.graphDegree-1)*U<p)
-    (physical:(131071:ℤ)+M.overhead≤d) (dp:0<d) (gap:d<agreement)
-    (possible:agreement≤Fintype.card I) (tame:d<p)
-    (ode:∀ z∈T,evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
-      evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N))
-    (on:∀ z∈T,evaluate (label (M.label z)) (atX (F.scalar z)) H=0) :
-    (T.card:ℚ) ≤ ((2*G.graphDegree-1)*((p+1)*U):ℕ)+
-      ((H.natDegree*U^2+2*V*(G.graphDegree-1)*U:ℕ):ℚ)*price (Fintype.card I) d agreement^2 := by
-  classical
-  let ev (z:K):=evaluate (label (M.label z)) (atX (F.scalar z))
-  let bad:=T.filter (fun z=>ev z (den N)=0)
-  let good:=T\bad
-  have goodsub:good⊆T:=sdiff_subset
-  have ordinary z (hz:z∈good) : ev z (den N)≠0 :=
-    fun zero=>(mem_sdiff.mp hz).2 (mem_filter.mpr ⟨goodsub hz,zero⟩)
-  have li : Function.Injective M.label := fun x y same=>sub_left_injective (b:=M.shift) same
-  have badcap:=NativeGraphExceptional.singular_count N gp (fun _=>U)
-    (fun j i z=>(MvPolynomial.degreeOf_le_totalDegree ..).trans (hU j i)) small bad _ li.injOn
-    (fun z=>atX (F.scalar z)) (fun z h=>(mem_filter.mp h).2) (by
-      intro z hz
-      have eq:=ode z (mem_filter.mp hz).1
-      rw [(mem_filter.mp hz).2,zero_mul] at eq
-      exact eq.symm)
-  have counted:=regular_equation F (goodsub.trans sub) hn N gp nonlinear up hU hV physical dp gap possible tame
-    (fun z hz=>ode z (goodsub hz)) (fun z hz=>on z (goodsub hz)) ordinary
-  have total:good.card+bad.card=T.card:=card_sdiff_add_card_eq_card (filter_subset _ _)
-  rw [←total,Nat.cast_add,add_comm (good.card:ℚ)]
-  have singular : bad.card≤(2*G.graphDegree-1)*((p+1)*U) := by
-    simpa only [Nat.add_mul,Nat.one_mul,Nat.add_comm U] using badcap
-  exact add_le_add (by exact_mod_cast singular) counted
-
-theorem price_owned {a₀ : P1.Words} {deleted : Finset I} {maxHeight agreement d U V:ℕ}
-    {M:P1.ModelAt maxHeight a₀ deleted} {Γ T:Finset K} (F:P1.FamilyAt agreement M Γ)
-    (sub:T⊆Γ) {S:Finset Surface} {H:Equation} (project:ProjectedProduct S H)
-    {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree) (up:0<U)
-    (hU:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
-    (hV:∀ i,(H.coeff i).totalDegree≤V) (small:(2*G.graphDegree-1)*U<p)
-    (physical:(131071:ℤ)+M.overhead≤d) (dp:0<d) (gap:d<agreement)
-    (possible:agreement≤Fintype.card I) (tame:d<p)
-    (owned:∀ z∈T,∃ Q∈S,N.poly∈Q.asIdeal ∧ ∀ P∈Q.asIdeal,jetAt P (M.label z) (F.scalar z)=0) :
-    (T.card:ℚ) ≤ ((2*G.graphDegree-1)*((p+1)*U):ℕ)+
-      ((H.natDegree*U^2+2*V*(G.graphDegree-1)*U:ℕ):ℚ)*price (Fintype.card I) d agreement^2 := by
-  apply price_equation F sub project.primitive.ne_zero N gp nonlinear up hU hV small physical dp gap possible tame
-  · intro z hz
-    obtain ⟨Q,_,owner,mark⟩:=owned z hz
-    exact NativeGraphMarks.mark_law N gp owner mark
-  · intro z hz
-    obtain ⟨Q,hQ,_,mark⟩:=owned z hz
-    have h:=mark (C H) (project.vanishes Q hQ)
-    simpa [K1_14.jetAt,evaluate,label,graphEval] using h
-
-
-
-/-- Convert the geometric bound to the two integer coefficients charged
-by the retained-word ledgers. Each ceiling is rounded upwards once. -/
-theorem round_price {marks bad g v r u n a d:ℕ}
-    (count : (marks:ℚ) ≤ bad + ((g*u^2+2*v*r*u:ℕ):ℚ)*price n d a^2) :
-    let seed:ℕ:=⌈price n d a*u⌉₊+4
-    let ordinate:ℕ:=⌈price n d a*r+((n-d:ℕ):ℚ)/(a-d:ℕ)⌉₊+4
-    marks≤bad+g*seed^2+2*v*seed*ordinate := by
-  let R:=price n d a
-  let seed:ℕ:=⌈R*u⌉₊+4
-  let ordinate:ℕ:=⌈R*r+((n-d:ℕ):ℚ)/(a-d:ℕ)⌉₊+4
-  have positive : 0≤R := by dsimp [R,MarkedAdaptive.price];positivity
-  have hs : R*u≤(seed:ℚ) := (Nat.le_ceil _).trans (by dsimp [seed];push_cast;linarith)
-  have ho : R*r≤(ordinate:ℚ) := by
-    have mu : (0:ℚ)≤((n-d:ℕ):ℚ)/(a-d:ℕ) := by positivity
-    calc R*r ≤ R*r+((n-d:ℕ):ℚ)/(a-d:ℕ) := le_add_of_nonneg_right mu
-      _ ≤ (⌈R*r+((n-d:ℕ):ℚ)/(a-d:ℕ)⌉₊:ℚ) := Nat.le_ceil _
-      _ ≤ _ := by dsimp [ordinate];push_cast;linarith
-  have mult : R*u*(R*r) ≤ (seed:ℚ)*ordinate :=
-    mul_le_mul hs ho (by positivity) (by positivity)
-  have sq : (R*u)^2 ≤ (seed:ℚ)^2 := by
-    rw [pow_two,pow_two];exact mul_le_mul hs hs (by positivity) (by positivity)
-  have total : (marks:ℚ) ≤ (bad:ℚ)+g*(seed:ℚ)^2+2*v*seed*ordinate := calc
-    _ ≤ (bad:ℚ)+((g*u^2+2*v*r*u:ℕ):ℚ)*R^2 := count
-    _ = bad+g*(R*u)^2+(2*v:ℚ)*(R*u*(R*r)) := by push_cast;ring
-    _ ≤ bad+g*(seed:ℚ)^2+(2*v:ℚ)*((seed:ℚ)*ordinate) :=
-      add_le_add (add_le_add (le_refl (bad:ℚ)) (mul_le_mul_of_nonneg_left sq (Nat.cast_nonneg g)))
-        (mul_le_mul_of_nonneg_left mult (by positivity))
-    _ = _ := by ring
-  exact_mod_cast total
-
-end
-end Research6969.NativeSurfaceCount
-end Z6969Source0550
-
--- Source: Research6969.JointRouted
-section Z6969Source0551
-set_option autoImplicit true
-namespace Research6969.JointRouted
-noncomputable section
-open K1 (K I p)
-open K1_14 (FX Seeds Jet Equation graphEval jetAt atX)
-open K1_14_3 (Surface ProjectedProduct SeedField)
-open Research6966
-open Research6966.PadeNativeQuotient (Native)
-open Research6966.NativeGraphExceptional (den rhs)
-open Research6966.NonlinearMarkRows (evaluate)
-open NativeSurfaceCount (label regular_equation round_price)
-open Finset Polynomial
-open scoped Classical Differential
-set_option maxRecDepth 7000
-set_option maxHeartbeats 1100000
-
-abbrev seedWeight (d U:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179730*U⌉₊+4
-abbrev ordWeight (d r:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179730*r+
-  ((Fintype.card I-d:ℕ):ℚ)/(179730-d:ℕ)⌉₊+4
-
-theorem natCeil_div (a b : ℕ) (hb : 0 < b) : ⌈(a : ℚ) / (b : ℚ)⌉₊ = (a + b - 1) / b := by
-  have hbq : (0 : ℚ) < b := by exact_mod_cast hb
-  apply le_antisymm
-  · rw [Nat.ceil_le, div_le_iff₀ hbq]
-    have h1 : (a + b - 1) / b * b + (a + b - 1) % b = a + b - 1 := by
-      rw [Nat.mul_comm]; exact Nat.div_add_mod _ _
-    have h2 : (a + b - 1) % b < b := Nat.mod_lt _ hb
-    have : a ≤ (a + b - 1) / b * b := by
-      generalize (a + b - 1) / b * b = m at h1 ⊢
-      generalize (a + b - 1) % b = r at h1 h2
-      omega
-    exact_mod_cast this
-  · have hc : (a : ℚ) / b ≤ (⌈(a : ℚ) / b⌉₊ : ℚ) := Nat.le_ceil _
-    rw [div_le_iff₀ hbq] at hc
-    have hc' : a ≤ ⌈(a : ℚ) / b⌉₊ * b := by exact_mod_cast hc
-    apply Nat.le_of_lt_succ
-    rw [Nat.div_lt_iff_lt_mul hb, Nat.succ_mul]
-    omega
-
-theorem seedWeight_eq (d U : ℕ) :
-    seedWeight d U = (2 * 262144 * d * U + 179730 - 1) / 179730 + 4 := by
-  unfold seedWeight
-  rw [show Fintype.card K1.I = 262144 from Fintype.card_fin (2^18)]
-  unfold Research6969.MarkedAdaptive.price
-  have : (2 * ((262144 : ℕ) : ℚ) * d / (179730 : ℕ) * U) = ((2 * 262144 * d * U : ℕ) : ℚ) / ((179730 : ℕ) : ℚ) := by
-    push_cast; ring
-  rw [this, natCeil_div _ _ (by norm_num)]
-
-
-/-- At a regular rescue mark the exclusive polynomial and the graph law
-hold on the same word. Either counting theorem applies to this same set. -/
-theorem invoice_optional {u del} {M:P1.ModelAt 33755 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179730 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2557)
-    {A B:Finset Surface} {f g h:Equation} (main:JointProjection.Product A f)
-    (rescue:JointProjection.Product B g) (union:JointProjection.Product (A∪B) h)
-    {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
-    {degree U:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179730) (tame:degree<p)
-    (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
-    (grade:h.natDegree<64)
-    (smallF:(2*h.natDegree-1)*K1_14_4.seedDegree f<p)
-    (smallG:(2*h.natDegree-1)*K1_14_4.seedDegree g<p)
-    (owners:∀z∈S,∃Q∈A∪B,∀P∈Q.asIdeal,jetAt P (M.label z) (F.scalar z)=0)
-    (law:∀ z∈S,jetAt (C f) (M.label z) (F.scalar z)≠0 →
-      evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
-      evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N))
-    (regular:∀ z∈S,jetAt (C f) (M.label z) (F.scalar z)≠0 →
-      evaluate (label (M.label z)) (atX (F.scalar z)) (den N)≠0) :
-    ∃ j w:ℕ,f.natDegree+j=h.natDegree ∧ j≤g.natDegree ∧ w≤K1_14_4.seedDegree g ∧
-      S.card≤JointMarked.price f.natDegree (K1_14_4.seedDegree f)+
-        min (JointMarked.price j w) (j*seedWeight degree U^2+
-          2*w*seedWeight degree U*ordWeight degree (G.graphDegree-1)) := by
-  classical
-  obtain ⟨e,eq,dvd,enz,sum,sep⟩:=JointProjection.exclusive main rescue union
-  obtain ⟨prim,seed⟩:=JointProjection.remainder rescue dvd
-  let ev (z:K):Equation→+*FX:=eval₂RingHom (graphEval (M.label z)) (atX (F.scalar z))
-  let P:=S.filter fun z=>ev z f=0
-  let E:=S\P
-  have psub:P⊆S:=filter_subset _ _
-  have esub:E⊆S:=sdiff_subset
-  have actual (z) (hz:z∈S):ev z h=0:=by
-    obtain ⟨Q,hQ,hit⟩:=owners z hz
-    simpa [ev,jetAt] using hit (C h) (union.vanishes hQ)
-  have read (z) (q:Equation):ev z q=(q.map (graphEval (M.label z))).eval (atX (F.scalar z)):=by
-    simp [ev,Polynomial.eval_map]
-  have absent z (hz:z∈E):ev z f≠0:=fun zero=>(mem_sdiff.mp hz).2 (mem_filter.mpr ⟨esub hz,zero⟩)
-  have outside z (hz:z∈E):jetAt (C f) (M.label z) (F.scalar z)≠0:=by simpa [jetAt,ev] using absent z hz
-  have cell z (hz:z∈E):ev z e=0:=by
-    have atZ:=actual z (esub hz)
-    rw [eq,map_mul] at atZ
-    exact (mul_eq_zero.mp atZ).resolve_left (absent z hz)
-  have lp:f.natDegree≤h.natDegree:=by omega
-  have le':e.natDegree≤h.natDegree:=by omega
-  have priceP:=JointMarked.owned_count F (psub.trans sub) hi f main.primitive main.separable (lp.trans_lt grade) le_rfl
-    ((Nat.mul_le_mul_right _ (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 lp) 1)).trans_lt smallF) (by
-      intro z hz;rw [←read];exact (mem_filter.mp hz).2)
-  have priceE:=JointMarked.owned_count F (esub.trans sub) hi e prim sep (le'.trans_lt grade) le_rfl
-    ((Nat.mul_le_mul (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 le') 1) seed).trans_lt smallG)
-    (fun z hz=>(read z e).symm.trans (cell z hz))
-  have fit:179730≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]; decide
-  have charged:=regular_equation F (esub.trans sub) enz N gp nonlinear pos width
-    ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) phys dp gap fit tame
-    (fun z hz=>law z (esub hz) (outside z hz)) (fun z hz=>cell z hz)
-    (fun z hz=>regular z (esub hz) (outside z hz))
-  have q:=round_price (bad:=0) (g:=e.natDegree) (v:=K1_14_4.seedDegree e) (r:=G.graphDegree-1) (u:=U)
-    (n:=Fintype.card I) (a:=179730) (d:=degree) (by simpa using charged)
-  simp only [Nat.zero_add] at q
-  have priceBoth:=le_min priceE q
-  refine ⟨_,_,sum,natDegree_le_of_dvd dvd rescue.primitive.ne_zero,seed,?_⟩
-  have part:E.card+P.card=S.card:=card_sdiff_add_card_eq_card psub
-  rw [←part,Nat.add_comm E.card]
-  exact Nat.add_le_add priceP priceBoth
-
-theorem invoice {u del} {M:P1.ModelAt 33755 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179730 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2557)
-    {A B:Finset Surface} {f g h:Equation} (main:ProjectedProduct A f)
-    (rescue:ProjectedProduct B g) (union:ProjectedProduct (A∪B) h)
-    {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
-    {degree U:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179730) (tame:degree<p)
-    (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
-    (grade:h.natDegree<64)
-    (smallF:(2*h.natDegree-1)*K1_14_4.seedDegree f<p)
-    (smallG:(2*h.natDegree-1)*K1_14_4.seedDegree g<p)
-    (owners:∀z∈S,∃Q∈A∪B,∀P∈Q.asIdeal,jetAt P (M.label z) (F.scalar z)=0)
-    (law:∀ z∈S,jetAt (C f) (M.label z) (F.scalar z)≠0 →
-      evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
-      evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N))
-    (regular:∀ z∈S,jetAt (C f) (M.label z) (F.scalar z)≠0 →
-      evaluate (label (M.label z)) (atX (F.scalar z)) (den N)≠0) :
-    ∃ j w:ℕ,f.natDegree+j=h.natDegree ∧ w≤K1_14_4.seedDegree g ∧
-      S.card≤JointMarked.price f.natDegree (K1_14_4.seedDegree f)+
-        min (JointMarked.price j w) (j*seedWeight degree U^2+
-          2*w*seedWeight degree U*ordWeight degree (G.graphDegree-1)) :=
-  by
-    obtain ⟨j,w,sum,_,wid,fee⟩:=invoice_optional F sub hi (Or.inl main) (Or.inl rescue) (Or.inl union)
-      N gp nonlinear pos dp phys gap tame width grade smallF smallG owners law regular
-    exact ⟨j,w,sum,wid,fee⟩
-
-end
-end Research6969.JointRouted
-end Z6969Source0551
-
--- Source: Research6969.JointLedger
-section Z6969Source0552
-set_option autoImplicit true
-namespace Research6969.JointLedger
-noncomputable section
-open K1 (p I)
-open JointMarked (price)
-open JointRouted (seedWeight ordWeight)
-
-structure Book where
-  fee : ℕ
-  seedMass : ℕ
-  ordinateCredit : ℕ
-  seedCredit : ℕ
-
-def coefficient (e:ℕ):ℕ:=(Near6969FactorPrice.rate (max 3 e)+2*e-1)*p
-def markedDebit (b:Book) (e:ℕ) : ℕ :=
-  if e=0 then 0 else (coefficient e-b.seedCredit)*b.seedMass+(max 3 e-1)*e
-def graphDebit (b:Book) (e x y:ℕ) : ℕ :=
-  e*x^2+(2*x*y-b.seedCredit)*b.seedMass
-
-private theorem with_credit (rate credit v cap:ℕ) (room:v≤cap):
-    rate*v≤credit*v+(rate-credit)*cap := by
-  have h:rate≤credit+(rate-credit):=by omega
-  exact (Nat.mul_le_mul_right v h).trans (by rw [Nat.add_mul]; exact Nat.add_le_add_left (Nat.mul_le_mul_left _ room) _)
-
-theorem marked_le (b:Book) (e v:ℕ) (room:v≤b.seedMass):
-    price e v≤b.seedCredit*v+markedDebit b e := by
-  by_cases zero:e=0
-  · simp [zero,price,markedDebit]
-  · simp only [price,markedDebit,ite_eq_right zero]
-    rw [←Nat.mul_assoc]
-    exact (Nat.add_le_add_right (with_credit (coefficient e) b.seedCredit v b.seedMass room) _).trans_eq (Nat.add_assoc ..)
-
-theorem graph_le (b:Book) (e v x y:ℕ) (room:v≤b.seedMass) :
-    e*x^2+2*v*x*y≤b.seedCredit*v+graphDebit b e x y := by
-  have pay:=with_credit (2*x*y) b.seedCredit v b.seedMass room
-  rw [show 2*v*x*y=(2*x*y)*v by ring]
-  unfold graphDebit
-  omega
-
-def Pass (main rescue:Book) (x y limit i j:ℕ):Prop :=
-  main.fee+rescue.fee+markedDebit main i+min (markedDebit rescue j) (graphDebit rescue j x y)
-    ≤limit+main.ordinateCredit*i+rescue.ordinateCredit*j
-
-instance (main rescue:Book) (x y limit i j:ℕ) : Decidable (Pass main rescue x y limit i j) := by
-  unfold Pass
-  infer_instance
-
-/-- The same two credits are consumed by both sides of the minimum on
-the exclusive rescue equation. Each surviving degree enters its own bill once. -/
-theorem consume (main rescue:Book) {total paid surviving i j v w x y limit:ℕ}
-    (cover:total≤surviving+paid)
-    (paidPrefix:paid+main.ordinateCredit*i+main.seedCredit*v+rescue.ordinateCredit*j+rescue.seedCredit*w≤main.fee+rescue.fee)
-    (routed:surviving≤price i v+min (price j w) (j*x^2+2*w*x*y))
-    (mainCap:v≤main.seedMass) (rescueCap:w≤rescue.seedMass) (done:Pass main rescue x y limit i j) :
-    total≤limit := by
-  have mp:=marked_le main i v mainCap
-  have ep:=marked_le rescue j w rescueCap
-  have gp:=graph_le rescue j w x y rescueCap
-  have mn:=min_le_min ep gp
-  rw [Nat.add_min_add_left] at mn
-  unfold Pass at done
-  omega
-
-end
-end Research6969.JointLedger
-end Z6969Source0552
-
--- Source: Research6969.GradeTable
-section Z6969Source0553
-set_option autoImplicit true
-namespace Research6969.GradeTable
-open JointLedger
-
-def first (test:ℕ→Bool):ℕ→Bool
-  | 0=>true
-  | n+1=>test n && first test n
-
-theorem entry {f:ℕ→Bool} {n:ℕ} (ok:first f n=true) {i:ℕ} (hi:i<n):f i=true:=by
-  induction n with
-  | zero=>omega
-  | succ n ih=>
-    have hs:=Bool.and_eq_true_iff.mp ok
-    by_cases same:i=n
-    · simpa [same] using hs.1
-    · exact ih hs.2 (by omega)
-
-def check (m r:Book) (x y limit n:ℕ):Bool :=
-  first (fun i=>first (fun j=>decide (Pass m r x y limit i j)) (n+1-i)) (n+1)
-
-theorem checked {m r:Book} {x y limit n:ℕ} (ok:check m r x y limit n=true) :
-    ∀ i j:Fin (n+1),i.val+j.val≤n→Pass m r x y limit i.val j.val:=by
-  intro i j sum
-  let f:=fun i=>first (fun j=>decide (Pass m r x y limit i j)) (n+1-i)
-  have row:=entry (show first f (n+1)=true from ok) i.isLt
-  exact of_decide_eq_true (entry row (show j.val<n+1-i.val by omega))
-
-end Research6969.GradeTable
-end Z6969Source0553
-
--- Source: Research6969.JointSmallCertificates
-section Z6969Source0554
-set_option autoImplicit true
-namespace Research6969.SmallCertificates
-open JointLedger
-open JointRouted (seedWeight ordWeight)
-set_option maxRecDepth 10000
-set_option maxHeartbeats 1500000
-
-abbrev primary1 : Book := ⟨205786607349302799,5503,126979896095280,1816676828996⟩
-abbrev rescue1 : Book := ⟨34856458124440570,24839,206646633540,208389551481⟩
-theorem seed_price1 : seedWeight 133482 1=389383 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill1 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary1 rescue1 389383 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary2 : Book := ⟨203627057392393535,5458,126881882836380,1816710589896⟩
-abbrev rescue2 : Book := ⟨33043478944012779,21876,413291143800,215369846589⟩
-theorem seed_price2 : seedWeight 133482 2=778762 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill2 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary2 rescue2 778762 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary3 : Book := ⟨202030739200029160,5429,126684668343420,1816777241024⟩
-abbrev rescue3 : Book := ⟨31080831599657387,20959,619935654060,216390639020⟩
-theorem seed_price3 : seedWeight 133482 3=1168140 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill3 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary3 rescue3 1168140 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary4 : Book := ⟨200511084029632841,5388,126469137375540,1816850271928⟩
-abbrev rescue4 : Book := ⟨29203605066442791,20046,826579633500,217412440380⟩
-theorem seed_price4 : seedWeight 133482 4=1557519 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill4 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary4 rescue4 1557519 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary5 : Book := ⟨199176348375005480,5350,126245256078240,1816926490928⟩
-abbrev rescue5 : Book := ⟨27507301354127021,17929,1033224143760,218435218305⟩
-theorem seed_price5 : seedWeight 133482 5=1946897 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill5 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary5 rescue5 1946897 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary6 : Book := ⟨197589459237142777,5312,126021374780940,1817002709928⟩
-abbrev rescue6 : Book := ⟨25709075698271047,17082,1239868654020,219459008444⟩
-theorem seed_price6 : seedWeight 133482 6=2336276 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill6 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary6 rescue6 2336276 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary7 : Book := ⟨196411447952779468,5274,125801717218380,1817077186896⟩
-abbrev rescue7 : Book := ⟨26081428904694984,16728,1446513164280,220786655515⟩
-theorem seed_price7 : seedWeight 133482 7=2725655 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill7 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary7 rescue7 2725655 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary8 : Book := ⟨195199211400478228,5237,125582060186640,1817151668048⟩
-abbrev rescue8 : Book := ⟨22562095260867864,16463,1653157143720,221547035032⟩
-theorem seed_price8 : seedWeight 133482 8=3115033 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill8 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary8 rescue8 3115033 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary9 : Book := ⟨193333885834127928,5200,125364515287680,1817225811096⟩
-abbrev rescue9 : Book := ⟨22436662858301116,16521,1859801653980,223132847495⟩
-theorem seed_price9 : seedWeight 133482 9=3504412 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill9 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary9 rescue9 3504412 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary10 : Book := ⟨191993281415171292,5164,125149081990680,1817299081036⟩
-abbrev rescue10 : Book := ⟨19762041271603195,14832,2066446164240,225057901428⟩
-theorem seed_price10 : seedWeight 133482 10=3893790 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill10 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary10 rescue10 3893790 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary11 : Book := ⟨191210590053437783,5128,124935761357280,1817371486236⟩
-abbrev rescue11 : Book := ⟨19513314941434316,13578,2273090674500,228059351000⟩
-theorem seed_price11 : seedWeight 133482 11=4283169 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill11 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary11 rescue11 4283169 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary12 : Book := ⟨189920062983760142,5092,124722440193060,1817443887252⟩
-abbrev rescue12 : Book := ⟨17511042678032626,12216,2479734653940,230005811000⟩
-theorem seed_price12 : seedWeight 133482 12=4672547 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill12 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary12 rescue12 4672547 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary13 : Book := ⟨188702832136578163,5056,124511231692440,1817515423528⟩
-abbrev rescue13 : Book := ⟨15289619798520233,12070,2686379164200,230580796490⟩
-theorem seed_price13 : seedWeight 133482 13=5061926 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill13 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary13 rescue13 5061926 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary14 : Book := ⟨186699331201095497,5028,124287098786460,1817591782592⟩
-abbrev rescue14 : Book := ⟨14871135711312628,10854,2893023674460,233898741000⟩
-theorem seed_price14 : seedWeight 133482 14=5451305 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill14 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary14 rescue14 5451305 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary15 : Book := ⟨186340940017700043,4992,124198287823080,1817621639236⟩
-abbrev rescue15 : Book := ⟨13114889771632282,9781,3099668184720,235845206000⟩
-theorem seed_price15 : seedWeight 133482 15=5840683 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill15 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary15 rescue15 5840683 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary16 : Book := ⟨185248783257479838,4956,124136252482140,1817642785728⟩
-abbrev rescue16 : Book := ⟨11570820812603638,8833,3306312164160,237791666000⟩
-theorem seed_price16 : seedWeight 133482 16=6230062 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill16 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary16 rescue16 6230062 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary17 : Book := ⟨182998256555064463,4921,124074217672020,1817663936404⟩
-abbrev rescue17 : Book := ⟨10978694466497497,7996,3512956674420,239738131000⟩
-theorem seed_price17 : seedWeight 133482 17=6619440 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill17 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary17 rescue17 6619440 389386 274779381266040419 i.val j.val := by decide +kernel
-
-abbrev primary18 : Book := ⟨182731348849387046,4886,124013461076460,1817684545752⟩
-abbrev rescue18 : Book := ⟨9264026684615287,7257,3719601184680,241684596000⟩
-theorem seed_price18 : seedWeight 133482 18=7008819 := by
-  rw [Research6969.JointRouted.seedWeight_eq]
-theorem bill18 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary18 rescue18 7008819 389386 274779381266040419 i.val j.val := by decide +kernel
-
-theorem ordinate_price : ordWeight 133482 1=389386 := by
-  unfold ordWeight MarkedAdaptive.price
-  rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18)]
-  decide +kernel
-end Research6969.SmallCertificates
-end Z6969Source0554
-
--- Source: Research6969.ExtendedJointBills
-section Z6969Source0555
-set_option autoImplicit true
-namespace Research6969.ExtendedJointBills
-open JointLedger
-set_option maxHeartbeats 0
-set_option maxRecDepth 10000
-
-theorem bill1:∀ i j:Fin 22,i.val+j.val≤21→Pass SmallCertificates.primary1 SmallCertificates.rescue1 389383 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=21) (by decide +kernel)
-
-theorem bill2:∀ i j:Fin 23,i.val+j.val≤22→Pass SmallCertificates.primary2 SmallCertificates.rescue2 778762 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=22) (by decide +kernel)
-
-theorem bill3:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary3 SmallCertificates.rescue3 1168140 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=23) (by decide +kernel)
-
-theorem bill4:∀ i j:Fin 24,i.val+j.val≤23→Pass SmallCertificates.primary4 SmallCertificates.rescue4 1557519 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=23) (by decide +kernel)
-
-theorem bill5:∀ i j:Fin 25,i.val+j.val≤24→Pass SmallCertificates.primary5 SmallCertificates.rescue5 1946897 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=24) (by decide +kernel)
-
-theorem bill6:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary6 SmallCertificates.rescue6 2336276 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=25) (by decide +kernel)
-
-theorem bill7:∀ i j:Fin 26,i.val+j.val≤25→Pass SmallCertificates.primary7 SmallCertificates.rescue7 2725655 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=25) (by decide +kernel)
-
-theorem bill8:∀ i j:Fin 27,i.val+j.val≤26→Pass SmallCertificates.primary8 SmallCertificates.rescue8 3115033 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=26) (by decide +kernel)
-
-theorem bill9:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary9 SmallCertificates.rescue9 3504412 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=27) (by decide +kernel)
-
-theorem bill10:∀ i j:Fin 28,i.val+j.val≤27→Pass SmallCertificates.primary10 SmallCertificates.rescue10 3893790 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=27) (by decide +kernel)
-
-theorem bill11:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary11 SmallCertificates.rescue11 4283169 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=28) (by decide +kernel)
-
-theorem bill12:∀ i j:Fin 29,i.val+j.val≤28→Pass SmallCertificates.primary12 SmallCertificates.rescue12 4672547 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=28) (by decide +kernel)
-
-theorem bill13:∀ i j:Fin 30,i.val+j.val≤29→Pass SmallCertificates.primary13 SmallCertificates.rescue13 5061926 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=29) (by decide +kernel)
-
-theorem bill14:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary14 SmallCertificates.rescue14 5451305 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=30) (by decide +kernel)
-
-theorem bill15:∀ i j:Fin 31,i.val+j.val≤30→Pass SmallCertificates.primary15 SmallCertificates.rescue15 5840683 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=30) (by decide +kernel)
-
-theorem bill16:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary16 SmallCertificates.rescue16 6230062 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=31) (by decide +kernel)
-
-theorem bill17:∀ i j:Fin 32,i.val+j.val≤31→Pass SmallCertificates.primary17 SmallCertificates.rescue17 6619440 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=31) (by decide +kernel)
-
-theorem bill18:∀ i j:Fin 33,i.val+j.val≤32→Pass SmallCertificates.primary18 SmallCertificates.rescue18 7008819 389386 274779381266040419 i.val j.val:=by
-  exact GradeTable.checked (n:=32) (by decide +kernel)
-
-end Research6969.ExtendedJointBills
-end Z6969Source0555
-
-end Merged_Z6969Pack0534
-
-end Merged_Z6969Pack0534
-
--- merge9 module Z6969Pack0559
-section Merged_Z6969Pack0559
 
 set_option Elab.async false
 
@@ -1203,15 +19,15 @@ private theorem pole144 : momentEstimate 665 149 = 5571898574 := _root_.ZMom.mom
 theorem rank144 (u : ℕ) : P3_7_1.BankOK (bank144 u) :=
   P3_7_1.checked (bank144 u) (m:=480) (B:=665) (J:=149) (N:=3425114521600) (M:=5571898574) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole144
-theorem free144_0 : TransitionSources.Free 2314 30 (bank144 4704) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank144 4704)) 2314 = 553866487513365 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank144 4704)) 2315 = 804133959218775 := by decide +kernel
+theorem free144_0 : TransitionSources.Free 2357 30 (bank144 4704) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank144 4704)) 2357 = 2357133797065995 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank144 4704)) 2358 = 2607401268771405 := by decide +kernel
   refine ⟨rank144 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free144_1 : TransitionSources.Free 2412 30 (bank144 3940) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank144 3940)) 2412 = 399846584515959 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank144 3940)) 2413 = 568313245732141 := by decide +kernel
+theorem free144_1 : TransitionSources.Free 2455 30 (bank144 3940) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank144 3940)) 2455 = 1358498771519785 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank144 3940)) 2456 = 1526965432735967 := by decide +kernel
   refine ⟨rank144 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1219,15 +35,15 @@ private theorem pole145 : momentEstimate 670 149 = 5707728199 := _root_.ZMom.mom
 theorem rank145 (u : ℕ) : P3_7_1.BankOK (bank145 u) :=
   P3_7_1.checked (bank145 u) (m:=483) (B:=670) (J:=149) (N:=3473185177600) (M:=5707728199) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole145
-theorem free145_0 : TransitionSources.Free 2314 41 (bank145 7920) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank145 7920)) 2314 = 1572029925122138 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank145 7920)) 2315 = 2292010749683080 := by decide +kernel
+theorem free145_0 : TransitionSources.Free 2357 41 (bank145 7920) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank145 7920)) 2357 = 6768747518039569 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank145 7920)) 2358 = 7488728342600511 := by decide +kernel
   refine ⟨rank145 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free145_1 : TransitionSources.Free 2412 41 (bank145 5985) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank145 5985)) 2412 = 937213286951514 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank145 5985)) 2413 = 1331721525937586 := by decide +kernel
+theorem free145_1 : TransitionSources.Free 2455 41 (bank145 5985) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank145 5985)) 2455 = 3187485570228785 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank145 5985)) 2456 = 3581993809214857 := by decide +kernel
   refine ⟨rank145 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1239,21 +55,21 @@ private theorem pole147 : momentEstimate 740 166 = 8540674317 := _root_.ZMom.mom
 theorem rank147 (u : ℕ) : P3_7_1.BankOK (bank147 u) :=
   P3_7_1.checked (bank147 u) (m:=534) (B:=740) (J:=166) (N:=4716471779328) (M:=8540674317) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole147
-theorem free147_0 : TransitionSources.Free 2314 40 (bank147 6388) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2314 = 1283120435207421 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2315 = 1913609837992320 := by decide +kernel
+theorem free147_0 : TransitionSources.Free 2357 40 (bank147 6388) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2357 = 5635804209916698 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2358 = 6266293612701597 := by decide +kernel
   refine ⟨rank147 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free147_1 : TransitionSources.Free 2412 40 (bank147 5174) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 5174)) 2412 = 874243960569900 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 5174)) 2413 = 1271115002988450 := by decide +kernel
+theorem free147_1 : TransitionSources.Free 2455 40 (bank147 5174) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 5174)) 2455 = 3007909627995150 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 5174)) 2456 = 3404780670413700 := by decide +kernel
   refine ⟨rank147 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free147_2 : TransitionSources.Free 2412 40 (bank147 6388) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2412 = 63071081908127523 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2413 = 63701571310912422 := by decide +kernel
+theorem free147_2 : TransitionSources.Free 2455 40 (bank147 6388) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2455 = 67423765682836800 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank147 6388)) 2456 = 68054255085621699 := by decide +kernel
   refine ⟨rank147 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1261,15 +77,15 @@ private theorem pole148 : momentEstimate 741 166 = 8577852024 := _root_.ZMom.mom
 theorem rank148 (u : ℕ) : P3_7_1.BankOK (bank148 u) :=
   P3_7_1.checked (bank148 u) (m:=534) (B:=741) (J:=166) (N:=4716471779328) (M:=8577852024) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole148
-theorem free148_0 : TransitionSources.Free 2314 41 (bank148 6656) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2314 = 1409218078422861 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2315 = 2095549548657033 := by decide +kernel
+theorem free148_0 : TransitionSources.Free 2357 41 (bank148 6656) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2357 = 6176377987220343 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2358 = 6862709457454515 := by decide +kernel
   refine ⟨rank148 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free148_1 : TransitionSources.Free 2412 41 (bank148 5351) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank148 5351)) 2412 = 979148024281572 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank148 5351)) 2413 = 1404785478998484 := by decide +kernel
+theorem free148_1 : TransitionSources.Free 2455 41 (bank148 5351) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank148 5351)) 2455 = 3286711354617324 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank148 5351)) 2456 = 3712348809334236 := by decide +kernel
   refine ⟨rank148 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1277,15 +93,15 @@ private theorem pole149 : momentEstimate 751 169 = 9080555850 := _root_.ZMom.mom
 theorem rank149 (u : ℕ) : P3_7_1.BankOK (bank149 u) :=
   P3_7_1.checked (bank149 u) (m:=542) (B:=751) (J:=169) (N:=4942312243200) (M:=9080555850) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole149
-theorem free149_0 : TransitionSources.Free 2314 40 (bank149 6281) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank149 6281)) 2314 = 1278000122794425 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank149 6281)) 2315 = 1916235729111465 := by decide +kernel
+theorem free149_0 : TransitionSources.Free 2357 40 (bank149 6281) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank149 6281)) 2357 = 5660603416035495 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank149 6281)) 2358 = 6298839022352535 := by decide +kernel
   refine ⟨rank149 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free149_1 : TransitionSources.Free 2412 40 (bank149 5119) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank149 5119)) 2412 = 919520643110400 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank149 5119)) 2413 = 1326299204851200 := by decide +kernel
+theorem free149_1 : TransitionSources.Free 2455 40 (bank149 5119) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank149 5119)) 2455 = 3091384893196800 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank149 5119)) 2456 = 3498163454937600 := by decide +kernel
   refine ⟨rank149 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1293,15 +109,15 @@ private theorem pole150 : momentEstimate 755 169 = 9237048500 := _root_.ZMom.mom
 theorem rank150 (u : ℕ) : P3_7_1.BankOK (bank150 u) :=
   P3_7_1.checked (bank150 u) (m:=544) (B:=755) (J:=169) (N:=4983222435840) (M:=9237048500) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole150
-theorem free150_0 : TransitionSources.Free 2314 41 (bank150 6517) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank150 6517)) 2314 = 1390581399572395 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank150 6517)) 2315 = 2084953562910545 := by decide +kernel
+theorem free150_0 : TransitionSources.Free 2357 41 (bank150 6517) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank150 6517)) 2357 = 6180983013053165 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank150 6517)) 2358 = 6875355176391315 := by decide +kernel
   refine ⟨rank150 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free150_1 : TransitionSources.Free 2412 41 (bank150 5281) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank150 5281)) 2412 = 977562030528585 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank150 5281)) 2413 = 1415072550488035 := by decide +kernel
+theorem free150_1 : TransitionSources.Free 2455 41 (bank150 5281) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank150 5281)) 2455 = 3327989258474695 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank150 5281)) 2456 = 3765499778434145 := by decide +kernel
   refine ⟨rank150 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1309,15 +125,15 @@ private theorem pole151 : momentEstimate 765 172 = 9768274947 := _root_.ZMom.mom
 theorem rank151 (u : ℕ) : P3_7_1.BankOK (bank151 u) :=
   P3_7_1.checked (bank151 u) (m:=552) (B:=765) (J:=172) (N:=5217441021952) (M:=9768274947) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole151
-theorem free151_0 : TransitionSources.Free 2314 40 (bank151 6174) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank151 6174)) 2314 = 1303947501873900 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank151 6174)) 2315 = 1954223533286050 := by decide +kernel
+theorem free151_0 : TransitionSources.Free 2357 40 (bank151 6174) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank151 6174)) 2357 = 5739066283508350 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank151 6174)) 2358 = 6389342314920500 := by decide +kernel
   refine ⟨rank151 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free151_1 : TransitionSources.Free 2412 40 (bank151 5065) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank151 5065)) 2412 = 905420281769577 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank151 5065)) 2413 = 1325341226372652 := by decide +kernel
+theorem free151_1 : TransitionSources.Free 2455 40 (bank151 5065) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank151 5065)) 2455 = 3126447683106282 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank151 5065)) 2456 = 3546368627709357 := by decide +kernel
   refine ⟨rank151 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1325,15 +141,15 @@ private theorem pole152 : momentEstimate 769 173 = 9978111377 := _root_.ZMom.mom
 theorem rank152 (u : ℕ) : P3_7_1.BankOK (bank152 u) :=
   P3_7_1.checked (bank152 u) (m:=555) (B:=769) (J:=173) (N:=5304235851776) (M:=9978111377) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole152
-theorem free152_0 : TransitionSources.Free 2314 41 (bank152 6378) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank152 6378)) 2314 = 1377638514686986 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank152 6378)) 2315 = 2082616511333300 := by decide +kernel
+theorem free152_0 : TransitionSources.Free 2357 41 (bank152 6378) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank152 6378)) 2357 = 6171870628970438 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank152 6378)) 2358 = 6876848625616752 := by decide +kernel
   refine ⟨rank152 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free152_1 : TransitionSources.Free 2412 41 (bank152 5208) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank152 5208)) 2412 = 1008236014396143 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank152 5208)) 2413 = 1459277173015117 := by decide +kernel
+theorem free152_1 : TransitionSources.Free 2455 41 (bank152 5208) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank152 5208)) 2455 = 3385479305161300 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank152 5208)) 2456 = 3836520463780274 := by decide +kernel
   refine ⟨rank152 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1341,15 +157,15 @@ private theorem pole153 : momentEstimate 769 174 = 10022613078 := _root_.ZMom.mo
 theorem rank153 (u : ℕ) : P3_7_1.BankOK (bank153 u) :=
   P3_7_1.checked (bank153 u) (m:=555) (B:=769) (J:=174) (N:=5327303475200) (M:=10022613078) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole153
-theorem free153_0 : TransitionSources.Free 2314 41 (bank153 6368) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank153 6368)) 2314 = 1384909390465029 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank153 6368)) 2315 = 2091621964900215 := by decide +kernel
+theorem free153_0 : TransitionSources.Free 2357 41 (bank153 6368) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank153 6368)) 2357 = 6206182116904902 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank153 6368)) 2358 = 6912894691340088 := by decide +kernel
   refine ⟨rank153 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free153_1 : TransitionSources.Free 2412 41 (bank153 5200) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank153 5200)) 2412 = 1001866181124753 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank153 5200)) 2413 = 1454041205349747 := by decide +kernel
+theorem free153_1 : TransitionSources.Free 2455 41 (bank153 5200) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank153 5200)) 2455 = 3395071901633370 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank153 5200)) 2456 = 3847246925858364 := by decide +kernel
   refine ⟨rank153 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1373,15 +189,15 @@ private theorem pole158 : momentEstimate 780 179 = 10723114255 := _root_.ZMom.mo
 theorem rank158 (u : ℕ) : P3_7_1.BankOK (bank158 u) :=
   P3_7_1.checked (bank158 u) (m:=563) (B:=780) (J:=179) (N:=5619261112320) (M:=10723114255) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole158
-theorem free158_0 : TransitionSources.Free 2314 65 (bank158 51722) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank158 51722)) 2314 = 98083957134090060 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank158 51722)) 2315 = 147390091153035570 := by decide +kernel
+theorem free158_0 : TransitionSources.Free 2357 65 (bank158 51722) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank158 51722)) 2357 = 437212534520383650 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank158 51722)) 2358 = 486518668539329160 := by decide +kernel
   refine ⟨rank158 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free158_1 : TransitionSources.Free 2412 65 (bank158 18445) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank158 18445)) 2412 = 13177722499784280 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank158 18445)) 2413 = 19194447571701260 := by decide +kernel
+theorem free158_1 : TransitionSources.Free 2455 65 (bank158 18445) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank158 18445)) 2455 = 45367465610717630 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank158 18445)) 2456 = 51384190682634610 := by decide +kernel
   refine ⟨rank158 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1389,15 +205,15 @@ private theorem pole159 : momentEstimate 781 175 = 10581248240 := _root_.ZMom.mo
 theorem rank159 (u : ℕ) : P3_7_1.BankOK (bank159 u) :=
   P3_7_1.checked (bank159 u) (m:=563) (B:=781) (J:=175) (N:=5524531707904) (M:=10581248240) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole159
-theorem free159_0 : TransitionSources.Free 2314 40 (bank159 6076) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank159 6076)) 2314 = 1295631553461352 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank159 6076)) 2315 = 1962509254421000 := by decide +kernel
+theorem free159_0 : TransitionSources.Free 2357 40 (bank159 6076) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank159 6076)) 2357 = 5824168750707104 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank159 6076)) 2358 = 6491046451666752 := by decide +kernel
   refine ⟨rank159 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free159_1 : TransitionSources.Free 2412 40 (bank159 5020) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank159 5020)) 2412 = 971904420637992 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank159 5020)) 2413 = 1408707080918728 := by decide +kernel
+theorem free159_1 : TransitionSources.Free 2455 40 (bank159 5020) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank159 5020)) 2455 = 3269612538402016 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank159 5020)) 2456 = 3706415198682752 := by decide +kernel
   refine ⟨rank159 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1405,15 +221,15 @@ private theorem pole160 : momentEstimate 786 178 = 10943454095 := _root_.ZMom.mo
 theorem rank160 (u : ℕ) : P3_7_1.BankOK (bank160 u) :=
   P3_7_1.checked (bank160 u) (m:=568) (B:=786) (J:=178) (N:=5707573493760) (M:=10943454095) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole160
-theorem free160_0 : TransitionSources.Free 2314 65 (bank160 43523) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank160 43523)) 2314 = 67279153645861560 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank160 43523)) 2315 = 102490965176535000 := by decide +kernel
+theorem free160_0 : TransitionSources.Free 2357 65 (bank160 43523) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank160 43523)) 2357 = 304219203991892280 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank160 43523)) 2358 = 339431015522565720 := by decide +kernel
   refine ⟨rank160 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free160_1 : TransitionSources.Free 2412 65 (bank160 17407) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank160 17407)) 2412 = 11386934697105408 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank160 17407)) 2413 = 16791370065369088 := by decide +kernel
+theorem free160_1 : TransitionSources.Free 2455 65 (bank160 17407) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank160 17407)) 2455 = 39461316658591744 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank160 17407)) 2456 = 44865752026855424 := by decide +kernel
   refine ⟨rank160 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1421,15 +237,15 @@ private theorem pole161 : momentEstimate 787 177 = 10940615189 := _root_.ZMom.mo
 theorem rank161 (u : ℕ) : P3_7_1.BankOK (bank161 u) :=
   P3_7_1.checked (bank161 u) (m:=568) (B:=787) (J:=177) (N:=5683410108416) (M:=10940615189) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole161
-theorem free161_0 : TransitionSources.Free 2314 41 (bank161 6246) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank161 6246)) 2314 = 1400592373959048 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank161 6246)) 2315 = 2123755111435850 := by decide +kernel
+theorem free161_0 : TransitionSources.Free 2357 41 (bank161 6246) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank161 6246)) 2357 = 6272997502918398 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank161 6246)) 2358 = 6996160240395200 := by decide +kernel
   refine ⟨rank161 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free161_1 : TransitionSources.Free 2412 41 (bank161 5142) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank161 5142)) 2412 = 1023759980445604 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank161 5142)) 2413 = 1494038938179126 := by decide +kernel
+theorem free161_1 : TransitionSources.Free 2455 41 (bank161 5142) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank161 5142)) 2455 = 3471265248084298 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank161 5142)) 2456 = 3941544205817820 := by decide +kernel
   refine ⟨rank161 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1481,56 +297,56 @@ private def helperRequest (test : HelperTest) : Request :=
 private abbrev compressedSurplus (h : ℕ) (test : HelperTest) : ℤ :=
   value (helperRequest test) h
 
-private theorem compressedSurplus_eq (h : ℕ) (test : HelperTest) (hi : h ≤ 2315) :
-    compressedSurplus h test = surplus (bankAt test.cap) 179730 h 10 test.slope test.excess test.seed :=
+private theorem compressedSurplus_eq (h : ℕ) (test : HelperTest) (hi : h ≤ 2358) :
+    compressedSurplus h test = surplus (bankAt test.cap) 179711 h 10 test.slope test.excess test.seed :=
   value_eq (helperRequest test) h (by cases test <;> decide)
     (by change 170 < 131071 - h; omega)
 
-private theorem twoSlopes_first : compressedSurplus 2314 .twoSlopes = 3434011552521952 := by decide +kernel
-private theorem twoSlopes_next : compressedSurplus 2315 .twoSlopes = 5156731638383558 := by decide +kernel
-private theorem seedBoundary_first : compressedSurplus 2314 .seedBoundary = 20467603127518077 := by decide +kernel
-private theorem seedBoundary_next : compressedSurplus 2315 .seedBoundary = 22197436231097673 := by decide +kernel
-private theorem mixedBoundary_first : compressedSurplus 2314 .mixedBoundary = 18367732056534912 := by decide +kernel
-private theorem mixedBoundary_next : compressedSurplus 2315 .mixedBoundary = 20096905781335158 := by decide +kernel
-private theorem jetBoundary_first : compressedSurplus 2314 .jetBoundary = 92550435822446432 := by decide +kernel
-private theorem jetBoundary_next : compressedSurplus 2315 .jetBoundary = 94311667759764358 := by decide +kernel
+private theorem twoSlopes_first : compressedSurplus 2357 .twoSlopes = 15263616057446018 := by decide +kernel
+private theorem twoSlopes_next : compressedSurplus 2358 .twoSlopes = 16986336143307624 := by decide +kernel
+private theorem seedBoundary_first : compressedSurplus 2357 .seedBoundary = 32608328547750660 := by decide +kernel
+private theorem seedBoundary_next : compressedSurplus 2358 .seedBoundary = 34338198296473578 := by decide +kernel
+private theorem mixedBoundary_first : compressedSurplus 2357 .mixedBoundary = 30474843035820498 := by decide +kernel
+private theorem mixedBoundary_next : compressedSurplus 2358 .mixedBoundary = 32204016760620744 := by decide +kernel
+private theorem jetBoundary_first : compressedSurplus 2357 .jetBoundary = 106036049939992258 := by decide +kernel
+private theorem jetBoundary_next : compressedSurplus 2358 .jetBoundary = 107797281877310184 := by decide +kernel
 
-theorem helper_surplus (test : HelperTest) {h : ℕ} (lo : 2314≤h) (hi : h≤33755) :
-    debit h (bankAt test.cap) < gain (bankAt test.cap).shape 179730 h 10 test.slope test.excess test.seed := by
-  apply surplus_positive _ _ 2314 _ _ _ _ _ lo (by omega)
+theorem helper_surplus (test : HelperTest) {h : ℕ} (lo : 2357≤h) (hi : h≤33793) :
+    debit h (bankAt test.cap) < gain (bankAt test.cap).shape 179711 h 10 test.slope test.excess test.seed := by
+  apply surplus_positive _ _ 2357 _ _ _ _ _ lo (by omega)
   · rw [← compressedSurplus_eq _ _ (by decide)]
     cases test
     · rw [twoSlopes_first]; decide
     · rw [seedBoundary_first]; decide
     · rw [mixedBoundary_first]; decide
     · rw [jetBoundary_first]; decide
-  · change surplus (bankAt test.cap) 179730 2314 10 test.slope test.excess test.seed ≤
-      surplus (bankAt test.cap) 179730 2315 10 test.slope test.excess test.seed
-    rw [← compressedSurplus_eq 2314 test (by decide), ← compressedSurplus_eq 2315 test (by decide)]
+  · change surplus (bankAt test.cap) 179711 2357 10 test.slope test.excess test.seed ≤
+      surplus (bankAt test.cap) 179711 2358 10 test.slope test.excess test.seed
+    rw [← compressedSurplus_eq 2357 test (by decide), ← compressedSurplus_eq 2358 test (by decide)]
     cases test
     · rw [twoSlopes_first, twoSlopes_next]; decide
     · rw [seedBoundary_first, seedBoundary_next]; decide
     · rw [mixedBoundary_first, mixedBoundary_next]; decide
     · rw [jetBoundary_first, jetBoundary_next]; decide
-theorem helper_width {h : ℕ} (lo : 2314≤h) (hi : h≤33755) :
-    WidthGuard helperBank 179730 h 10 :=
-  width_at_height _ _ 2314 _ _ lo (by omega) (by decide) (by unfold WidthGuard; decide +kernel)
-def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape 179730 h 10-1
+theorem helper_width {h : ℕ} (lo : 2357≤h) (hi : h≤33793) :
+    WidthGuard helperBank 179711 h 10 :=
+  width_at_height _ _ 2357 _ _ lo (by omega) (by decide) (by unfold WidthGuard; decide +kernel)
+def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape 179711 h 10-1
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2314≤h) (hi : h≤33755) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 2357≤h) (hi : h≤33793) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬ G∣Q := by
-  obtain ⟨Q,inside,avoids⟩ := crt_avoiding_row Crt word (bankAt test.cap) 179730 10 test.slope test.excess test.seed
+  obtain ⟨Q,inside,avoids⟩ := crt_avoiding_row Crt word (bankAt test.cap) 179711 10 test.slope test.excess test.seed
     (by omega) (by omega) (by cases test <;> decide)
     (checked test.cap).nodes (checked test.cap).moment.1 (checked test.cap).moment.2
     (by cases test <;> decide) (helper_width lo hi) (helper_surplus test lo hi) irr seeded slope seed excess
   exact ⟨Q, K1_14_1.evaluated_mono Crt word (s:=(bankAt test.cap).shape) (s':=helperBank.shape)
     rfl rfl rfl (by cases test <;> decide) le_rfl inside, avoids⟩
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2314≤h) (hi : h≤33755) :
+    (lo : 2357≤h) (hi : h≤33793) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
-  have sup := crt_supply Crt word helperBank 179730 10 2 0 1 (by omega) (by omega) (by decide)
+  have sup := crt_supply Crt word helperBank 179711 10 2 0 1 (by omega) (by omega) (by decide)
     helper_bank_checked.nodes helper_bank_checked.moment.1 helper_bank_checked.moment.2
     (helper_width lo hi) (helper_surplus .twoSlopes lo hi)
   exact nonzero_of_supply Crt word helperBank.shape _ (lt_of_le_of_lt (Nat.zero_le _) sup)
@@ -1541,7 +357,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   have cap := (jetDegree_le G _).1 le_rfl _ _ coeff
   omega
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2314≤h) (hi : h≤33755) {G : Jet} (irr : Irreducible G)
+    (lo : 2357≤h) (hi : h≤33793) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -1570,12 +386,12 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     exact not_test .mixedBoundary (by change 1≤G.natDegree; omega) (by change 57≤seedDegree G; omega)
       (by change G.natDegree+1≤jetDegree G; omega)
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2314≤h) (hi : h≤33755) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 2357≤h) (hi : h≤33793) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
     (allH : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), H∣Q) : False := by
-  have supply := crt_supply Crt word helperBank 179730 10 2 0 1 (by omega) (by omega) (by decide)
+  have supply := crt_supply Crt word helperBank 179711 10 2 0 1 (by omega) (by omega) (by decide)
     helper_bank_checked.nodes helper_bank_checked.moment.1 helper_bank_checked.moment.2
     (helper_width lo hi) (helper_surplus .twoSlopes lo hi)
   obtain ⟨P,hP,np⟩ := helper_nonzero Crt word lo hi
@@ -1583,7 +399,7 @@ theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I
     by_cases zero : ((P.coeff j).coeff i)=0
     · simp [zero]
     · exact (evaluated_shape Crt word hP j i zero).2.2
-  exact HelperPrefix.not_two_common helperBank.shape h (cutoffCount helperBank.shape 179730 h 10)
+  exact HelperPrefix.not_two_common helperBank.shape h (cutoffCount helperBank.shape 179711 h 10)
     (by omega) (evaluated Crt word helperBank.shape) G H P g i cop gs hs gu hu np hP
     (by decide) hpc (fun _ _ _ hR => evaluated_shape Crt word hR)
     (fun W _ R hR hnR => P0_10_1.leading_bound (by omega) (by omega) Crt word helperBank.shape W R hR hnR)
@@ -1607,15 +423,15 @@ private theorem pole162 : momentEstimate 789 179 = 11126431075 := _root_.ZMom.mo
 theorem rank162 (u : ℕ) : P3_7_1.BankOK (bank162 u) :=
   P3_7_1.checked (bank162 u) (m:=570) (B:=789) (J:=179) (N:=5776980049920) (M:=11126431075) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole162
-theorem free162_0 : TransitionSources.Free 2314 65 (bank162 40650) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank162 40650)) 2314 = 59572348106185720 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank162 40650)) 2315 = 90686076696982910 := by decide +kernel
+theorem free162_0 : TransitionSources.Free 2357 65 (bank162 40650) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank162 40650)) 2357 = 269142755816702690 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank162 40650)) 2358 = 300256484407499880 := by decide +kernel
   refine ⟨rank162 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free162_1 : TransitionSources.Free 2412 65 (bank162 16965) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank162 16965)) 2412 = 10958185319283990 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank162 16965)) 2413 = 16158020810357830 := by decide +kernel
+theorem free162_1 : TransitionSources.Free 2455 65 (bank162 16965) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank162 16965)) 2455 = 38005374610922410 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank162 16965)) 2456 = 43205210101996250 := by decide +kernel
   refine ⟨rank162 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1627,15 +443,15 @@ private theorem pole164 : momentEstimate 804 181 = 11923349975 := _root_.ZMom.mo
 theorem rank164 (u : ℕ) : P3_7_1.BankOK (bank164 u) :=
   P3_7_1.checked (bank164 u) (m:=580) (B:=804) (J:=181) (N:=6056834760704) (M:=11923349975) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole164
-theorem free164_0 : TransitionSources.Free 2314 41 (bank164 6138) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank164 6138)) 2314 = 1447307799604940 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank164 6138)) 2315 = 2191337259324150 := by decide +kernel
+theorem free164_0 : TransitionSources.Free 2357 41 (bank164 6138) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank164 6138)) 2357 = 6432649221911570 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank164 6138)) 2358 = 7176678681630780 := by decide +kernel
   refine ⟨rank164 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free164_1 : TransitionSources.Free 2412 41 (bank164 5088) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank164 5088)) 2412 = 1045501231457620 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank164 5088)) 2413 = 1536046507882880 := by decide +kernel
+theorem free164_1 : TransitionSources.Free 2455 41 (bank164 5088) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank164 5088)) 2455 = 3579055756924900 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank164 5088)) 2456 = 4069601033350160 := by decide +kernel
   refine ⟨rank164 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1643,15 +459,15 @@ private theorem pole165 : momentEstimate 804 182 = 11974188965 := _root_.ZMom.mo
 theorem rank165 (u : ℕ) : P3_7_1.BankOK (bank165 u) :=
   P3_7_1.checked (bank165 u) (m:=580) (B:=804) (J:=182) (N:=6082014740480) (M:=11974188965) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole165
-theorem free165_0 : TransitionSources.Free 2314 41 (bank165 6130) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank165 6130)) 2314 = 1426119200105926 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank165 6130)) 2315 = 2172210238215386 := by decide +kernel
+theorem free165_0 : TransitionSources.Free 2357 41 (bank165 6130) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank165 6130)) 2357 = 6441392840207666 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank165 6130)) 2358 = 7187483878317126 := by decide +kernel
   refine ⟨rank165 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free165_1 : TransitionSources.Free 2412 41 (bank165 5082) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank165 5082)) 2412 = 1058610064922826 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank165 5082)) 2413 = 1550648162297026 := by decide +kernel
+theorem free165_1 : TransitionSources.Free 2455 41 (bank165 5082) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank165 5082)) 2455 = 3611382014506786 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank165 5082)) 2456 = 4103420111880986 := by decide +kernel
   refine ⟨rank165 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1659,15 +475,15 @@ private theorem pole166 : momentEstimate 818 185 = 12818954657 := _root_.ZMom.mo
 theorem rank166 (u : ℕ) : P3_7_1.BankOK (bank166 u) :=
   P3_7_1.checked (bank166 u) (m:=590) (B:=818) (J:=185) (N:=6397599416320) (M:=12818954657) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole166
-theorem free166_0 : TransitionSources.Free 2314 41 (bank166 6058) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank166 6058)) 2314 = 1498871811768556 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank166 6058)) 2315 = 2264568959305790 := by decide +kernel
+theorem free166_0 : TransitionSources.Free 2357 41 (bank166 6058) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank166 6058)) 2357 = 6614056142660318 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank166 6058)) 2358 = 7379753290197552 := by decide +kernel
   refine ⟨rank166 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free166_1 : TransitionSources.Free 2412 41 (bank166 5048) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank166 5048)) 2412 = 1111860264510468 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank166 5048)) 2413 = 1622002542179382 := by decide +kernel
+theorem free166_1 : TransitionSources.Free 2455 41 (bank166 5048) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank166 5048)) 2455 = 3736259421788520 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank166 5048)) 2456 = 4246401699457434 := by decide +kernel
   refine ⟨rank166 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1675,15 +491,15 @@ private theorem pole167 : momentEstimate 823 185 = 13072778317 := _root_.ZMom.mo
 theorem rank167 (u : ℕ) : P3_7_1.BankOK (bank167 u) :=
   P3_7_1.checked (bank167 u) (m:=594) (B:=823) (J:=185) (N:=6495116984320) (M:=13072778317) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole167
-theorem free167_0 : TransitionSources.Free 2314 65 (bank167 24691) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank167 24691)) 2314 = 23853279836398262 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank167 24691)) 2315 = 36720672310151362 := by decide +kernel
+theorem free167_0 : TransitionSources.Free 2357 65 (bank167 24691) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank167 24691)) 2357 = 109020104194877590 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank167 24691)) 2358 = 121887496668630690 := by decide +kernel
   refine ⟨rank167 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free167_1 : TransitionSources.Free 2412 65 (bank167 13649) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank167 13649)) 2412 = 7734884639698125 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank167 13649)) 2413 = 11507693772003975 := by decide +kernel
+theorem free167_1 : TransitionSources.Free 2455 65 (bank167 13649) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank167 13649)) 2455 = 26900333484877125 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank167 13649)) 2456 = 30673142617182975 := by decide +kernel
   refine ⟨rank167 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1691,15 +507,15 @@ private theorem pole168 : momentEstimate 824 185 = 13123950482 := _root_.ZMom.mo
 theorem rank168 (u : ℕ) : P3_7_1.BankOK (bank168 u) :=
   P3_7_1.checked (bank168 u) (m:=594) (B:=824) (J:=185) (N:=6495116984320) (M:=13123950482) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole168
-theorem free168_0 : TransitionSources.Free 2314 30 (bank168 4492) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank168 4492)) 2314 = 852501478549972 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank168 4492)) 2315 = 1279655075634380 := by decide +kernel
+theorem free168_0 : TransitionSources.Free 2357 30 (bank168 4492) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank168 4492)) 2357 = 3696232114844546 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank168 4492)) 2358 = 4123385711928954 := by decide +kernel
   refine ⟨rank168 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free168_1 : TransitionSources.Free 2412 30 (bank168 3916) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank168 3916)) 2412 = 680449310588484 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank168 3916)) 2413 = 991934513650876 := by decide +kernel
+theorem free168_1 : TransitionSources.Free 2455 30 (bank168 3916) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank168 3916)) 2455 = 2275219974750130 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank168 3916)) 2456 = 2586705177812522 := by decide +kernel
   refine ⟨rank168 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1707,15 +523,15 @@ private theorem pole169 : momentEstimate 867 191 = 15843358730 := _root_.ZMom.mo
 theorem rank169 (u : ℕ) : P3_7_1.BankOK (bank169 u) :=
   P3_7_1.checked (bank169 u) (m:=626) (B:=867) (J:=191) (N:=7482311180288) (M:=15843358730) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole169
-theorem free169_0 : TransitionSources.Free 2314 76 (bank169 292467) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2314 = 3690743505958344352 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2315 = 5757455864939103248 := by decide +kernel
+theorem free169_0 : TransitionSources.Free 2357 76 (bank169 292467) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2357 = 17109964469088009200 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2358 = 19176676828068768096 := by decide +kernel
   refine ⟨rank169 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free169_1 : TransitionSources.Free 2412 76 (bank169 29097) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank169 29097)) 2412 = 38771510737676160 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank169 29097)) 2413 = 58399220301990136 := by decide +kernel
+theorem free169_1 : TransitionSources.Free 2455 76 (bank169 29097) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank169 29097)) 2455 = 135903608330851048 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank169 29097)) 2456 = 155531317895165024 := by decide +kernel
   refine ⟨rank169 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1723,15 +539,15 @@ private theorem pole170 : momentEstimate 870 191 = 16020316298 := _root_.ZMom.mo
 theorem rank170 (u : ℕ) : P3_7_1.BankOK (bank170 u) :=
   P3_7_1.checked (bank170 u) (m:=626) (B:=870) (J:=191) (N:=7482311180288) (M:=16020316298) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole170
-theorem free170_0 : TransitionSources.Free 2314 76 (bank170 227095) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank170 227095)) 2314 = 2320470307615420480 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank170 227095)) 2315 = 3575501910383661152 := by decide +kernel
+theorem free170_0 : TransitionSources.Free 2357 76 (bank170 227095) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank170 227095)) 2357 = 10619895600214761632 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank170 227095)) 2358 = 11874927202983002304 := by decide +kernel
   refine ⟨rank170 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free170_1 : TransitionSources.Free 2412 76 (bank170 28384) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank170 28384)) 2412 = 38354560490650320 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank170 28384)) 2413 = 57166476885773500 := by decide +kernel
+theorem free170_1 : TransitionSources.Free 2455 76 (bank170 28384) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank170 28384)) 2455 = 133799676574562740 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank170 28384)) 2456 = 152611592969685920 := by decide +kernel
   refine ⟨rank170 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1739,21 +555,21 @@ private theorem pole171 : momentEstimate 869 188 = 15766391116 := _root_.ZMom.mo
 theorem rank171 (u : ℕ) : P3_7_1.BankOK (bank171 u) :=
   P3_7_1.checked (bank171 u) (m:=627) (B:=869) (J:=188) (N:=7419528216576) (M:=15766391116) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole171
-theorem free171_0 : TransitionSources.Free 2314 75 (bank171 201573) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2314 = 1806942944864287573 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2315 = 2782624671589129430 := by decide +kernel
+theorem free171_0 : TransitionSources.Free 2357 75 (bank171 201573) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2357 = 8264730973491917624 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2358 = 9240412700216759481 := by decide +kernel
   refine ⟨rank171 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free171_1 : TransitionSources.Free 2412 75 (bank171 27879) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 27879)) 2412 = 36604044407696220 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 27879)) 2413 = 54511943054044000 := by decide +kernel
+theorem free171_1 : TransitionSources.Free 2455 75 (bank171 27879) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 27879)) 2455 = 127571742934146280 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 27879)) 2456 = 145479641580494060 := by decide +kernel
   refine ⟨rank171 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free171_2 : TransitionSources.Free 2412 75 (bank171 201573) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2412 = 97423752163898789559 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2413 = 98399433890623631416 := by decide +kernel
+theorem free171_2 : TransitionSources.Free 2455 75 (bank171 201573) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2455 = 103881540192526419610 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank171 201573)) 2456 = 104857221919251261467 := by decide +kernel
   refine ⟨rank171 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1761,15 +577,15 @@ private theorem pole172 : momentEstimate 869 199 = 16475620761 := _root_.ZMom.mo
 theorem rank172 (u : ℕ) : P3_7_1.BankOK (bank172 u) :=
   P3_7_1.checked (bank172 u) (m:=627) (B:=869) (J:=199) (N:=7745044480000) (M:=16475620761) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole172
-theorem free172_0 : TransitionSources.Free 2314 75 (bank172 88577) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank172 88577)) 2314 = 364264421860146276 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank172 88577)) 2315 = 562107477622403160 := by decide +kernel
+theorem free172_0 : TransitionSources.Free 2357 75 (bank172 88577) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank172 88577)) 2357 = 1669560411592109988 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank172 88577)) 2358 = 1867403467354366872 := by decide +kernel
   refine ⟨rank172 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free172_1 : TransitionSources.Free 2412 75 (bank172 23613) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank172 23613)) 2412 = 27433891570099204 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank172 23613)) 2413 = 40924400882251696 := by decide +kernel
+theorem free172_1 : TransitionSources.Free 2455 75 (bank172 23613) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank172 23613)) 2455 = 95665672583099860 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank172 23613)) 2456 = 109156181895252352 := by decide +kernel
   refine ⟨rank172 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1777,15 +593,15 @@ private theorem pole173 : momentEstimate 872 192 = 16204478458 := _root_.ZMom.mo
 theorem rank173 (u : ℕ) : P3_7_1.BankOK (bank173 u) :=
   P3_7_1.checked (bank173 u) (m:=630) (B:=872) (J:=192) (N:=7619678044160) (M:=16204478458) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole173
-theorem free173_0 : TransitionSources.Free 2314 76 (bank173 184768) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2314 = 1487119985761580144 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2315 = 2325877975986000280 := by decide +kernel
+theorem free173_0 : TransitionSources.Free 2357 76 (bank173 184768) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2357 = 6912705460682209942 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2358 = 7751463450906630078 := by decide +kernel
   refine ⟨rank173 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free173_1 : TransitionSources.Free 2412 76 (bank173 27639) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank173 27639)) 2412 = 35348219422745280 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank173 27639)) 2413 = 53356598672814960 := by decide +kernel
+theorem free173_1 : TransitionSources.Free 2455 76 (bank173 27639) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank173 27639)) 2455 = 124008333381516120 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank173 27639)) 2456 = 142016712631585800 := by decide +kernel
   refine ⟨rank173 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1793,15 +609,15 @@ private theorem pole174 : momentEstimate 876 192 = 16444710190 := _root_.ZMom.mo
 theorem rank174 (u : ℕ) : P3_7_1.BankOK (bank174 u) :=
   P3_7_1.checked (bank174 u) (m:=630) (B:=876) (J:=192) (N:=7619678044160) (M:=16444710190) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole174
-theorem free174_0 : TransitionSources.Free 2314 76 (bank174 148759) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank174 148759)) 2314 = 1018495765073874440 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank174 148759)) 2315 = 1567346376386395120 := by decide +kernel
+theorem free174_0 : TransitionSources.Free 2357 76 (bank174 148759) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank174 148759)) 2357 = 4655063077112511880 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank174 148759)) 2358 = 5203913688425032560 := by decide +kernel
   refine ⟨rank174 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free174_1 : TransitionSources.Free 2412 76 (bank174 26788) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank174 26788)) 2412 = 34943830990118190 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank174 26788)) 2413 = 52020939424888700 := by decide +kernel
+theorem free174_1 : TransitionSources.Free 2455 76 (bank174 26788) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank174 26788)) 2455 = 121816234685393570 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank174 26788)) 2456 = 138893343120164080 := by decide +kernel
   refine ⟨rank174 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1809,15 +625,15 @@ private theorem pole175 : momentEstimate 878 193 = 16632572003 := _root_.ZMom.mo
 theorem rank175 (u : ℕ) : P3_7_1.BankOK (bank175 u) :=
   P3_7_1.checked (bank175 u) (m:=634) (B:=878) (J:=193) (N:=7758708736000) (M:=16632572003) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole175
-theorem free175_0 : TransitionSources.Free 2314 76 (bank175 125592) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank175 125592)) 2314 = 700315260210648108 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank175 125592)) 2315 = 1095121281452735160 := by decide +kernel
+theorem free175_0 : TransitionSources.Free 2357 76 (bank175 125592) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank175 125592)) 2357 = 3254715984518179714 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank175 125592)) 2358 = 3649522005760266766 := by decide +kernel
   refine ⟨rank175 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free175_1 : TransitionSources.Free 2412 76 (bank175 25973) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank175 25973)) 2412 = 31824121910339772 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank175 25973)) 2413 = 48025451965331178 := by decide +kernel
+theorem free175_1 : TransitionSources.Free 2455 76 (bank175 25973) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank175 25973)) 2455 = 111611766154875480 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank175 25973)) 2456 = 127813096209866886 := by decide +kernel
   refine ⟨rank175 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1825,15 +641,15 @@ private theorem pole176 : momentEstimate 882 194 = 16945191716 := _root_.ZMom.mo
 theorem rank176 (u : ℕ) : P3_7_1.BankOK (bank176 u) :=
   P3_7_1.checked (bank176 u) (m:=636) (B:=882) (J:=194) (N:=7844154572800) (M:=16945191716) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole176
-theorem free176_0 : TransitionSources.Free 2314 76 (bank176 98699) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank176 98699)) 2314 = 441280066107917400 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank176 98699)) 2315 = 688394914053987000 := by decide +kernel
+theorem free176_0 : TransitionSources.Free 2357 76 (bank176 98699) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank176 98699)) 2357 = 2045763597424852200 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank176 98699)) 2358 = 2292878445370921800 := by decide +kernel
   refine ⟨rank176 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free176_1 : TransitionSources.Free 2412 76 (bank176 24684) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank176 24684)) 2412 = 29293831414953660 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank176 24684)) 2413 = 44124153026209140 := by decide +kernel
+theorem free176_1 : TransitionSources.Free 2455 76 (bank176 24684) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank176 24684)) 2455 = 102682478538939900 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank176 24684)) 2456 = 117512800150195380 := by decide +kernel
   refine ⟨rank176 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1841,15 +657,15 @@ private theorem pole177 : momentEstimate 885 194 = 17131221716 := _root_.ZMom.mo
 theorem rank177 (u : ℕ) : P3_7_1.BankOK (bank177 u) :=
   P3_7_1.checked (bank177 u) (m:=638) (B:=885) (J:=194) (N:=7899413217280) (M:=17131221716) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole177
-theorem free177_0 : TransitionSources.Free 2314 76 (bank177 92547) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank177 92547)) 2314 = 392617995661021026 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank177 92547)) 2315 = 611491535848281690 := by decide +kernel
+theorem free177_0 : TransitionSources.Free 2357 76 (bank177 92547) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank177 92547)) 2357 = 1816978243240597518 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank177 92547)) 2358 = 2035851783427858182 := by decide +kernel
   refine ⟨rank177 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free177_1 : TransitionSources.Free 2412 76 (bank177 24344) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank177 24344)) 2412 = 28811034706419945 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank177 24344)) 2413 = 43342128049779405 := by decide +kernel
+theorem free177_1 : TransitionSources.Free 2455 76 (bank177 24344) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank177 24344)) 2455 = 100943173526304375 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank177 24344)) 2456 = 115474266869663835 := by decide +kernel
   refine ⟨rank177 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1857,15 +673,15 @@ private theorem pole178 : momentEstimate 888 195 = 17387809020 := _root_.ZMom.mo
 theorem rank178 (u : ℕ) : P3_7_1.BankOK (bank178 u) :=
   P3_7_1.checked (bank178 u) (m:=640) (B:=888) (J:=195) (N:=7985899765760) (M:=17387809020) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole178
-theorem free178_0 : TransitionSources.Free 2314 76 (bank178 80371) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank178 80371)) 2314 = 298722728167658328 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank178 80371)) 2315 = 465651525485134512 := by decide +kernel
+theorem free178_0 : TransitionSources.Free 2357 76 (bank178 80371) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank178 80371)) 2357 = 1383740330805445920 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank178 80371)) 2358 = 1550669128122922104 := by decide +kernel
   refine ⟨rank178 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free178_1 : TransitionSources.Free 2412 76 (bank178 23472) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank178 23472)) 2412 = 27031173992764100 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank178 23472)) 2413 = 40692048382348168 := by decide +kernel
+theorem free178_1 : TransitionSources.Free 2455 76 (bank178 23472) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank178 23472)) 2455 = 94732555421905584 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank178 23472)) 2456 = 108393429811489652 := by decide +kernel
   refine ⟨rank178 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1873,15 +689,15 @@ private theorem pole179 : momentEstimate 891 195 = 17577396586 := _root_.ZMom.mo
 theorem rank179 (u : ℕ) : P3_7_1.BankOK (bank179 u) :=
   P3_7_1.checked (bank179 u) (m:=642) (B:=891) (J:=195) (N:=8041801449472) (M:=17577396586) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole179
-theorem free179_0 : TransitionSources.Free 2314 76 (bank179 76613) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2314 = 274796539404230838 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2315 = 427599962116247490 := by decide +kernel
+theorem free179_0 : TransitionSources.Free 2357 76 (bank179 76613) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2357 = 1270527565731057294 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2358 = 1423330988443073946 := by decide +kernel
   refine ⟨rank179 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free179_1 : TransitionSources.Free 2412 76 (bank179 23197) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank179 23197)) 2412 = 26733637520501814 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank179 23197)) 2413 = 40174824267126290 := by decide +kernel
+theorem free179_1 : TransitionSources.Free 2455 76 (bank179 23197) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank179 23197)) 2455 = 93578147421206126 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank179 23197)) 2456 = 107019334167830602 := by decide +kernel
   refine ⟨rank179 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1902,15 +718,15 @@ private theorem pole180 : momentEstimate 896 197 = 18038668599 := _root_.ZMom.mo
 theorem rank180 (u : ℕ) : P3_7_1.BankOK (bank180 u) :=
   P3_7_1.checked (bank180 u) (m:=646) (B:=896) (J:=197) (N:=8217479086080) (M:=18038668599) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole180
-theorem free180_0 : TransitionSources.Free 2314 76 (bank180 62680) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank180 62680)) 2314 = 184675267226131956 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank180 62680)) 2315 = 289010085642505674 := by decide +kernel
+theorem free180_0 : TransitionSources.Free 2357 76 (bank180 62680) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank180 62680)) 2357 = 858878440491606768 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank180 62680)) 2358 = 963213258907980486 := by decide +kernel
   refine ⟨rank180 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free180_1 : TransitionSources.Free 2412 76 (bank180 21819) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank180 21819)) 2412 = 23729622991341840 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank180 21819)) 2413 = 35860326360073440 := by decide +kernel
+theorem free180_1 : TransitionSources.Free 2455 76 (bank180 21819) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank180 21819)) 2455 = 83367256282742220 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank180 21819)) 2456 = 95497959651473820 := by decide +kernel
   refine ⟨rank180 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1918,15 +734,15 @@ private theorem pole181 : momentEstimate 897 197 = 18103487397 := _root_.ZMom.mo
 theorem rank181 (u : ℕ) : P3_7_1.BankOK (bank181 u) :=
   P3_7_1.checked (bank181 u) (m:=646) (B:=897) (J:=197) (N:=8217479086080) (M:=18103487397) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole181
-theorem free181_0 : TransitionSources.Free 2314 76 (bank181 61748) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank181 61748)) 2314 = 181792256979179691 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank181 61748)) 2315 = 283287569745054735 := by decide +kernel
+theorem free181_0 : TransitionSources.Free 2357 76 (bank181 61748) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank181 61748)) 2357 = 841786264610878833 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank181 61748)) 2358 = 943281577376753877 := by decide +kernel
   refine ⟨rank181 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free181_1 : TransitionSources.Free 2412 76 (bank181 21723) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank181 21723)) 2412 = 23920831072923678 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank181 21723)) 2413 = 35973575077683522 := by decide +kernel
+theorem free181_1 : TransitionSources.Free 2455 76 (bank181 21723) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank181 21723)) 2455 = 83688801251822670 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank181 21723)) 2456 = 95741545256582514 := by decide +kernel
   refine ⟨rank181 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1934,15 +750,15 @@ private theorem pole182 : momentEstimate 900 198 = 18370859424 := _root_.ZMom.mo
 theorem rank182 (u : ℕ) : P3_7_1.BankOK (bank182 u) :=
   P3_7_1.checked (bank182 u) (m:=650) (B:=900) (J:=198) (N:=8363671289856) (M:=18370859424) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole182
-theorem free182_0 : TransitionSources.Free 2314 76 (bank182 57760) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank182 57760)) 2314 = 156312460452798903 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank182 57760)) 2315 = 246161098014836730 := by decide +kernel
+theorem free182_0 : TransitionSources.Free 2357 76 (bank182 57760) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank182 57760)) 2357 = 731731774110358164 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank182 57760)) 2358 = 821580411672395991 := by decide +kernel
   refine ⟨rank182 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free182_1 : TransitionSources.Free 2412 76 (bank182 21248) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank182 21248)) 2412 = 22497196364499501 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank182 21248)) 2413 = 34163647518520224 := by decide +kernel
+theorem free182_1 : TransitionSources.Free 2455 76 (bank182 21248) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank182 21248)) 2455 = 79152724409328090 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank182 21248)) 2456 = 90819175563348813 := by decide +kernel
   refine ⟨rank182 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1950,15 +766,15 @@ private theorem pole183 : momentEstimate 903 198 = 18568500055 := _root_.ZMom.mo
 theorem rank183 (u : ℕ) : P3_7_1.BankOK (bank183 u) :=
   P3_7_1.checked (bank183 u) (m:=650) (B:=903) (J:=198) (N:=8363671289856) (M:=18568500055) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole183
-theorem free183_0 : TransitionSources.Free 2314 76 (bank183 54742) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank183 54742)) 2314 = 145986068653269884 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank183 54742)) 2315 = 227235119330436334 := by decide +kernel
+theorem free183_0 : TransitionSources.Free 2357 76 (bank183 54742) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank183 54742)) 2357 = 675198082315510234 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank183 54742)) 2358 = 756447132992676684 := by decide +kernel
   refine ⟨rank183 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free183_1 : TransitionSources.Free 2412 76 (bank183 20877) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank183 20877)) 2412 = 22541360463767574 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank183 20877)) 2413 = 33879937744466099 := by decide +kernel
+theorem free183_1 : TransitionSources.Free 2455 76 (bank183 20877) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank183 20877)) 2455 = 78894470427385899 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank183 20877)) 2456 = 90233047708084424 := by decide +kernel
   refine ⟨rank183 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1966,15 +782,15 @@ private theorem pole184 : momentEstimate 906 199 = 18841034461 := _root_.ZMom.mo
 theorem rank184 (u : ℕ) : P3_7_1.BankOK (bank184 u) :=
   P3_7_1.checked (bank184 u) (m:=654) (B:=906) (J:=199) (N:=8511579750400) (M:=18841034461) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole184
-theorem free184_0 : TransitionSources.Free 2314 76 (bank184 51224) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank184 51224)) 2314 = 125308478763107700 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank184 51224)) 2315 = 197262068291918250 := by decide +kernel
+theorem free184_0 : TransitionSources.Free 2357 76 (bank184 51224) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank184 51224)) 2357 = 586340514237886350 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank184 51224)) 2358 = 658294103766696900 := by decide +kernel
   refine ⟨rank184 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free184_1 : TransitionSources.Free 2412 76 (bank184 20384) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank184 20384)) 2412 = 21135530590767360 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank184 20384)) 2413 = 32068297626396390 := by decide +kernel
+theorem free184_1 : TransitionSources.Free 2455 76 (bank184 20384) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank184 20384)) 2455 = 74263177633120650 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank184 20384)) 2456 = 85195944668749680 := by decide +kernel
   refine ⟨rank184 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1982,15 +798,15 @@ private theorem pole185 : momentEstimate 908 200 = 19048970063 := _root_.ZMom.mo
 theorem rank185 (u : ℕ) : P3_7_1.BankOK (bank185 u) :=
   P3_7_1.checked (bank185 u) (m:=656) (B:=908) (J:=200) (N:=8602464026624) (M:=19048970063) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole185
-theorem free185_0 : TransitionSources.Free 2314 76 (bank185 48641) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank185 48641)) 2314 = 112802642221981338 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank185 48641)) 2315 = 178264843843907700 := by decide +kernel
+theorem free185_0 : TransitionSources.Free 2357 76 (bank185 48641) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank185 48641)) 2357 = 529927868878612776 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank185 48641)) 2358 = 595390070500539138 := by decide +kernel
   refine ⟨rank185 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free185_1 : TransitionSources.Free 2412 76 (bank185 19986) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank185 19986)) 2412 = 20280885815012724 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank185 19986)) 2413 = 30885205319415766 := by decide +kernel
+theorem free185_1 : TransitionSources.Free 2455 76 (bank185 19986) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank185 19986)) 2455 = 71421440861174602 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank185 19986)) 2456 = 82025760365577644 := by decide +kernel
   refine ⟨rank185 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -1998,15 +814,15 @@ private theorem pole186 : momentEstimate 910 200 = 19184229663 := _root_.ZMom.mo
 theorem rank186 (u : ℕ) : P3_7_1.BankOK (bank186 u) :=
   P3_7_1.checked (bank186 u) (m:=656) (B:=910) (J:=200) (N:=8602464026624) (M:=19184229663) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole186
-theorem free186_0 : TransitionSources.Free 2314 76 (bank186 46700) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank186 46700)) 2314 = 106315544665596249 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank186 46700)) 2315 = 166906103468538906 := by decide +kernel
+theorem free186_0 : TransitionSources.Free 2357 76 (bank186 46700) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank186 46700)) 2357 = 496034785123346196 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank186 46700)) 2358 = 556625343926288853 := by decide +kernel
   refine ⟨rank186 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free186_1 : TransitionSources.Free 2412 76 (bank186 19684) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank186 19684)) 2412 = 20078589186422415 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank186 19684)) 2413 = 30407225202199620 := by decide +kernel
+theorem free186_1 : TransitionSources.Free 2455 76 (bank186 19684) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank186 19684)) 2455 = 70535463587963910 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank186 19684)) 2456 = 80864099603741115 := by decide +kernel
   refine ⟨rank186 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2014,15 +830,15 @@ private theorem pole187 : momentEstimate 918 206 = 20188806092 := _root_.ZMom.mo
 theorem rank187 (u : ℕ) : P3_7_1.BankOK (bank187 u) :=
   P3_7_1.checked (bank187 u) (m:=662) (B:=918) (J:=206) (N:=8977766154240) (M:=20188806092) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole187
-theorem free187_0 : TransitionSources.Free 2314 75 (bank187 32183) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank187 32183)) 2314 = 51858108490465296 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank187 32183)) 2315 = 81904839112651680 := by decide +kernel
+theorem free187_0 : TransitionSources.Free 2357 75 (bank187 32183) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank187 32183)) 2357 = 243505403740721088 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank187 32183)) 2358 = 273552134362907472 := by decide +kernel
   refine ⟨rank187 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free187_1 : TransitionSources.Free 2412 75 (bank187 16602) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank187 16602)) 2412 = 14671974844970856 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank187 16602)) 2413 = 22343990260996376 := by decide +kernel
+theorem free187_1 : TransitionSources.Free 2455 75 (bank187 16602) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank187 16602)) 2455 = 51721224933135800 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank187 16602)) 2456 = 59393240349161320 := by decide +kernel
   refine ⟨rank187 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2030,15 +846,15 @@ private theorem pole188 : momentEstimate 920 202 = 20024299600 := _root_.ZMom.mo
 theorem rank188 (u : ℕ) : P3_7_1.BankOK (bank188 u) :=
   P3_7_1.checked (bank188 u) (m:=664) (B:=920) (J:=202) (N:=8905622290432) (M:=20024299600) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole188
-theorem free188_0 : TransitionSources.Free 2314 76 (bank188 40375) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank188 40375)) 2314 = 80696527971010868 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank188 40375)) 2315 = 127439087842148152 := by decide +kernel
+theorem free188_0 : TransitionSources.Free 2357 76 (bank188 40375) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank188 40375)) 2357 = 378803376661114720 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank188 40375)) 2358 = 425545936532252004 := by decide +kernel
   refine ⟨rank188 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free188_1 : TransitionSources.Free 2412 76 (bank188 18578) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank188 18578)) 2412 = 18202214904573150 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank188 18578)) 2413 = 27697989476615040 := by decide +kernel
+theorem free188_1 : TransitionSources.Free 2455 76 (bank188 18578) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank188 18578)) 2455 = 64052565031076820 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank188 18578)) 2456 = 73548339603118710 := by decide +kernel
   refine ⟨rank188 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2046,15 +862,15 @@ private theorem pole189 : momentEstimate 924 203 = 20383503144 := _root_.ZMom.mo
 theorem rank189 (u : ℕ) : P3_7_1.BankOK (bank189 u) :=
   P3_7_1.checked (bank189 u) (m:=666) (B:=924) (J:=203) (N:=8999288700928) (M:=20383503144) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole189
-theorem free189_0 : TransitionSources.Free 2314 76 (bank189 37687) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank189 37687)) 2314 = 71763206795855568 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank189 37687)) 2315 = 113017100404717152 := by decide +kernel
+theorem free189_0 : TransitionSources.Free 2357 76 (bank189 37687) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank189 37687)) 2357 = 335915778134092464 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank189 37687)) 2358 = 377169671742954048 := by decide +kernel
   refine ⟨rank189 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free189_1 : TransitionSources.Free 2412 76 (bank189 18034) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank189 18034)) 2412 = 17527237569001080 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank189 18034)) 2413 = 26591059883177040 := by decide +kernel
+theorem free189_1 : TransitionSources.Free 2455 76 (bank189 18034) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank189 18034)) 2455 = 61532909822475480 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank189 18034)) 2456 = 70596732136651440 := by decide +kernel
   refine ⟨rank189 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2062,15 +878,15 @@ private theorem pole190 : momentEstimate 927 203 = 20597080434 := _root_.ZMom.mo
 theorem rank190 (u : ℕ) : P3_7_1.BankOK (bank190 u) :=
   P3_7_1.checked (bank190 u) (m:=668) (B:=927) (J:=203) (N:=9059825090560) (M:=20597080434) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole190
-theorem free190_0 : TransitionSources.Free 2314 76 (bank190 37026) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank190 37026)) 2314 = 70055785505692276 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank190 37026)) 2315 = 110157737089257728 := by decide +kernel
+theorem free190_0 : TransitionSources.Free 2357 76 (bank190 37026) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank190 37026)) 2357 = 327467535824247656 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank190 37026)) 2358 = 367569487407813108 := by decide +kernel
   refine ⟨rank190 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free190_1 : TransitionSources.Free 2412 76 (bank190 17912) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank190 17912)) 2412 = 17457351250229730 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank190 17912)) 2413 = 26462375415950082 := by decide +kernel
+theorem free190_1 : TransitionSources.Free 2455 76 (bank190 17912) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank190 17912)) 2455 = 61325811836225034 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank190 17912)) 2456 = 70330836001945386 := by decide +kernel
   refine ⟨rank190 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2078,15 +894,15 @@ private theorem pole191 : momentEstimate 930 204 = 20891646965 := _root_.ZMom.mo
 theorem rank191 (u : ℕ) : P3_7_1.BankOK (bank191 u) :=
   P3_7_1.checked (bank191 u) (m:=670) (B:=930) (J:=204) (N:=9154580971520) (M:=20891646965) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole191
-theorem free191_0 : TransitionSources.Free 2314 76 (bank191 35220) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank191 35220)) 2314 = 63956696373771525 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank191 35220)) 2315 = 100632720168719770 := by decide +kernel
+theorem free191_0 : TransitionSources.Free 2357 76 (bank191 35220) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank191 35220)) 2357 = 299118483732700710 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank191 35220)) 2358 = 335794507527648955 := by decide +kernel
   refine ⟨rank191 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free191_1 : TransitionSources.Free 2412 76 (bank191 17509) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank191 17509)) 2412 = 16818646341667125 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank191 17509)) 2413 = 25515669513977950 := by decide +kernel
+theorem free191_1 : TransitionSources.Free 2455 76 (bank191 17509) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank191 17509)) 2455 = 59122397010353350 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank191 17509)) 2456 = 67819420182664175 := by decide +kernel
   refine ⟨rank191 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2131,15 +947,15 @@ private theorem pole198 : momentEstimate 1079 242 = 38464827595 := _root_.ZMom.m
 theorem rank198 (u : ℕ) : P3_7_1.BankOK (bank198 u) :=
   P3_7_1.checked (bank198 u) (m:=777) (B:=1079) (J:=242) (N:=14510937341952) (M:=38464827595) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole198
-theorem free198_0 : TransitionSources.Free 2314 65 (bank198 9780) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2314 = 7116163751166850 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2315 = 11574780479675219 := by decide +kernel
+theorem free198_0 : TransitionSources.Free 2357 65 (bank198 9780) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2357 = 34255408153172516 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2358 = 38714024881680885 := by decide +kernel
   refine ⟨rank198 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free198_1 : TransitionSources.Free 2412 65 (bank198 7884) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank198 7884)) 2412 = 5010526608663060 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank198 7884)) 2413 = 7790615789988505 := by decide +kernel
+theorem free198_1 : TransitionSources.Free 2455 65 (bank198 7884) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank198 7884)) 2455 = 17592740593363990 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank198 7884)) 2456 = 20372829774689435 := by decide +kernel
   refine ⟨rank198 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2147,15 +963,15 @@ private theorem pole199 : momentEstimate 1139 255 = 47675541672 := _root_.ZMom.m
 theorem rank199 (u : ℕ) : P3_7_1.BankOK (bank199 u) :=
   P3_7_1.checked (bank199 u) (m:=820) (B:=1139) (J:=255) (N:=17030719733760) (M:=47675541672) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole199
-theorem free199_0 : TransitionSources.Free 2314 65 (bank199 9241) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank199 9241)) 2314 = 7185028796682048 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank199 9241)) 2315 = 11845379891630880 := by decide +kernel
+theorem free199_0 : TransitionSources.Free 2357 65 (bank199 9241) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank199 9241)) 2357 = 35095110366073824 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank199 9241)) 2358 = 39755461461022656 := by decide +kernel
   refine ⟨rank199 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free199_1 : TransitionSources.Free 2412 65 (bank199 7608) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank199 7608)) 2412 = 5279472691226048 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank199 7608)) 2413 = 8310307843904752 := by decide +kernel
+theorem free199_1 : TransitionSources.Free 2455 65 (bank199 7608) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank199 7608)) 2455 = 18686490992090320 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank199 7608)) 2456 = 21717326144769024 := by decide +kernel
   refine ⟨rank199 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2187,15 +1003,15 @@ private theorem pole206 : momentEstimate 1201 269 = 58933082332 := _root_.ZMom.m
 theorem rank206 (u : ℕ) : P3_7_1.BankOK (bank206 u) :=
   P3_7_1.checked (bank206 u) (m:=865) (B:=1201) (J:=269) (N:=19985667194880) (M:=58933082332) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole206
-theorem free206_0 : TransitionSources.Free 2314 65 (bank206 8864) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank206 8864)) 2314 = 7563352287927735 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank206 8864)) 2315 = 12577238600640975 := by decide +kernel
+theorem free206_0 : TransitionSources.Free 2357 65 (bank206 8864) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank206 8864)) 2357 = 37004125549905180 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank206 8864)) 2358 = 42018011862618420 := by decide +kernel
   refine ⟨rank206 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free206_1 : TransitionSources.Free 2412 65 (bank206 7419) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank206 7419)) 2412 = 5734393785529290 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank206 7419)) 2413 = 9104500700323210 := by decide +kernel
+theorem free206_1 : TransitionSources.Free 2455 65 (bank206 7419) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 65 (bank206 7419)) 2455 = 20230942595176600 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 65 (bank206 7419)) 2456 = 23601049509970520 := by decide +kernel
   refine ⟨rank206 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2203,15 +1019,15 @@ private theorem pole207 : momentEstimate 1217 272 = 62028176139 := _root_.ZMom.m
 theorem rank207 (u : ℕ) : P3_7_1.BankOK (bank207 u) :=
   P3_7_1.checked (bank207 u) (m:=877) (B:=1217) (J:=272) (N:=20785262231552) (M:=62028176139) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole207
-theorem free207_0 : TransitionSources.Free 2314 76 (bank207 11435) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2314 = 12449253482181906 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2315 = 21107022681092664 := by decide +kernel
+theorem free207_0 : TransitionSources.Free 2357 76 (bank207 11435) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2357 = 62849340400857312 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2358 = 71507109599768070 := by decide +kernel
   refine ⟨rank207 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free207_1 : TransitionSources.Free 2412 76 (bank207 9165) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank207 9165)) 2412 = 8703825346348905 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank207 9165)) 2413 = 14040081873455318 := by decide +kernel
+theorem free207_1 : TransitionSources.Free 2455 76 (bank207 9165) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank207 9165)) 2455 = 31377304404801266 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank207 9165)) 2456 = 36713560931907679 := by decide +kernel
   refine ⟨rank207 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2219,15 +1035,15 @@ private theorem pole208 : momentEstimate 1229 274 = 64382650838 := _root_.ZMom.m
 theorem rank208 (u : ℕ) : P3_7_1.BankOK (bank208 u) :=
   P3_7_1.checked (bank208 u) (m:=886) (B:=1229) (J:=274) (N:=21383938048000) (M:=64382650838) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole208
-theorem free208_0 : TransitionSources.Free 2314 76 (bank208 11310) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank208 11310)) 2314 = 12354573879638496 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank208 11310)) 2315 = 21053426822202060 := by decide +kernel
+theorem free208_0 : TransitionSources.Free 2357 76 (bank208 11310) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank208 11310)) 2357 = 62699375240548948 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank208 11310)) 2358 = 71398228183112512 := by decide +kernel
   refine ⟨rank208 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free208_1 : TransitionSources.Free 2412 76 (bank208 9103) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank208 9103)) 2412 = 8624757977455752 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank208 9103)) 2413 = 14031560626245448 := by decide +kernel
+theorem free208_1 : TransitionSources.Free 2455 76 (bank208 9103) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank208 9103)) 2455 = 31405706441294680 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank208 9103)) 2456 = 36812509090084376 := by decide +kernel
   refine ⟨rank208 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2235,15 +1051,15 @@ private theorem pole209 : momentEstimate 1229 276 = 64746366769 := _root_.ZMom.m
 theorem rank209 (u : ℕ) : P3_7_1.BankOK (bank209 u) :=
   P3_7_1.checked (bank209 u) (m:=886) (B:=1229) (J:=276) (N:=21501770989568) (M:=64746366769) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole209
-theorem free209_0 : TransitionSources.Free 2314 76 (bank209 11249) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank209 11249)) 2314 = 12290915925984375 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank209 11249)) 2315 = 20952724241396250 := by decide +kernel
+theorem free209_0 : TransitionSources.Free 2357 76 (bank209 11249) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank209 11249)) 2357 = 62490915169380000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank209 11249)) 2358 = 71152723484791875 := by decide +kernel
   refine ⟨rank209 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free209_1 : TransitionSources.Free 2412 76 (bank209 9062) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank209 9062)) 2412 = 8649452683216332 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank209 9062)) 2413 = 14042885878075770 := by decide +kernel
+theorem free209_1 : TransitionSources.Free 2455 76 (bank209 9062) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank209 9062)) 2455 = 31420093543205670 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank209 9062)) 2456 = 36813526738065108 := by decide +kernel
   refine ⟨rank209 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2251,15 +1067,15 @@ private theorem pole210 : momentEstimate 1250 280 = 69141668633 := _root_.ZMom.m
 theorem rank210 (u : ℕ) : P3_7_1.BankOK (bank210 u) :=
   P3_7_1.checked (bank210 u) (m:=901) (B:=1250) (J:=280) (N:=22569516007424) (M:=69141668633) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole210
-theorem free210_0 : TransitionSources.Free 2314 76 (bank210 11036) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank210 11036)) 2314 = 12472671945033261 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank210 11036)) 2315 = 21216113795057688 := by decide +kernel
+theorem free210_0 : TransitionSources.Free 2357 76 (bank210 11036) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank210 11036)) 2357 = 62896287716767635 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank210 11036)) 2358 = 71639729566792062 := by decide +kernel
   refine ⟨rank210 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free210_1 : TransitionSources.Free 2412 76 (bank210 8954) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank210 8954)) 2412 = 8916732912766770 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank210 8954)) 2413 = 14439156681509010 := by decide +kernel
+theorem free210_1 : TransitionSources.Free 2455 76 (bank210 8954) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank210 8954)) 2455 = 32067987280895880 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank210 8954)) 2456 = 37590411049638120 := by decide +kernel
   refine ⟨rank210 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2267,21 +1083,21 @@ private theorem pole211 : momentEstimate 1267 284 = 73012155113 := _root_.ZMom.m
 theorem rank211 (u : ℕ) : P3_7_1.BankOK (bank211 u) :=
   P3_7_1.checked (bank211 u) (m:=912) (B:=1267) (J:=284) (N:=23441086873600) (M:=73012155113) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole211
-theorem free211_0 : TransitionSources.Free 2314 75 (bank211 10626) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2314 = 12079983092071512 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2315 = 20522579104052490 := by decide +kernel
+theorem free211_0 : TransitionSources.Free 2357 75 (bank211 10626) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2357 = 61086831293568126 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2358 = 69529427305549104 := by decide +kernel
   refine ⟨rank211 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free211_1 : TransitionSources.Free 2412 75 (bank211 8704) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 8704)) 2412 = 8813737939220190 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 8704)) 2413 = 14248877839974760 := by decide +kernel
+theorem free211_1 : TransitionSources.Free 2455 75 (bank211 8704) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 8704)) 2455 = 31812820077371500 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 8704)) 2456 = 37247959978126070 := by decide +kernel
   refine ⟨rank211 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free211_2 : TransitionSources.Free 2412 75 (bank211 10626) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2412 = 839454392266207356 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2413 = 847896988278188334 := by decide +kernel
+theorem free211_2 : TransitionSources.Free 2455 75 (bank211 10626) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2455 = 888461240467703970 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank211 10626)) 2456 = 896903836479684948 := by decide +kernel
   refine ⟨rank211 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2289,15 +1105,15 @@ private theorem pole212 : momentEstimate 1275 287 = 75115353358 := _root_.ZMom.m
 theorem rank212 (u : ℕ) : P3_7_1.BankOK (bank212 u) :=
   P3_7_1.checked (bank212 u) (m:=919) (B:=1275) (J:=287) (N:=24035953999872) (M:=75115353358) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole212
-theorem free212_0 : TransitionSources.Free 2314 76 (bank212 10770) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank212 10770)) 2314 = 12343714370352664 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank212 10770)) 2315 = 21211784007393092 := by decide +kernel
+theorem free212_0 : TransitionSources.Free 2357 76 (bank212 10770) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank212 10770)) 2357 = 63284290507636508 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank212 10770)) 2358 = 72152360144676936 := by decide +kernel
   refine ⟨rank212 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free212_1 : TransitionSources.Free 2412 76 (bank212 8810) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank212 8810)) 2412 = 8904741025937328 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank212 8810)) 2413 = 14598287201940156 := by decide +kernel
+theorem free212_1 : TransitionSources.Free 2455 76 (bank212 8810) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank212 8810)) 2455 = 32637020339882772 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank212 8810)) 2456 = 38330566515885600 := by decide +kernel
   refine ⟨rank212 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2305,15 +1121,15 @@ private theorem pole213 : momentEstimate 1288 286 = 77398939333 := _root_.ZMom.m
 theorem rank213 (u : ℕ) : P3_7_1.BankOK (bank213 u) :=
   P3_7_1.checked (bank213 u) (m:=928) (B:=1288) (J:=286) (N:=24501513093120) (M:=77398939333) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole213
-theorem free213_0 : TransitionSources.Free 2314 76 (bank213 10766) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank213 10766)) 2314 = 12516282270699996 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank213 10766)) 2315 = 21536330952502878 := by decide +kernel
+theorem free213_0 : TransitionSources.Free 2357 76 (bank213 10766) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank213 10766)) 2357 = 64201485100574130 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank213 10766)) 2358 = 73221533782377012 := by decide +kernel
   refine ⟨rank213 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free213_1 : TransitionSources.Free 2412 76 (bank213 8827) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank213 8827)) 2412 = 9141353045667666 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank213 8827)) 2413 = 14959189588673576 := by decide +kernel
+theorem free213_1 : TransitionSources.Free 2455 76 (bank213 8827) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank213 8827)) 2455 = 33306504065564612 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank213 8827)) 2456 = 39124340608570522 := by decide +kernel
   refine ⟨rank213 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2321,15 +1137,15 @@ private theorem pole214 : momentEstimate 1317 296 = 85393696802 := _root_.ZMom.m
 theorem rank214 (u : ℕ) : P3_7_1.BankOK (bank214 u) :=
   P3_7_1.checked (bank214 u) (m:=949) (B:=1317) (J:=296) (N:=26438419611648) (M:=85393696802) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole214
-theorem free214_0 : TransitionSources.Free 2314 76 (bank214 10456) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank214 10456)) 2314 = 12824325926407549 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank214 10456)) 2315 = 22008582500419784 := by decide +kernel
+theorem free214_0 : TransitionSources.Free 2357 76 (bank214 10456) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank214 10456)) 2357 = 65146951820223584 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank214 10456)) 2358 = 74331208394235819 := by decide +kernel
   refine ⟨rank214 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free214_1 : TransitionSources.Free 2412 76 (bank214 8650) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank214 8650)) 2412 = 9384996755026782 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank214 8650)) 2413 = 15415801662822424 := by decide +kernel
+theorem free214_1 : TransitionSources.Free 2455 76 (bank214 8650) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank214 8650)) 2455 = 34224669647844448 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank214 8650)) 2456 = 40255474555640090 := by decide +kernel
   refine ⟨rank214 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2337,15 +1153,15 @@ private theorem pole215 : momentEstimate 1337 299 = 90341964896 := _root_.ZMom.m
 theorem rank215 (u : ℕ) : P3_7_1.BankOK (bank215 u) :=
   P3_7_1.checked (bank215 u) (m:=962) (B:=1337) (J:=299) (N:=27464892416000) (M:=90341964896) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole215
-theorem free215_0 : TransitionSources.Free 2314 75 (bank215 10166) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank215 10166)) 2314 = 12858246034787304 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank215 10166)) 2315 = 21896516140444440 := by decide +kernel
+theorem free215_0 : TransitionSources.Free 2357 75 (bank215 10166) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank215 10166)) 2357 = 64645384801358952 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank215 10166)) 2358 = 73683654907016088 := by decide +kernel
   refine ⟨rank215 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
-theorem free215_1 : TransitionSources.Free 2412 75 (bank215 8473) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank215 8473)) 2412 = 9363937391760654 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank215 8473)) 2413 = 15387924906125746 := by decide +kernel
+theorem free215_1 : TransitionSources.Free 2455 75 (bank215 8473) := by
+  have left : TransitionArithmetic.value (TransitionSources.request 75 (bank215 8473)) 2455 = 34378466745242110 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 75 (bank215 8473)) 2456 = 40402454259607202 := by decide +kernel
   refine ⟨rank215 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2368,9 +1184,9 @@ open Lower6960.HelperSource
 open P1_7_4 (Mass)
 
 abbrev count : ℕ := 21
-abbrev firstHeight : ℕ := 2314
-abbrev lastHeight : ℕ := 2411
-abbrev agreement : ℕ := 179730
+abbrev firstHeight : ℕ := 2357
+abbrev lastHeight : ℕ := 2454
+abbrev agreement : ℕ := 179711
 
 def reserve (i : Fin count) : ℕ := ![0, 1, 2, 3, 5, 8, 10, 8, 10, 20, 14, 21, 21, 36, 41, 41, 65, 76, 76, 76, 76] i
 def bank (i : Fin count) : P1_7.Bank :=
@@ -2438,9 +1254,9 @@ def suppliedHistory : List Mass :=
    ![459151/1369, 16330489/2738, 49014791/972, 160202063/605]]
 
 def suppliedDegreeRates : List ℕ := [389083703, 388126102, 388260904, 388304270, 386845787, 389010179, 388311592, 388691591, 162716559, 163566869, 163638726, 163457698, 87370845, 87370845, 80626634, 107152128, 115478646, 115428840, 148643765, 183775545, 243003640]
-def suppliedHeightRates : List ℕ := [880343, 882968, 882599, 882480, 886478, 880545, 882460, 881418, 2355968, 2341827, 2340632, 2343643, 4548914, 4548914, 4945860, 3677691, 3390643, 3392036, 2589998, 2066608, 1506053]
+def suppliedHeightRates : List ℕ := [880720, 883346, 882976, 882857, 886857, 880921, 882837, 881795, 2356976, 2342829, 2341634, 2344646, 4550860, 4550860, 4947976, 3679265, 3392094, 3393487, 2591106, 2067493, 1506697]
 def retainedCredit (i : Fin 4) : ℕ := ![128991192184800, 1597290774980, 218703276000, 4035632720] i
-abbrev prefixCap : ℕ := 222678544403927220
+abbrev prefixCap : ℕ := 222748984660939279
 
 end Lower6960.Prefix6969Wide
 end Z6969Source0601
@@ -2546,11 +1362,11 @@ structure Rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
 
 theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2314≤M.overhead.toNat) (hi : M.overhead.toNat≤2411)
+    (lo : 2357≤M.overhead.toNat) (hi : M.overhead.toNat≤2454)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     Nonempty (Rows F Crt) := by
-  have hiAll : M.overhead.toNat ≤ 33755 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33793 := hi.trans (by decide)
   choose P inside nz using free_rows Crt (word M) lo hi
   obtain ⟨out⟩ := PrefixRows.prepare P freeShape copies _ _ nz
     (fun i => evaluated_shape Crt (word M) (inside i))
@@ -2570,8 +1386,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (cutoff_fit lo hi i) γ mem
     · intro H hm
       have wh := Prefix6969Helper.helper_width lo hiAll
-      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179730 :=
-        FreeSource.buffered_fit helperBank 179730 _ 10 wh
+      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179711 :=
+        FreeSource.buffered_fit helperBank 179711 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -2944,17 +1760,17 @@ open HighCore82258_3 (envelope_caps)
 open Lower6960.Far6969RescueGeometry (proper_cut)
 open scoped Classical BigOperators
 
-def terminalCutoff : ℕ := terminalShape.m*179730-1
+def terminalCutoff : ℕ := terminalShape.m*179711-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179730-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179711-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179730-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179711-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -2966,7 +1782,7 @@ theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L
   exact ⟨b.trans sb,v.trans sj,u.trans su⟩
 
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179730-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179711-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -3086,7 +1902,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179730)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179711)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
@@ -3282,7 +2098,7 @@ theorem Initial.content_count {u deleted} {M : Model u deleted} {Γ} {F : Family
     |>.trans (Nat.mul_le_mul_left _ ini.content_cap)
 
 theorem Rows.fixed_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt) (hi : M.overhead.toNat≤2411) :
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt) (hi : M.overhead.toNat≤2454) :
     R.fixedMarks.card≤fixedLimit := by
   calc
     _ ≤ ∑ i : Fin 21, (R.fixedMarksOf (R.fixedFree i).equation ∪ R.fixedMarksOf (R.fixedMoving i).equation).card :=
@@ -3419,8 +2235,8 @@ open scoped Classical BigOperators
 abbrev degreeRates := suppliedDegreeRates
 abbrev heightRates := suppliedHeightRates
 
-def lambda : ℚ := ((262144 : ℚ) / 179730) * endpointDegree
-def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179730 - endpointDegree : ℕ)
+def lambda : ℚ := ((262144 : ℚ) / 179711) * endpointDegree
+def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179711 - endpointDegree : ℕ)
 def tau : ℚ := 1 / 2
 
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0
@@ -3485,7 +2301,7 @@ def lossLimit : ℚ :=
 def mainFee : ℕ := lossLimit.ceil.toNat+pointLimit.ceil.toNat+initialSeedLimit+initialCap 0+
   fixedLimit+contentLimit
 
-theorem main_fee_exact : mainFee = prefixCap := by decide +kernel
+theorem main_fee_exact : mainFee ≤ prefixCap := by decide +kernel
 
 theorem retained_credit_guard (k : Fin 4) :
     (retainedCredit k : ℚ) ≤ P1_7_4.running (beforeCuts rankWeight lossWeight) 22 k := by
@@ -3537,7 +2353,7 @@ def Initial.rankMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) : Finset K :=
   R.marks.filter (fun γ=>∃ J∈ini.rankExit,OnMark R.family J γ)
 theorem Initial.rank_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) (hi : M.overhead.toNat≤2411) :
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) (hi : M.overhead.toNat≤2454) :
     (ini.rankMarks.card : ℚ)≤dotQ rankWeight (massQ ini.rankExit)+rankRound := by
   let S := ini.rankExit
   let B := max 2 (mass S 2)
@@ -3588,7 +2404,7 @@ private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ)≤q) : a≤q.c
   exact_mod_cast bound.trans (Rat.le_ceil.trans ceil_cast)
 theorem CutBooks.curve_bin_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hiM : M.overhead.toNat≤2411) {i : ℕ} (hi : i<21) :
+    (C : CutBooks ini) (hiM : M.overhead.toNat≤2454) {i : ℕ} (hi : i<21) :
     ((curveMarks R.family (C.cover i)).card : ℚ)≤
       dotQ (lossWeight i) (massQ (ini.lost i))+((C.cover i).cost 0 : ℚ) := by
   have global : ((C.cover i).cost 0 : ℚ)≤seedLimit :=
@@ -3627,7 +2443,7 @@ theorem retainedCharge_cast_le (S : Finset (Ideal Ambient)) :
 
 theorem CutBooks.loss_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hi : M.overhead.toNat≤2411) : C.lossMarks.card + retainedCharge ini.final ≤ lossLimit.ceil.toNat := by
+    (C : CutBooks ini) (hi : M.overhead.toNat≤2454) : C.lossMarks.card + retainedCharge ini.final ≤ lossLimit.ceil.toNat := by
   apply card_round
   have cum : (C.lossMarks.card : ℚ) ≤ (ini.rankMarks.card : ℚ) +
       ∑ i∈range 21,((curveMarks R.family (C.cover i)).card : ℚ) := by
@@ -3660,7 +2476,7 @@ def CutBooks.paid {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   (C.lossMarks ∪ C.pointMarks) ∪ (ini.seedMarks ∪ ini.ordinateMarks) ∪ (R.fixedMarks ∪ ini.contentMarks)
 theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hi : M.overhead.toNat≤2411) : C.paid.card + retainedCharge ini.final ≤ mainFee := by
+    (C : CutBooks ini) (hi : M.overhead.toNat≤2454) : C.paid.card + retainedCharge ini.final ≤ mainFee := by
   have combined := card_union_le
     ((C.lossMarks ∪ C.pointMarks) ∪ (ini.seedMarks ∪ ini.ordinateMarks)) (R.fixedMarks ∪ ini.contentMarks)
   have left := card_union_le (C.lossMarks ∪ C.pointMarks) (ini.seedMarks ∪ ini.ordinateMarks)
@@ -3677,7 +2493,7 @@ theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M
   omega
 theorem Rows.main_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt)
-    (hi : M.overhead.toNat≤2411) (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
+    (hi : M.overhead.toNat≤2454) (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (ini : Initial R) (C : CutBooks ini) (S : Finset Surface),
       C.paid.card + retainedCharge ini.final ≤ prefixCap ∧
@@ -3688,7 +2504,7 @@ theorem Rows.main_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ
   obtain ⟨ini⟩ := R.initial_cover
   obtain ⟨C⟩ := ini.cutBooks noPole residues
   obtain ⟨S, geom, origin, surface⟩ := ini.terminal_surfaces_with_origins
-  refine ⟨ini, C, S, main_fee_exact ▸ C.paid_count hi, ?_, geom, origin, ?_⟩
+  refine ⟨ini, C, S, (C.paid_count hi).trans main_fee_exact, ?_, geom, origin, ?_⟩
   intro k
   exact (massQ_mono (filter_subset _ _) k).trans (ini.cap_kept (by decide) k)
   intro γ hγ
@@ -3710,7 +2526,7 @@ theorem Rows.main_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ
 /-- Construct the actual wide prefix from the model's CRT data and the verified banks. -/
 theorem main_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2314 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2411)
+    (lo : 2357 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2454)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (R : Rows F Crt) (ini : Initial R) (C : CutBooks ini) (S : Finset Surface),
@@ -3761,9 +2577,9 @@ open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
 
-private abbrev agreement : ℕ := 179730
+private abbrev agreement : ℕ := 179711
 private abbrev blockLength : ℕ := 262144
-abbrev endpointDegree : ℕ := 133628
+abbrev endpointDegree : ℕ := 133671
 
 structure FixedWord (w : I → K) (U : Finset K) (s : K → (Polynomial K)) (d : ℕ) : Prop where
   distinct : Set.InjOn s (U : Set K)
@@ -3852,7 +2668,7 @@ private theorem weights {s d : ℕ} (hs : s ≤ d) (hd : d < agreement)
     _ ≤ (blockLength : ℚ) * ((d : ℚ) / agreement) :=
       mul_le_mul (by exact_mod_cast Nat.sub_le blockLength s) hfrac (by positivity) (by positivity)
     _ = density * d := by ring
-private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133628) :
+private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133671) :
     rho d ≤ density * d := by
   have hdA : d < agreement := hh.trans_lt (by decide)
   have hdN : d ≤ blockLength := hh.trans (by decide)
@@ -3861,8 +2677,8 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133628
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((179730 : ℚ) - d)
-    have hQ : (d : ℚ) ≤ 133628 := by exact_mod_cast hh
+    change (262144 : ℚ) - d ≤ 17 * ((179711 : ℚ) - d)
+    have hQ : (d : ℚ) ≤ 133671 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by
     apply (le_div_iff₀ (show (0 : ℚ) < (agreement : ℚ) by positivity)).mpr
@@ -3880,7 +2696,7 @@ private theorem taylorPower_cast {g : ℕ} (hg : 0 < g) :
   rfl
 private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomial K} {w}
     (A : K1_14_2_4.RegularChart U s g H n) (hw : FixedWord w U s d)
-    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 133628) :
+    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 133671) :
     (U.card : ℚ) ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * H + 1 := by
   have hbound : 0 ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * (H : ℚ) := by
     unfold rho
@@ -3936,7 +2752,7 @@ private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomi
 /-- Degree and agreement at the new upper height, for an arbitrary set
 of marks from the actual anchored family. -/
 theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2557) {T : Finset K} (hT : T⊆Γ) :
+    (hi : M.overhead.toNat≤2600) {T : Finset K} (hT : T⊆Γ) :
     FixedWord M.word T F.scalar endpointDegree where
   distinct := F.distinct.mono hT
   degree := by
@@ -3944,7 +2760,7 @@ theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     rcases (F.mark γ (hT hγ)).scalar_degree with zero | bound
     · simp [zero]
     · change ((F.scalar γ).natDegree : ℤ)≤131071+M.overhead at bound
-      change (F.scalar γ).natDegree≤133628
+      change (F.scalar γ).natDegree≤133671
       omega
   hits := by
     intro γ hγ
@@ -3962,7 +2778,7 @@ def CurveTariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ) : Prop 
     (T.card : ℚ)≤curveUnit g*H+g
 
 theorem curve_tariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2557) : CurveTariff F := by
+    (hi : M.overhead.toNat≤2600) : CurveTariff F := by
   intro T hT J g H hg hgLimit hcurve _ hmarks
   obtain ⟨U,hU,hexc,n,⟨A⟩⟩ := regular_chart T M.label F.scalar J g H hg
     (hgLimit.trans_lt (by decide)) hcurve (label_injective M).injOn hmarks
@@ -4092,7 +2908,7 @@ def persistentTop (d B J : ℕ) : ℚ :=
 private theorem persistentTotal_nonneg (d B : ℕ) : 0 ≤ persistentTotal d B := by
   unfold persistentTotal siteRatio
   positivity
-private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133628)
+private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133671)
     (hm : m ≤ d) (hJ : 0 < J) :
     let t := max 1 (d-m)
     siteRatio m * totalCap t B ≤ persistentTotal d B ∧
@@ -4129,7 +2945,7 @@ private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 13
       _ = (siteRatio m * t) * (2*J-1 : ℕ) := by push_cast; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hLambda (Nat.cast_nonneg _)
 private theorem persistent_regular {w T s d B J} (hw : FixedWord w T s d)
-    (hl : 131071 ≤ d) (hh : d ≤ 133628) (hJ : 0 < J)
+    (hl : 131071 ≤ d) (hh : d ≤ 133671) (hJ : 0 < J)
     (f : Row 2) (hf : Irreducible f) (hfpos : 0 < f.degreeOf 1)
     (hb : f.totalDegree ≤ B) (hj : f.degreeOf 1 ≤ J)
     (hreg : ∀ γ ∈ T, RegularAt 1 f (extend (s γ))) :
@@ -4187,7 +3003,7 @@ def fixedFee (B J : ℕ) : ℕ :=
   (mix B J (persistentTotal endpointDegree B) (persistentTop endpointDegree B J)).ceil.toNat+B^2
 
 theorem fixed_count {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2557) {B J : ℕ} (guard : ODEGuard B J)
+    (hi : M.overhead.toNat≤2600) {B J : ℕ} (guard : ODEGuard B J)
     (G : ODE) (caps : ODECaps G B J) {T : Finset K} (hT : T⊆Γ)
     (roots : ∀ γ∈T,fixedAt G (F.scalar γ)=0) :
     T.card≤fixedFee B J := by
@@ -4405,9 +3221,9 @@ open Lower6960.HelperSource
 open P1_7_4 (Mass)
 
 abbrev count : ℕ := 14
-abbrev firstHeight : ℕ := 2412
-abbrev lastHeight : ℕ := 2557
-abbrev agreement : ℕ := 179730
+abbrev firstHeight : ℕ := 2455
+abbrev lastHeight : ℕ := 2600
+abbrev agreement : ℕ := 179711
 
 def reserve (i : Fin count) : ℕ := ![0, 1, 2, 3, 5, 7, 10, 15, 21, 18, 40, 40, 75, 75] i
 def bank (i : Fin count) : P1_7.Bank :=
@@ -4461,11 +3277,9 @@ def suppliedHistory : List Mass :=
    ![1826342/5329, 32538856/5329, 1170708/23, 67667334/275]]
 
 def suppliedDegreeRates : List ℕ := [396913411, 395939454, 396740372, 394810557, 394959385, 395653093, 175140468, 174974230, 178018559, 90482674, 90682971, 127660375, 169448931, 247783754]
-def suppliedHeightRates : List ℕ := [859820, 862493, 860295, 865590, 865182, 863278, 2173133, 2175140, 2138381, 4396763, 4386649, 3053375, 2246463, 1468347]
+def suppliedHeightRates : List ℕ := [860187, 862861, 860662, 865961, 865552, 863647, 2174062, 2176070, 2139296, 4398642, 4388524, 3054681, 2247424, 1468975]
 def retainedCredit (i : Fin 4) : ℕ := ![131528572298280, 1592972508796, 223005378600, 3632689200] i
-abbrev prefixCap : ℕ := 231398186961850395
+abbrev prefixCap : ℕ := 231479484905730297
 
 end Lower6960.Prefix6969Middle
 end Z6969Source0605
-
-end Merged_Z6969Pack0559

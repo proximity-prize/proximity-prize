@@ -1,10 +1,10 @@
-import ProximityPrize.SubmissionLower.Z6970ExpandedRankBudget
+import ProximityPrize.SubmissionLower.Z6969Pack0836
 import ProximityPrize.SubmissionLower.Z6969Pack0837
 import ProximityPrize.SubmissionLower.FrontBranch3
 import ProximityPrize.SubmissionLower.Z6969Pack0832
 import ProximityPrize.SubmissionLower.Z6969Pack0850
-import ProximityPrize.SubmissionLower.Z6970H2307GateDispatchData
-import ProximityPrize.SubmissionLower.CP_FrontJoinArithmetic
+import ProximityPrize.SubmissionLower.Z6969Pack0851
+import ProximityPrize.SubmissionLower.Z6969Pack0795
 import ProximityPrize.SubmissionLower.Z6969Pack0838
 import Mathlib.GroupTheory.CosetCover
 import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
@@ -30,6 +30,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Order.Interval.Finset.Nat
+import ProximityPrize.SubmissionLower.Z6970H2307GateDispatchData
+import ProximityPrize.SubmissionLower.Z6970ExpandedCappedArithmetic
 import ProximityPrize.SubmissionLower.R6960Front6960Rank2
 
 section ZMerged_Z6969Pack0854

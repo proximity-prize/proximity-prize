@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.Z6970ExpandedRankBudget
-import ProximityPrize.SubmissionLower.Z6970H2307Inventory
+import ProximityPrize.SubmissionLower.Z6970H2307AllocWeight
 import ProximityPrize.SubmissionLower.Z6969Pack0837
+import ProximityPrize.SubmissionLower.Z6969Pack0836
 import ProximityPrize.SubmissionLower.AnchorNinth82190
 import ProximityPrize.SubmissionLower.Z6969Pack0832
 

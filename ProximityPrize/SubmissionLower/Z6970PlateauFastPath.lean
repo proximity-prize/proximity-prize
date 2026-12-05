@@ -1,73 +1,9 @@
 import ProximityPrize.SubmissionLower.Z6970ExpandedRankBudget
-import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
 import ProximityPrize.SubmissionLower.Wide50EulerPrimaryBlock
 import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
+import ProximityPrize.SubmissionLower.Z6970ExpandedPivotContact
+import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
 import ProximityPrize.SubmissionLower.Z6970H2307SlopeShape
-set_option Elab.async false
-
--- merge9 module Z6970ExpandedPivotContact
-section Merged_Z6970ExpandedPivotContact
-set_option Elab.async false
-
--- merged module Z6970ExpandedTriangle
-section Merged_Z6970ExpandedTriangle
-
-set_option Elab.async false
-set_option autoImplicit false
-
-namespace ExpandedTaper6970
-open Low48PrimaryPivot (twiceTri)
-open ExpandedPivotOpt6970 (Column Triple columnPoint)
-
-def triangle (z : Column) : ℤ :=
-  let p := columnPoint z
-  if p.index ≤ 1679 then
-    twiceTri (3000 + (p.index : ℤ) - (p.contact : ℤ) - 1679) -
-      twiceTri (3000 + (p.index : ℤ) - (p.contact : ℤ) - 3514)
-  else 0
-
-end ExpandedTaper6970
-
-end Merged_Z6970ExpandedTriangle
-
--- merged module Z6970ExpandedPivotContact
-section Merged_Z6970ExpandedPivotContact
-
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 3000000
-
-namespace ExpandedPivotOpt6970
-
-def Triple.floorChoice (p : Triple) : ℕ :=
-  min p.fourthCap
-    (min ((p.b+p.c-p.room)/2) ((p.b + (500-p.f)-p.room)/3))
-
-theorem fourth_eq_floor (p : Triple) : p.fourth = p.floorChoice := by
-  unfold Triple.fourth Triple.floorChoice
-  dsimp
-  split
-  · rename_i h
-    obtain ⟨hCap,hGain⟩ := h
-    simp only [Triple.gainAt] at hGain
-    omega
-  · rfl
-
-theorem contact_eq_gain (p : Triple) :
-    p.contact = p.c+2*p.f+p.room+p.gainAt p.floorChoice := by
-  have h : p.floorChoice ≤ p.fourthCap := min_le_left _ _
-  rw [Triple.fourthCap] at h
-  simp only [Triple.contact, Triple.packet, Groups.gain, fourth_eq_floor, Triple.gainAt]
-  omega
-
-end ExpandedPivotOpt6970
-
-end Merged_Z6970ExpandedPivotContact
-
-end Merged_Z6970ExpandedPivotContact
-
--- merge9 module Z6970PlateauFastPath
-section Merged_Z6970PlateauFastPath
 
 section ZMerged_Z6970ExpandedRankRegion
 set_option Elab.async false
@@ -830,91 +766,530 @@ theorem cumPrefixPN_eq (d n : ℕ) : cumPrefix d n = spv (cumPrefixPN d n) := by
   push_cast
   ring
 
-def cumLeadPN (d u : ℤ) : SP := if d < 0 then (0,0) else cumPrefixPN d.toNat u.toNat
-theorem cumLeadPN_eq (d u : ℤ) : cumLead d u = spv (cumLeadPN d u) := by
-  unfold cumLead cumLeadPN
-  split
-  · rfl
-  · exact cumPrefixPN_eq _ _
+def kMinN (a b : ℕ) : ℕ := cond (Nat.ble a b) a b
+theorem kMinN_eq (a b : ℕ) : kMinN a b = min a b := by
+  unfold kMinN; rw [Nat.min_def]
+  by_cases h : a ≤ b
+  · rw [if_pos h, Nat.ble_eq_true_of_le h]; rfl
+  · have hb : Nat.ble a b = false := by
+      cases e : Nat.ble a b with
+      | true => exact absurd (Nat.le_of_ble_eq_true e) h
+      | false => rfl
+    rw [if_neg h, hb]; rfl
 
-def cappedPrefixPN (d u : ℤ) : SP := spSub (cumLeadPN d u) (cumLeadPN (d-501) (u-1503))
-theorem cappedPrefixPN_eq (d u : ℤ) : cappedPrefix d u = spv (cappedPrefixPN d u) := by
-  unfold cappedPrefix cappedPrefixPN
-  rw [spv_sub, ← cumLeadPN_eq, ← cumLeadPN_eq]
+def capN (q : ℕ) : ℕ :=
+  cond (Nat.blt q 3514) 1679 (Nat.div (Nat.sub 131312 (Nat.mul 26 q)) 25)
+theorem capN_eq (q : ℕ) : capN q = cap q := by
+  unfold capN cap
+  by_cases h : q < 3514
+  · rw [if_pos h]; simp [Nat.blt_eq, h]
+  · rw [if_neg h]; simp [Nat.blt_eq, h]; rfl
 
-def cappedWindowPN (d u : ℤ) (n : ℕ) : SP :=
-  spSub (cappedPrefixPN d (u+1)) (cappedPrefixPN d (u+1-n))
-theorem cappedWindowPN_eq (d u : ℤ) (n : ℕ) : cappedWindow d u n = spv (cappedWindowPN d u n) := by
-  unfold cappedWindow cappedWindowPN
-  rw [spv_sub, ← cappedPrefixPN_eq, ← cappedPrefixPN_eq]
+def degN (q : ℕ) : ℕ := kMinN q (capN q)
+theorem degN_eq (q : ℕ) : degN q = min q (cap q) := by
+  rw [degN, kMinN_eq, capN_eq]
 
-def targetWindowPN (d u : ℤ) (n : ℕ) : SP :=
-  spSub (cumLeadPN d (u+1)) (cumLeadPN d (u+1-n))
-theorem targetWindowPN_eq (d u : ℤ) (n : ℕ) : targetWindow d u n = spv (targetWindowPN d u n) := by
-  unfold targetWindow targetWindowPN
-  rw [spv_sub, ← cumLeadPN_eq, ← cumLeadPN_eq]
+def spDiff (x : SP) : ℕ := Nat.sub x.1 x.2
+theorem spDiff_eq (x : SP) : spDiff x = (spv x).toNat := by
+  unfold spDiff spv; simp only [Nat.sub_eq]; omega
 
-def activeRunPN (q lo n : ℕ) : SP :=
-  (fun d : ℤ =>
-    spSub (if lo < 3000 then spScale (Nat.mul 24 n) (cappedPN d 1679 500)
-      else cappedWindowPN d (4678-(lo : ℤ)) n) (cappedWindowPN d (1678-(lo : ℤ)) n))
-    ((min q (cap q) : ℕ) : ℤ)
+def cumNatV (d v : ℕ) : SP :=
+  (Nat.add (Nat.add (Nat.add (denNf v) (ddf v (Nat.add (Nat.mul 2 d) 3)))
+    (ddf v (Nat.add (Nat.mul 2 d) 4))) (ddf v (Nat.add (Nat.mul 2 d) 5)),
+   Nat.add (Nat.add (ddf v (Nat.add d 1)) (ddf v (Nat.add d 2)))
+    (ddf v (Nat.add d 3)))
 
-theorem activeRunPN_eq (q lo n : ℕ) : activeRun q lo n = spv (activeRunPN q lo n) := by
-  unfold activeRun activeRunPN
+def cumNat (d u : ℕ) : SP :=
+  cumNatV d (cond (Nat.ble u (Nat.mul 3 d)) u (Nat.mul 3 d))
+
+theorem cumNat_eq (d u : ℕ) : cumNat d u = cumPN (d : ℤ) (u : ℤ) := by
+  unfold cumNat cumNatV cumPN cpZ cnZ cpN cnN
   dsimp only
-  rw [spv_sub, ← cappedWindowPN_eq]
+  have hv : cond (Nat.ble u (Nat.mul 3 d)) u (Nat.mul 3 d) ≤ 3 * d := by
+    rw [vsel_eq]; exact Nat.min_le_right _ _
+  have hzero : ddf (cond (Nat.ble u (Nat.mul 3 d)) u (Nat.mul 3 d)) (Nat.add (Nat.mul 3 d) 6) = 0 := by
+    unfold ddf
+    have hlt : ¬ Nat.add (Nat.mul 3 d) 6 ≤ cond (Nat.ble u (Nat.mul 3 d)) u (Nat.mul 3 d) := by
+      change ¬ 3 * d + 6 ≤ _; omega
+    have hb : Nat.ble (Nat.add (Nat.mul 3 d) 6) (cond (Nat.ble u (Nat.mul 3 d)) u (Nat.mul 3 d)) = false := by
+      cases e : Nat.ble (Nat.add (Nat.mul 3 d) 6) (cond (Nat.ble u (Nat.mul 3 d)) u (Nat.mul 3 d)) with
+      | true => exact absurd (Nat.le_of_ble_eq_true e) hlt
+      | false => rfl
+    rw [hb]; rfl
+  rw [hzero]
+  rfl
+
+def cappedNat (d u : ℕ) : SP :=
+  cond (Nat.ble 501 d && Nat.ble 1503 u)
+    (spSub (cumNat d u) (cumNat (Nat.sub d 501) (Nat.sub u 1503)))
+    (cumNat d u)
+
+theorem spv_cappedNat (d u : ℕ) : spv (cappedNat d u) = spv (cappedPN (d : ℤ) (u : ℤ) 500) := by
+  unfold cappedNat cappedPN
+  rw [if_neg (by decide : ¬ (500 : ℤ) < 0), ← cumNat_eq]
+  by_cases h : 501 ≤ d ∧ 1503 ≤ u
+  · have hb : (Nat.ble 501 d && Nat.ble 1503 u) = true := by
+      rw [Nat.ble_eq_true_of_le h.1, Nat.ble_eq_true_of_le h.2]; rfl
+    rw [hb]
+    have ed : (d : ℤ) - 500 - 1 = ((Nat.sub d 501 : ℕ) : ℤ) := by simp only [Nat.sub_eq]; omega
+    have eu : (u : ℤ) - 3 * (500 + 1) = ((Nat.sub u 1503 : ℕ) : ℤ) := by simp only [Nat.sub_eq]; omega
+    rw [ed, eu, ← cumNat_eq]; rfl
+  · have hb : (Nat.ble 501 d && Nat.ble 1503 u) = false := by
+      cases e1 : Nat.ble 501 d with
+      | false => rfl
+      | true =>
+        cases e2 : Nat.ble 1503 u with
+        | false => rfl
+        | true => exact absurd ⟨Nat.le_of_ble_eq_true e1, Nat.le_of_ble_eq_true e2⟩ h
+    rw [hb]
+    have h0 : cumPN ((d : ℤ) - 500 - 1) ((u : ℤ) - 3 * (500 + 1)) = (0, 0) := by
+      unfold cumPN
+      by_cases hd : 501 ≤ d
+      · have hu : ¬ 1503 ≤ u := fun hu => h ⟨hd, hu⟩
+        have eu : ∃ k, (u : ℤ) - 3 * (500 + 1) = Int.negSucc k := ⟨1502 - u, by omega⟩
+        obtain ⟨k, hk⟩ := eu
+        rw [hk]; cases ((d : ℤ) - 500 - 1) <;> rfl
+      · have ed : ∃ k, (d : ℤ) - 500 - 1 = Int.negSucc k := ⟨500 - d, by omega⟩
+        obtain ⟨k, hk⟩ := ed
+        rw [hk]; rfl
+    rw [h0]; simp only [Bool.cond_false, spSub, spAdd, spNeg, spv, Nat.add_eq]; ring
+
+def oldNatLo (d a : ℕ) : SP :=
+  cond (Nat.ble a 1678) (cappedNat d (Nat.sub 1678 a)) (0, 0)
+
+theorem spv_oldNat (d a : ℕ) (ord : ℤ) :
+    spv (spSub (cappedNat d 1679) (oldNatLo d a)) =
+      spv (oldPN ⟨(d : ℤ), -((a : ℤ) - 1679), 1679, 500, ord⟩) := by
+  unfold oldPN oldNatLo
+  dsimp only
+  rw [spv_sub, spv_sub, spv_cappedNat]
   congr 1
-  split
-  · rw [spv_scale, spv_cappedPN]; simp only [Nat.mul_eq]; push_cast; ring
-  · exact cappedWindowPN_eq _ _ _
+  have hm : min (1679 : ℤ) (-((a : ℤ) - 1679) - 1) = 1678 - (a : ℤ) := by omega
+  rw [hm]
+  by_cases ha : a ≤ 1678
+  · rw [Nat.ble_eq_true_of_le ha]
+    have ea : 1678 - (a : ℤ) = ((Nat.sub 1678 a : ℕ) : ℤ) := by simp only [Nat.sub_eq]; omega
+    rw [ea]; exact spv_cappedNat d (Nat.sub 1678 a)
+  · have hb : Nat.ble a 1678 = false := by
+      cases e : Nat.ble a 1678 with
+      | true => exact absurd (Nat.le_of_ble_eq_true e) ha
+      | false => rfl
+    rw [hb]
+    unfold cappedPN
+    rw [if_neg (by decide : ¬ (500 : ℤ) < 0)]
+    have e1 : ∃ k, 1678 - (a : ℤ) = Int.negSucc k := ⟨a - 1679, by omega⟩
+    have e2 : ∃ k, 1678 - (a : ℤ) - 3 * (500 + 1) = Int.negSucc k := ⟨a - 176, by omega⟩
+    obtain ⟨k1, hk1⟩ := e1; obtain ⟨k2, hk2⟩ := e2
+    unfold cumPN; rw [hk2, hk1]
+    generalize ((d : ℤ) - 500 - 1) = d1
+    cases d1 <;> rfl
 
-def targetRunPN (q lo n : ℕ) : SP :=
-  (fun d : ℤ => if 2999-(q : ℤ)+d < 0 then (0,0) else
-    (fun rem : ℤ => (fun u v : ℤ =>
-      spAdd (spSub (spSub (targetWindowPN d u n) (targetWindowPN (d-rem) (u-3*rem) n))
-        (targetWindowPN d v n)) (targetWindowPN (d-rem) v n))
-      (4678-(q : ℤ)-(lo : ℤ)) (1678-(lo : ℤ)))
-      (min d ((2999-(q : ℤ)+d)/4)+1))
-    ((min q (cap q) : ℕ) : ℤ)
+def cumNatOpt (d : ℕ) (ok : Bool) (u : ℕ) : SP :=
+  cond ok (cumNat d u) (0, 0)
 
-theorem targetRunPN_eq (q lo n : ℕ) : targetRun q lo n = spv (targetRunPN q lo n) := by
-  unfold targetRun targetRunPN
+def targetNatR2 (d' a rem qa hasD dr r3 : ℕ) : SP :=
+  spAdd (spSub (spSub
+    (cond (Nat.ble qa 4678) (cumNat d' (Nat.sub 4678 qa)) (0, 0))
+    (cond (Nat.beq hasD 1 && Nat.ble (Nat.add qa r3) 4678) (cumNat dr (Nat.sub 4678 (Nat.add qa r3))) (0, 0)))
+    (cond (Nat.ble a 1678) (cumNat d' (Nat.sub 1678 a)) (0, 0)))
+    (cond (Nat.beq hasD 1 && Nat.ble a 1678) (cumNat dr (Nat.sub 1678 a)) (0, 0))
+
+def targetNatR (q d' a rem : ℕ) : SP :=
+  targetNatR2 d' a rem (Nat.add q a) (cond (Nat.ble rem d') 1 0) (Nat.sub d' rem) (Nat.mul 3 rem)
+
+def targetNat (q d' a : ℕ) : SP :=
+  cond (Nat.blt (Nat.add 2999 d') q) (0, 0)
+    (targetNatR q d' a (Nat.add (kMinN d' (Nat.div (Nat.sub (Nat.add 2999 d') q) 4)) 1))
+
+private theorem cumPN_of_sub_le (d x y : ℕ) :
+    cumPN (d : ℤ) ((x : ℤ) - (y : ℤ)) = cond (Nat.ble y x) (cumNat d (Nat.sub x y)) (0, 0) := by
+  by_cases h : y ≤ x
+  · rw [Nat.ble_eq_true_of_le h]
+    have e : (x : ℤ) - (y : ℤ) = ((Nat.sub x y : ℕ) : ℤ) := by simp only [Nat.sub_eq]; omega
+    rw [e, cumNat_eq]; rfl
+  · have hb : Nat.ble y x = false := by
+      cases e : Nat.ble y x with
+      | true => exact absurd (Nat.le_of_ble_eq_true e) h
+      | false => rfl
+    rw [hb]
+    have e : ∃ k, (x : ℤ) - (y : ℤ) = Int.negSucc k := ⟨y - x - 1, by omega⟩
+    obtain ⟨k, hk⟩ := e
+    unfold cumPN; rw [hk]; rfl
+
+private theorem cumPN_of_sub2_le (d r x y : ℕ) :
+    cumPN ((d : ℤ) - (r : ℤ)) ((x : ℤ) - (y : ℤ)) =
+      cond (Nat.ble r d && Nat.ble y x) (cumNat (Nat.sub d r) (Nat.sub x y)) (0, 0) := by
+  by_cases hd : r ≤ d
+  · rw [Nat.ble_eq_true_of_le hd, Bool.true_and]
+    have ed : (d : ℤ) - (r : ℤ) = ((Nat.sub d r : ℕ) : ℤ) := by simp only [Nat.sub_eq]; omega
+    rw [ed]; exact cumPN_of_sub_le (Nat.sub d r) x y
+  · have hb : Nat.ble r d = false := by
+      cases e : Nat.ble r d with
+      | true => exact absurd (Nat.le_of_ble_eq_true e) hd
+      | false => rfl
+    rw [hb, Bool.false_and]
+    have ed : ∃ k, (d : ℤ) - (r : ℤ) = Int.negSucc k := ⟨r - d - 1, by omega⟩
+    obtain ⟨k, hk⟩ := ed
+    unfold cumPN; rw [hk]; rfl
+
+theorem targetNat_eq (q d' a : ℕ) :
+    targetNat q d' a =
+      targetPN ⟨(d' : ℤ), -((a : ℤ) - 1679), 1679, 500, 3000 - (q : ℤ) - ((a : ℤ) - 1679)⟩ := by
+  unfold targetNat targetPN
   dsimp only
-  split
-  · rfl
-  · simp only [spv_add, spv_sub, targetWindowPN_eq]
+  have hcond : (3000 - (q : ℤ) - ((a : ℤ) - 1679) - 1 - -((a : ℤ) - 1679) + (d' : ℤ)) =
+      2999 - (q : ℤ) + (d' : ℤ) := by ring
+  rw [hcond]
+  by_cases hlt : 2999 + d' < q
+  · have hblt : Nat.blt (Nat.add 2999 d') q = true := Nat.blt_eq.mpr hlt
+    rw [hblt, if_pos (by omega)]; rfl
+  · have hblt : Nat.blt (Nat.add 2999 d') q = false :=
+      Bool.eq_false_iff.mpr (fun h => hlt (Nat.blt_eq.mp h))
+    rw [hblt, Bool.cond_false, if_neg (by omega)]
+    set rem : ℕ := Nat.add (kMinN d' (Nat.div (Nat.sub (Nat.add 2999 d') q) 4)) 1
+    have hrem : min (d' : ℤ) ((2999 - (q : ℤ) + (d' : ℤ)) / 4) + 1 = (rem : ℤ) := by
+      dsimp only [rem]
+      rw [kMinN_eq]
+      have hdiv : (2999 - (q : ℤ) + (d' : ℤ)) / 4 = (((2999 + d' - q) / 4 : ℕ) : ℤ) := by omega
+      change min (d' : ℤ) ((2999 - (q : ℤ) + (d' : ℤ)) / 4) + 1 = ((min d' ((2999 + d' - q) / 4) + 1 : ℕ) : ℤ)
+      rw [hdiv]; omega
+    rw [hrem]
+    unfold targetNatR targetNatR2
+    have hhas : Nat.beq (cond (Nat.ble rem d') 1 0) 1 = Nat.ble rem d' := by
+      cases Nat.ble rem d' <;> rfl
+    rw [hhas]
+    have e2 : 3000 - (q : ℤ) - ((a : ℤ) - 1679) - 1 - 3 * (rem : ℤ) =
+        ((4678 : ℕ) : ℤ) - ((Nat.add (Nat.add q a) (Nat.mul 3 rem) : ℕ) : ℤ) := by
+      simp only [Nat.add_eq, Nat.mul_eq]; push_cast; ring
+    have e1 : 3000 - (q : ℤ) - ((a : ℤ) - 1679) - 1 = ((4678 : ℕ) : ℤ) - ((Nat.add q a : ℕ) : ℤ) := by
+      simp only [Nat.add_eq]; push_cast; ring
+    have e3 : -((a : ℤ) - 1679) - 1 = ((1678 : ℕ) : ℤ) - (a : ℤ) := by push_cast; ring
+    rw [e2, e1, e3, cumPN_of_sub_le, cumPN_of_sub2_le, cumPN_of_sub_le, cumPN_of_sub2_le]
 
+def altFNatD (q d : ℕ) (oldHi : SP) (a d' : ℕ) : ℕ :=
+  spDiff (spSub (spSub oldHi (oldNatLo d a))
+    (spSub (spSub (cappedNat d' 1679) (oldNatLo d' a)) (targetNat q d' a)))
 
-def selectRunPN (q lo n m : ℕ) : SP :=
-  if m = 0 then activeRunPN q lo n else
-  if m = 2 then targetRunPN q lo n else
-  (Nat.mul 24 (sumAltF q lo n), 0)
+def altFNatV (q d : ℕ) (oldHi : SP) (a vp : ℕ) : ℕ :=
+  cond (Nat.beq vp 0) (spDiff (targetNat q d a)) (altFNatD q d oldHi a (Nat.sub d vp))
 
-theorem selectRunPN_eq (q lo n m : ℕ) : selectRun q lo n m = spv (selectRunPN q lo n m) := by
-  unfold selectRun selectRunPN
-  split
-  · exact activeRunPN_eq _ _ _
-  · split
-    · exact targetRunPN_eq _ _ _
-    · rw [← sumAltF_eq]; simp only [spv, Nat.mul_eq]; push_cast; ring
+def altFNat (q d : ℕ) (oldHi : SP) (a : ℕ) : ℕ :=
+  altFNatV q d oldHi a
+    (cond (Nat.ble 3514 q) (kMinN d (Nat.sub (Nat.add 3000 d) (Nat.add q (Nat.mul 4 a)))) 0)
 
-def replayPN : ℕ → ℕ → List Run → SP
-  | _,_,[] => (0,0)
-  | q,lo,(n,m)::tail => spAdd (selectRunPN q lo n m) (replayPN q (Nat.add lo n) tail)
+theorem altFNat_eq (q a : ℕ) : altFNat q (degN q) (cappedNat (degN q) 1679) a = alternateFee q a := by
+  rw [← altF_eq]
+  have hvp : cond (Nat.ble 3514 q)
+      (kMinN (degN q) (Nat.sub (Nat.add 3000 (degN q)) (Nat.add q (Nat.mul 4 a)))) 0 =
+      valuePower q a := by
+    unfold valuePower
+    rw [degN_eq]
+    by_cases hq : 3514 ≤ q
+    · rw [if_pos hq, Nat.ble_eq_true_of_le hq, kMinN_eq]; rfl
+    · have hb : Nat.ble 3514 q = false := by
+        cases e : Nat.ble 3514 q with
+        | true => exact absurd (Nat.le_of_ble_eq_true e) hq
+        | false => rfl
+      rw [if_neg hq, hb]; rfl
+  unfold altFNat altFNatV
+  rw [hvp]
+  have hvp_le : valuePower q a ≤ degN q := by
+    unfold valuePower; rw [degN_eq]; split_ifs
+    · exact Nat.min_le_left _ _
+    · exact Nat.zero_le _
+  set d := degN q
+  set vp := valuePower q a
+  set d' := Nat.sub d vp
+  have hd_eq : (d : ℤ) = ((min q (cap q) : ℕ) : ℤ) := by dsimp only [d]; rw [degN_eq]
+  have hd'_eq : (d : ℤ) - (vp : ℤ) = (d' : ℤ) := by
+    dsimp only [d']; simp only [Nat.sub_eq]; omega
+  have hF : rowFlag q a = ⟨(d : ℤ), -((a : ℤ) - 1679), 1679, 500, 3000 - (q : ℤ) - ((a : ℤ) - 1679)⟩ := by
+    unfold rowFlag; rw [hd_eq]
+  have hF' : {rowFlag q a with degree := (rowFlag q a).degree - (vp : ℤ)} =
+      ⟨(d' : ℤ), -((a : ℤ) - 1679), 1679, 500, 3000 - (q : ℤ) - ((a : ℤ) - 1679)⟩ := by
+    rw [hF]; dsimp only; rw [hd'_eq]
+  have hkern : kernelPN {rowFlag q a with degree := (rowFlag q a).degree - valuePower q a} =
+      spSub (oldPN ⟨(d' : ℤ), -((a : ℤ) - 1679), 1679, 500, 3000 - (q : ℤ) - ((a : ℤ) - 1679)⟩)
+            (targetPN ⟨(d' : ℤ), -((a : ℤ) - 1679), 1679, 500, 3000 - (q : ℤ) - ((a : ℤ) - 1679)⟩) := by
+    change kernelPN {rowFlag q a with degree := (rowFlag q a).degree - (vp : ℤ)} = _
+    rw [hF']; unfold kernelPN; dsimp only
+    rw [if_neg (by simp)]
+  have halt : spv (altPN q a) =
+      spv (spSub (spSub (cappedNat d 1679) (oldNatLo d a))
+        (spSub (spSub (cappedNat d' 1679) (oldNatLo d' a)) (targetNat q d' a))) := by
+    unfold altPN
+    rw [hkern]
+    simp only [hF, spv_sub, ← spv_oldNat, targetNat_eq]
+  have haltF : altF q a = (spv (altPN q a)).toNat := by
+    unfold altF spv; simp only [Nat.sub_eq]; omega
+  rw [haltF, halt]
+  cases hzb : Nat.beq vp 0 with
+  | true =>
+    have hvz : vp = 0 := Nat.eq_of_beq_eq_true hzb
+    have hd'z : d' = d := by dsimp only [d']; rw [hvz]; rfl
+    simp only [Bool.cond_true]
+    rw [hd'z, spDiff_eq]
+    congr 1
+    simp only [spv_sub]; ring
+  | false =>
+    simp only [Bool.cond_false]
+    unfold altFNatD
+    rw [spDiff_eq]
 
-theorem replayPN_eq (q lo : ℕ) (runs : List Run) : replay q lo runs = spv (replayPN q lo runs) := by
+def sumAltNat (q d : ℕ) (oldHi : SP) (lo : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n+1 => Nat.add (sumAltNat q d oldHi lo n) (altFNat q d oldHi (Nat.add lo n))
+
+theorem sumAltNat_eq (q lo n : ℕ) :
+    sumAltNat q (degN q) (cappedNat (degN q) 1679) lo n =
+      TaperBudget.sumRange (fun j => alternateFee q (lo+j)) n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [sumAltNat, TaperBudget.sumRange, ih, altFNat_eq, Nat.add_eq]
+
+def cumLeadNatZ (d a b : ℕ) : SP :=
+  cond (Nat.ble b a) (cumPrefixPN d (Nat.sub a b)) (0, 0)
+
+private theorem cumPrefix_zero (d : ℕ) : cumPrefix d 0 = 0 := by
+  unfold cumPrefix basePrefix denPrefix
+  have hm : min 0 (3 * d + 1) = 0 := Nat.zero_min _
+  rw [hm]
+  simp only [Nat.sub_zero, Nat.cast_zero, mul_zero, add_zero, sub_self, lt_self_iff_false, ↓reduceIte,
+    Int.zero_ediv, Int.zero_emod]
+  split_ifs <;> omega
+
+theorem cumLeadNatZ_eq (d a b : ℕ) :
+    cumLead (d : ℤ) ((a : ℤ) - (b : ℤ)) = spv (cumLeadNatZ d a b) := by
+  unfold cumLeadNatZ
+  by_cases h : b ≤ a
+  · rw [Nat.ble_eq_true_of_le h]
+    unfold cumLead
+    rw [if_neg (by omega)]
+    have ed : (d : ℤ).toNat = d := by omega
+    have eu : ((a : ℤ) - (b : ℤ)).toNat = Nat.sub a b := by simp only [Nat.sub_eq]; omega
+    rw [ed, eu]; exact cumPrefixPN_eq d (Nat.sub a b)
+  · have hb : Nat.ble b a = false := by
+      cases e : Nat.ble b a with
+      | true => exact absurd (Nat.le_of_ble_eq_true e) h
+      | false => rfl
+    rw [hb]
+    unfold cumLead
+    rw [if_neg (by omega)]
+    have ed : (d : ℤ).toNat = d := by omega
+    have eu : ((a : ℤ) - (b : ℤ)).toNat = 0 := by omega
+    rw [ed, eu, cumPrefix_zero]; rfl
+
+def cappedPrefixNatZ (d a b : ℕ) : SP :=
+  cond (Nat.ble 501 d)
+    (spSub (cumLeadNatZ d a b) (cumLeadNatZ (Nat.sub d 501) a (Nat.add b 1503)))
+    (cumLeadNatZ d a b)
+
+theorem cappedPrefixNatZ_eq (d a b : ℕ) :
+    cappedPrefix (d : ℤ) ((a : ℤ) - (b : ℤ)) = spv (cappedPrefixNatZ d a b) := by
+  unfold cappedPrefix cappedPrefixNatZ
+  rw [cumLeadNatZ_eq d a b]
+  by_cases hd : 501 ≤ d
+  · rw [Nat.ble_eq_true_of_le hd, Bool.cond_true]
+    have ed : (d : ℤ) - 501 = ((Nat.sub d 501 : ℕ) : ℤ) := by simp only [Nat.sub_eq]; omega
+    have eu : (a : ℤ) - (b : ℤ) - 1503 = (a : ℤ) - ((Nat.add b 1503 : ℕ) : ℤ) := by
+      simp only [Nat.add_eq]; push_cast; ring
+    rw [ed, eu, cumLeadNatZ_eq, spv_sub]
+  · have hb : Nat.ble 501 d = false := by
+      cases e : Nat.ble 501 d with
+      | true => exact absurd (Nat.le_of_ble_eq_true e) hd
+      | false => rfl
+    rw [hb]
+    have h0 : cumLead ((d : ℤ) - 501) ((a : ℤ) - (b : ℤ) - 1503) = 0 := by
+      unfold cumLead; rw [if_pos (by omega)]
+    rw [h0, sub_zero]; rfl
+
+def cappedWindowNatZ (d a b n : ℕ) : SP :=
+  spSub (cappedPrefixNatZ d (Nat.add a 1) b) (cappedPrefixNatZ d (Nat.add a 1) (Nat.add b n))
+
+theorem cappedWindowNatZ_eq (d a b n : ℕ) :
+    cappedWindow (d : ℤ) ((a : ℤ) - (b : ℤ)) n = spv (cappedWindowNatZ d a b n) := by
+  unfold cappedWindow cappedWindowNatZ
+  have e2 : (a : ℤ) - (b : ℤ) + 1 - (n : ℤ) = ((Nat.add a 1 : ℕ) : ℤ) - ((Nat.add b n : ℕ) : ℤ) := by
+    simp only [Nat.add_eq]; push_cast; ring
+  have e1 : (a : ℤ) - (b : ℤ) + 1 = ((Nat.add a 1 : ℕ) : ℤ) - (b : ℤ) := by
+    simp only [Nat.add_eq]; push_cast; ring
+  rw [e2, e1, cappedPrefixNatZ_eq, cappedPrefixNatZ_eq, spv_sub]
+
+def targetWindowNatZ (d a b n : ℕ) : SP :=
+  spSub (cumLeadNatZ d (Nat.add a 1) b) (cumLeadNatZ d (Nat.add a 1) (Nat.add b n))
+
+theorem targetWindowNatZ_eq (d a b n : ℕ) :
+    targetWindow (d : ℤ) ((a : ℤ) - (b : ℤ)) n = spv (targetWindowNatZ d a b n) := by
+  unfold targetWindow targetWindowNatZ
+  have e2 : (a : ℤ) - (b : ℤ) + 1 - (n : ℤ) = ((Nat.add a 1 : ℕ) : ℤ) - ((Nat.add b n : ℕ) : ℤ) := by
+    simp only [Nat.add_eq]; push_cast; ring
+  have e1 : (a : ℤ) - (b : ℤ) + 1 = ((Nat.add a 1 : ℕ) : ℤ) - (b : ℤ) := by
+    simp only [Nat.add_eq]; push_cast; ring
+  rw [e2, e1, cumLeadNatZ_eq, cumLeadNatZ_eq, spv_sub]
+
+def activeRunNat (d : ℕ) (oldHi : SP) (lo n : ℕ) : SP :=
+  spSub
+    (cond (Nat.blt lo 3000) (spScale (Nat.mul 24 n) oldHi) (cappedWindowNatZ d 4678 lo n))
+    (cappedWindowNatZ d 1678 lo n)
+
+theorem activeRunNat_eq (q lo n : ℕ) :
+    activeRun q lo n = spv (activeRunNat (degN q) (cappedNat (degN q) 1679) lo n) := by
+  unfold activeRun activeRunNat
+  dsimp only
+  rw [spv_sub, ← degN_eq, ← cappedWindowNatZ_eq (degN q) 1678 lo n]
+  congr 1
+  by_cases h : lo < 3000
+  · have hb : Nat.blt lo 3000 = true := Nat.blt_eq.mpr h
+    rw [if_pos h, hb, Bool.cond_true, spv_scale, spv_cappedNat, spv_cappedPN]
+    simp only [Nat.mul_eq]; push_cast; ring
+  · have hb : Nat.blt lo 3000 = false := Bool.eq_false_iff.mpr (fun hl => h (Nat.blt_eq.mp hl))
+    rw [if_neg h, hb, Bool.cond_false]
+    exact cappedWindowNatZ_eq (degN q) 4678 lo n
+
+def targetRunNatR (q d lo n rem : ℕ) : SP :=
+  let ql := Nat.add q lo
+  cond (Nat.ble rem d)
+    (spAdd (spSub (spSub (targetWindowNatZ d 4678 ql n)
+        (targetWindowNatZ (Nat.sub d rem) 4678 (Nat.add ql (Nat.mul 3 rem)) n))
+      (targetWindowNatZ d 1678 lo n))
+      (targetWindowNatZ (Nat.sub d rem) 1678 lo n))
+    (spSub (targetWindowNatZ d 4678 ql n) (targetWindowNatZ d 1678 lo n))
+
+def targetRunNat (q d lo n : ℕ) : SP :=
+  cond (Nat.blt (Nat.add 2999 d) q) (0, 0)
+    (targetRunNatR q d lo n (Nat.add (kMinN d (Nat.div (Nat.sub (Nat.add 2999 d) q) 4)) 1))
+
+theorem targetRunNat_eq (q lo n : ℕ) :
+    targetRun q lo n = spv (targetRunNat q (degN q) lo n) := by
+  unfold targetRun targetRunNat
+  dsimp only
+  rw [← degN_eq]
+  set d := degN q
+  by_cases hlt : 2999 + d < q
+  · have hblt : Nat.blt (Nat.add 2999 d) q = true := Nat.blt_eq.mpr hlt
+    rw [if_pos (by omega), hblt]; rfl
+  · have hblt : Nat.blt (Nat.add 2999 d) q = false :=
+      Bool.eq_false_iff.mpr (fun h => hlt (Nat.blt_eq.mp h))
+    rw [if_neg (by omega), hblt, Bool.cond_false]
+    set rem : ℕ := Nat.add (kMinN d (Nat.div (Nat.sub (Nat.add 2999 d) q) 4)) 1
+    have hrem : min (d : ℤ) ((2999 - (q : ℤ) + (d : ℤ)) / 4) + 1 = (rem : ℤ) := by
+      dsimp only [rem]
+      rw [kMinN_eq]
+      have hdiv : (2999 - (q : ℤ) + (d : ℤ)) / 4 = (((2999 + d - q) / 4 : ℕ) : ℤ) := by omega
+      change min (d : ℤ) ((2999 - (q : ℤ) + (d : ℤ)) / 4) + 1 = ((min d ((2999 + d - q) / 4) + 1 : ℕ) : ℤ)
+      rw [hdiv]; omega
+    rw [hrem]
+    unfold targetRunNatR
+    dsimp only
+    have e2 : 4678 - (q : ℤ) - (lo : ℤ) - 3 * (rem : ℤ) =
+        ((4678 : ℕ) : ℤ) - ((Nat.add (Nat.add q lo) (Nat.mul 3 rem) : ℕ) : ℤ) := by
+      simp only [Nat.add_eq, Nat.mul_eq]; push_cast; ring
+    have e1 : 4678 - (q : ℤ) - (lo : ℤ) = ((4678 : ℕ) : ℤ) - ((Nat.add q lo : ℕ) : ℤ) := by
+      simp only [Nat.add_eq]; push_cast; ring
+    have e3 : (1678 : ℤ) - (lo : ℤ) = ((1678 : ℕ) : ℤ) - (lo : ℤ) := rfl
+    by_cases hrd : rem ≤ d
+    · rw [Nat.ble_eq_true_of_le hrd, Bool.cond_true]
+      have ed : (d : ℤ) - (rem : ℤ) = ((Nat.sub d rem : ℕ) : ℤ) := by simp only [Nat.sub_eq]; omega
+      rw [e2, e1, e3, ed, spv_add, spv_sub, spv_sub,
+        targetWindowNatZ_eq d 4678 (Nat.add q lo) n,
+        targetWindowNatZ_eq (Nat.sub d rem) 4678 (Nat.add (Nat.add q lo) (Nat.mul 3 rem)) n,
+        targetWindowNatZ_eq d 1678 lo n,
+        targetWindowNatZ_eq (Nat.sub d rem) 1678 lo n]
+    · have hb : Nat.ble rem d = false := by
+        cases e : Nat.ble rem d with
+        | true => exact absurd (Nat.le_of_ble_eq_true e) hrd
+        | false => rfl
+      rw [hb, Bool.cond_false]
+      have hz1 : targetWindow ((d : ℤ) - (rem : ℤ)) (4678 - (q : ℤ) - (lo : ℤ) - 3 * (rem : ℤ)) n = 0 := by
+        unfold targetWindow cumLead; rw [if_pos (by omega), if_pos (by omega)]; ring
+      have hz2 : targetWindow ((d : ℤ) - (rem : ℤ)) (1678 - (lo : ℤ)) n = 0 := by
+        unfold targetWindow cumLead; rw [if_pos (by omega), if_pos (by omega)]; ring
+      rw [hz1, hz2, e1, e3, spv_sub,
+        targetWindowNatZ_eq d 4678 (Nat.add q lo) n,
+        targetWindowNatZ_eq d 1678 lo n]; ring
+
+def selectRunNat (q d : ℕ) (oldHi : SP) (lo n m : ℕ) : SP :=
+  cond (Nat.beq m 0) (activeRunNat d oldHi lo n)
+    (cond (Nat.beq m 2) (targetRunNat q d lo n)
+      (Nat.mul 24 (sumAltNat q d oldHi lo n), 0))
+
+theorem selectRunNat_eq (q lo n m : ℕ) :
+    selectRun q lo n m = spv (selectRunNat q (degN q) (cappedNat (degN q) 1679) lo n m) := by
+  unfold selectRun selectRunNat
+  by_cases h0 : m = 0
+  · subst h0; simp [activeRunNat_eq]
+  · have hb0 : Nat.beq m 0 = false := by
+      cases e : Nat.beq m 0 with
+      | true => exact absurd (Nat.eq_of_beq_eq_true e) h0
+      | false => rfl
+    rw [if_neg h0, hb0, Bool.cond_false]
+    by_cases h2 : m = 2
+    · subst h2; simp [targetRunNat_eq]
+    · have hb2 : Nat.beq m 2 = false := by
+        cases e : Nat.beq m 2 with
+        | true => exact absurd (Nat.eq_of_beq_eq_true e) h2
+        | false => rfl
+      rw [if_neg h2, hb2, Bool.cond_false, ← sumAltNat_eq]
+      simp only [spv, Nat.mul_eq]; push_cast; ring
+
+def replayNat (q d : ℕ) (oldHi : SP) : ℕ → List Run → SP
+  | _, [] => (0, 0)
+  | lo, (n, m) :: tail => spAdd (selectRunNat q d oldHi lo n m) (replayNat q d oldHi (Nat.add lo n) tail)
+
+theorem replayNat_eq (q lo : ℕ) (runs : List Run) :
+    replay q lo runs = spv (replayNat q (degN q) (cappedNat (degN q) 1679) lo runs) := by
   induction runs generalizing lo with
   | nil => rfl
   | cons e tail ih =>
     obtain ⟨n, m⟩ := e
-    simp only [replay, replayPN, spv_add, selectRunPN_eq, ih, Nat.add_eq]
+    simp only [replay, replayNat, spv_add, selectRunNat_eq, ih, Nat.add_eq]
+
+def spanF : List Run → ℕ
+  | [] => 0
+  | (n, _) :: tail => Nat.add n (spanF tail)
+
+theorem spanF_eq (runs : List Run) : spanF runs = span runs := by
+  induction runs with
+  | nil => rfl
+  | cons e tail ih => obtain ⟨n, m⟩ := e; simp only [spanF, span, ih, Nat.add_eq]
+
+def validF : ℕ → List Run → Bool
+  | _, [] => true
+  | lo, (n, m) :: tail =>
+    (cond (Nat.beq m 0) (Nat.ble (Nat.add lo n) 3000 || Nat.ble 3000 lo) true) &&
+      validF (Nat.add lo n) tail
+
+theorem validF_eq (lo : ℕ) (runs : List Run) : validF lo runs = valid lo runs := by
+  induction runs generalizing lo with
+  | nil => rfl
+  | cons e tail ih =>
+    obtain ⟨n, m⟩ := e
+    simp only [validF, valid, Nat.add_eq, ih]
+    congr 1
+    by_cases hm : m = 0
+    · subst hm
+      have hb : Nat.beq 0 0 = true := rfl
+      have hne : (0 != 0) = false := rfl
+      rw [hb, hne, Bool.cond_true, Bool.false_or]
+      rw [Bool.eq_iff_iff]
+      simp only [Bool.or_eq_true, Nat.ble_eq, decide_eq_true_eq]
+    · have hb : Nat.beq m 0 = false := by
+        cases e : Nat.beq m 0 with
+        | true => exact absurd (Nat.eq_of_beq_eq_true e) hm
+        | false => rfl
+      have hne : (m != 0) = true := by simp [bne_iff_ne, hm]
+      rw [hb, hne]; rfl
+
+def checkSP (p : SP) (rhs : ℕ) : Bool := Nat.ble p.1 (Nat.add p.2 rhs)
+
+def verifyRowD (q d bill : ℕ) (runs : List Run) : Bool :=
+  checkSP (replayNat q d (cappedNat d 1679) 0 runs) (Nat.mul 24 bill)
 
 def verifyBatchF : ℕ → List RunRow → Bool
-  | _,[] => true
-  | q,(bill,runs)::tail =>
-      ((decide (span runs = 4679-q) && valid 0 runs) &&
-        Nat.ble (replayPN q 0 runs).1 (Nat.add (replayPN q 0 runs).2 (Nat.mul 24 bill))) &&
+  | _, [] => true
+  | q, (bill, runs) :: tail =>
+      ((Nat.beq (spanF runs) (Nat.sub 4679 q) && validF 0 runs) &&
+        verifyRowD q (degN q) bill runs) &&
         verifyBatchF (Nat.add q 1) tail
 
 theorem verifyBatchF_sound (lo : ℕ) (data : List RunRow) (h : verifyBatchF lo data = true) :
@@ -923,14 +1298,17 @@ theorem verifyBatchF_sound (lo : ℕ) (data : List RunRow) (h : verifyBatchF lo 
   | nil => rfl
   | cons e rest ih =>
     obtain ⟨bill, runs⟩ := e
-    simp only [verifyBatchF, Bool.and_eq_true, decide_eq_true_eq, Nat.add_eq] at h
+    simp only [verifyBatchF, verifyRowD, checkSP, Bool.and_eq_true, Nat.add_eq] at h
     obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
+    have h1' : span runs = 4679 - lo := by
+      rw [← spanF_eq]; exact Nat.eq_of_beq_eq_true h1
+    have h2' : valid 0 runs = true := by rw [← validF_eq]; exact h2
     have h5 := Nat.le_of_ble_eq_true h3
     simp only [verifyBatch, Bool.and_eq_true, decide_eq_true_eq]
-    refine ⟨⟨⟨h1, h2⟩, ?_⟩, ih _ h4⟩
-    rw [replayPN_eq]
+    refine ⟨⟨⟨h1', h2'⟩, ?_⟩, ih _ h4⟩
+    rw [replayNat_eq]
     unfold spv
-    simp only [Nat.mul_eq] at h5
+    simp only [Nat.mul_eq, Nat.add_eq] at h5
     omega
 
 end ExpandedTaper6970.RemFast
@@ -7013,59 +7391,87 @@ def kMin (a b : ℕ) : ℕ := cond (Nat.ble a b) a b
 def kMax (a b : ℕ) : ℕ := cond (Nat.ble a b) b a
 def kCeil (n d : ℕ) : ℕ := Nat.div (Nat.add n (Nat.sub d 1)) d
 def kPoly (a d n : ℕ) : ℕ :=
-  Nat.add (Nat.add (Nat.mul (Nat.mul (Nat.mul 6 n) a) (Nat.add a 1))
-    (Nat.mul (Nat.mul (Nat.mul (Nat.mul 3 d) (Nat.add (Nat.mul 2 a) 1)) n) (Nat.sub n 1)))
-    (Nat.mul (Nat.mul (Nat.mul (Nat.mul d d) n) (Nat.sub n 1)) (Nat.sub (Nat.mul 2 n) 1))
+  Nat.mul n (Nat.add (Nat.mul (Nat.mul 6 a) (Nat.add a 1))
+    (Nat.mul (Nat.sub n 1) (Nat.add (Nat.mul (Nat.mul 3 d) (Nat.add (Nat.mul 2 a) 1))
+      (Nat.mul (Nat.mul d d) (Nat.sub (Nat.mul 2 n) 1)))))
 
-def kClipFrom (offset lo hi : ℕ) (l : Ray) (start : ℕ) : ℕ :=
+def kClipFromR (offset hi b m start : ℕ) : ℕ :=
   cond (Nat.ble hi start) 0
-    (Nat.div (kPoly (Nat.sub (Nat.add l.base (Nat.mul l.slope start)) offset) l.slope
-      (Nat.sub hi start)) 6)
+    (Nat.div (kPoly (Nat.sub (Nat.add b (Nat.mul m start)) offset) m (Nat.sub hi start)) 6)
 
-def kClipY (offset lo hi : ℕ) (l : Ray) (y : ℕ) : ℕ :=
-  cond (Nat.ble offset y) (Nat.div (kPoly (Nat.sub y offset) l.slope (Nat.sub hi lo)) 6)
-    (kClipFrom offset lo hi l (kMax lo (kCeil (Nat.sub offset l.base) l.slope)))
+def kClipYR (offset lo hi b m y : ℕ) : ℕ :=
+  cond (Nat.ble offset y) (Nat.div (kPoly (Nat.sub y offset) m (Nat.sub hi lo)) 6)
+    (kClipFromR offset hi b m (kMax lo (kCeil (Nat.sub offset b) m)))
 
-def kClip (offset lo hi : ℕ) (l : Ray) : ℕ :=
-  kClipY offset lo hi l (Nat.add l.base (Nat.mul l.slope lo))
+def kBillRY (lo hi b m y : ℕ) : ℕ :=
+  Nat.sub (kClipYR 10000 lo hi b m y) (kClipYR 11835 lo hi b m y)
 
-def kBill (lo hi : ℕ) (l : Ray) : ℕ :=
-  cond (Nat.ble hi lo) 0 (Nat.sub (kClip 10000 lo hi l) (kClip 11835 lo hi l))
+def kBillR (lo hi b m : ℕ) : ℕ :=
+  cond (Nat.ble hi lo) 0 (kBillRY lo hi b m (Nat.add b (Nat.mul m lo)))
 
-noncomputable def kStop (lo hi : ℕ) (l : Ray) (ls : List Ray) : ℕ :=
-  List.rec (motive := fun _ => ℕ) (kMax lo hi)
-    (fun k _ ih => cond (Nat.ble (Nat.add l.base (Nat.mul l.slope lo))
-        (Nat.add k.base (Nat.mul k.slope lo))) lo
-      (kMin (kCeil (Nat.sub l.base k.base) (Nat.sub k.slope l.slope)) ih)) ls
+def kStopHit (lo b0 b1 dm acc : ℕ) : ℕ :=
+  cond (Nat.ble b0 (Nat.add b1 (Nat.mul dm lo))) lo
+    (kMin (kCeil (Nat.sub b0 b1) dm) acc)
 
-noncomputable def kIntegrate (ls : List Ray) : ℕ → ℕ → Ray → ℕ :=
-  List.rec (motive := fun _ => ℕ → ℕ → Ray → ℕ) (fun lo hi l => kBill lo hi l)
-    (fun k ks ih lo hi l => cond (Nat.ble hi lo) 0
-      (Nat.add (kBill lo (kStop lo hi l (k::ks)) l) (ih (kStop lo hi l (k::ks)) hi k))) ls
+def kStopHit0 (b0 b1 dm acc : ℕ) : ℕ :=
+  cond (Nat.ble b0 b1) 0 (kMin (kCeil (Nat.sub b0 b1) dm) acc)
 
-def kRays (f c r : ℕ) : Ray × List Ray :=
-  kRaysW f c r (Nat.sub (Nat.sub 1679 (Nat.mul 2 c)) (Nat.mul 3 f)) (Nat.sub 500 f)
-where
-  kRaysW (f c r w u : ℕ) : Ray × List Ray :=
-    kRaysB r c w u (Nat.sub (Nat.add (Nat.add (Nat.add 11321 (Nat.mul 2 r)) c) f) w)
-  kRaysB (r c w u base : ℕ) : Ray × List Ray :=
-    (⟨Nat.sub (Nat.sub base r) (kMin c u), 3⟩,
-      [⟨Nat.sub base (Nat.div (Nat.add w c) 2), 6⟩,
-       ⟨Nat.sub base (Nat.div (Nat.sub (Nat.add (Nat.mul 2 w) u) r) 3), 7⟩,
-       ⟨Nat.sub (Nat.add base r) w, 8⟩, ⟨Nat.sub (Nat.sub (Nat.add base r) w) u, 9⟩,
-       ⟨Nat.sub (Nat.add base (Nat.mul 2 r)) (Nat.mul 2 w), 12⟩])
+def kStep (lo hi b m s : ℕ) (rest : ℕ → ℕ) : ℕ :=
+  Nat.add (kBillR lo s b m) (cond (Nat.ble hi s) 0 (rest s))
 
-noncomputable def kStripN (f c r n : ℕ) : ℕ :=
-  cond (Nat.beq n 0) 0 (kIntegrate (kRays f c r).2 0 n (kRays f c r).1)
+def kInt5 (hi b5 lo : ℕ) : ℕ := kBillR lo hi b5 12
 
-noncomputable def kStrip (f c r : ℕ) : ℕ :=
-  kStripN f c r (Nat.div (Nat.sub 1682 (Nat.add (Nat.add r (Nat.mul 2 c)) (Nat.mul 3 f))) 3)
+def kInt4 (hi b4 b5 lo : ℕ) : ℕ :=
+  kStep lo hi b4 9 (kStopHit lo b4 b5 3 hi) (kInt5 hi b5)
 
-noncomputable def kColumn (f c : ℕ) : ℕ :=
-  Nat.add (Nat.add (kStrip f c 0) (kStrip f c 1)) (kStrip f c 2)
+def kInt3 (hi b3 b4 b5 lo : ℕ) : ℕ :=
+  kStep lo hi b3 8
+    (kStopHit lo b3 b4 1 (kStopHit lo b3 b5 4 hi))
+    (kInt4 hi b4 b5)
 
-noncomputable def kColumns (f start n : ℕ) : ℕ :=
-  Nat.rec (motive := fun _ => ℕ) 0 (fun i acc => Nat.add acc (kColumn f (Nat.add start i))) n
+def kInt2 (hi b2 b3 b4 b5 lo : ℕ) : ℕ :=
+  kStep lo hi b2 7
+    (kStopHit lo b2 b3 1 (kStopHit lo b2 b4 2 (kStopHit lo b2 b5 5 hi)))
+    (kInt3 hi b3 b4 b5)
+
+def kInt1 (hi b1 b2 b3 b4 b5 lo : ℕ) : ℕ :=
+  kStep lo hi b1 6
+    (kStopHit lo b1 b2 1 (kStopHit lo b1 b3 2 (kStopHit lo b1 b4 3 (kStopHit lo b1 b5 6 hi))))
+    (kInt2 hi b2 b3 b4 b5)
+
+def kInt0 (hi b0 b1 b2 b3 b4 b5 : ℕ) : ℕ :=
+  kStep 0 hi b0 3
+    (kStopHit0 b0 b1 3 (kStopHit0 b0 b2 4 (kStopHit0 b0 b3 5 (kStopHit0 b0 b4 6 (kStopHit0 b0 b5 9 hi)))))
+    (kInt1 hi b1 b2 b3 b4 b5)
+
+def kStripB (n r c w u base : ℕ) : ℕ :=
+  kInt0 n
+    (Nat.sub (Nat.sub base r) (kMin c u))
+    (Nat.sub base (Nat.div (Nat.add w c) 2))
+    (Nat.sub base (Nat.div (Nat.sub (Nat.add (Nat.mul 2 w) u) r) 3))
+    (Nat.sub (Nat.add base r) w)
+    (Nat.sub (Nat.sub (Nat.add base r) w) u)
+    (Nat.sub (Nat.add base (Nat.mul 2 r)) (Nat.mul 2 w))
+
+def kStripR (f c r w u n : ℕ) : ℕ :=
+  cond (Nat.beq n 0) 0
+    (kStripB n r c w u (Nat.sub (Nat.add (Nat.add (Nat.add 11321 (Nat.mul 2 r)) c) f) w))
+
+def kColumnS (f c u s : ℕ) : ℕ :=
+  let w := Nat.sub 1679 s
+  Nat.add (Nat.add
+    (kStripR f c 0 w u (Nat.div (Nat.sub 1682 s) 3))
+    (kStripR f c 1 w u (Nat.div (Nat.sub 1681 s) 3)))
+    (kStripR f c 2 w u (Nat.div (Nat.sub 1680 s) 3))
+
+def kColumnU (f u c : ℕ) : ℕ :=
+  kColumnS f c u (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))
+
+def kColumnsU (f u start n : ℕ) : ℕ :=
+  Nat.rec (motive := fun _ => ℕ) 0 (fun i acc => Nat.add acc (kColumnU f u (Nat.add start i))) n
+
+def kColumns (f start n : ℕ) : ℕ :=
+  kColumnsU f (Nat.sub 500 f) start n
 
 private theorem nadd (a b : ℕ) : Nat.add a b = a + b := rfl
 private theorem nsub (a b : ℕ) : Nat.sub a b = a - b := rfl
@@ -7085,65 +7491,164 @@ private theorem kMin_eq (a b : ℕ) : kMin a b = min a b := by
 private theorem kMax_eq (a b : ℕ) : kMax a b = max a b := by
   simp only [kMax, cond_ble, Nat.max_def]
 
-private theorem kClip_eq (offset lo hi : ℕ) (l : Ray) :
-    kClip offset lo hi l = fastClip offset lo hi l := by
-  unfold kClip kClipY kClipFrom
-  rw [cond_ble, cond_ble, kMax_eq]
+private theorem kPoly_eq (a d n : ℕ) :
+    kPoly a d n = 6 * n * a * (a + 1) + 3 * d * (2 * a + 1) * n * (n - 1) +
+      d * d * n * (n - 1) * (2 * n - 1) := by
+  unfold kPoly
+  simp only [nadd, nsub, nmul]
+  cases n with
+  | zero => simp
+  | succ k =>
+    have h1 : k + 1 - 1 = k := by omega
+    have h2 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+    rw [h1, h2]; ring
+
+private theorem kClipYR_eq (offset lo hi b m : ℕ) :
+    kClipYR offset lo hi b m (Nat.add b (Nat.mul m lo)) = fastClip offset lo hi ⟨b, m⟩ := by
+  unfold kClipYR kClipFromR fastClip clipped polynomial ceiling
+  simp only [cond_ble, kMax_eq, kPoly_eq, kCeil, nadd, nsub, nmul, ndiv]
+
+private theorem kBillR_eq (lo hi b m : ℕ) : kBillR lo hi b m = fastBill lo hi ⟨b, m⟩ := by
+  unfold kBillR kBillRY fastBill
+  simp only [cond_ble, kClipYR_eq, nsub]
+
+private theorem kStopHit_eq (lo b0 m0 b1 m1 acc : ℕ) (hm : m0 < m1) :
+    kStopHit lo b0 b1 (m1 - m0) acc =
+      if b0 + m0 * lo ≤ b1 + m1 * lo then lo else min (ceiling (b0 - b1) (m1 - m0)) acc := by
+  unfold kStopHit
+  rw [cond_ble, kMin_eq]
+  have hiff : Nat.ble b0 (Nat.add b1 (Nat.mul (m1 - m0) lo)) = true ↔
+      b0 + m0 * lo ≤ b1 + m1 * lo := by
+    rw [Nat.ble_eq]
+    simp only [nadd, nmul]
+    have hmul : m1 * lo = m0 * lo + (m1 - m0) * lo := by
+      rw [← Nat.add_mul, Nat.add_sub_cancel' (Nat.le_of_lt hm)]
+    omega
+  by_cases h : b0 + m0 * lo ≤ b1 + m1 * lo
+  · have h' : b0 ≤ Nat.add b1 (Nat.mul (m1 - m0) lo) := by
+      have := hiff.mpr h; exact Nat.le_of_ble_eq_true this
+    rw [if_pos h', if_pos h]
+  · have h' : ¬ b0 ≤ Nat.add b1 (Nat.mul (m1 - m0) lo) := by
+      intro hl; exact h (hiff.mp (Nat.ble_eq_true_of_le hl))
+    rw [if_neg h', if_neg h]; rfl
+
+private theorem kStopHit0_eq (b0 m0 b1 m1 acc : ℕ) :
+    kStopHit0 b0 b1 (m1 - m0) acc =
+      if b0 + m0 * 0 ≤ b1 + m1 * 0 then 0 else min (ceiling (b0 - b1) (m1 - m0)) acc := by
+  unfold kStopHit0
+  simp only [cond_ble, kMin_eq, Nat.mul_zero, Nat.add_zero]
   rfl
 
-private theorem kBill_eq (lo hi : ℕ) (l : Ray) : kBill lo hi l = fastBill lo hi l := by
-  simp only [kBill, fastBill, cond_ble, kClip_eq, nsub]
+private theorem fastIntegrate_eq_zero_of_le (lo hi : ℕ) (l : Ray) (ls : List Ray) (h : hi ≤ lo) :
+    fastIntegrate lo hi l ls = 0 := by
+  cases ls with
+  | nil => simp [fastIntegrate, fastBill, h]
+  | cons k ks => simp [fastIntegrate, h]
 
-private theorem kStop_nil (lo hi : ℕ) (l : Ray) : kStop lo hi l [] = kMax lo hi := rfl
-private theorem kStop_cons (lo hi : ℕ) (l k : Ray) (ks : List Ray) :
-    kStop lo hi l (k::ks) = cond (Nat.ble (Nat.add l.base (Nat.mul l.slope lo))
-        (Nat.add k.base (Nat.mul k.slope lo))) lo
-      (kMin (kCeil (Nat.sub l.base k.base) (Nat.sub k.slope l.slope)) (kStop lo hi l ks)) := rfl
+private theorem kStep_eq (lo hi b m s : ℕ) (k : Ray) (ks : List Ray) (rest : ℕ → ℕ)
+    (hlo : lo < hi) (hs : s = fastStop lo hi ⟨b, m⟩ (k :: ks))
+    (hrest : ∀ lo', lo' < hi → rest lo' = fastIntegrate lo' hi k ks) :
+    kStep lo hi b m s rest = fastIntegrate lo hi ⟨b, m⟩ (k :: ks) := by
+  unfold kStep fastIntegrate
+  rw [if_neg (by omega : ¬ hi ≤ lo), ← hs, kBillR_eq, cond_ble]
+  simp only [nadd]
+  by_cases hhs : hi ≤ s
+  · rw [if_pos hhs, fastIntegrate_eq_zero_of_le s hi k ks hhs]
+  · rw [if_neg hhs, hrest s (by omega)]
 
-private theorem kStop_eq (lo hi : ℕ) (l : Ray) (ls : List Ray) :
-    kStop lo hi l ls = fastStop lo hi l ls := by
-  induction ls with
-  | nil => rw [kStop_nil, kMax_eq]; rfl
-  | cons k ks ih =>
-    rw [kStop_cons, ih]
-    simp only [fastStop, cond_ble, kMin_eq, kCeil, ceiling, nadd, nsub, nmul, ndiv]
+private theorem kInt5_eq (hi b5 lo : ℕ) : kInt5 hi b5 lo = fastIntegrate lo hi ⟨b5, 12⟩ [] := by
+  exact kBillR_eq lo hi b5 12
 
-private theorem kIntegrate_nil (lo hi : ℕ) (l : Ray) : kIntegrate [] lo hi l = kBill lo hi l := rfl
-private theorem kIntegrate_cons (k : Ray) (ks : List Ray) (lo hi : ℕ) (l : Ray) :
-    kIntegrate (k::ks) lo hi l = cond (Nat.ble hi lo) 0
-      (Nat.add (kBill lo (kStop lo hi l (k::ks)) l) (kIntegrate ks (kStop lo hi l (k::ks)) hi k)) :=
-  rfl
+private theorem kInt4_eq (hi b4 b5 lo : ℕ) (hlo : lo < hi) :
+    kInt4 hi b4 b5 lo = fastIntegrate lo hi ⟨b4, 9⟩ [⟨b5, 12⟩] := by
+  unfold kInt4
+  refine kStep_eq lo hi b4 9 _ ⟨b5, 12⟩ [] _ hlo ?_ (fun lo' _ => kInt5_eq hi b5 lo')
+  simp only [fastStop, Nat.max_eq_right (Nat.le_of_lt hlo)]
+  exact kStopHit_eq lo b4 9 b5 12 hi (by decide)
 
-private theorem kIntegrate_eq (ls : List Ray) (lo hi : ℕ) (l : Ray) :
-    kIntegrate ls lo hi l = fastIntegrate lo hi l ls := by
-  induction ls generalizing lo hi l with
-  | nil => rw [kIntegrate_nil, kBill_eq]; rfl
-  | cons k ks ih =>
-    rw [kIntegrate_cons, ih, kStop_eq, kBill_eq]
-    simp only [fastIntegrate, cond_ble, nadd]
+private theorem kInt3_eq (hi b3 b4 b5 lo : ℕ) (hlo : lo < hi) :
+    kInt3 hi b3 b4 b5 lo = fastIntegrate lo hi ⟨b3, 8⟩ [⟨b4, 9⟩, ⟨b5, 12⟩] := by
+  unfold kInt3
+  refine kStep_eq lo hi b3 8 _ ⟨b4, 9⟩ [⟨b5, 12⟩] _ hlo ?_ (fun lo' h' => kInt4_eq hi b4 b5 lo' h')
+  simp only [fastStop, Nat.max_eq_right (Nat.le_of_lt hlo)]
+  rw [kStopHit_eq lo b3 8 b5 12 hi (by decide)]
+  exact kStopHit_eq lo b3 8 b4 9 _ (by decide)
 
-private theorem kRays_eq (f c r : ℕ) : kRays f c r = rays f c r := by
-  simp only [kRays, kRays.kRaysW, kRays.kRaysB, rays, kMin_eq, nadd, nsub,
-    nmul, ndiv]
+private theorem kInt2_eq (hi b2 b3 b4 b5 lo : ℕ) (hlo : lo < hi) :
+    kInt2 hi b2 b3 b4 b5 lo = fastIntegrate lo hi ⟨b2, 7⟩ [⟨b3, 8⟩, ⟨b4, 9⟩, ⟨b5, 12⟩] := by
+  unfold kInt2
+  refine kStep_eq lo hi b2 7 _ ⟨b3, 8⟩ [⟨b4, 9⟩, ⟨b5, 12⟩] _ hlo ?_ (fun lo' h' => kInt3_eq hi b3 b4 b5 lo' h')
+  simp only [fastStop, Nat.max_eq_right (Nat.le_of_lt hlo)]
+  rw [kStopHit_eq lo b2 7 b5 12 hi (by decide), kStopHit_eq lo b2 7 b4 9 _ (by decide)]
+  exact kStopHit_eq lo b2 7 b3 8 _ (by decide)
 
-private theorem kStrip_eq (f c r : ℕ) : kStrip f c r = fastStrip f c r := by
-  simp only [kStrip, kStripN, fastStrip, ExpandedPlateauSum6970.spanLength, kRays_eq,
-    kIntegrate_eq, nadd, nsub, nmul, ndiv]
-  by_cases h : (1682 - (r + 2 * c + 3 * f)) / 3 = 0
+private theorem kInt1_eq (hi b1 b2 b3 b4 b5 lo : ℕ) (hlo : lo < hi) :
+    kInt1 hi b1 b2 b3 b4 b5 lo = fastIntegrate lo hi ⟨b1, 6⟩ [⟨b2, 7⟩, ⟨b3, 8⟩, ⟨b4, 9⟩, ⟨b5, 12⟩] := by
+  unfold kInt1
+  refine kStep_eq lo hi b1 6 _ ⟨b2, 7⟩ [⟨b3, 8⟩, ⟨b4, 9⟩, ⟨b5, 12⟩] _ hlo ?_ (fun lo' h' => kInt2_eq hi b2 b3 b4 b5 lo' h')
+  simp only [fastStop, Nat.max_eq_right (Nat.le_of_lt hlo)]
+  rw [kStopHit_eq lo b1 6 b5 12 hi (by decide), kStopHit_eq lo b1 6 b4 9 _ (by decide),
+    kStopHit_eq lo b1 6 b3 8 _ (by decide)]
+  exact kStopHit_eq lo b1 6 b2 7 _ (by decide)
+
+private theorem kInt0_eq (hi b0 b1 b2 b3 b4 b5 : ℕ) (hhi : 0 < hi) :
+    kInt0 hi b0 b1 b2 b3 b4 b5 =
+      fastIntegrate 0 hi ⟨b0, 3⟩ [⟨b1, 6⟩, ⟨b2, 7⟩, ⟨b3, 8⟩, ⟨b4, 9⟩, ⟨b5, 12⟩] := by
+  unfold kInt0
+  refine kStep_eq 0 hi b0 3 _ ⟨b1, 6⟩ [⟨b2, 7⟩, ⟨b3, 8⟩, ⟨b4, 9⟩, ⟨b5, 12⟩] _ hhi ?_
+    (fun lo' h' => kInt1_eq hi b1 b2 b3 b4 b5 lo' h')
+  simp only [fastStop, Nat.max_eq_right (Nat.zero_le hi)]
+  rw [kStopHit0_eq b0 3 b5 12 hi, kStopHit0_eq b0 3 b4 9 _, kStopHit0_eq b0 3 b3 8 _,
+    kStopHit0_eq b0 3 b2 7 _]
+  exact kStopHit0_eq b0 3 b1 6 _
+
+private theorem kStripR_eq (f c r : ℕ) (hr : r ≤ 2) :
+    kStripR f c r (Nat.sub 1679 (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) (Nat.sub 500 f)
+      (Nat.div (Nat.sub (1682 - r) (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) 3) =
+      fastStrip f c r := by
+  have hspan : Nat.div (Nat.sub (1682 - r) (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) 3 =
+      ExpandedPlateauSum6970.spanLength c f r := by
+    unfold ExpandedPlateauSum6970.spanLength
+    simp only [nadd, nsub, nmul, ndiv]
+    congr 1; omega
+  have hw : Nat.sub 1679 (Nat.add (Nat.mul 2 c) (Nat.mul 3 f)) = 1679 - 2 * c - 3 * f := by
+    simp only [nadd, nsub, nmul]; omega
+  rw [hspan]
+  unfold kStripR fastStrip
+  by_cases h : ExpandedPlateauSum6970.spanLength c f r = 0
   · simp [h]
-  · have hb : Nat.beq ((1682 - (r + 2 * c + 3 * f)) / 3) 0 = false :=
+  · have hb : Nat.beq (ExpandedPlateauSum6970.spanLength c f r) 0 = false :=
       Bool.eq_false_iff.mpr (fun h' => h (Nat.eq_of_beq_eq_true h'))
-    simp [hb, h]
+    rw [hb, Bool.cond_false, if_neg h]
+    unfold kStripB rays
+    rw [kInt0_eq _ _ _ _ _ _ _ (Nat.pos_of_ne_zero h)]
+    simp only [kMin_eq, nadd, nsub, nmul, ndiv]
+    rw [show 1679 - (2 * c + 3 * f) = 1679 - 2 * c - 3 * f by omega]
 
-private theorem kColumns_succ (f start n : ℕ) :
-    kColumns f start (n+1) = Nat.add (kColumns f start n) (kColumn f (Nat.add start n)) := rfl
+private theorem kColumnU_eq (f c : ℕ) : kColumnU f (Nat.sub 500 f) c = fastColumn f c := by
+  unfold kColumnU kColumnS fastColumn
+  dsimp only
+  have h0 := kStripR_eq f c 0 (by decide)
+  have h1 := kStripR_eq f c 1 (by decide)
+  have h2 := kStripR_eq f c 2 (by decide)
+  change kStripR f c 0 (Nat.sub 1679 (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) (Nat.sub 500 f)
+      (Nat.div (Nat.sub (1682 - 0) (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) 3) +
+    kStripR f c 1 (Nat.sub 1679 (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) (Nat.sub 500 f)
+      (Nat.div (Nat.sub (1682 - 1) (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) 3) +
+    kStripR f c 2 (Nat.sub 1679 (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) (Nat.sub 500 f)
+      (Nat.div (Nat.sub (1682 - 2) (Nat.add (Nat.mul 2 c) (Nat.mul 3 f))) 3) = _
+  rw [h0, h1, h2]
+
+private theorem kColumnsU_succ (f u start n : ℕ) :
+    kColumnsU f u start (n+1) = Nat.add (kColumnsU f u start n) (kColumnU f u (Nat.add start n)) := rfl
 
 theorem kColumns_eq (f start n : ℕ) : kColumns f start n = fastColumns f start n := by
+  unfold kColumns
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [kColumns_succ, ih]
-    simp only [fastColumns, fastColumn, kColumn, kStrip_eq, nadd]
+    rw [kColumnsU_succ, ih]
+    simp only [fastColumns, kColumnU_eq, nadd]
 
 theorem row_of_kernel_total (f v : ℕ) (hf : f ≤ 500)
     (h : kColumns f 0 ((1681-3*f)/2) = v) : ExpandedPlateauSum6970.chunk f 1 = (v:ℤ) :=
@@ -7154,5 +7659,3 @@ end ExpandedPlateauNatural6970
 end Merged_Z6970PlateauFastPath
 
 end ZMerged_Z6970PlateauFastPath
-
-end Merged_Z6970PlateauFastPath
