@@ -1,19 +1,12 @@
-import ProximityPrize.SubmissionLower.MasterBridge6972
-import ProximityPrize.SubmissionLower.Low6972Below2282
-import ProximityPrize.SubmissionLower.Band2283_Count
-import ProximityPrize.SubmissionLower.Band2316_Count
-import ProximityPrize.SubmissionLower.M6972MiddleWindow
+import ProximityPrize.SubmissionLower.Closing6973Middle
+import ProximityPrize.SubmissionLower.M6973MiddleWindow
 
 set_option Elab.async false
 
 theorem ProximityPrize.Benchmark.candidate :
-    ProximityPrize.Benchmark.ProtocolClaim 6972 411 1307 := by
-  refine Koala6972.Closing.protocol_of_four_windows ?_ ?_ ?_ ?_
-  · intro _ _ M _ F lo hi
-    exact Koala6972.LowBelow2282.below_2282 M F lo hi
-  · intro _ _ M Γ F lo hi
-    exact Koala6972.Band2283.count M Γ F lo hi
-  · intro _ _ M Γ F lo hi
-    exact Koala6972.Band2316.count M Γ F lo hi
-  · intro u D M Γ F lo hi
-    exact Koala6972.MiddleWindow.MiddleWindow2600 u D M Γ F lo hi
+    ProximityPrize.Benchmark.ProtocolClaim 6973 423 1345 :=
+  Koala6973.Closing.protocol_of_middle (by
+    intro u D M Γ F lo hi
+    exact Koala6973.MiddleWindow.MiddleWindow2622 u D M Γ F lo hi)
+
+#print axioms ProximityPrize.Benchmark.candidate
