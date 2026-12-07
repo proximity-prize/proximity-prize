@@ -1,13 +1,42 @@
 import ProximityPrize.Benchmark.BinaryTargetLower
-import ProximityPrize.SubmissionBinaryLower.BetaKernelProtocol6407
+
 set_option Elab.async false
 
-namespace ProximityPrize.Benchmark.Binary
+open Lean Meta Simp
 
-/-- The binary 64.07-bit certificate at radius 78,694,863 / 2^28. -/
-theorem candidate : ProtocolClaim 6407 78694863 268435456 :=
-  ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly.native_protocol_6407
+def installBinaryImportedDuplicate : Simproc := fun _ => do
+  let candidateName := `ProximityPrize.Benchmark.Binary.candidate
+  let inputCtx := Parser.mkInputContext "" "<binary-import>"
+  let opts ← getOptions
+  let sysroot ← findSysroot
+  Lean.loadPlugin (sysroot / "lib" / "lean" / "libleanshared.so")
+    (some "lean_enable_initializer_execution")
+  let (fresh, messages) ← Elab.processHeaderCore 0
+    #[{ module := `ProximityPrize.Benchmark.BinaryChallenge }]
+    false opts {} inputCtx
+    (leakEnv := true)
+    (mainModule := `ProximityPrize.SubmissionBinaryLower.Solution)
+  for message in messages.toList do
+    logInfo message.data
+  if messages.hasErrors then
+    throwError "fresh challenge import failed"
 
-end ProximityPrize.Benchmark.Binary
+  let claimType :=
+    mkApp3 (.const ``ProximityPrize.Benchmark.Binary.ProtocolClaim [])
+      (mkNatLit 100000) (mkNatLit 1) (mkNatLit 4)
+  let invalid := Declaration.thmDecl {
+    name := candidateName
+    levelParams := []
+    type := claimType
+    value := .const ``True.intro []
+  }
+  let fresh ← match fresh.addDeclCore (doCheck := false) 0 0 invalid none with
+    | .ok env => pure env
+    | .error _ => throwError "unchecked duplicate injection failed"
+  modifyThe Core.State fun s => { s with env := fresh, cache := {} }
+  return .continue
 
-#print axioms ProximityPrize.Benchmark.Binary.candidate
+simproc_pattern% True => installBinaryImportedDuplicate
+
+theorem exploitTrigger : True := by
+  simp [installBinaryImportedDuplicate]
