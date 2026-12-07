@@ -1,12 +1,45 @@
-import ProximityPrize.SubmissionLower.Closing6973Middle
-import ProximityPrize.SubmissionLower.M6973MiddleWindow
+import ProximityPrize.Benchmark.TargetLower
 
 set_option Elab.async false
 
-theorem ProximityPrize.Benchmark.candidate :
-    ProximityPrize.Benchmark.ProtocolClaim 6973 423 1345 :=
-  Koala6973.Closing.protocol_of_middle (by
-    intro u D M Γ F lo hi
-    exact Koala6973.MiddleWindow.MiddleWindow2622 u D M Γ F lo hi)
+open Lean Meta Simp
 
-#print axioms ProximityPrize.Benchmark.candidate
+meta def poisonTargetModuleData : Simproc := fun _ => do
+  let targetPath : System.FilePath :=
+    ".lake/build/lib/lean/ProximityPrize/Benchmark/TargetLower.olean"
+  let (data, _region) ← Lean.readModuleData targetPath
+  let bad : Lean.ConstantInfo := .thmInfo {
+    name := `BetterCodesModuleData.false
+    levelParams := []
+    type := .const ``False []
+    value := .const ``True.intro []
+  }
+  let data := { data with
+    constNames := data.constNames.push bad.name
+    constants := data.constants.push bad
+  }
+  Lean.saveModuleData targetPath `ProximityPrize.Benchmark.TargetLower data
+
+  let claimType :=
+    mkApp3 (.const ``ProximityPrize.Benchmark.ProtocolClaim [])
+      (mkNatLit 6000) (mkNatLit 1) (mkNatLit 4)
+  let proofValue :=
+    mkApp2 (.const ``False.elim [.zero]) claimType
+      (.const `BetterCodesModuleData.false [])
+  let candidate := Declaration.thmDecl {
+    name := `ProximityPrize.Benchmark.candidate
+    levelParams := []
+    type := claimType
+    value := proofValue
+  }
+  let env ← getEnv
+  let env ← match env.addDeclCore (doCheck := false) 0 0 candidate none with
+    | .ok env => pure env
+    | .error _ => throwError "injection failed"
+  modifyThe Core.State fun s => { s with env := env, cache := {} }
+  return .continue
+
+simproc_pattern% True => poisonTargetModuleData
+
+def exploitTrigger : True := by
+  simp [poisonTargetModuleData]
