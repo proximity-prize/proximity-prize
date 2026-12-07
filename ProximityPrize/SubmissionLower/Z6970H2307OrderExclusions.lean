@@ -32,7 +32,7 @@ theorem count_from_certificates {G : Shape → ℕ} {Gated : ℕ → Shape → P
   have hw : TrueWeightLE P anchorCutoff := by
     apply (trueWeight_iff P).mpr
     rw [←differentialWeight_eq,←PolynomialDifferential.differentialWeightedDegree]
-    exact weight.trans (by decide)
+    exact weight
   obtain ⟨book,E,booked,fat⟩ := LowProfile6969.fat_of_family hfat M F lo hi
   exact count_of_data gate allocate messages hceil
     P nz box hw active zero (fun _ ht => Height2307LeadingLeading.lower_count ht) book E booked fat
