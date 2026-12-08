@@ -124,20 +124,20 @@ private theorem native_minor_exists (D : KerD45Data)
   exact B6407QuarticPencil.zero_first_impossible D load ne cop syz
 
 private theorem coordinate_cap {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
-    (seed : wYZ q f.F≤1755) :
-    ∀ e : KerDIdx wY f.WF 1,(f.fc e).natDegree≤1755 := by
+    (seed : wYZ q f.F≤1902) :
+    ∀ e : KerDIdx wY f.WF 1,(f.fc e).natDegree≤1902 := by
   intro e
   by_cases nz : f.fc e=0
   · simp [nz]
   have h := coord_wYZ_le_of_wYZ_ne (by decide : 0<wY) f.fc
-    (show wYZ q (∑ e,cC (f.fc e)*kerDBasisPoly e.1)≤1755 by rw [←f.eq]; exact seed) e nz
+    (show wYZ q (∑ e,cC (f.fc e)*kerDBasisPoly e.1)≤1902 by rw [←f.eq]; exact seed) e nz
   omega
 
 /-- On the tested determinant/fit branch, all escaping specializations come
 from one generic linear equation. Its cost and the minor drops are bounded
 independently of the number of witnesses. -/
 theorem remove_escapes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1755)
+    (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (d : ∀ z∈S,NativeAt f z (P z) (Az z))
     (detLoad : 3*f.WF-8*wY+1<2*(∑ i : I,KerD45Data.detOrd (f.k i)))
@@ -174,7 +174,7 @@ theorem remove_escapes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     apply B6407QuarticPencil.det_excess
     rwa [(d z hz).weight,(d z hz).orders]
   by_cases det : MZ.det≠0
-  · have cap (a : ℕ) : (MZ.det.coeff a).natDegree≤3*1755 := by
+  · have cap (a : ℕ) : (MZ.det.coeff a).natDegree≤3*1902 := by
       rw [Matrix.det_apply,finsetSum_coeff]
       refine (natDegree_sum_le _ _).trans (Finset.sup_le fun σ _ => ?_)
       dsimp only [Function.comp_apply]
@@ -182,7 +182,7 @@ theorem remove_escapes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
         rw [Units.smul_def]
         rcases Int.units_eq_one_or v with rfl|rfl <;> simp
       refine (sm _ _).trans ?_
-      refine (degZ_prod_poly_le Finset.univ (fun i => MZ (σ i) i) 1755 (fun i _ b => ?_) a).trans (by simp)
+      refine (degZ_prod_poly_le Finset.univ (fun i => MZ (σ i) i) 1902 (fun i _ b => ?_) a).trans (by simp)
       dsimp only [MZ,Matrix.of_apply]
       fin_cases i
       · exact degZ_PjZ_le f.fc cc _ b
@@ -210,19 +210,19 @@ theorem remove_escapes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     have e := map_p z₀ hz₀
     rw [z,Polynomial.map_zero] at e
     exact minor e.symm
-  have pb (i : ℕ) : (pZ.coeff i).natDegree≤2*1755 := by
+  have pb (i : ℕ) : (pZ.coeff i).natDegree≤2*1902 := by
     unfold pZ
     rw [Polynomial.coeff_add]
     exact (natDegree_add_le _ _).trans (max_le
       (degZ_mul_poly_le (degZ_CjZ_le f.fc cc r₁) (degZ_BjZ_le f.fc cc 2) i)
       (degZ_mul_poly_le (degZ_CjZ_le f.fc cc 2) (degZ_BjZ_le f.fc cc r₁) i))
-  have cb (i : ℕ) : (cZ.coeff i).natDegree≤2*1755 := by
+  have cb (i : ℕ) : (cZ.coeff i).natDegree≤2*1902 := by
     unfold cZ
     rw [Polynomial.coeff_add]
     exact (natDegree_add_le _ _).trans (max_le
       (degZ_mul_poly_le (degZ_PjZ_le f.fc cc r₁) (degZ_BjZ_le f.fc cc 2) i)
       (degZ_mul_poly_le (degZ_PjZ_le f.fc cc 2) (degZ_BjZ_le f.fc cc r₁) i))
-  have bb (i : ℕ) : (bZ.coeff i).natDegree≤2*1755 := by
+  have bb (i : ℕ) : (bZ.coeff i).natDegree≤2*1902 := by
     unfold bZ
     rw [Polynomial.coeff_add]
     exact (natDegree_add_le _ _).trans (max_le
@@ -245,16 +245,16 @@ theorem remove_escapes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   let Q := makeEscapeUZ pZ cZ bZ
   let E₀ := S.filter fun z => pZ.map (evalRingHom z)=0
   let E₁ := S.filter fun z => triEval Q z (P z)=0
-  have ep : E₀.card≤2*1755 := card_evalZ_poly_eq_zero_le pZ pn pb S
+  have ep : E₀.card≤2*1902 := card_evalZ_poly_eq_zero_le pZ pn pb S
   have qp : 1≤q := by omega
-  have esc := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ q qp Q 1 (2*1755)
+  have esc := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ q qp Q 1 (2*1902)
     (makeEscapeUZ_ne_zero pn) (makeEscapeUZ_natDegree_le pZ cZ bZ) (makeEscapeUZ_degZ_le pb cb bb)
     E₁ P Az (fun z hz => pd z (Finset.mem_filter.mp hz).1)
     (fun z hz => (Finset.mem_filter.mp hz).2)
     (fun z hz => (d z (Finset.mem_filter.mp hz).1).fitSet ▸ (d z (Finset.mem_filter.mp hz).1).D.hAz_card)
     (fun z hz => agree z (Finset.mem_filter.mp hz).1)
     (fun z hz => bad z (Finset.mem_filter.mp hz).1)
-  have fee : max ((2*1755:ℕ):ℚ) (arklibBoundPowQ q 1 (2*1755))≤((q*19999990000:ℕ):ℚ) := by
+  have fee : max ((2*1902:ℕ):ℚ) (arklibBoundPowQ q 1 (2*1902))≤((q*19999990000:ℕ):ℚ) := by
     rcases hq with rfl|rfl <;> decide +kernel
   have ec := (Nat.cast_le (α:=ℚ)).mp (esc.trans fee)
   refine ⟨E₀∪E₁,(Finset.card_union_le _ _).trans (by omega),?_⟩
@@ -296,7 +296,7 @@ theorem fit_load_of_low_gap (D : KerD45Data) (upper : D.W_F<5872020)
   have g := B6401FactorBound.sum_2k_sub_1_le_G_val D.W_F D.k D.Az
   have h := D.hWF_lo
   have many := D.hAz_card
-  change 1482349≤D.Az.card at many
+  change 1482269≤D.Az.card at many
   rw [Finset.sum_sub_distrib,Finset.sum_const] at g
   simp only [nsmul_eq_mul,Nat.cast_id,mul_one] at g
   have cast : ((∑ i∈D.Az,2*D.k i : ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ) := by
@@ -307,7 +307,7 @@ theorem fit_load_of_low_gap (D : KerD45Data) (upper : D.W_F<5872020)
   omega
 
 theorem remove_escapes_of_low_gap {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1755) (upper : f.WF<5872020)
+    (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902) (upper : f.WF<5872020)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (d : ∀ z∈S,NativeAt f z (P z) (Az z))
     (detLoad : 3*f.WF-8*wY+1<2*(∑ i : I,KerD45Data.detOrd (f.k i)))

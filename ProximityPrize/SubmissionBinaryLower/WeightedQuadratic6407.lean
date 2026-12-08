@@ -78,7 +78,7 @@ private theorem actual_dimensions {E : Type*} [Fintype E] (μ k : E → ℕ)
 theorem resultant_bound {u₀ u₁ : I → K} (f : Model u₀ u₁)
     (m s d W T WFhi : ℕ) (hd : d≤m) (hs : 2≤s)
     (hi : f.WF≤WFhi) (hw : WFhi≤W)
-    (seed : mixed 1 f.F≤1757) (ht : mixed 1 f.F≤T)
+    (seed : mixed 1 f.F≤1904) (ht : mixed 1 f.F≤T)
     (gcap : W/(wY-1)≤T-mixed 1 f.F+1)
     (lcap : s+2*(m+4*d)≤T-mixed 1 f.F+1)
     (budget : let H := mixed 1 f.F
@@ -88,7 +88,7 @@ theorem resultant_bound {u₀ u₁ : I → K} (f : Model u₀ u₁)
     (load : W+d*(WFhi-(wY-1))<(2*m+7*d)*A) :
     ∃ R : BiPoly (Polynomial K), R≠0 ∧
       R.natDegree≤(2*W+s*(WFhi-2*(wY-1)))/wY ∧
-      (∀ j a,((R.coeff j).coeff a).natDegree≤2*T+s*1757) ∧
+      (∀ j a,((R.coeff j).coeff a).natDegree≤2*T+s*1904) ∧
       ∀ (z : K) (P : K[X]) (S : Finset I), P.natDegree≤wY → A≤S.card →
         (∀ i∈S,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
         evalContact (evalZContact f.F z) P=0 → triEval (f.F.coeff 1) z P≠0 →
@@ -132,8 +132,8 @@ theorem resultant_bound {u₀ u₁ : I → K} (f : Model u₀ u₁)
     apply (Nat.le_div_iff_mul_le (by decide : 0<wY)).mpr
     rw [Nat.mul_comm]
     exact (Nat.le_add_left _ _).trans (bound.trans room)
-  have hZ : ∀ j a,((R.coeff j).coeff a).natDegree≤2*T+s*1757 := by
-    have leftCap : ∀ j a b,(((f.F.coeff j).coeff a).coeff b).natDegree≤1757 := by
+  have hZ : ∀ j a,((R.coeff j).coeff a).natDegree≤2*T+s*1904 := by
+    have leftCap : ∀ j a b,(((f.F.coeff j).coeff a).coeff b).natDegree≤1904 := by
       rw [mixed_le_iff] at seed
       intro j a b
       by_cases zero : ((f.F.coeff j).coeff a).coeff b=0
@@ -146,7 +146,7 @@ theorem resultant_bound {u₀ u₁ : I → K} (f : Model u₀ u₁)
       by_cases zero : ((G.coeff j).coeff a).coeff b=0
       · simp [zero]
       · exact (Nat.le_add_right _ _).trans (gT j a b zero)
-    exact degZ_resultant_le f.F G 2 s 1757 T leftCap rightCap
+    exact degZ_resultant_le f.F G 2 s 1904 T leftCap rightCap
   refine ⟨R,proper,degree,hZ,?_⟩
   intro z P S deg many hit van nonzero
   let fz := evalZContact f.F z

@@ -24,8 +24,8 @@ theorem actual_marked_margin_failure {u₀ u₁ : I → Fld} {seed : ℕ} {f : B
     (low : LowRepresentative d) (geom : B6407SmallGateOrdinary.Geometry f)
     (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     (S : KerD45Syzygy d.D) (p0 : S.P0=0) (middle : d.D.gj 1≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤20999)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤59999)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
     (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) :
     let D := d.D
     affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D)
@@ -80,19 +80,19 @@ theorem payment_or_native_failure {u₀ u₁ : I → Fld} {seed : ℕ} (hq : see
     (s : KerD45Syzygy d.D) (p0 : s.P0=0) (middle : d.D.gj 1≠0)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤20999)
-    (alphabet : (nativeFiniteOneSites d.D).card+2*B6407H16Total.nativeExceptional d.D+6*d.D.n3≤59999) :
+    (tangent : 6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤23699)
+    (alphabet : (nativeFiniteOneSites d.D).card+2*B6407H16Total.nativeExceptional d.D+6*d.D.n3≤65399) :
     FamilyPayment u₀ u₁ seed S P Az (available f-500000000*seed-escapeReserve seed-denominatorReserve seed) ∨
       affineMargin (j0Weight d.D) d.D.n0 d.D.n1 d.D.n3 (J0Ledger.exceptionalCount d.D)
         (J0Ledger.finiteOneCount d.D) (J0Ledger.taxDegree d.D)≤0 := by
   by_cases pass : AffinePassFor f den.natDegree
   · have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
-    have hi : f.WF≤5538540 := d.weight ▸ low.degreeHi
-    have n3 : (three f).card≤9999 := by
-      change B6407GateOrdinary.count f.k 3≤9999
+    have hi : f.WF≤5540540 := d.weight ▸ low.degreeHi
+    have n3 : (three f).card≤10999 := by
+      change B6407GateOrdinary.count f.k 3≤10999
       rw [←(B6407GateOrdinary.same_counts d cap).2.2.2]
       exact low.n3Cap
-    have nF : (finiteOnes f).card≤59999 := by
+    have nF : (finiteOnes f).card≤65399 := by
       have eq := congrArg Finset.card (native_representative_marker_sites d).1
       change (nativeFiniteOneSites d.D).card=(finiteOnes f).card at eq
       rw [←eq]
@@ -106,12 +106,12 @@ theorem payment_or_native_failure {u₀ u₁ : I → Fld} {seed : ℕ} (hq : see
       unfold J0Ledger.finiteOneCount nativeFiniteOneSites KerD45Data.n1
       exact Finset.card_le_card (fun _ hx => Finset.mem_filter.mpr
         ⟨Finset.mem_univ _,(Finset.mem_filter.mp hx).2.1⟩)
-    have ti : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤20999 := by
-      change 6*d.D.n0+3*(d.D.n1-J0Ledger.finiteOneCount d.D)≤20999 at tangent
+    have ti : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699 := by
+      change 6*d.D.n0+3*(d.D.n1-J0Ledger.finiteOneCount d.D)≤23699 at tangent
       have h := Int.ofNat_le.mpr tangent
       push_cast [Nat.cast_sub finite] at h
       exact h
-    have ai : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤59999 := by
+    have ai : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399 := by
       exact_mod_cast alphabet
     exact Or.inr (actual_marked_margin_failure d low geom deriv s p0 middle ti ai un)
 

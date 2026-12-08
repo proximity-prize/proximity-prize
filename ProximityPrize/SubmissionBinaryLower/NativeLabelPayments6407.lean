@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.ZeroP0Protocol6407
+import ProximityPrize.SubmissionBinaryLower.B6407CapSound
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

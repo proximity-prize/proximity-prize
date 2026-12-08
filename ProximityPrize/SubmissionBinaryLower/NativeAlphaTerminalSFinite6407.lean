@@ -23,15 +23,15 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
 
-private noncomputable def orderOneSites (D : KerD45Data) : Finset L :=
+noncomputable def orderOneSites (D : KerD45Data) : Finset L :=
   (Finset.univ.filter fun i : I => D.k i=1).map
     (⟨fun i => jK (BinaryIRSProfile.domain i),
       (jK).injective.comp BinaryIRSProfile.domain.injective⟩)
 
-private noncomputable def orderOneCredit (D : KerD45Data) (x : L) : ℤ :=
+noncomputable def orderOneCredit (D : KerD45Data) (x : L) : ℤ :=
   if x∈orderOneSites D then 1 else 0
 
-private theorem sum_one_credit (D : KerD45Data) (s : Finset L) (h : orderOneSites D⊆s) :
+theorem sum_one_credit (D : KerD45Data) (s : Finset L) (h : orderOneSites D⊆s) :
     (∑ x∈s,orderOneCredit D x)=(D.n1:ℤ) := by
   unfold orderOneCredit
   rw [←Finset.sum_filter]

@@ -16,7 +16,6 @@ open B6401ContactKerD B6402HardFactor B6407Table4Common
 open B6407HybridP64 (A BadOn6407)
 open B6401FactorBound (G_val)
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
-open BetaKernel.Table.NonzeroFields
 open B6407MixedTotal (three)
 open B6407LowTangent
 open B6407BetaMarked B6407NativePlace
@@ -35,7 +34,6 @@ def CorrectedCoverageAfterJetPricing : Prop :=
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-      (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
@@ -53,16 +51,16 @@ def CorrectedCoverageAfterJetPricing : Prop :=
           (s.P0 ≠ 0 → FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨
             NonzeroSupportedRealization s) ∧
           (s.P0 = 0 → (d.D.gj 1=0 ∨ rationalDerivative (nativeBetaCoefficient d.D)≠0) →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤20999 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤59999 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤23699 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤65399 →
             marginAt f den.natDegree (seedDegree den)≤0 → ¬AffinePassFor f den.natDegree →
             FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
 
 private theorem grouped_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
-    (small : B6407GroupedAlphabet.twiceCharge f≤59999) :
-    (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤59999 := by
+    (small : B6407GroupedAlphabet.twiceCharge f≤65399) :
+    (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤65399 := by
   have e : B6407H16Total.nativeExceptional d.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -83,13 +81,13 @@ private theorem grouped_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
 attribute [local irreducible] NativeSurplus marginAt
 
 theorem pricing_after_jet_payment (core : CorrectedCoverageAfterJetPricing) : JetStabilizedPricing := by
-  intro u₀ u₁ q hq f window gates derivativeGate S P Az native bad gap density z hz d low s R T normal wronskians den red stable clean middle
-  rcases B6407H16Total.either_payment_or_failed_with_reserve hq f window S P Az native z d low with paid|fail
+  intro u₀ u₁ q hq f window gates derivativeGate S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle
+  rcases B6407H16Total.either_payment_or_failed_with_reserve hq f window S P Az native gap z d low with paid|fail
   · exact paid
   have unpaid := B6407H16Total.failed_at_native d low fail
   rcases B6407GroupedAlphabet.payment_or_small hq f window.height S P Az native with paid|grouped
   · exact paid
-  have result := core hq f window gates derivativeGate S P Az native bad gap density z hz d low s
+  have result := core hq f window gates derivativeGate S P Az native gap density z hz d low s
     R T normal wronskians den red stable clean middle unpaid
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   by_cases zero : s.P0=0
@@ -99,12 +97,12 @@ theorem pricing_after_jet_payment (core : CorrectedCoverageAfterJetPricing) : Je
     have nt := native_ceiling d low ceiling
     by_cases pure : d.D.gj 1=0 ∨ rationalDerivative (nativeBetaCoefficient d.D)≠0
     · by_cases positive : NativeSurplus f den
-      · have hi : f.WF≤5538540 := d.weight ▸ low.degreeHi
-        have n3 : (three f).card≤9999 := by
-          change B6407GateOrdinary.count f.k 3≤9999
+      · have hi : f.WF≤5540540 := d.weight ▸ low.degreeHi
+        have n3 : (three f).card≤10999 := by
+          change B6407GateOrdinary.count f.k 3≤10999
           rw [←(B6407GateOrdinary.same_counts d cap).2.2.2]
           exact low.n3Cap
-        have nF : (finiteOnes f).card≤59999 := by
+        have nF : (finiteOnes f).card≤65399 := by
           unfold B6407GroupedAlphabet.twiceCharge at grouped
           omega
         exact payment_of_native_surplus hq f window den red cap hi n3 nF S P Az native gap positive
@@ -119,18 +117,12 @@ theorem pricing_after_jet_payment (core : CorrectedCoverageAfterJetPricing) : Je
         Classical.not_not.mp (fun nz => pure (Or.inr nz))
       exact pure_regular_payment hq f window gates derivativeGate S P Az native gap
         d low den red (stable z hz d) s zero bn zeroDerivative unpaid
-  · rcases result.1 zero with paid | ⟨G,x,i,rows⟩
+  · rcases result.1 zero with paid | absurd
     · exact paid
-    have counts := B6407GateOrdinary.same_counts d cap
-    have affineLoad : d.D.W_F+1-5*wY+2*(d.D.n0+d.D.n1)<433774 := by
-      rw [d.weight,counts.1,counts.2.1]
-      have hplane := gates.plane
-      norm_num [wY]
-      omega
-    exact (SupportSingle.excludeSupported s G x i (BetaKernel.Table.nativeWindow low) zero affineLoad rows).elim
+    · exact absurd.elim
 
 theorem protocol_of_corrected_after_jets (core : CorrectedCoverageAfterJetPricing) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    B6407LabelAlphabet.RemainingLabels :=
   protocol_of_jet_stabilized (pricing_after_jet_payment core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

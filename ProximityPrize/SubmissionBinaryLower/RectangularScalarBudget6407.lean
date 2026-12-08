@@ -15,7 +15,7 @@ set_option maxHeartbeats 300000
 set_option maxRecDepth 1200
 set_option Elab.async false
 
-abbrev W : ℕ := 107166395
+abbrev W : ℕ := 107162875
 
 private theorem block_sum (w r t : ℕ) (h : t≤r/(2*w)) :
     (∑ b∈Finset.range (t+1),((r-2*b*w)/2+1))=(t+1)*(r/2+1)-w*t*(t+1)/2 := by
@@ -72,54 +72,51 @@ private theorem join (f : ℕ→ℕ) (a b u v : ℕ)
     (∑ i∈Finset.range (a+b),f i)=u+v := by
   rw [Finset.sum_range_add,left,right]
 
-private theorem source0 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (0+i))=9782864290 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem source1 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (4+i))=9187274258 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem source2 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (8+i))=8591684226 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem source3 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (12+i))=7996094194 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem source4 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (16+i))=7400504162 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem source5 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (20+i))=6804914130 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem source6 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (24+i))=6209324098 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem source7 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (28+i))=5613734066 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem source8 : (∑ i∈Finset.range 1, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) (32+i))=664414254 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source0 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (0+i))=9782364450 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source1 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (4+i))=9186774418 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source2 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (8+i))=8591184386 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source3 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (12+i))=7995594354 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source4 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (16+i))=7400004322 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source5 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (20+i))=6804414290 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source6 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (24+i))=6208824258 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source7 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (28+i))=5613234226 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem source8 : (∑ i∈Finset.range 1, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) (32+i))=664350894 := by norm_num [Finset.sum_range_succ,fastParity]
 
-private theorem source_dimension : rectCount 1048575 107166395 32 70=62250807678 := by
+private theorem source_dimension : rectCount 1048575 107162875 32 70=62246745598 := by
   unfold rectCount
   simp only [parity_eq]
-  have p0 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=9782864290 := by simpa only [zero_add] using source0
-  have p1 : (∑ i∈Finset.range 8, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=18970138548 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) 4 4 9782864290 9187274258 p0 source1
-  have p2 : (∑ i∈Finset.range 12, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=27561822774 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) 8 4 18970138548 8591684226 p1 source2
-  have p3 : (∑ i∈Finset.range 16, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=35557916968 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) 12 4 27561822774 7996094194 p2 source3
-  have p4 : (∑ i∈Finset.range 20, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=42958421130 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) 16 4 35557916968 7400504162 p3 source4
-  have p5 : (∑ i∈Finset.range 24, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=49763335260 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) 20 4 42958421130 6804914130 p4 source5
-  have p6 : (∑ i∈Finset.range 28, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=55972659358 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) 24 4 49763335260 6209324098 p5 source6
-  have p7 : (∑ i∈Finset.range 32, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=61586393424 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) 28 4 55972659358 5613734066 p6 source7
-  have p8 : (∑ i∈Finset.range 33, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) i)=62250807678 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107166395 32 70 k r) 32 1 61586393424 664414254 p7 source8
+  have p0 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=9782364450 := by simpa only [zero_add] using source0
+  have p1 : (∑ i∈Finset.range 8, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=18969138868 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) 4 4 9782364450 9186774418 p0 source1
+  have p2 : (∑ i∈Finset.range 12, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=27560323254 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) 8 4 18969138868 8591184386 p1 source2
+  have p3 : (∑ i∈Finset.range 16, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=35555917608 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) 12 4 27560323254 7995594354 p2 source3
+  have p4 : (∑ i∈Finset.range 20, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=42955921930 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) 16 4 35555917608 7400004322 p3 source4
+  have p5 : (∑ i∈Finset.range 24, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=49760336220 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) 20 4 42955921930 6804414290 p4 source5
+  have p6 : (∑ i∈Finset.range 28, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=55969160478 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) 24 4 49760336220 6208824258 p5 source6
+  have p7 : (∑ i∈Finset.range 32, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=61582394704 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) 28 4 55969160478 5613234226 p6 source7
+  have p8 : (∑ i∈Finset.range 33, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) i)=62246745598 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 107162875 32 70 k r) 32 1 61582394704 664350894 p7 source8
   exact p8
 
-private theorem cofactor0 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) (0+i))=8775066046 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem cofactor1 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) (4+i))=8213030382 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem cofactor2 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) (8+i))=7650994718 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem cofactor3 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) (12+i))=7088959054 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem cofactor4 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) (16+i))=6526923390 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem cofactor5 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) (20+i))=5964887726 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem cofactor6 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) (24+i))=5402852062 := by norm_num [Finset.sum_range_succ,fastParity]
-private theorem cofactor7 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) (28+i))=4270723107 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem cofactor0 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) (0+i))=8774553226 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem cofactor1 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) (4+i))=8212517562 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem cofactor2 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) (8+i))=7650481898 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem cofactor3 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) (12+i))=7088446234 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem cofactor4 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) (16+i))=6526410570 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem cofactor5 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) (20+i))=5964374906 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem cofactor6 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) (24+i))=5402339242 := by norm_num [Finset.sum_range_succ,fastParity]
+private theorem cofactor7 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) (28+i))=4270275330 := by norm_num [Finset.sum_range_succ,fastParity]
 
-private theorem cofactor_dimension : rectCount 1048575 101661402 31 66=53893436485 := by
+private theorem cofactor_dimension : rectCount 1048575 101657575 31 66=53889398968 := by
   unfold rectCount
   simp only [parity_eq]
-  have p0 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) i)=8775066046 := by simpa only [zero_add] using cofactor0
-  have p1 : (∑ i∈Finset.range 8, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) i)=16988096428 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) 4 4 8775066046 8213030382 p0 cofactor1
-  have p2 : (∑ i∈Finset.range 12, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) i)=24639091146 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) 8 4 16988096428 7650994718 p1 cofactor2
-  have p3 : (∑ i∈Finset.range 16, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) i)=31728050200 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) 12 4 24639091146 7088959054 p2 cofactor3
-  have p4 : (∑ i∈Finset.range 20, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) i)=38254973590 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) 16 4 31728050200 6526923390 p3 cofactor4
-  have p5 : (∑ i∈Finset.range 24, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) i)=44219861316 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) 20 4 38254973590 5964887726 p4 cofactor5
-  have p6 : (∑ i∈Finset.range 28, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) i)=49622713378 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) 24 4 44219861316 5402852062 p5 cofactor6
-  have p7 : (∑ i∈Finset.range 32, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) i)=53893436485 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101661402 31 66 k r) 28 4 49622713378 4270723107 p6 cofactor7
+  have p0 : (∑ i∈Finset.range 4, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) i)=8774553226 := by simpa only [zero_add] using cofactor0
+  have p1 : (∑ i∈Finset.range 8, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) i)=16987070788 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) 4 4 8774553226 8212517562 p0 cofactor1
+  have p2 : (∑ i∈Finset.range 12, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) i)=24637552686 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) 8 4 16987070788 7650481898 p1 cofactor2
+  have p3 : (∑ i∈Finset.range 16, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) i)=31725998920 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) 12 4 24637552686 7088446234 p2 cofactor3
+  have p4 : (∑ i∈Finset.range 20, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) i)=38252409490 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) 16 4 31725998920 6526410570 p3 cofactor4
+  have p5 : (∑ i∈Finset.range 24, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) i)=44216784396 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) 20 4 38252409490 5964374906 p4 cofactor5
+  have p6 : (∑ i∈Finset.range 28, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) i)=49619123638 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) 24 4 44216784396 5402339242 p5 cofactor6
+  have p7 : (∑ i∈Finset.range 32, (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) i)=53889398968 := join (fun k => ∑ r∈Finset.range 2,fastParity 1048575 101657575 31 66 k r) 28 4 49619123638 4270275330 p6 cofactor7
   exact p7
-
-
-
 
 private theorem rank1 : rankKerD 32 32=22880 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
@@ -129,13 +126,7 @@ private theorem rank2 : rankKerD 30 31=19375 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-
-
-
-
-
 attribute [local irreducible] rectCount
-
 
 theorem card_fintype_eq {D : Type*} (p q : Fintype D) :
     @Fintype.card D p=@Fintype.card D q :=
@@ -152,14 +143,13 @@ theorem transfer_surplus {A B C D E : Type*} (N : ℕ)
     card_fintype_eq d' d,card_fintype_eq e' e]
   exact h
 
-
-theorem numeric_surplus (WF : ℕ) (lo : 5504993≤WF) :
+theorem numeric_surplus (WF : ℕ) (lo : 5505300≤WF) :
     2097152*(rankKerD 32 32+480)+rectCount 1048575 (W-WF) 31 66 <
       rectCount 1048575 W 32 70+2097152*rankKerD 30 31 := by
-  have c : rectCount 1048575 (W-WF) 31 66≤53893436485 :=
-    (rect_mono 1048575 (W-WF) 101661402 31 66 (by decide)
-      (show W-WF≤101661402 by change 107166395-WF≤101661402; omega)).trans_eq cofactor_dimension
-  have src : rectCount 1048575 W 32 70=62250807678 := source_dimension
+  have c : rectCount 1048575 (W-WF) 31 66≤53889398968 :=
+    (rect_mono 1048575 (W-WF) 101657575 31 66 (by decide)
+      (show W-WF≤101657575 by change 107162875-WF≤101657575; omega)).trans_eq cofactor_dimension
+  have src : rectCount 1048575 W 32 70=62246745598 := source_dimension
   rw [rank1,rank2,src]
   exact (Nat.add_le_add_left c _).trans_lt (by decide +kernel)
 

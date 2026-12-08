@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.ExteriorLowBudget6407
-import ProximityPrize.SubmissionBinaryLower.ExteriorScalarSplit6407
 import ProximityPrize.SubmissionBinaryLower.ScalarSecant6407
 import ProximityPrize.SubmissionBinaryLower.RegularExceptions
+import ProximityPrize.SubmissionBinaryLower.HomogeneousShearDivisibility6407
+import ProximityPrize.SubmissionBinaryLower.MixedRegularTests6407
 set_option Elab.async false
 
 -- merged module ExteriorLowList6407
@@ -14,9 +14,6 @@ open Polynomial B6401ContactKerD B6401QuotInterp
 open B6402PrimarySystem B6402FibreSlice B6407HomogeneousShear B6407ScaledShearPullback
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
-open B6407HardScalarResidual (fits)
-open B6407HybridP64 (A)
-open B6407ExteriorIncidence (exteriorFitsOver highCells LowFactorCap)
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -91,102 +88,6 @@ theorem map_evalContact {A B : Type*} [Field A] [Field B] (ι : A→+*B)
     Polynomial.map_mul,Polynomial.map_pow]
   have e := Polynomial.eval_map_apply (f:=mapRingHom ι) (p:=F.coeff j) P
   simpa only [coe_mapRingHom] using congrArg (fun q => q * (P.derivative.map ι)^j) e
-
-/-- The low-fit subset at a selected high-tail interval, with both original
-and exterior orders imposed in the same extension field and the list counted
-over the original field. -/
-theorem low_filter_of_cell_over (ι : K→+*L) (u : I→K) (F₀ : ContactPoly K)
-    (ξ : E↪L) (v : E→L) (geom : ExteriorSites ι u F₀ ξ v)
-    (lin : F₀.natDegree=1) (inv : contactDeriv F₀=0) (wt : wdeg wY F₀=5510000)
-    (quart : (F₀.coeff 1).natDegree=4) (f0 : (F₀.coeff 0).natDegree≤5)
-    {l h n r : ℕ} (row : (l,h,n,r)∈highCells) (nE : Fintype.card E=n)
-    (hi : (denominator ((F₀.coeff 1).coeff 4)).natDegree≤h)
-    (S : Finset (K[X])) (pd : ∀ P∈S,P.natDegree≤wY)
-    (pa : ∀ P∈S,A≤(fits u P).card) (onF : ∀ P∈S,evalContact F₀ P=0) :
-    (S.filter fun P => (exteriorFitsOver ι ξ v P).card<r).card≤10031 := by
-  obtain ⟨T,good⟩ := exterior_ticket_of_cell row hi
-  let F := mapCPoly ι F₀
-  let a₀ := (F₀.coeff 1).coeff 4
-  let d := denominator a₀
-  let a := d.map ι
-  have a₀ne : a₀≠0 := by
-    change (F₀.coeff 1).coeff 4≠0
-    rw [←quart,coeff_natDegree]
-    apply leadingCoeff_ne_zero.mpr
-    intro z
-    rw [z,natDegree_zero] at quart
-    exact (by decide : (0:ℕ)≠4) quart
-  have dn := (denominator_nonzero_and_relation a₀ a₀ne).1
-  have an : a≠0 := (Polynomial.map_ne_zero_iff ι.injective).mpr dn
-  have ar : IsCoprime a a.derivative := by
-    change IsCoprime (d.map ι) ((d.map ι).derivative)
-    rw [Polynomial.derivative_map]
-    exact (reduced_coprime a₀ a₀ne).map (mapRingHom ι)
-  have ad : a.natDegree=d.natDegree := natDegree_map_eq_of_injective ι.injective _
-  have fi : contactDeriv F=0 := by rw [←mapCPoly_contact,inv,map_zero]
-  have fl : F.natDegree=1 := (mapCPoly_slope _ ι.injective _).trans lin
-  have fw : wdeg wY F=5510000 := (mapCPoly_weight _ ι.injective _ _).trans wt
-  have f4 : (F.coeff 1).natDegree=4 := (mapCPoly_coeff_degree _ ι.injective _ _).trans quart
-  have f5 : (F.coeff 0).natDegree≤5 := (mapCPoly_coeff_degree _ ι.injective _ _).le.trans f0
-  have log : a*((F.coeff 1).coeff 4).derivative=a.derivative*(F.coeff 1).coeff 4 := by
-    have e : (F.coeff 1).coeff 4=a₀.map ι := by simp [F,a₀,mapCPoly,coeff_map]
-    rw [e,Polynomial.derivative_map]
-    change d.map ι * a₀.derivative.map ι = (d.map ι).derivative * a₀.map ι
-    rw [Polynomial.derivative_map,←Polynomial.map_mul,←Polynomial.map_mul]
-    exact congrArg (Polynomial.map ι) (denominator_nonzero_and_relation a₀ a₀ne).2
-  have ordCap := changedOrdinate_factor fl f5 f4 (log_relation F fl.le fi) a an log
-  let M : I⊕E→ℕ := Sum.elim (fun _ => T.m) (fun _ => T.p)
-  let B : I⊕E→ℕ := Sum.elim (fun _ => T.b) (fun _ => T.d)
-  let W := T.weight 1482349 2097152 n r
-  have nI : Fintype.card I=2097152 := BinaryLargeGap.index_card
-  have bgt : T.numeric wY 5510000 1482349 2097152 n r a.natDegree := by
-    rw [ad]
-    exact good.budget
-  have mb : mixedBudget wY W 5510000 T.s T.J a.natDegree M orderKinds B :=
-    T.to_mixedBudget _ _ _ _ _ _ _ (by decide) nI nE bgt
-  have ks : ∀ i : I⊕E,1≤orderKinds i := by
-    rintro (i|i) <;> simp [orderKinds]
-  obtain ⟨Q,ne,cap,zero⟩ := low_equation (w:=wY) (by decide) good.slope a an ar
-    (nodes ι ξ geom.apart) (ordinates ι u v) M orderKinds B fibrePowers ks geom.fc F geom.eq
-    fl geom.irreducible fi fw ordCap geom.ord geom.exactOrd geom.c geom.shape geom.cne mb
-  let S₀ := S.filter fun P => (exteriorFitsOver ι ξ v P).card<r
-  let polyMap : K[X]↪L[X] := ⟨Polynomial.map ι,Polynomial.map_injective _ ι.injective⟩
-  have all : ∀ R∈S₀.map polyMap,Q.eval R=0 := by
-    intro R hR
-    obtain ⟨P,hP,rfl⟩ := Finset.mem_map.mp hR
-    obtain ⟨hS,hr⟩ := Finset.mem_filter.mp hP
-    apply zero _ (natDegree_map_le.trans (pd P hS))
-    · rw [map_evalContact,onF P hS,Polynomial.map_zero]
-    · have original : 1482349≤(Finset.univ.filter fun i : I =>
-          (P.map ι).eval (ι (BinaryIRSProfile.domain i))=ι (u i)).card := by
-        have e : (Finset.univ.filter fun i : I =>
-            (P.map ι).eval (ι (BinaryIRSProfile.domain i))=ι (u i))=fits u P := by
-          ext i
-          simp only [fits,Finset.mem_filter,Finset.mem_univ,true_and,eval_map_apply,ι.injective.eq_iff]
-        rw [e]
-        exact pa P hS
-      have load := T.load 1482349 2097152 n r nI nE
-        (fun i : I => (P.map ι).eval (ι (BinaryIRSProfile.domain i))=ι (u i))
-        (fun i : E => (P.map ι).eval (ξ i)=v i) original hr good.rsmall good.bsmall good.psmall good.load_pos
-      apply load.trans_le
-      apply Finset.sum_le_sum
-      rintro (i|i) _ <;> exact le_rfl
-  have counted := (cardinality_of_equation Q ne _ all).trans (cap.trans good.cap)
-  simpa only [Finset.card_map] using counted
-
-/-- The complete priced stress list given one selected common exterior-site
-configuration. High and low parts use the same nodes and cutoff. -/
-theorem list_of_exterior_cell_over (ι : K→+*L) (u : I→K) (F₀ : ContactPoly K)
-    (ξ : E↪L) (v : E→L) (geom : ExteriorSites ι u F₀ ξ v)
-    (lin : F₀.natDegree=1) (inv : contactDeriv F₀=0) (wt : wdeg wY F₀=5510000)
-    (quart : (F₀.coeff 1).natDegree=4) (f0 : (F₀.coeff 0).natDegree≤5)
-    {l h n r : ℕ} (row : (l,h,n,r)∈highCells) (nE : Fintype.card E=n)
-    (hi : (denominator ((F₀.coeff 1).coeff 4)).natDegree≤h)
-    (S : Finset (K[X])) (pd : ∀ P∈S,P.natDegree≤wY)
-    (pa : ∀ P∈S,A≤(fits u P).card) (onF : ∀ P∈S,evalContact F₀ P=0) :
-    S.card≤LowFactorCap :=
-  B6407ExteriorIncidence.split_list_of_cell_over ι ξ u v geom.apart row nE S pd pa
-    (low_filter_of_cell_over ι u F₀ ξ v geom lin inv wt quart f0 row nE hi S pd pa onF)
 
 end ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
 

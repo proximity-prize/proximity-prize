@@ -10,9 +10,9 @@ set_option maxHeartbeats 1900000
 set_option maxRecDepth 5500
 set_option Elab.async false
 
-abbrev mark : ℕ := 10500
+abbrev mark : ℕ := 11850
 abbrev multiplicity : ℕ := 5600
-abbrev spatial : ℕ := 8301154399
+abbrev spatial : ℕ := 8300706399
 abbrev ordinate : ℕ := 7916
 abbrev seed (q : ℕ) : ℕ := 35000000*q
 abbrev coeffCap (q : ℕ) : ℕ := 111*q
@@ -42,10 +42,10 @@ private theorem sum6 (n A B C D : ℕ) (hB : ∀ j<n,B*j≤A) (hD : ∀ j<n,D*j�
 
 private theorem price_columns (q : ℕ) (hq : q=1 ∨ q=2) :
     (Fintype.card (Columns 1048575 q spatial (seed q) ordinate):ℤ)=
-      if q=1 then 1150105448985834240900 else 2300210865109036329450 := by
+      if q=1 then 1149981324460585152900 else 2299962616062084969450 := by
   rw [column_count]
   have h := sum6 (ordinate+1) (spatial+1) 1048575 (seed q+1) q
-    (by intro j hj; change j<7917 at hj; change 1048575*j≤8301154400; omega)
+    (by intro j hj; change j<7917 at hj; change 1048575*j≤8300706400; omega)
     (by intro j hj; have e := Nat.mul_le_mul_left q (show j≤35000000 by change j<7917 at hj; omega)
         ; simpa [seed,mul_comm] using e.trans (Nat.le_add_right _ 1))
   have eq (j : ℕ) (hj : j∈Finset.range (ordinate+1)) :
@@ -54,7 +54,7 @@ private theorem price_columns (q : ℕ) (hq : q=1 ∨ q=2) :
     have je := Finset.mem_range.mp hj
     have t : q*j≤seed q := by
       simpa [seed,mul_comm] using Nat.mul_le_mul_left q (show j≤35000000 by change j<7917 at je; omega)
-    have w : 1048575*j≤spatial := by change j<7917 at je; change 1048575*j≤8301154399; omega
+    have w : 1048575*j≤spatial := by change j<7917 at je; change 1048575*j≤8300706399; omega
     have a : spatial+1-1048575*j=spatial-1048575*j+1 := by omega
     have b : seed q+1-q*j=seed q-q*j+1 := by omega
     rw [a,b]
@@ -253,7 +253,7 @@ private theorem price_gain_3 (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> norm_num [seed,coeffCap] at e ⊢ <;> omega
 
 theorem mixed_price_surplus (q n₀ n₁ : ℕ) (hq : q=1 ∨ q=2)
-    (size : n₀+n₁≤2097152) (charge : 21000≤6*n₀+3*n₁) :
+    (size : n₀+n₁≤2097152) (charge : 23700≤6*n₀+3*n₁) :
     (2097152-(n₀+n₁))*ordinaryCost multiplicity q (seed q)+(n₀+n₁)*markedCost multiplicity (seed q) <
       Fintype.card (Columns 1048575 q spatial (seed q) ordinate)+
         n₀*multiplierGain multiplicity 1 (seed q) (coeffCap q)+
@@ -261,7 +261,7 @@ theorem mixed_price_surplus (q n₀ n₁ : ℕ) (hq : q=1 ∨ q=2)
   apply (Int.ofNat_lt).mp
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub size,Nat.cast_ofNat]
   rw [price_ordinary q hq,price_marked q hq,price_columns q hq,price_gain_1 q hq,price_gain_3 q hq]
-  have ch : (21000:ℤ)≤6*(n₀:ℤ)+3*n₁ := by exact_mod_cast charge
+  have ch : (23700:ℤ)≤6*(n₀:ℤ)+3*n₁ := by exact_mod_cast charge
   have zx : 0≤(n₀:ℤ) := by positivity
   have zy : 0≤(n₁:ℤ) := by positivity
   rcases hq with rfl|rfl <;> norm_num <;> linarith only [ch,zx,zy]

@@ -10,37 +10,37 @@ set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 2800000
 
-def affineWeight (n₀ n₁ E f : ℤ) : ℤ := 27261982261-3354*(n₀+n₁+E)+184*f
+def affineWeight (n₀ n₁ E f : ℤ) : ℤ := 27647117299-3500*(n₀+n₁+E)+184*f
 
 def affineMargin (t n₀ n₁ n₃ E f tau : ℤ) : ℤ :=
-  -343726864050+1363823*t+3062315*n₀+1531030*n₁-1548125*n₃+19*E+1644*f-169801*tau
+  -343890054421+1369897*t+3028826*n₀+1514289*n₁-1509084*n₃+20*E+3045*f-162912*tau
 
 /-- The exact three tests supplied to the corrected rational price model. -/
 def AffinePass (t n₀ n₁ n₃ E f tau : ℤ) : Prop :=
-  0≤1201747786-3354*n₀-3354*n₁-3354*E+184*f-4953*tau ∧
-  0≤1201747787-t-3354*n₀-3354*n₁-3354*E+184*f-4952*tau ∧
+  0≤1170598549-3500*n₀-3500*n₁-3500*E+184*f-4850*tau ∧
+  0≤1170598550-t-3500*n₀-3500*n₁-3500*E+184*f-4849*tau ∧
   0<affineMargin t n₀ n₁ n₃ E f tau
 
 def sourcePart (q h : ℕ) (W tau : ℤ) : ℤ :=
-  let T : ℤ := 895180800*q
-  (W+1)*((T+1)*98579604-q*1224974807931-h*20257473233)-
-    (T+1)*1284477715118500194+q*19584180982894516656686+h*475315217059624816856-
-    tau*((T+1)*20257473233-q*453296418766941-h*50172701430241)
+  let T : ℤ := 900000000*q
+  (W+1)*((T+1)*98955051-q*1249282783875-h*19019903075)-
+    (T+1)*1309966455160464450+q*20340247330636932723150+h*455222039228436713450-
+    tau*((T+1)*19019903075-q*434134047074325-h*46128024344325)
 
 def cofactorPart (q H h : ℕ) (W WF tau : ℤ) : ℤ :=
-  let T : ℤ := 895180800*q
-  (W-WF+2)*((T-H+1)*98539893-q*1224234999384-h*20245207128)-
-    (T-H+1)*1283701970518933980+q*19568416671415255499872+h*474931880122153735870-
-    tau*((T-H+1)*20245207128-q*452930839768568-h*50132198749880)
+  let T : ℤ := 900000000*q
+  (W-WF+2)*((T-H+1)*98915252-q*1248533043319-h*19008141825)-
+    (T-H+1)*1309180296102917002+q*20324025717805774988894+h*454850854103572782750-
+    tau*((T-H+1)*19008141825-q*433780056962125-h*46089996299425)
 
 def affineDebt (q H : ℕ) (n₀ n₁ n₃ nReg f : ℤ) : ℤ :=
-  let T : ℕ := 895180800*q
-  let c := primaryCost q T H 6823 2
-  let a := primaryCost q T H 6823 1
-  2097152*c+n₀*(primaryCost q T H 6823 0-c)+n₁*(a-c)+
-    n₃*(primaryCost q T H 8500 3-c)+nReg*(primaryCost q T H 8500 2-c)+
-    f*(primaryCost q T H 6915 1-a)+
-    nReg*15981810*((T:ℤ)+4953*H+1)+f*(1873304*((T:ℤ)+1)+11833305742*H)
+  let T : ℕ := 900000000*q
+  let c := primaryCost q T H 6850 2
+  let a := primaryCost q T H 6850 1
+  2097152*c+n₀*(primaryCost q T H 6850 0-c)+n₁*(a-c)+
+    n₃*(primaryCost q T H 8600 3-c)+nReg*(primaryCost q T H 8600 2-c)+
+    f*(primaryCost q T H 6942 1-a)+
+    nReg*17150000*((T:ℤ)+4850*H+1)+f*(1835400*((T:ℤ)+1)+11776072266*H)
 
 def rawMargin (q H h : ℕ) (t n₀ n₁ n₃ E f tau : ℤ) : ℤ :=
   let W := affineWeight n₀ n₁ E f
@@ -57,9 +57,9 @@ private theorem corners (q : ℕ) (hq : q=1 ∨ q=2) (c : Fin 3)
   unfold affineMargin at positive
   rcases hq with rfl|rfl <;> fin_cases c <;>
     norm_num [rawMargin,sourcePart,cofactorPart,affineDebt,affineWeight,primaryCost,
-      rank_6823_4953,moment_6823_4953,rank_6915_4953,moment_6915_4953,rank_8500_4953,moment_8500_4953,
-      rank_6823_4952,moment_6823_4952,rank_6822_4952,moment_6822_4952,rank_6914_4952,moment_6914_4952,
-      rank_6821_4952,moment_6821_4952,rank_8498_4952,moment_8498_4952,rank_8497_4952,moment_8497_4952] <;>
+      rank_6850_4850,moment_6850_4850,rank_6942_4850,moment_6942_4850,rank_8600_4850,moment_8600_4850,
+      rank_6850_4849,moment_6850_4849,rank_6849_4849,moment_6849_4849,rank_6941_4849,moment_6941_4849,
+      rank_6848_4849,moment_6848_4849,rank_8598_4849,moment_8598_4849,rank_8597_4849,moment_8597_4849] <;>
     linarith only [zt,z₀,z₁,z₃,zE,zf,zd,positive]
 
 theorem raw_margin_positive (q H h : ℕ) (hq : q=1 ∨ q=2)

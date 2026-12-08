@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PrefixExactOrder6407
 import ProximityPrize.SubmissionBinaryLower.PrefixThirdNative6407
-import ProximityPrize.SubmissionBinaryLower.PrefixUniformNative6407
+import ProximityPrize.SubmissionBinaryLower.PrefixPrimitive6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix

@@ -88,7 +88,7 @@ private theorem plane_agreement_count {D : KerD45Data} (S : KerD45Syzygy D) (n d
 /-- The genuine nonflat zero-P₀ ratio would make the native witness equal
 the plane on too many original sites, contradicting nonescape. -/
 theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzygy D)
-    (p0 : S.P0=0) (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (p0 : S.P0=0) (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433694)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (ratioRoot : E) (ratio : ratioRoot^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
@@ -100,7 +100,8 @@ theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzy
     apply nonflat
     rw [h]
     exact (rational_derivative_eq_zero_iff_square _).mpr ⟨0,by simp⟩
-  obtain ⟨data⟩ := native_nonflat_ratio_data S p0 bn width q r qn q2 r2 On ratioRoot ratio nonflat
+  have width74 : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774 := lt_trans width (by decide)
+  obtain ⟨data⟩ := native_nonflat_ratio_data S p0 bn width74 q r qn q2 r2 On ratioRoot ratio nonflat
   obtain ⟨n,d,dn,cop,rep⟩ := common_fraction_representation (planeValue S)
   have nz (P : K[X]) (pn : P≠0) : planeMap P≠0 := fun z => pn
     ((IsFractionRing.injective K[X] E) (by simpa using z))
@@ -110,20 +111,21 @@ theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzy
   have cost := native_nonflat_plane_cost S q data bn qn p r n d dn cop rep p2 q2 r2 centre small
   have count := plane_agreement_count S n d dn rep
   have fit := D.hAz_card
-  change 1482349≤D.Az.card at fit
+  change 1482269≤D.Az.card at fit
   have lo := D.hWF_lo
   change 5242875≤D.W_F+1 at lo
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<433774 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<433694 at width
   omega
 
 theorem native_zero_P0_square_or_flat_beta {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
     (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433694)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (small : ∀ i,D.k i≤3) : (∃ u : E, nativeBetaCoefficient D=u^2) ∨ Nonempty (NativeFlatBetaData S p q r) := by
-  rcases native_zero_P0_beta_trichotomy S p0 bn high width p q r p2 q2 r2 with sq|⟨L,eq,nf⟩|data
+  have width74 : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774 := lt_trans width (by decide)
+  rcases native_zero_P0_beta_trichotomy S p0 bn high width74 p q r p2 q2 r2 with sq|⟨L,eq,nf⟩|data
   · exact Or.inl sq
   · exact (native_zero_P0_nonflat_ratio_impossible S p0 bn width p q r qn p2 q2 r2 L eq nf small).elim
   · exact Or.inr data
@@ -136,8 +138,15 @@ theorem low_representative_square_or_flat_beta {u₀ u₁ : I→K} {seedPower : 
     ∃ p q r : K[X], q≠0 ∧ p^2=(D.gj 2*D.gj 0).derivative ∧
       q^2=(D.gj 2*D.gj 1).derivative ∧ r^2=(D.gj 1*D.gj 0).derivative ∧
       ((∃ u : E, nativeBetaCoefficient D=u^2) ∨ Nonempty (NativeFlatBetaData S p q r)) := by
-  obtain ⟨high,width⟩ := native_representative_beta_gates native low geometry
-  obtain ⟨p,q,r,qn,p2,q2,r2⟩ := native_wronskian_square_roots bn width
+  obtain ⟨high,width74⟩ := native_representative_beta_gates native low geometry
+  have width : native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<433694 := by
+    have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i
+    have hs := B6407GateOrdinary.same_counts native cap
+    rw [native.weight,hs.1,hs.2.1]
+    have pl := geometry.plane6408
+    norm_num [wY]
+    omega
+  obtain ⟨p,q,r,qn,p2,q2,r2⟩ := native_wronskian_square_roots bn width74
   exact ⟨p,q,r,qn,p2,q2,r2,native_zero_P0_square_or_flat_beta S p0 bn high width p q r qn p2 q2 r2 low.orderCap⟩
 
 

@@ -58,10 +58,10 @@ private theorem no_retained_seed {u₀ u₁ : I → K} {q : ℕ} (f : B6402HardF
 /-- Only the degree-drop or resultant-drop seeds can host this uniform profile. -/
 theorem labels_from_native_cut {u₀ u₁ : I → K} {q : ℕ} (f : B6402HardFactor.Model u₀ u₁ q)
     (wf : f.WF=5504986) (blocked : ∀ D : KerD45Data,D.k=f.k → D.W_F=5504986 → False)
-    (seed : wYZ q f.F≤1755) (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (seed : wYZ q f.F≤1902) (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (fit : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) : S.card≤17550 := by
+    (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) : S.card≤19020 := by
   classical
   let f0 := f.F.coeff 0
   let f1 := f.F.coeff 1
@@ -74,16 +74,16 @@ theorem labels_from_native_cut {u₀ u₁ : I → K} {q : ℕ} (f : B6402HardFac
   rw [f.quartic] at related
   let R := resultant f0 f1 5 4
   have own : R≠0 := resultant_54_ne_zero (f.degree 0) one nonzero related
-  have h0 : ∀ j a,((f0.coeff j).coeff a).natDegree≤1755 :=
+  have h0 : ∀ j a,((f0.coeff j).coeff a).natDegree≤1902 :=
     fun _ _ => natDegree_Z_le_of_wYZ seed 0 _ _
-  have h1 : ∀ j a,((f1.coeff j).coeff a).natDegree≤1755 :=
+  have h1 : ∀ j a,((f1.coeff j).coeff a).natDegree≤1902 :=
     fun _ _ => natDegree_Z_le_of_wYZ seed 1 _ _
   let badDegree := S.filter fun z => (evalZBiPoly f1 z).natDegree≠4
   let badResult := S.filter fun z => R.map (evalRingHom z)=0
-  have a : badDegree.card≤1755 := by
+  have a : badDegree.card≤1902 := by
     simpa only [badDegree,one] using card_evalZBiPoly_natDegree_lt_le f1 nonzero h1 S
-  have b : badResult.card≤9*1755 :=
-    card_evalZ_poly_eq_zero_le R own (degZ_resultant_biPoly_le f0 f1 5 4 1755 h0 h1) S
+  have b : badResult.card≤9*1902 :=
+    card_evalZ_poly_eq_zero_le R own (degZ_resultant_biPoly_le f0 f1 5 4 1902 h0 h1) S
   have sub : S⊆badDegree∪badResult := by
     intro z hz
     by_cases hg : (evalZBiPoly f1 z).natDegree=4
@@ -126,10 +126,10 @@ theorem scalar_from_native_cut {u : I → K} (F₀ : ContactPoly K)
 
 theorem labels_at_weight {u₀ u₁ : I → K} {q : ℕ} (f : B6402HardFactor.Model u₀ u₁ q)
     (uniform : ∀ i,f.k i=2) (wf : f.WF=5504986)
-    (seed : wYZ q f.F≤1755) (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (seed : wYZ q f.F≤1902) (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (fit : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) : S.card≤17550 :=
+    (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) : S.card≤19020 :=
   labels_from_native_cut f wf (fun D eq w =>
     B6407UniformNative.exact_profile_impossible D (fun i => by rw [eq,uniform i]) w)
     seed S P Az deg many fit van

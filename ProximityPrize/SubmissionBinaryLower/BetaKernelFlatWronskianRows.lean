@@ -12,7 +12,7 @@ local notation "z" => Form.zero
 def r0 : Row := ⟨(n 0 z (n 0 (n (-1) z z) z)), .le⟩
 def r1 : Row := ⟨(n 0 z (n 0 z (n (-1) z z))), .le⟩
 def r2 : Row := ⟨(n 0 (n 0 (n 0 (n (-1) z z) z) z) z), .le⟩
-def r3 : Row := ⟨(n (-29999) (n 0 (n 0 (n 1 z z) z) z) (n 0 z (n 3 z z))), .le⟩
+def r3 : Row := ⟨(n (-32999) (n 0 (n 0 (n 1 z z) z) z) (n 0 z (n 3 z z))), .le⟩
 def r4 : Row := ⟨(n (-5242874) (n (-1) z z) (n 1 z z)), .eq⟩
 def r5 : Row := ⟨(n 0 (n 0 (n 1 z z) (n (-1) z z)) (n 0 (n (-1) z z) z)), .eq⟩
 def r6 : Row := ⟨(n (-433774) (n 1 (n 2 z z) z) z), .lt⟩
@@ -22,16 +22,16 @@ def r9 : Row := ⟨(n 3 (n (-2) (n 0 z (n 2 z z)) z) (n 0 z (n 0 (n 1 z z) z))),
 def r10 : Row := ⟨(n 5 (n (-2) z z) (n 0 (n 0 (n 1 z z) z) (n 0 (n 1 z z) z))), .le⟩
 def r11 : Row := ⟨(n 1048576 (n 0 (n (-4) z (n 1 z z)) (n 0 (n (-1) z z) z)) (n 0 (n 0 (n (-1) z z) (n (-1) z z)) z)), .le⟩
 def r12 : Row := ⟨(n 0 (n 0 (n (-2) z (n (-1) z z)) z) (n 0 (n (-2) z (n 2 z z)) z)), .le⟩
-def r13 : Row := ⟨(n 356161991 (n 0 (n 0 (n (-214) z z) z) (n (-214) z z)) (n 0 (n (-214) z z) (n 938 z z))), .lt⟩
+def r13 : Row := ⟨(n 211413319 (n 0 (n 0 (n (-160) z z) z) (n (-160) z z)) (n 0 (n (-160) z z) (n 1940 z z))), .lt⟩
 def r14 : Row := ⟨(n 4 (n (-1) (n 0 z (n (-1) z z)) (n 0 (n 1 z z) z)) z), .le⟩
 def r15 : Row := ⟨(n 2097152 (n 0 (n (-12) z z) z) (n 0 (n 0 (n (-5) z z) z) z)), .le⟩
 def r16 : Row := ⟨(n 2097152 (n 0 (n (-12) z z) (n 0 (n (-1) z z) z)) (n 0 (n 0 (n (-4) z z) z) z)), .le⟩
 def r17 : Row := ⟨(n 2 (n 0 (n 0 z (n (-2) z z)) (n 0 (n 1 z z) z)) (n 0 z (n 0 (n (-2) z z) z))), .le⟩
-def r18 : Row := ⟨(n 361404866 (n 0 (n 0 (n (-214) z z) z) (n (-214) z z)) (n (-1) (n (-214) z z) (n 938 z z))), .lt⟩
-def r19 : Row := ⟨(n (-978644384432373122594) (n 0 (n 0 (n 3114141268 z z) z) (n 243873668698644 z z)) (n 177531383717975 (n 487866514646810 z z) (n (-167009307299242) z z))), .le⟩
-def r20 : Row := ⟨(n (-244658530062681084636) (n 0 (n 0 (n 1614543223 z z) z) (n 60969174331867 z z)) (n 44382788527583 (n 121967306928667 z z) (n (-41737228304258) z z))), .le⟩
-def r21 : Row := ⟨(n (-1957288756333226740818) (n 0 (n 0 (n 6228282536 z z) z) (n 487747334274488 z z)) (n 355062765162607 (n 975733023046454 z z) (n (-334018612459906) z z))), .le⟩
-def r22 : Row := ⟨(n (-1957268227969929172718) (n 0 (n 0 (n 12916345784 z z) z) (n 487753391532136 z z)) (n 355062305947321 (n 975738449182170 z z) (n (-333897824295486) z z))), .le⟩
+def r18 : Row := ⟨(n 216656194 (n 0 (n 0 (n (-160) z z) z) (n (-160) z z)) (n (-1) (n (-160) z z) (n 1940 z z))), .lt⟩
+def r19 : Row := ⟨(n (-23877947191765590325652) (n 0 (n 0 (n 4708424560 z z) z) (n 5962028001004356 z z)) (n 4330922814895838 (n 11926129281111996 z z) (n (-3794857713416986) z z))), .le⟩
+def r20 : Row := ⟨(n (-23877913270984148265738) (n 0 (n 0 (n 9102643680 z z) z) (n 5962031793057234 z z)) (n 4330922377470696 (n 11926132470788754 z z) (n (-3794681763687052) z z))), .le⟩
+def r21 : Row := ⟨(n (-47755894359653189923270) (n 0 (n 0 (n 9416849120 z z) z) (n 11924055996046670 z z)) (n 8661845625460734 (n 23852258550297830 z z) (n (-7589715423039108) z z))), .le⟩
+def r22 : Row := ⟨(n (-47755826518090305803442) (n 0 (n 0 (n 18205287360 z z) z) (n 11924063580152426 z z)) (n 8661844750610450 (n 23852264929651346 z z) (n (-7589363523579240) z z))), .le⟩
 end FlatWronskianRowTable
 namespace flatWronskian
 open FlatWronskianRowTable
@@ -67,440 +67,268 @@ def active (branch : Fin 24) : ℕ → Bool := ![active0, active1, active2, acti
 def Satisfies (branch : Fin 24) (x : ℕ → ℚ) : Prop := ∀ i, active branch i = true → Holds x i
 def common (i : ℕ) : Bool := i < 13
 def CommonSatisfies (x : ℕ → ℚ) : Prop := ∀ i, common i = true → Holds x i
-def mw0 : ℤ := 1463242012191864
-def mw1 : ℤ := 365815045991202
-def mw2 : ℤ := 2926484005646928
-def mw3 : ℤ := 975506783064272
-def wb0 : Weights := [(1,3160),(3,428),(5,-428),(6,214),(7,107),(8,214),(9,107)]
-def wb0q : List (ℤ × Form) := [(3160,FlatWronskianRowTable.r1.form),(428,FlatWronskianRowTable.r3.form),(-428,FlatWronskianRowTable.r5.form),(214,FlatWronskianRowTable.r6.form),(107,FlatWronskianRowTable.r7.form),(214,FlatWronskianRowTable.r8.form),(107,FlatWronskianRowTable.r9.form)]
-theorem wb0_scan_common : scanOk common rows.toList 0 wb0 wb0q = true := by decide +kernel
-theorem wb0_valid_common : valid rows common wb0 = true := (scan_valid_pairs rows common wb0 wb0q wb0_scan_common).1
-theorem wb0q_eq : pairs rows wb0 = wb0q := (scan_valid_pairs rows common wb0 wb0q wb0_scan_common).2
-def wb1 : Weights := [(13,2)]
-def wb1q : List (ℤ × Form) := [(2,FlatWronskianRowTable.r13.form)]
-theorem wb1_scan_active0 : scanOk active0 rows.toList 0 wb1 wb1q = true := by decide +kernel
-theorem wb1_valid_active0 : valid rows active0 wb1 = true := (scan_valid_pairs rows active0 wb1 wb1q wb1_scan_active0).1
-theorem wb1q_eq : pairs rows wb1 = wb1q := (scan_valid_pairs rows active0 wb1 wb1q wb1_scan_active0).2
-theorem wb1_scan_active1 : scanOk active1 rows.toList 0 wb1 wb1q = true := by decide +kernel
-theorem wb1_valid_active1 : valid rows active1 wb1 = true := (scan_valid_pairs rows active1 wb1 wb1q wb1_scan_active1).1
-theorem wb1_scan_active2 : scanOk active2 rows.toList 0 wb1 wb1q = true := by decide +kernel
-theorem wb1_valid_active2 : valid rows active2 wb1 = true := (scan_valid_pairs rows active2 wb1 wb1q wb1_scan_active2).1
-theorem wb1_scan_active3 : scanOk active3 rows.toList 0 wb1 wb1q = true := by decide +kernel
-theorem wb1_valid_active3 : valid rows active3 wb1 = true := (scan_valid_pairs rows active3 wb1 wb1q wb1_scan_active3).1
-def wb2 : Weights := [(1,1580),(3,214),(4,1),(5,-214),(6,107),(7,53),(8,106),(9,53)]
-def wb2q : List (ℤ × Form) := [(1580,FlatWronskianRowTable.r1.form),(214,FlatWronskianRowTable.r3.form),(1,FlatWronskianRowTable.r4.form),(-214,FlatWronskianRowTable.r5.form),(107,FlatWronskianRowTable.r6.form),(53,FlatWronskianRowTable.r7.form),(106,FlatWronskianRowTable.r8.form),(53,FlatWronskianRowTable.r9.form)]
-theorem wb2_scan_common : scanOk common rows.toList 0 wb2 wb2q = true := by decide +kernel
-theorem wb2_valid_common : valid rows common wb2 = true := (scan_valid_pairs rows common wb2 wb2q wb2_scan_common).1
-theorem wb2q_eq : pairs rows wb2 = wb2q := (scan_valid_pairs rows common wb2 wb2q wb2_scan_common).2
-def wb3 : Weights := [(18,1)]
-def wb3q : List (ℤ × Form) := [(1,FlatWronskianRowTable.r18.form)]
-theorem wb3_scan_active4 : scanOk active4 rows.toList 0 wb3 wb3q = true := by decide +kernel
-theorem wb3_valid_active4 : valid rows active4 wb3 = true := (scan_valid_pairs rows active4 wb3 wb3q wb3_scan_active4).1
-theorem wb3q_eq : pairs rows wb3 = wb3q := (scan_valid_pairs rows active4 wb3 wb3q wb3_scan_active4).2
-theorem wb3_scan_active5 : scanOk active5 rows.toList 0 wb3 wb3q = true := by decide +kernel
-theorem wb3_valid_active5 : valid rows active5 wb3 = true := (scan_valid_pairs rows active5 wb3 wb3q wb3_scan_active5).1
-theorem wb3_scan_active6 : scanOk active6 rows.toList 0 wb3 wb3q = true := by decide +kernel
-theorem wb3_valid_active6 : valid rows active6 wb3 = true := (scan_valid_pairs rows active6 wb3 wb3q wb3_scan_active6).1
-theorem wb3_scan_active7 : scanOk active7 rows.toList 0 wb3 wb3q = true := by decide +kernel
-theorem wb3_valid_active7 : valid rows active7 wb3 = true := (scan_valid_pairs rows active7 wb3 wb3q wb3_scan_active7).1
-def wb4 : Weights := [(0,5856543366253116),(2,1670186497230460),(3,1670093072992420),(4,-5325941511539250),(5,7316210060959320),(7,1931349749673693),(8,204594468867726),(9,468107737481829),(10,mw0),(11,mw0)]
-def wb4q : List (ℤ × Form) := [(5856543366253116,FlatWronskianRowTable.r0.form),(1670186497230460,FlatWronskianRowTable.r2.form),(1670093072992420,FlatWronskianRowTable.r3.form),(-5325941511539250,FlatWronskianRowTable.r4.form),(7316210060959320,FlatWronskianRowTable.r5.form),(1931349749673693,FlatWronskianRowTable.r7.form),(204594468867726,FlatWronskianRowTable.r8.form),(468107737481829,FlatWronskianRowTable.r9.form),(mw0,FlatWronskianRowTable.r10.form),(mw0,FlatWronskianRowTable.r11.form)]
-theorem wb4_scan_common : scanOk common rows.toList 0 wb4 wb4q = true := by decide +kernel
-theorem wb4_valid_common : valid rows common wb4 = true := (scan_valid_pairs rows common wb4 wb4q wb4_scan_common).1
-theorem wb4q_eq : pairs rows wb4 = wb4q := (scan_valid_pairs rows common wb4 wb4q wb4_scan_common).2
-def wb5 : Weights := [(12,731621006095932),(14,mw0),(19,30)]
-def wb5q : List (ℤ × Form) := [(731621006095932,FlatWronskianRowTable.r12.form),(mw0,FlatWronskianRowTable.r14.form),(30,FlatWronskianRowTable.r19.form)]
-theorem wb5_scan_active8 : scanOk active8 rows.toList 0 wb5 wb5q = true := by decide +kernel
-theorem wb5_valid_active8 : valid rows active8 wb5 = true := (scan_valid_pairs rows active8 wb5 wb5q wb5_scan_active8).1
-theorem wb5q_eq : pairs rows wb5 = wb5q := (scan_valid_pairs rows active8 wb5 wb5q wb5_scan_active8).2
-theorem wb5_scan_active9 : scanOk active9 rows.toList 0 wb5 wb5q = true := by decide +kernel
-theorem wb5_valid_active9 : valid rows active9 wb5 = true := (scan_valid_pairs rows active9 wb5 wb5q wb5_scan_active9).1
-def wb6 : Weights := [(0,1464128931912798),(2,417420719339270),(3,417372283042580),(4,-1331483655827490),(5,1829075229956010),(7,482834304918144),(8,51130994858283),(9,117019258926942),(10,mw1),(11,mw1)]
-def wb6q : List (ℤ × Form) := [(1464128931912798,FlatWronskianRowTable.r0.form),(417420719339270,FlatWronskianRowTable.r2.form),(417372283042580,FlatWronskianRowTable.r3.form),(-1331483655827490,FlatWronskianRowTable.r4.form),(1829075229956010,FlatWronskianRowTable.r5.form),(482834304918144,FlatWronskianRowTable.r7.form),(51130994858283,FlatWronskianRowTable.r8.form),(117019258926942,FlatWronskianRowTable.r9.form),(mw1,FlatWronskianRowTable.r10.form),(mw1,FlatWronskianRowTable.r11.form)]
-theorem wb6_scan_common : scanOk common rows.toList 0 wb6 wb6q = true := by decide +kernel
-theorem wb6_valid_common : valid rows common wb6 = true := (scan_valid_pairs rows common wb6 wb6q wb6_scan_common).1
-theorem wb6q_eq : pairs rows wb6 = wb6q := (scan_valid_pairs rows common wb6 wb6q wb6_scan_common).2
-def wb7 : Weights := [(12,182907522995601),(14,mw1),(20,30)]
-def wb7q : List (ℤ × Form) := [(182907522995601,FlatWronskianRowTable.r12.form),(mw1,FlatWronskianRowTable.r14.form),(30,FlatWronskianRowTable.r20.form)]
-theorem wb7_scan_active12 : scanOk active12 rows.toList 0 wb7 wb7q = true := by decide +kernel
-theorem wb7_valid_active12 : valid rows active12 wb7 = true := (scan_valid_pairs rows active12 wb7 wb7q wb7_scan_active12).1
-theorem wb7q_eq : pairs rows wb7 = wb7q := (scan_valid_pairs rows active12 wb7 wb7q wb7_scan_active12).2
-theorem wb7_scan_active13 : scanOk active13 rows.toList 0 wb7 wb7q = true := by decide +kernel
-theorem wb7_valid_active13 : valid rows active13 wb7 = true := (scan_valid_pairs rows active13 wb7 wb7q wb7_scan_active13).1
-def wb8 : Weights := [(0,11713086657512052),(2,3340372973075140),(3,3340186124599060),(4,-10651882954878210),(5,14632420028234640),(7,3862699474615641),(8,409188935113962),(9,936215468968713),(10,mw2),(11,mw2)]
-def wb8q : List (ℤ × Form) := [(11713086657512052,FlatWronskianRowTable.r0.form),(3340372973075140,FlatWronskianRowTable.r2.form),(3340186124599060,FlatWronskianRowTable.r3.form),(-10651882954878210,FlatWronskianRowTable.r4.form),(14632420028234640,FlatWronskianRowTable.r5.form),(3862699474615641,FlatWronskianRowTable.r7.form),(409188935113962,FlatWronskianRowTable.r8.form),(936215468968713,FlatWronskianRowTable.r9.form),(mw2,FlatWronskianRowTable.r10.form),(mw2,FlatWronskianRowTable.r11.form)]
-theorem wb8_scan_common : scanOk common rows.toList 0 wb8 wb8q = true := by decide +kernel
-theorem wb8_valid_common : valid rows common wb8 = true := (scan_valid_pairs rows common wb8 wb8q wb8_scan_common).1
-theorem wb8q_eq : pairs rows wb8 = wb8q := (scan_valid_pairs rows common wb8 wb8q wb8_scan_common).2
-def wb9 : Weights := [(12,1463242002823464),(14,mw2),(21,30)]
-def wb9q : List (ℤ × Form) := [(1463242002823464,FlatWronskianRowTable.r12.form),(mw2,FlatWronskianRowTable.r14.form),(30,FlatWronskianRowTable.r21.form)]
-theorem wb9_scan_active16 : scanOk active16 rows.toList 0 wb9 wb9q = true := by decide +kernel
-theorem wb9_valid_active16 : valid rows active16 wb9 = true := (scan_valid_pairs rows active16 wb9 wb9q wb9_scan_active16).1
-theorem wb9q_eq : pairs rows wb9 = wb9q := (scan_valid_pairs rows active16 wb9 wb9q wb9_scan_active16).2
-theorem wb9_scan_active17 : scanOk active17 rows.toList 0 wb9 wb9q = true := by decide +kernel
-theorem wb9_valid_active17 : valid rows active17 wb9 = true := (scan_valid_pairs rows active17 wb9 wb9q wb9_scan_active17).1
-def wb10 : Weights := [(0,3904343793436068),(2,1113121911109460),(3,1112992747651620),(4,-3550623059473210),(5,4877533915321360),(7,1287558138204469),(8,136349318748258),(9,312051355140197),(10,mw3),(11,mw3)]
-def wb10q : List (ℤ × Form) := [(3904343793436068,FlatWronskianRowTable.r0.form),(1113121911109460,FlatWronskianRowTable.r2.form),(1112992747651620,FlatWronskianRowTable.r3.form),(-3550623059473210,FlatWronskianRowTable.r4.form),(4877533915321360,FlatWronskianRowTable.r5.form),(1287558138204469,FlatWronskianRowTable.r7.form),(136349318748258,FlatWronskianRowTable.r8.form),(312051355140197,FlatWronskianRowTable.r9.form),(mw3,FlatWronskianRowTable.r10.form),(mw3,FlatWronskianRowTable.r11.form)]
-theorem wb10_scan_common : scanOk common rows.toList 0 wb10 wb10q = true := by decide +kernel
-theorem wb10_valid_common : valid rows common wb10 = true := (scan_valid_pairs rows common wb10 wb10q wb10_scan_common).1
-theorem wb10q_eq : pairs rows wb10 = wb10q := (scan_valid_pairs rows common wb10 wb10q wb10_scan_common).2
-def wb11 : Weights := [(12,487753391532136),(14,mw3),(22,10)]
-def wb11q : List (ℤ × Form) := [(487753391532136,FlatWronskianRowTable.r12.form),(mw3,FlatWronskianRowTable.r14.form),(10,FlatWronskianRowTable.r22.form)]
-theorem wb11_scan_active20 : scanOk active20 rows.toList 0 wb11 wb11q = true := by decide +kernel
-theorem wb11_valid_active20 : valid rows active20 wb11 = true := (scan_valid_pairs rows active20 wb11 wb11q wb11_scan_active20).1
-theorem wb11q_eq : pairs rows wb11 = wb11q := (scan_valid_pairs rows active20 wb11 wb11q wb11_scan_active20).2
-theorem wb11_scan_active21 : scanOk active21 rows.toList 0 wb11 wb11q = true := by decide +kernel
-theorem wb11_valid_active21 : valid rows active21 wb11 = true := (scan_valid_pairs rows active21 wb11 wb11q wb11_scan_active21).1
 namespace case0
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active0 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active0 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(1,2420),(3,160),(5,-160),(6,80),(7,40),(8,80),(9,40),(13,1)]
+private def b0wq : List (ℤ × Form) := [(2420,FlatWronskianRowTable.r1.form),(160,FlatWronskianRowTable.r3.form),(-160,FlatWronskianRowTable.r5.form),(80,FlatWronskianRowTable.r6.form),(40,FlatWronskianRowTable.r7.form),(80,FlatWronskianRowTable.r8.form),(40,FlatWronskianRowTable.r9.form),(1,FlatWronskianRowTable.r13.form)]
+private theorem b0w_scan : scanOk active0 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active0 (wb0 ++ (wb1))
-    (wb0q ++ (wb1q))
-    606657095 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, wb1_valid_active0⟩)
-    (by simp only [pairs_append, wb0q_eq, wb1q_eq])
+  checked_lin2 rows active0 b0w b0wq 171431679 x hx h (by decide)
+    (scan_valid_pairs rows active0 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active0 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case0
 namespace case1
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active1 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active1 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(1,2420),(3,160),(5,-160),(6,80),(7,40),(8,80),(9,40),(13,1)]
+private def b0wq : List (ℤ × Form) := [(2420,FlatWronskianRowTable.r1.form),(160,FlatWronskianRowTable.r3.form),(-160,FlatWronskianRowTable.r5.form),(80,FlatWronskianRowTable.r6.form),(40,FlatWronskianRowTable.r7.form),(80,FlatWronskianRowTable.r8.form),(40,FlatWronskianRowTable.r9.form),(1,FlatWronskianRowTable.r13.form)]
+private theorem b0w_scan : scanOk active1 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active1 (wb0 ++ (wb1))
-    (wb0q ++ (wb1q))
-    606657095 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, wb1_valid_active1⟩)
-    (by simp only [pairs_append, wb0q_eq, wb1q_eq])
+  checked_lin2 rows active1 b0w b0wq 171431679 x hx h (by decide)
+    (scan_valid_pairs rows active1 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active1 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case1
 namespace case2
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active2 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active2 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(1,2420),(3,160),(5,-160),(6,80),(7,40),(8,80),(9,40),(13,1)]
+private def b0wq : List (ℤ × Form) := [(2420,FlatWronskianRowTable.r1.form),(160,FlatWronskianRowTable.r3.form),(-160,FlatWronskianRowTable.r5.form),(80,FlatWronskianRowTable.r6.form),(40,FlatWronskianRowTable.r7.form),(80,FlatWronskianRowTable.r8.form),(40,FlatWronskianRowTable.r9.form),(1,FlatWronskianRowTable.r13.form)]
+private theorem b0w_scan : scanOk active2 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active2 (wb0 ++ (wb1))
-    (wb0q ++ (wb1q))
-    606657095 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, wb1_valid_active2⟩)
-    (by simp only [pairs_append, wb0q_eq, wb1q_eq])
+  checked_lin2 rows active2 b0w b0wq 171431679 x hx h (by decide)
+    (scan_valid_pairs rows active2 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active2 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case2
 namespace case3
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active3 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active3 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(1,2420),(3,160),(5,-160),(6,80),(7,40),(8,80),(9,40),(13,1)]
+private def b0wq : List (ℤ × Form) := [(2420,FlatWronskianRowTable.r1.form),(160,FlatWronskianRowTable.r3.form),(-160,FlatWronskianRowTable.r5.form),(80,FlatWronskianRowTable.r6.form),(40,FlatWronskianRowTable.r7.form),(80,FlatWronskianRowTable.r8.form),(40,FlatWronskianRowTable.r9.form),(1,FlatWronskianRowTable.r13.form)]
+private theorem b0w_scan : scanOk active3 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active3 (wb0 ++ (wb1))
-    (wb0q ++ (wb1q))
-    606657095 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb0 wb0_valid_common, wb1_valid_active3⟩)
-    (by simp only [pairs_append, wb0q_eq, wb1q_eq])
+  checked_lin2 rows active3 b0w b0wq 171431679 x hx h (by decide)
+    (scan_valid_pairs rows active3 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active3 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case3
 namespace case4
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active4 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active4 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(1,4840),(3,320),(4,2),(5,-320),(6,160),(7,79),(8,158),(9,79),(18,2)]
+private def b0wq : List (ℤ × Form) := [(4840,FlatWronskianRowTable.r1.form),(320,FlatWronskianRowTable.r3.form),(2,FlatWronskianRowTable.r4.form),(-320,FlatWronskianRowTable.r5.form),(160,FlatWronskianRowTable.r6.form),(79,FlatWronskianRowTable.r7.form),(158,FlatWronskianRowTable.r8.form),(79,FlatWronskianRowTable.r9.form),(2,FlatWronskianRowTable.r18.form)]
+private theorem b0w_scan : scanOk active4 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active4 (wb2 ++ (wb3))
-    (wb2q ++ (wb3q))
-    303328547 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb2 wb2_valid_common, wb3_valid_active4⟩)
-    (by simp only [pairs_append, wb2q_eq, wb3q_eq])
+  checked_lin2 rows active4 b0w b0wq 342863357 x hx h (by decide)
+    (scan_valid_pairs rows active4 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active4 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case4
 namespace case5
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active5 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active5 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(1,4840),(3,320),(4,2),(5,-320),(6,160),(7,79),(8,158),(9,79),(18,2)]
+private def b0wq : List (ℤ × Form) := [(4840,FlatWronskianRowTable.r1.form),(320,FlatWronskianRowTable.r3.form),(2,FlatWronskianRowTable.r4.form),(-320,FlatWronskianRowTable.r5.form),(160,FlatWronskianRowTable.r6.form),(79,FlatWronskianRowTable.r7.form),(158,FlatWronskianRowTable.r8.form),(79,FlatWronskianRowTable.r9.form),(2,FlatWronskianRowTable.r18.form)]
+private theorem b0w_scan : scanOk active5 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active5 (wb2 ++ (wb3))
-    (wb2q ++ (wb3q))
-    303328547 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb2 wb2_valid_common, wb3_valid_active5⟩)
-    (by simp only [pairs_append, wb2q_eq, wb3q_eq])
+  checked_lin2 rows active5 b0w b0wq 342863357 x hx h (by decide)
+    (scan_valid_pairs rows active5 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active5 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case5
 namespace case6
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active6 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active6 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(1,4840),(3,320),(4,2),(5,-320),(6,160),(7,79),(8,158),(9,79),(18,2)]
+private def b0wq : List (ℤ × Form) := [(4840,FlatWronskianRowTable.r1.form),(320,FlatWronskianRowTable.r3.form),(2,FlatWronskianRowTable.r4.form),(-320,FlatWronskianRowTable.r5.form),(160,FlatWronskianRowTable.r6.form),(79,FlatWronskianRowTable.r7.form),(158,FlatWronskianRowTable.r8.form),(79,FlatWronskianRowTable.r9.form),(2,FlatWronskianRowTable.r18.form)]
+private theorem b0w_scan : scanOk active6 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active6 (wb2 ++ (wb3))
-    (wb2q ++ (wb3q))
-    303328547 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb2 wb2_valid_common, wb3_valid_active6⟩)
-    (by simp only [pairs_append, wb2q_eq, wb3q_eq])
+  checked_lin2 rows active6 b0w b0wq 342863357 x hx h (by decide)
+    (scan_valid_pairs rows active6 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active6 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case6
 namespace case7
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active7 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active7 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(1,4840),(3,320),(4,2),(5,-320),(6,160),(7,79),(8,158),(9,79),(18,2)]
+private def b0wq : List (ℤ × Form) := [(4840,FlatWronskianRowTable.r1.form),(320,FlatWronskianRowTable.r3.form),(2,FlatWronskianRowTable.r4.form),(-320,FlatWronskianRowTable.r5.form),(160,FlatWronskianRowTable.r6.form),(79,FlatWronskianRowTable.r7.form),(158,FlatWronskianRowTable.r8.form),(79,FlatWronskianRowTable.r9.form),(2,FlatWronskianRowTable.r18.form)]
+private theorem b0w_scan : scanOk active7 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active7 (wb2 ++ (wb3))
-    (wb2q ++ (wb3q))
-    303328547 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb2 wb2_valid_common, wb3_valid_active7⟩)
-    (by simp only [pairs_append, wb2q_eq, wb3q_eq])
+  checked_lin2 rows active7 b0w b0wq 342863357 x hx h (by decide)
+    (scan_valid_pairs rows active7 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active7 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case7
 namespace case8
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active8 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active8 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(0,71575435198601532),(2,18974359193453330),(3,18974288567084930),(4,-64963842223437570),(5,89430420015065340),(7,23538879110212251),(8,2362548212891832),(9,5652795107199183),(10,17886084003013068),(11,17886084003013068),(12,8943042001506534),(14,17886084003013068),(19,15)]
+private def b0wq : List (ℤ × Form) := [(71575435198601532,FlatWronskianRowTable.r0.form),(18974359193453330,FlatWronskianRowTable.r2.form),(18974288567084930,FlatWronskianRowTable.r3.form),(-64963842223437570,FlatWronskianRowTable.r4.form),(89430420015065340,FlatWronskianRowTable.r5.form),(23538879110212251,FlatWronskianRowTable.r7.form),(2362548212891832,FlatWronskianRowTable.r8.form),(5652795107199183,FlatWronskianRowTable.r9.form),(17886084003013068,FlatWronskianRowTable.r10.form),(17886084003013068,FlatWronskianRowTable.r11.form),(8943042001506534,FlatWronskianRowTable.r12.form),(17886084003013068,FlatWronskianRowTable.r14.form),(15,FlatWronskianRowTable.r19.form)]
+private theorem b0w_scan : scanOk active8 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active8 (wb4 ++ (wb5))
-    (wb4q ++ (wb5q))
-    48142650979358677027 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb4 wb4_valid_common, wb5_valid_active8⟩)
-    (by simp only [pairs_append, wb4q_eq, wb5q_eq])
+  checked_lin2 rows active8 b0w b0wq 556995261138715392659 x hx h (by decide)
+    (scan_valid_pairs rows active8 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active8 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case8
 namespace case9
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active9 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active9 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(0,71575435198601532),(2,18974359193453330),(3,18974288567084930),(4,-64963842223437570),(5,89430420015065340),(7,23538879110212251),(8,2362548212891832),(9,5652795107199183),(10,17886084003013068),(11,17886084003013068),(12,8943042001506534),(14,17886084003013068),(19,15)]
+private def b0wq : List (ℤ × Form) := [(71575435198601532,FlatWronskianRowTable.r0.form),(18974359193453330,FlatWronskianRowTable.r2.form),(18974288567084930,FlatWronskianRowTable.r3.form),(-64963842223437570,FlatWronskianRowTable.r4.form),(89430420015065340,FlatWronskianRowTable.r5.form),(23538879110212251,FlatWronskianRowTable.r7.form),(2362548212891832,FlatWronskianRowTable.r8.form),(5652795107199183,FlatWronskianRowTable.r9.form),(17886084003013068,FlatWronskianRowTable.r10.form),(17886084003013068,FlatWronskianRowTable.r11.form),(8943042001506534,FlatWronskianRowTable.r12.form),(17886084003013068,FlatWronskianRowTable.r14.form),(15,FlatWronskianRowTable.r19.form)]
+private theorem b0w_scan : scanOk active9 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active9 (wb4 ++ (wb5))
-    (wb4q ++ (wb5q))
-    48142650979358677027 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb4 wb4_valid_common, wb5_valid_active9⟩)
-    (by simp only [pairs_append, wb4q_eq, wb5q_eq])
+  checked_lin2 rows active9 b0w b0wq 556995261138715392659 x hx h (by decide)
+    (scan_valid_pairs rows active9 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active9 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case9
 namespace case10
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active10 i = true → Holds x i
-private def b0w : Weights := [(0,9581280000896268),(2,2672298395568736),(3,2672148916787872),(4,-8521506418462800),(5,11705936097534912),(8,186810740260840),(9,1691187823592195),(10,2569565385639205),(11,2130376604615700)]
-private def b0wq : List (ℤ × Form) := [(9581280000896268,FlatWronskianRowTable.r0.form),(2672298395568736,FlatWronskianRowTable.r2.form),(2672148916787872,FlatWronskianRowTable.r3.form),(-8521506418462800,FlatWronskianRowTable.r4.form),(11705936097534912,FlatWronskianRowTable.r5.form),(186810740260840,FlatWronskianRowTable.r8.form),(1691187823592195,FlatWronskianRowTable.r9.form),(2569565385639205,FlatWronskianRowTable.r10.form),(2130376604615700,FlatWronskianRowTable.r11.form)]
-private theorem b0w_scan_active10 : scanOk active10 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active10 : valid rows active10 b0w = true := (scan_valid_pairs rows active10 b0w b0wq b0w_scan_active10).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active10 b0w b0wq b0w_scan_active10).2
-private def b1w : Weights := [(12,1065188302307850),(15,87837756204701),(17,2130376604615700),(19,48)]
-private def b1wq : List (ℤ × Form) := [(1065188302307850,FlatWronskianRowTable.r12.form),(87837756204701,FlatWronskianRowTable.r15.form),(2130376604615700,FlatWronskianRowTable.r17.form),(48,FlatWronskianRowTable.r19.form)]
-private theorem b1w_scan_active10 : scanOk active10 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active10 : valid rows active10 b1w = true := (scan_valid_pairs rows active10 b1w b1wq b1w_scan_active10).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active10 b1w b1wq b1w_scan_active10).2
+private def b0w : Weights := [(0,117152893833208332),(2,30358974709525328),(3,30358861707335888),(4,-103942147557500112),(5,143088672024104544),(8,2025278796996344),(9,20501792065529443),(10,31469281713220613),(11,25985536889375028),(12,12992768444687514),(15,1096748964769117),(17,25985536889375028),(19,24)]
+private def b0wq : List (ℤ × Form) := [(117152893833208332,FlatWronskianRowTable.r0.form),(30358974709525328,FlatWronskianRowTable.r2.form),(30358861707335888,FlatWronskianRowTable.r3.form),(-103942147557500112,FlatWronskianRowTable.r4.form),(143088672024104544,FlatWronskianRowTable.r5.form),(2025278796996344,FlatWronskianRowTable.r8.form),(20501792065529443,FlatWronskianRowTable.r9.form),(31469281713220613,FlatWronskianRowTable.r10.form),(25985536889375028,FlatWronskianRowTable.r11.form),(12992768444687514,FlatWronskianRowTable.r12.form),(1096748964769117,FlatWronskianRowTable.r15.form),(25985536889375028,FlatWronskianRowTable.r17.form),(24,FlatWronskianRowTable.r19.form)]
+private theorem b0w_scan : scanOk active10 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active10 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    40185280888426389322 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active10, b1w_valid_active10⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active10 b0w b0wq 431168690661631474490 x hx h (by decide)
+    (scan_valid_pairs rows active10 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active10 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case10
 namespace case11
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active11 i = true → Holds x i
-private def b0w : Weights := [(0,17030753270182572),(2,4676522192245288),(3,4676260604378776),(4,-14912636232309900),(5,20485388170686096),(8,151243283047068),(9,2937619252235166),(10,4518698863919784),(11,3464645789463372)]
-private def b0wq : List (ℤ × Form) := [(17030753270182572,FlatWronskianRowTable.r0.form),(4676522192245288,FlatWronskianRowTable.r2.form),(4676260604378776,FlatWronskianRowTable.r3.form),(-14912636232309900,FlatWronskianRowTable.r4.form),(20485388170686096,FlatWronskianRowTable.r5.form),(151243283047068,FlatWronskianRowTable.r8.form),(2937619252235166,FlatWronskianRowTable.r9.form),(4518698863919784,FlatWronskianRowTable.r10.form),(3464645789463372,FlatWronskianRowTable.r11.form)]
-private theorem b0w_scan_active11 : scanOk active11 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active11 : valid rows active11 b0w = true := (scan_valid_pairs rows active11 b0w b0wq b0w_scan_active11).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active11 b0w b0wq b0w_scan_active11).2
-private def b1w : Weights := [(12,1732322894731686),(16,263513268614103),(17,3728159058077475),(19,84)]
-private def b1wq : List (ℤ × Form) := [(1732322894731686,FlatWronskianRowTable.r12.form),(263513268614103,FlatWronskianRowTable.r16.form),(3728159058077475,FlatWronskianRowTable.r17.form),(84,FlatWronskianRowTable.r19.form)]
-private theorem b1w_scan_active11 : scanOk active11 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active11 : valid rows active11 b1w = true := (scan_valid_pairs rows active11 b1w b1wq b1w_scan_active11).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active11 b1w b1wq b1w_scan_active11).2
+private def b0w : Weights := [(0,208307811102421932),(2,53128205741669324),(3,53128007987837804),(4,-181898758225625196),(5,250405176042182952),(8,1350739965205368),(9,35603948873484246),(10,55345430239328352),(11,42184442662098948),(12,21092221331049474),(16,3290246894307351),(17,45474689556406299),(19,42)]
+private def b0wq : List (ℤ × Form) := [(208307811102421932,FlatWronskianRowTable.r0.form),(53128205741669324,FlatWronskianRowTable.r2.form),(53128007987837804,FlatWronskianRowTable.r3.form),(-181898758225625196,FlatWronskianRowTable.r4.form),(250405176042182952,FlatWronskianRowTable.r5.form),(1350739965205368,FlatWronskianRowTable.r8.form),(35603948873484246,FlatWronskianRowTable.r9.form),(55345430239328352,FlatWronskianRowTable.r10.form),(42184442662098948,FlatWronskianRowTable.r11.form),(21092221331049474,FlatWronskianRowTable.r12.form),(3290246894307351,FlatWronskianRowTable.r16.form),(45474689556406299,FlatWronskianRowTable.r17.form),(42,FlatWronskianRowTable.r19.form)]
+private theorem b0w_scan : scanOk active11 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active11 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    24272003948574005776 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active11, b1w_valid_active11⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active11 b0w b0wq 179533435791466651220 x hx h (by decide)
+    (scan_valid_pairs rows active11 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active11 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case11
 namespace case12
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active12 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active12 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(0,71575414786801098),(2,18973545358090460),(3,18973408818435260),(4,-64963835662060440),(5,89430476895858510),(7,23538870141444369),(8,2362501834959483),(9,5652774762272667),(10,17886095379171702),(11,17886095379171702),(12,8943047689585851),(14,17886095379171702),(20,15)]
+private def b0wq : List (ℤ × Form) := [(71575414786801098,FlatWronskianRowTable.r0.form),(18973545358090460,FlatWronskianRowTable.r2.form),(18973408818435260,FlatWronskianRowTable.r3.form),(-64963835662060440,FlatWronskianRowTable.r4.form),(89430476895858510,FlatWronskianRowTable.r5.form),(23538870141444369,FlatWronskianRowTable.r7.form),(2362501834959483,FlatWronskianRowTable.r8.form),(5652774762272667,FlatWronskianRowTable.r9.form),(17886095379171702,FlatWronskianRowTable.r10.form),(17886095379171702,FlatWronskianRowTable.r11.form),(8943047689585851,FlatWronskianRowTable.r12.form),(17886095379171702,FlatWronskianRowTable.r14.form),(15,FlatWronskianRowTable.r20.form)]
+private theorem b0w_scan : scanOk active12 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active12 (wb6 ++ (wb7))
-    (wb6q ++ (wb7q))
-    12112908621930239756 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb6 wb6_valid_common, wb7_valid_active12⟩)
-    (by simp only [pairs_append, wb6q_eq, wb7q_eq])
+  checked_lin2 rows active12 b0w b0wq 557510632020744133421 x hx h (by decide)
+    (scan_valid_pairs rows active12 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active12 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case12
 namespace case13
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active13 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active13 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(0,71575414786801098),(2,18973545358090460),(3,18973408818435260),(4,-64963835662060440),(5,89430476895858510),(7,23538870141444369),(8,2362501834959483),(9,5652774762272667),(10,17886095379171702),(11,17886095379171702),(12,8943047689585851),(14,17886095379171702),(20,15)]
+private def b0wq : List (ℤ × Form) := [(71575414786801098,FlatWronskianRowTable.r0.form),(18973545358090460,FlatWronskianRowTable.r2.form),(18973408818435260,FlatWronskianRowTable.r3.form),(-64963835662060440,FlatWronskianRowTable.r4.form),(89430476895858510,FlatWronskianRowTable.r5.form),(23538870141444369,FlatWronskianRowTable.r7.form),(2362501834959483,FlatWronskianRowTable.r8.form),(5652774762272667,FlatWronskianRowTable.r9.form),(17886095379171702,FlatWronskianRowTable.r10.form),(17886095379171702,FlatWronskianRowTable.r11.form),(8943047689585851,FlatWronskianRowTable.r12.form),(17886095379171702,FlatWronskianRowTable.r14.form),(15,FlatWronskianRowTable.r20.form)]
+private theorem b0w_scan : scanOk active13 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active13 (wb6 ++ (wb7))
-    (wb6q ++ (wb7q))
-    12112908621930239756 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb6 wb6_valid_common, wb7_valid_active13⟩)
-    (by simp only [pairs_append, wb6q_eq, wb7q_eq])
+  checked_lin2 rows active13 b0w b0wq 557510632020744133421 x hx h (by decide)
+    (scan_valid_pairs rows active13 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active13 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case13
 namespace case14
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active14 i = true → Holds x i
-private def b0w : Weights := [(0,2395316902315404),(2,667873150942832),(3,667795652868128),(4,-2130373849323984),(5,2926520367929616),(8,46669184269968),(9,422779688883231),(10,642407235778761),(11,532593462330996)]
-private def b0wq : List (ℤ × Form) := [(2395316902315404,FlatWronskianRowTable.r0.form),(667873150942832,FlatWronskianRowTable.r2.form),(667795652868128,FlatWronskianRowTable.r3.form),(-2130373849323984,FlatWronskianRowTable.r4.form),(2926520367929616,FlatWronskianRowTable.r5.form),(46669184269968,FlatWronskianRowTable.r8.form),(422779688883231,FlatWronskianRowTable.r9.form),(642407235778761,FlatWronskianRowTable.r10.form),(532593462330996,FlatWronskianRowTable.r11.form)]
-private theorem b0w_scan_active14 : scanOk active14 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active14 : valid rows active14 b0w = true := (scan_valid_pairs rows active14 b0w b0wq b0w_scan_active14).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active14 b0w b0wq b0w_scan_active14).2
-private def b1w : Weights := [(12,266296731165498),(15,21962754689553),(17,532593462330996),(20,48)]
-private def b1wq : List (ℤ × Form) := [(266296731165498,FlatWronskianRowTable.r12.form),(21962754689553,FlatWronskianRowTable.r15.form),(532593462330996,FlatWronskianRowTable.r17.form),(48,FlatWronskianRowTable.r20.form)]
-private theorem b1w_scan_active14 : scanOk active14 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active14 : valid rows active14 b1w = true := (scan_valid_pairs rows active14 b1w b1wq b1w_scan_active14).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active14 b1w b1wq b1w_scan_active14).2
+private def b0w : Weights := [(0,14644110250091538),(2,3794709071618092),(3,3794681763687052),(4,-12992767132412088),(5,17886095379171702),(8,253148838504351),(9,2562718256579442),(10,3933665309626602),(11,3248191783103022),(12,1624095891551511),(15,137094705304716),(17,3248191783103022),(20,3)]
+private def b0wq : List (ℤ × Form) := [(14644110250091538,FlatWronskianRowTable.r0.form),(3794709071618092,FlatWronskianRowTable.r2.form),(3794681763687052,FlatWronskianRowTable.r3.form),(-12992767132412088,FlatWronskianRowTable.r4.form),(17886095379171702,FlatWronskianRowTable.r5.form),(253148838504351,FlatWronskianRowTable.r8.form),(2562718256579442,FlatWronskianRowTable.r9.form),(3933665309626602,FlatWronskianRowTable.r10.form),(3248191783103022,FlatWronskianRowTable.r11.form),(1624095891551511,FlatWronskianRowTable.r12.form),(137094705304716,FlatWronskianRowTable.r15.form),(3248191783103022,FlatWronskianRowTable.r17.form),(3,FlatWronskianRowTable.r20.form)]
+private theorem b0w_scan : scanOk active14 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active14 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    10168522943612375858 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active14, b1w_valid_active14⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active14 b0w b0wq 53998705548653877634 x hx h (by decide)
+    (scan_valid_pairs rows active14 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active14 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case14
 namespace case15
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active15 i = true → Holds x i
-private def b0w : Weights := [(0,4257692843120616),(2,1168778014149956),(3,1168642392519224),(4,-3728154236316972),(5,5121410643876828),(8,37745563093338),(9,734373766873266),(10,1129703351285220),(11,866150295010584)]
-private def b0wq : List (ℤ × Form) := [(4257692843120616,FlatWronskianRowTable.r0.form),(1168778014149956,FlatWronskianRowTable.r2.form),(1168642392519224,FlatWronskianRowTable.r3.form),(-3728154236316972,FlatWronskianRowTable.r4.form),(5121410643876828,FlatWronskianRowTable.r5.form),(37745563093338,FlatWronskianRowTable.r8.form),(734373766873266,FlatWronskianRowTable.r9.form),(1129703351285220,FlatWronskianRowTable.r10.form),(866150295010584,FlatWronskianRowTable.r11.form)]
-private theorem b0w_scan_active15 : scanOk active15 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active15 : valid rows active15 b0w = true := (scan_valid_pairs rows active15 b0w b0wq b0w_scan_active15).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active15 b0w b0wq b0w_scan_active15).2
-private def b1w : Weights := [(12,433075147505292),(16,65888264068659),(17,932038559079243),(20,84)]
-private def b1wq : List (ℤ × Form) := [(433075147505292,FlatWronskianRowTable.r12.form),(65888264068659,FlatWronskianRowTable.r16.form),(932038559079243,FlatWronskianRowTable.r17.form),(84,FlatWronskianRowTable.r20.form)]
-private theorem b1w_scan_active15 : scanOk active15 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active15 : valid rows active15 b1w = true := (scan_valid_pairs rows active15 b1w b1wq b1w_scan_active15).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active15 b1w b1wq b1w_scan_active15).2
+private def b0w : Weights := [(0,104153908214297358),(2,26562963501326644),(3,26562772345809364),(4,-90949369926884616),(5,125202667654201914),(8,675284227092729),(9,17801933090751378),(10,27672751872690930),(11,21092206018064562),(12,10546103009032281),(16,1645136463656592),(17,22737342481721154),(20,21)]
+private def b0wq : List (ℤ × Form) := [(104153908214297358,FlatWronskianRowTable.r0.form),(26562963501326644,FlatWronskianRowTable.r2.form),(26562772345809364,FlatWronskianRowTable.r3.form),(-90949369926884616,FlatWronskianRowTable.r4.form),(125202667654201914,FlatWronskianRowTable.r5.form),(675284227092729,FlatWronskianRowTable.r8.form),(17801933090751378,FlatWronskianRowTable.r9.form),(27672751872690930,FlatWronskianRowTable.r10.form),(21092206018064562,FlatWronskianRowTable.r11.form),(10546103009032281,FlatWronskianRowTable.r12.form),(1645136463656592,FlatWronskianRowTable.r16.form),(22737342481721154,FlatWronskianRowTable.r17.form),(21,FlatWronskianRowTable.r20.form)]
+private theorem b0w_scan : scanOk active15 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active15 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    6280117402022639264 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active15, b1w_valid_active15⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active15 b0w b0wq 90482777610791984038 x hx h (by decide)
+    (scan_valid_pairs rows active15 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active15 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case15
 namespace case16
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active16 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active16 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(0,9543391355041826),(2,2529914557862156),(3,2529905141013036),(4,-8661845625460734),(5,11924055996046670),(7,3138517213125700),(8,315006428228065),(9,753706013916366),(10,2384811199209334),(11,2384811199209334),(12,1192405599604667),(14,2384811199209334),(21,1)]
+private def b0wq : List (ℤ × Form) := [(9543391355041826,FlatWronskianRowTable.r0.form),(2529914557862156,FlatWronskianRowTable.r2.form),(2529905141013036,FlatWronskianRowTable.r3.form),(-8661845625460734,FlatWronskianRowTable.r4.form),(11924055996046670,FlatWronskianRowTable.r5.form),(3138517213125700,FlatWronskianRowTable.r7.form),(315006428228065,FlatWronskianRowTable.r8.form),(753706013916366,FlatWronskianRowTable.r9.form),(2384811199209334,FlatWronskianRowTable.r10.form),(2384811199209334,FlatWronskianRowTable.r11.form),(1192405599604667,FlatWronskianRowTable.r12.form),(2384811199209334,FlatWronskianRowTable.r14.form),(1,FlatWronskianRowTable.r21.form)]
+private theorem b0w_scan : scanOk active16 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active16 (wb8 ++ (wb9))
-    (wb8q ++ (wb9q))
-    96285301333181853079 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb8 wb8_valid_common, wb9_valid_active16⟩)
-    (by simp only [pairs_append, wb8q_eq, wb9q_eq])
+  checked_lin2 rows active16 b0w b0wq 74266034781302452770 x hx h (by decide)
+    (scan_valid_pairs rows active16 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active16 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case16
 namespace case17
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active17 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active17 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(0,9543391355041826),(2,2529914557862156),(3,2529905141013036),(4,-8661845625460734),(5,11924055996046670),(7,3138517213125700),(8,315006428228065),(9,753706013916366),(10,2384811199209334),(11,2384811199209334),(12,1192405599604667),(14,2384811199209334),(21,1)]
+private def b0wq : List (ℤ × Form) := [(9543391355041826,FlatWronskianRowTable.r0.form),(2529914557862156,FlatWronskianRowTable.r2.form),(2529905141013036,FlatWronskianRowTable.r3.form),(-8661845625460734,FlatWronskianRowTable.r4.form),(11924055996046670,FlatWronskianRowTable.r5.form),(3138517213125700,FlatWronskianRowTable.r7.form),(315006428228065,FlatWronskianRowTable.r8.form),(753706013916366,FlatWronskianRowTable.r9.form),(2384811199209334,FlatWronskianRowTable.r10.form),(2384811199209334,FlatWronskianRowTable.r11.form),(1192405599604667,FlatWronskianRowTable.r12.form),(2384811199209334,FlatWronskianRowTable.r14.form),(1,FlatWronskianRowTable.r21.form)]
+private theorem b0w_scan : scanOk active17 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active17 (wb8 ++ (wb9))
-    (wb8q ++ (wb9q))
-    96285301333181853079 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb8 wb8_valid_common, wb9_valid_active17⟩)
-    (by simp only [pairs_append, wb8q_eq, wb9q_eq])
+  checked_lin2 rows active17 b0w b0wq 74266034781302452770 x hx h (by decide)
+    (scan_valid_pairs rows active17 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active17 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case17
 namespace case18
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active18 i = true → Holds x i
-private def b0w : Weights := [(0,19162559879103084),(2,5344596756920224),(3,5344297799358496),(4,-17043012727805136),(5,23411872045175424),(8,373621478126472),(9,3382375625526699),(10,5139130738375869),(11,4260753181951284)]
-private def b0wq : List (ℤ × Form) := [(19162559879103084,FlatWronskianRowTable.r0.form),(5344596756920224,FlatWronskianRowTable.r2.form),(5344297799358496,FlatWronskianRowTable.r3.form),(-17043012727805136,FlatWronskianRowTable.r4.form),(23411872045175424,FlatWronskianRowTable.r5.form),(373621478126472,FlatWronskianRowTable.r8.form),(3382375625526699,FlatWronskianRowTable.r9.form),(5139130738375869,FlatWronskianRowTable.r10.form),(4260753181951284,FlatWronskianRowTable.r11.form)]
-private theorem b0w_scan_active18 : scanOk active18 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active18 : valid rows active18 b0w = true := (scan_valid_pairs rows active18 b0w b0wq b0w_scan_active18).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active18 b0w b0wq b0w_scan_active18).2
-private def b1w : Weights := [(12,2130376590975642),(15,175675511284917),(17,4260753181951284),(21,48)]
-private def b1wq : List (ℤ × Form) := [(2130376590975642,FlatWronskianRowTable.r12.form),(175675511284917,FlatWronskianRowTable.r15.form),(4260753181951284,FlatWronskianRowTable.r17.form),(48,FlatWronskianRowTable.r21.form)]
-private theorem b1w_scan_active18 : scanOk active18 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active18 : valid rows active18 b1w = true := (scan_valid_pairs rows active18 b1w b1wq b1w_scan_active18).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active18 b1w b1wq b1w_scan_active18).2
+private def b0w : Weights := [(0,234305787549263436),(2,60717949388691744),(3,60717723384312864),(4,-207884295011057616),(5,286177343905120080),(8,4050557591967152),(9,41003584110556879),(10,62938563394971929),(11,51971073752764404),(12,25985536876382202),(15,2193497928441505),(17,51971073752764404),(21,24)]
+private def b0wq : List (ℤ × Form) := [(234305787549263436,FlatWronskianRowTable.r0.form),(60717949388691744,FlatWronskianRowTable.r2.form),(60717723384312864,FlatWronskianRowTable.r3.form),(-207884295011057616,FlatWronskianRowTable.r4.form),(286177343905120080,FlatWronskianRowTable.r5.form),(4050557591967152,FlatWronskianRowTable.r8.form),(41003584110556879,FlatWronskianRowTable.r9.form),(62938563394971929,FlatWronskianRowTable.r10.form),(51971073752764404,FlatWronskianRowTable.r11.form),(25985536876382202,FlatWronskianRowTable.r12.form),(2193497928441505,FlatWronskianRowTable.r15.form),(51971073752764404,FlatWronskianRowTable.r17.form),(24,FlatWronskianRowTable.r21.form)]
+private theorem b0w_scan : scanOk active18 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active18 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    80370561247653710074 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active18, b1w_valid_active18⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active18 b0w b0wq 862337380890647912322 x hx h (by decide)
+    (scan_valid_pairs rows active18 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active18 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case18
 namespace case19
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active19 i = true → Holds x i
-private def b0w : Weights := [(0,4865929474612164),(2,1336149189230056),(3,1336074449839624),(4,-4260753181951284),(5,5852968011293856),(8,43212366307356),(9,839319780978642),(10,1291056809997000),(11,989898790651428)]
-private def b0wq : List (ℤ × Form) := [(4865929474612164,FlatWronskianRowTable.r0.form),(1336149189230056,FlatWronskianRowTable.r2.form),(1336074449839624,FlatWronskianRowTable.r3.form),(-4260753181951284,FlatWronskianRowTable.r4.form),(5852968011293856,FlatWronskianRowTable.r5.form),(43212366307356,FlatWronskianRowTable.r8.form),(839319780978642,FlatWronskianRowTable.r9.form),(1291056809997000,FlatWronskianRowTable.r10.form),(989898790651428,FlatWronskianRowTable.r11.form)]
-private theorem b0w_scan_active19 : scanOk active19 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active19 : valid rows active19 b0w = true := (scan_valid_pairs rows active19 b0w b0wq b0w_scan_active19).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active19 b0w b0wq b0w_scan_active19).2
-private def b1w : Weights := [(12,494949395325714),(16,75289504836393),(17,1065188295487821),(21,12)]
-private def b1wq : List (ℤ × Form) := [(494949395325714,FlatWronskianRowTable.r12.form),(75289504836393,FlatWronskianRowTable.r16.form),(1065188295487821,FlatWronskianRowTable.r17.form),(12,FlatWronskianRowTable.r21.form)]
-private theorem b1w_scan_active19 : scanOk active19 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active19 : valid rows active19 b1w = true := (scan_valid_pairs rows active19 b1w b1wq b1w_scan_active19).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active19 b1w b1wq b1w_scan_active19).2
+private def b0w : Weights := [(0,19838839142692168),(2,5059829115724312),(3,5059810282026072),(4,-17323691250921468),(5,23848111992093340),(8,128641901383786),(9,3390852271969722),(10,5270993353491012),(11,4017565965810152),(12,2008782982905076),(16,313356846920215),(17,4330922812730367),(21,2)]
+private def b0wq : List (ℤ × Form) := [(19838839142692168,FlatWronskianRowTable.r0.form),(5059829115724312,FlatWronskianRowTable.r2.form),(5059810282026072,FlatWronskianRowTable.r3.form),(-17323691250921468,FlatWronskianRowTable.r4.form),(23848111992093340,FlatWronskianRowTable.r5.form),(128641901383786,FlatWronskianRowTable.r8.form),(3390852271969722,FlatWronskianRowTable.r9.form),(5270993353491012,FlatWronskianRowTable.r10.form),(4017565965810152,FlatWronskianRowTable.r11.form),(2008782982905076,FlatWronskianRowTable.r12.form),(313356846920215,FlatWronskianRowTable.r16.form),(4330922812730367,FlatWronskianRowTable.r17.form),(2,FlatWronskianRowTable.r21.form)]
+private theorem b0w_scan : scanOk active19 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active19 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    6934858222943295856 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active19, b1w_valid_active19⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active19 b0w b0wq 17098422447659918756 x hx h (by decide)
+    (scan_valid_pairs rows active19 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active19 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case19
 namespace case20
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active20 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active20 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(0,47716943167342174),(2,12649030232402200),(3,12648939205965400),(4,-43309223753052250),(5,59620317900762130),(7,15692580086449912),(8,1575001222518759),(9,3768516506297486),(10,11924063580152426),(11,11924063580152426),(12,5962031790076213),(14,11924063580152426),(22,5)]
+private def b0wq : List (ℤ × Form) := [(47716943167342174,FlatWronskianRowTable.r0.form),(12649030232402200,FlatWronskianRowTable.r2.form),(12648939205965400,FlatWronskianRowTable.r3.form),(-43309223753052250,FlatWronskianRowTable.r4.form),(59620317900762130,FlatWronskianRowTable.r5.form),(15692580086449912,FlatWronskianRowTable.r7.form),(1575001222518759,FlatWronskianRowTable.r8.form),(3768516506297486,FlatWronskianRowTable.r9.form),(11924063580152426,FlatWronskianRowTable.r10.form),(11924063580152426,FlatWronskianRowTable.r11.form),(5962031790076213,FlatWronskianRowTable.r12.form),(11924063580152426,FlatWronskianRowTable.r14.form),(5,FlatWronskianRowTable.r22.form)]
+private theorem b0w_scan : scanOk active20 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active20 (wb10 ++ (wb11))
-    (wb10q ++ (wb11q))
-    32301089449968805691 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb10 wb10_valid_common, wb11_valid_active20⟩)
-    (by simp only [pairs_append, wb10q_eq, wb11q_eq])
+  checked_lin2 rows active20 b0w b0wq 371673754494531424358 x hx h (by decide)
+    (scan_valid_pairs rows active20 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active20 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case20
 namespace case21
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active21 i = true → Holds x i
-private theorem mono : ∀ i, common i = true → active21 i = true := by
-  intro i hi; change (common i || _) = true; simp [hi]
+private def b0w : Weights := [(0,47716943167342174),(2,12649030232402200),(3,12648939205965400),(4,-43309223753052250),(5,59620317900762130),(7,15692580086449912),(8,1575001222518759),(9,3768516506297486),(10,11924063580152426),(11,11924063580152426),(12,5962031790076213),(14,11924063580152426),(22,5)]
+private def b0wq : List (ℤ × Form) := [(47716943167342174,FlatWronskianRowTable.r0.form),(12649030232402200,FlatWronskianRowTable.r2.form),(12648939205965400,FlatWronskianRowTable.r3.form),(-43309223753052250,FlatWronskianRowTable.r4.form),(59620317900762130,FlatWronskianRowTable.r5.form),(15692580086449912,FlatWronskianRowTable.r7.form),(1575001222518759,FlatWronskianRowTable.r8.form),(3768516506297486,FlatWronskianRowTable.r9.form),(11924063580152426,FlatWronskianRowTable.r10.form),(11924063580152426,FlatWronskianRowTable.r11.form),(5962031790076213,FlatWronskianRowTable.r12.form),(11924063580152426,FlatWronskianRowTable.r14.form),(5,FlatWronskianRowTable.r22.form)]
+private theorem b0w_scan : scanOk active21 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active21 (wb10 ++ (wb11))
-    (wb10q ++ (wb11q))
-    32301089449968805691 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨valid_mono rows mono wb10 wb10_valid_common, wb11_valid_active21⟩)
-    (by simp only [pairs_append, wb10q_eq, wb11q_eq])
+  checked_lin2 rows active21 b0w b0wq 371673754494531424358 x hx h (by decide)
+    (scan_valid_pairs rows active21 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active21 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case21
 namespace case22
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active22 i = true → Holds x i
-private def b0w : Weights := [(0,19162535095833780),(2,5342985173325408),(3,5342365188727776),(4,-17042990685471408),(5,23412162793542528),(8,373353471764536),(9,3382237489408157),(10,5139257853327547),(11,4260747671367852)]
-private def b0wq : List (ℤ × Form) := [(19162535095833780,FlatWronskianRowTable.r0.form),(5342985173325408,FlatWronskianRowTable.r2.form),(5342365188727776,FlatWronskianRowTable.r3.form),(-17042990685471408,FlatWronskianRowTable.r4.form),(23412162793542528,FlatWronskianRowTable.r5.form),(373353471764536,FlatWronskianRowTable.r8.form),(3382237489408157,FlatWronskianRowTable.r9.form),(5139257853327547,FlatWronskianRowTable.r10.form),(4260747671367852,FlatWronskianRowTable.r11.form)]
-private theorem b0w_scan_active22 : scanOk active22 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active22 : valid rows active22 b0w = true := (scan_valid_pairs rows active22 b0w b0wq b0w_scan_active22).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active22 b0w b0wq b0w_scan_active22).2
-private def b1w : Weights := [(12,2130373835683926),(15,175702036391939),(17,4260747671367852),(22,48)]
-private def b1wq : List (ℤ × Form) := [(2130373835683926,FlatWronskianRowTable.r12.form),(175702036391939,FlatWronskianRowTable.r15.form),(4260747671367852,FlatWronskianRowTable.r17.form),(48,FlatWronskianRowTable.r22.form)]
-private theorem b1w_scan_active22 : scanOk active22 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active22 : valid rows active22 b1w = true := (scan_valid_pairs rows active22 b1w b1wq b1w_scan_active22).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active22 b1w b1wq b1w_scan_active22).2
+private def b0w : Weights := [(0,234305763884311380),(2,60715345115530560),(3,60714908188633920),(4,-207884274014650800),(5,286177525923658224),(8,4050381414044080),(9,41003492084769065),(10,62938644922556335),(11,51971068503662700),(12,25985534251831350),(15,2193515283778727),(17,51971068503662700),(22,24)]
+private def b0wq : List (ℤ × Form) := [(234305763884311380,FlatWronskianRowTable.r0.form),(60715345115530560,FlatWronskianRowTable.r2.form),(60714908188633920,FlatWronskianRowTable.r3.form),(-207884274014650800,FlatWronskianRowTable.r4.form),(286177525923658224,FlatWronskianRowTable.r5.form),(4050381414044080,FlatWronskianRowTable.r8.form),(41003492084769065,FlatWronskianRowTable.r9.form),(62938644922556335,FlatWronskianRowTable.r10.form),(51971068503662700,FlatWronskianRowTable.r11.form),(25985534251831350,FlatWronskianRowTable.r12.form),(2193515283778727,FlatWronskianRowTable.r15.form),(51971068503662700,FlatWronskianRowTable.r17.form),(24,FlatWronskianRowTable.r22.form)]
+private theorem b0w_scan : scanOk active22 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active22 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    81348183019699938294 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active22, b1w_valid_active22⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active22 b0w b0wq 863979288345847005486 x hx h (by decide)
+    (scan_valid_pairs rows active22 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active22 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case22
 namespace case23
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active23 i = true → Holds x i
-private def b0w : Weights := [(0,11353847508961644),(2,3116741351106488),(3,3116379693424536),(4,-9941744566524988),(5,13657094962899808),(8,100654834268020),(9,1958330032455430),(10,3012542250807064),(11,2309734105239308)]
-private def b0wq : List (ℤ × Form) := [(11353847508961644,FlatWronskianRowTable.r0.form),(3116741351106488,FlatWronskianRowTable.r2.form),(3116379693424536,FlatWronskianRowTable.r3.form),(-9941744566524988,FlatWronskianRowTable.r4.form),(13657094962899808,FlatWronskianRowTable.r5.form),(100654834268020,FlatWronskianRowTable.r8.form),(1958330032455430,FlatWronskianRowTable.r9.form),(3012542250807064,FlatWronskianRowTable.r10.form),(2309734105239308,FlatWronskianRowTable.r11.form)]
-private theorem b0w_scan_active23 : scanOk active23 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active23 : valid rows active23 b0w = true := (scan_valid_pairs rows active23 b0w b0wq b0w_scan_active23).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active23 b0w b0wq b0w_scan_active23).2
-private def b1w : Weights := [(12,1154867052619654),(16,175702036391939),(17,2485436141631247),(22,28)]
-private def b1wq : List (ℤ × Form) := [(1154867052619654,FlatWronskianRowTable.r12.form),(175702036391939,FlatWronskianRowTable.r16.form),(2485436141631247,FlatWronskianRowTable.r17.form),(28,FlatWronskianRowTable.r22.form)]
-private theorem b1w_scan_active23 : scanOk active23 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active23 : valid rows active23 b1w = true := (scan_valid_pairs rows active23 b1w b1wq b1w_scan_active23).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active23 b1w b1wq b1w_scan_active23).2
+private def b0w : Weights := [(0,138871877549627032),(2,35417284650726160),(3,35417029776703120),(4,-121265826508546300),(5,166936890122133964),(8,900378969006562),(9,23735910775800394),(10,36897002478472756),(11,28122941343357848),(12,14061470671678924),(16,2193515283778727),(17,30316456627136575),(22,14)]
+private def b0wq : List (ℤ × Form) := [(138871877549627032,FlatWronskianRowTable.r0.form),(35417284650726160,FlatWronskianRowTable.r2.form),(35417029776703120,FlatWronskianRowTable.r3.form),(-121265826508546300,FlatWronskianRowTable.r4.form),(166936890122133964,FlatWronskianRowTable.r5.form),(900378969006562,FlatWronskianRowTable.r8.form),(23735910775800394,FlatWronskianRowTable.r9.form),(36897002478472756,FlatWronskianRowTable.r10.form),(28122941343357848,FlatWronskianRowTable.r11.form),(14061470671678924,FlatWronskianRowTable.r12.form),(2193515283778727,FlatWronskianRowTable.r16.form),(30316456627136575,FlatWronskianRowTable.r17.form),(14,FlatWronskianRowTable.r22.form)]
+private theorem b0w_scan : scanOk active23 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active23 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    16746979626545391184 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active23, b1w_valid_active23⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active23 b0w b0wq 120643703420364309196 x hx h (by decide)
+    (scan_valid_pairs rows active23 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active23 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case23
 end flatWronskian
@@ -536,7 +364,7 @@ theorem predicate2 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate2 x) :
   norm_num [r2,Row.Holds,Form.eval,hx]
   unfold Predicate2 at h
   linarith only [h]
-def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (29999 : ℚ))
+def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (32999 : ℚ))
 theorem predicate3 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate3 x) :
     BetaKernel.flatWronskian.Holds x 3 := by
   change r3.Holds x
@@ -606,7 +434,7 @@ theorem predicate12 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate12 x) :
   norm_num [r12,Row.Holds,Form.eval,hx]
   unfold Predicate12 at h
   linarith only [h]
-def Predicate13 (x : ℕ → ℚ) : Prop := (((356161991 : ℚ) + ((-(214 : ℚ)) * (x 4)) + ((-(214 : ℚ)) * (x 5)) + ((938 : ℚ) * (x 6)) + ((-(214 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate13 (x : ℕ → ℚ) : Prop := (((211413319 : ℚ) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 theorem predicate13 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate13 x) :
     BetaKernel.flatWronskian.Holds x 13 := by
   change r13.Holds x
@@ -641,35 +469,35 @@ theorem predicate17 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate17 x) :
   norm_num [r17,Row.Holds,Form.eval,hx]
   unfold Predicate17 at h
   linarith only [h]
-def Predicate18 (x : ℕ → ℚ) : Prop := (((361404866 : ℚ) + ((-(1 : ℚ)) * (x 2)) + ((-(214 : ℚ)) * (x 4)) + ((-(214 : ℚ)) * (x 5)) + ((938 : ℚ) * (x 6)) + ((-(214 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate18 (x : ℕ → ℚ) : Prop := (((216656194 : ℚ) + ((-(1 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 theorem predicate18 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate18 x) :
     BetaKernel.flatWronskian.Holds x 18 := by
   change r18.Holds x
   norm_num [r18,Row.Holds,Form.eval,hx]
   unfold Predicate18 at h
   linarith only [h]
-def Predicate19 (x : ℕ → ℚ) : Prop := (((-(978644384432373122594 : ℚ)) + ((177531383717975 : ℚ) * (x 2)) + ((487866514646810 : ℚ) * (x 4)) + ((243873668698644 : ℚ) * (x 5)) + ((-(167009307299242 : ℚ)) * (x 6)) + ((3114141268 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate19 (x : ℕ → ℚ) : Prop := (((-(23877947191765590325652 : ℚ)) + ((4330922814895838 : ℚ) * (x 2)) + ((11926129281111996 : ℚ) * (x 4)) + ((5962028001004356 : ℚ) * (x 5)) + ((-(3794857713416986 : ℚ)) * (x 6)) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate19 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate19 x) :
     BetaKernel.flatWronskian.Holds x 19 := by
   change r19.Holds x
   norm_num [r19,Row.Holds,Form.eval,hx]
   unfold Predicate19 at h
   linarith only [h]
-def Predicate20 (x : ℕ → ℚ) : Prop := (((-(978634120250724338544 : ℚ)) + ((177531154110332 : ℚ) * (x 2)) + ((487869227714668 : ℚ) * (x 4)) + ((243876697327468 : ℚ) * (x 5)) + ((-(166948913217032 : ℚ)) * (x 6)) + ((6458172892 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate20 (x : ℕ → ℚ) : Prop := (((-(23877913270984148265738 : ℚ)) + ((4330922377470696 : ℚ) * (x 2)) + ((11926132470788754 : ℚ) * (x 4)) + ((5962031793057234 : ℚ) * (x 5)) + ((-(3794681763687052 : ℚ)) * (x 6)) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate20 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate20 x) :
     BetaKernel.flatWronskian.Holds x 20 := by
   change r20.Holds x
   norm_num [r20,Row.Holds,Form.eval,hx]
   unfold Predicate20 at h
   linarith only [h]
-def Predicate21 (x : ℕ → ℚ) : Prop := (((-(1957288756333226740818 : ℚ)) + ((355062765162607 : ℚ) * (x 2)) + ((975733023046454 : ℚ) * (x 4)) + ((487747334274488 : ℚ) * (x 5)) + ((-(334018612459906 : ℚ)) * (x 6)) + ((6228282536 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate21 (x : ℕ → ℚ) : Prop := (((-(47755894359653189923270 : ℚ)) + ((8661845625460734 : ℚ) * (x 2)) + ((23852258550297830 : ℚ) * (x 4)) + ((11924055996046670 : ℚ) * (x 5)) + ((-(7589715423039108 : ℚ)) * (x 6)) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate21 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate21 x) :
     BetaKernel.flatWronskian.Holds x 21 := by
   change r21.Holds x
   norm_num [r21,Row.Holds,Form.eval,hx]
   unfold Predicate21 at h
   linarith only [h]
-def Predicate22 (x : ℕ → ℚ) : Prop := (((-(1957268227969929172718 : ℚ)) + ((355062305947321 : ℚ) * (x 2)) + ((975738449182170 : ℚ) * (x 4)) + ((487753391532136 : ℚ) * (x 5)) + ((-(333897824295486 : ℚ)) * (x 6)) + ((12916345784 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate22 (x : ℕ → ℚ) : Prop := (((-(47755826518090305803442 : ℚ)) + ((8661844750610450 : ℚ) * (x 2)) + ((23852264929651346 : ℚ) * (x 4)) + ((11924063580152426 : ℚ) * (x 5)) + ((-(7589363523579240 : ℚ)) * (x 6)) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate22 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate22 x) :
     BetaKernel.flatWronskian.Holds x 22 := by
   change r22.Holds x

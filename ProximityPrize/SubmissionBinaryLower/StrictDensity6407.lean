@@ -18,7 +18,7 @@ local notation "I" => BinaryIRSProfile.Index
 
 def StrictLabels : Prop :=
   ∀ {u₀ u₁ : I → K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
-    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1755 → B6402MixedDegree.mixed q f.F<106*q →
+    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1902 → B6402MixedDegree.mixed q f.F<106*q →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
       (∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) →
@@ -84,7 +84,7 @@ theorem labels_reduction (strict : StrictLabels) : B6407HardFactorResidual.Remai
       (fun z hz => lt_of_not_ge (fun small => kind ⟨z,hz,small⟩))
 
 private theorem scalar_height {u : I → K} (f : Model u (fun _=>0) 1) (F₀ : ContactPoly K)
-    (lift : f.F=cLiftZ F₀) : wYZ 1 f.F≤1755 := by
+    (lift : f.F=cLiftZ F₀) : wYZ 1 f.F≤1902 := by
   have zero : wYZ 0 f.F=0 := by rw [lift]; exact B6402ScalarLift.constant_height F₀
   have coeff : ∀ k j i,(((f.F.coeff k).coeff j).coeff i).natDegree≤0 := natDegree_Z_le_of_wYZ zero.le
   rw [wYZ_le_iff]

@@ -55,15 +55,15 @@ theorem common_of_witness {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (geom : B6407SmallGateOrdinary.Geometry f) (middle : d.D.gj 1=0)
     (s : KerD45Syzygy d.D) (w : Witness d.D s) (rem : Remaining w)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤20999)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤59999) :
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤23699)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤65399) :
     Common (physicalProfile d.D) w.point := by
   have table := table_common w rem
   have g := actual_gap low
   obtain ⟨t₁,t₂⟩ := tax_bounds d low geom middle
   have finLe := finiteOnes_le d.D
-  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤20999 := by
-    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤20999 := by exact_mod_cast tangent
+  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤23699 := by
+    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤23699 := by exact_mod_cast tangent
     push_cast [Nat.cast_sub finLe] at t
     exact_mod_cast t
   refine ⟨?_,?_,?_,?_,?_,rfl,?_,?_,?_,?_,?_,?_,
@@ -78,7 +78,7 @@ theorem common_of_witness {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
       (show (d.D.W_F:ℚ)≤(5518542+2*d.D.n3:ℕ) by exact_mod_cast low.weightHi)
   · dsimp [physicalProfile]
     linarith only [tan]
-  · have h : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤59999 := by exact_mod_cast alphabet
+  · have h : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤65399 := by exact_mod_cast alphabet
     dsimp [physicalProfile]
     linarith only [h]
   · have ld := actual_leading d.D
@@ -142,27 +142,7 @@ theorem fail13 (a : Profile) (h : ¬LowerPass false a) : Failure13 (rationalize 
     simp only [rationalize] at m
     linarith only [m]
 
-theorem fail16 (a : Profile) (h : ¬LowerPass true a) : Failure16 (rationalize a) := by
-  by_contra no
-  unfold Failure16 at no
-  push_neg at no
-  apply h
-  obtain ⟨s,c,m⟩ := no
-  refine ⟨?_,?_,?_⟩
-  · apply nonneg_int
-    simp only [lowerRoomSource,ite_eq_left rfl]
-    push_cast
-    simp only [rationalize] at s
-    linarith only [s]
-  · apply nonneg_int
-    simp only [lowerRoomCofactor,ite_eq_left rfl]
-    push_cast
-    simp only [rationalize] at c
-    linarith only [c]
-  · apply pos_int
-    simp only [lowerMargin,ite_eq_left rfl]
-    push_cast
-    simp only [rationalize] at m
-    linarith only [m]
+theorem fail16 (a : Profile) (h : ¬LowerPass true a) : Failure16 (rationalize a) :=
+  fail13 a h
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive

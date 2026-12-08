@@ -9,21 +9,21 @@ set_option autoImplicit false
 set_option maxRecDepth 6000
 set_option maxHeartbeats 2000000
 
-abbrev base : ℕ := 6823
-abbrev slopeCap : ℕ := 4953
-abbrev regularDepth : ℕ := 1677
+abbrev base : ℕ := 6850
+abbrev slopeCap : ℕ := 4850
+abbrev regularDepth : ℕ := 1750
 abbrev finiteDepth : ℕ := 92
-abbrev ordinateCap : ℕ := 19900
-abbrev priceDegree : ℕ := 39712
-abbrev priceWeight : ℕ := 42511512513
-abbrev priceGap : ℕ := 114909179
-abbrev auxSeed (q : ℕ) := 895180800*q
-abbrev priceSeed (q : ℕ) := 895705818*q
+abbrev ordinateCap : ℕ := 20400
+abbrev priceDegree : ℕ := 39800
+abbrev priceWeight : ℕ := 42143650315
+abbrev priceGap : ℕ := 113742765
+abbrev auxSeed (q : ℕ) := 900000000*q
+abbrev priceSeed (q : ℕ) := 900514100*q
 abbrev priceBudget (q : ℕ) := 5999999000000000000*q
 
 def priceWitness (q : ℕ) : CapWitness :=
-  {useP64:=true,h0:=532,q_aux:=17179869184,slack:=159,P0:=229,M0:=433545,
-   Cd:=6697366282,Ch:=17180031352*q,c1Bkt:=0,c0Bkt:=0}
+  {useP64:=true,h0:=654,q_aux:=6676210719,slack:=404,P0:=220,M0:=433474,
+   Cd:=6630740790,Ch:=6676371484*q,c1Bkt:=0,c0Bkt:=0}
 
 theorem priced_check (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance base priceDegree priceWeight priceGap q (priceSeed q)
@@ -37,17 +37,17 @@ theorem height_budget (q H : ℕ) (height : H≤106*q) :
 
 /-- Spatial weight of the capturing resultant after dividing the regular locator. -/
 def sourceWeight (nReg nThree nFinite : ℕ) : ℕ :=
-  2*(base*1482349+regularDepth*(nReg+nThree)+finiteDepth*nFinite)-1
+  2*(base*1482269+regularDepth*(nReg+nThree)+finiteDepth*nFinite)-1
 
 theorem cleaned_weight {W WF nReg nThree nFinite : ℕ}
-    (wf : WF≤5538540) (three : nThree≤9999) (finite : nFinite≤59999)
+    (wf : WF≤5540540) (three : nThree≤10999) (finite : nFinite≤65399)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)) :
     W≤priceWeight := by
   have raw' := raw.trans (Nat.add_le_add_left
     (Nat.mul_le_mul_left slopeCap (Nat.sub_le_sub_right wf 1048574))
     (sourceWeight nReg nThree nFinite))
-  have pos : 1≤2*(base*1482349+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
-    exact (by decide : 1≤2*(base*1482349)).trans
+  have pos : 1≤2*(base*1482269+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
+    exact (by decide : 1≤2*(base*1482269)).trans
       (Nat.mul_le_mul_left _ ((Nat.le_add_right ..).trans (Nat.le_add_right ..)))
   unfold sourceWeight at raw'
   zify [pos] at raw' three finite ⊢
@@ -59,11 +59,11 @@ removing the regular locator. Only finite-one misses add to the deficit. -/
 theorem cleaned_deficit (W WF nReg nThree nFinite fits fitFinite : ℕ)
     (G lineSum charge : ℤ)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574))
-    (wf : 1048574≤WF) (finite : nFinite≤59999)
+    (wf : 1048574≤WF) (finite : nFinite≤65399)
     (gap : G<20972) (rootGap : G=(WF:ℤ)-1048574-charge)
     (order : (2*base:ℤ)*fits+2*regularDepth*nThree+2*finiteDepth*fitFinite+slopeCap*charge≤lineSum) :
-    (W:ℤ)-lineSum+2*base*(fits-1482349)≤priceGap := by
-  have sp : 1≤2*(base*1482349+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
+    (W:ℤ)-lineSum+2*base*(fits-1482269)≤priceGap := by
+  have sp : 1≤2*(base*1482269+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
     simp only [base,regularDepth,finiteDepth]
     omega
   unfold sourceWeight at raw

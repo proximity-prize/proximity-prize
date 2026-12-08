@@ -20,12 +20,12 @@ noncomputable def sample (D : KerD45Data) (x : Fin 21 → ℚ) : ℕ → ℚ
   | j => x ⟨(j-6)%21,Nat.mod_lt _ (by decide)⟩
 
 def PriceFailure (x : ℕ → ℚ) : Prop :=
-  (((356161991 : ℚ) + ((-(214 : ℚ)) * (x 2)) + ((-(214 : ℚ)) * (x 3)) + ((938 : ℚ) * (x 4)) + ((-(214 : ℚ)) * (x 5))) < (0 : ℚ)) ∨
-  (((361404866 : ℚ) + ((-(1 : ℚ)) * (x 1)) + ((-(214 : ℚ)) * (x 2)) + ((-(214 : ℚ)) * (x 3)) + ((938 : ℚ) * (x 4)) + ((-(214 : ℚ)) * (x 5))) < (0 : ℚ)) ∨
-  (((-(978644384432373122594 : ℚ)) + ((177531383717975 : ℚ) * (x 1)) + ((487866514646810 : ℚ) * (x 2)) + ((243873668698644 : ℚ) * (x 3)) + ((-(167009307299242 : ℚ)) * (x 4)) + ((3114141268 : ℚ) * (x 5))) ≤ (0 : ℚ)) ∨
-  (((-(978634120250724338544 : ℚ)) + ((177531154110332 : ℚ) * (x 1)) + ((487869227714668 : ℚ) * (x 2)) + ((243876697327468 : ℚ) * (x 3)) + ((-(166948913217032 : ℚ)) * (x 4)) + ((6458172892 : ℚ) * (x 5))) ≤ (0 : ℚ)) ∨
-  (((-(1957288756333226740818 : ℚ)) + ((355062765162607 : ℚ) * (x 1)) + ((975733023046454 : ℚ) * (x 2)) + ((487747334274488 : ℚ) * (x 3)) + ((-(334018612459906 : ℚ)) * (x 4)) + ((6228282536 : ℚ) * (x 5))) ≤ (0 : ℚ)) ∨
-  (((-(1957268227969929172718 : ℚ)) + ((355062305947321 : ℚ) * (x 1)) + ((975738449182170 : ℚ) * (x 2)) + ((487753391532136 : ℚ) * (x 3)) + ((-(333897824295486 : ℚ)) * (x 4)) + ((12916345784 : ℚ) * (x 5))) ≤ (0 : ℚ))
+  (((211413319 : ℚ) + ((-(160 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 3)) + ((1940 : ℚ) * (x 4)) + ((-(160 : ℚ)) * (x 5))) < (0 : ℚ)) ∨
+  (((216656194 : ℚ) + ((-(1 : ℚ)) * (x 1)) + ((-(160 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 3)) + ((1940 : ℚ) * (x 4)) + ((-(160 : ℚ)) * (x 5))) < (0 : ℚ)) ∨
+  (((-(23877947191765590325652 : ℚ)) + ((4330922814895838 : ℚ) * (x 1)) + ((11926129281111996 : ℚ) * (x 2)) + ((5962028001004356 : ℚ) * (x 3)) + ((-(3794857713416986 : ℚ)) * (x 4)) + ((4708424560 : ℚ) * (x 5))) ≤ (0 : ℚ)) ∨
+  (((-(23877913270984148265738 : ℚ)) + ((4330922377470696 : ℚ) * (x 1)) + ((11926132470788754 : ℚ) * (x 2)) + ((5962031793057234 : ℚ) * (x 3)) + ((-(3794681763687052 : ℚ)) * (x 4)) + ((9102643680 : ℚ) * (x 5))) ≤ (0 : ℚ)) ∨
+  (((-(47755894359653189923270 : ℚ)) + ((8661845625460734 : ℚ) * (x 1)) + ((23852258550297830 : ℚ) * (x 2)) + ((11924055996046670 : ℚ) * (x 3)) + ((-(7589715423039108 : ℚ)) * (x 4)) + ((9416849120 : ℚ) * (x 5))) ≤ (0 : ℚ)) ∨
+  (((-(47755826518090305803442 : ℚ)) + ((8661844750610450 : ℚ) * (x 1)) + ((23852264929651346 : ℚ) * (x 2)) + ((11924063580152426 : ℚ) * (x 3)) + ((-(7589363523579240 : ℚ)) * (x 4)) + ((18205287360 : ℚ) * (x 5))) ≤ (0 : ℚ))
 
 private def projected0_0 : SparseRow := ⟨[(3,-8388608), (8,8388608)], 0, 1⟩
 private theorem checked0_0 : checkPick (rows false false 0) projected0_0 (0,3) = true := by decide +kernel
@@ -37,12 +37,12 @@ theorem native0_0 (x : Fin 21 → ℚ)
   norm_num [projected0_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected0_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected0_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked0_1 : checkPick (rows false false 0) projected0_1 (0,4) = true := by decide +kernel
 theorem native0_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked0_1
   norm_num [projected0_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -265,12 +265,12 @@ theorem native1_2 (x : Fin 21 → ℚ)
   norm_num [projected1_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected1_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected1_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked1_3 : checkPick (rows false false 1) projected1_3 (0,4) = true := by decide +kernel
 theorem native1_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked1_3
   norm_num [projected1_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -367,7 +367,7 @@ private theorem branch1 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
   apply b1_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -567,7 +567,7 @@ private theorem branch3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -633,7 +633,7 @@ private theorem branch3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -985,12 +985,12 @@ theorem native4_0 (x : Fin 21 → ℚ)
   norm_num [projected4_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected4_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected4_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked4_1 : checkPick (rows false false 4) projected4_1 (0,4) = true := by decide +kernel
 theorem native4_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked4_1
   norm_num [projected4_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1087,7 +1087,7 @@ private theorem branch4 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
   apply b4_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -1171,12 +1171,12 @@ theorem native5_0 (x : Fin 21 → ℚ)
   norm_num [projected5_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected5_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected5_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked5_1 : checkPick (rows false false 5) projected5_1 (0,4) = true := by decide +kernel
 theorem native5_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked5_1
   norm_num [projected5_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1273,7 +1273,7 @@ private theorem branch5 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
   apply b5_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -1546,12 +1546,12 @@ theorem native7_2 (x : Fin 21 → ℚ)
   norm_num [projected7_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected7_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected7_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked7_3 : checkPick (rows false true 1) projected7_3 (0,4) = true := by decide +kernel
 theorem native7_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked7_3
   norm_num [projected7_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1658,7 +1658,7 @@ private theorem branch7 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
   apply b7_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -1871,7 +1871,7 @@ private theorem branch9 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -1937,7 +1937,7 @@ private theorem branch9 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -2301,12 +2301,12 @@ theorem native10_0 (x : Fin 21 → ℚ)
   norm_num [projected10_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected10_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected10_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked10_1 : checkPick (rows false true 4) projected10_1 (0,4) = true := by decide +kernel
 theorem native10_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked10_1
   norm_num [projected10_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -2413,7 +2413,7 @@ private theorem branch10 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   apply b10_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -2500,12 +2500,12 @@ theorem native11_0 (x : Fin 21 → ℚ)
   norm_num [projected11_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected11_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected11_1 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked11_1 : checkPick (rows false true 5) projected11_1 (0,4) = true := by decide +kernel
 theorem native11_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked11_1
   norm_num [projected11_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -2612,7 +2612,7 @@ private theorem branch11 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   apply b11_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -2781,7 +2781,7 @@ private theorem branch12 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   apply b12_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -2908,7 +2908,7 @@ private theorem branch13 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   apply b13_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -3105,7 +3105,7 @@ private theorem branch15 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -3171,7 +3171,7 @@ private theorem branch15 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -3543,12 +3543,12 @@ theorem native16_2 (x : Fin 21 → ℚ)
   norm_num [projected16_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected16_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected16_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked16_3 : checkPick (rows true false 4) projected16_3 (0,4) = true := by decide +kernel
 theorem native16_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked16_3
   norm_num [projected16_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -3625,7 +3625,7 @@ private theorem branch16 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   apply b16_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -3726,12 +3726,12 @@ theorem native17_2 (x : Fin 21 → ℚ)
   norm_num [projected17_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected17_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482349, 2097152⟩
+private def projected17_3 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
 private theorem checked17_3 : checkPick (rows true false 5) projected17_3 (0,4) = true := by decide +kernel
 theorem native17_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482349 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked17_3
   norm_num [projected17_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -3808,7 +3808,7 @@ private theorem branch17 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   apply b17_native.impossible (sample d.D w.point) rfl
   · apply holds21 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
-    change ((d.D.W_F : ℚ) ≤ (5538540 : ℚ))
+    change ((d.D.W_F : ℚ) ≤ (5540540 : ℚ))
     exact_mod_cast low.degreeHi
   · apply holds0 _ rfl
     simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -3992,7 +3992,7 @@ private theorem branch19 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -4058,7 +4058,7 @@ private theorem branch19 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -4523,7 +4523,7 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -4589,7 +4589,7 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -5034,7 +5034,7 @@ private theorem branch22 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -5100,7 +5100,7 @@ private theorem branch22 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -5533,7 +5533,7 @@ private theorem branch23 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
@@ -5599,7 +5599,7 @@ private theorem branch23 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       positivity
     · apply holds29 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]
-      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (29999 : ℚ))
+      change (((exceptional d.D : ℚ) + ((3 : ℚ) * (d.D.n3 : ℚ))) ≤ (32999 : ℚ))
       exact_mod_cast native_charge d window low
     · apply holds30 _ rfl
       simp only [sample, Nat.reduceSub, Nat.reduceMod]

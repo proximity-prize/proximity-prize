@@ -33,7 +33,7 @@ theorem certsT1_no_p64 :
 theorem small_linear
     (u₀ u₁ : Idx → Fld) {W_F D_ZF q₀ : ℕ} (hq₀ : q₀ = 1 ∨ q₀ = 2)
     (hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ 51 / 2)
-    (hq2_cond : q₀ = 2 → (W_F : ℚ) / (wY : ℚ) < 13 ∧ D_ZF ≤ 1755)
+    (hq2_cond : q₀ = 2 → (W_F : ℚ) / (wY : ℚ) < 13 ∧ D_ZF ≤ 1902)
     (f_coord : KerDIdx wY W_F 1 → Polynomial Fld)
     (hirr : Irreducible (liftCRat (∑ e : KerDIdx wY W_F 1, cC (f_coord e) * kerDBasisPoly e.1)))
     (hFdeg : (∑ e : KerDIdx wY W_F 1, cC (f_coord e) * kerDBasisPoly e.1).natDegree = 1)
@@ -237,8 +237,8 @@ theorem small_linear
           (fun z hz => hcard z (hS_clean_sub hz)) (fun z hz => hmatch z (hS_clean_sub hz))
           (fun z hz => hbad z (hS_clean_sub hz)) (fun h => by rw [hnop64.2] at h; cases h)
         have hq : (c.cap2.c1Bkt : ℚ) * (D_ZF : ℚ) + (c.cap2.c0Bkt : ℚ) ≤ (linearPowerCap : ℚ) := by
-          have hDZQ : (D_ZF : ℚ) ≤ 1755 := by exact_mod_cast hDZ1811
-          have hle : (c.cap2.c1Bkt : ℚ) * 1755 + (c.cap2.c0Bkt : ℚ) ≤ (linearPowerCap : ℚ) := by exact_mod_cast hq2_le
+          have hDZQ : (D_ZF : ℚ) ≤ 1902 := by exact_mod_cast hDZ1811
+          have hle : (c.cap2.c1Bkt : ℚ) * 1902 + (c.cap2.c0Bkt : ℚ) ≤ (linearPowerCap : ℚ) := by exact_mod_cast hq2_le
           have hmul := mul_le_mul_of_nonneg_left hDZQ (Nat.cast_nonneg (α := ℚ) c.cap2.c1Bkt)
           linarith only [hmul, hle]
         exact hcard2.trans hq
@@ -248,7 +248,7 @@ theorem small_linear
   rcases hq₀ with rfl | rfl
   · simp only [↓reduceIte] at hcl ⊢; push_cast; linarith [Nat.cast_nonneg (α := ℚ) D_ZF]
   · simp only [show (2 : ℕ) ≠ 1 by omega, ↓reduceIte] at hcl ⊢
-    have hDZQ : (D_ZF : ℚ) ≤ 1755 := by exact_mod_cast (hq2_cond rfl).2
+    have hDZQ : (D_ZF : ℚ) ≤ 1902 := by exact_mod_cast (hq2_cond rfl).2
     push_cast; linarith
 
 
@@ -274,7 +274,7 @@ local notation "I" => BinaryIRSProfile.Index
 def HardLinear : Prop :=
   ∀ (u₀ u₁ : I → K) (q : ℕ), (q=1 ∨ q=2) → ∀ (F : ContactPoly (Polynomial K)),
     Irreducible F → contactDeriv F=0 → F.natDegree=1 → (F.coeff 1).natDegree=4 →
-    (F.coeff 0).natDegree≤5 → (wdeg wY F:ℚ)/wY<28/5 → wYZ q F≤1755 →
+    (F.coeff 0).natDegree≤5 → (wdeg wY F:ℚ)/wY<28/5 → wYZ q F≤1902 →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) → (∀ z∈S,evalContact (evalZContact F z) (P z)=0) →
       (∀ z∈S,A≤(Az z).card) → (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
@@ -288,9 +288,9 @@ theorem linear_of_hard (hard : HardLinear) : LinearFactorBound := by
   obtain ⟨c,he,_⟩ := (mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W) (s:=1) (by decide) F).mp ⟨invariant,slope.le,le_rfl⟩
   have hW : (W:ℚ)/wY≤51/2 := by
     rw [div_le_iff₀ (by decide : (0:ℚ)<wY)]
-    have h : (W:ℚ)≤26682281 := by exact_mod_cast hw
+    have h : (W:ℚ)≤26680841 := by exact_mod_cast hw
     norm_num [wY]; linarith
-  have hq2 (eq : q=2) : (W:ℚ)/wY<13 ∧ 1755≤1755 := by
+  have hq2 (eq : q=2) : (W:ℚ)/wY<13 ∧ 1902≤1902 := by
     refine ⟨(div_lt_iff₀ (by decide : (0:ℚ)<wY)).mpr ?_,le_rfl⟩
     have h : W≤13345478 := half eq
     norm_num [wY]; omega

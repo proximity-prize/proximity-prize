@@ -11,7 +11,6 @@ open B6401ContactKerD B6402HardFactor B6407Table4Common
 open B6407HybridP64 (A BadOn6407)
 open B6401FactorBound (G_val)
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
-open BetaKernel.Table.NonzeroFields
 open B6407MixedTotal (three)
 open B6407LowTangent
 open B6407BetaMarked B6407NativePlace
@@ -30,7 +29,6 @@ def CorrectedCoverageAfterZeroMiddle : Prop :=
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-      (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
@@ -48,25 +46,25 @@ def CorrectedCoverageAfterZeroMiddle : Prop :=
           (s.P0 ≠ 0 → FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨
             NonzeroSupportedRealization s) ∧
           (s.P0 = 0 → d.D.gj 1≠0 → rationalDerivative (nativeBetaCoefficient d.D)≠0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤20999 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤59999 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤23699 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤65399 →
             marginAt f den.natDegree (seedDegree den)≤0 → ¬AffinePassFor f den.natDegree →
             FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
 
 theorem coverage_after_zero_middle (core : CorrectedCoverageAfterZeroMiddle) : CorrectedCoverageAfterJetPricing := by
-  intro u₀ u₁ q hq f window gates derivativeGate S P Az native bad gap density z hz d low s R T normal wronskians den red stable clean middle unpaid
-  have h := core hq f window gates derivativeGate S P Az native bad gap density z hz d low s
+  intro u₀ u₁ q hq f window gates derivativeGate S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle unpaid
+  have h := core hq f window gates derivativeGate S P Az native gap density z hz d low s
     R T normal wronskians den red stable clean middle unpaid
   refine ⟨h.1,?_⟩
   intro p0 nonpure tan marks trueMargin affine
   by_cases middleZero : d.D.gj 1=0
   · exact Or.inl (BetaKernel.Table.ZeroMiddle.FinalFive.payment_of_middle_zero
-      hq f window gates S P Az native d low s middleZero middle den red (stable z hz d) tan marks unpaid)
+      hq f window gates S P Az native gap d low s middleZero middle den red (stable z hz d) tan marks unpaid)
   · exact h.2 p0 middleZero (nonpure.resolve_left middleZero) tan marks trueMargin affine
 
 theorem protocol_of_corrected_zero_middle (core : CorrectedCoverageAfterZeroMiddle) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    B6407LabelAlphabet.RemainingLabels :=
   protocol_of_corrected_after_jets (coverage_after_zero_middle core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

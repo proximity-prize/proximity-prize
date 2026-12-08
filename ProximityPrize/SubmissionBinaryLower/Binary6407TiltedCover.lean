@@ -23,11 +23,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def loss (p : Plan) : ℕ :=
-  varsKerDExact wY p.W 8*(p.W/(wY-1)) + N*rankKerD (40+4*p.d) 8*(1757+8+2*(40+4*p.d))
+  varsKerDExact wY p.W 8*(p.W/(wY-1)) + N*rankKerD (40+4*p.d) 8*(1904+8+2*(40+4*p.d))
 
 def degree (p : Plan) : ℕ := (2*p.W+8*(p.WFhi-2*(wY-1)))/wY
 
-def height (p : Plan) : ℕ := 2*p.T+8*1757
+def height (p : Plan) : ℕ := 2*p.T+8*1904
 
 structure Valid (p : Plan) : Prop where
   span : p.lo<p.hi
@@ -36,8 +36,8 @@ structure Valid (p : Plan) : Prop where
   positive : 0<p.delta
   upper : p.hi*wY≤p.WFhi
   space : p.WFhi≤p.W
-  globalCap : p.W/(wY-1)+1757≤p.T
-  localCap : 8+2*(40+4*p.d)+1757≤p.T
+  globalCap : p.W/(wY-1)+1904≤p.T
+  localCap : 8+2*(40+4*p.d)+1904≤p.T
   cost : (loss p:ℚ)≤p.delta*N*1600*p.T
   load : p.W+p.d*(p.WFhi-(wY-1))<(2*40+7*p.d)*A
   points : checkPoints p=true
@@ -60,9 +60,9 @@ private theorem local_cost (m s : ℕ) : localMoment m s≤rankKerD m s*(s+2*m) 
 private theorem rank_aux (μ k : ℕ) : rankKerD (μ-k) 6≤rankKerD μ 8 :=
   (rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide))
 
-private theorem fee (d k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤1757) :
+private theorem fee (d k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤1904) :
     localSize (mult 40 d k) 8 1 T-localSize (mult 40 d k-k) 6 1 (T-H) ≤
-      (rankFee d k:ℤ)*(T+1)+rankKerD (40+4*d) 8*(1757+8+2*(40+4*d)) := by
+      (rankFee d k:ℤ)*(T+1)+rankKerD (40+4*d) 8*(1904+8+2*(40+4*d)) := by
   let μ := mult 40 d k
   let a := rankKerD (μ-k) 6
   have μmax : μ≤40+4*d := by
@@ -72,14 +72,14 @@ private theorem fee (d k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤1757) :
   have A : a≤rankKerD (40+4*d) 8 :=
     (rank_aux μ k).trans (rankKerD_mono_left _ μmax)
   have L := local_cost (μ-k) 6
-  have LL : localMoment (μ-k) 6+a*H≤rankKerD (40+4*d) 8*(1757+8+2*(40+4*d)) := by
-    have h₁ : 6+2*(μ-k)+H≤1757+8+2*(40+4*d) := by omega
+  have LL : localMoment (μ-k) 6+a*H≤rankKerD (40+4*d) 8*(1904+8+2*(40+4*d)) := by
+    have h₁ : 6+2*(μ-k)+H≤1904+8+2*(40+4*d) := by omega
     have h₂ := Nat.mul_le_mul A h₁
     rw [Nat.mul_add] at h₂
     exact (Nat.add_le_add_right L _).trans h₂
   have e : (rankFee d k:ℤ)=(rankKerD μ 8:ℤ)-a := Nat.cast_sub (rank_aux μ k)
   have LC : (localMoment (μ-k) 6:ℤ)+a*H≤
-      (rankKerD (40+4*d) 8:ℤ)*(1757+8+2*(40+4*d)) := by exact_mod_cast LL
+      (rankKerD (40+4*d) 8:ℤ)*(1904+8+2*(40+4*d)) := by exact_mod_cast LL
   have nn : (0:ℤ)≤localMoment μ 8 := Int.natCast_nonneg _
   change localSize μ 8 1 T-localSize (μ-k) 6 1 (T-H)≤_
   unfold localSize
@@ -89,7 +89,7 @@ private theorem fee (d k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤1757) :
   nlinarith only [LC,nn]
 
 theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : Valid p)
-    (WF H : ℕ) (ht : H≤p.T) (hh : H≤1757) (k : E → ℕ)
+    (WF H : ℕ) (ht : H≤p.T) (hh : H≤1904) (k : E → ℕ)
     (surplus : p.delta+(∑ i,(rankFee p.d (k i):ℚ))/((N:ℚ)*1600) <
       ((varsKerDExact wY p.W 8:ℚ)-varsKerDExact wY (p.W-WF) 6)/((N:ℚ)*1600)) :
     (∑ i,(localSize (mult 40 p.d (k i)) 8 1 p.T -
@@ -106,7 +106,7 @@ theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : V
   simp only [Finset.sum_add_distrib,←Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at lc
   have localQ : (∑ i,((localSize (mult 40 p.d (k i)) 8 1 p.T -
       localSize (mult 40 p.d (k i)-k i) 6 1 (p.T-H)):ℤ):ℚ) ≤
-      (∑ i,(rankFee p.d (k i):ℚ))*(p.T+1)+(N:ℚ)*rankKerD (40+4*p.d) 8*(1757+8+2*(40+4*p.d)) := by
+      (∑ i,(rankFee p.d (k i):ℚ))*(p.T+1)+(N:ℚ)*rankKerD (40+4*p.d) 8*(1904+8+2*(40+4*p.d)) := by
     have hq := (Int.cast_le (R:=ℚ)).mpr lc
     push_cast at hq ⊢
     nlinarith only [hq]
@@ -131,7 +131,7 @@ theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : V
   push_cast at localQ ⊢
   nlinarith only [strict,slack,lossOK,localQ,gc,cof,cm]
 
-theorem from_plan {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤1757)
+theorem from_plan {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤1904)
     (p : Plan) (ok : Valid p) (r : I → ℕ) (S : Finset I) (g : ℚ)
     (lo : p.lo≤(f.WF:ℚ)/wY) (hi : (f.WF:ℚ)/wY≤p.hi) (gl : 8≤g) (gu : g≤top ((f.WF:ℚ)/wY))
     (geom : Profile f.k r S ((f.WF:ℚ)/wY) g) :
@@ -178,7 +178,7 @@ theorem join {l p u : ℚ} (left : Covers l p) (right : Covers p u) : Covers l u
   · exact right c mid high
 
 theorem labels_of_cover (cover : Covers (10485748/1048575) (74448821/4194300))
-    {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤1757)
+    {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤1904)
     (r : I → ℕ) (fits : Finset I) (g : ℚ)
     (lo : (10485748:ℚ)/1048575≤(f.WF:ℚ)/wY) (hi : (f.WF:ℚ)/wY≤74448821/4194300)
     (gl : 8≤g) (gu : g≤top ((f.WF:ℚ)/wY)) (geom : Profile f.k r fits ((f.WF:ℚ)/wY) g)
@@ -196,7 +196,7 @@ theorem labels_of_cover (cover : Covers (10485748/1048575) (74448821/4194300))
     many (fun z hz i hi => by simpa only [pow_one] using matchP z hz i hi) bad
 
 theorem scalar_of_cover (cover : Covers (10485748/1048575) (74448821/4194300))
-    {u : I → K} (f : Model u (fun _ => 0)) (seed : mixed 1 f.F≤1757)
+    {u : I → K} (f : Model u (fun _ => 0)) (seed : mixed 1 f.F≤1904)
     (r : I → ℕ) (fits : Finset I) (g : ℚ)
     (lo : (10485748:ℚ)/1048575≤(f.WF:ℚ)/wY) (hi : (f.WF:ℚ)/wY≤74448821/4194300)
     (gl : 8≤g) (gu : g≤top ((f.WF:ℚ)/wY)) (geom : Profile f.k r fits ((f.WF:ℚ)/wY) g)
@@ -227,7 +227,7 @@ set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 15000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
-def p0 : Plan := ⟨(10485748/1048575),(458227191/44739200),2,119958553,10739700,1645831,10000000000,46091111032000,(13535410371/1000000000000),⟨1244097225,174652780,196180558,2,1801355610,1833647277,2,5381947⟩⟩
+def p0 : Plan := ⟨(10485748/1048575),(458227191/44739200),2,119951033,10739700,1813320,10000000000,46091111168000,(13214766237/1000000000000),⟨1244097222,174652778,196180556,0,1801209934,1833501600,0,5381944⟩⟩
 theorem checked0 : checkPoints p0=true := by decide +kernel
 theorem corners0 : Corners p0 := by unfold Corners; decide +kernel
 theorem valid0 : Valid p0 := by
@@ -244,7 +244,7 @@ set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 15000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
-def p1 : Plan := ⟨(458227191/44739200),(22696571/2164800),2,119450649,10993652,46926568,10000000000,45212857088000,(474373101/1000000000000),⟨71428574,2,71428574,2,909523812,1016666669,2,17857145⟩⟩
+def p1 : Plan := ⟨(458227191/44739200),(22696571/2164800),1,119012324,10993652,25763001,10000000000,42195714278400,(194807169/250000000000),⟨242857143,0,242857143,0,316629464,680915179,0,60714286⟩⟩
 theorem checked1 : checkPoints p1=true := by decide +kernel
 theorem corners1 : Corners p1 := by unfold Corners; decide +kernel
 theorem valid1 : Valid p1 := by
@@ -261,7 +261,7 @@ set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 15000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
-def p2 : Plan := ⟨(22696571/2164800),(23145371/2182400),2,119196697,11120628,149713043,10000000000,45212857088000,(37165591/250000000000),⟨2,2,2,2,838095241,1016666669,2,17857145⟩⟩
+def p2 : Plan := ⟨(22696571/2164800),(23145371/2182400),1,118885348,11120628,4957537,10000000000,42195714278400,(2024520051/500000000000),⟨0,0,0,0,73772321,680915179,0,60714286⟩⟩
 theorem checked2 : checkPoints p2=true := by decide +kernel
 theorem corners2 : Corners p2 := by unfold Corners; decide +kernel
 theorem valid2 : Valid p2 := by
@@ -278,7 +278,7 @@ set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 15000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
-def p3 : Plan := ⟨(23145371/2182400),(1439693231/134217600),0,118587919,11247604,9433623,10000000000,41006666611200,(1634260519/1000000000000),⟨2457291669,351041669,351041669,2,2,776041669,2,77604169⟩⟩
+def p3 : Plan := ⟨(23145371/2182400),(1439693231/134217600),1,118758372,11247604,5034168,10000000000,42195714278400,(996751843/250000000000),⟨0,0,0,0,73772321,680915179,0,60714286⟩⟩
 theorem checked3 : checkPoints p3=true := by decide +kernel
 theorem corners3 : Corners p3 := by unfold Corners; decide +kernel
 theorem valid3 : Valid p3 := by
@@ -295,7 +295,7 @@ set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 15000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
-def p4 : Plan := ⟨(1439693231/134217600),(24536651/2236960),0,118587919,11501556,4569281,10000000000,41006666611200,(421756671/125000000000),⟨2457291669,351041669,351041669,2,2,776041669,2,77604169⟩⟩
+def p4 : Plan := ⟨(1439693231/134217600),(24536651/2236960),0,118581519,11501556,5360303,10000000000,41006666662400,(1545906287/500000000000),⟨2457291667,351041667,351041667,0,0,776041667,0,77604167⟩⟩
 theorem checked4 : checkPoints p4=true := by decide +kernel
 theorem corners4 : Corners p4 := by unfold Corners; decide +kernel
 theorem valid4 : Valid p4 := by
@@ -312,7 +312,7 @@ set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 15000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
-def p5 : Plan := ⟨(24536651/2236960),(200277797/16777200),0,118587919,12517363,1905655,10000000000,41006666611200,(323605231/40000000000),⟨2,2,2,2,2,776041669,2,77604169⟩⟩
+def p5 : Plan := ⟨(24536651/2236960),(200277797/16777200),0,118581519,12517363,2120465,10000000000,41006666662400,(7815762997/1000000000000),⟨0,0,0,0,0,776041667,0,77604167⟩⟩
 theorem checked5 : checkPoints p5=true := by decide +kernel
 theorem corners5 : Corners p5 := by unfold Corners; decide +kernel
 theorem valid5 : Valid p5 := by
@@ -329,7 +329,7 @@ set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 15000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
-def p6 : Plan := ⟨(200277797/16777200),(38797271/2796200),0,118587919,14548977,403190,10000000000,41006666611200,(19118807139/500000000000),⟨2,2,2,2,2,776041669,2,77604169⟩⟩
+def p6 : Plan := ⟨(200277797/16777200),(38797271/2796200),0,118581519,14548977,436625,10000000000,41006666662400,(37957243269/1000000000000),⟨0,0,0,0,0,776041667,0,77604167⟩⟩
 theorem checked6 : checkPoints p6=true := by decide +kernel
 theorem corners6 : Corners p6 := by unfold Corners; decide +kernel
 theorem valid6 : Valid p6 := by
@@ -346,7 +346,7 @@ set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 15000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
-def p7 : Plan := ⟨(38797271/2796200),(74448821/4194300),0,118587919,18612206,161143,10000000000,41006666611200,(23918290633/250000000000),⟨2,2,2,2,2,776041669,2,77604169⟩⟩
+def p7 : Plan := ⟨(38797271/2796200),(74448821/4194300),0,118581519,18612206,173757,10000000000,41006666662400,(4769039253/50000000000),⟨0,0,0,0,0,776041667,0,77604167⟩⟩
 theorem checked7 : checkPoints p7=true := by decide +kernel
 theorem corners7 : Corners p7 := by unfold Corners; decide +kernel
 theorem valid7 : Valid p7 := by

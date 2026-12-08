@@ -7,7 +7,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407ScalarAlphabetCount
 open scoped BigOperators
 set_option autoImplicit false
 
-abbrev p : ℚ := 1482349/2097152
+abbrev p : ℚ := 1482269/2097152
 abbrev c : ℚ := (1-p)^2/3
 
 theorem local_two_wrong (x : ℚ) : 2*p*x-p^2+c≤x^2+(1-x)^2/2 := by
@@ -25,11 +25,11 @@ the diagonal. The exceptional premise comes from at most two wrong values. -/
 theorem exceptional_count {I : Type*} [Fintype I] [DecidableEq I]
     (sites : Fintype.card I=2097152) (E B : Finset I) (disjoint : Disjoint E B)
     (x score : I→ℚ)
-    (fits : (1482349:ℚ)≤∑ i,x i)
+    (fits : (1482269:ℚ)≤∑ i,x i)
     (pairs : (∑ i,score i)≤(91680*1048575+2097152)/91681)
     (floorScore : ∀ i,(x i)^2≤score i)
     (exceptional : ∀ i∈E,(x i)^2+(1-x i)^2/2≤score i)
-    (forced : ∀ i∈B,x i=1) : E.card+3*B.card≤28072 := by
+    (forced : ∀ i∈B,x i=1) : E.card+3*B.card≤32012 := by
   have per (i : I) : 2*p*x i-p^2+(if i∈E then c else 0)+(if i∈B then 3*c else 0)≤score i := by
     by_cases e : i∈E
     · have ne : i∉B := fun b => Finset.disjoint_left.mp disjoint e b
@@ -47,7 +47,7 @@ theorem exceptional_count {I : Type*} [Fintype I] [DecidableEq I]
   simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,sum_bonus,
     Finset.sum_const,Finset.card_univ,nsmul_eq_mul,sites] at sum
   by_contra notBound
-  have hl : (28073:ℚ)≤(E.card:ℚ)+3*(B.card:ℚ) := by exact_mod_cast (show 28073≤E.card+3*B.card by omega)
+  have hl : (32013:ℚ)≤(E.card:ℚ)+3*(B.card:ℚ) := by exact_mod_cast (show 32013≤E.card+3*B.card by omega)
   norm_num [p,c] at sum pairs hl ⊢
   linarith only [sum,pairs,hl,fits]
 

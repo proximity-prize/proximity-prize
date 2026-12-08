@@ -18,11 +18,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 
-private theorem terminal_denominator_arithmetic (v x k c s z allowance third : ℤ)
+private theorem terminal_denominator_arithmetic (v x k c s z allowance third one : ℤ)
     (ve : k=2*v+4*x) (cost : c=k-2*x-z-2*s)
-    (simple : c≤2*x+5*allowance-4*third) (sLower : 4*third-3*allowance≤s)
-    (allowanceNonneg : 0≤allowance) (third0 : 0≤third) (z0 : 0≤z) :
-    2*max 0 (-v)-2*x+c≤6*allowance-4*third := by
+    (simple : c≤2*x+5*allowance-4*third) (sLower : 4*third-3*allowance+one≤s)
+    (allowanceNonneg : 0≤allowance) (third0 : 0≤third) (z0 : 0≤z)
+    (one0 : 0≤one) (oneLe : one≤allowance) :
+    2*max 0 (-v)-2*x+c≤6*allowance-one-4*third := by
   rcases le_total 0 v with pos|neg
   · rw [max_eq_left (by omega)]
     omega
@@ -46,7 +47,7 @@ theorem NativeAlphaData.TerminalData.denominator_order_budget
     let xx := ord x (ext (A.terminalD B))
     let k := ord x (ext (nativeDeterminantValue p q r))
     let cost := -ord x (ext (nativeShiftedQuotient s q r))-k
-    2*max 0 (-v)-2*xx+cost≤6*squarePolarAllowance D x-4*alphaThreeCredit D x := by
+    2*max 0 (-v)-2*xx+cost≤6*squarePolarAllowance D x-orderOneCredit D x-4*alphaThreeCredit D x := by
   let v := ord x (ext (A.terminalV B))
   let xx := ord x (ext (A.terminalD B))
   let k := ord x (ext (nativeDeterminantValue p q r))
@@ -62,6 +63,7 @@ theorem NativeAlphaData.TerminalData.denominator_order_budget
   let κ := ord x (ext A.terminalK)
   let allowance := squarePolarAllowance D x
   let t := alphaThreeCredit D x
+  let one := orderOneCredit D x
   obtain ⟨xEq,vEq,kEq,scEq,jEq,fEq,fEq',qEq,lEq,tri,wpC,fwL,line⟩ := data.order_rows qn p0 q2 r2 x
   have f₁N := (_root_.map_ne_zero ext).mpr A.layer.next_ne
   have f₂N := (_root_.map_ne_zero ext).mpr B.next_ne
@@ -81,11 +83,21 @@ theorem NativeAlphaData.TerminalData.denominator_order_budget
   have ve : k=2*v+4*xx := by linarith only [vEq,kEq]
   have ce : c=k-2*xx-zz-2*sc := by linarith only [src,scEq,fEq',costRel,xEq]
   have bound := data.cost_bound p0 bn qn p2 q2 r2 Tn norm width cap primitive x
-  have slo := data.S_order_lower_basic A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
+  have slo := data.S_order_lower A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
   have allowanceNonneg : 0≤allowance := by unfold allowance squarePolarAllowance; split <;> decide
   have t0 : 0≤t := by unfold t alphaThreeCredit; split <;> decide
   have z0 : 0≤zz := by dsimp only [zz]; rw [extended_polynomial_order]; positivity
-  exact terminal_denominator_arithmetic v xx k c sc zz allowance t ve ce bound slo allowanceNonneg t0 z0
+  have one0 : 0≤one := by unfold one orderOneCredit; split <;> decide
+  have oneLe : one≤allowance := by
+    unfold one orderOneCredit allowance squarePolarAllowance
+    by_cases h1 : x ∈ orderOneSites D
+    · obtain ⟨j, hj, hx⟩ := Finset.mem_map.mp h1
+      have hk1 : D.k j = 1 := (Finset.mem_filter.mp hj).2
+      rw [if_pos h1, if_pos]
+      exact Finset.mem_map.mpr ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega⟩, hx⟩
+    · rw [if_neg h1]
+      split <;> decide
+  exact terminal_denominator_arithmetic v xx k c sc zz allowance t one ve ce bound slo allowanceNonneg t0 z0 one0 oneLe
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

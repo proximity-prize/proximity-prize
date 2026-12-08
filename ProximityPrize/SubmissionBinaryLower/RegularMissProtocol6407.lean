@@ -91,7 +91,7 @@ def RemainingScalar : Prop :=
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 → B6407UniformProtocol.Outside f → ¬ SpatialStationary f →
     SmallAlphabet F₀ f → ¬UniformEven F₀ f →
     ∀ (S : Finset (K[X])) (anchor : K[X]),
-      S.card=91681 → anchor∈S → (S.filter (distant u anchor)).card≤578 →
+      S.card=91681 → anchor∈S → (S.filter (distant u anchor)).card≤660 →
       (∀ P∈S,P.natDegree≤wY) → (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,LowFits u P) →
       (∀ P∈S,evalContact F₀ P=0) → (∀ P∈S,G_val f.WF f.k (fits u P)<20972) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (fits u P)) → False
@@ -104,7 +104,8 @@ theorem scalar_reduction (rest : RemainingScalar) : B6407ScalarShell.RemainingSc
   · exact rest u F₀ f lift lo hi res outside spatial small kind S anchor size mem close deg many shell roots gap den
 
 theorem protocol_outside_uniform_even (labels : B6407LabelAlphabet.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
-  B6407LabelAlphabet.protocol_low_charge labels (scalar_reduction scalar)
+    (band1b : B6407HardFactorResidual.Band1bLabels)
+    (scalar : RemainingScalar) (band1bS : B6407HardScalarResidual.Band1bScalar) : ProtocolClaim 6408 78705137 268435456 :=
+  B6407LabelAlphabet.protocol_low_charge labels band1b (scalar_reduction scalar) band1bS
 
 end ProximityPrize.SubmissionBinaryLower.B6407RegularMissProtocol

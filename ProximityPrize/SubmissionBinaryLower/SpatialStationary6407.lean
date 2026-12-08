@@ -29,7 +29,7 @@ def Stationary {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
 
 def RemainingLabels : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
-    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1755 → mixed q f.F<106*q →
+    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1902 → mixed q f.F<106*q →
     B6407UniformProtocol.Outside f → Stationary f →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
@@ -42,7 +42,7 @@ def RemainingLabels : Prop :=
       S.card≤q*6000000000000000000
 
 private theorem ark_price {q : ℕ} (hq : q=1 ∨ q=2) :
-    max (3510:ℚ) (B6407HybridP64.arklibBoundPowQ q 2 3510)≤(q*6000000000000000000:ℕ) := by
+    max (3804:ℚ) (B6407HybridP64.arklibBoundPowQ q 2 3804)≤(q*6000000000000000000:ℕ) := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem labels_reduction (rest : RemainingLabels) : B6407UniformProtocol.OutsideStrictLabels := by
@@ -59,10 +59,10 @@ theorem labels_reduction (rest : RemainingLabels) : B6407UniformProtocol.Outside
       have mild := mild_of_nonzero f lo r s z (P z) (Az z) (deg z hz)
         (fun i hi => (agree z hz i).mp hi) hne
       exact (not_le_of_gt (dense z hz)) mild
-    have H : ∀ j i,((G.coeff j).coeff i).natDegree≤3510 :=
-      minor_seed (2*q) r s (f.F.coeff 1) 1755 (natDegree_Z_le_of_wYZ seed 1)
+    have H : ∀ j i,((G.coeff j).coeff i).natDegree≤3804 :=
+      minor_seed (2*q) r s (f.F.coeff 1) 1902 (natDegree_Z_le_of_wYZ seed 1)
     have qpos : 1≤q := by clear * - hq; omega
-    have found := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ q qpos G 2 3510 ne
+    have found := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ q qpos G 2 3804 ne
       (minor_degree _ _ _ _) H S P Az deg roots many
       (fun z hz i hi => (agree z hz i).mp hi) bad
     exact (Nat.cast_le (α:=ℚ)).mp (found.trans (ark_price hq))
@@ -192,7 +192,7 @@ private theorem gap_of_sum (k : I→ℕ) (T : Finset I) (W : ℕ) (cap : ∀ i,k
     omega
   rw [←B6402ProfileMatch.charge_gap]
   have w : wY=1048575 := rfl
-  change 1482349≤T.card at many
+  change 1482269≤T.card at many
   have base : 6*wY≤2*W := by omega
   have load := Int.ofNat_le.mpr orders
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_sum,Nat.cast_sub base] at load

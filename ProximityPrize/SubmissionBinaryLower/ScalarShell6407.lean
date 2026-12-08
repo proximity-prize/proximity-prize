@@ -45,7 +45,7 @@ noncomputable def SmallAlphabet {u : I→K} (F₀ : ContactPoly K)
   let E := Finset.univ.filter fun i : I =>
     f.k i=2 ∧ fibre (F₀.coeff 1) (BinaryIRSProfile.domain i)=0
   let B := Finset.univ.filter fun i : I => f.k i=3
-  E.card+3*B.card≤28072
+  E.card+3*B.card≤32012
 
 /-- The concentrated native scalar obligation on the inclusive fit shell
 from 1,482,349 to 1,482,749. -/
@@ -54,7 +54,7 @@ def RemainingScalar : Prop :=
     f.F=cLiftZ F₀ → 5242874≤f.WF → (f.WF:ℚ)/wY<28/5 →
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 → B6407UniformProtocol.Outside f → ¬ SpatialStationary f → SmallAlphabet F₀ f →
     ∀ (S : Finset (K[X])) (anchor : K[X]),
-      S.card=91681 → anchor∈S → (S.filter (distant u anchor)).card≤578 →
+      S.card=91681 → anchor∈S → (S.filter (distant u anchor)).card≤660 →
       (∀ P∈S,P.natDegree≤wY) → (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,LowFits u P) →
       (∀ P∈S,evalContact F₀ P=0) → (∀ P∈S,G_val f.WF f.k (fits u P)<20972) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<density f.k (fits u P)) → False
@@ -81,10 +81,10 @@ private theorem strict_reduction (rest : RemainingScalar) : StrictScalarOn LowFi
     (fun P hp => shell P (sub hp)) (fun P hp => roots P (sub hp))
     (fun P hp => gap P (sub hp)) (fun P hp => dense P (sub hp))
 
-private theorem hard_reduction (rest : RemainingScalar) : B6407ScalarCases.HardListOn LowFits :=
-  B6407HardScalarResidual.of_remainingOn (scalar_reductionOn (strict_reduction rest))
+private theorem hard_reduction (rest : RemainingScalar) (band1bS : B6407HardScalarResidual.Band1bScalar) : B6407ScalarCases.HardListOn LowFits :=
+  B6407HardScalarResidual.of_remainingOn (scalar_reductionOn (strict_reduction rest)) band1bS
 
-theorem scalar_list (rest : RemainingScalar) : B6407Protocol.ScalarListBound 20000000 := by
+theorem scalar_list (rest : RemainingScalar) (band1bS : B6407HardScalarResidual.Band1bScalar) : B6407Protocol.ScalarListBound 20000000 := by
   intro u S agrees
   classical
   let low := S.filter (fun P => LowFits u P)
@@ -93,7 +93,7 @@ theorem scalar_list (rest : RemainingScalar) : B6407Protocol.ScalarListBound 200
     (fun P hP => (agrees P (Finset.mem_filter.mp hP).1).1)
     (fun P hP => Nat.le_of_not_gt (Finset.mem_filter.mp hP).2)
   have lower : low.card≤10000000 :=
-    B6407ScalarCases.scalar_of_hardOn (hard_reduction rest) u low
+    B6407ScalarCases.scalar_of_hardOn (hard_reduction rest band1bS) u low
       (fun P hP => agrees P (Finset.mem_filter.mp hP).1)
       (fun P hP => (Finset.mem_filter.mp hP).2)
   have cover : S⊆low∪high := by
@@ -104,13 +104,14 @@ theorem scalar_list (rest : RemainingScalar) : B6407Protocol.ScalarListBound 200
   exact (Finset.card_le_card cover).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add lower upper))
 
 theorem protocol_on_shell (labels : B6407SpatialStationary.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 := by
+    (band1b : B6407HardFactorResidual.Band1bLabels)
+    (scalar : RemainingScalar) (band1bS : B6407HardScalarResidual.Band1bScalar) : ProtocolClaim 6408 78705137 268435456 := by
   have strict : StrictLabels := B6407UniformProtocol.labels_reduction
     (B6407StationaryQuartic.labels_reduction (B6407SpatialStationary.labels_reduction labels))
-  have linear : B6407LinearSplit.HardLinear := B6407HardFactorResidual.of_remaining (B6407Density.labels_reduction strict)
+  have linear : B6407LinearSplit.HardLinear := B6407HardFactorResidual.of_remaining (B6407Density.labels_reduction strict) band1b
   have factors : B6407FactorAssembly.PositiveFactorCount := B6407FactorCases.positive
     (B6407LinearSplit.linear_of_hard linear) B6407QuadraticCase.quadratic
   exact B6407Protocol.protocolClaim6407_of_lineAndList (mcaCap:=18400000000000000000) (listCap:=20000000)
-    (by decide) (by decide) (B6407FactorAssembly.line_bound_of_factors factors) (scalar_list scalar)
+    (by decide) (by decide) (B6407FactorAssembly.line_bound_of_factors factors) (scalar_list scalar band1bS)
 
 end ProximityPrize.SubmissionBinaryLower.B6407ScalarShell

@@ -29,7 +29,7 @@ noncomputable def marginAtWith {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u�
   let H := mixed q f.F
   let lhs :=
     (∑ i,Fintype.card (Seeds (primary f i marks) s q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 8500 s 1677 J (T+s*H))+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 8600 s 1750 J (T+s*H))+
     Fintype.card (ExceptionalRows (Fin (finiteOnes f marks).card) s (J+s) T H (fun _ => 92))+
     gradedCount wY (W f marks-f.WF) (s-1) q (T-H) (J-4) tau h
   let rhs := gradedCount wY (W f marks) s q T J tau h+
@@ -81,15 +81,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def primaryCost (q T H m k : ℕ) : ℤ :=
-  (rankKerD m 4953 : ℤ)*(T+1)-q*localMoment m 4953-
-    ((rankKerD (m-k) 4952:ℤ)*((T:ℤ)-H+1)-q*localMoment (m-k) 4952)
+  (rankKerD m 4850 : ℤ)*(T+1)-q*localMoment m 4850-
+    ((rankKerD (m-k) 4849:ℤ)*((T:ℤ)-H+1)-q*localMoment (m-k) 4849)
 
 def groupedPrimary (q T H n₀ n₁ n₃ nReg nFin : ℕ) : ℤ :=
-  let c := primaryCost q T H 6823 2
-  let a := primaryCost q T H 6823 1
-  2097152*c+(n₀:ℤ)*(primaryCost q T H 6823 0-c)+n₁*(a-c)+
-    n₃*(primaryCost q T H 8500 3-c)+nReg*(primaryCost q T H 8500 2-c)+
-    nFin*(primaryCost q T H 6915 1-a)
+  let c := primaryCost q T H 6850 2
+  let a := primaryCost q T H 6850 1
+  2097152*c+(n₀:ℤ)*(primaryCost q T H 6850 0-c)+n₁*(a-c)+
+    n₃*(primaryCost q T H 8600 3-c)+nReg*(primaryCost q T H 8600 2-c)+
+    nFin*(primaryCost q T H 6942 1-a)
 
 theorem primary_grouped {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (f : Model u₀ u₁ q) (T H : ℕ)
     (cap : ∀ i,f.k i≤3) :
@@ -97,14 +97,14 @@ theorem primary_grouped {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (f : Model 
       groupedPrimary q T H (count f.k 0) (count f.k 1) (count f.k 3)
         (regular f).card (finiteOnes f marks).card := by
   classical
-  let c := primaryCost q T H 6823 2
-  let a := primaryCost q T H 6823 1
+  let c := primaryCost q T H 6850 2
+  let a := primaryCost q T H 6850 1
   have term (i : I) :
       primaryCost q T H (primary f i marks) (f.k i) =
-      c+(if f.k i=0 then primaryCost q T H 6823 0-c else 0)+
-        (if f.k i=1 then a-c else 0)+(if f.k i=3 then primaryCost q T H 8500 3-c else 0)+
-        (if i∈regular f then primaryCost q T H 8500 2-c else 0)+
-        (if i∈finiteOnes f marks then primaryCost q T H 6915 1-a else 0) := by
+      c+(if f.k i=0 then primaryCost q T H 6850 0-c else 0)+
+        (if f.k i=1 then a-c else 0)+(if f.k i=3 then primaryCost q T H 8600 3-c else 0)+
+        (if i∈regular f then primaryCost q T H 8600 2-c else 0)+
+        (if i∈finiteOnes f marks then primaryCost q T H 6942 1-a else 0) := by
     have hi := cap i
     interval_cases k : f.k i <;>
       simp [primary,regular,three,finiteOnes,k,c,a,base,regularDepth,finiteDepth] <;>
@@ -115,29 +115,29 @@ theorem primary_grouped {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (f : Model 
   rfl
 
 private theorem seed_delta (q T H m k : ℕ) (height : H≤T)
-    (p : q*(4953+2*m)≤T+1) (c : q*(4952+2*(m-k))≤T-H+1) :
-    (Fintype.card (Seeds m 4953 q T):ℤ)-Fintype.card (Seeds (m-k) 4952 q (T-H))=
+    (p : q*(4850+2*m)≤T+1) (c : q*(4849+2*(m-k))≤T-H+1) :
+    (Fintype.card (Seeds m 4850 q T):ℤ)-Fintype.card (Seeds (m-k) 4849 q (T-H))=
       primaryCost q T H m k := by
-  have a := seeds_exact m 4953 q T p
-  have b := seeds_exact (m-k) 4952 q (T-H) c
+  have a := seeds_exact m 4850 q T p
+  have b := seeds_exact (m-k) 4849 q (T-H) c
   unfold primaryCost
   zify [height] at a b
   omega
 
 theorem primary_rows_exact_at {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (T H : ℕ) (wide : 25600*q≤T)
+    (f : Model u₀ u₁ q) (T H : ℕ) (wide : 26000*q≤T)
     (height : H≤106*q) (cap : ∀ i,f.k i≤3) :
-    ((∑ i,Fintype.card (Seeds (primary f i marks) 4953 q T):ℕ):ℤ)-
-      ((∑ i,Fintype.card (Seeds (primary f i marks-f.k i) 4952 q (T-H)):ℕ):ℤ)=
+    ((∑ i,Fintype.card (Seeds (primary f i marks) 4850 q T):ℕ):ℤ)-
+      ((∑ i,Fintype.card (Seeds (primary f i marks-f.k i) 4849 q (T-H)):ℕ):ℤ)=
       groupedPrimary q T H (count f.k 0) (count f.k 1) (count f.k 3)
         (regular f).card (finiteOnes f marks).card := by
-  have room (m k : ℕ) (hm : m≤10269) :
-      H≤T ∧ q*(4953+2*m)≤T+1 ∧ q*(4952+2*(m-k))≤T-H+1 := by
+  have room (m k : ℕ) (hm : m≤10442) :
+      H≤T ∧ q*(4850+2*m)≤T+1 ∧ q*(4849+2*(m-k))≤T-H+1 := by
     have sub := Nat.sub_le m k
     rcases hq with rfl|rfl <;> omega
-  have eq (i : I) : (Fintype.card (Seeds (primary f i marks) 4953 q T):ℤ)-
-      Fintype.card (Seeds (primary f i marks-f.k i) 4952 q (T-H))=primaryCost q T H (primary f i marks) (f.k i) := by
-    have upper : primary f i marks≤10269 := by unfold primary; split_ifs <;> decide
+  have eq (i : I) : (Fintype.card (Seeds (primary f i marks) 4850 q T):ℤ)-
+      Fintype.card (Seeds (primary f i marks-f.k i) 4849 q (T-H))=primaryCost q T H (primary f i marks) (f.k i) := by
+    have upper : primary f i marks≤10442 := by unfold primary; split_ifs <;> decide
     obtain ⟨h,p,c⟩ := room (primary f i marks) (f.k i) upper
     exact seed_delta q T H _ _ h p c
   rw [←primary_grouped (marks:=marks) f T H cap]
@@ -146,66 +146,66 @@ theorem primary_rows_exact_at {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq :
 theorem primary_rows_exact {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (H : ℕ) (height : H≤106*q) (cap : ∀ i,f.k i≤3) :
     let T := auxSeed q
-    ((∑ i,Fintype.card (Seeds (primary f i marks) 4953 q T):ℕ):ℤ)-
-      ((∑ i,Fintype.card (Seeds (primary f i marks-f.k i) 4952 q (T-H)):ℕ):ℤ)=
+    ((∑ i,Fintype.card (Seeds (primary f i marks) 4850 q T):ℕ):ℤ)-
+      ((∑ i,Fintype.card (Seeds (primary f i marks-f.k i) 4849 q (T-H)):ℕ):ℤ)=
       groupedPrimary q T H (count f.k 0) (count f.k 1) (count f.k 3)
         (regular f).card (finiteOnes f marks).card :=
   primary_rows_exact_at hq f (auxSeed q) H (Nat.mul_le_mul_right q (by decide)) height cap
 
-private def tailCoefficient (J i : ℕ) := (4953+3*i+1)*(J+4954+9*i)
+private def tailCoefficient (J i : ℕ) := (4850+3*i+1)*(J+4851+9*i)
 
-private theorem tail_head : (∑ i∈Finset.range 92,4*(4953+3*i+1))=1873304 := by decide +kernel
+private theorem tail_head : (∑ i∈Finset.range 92,4*(4850+3*i+1))=1835400 := by decide +kernel
 private theorem tail_spectral (J : ℕ) :
-    (∑ i∈Finset.range 92,tailCoefficient J i)=468326*J+2513618342 := by
-  have step (i : ℕ) : tailCoefficient J i = (4953+3*i+1)*J+tailCoefficient 0 i := by
+    (∑ i∈Finset.range 92,tailCoefficient J i)=458850*J+2415532266 := by
+  have step (i : ℕ) : tailCoefficient J i = (4850+3*i+1)*J+tailCoefficient 0 i := by
     unfold tailCoefficient
     ring
-  have scale : (∑ i∈Finset.range 92,(4953+3*i+1))=468326 := by decide +kernel
-  have base : (∑ i∈Finset.range 92,tailCoefficient 0 i)=2513618342 := by decide +kernel
+  have scale : (∑ i∈Finset.range 92,(4850+3*i+1))=458850 := by decide +kernel
+  have base : (∑ i∈Finset.range 92,tailCoefficient 0 i)=2415532266 := by decide +kernel
   calc
-    _ = ∑ i∈Finset.range 92,((4953+3*i+1)*J+tailCoefficient 0 i) :=
+    _ = ∑ i∈Finset.range 92,((4850+3*i+1)*J+tailCoefficient 0 i) :=
       Finset.sum_congr rfl (fun i _ => step i)
     _ = _ := by rw [Finset.sum_add_distrib,←Finset.sum_mul,scale,base]
 
 /-- The only tail rows in this plan are ninety-two degree-four remainders. -/
 theorem tail_debt_at (n J T H : ℕ) (ht : H≤T) :
-    (Fintype.card (ExceptionalRows (Fin n) 4953 (J+4953) T H (fun _ => 92)):ℤ)-
-      Fintype.card (ExceptionalColumns (Fin n) 4953 (J+4953) T H (fun _ => 92) (fun _ => 4))≤
-      n*(1873304*((T:ℤ)+1)+(468326*(J:ℤ)+2513618342)*H) := by
-  have rr : Fintype.card (ExceptionalRows (Fin n) 4953 (J+4953) T H (fun _ => 92)) =
-      n*(∑ i : Fin 92,(testBox 4953 (J+4953) T H i.val).card) := by
+    (Fintype.card (ExceptionalRows (Fin n) 4850 (J+4850) T H (fun _ => 92)):ℤ)-
+      Fintype.card (ExceptionalColumns (Fin n) 4850 (J+4850) T H (fun _ => 92) (fun _ => 4))≤
+      n*(1835400*((T:ℤ)+1)+(458850*(J:ℤ)+2415532266)*H) := by
+  have rr : Fintype.card (ExceptionalRows (Fin n) 4850 (J+4850) T H (fun _ => 92)) =
+      n*(∑ i : Fin 92,(testBox 4850 (J+4850) T H i.val).card) := by
     simp only [ExceptionalRows,Fintype.card_sigma,Fintype.card_coe,Finset.sum_const,Finset.card_univ,
       Fintype.card_fin,nsmul_eq_mul,Nat.cast_id]
-  have cc : Fintype.card (ExceptionalColumns (Fin n) 4953 (J+4953) T H (fun _ => 92) (fun _ => 4)) =
-      n*(∑ i : Fin 92,(auxBox 4953 (J+4953) T H 4 i.val).card) := by
+  have cc : Fintype.card (ExceptionalColumns (Fin n) 4850 (J+4850) T H (fun _ => 92) (fun _ => 4)) =
+      n*(∑ i : Fin 92,(auxBox 4850 (J+4850) T H 4 i.val).card) := by
     simp only [ExceptionalColumns,Fintype.card_sigma,Fintype.card_coe,Finset.sum_const,Finset.card_univ,
       Fintype.card_fin,nsmul_eq_mul,Nat.cast_id]
   rw [rr,cc]
   simp only [Nat.cast_mul,Nat.cast_sum,←mul_sub,←Finset.sum_sub_distrib]
   apply mul_le_mul_of_nonneg_left _ (Int.natCast_nonneg _)
   have eq (i : Fin 92) :
-      (↑(testBox 4953 (J+4953) T H i.val).card:ℤ)-↑(auxBox 4953 (J+4953) T H 4 i.val).card≤
-      ((4*(4953+3*i.val+1):ℕ):ℤ)*((T:ℤ)+1)+tailCoefficient J i.val*H := by
+      (↑(testBox 4850 (J+4850) T H i.val).card:ℤ)-↑(auxBox 4850 (J+4850) T H 4 i.val).card≤
+      ((4*(4850+3*i.val+1):ℕ):ℤ)*((T:ℤ)+1)+tailCoefficient J i.val*H := by
     unfold testBox auxBox tailCoefficient
     rw [card_box,card_box]
     have h : H≤T+i.val*H := ht.trans (Nat.le_add_right ..)
-    have w : 4≤J+4953+5*i.val := by omega
+    have w : 4≤J+4850+5*i.val := by omega
     push_cast [Nat.cast_sub h,Nat.cast_sub w]
     nlinarith only [show (0:ℤ)≤(i:ℕ)*(H:ℤ) by positivity,show (0:ℤ)≤H by positivity]
   refine (Finset.sum_le_sum (fun i _ => eq i)).trans ?_
   rw [Finset.sum_add_distrib,←Finset.sum_mul,←Finset.sum_mul,←Nat.cast_sum,←Nat.cast_sum]
-  rw [Fin.sum_univ_eq_sum_range (fun i => 4*(4953+3*i+1)) 92,
+  rw [Fin.sum_univ_eq_sum_range (fun i => 4*(4850+3*i+1)) 92,
       Fin.sum_univ_eq_sum_range (tailCoefficient J) 92,tail_head,tail_spectral]
   push_cast
   exact le_rfl
 
 theorem tail_debt (n T H : ℕ) (ht : H≤T) :
-    (Fintype.card (ExceptionalRows (Fin n) 4953 24853 T H (fun _ => 92)):ℤ)-
-      Fintype.card (ExceptionalColumns (Fin n) 4953 24853 T H (fun _ => 92) (fun _ => 4))≤
-      n*(1873304*((T:ℤ)+1)+11833305742*H) := by
-  have h := tail_debt_at n 19900 T H ht
-  rw [show (19900:ℕ)+4953=24853 by decide,
-    show (468326:ℤ)*((19900:ℕ):ℤ)+2513618342=11833305742 by decide] at h
+    (Fintype.card (ExceptionalRows (Fin n) 4850 25250 T H (fun _ => 92)):ℤ)-
+      Fintype.card (ExceptionalColumns (Fin n) 4850 25250 T H (fun _ => 92) (fun _ => 4))≤
+      n*(1835400*((T:ℤ)+1)+11776072266*H) := by
+  have h := tail_debt_at n 20400 T H ht
+  rw [show (20400:ℕ)+4850=25250 by decide,
+    show (458850:ℤ)*((20400:ℕ):ℤ)+2415532266=11776072266 by decide] at h
   exact h
 
 end ProximityPrize.SubmissionBinaryLower.B6407BetaMarked

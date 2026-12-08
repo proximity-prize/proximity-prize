@@ -21,9 +21,9 @@ set_option maxRecDepth 4000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private theorem caps {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (bound : wYZ q f.F≤1755) :
+private theorem caps {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (bound : wYZ q f.F≤1902) :
     testPoly (f.F.coeff 1)≠0 ∧ (testPoly (f.F.coeff 1)).natDegree≤4 ∧
-      ∀ j i,(((testPoly (f.F.coeff 1)).coeff j).coeff i).natDegree≤3510 := by
+      ∀ j i,(((testPoly (f.F.coeff 1)).coeff j).coeff i).natDegree≤3804 := by
   let h := f.F.coeff 1
   have hn : h≠0 := by
     intro e
@@ -38,7 +38,7 @@ private theorem caps {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (boun
     natDegree_mul_le.trans (by rw [natDegree_C,zero_add]; exact f.quartic.le)
   refine ⟨mul_ne_zero (C_ne_zero.mpr he) hn,ord,?_⟩
   intro j i
-  change (((C (h.coeff 4)*h).coeff j).coeff i).natDegree≤3510
+  change (((C (h.coeff 4)*h).coeff j).coeff i).natDegree≤3804
   rw [coeff_C_mul,coeff_mul]
   apply natDegree_sum_le_of_forall_le
   intro pair _
@@ -46,11 +46,11 @@ private theorem caps {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (boun
     (natDegree_Z_le_of_wYZ bound 1 4 pair.1) (natDegree_Z_le_of_wYZ bound 1 j pair.2))
 
 private theorem ark_price {q : ℕ} (hq : q=1 ∨ q=2) :
-    max (3510:ℚ) (B6407HybridP64.arklibBoundPowQ q 4 3510)≤(q*6000000000000000000:ℕ) := by
+    max (3804:ℚ) (B6407HybridP64.arklibBoundPowQ q 4 3804)≤(q*6000000000000000000:ℕ) := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem spatial_labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (lo : 5242874≤f.WF) (hi : f.WF<5872020) (seed : wYZ q f.F≤1755)
+    (lo : 5242874≤f.WF) (hi : f.WF<5872020) (seed : wYZ q f.F≤1902)
     (hs : SpatialStationary f) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
@@ -61,7 +61,7 @@ theorem spatial_labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Mod
   have root z (hz : z∈S) :=
     vanish f lo hi hs z (P z) (Az z) (deg z hz) (many z hz) (agree z hz) (gap z hz)
   have found := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ q qpos (testPoly (f.F.coeff 1))
-    4 3510 ne ord H S P Az deg root many agree bad
+    4 3804 ne ord H S P Az deg root many agree bad
   exact (Nat.cast_le (α:=ℚ)).mp (found.trans (ark_price hq))
 
 private theorem nonzero_slope_eval (F₀ : ContactPoly K)
@@ -161,7 +161,7 @@ local notation "I" => BinaryIRSProfile.Index
 
 def RemainingLabels : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
-    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1755 → mixed q f.F<106*q →
+    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1902 → mixed q f.F<106*q →
     B6407UniformProtocol.Outside f → Stationary f → ¬ SpatialStationary f →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →

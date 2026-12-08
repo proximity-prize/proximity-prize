@@ -148,7 +148,7 @@ def linearPrice (q : ℕ) : ℕ := if q=1 then 8167616324360948337+7000000000000
 def LinearFactorBound : Prop :=
   ∀ (u₀ u₁ : Idx → Fld) (q : ℕ), (q=1 ∨ q=2) → ∀ (F : ContactPoly (Polynomial Fld)),
     Irreducible F → contactDeriv F=0 → F.natDegree=1 →
-    wdeg wY F≤26682281 → (q=2 → wdeg wY F≤13345478) → wYZ q F≤1755 →
+    wdeg wY F≤26680841 → (q=2 → wdeg wY F≤13345478) → wYZ q F≤1902 →
     ∀ (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx),
       (∀ z∈S,(P z).natDegree≤wY) → (∀ z∈S,evalContact (evalZContact F z) (P z)=0) →
       (∀ z∈S,A≤(Az z).card) →
@@ -158,7 +158,7 @@ def LinearFactorBound : Prop :=
 theorem descended_bound (linear : LinearFactorBound)
     (u₀ u₁ : Idx → Fld) {F : ContactPoly (Polynomial Fld)}
     (hD : contactDeriv F = 0) (hFdeg : F.natDegree = 2) (hf1 : F.coeff 1 = 0)
-    (hWF : wdeg wY F ≤ 2 * A * 9 - 1) (hWYZ : wYZ 1 F ≤ 1755)
+    (hWF : wdeg wY F ≤ 2 * A * 9 - 1) (hWYZ : wYZ 1 F ≤ 1902)
     (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx)
     (hP : ∀ z ∈ S, (P z).natDegree ≤ wY)
     (hFvan : ∀ z ∈ S, evalContact (evalZContact F z) (P z) = 0)
@@ -339,9 +339,9 @@ theorem descended_bound (linear : LinearFactorBound)
       exact (wdeg_le_iff wY _ F).mp hWF k j i hnz'
     have hmul := wdeg_mul wY hH_ne hH_ne
     rw [← sq, ← hH_sq] at hmul
-    have hN : 2 * A * 9 - 1 = 26682281 := by norm_num [A]
+    have hN : 2 * A * 9 - 1 = 26680841 := by norm_num [A]
     omega
-  have hH_wYZ : wYZ 2 H ≤ 1755 := wYZ_frobenius_descent hH_sq hWYZ
+  have hH_wYZ : wYZ 2 H ≤ 1902 := wYZ_frobenius_descent hH_sq hWYZ
   -- Lift `S` via `sqrtF` to `SW` with `P_W w := P (w^2)` and `Az_W w := Az (w^2)`!
   let SW : Finset Fld := S.image sqrtF
   let PW : Fld → Polynomial Fld := fun w => P (w ^ 2)
@@ -441,7 +441,7 @@ theorem descended_bound (linear : LinearFactorBound)
     rcases mul_eq_zero.mp ((mul_eq_zero.mp h0).resolve_right hu_ne) with hG | hH1v
     · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hw, by simpa [evalZContact, evalContact, triEval] using hG⟩)
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hw, hH1v⟩)
-  -- `G0` bound: `wdegBi G0 ≤ 13345478 ⇒ deg_Y G0 ≤ 12`, `deg_Z G0 ≤ 1755`!
+  -- `G0` bound: `wdegBi G0 ≤ 13345478 ⇒ deg_Y G0 ≤ 12`, `deg_Z G0 ≤ 1902`!
   have hG0_wdeg : wdeg wY (Polynomial.C G0) ≤ 13345478 := by
     have h1 := wdeg_mul wY (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hH1_irr.ne_zero uH.ne_zero)
     rw [← mul_assoc, hH_eq_prod] at h1; omega
@@ -451,11 +451,11 @@ theorem descended_bound (linear : LinearFactorBound)
     have hle := h2.trans h1
     have hw : wY = 1048575 := rfl
     rw [hw] at hle; omega
-  have hG0_wYZ : wYZ 2 (Polynomial.C G0) ≤ 1755 := by
+  have hG0_wYZ : wYZ 2 (Polynomial.C G0) ≤ 1902 := by
     have h1 := wYZ_mul 2 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hH1_irr.ne_zero uH.ne_zero)
     rw [← mul_assoc, hH_eq_prod] at h1; omega
   have hSW0_card : (SW0.card : ℚ) ≤ (1000000000000 : ℚ) := by
-    have hark := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ 2 (by omega) G0 12 1755 hG0_ne hG0_deg
+    have hark := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ 2 (by omega) G0 12 1902 hG0_ne hG0_deg
       (fun j a => by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) SW0 PW AzW
       (fun w hw => hP (w ^ 2) (hSW_mem w (Finset.mem_filter.mp hw).1))
       (fun w hw => (Finset.mem_filter.mp hw).2)
@@ -469,7 +469,7 @@ theorem descended_bound (linear : LinearFactorBound)
     have h1 := wdeg_mul wY hH1_irr.ne_zero (mul_ne_zero (Polynomial.C_ne_zero.mpr hG0_ne) uH.ne_zero)
     have hEq : H1 * (Polynomial.C G0 * (uH : ContactPoly (Polynomial Fld))) = H := by rw [← hH_eq_prod]; ring
     rw [hEq] at h1; omega
-  have hH1_wYZ : wYZ 2 H1 ≤ 1755 := by
+  have hH1_wYZ : wYZ 2 H1 ≤ 1902 := by
     have h1 := wYZ_mul 2 hH1_irr.ne_zero (mul_ne_zero (Polynomial.C_ne_zero.mpr hG0_ne) uH.ne_zero)
     have hEq : H1 * (Polynomial.C G0 * (uH : ContactPoly (Polynomial Fld))) = H := by rw [← hH_eq_prod]; ring
     rw [hEq] at h1; omega
@@ -482,7 +482,7 @@ theorem descended_bound (linear : LinearFactorBound)
         (fun w hw i => hmatch (w^2) (hSW_mem w (Finset.mem_filter.mp hw).1) i)
         (fun w hw => hbad (w^2) (hSW_mem w (Finset.mem_filter.mp hw).1))
     · have hcd := B6407DerivativeFactor.card_le_of_contactDeriv_ne_zero u₀ u₁ (Or.inr rfl) hH1_irr hH1_deg hH1_wdeg
-        (fun k j i => (natDegree_Z_le_of_wYZ hH1_wYZ k j i).trans (by decide : 1755≤3850)) hDH1 SW1 PW AzW
+        (fun k j i => (natDegree_Z_le_of_wYZ hH1_wYZ k j i).trans (by decide : 1902≤3850)) hDH1 SW1 PW AzW
         (fun w hw => hP (w ^ 2) (hSW_mem w (Finset.mem_filter.mp hw).1))
         (fun w hw => (Finset.mem_filter.mp hw).2)
         (fun w hw => hcard (w ^ 2) (hSW_mem w (Finset.mem_filter.mp hw).1))

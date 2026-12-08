@@ -29,7 +29,7 @@ def HardList : Prop :=
     5*wY≤WF+1 → WF+1<6*wY → (WF:ℚ)/wY<28/5 → resultant (F.coeff 0) (F.coeff 1) 5 4≠0 →
     ∀ (S : Finset (Fld[X])), (∀ P∈S,P.natDegree≤wY) →
       (∀ P∈S,A≤(Finset.univ.filter fun i : Idx => P.eval (BinaryIRSProfile.domain i)=u i).card) →
-      (∀ P∈S,evalContact F P=0) → S.card≤100000
+      (∀ P∈S,evalContact F P=0) → S.card≤151680
 
 def HardListOnAt (cap : ℕ) (accept : (Idx → Fld) → Fld[X] → Prop) : Prop :=
   ∀ (u : Idx → Fld) (F : ContactPoly Fld) (WF : ℕ) (fc : KerDIdx wY WF 1 → Fld),
@@ -41,7 +41,7 @@ def HardListOnAt (cap : ℕ) (accept : (Idx → Fld) → Fld[X] → Prop) : Prop
       (∀ P∈S,evalContact F P=0) → (∀ P∈S,accept u P) → S.card≤cap
 
 abbrev HardListOn (accept : (Idx → Fld) → Fld[X] → Prop) : Prop :=
-  HardListOnAt 100000 accept
+  HardListOnAt 151680 accept
 
 private lemma card_roots_contactDeriv_le {F0 : ContactPoly Fld}
     (hirr : Irreducible F0) (hdeg1 : 1 ≤ F0.natDegree) (hdeg2 : F0.natDegree ≤ 2)
@@ -117,7 +117,7 @@ private lemma card_roots_contactDeriv_le {F0 : ContactPoly Fld}
       · have h1 := wdegBi_le_of_wdeg_coeff hWQ k
         have h2 := wdegBi_ge_natDegree_mul wY (Q.coeff k) hk
         have hle := h2.trans h1
-        have hN : 2 * A * 9 - 1 = 26682281 := by norm_num [A]
+        have hN : 2 * A * 9 - 1 = 26680841 := by norm_num [A]
         have hw : wY = 1048575 := rfl
         rw [hw] at hle; omega
     unfold R_el Polynomial.resultant
@@ -240,7 +240,7 @@ theorem scalar_of_hardOn_at {accept : (Idx → Fld) → Fld[X] → Prop} {cap : 
     have hwBi : wdegBi wY G0 ≤ W0 := by simpa using wdegBi_le_of_wdeg_coeff hwG 0
     have hmul := wdegBi_ge_natDegree_mul wY G0 hG0_ne
     have hle := hmul.trans hwBi
-    have hW0 : W0 = 26682281 := by norm_num [W0, A]
+    have hW0 : W0 = 26680841 := by norm_num [W0, A]
     have hw : wY = 1048575 := rfl
     rw [hw] at hle; omega
   have hfacs1_card : facs1.card ≤ 2 := by
@@ -315,8 +315,8 @@ theorem scalar_of_hardOn_at {accept : (Idx → Fld) → Fld[X] → Prop} {cap : 
       have hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ 51 / 2 := by
         have hwQ : (0 : ℚ) < (wY : ℚ) := by norm_num [wY]
         rw [div_le_div_iff₀ hwQ (by norm_num : (0 : ℚ) < 2)]
-        have h1 : W_F ≤ 26682281 := by simpa [W0, A] using hWF_le
-        have h2 : (W_F : ℚ) ≤ 26682281 := by exact_mod_cast h1
+        have h1 : W_F ≤ 26680841 := by simpa [W0, A] using hWF_le
+        have h2 : (W_F : ℚ) ≤ 26680841 := by exact_mod_cast h1
         norm_num [wY]; linarith
       have hirr_rat : Irreducible (liftCRat (cLiftZ F0)) := irreducible_liftCRat_cLiftZ hirr
       have hdeg_lift : (cLiftZ F0).natDegree = F0.natDegree := cLiftZ_natDegree F0
@@ -354,14 +354,14 @@ theorem scalar_of_hardOn_at {accept : (Idx → Fld) → Fld[X] → Prop} {cap : 
       have hcard_cap : ∀ {d m s : ℕ}, 1 ≤ d → d ≤ 2 → m ≤ 3000 → s ≤ 300 →
           (d * (2 * A * m - 1) + s * (W_F - d * (wY - 1))) / wY ≤ 100000 := by
         intro d m s hd1' hd2' hm3 hs3
-        have hW1 : W_F ≤ 26682281 := by simpa [W0, A] using hWF_le
-        have hnum : d * (2 * A * m - 1) + s * (W_F - d * (wY - 1)) ≤ 2 * (2 * A * 3000) + 300 * 26682281 := by
+        have hW1 : W_F ≤ 26680841 := by simpa [W0, A] using hWF_le
+        have hnum : d * (2 * A * m - 1) + s * (W_F - d * (wY - 1)) ≤ 2 * (2 * A * 3000) + 300 * 26680841 := by
           have h1 : d * (2 * A * m - 1) ≤ 2 * (2 * A * 3000) :=
             Nat.mul_le_mul hd2' ((Nat.sub_le _ _).trans (Nat.mul_le_mul_left (2 * A) hm3))
-          have h2 : s * (W_F - d * (wY - 1)) ≤ 300 * 26682281 :=
+          have h2 : s * (W_F - d * (wY - 1)) ≤ 300 * 26680841 :=
             Nat.mul_le_mul hs3 (by omega)
           omega
-        have hdiv : (2 * (2 * A * 3000) + 300 * 26682281) / wY ≤ 100000 := by norm_num [A, wY]
+        have hdiv : (2 * (2 * A * 3000) + 300 * 26680841) / wY ≤ 100000 := by norm_num [A, wY]
         exact (Nat.div_le_div_right hnum).trans hdiv
       rcases (show F0.natDegree = 1 ∨ F0.natDegree = 2 by omega) with hdF1 | hdF2
       · -- Subcase `dF = 1`:
@@ -475,14 +475,14 @@ theorem scalar_of_hardOn_at {accept : (Idx → Fld) → Fld[X] → Prop} {cap : 
             have hw1 := wdegBi_le_of_wdeg_coeff hWF_le 1
             have h1 := wdegBi_ge_natDegree_mul wY (F0.coeff 1) hf1
             have hle := h1.trans hw1
-            have hW0 : W0 = 26682281 := by norm_num [W0, A]
+            have hW0 : W0 = 26680841 := by norm_num [W0, A]
             have hw : wY = 1048575 := rfl
             rw [hw, hW0] at hle; omega
           have hd2_le25 : (F0.coeff 2).natDegree ≤ 25 := by
             have hw2 := wdegBi_le_of_wdeg_coeff hWF_le 2
             have h1 := wdegBi_ge_natDegree_mul wY (F0.coeff 2) hf2_ne
             have hle := h1.trans hw2
-            have hW0 : W0 = 26682281 := by norm_num [W0, A]
+            have hW0 : W0 = 26680841 := by norm_num [W0, A]
             have hw : wY = 1048575 := rfl
             rw [hw, hW0] at hle; omega
           let TF1 := TF.filter fun P => (F0.coeff 1).eval P = 0
@@ -540,14 +540,14 @@ theorem scalar_of_hardOn_at {accept : (Idx → Fld) → Fld[X] → Prop} {cap : 
                     have hPF := (Finset.mem_filter.mp hP).1
                     have hPT := (Finset.mem_filter.mp hPF).1
                     exact ⟨(hT P hPT).1, (hT P hPT).2, by rw [← hF0_eq]; exact (Finset.mem_filter.mp hPF).2⟩)
-                have hW1 : W_F ≤ 26682281 := by simpa [W0, A] using hWF_le
-                have hnum : 2 * (2 * A * m - 1) + s * (W_F - 2 * (wY - 1)) ≤ 2 * (2 * A * 3000) + 300 * 26682281 := by
+                have hW1 : W_F ≤ 26680841 := by simpa [W0, A] using hWF_le
+                have hnum : 2 * (2 * A * m - 1) + s * (W_F - 2 * (wY - 1)) ≤ 2 * (2 * A * 3000) + 300 * 26680841 := by
                   have h1 : 2 * (2 * A * m - 1) ≤ 2 * (2 * A * 3000) :=
                     Nat.mul_le_mul_left 2 ((Nat.sub_le _ _).trans (Nat.mul_le_mul_left (2 * A) hm3))
-                  have h2 : s * (W_F - 2 * (wY - 1)) ≤ 300 * 26682281 :=
+                  have h2 : s * (W_F - 2 * (wY - 1)) ≤ 300 * 26680841 :=
                     Nat.mul_le_mul hs3 (by omega)
                   omega
-                have hdiv : (2 * (2 * A * 3000) + 300 * 26682281) / wY ≤ 99950 := by norm_num [A, wY]
+                have hdiv : (2 * (2 * A * 3000) + 300 * 26680841) / wY ≤ 99950 := by norm_num [A, wY]
                 exact hcard.trans ((Nat.div_le_div_right hnum).trans hdiv)
               · obtain ⟨rr,g,lo,hi,gl,gu,prof⟩ := recovery
                 let F := cLiftZ F0
@@ -562,19 +562,19 @@ theorem scalar_of_hardOn_at {accept : (Idx → Fld) → Fld[X] → Prop} {cap : 
                   rw [←B6402SeedCoordinates.coord_sum (by decide : 0<wY) c i,←hc,eq,
                     B6402SeedCoordinates.coord_sum (by decide : 0<wY)]
                 have sd : F.natDegree=2 := hdeg_lift.trans hdF2
-                have ww : W_F≤26682281 := by simpa [W0,A] using hWF_le
-                have inputSeed : wYZ 1 F≤1755 := by
+                have ww : W_F≤26680841 := by simpa [W0,A] using hWF_le
+                have inputSeed : wYZ 1 F≤1902 := by
                   rw [eq]
                   apply wYZ_sum_kerDBasisPoly_le (by decide : 0<wY) fc
                   intro e _
                   have grade := B6402Moments.global_grade_le wY W_F 2 (by decide) e
                   unfold B6402SeedCoordinates.grade at grade
-                  have room : W_F/(wY-1)≤1755 := (Nat.div_le_div_right ww).trans
-                    (by decide : 26682281/(wY-1)≤1755)
+                  have room : W_F/(wY-1)≤1902 := (Nat.div_le_div_right ww).trans
+                    (by decide : 26680841/(wY-1)≤1902)
                   simp only [fc,natDegree_C,zero_add,one_mul]
                   clear * - grade room
                   omega
-                have seed : B6402MixedDegree.mixed 1 F≤1757 := by
+                have seed : B6402MixedDegree.mixed 1 F≤1904 := by
                   apply (B6402MixedDegree.at_most_input 1 F).trans
                   rw [sd,one_mul]
                   exact Nat.add_le_add_right inputSeed _
@@ -622,7 +622,7 @@ theorem scalar_of_hardOn {accept : (Idx → Fld) → Fld[X] → Prop} (hard : Ha
     (hT : ∀ P∈T,P.natDegree≤wY ∧
       A≤(Finset.univ.filter fun i : Idx => P.eval (BinaryIRSProfile.domain i)=u i).card)
     (admit : ∀ P∈T,accept u P) : T.card≤10000000 :=
-  (scalar_of_hardOn_at (cap:=100000) le_rfl hard u T hT admit).trans (by decide)
+  (scalar_of_hardOn_at (cap:=151680) (by decide) hard u T hT admit).trans (by decide)
 
 theorem scalar_of_hard (hard : HardList) : B6407Protocol.ScalarListBound 10000000 := by
   have hardOn : HardListOn (fun _ _ => True) := by

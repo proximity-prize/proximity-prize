@@ -23,7 +23,7 @@ theorem withTableB_coord {D : KerD45Data} (S : KerD45Syzygy D) (K : KerD45KData 
     withTableB S K x (tableSlot i) = pointB S K i :=
   overlay_slot tableSlot tableSlot_injective tableSlot_nonzero (pointB S K) x i
 
-def realizedIndex (row : Fin 130) : ℕ := ![917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 976, 977, 978, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 45, 342, 117, 478, 480, 225, 348, 66, 130, 299, 71, 137, 184, 341, 340, 177, 168, 68, 447, 61, 405, 320, 391, 295, 198, 236, 133, 428, 78, 291, 269, 106, 165, 11, 381, 1, 254, 386, 163, 52, 314, 101, 2, 172, 235, 20, 5, 364, 457] row
+def realizedIndex (row : Fin 130) : ℕ := ![917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 917, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 976, 977, 978, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 45, 342, 117, 478, 480, 225, 348, 66, 130, 299, 71, 137, 184, 341, 340, 177, 168, 68, 447, 61, 405, 320, 391, 295, 198, 236, 133, 428, 78, 291, 269, 106, 165, 11, 381, 1, 254, 386, 163, 52, 314, 101, 2, 172, 235, 20, 5, 364, 457] row
 
 private theorem check0 : checkLift tableSlot bRow0 (sourceRow BetaKernel.j0.rows 917) 8388608 1 = true := by decide +kernel
 private theorem check1 : checkLift tableSlot bRow1 (sourceRow BetaKernel.j0.rows 918) 8388608 1 = true := by decide +kernel
@@ -42,7 +42,7 @@ private theorem check13 : checkLift tableSlot bRow13 (sourceRow BetaKernel.j0.ro
 private theorem check14 : checkLift tableSlot bRow14 (sourceRow BetaKernel.j0.rows 931) 8388608 1 = true := by decide +kernel
 private theorem check15 : checkLift tableSlot bRow15 (sourceRow BetaKernel.j0.rows 932) 8388608 1 = true := by decide +kernel
 private theorem check16 : checkLift tableSlot bRow16 (sourceRow BetaKernel.j0.rows 933) 8388608 1 = true := by decide +kernel
-private theorem check17 : checkLift tableSlot bRow17 (sourceRow BetaKernel.j0.rows 934) 8388608 1 = true := by decide +kernel
+private theorem check17 : checkLift tableSlot bRow0 (sourceRow BetaKernel.j0.rows 917) 8388608 1 = true := by decide +kernel
 private theorem check18 : checkLift tableSlot bRow18 (sourceRow BetaKernel.j0.rows 935) 8388608 1 = true := by decide +kernel
 private theorem check19 : checkLift tableSlot bRow19 (sourceRow BetaKernel.j0.rows 936) 8388608 1 = true := by decide +kernel
 private theorem check20 : checkLift tableSlot bRow20 (sourceRow BetaKernel.j0.rows 937) 8388608 1 = true := by decide +kernel
@@ -196,8 +196,8 @@ theorem realizedB (y : Fin 49 → ℚ) (x : ℕ → ℚ)
     exact checkLift_sound tableSlot bRow15 _ 8388608 1 check15 y _ zero slot (sat bRow15 (by simp [bRows]))
   · change (sourceRow BetaKernel.j0.rows 933).Holds (overlay tableSlot y x)
     exact checkLift_sound tableSlot bRow16 _ 8388608 1 check16 y _ zero slot (sat bRow16 (by simp [bRows]))
-  · change (sourceRow BetaKernel.j0.rows 934).Holds (overlay tableSlot y x)
-    exact checkLift_sound tableSlot bRow17 _ 8388608 1 check17 y _ zero slot (sat bRow17 (by simp [bRows]))
+  · change (sourceRow BetaKernel.j0.rows 917).Holds (overlay tableSlot y x)
+    exact checkLift_sound tableSlot bRow0 _ 8388608 1 check17 y _ zero slot (sat bRow0 (by simp [bRows]))
   · change (sourceRow BetaKernel.j0.rows 935).Holds (overlay tableSlot y x)
     exact checkLift_sound tableSlot bRow18 _ 8388608 1 check18 y _ zero slot (sat bRow18 (by simp [bRows]))
   · change (sourceRow BetaKernel.j0.rows 936).Holds (overlay tableSlot y x)

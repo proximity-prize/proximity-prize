@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.ZeroMiddleHybridProfile6407
-import ProximityPrize.SubmissionBinaryLower.MixedHybridEquation6407
+import ProximityPrize.SubmissionBinaryLower.MixedGradedPricedCapture6407
 import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
 import ProximityPrize.SubmissionBinaryLower.GradedShearNativeFactor6407
+import ProximityPrize.SubmissionBinaryLower.B6407CapSound
 set_option Elab.async false
 
 -- merged module ZeroMiddleHybridFamily6407
@@ -17,9 +18,11 @@ open B6402SeedCoordinates B6402PrimarySystem B6402MixedDegree B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalSupport
 open B6407MixedGradedShear B6407NativeLabelAssembly
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
-open B6407HybridP64 (linePow eval_linePow arklibBoundPowQ)
+open B6407HybridP64 (linePow eval_linePow)
 open B6407LabelFibre (exceptional)
-open P64LineOrder
+open B6407MixedTotal (regular three)
+open B6401FactorBound (G_val)
+open P64LineOrder P64Caps.Weighted
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
@@ -62,47 +65,70 @@ private theorem tail_at {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
     exact ⟨L,n,by simpa only [tailDegree,ite_eq_right n1] using cap,
       by simpa only [tailPower,ite_eq_right n1] using eq⟩
 
-private theorem regular_order {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
-    (room : p.s≤p.base+p.r) (i : I) (hi : i∈regularSites f) :
-    2*primaryTest p f i+3*p.s≤resultantOrder (primary p f i) (f.k i) p.s := by
-  obtain ⟨ord,reg⟩ := (Finset.mem_filter.mp hi).2
-  rcases ord with one|two
-  · simp [primaryTest,primary,missed,one,reg,resultantOrder] <;> omega
-  · simp [primaryTest,two,resultantOrder,Nat.mul_comm]
+private theorem tests_zero_b (m s J cap : ℕ) :
+    Fintype.card (B6402RegularSystem.Tests m s 0 J cap)=0 := by
+  simp [B6402RegularSystem.Tests,B6402RegularSystem.Slice]
 
-theorem model_equation {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
+private theorem regular_sum_r0 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (hr : p.r=0)
+    (f : Model u₀ u₁ q) (T H : ℕ) :
+    (∑ r : ↥(regular f),Fintype.card (B6402RegularSystem.Tests (primary p f r.val) p.s p.b p.J (T+p.s*H))) =
+      (∑ i : ↥(regularSites f),Fintype.card (B6402RegularSystem.Tests (primaryTest p f i.val) p.s (missed p f i.val) p.J (T+p.s*H))) := by
+  classical
+  rw [Finset.sum_coe_sort (regular f) (fun i : I => Fintype.card (B6402RegularSystem.Tests (primary p f i) p.s p.b p.J (T+p.s*H)))]
+  rw [Finset.sum_coe_sort (regularSites f) (fun i : I => Fintype.card (B6402RegularSystem.Tests (primaryTest p f i) p.s (missed p f i) p.J (T+p.s*H)))]
+  have sub : regular f ⊆ regularSites f := by
+    intro i hi
+    obtain ⟨_,hk,hreg⟩ := Finset.mem_filter.mp hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,Or.inr hk,hreg⟩
+  calc
+    _ = ∑ i∈regular f,Fintype.card (B6402RegularSystem.Tests (primaryTest p f i) p.s (missed p f i) p.J (T+p.s*H)) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      obtain ⟨_,hk,hreg⟩ := Finset.mem_filter.mp hi
+      have hne : f.k i≠1 := by omega
+      simp [primaryTest,missed,hk,hne,hreg]
+    _ = _ := by
+      apply Finset.sum_subset sub
+      intro i hi hnot
+      obtain ⟨_,h12,hreg⟩ := Finset.mem_filter.mp hi
+      rcases h12 with h1|h2
+      · have hm : missed p f i=0 := by simp [missed,h1,hreg,hr]
+        rw [hm,tests_zero_b]
+      · exact (hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2,hreg⟩)).elim
+
+theorem model_capture_r0 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
     (mid : (f.F.coeff 1).coeff 2=0) (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
-    (hs : 1≤p.s) (hH : mixed q f.F≤q*p.seed) (room : 4≤p.J+p.s) (rroom : p.s≤p.base+p.r)
+    (hs : 1≤p.s) (hH : mixed q f.F≤q*p.seed) (room : 4≤p.J+p.s) (wf : wY-1≤f.WF)
     (test : NativeSurplus p f d) :
     ∃ (Q : BiPoly (Polynomial K)) (E : Finset K),Q≠0 ∧ Q.natDegree≤p.J+4*p.s ∧
       E.card≤2097152*(mixed q f.F) ∧
       (∀ j a,((Q.coeff j).coeff a).natDegree≤q*p.seed+p.s*(mixed q f.F)) ∧
+      weightedSupportDegree Q wY+2*p.b*(regular f).card≤spatialCap p f+p.s*(f.WF-(wY-1)) ∧
+      (∀ i,resultantOrder (primary p f i) (f.k i) p.s≤
+        lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*p.b else 0)) ∧
       ∀ z∉E,∀ (P : K[X]) (fits : Finset I),P.natDegree≤wY → evalContact (evalZContact f.F z) P=0 →
         (∀ i,i∈fits ↔ P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
         spatialCap p f<(∑ i,if i∈fits then 2*primary p f i else 2*missed p f i) →
         BCHKSSubstitutionVanish.triEval Q z P=0 := by
   classical
-  let R := ↥(regularSites f)
+  let R := ↥(regular f)
   let E := ↥(exceptionalSites f)
   let reg : R→I := Subtype.val
   let ex : E→I := Subtype.val
   choose L Ln Lb Lf using fun e : E => tail_at f le_rfl mid e.val e.property
+  have cover (i : I) (hi : i∈regular f) : ∃ r : R,reg r=i ∧ p.b=p.b := ⟨⟨i,hi⟩,rfl,rfl⟩
   have mark (i : I) (n : missed p f i≠0) :
-      (∃ r : R,reg r=i ∧ missed p f (reg r)=missed p f i) ∨
+      (∃ r : R,reg r=i ∧ p.b=missed p f i) ∨
         (∃ e : E,ex e=i ∧ missed p f (ex e)=missed p f i) := by
     rcases missed_site p f i n with r|e
-    · exact Or.inl ⟨⟨i,r⟩,rfl,rfl⟩
+    · obtain ⟨_,h12,hreg⟩ := Finset.mem_filter.mp r
+      rcases h12 with h1|h2
+      · exact (n (by simp [missed,h1,hreg,hr])).elim
+      · have hm : missed p f i=p.b := by simp [missed,h2,hreg]
+        exact Or.inl ⟨⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2,hreg⟩⟩,rfl,hm.symm⟩
     · exact Or.inr ⟨⟨i,e⟩,rfl,rfl⟩
-  have regForm (i : R) : ordinateHom (BinaryIRSProfile.domain i.val)
-      (linePow u₀ u₁ q i.val) (f.F.coeff 1)=
-      monomial 4 (B6402RegularWitness.quartic f.F (BinaryIRSProfile.domain i.val)) := by
-    apply regular_fibre_of_zero_middle (by decide : 0<wY) _ _ f.fc f.F f.eq _ f.slope f.invariant f.quartic.le mid
-    have h := (Finset.mem_filter.mp i.property).2.1
-    have k : 1≤f.k i.val := by omega
-    intro a b small
-    exact f.ord i.val a b (small.trans_le k)
   have budget : (∑ i,Fintype.card (Seeds (primary p f i) p.s q (q*p.seed)))+
-      (∑ i : R,Fintype.card (B6402RegularSystem.Tests (primaryTest p f i.val) p.s (missed p f i.val) p.J
+      (∑ r : R,Fintype.card (B6402RegularSystem.Tests (primary p f r.val) p.s p.b p.J
         (q*p.seed+p.s*(mixed q f.F))))+
       Fintype.card (ExceptionalRows E p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e => missed p f e.val))+
       Fintype.card (GradedSlots wY (spatialCap p f-wdeg wY f.F) (p.s-1) q (q*p.seed-mixed q f.F) (p.J-4)
@@ -111,64 +137,24 @@ theorem model_equation {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ 
       (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (p.s-1) q (q*p.seed-mixed q f.F)))+
       Fintype.card (ExceptionalColumns E p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e => missed p f e.val)
         (fun e => tailDegree f e.val)) := by
-    rw [f.fw]
+    rw [regular_sum_r0 p hr f (q*p.seed) (mixed q f.F),f.fw]
     exact test
   have cap := (factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).1
-  obtain ⟨Q,drop,qn,qd,loss,seed,capture⟩ := interpolate_hybrid
-    (w:=wY) (W:=spatialCap p f) (s:=p.s) (T:=q*p.seed) (H:=mixed q f.F) (J:=p.J) (JB:=p.J+p.s)
+  obtain ⟨Q,drop,qn,qd,loss,seed,wt,ord,capture⟩ := interpolate_cleared
+    (w:=wY) (W:=spatialCap p f) (WF:=f.WF) (s:=p.s) (T:=q*p.seed) (H:=mixed q f.F) (J:=p.J) (JB:=p.J+p.s)
     (by decide) hs hH (Or.inr le_rfl) BinaryIRSProfile.domain (linePow u₀ u₁ q) reg ex
-    f.k (primary p f) (missed p f) (fun r => missed p f r.val) (fun r => primaryTest p f r.val)
-    (fun e => missed p f e.val) (fun e => tailPower f e.val) mark f.fc f.F f.eq le_rfl f.irreducible
-    f.slope f.invariant f.quartic f.ord f.degree f.lifted f.exactOrd (B6407HybridP64.linePow_natDegree_le u₀ u₁ q)
-    d red.1 red.2.1 cap (fun r => regular_order p f rroom r.val r.property) regForm
-    (fun r => (Finset.mem_filter.mp r.property).2.2) L (fun e => tailDegree f e.val)
+    (regular f) p.b f.k (primary p f) (missed p f) (fun _ => p.b) (fun e => missed p f e.val)
+    (fun e => tailPower f e.val) cover mark f.fc f.F f.eq le_rfl f.irreducible
+    f.slope f.invariant f.fw.le wf f.quartic f.ord f.degree f.lifted f.exactOrd
+    (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) d red.1 red.2.1 cap
+    (fun r => (Finset.mem_filter.mp r.property).2.1) (fun r => (Finset.mem_filter.mp r.property).2.2)
+    L (fun e => tailDegree f e.val)
     (fun e => (show tailDegree f e.val≤4 by unfold tailDegree; split_ifs <;> decide).trans room)
     Ln (fun e => by unfold tailPower; split_ifs <;> decide) Lb Lf budget
   have card : Fintype.card R≤2097152 := by
     rw [Fintype.card_coe]
     exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
-  exact ⟨Q,drop,qn,qd,loss.trans (Nat.mul_le_mul_right _ card),seed,capture⟩
-
-/-- One native mixed auxiliary pays the whole retained family when its
-actual slot test holds. The numerical quote includes both seed powers. -/
-theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
-    (window : ResidualWindow f) (mid : (f.F.coeff 1).coeff 2=0)
-    (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
-    (hs : 1≤p.s) (hseed : 106≤p.seed) (room : 4≤p.J+p.s) (rroom : p.s≤p.base+p.r)
-    (p0 : 0<p.base) (budget : ℕ)
-    (paidQuote : max ((q*p.seed+p.s*(106*q):ℕ):ℚ)
-      (arklibBoundPowQ q (p.J+4*p.s) (q*p.seed+p.s*(106*q)))≤(budget:ℚ))
-    (roomBudget : 2097152*(106*q)+budget≤available f-500000000*q-escapeReserve q-denominatorReserve q)
-    (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
-    (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (test : NativeSurplus p f d) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) := by
-  classical
-  have hH : mixed q f.F≤q*p.seed :=
-    window.height.le.trans (by simpa only [Nat.mul_comm 106 q] using Nat.mul_le_mul_left q hseed)
-  obtain ⟨Q,E,qn,qd,loss,seed,capture⟩ := model_equation p f mid d red hs hH room rroom test
-  have zcap (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤q*p.seed+p.s*(106*q) :=
-    (seed j a).trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ window.height.le) _)
-  have root (z : K) (hz : z∈S) (he : z∉E) : BCHKSSubstitutionVanish.triEval Q z (P z)=0 := by
-    obtain ⟨b⟩ := native z hz
-    have pd : (P z).natDegree≤wY := b.message ▸ b.D.hPdeg
-    have eq : evalContact (evalZContact f.F z) (P z)=0 := by
-      rw [←b.message,←b.contact]
-      unfold B6407Table4Common.KerD45Data.F
-      exact b.D.hFvan
-    have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
-      rw [eval_linePow,←b.fitSet,b.fullFits,b.message,b.received]
-    exact capture z he (P z) (Az z) pd eq fit (native_load p p0 b)
-  have tk : SliceTicket u₀ u₁ q (S\E) P Az budget :=
-    SliceTicket.ordinary Q (p.J+4*p.s) (q*p.seed+p.s*(106*q)) qn qd zcap
-      (fun z hz => root z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2) paidQuote
-  refine ⟨E,1,fun _ => S\E,fun _ => budget,fun _ => Finset.sdiff_subset,?_,fun _ => tk,?_⟩
-  · intro z hz
-    by_cases en : z∈E
-    · exact Finset.mem_union_left _ en
-    · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,en⟩⟩)
-  · rw [Fin.sum_univ_one]
-    exact (Nat.add_le_add_right (loss.trans (Nat.mul_le_mul_left 2097152 window.height.le)) _).trans roomBudget
+  exact ⟨Q,drop,qn,qd,loss.trans (Nat.mul_le_mul_right _ card),seed,wt,ord,capture⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 
@@ -181,54 +167,111 @@ set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6402HardFactor B6407NativeLabelAssembly B6407GradedShear
-open B6407HybridP64 (arklibBoundPowQ)
+open B6401Params (wY)
+open B6401ContactKerD B6401QuotInterp B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly B6407GradedShear B6407IntFarkas
+open B6407HybridP64 (linePow eval_linePow)
+open B6407MixedTotal (regular three)
+open B6401FactorBound (G_val)
+open P64LineOrder P64Caps.Weighted
+open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-abbrev plan13 : Plan := ⟨2129,521,180,5642,857,76544720,0,79,315⟩
-abbrev plan16 : Plan := ⟨2304,765,259,5966,0,65485680,55,89,454⟩
-abbrev priceBudget (q : ℕ) := 5999999900000000000*q
+abbrev plan13 : Plan := ⟨9600,2760,1080,24735,0,979000000,0,348,720⟩
+abbrev plan16 : Plan := plan13
+abbrev priceWeight : ℕ := 37726535039
+abbrev priceGap : ℕ := 104967239
+abbrev priceSeed (q : ℕ) := 979292560*q
+abbrev priceBudget (q : ℕ) := 5999999000000000000*q
 
-private theorem quote13 (q : ℕ) (hq : q=1 ∨ q=2) :
-    max ((q*plan13.seed+plan13.s*(106*q):ℕ):ℚ)
-      (arklibBoundPowQ q (plan13.J+4*plan13.s) (q*plan13.seed+plan13.s*(106*q)))≤priceBudget q := by
-  rcases hq with rfl|rfl <;> decide +kernel
+def priceWitness (q : ℕ) : CapWitness :=
+  {useP64:=true,h0:=604,q_aux:=5976467923,slack:=404,P0:=234,M0:=433460,
+   Cd:=6121465328,Ch:=5976611838*q,c1Bkt:=0,c0Bkt:=0}
 
-private theorem quote16 (q : ℕ) (hq : q=1 ∨ q=2) :
-    max ((q*plan16.seed+plan16.s*(106*q):ℕ):ℚ)
-      (arklibBoundPowQ q (plan16.J+4*plan16.s) (q*plan16.seed+plan16.s*(106*q)))≤priceBudget q := by
+theorem priced_check (q : ℕ) (hq : q=1 ∨ q=2) :
+    Binary6407NativeCaps.allowance 8520 (plan13.J+4*plan13.s) priceWeight priceGap q (priceSeed q)
+      (priceBudget q) (priceWitness q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem room_budget {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
     2097152*(106*q)+priceBudget q≤available f-500000000*q-escapeReserve q-denominatorReserve q := by
   unfold available escapeReserve denominatorReserve
   simp only [priceBudget]
-  split_ifs <;> omega
+  omega
 
 theorem plan13_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (mid : (f.F.coeff 1).coeff 2=0)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
+    (cap : ∀ i,f.k i≤3) (hi : f.WF≤5540540)
+    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤65399)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
-    (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) (test : NativeSurplus plan13 f d) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) :=
-  payment_of_native_surplus plan13 f window mid d red (by decide) (by decide) (by decide) (by decide) (by decide)
-    (priceBudget q) (quote13 q hq) (room_budget f) S P Az native test
+    (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
+    (test : NativeSurplus plan13 f d) :
+    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) := by
+  classical
+  have ht : mixed q f.F≤106*q := window.height.le
+  have hH : mixed q f.F≤q*plan13.seed :=
+    ht.trans (by simpa only [Nat.mul_comm 106 q] using Nat.mul_le_mul_left q (by decide : 106≤plan13.seed))
+  have wf : wY-1≤f.WF := (by decide : wY-1≤5242874).trans window.lower
+  obtain ⟨Q,E,qn,qd,loss,seed,wt,ord,capture⟩ := model_capture_r0 plan13 rfl f mid d red
+    (by decide) hH (by decide) wf test
+  have qw : weightedSupportDegree Q wY≤priceWeight :=
+    cleaned_weight_zm plan13 rfl rfl rfl rfl rfl rfl rfl f cap hi alphabet wt
+  have zc (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤priceSeed q := by
+    have h1 := seed j a
+    have h2 : q*plan13.seed+plan13.s*(mixed q f.F)≤priceSeed q := by
+      simp only [plan13,priceSeed]
+      omega
+    exact h1.trans h2
+  have root (z : K) (hz : z∈S) (he : z∉E) : BCHKSSubstitutionVanish.triEval Q z (P z)=0 := by
+    obtain ⟨b⟩ := native z hz
+    have pd : (P z).natDegree≤wY := b.message ▸ b.D.hPdeg
+    have eq : evalContact (evalZContact f.F z) (P z)=0 := by
+      rw [←b.message,←b.contact]
+      unfold B6407Table4Common.KerD45Data.F
+      exact b.D.hFvan
+    have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
+      rw [eval_linePow,←b.fitSet,b.fullFits,b.message,b.received]
+    exact capture z he (P z) (Az z) pd eq fit (native_load plan13 (by decide) b)
+  have deficit (z : K) (hz : z∈S) :
+      (weightedSupportDegree Q wY:ℤ)-
+        (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
+        2*(8520:ℤ)*((Az z).card-1482269)≤priceGap := by
+    obtain ⟨b⟩ := native z hz
+    exact cleaned_deficit_zm plan13 rfl rfl rfl rfl rfl rfl rfl f cap _ f.WF _ _ _ _
+      wt wf alphabet (gap z hz) (B6407BetaMarked.charge_identity b cap)
+      (order_sum_zm plan13 rfl rfl rfl rfl rfl b cap
+        (fun i => lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)) ord)
+  have tk : SliceTicket u₀ u₁ q (S\E) P Az (priceBudget q) :=
+    SliceTicket.lineOrder Q 8520 (plan13.J+4*plan13.s) (priceSeed q) priceWeight priceGap
+      (priceWitness q) (priced_check q hq) qn qd zc qw
+      (fun z hz => root z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
+      (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
+  refine ⟨E,1,fun _ => S\E,fun _ => priceBudget q,fun _ => Finset.sdiff_subset,?_,fun _ => tk,?_⟩
+  · intro z hz
+    by_cases en : z∈E
+    · exact Finset.mem_union_left _ en
+    · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,en⟩⟩)
+  · rw [Fin.sum_univ_one]
+    exact (Nat.add_le_add_right (loss.trans (Nat.mul_le_mul_left 2097152 ht)) _).trans (room_budget f)
 
 theorem plan16_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (mid : (f.F.coeff 1).coeff 2=0)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
+    (cap : ∀ i,f.k i≤3) (hi : f.WF≤5540540)
+    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤65399)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
-    (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) (test : NativeSurplus plan16 f d) :
+    (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
+    (test : NativeSurplus plan16 f d) :
     FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) :=
-  payment_of_native_surplus plan16 f window mid d red (by decide) (by decide) (by decide) (by decide) (by decide)
-    (priceBudget q) (quote16 q hq) (room_budget f) S P Az native test
+  plan13_payment hq f window mid d red cap hi alphabet S P Az native gap test
 
 attribute [local irreducible] NativeSurplus
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 

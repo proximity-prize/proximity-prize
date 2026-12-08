@@ -214,7 +214,7 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
   have base2 : alphaNonzeroCross.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
   have base3 : alphaNonzeroCross.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
   have base4 : alphaNonzeroCross.Predicate4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤29999
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤32999
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
   have base5 : alphaNonzeroCross.Predicate5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874

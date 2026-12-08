@@ -22,7 +22,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def UpperUniform {u : I→K} (f : Model u (fun _=>0) 1) : Prop :=
-  5511879≤f.WF ∧ ∀ i,f.k i=2
+  5513100≤f.WF ∧ ∀ i,f.k i=2
 
 private theorem constant_height {u : I→K} (F₀ : ContactPoly K) (f : Model u (fun _=>0) 1)
     (lift : f.F=cLiftZ F₀) : mixed 0 f.F=0 := by
@@ -137,7 +137,7 @@ def RemainingScalar : Prop :=
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 → B6407UniformProtocol.Outside f → ¬ B6407SpatialStationary.SpatialStationary f →
     B6407ScalarShell.SmallAlphabet F₀ f → ¬B6407RegularMissProtocol.UniformEven F₀ f → ¬UpperUniform f →
     ∀ (S : Finset (K[X])) (anchor : K[X]),
-      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤578 →
+      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤660 →
       (∀ P∈S,P.natDegree≤wY) → (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,B6407ScalarShell.LowFits u P) →
       (∀ P∈S,evalContact F₀ P=0) → (∀ P∈S,G_val f.WF f.k (fits u P)<20972) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (fits u P)) → False
@@ -151,7 +151,8 @@ theorem scalar_reduction (rest : RemainingScalar) : B6407RegularMissProtocol.Rem
       shell roots gap dense
 
 theorem protocol_outside_uniform_tickets (labels : B6407LabelAlphabet.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
-  B6407RegularMissProtocol.protocol_outside_uniform_even labels (scalar_reduction scalar)
+    (band1b : B6407HardFactorResidual.Band1bLabels)
+    (scalar : RemainingScalar) (band1bS : B6407HardScalarResidual.Band1bScalar) : ProtocolClaim 6408 78705137 268435456 :=
+  B6407RegularMissProtocol.protocol_outside_uniform_even labels band1b (scalar_reduction scalar) band1bS
 
 end ProximityPrize.SubmissionBinaryLower.B6407UniformUpperScalar

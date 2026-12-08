@@ -38,8 +38,8 @@ theorem holds6 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(1 : ℚ)) 
   norm_num [row6, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row7 : Row := ⟨(.node 1482349 (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero))) (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero)))), .le⟩
-theorem holds7 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x 11)) + ((-(2097152 : ℚ)) * (x 12)) + ((-(2097152 : ℚ)) * (x 13)) + ((-(2097152 : ℚ)) * (x 14))) ≤ (-(1482349 : ℚ)))) : row7.Holds x := by
+def row7 : Row := ⟨(.node 1482269 (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero))) (.node 0 (.node 0 .zero (.node (-2097152) .zero .zero)) (.node 0 .zero (.node (-2097152) .zero .zero)))), .le⟩
+theorem holds7 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x 11)) + ((-(2097152 : ℚ)) * (x 12)) + ((-(2097152 : ℚ)) * (x 13)) + ((-(2097152 : ℚ)) * (x 14))) ≤ (-(1482269 : ℚ)))) : row7.Holds x := by
   norm_num [row7, Row.Holds, Form.eval, one]
   linarith only [h]
 
@@ -108,8 +108,8 @@ theorem holds20 (x : ℕ → ℚ) (one : x 0=1) (h : ((((x 1) + ((2097152 : ℚ)
   norm_num [row20, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row21 : Row := ⟨(.node (-5538540) (.node 1 .zero .zero) .zero), .le⟩
-theorem holds21 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 1) ≤ (5538540 : ℚ))) : row21.Holds x := by
+def row21 : Row := ⟨(.node (-5540540) (.node 1 .zero .zero) .zero), .le⟩
+theorem holds21 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 1) ≤ (5540540 : ℚ))) : row21.Holds x := by
   norm_num [row21, Row.Holds, Form.eval, one]
   linarith only [h]
 
@@ -148,8 +148,8 @@ theorem holds28 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 4) ≥ (0 : ℚ))) : ro
   norm_num [row28, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row29 : Row := ⟨(.node (-29999) (.node 0 .zero (.node 1 .zero .zero)) (.node 0 (.node 3 .zero .zero) .zero)), .le⟩
-theorem holds29 (x : ℕ → ℚ) (one : x 0=1) (h : (((x 5) + ((3 : ℚ) * (x 4))) ≤ (29999 : ℚ))) : row29.Holds x := by
+def row29 : Row := ⟨(.node (-32999) (.node 0 .zero (.node 1 .zero .zero)) (.node 0 (.node 3 .zero .zero) .zero)), .le⟩
+theorem holds29 (x : ℕ → ℚ) (one : x 0=1) (h : (((x 5) + ((3 : ℚ) * (x 4))) ≤ (32999 : ℚ))) : row29.Holds x := by
   norm_num [row29, Row.Holds, Form.eval, one]
   linarith only [h]
 
@@ -178,13 +178,13 @@ theorem holds34 (x : ℕ → ℚ) (one : x 0=1) (h : (((2097152 : ℚ) * ((x 11)
   norm_num [row34, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row35 : Row := ⟨(.node 356161991 (.node 0 (.node (-214) .zero .zero) (.node (-214) .zero .zero)) (.node (-214) (.node 938 .zero .zero) .zero)), .lt⟩
-theorem holds35 (x : ℕ → ℚ) (one : x 0=1) (h : (((356161991 : ℚ) + ((-(214 : ℚ)) * (x 2)) + ((-(214 : ℚ)) * (x 3)) + ((938 : ℚ) * (x 4)) + ((-(214 : ℚ)) * (x 5))) < (0 : ℚ))) : row35.Holds x := by
+def row35 : Row := ⟨(.node 211413319 (.node 0 (.node (-160) .zero .zero) (.node (-160) .zero .zero)) (.node (-160) (.node 1940 .zero .zero) .zero)), .lt⟩
+theorem holds35 (x : ℕ → ℚ) (one : x 0=1) (h : (((211413319 : ℚ) + ((-(160 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 3)) + ((1940 : ℚ) * (x 4)) + ((-(160 : ℚ)) * (x 5))) < (0 : ℚ))) : row35.Holds x := by
   norm_num [row35, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row36 : Row := ⟨(.node 361404866 (.node (-1) (.node (-214) .zero .zero) (.node (-214) .zero .zero)) (.node (-214) (.node 938 .zero .zero) .zero)), .lt⟩
-theorem holds36 (x : ℕ → ℚ) (one : x 0=1) (h : (((361404866 : ℚ) + ((-(1 : ℚ)) * (x 1)) + ((-(214 : ℚ)) * (x 2)) + ((-(214 : ℚ)) * (x 3)) + ((938 : ℚ) * (x 4)) + ((-(214 : ℚ)) * (x 5))) < (0 : ℚ))) : row36.Holds x := by
+def row36 : Row := ⟨(.node 216656194 (.node (-1) (.node (-160) .zero .zero) (.node (-160) .zero .zero)) (.node (-160) (.node 1940 .zero .zero) .zero)), .lt⟩
+theorem holds36 (x : ℕ → ℚ) (one : x 0=1) (h : (((216656194 : ℚ) + ((-(1 : ℚ)) * (x 1)) + ((-(160 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 3)) + ((1940 : ℚ) * (x 4)) + ((-(160 : ℚ)) * (x 5))) < (0 : ℚ))) : row36.Holds x := by
   norm_num [row36, Row.Holds, Form.eval, one]
   linarith only [h]
 
@@ -223,23 +223,23 @@ theorem holds43 (x : ℕ → ℚ) (one : x 0=1) (h : (((0 : ℚ) + ((-(8388608 :
   norm_num [row43, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row44 : Row := ⟨(.node (-978644384432373122594) (.node 177531383717975 (.node 243873668698644 .zero .zero) (.node 3114141268 .zero .zero)) (.node 487866514646810 (.node (-167009307299242) .zero .zero) .zero)), .le⟩
-theorem holds44 (x : ℕ → ℚ) (one : x 0=1) (h : (((-(978644384432373122594 : ℚ)) + ((177531383717975 : ℚ) * (x 1)) + ((487866514646810 : ℚ) * (x 2)) + ((243873668698644 : ℚ) * (x 3)) + ((-(167009307299242 : ℚ)) * (x 4)) + ((3114141268 : ℚ) * (x 5))) ≤ (0 : ℚ))) : row44.Holds x := by
+def row44 : Row := ⟨(.node (-23877947191765590325652) (.node 4330922814895838 (.node 5962028001004356 .zero .zero) (.node 4708424560 .zero .zero)) (.node 11926129281111996 (.node (-3794857713416986) .zero .zero) .zero)), .le⟩
+theorem holds44 (x : ℕ → ℚ) (one : x 0=1) (h : (((-(23877947191765590325652 : ℚ)) + ((4330922814895838 : ℚ) * (x 1)) + ((11926129281111996 : ℚ) * (x 2)) + ((5962028001004356 : ℚ) * (x 3)) + ((-(3794857713416986 : ℚ)) * (x 4)) + ((4708424560 : ℚ) * (x 5))) ≤ (0 : ℚ))) : row44.Holds x := by
   norm_num [row44, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row45 : Row := ⟨(.node (-244658530062681084636) (.node 44382788527583 (.node 60969174331867 .zero .zero) (.node 1614543223 .zero .zero)) (.node 121967306928667 (.node (-41737228304258) .zero .zero) .zero)), .le⟩
-theorem holds45 (x : ℕ → ℚ) (one : x 0=1) (h : (((-(978634120250724338544 : ℚ)) + ((177531154110332 : ℚ) * (x 1)) + ((487869227714668 : ℚ) * (x 2)) + ((243876697327468 : ℚ) * (x 3)) + ((-(166948913217032 : ℚ)) * (x 4)) + ((6458172892 : ℚ) * (x 5))) ≤ (0 : ℚ))) : row45.Holds x := by
+def row45 : Row := ⟨(.node (-23877913270984148265738) (.node 4330922377470696 (.node 5962031793057234 .zero .zero) (.node 9102643680 .zero .zero)) (.node 11926132470788754 (.node (-3794681763687052) .zero .zero) .zero)), .le⟩
+theorem holds45 (x : ℕ → ℚ) (one : x 0=1) (h : (((-(23877913270984148265738 : ℚ)) + ((4330922377470696 : ℚ) * (x 1)) + ((11926132470788754 : ℚ) * (x 2)) + ((5962031793057234 : ℚ) * (x 3)) + ((-(3794681763687052 : ℚ)) * (x 4)) + ((9102643680 : ℚ) * (x 5))) ≤ (0 : ℚ))) : row45.Holds x := by
   norm_num [row45, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row46 : Row := ⟨(.node (-1957288756333226740818) (.node 355062765162607 (.node 487747334274488 .zero .zero) (.node 6228282536 .zero .zero)) (.node 975733023046454 (.node (-334018612459906) .zero .zero) .zero)), .le⟩
-theorem holds46 (x : ℕ → ℚ) (one : x 0=1) (h : (((-(1957288756333226740818 : ℚ)) + ((355062765162607 : ℚ) * (x 1)) + ((975733023046454 : ℚ) * (x 2)) + ((487747334274488 : ℚ) * (x 3)) + ((-(334018612459906 : ℚ)) * (x 4)) + ((6228282536 : ℚ) * (x 5))) ≤ (0 : ℚ))) : row46.Holds x := by
+def row46 : Row := ⟨(.node (-47755894359653189923270) (.node 8661845625460734 (.node 11924055996046670 .zero .zero) (.node 9416849120 .zero .zero)) (.node 23852258550297830 (.node (-7589715423039108) .zero .zero) .zero)), .le⟩
+theorem holds46 (x : ℕ → ℚ) (one : x 0=1) (h : (((-(47755894359653189923270 : ℚ)) + ((8661845625460734 : ℚ) * (x 1)) + ((23852258550297830 : ℚ) * (x 2)) + ((11924055996046670 : ℚ) * (x 3)) + ((-(7589715423039108 : ℚ)) * (x 4)) + ((9416849120 : ℚ) * (x 5))) ≤ (0 : ℚ))) : row46.Holds x := by
   norm_num [row46, Row.Holds, Form.eval, one]
   linarith only [h]
 
-def row47 : Row := ⟨(.node (-1957268227969929172718) (.node 355062305947321 (.node 487753391532136 .zero .zero) (.node 12916345784 .zero .zero)) (.node 975738449182170 (.node (-333897824295486) .zero .zero) .zero)), .le⟩
-theorem holds47 (x : ℕ → ℚ) (one : x 0=1) (h : (((-(1957268227969929172718 : ℚ)) + ((355062305947321 : ℚ) * (x 1)) + ((975738449182170 : ℚ) * (x 2)) + ((487753391532136 : ℚ) * (x 3)) + ((-(333897824295486 : ℚ)) * (x 4)) + ((12916345784 : ℚ) * (x 5))) ≤ (0 : ℚ))) : row47.Holds x := by
+def row47 : Row := ⟨(.node (-47755826518090305803442) (.node 8661844750610450 (.node 11924063580152426 .zero .zero) (.node 18205287360 .zero .zero)) (.node 23852264929651346 (.node (-7589363523579240) .zero .zero) .zero)), .le⟩
+theorem holds47 (x : ℕ → ℚ) (one : x 0=1) (h : (((-(47755826518090305803442 : ℚ)) + ((8661844750610450 : ℚ) * (x 1)) + ((23852264929651346 : ℚ) * (x 2)) + ((11924063580152426 : ℚ) * (x 3)) + ((-(7589363523579240 : ℚ)) * (x 4)) + ((18205287360 : ℚ) * (x 5))) ≤ (0 : ℚ))) : row47.Holds x := by
   norm_num [row47, Row.Holds, Form.eval, one]
   linarith only [h]
 
@@ -309,8 +309,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h19 : row19.Holds x)
     (h20 : row20.Holds x)
     : False := by
-  apply positive_constant x one 34806664671678 (by decide)
-  apply checked_nonpos inputs (fun j => j < 21) weights (.node 34806664671678 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 34806468937678 (by decide)
+  apply checked_nonpos inputs (fun j => j < 21) weights (.node 34806468937678 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -363,8 +363,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h19 : row19.Holds x)
     (h20 : row20.Holds x)
     : False := by
-  apply positive_constant x one 2457420312990 (by decide)
-  apply checked_nonpos inputs (fun j => j < 21) weights (.node 2457420312990 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2454372446990 (by decide)
+  apply checked_nonpos inputs (fun j => j < 21) weights (.node 2454372446990 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -393,7 +393,7 @@ end b1_native
 
 namespace b3_0
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row35]
-private def weights : Weights := [(0,107),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,80),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -409,8 +409,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row35.Holds x)
     : False := by
-  apply positive_constant x one 188816987 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816987 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815559 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815559 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -431,7 +431,7 @@ end b3_0
 
 namespace b3_1
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row36]
-private def weights : Weights := [(0,106),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,79),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -447,8 +447,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row36.Holds x)
     : False := by
-  apply positive_constant x one 188816988 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816988 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815560 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815560 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -469,7 +469,7 @@ end b3_1
 
 namespace b3_2
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row12,row43,row17,row26,row32,row33,row18,row19,row44]
-private def weights : Weights := [(0,4259191444109356763640),(1,515065461975872456686),(2,62042862090452992),(3,4473704897309843729263099904),(4,11451594559558450979799040000),(5,1951976345379281417011200000),(6,975988172689640708505600000),(7,682568225834277330625),(8,1303084794774529449375),(9,682568225834277330625),(10,310258284470126059375),(11,310258284470126059375),(12,8848959432386075757117440000),(13,3578623299862015931187200000),(14,-5460545806674218645000),(15,-4343615982581764831250),(16,3327317076801589608448),(17,-3536947816055727718400),(18,19922944)]
+private def weights : Weights := [(0,52196107839612694832312),(1,6408772104544491978782),(2,46902839418552320),(3,60404953160356466413866582016),(4,139682266611847438660114841600),(5,23809477263383086135246848000),(6,11904738631691543067623424000),(7,8325711882820572773225),(8,15894540867202911657975),(9,8325711882820572773225),(10,3784414492191169442375),(11,3784414492191169442375),(12,107936296927336657146452377600),(13,43650708316202324581285888000),(14,-66605695062564582185800),(15,-52981802890676372193250),(16,37802368856187330363392),(17,-43142366354746073153536),(18,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -491,8 +491,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row44.Holds x)
     : False := by
-  apply positive_constant x one 87302733944251292090202639 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 87302733944251292090202639 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 1028317785787813901915424231 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1028317785787813901915424231 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -519,7 +519,7 @@ end b3_2
 
 namespace b3_3
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row12,row43,row17,row26,row32,row33,row18,row19,row45]
-private def weights : Weights := [(0,1064813139681541205048),(1,128782854732782291198),(2,32166454217408512),(3,1119053359597551794358583296),(4,2862894937201135437689651200),(5,487993455204738995060736000),(6,243996727602369497530368000),(7,170641835761137928825),(8,325770777362172409575),(9,170641835761137928825),(10,77564470800517240375),(11,77564470800517240375),(12,2212236996928150110942003200),(13,894654667875354824278016000),(14,-1365134686089103430600),(15,-1085902591207241365250),(16,831528462220947095552),(17,-884235810398878564352),(18,19922944)]
+private def weights : Weights := [(0,13049036585173352508072),(1,1602203807539713802362),(2,22668932536074240),(3,15102153692272601644692144128),(4,34920563125969003926572236800),(5,5952368714653807487483904000),(6,2976184357326903743741952000),(7,2081427760479986901675),(8,3973634815461793175925),(9,2081427760479986901675),(10,946103527490903137125),(11,946103527490903137125),(12,26984071506430593943260364800),(13,10912675976865313727053824000),(14,-16651422083839895213400),(15,-13245449384872643919750),(16,9450154034469796315136),(17,-10785590499336942256128),(18,2490368)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -541,8 +541,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row45.Holds x)
     : False := by
-  apply positive_constant x one 21870474242245562472543191 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 21870474242245562472543191 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 257157889731412722573622341 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 257157889731412722573622341 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -569,7 +569,7 @@ end b3_3
 
 namespace b3_4
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row12,row43,row17,row26,row32,row33,row18,row19,row46]
-private def weights : Weights := [(0,8518382833680713813176),(1,1030130917357690235422),(2,124085724180905984),(3,8947409737331432004803100672),(4,22903188972475774145449164800),(5,3903952665762916047519744000),(6,1951976332881458023759872000),(7,1365136442928062328425),(8,2606169572862664445175),(9,1365136442928062328425),(10,620516564967301058375),(11,620516564967301058375),(12,17697918751458552748756172800),(13,7157246553898679420452864000),(14,-10921091543424498627400),(15,-8687231909542214817250),(16,6654634110996409483264),(17,-7073895586819770155008),(18,19922944)]
+private def weights : Weights := [(0,104392215627029250946360),(1,12817544202680307100990),(2,93805678837104640),(3,120809906260307492234695016448),(4,279364533084011991944449228800),(5,47618954502956589535985664000),(6,23809477251478294767992832000),(7,16651423757315396782425),(8,31789081718511212039175),(9,16651423757315396782425),(10,7568828980597907628375),(11,7568828980597907628375),(12,215872593746736539229801676800),(13,87301416588753747482640384000),(14,-133211390058523174259400),(15,-105963605728370706797250),(16,75604737674572229246976),(17,-86284732666349588840448),(18,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -591,8 +591,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row46.Holds x)
     : False := by
-  apply positive_constant x one 174605466764239512626954983 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 174605466764239512626954983 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2056635570546685479073663735 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 2056635570546685479073663735 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -619,7 +619,7 @@ end b3_4
 
 namespace b3_5
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row12,row43,row17,row26,row32,row33,row18,row19,row47]
-private def weights : Weights := [(0,8518505062914329926280),(1,1030262831268203651634),(2,257331633739268096),(3,8952426819492158901145567232),(4,22903159350967955687368294400),(5,3903947616642265173983232000),(6,1951973808321132586991616000),(7,1365134677348611097775),(8,2606166202210984823025),(9,1365134677348611097775),(10,620515762431186862625),(11,620515762431186862625),(12,17697895862111602122057318400),(13,7157237297177486152302592000),(14,-10921077418788888782200),(15,-8687220674036616076750),(16,6652227655160807030784),(17,-7073886437899343233024),(18,19922944)]
+private def weights : Weights := [(0,104392292629190681346312),(1,12817630453909033562322),(2,181351460288593920),(3,120817229477775372564499005440),(4,279364504868069146036797440000),(5,47618949693420877165363200000),(6,23809474846710438582681600000),(7,16651422075514146449375),(8,31789078507799734130625),(9,16651422075514146449375),(10,7568828216142793840625),(11,7568828216142793840625),(12,215872571943507976482979840000),(13,87301407771271608136499200000),(14,-133211376604113171595000),(15,-105963595025999113768750),(16,75601232237955939041280),(17,-86284723951552980582400),(18,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -641,8 +641,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row47.Holds x)
     : False := by
-  apply positive_constant x one 174963792813701428226895233 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 174963792813701428226895233 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2057263116822359455831794001 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 2057263116822359455831794001 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -692,8 +692,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h18 : row19.Holds x)
     (h19 : row20.Holds x)
     : False := by
-  apply positive_constant x one 8262347107530 (by decide)
-  apply checked_nonpos inputs (fun j => j < 20) weights (.node 8262347107530 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 8258068905530 (by decide)
+  apply checked_nonpos inputs (fun j => j < 20) weights (.node 8258068905530 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -744,8 +744,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h18 : row19.Holds x)
     (h19 : row20.Holds x)
     : False := by
-  apply positive_constant x one 8262347107530 (by decide)
-  apply checked_nonpos inputs (fun j => j < 20) weights (.node 8262347107530 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 8258068905530 (by decide)
+  apply checked_nonpos inputs (fun j => j < 20) weights (.node 8258068905530 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -844,8 +844,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h20 : row19.Holds x)
     (h21 : row20.Holds x)
     : False := by
-  apply positive_constant x one 2457105740490 (by decide)
-  apply checked_nonpos inputs (fun j => j < 22) weights (.node 2457105740490 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2454057874490 (by decide)
+  apply checked_nonpos inputs (fun j => j < 22) weights (.node 2454057874490 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -875,7 +875,7 @@ end b7_native
 
 namespace b9_0
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row35]
-private def weights : Weights := [(0,107),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,80),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -891,8 +891,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row35.Holds x)
     : False := by
-  apply positive_constant x one 188816987 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816987 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815559 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815559 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -913,7 +913,7 @@ end b9_0
 
 namespace b9_1
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row36]
-private def weights : Weights := [(0,106),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,79),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -929,8 +929,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row36.Holds x)
     : False := by
-  apply positive_constant x one 188816988 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816988 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815560 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815560 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -951,7 +951,7 @@ end b9_1
 
 namespace b9_2
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row49,row50,row43,row17,row26,row32,row33,row18,row19,row44]
-private def weights : Weights := [(0,4259191444109356763640),(1,515065461975872456686),(2,62042862090452992),(3,4473704897309843729263099904),(4,11451594559558450979799040000),(5,1951976345379281417011200000),(6,975988172689640708505600000),(7,682568225834277330625),(8,1613343079244655508750),(9,682568225834277330625),(10,1241033137880504237500),(11,310258284470126059375),(12,310258284470126059375),(13,8848959432386075757117440000),(14,3578623299862015931187200000),(15,-5460545806674218645000),(16,-4343615982581764831250),(17,3327317076801589608448),(18,-3536947816055727718400),(19,19922944)]
+private def weights : Weights := [(0,52196107839612694832312),(1,6408772104544491978782),(2,46902839418552320),(3,60404953160356466413866582016),(4,139682266611847438660114841600),(5,23809477263383086135246848000),(6,11904738631691543067623424000),(7,8325711882820572773225),(8,19678955359394081100350),(9,8325711882820572773225),(10,15137657968764677769500),(11,3784414492191169442375),(12,3784414492191169442375),(13,107936296927336657146452377600),(14,43650708316202324581285888000),(15,-66605695062564582185800),(16,-52981802890676372193250),(17,37802368856187330363392),(18,-43142366354746073153536),(19,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -974,8 +974,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h18 : row19.Holds x)
     (h19 : row44.Holds x)
     : False := by
-  apply positive_constant x one 87279464572916032635749514 (by decide)
-  apply checked_nonpos inputs (fun j => j < 20) weights (.node 87279464572916032635749514 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 1028033954700899564207246106 (by decide)
+  apply checked_nonpos inputs (fun j => j < 20) weights (.node 1028033954700899564207246106 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1003,7 +1003,7 @@ end b9_2
 
 namespace b9_3
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row49,row50,row43,row17,row26,row32,row33,row18,row19,row45]
-private def weights : Weights := [(0,1064813139681541205048),(1,128782854732782291198),(2,32166454217408512),(3,1119053359597551794358583296),(4,2862894937201135437689651200),(5,487993455204738995060736000),(6,243996727602369497530368000),(7,170641835761137928825),(8,403335248162689649950),(9,170641835761137928825),(10,310257883202068961500),(11,77564470800517240375),(12,77564470800517240375),(13,2212236996928150110942003200),(14,894654667875354824278016000),(15,-1365134686089103430600),(16,-1085902591207241365250),(17,831528462220947095552),(18,-884235810398878564352),(19,19922944)]
+private def weights : Weights := [(0,13049036585173352508072),(1,1602203807539713802362),(2,22668932536074240),(3,15102153692272601644692144128),(4,34920563125969003926572236800),(5,5952368714653807487483904000),(6,2976184357326903743741952000),(7,2081427760479986901675),(8,4919738342952696313050),(9,2081427760479986901675),(10,3784414109963612548500),(11,946103527490903137125),(12,946103527490903137125),(13,26984071506430593943260364800),(14,10912675976865313727053824000),(15,-16651422083839895213400),(16,-13245449384872643919750),(17,9450154034469796315136),(18,-10785590499336942256128),(19,2490368)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1026,8 +1026,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h18 : row19.Holds x)
     (h19 : row45.Holds x)
     : False := by
-  apply positive_constant x one 21864656906935523679515066 (by decide)
-  apply checked_nonpos inputs (fun j => j < 20) weights (.node 21864656906935523679515066 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 257086931966850904838337966 (by decide)
+  apply checked_nonpos inputs (fun j => j < 20) weights (.node 257086931966850904838337966 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1055,7 +1055,7 @@ end b9_3
 
 namespace b9_4
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row49,row50,row43,row17,row26,row32,row33,row18,row19,row46]
-private def weights : Weights := [(0,8518382833680713813176),(1,1030130917357690235422),(2,124085724180905984),(3,8947409737331432004803100672),(4,22903188972475774145449164800),(5,3903952665762916047519744000),(6,1951976332881458023759872000),(7,1365136442928062328425),(8,3226686137829965503550),(9,1365136442928062328425),(10,2482066259869204233500),(11,620516564967301058375),(12,620516564967301058375),(13,17697918751458552748756172800),(14,7157246553898679420452864000),(15,-10921091543424498627400),(16,-8687231909542214817250),(17,6654634110996409483264),(18,-7073895586819770155008),(19,19922944)]
+private def weights : Weights := [(0,104392215627029250946360),(1,12817544202680307100990),(2,93805678837104640),(3,120809906260307492234695016448),(4,279364533084011991944449228800),(5,47618954502956589535985664000),(6,23809477251478294767992832000),(7,16651423757315396782425),(8,39357910699109119667550),(9,16651423757315396782425),(10,30275315922391630513500),(11,7568828980597907628375),(12,7568828980597907628375),(13,215872593746736539229801676800),(14,87301416588753747482640384000),(15,-133211390058523174259400),(16,-105963605728370706797250),(17,75604737674572229246976),(18,-86284732666349588840448),(19,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1078,8 +1078,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h18 : row19.Holds x)
     (h19 : row46.Holds x)
     : False := by
-  apply positive_constant x one 174558928021866965047576858 (by decide)
-  apply checked_nonpos inputs (fun j => j < 20) weights (.node 174558928021866965047576858 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2056067908373140636001535610 (by decide)
+  apply checked_nonpos inputs (fun j => j < 20) weights (.node 2056067908373140636001535610 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1107,7 +1107,7 @@ end b9_4
 
 namespace b9_5
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row49,row50,row43,row17,row26,row32,row33,row18,row19,row47]
-private def weights : Weights := [(0,8518505062914329926280),(1,1030262831268203651634),(2,257331633739268096),(3,8952426819492158901145567232),(4,22903159350967955687368294400),(5,3903947616642265173983232000),(6,1951973808321132586991616000),(7,1365134677348611097775),(8,3226681964642171685650),(9,1365134677348611097775),(10,2482063049724747450500),(11,620515762431186862625),(12,620515762431186862625),(13,17697895862111602122057318400),(14,7157237297177486152302592000),(15,-10921077418788888782200),(16,-8687220674036616076750),(17,6652227655160807030784),(18,-7073886437899343233024),(19,19922944)]
+private def weights : Weights := [(0,104392292629190681346312),(1,12817630453909033562322),(2,181351460288593920),(3,120817229477775372564499005440),(4,279364504868069146036797440000),(5,47618949693420877165363200000),(6,23809474846710438582681600000),(7,16651422075514146449375),(8,39357906723942527971250),(9,16651422075514146449375),(10,30275312864571175362500),(11,7568828216142793840625),(12,7568828216142793840625),(13,215872571943507976482979840000),(14,87301407771271608136499200000),(15,-133211376604113171595000),(16,-105963595025999113768750),(17,75601232237955939041280),(18,-86284723951552980582400),(19,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1130,8 +1130,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h18 : row19.Holds x)
     (h19 : row47.Holds x)
     : False := by
-  apply positive_constant x one 174917254131519089212198358 (by decide)
-  apply checked_nonpos inputs (fun j => j < 20) weights (.node 174917254131519089212198358 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2056695454706148746293747126 (by decide)
+  apply checked_nonpos inputs (fun j => j < 20) weights (.node 2056695454706148746293747126 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1183,8 +1183,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h19 : row19.Holds x)
     (h20 : row20.Holds x)
     : False := by
-  apply positive_constant x one 8261717962530 (by decide)
-  apply checked_nonpos inputs (fun j => j < 21) weights (.node 8261717962530 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 8257439760530 (by decide)
+  apply checked_nonpos inputs (fun j => j < 21) weights (.node 8257439760530 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1237,8 +1237,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h19 : row19.Holds x)
     (h20 : row20.Holds x)
     : False := by
-  apply positive_constant x one 8261717962530 (by decide)
-  apply checked_nonpos inputs (fun j => j < 21) weights (.node 8261717962530 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 8257439760530 (by decide)
+  apply checked_nonpos inputs (fun j => j < 21) weights (.node 8257439760530 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1286,8 +1286,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h14 : row18.Holds x)
     (h15 : row19.Holds x)
     : False := by
-  apply positive_constant x one 952812377145 (by decide)
-  apply checked_nonpos inputs (fun j => j < 16) weights (.node 952812377145 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 952602661145 (by decide)
+  apply checked_nonpos inputs (fun j => j < 16) weights (.node 952602661145 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1332,8 +1332,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row34.Holds x)
     (h17 : row20.Holds x)
     : False := by
-  apply positive_constant x one 332840182320 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 332840182320 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 332840178320 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 332840178320 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1359,7 +1359,7 @@ end b13_native
 
 namespace b15_0
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row35]
-private def weights : Weights := [(0,107),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,80),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -1375,8 +1375,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row35.Holds x)
     : False := by
-  apply positive_constant x one 188816987 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816987 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815559 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815559 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1397,7 +1397,7 @@ end b15_0
 
 namespace b15_1
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row36]
-private def weights : Weights := [(0,106),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,79),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -1413,8 +1413,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row36.Holds x)
     : False := by
-  apply positive_constant x one 188816988 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816988 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815560 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815560 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1435,7 +1435,7 @@ end b15_1
 
 namespace b15_2
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row12,row43,row17,row26,row32,row33,row18,row19,row44]
-private def weights : Weights := [(0,4259191444109356763640),(1,515065461975872456686),(2,62042862090452992),(3,4473704897309843729263099904),(4,11451594559558450979799040000),(5,1951976345379281417011200000),(6,975988172689640708505600000),(7,682568225834277330625),(8,1303084794774529449375),(9,682568225834277330625),(10,310258284470126059375),(11,310258284470126059375),(12,8848959432386075757117440000),(13,3578623299862015931187200000),(14,-5460545806674218645000),(15,-4343615982581764831250),(16,3327317076801589608448),(17,-3536947816055727718400),(18,19922944)]
+private def weights : Weights := [(0,52196107839612694832312),(1,6408772104544491978782),(2,46902839418552320),(3,60404953160356466413866582016),(4,139682266611847438660114841600),(5,23809477263383086135246848000),(6,11904738631691543067623424000),(7,8325711882820572773225),(8,15894540867202911657975),(9,8325711882820572773225),(10,3784414492191169442375),(11,3784414492191169442375),(12,107936296927336657146452377600),(13,43650708316202324581285888000),(14,-66605695062564582185800),(15,-52981802890676372193250),(16,37802368856187330363392),(17,-43142366354746073153536),(18,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1457,8 +1457,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row44.Holds x)
     : False := by
-  apply positive_constant x one 87302733944251292090202639 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 87302733944251292090202639 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 1028317785787813901915424231 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1028317785787813901915424231 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1485,7 +1485,7 @@ end b15_2
 
 namespace b15_3
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row12,row43,row17,row26,row32,row33,row18,row19,row45]
-private def weights : Weights := [(0,1064813139681541205048),(1,128782854732782291198),(2,32166454217408512),(3,1119053359597551794358583296),(4,2862894937201135437689651200),(5,487993455204738995060736000),(6,243996727602369497530368000),(7,170641835761137928825),(8,325770777362172409575),(9,170641835761137928825),(10,77564470800517240375),(11,77564470800517240375),(12,2212236996928150110942003200),(13,894654667875354824278016000),(14,-1365134686089103430600),(15,-1085902591207241365250),(16,831528462220947095552),(17,-884235810398878564352),(18,19922944)]
+private def weights : Weights := [(0,13049036585173352508072),(1,1602203807539713802362),(2,22668932536074240),(3,15102153692272601644692144128),(4,34920563125969003926572236800),(5,5952368714653807487483904000),(6,2976184357326903743741952000),(7,2081427760479986901675),(8,3973634815461793175925),(9,2081427760479986901675),(10,946103527490903137125),(11,946103527490903137125),(12,26984071506430593943260364800),(13,10912675976865313727053824000),(14,-16651422083839895213400),(15,-13245449384872643919750),(16,9450154034469796315136),(17,-10785590499336942256128),(18,2490368)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1507,8 +1507,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row45.Holds x)
     : False := by
-  apply positive_constant x one 21870474242245562472543191 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 21870474242245562472543191 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 257157889731412722573622341 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 257157889731412722573622341 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1535,7 +1535,7 @@ end b15_3
 
 namespace b15_4
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row12,row43,row17,row26,row32,row33,row18,row19,row46]
-private def weights : Weights := [(0,8518382833680713813176),(1,1030130917357690235422),(2,124085724180905984),(3,8947409737331432004803100672),(4,22903188972475774145449164800),(5,3903952665762916047519744000),(6,1951976332881458023759872000),(7,1365136442928062328425),(8,2606169572862664445175),(9,1365136442928062328425),(10,620516564967301058375),(11,620516564967301058375),(12,17697918751458552748756172800),(13,7157246553898679420452864000),(14,-10921091543424498627400),(15,-8687231909542214817250),(16,6654634110996409483264),(17,-7073895586819770155008),(18,19922944)]
+private def weights : Weights := [(0,104392215627029250946360),(1,12817544202680307100990),(2,93805678837104640),(3,120809906260307492234695016448),(4,279364533084011991944449228800),(5,47618954502956589535985664000),(6,23809477251478294767992832000),(7,16651423757315396782425),(8,31789081718511212039175),(9,16651423757315396782425),(10,7568828980597907628375),(11,7568828980597907628375),(12,215872593746736539229801676800),(13,87301416588753747482640384000),(14,-133211390058523174259400),(15,-105963605728370706797250),(16,75604737674572229246976),(17,-86284732666349588840448),(18,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1557,8 +1557,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row46.Holds x)
     : False := by
-  apply positive_constant x one 174605466764239512626954983 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 174605466764239512626954983 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2056635570546685479073663735 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 2056635570546685479073663735 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1585,7 +1585,7 @@ end b15_4
 
 namespace b15_5
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row12,row43,row17,row26,row32,row33,row18,row19,row47]
-private def weights : Weights := [(0,8518505062914329926280),(1,1030262831268203651634),(2,257331633739268096),(3,8952426819492158901145567232),(4,22903159350967955687368294400),(5,3903947616642265173983232000),(6,1951973808321132586991616000),(7,1365134677348611097775),(8,2606166202210984823025),(9,1365134677348611097775),(10,620515762431186862625),(11,620515762431186862625),(12,17697895862111602122057318400),(13,7157237297177486152302592000),(14,-10921077418788888782200),(15,-8687220674036616076750),(16,6652227655160807030784),(17,-7073886437899343233024),(18,19922944)]
+private def weights : Weights := [(0,104392292629190681346312),(1,12817630453909033562322),(2,181351460288593920),(3,120817229477775372564499005440),(4,279364504868069146036797440000),(5,47618949693420877165363200000),(6,23809474846710438582681600000),(7,16651422075514146449375),(8,31789078507799734130625),(9,16651422075514146449375),(10,7568828216142793840625),(11,7568828216142793840625),(12,215872571943507976482979840000),(13,87301407771271608136499200000),(14,-133211376604113171595000),(15,-105963595025999113768750),(16,75601232237955939041280),(17,-86284723951552980582400),(18,9961472)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1607,8 +1607,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row47.Holds x)
     : False := by
-  apply positive_constant x one 174963792813701428226895233 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 174963792813701428226895233 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 2057263116822359455831794001 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 2057263116822359455831794001 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1657,8 +1657,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row20.Holds x)
     : False := by
-  apply positive_constant x one 1536877750680 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1536877750680 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 1536022109480 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1536022109480 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1707,8 +1707,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row20.Holds x)
     : False := by
-  apply positive_constant x one 1536877750680 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1536877750680 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 1536022109480 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1536022109480 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1735,7 +1735,7 @@ end b17_native
 
 namespace b19_0
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row35]
-private def weights : Weights := [(0,107),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,80),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -1751,8 +1751,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row35.Holds x)
     : False := by
-  apply positive_constant x one 188816987 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816987 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815559 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815559 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1773,7 +1773,7 @@ end b19_0
 
 namespace b19_1
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row36]
-private def weights : Weights := [(0,106),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,79),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -1789,8 +1789,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row36.Holds x)
     : False := by
-  apply positive_constant x one 188816988 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816988 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815560 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815560 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1811,7 +1811,7 @@ end b19_1
 
 namespace b19_2
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row13,row54,row17,row26,row32,row33,row18,row19,row44]
-private def weights : Weights := [(0,250948159507387552685),(1,32334111210858568194),(2,3265413794234368),(3,257375079876706513941692416),(4,624632430521370053443584000),(5,234237161445513770041344000),(6,78079053815171256680448000),(7,312316215260685026721792000),(8,29784795309132101700),(9,96800584754679330525),(10,29784795309132101700),(11,37230994136415127125),(12,343547836786753529393971200),(13,249852972208548021377433600),(14,-260616958954905889875),(15,-223385964818490762750),(16,175121951410609979392),(17,-186155148213459353600),(18,1048576)]
+private def weights : Weights := [(0,3073818295095063827253),(1,401041302212929800018),(2,2468570495713280),(3,3446542542625167971371188224),(4,7619032724282587563278991360),(5,2857137271605970336229621760),(6,952379090535323445409873920),(7,3809516362141293781639495680),(8,363303791250352266468),(9,1180737321563644866021),(10,363303791250352266468),(11,454129739062940333085),(12,4190467998355423159803445248),(13,3047613089713035025311596544),(14,-3178908173440582331595),(15,-2724778434377641998510),(16,1989598360851964755968),(17,-2270650860776109113344),(18,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1833,8 +1833,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row44.Holds x)
     : False := by
-  apply positive_constant x one 20073403055192119740961306 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 20073403055192119740961306 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 242923213777289438490894122 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 242923213777289438490894122 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1861,7 +1861,7 @@ end b19_2
 
 namespace b19_3
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row13,row54,row17,row26,row32,row33,row18,row19,row45]
-private def weights : Weights := [(0,62737835357599446277),(1,8084393967839358322),(2,1692971274600448),(3,64376770002169970875695104),(4,156157905665516478419435520),(5,58559214624568679407288320),(6,19519738208189559802429440),(7,78078952832758239209717760),(8,7446189196849655076),(9,24200114889761378997),(10,7446189196849655076),(11,9307736496062068845),(12,85886848116034063130689536),(13,62463162266206591367774208),(14,-65154155472434481915),(15,-55846418976372413070),(16,43764655906365636608),(17,-46538726863098871808),(18,1048576)]
+private def weights : Weights := [(0,768455072118864929103),(1,100260891386147516118),(2,1193101712424960),(3,861683807968355118001160192),(4,1904757988689218395994849280),(5,714284245758456898498068480),(6,238094748586152299499356160),(7,952378994344609197997424640),(8,90825938639126701164),(9,295184300577161778783),(10,90825938639126701164),(11,113532423298908376455),(12,1047616893779070117797167104),(13,761903195475687358397939712),(14,-794726963092358635185),(15,-681194539793450258730),(16,497376528129989279744),(17,-567662657859839066112),(18,131072)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1883,8 +1883,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row45.Holds x)
     : False := by
-  apply positive_constant x one 5020703167287527507906250 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 5020703167287527507906250 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 60734927270989216951197918 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 60734927270989216951197918 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1911,7 +1911,7 @@ end b19_3
 
 namespace b19_4
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row13,row54,row17,row26,row32,row33,row18,row19,row46]
-private def weights : Weights := [(0,501896315801425660469),(1,64668222007748767058),(2,6530827588468736),(3,514750156457588812014419968),(4,1249264853044133135206318080),(5,468474319891549925702369280),(6,156158106630516641900789760),(7,624632426522066567603159040),(8,59569590236860901604),(9,193601168269797930213),(10,59569590236860901604),(11,74461987796076127005),(12,687095669174273224363474944),(13,499705941217653254082527232),(14,-521233914572532889035),(15,-446771926776456762030),(16,350243900578758393856),(17,-372310294043145797632),(18,1048576)]
+private def weights : Weights := [(0,6147636587116306287205),(1,802082604024823028530),(2,4937140991426560),(3,6893085081803766561528348672),(4,15238065440946108651515412480),(5,5714274540354790744318279680),(6,1904758180118263581439426560),(7,7619032720473054325757706240),(8,726607582137399132324),(9,2361474641946547180053),(10,726607582137399132324),(11,908259477671748915405),(12,8380935992520359758333476864),(13,6095226176378443460606164992),(14,-6357816343702242407835),(15,-5449556866030493492430),(16,3979196719714327855104),(17,-4541301719281557307392),(18,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1933,8 +1933,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row46.Holds x)
     : False := by
-  apply positive_constant x one 40146805853005344552701226 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 40146805853005344552701226 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 485846427311621956381532554 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 485846427311621956381532554 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -1961,7 +1961,7 @@ end b19_4
 
 namespace b19_5
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row13,row54,row17,row26,row32,row33,row18,row19,row47]
-private def weights : Weights := [(0,501902679647446125315),(1,64675151328746497246),(2,13543770196803584),(3,515014156721535551136595968),(4,1249263237325524855674634240),(5,468473713997071820877987840),(6,156157904665690606959329280),(7,624631618662762427837317120),(8,59569513193393938812),(9,193600917878530301139),(10,59569513193393938812),(11,74461891491742423515),(12,687094780529038670621048832),(13,499705294930209942269853696),(14,-521233240442196964605),(15,-446771348950454541090),(16,350117245008463527936),(17,-372309812521018064896),(18,1048576)]
+private def weights : Weights := [(0,6147640573877098065523),(1,802087130688143557438),(2,9544813699399680),(3,6893470460300271562795253760),(4,15238063901894680692916224000),(5,5714273963210505259843584000),(6,1904757987736835086614528000),(7,7619031950947340346458112000),(8,726607508749708208700),(9,2361474403436551678275),(10,726607508749708208700),(11,908259385937135260875),(12,8380935146042074381103923200),(13,6095225560757872277166489600),(14,-6357815701559946826125),(15,-5449556315622811565250),(16,3979012223050312581120),(17,-4541301260608051609600),(18,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -1983,8 +1983,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row47.Holds x)
     : False := by
-  apply positive_constant x one 40165625080921325134028614 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 40165625080921325134028614 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 485879417924956815009327654 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 485879417924956815009327654 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2011,7 +2011,7 @@ end b19_5
 
 namespace b21_0
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row35]
-private def weights : Weights := [(0,107),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,80),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -2027,8 +2027,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row35.Holds x)
     : False := by
-  apply positive_constant x one 188816987 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816987 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815559 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815559 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2049,7 +2049,7 @@ end b21_0
 
 namespace b21_1
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row36]
-private def weights : Weights := [(0,106),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,79),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -2065,8 +2065,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row36.Holds x)
     : False := by
-  apply positive_constant x one 188816988 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816988 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815560 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815560 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2087,7 +2087,7 @@ end b21_1
 
 namespace b21_2
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row55,row43,row17,row26,row32,row33,row18,row19,row44]
-private def weights : Weights := [(0,78757162057747870758440),(1,9199669140950393180706),(2,1139629414187794432),(3,81079048849671392617440477184),(4,209251864224658967903600640000),(5,44895455943723472591257600000),(6,38063538734895987631718400000),(7,13403157889109445765000),(8,22710906423213227546250),(9,8749283622057554874375),(10,3723099413641512712500),(11,4653874267051890890625),(12,146788621172521962559242240000),(13,77103065642481615971942400000),(14,-99779064285592540695000),(15,-80046637393292523318750),(16,61117561042302882807808),(17,-64968146726497314406400),(18,365953024)]
+private def weights : Weights := [(0,965133836830260416770152),(1,114532149084787841553522),(2,861531103003934720),(3,1096176889236227396122638811136),(4,2552375962634666833698462105600),(5,547617977057810981110677504000),(6,464284806635970179637313536000),(7,163486706062658519910600),(8,277019140828393603181850),(9,106720488679790978274975),(10,45412973906294033308500),(11,56766217382867541635625),(12,1790472690206408077370562969600),(13,940474351903631902342250496000),(14,-1217067700688680092667800),(15,-976378938985321716132750),(16,694369827937335699832832),(17,-792457150410862080557056),(18,182976512)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2109,8 +2109,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row44.Holds x)
     : False := by
-  apply positive_constant x one 439384137704302490883584494 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 439384137704302490883584494 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 4687741331107183565954218526 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 4687741331107183565954218526 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2137,7 +2137,7 @@ end b21_2
 
 namespace b21_3
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row55,row43,row17,row26,row32,row33,row18,row19,row45]
-private def weights : Weights := [(0,19689570990235496434408),(1,2300220250996460199058),(2,590846974835556352),(3,20281282051440089137745494016),(4,52312898397948020270510899200),(5,11223849469708996886396928000),(6,9515872376492410403684352000),(7,3350785138582344784200),(8,5677719262597861995450),(9,2187318076574586178575),(10,930773649606206884500),(11,1163467062007758605625),(12,36697107831396372428567347200),(13,19275741480587190304899072000),(14,-24944733809446344504600),(15,-20011633466533448016750),(16,15273864911321607176192),(17,-16242015675221506260992),(18,365953024)]
+private def weights : Weights := [(0,241283635847642575037112),(1,28633235389026614043702),(2,416392497636311040),(3,274061037139306878638477017088),(4,638093926210888162658274508800),(5,136904480437037572212129792000),(6,116071189935749246005936128000),(7,40871672387607015523800),(8,69254778212334109637550),(9,26680119475243468466925),(10,11353242329890837645500),(11,14191552912363547056875),(12,447618127341966323058789580800),(13,235118564228825395755614208000),(14,-304266894441074448899400),(15,-244094710092653009378250),(16,173584408317366258630656),(17,-198114267593083834073088),(18,45744128)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2159,8 +2159,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row45.Holds x)
     : False := by
-  apply positive_constant x one 110669146329660391136338686 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 110669146329660391136338686 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 1173376570627109627221118586 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 1173376570627109627221118586 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2187,7 +2187,7 @@ end b21_3
 
 namespace b21_4
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row55,row43,row17,row26,row32,row33,row18,row19,row46]
-private def weights : Weights := [(0,157514323107027513403496),(1,18399338164124056590962),(2,2279258828375588864),(3,162158096661080631500144115712),(4,418503725769784600294116556800),(5,89790911312547069092954112000),(6,76127076982376862926635008000),(7,26806315606587405721800),(8,45421812555606437473050),(9,17498567132077889846175),(10,7446198779607612700500),(11,9307748474509515875625),(12,293577240465371286773484748800),(13,154206130297635183877029888000),(14,-199558127293484020373400),(15,-160093273761563673060750),(16,122235121301986679455744),(17,-129936292621057883373568),(18,365953024)]
+private def weights : Weights := [(0,1930267672695386401283560),(1,229064298055045297694290),(2,1723062206007869440),(3,2192353777376269008852177911808),(4,5104751922716946398257663180800),(5,1095235953568001559327670272000),(6,928569612807653495951720448000),(7,326973411961829609545800),(8,554038281379766838397050),(9,213440977252860995120175),(10,90825947767174891540500),(11,113532434708968614425625),(12,3580945378622335533106121932800),(13,1880948702866785286671433728000),(14,-2434135400160287093285400),(15,-1952757876994260168120750),(16,1388739655180300421431296),(17,-1584914300029263500279808),(18,182976512)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2209,8 +2209,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row46.Holds x)
     : False := by
-  apply positive_constant x one 878768269665974616441381918 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 878768269665974616441381918 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 9375482657515216912838805310 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 9375482657515216912838805310 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2237,7 +2237,7 @@ end b21_4
 
 namespace b21_5
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row40,row41,row24,row42,row55,row43,row17,row26,row32,row33,row18,row19,row47]
-private def weights : Weights := [(0,157516566913415743361880),(1,18401761890194951822014),(2,4726775798684450816),(3,162250255373258559367227113472),(4,418503184504050826651002470400),(5,89790795182772099001614336000),(6,76126978524524170892673024000),(7,26806280937027272465400),(8,45421753809962878344150),(9,17498544500559469526025),(10,7446189149174242351500),(11,9307736436467802939375),(12,293576860771498341083539046400),(13,154205930857369474372337664000),(14,-199557869197869695020200),(15,-160093066707246210557250),(16,122190918507953771249664),(17,-129936124569835304648704),(18,365953024)]
+private def weights : Weights := [(0,1930269085816006168040152),(1,229065882997682526936862),(2,3331139981090488320),(3,2192488296018269245714716426240),(4,5104751407134718032126935040000),(5,1095235842948680174803353600000),(6,928569519021707104724582400000),(7,326973378937368693915000),(8,554038225421652509133750),(9,213440955695226786305625),(10,90825938593713526087500),(11,113532423242141907609375),(12,3580945016945249962835312640000),(13,1880948512890124648031846400000),(14,-2434135154311522499145000),(15,-1952757679764840810881250),(16,1388675265844559090810880),(17,-1584914139952210011750400),(18,182976512)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2259,8 +2259,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h17 : row19.Holds x)
     (h18 : row47.Holds x)
     : False := by
-  apply positive_constant x one 885353164894652763764922418 (by decide)
-  apply checked_nonpos inputs (fun j => j < 19) weights (.node 885353164894652763764922418 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 9387012560317726798699316946 (by decide)
+  apply checked_nonpos inputs (fun j => j < 19) weights (.node 9387012560317726798699316946 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2287,7 +2287,7 @@ end b21_5
 
 namespace b22_0
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row35]
-private def weights : Weights := [(0,107),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,80),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -2303,8 +2303,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row35.Holds x)
     : False := by
-  apply positive_constant x one 188816987 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816987 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815559 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815559 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2325,7 +2325,7 @@ end b22_0
 
 namespace b22_1
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row36]
-private def weights : Weights := [(0,106),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,79),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -2341,8 +2341,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row36.Holds x)
     : False := by
-  apply positive_constant x one 188816988 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816988 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815560 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815560 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2363,7 +2363,7 @@ end b22_1
 
 namespace b22_2
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row48,row17,row26,row32,row33,row18,row19,row44]
-private def weights : Weights := [(0,288179153643802679810),(1,69565105347273695319),(2,3265413794234368),(3,257375079876706513941692416),(4,624632430521370053443584000),(5,234237161445513770041344000),(6,156158107630342513360896000),(7,312316215260685026721792000),(8,37230994136415127125),(9,74461988272830254250),(10,37230994136415127125),(11,468474322891027540082688000),(12,312316215260685026721792000),(13,-223385964818490762750),(14,-186154970682075635625),(15,175121951410609979392),(16,-186155148213459353600),(17,1048576)]
+private def weights : Weights := [(0,3527948034158004160338),(1,855171041275870133103),(2,2468570495713280),(3,3446542542625167971371188224),(4,7619032724282587563278991360),(5,2857137271605970336229621760),(6,1904758181070646890819747840),(7,3809516362141293781639495680),(8,454129739062940333085),(9,908259478125880666170),(10,454129739062940333085),(11,5714274543211940672459243520),(12,3809516362141293781639495680),(13,-2724778434377641998510),(14,-2270648695314701665425),(15,1989598360851964755968),(16,-2270650860776109113344),(17,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2384,8 +2384,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row19.Holds x)
     (h17 : row44.Holds x)
     : False := by
-  apply positive_constant x one 27881978594603700881294356 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 27881978594603700881294356 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 338169297166124915957877044 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 338169297166124915957877044 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2411,7 +2411,7 @@ end b22_2
 
 namespace b22_3
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row48,row17,row26,row32,row33,row18,row19,row45]
-private def weights : Weights := [(0,72045571853661515122),(1,17392130463901427167),(2,1692971274600448),(3,64376770002169970875695104),(4,156157905665516478419435520),(5,58559214624568679407288320),(6,39039476416379119604858880),(7,78078952832758239209717760),(8,9307736496062068845),(9,18615472992124137690),(10,9307736496062068845),(11,117118429249137358814576640),(12,78078952832758239209717760),(13,-55846418976372413070),(14,-46538682480310344225),(15,43764655906365636608),(16,-46538726863098871808),(17,1048576)]
+private def weights : Weights := [(0,881987495417773305558),(1,213793314685055892573),(2,1193101712424960),(3,861683807968355118001160192),(4,1904757988689218395994849280),(5,714284245758456898498068480),(6,476189497172304598998712320),(7,952378994344609197997424640),(8,113532423298908376455),(9,227064846597816752910),(10,113532423298908376455),(11,1428568491516913796996136960),(12,952378994344609197997424640),(13,-681194539793450258730),(14,-567662116494541882275),(15,497376528129989279744),(16,-567662657859839066112),(17,131072)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2432,8 +2432,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row19.Holds x)
     (h17 : row45.Holds x)
     : False := by
-  apply positive_constant x one 6972844527363412605388404 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 6972844527363412605388404 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 84546445713223827251909724 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 84546445713223827251909724 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2459,7 +2459,7 @@ end b22_3
 
 namespace b22_4
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row48,row17,row26,row32,row33,row18,row19,row46]
-private def weights : Weights := [(0,576358303597501787474),(1,139130209803824894063),(2,6530827588468736),(3,514750156457588812014419968),(4,1249264853044133135206318080),(5,468474319891549925702369280),(6,312316213261033283801579520),(7,624632426522066567603159040),(8,74461987796076127005),(9,148923975592152254010),(10,74461987796076127005),(11,936948639783099851404738560),(12,624632426522066567603159040),(13,-446771926776456762030),(14,-372309938980380635025),(15,350243900578758393856),(16,-372310294043145797632),(17,1048576)]
+private def weights : Weights := [(0,7055896064788055202610),(1,1710342081696571943935),(2,4937140991426560),(3,6893085081803766561528348672),(4,15238065440946108651515412480),(5,5714274540354790744318279680),(6,3809516360236527162878853120),(7,7619032720473054325757706240),(8,908259477671748915405),(9,1816518955343497830810),(10,908259477671748915405),(11,11428549080709581488636559360),(12,7619032720473054325757706240),(13,-5449556866030493492430),(14,-4541297388358744577025),(15,3979196719714327855104),(16,-4541301719281557307392),(17,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2480,8 +2480,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row19.Holds x)
     (h17 : row46.Holds x)
     : False := by
-  apply positive_constant x one 55763956831837338113066292 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 55763956831837338113066292 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 676338593994046406005952500 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 676338593994046406005952500 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2507,7 +2507,7 @@ end b22_4
 
 namespace b22_5
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row48,row17,row26,row32,row33,row18,row19,row47]
-private def weights : Weights := [(0,576364571139188548830),(1,139137042820488920761),(2,13543770196803584),(3,515014156721535551136595968),(4,1249263237325524855674634240),(5,468473713997071820877987840),(6,312315809331381213918658560),(7,624631618662762427837317120),(8,74461891491742423515),(9,148923782983484847030),(10,74461891491742423515),(11,936947427994143641755975680),(12,624631618662762427837317120),(13,-446771348950454541090),(14,-372309457458712117575),(15,350117245008463527936),(16,-372309812521018064896),(17,1048576)]
+private def weights : Weights := [(0,7055899959814233326398),(1,1710346516625278818313),(2,9544813699399680),(3,6893470460300271562795253760),(4,15238063901894680692916224000),(5,5714273963210505259843584000),(6,3809515975473670173229056000),(7,7619031950947340346458112000),(8,908259385937135260875),(9,1816518771874270521750),(10,908259385937135260875),(11,11428547926421010519687168000),(12,7619031950947340346458112000),(13,-5449556315622811565250),(14,-4541296929685676304375),(15,3979012223050312581120),(16,-4541301260608051609600),(17,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2528,8 +2528,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row19.Holds x)
     (h17 : row47.Holds x)
     : False := by
-  apply positive_constant x one 55782755861537237193584812 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 55782755861537237193584812 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 676371565367587192105476204 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 676371565367587192105476204 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2555,7 +2555,7 @@ end b22_5
 
 namespace b23_0
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row35]
-private def weights : Weights := [(0,107),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,80),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -2571,8 +2571,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row35.Holds x)
     : False := by
-  apply positive_constant x one 188816987 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816987 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815559 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815559 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2593,7 +2593,7 @@ end b23_0
 
 namespace b23_1
 private def inputs : Array Row := #[row27,row28,row29,row30,row23,row6,row31,row32,row33,row18,row34,row20,row36]
-private def weights : Weights := [(0,106),(1,1366),(2,214),(3,448790528),(4,448790528),(5,897581056),(6,448790528),(7,214),(8,214),(9,-214),(10,107),(11,107),(12,1)]
+private def weights : Weights := [(0,79),(1,2260),(2,160),(3,335544320),(4,335544320),(5,671088640),(6,335544320),(7,160),(8,160),(9,-160),(10,80),(11,80),(12,1)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row27.Holds x)
     (h1 : row28.Holds x)
@@ -2609,8 +2609,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h11 : row20.Holds x)
     (h12 : row36.Holds x)
     : False := by
-  apply positive_constant x one 188816988 (by decide)
-  apply checked_nonpos inputs (fun j => j < 13) weights (.node 188816988 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 85815560 (by decide)
+  apply checked_nonpos inputs (fun j => j < 13) weights (.node 85815560 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2631,7 +2631,7 @@ end b23_1
 
 namespace b23_2
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row48,row17,row26,row32,row33,row18,row19,row44]
-private def weights : Weights := [(0,288179153643802679810),(1,69565105347273695319),(2,3265413794234368),(3,257375079876706513941692416),(4,624632430521370053443584000),(5,234237161445513770041344000),(6,156158107630342513360896000),(7,312316215260685026721792000),(8,37230994136415127125),(9,74461988272830254250),(10,37230994136415127125),(11,468474322891027540082688000),(12,312316215260685026721792000),(13,-223385964818490762750),(14,-186154970682075635625),(15,175121951410609979392),(16,-186155148213459353600),(17,1048576)]
+private def weights : Weights := [(0,3527948034158004160338),(1,855171041275870133103),(2,2468570495713280),(3,3446542542625167971371188224),(4,7619032724282587563278991360),(5,2857137271605970336229621760),(6,1904758181070646890819747840),(7,3809516362141293781639495680),(8,454129739062940333085),(9,908259478125880666170),(10,454129739062940333085),(11,5714274543211940672459243520),(12,3809516362141293781639495680),(13,-2724778434377641998510),(14,-2270648695314701665425),(15,1989598360851964755968),(16,-2270650860776109113344),(17,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2652,8 +2652,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row19.Holds x)
     (h17 : row44.Holds x)
     : False := by
-  apply positive_constant x one 27881978594603700881294356 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 27881978594603700881294356 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 338169297166124915957877044 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 338169297166124915957877044 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2679,7 +2679,7 @@ end b23_2
 
 namespace b23_3
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row48,row17,row26,row32,row33,row18,row19,row45]
-private def weights : Weights := [(0,72045571853661515122),(1,17392130463901427167),(2,1692971274600448),(3,64376770002169970875695104),(4,156157905665516478419435520),(5,58559214624568679407288320),(6,39039476416379119604858880),(7,78078952832758239209717760),(8,9307736496062068845),(9,18615472992124137690),(10,9307736496062068845),(11,117118429249137358814576640),(12,78078952832758239209717760),(13,-55846418976372413070),(14,-46538682480310344225),(15,43764655906365636608),(16,-46538726863098871808),(17,1048576)]
+private def weights : Weights := [(0,881987495417773305558),(1,213793314685055892573),(2,1193101712424960),(3,861683807968355118001160192),(4,1904757988689218395994849280),(5,714284245758456898498068480),(6,476189497172304598998712320),(7,952378994344609197997424640),(8,113532423298908376455),(9,227064846597816752910),(10,113532423298908376455),(11,1428568491516913796996136960),(12,952378994344609197997424640),(13,-681194539793450258730),(14,-567662116494541882275),(15,497376528129989279744),(16,-567662657859839066112),(17,131072)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2700,8 +2700,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row19.Holds x)
     (h17 : row45.Holds x)
     : False := by
-  apply positive_constant x one 6972844527363412605388404 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 6972844527363412605388404 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 84546445713223827251909724 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 84546445713223827251909724 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2727,7 +2727,7 @@ end b23_3
 
 namespace b23_4
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row48,row17,row26,row32,row33,row18,row19,row46]
-private def weights : Weights := [(0,576358303597501787474),(1,139130209803824894063),(2,6530827588468736),(3,514750156457588812014419968),(4,1249264853044133135206318080),(5,468474319891549925702369280),(6,312316213261033283801579520),(7,624632426522066567603159040),(8,74461987796076127005),(9,148923975592152254010),(10,74461987796076127005),(11,936948639783099851404738560),(12,624632426522066567603159040),(13,-446771926776456762030),(14,-372309938980380635025),(15,350243900578758393856),(16,-372310294043145797632),(17,1048576)]
+private def weights : Weights := [(0,7055896064788055202610),(1,1710342081696571943935),(2,4937140991426560),(3,6893085081803766561528348672),(4,15238065440946108651515412480),(5,5714274540354790744318279680),(6,3809516360236527162878853120),(7,7619032720473054325757706240),(8,908259477671748915405),(9,1816518955343497830810),(10,908259477671748915405),(11,11428549080709581488636559360),(12,7619032720473054325757706240),(13,-5449556866030493492430),(14,-4541297388358744577025),(15,3979196719714327855104),(16,-4541301719281557307392),(17,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2748,8 +2748,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row19.Holds x)
     (h17 : row46.Holds x)
     : False := by
-  apply positive_constant x one 55763956831837338113066292 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 55763956831837338113066292 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 676338593994046406005952500 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 676338593994046406005952500 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j
@@ -2775,7 +2775,7 @@ end b23_4
 
 namespace b23_5
 private def inputs : Array Row := #[row37,row38,row39,row1,row2,row4,row5,row40,row41,row24,row48,row17,row26,row32,row33,row18,row19,row47]
-private def weights : Weights := [(0,576364571139188548830),(1,139137042820488920761),(2,13543770196803584),(3,515014156721535551136595968),(4,1249263237325524855674634240),(5,468473713997071820877987840),(6,312315809331381213918658560),(7,624631618662762427837317120),(8,74461891491742423515),(9,148923782983484847030),(10,74461891491742423515),(11,936947427994143641755975680),(12,624631618662762427837317120),(13,-446771348950454541090),(14,-372309457458712117575),(15,350117245008463527936),(16,-372309812521018064896),(17,1048576)]
+private def weights : Weights := [(0,7055899959814233326398),(1,1710346516625278818313),(2,9544813699399680),(3,6893470460300271562795253760),(4,15238063901894680692916224000),(5,5714273963210505259843584000),(6,3809515975473670173229056000),(7,7619031950947340346458112000),(8,908259385937135260875),(9,1816518771874270521750),(10,908259385937135260875),(11,11428547926421010519687168000),(12,7619031950947340346458112000),(13,-5449556315622811565250),(14,-4541296929685676304375),(15,3979012223050312581120),(16,-4541301260608051609600),(17,524288)]
 theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h0 : row37.Holds x)
     (h1 : row38.Holds x)
@@ -2796,8 +2796,8 @@ theorem impossible (x : ℕ → ℚ) (one : x 0 = 1)
     (h16 : row19.Holds x)
     (h17 : row47.Holds x)
     : False := by
-  apply positive_constant x one 55782755861537237193584812 (by decide)
-  apply checked_nonpos inputs (fun j => j < 18) weights (.node 55782755861537237193584812 .zero .zero) x ?_ (by decide +kernel)
+  apply positive_constant x one 676371565367587192105476204 (by decide)
+  apply checked_nonpos inputs (fun j => j < 18) weights (.node 676371565367587192105476204 .zero .zero) x ?_ (by decide +kernel)
   intro j hj
   simp only [decide_eq_true_eq] at hj
   interval_cases j

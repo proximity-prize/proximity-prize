@@ -27,7 +27,6 @@ def JetStabilizedPricing : Prop :=
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-      (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
@@ -68,7 +67,7 @@ private theorem small_payment {u₀ u₁ : I→K} {q : ℕ} {S : Finset K}
 theorem pricing_of_jet_stabilized (core : JetStabilizedPricing) :
     NativeRepresentativePricing := by
   classical
-  intro u₀ u₁ q hq f window S P Az native bad gap dense noP0 seed hz rep low
+  intro u₀ u₁ q hq f window S P Az native bad gap dense seed hz rep low
   rcases B6407SmallGateOrdinary.strong_gates_or_payment hq f window S P Az native gap seed rep low with paid|⟨geometry,derivativeGate⟩
   · exact paid
   let D (z : K) (hz : z∈S) := Classical.choice (native z hz)
@@ -81,7 +80,7 @@ theorem pricing_of_jet_stabilized (core : JetStabilizedPricing) :
     apply ((D z hz).fullFits i).mp
     rwa [(D z hz).fitSet]
   obtain ⟨EE,escapeLoss,avoids⟩ := remove_escapes_of_low_gap hq f window.seed window.upper S P Az D geometry.determinant gap pd agree bad
-  have WFhi : f.WF≤5538540 := rep.weight ▸ low.degreeHi
+  have WFhi : f.WF≤5540540 := rep.weight ▸ low.degreeHi
   obtain ⟨den,ED,red,denLoss,stays⟩ := stable_denominator_small f WFhi window.height
   obtain ⟨EJ,jetLoss,cleanJet⟩ := stable_lower_jets f window.height.le
   obtain ⟨EM,midLoss,cleanMid⟩ := stable_middle f window.height.le
@@ -97,13 +96,13 @@ theorem pricing_of_jet_stabilized (core : JetStabilizedPricing) :
   have back (z : K) (h : z∈U) : z∈S := (Finset.mem_sdiff.mp h).1
   have room : escapeReserve q+denominatorReserve q≤available f-500000000*q := by
     unfold available escapeReserve denominatorReserve
-    split_ifs <;> omega
+    omega
   apply widen (E:=E) (cap:=available f-500000000*q-escapeReserve q-denominatorReserve q)
   · by_cases existsLow : ∃ z∈U,(Az z).card<1483000
     · obtain ⟨z,h,sz⟩ := existsLow
       have zS := back z h
       let r := D z zS
-      have rLow := make_low_representative window r sz (gap z zS) (dense z zS) (noP0 z zS)
+      have rLow := make_low_representative window r sz (gap z zS) (dense z zS)
       have dt : 3*r.D.W_F-8*wY+1<2*(∑ i : I,KerD45Data.detOrd (r.D.k i)) := by
         rw [r.weight,r.orders]
         exact geometry.determinant
@@ -124,7 +123,7 @@ theorem pricing_of_jet_stabilized (core : JetStabilizedPricing) :
         norm_num [wY]
         omega
       exact core hq f window geometry derivativeGate U P Az (fun z hz => native z (back z hz))
-        (fun z hz => bad z (back z hz)) (fun z hz => gap z (back z hz))
+        (fun z hz => gap z (back z hz))
         (fun z hz => dense z (back z hz)) z h r rLow s R T normal
         (fun bn => B6407NativePlace.native_wronskian_square_roots bn affineLoad)
         den red (fun z hz d => stays z
@@ -138,12 +137,12 @@ theorem pricing_of_jet_stabilized (core : JetStabilizedPricing) :
       apply small_payment
       change U.card≤available f-500000000*q-escapeReserve q-denominatorReserve q
       unfold available escapeReserve denominatorReserve
-      split_ifs <;> omega
+      omega
   · unfold escapeReserve denominatorReserve at *
     omega
 
 theorem protocol_of_jet_stabilized (core : JetStabilizedPricing) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    B6407LabelAlphabet.RemainingLabels :=
   B6407NativeLabelAssembly.protocol (pricing_of_jet_stabilized core)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

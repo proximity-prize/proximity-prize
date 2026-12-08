@@ -37,14 +37,14 @@ noncomputable def W {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (marks
   sourceWeight (regular f).card (three f).card (finiteOnes f marks).card
 
 private theorem abstract_load {J : Type} [Fintype J] [DecidableEq J]
-    (R F B A : Finset J) (all : B⊆A) (many : 1482349≤A.card) :
+    (R F B A : Finset J) (all : B⊆A) (many : 1482269≤A.card) :
     sourceWeight R.card B.card F.card <
-      ∑ i,if i∈A then 2*(6823+(if i∈R then 1677 else 0)+(if i∈B then 1677 else 0)+(if i∈F then 92 else 0))
-        else 2*((if i∈R then 1677 else 0)+(if i∈F then 92 else 0)) := by
+      ∑ i,if i∈A then 2*(6850+(if i∈R then 1750 else 0)+(if i∈B then 1750 else 0)+(if i∈F then 92 else 0))
+        else 2*((if i∈R then 1750 else 0)+(if i∈F then 92 else 0)) := by
   have h (i : J) :
-      (if i∈A then 2*(6823+(if i∈R then 1677 else 0)+(if i∈B then 1677 else 0)+(if i∈F then 92 else 0))
-        else 2*((if i∈R then 1677 else 0)+(if i∈F then 92 else 0))) =
-      ((if i∈A then 2*6823 else 0)+(if i∈R then 2*1677 else 0)+(if i∈B then 2*1677 else 0)+
+      (if i∈A then 2*(6850+(if i∈R then 1750 else 0)+(if i∈B then 1750 else 0)+(if i∈F then 92 else 0))
+        else 2*((if i∈R then 1750 else 0)+(if i∈F then 92 else 0))) =
+      ((if i∈A then 2*6850 else 0)+(if i∈R then 2*1750 else 0)+(if i∈B then 2*1750 else 0)+
         (if i∈F then 2*92 else 0)) := by
     by_cases hi : i∈A
     · simp only [ite_eq_left hi]
@@ -70,8 +70,8 @@ theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u�
     (d.fitSet ▸ d.D.hAz_card)
 
 theorem order_at (k r t b l : ℕ) (hk : k≤3)
-    (eq : resultantOrder (6823+r+t+b) k 4953≤l+2*r) :
-    (2*6823:ℤ)+2*t+2*b+4953*(2*(k:ℤ)-1)≤l := by
+    (eq : resultantOrder (6850+r+t+b) k 4850≤l+2*r) :
+    (2*6850:ℤ)+2*t+2*b+4850*(2*(k:ℤ)-1)≤l := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
 theorem charge_identity {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}

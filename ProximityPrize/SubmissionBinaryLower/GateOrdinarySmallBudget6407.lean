@@ -112,7 +112,7 @@ theorem card_le {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     rw [show wY=1048575 from rfl]
     simpa only [Finset.card_empty,zero_mul,add_zero] using budget q hq
   let y := linePow u₀ u₁ q
-  obtain ⟨G,Gn,Gd,Gz,Gspace,Gord,Gjets⟩ :=
+  obtain ⟨G,Gn,Gd,Gz,Gspace,_,Gord,Gjets⟩ :=
     interpolate (w:=wY) (q:=q) (W:=W) (T:=T q) (d:=J) (s:=0) (H:=0)
       BinaryIRSProfile.domain y (B6407HybridP64.linePow_natDegree_le _ _ _)
       (fun _ => m) (∅ : Finset I) (fun _ => 1)
@@ -150,7 +150,7 @@ set_option maxRecDepth 5600
 
 abbrev J : ℕ := 10280
 abbrev seed (q : ℕ) : ℕ := 55803940*q
-def spatial (wf n₃ : ℕ) : ℕ := 5781161099+1200*(wf-1069545)+600*n₃
+def spatial (wf n₃ : ℕ) : ℕ := 5780849099+1200*(wf-1069545)+600*n₃
 
 def primary (k : ℕ) : ℕ := if k=0 then 2700 else if k=1 then 5100 else if k=2 then 7500 else 10500
 
@@ -158,9 +158,9 @@ def costs (k : ℕ) : ℕ :=
   if k=0 then 3646350 else if k=1 then 13007550 else if k=2 then 28128750 else 55130250
 
 def margin (q wf n₀ n₁ n₃ : ℕ) : ℤ :=
-  if q=1 then -3803535352302388904400+688337554489200*(wf:ℤ)+1366214405138400*(n₀:ℤ)+
+  if q=1 then -3803714320066556096400+688337554489200*(wf:ℤ)+1366214405138400*(n₀:ℤ)+
     843822552649200*(n₁:ℤ)-1162621335666900*(n₃:ℤ)
-  else -7607070636444186368400+1376675096641200*(wf:ℤ)+2732428785794400*(n₀:ℤ)+
+  else -7607428571969313080400+1376675096641200*(wf:ℤ)+2732428785794400*(n₀:ℤ)+
     1687645090177200*(n₁:ℤ)-2325242650500900*(n₃:ℤ)
 
 
@@ -295,19 +295,44 @@ set_option maxHeartbeats 1500000
 
 abbrev J : ℕ := 4217
 abbrev seed (q : ℕ) : ℕ := 120000000*q
-def spatial (wf n₃ : ℕ) : ℕ := 4046812769+90*(wf-1069545)+1020*n₃
+def spatial (wf n₃ : ℕ) : ℕ := 4046594369+90*(wf-1069545)+1020*n₃
 def primary (k : ℕ) : ℕ := if k=0 then 2640 else if k=1 then 2820 else if k=2 then 3000 else 4200
-def costs (k : ℕ) : ℕ :=
-  if k=0 then 3486120 else if k=1 then 3977610 else if k=2 then 4501500 else 8822100
+def exactCost (q k : ℕ) : ℕ :=
+  if q=1 then
+    if k=0 then 418331336862560 else if k=1 then 477309466350080 else if k=2 then 540175504502000 else 1058639660822800
+  else
+    if k=0 then 836662670239000 else if k=1 then 954618928722550 else if k=2 then 1080351004502500 else 2117279312823500
 
 def margin (q wf n₀ n₁ n₃ : ℕ) : ℤ :=
-  if q=1 then -252337705274769308760+45552799522080*(wf:ℤ)+121845601015380*(n₀:ℤ)+
-    62866800523890*(n₁:ℤ)-2206943070360*(n₃:ℤ)
-  else -504675408446982286005+91105598664540*(wf:ℤ)+243691201015380*(n₀:ℤ)+
-    125733600523890*(n₁:ℤ)-4413886122480*(n₃:ℤ)
+  if q=1 then -252416782304359043800+45553599950850*(wf:ℤ)+121844167639440*(n₀:ℤ)+
+    62866038151920*(n₁:ℤ)-2190023544500*(n₃:ℤ)
+  else -504833562505240544885+91107199522080*(wf:ℤ)+243688334263500*(n₀:ℤ)+
+    125732075779950*(n₁:ℤ)-4380047070760*(n₃:ℤ)
+
+private theorem sum6_int (n : ℕ) (A B C D : ℤ) :
+    6*(∑ j∈Finset.range n,(A-B*j)*(C-D*j))=
+      6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,mul_add,ih]
+    push_cast
+    ring
+
+private theorem sum6 (n A B C D : ℕ) (hB : ∀ j<n,B*j≤A) (hD : ∀ j<n,D*j≤C) :
+    6*((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
+      6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D := by
+  have eq : ((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
+      ∑ j∈Finset.range n,((A:ℤ)-B*j)*((C:ℤ)-D*j) := by
+    rw [Nat.cast_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    have jn := Finset.mem_range.mp hj
+    rw [Nat.cast_mul,Nat.cast_sub (hB j jn),Nat.cast_sub (hD j jn),Nat.cast_mul,Nat.cast_mul]
+  rw [eq,sum6_int]
 
 theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
-    (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤9999)
+    (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
     (failed : margin q wf n₀ n₁ n₃≤0) :
     (3*wf+1+4*(n₀+n₁)<4*2097152+8*1048575+6*n₃) ∧
     (7*wf+2097152+8+8*(n₀+n₁)<8*2097152+23*1048575) ∧
@@ -316,7 +341,7 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     (5*(wf-5242874)+6*(n₀+n₁)<2*1048576) := by
   have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
   have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
-  have th : (n₃:ℤ)≤9999 := by exact_mod_cast n3
+  have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3
   have z0 : (0:ℤ)≤n₀ := by omega
   have z3 : (0:ℤ)≤n₃ := by omega
   have det : 3*wf+1+4*(n₀+n₁)<4*2097152+8*1048575+6*n₃ := by
@@ -339,13 +364,27 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     rcases hq with rfl|rfl <;> simp [margin] at failed <;> linarith only [low,high,th,h',z0,z3,failed]
   exact ⟨det,fourth,plane,height,by omega⟩
 
+theorem plane6408_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
+    (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
+    (failed : margin q wf n₀ n₁ n₃≤0) :
+    (wf-5242874)+2*(n₀+n₁)<433694 := by
+  have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
+  have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
+  have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3
+  have z0 : (0:ℤ)≤n₀ := by omega
+  have z3 : (0:ℤ)≤n₃ := by omega
+  by_contra! h
+  have hs : 5676568≤wf+2*(n₀+n₁) := by omega
+  have h' : (5676568:ℤ)≤wf+2*((n₀:ℤ)+n₁) := by exact_mod_cast hs
+  rcases hq with rfl|rfl <;> simp [margin] at failed <;> linarith only [low,high,th,h',z0,z3,failed]
+
 theorem derivative_gate_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
-    (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤9999)
+    (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
     (failed : margin q wf n₀ n₁ n₃≤0) :
     3*(wf-5242874)+4*(n₀+n₁)<1048576 := by
   have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
   have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
-  have th : (n₃:ℤ)≤9999 := by exact_mod_cast n3
+  have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3
   have z0 : (0:ℤ)≤n₀ := by omega
   have z3 : (0:ℤ)≤n₃ := by omega
   by_contra! h
@@ -358,33 +397,67 @@ theorem span (wf n₃ : ℕ) (lo : 5242874≤wf) : 1048575*J≤spatial wf n₃ :
   unfold spatial J
   omega
 
-theorem local_cost_upper (q k : ℕ) (hk : k≤3) :
-    (∑ j∈Finset.range (primary k),(primary k-j)*(seed q-q*j+1))≤costs k*(seed q+1) := by
-  apply local_triangle_bound
-  interval_cases k <;> decide
+private theorem local_cost_exact_aux (q p ec : ℕ) (hq : q=1 ∨ q=2) (hp : p≤4200)
+    (h6 : 6*(ec:ℤ) = 6*(p:ℤ)*p*(seed q+1)-3*p*(p-1)*(p*q+(seed q+1))+p*(p-1)*(2*p-1)*q) :
+    (∑ j∈Finset.range p,(p-j)*(seed q-q*j+1))=ec := by
+  have h1 : ∀ j<p,1*j≤p := fun j hj => by omega
+  have h2 : ∀ j<p,q*j≤seed q+1 := by
+    intro j hj
+    rcases hq with rfl|rfl <;> unfold seed <;> omega
+  have ho := sum6 p p 1 (seed q+1) q h1 h2
+  have eqs : (∑ j∈Finset.range p,(p-1*j)*(seed q+1-q*j)) =
+      ∑ j∈Finset.range p,(p-j)*(seed q-q*j+1) := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hj' := Finset.mem_range.mp hj
+    have qq : q*j≤seed q := by rcases hq with rfl|rfl <;> unfold seed <;> omega
+    rw [one_mul,show seed q+1-q*j=seed q-q*j+1 by omega]
+  rw [eqs] at ho
+  apply Int.ofNat.inj
+  have h1' : (6:ℤ)*(((∑ j∈Finset.range p,(p-j)*(seed q-q*j+1):ℕ):ℤ)) = 6*(ec:ℤ) := by
+    rw [ho, h6]
+    push_cast
+    ring
+  exact mul_left_cancel₀ (by norm_num : (6:ℤ)≠0) h1'
+
+theorem local_cost_exact (q k : ℕ) (hq : q=1 ∨ q=2) (hk : k≤3) :
+    (∑ j∈Finset.range (primary k),(primary k-j)*(seed q-q*j+1))=exactCost q k :=
+  local_cost_exact_aux q (primary k) (exactCost q k) hq
+    (by interval_cases k <;> decide)
+    (by rcases hq with rfl|rfl <;> interval_cases k <;> norm_num [primary,seed,exactCost])
 
 theorem budget (q wf n₀ n₁ n₂ n₃ : ℕ) (hq : q=1 ∨ q=2) (lo : 5242874≤wf)
     (partition : n₀+n₁+n₂+n₃=2097152) (positive : 0<margin q wf n₀ n₁ n₃) :
-    (n₀*costs 0+n₁*costs 1+n₂*costs 2+n₃*costs 3)*(seed q+1) <
+    n₀*exactCost q 0+n₁*exactCost q 1+n₂*exactCost q 2+n₃*exactCost q 3 <
       Fintype.card (Columns 1048575 q (spatial wf n₃) (seed q) J) := by
-  have ht : q*J≤seed q := by
-    unfold seed
-    rw [Nat.mul_comm 120000000]
-    exact Nat.mul_le_mul_left q (by decide)
-  have lb := source_lower q (seed q) (spatial wf n₃) J 9325662194475 (span wf n₃ lo) ht (by decide)
-  have exactM :
-      (((seed q:ℤ)-q*J+1)*(4218*((spatial wf n₃:ℤ)+1)-9325662194475))-
-        ((seed q:ℤ)+1)*((n₀:ℤ)*costs 0+n₁*costs 1+n₂*costs 2+n₃*costs 3)=margin q wf n₀ n₁ n₃ := by
-    have z : (n₀:ℤ)+n₁+n₂+n₃=2097152 := by exact_mod_cast partition
-    have w : (1069545:ℕ)≤wf := by omega
-    unfold spatial
-    push_cast [Nat.cast_sub w]
-    rcases hq with rfl|rfl <;> norm_num [J,seed,costs,margin] <;> linarith only [z]
-  change (((seed q:ℤ)-q*J+1)*(4218*((spatial wf n₃:ℤ)+1)-9325662194475))≤_ at lb
-  have target : ((seed q:ℤ)+1)*((n₀:ℤ)*costs 0+n₁*costs 1+n₂*costs 2+n₃*costs 3) <
-      (Fintype.card (Columns 1048575 q (spatial wf n₃) (seed q) J):ℤ) := by omega
-  apply (Int.ofNat_lt).mp
-  simpa only [Nat.cast_mul,Nat.cast_add,Nat.cast_one,Int.mul_comm] using target
+  rw [column_count]
+  have w : ∀ j<J+1,1048575*j≤spatial wf n₃ := by
+    intro j hj
+    have sp := span wf n₃ lo
+    have h : j≤J := by omega
+    exact (Nat.mul_le_mul_left 1048575 h).trans sp
+  have qe : ∀ j<J+1,q*j≤seed q := by
+    intro j hj
+    rcases hq with rfl|rfl <;> unfold seed J at * <;> omega
+  have hc := sum6 (J+1) (spatial wf n₃+1) 1048575 (seed q+1) q
+    (fun j hj => (w j hj).trans (Nat.le_succ _))
+    (fun j hj => (qe j hj).trans (Nat.le_succ _))
+  have cols (j : ℕ) (hj : j∈Finset.range (J+1)) :
+      (spatial wf n₃+1-1048575*j)*(seed q+1-q*j)=(spatial wf n₃-1048575*j+1)*(seed q-q*j+1) := by
+    have h := Finset.mem_range.mp hj
+    have ww := w j h
+    have qq := qe j h
+    rw [show spatial wf n₃+1-1048575*j=spatial wf n₃-1048575*j+1 by omega,
+        show seed q+1-q*j=seed q-q*j+1 by omega]
+  rw [Finset.sum_congr rfl cols] at hc
+  apply Int.ofNat_lt.mp
+  have z : (n₀:ℤ)+n₁+n₂+n₃=2097152 := by exact_mod_cast partition
+  have wlo : (1069545:ℕ)≤wf := by omega
+  set v : ℤ := ((∑ j∈Finset.range (J+1),(spatial wf n₃-1048575*j+1)*(seed q-q*j+1):ℕ):ℤ)
+  change 6 * v = _ at hc
+  unfold spatial at hc
+  push_cast [Nat.cast_sub wlo] at hc ⊢
+  rcases hq with rfl|rfl <;> norm_num [J,seed,exactCost,margin] at hc positive ⊢ <;> linarith only [hc,z,positive]
 
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
 

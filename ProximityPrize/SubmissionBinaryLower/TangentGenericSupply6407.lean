@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.TangentCapture6407
-import ProximityPrize.SubmissionBinaryLower.TangentPrice6407
 import ProximityPrize.SubmissionBinaryLower.ZeroMiddleLabels6407
 set_option Elab.async false
 
@@ -53,105 +52,6 @@ private theorem receipt_roots {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
   obtain ⟨D,p,c,b,df,y,syz,off,two,shape,exactOrder⟩ := receipt
   obtain ⟨ne,_,roots⟩ := seedEquation_original_roots f D z i df y p c b syz off two shape exactOrder
   exact ⟨ne,fun P fit van => (mem_roots ne).mp (Multiset.mem_toFinset.mp (roots P fit van))⟩
-
-theorem equation_of_retained_sites {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (ht : mixed q f.F≤106*q)
-    (E S : Finset K) (sites : Finset I) (manySites : mark≤sites.card)
-    (live : (S\E).Nonempty) (geometry : ∀ z∈S,z∉E → ∀ i∈sites,OffPlaneAt f z i)
-    (P : K→K[X]) (Az : K→Finset I)
-    (pd : ∀ z∈S,(P z).natDegree≤wY)
-    (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (pa : ∀ z∈S,A≤(Az z).card)
-    (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) :
-    ∃ G : BiPoly (Polynomial K),G≠0 ∧ G.natDegree≤ordinate ∧
-      (∀ j x,((G.coeff j).coeff x).natDegree≤seed q) ∧
-      ∀ z∈S,z∉E → BCHKSSubstitutionVanish.triEval G z (P z)=0 := by
-  classical
-  obtain ⟨B,sub,eB⟩ := Finset.exists_subset_card_eq manySites
-  obtain ⟨z₀,hz₀⟩ := live
-  have z₀s := (Finset.mem_sdiff.mp hz₀).1
-  have z₀e := (Finset.mem_sdiff.mp hz₀).2
-  let y := linePow u₀ u₁ q
-  let g := siteTangent f
-  have hy := B6407HybridP64.linePow_natDegree_le u₀ u₁ q
-  have nz (i : I) (hi : i∈B) : g i≠0 := by
-    intro zero
-    have roots := (receipt_roots f z₀ i (geometry z₀ z₀s z₀e i (sub hi))).1
-    change (g i).map (evalRingHom z₀)≠0 at roots
-    exact roots (by rw [zero,Polynomial.map_zero])
-  have box (i : I) (_ : i∈B) : InBox (g i) 5 (coeffCap q) := by
-    refine ⟨seedEquation_tangent_degree _ _ _,?_⟩
-    intro j
-    exact (seedEquation_seed_degree f.F (BinaryIRSProfile.domain i) (y i) q (106*q) ht (hy i) j).trans (by unfold coeffCap; omega)
-  have bcount := complement_card B
-  rw [eB,BinaryLargeGap.index_card,show N=2097152 from rfl] at bcount
-  have cb : Fintype.card {i : I // i∉B}=2097152-mark := by omega
-  have fee : Fintype.card {i : I // i∉B}*ordinaryCost multiplicity q (seed q)+
-      B.card*markedCost multiplicity (seed q) <
-      Fintype.card (B6407GradedTailSource.Columns wY q spatial (seed q) ordinate)+
-        B.card*multiplierGain multiplicity 5 (seed q) (coeffCap q) := by
-    rw [cb,eB,show wY=1048575 from rfl]
-    exact price_surplus q hq
-  obtain ⟨G,ne,dg,sg,sp,ord,jets⟩ :=
-    interpolate (w:=wY) (q:=q) (W:=spatial) (T:=seed q) (d:=ordinate)
-      (m:=multiplicity) (r:=5) (H:=coeffCap q) BinaryIRSProfile.domain y hy B g nz box
-      (by decide) (by unfold seed ordinate; omega) (by unfold coeffCap seed multiplicity; omega) fee
-  refine ⟨G,ne,dg,sg,?_⟩
-  intro z hz he
-  have match_fit (i : I) (hi : i∈Az z) : (P z).eval (BinaryIRSProfile.domain i)=(y i).eval z := by
-    unfold y
-    rw [eval_linePow]
-    exact agree z hz i hi
-  apply capture BinaryIRSProfile.domain y G z (P z) multiplicity spatial (Az z) B g
-    match_fit ord jets ?_ (sp z (P z) (pd z hz))
-    ((by decide +kernel : spatial<multiplicity*A).trans_le (Nat.mul_le_mul_left _ (pa z hz)))
-  intro i hi ha
-  exact (receipt_roots f z i (geometry z hz he i (sub hi))).2 (P z)
-    (agree z hz i ha) (van z hz)
-
-abbrev reserve (q : ℕ) : ℕ := 2097152*(111*q)
-
-private theorem label_price (q : ℕ) (hq : q=1 ∨ q=2) :
-    max ((seed q:ℕ):ℚ) (B6407HybridP64.arklibBoundPowQ q ordinate (seed q))≤
-      ((q*3000000000000000000-reserve q:ℕ):ℚ) := by
-  rcases hq with rfl|rfl <;> decide +kernel
-
-/-- The ordinary capturing equation prices original bad labels on any fixed
-set of at least 10,500 off-plane sites with retained native receipts. -/
-theorem labels_of_off_plane {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (ht : mixed q f.F≤106*q)
-    (E S : Finset K) (loss : E.card≤reserve q)
-    (sites : Finset I) (manySites : mark≤sites.card)
-    (geometry : ∀ z∈S,z∉E → ∀ i∈sites,OffPlaneAt f z i)
-    (P : K→K[X]) (Az : K→Finset I)
-    (pd : ∀ z∈S,(P z).natDegree≤wY)
-    (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (pa : ∀ z∈S,A≤(Az z).card)
-    (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card≤q*3000000000000000000 := by
-  classical
-  have budget : reserve q≤q*3000000000000000000 := by rcases hq with rfl|rfl <;> decide +kernel
-  let S₀ := S\E
-  by_cases live : S₀.Nonempty
-  · obtain ⟨G,ne,dg,hg,root⟩ := equation_of_retained_sites hq f ht E S sites manySites live
-      geometry P Az pd van pa agree
-    have back {z : K} (hz : z∈S₀) : z∈S := (Finset.mem_sdiff.mp hz).1
-    have qpos : 1≤q := by clear * - hq; omega
-    have cap := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ q qpos G ordinate (seed q)
-      ne dg hg S₀ P Az (fun _ hz => pd _ (back hz))
-      (fun _ hz => root _ (back hz) (Finset.mem_sdiff.mp hz).2)
-      (fun _ hz => pa _ (back hz)) (fun _ hz i hi => agree _ (back hz) i hi)
-      (fun _ hz => bad _ (back hz))
-    have size := (Nat.cast_le (α:=ℚ)).mp (cap.trans (label_price q hq))
-    have cover := (Finset.card_le_card (show S⊆S₀∪E from by
-      intro z hz
-      by_cases e : z∈E
-      · exact Finset.mem_union_right _ e
-      · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hz,e⟩))).trans (Finset.card_union_le _ _)
-    exact (cover.trans (Nat.add_le_add size loss)).trans (Nat.sub_add_cancel budget).le
-  · have sub : S⊆E := fun z hz => by by_contra ne; exact live ⟨z,Finset.mem_sdiff.mpr ⟨hz,ne⟩⟩
-    exact (Finset.card_le_card sub).trans (loss.trans budget)
 
 end ProximityPrize.SubmissionBinaryLower.B6407TangentInterpolation
 

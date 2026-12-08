@@ -16,7 +16,7 @@ theorem nativeWindow {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az}
     (low : LowRepresentative d) : Window d.D := by
   refine ⟨?_, ?_⟩
-  · have upper : (d.D.W_F : ℚ) ≤ 5538540 := by exact_mod_cast low.degreeHi
+  · have upper : (d.D.W_F : ℚ) ≤ 5540540 := by exact_mod_cast low.degreeHi
     change (d.D.W_F : ℚ) / 1048575 ≤ 28 / 5
     linarith
   · have lo := low.gapLo

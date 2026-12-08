@@ -20,7 +20,7 @@ def Outside {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
 
 def OutsideStrictLabels : Prop :=
   ∀ {u₀ u₁ : I → K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
-    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1755 → mixed q f.F<106*q → Outside f →
+    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1902 → mixed q f.F<106*q → Outside f →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
       (∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) →
@@ -42,7 +42,7 @@ def OutsideStrictScalar : Prop :=
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<density f.k (B6407HardScalarResidual.fits u P)) →
       S.card≤91680
 
-private theorem budget {q : ℕ} (hq : q=1 ∨ q=2) : 17550≤q*6000000000000000000 := by
+private theorem budget {q : ℕ} (hq : q=1 ∨ q=2) : 19020≤q*6000000000000000000 := by
   rcases hq with rfl | rfl <;> decide
 
 theorem labels_reduction (rest : OutsideStrictLabels) : StrictLabels := by

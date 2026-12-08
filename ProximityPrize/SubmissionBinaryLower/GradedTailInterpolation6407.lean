@@ -227,6 +227,7 @@ theorem interpolate {I : Type*} [Fintype I] {w q W T d s H : ℕ}
     ∃ G : BiPoly (Polynomial K), G≠0 ∧ G.natDegree≤d ∧
       (∀ j i,((G.coeff j).coeff i).natDegree≤T) ∧
       (∀ z (P : K[X]),P.natDegree≤w → (triEval G z P).natDegree≤W) ∧
+      P64Caps.Weighted.weightedSupportDegree G w≤W ∧
       (∀ i,P64LineOrder.OrdGE G (x i) (y i) (r i)) ∧
       ∀ i∈E,∀ l<s, (tail i)^(s-l)∣(Polynomial.Bivariate.swap (P64LineOrder.lineShift G (x i) (y i))).coeff l := by
   classical
@@ -279,9 +280,16 @@ theorem interpolate {I : Type*} [Fintype I] {w q W T d s H : ℕ}
     (fun j => pow_ne_zero _ (nonzero _ j.1.property)) qcap jq sc
   have pzero : poly (0 : C₀→K)=0 := (polyLinear w q W T d).map_zero
   refine ⟨poly v,fun h => vne (poly_injective w q W T d (h.trans pzero.symm)),poly_degree v,
-    (poly_solve_degrees v span).1, ?_, ?_, ?_⟩
+    (poly_solve_degrees v span).1, ?_, ?_, ?_, ?_⟩
   · intro z P hp
     exact BCHKSSubstitutionVanish.triEval_natDegree_le_of_weighted_X_cap (poly v) z P w W hp (poly_solve_degrees v span).2
+  · unfold P64Caps.Weighted.weightedSupportDegree
+    apply Finset.sup_le
+    intro j hj
+    have hne : (poly v).coeff j ≠ 0 := Polynomial.mem_support_iff.mp hj
+    have hd := (poly_solve_degrees v span).2 j ((poly v).coeff j).natDegree
+      (by rw [Polynomial.coeff_natDegree]; exact Polynomial.leadingCoeff_ne_zero.mpr hne)
+    omega
   · intro i
     apply order_from_rows v _ _ (hy i) seed
     intro j k l

@@ -35,7 +35,6 @@ def CorrectedCoverageAfterLevelZero : Prop :=
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-      (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
@@ -59,16 +58,16 @@ def CorrectedCoverageAfterLevelZero : Prop :=
             ∀ p Q r : K[X], Q≠0 → p^2=(d.D.gj 2*d.D.gj 0).derivative →
             Q^2=(d.D.gj 2*d.D.gj 1).derivative → r^2=(d.D.gj 1*d.D.gj 0).derivative →
             ∀ data : NativeFlatBetaData s p Q r, (data.d*data.e).derivative=0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤20999 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤59999 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤23699 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤65399 →
             marginAt f den.natDegree (seedDegree den)≤0 → ¬AffinePassFor f den.natDegree →
             FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
 
 theorem coverage_after_level_zero (core : CorrectedCoverageAfterLevelZero) :
     CorrectedCoverageAfterFieldSplit := by
-  intro u₀ u₁ q hq f window gates derivativeGate S P Az native bad gap density z hz d low s R T normal wronskians den red stable clean middle unpaid
-  have h := core hq f window gates derivativeGate S P Az native bad gap density z hz d low s
+  intro u₀ u₁ q hq f window gates derivativeGate S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle unpaid
+  have h := core hq f window gates derivativeGate S P Az native gap density z hz d low s
     R T normal wronskians den red stable clean middle unpaid
   refine ⟨?_,?_⟩
   · intro pn nonsquare
@@ -114,7 +113,7 @@ theorem coverage_after_level_zero (core : CorrectedCoverageAfterLevelZero) :
         den.natDegree (stable z hz d) affineFail).elim
 
 theorem protocol_of_corrected_after_level_zero (core : CorrectedCoverageAfterLevelZero) :
-    ProtocolClaim 6407 78694863 268435456 :=
+    B6407LabelAlphabet.RemainingLabels :=
   protocol_of_corrected_field_split (coverage_after_level_zero core)
 
 

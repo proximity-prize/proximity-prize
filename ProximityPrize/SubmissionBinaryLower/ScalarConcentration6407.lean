@@ -45,10 +45,10 @@ noncomputable section
 local instance (u : I→K) (P : K[X]) : DecidablePred (distant u P) :=
   fun Q => Classical.propDecidable (distant u P Q)
 
-/-- Every 91,681-element scalar family has an anchor with at most 578 distant peers. -/
+/-- Every 91,681-element scalar family has an anchor with at most 660 distant peers. -/
 theorem native_anchor (u : I→K) (S : Finset (K[X])) (size : S.card=91681)
     (deg : ∀ P∈S,P.natDegree≤wY) (many : ∀ P∈S,A≤(fits u P).card) :
-    ∃ P∈S, (S.filter (distant u P)).card≤578 := by
+    ∃ P∈S, (S.filter (distant u P)).card≤660 := by
   classical
   let e : Fin 91681 ≃ S :=
     (Fintype.equivFinOfCardEq ((Fintype.card_coe S).trans size)).symm
@@ -94,7 +94,7 @@ def RemainingScalar : Prop :=
     f.F=cLiftZ F₀ → 5242874≤f.WF → (f.WF:ℚ)/wY<28/5 →
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 → B6407UniformProtocol.Outside f → ¬ SpatialStationary f →
     ∀ (S : Finset (K[X])) (anchor : K[X]),
-      S.card=91681 → anchor∈S → (S.filter (distant u anchor)).card≤578 →
+      S.card=91681 → anchor∈S → (S.filter (distant u anchor)).card≤660 →
       (∀ P∈S,P.natDegree≤wY) → (∀ P∈S,A≤(fits u P).card) →
       (∀ P∈S,evalContact F₀ P=0) → (∀ P∈S,G_val f.WF f.k (fits u P)<20972) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<density f.k (fits u P)) → False

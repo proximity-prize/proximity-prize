@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.TotalDegreeLabelBudget6407
-import ProximityPrize.SubmissionBinaryLower.ExteriorNativeGeometry6407
+import ProximityPrize.SubmissionBinaryLower.RectangularLabel6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegreeLabel
@@ -160,8 +160,8 @@ theorem labels_of_covered {u₀ u₁ : I→K} {q : ℕ}
 
 def RemainingLabels : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
-    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1755 → mixed q f.F<106*q →
-    B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f → ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<30000 → ¬B6407RectangularLabel.CappedRegular f → ¬Covered f →
+    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1902 → mixed q f.F<106*q →
+    B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f → ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<33000 → ¬B6407RectangularLabel.CappedRegular f → ¬Covered f →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
       (∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) →
@@ -180,9 +180,5 @@ theorem labels_reduction (rest : RemainingLabels) : B6407RectangularLabel.Remain
       S P Az deg van many agree bad gap dense
 
 
-
-theorem protocol (labels : RemainingLabels) (scalar : B6407PricedScalarProtocol.OutsideStressScalar) :
-    ProtocolClaim 6407 78694863 268435456 :=
-  B6407ExteriorNative.protocol_of_remaining (labels_reduction labels) scalar
 
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegreeLabel

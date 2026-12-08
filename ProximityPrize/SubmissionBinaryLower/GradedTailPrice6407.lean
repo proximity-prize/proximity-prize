@@ -8,11 +8,11 @@ open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 
-abbrev m : ℕ := 6500
-abbrev s : ℕ := 900
-abbrev W : ℕ := 9662268499
-abbrev d : ℕ := 9214
-abbrev seed (q : ℕ) : ℕ := 55000000*q
+abbrev m : ℕ := 9000
+abbrev s : ℕ := 1250
+abbrev W : ℕ := 13381670999
+abbrev d : ℕ := 12761
+abbrev seed (q : ℕ) : ℕ := 350000000*q
 
 def cols (q : ℕ) : ℕ :=
   ∑ j∈Finset.range (d+1),(W+1-1048575*j)*(seed q+1-q*j)
@@ -20,7 +20,7 @@ def cols (q : ℕ) : ℕ :=
 def ordinary (q r : ℕ) : ℕ :=
   ∑ j∈Finset.range r,(r-j)*(seed q+1-q*j)
 
-abbrev tailFee (q : ℕ) : ℕ := 405450*(2*(seed q+1)+120*q*(d+1))
+abbrev tailFee (q : ℕ) : ℕ := 781875*(2*(seed q+1)+120*q*(d+1))
 
 private theorem affine_sum (n : ℕ) (A B C D : ℤ) :
     6*(∑ j∈Finset.range n,(A-B*j)*(C-D*j))=
@@ -45,23 +45,23 @@ theorem sum6 (n A B C D : ℕ) (hB : ∀ j<n,B*j≤A) (hD : ∀ j<n,D*j≤C) :
   rw [eq,affine_sum]
 
 theorem numeric (q : ℕ) (hq : q=1 ∨ q=2) :
-    (cols q : ℤ)=(2448579919421764148250:ℤ)*q-44522120222125*(q-1) ∧
-    (ordinary q m : ℤ)=1162008000296000*(q:ℤ)-21128250*(q-1) ∧
-    (ordinary q (m+s) : ℤ)=1506035990051600*(q:ℤ)-27383700*(q-1) ∧
-    (ordinary q (m+3*s) : ℤ)=2327723260992800*(q:ℤ)-42324600*(q-1) := by
-  have qcap (j : ℕ) (hj : j≤9214) : q*j≤seed q+1 := by
-    have h := Nat.mul_le_mul_left q (show j≤55000000 by omega)
+    (cols q : ℤ)=(29887390579933477089000:ℤ)*q-85393582067925*(q-1) ∧
+    (ordinary q m : ℤ)=14176453540506000*(q:ℤ)-40504500*(q-1) ∧
+    (ordinary q (m+s) : ℤ)=18387551820767250*(q:ℤ)-52536375*(q-1) ∧
+    (ordinary q (m+3*s) : ℤ)=28450323385977250*(q:ℤ)-81287625*(q-1) := by
+  have qcap (j : ℕ) (hj : j≤12761) : q*j≤seed q+1 := by
+    have h := Nat.mul_le_mul_left q (show j≤350000000 by omega)
     unfold seed
-    rw [Nat.mul_comm 55000000]
+    rw [Nat.mul_comm 350000000]
     exact h.trans (Nat.le_add_right _ _)
   have c := sum6 (d+1) (W+1) 1048575 (seed q+1) q
-    (by intro j hj; change j<9215 at hj; change 1048575*j≤9662268500; omega) (by intro j hj; exact qcap j (Nat.lt_succ_iff.mp hj))
+    (by intro j hj; change j<12762 at hj; change 1048575*j≤13381671000; omega) (by intro j hj; exact qcap j (Nat.lt_succ_iff.mp hj))
   have m₀ := sum6 m m 1 (seed q+1) q
-    (by intro j hj; simpa using hj.le) (by intro j hj; apply qcap; change j<6500 at hj; omega)
+    (by intro j hj; simpa using hj.le) (by intro j hj; apply qcap; change j<9000 at hj; omega)
   have m₁ := sum6 (m+s) (m+s) 1 (seed q+1) q
-    (by intro j hj; simpa using hj.le) (by intro j hj; apply qcap; change j<7400 at hj; omega)
+    (by intro j hj; simpa using hj.le) (by intro j hj; apply qcap; change j<10250 at hj; omega)
   have m₃ := sum6 (m+3*s) (m+3*s) 1 (seed q+1) q
-    (by intro j hj; simpa using hj.le) (by intro j hj; apply qcap; change j<9200 at hj; omega)
+    (by intro j hj; simpa using hj.le) (by intro j hj; apply qcap; change j<12750 at hj; omega)
   simp only [one_mul] at m₀ m₁ m₃
   change 6*(cols q : ℤ)=_ at c
   change 6*(ordinary q m : ℤ)=_ at m₀
@@ -74,13 +74,13 @@ theorem numeric (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> norm_num [m,s,W,d,seed] at c m₀ m₁ m₃ ⊢ <;> omega
 
 /-- The exact finite-dimensional surplus for every selected profile with
-30,000 units of exceptional charge. -/
-theorem surplus (q E F : ℕ) (hq : q=1 ∨ q=2) (_sites : E+F≤2097152) (charge : E+3*F=30000) :
+33,000 units of exceptional charge. -/
+theorem surplus (q E F : ℕ) (hq : q=1 ∨ q=2) (_sites : E+F≤2097152) (charge : E+3*F=33000) :
     (2097152-E-F)*ordinary q m+E*ordinary q (m+s)+F*ordinary q (m+3*s)+E*tailFee q<cols q := by
   obtain ⟨c,a,b,f⟩ := numeric q hq
-  have ecap : E≤30000 := by omega
-  have e₁ : (E:ℤ)≤30000 := by exact_mod_cast ecap
-  have eq : (E:ℤ)+3*(F:ℤ)=30000 := by exact_mod_cast charge
+  have ecap : E≤33000 := by omega
+  have e₁ : (E:ℤ)≤33000 := by exact_mod_cast ecap
+  have eq : (E:ℤ)+3*(F:ℤ)=33000 := by exact_mod_cast charge
   have ef : F≤2097152-E := by omega
   have eN : E≤2097152 := by omega
   apply (Int.ofNat_lt).mp
@@ -88,9 +88,9 @@ theorem surplus (q E F : ℕ) (hq : q=1 ∨ q=2) (_sites : E+F≤2097152) (charg
   rw [c,a,b,f]
   rcases hq with rfl|rfl <;> norm_num [tailFee,seed] <;> omega
 
-theorem tail_sum : (∑ l : Fin s, (s - l.val))=405450 := by
+theorem tail_sum : (∑ l : Fin s, (s - l.val))=781875 := by
   rw [show (∑ l : Fin s, (s - l.val))=∑ l ∈ Finset.range s, (s - l) from Fin.sum_univ_eq_sum_range (fun j => s-j) s]
-  have h := sum6 900 900 1 1 0 (by intro j hj; simpa using hj.le) (by intro j hj; simp)
+  have h := sum6 1250 1250 1 1 0 (by intro j hj; simpa using hj.le) (by intro j hj; simp)
   simp only [one_mul,zero_mul,Nat.sub_zero,mul_one] at h
   generalize (∑ l ∈ Finset.range s, (s - l)) = x at h ⊢
   norm_num at h

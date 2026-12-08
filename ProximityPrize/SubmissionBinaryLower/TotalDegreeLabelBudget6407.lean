@@ -12,9 +12,9 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
 set_option Elab.async false
 
-abbrev W0 : ℕ := 12003229605
-abbrev factorMin : ℕ := 5512420
-def seed (q : ℕ) : ℕ := if q=1 then 41960460 else 83920919
+abbrev W0 : ℕ := 12002605125
+abbrev factorMin : ℕ := 5514000
+def seed (q : ℕ) : ℕ := if q=1 then 41956139 else 83912379
 
 private theorem join (f : ℕ→ℕ) (a b u v : ℕ)
     (left : (∑ i∈Finset.range a,f i)=u)
@@ -22,304 +22,304 @@ private theorem join (f : ℕ→ℕ) (a b u v : ℕ)
     (∑ i∈Finset.range (a+b),f i)=u+v := by
   rw [Finset.sum_range_add,left,right]
 
-private def sourceVSlice (k : ℕ) : ℕ := ∑ r∈Finset.range 2,fastVolumeRow 1048575 12003229605 715 11217 k r
+private def sourceVSlice (k : ℕ) : ℕ := ∑ r∈Finset.range 2,fastVolumeRow 1048575 12002605125 715 11217 k r
 
-private theorem sourceV0 : (∑ i∈Finset.range 32,sourceVSlice (0+i))=1095904595800312 := by
+private theorem sourceV0 : (∑ i∈Finset.range 32,sourceVSlice (0+i))=1095792664005112 := by
   decide +kernel
-private theorem sourceV1 : (∑ i∈Finset.range 32,sourceVSlice (32+i))=1089775590935544 := by
+private theorem sourceV1 : (∑ i∈Finset.range 32,sourceVSlice (32+i))=1089663978874104 := by
   decide +kernel
-private theorem sourceV2 : (∑ i∈Finset.range 32,sourceVSlice (64+i))=1083663765890808 := by
+private theorem sourceV2 : (∑ i∈Finset.range 32,sourceVSlice (64+i))=1083552473563128 := by
   decide +kernel
-private theorem sourceV3 : (∑ i∈Finset.range 32,sourceVSlice (96+i))=1077569120666104 := by
+private theorem sourceV3 : (∑ i∈Finset.range 32,sourceVSlice (96+i))=1077458148072184 := by
   decide +kernel
-private theorem sourceV4 : (∑ i∈Finset.range 32,sourceVSlice (128+i))=1071491655261432 := by
+private theorem sourceV4 : (∑ i∈Finset.range 32,sourceVSlice (128+i))=1071381002401272 := by
   decide +kernel
-private theorem sourceV5 : (∑ i∈Finset.range 32,sourceVSlice (160+i))=1065431369676792 := by
+private theorem sourceV5 : (∑ i∈Finset.range 32,sourceVSlice (160+i))=1065321036550392 := by
   decide +kernel
-private theorem sourceV6 : (∑ i∈Finset.range 32,sourceVSlice (192+i))=1059388263912184 := by
+private theorem sourceV6 : (∑ i∈Finset.range 32,sourceVSlice (192+i))=1059278250519544 := by
   decide +kernel
-private theorem sourceV7 : (∑ i∈Finset.range 32,sourceVSlice (224+i))=1053362337967608 := by
+private theorem sourceV7 : (∑ i∈Finset.range 32,sourceVSlice (224+i))=1053252644308728 := by
   decide +kernel
-private theorem sourceV8 : (∑ i∈Finset.range 32,sourceVSlice (256+i))=1047353591843064 := by
+private theorem sourceV8 : (∑ i∈Finset.range 32,sourceVSlice (256+i))=1047244217917944 := by
   decide +kernel
-private theorem sourceV9 : (∑ i∈Finset.range 32,sourceVSlice (288+i))=1041362025538552 := by
+private theorem sourceV9 : (∑ i∈Finset.range 32,sourceVSlice (288+i))=1041252971347192 := by
   decide +kernel
-private theorem sourceV10 : (∑ i∈Finset.range 32,sourceVSlice (320+i))=1035387639054072 := by
+private theorem sourceV10 : (∑ i∈Finset.range 32,sourceVSlice (320+i))=1035278904596472 := by
   decide +kernel
-private theorem sourceV11 : (∑ i∈Finset.range 32,sourceVSlice (352+i))=1029430432389624 := by
+private theorem sourceV11 : (∑ i∈Finset.range 32,sourceVSlice (352+i))=1029322017665784 := by
   decide +kernel
-private theorem sourceV12 : (∑ i∈Finset.range 32,sourceVSlice (384+i))=1023490405545208 := by
+private theorem sourceV12 : (∑ i∈Finset.range 32,sourceVSlice (384+i))=1023382310555128 := by
   decide +kernel
-private theorem sourceV13 : (∑ i∈Finset.range 32,sourceVSlice (416+i))=1017567558520824 := by
+private theorem sourceV13 : (∑ i∈Finset.range 32,sourceVSlice (416+i))=1017459783264504 := by
   decide +kernel
-private theorem sourceV14 : (∑ i∈Finset.range 32,sourceVSlice (448+i))=1011661891316472 := by
+private theorem sourceV14 : (∑ i∈Finset.range 32,sourceVSlice (448+i))=1011554435793912 := by
   decide +kernel
-private theorem sourceV15 : (∑ i∈Finset.range 32,sourceVSlice (480+i))=1005773403932152 := by
+private theorem sourceV15 : (∑ i∈Finset.range 32,sourceVSlice (480+i))=1005666268143352 := by
   decide +kernel
-private theorem sourceV16 : (∑ i∈Finset.range 32,sourceVSlice (512+i))=999902096367864 := by
+private theorem sourceV16 : (∑ i∈Finset.range 32,sourceVSlice (512+i))=999795280312824 := by
   decide +kernel
-private theorem sourceV17 : (∑ i∈Finset.range 32,sourceVSlice (544+i))=994047968623608 := by
+private theorem sourceV17 : (∑ i∈Finset.range 32,sourceVSlice (544+i))=993941472302328 := by
   decide +kernel
-private theorem sourceV18 : (∑ i∈Finset.range 32,sourceVSlice (576+i))=988211020699384 := by
+private theorem sourceV18 : (∑ i∈Finset.range 32,sourceVSlice (576+i))=988104844111864 := by
   decide +kernel
-private theorem sourceV19 : (∑ i∈Finset.range 32,sourceVSlice (608+i))=982391252595192 := by
+private theorem sourceV19 : (∑ i∈Finset.range 32,sourceVSlice (608+i))=982285395741432 := by
   decide +kernel
-private theorem sourceV20 : (∑ i∈Finset.range 32,sourceVSlice (640+i))=976588664311032 := by
+private theorem sourceV20 : (∑ i∈Finset.range 32,sourceVSlice (640+i))=976483127191032 := by
   decide +kernel
-private theorem sourceV21 : (∑ i∈Finset.range 32,sourceVSlice (672+i))=970803255846904 := by
+private theorem sourceV21 : (∑ i∈Finset.range 32,sourceVSlice (672+i))=970698038460664 := by
   decide +kernel
-private theorem sourceV22 : (∑ i∈Finset.range 12,sourceVSlice (704+i))=347473294371107 := by
+private theorem sourceV22 : (∑ i∈Finset.range 12,sourceVSlice (704+i))=347435559854867 := by
   decide +kernel
 
-private theorem sourceV_total : fastVolume 1048575 12003229605 715 11217=23068031201065843 := by
-  have p0 : (∑ i∈Finset.range 32,sourceVSlice i)=1095904595800312 := by simpa only [Nat.zero_add] using sourceV0
-  have p1 : (∑ i∈Finset.range 64,sourceVSlice i)=2185680186735856 := join sourceVSlice 32 32 1095904595800312 1089775590935544 p0 sourceV1
-  have p2 : (∑ i∈Finset.range 96,sourceVSlice i)=3269343952626664 := join sourceVSlice 64 32 2185680186735856 1083663765890808 p1 sourceV2
-  have p3 : (∑ i∈Finset.range 128,sourceVSlice i)=4346913073292768 := join sourceVSlice 96 32 3269343952626664 1077569120666104 p2 sourceV3
-  have p4 : (∑ i∈Finset.range 160,sourceVSlice i)=5418404728554200 := join sourceVSlice 128 32 4346913073292768 1071491655261432 p3 sourceV4
-  have p5 : (∑ i∈Finset.range 192,sourceVSlice i)=6483836098230992 := join sourceVSlice 160 32 5418404728554200 1065431369676792 p4 sourceV5
-  have p6 : (∑ i∈Finset.range 224,sourceVSlice i)=7543224362143176 := join sourceVSlice 192 32 6483836098230992 1059388263912184 p5 sourceV6
-  have p7 : (∑ i∈Finset.range 256,sourceVSlice i)=8596586700110784 := join sourceVSlice 224 32 7543224362143176 1053362337967608 p6 sourceV7
-  have p8 : (∑ i∈Finset.range 288,sourceVSlice i)=9643940291953848 := join sourceVSlice 256 32 8596586700110784 1047353591843064 p7 sourceV8
-  have p9 : (∑ i∈Finset.range 320,sourceVSlice i)=10685302317492400 := join sourceVSlice 288 32 9643940291953848 1041362025538552 p8 sourceV9
-  have p10 : (∑ i∈Finset.range 352,sourceVSlice i)=11720689956546472 := join sourceVSlice 320 32 10685302317492400 1035387639054072 p9 sourceV10
-  have p11 : (∑ i∈Finset.range 384,sourceVSlice i)=12750120388936096 := join sourceVSlice 352 32 11720689956546472 1029430432389624 p10 sourceV11
-  have p12 : (∑ i∈Finset.range 416,sourceVSlice i)=13773610794481304 := join sourceVSlice 384 32 12750120388936096 1023490405545208 p11 sourceV12
-  have p13 : (∑ i∈Finset.range 448,sourceVSlice i)=14791178353002128 := join sourceVSlice 416 32 13773610794481304 1017567558520824 p12 sourceV13
-  have p14 : (∑ i∈Finset.range 480,sourceVSlice i)=15802840244318600 := join sourceVSlice 448 32 14791178353002128 1011661891316472 p13 sourceV14
-  have p15 : (∑ i∈Finset.range 512,sourceVSlice i)=16808613648250752 := join sourceVSlice 480 32 15802840244318600 1005773403932152 p14 sourceV15
-  have p16 : (∑ i∈Finset.range 544,sourceVSlice i)=17808515744618616 := join sourceVSlice 512 32 16808613648250752 999902096367864 p15 sourceV16
-  have p17 : (∑ i∈Finset.range 576,sourceVSlice i)=18802563713242224 := join sourceVSlice 544 32 17808515744618616 994047968623608 p16 sourceV17
-  have p18 : (∑ i∈Finset.range 608,sourceVSlice i)=19790774733941608 := join sourceVSlice 576 32 18802563713242224 988211020699384 p17 sourceV18
-  have p19 : (∑ i∈Finset.range 640,sourceVSlice i)=20773165986536800 := join sourceVSlice 608 32 19790774733941608 982391252595192 p18 sourceV19
-  have p20 : (∑ i∈Finset.range 672,sourceVSlice i)=21749754650847832 := join sourceVSlice 640 32 20773165986536800 976588664311032 p19 sourceV20
-  have p21 : (∑ i∈Finset.range 704,sourceVSlice i)=22720557906694736 := join sourceVSlice 672 32 21749754650847832 970803255846904 p20 sourceV21
-  have p22 : (∑ i∈Finset.range 716,sourceVSlice i)=23068031201065843 := join sourceVSlice 704 12 22720557906694736 347473294371107 p21 sourceV22
+private theorem sourceV_total : fastVolume 1048575 12002605125 715 11217=23065604825553763 := by
+  have p0 : (∑ i∈Finset.range 32,sourceVSlice i)=1095792664005112 := by simpa only [Nat.zero_add] using sourceV0
+  have p1 : (∑ i∈Finset.range 64,sourceVSlice i)=2185456642879216 := join sourceVSlice 32 32 1095792664005112 1089663978874104 p0 sourceV1
+  have p2 : (∑ i∈Finset.range 96,sourceVSlice i)=3269009116442344 := join sourceVSlice 64 32 2185456642879216 1083552473563128 p1 sourceV2
+  have p3 : (∑ i∈Finset.range 128,sourceVSlice i)=4346467264514528 := join sourceVSlice 96 32 3269009116442344 1077458148072184 p2 sourceV3
+  have p4 : (∑ i∈Finset.range 160,sourceVSlice i)=5417848266915800 := join sourceVSlice 128 32 4346467264514528 1071381002401272 p3 sourceV4
+  have p5 : (∑ i∈Finset.range 192,sourceVSlice i)=6483169303466192 := join sourceVSlice 160 32 5417848266915800 1065321036550392 p4 sourceV5
+  have p6 : (∑ i∈Finset.range 224,sourceVSlice i)=7542447553985736 := join sourceVSlice 192 32 6483169303466192 1059278250519544 p5 sourceV6
+  have p7 : (∑ i∈Finset.range 256,sourceVSlice i)=8595700198294464 := join sourceVSlice 224 32 7542447553985736 1053252644308728 p6 sourceV7
+  have p8 : (∑ i∈Finset.range 288,sourceVSlice i)=9642944416212408 := join sourceVSlice 256 32 8595700198294464 1047244217917944 p7 sourceV8
+  have p9 : (∑ i∈Finset.range 320,sourceVSlice i)=10684197387559600 := join sourceVSlice 288 32 9642944416212408 1041252971347192 p8 sourceV9
+  have p10 : (∑ i∈Finset.range 352,sourceVSlice i)=11719476292156072 := join sourceVSlice 320 32 10684197387559600 1035278904596472 p9 sourceV10
+  have p11 : (∑ i∈Finset.range 384,sourceVSlice i)=12748798309821856 := join sourceVSlice 352 32 11719476292156072 1029322017665784 p10 sourceV11
+  have p12 : (∑ i∈Finset.range 416,sourceVSlice i)=13772180620376984 := join sourceVSlice 384 32 12748798309821856 1023382310555128 p11 sourceV12
+  have p13 : (∑ i∈Finset.range 448,sourceVSlice i)=14789640403641488 := join sourceVSlice 416 32 13772180620376984 1017459783264504 p12 sourceV13
+  have p14 : (∑ i∈Finset.range 480,sourceVSlice i)=15801194839435400 := join sourceVSlice 448 32 14789640403641488 1011554435793912 p13 sourceV14
+  have p15 : (∑ i∈Finset.range 512,sourceVSlice i)=16806861107578752 := join sourceVSlice 480 32 15801194839435400 1005666268143352 p14 sourceV15
+  have p16 : (∑ i∈Finset.range 544,sourceVSlice i)=17806656387891576 := join sourceVSlice 512 32 16806861107578752 999795280312824 p15 sourceV16
+  have p17 : (∑ i∈Finset.range 576,sourceVSlice i)=18800597860193904 := join sourceVSlice 544 32 17806656387891576 993941472302328 p16 sourceV17
+  have p18 : (∑ i∈Finset.range 608,sourceVSlice i)=19788702704305768 := join sourceVSlice 576 32 18800597860193904 988104844111864 p17 sourceV18
+  have p19 : (∑ i∈Finset.range 640,sourceVSlice i)=20770988100047200 := join sourceVSlice 608 32 19788702704305768 982285395741432 p18 sourceV19
+  have p20 : (∑ i∈Finset.range 672,sourceVSlice i)=21747471227238232 := join sourceVSlice 640 32 20770988100047200 976483127191032 p19 sourceV20
+  have p21 : (∑ i∈Finset.range 704,sourceVSlice i)=22718169265698896 := join sourceVSlice 672 32 21747471227238232 970698038460664 p20 sourceV21
+  have p22 : (∑ i∈Finset.range 716,sourceVSlice i)=23065604825553763 := join sourceVSlice 704 12 22718169265698896 347435559854867 p21 sourceV22
   exact p22
 
-private def sourceMSlice (k : ℕ) : ℕ := ∑ r∈Finset.range 2,fastMomentRow 1048575 12003229605 715 11217 k r
+private def sourceMSlice (k : ℕ) : ℕ := ∑ r∈Finset.range 2,fastMomentRow 1048575 12002605125 715 11217 k r
 
-private theorem sourceM0 : (∑ i∈Finset.range 32,sourceMSlice (0+i))=4189316557843304576 := by
+private theorem sourceM0 : (∑ i∈Finset.range 32,sourceMSlice (0+i))=4188687921324407936 := by
   decide +kernel
-private theorem sourceM1 : (∑ i∈Finset.range 32,sourceMSlice (32+i))=4189126682264041088 := by
+private theorem sourceM1 : (∑ i∈Finset.range 32,sourceMSlice (32+i))=4188498055656891008 := by
   decide +kernel
-private theorem sourceM2 : (∑ i∈Finset.range 32,sourceMSlice (64+i))=4188741760674749568 := by
+private theorem sourceM2 : (∑ i∈Finset.range 32,sourceMSlice (64+i))=4188113154210826368 := by
   decide +kernel
-private theorem sourceM3 : (∑ i∈Finset.range 32,sourceMSlice (96+i))=4188162892584436352 := by
+private theorem sourceM3 : (∑ i∈Finset.range 32,sourceMSlice (96+i))=4187534316495220352 := by
   decide +kernel
-private theorem sourceM4 : (∑ i∈Finset.range 32,sourceMSlice (128+i))=4187391177502107776 := by
+private theorem sourceM4 : (∑ i∈Finset.range 32,sourceMSlice (128+i))=4186762642019079296 := by
   decide +kernel
-private theorem sourceM5 : (∑ i∈Finset.range 32,sourceMSlice (160+i))=4186427714936770176 := by
+private theorem sourceM5 : (∑ i∈Finset.range 32,sourceMSlice (160+i))=4185799230291409536 := by
   decide +kernel
-private theorem sourceM6 : (∑ i∈Finset.range 32,sourceMSlice (192+i))=4185273604397429888 := by
+private theorem sourceM6 : (∑ i∈Finset.range 32,sourceMSlice (192+i))=4184645180821217408 := by
   decide +kernel
-private theorem sourceM7 : (∑ i∈Finset.range 32,sourceMSlice (224+i))=4183929945393093248 := by
+private theorem sourceM7 : (∑ i∈Finset.range 32,sourceMSlice (224+i))=4183301593117509248 := by
   decide +kernel
-private theorem sourceM8 : (∑ i∈Finset.range 32,sourceMSlice (256+i))=4182397837432766592 := by
+private theorem sourceM8 : (∑ i∈Finset.range 32,sourceMSlice (256+i))=4181769566689291392 := by
   decide +kernel
-private theorem sourceM9 : (∑ i∈Finset.range 32,sourceMSlice (288+i))=4180678380025456256 := by
+private theorem sourceM9 : (∑ i∈Finset.range 32,sourceMSlice (288+i))=4180050201045570176 := by
   decide +kernel
-private theorem sourceM10 : (∑ i∈Finset.range 32,sourceMSlice (320+i))=4178772672680168576 := by
+private theorem sourceM10 : (∑ i∈Finset.range 32,sourceMSlice (320+i))=4178144595695351936 := by
   decide +kernel
-private theorem sourceM11 : (∑ i∈Finset.range 32,sourceMSlice (352+i))=4176681814905909888 := by
+private theorem sourceM11 : (∑ i∈Finset.range 32,sourceMSlice (352+i))=4176053850147643008 := by
   decide +kernel
-private theorem sourceM12 : (∑ i∈Finset.range 32,sourceMSlice (384+i))=4174406906211686528 := by
+private theorem sourceM12 : (∑ i∈Finset.range 32,sourceMSlice (384+i))=4173779063911449728 := by
   decide +kernel
-private theorem sourceM13 : (∑ i∈Finset.range 32,sourceMSlice (416+i))=4171949046106504832 := by
+private theorem sourceM13 : (∑ i∈Finset.range 32,sourceMSlice (416+i))=4171321336495778432 := by
   decide +kernel
-private theorem sourceM14 : (∑ i∈Finset.range 32,sourceMSlice (448+i))=4169309334099371136 := by
+private theorem sourceM14 : (∑ i∈Finset.range 32,sourceMSlice (448+i))=4168681767409635456 := by
   decide +kernel
-private theorem sourceM15 : (∑ i∈Finset.range 32,sourceMSlice (480+i))=4166488869699291776 := by
+private theorem sourceM15 : (∑ i∈Finset.range 32,sourceMSlice (480+i))=4165861456162027136 := by
   decide +kernel
-private theorem sourceM16 : (∑ i∈Finset.range 32,sourceMSlice (512+i))=4163488752415273088 := by
+private theorem sourceM16 : (∑ i∈Finset.range 32,sourceMSlice (512+i))=4162861502261959808 := by
   decide +kernel
-private theorem sourceM17 : (∑ i∈Finset.range 32,sourceMSlice (544+i))=4160310081756321408 := by
+private theorem sourceM17 : (∑ i∈Finset.range 32,sourceMSlice (544+i))=4159683005218439808 := by
   decide +kernel
-private theorem sourceM18 : (∑ i∈Finset.range 32,sourceMSlice (576+i))=4156953957231443072 := by
+private theorem sourceM18 : (∑ i∈Finset.range 32,sourceMSlice (576+i))=4156327064540473472 := by
   decide +kernel
-private theorem sourceM19 : (∑ i∈Finset.range 32,sourceMSlice (608+i))=4153421478349644416 := by
+private theorem sourceM19 : (∑ i∈Finset.range 32,sourceMSlice (608+i))=4152794779737067136 := by
   decide +kernel
-private theorem sourceM20 : (∑ i∈Finset.range 32,sourceMSlice (640+i))=4149713744619931776 := by
+private theorem sourceM20 : (∑ i∈Finset.range 32,sourceMSlice (640+i))=4149087250317227136 := by
   decide +kernel
-private theorem sourceM21 : (∑ i∈Finset.range 32,sourceMSlice (672+i))=4145831855551311488 := by
+private theorem sourceM21 : (∑ i∈Finset.range 32,sourceMSlice (672+i))=4145205575789959808 := by
   decide +kernel
-private theorem sourceM22 : (∑ i∈Finset.range 12,sourceMSlice (704+i))=1488927684389997032 := by
+private theorem sourceM22 : (∑ i∈Finset.range 12,sourceMSlice (704+i))=1488702668567177672 := by
   decide +kernel
 
-private theorem sourceM_total : fastMoment 1048575 12003229605 715 11217=93317702751071010536 := by
-  have p0 : (∑ i∈Finset.range 32,sourceMSlice i)=4189316557843304576 := by simpa only [Nat.zero_add] using sourceM0
-  have p1 : (∑ i∈Finset.range 64,sourceMSlice i)=8378443240107345664 := join sourceMSlice 32 32 4189316557843304576 4189126682264041088 p0 sourceM1
-  have p2 : (∑ i∈Finset.range 96,sourceMSlice i)=12567185000782095232 := join sourceMSlice 64 32 8378443240107345664 4188741760674749568 p1 sourceM2
-  have p3 : (∑ i∈Finset.range 128,sourceMSlice i)=16755347893366531584 := join sourceMSlice 96 32 12567185000782095232 4188162892584436352 p2 sourceM3
-  have p4 : (∑ i∈Finset.range 160,sourceMSlice i)=20942739070868639360 := join sourceMSlice 128 32 16755347893366531584 4187391177502107776 p3 sourceM4
-  have p5 : (∑ i∈Finset.range 192,sourceMSlice i)=25129166785805409536 := join sourceMSlice 160 32 20942739070868639360 4186427714936770176 p4 sourceM5
-  have p6 : (∑ i∈Finset.range 224,sourceMSlice i)=29314440390202839424 := join sourceMSlice 192 32 25129166785805409536 4185273604397429888 p5 sourceM6
-  have p7 : (∑ i∈Finset.range 256,sourceMSlice i)=33498370335595932672 := join sourceMSlice 224 32 29314440390202839424 4183929945393093248 p6 sourceM7
-  have p8 : (∑ i∈Finset.range 288,sourceMSlice i)=37680768173028699264 := join sourceMSlice 256 32 33498370335595932672 4182397837432766592 p7 sourceM8
-  have p9 : (∑ i∈Finset.range 320,sourceMSlice i)=41861446553054155520 := join sourceMSlice 288 32 37680768173028699264 4180678380025456256 p8 sourceM9
-  have p10 : (∑ i∈Finset.range 352,sourceMSlice i)=46040219225734324096 := join sourceMSlice 320 32 41861446553054155520 4178772672680168576 p9 sourceM10
-  have p11 : (∑ i∈Finset.range 384,sourceMSlice i)=50216901040640233984 := join sourceMSlice 352 32 46040219225734324096 4176681814905909888 p10 sourceM11
-  have p12 : (∑ i∈Finset.range 416,sourceMSlice i)=54391307946851920512 := join sourceMSlice 384 32 50216901040640233984 4174406906211686528 p11 sourceM12
-  have p13 : (∑ i∈Finset.range 448,sourceMSlice i)=58563256992958425344 := join sourceMSlice 416 32 54391307946851920512 4171949046106504832 p12 sourceM13
-  have p14 : (∑ i∈Finset.range 480,sourceMSlice i)=62732566327057796480 := join sourceMSlice 448 32 58563256992958425344 4169309334099371136 p13 sourceM14
-  have p15 : (∑ i∈Finset.range 512,sourceMSlice i)=66899055196757088256 := join sourceMSlice 480 32 62732566327057796480 4166488869699291776 p14 sourceM15
-  have p16 : (∑ i∈Finset.range 544,sourceMSlice i)=71062543949172361344 := join sourceMSlice 512 32 66899055196757088256 4163488752415273088 p15 sourceM16
-  have p17 : (∑ i∈Finset.range 576,sourceMSlice i)=75222854030928682752 := join sourceMSlice 544 32 71062543949172361344 4160310081756321408 p16 sourceM17
-  have p18 : (∑ i∈Finset.range 608,sourceMSlice i)=79379807988160125824 := join sourceMSlice 576 32 75222854030928682752 4156953957231443072 p17 sourceM18
-  have p19 : (∑ i∈Finset.range 640,sourceMSlice i)=83533229466509770240 := join sourceMSlice 608 32 79379807988160125824 4153421478349644416 p18 sourceM19
-  have p20 : (∑ i∈Finset.range 672,sourceMSlice i)=87682943211129702016 := join sourceMSlice 640 32 83533229466509770240 4149713744619931776 p19 sourceM20
-  have p21 : (∑ i∈Finset.range 704,sourceMSlice i)=91828775066681013504 := join sourceMSlice 672 32 87682943211129702016 4145831855551311488 p20 sourceM21
-  have p22 : (∑ i∈Finset.range 716,sourceMSlice i)=93317702751071010536 := join sourceMSlice 704 12 91828775066681013504 1488927684389997032 p21 sourceM22
+private theorem sourceM_total : fastMoment 1048575 12002605125 715 11217=93303665777925613256 := by
+  have p0 : (∑ i∈Finset.range 32,sourceMSlice i)=4188687921324407936 := by simpa only [Nat.zero_add] using sourceM0
+  have p1 : (∑ i∈Finset.range 64,sourceMSlice i)=8377185976981298944 := join sourceMSlice 32 32 4188687921324407936 4188498055656891008 p0 sourceM1
+  have p2 : (∑ i∈Finset.range 96,sourceMSlice i)=12565299131192125312 := join sourceMSlice 64 32 8377185976981298944 4188113154210826368 p1 sourceM2
+  have p3 : (∑ i∈Finset.range 128,sourceMSlice i)=16752833447687345664 := join sourceMSlice 96 32 12565299131192125312 4187534316495220352 p2 sourceM3
+  have p4 : (∑ i∈Finset.range 160,sourceMSlice i)=20939596089706424960 := join sourceMSlice 128 32 16752833447687345664 4186762642019079296 p3 sourceM4
+  have p5 : (∑ i∈Finset.range 192,sourceMSlice i)=25125395319997834496 := join sourceMSlice 160 32 20939596089706424960 4185799230291409536 p4 sourceM5
+  have p6 : (∑ i∈Finset.range 224,sourceMSlice i)=29310040500819051904 := join sourceMSlice 192 32 25125395319997834496 4184645180821217408 p5 sourceM6
+  have p7 : (∑ i∈Finset.range 256,sourceMSlice i)=33493342093936561152 := join sourceMSlice 224 32 29310040500819051904 4183301593117509248 p6 sourceM7
+  have p8 : (∑ i∈Finset.range 288,sourceMSlice i)=37675111660625852544 := join sourceMSlice 256 32 33493342093936561152 4181769566689291392 p7 sourceM8
+  have p9 : (∑ i∈Finset.range 320,sourceMSlice i)=41855161861671422720 := join sourceMSlice 288 32 37675111660625852544 4180050201045570176 p8 sourceM9
+  have p10 : (∑ i∈Finset.range 352,sourceMSlice i)=46033306457366774656 := join sourceMSlice 320 32 41855161861671422720 4178144595695351936 p9 sourceM10
+  have p11 : (∑ i∈Finset.range 384,sourceMSlice i)=50209360307514417664 := join sourceMSlice 352 32 46033306457366774656 4176053850147643008 p10 sourceM11
+  have p12 : (∑ i∈Finset.range 416,sourceMSlice i)=54383139371425867392 := join sourceMSlice 384 32 50209360307514417664 4173779063911449728 p11 sourceM12
+  have p13 : (∑ i∈Finset.range 448,sourceMSlice i)=58554460707921645824 := join sourceMSlice 416 32 54383139371425867392 4171321336495778432 p12 sourceM13
+  have p14 : (∑ i∈Finset.range 480,sourceMSlice i)=62723142475331281280 := join sourceMSlice 448 32 58554460707921645824 4168681767409635456 p13 sourceM14
+  have p15 : (∑ i∈Finset.range 512,sourceMSlice i)=66889003931493308416 := join sourceMSlice 480 32 62723142475331281280 4165861456162027136 p14 sourceM15
+  have p16 : (∑ i∈Finset.range 544,sourceMSlice i)=71051865433755268224 := join sourceMSlice 512 32 66889003931493308416 4162861502261959808 p15 sourceM16
+  have p17 : (∑ i∈Finset.range 576,sourceMSlice i)=75211548438973708032 := join sourceMSlice 544 32 71051865433755268224 4159683005218439808 p16 sourceM17
+  have p18 : (∑ i∈Finset.range 608,sourceMSlice i)=79367875503514181504 := join sourceMSlice 576 32 75211548438973708032 4156327064540473472 p17 sourceM18
+  have p19 : (∑ i∈Finset.range 640,sourceMSlice i)=83520670283251248640 := join sourceMSlice 608 32 79367875503514181504 4152794779737067136 p18 sourceM19
+  have p20 : (∑ i∈Finset.range 672,sourceMSlice i)=87669757533568475776 := join sourceMSlice 640 32 83520670283251248640 4149087250317227136 p19 sourceM20
+  have p21 : (∑ i∈Finset.range 704,sourceMSlice i)=91814963109358435584 := join sourceMSlice 672 32 87669757533568475776 4145205575789959808 p20 sourceM21
+  have p22 : (∑ i∈Finset.range 716,sourceMSlice i)=93303665777925613256 := join sourceMSlice 704 12 91814963109358435584 1488702668567177672 p21 sourceM22
   exact p22
 
-private def cofactorVSlice (k : ℕ) : ℕ := ∑ r∈Finset.range 2,fastVolumeRow 1048575 11997717185 714 11212 k r
+private def cofactorVSlice (k : ℕ) : ℕ := ∑ r∈Finset.range 2,fastVolumeRow 1048575 11997091125 714 11212 k r
 
-private theorem cofactorV0 : (∑ i∈Finset.range 32,cofactorVSlice (0+i))=1094897513753352 := by
+private theorem cofactorV0 : (∑ i∈Finset.range 32,cofactorVSlice (0+i))=1094785348843752 := by
   decide +kernel
-private theorem cofactorV1 : (∑ i∈Finset.range 32,cofactorVSlice (32+i))=1088771331245064 := by
+private theorem cofactorV1 : (∑ i∈Finset.range 32,cofactorVSlice (32+i))=1088659486878184 := by
   decide +kernel
-private theorem cofactorV2 : (∑ i∈Finset.range 32,cofactorVSlice (64+i))=1082662328556808 := by
+private theorem cofactorV2 : (∑ i∈Finset.range 32,cofactorVSlice (64+i))=1082550804732648 := by
   decide +kernel
-private theorem cofactorV3 : (∑ i∈Finset.range 32,cofactorVSlice (96+i))=1076570505688584 := by
+private theorem cofactorV3 : (∑ i∈Finset.range 32,cofactorVSlice (96+i))=1076459302407144 := by
   decide +kernel
-private theorem cofactorV4 : (∑ i∈Finset.range 32,cofactorVSlice (128+i))=1070495862640392 := by
+private theorem cofactorV4 : (∑ i∈Finset.range 32,cofactorVSlice (128+i))=1070384979901672 := by
   decide +kernel
-private theorem cofactorV5 : (∑ i∈Finset.range 32,cofactorVSlice (160+i))=1064438399412232 := by
+private theorem cofactorV5 : (∑ i∈Finset.range 32,cofactorVSlice (160+i))=1064327837216232 := by
   decide +kernel
-private theorem cofactorV6 : (∑ i∈Finset.range 32,cofactorVSlice (192+i))=1058398116004104 := by
+private theorem cofactorV6 : (∑ i∈Finset.range 32,cofactorVSlice (192+i))=1058287874350824 := by
   decide +kernel
-private theorem cofactorV7 : (∑ i∈Finset.range 32,cofactorVSlice (224+i))=1052375012416008 := by
+private theorem cofactorV7 : (∑ i∈Finset.range 32,cofactorVSlice (224+i))=1052265091305448 := by
   decide +kernel
-private theorem cofactorV8 : (∑ i∈Finset.range 32,cofactorVSlice (256+i))=1046369088647944 := by
+private theorem cofactorV8 : (∑ i∈Finset.range 32,cofactorVSlice (256+i))=1046259488080104 := by
   decide +kernel
-private theorem cofactorV9 : (∑ i∈Finset.range 32,cofactorVSlice (288+i))=1040380344699912 := by
+private theorem cofactorV9 : (∑ i∈Finset.range 32,cofactorVSlice (288+i))=1040271064674792 := by
   decide +kernel
-private theorem cofactorV10 : (∑ i∈Finset.range 32,cofactorVSlice (320+i))=1034408780571912 := by
+private theorem cofactorV10 : (∑ i∈Finset.range 32,cofactorVSlice (320+i))=1034299821089512 := by
   decide +kernel
-private theorem cofactorV11 : (∑ i∈Finset.range 32,cofactorVSlice (352+i))=1028454396263944 := by
+private theorem cofactorV11 : (∑ i∈Finset.range 32,cofactorVSlice (352+i))=1028345757324264 := by
   decide +kernel
-private theorem cofactorV12 : (∑ i∈Finset.range 32,cofactorVSlice (384+i))=1022517191776008 := by
+private theorem cofactorV12 : (∑ i∈Finset.range 32,cofactorVSlice (384+i))=1022408873379048 := by
   decide +kernel
-private theorem cofactorV13 : (∑ i∈Finset.range 32,cofactorVSlice (416+i))=1016597167108104 := by
+private theorem cofactorV13 : (∑ i∈Finset.range 32,cofactorVSlice (416+i))=1016489169253864 := by
   decide +kernel
-private theorem cofactorV14 : (∑ i∈Finset.range 32,cofactorVSlice (448+i))=1010694322260232 := by
+private theorem cofactorV14 : (∑ i∈Finset.range 32,cofactorVSlice (448+i))=1010586644948712 := by
   decide +kernel
-private theorem cofactorV15 : (∑ i∈Finset.range 32,cofactorVSlice (480+i))=1004808657232392 := by
+private theorem cofactorV15 : (∑ i∈Finset.range 32,cofactorVSlice (480+i))=1004701300463592 := by
   decide +kernel
-private theorem cofactorV16 : (∑ i∈Finset.range 32,cofactorVSlice (512+i))=998940172024584 := by
+private theorem cofactorV16 : (∑ i∈Finset.range 32,cofactorVSlice (512+i))=998833135798504 := by
   decide +kernel
-private theorem cofactorV17 : (∑ i∈Finset.range 32,cofactorVSlice (544+i))=993088866636808 := by
+private theorem cofactorV17 : (∑ i∈Finset.range 32,cofactorVSlice (544+i))=992982150953448 := by
   decide +kernel
-private theorem cofactorV18 : (∑ i∈Finset.range 32,cofactorVSlice (576+i))=987254741069064 := by
+private theorem cofactorV18 : (∑ i∈Finset.range 32,cofactorVSlice (576+i))=987148345928424 := by
   decide +kernel
-private theorem cofactorV19 : (∑ i∈Finset.range 32,cofactorVSlice (608+i))=981437795321352 := by
+private theorem cofactorV19 : (∑ i∈Finset.range 32,cofactorVSlice (608+i))=981331720723432 := by
   decide +kernel
-private theorem cofactorV20 : (∑ i∈Finset.range 32,cofactorVSlice (640+i))=975638029393672 := by
+private theorem cofactorV20 : (∑ i∈Finset.range 32,cofactorVSlice (640+i))=975532275338472 := by
   decide +kernel
-private theorem cofactorV21 : (∑ i∈Finset.range 32,cofactorVSlice (672+i))=969855443286024 := by
+private theorem cofactorV21 : (∑ i∈Finset.range 32,cofactorVSlice (672+i))=969750009773544 := by
   decide +kernel
-private theorem cofactorV22 : (∑ i∈Finset.range 11,cofactorVSlice (704+i))=316977455998720 := by
+private theorem cofactorV22 : (∑ i∈Finset.range 11,cofactorVSlice (704+i))=316942930354870 := by
   decide +kernel
 
-private theorem cofactorV_total : fastVolume 1048575 11997717185 714 11212=23016031522007216 := by
-  have p0 : (∑ i∈Finset.range 32,cofactorVSlice i)=1094897513753352 := by simpa only [Nat.zero_add] using cofactorV0
-  have p1 : (∑ i∈Finset.range 64,cofactorVSlice i)=2183668844998416 := join cofactorVSlice 32 32 1094897513753352 1088771331245064 p0 cofactorV1
-  have p2 : (∑ i∈Finset.range 96,cofactorVSlice i)=3266331173555224 := join cofactorVSlice 64 32 2183668844998416 1082662328556808 p1 cofactorV2
-  have p3 : (∑ i∈Finset.range 128,cofactorVSlice i)=4342901679243808 := join cofactorVSlice 96 32 3266331173555224 1076570505688584 p2 cofactorV3
-  have p4 : (∑ i∈Finset.range 160,cofactorVSlice i)=5413397541884200 := join cofactorVSlice 128 32 4342901679243808 1070495862640392 p3 cofactorV4
-  have p5 : (∑ i∈Finset.range 192,cofactorVSlice i)=6477835941296432 := join cofactorVSlice 160 32 5413397541884200 1064438399412232 p4 cofactorV5
-  have p6 : (∑ i∈Finset.range 224,cofactorVSlice i)=7536234057300536 := join cofactorVSlice 192 32 6477835941296432 1058398116004104 p5 cofactorV6
-  have p7 : (∑ i∈Finset.range 256,cofactorVSlice i)=8588609069716544 := join cofactorVSlice 224 32 7536234057300536 1052375012416008 p6 cofactorV7
-  have p8 : (∑ i∈Finset.range 288,cofactorVSlice i)=9634978158364488 := join cofactorVSlice 256 32 8588609069716544 1046369088647944 p7 cofactorV8
-  have p9 : (∑ i∈Finset.range 320,cofactorVSlice i)=10675358503064400 := join cofactorVSlice 288 32 9634978158364488 1040380344699912 p8 cofactorV9
-  have p10 : (∑ i∈Finset.range 352,cofactorVSlice i)=11709767283636312 := join cofactorVSlice 320 32 10675358503064400 1034408780571912 p9 cofactorV10
-  have p11 : (∑ i∈Finset.range 384,cofactorVSlice i)=12738221679900256 := join cofactorVSlice 352 32 11709767283636312 1028454396263944 p10 cofactorV11
-  have p12 : (∑ i∈Finset.range 416,cofactorVSlice i)=13760738871676264 := join cofactorVSlice 384 32 12738221679900256 1022517191776008 p11 cofactorV12
-  have p13 : (∑ i∈Finset.range 448,cofactorVSlice i)=14777336038784368 := join cofactorVSlice 416 32 13760738871676264 1016597167108104 p12 cofactorV13
-  have p14 : (∑ i∈Finset.range 480,cofactorVSlice i)=15788030361044600 := join cofactorVSlice 448 32 14777336038784368 1010694322260232 p13 cofactorV14
-  have p15 : (∑ i∈Finset.range 512,cofactorVSlice i)=16792839018276992 := join cofactorVSlice 480 32 15788030361044600 1004808657232392 p14 cofactorV15
-  have p16 : (∑ i∈Finset.range 544,cofactorVSlice i)=17791779190301576 := join cofactorVSlice 512 32 16792839018276992 998940172024584 p15 cofactorV16
-  have p17 : (∑ i∈Finset.range 576,cofactorVSlice i)=18784868056938384 := join cofactorVSlice 544 32 17791779190301576 993088866636808 p16 cofactorV17
-  have p18 : (∑ i∈Finset.range 608,cofactorVSlice i)=19772122798007448 := join cofactorVSlice 576 32 18784868056938384 987254741069064 p17 cofactorV18
-  have p19 : (∑ i∈Finset.range 640,cofactorVSlice i)=20753560593328800 := join cofactorVSlice 608 32 19772122798007448 981437795321352 p18 cofactorV19
-  have p20 : (∑ i∈Finset.range 672,cofactorVSlice i)=21729198622722472 := join cofactorVSlice 640 32 20753560593328800 975638029393672 p19 cofactorV20
-  have p21 : (∑ i∈Finset.range 704,cofactorVSlice i)=22699054066008496 := join cofactorVSlice 672 32 21729198622722472 969855443286024 p20 cofactorV21
-  have p22 : (∑ i∈Finset.range 715,cofactorVSlice i)=23016031522007216 := join cofactorVSlice 704 11 22699054066008496 316977455998720 p21 cofactorV22
+private theorem cofactorV_total : fastVolume 1048575 11997091125 714 11212=23013603413720486 := by
+  have p0 : (∑ i∈Finset.range 32,cofactorVSlice i)=1094785348843752 := by simpa only [Nat.zero_add] using cofactorV0
+  have p1 : (∑ i∈Finset.range 64,cofactorVSlice i)=2183444835721936 := join cofactorVSlice 32 32 1094785348843752 1088659486878184 p0 cofactorV1
+  have p2 : (∑ i∈Finset.range 96,cofactorVSlice i)=3265995640454584 := join cofactorVSlice 64 32 2183444835721936 1082550804732648 p1 cofactorV2
+  have p3 : (∑ i∈Finset.range 128,cofactorVSlice i)=4342454942861728 := join cofactorVSlice 96 32 3265995640454584 1076459302407144 p2 cofactorV3
+  have p4 : (∑ i∈Finset.range 160,cofactorVSlice i)=5412839922763400 := join cofactorVSlice 128 32 4342454942861728 1070384979901672 p3 cofactorV4
+  have p5 : (∑ i∈Finset.range 192,cofactorVSlice i)=6477167759979632 := join cofactorVSlice 160 32 5412839922763400 1064327837216232 p4 cofactorV5
+  have p6 : (∑ i∈Finset.range 224,cofactorVSlice i)=7535455634330456 := join cofactorVSlice 192 32 6477167759979632 1058287874350824 p5 cofactorV6
+  have p7 : (∑ i∈Finset.range 256,cofactorVSlice i)=8587720725635904 := join cofactorVSlice 224 32 7535455634330456 1052265091305448 p6 cofactorV7
+  have p8 : (∑ i∈Finset.range 288,cofactorVSlice i)=9633980213716008 := join cofactorVSlice 256 32 8587720725635904 1046259488080104 p7 cofactorV8
+  have p9 : (∑ i∈Finset.range 320,cofactorVSlice i)=10674251278390800 := join cofactorVSlice 288 32 9633980213716008 1040271064674792 p8 cofactorV9
+  have p10 : (∑ i∈Finset.range 352,cofactorVSlice i)=11708551099480312 := join cofactorVSlice 320 32 10674251278390800 1034299821089512 p9 cofactorV10
+  have p11 : (∑ i∈Finset.range 384,cofactorVSlice i)=12736896856804576 := join cofactorVSlice 352 32 11708551099480312 1028345757324264 p10 cofactorV11
+  have p12 : (∑ i∈Finset.range 416,cofactorVSlice i)=13759305730183624 := join cofactorVSlice 384 32 12736896856804576 1022408873379048 p11 cofactorV12
+  have p13 : (∑ i∈Finset.range 448,cofactorVSlice i)=14775794899437488 := join cofactorVSlice 416 32 13759305730183624 1016489169253864 p12 cofactorV13
+  have p14 : (∑ i∈Finset.range 480,cofactorVSlice i)=15786381544386200 := join cofactorVSlice 448 32 14775794899437488 1010586644948712 p13 cofactorV14
+  have p15 : (∑ i∈Finset.range 512,cofactorVSlice i)=16791082844849792 := join cofactorVSlice 480 32 15786381544386200 1004701300463592 p14 cofactorV15
+  have p16 : (∑ i∈Finset.range 544,cofactorVSlice i)=17789915980648296 := join cofactorVSlice 512 32 16791082844849792 998833135798504 p15 cofactorV16
+  have p17 : (∑ i∈Finset.range 576,cofactorVSlice i)=18782898131601744 := join cofactorVSlice 544 32 17789915980648296 992982150953448 p16 cofactorV17
+  have p18 : (∑ i∈Finset.range 608,cofactorVSlice i)=19770046477530168 := join cofactorVSlice 576 32 18782898131601744 987148345928424 p17 cofactorV18
+  have p19 : (∑ i∈Finset.range 640,cofactorVSlice i)=20751378198253600 := join cofactorVSlice 608 32 19770046477530168 981331720723432 p18 cofactorV19
+  have p20 : (∑ i∈Finset.range 672,cofactorVSlice i)=21726910473592072 := join cofactorVSlice 640 32 20751378198253600 975532275338472 p19 cofactorV20
+  have p21 : (∑ i∈Finset.range 704,cofactorVSlice i)=22696660483365616 := join cofactorVSlice 672 32 21726910473592072 969750009773544 p20 cofactorV21
+  have p22 : (∑ i∈Finset.range 715,cofactorVSlice i)=23013603413720486 := join cofactorVSlice 704 11 22696660483365616 316942930354870 p21 cofactorV22
   exact p22
 
-private def cofactorMSlice (k : ℕ) : ℕ := ∑ r∈Finset.range 2,fastMomentRow 1048575 11997717185 714 11212 k r
+private def cofactorMSlice (k : ℕ) : ℕ := ∑ r∈Finset.range 2,fastMomentRow 1048575 11997091125 714 11212 k r
 
-private theorem cofactorM0 : (∑ i∈Finset.range 32,cofactorMSlice (0+i))=4183553960056669616 := by
+private theorem cofactorM0 : (∑ i∈Finset.range 32,cofactorMSlice (0+i))=4182924294722375536 := by
   decide +kernel
-private theorem cofactorM1 : (∑ i∈Finset.range 32,cofactorMSlice (32+i))=4183364171941825968 := by
+private theorem cofactorM1 : (∑ i∈Finset.range 32,cofactorMSlice (32+i))=4182734516544356208 := by
   decide +kernel
-private theorem cofactorM2 : (∑ i∈Finset.range 32,cofactorMSlice (64+i))=4182979428132443568 := by
+private theorem cofactorM2 : (∑ i∈Finset.range 32,cofactorMSlice (64+i))=4182349792929165168 := by
   decide +kernel
-private theorem cofactorM3 : (∑ i∈Finset.range 32,cofactorMSlice (96+i))=4182400828137528752 := by
+private theorem cofactorM3 : (∑ i∈Finset.range 32,cofactorMSlice (96+i))=4181771223385808752 := by
   decide +kernel
-private theorem cofactorM4 : (∑ i∈Finset.range 32,cofactorMSlice (128+i))=4181629471466087856 := by
+private theorem cofactorM4 : (∑ i∈Finset.range 32,cofactorMSlice (128+i))=4180999907423293296 := by
   decide +kernel
-private theorem cofactorM5 : (∑ i∈Finset.range 32,cofactorMSlice (160+i))=4180666457627127216 := by
+private theorem cofactorM5 : (∑ i∈Finset.range 32,cofactorMSlice (160+i))=4180036944550625136 := by
   decide +kernel
-private theorem cofactorM6 : (∑ i∈Finset.range 32,cofactorMSlice (192+i))=4179512886129653168 := by
+private theorem cofactorM6 : (∑ i∈Finset.range 32,cofactorMSlice (192+i))=4178883434276810608 := by
   decide +kernel
-private theorem cofactorM7 : (∑ i∈Finset.range 32,cofactorMSlice (224+i))=4178169856482672048 := by
+private theorem cofactorM7 : (∑ i∈Finset.range 32,cofactorMSlice (224+i))=4177540476110856048 := by
   decide +kernel
-private theorem cofactorM8 : (∑ i∈Finset.range 32,cofactorMSlice (256+i))=4176638468195190192 := by
+private theorem cofactorM8 : (∑ i∈Finset.range 32,cofactorMSlice (256+i))=4176009169561767792 := by
   decide +kernel
-private theorem cofactorM9 : (∑ i∈Finset.range 32,cofactorMSlice (288+i))=4174919820776213936 := by
+private theorem cofactorM9 : (∑ i∈Finset.range 32,cofactorMSlice (288+i))=4174290614138552176 := by
   decide +kernel
-private theorem cofactorM10 : (∑ i∈Finset.range 32,cofactorMSlice (320+i))=4173015013734749616 := by
+private theorem cofactorM10 : (∑ i∈Finset.range 32,cofactorMSlice (320+i))=4172385909350215536 := by
   decide +kernel
-private theorem cofactorM11 : (∑ i∈Finset.range 32,cofactorMSlice (352+i))=4170925146579803568 := by
+private theorem cofactorM11 : (∑ i∈Finset.range 32,cofactorMSlice (352+i))=4170296154705764208 := by
   decide +kernel
-private theorem cofactorM12 : (∑ i∈Finset.range 32,cofactorMSlice (384+i))=4168651318820382128 := by
+private theorem cofactorM12 : (∑ i∈Finset.range 32,cofactorMSlice (384+i))=4168022449714204528 := by
   decide +kernel
-private theorem cofactorM13 : (∑ i∈Finset.range 32,cofactorMSlice (416+i))=4166194629965491632 := by
+private theorem cofactorM13 : (∑ i∈Finset.range 32,cofactorMSlice (416+i))=4165565893884542832 := by
   decide +kernel
-private theorem cofactorM14 : (∑ i∈Finset.range 32,cofactorMSlice (448+i))=4163556179524138416 := by
+private theorem cofactorM14 : (∑ i∈Finset.range 32,cofactorMSlice (448+i))=4162927586725785456 := by
   decide +kernel
-private theorem cofactorM15 : (∑ i∈Finset.range 32,cofactorMSlice (480+i))=4160737067005328816 := by
+private theorem cofactorM15 : (∑ i∈Finset.range 32,cofactorMSlice (480+i))=4160108627746938736 := by
   decide +kernel
-private theorem cofactorM16 : (∑ i∈Finset.range 32,cofactorMSlice (512+i))=4157738391918069168 := by
+private theorem cofactorM16 : (∑ i∈Finset.range 32,cofactorMSlice (512+i))=4157110116457009008 := by
   decide +kernel
-private theorem cofactorM17 : (∑ i∈Finset.range 32,cofactorMSlice (544+i))=4154561253771365808 := by
+private theorem cofactorM17 : (∑ i∈Finset.range 32,cofactorMSlice (544+i))=4153933152365002608 := by
   decide +kernel
-private theorem cofactorM18 : (∑ i∈Finset.range 32,cofactorMSlice (576+i))=4151206752074225072 := by
+private theorem cofactorM18 : (∑ i∈Finset.range 32,cofactorMSlice (576+i))=4150578834979925872 := by
   decide +kernel
-private theorem cofactorM19 : (∑ i∈Finset.range 32,cofactorMSlice (608+i))=4147675986335653296 := by
+private theorem cofactorM19 : (∑ i∈Finset.range 32,cofactorMSlice (608+i))=4147048263810785136 := by
   decide +kernel
-private theorem cofactorM20 : (∑ i∈Finset.range 32,cofactorMSlice (640+i))=4143970056064656816 := by
+private theorem cofactorM20 : (∑ i∈Finset.range 32,cofactorMSlice (640+i))=4143342538366586736 := by
   decide +kernel
-private theorem cofactorM21 : (∑ i∈Finset.range 32,cofactorMSlice (672+i))=4140090060770241968 := by
+private theorem cofactorM21 : (∑ i∈Finset.range 32,cofactorMSlice (672+i))=4139462758156337008 := by
   decide +kernel
-private theorem cofactorM22 : (∑ i∈Finset.range 11,cofactorMSlice (704+i))=1357593177471730110 := by
+private theorem cofactorM22 : (∑ i∈Finset.range 11,cofactorMSlice (704+i))=1357387391496515010 := by
   decide +kernel
 
-private theorem cofactorM_total : fastMoment 1048575 11997717185 714 11212=93059750382981248734 := by
-  have p0 : (∑ i∈Finset.range 32,cofactorMSlice i)=4183553960056669616 := by simpa only [Nat.zero_add] using cofactorM0
-  have p1 : (∑ i∈Finset.range 64,cofactorMSlice i)=8366918131998495584 := join cofactorMSlice 32 32 4183553960056669616 4183364171941825968 p0 cofactorM1
-  have p2 : (∑ i∈Finset.range 96,cofactorMSlice i)=12549897560130939152 := join cofactorMSlice 64 32 8366918131998495584 4182979428132443568 p1 cofactorM2
-  have p3 : (∑ i∈Finset.range 128,cofactorMSlice i)=16732298388268467904 := join cofactorMSlice 96 32 12549897560130939152 4182400828137528752 p2 cofactorM3
-  have p4 : (∑ i∈Finset.range 160,cofactorMSlice i)=20913927859734555760 := join cofactorMSlice 128 32 16732298388268467904 4181629471466087856 p3 cofactorM4
-  have p5 : (∑ i∈Finset.range 192,cofactorMSlice i)=25094594317361682976 := join cofactorMSlice 160 32 20913927859734555760 4180666457627127216 p4 cofactorM5
-  have p6 : (∑ i∈Finset.range 224,cofactorMSlice i)=29274107203491336144 := join cofactorMSlice 192 32 25094594317361682976 4179512886129653168 p5 cofactorM6
-  have p7 : (∑ i∈Finset.range 256,cofactorMSlice i)=33452277059974008192 := join cofactorMSlice 224 32 29274107203491336144 4178169856482672048 p6 cofactorM7
-  have p8 : (∑ i∈Finset.range 288,cofactorMSlice i)=37628915528169198384 := join cofactorMSlice 256 32 33452277059974008192 4176638468195190192 p7 cofactorM8
-  have p9 : (∑ i∈Finset.range 320,cofactorMSlice i)=41803835348945412320 := join cofactorMSlice 288 32 37628915528169198384 4174919820776213936 p8 cofactorM9
-  have p10 : (∑ i∈Finset.range 352,cofactorMSlice i)=45976850362680161936 := join cofactorMSlice 320 32 41803835348945412320 4173015013734749616 p9 cofactorM10
-  have p11 : (∑ i∈Finset.range 384,cofactorMSlice i)=50147775509259965504 := join cofactorMSlice 352 32 45976850362680161936 4170925146579803568 p10 cofactorM11
-  have p12 : (∑ i∈Finset.range 416,cofactorMSlice i)=54316426828080347632 := join cofactorMSlice 384 32 50147775509259965504 4168651318820382128 p11 cofactorM12
-  have p13 : (∑ i∈Finset.range 448,cofactorMSlice i)=58482621458045839264 := join cofactorMSlice 416 32 54316426828080347632 4166194629965491632 p12 cofactorM13
-  have p14 : (∑ i∈Finset.range 480,cofactorMSlice i)=62646177637569977680 := join cofactorMSlice 448 32 58482621458045839264 4163556179524138416 p13 cofactorM14
-  have p15 : (∑ i∈Finset.range 512,cofactorMSlice i)=66806914704575306496 := join cofactorMSlice 480 32 62646177637569977680 4160737067005328816 p14 cofactorM15
-  have p16 : (∑ i∈Finset.range 544,cofactorMSlice i)=70964653096493375664 := join cofactorMSlice 512 32 66806914704575306496 4157738391918069168 p15 cofactorM16
-  have p17 : (∑ i∈Finset.range 576,cofactorMSlice i)=75119214350264741472 := join cofactorMSlice 544 32 70964653096493375664 4154561253771365808 p16 cofactorM17
-  have p18 : (∑ i∈Finset.range 608,cofactorMSlice i)=79270421102338966544 := join cofactorMSlice 576 32 75119214350264741472 4151206752074225072 p17 cofactorM18
-  have p19 : (∑ i∈Finset.range 640,cofactorMSlice i)=83418097088674619840 := join cofactorMSlice 608 32 79270421102338966544 4147675986335653296 p18 cofactorM19
-  have p20 : (∑ i∈Finset.range 672,cofactorMSlice i)=87562067144739276656 := join cofactorMSlice 640 32 83418097088674619840 4143970056064656816 p19 cofactorM20
-  have p21 : (∑ i∈Finset.range 704,cofactorMSlice i)=91702157205509518624 := join cofactorMSlice 672 32 87562067144739276656 4140090060770241968 p20 cofactorM21
-  have p22 : (∑ i∈Finset.range 715,cofactorMSlice i)=93059750382981248734 := join cofactorMSlice 704 11 91702157205509518624 1357593177471730110 p21 cofactorM22
+private theorem cofactorM_total : fastMoment 1048575 11997091125 714 11212=93045710051403223394 := by
+  have p0 : (∑ i∈Finset.range 32,cofactorMSlice i)=4182924294722375536 := by simpa only [Nat.zero_add] using cofactorM0
+  have p1 : (∑ i∈Finset.range 64,cofactorMSlice i)=8365658811266731744 := join cofactorMSlice 32 32 4182924294722375536 4182734516544356208 p0 cofactorM1
+  have p2 : (∑ i∈Finset.range 96,cofactorMSlice i)=12548008604195896912 := join cofactorMSlice 64 32 8365658811266731744 4182349792929165168 p1 cofactorM2
+  have p3 : (∑ i∈Finset.range 128,cofactorMSlice i)=16729779827581705664 := join cofactorMSlice 96 32 12548008604195896912 4181771223385808752 p2 cofactorM3
+  have p4 : (∑ i∈Finset.range 160,cofactorMSlice i)=20910779735004998960 := join cofactorMSlice 128 32 16729779827581705664 4180999907423293296 p3 cofactorM4
+  have p5 : (∑ i∈Finset.range 192,cofactorMSlice i)=25090816679555624096 := join cofactorMSlice 160 32 20910779735004998960 4180036944550625136 p4 cofactorM5
+  have p6 : (∑ i∈Finset.range 224,cofactorMSlice i)=29269700113832434704 := join cofactorMSlice 192 32 25090816679555624096 4178883434276810608 p5 cofactorM6
+  have p7 : (∑ i∈Finset.range 256,cofactorMSlice i)=33447240589943290752 := join cofactorMSlice 224 32 29269700113832434704 4177540476110856048 p6 cofactorM7
+  have p8 : (∑ i∈Finset.range 288,cofactorMSlice i)=37623249759505058544 := join cofactorMSlice 256 32 33447240589943290752 4176009169561767792 p7 cofactorM8
+  have p9 : (∑ i∈Finset.range 320,cofactorMSlice i)=41797540373643610720 := join cofactorMSlice 288 32 37623249759505058544 4174290614138552176 p8 cofactorM9
+  have p10 : (∑ i∈Finset.range 352,cofactorMSlice i)=45969926282993826256 := join cofactorMSlice 320 32 41797540373643610720 4172385909350215536 p9 cofactorM10
+  have p11 : (∑ i∈Finset.range 384,cofactorMSlice i)=50140222437699590464 := join cofactorMSlice 352 32 45969926282993826256 4170296154705764208 p10 cofactorM11
+  have p12 : (∑ i∈Finset.range 416,cofactorMSlice i)=54308244887413794992 := join cofactorMSlice 384 32 50140222437699590464 4168022449714204528 p11 cofactorM12
+  have p13 : (∑ i∈Finset.range 448,cofactorMSlice i)=58473810781298337824 := join cofactorMSlice 416 32 54308244887413794992 4165565893884542832 p12 cofactorM13
+  have p14 : (∑ i∈Finset.range 480,cofactorMSlice i)=62636738368024123280 := join cofactorMSlice 448 32 58473810781298337824 4162927586725785456 p13 cofactorM14
+  have p15 : (∑ i∈Finset.range 512,cofactorMSlice i)=66796846995771062016 := join cofactorMSlice 480 32 62636738368024123280 4160108627746938736 p14 cofactorM15
+  have p16 : (∑ i∈Finset.range 544,cofactorMSlice i)=70953957112228071024 := join cofactorMSlice 512 32 66796846995771062016 4157110116457009008 p15 cofactorM16
+  have p17 : (∑ i∈Finset.range 576,cofactorMSlice i)=75107890264593073632 := join cofactorMSlice 544 32 70953957112228071024 4153933152365002608 p16 cofactorM17
+  have p18 : (∑ i∈Finset.range 608,cofactorMSlice i)=79258469099572999504 := join cofactorMSlice 576 32 75107890264593073632 4150578834979925872 p17 cofactorM18
+  have p19 : (∑ i∈Finset.range 640,cofactorMSlice i)=83405517363383784640 := join cofactorMSlice 608 32 79258469099572999504 4147048263810785136 p18 cofactorM19
+  have p20 : (∑ i∈Finset.range 672,cofactorMSlice i)=87548859901750371376 := join cofactorMSlice 640 32 83405517363383784640 4143342538366586736 p19 cofactorM20
+  have p21 : (∑ i∈Finset.range 704,cofactorMSlice i)=91688322659906708384 := join cofactorMSlice 672 32 87548859901750371376 4139462758156337008 p20 cofactorM21
+  have p22 : (∑ i∈Finset.range 715,cofactorMSlice i)=93045710051403223394 := join cofactorMSlice 704 11 91688322659906708384 1357387391496515010 p21 cofactorM22
   exact p22
 
 private def primaryMSlice (k : ℕ) : ℕ := let n := 4006-k
@@ -486,22 +486,22 @@ private theorem ranks :
 
 private def literalTicket (q T H : ℕ) : Prop :=
   2097152*(10520741091*(T+1)+414369*(T+715*H+1))+
-    (T-H+1)*23016031522007216+q*93317702751071010536+2097152*(q*30588699431290) <
-  (T+1)*23068031201065843+2097152*(10496360875*(T-H+1))+
-    q*93059750382981248734+2097152*(q*30677464815285)
+    (T-H+1)*23013603413720486+q*93303665777925613256+2097152*(q*30588699431290) <
+  (T+1)*23065604825553763+2097152*(10496360875*(T-H+1))+
+    q*93045710051403223394+2097152*(q*30677464815285)
 
-private theorem literal_one (H : ℕ) (lo : 5≤H) (hi : H≤106) : literalTicket 1 41960460 H := by
+private theorem literal_one (H : ℕ) (lo : 5≤H) (hi : H≤106) : literalTicket 1 41956139 H := by
   unfold literalTicket
   omega
 
-private theorem literal_two (H : ℕ) (lo : 10≤H) (hi : H≤212) : literalTicket 2 83920919 H := by
+private theorem literal_two (H : ℕ) (lo : 10≤H) (hi : H≤212) : literalTicket 2 83912379 H := by
   unfold literalTicket
   omega
 
 theorem actual_arithmetic (q H : ℕ) (hq : q=1 ∨ q=2) (lo : 5*q≤H) (hi : H≤106*q) :
     Arithmetic 2097152 1048575 W0 factorMin 4006 715 103 11217 q (seed q) H := by
   unfold Arithmetic
-  rw [show W0-factorMin=11997717185 by decide,show 715-1=714 by decide,
+  rw [show W0-factorMin=11997091125 by decide,show 715-1=714 by decide,
     show 11217-5=11212 by decide,show 4006-2=4004 by decide]
   rw [fastVolume_eq _ _ _ _ (by decide),fastVolume_eq _ _ _ _ (by decide),
     fastMoment_eq _ _ _ _ (by decide),fastMoment_eq _ _ _ _ (by decide),

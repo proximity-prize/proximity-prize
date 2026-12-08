@@ -25,8 +25,8 @@ def AffinePassFor {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (tau : �
 
 private theorem weight_affine (r n₀ n₁ n₃ E f : ℕ) (part : n₀+n₁+n₃+r+E=2097152) :
     (sourceWeight r n₃ f:ℤ)=affineWeight n₀ n₁ E f := by
-  have nz : 1≤2*(base*1482349+regularDepth*(r+n₃)+finiteDepth*f) :=
-    (by decide : 1≤2*(base*1482349)).trans
+  have nz : 1≤2*(base*1482269+regularDepth*(r+n₃)+finiteDepth*f) :=
+    (by decide : 1≤2*(base*1482269)).trans
       (Nat.mul_le_mul_left _ ((Nat.le_add_right ..).trans (Nat.le_add_right ..)))
   unfold sourceWeight affineWeight
   push_cast [Nat.cast_sub nz]
@@ -36,24 +36,24 @@ private theorem weight_affine (r n₀ n₁ n₃ E f : ℕ) (part : n₀+n₁+n�
 private theorem widths_from_affine (W WF tau : ℕ) (n₀ n₁ n₃ E f : ℤ)
     (w : (W:ℤ)=affineWeight n₀ n₁ E f)
     (pass : AffinePass ((WF:ℤ)-5242874) n₀ n₁ n₃ E f tau) :
-    1048575*24853+4953*tau≤W ∧ 1048575*24848+4952*tau≤W-WF := by
+    1048575*25250+4850*tau≤W ∧ 1048575*25245+4849*tau≤W-WF := by
   obtain ⟨roomS,roomC,_⟩ := pass
   unfold affineWeight at w
   omega
 
 private theorem seed_room (q H h : ℕ) (hq : q=1 ∨ q=2) (height : H≤106*q) (bound : h+5*q≤H) :
-    q*24853+h*4953≤auxSeed q+1 ∧
-    q*24848+h*4952≤auxSeed q-H+1 ∧ H≤auxSeed q := by
+    q*25250+h*4850≤auxSeed q+1 ∧
+    q*25245+h*4849≤auxSeed q-H+1 ∧ H≤auxSeed q := by
   rcases hq with rfl|rfl <;> simp only [auxSeed] <;> omega
 
 private theorem source_linear (q h W tau : ℕ) :
-    rectangleDimension 1048575 W 4953 q (auxSeed q) 19900 tau h 1=sourcePart q h W tau := by
+    rectangleDimension 1048575 W 4850 q (auxSeed q) 20400 tau h 1=sourcePart q h W tau := by
   rw [rectangle_moment_formula _ _ _ _ _ _ _ _ _ (by decide) (by decide)]
   rw [source_moments]
   norm_num [sourcePart,auxSeed]
 
 private theorem cofactor_linear (q H h W WF tau : ℕ) (hWF : WF≤W) (hH : H≤auxSeed q) :
-    rectangleDimension 1048575 (W-WF) 4952 q (auxSeed q-H) 19896 tau h 2=
+    rectangleDimension 1048575 (W-WF) 4849 q (auxSeed q-H) 20396 tau h 2=
       cofactorPart q H h W WF tau := by
   rw [rectangle_moment_formula _ _ _ _ _ _ _ _ _ (by decide) (by decide)]
   rw [cofactor_moments]
@@ -114,15 +114,15 @@ theorem surplus_of_affine {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1
   have seed := (factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).2.2
   have Hhi : H≤106*q := window.height.le
   obtain ⟨sT,cT,hT⟩ := seed_room q H h hq Hhi seed
-  have src := (rectangle_bounds 1048575 wt 4953 q T 19900 tau h (by decide) (by simpa only [Nat.mul_comm tau] using sr) sT).1
-  have cof := (rectangle_bounds 1048575 (wt-f.WF) 4952 q (T-H) 19896 tau h (by decide) (by simpa only [Nat.mul_comm tau] using cr) cT).2
+  have src := (rectangle_bounds 1048575 wt 4850 q T 20400 tau h (by decide) (by simpa only [Nat.mul_comm tau] using sr) sT).1
+  have cof := (rectangle_bounds 1048575 (wt-f.WF) 4849 q (T-H) 20396 tau h (by decide) (by simpa only [Nat.mul_comm tau] using cr) cT).2
   rw [source_linear] at src
   rw [cofactor_linear _ _ _ _ _ _ hW hT] at cof
   have p := primary_rows_exact (marks:=marks) hq f H Hhi cap
   have ex := tail_debt nF T H hT
-  have rr : (Fintype.card (B6402RegularSystem.Tests 8500 4953 1677 19900 (T+4953*H)):ℤ)
-      =15981810*((T:ℤ)+4953*H+1) := by
-    rw [B6402RegularSystem.card_tests 8500 4953 1677 19900 _ (by decide) (by decide)]
+  have rr : (Fintype.card (B6402RegularSystem.Tests 8600 4850 1750 20400 (T+4850*H)):ℤ)
+      =17150000*((T:ℤ)+4850*H+1) := by
+    rw [B6402RegularSystem.card_tests 8600 4850 1750 20400 _ (by decide) (by decide)]
     norm_num [B6402InterpolationPrice.regularCost, Nat.cast_mul, Nat.cast_add]
   have zt : 0≤t := by
     have wl := window.lower
@@ -135,8 +135,8 @@ theorem surplus_of_affine {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1
   apply (surplus_iff_positive f d).mpr
   unfold marginAt marginAtWith
   simp only [slopeCap,ordinateCap,show wY=1048575 from rfl,
-    show 4953-1=4952 by decide,show 19900-4=19896 by decide,
-    show 19900+4953=24853 by decide,Nat.cast_add,Nat.cast_mul]
+    show 4850-1=4849 by decide,show 20400-4=20396 by decide,
+    show 20400+4850=25250 by decide,Nat.cast_add,Nat.cast_mul]
   unfold affineDebt at positive
   unfold groupedPrimary at p
   dsimp only [T,H,h,tau,n₀,n₁,n₃,nR,nF,nE,wt,auxSeed] at src cof p ex rr positive ⊢

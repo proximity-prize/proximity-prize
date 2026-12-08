@@ -17,7 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 
 def QuadraticCount : Prop :=
   ∀ (u₀ u₁ : I → K) (F : ContactPoly (Polynomial K)), Irreducible F → contactDeriv F=0 →
-    F.natDegree=2 → F.coeff 1≠0 → wdeg wY F≤26682281 → wYZ 1 F≤1755 →
+    F.natDegree=2 → F.coeff 1≠0 → wdeg wY F≤26680841 → wYZ 1 F≤1902 →
     ∀ (S : Finset K) (P : K → Polynomial K) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY ∧ A≤(Az z).card ∧ BadOn6407 u₀ u₁ (Az z)) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
@@ -31,8 +31,8 @@ theorem positive (linear : LinearFactorBound) (quad : QuadraticCount) : Positive
   have hw := wdeg_mul wY hirr.ne_zero hr
   have hz := wYZ_mul 1 hirr.ne_zero hr
   rw [←eq] at hs hw hz
-  have fw : wdeg wY F≤26682281 := by omega
-  have fz : wYZ 1 F≤1755 := by omega
+  have fw : wdeg wY F≤26680841 := by omega
+  have fz : wYZ 1 F≤1902 := by omega
   by_cases hD : contactDeriv F=0
   · rcases (show F.natDegree=1 ∨ F.natDegree=2 by omega) with d|d
     · have hl := linear u₀ u₁ 1 (Or.inl rfl) F hirr hD d fw (by intro e; contradiction) fz S P Az
@@ -62,7 +62,7 @@ theorem positive (linear : LinearFactorBound) (quad : QuadraticCount) : Positive
     rw [←hC] at rs rwgt
     have d : F.natDegree=1 := by omega
     have hd := B6407DerivativeFactor.card_le_of_contactDeriv_ne_zero u₀ u₁ (Or.inl rfl) hirr d
-      (by omega) (fun k j i => (B6401QuotInterp.natDegree_Z_le_of_wYZ fz k j i).trans (by decide : 1755≤3850)) hD S P Az
+      (by omega) (fun k j i => (B6401QuotInterp.natDegree_Z_le_of_wYZ fz k j i).trans (by decide : 1902≤3850)) hD S P Az
       (fun z h => (hP z h).1) onF (fun z h => (hP z h).2.1)
       (fun z h i hi => by simpa only [pow_one] using (hmatch z h i).mp hi) (fun z h => (hP z h).2.2)
     have le : S.card≤10000000000000 := by exact_mod_cast hd

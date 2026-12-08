@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.LowTangentNative6407
+import ProximityPrize.SubmissionBinaryLower.TangentPrice6407
 import ProximityPrize.SubmissionBinaryLower.TangentGenericSupply6407
 import ProximityPrize.SubmissionBinaryLower.BetaMarkedProfile6407
 import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
@@ -29,7 +30,7 @@ noncomputable def regularOnes {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
   Finset.univ.filter (fun i => f.k i=1 ∧ ¬exceptional f i)
 
 def TangentCeiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
-  6*(zeroSites f).card+3*(regularOnes f).card≤20999
+  6*(zeroSites f).card+3*(regularOnes f).card≤23699
 
 private theorem complement_card {ι : Type*} [Fintype ι] [DecidableEq ι] (s : Finset ι) :
     Fintype.card {i : ι // i∉s}+s.card=Fintype.card ι := by
@@ -44,7 +45,7 @@ private theorem ark_price (q : ℕ) (hq : q=1 ∨ q=2) :
 private theorem reserved_room {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
     3000000000000000000*q≤available f-500000000*q-escapeReserve q-denominatorReserve q := by
   unfold available escapeReserve denominatorReserve
-  split_ifs <;> omega
+  omega
 
 theorem regular_one_count {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
     (regularOnes f).card=B6407GateOrdinary.count f.k 1-(B6407BetaMarked.finiteOnes f).card := by
@@ -104,9 +105,9 @@ private theorem fee {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (hq : 
     (by decide : (0:ℕ)≠1) ((zj i hz).symm.trans (oj i ho)))
   have total : (zeros∪ones).card≤2097152 := (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
   have n : zeros.card+ones.card≤2097152 := by rw [←Finset.card_union_of_disjoint dj]; exact total
-  have m : 21000≤6*zeros.card+3*ones.card := by
+  have m : 23700≤6*zeros.card+3*ones.card := by
     unfold TangentCeiling at many
-    change ¬6*zeros.card+3*ones.card≤20999 at many
+    change ¬6*zeros.card+3*ones.card≤23699 at many
     omega
   exact fee_of_two_classes zeros ones dj
     (fun i => multiplierGain B6407TangentInterpolation.multiplicity (cutoff f i+1) (seed q) (coeffCap q))
@@ -179,7 +180,7 @@ theorem payment_or_ceiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
 theorem native_ceiling {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (small : TangentCeiling f) :
-    6*d.D.n0+3*(d.D.n1-(B6407NativePlace.nativeFiniteOneSites d.D).card)≤20999 := by
+    6*d.D.n0+3*(d.D.n1-(B6407NativePlace.nativeFiniteOneSites d.D).card)≤23699 := by
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   obtain ⟨n0,n1,_,_⟩ := B6407GateOrdinary.same_counts d cap
   rw [n0,n1,(B6407NativePlace.native_representative_marker_sites d).1]

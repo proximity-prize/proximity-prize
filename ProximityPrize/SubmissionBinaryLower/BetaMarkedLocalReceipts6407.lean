@@ -19,1535 +19,1264 @@ private theorem sum_add (f : ℕ→ℕ) (a b av bv : ℕ)
     (∑ j∈Finset.range (a+b),f j)=av+bv := by
   rw [Finset.sum_range_add,left,right]
 
-theorem rank_6823_4953 : rankKerD 6823 4953 = 167178522473 := by
+theorem rank_6850_4850 : rankKerD 6850 4850 = 166063658450 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_6823_4953_0 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (0+d)) = 129091540927424 := by decide +kernel
+private theorem chunk_6850_4850_0 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (0+d)) = 128197344586560 := by decide +kernel
 
-private theorem chunk_6823_4953_256 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (256+d)) = 118263257727936 := by decide +kernel
+private theorem chunk_6850_4850_256 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (256+d)) = 117426615233344 := by decide +kernel
 
-private theorem chunk_6823_4953_512 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (512+d)) = 107938114847680 := by decide +kernel
+private theorem chunk_6850_4850_512 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (512+d)) = 107156929047360 := by decide +kernel
 
-private theorem chunk_6823_4953_768 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (768+d)) = 98111817319360 := by decide +kernel
+private theorem chunk_6850_4850_768 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (768+d)) = 97383991061312 := by decide +kernel
 
-private theorem chunk_6823_4953_1024 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (1024+d)) = 88780070175680 := by decide +kernel
+private theorem chunk_6850_4850_1024 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (1024+d)) = 88103506307904 := by decide +kernel
 
-private theorem chunk_6823_4953_1280 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (1280+d)) = 79938578449344 := by decide +kernel
+private theorem chunk_6850_4850_1280 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (1280+d)) = 79311179819840 := by decide +kernel
 
-private theorem chunk_6823_4953_1536 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (1536+d)) = 71583047173056 := by decide +kernel
+private theorem chunk_6850_4850_1536 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (1536+d)) = 71002716629824 := by decide +kernel
 
-private theorem chunk_6823_4953_1792 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (1792+d)) = 63709181379520 := by decide +kernel
+private theorem chunk_6850_4850_1792 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (1792+d)) = 63173821770560 := by decide +kernel
 
-private theorem chunk_6823_4953_2048 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (2048+d)) = 56312686101440 := by decide +kernel
+private theorem chunk_6850_4850_2048 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (2048+d)) = 55820200274752 := by decide +kernel
 
-private theorem chunk_6823_4953_2304 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (2304+d)) = 49389266371520 := by decide +kernel
+private theorem chunk_6850_4850_2304 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (2304+d)) = 48937557175104 := by decide +kernel
 
-private theorem chunk_6823_4953_2560 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (2560+d)) = 42934627222464 := by decide +kernel
+private theorem chunk_6850_4850_2560 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (2560+d)) = 42521597504320 := by decide +kernel
 
-private theorem chunk_6823_4953_2816 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (2816+d)) = 36944473686976 := by decide +kernel
+private theorem chunk_6850_4850_2816 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (2816+d)) = 36568026295104 := by decide +kernel
 
-private theorem chunk_6823_4953_3072 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (3072+d)) = 31414510797760 := by decide +kernel
+private theorem chunk_6850_4850_3072 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (3072+d)) = 31072548580160 := by decide +kernel
 
-private theorem chunk_6823_4953_3328 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (3328+d)) = 26340443587520 := by decide +kernel
+private theorem chunk_6850_4850_3328 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (3328+d)) = 26030869392192 := by decide +kernel
 
-private theorem chunk_6823_4953_3584 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (3584+d)) = 21717977088960 := by decide +kernel
+private theorem chunk_6850_4850_3584 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (3584+d)) = 21438693763904 := by decide +kernel
 
-private theorem chunk_6823_4953_3840 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (3840+d)) = 17542816334784 := by decide +kernel
+private theorem chunk_6850_4850_3840 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (3840+d)) = 17291726728000 := by decide +kernel
 
-private theorem chunk_6823_4953_4096 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (4096+d)) = 13810666357696 := by decide +kernel
+private theorem chunk_6850_4850_4096 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (4096+d)) = 13585673317184 := by decide +kernel
 
-private theorem chunk_6823_4953_4352 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (4352+d)) = 10517232190400 := by decide +kernel
+private theorem chunk_6850_4850_4352 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 (4352+d)) = 10316238564160 := by decide +kernel
 
-private theorem chunk_6823_4953_4608 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 (4608+d)) = 7658218865600 := by decide +kernel
+private theorem chunk_6850_4850_4608 :
+    (∑ d∈Finset.range 243,localSlice 6850 4850 (4608+d)) = 7148625783516 := by decide +kernel
 
-private theorem chunk_6823_4953_4864 :
-    (∑ d∈Finset.range 90,localSlice 6823 4953 (4864+d)) = 2082497580905 := by decide +kernel
+private theorem prefix_6850_4850_256 :
+    (∑ d∈Finset.range 256,localSlice 6850 4850 d)=128197344586560 := by
+  simpa only [Nat.zero_add] using chunk_6850_4850_0
 
-private theorem prefix_6823_4953_256 :
-    (∑ d∈Finset.range 256,localSlice 6823 4953 d)=129091540927424 := by
+private theorem prefix_6850_4850_512 :
+    (∑ d∈Finset.range 512,localSlice 6850 4850 d)=245623959819904 := by
+  exact sum_add (localSlice 6850 4850) 256 256 _ _ prefix_6850_4850_256 chunk_6850_4850_256
 
-  simpa only [zero_add] using chunk_6823_4953_0
+private theorem prefix_6850_4850_768 :
+    (∑ d∈Finset.range 768,localSlice 6850 4850 d)=352780888867264 := by
+  exact sum_add (localSlice 6850 4850) 512 256 _ _ prefix_6850_4850_512 chunk_6850_4850_512
 
-private theorem prefix_6823_4953_512 :
-    (∑ d∈Finset.range 512,localSlice 6823 4953 d)=247354798655360 := by
+private theorem prefix_6850_4850_1024 :
+    (∑ d∈Finset.range 1024,localSlice 6850 4850 d)=450164879928576 := by
+  exact sum_add (localSlice 6850 4850) 768 256 _ _ prefix_6850_4850_768 chunk_6850_4850_768
 
-  exact sum_add (localSlice 6823 4953) 256 256 _ _ prefix_6823_4953_256 chunk_6823_4953_256
+private theorem prefix_6850_4850_1280 :
+    (∑ d∈Finset.range 1280,localSlice 6850 4850 d)=538268386236480 := by
+  exact sum_add (localSlice 6850 4850) 1024 256 _ _ prefix_6850_4850_1024 chunk_6850_4850_1024
 
-private theorem prefix_6823_4953_768 :
-    (∑ d∈Finset.range 768,localSlice 6823 4953 d)=355292913503040 := by
+private theorem prefix_6850_4850_1536 :
+    (∑ d∈Finset.range 1536,localSlice 6850 4850 d)=617579566056320 := by
+  exact sum_add (localSlice 6850 4850) 1280 256 _ _ prefix_6850_4850_1280 chunk_6850_4850_1280
 
-  exact sum_add (localSlice 6823 4953) 512 256 _ _ prefix_6823_4953_512 chunk_6823_4953_512
+private theorem prefix_6850_4850_1792 :
+    (∑ d∈Finset.range 1792,localSlice 6850 4850 d)=688582282686144 := by
+  exact sum_add (localSlice 6850 4850) 1536 256 _ _ prefix_6850_4850_1536 chunk_6850_4850_1536
 
-private theorem prefix_6823_4953_1024 :
-    (∑ d∈Finset.range 1024,localSlice 6823 4953 d)=453404730822400 := by
+private theorem prefix_6850_4850_2048 :
+    (∑ d∈Finset.range 2048,localSlice 6850 4850 d)=751756104456704 := by
+  exact sum_add (localSlice 6850 4850) 1792 256 _ _ prefix_6850_4850_1792 chunk_6850_4850_1792
 
-  exact sum_add (localSlice 6823 4953) 768 256 _ _ prefix_6823_4953_768 chunk_6823_4953_768
+private theorem prefix_6850_4850_2304 :
+    (∑ d∈Finset.range 2304,localSlice 6850 4850 d)=807576304731456 := by
+  exact sum_add (localSlice 6850 4850) 2048 256 _ _ prefix_6850_4850_2048 chunk_6850_4850_2048
 
-private theorem prefix_6823_4953_1280 :
-    (∑ d∈Finset.range 1280,localSlice 6823 4953 d)=542184800998080 := by
+private theorem prefix_6850_4850_2560 :
+    (∑ d∈Finset.range 2560,localSlice 6850 4850 d)=856513861906560 := by
+  exact sum_add (localSlice 6850 4850) 2304 256 _ _ prefix_6850_4850_2304 chunk_6850_4850_2304
 
-  exact sum_add (localSlice 6823 4953) 1024 256 _ _ prefix_6823_4953_1024 chunk_6823_4953_1024
+private theorem prefix_6850_4850_2816 :
+    (∑ d∈Finset.range 2816,localSlice 6850 4850 d)=899035459410880 := by
+  exact sum_add (localSlice 6850 4850) 2560 256 _ _ prefix_6850_4850_2560 chunk_6850_4850_2560
 
-private theorem prefix_6823_4953_1536 :
-    (∑ d∈Finset.range 1536,localSlice 6823 4953 d)=622123379447424 := by
+private theorem prefix_6850_4850_3072 :
+    (∑ d∈Finset.range 3072,localSlice 6850 4850 d)=935603485705984 := by
+  exact sum_add (localSlice 6850 4850) 2816 256 _ _ prefix_6850_4850_2816 chunk_6850_4850_2816
 
-  exact sum_add (localSlice 6823 4953) 1280 256 _ _ prefix_6823_4953_1280 chunk_6823_4953_1280
+private theorem prefix_6850_4850_3328 :
+    (∑ d∈Finset.range 3328,localSlice 6850 4850 d)=966676034286144 := by
+  exact sum_add (localSlice 6850 4850) 3072 256 _ _ prefix_6850_4850_3072 chunk_6850_4850_3072
 
-private theorem prefix_6823_4953_1792 :
-    (∑ d∈Finset.range 1792,localSlice 6823 4953 d)=693706426620480 := by
+private theorem prefix_6850_4850_3584 :
+    (∑ d∈Finset.range 3584,localSlice 6850 4850 d)=992706903678336 := by
+  exact sum_add (localSlice 6850 4850) 3328 256 _ _ prefix_6850_4850_3328 chunk_6850_4850_3328
 
-  exact sum_add (localSlice 6823 4953) 1536 256 _ _ prefix_6823_4953_1536 chunk_6823_4953_1536
+private theorem prefix_6850_4850_3840 :
+    (∑ d∈Finset.range 3840,localSlice 6850 4850 d)=1014145597442240 := by
+  exact sum_add (localSlice 6850 4850) 3584 256 _ _ prefix_6850_4850_3584 chunk_6850_4850_3584
 
-private theorem prefix_6823_4953_2048 :
-    (∑ d∈Finset.range 2048,localSlice 6823 4953 d)=757415608000000 := by
+private theorem prefix_6850_4850_4096 :
+    (∑ d∈Finset.range 4096,localSlice 6850 4850 d)=1031437324170240 := by
+  exact sum_add (localSlice 6850 4850) 3840 256 _ _ prefix_6850_4850_3840 chunk_6850_4850_3840
 
-  exact sum_add (localSlice 6823 4953) 1792 256 _ _ prefix_6823_4953_1792 chunk_6823_4953_1792
+private theorem prefix_6850_4850_4352 :
+    (∑ d∈Finset.range 4352,localSlice 6850 4850 d)=1045022997487424 := by
+  exact sum_add (localSlice 6850 4850) 4096 256 _ _ prefix_6850_4850_4096 chunk_6850_4850_4096
 
-private theorem prefix_6823_4953_2304 :
-    (∑ d∈Finset.range 2304,localSlice 6823 4953 d)=813728294101440 := by
+private theorem prefix_6850_4850_4608 :
+    (∑ d∈Finset.range 4608,localSlice 6850 4850 d)=1055339236051584 := by
+  exact sum_add (localSlice 6850 4850) 4352 256 _ _ prefix_6850_4850_4352 chunk_6850_4850_4352
 
-  exact sum_add (localSlice 6823 4953) 2048 256 _ _ prefix_6823_4953_2048 chunk_6823_4953_2048
+private theorem prefix_6850_4850_4851 :
+    (∑ d∈Finset.range 4851,localSlice 6850 4850 d)=1062487861835100 := by
+  exact sum_add (localSlice 6850 4850) 4608 243 _ _ prefix_6850_4850_4608 chunk_6850_4850_4608
 
-private theorem prefix_6823_4953_2560 :
-    (∑ d∈Finset.range 2560,localSlice 6823 4953 d)=863117560472960 := by
+theorem moment_6850_4850 : localMoment 6850 4850=1062487861835100 :=
+  prefix_6850_4850_4851
 
-  exact sum_add (localSlice 6823 4953) 2304 256 _ _ prefix_6823_4953_2304 chunk_6823_4953_2304
-
-private theorem prefix_6823_4953_2816 :
-    (∑ d∈Finset.range 2816,localSlice 6823 4953 d)=906052187695424 := by
-
-  exact sum_add (localSlice 6823 4953) 2560 256 _ _ prefix_6823_4953_2560 chunk_6823_4953_2560
-
-private theorem prefix_6823_4953_3072 :
-    (∑ d∈Finset.range 3072,localSlice 6823 4953 d)=942996661382400 := by
-
-  exact sum_add (localSlice 6823 4953) 2816 256 _ _ prefix_6823_4953_2816 chunk_6823_4953_2816
-
-private theorem prefix_6823_4953_3328 :
-    (∑ d∈Finset.range 3328,localSlice 6823 4953 d)=974411172180160 := by
-
-  exact sum_add (localSlice 6823 4953) 3072 256 _ _ prefix_6823_4953_3072 chunk_6823_4953_3072
-
-private theorem prefix_6823_4953_3584 :
-    (∑ d∈Finset.range 3584,localSlice 6823 4953 d)=1000751615767680 := by
-
-  exact sum_add (localSlice 6823 4953) 3328 256 _ _ prefix_6823_4953_3328 chunk_6823_4953_3328
-
-private theorem prefix_6823_4953_3840 :
-    (∑ d∈Finset.range 3840,localSlice 6823 4953 d)=1022469592856640 := by
-
-  exact sum_add (localSlice 6823 4953) 3584 256 _ _ prefix_6823_4953_3584 chunk_6823_4953_3584
-
-private theorem prefix_6823_4953_4096 :
-    (∑ d∈Finset.range 4096,localSlice 6823 4953 d)=1040012409191424 := by
-
-  exact sum_add (localSlice 6823 4953) 3840 256 _ _ prefix_6823_4953_3840 chunk_6823_4953_3840
-
-private theorem prefix_6823_4953_4352 :
-    (∑ d∈Finset.range 4352,localSlice 6823 4953 d)=1053823075549120 := by
-
-  exact sum_add (localSlice 6823 4953) 4096 256 _ _ prefix_6823_4953_4096 chunk_6823_4953_4096
-
-private theorem prefix_6823_4953_4608 :
-    (∑ d∈Finset.range 4608,localSlice 6823 4953 d)=1064340307739520 := by
-
-  exact sum_add (localSlice 6823 4953) 4352 256 _ _ prefix_6823_4953_4352 chunk_6823_4953_4352
-
-private theorem prefix_6823_4953_4864 :
-    (∑ d∈Finset.range 4864,localSlice 6823 4953 d)=1071998526605120 := by
-
-  exact sum_add (localSlice 6823 4953) 4608 256 _ _ prefix_6823_4953_4608 chunk_6823_4953_4608
-
-private theorem prefix_6823_4953_4954 :
-    (∑ d∈Finset.range 4954,localSlice 6823 4953 d)=1074081024186025 := by
-
-  exact sum_add (localSlice 6823 4953) 4864 90 _ _ prefix_6823_4953_4864 chunk_6823_4953_4864
-
-theorem moment_6823_4953 : localMoment 6823 4953=1074081024186025 :=
-  prefix_6823_4953_4954
-
-theorem rank_6915_4953 : rankKerD 6915 4953 = 172310977579 := by
+theorem rank_6942_4850 : rankKerD 6942 4850 = 171136471428 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_6915_4953_0 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (0+d)) = 133093858714560 := by decide +kernel
+private theorem chunk_6942_4850_0 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (0+d)) = 132178415195968 := by decide +kernel
 
-private theorem chunk_6915_4953_256 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (256+d)) = 122044818285504 := by decide +kernel
+private theorem chunk_6942_4850_256 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (256+d)) = 121187519485760 := by decide +kernel
 
-private theorem chunk_6915_4953_512 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (512+d)) = 111503548687296 := by decide +kernel
+private theorem chunk_6942_4850_512 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (512+d)) = 110702297454400 := by decide +kernel
 
-private theorem chunk_6915_4953_768 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (768+d)) = 101465754952640 := by decide +kernel
+private theorem chunk_6942_4850_768 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (768+d)) = 100718454134592 := by decide +kernel
 
-private theorem chunk_6915_4953_1024 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (1024+d)) = 91927142114240 := by decide +kernel
+private theorem chunk_6942_4850_1024 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (1024+d)) = 91231694559040 := by decide +kernel
 
-private theorem chunk_6915_4953_1280 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (1280+d)) = 82883415204800 := by decide +kernel
+private theorem chunk_6942_4850_1280 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (1280+d)) = 82237723760448 := by decide +kernel
 
-private theorem chunk_6915_4953_1536 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (1536+d)) = 74330279257024 := by decide +kernel
+private theorem chunk_6942_4850_1536 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (1536+d)) = 73732246771520 := by decide +kernel
 
-private theorem chunk_6915_4953_1792 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (1792+d)) = 66263439303616 := by decide +kernel
+private theorem chunk_6942_4850_1792 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (1792+d)) = 65710968624960 := by decide +kernel
 
-private theorem chunk_6915_4953_2048 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (2048+d)) = 58678600377280 := by decide +kernel
+private theorem chunk_6942_4850_2048 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (2048+d)) = 58169594353472 := by decide +kernel
 
-private theorem chunk_6915_4953_2304 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (2304+d)) = 51571467510720 := by decide +kernel
+private theorem chunk_6942_4850_2304 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (2304+d)) = 51103828989760 := by decide +kernel
 
-private theorem chunk_6915_4953_2560 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (2560+d)) = 44937745736640 := by decide +kernel
+private theorem chunk_6942_4850_2560 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (2560+d)) = 44509377566528 := by decide +kernel
 
-private theorem chunk_6915_4953_2816 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (2816+d)) = 38773140087744 := by decide +kernel
+private theorem chunk_6942_4850_2816 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (2816+d)) = 38381945116480 := by decide +kernel
 
-private theorem chunk_6915_4953_3072 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (3072+d)) = 33073355596736 := by decide +kernel
+private theorem chunk_6942_4850_3072 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (3072+d)) = 32717236672320 := by decide +kernel
 
-private theorem chunk_6915_4953_3328 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (3328+d)) = 27834097296320 := by decide +kernel
+private theorem chunk_6942_4850_3328 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (3328+d)) = 27510957266752 := by decide +kernel
 
-private theorem chunk_6915_4953_3584 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (3584+d)) = 23051070219200 := by decide +kernel
+private theorem chunk_6942_4850_3584 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (3584+d)) = 22758811932480 := by decide +kernel
 
-private theorem chunk_6915_4953_3840 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (3840+d)) = 18719979398080 := by decide +kernel
+private theorem chunk_6942_4850_3840 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (3840+d)) = 18456505702208 := by decide +kernel
 
-private theorem chunk_6915_4953_4096 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (4096+d)) = 14836529865664 := by decide +kernel
+private theorem chunk_6942_4850_4096 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (4096+d)) = 14599743608640 := by decide +kernel
 
-private theorem chunk_6915_4953_4352 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (4352+d)) = 11396426654656 := by decide +kernel
+private theorem chunk_6942_4850_4352 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 (4352+d)) = 11184230684480 := by decide +kernel
 
-private theorem chunk_6915_4953_4608 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 (4608+d)) = 8395374797760 := by decide +kernel
+private theorem chunk_6942_4850_4608 :
+    (∑ d∈Finset.range 243,localSlice 6942 4850 (4608+d)) = 7840314261724 := by decide +kernel
 
-private theorem chunk_6915_4953_4864 :
-    (∑ d∈Finset.range 90,localSlice 6915 4953 (4864+d)) = 2307560397501 := by decide +kernel
+private theorem prefix_6942_4850_256 :
+    (∑ d∈Finset.range 256,localSlice 6942 4850 d)=132178415195968 := by
+  simpa only [Nat.zero_add] using chunk_6942_4850_0
 
-private theorem prefix_6915_4953_256 :
-    (∑ d∈Finset.range 256,localSlice 6915 4953 d)=133093858714560 := by
+private theorem prefix_6942_4850_512 :
+    (∑ d∈Finset.range 512,localSlice 6942 4850 d)=253365934681728 := by
+  exact sum_add (localSlice 6942 4850) 256 256 _ _ prefix_6942_4850_256 chunk_6942_4850_256
 
-  simpa only [zero_add] using chunk_6915_4953_0
+private theorem prefix_6942_4850_768 :
+    (∑ d∈Finset.range 768,localSlice 6942 4850 d)=364068232136128 := by
+  exact sum_add (localSlice 6942 4850) 512 256 _ _ prefix_6942_4850_512 chunk_6942_4850_512
 
-private theorem prefix_6915_4953_512 :
-    (∑ d∈Finset.range 512,localSlice 6915 4953 d)=255138677000064 := by
+private theorem prefix_6942_4850_1024 :
+    (∑ d∈Finset.range 1024,localSlice 6942 4850 d)=464786686270720 := by
+  exact sum_add (localSlice 6942 4850) 768 256 _ _ prefix_6942_4850_768 chunk_6942_4850_768
 
-  exact sum_add (localSlice 6915 4953) 256 256 _ _ prefix_6915_4953_256 chunk_6915_4953_256
+private theorem prefix_6942_4850_1280 :
+    (∑ d∈Finset.range 1280,localSlice 6942 4850 d)=556018380829760 := by
+  exact sum_add (localSlice 6942 4850) 1024 256 _ _ prefix_6942_4850_1024 chunk_6942_4850_1024
 
-private theorem prefix_6915_4953_768 :
-    (∑ d∈Finset.range 768,localSlice 6915 4953 d)=366642225687360 := by
+private theorem prefix_6942_4850_1536 :
+    (∑ d∈Finset.range 1536,localSlice 6942 4850 d)=638256104590208 := by
+  exact sum_add (localSlice 6942 4850) 1280 256 _ _ prefix_6942_4850_1280 chunk_6942_4850_1280
 
-  exact sum_add (localSlice 6915 4953) 512 256 _ _ prefix_6915_4953_512 chunk_6915_4953_512
+private theorem prefix_6942_4850_1792 :
+    (∑ d∈Finset.range 1792,localSlice 6942 4850 d)=711988351361728 := by
+  exact sum_add (localSlice 6942 4850) 1536 256 _ _ prefix_6942_4850_1536 chunk_6942_4850_1536
 
-private theorem prefix_6915_4953_1024 :
-    (∑ d∈Finset.range 1024,localSlice 6915 4953 d)=468107980640000 := by
+private theorem prefix_6942_4850_2048 :
+    (∑ d∈Finset.range 2048,localSlice 6942 4850 d)=777699319986688 := by
+  exact sum_add (localSlice 6942 4850) 1792 256 _ _ prefix_6942_4850_1792 chunk_6942_4850_1792
 
-  exact sum_add (localSlice 6915 4953) 768 256 _ _ prefix_6915_4953_768 chunk_6915_4953_768
+private theorem prefix_6942_4850_2304 :
+    (∑ d∈Finset.range 2304,localSlice 6942 4850 d)=835868914340160 := by
+  exact sum_add (localSlice 6942 4850) 2048 256 _ _ prefix_6942_4850_2048 chunk_6942_4850_2048
 
-private theorem prefix_6915_4953_1280 :
-    (∑ d∈Finset.range 1280,localSlice 6915 4953 d)=560035122754240 := by
+private theorem prefix_6942_4850_2560 :
+    (∑ d∈Finset.range 2560,localSlice 6942 4850 d)=886972743329920 := by
+  exact sum_add (localSlice 6942 4850) 2304 256 _ _ prefix_6942_4850_2304 chunk_6942_4850_2304
 
-  exact sum_add (localSlice 6915 4953) 1024 256 _ _ prefix_6915_4953_1024 chunk_6915_4953_1024
+private theorem prefix_6942_4850_2816 :
+    (∑ d∈Finset.range 2816,localSlice 6942 4850 d)=931482120896448 := by
+  exact sum_add (localSlice 6942 4850) 2560 256 _ _ prefix_6942_4850_2560 chunk_6942_4850_2560
 
-private theorem prefix_6915_4953_1536 :
-    (∑ d∈Finset.range 1536,localSlice 6915 4953 d)=642918537959040 := by
+private theorem prefix_6942_4850_3072 :
+    (∑ d∈Finset.range 3072,localSlice 6942 4850 d)=969864066012928 := by
+  exact sum_add (localSlice 6942 4850) 2816 256 _ _ prefix_6942_4850_2816 chunk_6942_4850_2816
 
-  exact sum_add (localSlice 6915 4953) 1280 256 _ _ prefix_6915_4953_1280 chunk_6915_4953_1280
+private theorem prefix_6942_4850_3328 :
+    (∑ d∈Finset.range 3328,localSlice 6942 4850 d)=1002581302685248 := by
+  exact sum_add (localSlice 6942 4850) 3072 256 _ _ prefix_6942_4850_3072 chunk_6942_4850_3072
 
-private theorem prefix_6915_4953_1792 :
-    (∑ d∈Finset.range 1792,localSlice 6915 4953 d)=717248817216064 := by
+private theorem prefix_6942_4850_3584 :
+    (∑ d∈Finset.range 3584,localSlice 6942 4850 d)=1030092259952000 := by
+  exact sum_add (localSlice 6942 4850) 3328 256 _ _ prefix_6942_4850_3328 chunk_6942_4850_3328
 
-  exact sum_add (localSlice 6915 4953) 1536 256 _ _ prefix_6915_4953_1536 chunk_6915_4953_1536
+private theorem prefix_6942_4850_3840 :
+    (∑ d∈Finset.range 3840,localSlice 6942 4850 d)=1052851071884480 := by
+  exact sum_add (localSlice 6942 4850) 3584 256 _ _ prefix_6942_4850_3584 chunk_6942_4850_3584
 
-private theorem prefix_6915_4953_2048 :
-    (∑ d∈Finset.range 2048,localSlice 6915 4953 d)=783512256519680 := by
+private theorem prefix_6942_4850_4096 :
+    (∑ d∈Finset.range 4096,localSlice 6942 4850 d)=1071307577586688 := by
+  exact sum_add (localSlice 6942 4850) 3840 256 _ _ prefix_6942_4850_3840 chunk_6942_4850_3840
 
-  exact sum_add (localSlice 6915 4953) 1792 256 _ _ prefix_6915_4953_1792 chunk_6915_4953_1792
+private theorem prefix_6942_4850_4352 :
+    (∑ d∈Finset.range 4352,localSlice 6942 4850 d)=1085907321195328 := by
+  exact sum_add (localSlice 6942 4850) 4096 256 _ _ prefix_6942_4850_4096 chunk_6942_4850_4096
 
-private theorem prefix_6915_4953_2304 :
-    (∑ d∈Finset.range 2304,localSlice 6915 4953 d)=842190856896960 := by
+private theorem prefix_6942_4850_4608 :
+    (∑ d∈Finset.range 4608,localSlice 6942 4850 d)=1097091551879808 := by
+  exact sum_add (localSlice 6942 4850) 4352 256 _ _ prefix_6942_4850_4352 chunk_6942_4850_4352
 
-  exact sum_add (localSlice 6915 4953) 2048 256 _ _ prefix_6915_4953_2048 chunk_6915_4953_2048
+private theorem prefix_6942_4850_4851 :
+    (∑ d∈Finset.range 4851,localSlice 6942 4850 d)=1104931866141532 := by
+  exact sum_add (localSlice 6942 4850) 4608 243 _ _ prefix_6942_4850_4608 chunk_6942_4850_4608
 
-private theorem prefix_6915_4953_2560 :
-    (∑ d∈Finset.range 2560,localSlice 6915 4953 d)=893762324407680 := by
+theorem moment_6942_4850 : localMoment 6942 4850=1104931866141532 :=
+  prefix_6942_4850_4851
 
-  exact sum_add (localSlice 6915 4953) 2304 256 _ _ prefix_6915_4953_2304 chunk_6915_4953_2304
-
-private theorem prefix_6915_4953_2816 :
-    (∑ d∈Finset.range 2816,localSlice 6915 4953 d)=938700070144320 := by
-
-  exact sum_add (localSlice 6915 4953) 2560 256 _ _ prefix_6915_4953_2560 chunk_6915_4953_2560
-
-private theorem prefix_6915_4953_3072 :
-    (∑ d∈Finset.range 3072,localSlice 6915 4953 d)=977473210232064 := by
-
-  exact sum_add (localSlice 6915 4953) 2816 256 _ _ prefix_6915_4953_2816 chunk_6915_4953_2816
-
-private theorem prefix_6915_4953_3328 :
-    (∑ d∈Finset.range 3328,localSlice 6915 4953 d)=1010546565828800 := by
-
-  exact sum_add (localSlice 6915 4953) 3072 256 _ _ prefix_6915_4953_3072 chunk_6915_4953_3072
-
-private theorem prefix_6915_4953_3584 :
-    (∑ d∈Finset.range 3584,localSlice 6915 4953 d)=1038380663125120 := by
-
-  exact sum_add (localSlice 6915 4953) 3328 256 _ _ prefix_6915_4953_3328 chunk_6915_4953_3328
-
-private theorem prefix_6915_4953_3840 :
-    (∑ d∈Finset.range 3840,localSlice 6915 4953 d)=1061431733344320 := by
-
-  exact sum_add (localSlice 6915 4953) 3584 256 _ _ prefix_6915_4953_3584 chunk_6915_4953_3584
-
-private theorem prefix_6915_4953_4096 :
-    (∑ d∈Finset.range 4096,localSlice 6915 4953 d)=1080151712742400 := by
-
-  exact sum_add (localSlice 6915 4953) 3840 256 _ _ prefix_6915_4953_3840 chunk_6915_4953_3840
-
-private theorem prefix_6915_4953_4352 :
-    (∑ d∈Finset.range 4352,localSlice 6915 4953 d)=1094988242608064 := by
-
-  exact sum_add (localSlice 6915 4953) 4096 256 _ _ prefix_6915_4953_4096 chunk_6915_4953_4096
-
-private theorem prefix_6915_4953_4608 :
-    (∑ d∈Finset.range 4608,localSlice 6915 4953 d)=1106384669262720 := by
-
-  exact sum_add (localSlice 6915 4953) 4352 256 _ _ prefix_6915_4953_4352 chunk_6915_4953_4352
-
-private theorem prefix_6915_4953_4864 :
-    (∑ d∈Finset.range 4864,localSlice 6915 4953 d)=1114780044060480 := by
-
-  exact sum_add (localSlice 6915 4953) 4608 256 _ _ prefix_6915_4953_4608 chunk_6915_4953_4608
-
-private theorem prefix_6915_4953_4954 :
-    (∑ d∈Finset.range 4954,localSlice 6915 4953 d)=1117087604457981 := by
-
-  exact sum_add (localSlice 6915 4953) 4864 90 _ _ prefix_6915_4953_4864 chunk_6915_4953_4864
-
-theorem moment_6915_4953 : localMoment 6915 4953=1117087604457981 :=
-  prefix_6915_4953_4954
-
-theorem rank_8500_4953 : rankKerD 8500 4953 = 273900878954 := by
+theorem rank_8600_4850 : rankKerD 8600 4850 = 276631109325 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_8500_4953_0 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (0+d)) = 215331331433280 := by decide +kernel
+private theorem chunk_8600_4850_0 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (0+d)) = 218425231818560 := by decide +kernel
 
-private theorem chunk_8500_4953_256 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (256+d)) = 200130632590144 := by decide +kernel
+private theorem chunk_8600_4850_256 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (256+d)) = 203086250049344 := by decide +kernel
 
-private theorem chunk_8500_4953_512 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (512+d)) = 185517480239936 := by decide +kernel
+private theorem chunk_8600_4850_512 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (512+d)) = 188336391831360 := by decide +kernel
 
-private theorem chunk_8500_4953_768 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (768+d)) = 171487579415360 := by decide +kernel
+private theorem chunk_8600_4850_768 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (768+d)) = 174171362197312 := by decide +kernel
 
-private theorem chunk_8500_4953_1024 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (1024+d)) = 158036635149120 := by decide +kernel
+private theorem chunk_8600_4850_1024 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (1024+d)) = 160586866179904 := by decide +kernel
 
-private theorem chunk_8500_4953_1280 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (1280+d)) = 145160352473920 := by decide +kernel
+private theorem chunk_8600_4850_1280 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (1280+d)) = 147578608811840 := by decide +kernel
 
-private theorem chunk_8500_4953_1536 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (1536+d)) = 132854436422464 := by decide +kernel
+private theorem chunk_8600_4850_1536 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (1536+d)) = 135142295125824 := by decide +kernel
 
-private theorem chunk_8500_4953_1792 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (1792+d)) = 121114592027456 := by decide +kernel
+private theorem chunk_8600_4850_1792 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (1792+d)) = 123273630154560 := by decide +kernel
 
-private theorem chunk_8500_4953_2048 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (2048+d)) = 109936524321600 := by decide +kernel
+private theorem chunk_8600_4850_2048 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (2048+d)) = 111968318930752 := by decide +kernel
 
-private theorem chunk_8500_4953_2304 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (2304+d)) = 99315938337600 := by decide +kernel
+private theorem chunk_8600_4850_2304 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (2304+d)) = 101222066487104 := by decide +kernel
 
-private theorem chunk_8500_4953_2560 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (2560+d)) = 89248539108160 := by decide +kernel
+private theorem chunk_8600_4850_2560 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (2560+d)) = 91030577856320 := by decide +kernel
 
-private theorem chunk_8500_4953_2816 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (2816+d)) = 79730031665984 := by decide +kernel
+private theorem chunk_8600_4850_2816 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (2816+d)) = 81389558071104 := by decide +kernel
 
-private theorem chunk_8500_4953_3072 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (3072+d)) = 70756121043776 := by decide +kernel
+private theorem chunk_8600_4850_3072 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (3072+d)) = 72294712164160 := by decide +kernel
 
-private theorem chunk_8500_4953_3328 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (3328+d)) = 62322512274240 := by decide +kernel
+private theorem chunk_8600_4850_3328 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (3328+d)) = 63741745168192 := by decide +kernel
 
-private theorem chunk_8500_4953_3584 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (3584+d)) = 54424910390080 := by decide +kernel
+private theorem chunk_8600_4850_3584 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (3584+d)) = 55726362115904 := by decide +kernel
 
-private theorem chunk_8500_4953_3840 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (3840+d)) = 47059020424000 := by decide +kernel
+private theorem chunk_8600_4850_3840 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (3840+d)) = 48244268040000 := by decide +kernel
 
-private theorem chunk_8500_4953_4096 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (4096+d)) = 40220547408704 := by decide +kernel
+private theorem chunk_8600_4850_4096 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (4096+d)) = 41291167973184 := by decide +kernel
 
-private theorem chunk_8500_4953_4352 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (4352+d)) = 33905196376896 := by decide +kernel
+private theorem chunk_8600_4850_4352 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 (4352+d)) = 34862766948160 := by decide +kernel
 
-private theorem chunk_8500_4953_4608 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 (4608+d)) = 28108672361280 := by decide +kernel
+private theorem chunk_8600_4850_4608 :
+    (∑ d∈Finset.range 243,localSlice 8600 4850 (4608+d)) = 27567037475516 := by decide +kernel
 
-private theorem chunk_8500_4953_4864 :
-    (∑ d∈Finset.range 90,localSlice 8500 4953 (4864+d)) = 8554752981126 := by decide +kernel
+private theorem prefix_8600_4850_256 :
+    (∑ d∈Finset.range 256,localSlice 8600 4850 d)=218425231818560 := by
+  simpa only [Nat.zero_add] using chunk_8600_4850_0
 
-private theorem prefix_8500_4953_256 :
-    (∑ d∈Finset.range 256,localSlice 8500 4953 d)=215331331433280 := by
+private theorem prefix_8600_4850_512 :
+    (∑ d∈Finset.range 512,localSlice 8600 4850 d)=421511481867904 := by
+  exact sum_add (localSlice 8600 4850) 256 256 _ _ prefix_8600_4850_256 chunk_8600_4850_256
 
-  simpa only [zero_add] using chunk_8500_4953_0
+private theorem prefix_8600_4850_768 :
+    (∑ d∈Finset.range 768,localSlice 8600 4850 d)=609847873699264 := by
+  exact sum_add (localSlice 8600 4850) 512 256 _ _ prefix_8600_4850_512 chunk_8600_4850_512
 
-private theorem prefix_8500_4953_512 :
-    (∑ d∈Finset.range 512,localSlice 8500 4953 d)=415461964023424 := by
+private theorem prefix_8600_4850_1024 :
+    (∑ d∈Finset.range 1024,localSlice 8600 4850 d)=784019235896576 := by
+  exact sum_add (localSlice 8600 4850) 768 256 _ _ prefix_8600_4850_768 chunk_8600_4850_768
 
-  exact sum_add (localSlice 8500 4953) 256 256 _ _ prefix_8500_4953_256 chunk_8500_4953_256
+private theorem prefix_8600_4850_1280 :
+    (∑ d∈Finset.range 1280,localSlice 8600 4850 d)=944606102076480 := by
+  exact sum_add (localSlice 8600 4850) 1024 256 _ _ prefix_8600_4850_1024 chunk_8600_4850_1024
 
-private theorem prefix_8500_4953_768 :
-    (∑ d∈Finset.range 768,localSlice 8500 4953 d)=600979444263360 := by
+private theorem prefix_8600_4850_1536 :
+    (∑ d∈Finset.range 1536,localSlice 8600 4850 d)=1092184710888320 := by
+  exact sum_add (localSlice 8600 4850) 1280 256 _ _ prefix_8600_4850_1280 chunk_8600_4850_1280
 
-  exact sum_add (localSlice 8500 4953) 512 256 _ _ prefix_8500_4953_512 chunk_8500_4953_512
+private theorem prefix_8600_4850_1792 :
+    (∑ d∈Finset.range 1792,localSlice 8600 4850 d)=1227327006014144 := by
+  exact sum_add (localSlice 8600 4850) 1536 256 _ _ prefix_8600_4850_1536 chunk_8600_4850_1536
 
-private theorem prefix_8500_4953_1024 :
-    (∑ d∈Finset.range 1024,localSlice 8500 4953 d)=772467023678720 := by
+private theorem prefix_8600_4850_2048 :
+    (∑ d∈Finset.range 2048,localSlice 8600 4850 d)=1350600636168704 := by
+  exact sum_add (localSlice 8600 4850) 1792 256 _ _ prefix_8600_4850_1792 chunk_8600_4850_1792
 
-  exact sum_add (localSlice 8500 4953) 768 256 _ _ prefix_8500_4953_768 chunk_8500_4953_768
+private theorem prefix_8600_4850_2304 :
+    (∑ d∈Finset.range 2304,localSlice 8600 4850 d)=1462568955099456 := by
+  exact sum_add (localSlice 8600 4850) 2048 256 _ _ prefix_8600_4850_2048 chunk_8600_4850_2048
 
-private theorem prefix_8500_4953_1280 :
-    (∑ d∈Finset.range 1280,localSlice 8500 4953 d)=930503658827840 := by
+private theorem prefix_8600_4850_2560 :
+    (∑ d∈Finset.range 2560,localSlice 8600 4850 d)=1563791021586560 := by
+  exact sum_add (localSlice 8600 4850) 2304 256 _ _ prefix_8600_4850_2304 chunk_8600_4850_2304
 
-  exact sum_add (localSlice 8500 4953) 1024 256 _ _ prefix_8500_4953_1024 chunk_8500_4953_1024
+private theorem prefix_8600_4850_2816 :
+    (∑ d∈Finset.range 2816,localSlice 8600 4850 d)=1654821599442880 := by
+  exact sum_add (localSlice 8600 4850) 2560 256 _ _ prefix_8600_4850_2560 chunk_8600_4850_2560
 
-private theorem prefix_8500_4953_1536 :
-    (∑ d∈Finset.range 1536,localSlice 8500 4953 d)=1075664011301760 := by
+private theorem prefix_8600_4850_3072 :
+    (∑ d∈Finset.range 3072,localSlice 8600 4850 d)=1736211157513984 := by
+  exact sum_add (localSlice 8600 4850) 2816 256 _ _ prefix_8600_4850_2816 chunk_8600_4850_2816
 
-  exact sum_add (localSlice 8500 4953) 1280 256 _ _ prefix_8500_4953_1280 chunk_8500_4953_1280
+private theorem prefix_8600_4850_3328 :
+    (∑ d∈Finset.range 3328,localSlice 8600 4850 d)=1808505869678144 := by
+  exact sum_add (localSlice 8600 4850) 3072 256 _ _ prefix_8600_4850_3072 chunk_8600_4850_3072
 
-private theorem prefix_8500_4953_1792 :
-    (∑ d∈Finset.range 1792,localSlice 8500 4953 d)=1208518447724224 := by
+private theorem prefix_8600_4850_3584 :
+    (∑ d∈Finset.range 3584,localSlice 8600 4850 d)=1872247614846336 := by
+  exact sum_add (localSlice 8600 4850) 3328 256 _ _ prefix_8600_4850_3328 chunk_8600_4850_3328
 
-  exact sum_add (localSlice 8500 4953) 1536 256 _ _ prefix_8500_4953_1536 chunk_8500_4953_1536
+private theorem prefix_8600_4850_3840 :
+    (∑ d∈Finset.range 3840,localSlice 8600 4850 d)=1927973976962240 := by
+  exact sum_add (localSlice 8600 4850) 3584 256 _ _ prefix_8600_4850_3584 chunk_8600_4850_3584
 
-private theorem prefix_8500_4953_2048 :
-    (∑ d∈Finset.range 2048,localSlice 8500 4953 d)=1329633039751680 := by
+private theorem prefix_8600_4850_4096 :
+    (∑ d∈Finset.range 4096,localSlice 8600 4850 d)=1976218245002240 := by
+  exact sum_add (localSlice 8600 4850) 3840 256 _ _ prefix_8600_4850_3840 chunk_8600_4850_3840
 
-  exact sum_add (localSlice 8500 4953) 1792 256 _ _ prefix_8500_4953_1792 chunk_8500_4953_1792
+private theorem prefix_8600_4850_4352 :
+    (∑ d∈Finset.range 4352,localSlice 8600 4850 d)=2017509412975424 := by
+  exact sum_add (localSlice 8600 4850) 4096 256 _ _ prefix_8600_4850_4096 chunk_8600_4850_4096
 
-private theorem prefix_8500_4953_2304 :
-    (∑ d∈Finset.range 2304,localSlice 8500 4953 d)=1439569564073280 := by
+private theorem prefix_8600_4850_4608 :
+    (∑ d∈Finset.range 4608,localSlice 8600 4850 d)=2052372179923584 := by
+  exact sum_add (localSlice 8600 4850) 4352 256 _ _ prefix_8600_4850_4352 chunk_8600_4850_4352
 
-  exact sum_add (localSlice 8500 4953) 2048 256 _ _ prefix_8500_4953_2048 chunk_8500_4953_2048
+private theorem prefix_8600_4850_4851 :
+    (∑ d∈Finset.range 4851,localSlice 8600 4850 d)=2079939217399100 := by
+  exact sum_add (localSlice 8600 4850) 4608 243 _ _ prefix_8600_4850_4608 chunk_8600_4850_4608
 
-private theorem prefix_8500_4953_2560 :
-    (∑ d∈Finset.range 2560,localSlice 8500 4953 d)=1538885502410880 := by
+theorem moment_8600_4850 : localMoment 8600 4850=2079939217399100 :=
+  prefix_8600_4850_4851
 
-  exact sum_add (localSlice 8500 4953) 2304 256 _ _ prefix_8500_4953_2304 chunk_8500_4953_2304
-
-private theorem prefix_8500_4953_2816 :
-    (∑ d∈Finset.range 2816,localSlice 8500 4953 d)=1628134041519040 := by
-
-  exact sum_add (localSlice 8500 4953) 2560 256 _ _ prefix_8500_4953_2560 chunk_8500_4953_2560
-
-private theorem prefix_8500_4953_3072 :
-    (∑ d∈Finset.range 3072,localSlice 8500 4953 d)=1707864073185024 := by
-
-  exact sum_add (localSlice 8500 4953) 2816 256 _ _ prefix_8500_4953_2816 chunk_8500_4953_2816
-
-private theorem prefix_8500_4953_3328 :
-    (∑ d∈Finset.range 3328,localSlice 8500 4953 d)=1778620194228800 := by
-
-  exact sum_add (localSlice 8500 4953) 3072 256 _ _ prefix_8500_4953_3072 chunk_8500_4953_3072
-
-private theorem prefix_8500_4953_3584 :
-    (∑ d∈Finset.range 3584,localSlice 8500 4953 d)=1840942706503040 := by
-
-  exact sum_add (localSlice 8500 4953) 3328 256 _ _ prefix_8500_4953_3328 chunk_8500_4953_3328
-
-private theorem prefix_8500_4953_3840 :
-    (∑ d∈Finset.range 3840,localSlice 8500 4953 d)=1895367616893120 := by
-
-  exact sum_add (localSlice 8500 4953) 3584 256 _ _ prefix_8500_4953_3584 chunk_8500_4953_3584
-
-private theorem prefix_8500_4953_4096 :
-    (∑ d∈Finset.range 4096,localSlice 8500 4953 d)=1942426637317120 := by
-
-  exact sum_add (localSlice 8500 4953) 3840 256 _ _ prefix_8500_4953_3840 chunk_8500_4953_3840
-
-private theorem prefix_8500_4953_4352 :
-    (∑ d∈Finset.range 4352,localSlice 8500 4953 d)=1982647184725824 := by
-
-  exact sum_add (localSlice 8500 4953) 4096 256 _ _ prefix_8500_4953_4096 chunk_8500_4953_4096
-
-private theorem prefix_8500_4953_4608 :
-    (∑ d∈Finset.range 4608,localSlice 8500 4953 d)=2016552381102720 := by
-
-  exact sum_add (localSlice 8500 4953) 4352 256 _ _ prefix_8500_4953_4352 chunk_8500_4953_4352
-
-private theorem prefix_8500_4953_4864 :
-    (∑ d∈Finset.range 4864,localSlice 8500 4953 d)=2044661053464000 := by
-
-  exact sum_add (localSlice 8500 4953) 4608 256 _ _ prefix_8500_4953_4608 chunk_8500_4953_4608
-
-private theorem prefix_8500_4953_4954 :
-    (∑ d∈Finset.range 4954,localSlice 8500 4953 d)=2053215806445126 := by
-
-  exact sum_add (localSlice 8500 4953) 4864 90 _ _ prefix_8500_4953_4864 chunk_8500_4953_4864
-
-theorem moment_8500_4953 : localMoment 8500 4953=2053215806445126 :=
-  prefix_8500_4953_4954
-
-theorem rank_6823_4952 : rankKerD 6823 4952 = 167153493012 := by
+theorem rank_6850_4849 : rankKerD 6850 4849 = 166038192775 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_6823_4952_0 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (0+d)) = 129071575155264 := by decide +kernel
+private theorem chunk_6850_4849_0 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (0+d)) = 128177429099840 := by decide +kernel
 
-private theorem chunk_6823_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (256+d)) = 118244477305408 := by decide +kernel
+private theorem chunk_6850_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (256+d)) = 117407881884992 := by decide +kernel
 
-private theorem chunk_6823_4952_512 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (512+d)) = 107920486220352 := by decide +kernel
+private theorem chunk_6850_4849_512 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (512+d)) = 107139344282944 := by decide +kernel
 
-private theorem chunk_6823_4952_768 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (768+d)) = 98095306932800 := by decide +kernel
+private theorem chunk_6850_4849_768 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (768+d)) = 97367521326400 := by decide +kernel
 
-private theorem chunk_6823_4952_1024 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (1024+d)) = 88764644475456 := by decide +kernel
+private theorem chunk_6850_4849_1024 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (1024+d)) = 88088118048064 := by decide +kernel
 
-private theorem chunk_6823_4952_1280 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (1280+d)) = 79924203881024 := by decide +kernel
+private theorem chunk_6850_4849_1280 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (1280+d)) = 79296839480640 := by decide +kernel
 
-private theorem chunk_6823_4952_1536 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (1536+d)) = 71569690182208 := by decide +kernel
+private theorem chunk_6850_4849_1536 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (1536+d)) = 70989390656832 := by decide +kernel
 
-private theorem chunk_6823_4952_1792 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (1792+d)) = 63696808411712 := by decide +kernel
+private theorem chunk_6850_4849_1792 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (1792+d)) = 63161476609344 := by decide +kernel
 
-private theorem chunk_6823_4952_2048 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (2048+d)) = 56301263602240 := by decide +kernel
+private theorem chunk_6850_4849_2048 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (2048+d)) = 55808802370880 := by decide +kernel
 
-private theorem chunk_6823_4952_2304 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (2304+d)) = 49378760786496 := by decide +kernel
+private theorem chunk_6850_4849_2304 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (2304+d)) = 48927072974144 := by decide +kernel
 
-private theorem chunk_6823_4952_2560 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (2560+d)) = 42925004997184 := by decide +kernel
+private theorem chunk_6850_4849_2560 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (2560+d)) = 42511993451840 := by decide +kernel
 
-private theorem chunk_6823_4952_2816 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (2816+d)) = 36935701267008 := by decide +kernel
+private theorem chunk_6850_4849_2816 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (2816+d)) = 36559268836672 := by decide +kernel
 
-private theorem chunk_6823_4952_3072 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (3072+d)) = 31406554628672 := by decide +kernel
+private theorem chunk_6850_4849_3072 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (3072+d)) = 31064604161344 := by decide +kernel
 
-private theorem chunk_6823_4952_3328 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (3328+d)) = 26333270114880 := by decide +kernel
+private theorem chunk_6850_4849_3328 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (3328+d)) = 26023704458560 := by decide +kernel
 
-private theorem chunk_6823_4952_3584 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (3584+d)) = 21711552758336 := by decide +kernel
+private theorem chunk_6850_4849_3584 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (3584+d)) = 21432274761024 := by decide +kernel
 
-private theorem chunk_6823_4952_3840 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (3840+d)) = 17537107591744 := by decide +kernel
+private theorem chunk_6850_4849_3840 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (3840+d)) = 17286020101440 := by decide +kernel
 
-private theorem chunk_6823_4952_4096 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (4096+d)) = 13805639647808 := by decide +kernel
+private theorem chunk_6850_4849_4096 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (4096+d)) = 13580645512512 := by decide +kernel
 
-private theorem chunk_6823_4952_4352 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (4352+d)) = 10512853959232 := by decide +kernel
+private theorem chunk_6850_4849_4352 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 (4352+d)) = 10311856026944 := by decide +kernel
 
-private theorem chunk_6823_4952_4608 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 (4608+d)) = 7654455558720 := by decide +kernel
+private theorem chunk_6850_4849_4608 :
+    (∑ d∈Finset.range 242,localSlice 6850 4849 (4608+d)) = 7120302894884 := by decide +kernel
 
-private theorem chunk_6823_4952_4864 :
-    (∑ d∈Finset.range 89,localSlice 6823 4952 (4864+d)) = 2059638269790 := by decide +kernel
+private theorem prefix_6850_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 6850 4849 d)=128177429099840 := by
+  simpa only [Nat.zero_add] using chunk_6850_4849_0
 
-private theorem prefix_6823_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 6823 4952 d)=129071575155264 := by
+private theorem prefix_6850_4849_512 :
+    (∑ d∈Finset.range 512,localSlice 6850 4849 d)=245585310984832 := by
+  exact sum_add (localSlice 6850 4849) 256 256 _ _ prefix_6850_4849_256 chunk_6850_4849_256
 
-  simpa only [zero_add] using chunk_6823_4952_0
+private theorem prefix_6850_4849_768 :
+    (∑ d∈Finset.range 768,localSlice 6850 4849 d)=352724655267776 := by
+  exact sum_add (localSlice 6850 4849) 512 256 _ _ prefix_6850_4849_512 chunk_6850_4849_512
 
-private theorem prefix_6823_4952_512 :
-    (∑ d∈Finset.range 512,localSlice 6823 4952 d)=247316052460672 := by
+private theorem prefix_6850_4849_1024 :
+    (∑ d∈Finset.range 1024,localSlice 6850 4849 d)=450092176594176 := by
+  exact sum_add (localSlice 6850 4849) 768 256 _ _ prefix_6850_4849_768 chunk_6850_4849_768
 
-  exact sum_add (localSlice 6823 4952) 256 256 _ _ prefix_6823_4952_256 chunk_6823_4952_256
+private theorem prefix_6850_4849_1280 :
+    (∑ d∈Finset.range 1280,localSlice 6850 4849 d)=538180294642240 := by
+  exact sum_add (localSlice 6850 4849) 1024 256 _ _ prefix_6850_4849_1024 chunk_6850_4849_1024
 
-private theorem prefix_6823_4952_768 :
-    (∑ d∈Finset.range 768,localSlice 6823 4952 d)=355236538681024 := by
+private theorem prefix_6850_4849_1536 :
+    (∑ d∈Finset.range 1536,localSlice 6850 4849 d)=617477134122880 := by
+  exact sum_add (localSlice 6850 4849) 1280 256 _ _ prefix_6850_4849_1280 chunk_6850_4849_1280
 
-  exact sum_add (localSlice 6823 4952) 512 256 _ _ prefix_6823_4952_512 chunk_6823_4952_512
+private theorem prefix_6850_4849_1792 :
+    (∑ d∈Finset.range 1792,localSlice 6850 4849 d)=688466524779712 := by
+  exact sum_add (localSlice 6850 4849) 1536 256 _ _ prefix_6850_4849_1536 chunk_6850_4849_1536
 
-private theorem prefix_6823_4952_1024 :
-    (∑ d∈Finset.range 1024,localSlice 6823 4952 d)=453331845613824 := by
+private theorem prefix_6850_4849_2048 :
+    (∑ d∈Finset.range 2048,localSlice 6850 4849 d)=751628001389056 := by
+  exact sum_add (localSlice 6850 4849) 1792 256 _ _ prefix_6850_4849_1792 chunk_6850_4849_1792
 
-  exact sum_add (localSlice 6823 4952) 768 256 _ _ prefix_6823_4952_768 chunk_6823_4952_768
+private theorem prefix_6850_4849_2304 :
+    (∑ d∈Finset.range 2304,localSlice 6850 4849 d)=807436803759936 := by
+  exact sum_add (localSlice 6850 4849) 2048 256 _ _ prefix_6850_4849_2048 chunk_6850_4849_2048
 
-private theorem prefix_6823_4952_1280 :
-    (∑ d∈Finset.range 1280,localSlice 6823 4952 d)=542096490089280 := by
+private theorem prefix_6850_4849_2560 :
+    (∑ d∈Finset.range 2560,localSlice 6850 4849 d)=856363876734080 := by
+  exact sum_add (localSlice 6850 4849) 2304 256 _ _ prefix_6850_4849_2304 chunk_6850_4849_2304
 
-  exact sum_add (localSlice 6823 4952) 1024 256 _ _ prefix_6823_4952_1024 chunk_6823_4952_1024
+private theorem prefix_6850_4849_2816 :
+    (∑ d∈Finset.range 2816,localSlice 6850 4849 d)=898875870185920 := by
+  exact sum_add (localSlice 6850 4849) 2560 256 _ _ prefix_6850_4849_2560 chunk_6850_4849_2560
 
-private theorem prefix_6823_4952_1536 :
-    (∑ d∈Finset.range 1536,localSlice 6823 4952 d)=622020693970304 := by
+private theorem prefix_6850_4849_3072 :
+    (∑ d∈Finset.range 3072,localSlice 6850 4849 d)=935435139022592 := by
+  exact sum_add (localSlice 6850 4849) 2816 256 _ _ prefix_6850_4849_2816 chunk_6850_4849_2816
 
-  exact sum_add (localSlice 6823 4952) 1280 256 _ _ prefix_6823_4952_1280 chunk_6823_4952_1280
+private theorem prefix_6850_4849_3328 :
+    (∑ d∈Finset.range 3328,localSlice 6850 4849 d)=966499743183936 := by
+  exact sum_add (localSlice 6850 4849) 3072 256 _ _ prefix_6850_4849_3072 chunk_6850_4849_3072
 
-private theorem prefix_6823_4952_1792 :
-    (∑ d∈Finset.range 1792,localSlice 6823 4952 d)=693590384152512 := by
+private theorem prefix_6850_4849_3584 :
+    (∑ d∈Finset.range 3584,localSlice 6850 4849 d)=992523447642496 := by
+  exact sum_add (localSlice 6850 4849) 3328 256 _ _ prefix_6850_4849_3328 chunk_6850_4849_3328
 
-  exact sum_add (localSlice 6823 4952) 1536 256 _ _ prefix_6823_4952_1536 chunk_6823_4952_1536
+private theorem prefix_6850_4849_3840 :
+    (∑ d∈Finset.range 3840,localSlice 6850 4849 d)=1013955722403520 := by
+  exact sum_add (localSlice 6850 4849) 3584 256 _ _ prefix_6850_4849_3584 chunk_6850_4849_3584
 
-private theorem prefix_6823_4952_2048 :
-    (∑ d∈Finset.range 2048,localSlice 6823 4952 d)=757287192564224 := by
+private theorem prefix_6850_4849_4096 :
+    (∑ d∈Finset.range 4096,localSlice 6850 4849 d)=1031241742504960 := by
+  exact sum_add (localSlice 6850 4849) 3840 256 _ _ prefix_6850_4849_3840 chunk_6850_4849_3840
 
-  exact sum_add (localSlice 6823 4952) 1792 256 _ _ prefix_6823_4952_1792 chunk_6823_4952_1792
+private theorem prefix_6850_4849_4352 :
+    (∑ d∈Finset.range 4352,localSlice 6850 4849 d)=1044822388017472 := by
+  exact sum_add (localSlice 6850 4849) 4096 256 _ _ prefix_6850_4849_4096 chunk_6850_4849_4096
 
-private theorem prefix_6823_4952_2304 :
-    (∑ d∈Finset.range 2304,localSlice 6823 4952 d)=813588456166464 := by
+private theorem prefix_6850_4849_4608 :
+    (∑ d∈Finset.range 4608,localSlice 6850 4849 d)=1055134244044416 := by
+  exact sum_add (localSlice 6850 4849) 4352 256 _ _ prefix_6850_4849_4352 chunk_6850_4849_4352
 
-  exact sum_add (localSlice 6823 4952) 2048 256 _ _ prefix_6823_4952_2048 chunk_6823_4952_2048
+private theorem prefix_6850_4849_4850 :
+    (∑ d∈Finset.range 4850,localSlice 6850 4849 d)=1062254546939300 := by
+  exact sum_add (localSlice 6850 4849) 4608 242 _ _ prefix_6850_4849_4608 chunk_6850_4849_4608
 
-private theorem prefix_6823_4952_2560 :
-    (∑ d∈Finset.range 2560,localSlice 6823 4952 d)=862967216952960 := by
+theorem moment_6850_4849 : localMoment 6850 4849=1062254546939300 :=
+  prefix_6850_4849_4850
 
-  exact sum_add (localSlice 6823 4952) 2304 256 _ _ prefix_6823_4952_2304 chunk_6823_4952_2304
-
-private theorem prefix_6823_4952_2816 :
-    (∑ d∈Finset.range 2816,localSlice 6823 4952 d)=905892221950144 := by
-
-  exact sum_add (localSlice 6823 4952) 2560 256 _ _ prefix_6823_4952_2560 chunk_6823_4952_2560
-
-private theorem prefix_6823_4952_3072 :
-    (∑ d∈Finset.range 3072,localSlice 6823 4952 d)=942827923217152 := by
-
-  exact sum_add (localSlice 6823 4952) 2816 256 _ _ prefix_6823_4952_2816 chunk_6823_4952_2816
-
-private theorem prefix_6823_4952_3328 :
-    (∑ d∈Finset.range 3328,localSlice 6823 4952 d)=974234477845824 := by
-
-  exact sum_add (localSlice 6823 4952) 3072 256 _ _ prefix_6823_4952_3072 chunk_6823_4952_3072
-
-private theorem prefix_6823_4952_3584 :
-    (∑ d∈Finset.range 3584,localSlice 6823 4952 d)=1000567747960704 := by
-
-  exact sum_add (localSlice 6823 4952) 3328 256 _ _ prefix_6823_4952_3328 chunk_6823_4952_3328
-
-private theorem prefix_6823_4952_3840 :
-    (∑ d∈Finset.range 3840,localSlice 6823 4952 d)=1022279300719040 := by
-
-  exact sum_add (localSlice 6823 4952) 3584 256 _ _ prefix_6823_4952_3584 chunk_6823_4952_3584
-
-private theorem prefix_6823_4952_4096 :
-    (∑ d∈Finset.range 4096,localSlice 6823 4952 d)=1039816408310784 := by
-
-  exact sum_add (localSlice 6823 4952) 3840 256 _ _ prefix_6823_4952_3840 chunk_6823_4952_3840
-
-private theorem prefix_6823_4952_4352 :
-    (∑ d∈Finset.range 4352,localSlice 6823 4952 d)=1053622047958592 := by
-
-  exact sum_add (localSlice 6823 4952) 4096 256 _ _ prefix_6823_4952_4096 chunk_6823_4952_4096
-
-private theorem prefix_6823_4952_4608 :
-    (∑ d∈Finset.range 4608,localSlice 6823 4952 d)=1064134901917824 := by
-
-  exact sum_add (localSlice 6823 4952) 4352 256 _ _ prefix_6823_4952_4352 chunk_6823_4952_4352
-
-private theorem prefix_6823_4952_4864 :
-    (∑ d∈Finset.range 4864,localSlice 6823 4952 d)=1071789357476544 := by
-
-  exact sum_add (localSlice 6823 4952) 4608 256 _ _ prefix_6823_4952_4608 chunk_6823_4952_4608
-
-private theorem prefix_6823_4952_4953 :
-    (∑ d∈Finset.range 4953,localSlice 6823 4952 d)=1073848995746334 := by
-
-  exact sum_add (localSlice 6823 4952) 4864 89 _ _ prefix_6823_4952_4864 chunk_6823_4952_4864
-
-theorem moment_6823_4952 : localMoment 6823 4952=1073848995746334 :=
-  prefix_6823_4952_4953
-
-theorem rank_6822_4952 : rankKerD 6822 4952 = 167098174825 := by
+theorem rank_6849_4849 : rankKerD 6849 4849 = 165983513450 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_6822_4952_0 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (0+d)) = 129028514563008 := by decide +kernel
+private theorem chunk_6849_4849_0 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (0+d)) = 128134598276032 := by decide +kernel
 
-private theorem chunk_6822_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (256+d)) = 118203803927488 := by decide +kernel
+private theorem chunk_6849_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (256+d)) = 117367431852992 := by decide +kernel
 
-private theorem chunk_6822_4952_512 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (512+d)) = 107882149725120 := by decide +kernel
+private theorem chunk_6849_4849_512 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (512+d)) = 107101224711104 := by decide +kernel
 
-private theorem chunk_6822_4952_768 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (768+d)) = 98059256988608 := by decide +kernel
+private theorem chunk_6849_4849_768 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (768+d)) = 97331681883072 := by decide +kernel
 
-private theorem chunk_6822_4952_1024 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (1024+d)) = 88730830750656 := by decide +kernel
+private theorem chunk_6849_4849_1024 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (1024+d)) = 88054508401600 := by decide +kernel
 
-private theorem chunk_6822_4952_1280 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (1280+d)) = 79892576043968 := by decide +kernel
+private theorem chunk_6849_4849_1280 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (1280+d)) = 79265409299392 := by decide +kernel
 
-private theorem chunk_6822_4952_1536 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (1536+d)) = 71540197901248 := by decide +kernel
+private theorem chunk_6849_4849_1536 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (1536+d)) = 70960089609152 := by decide +kernel
 
-private theorem chunk_6822_4952_1792 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (1792+d)) = 63669401355200 := by decide +kernel
+private theorem chunk_6849_4849_1792 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (1792+d)) = 63134254363584 := by decide +kernel
 
-private theorem chunk_6822_4952_2048 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (2048+d)) = 56275891438528 := by decide +kernel
+private theorem chunk_6849_4849_2048 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (2048+d)) = 55783608595392 := by decide +kernel
 
-private theorem chunk_6822_4952_2304 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (2304+d)) = 49355373183936 := by decide +kernel
+private theorem chunk_6849_4849_2304 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (2304+d)) = 48903857337280 := by decide +kernel
 
-private theorem chunk_6822_4952_2560 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (2560+d)) = 42903551624128 := by decide +kernel
+private theorem chunk_6849_4849_2560 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (2560+d)) = 42490705621952 := by decide +kernel
 
-private theorem chunk_6822_4952_2816 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (2816+d)) = 36916131791808 := by decide +kernel
+private theorem chunk_6849_4849_2816 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (2816+d)) = 36539858482112 := by decide +kernel
 
-private theorem chunk_6822_4952_3072 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (3072+d)) = 31388818719680 := by decide +kernel
+private theorem chunk_6849_4849_3072 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (3072+d)) = 31047020950464 := by decide +kernel
 
-private theorem chunk_6822_4952_3328 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (3328+d)) = 26317317440448 := by decide +kernel
+private theorem chunk_6849_4849_3328 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (3328+d)) = 26007898059712 := by decide +kernel
 
-private theorem chunk_6822_4952_3584 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (3584+d)) = 21697332986816 := by decide +kernel
+private theorem chunk_6849_4849_3584 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (3584+d)) = 21418194842560 := by decide +kernel
 
-private theorem chunk_6822_4952_3840 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (3840+d)) = 17524570391488 := by decide +kernel
+private theorem chunk_6849_4849_3840 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (3840+d)) = 17273616331712 := by decide +kernel
 
-private theorem chunk_6822_4952_4096 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (4096+d)) = 13794734687168 := by decide +kernel
+private theorem chunk_6849_4849_4096 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (4096+d)) = 13569867559872 := by decide +kernel
 
-private theorem chunk_6822_4952_4352 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (4352+d)) = 10503530906560 := by decide +kernel
+private theorem chunk_6849_4849_4352 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 (4352+d)) = 10302653559744 := by decide +kernel
 
-private theorem chunk_6822_4952_4608 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 (4608+d)) = 7646664082368 := by decide +kernel
+private theorem chunk_6849_4849_4608 :
+    (∑ d∈Finset.range 242,localSlice 6849 4849 (4608+d)) = 7113020553397 := by decide +kernel
 
-private theorem chunk_6822_4952_4864 :
-    (∑ d∈Finset.range 89,localSlice 6822 4952 (4864+d)) = 2057291832552 := by decide +kernel
+private theorem prefix_6849_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 6849 4849 d)=128134598276032 := by
+  simpa only [Nat.zero_add] using chunk_6849_4849_0
 
-private theorem prefix_6822_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 6822 4952 d)=129028514563008 := by
+private theorem prefix_6849_4849_512 :
+    (∑ d∈Finset.range 512,localSlice 6849 4849 d)=245502030129024 := by
+  exact sum_add (localSlice 6849 4849) 256 256 _ _ prefix_6849_4849_256 chunk_6849_4849_256
 
-  simpa only [zero_add] using chunk_6822_4952_0
+private theorem prefix_6849_4849_768 :
+    (∑ d∈Finset.range 768,localSlice 6849 4849 d)=352603254840128 := by
+  exact sum_add (localSlice 6849 4849) 512 256 _ _ prefix_6849_4849_512 chunk_6849_4849_512
 
-private theorem prefix_6822_4952_512 :
-    (∑ d∈Finset.range 512,localSlice 6822 4952 d)=247232318490496 := by
+private theorem prefix_6849_4849_1024 :
+    (∑ d∈Finset.range 1024,localSlice 6849 4849 d)=449934936723200 := by
+  exact sum_add (localSlice 6849 4849) 768 256 _ _ prefix_6849_4849_768 chunk_6849_4849_768
 
-  exact sum_add (localSlice 6822 4952) 256 256 _ _ prefix_6822_4952_256 chunk_6822_4952_256
+private theorem prefix_6849_4849_1280 :
+    (∑ d∈Finset.range 1280,localSlice 6849 4849 d)=537989445124800 := by
+  exact sum_add (localSlice 6849 4849) 1024 256 _ _ prefix_6849_4849_1024 chunk_6849_4849_1024
 
-private theorem prefix_6822_4952_768 :
-    (∑ d∈Finset.range 768,localSlice 6822 4952 d)=355114468215616 := by
+private theorem prefix_6849_4849_1536 :
+    (∑ d∈Finset.range 1536,localSlice 6849 4849 d)=617254854424192 := by
+  exact sum_add (localSlice 6849 4849) 1280 256 _ _ prefix_6849_4849_1280 chunk_6849_4849_1280
 
-  exact sum_add (localSlice 6822 4952) 512 256 _ _ prefix_6822_4952_512 chunk_6822_4952_512
+private theorem prefix_6849_4849_1792 :
+    (∑ d∈Finset.range 1792,localSlice 6849 4849 d)=688214944033344 := by
+  exact sum_add (localSlice 6849 4849) 1536 256 _ _ prefix_6849_4849_1536 chunk_6849_4849_1536
 
-private theorem prefix_6822_4952_1024 :
-    (∑ d∈Finset.range 1024,localSlice 6822 4952 d)=453173725204224 := by
+private theorem prefix_6849_4849_2048 :
+    (∑ d∈Finset.range 2048,localSlice 6849 4849 d)=751349198396928 := by
+  exact sum_add (localSlice 6849 4849) 1792 256 _ _ prefix_6849_4849_1792 chunk_6849_4849_1792
 
-  exact sum_add (localSlice 6822 4952) 768 256 _ _ prefix_6822_4952_768 chunk_6822_4952_768
+private theorem prefix_6849_4849_2304 :
+    (∑ d∈Finset.range 2304,localSlice 6849 4849 d)=807132806992320 := by
+  exact sum_add (localSlice 6849 4849) 2048 256 _ _ prefix_6849_4849_2048 chunk_6849_4849_2048
 
-private theorem prefix_6822_4952_1280 :
-    (∑ d∈Finset.range 1280,localSlice 6822 4952 d)=541904555954880 := by
+private theorem prefix_6849_4849_2560 :
+    (∑ d∈Finset.range 2560,localSlice 6849 4849 d)=856036664329600 := by
+  exact sum_add (localSlice 6849 4849) 2304 256 _ _ prefix_6849_4849_2304 chunk_6849_4849_2304
 
-  exact sum_add (localSlice 6822 4952) 1024 256 _ _ prefix_6822_4952_1024 chunk_6822_4952_1024
+private theorem prefix_6849_4849_2816 :
+    (∑ d∈Finset.range 2816,localSlice 6849 4849 d)=898527369951552 := by
+  exact sum_add (localSlice 6849 4849) 2560 256 _ _ prefix_6849_4849_2560 chunk_6849_4849_2560
 
-private theorem prefix_6822_4952_1536 :
-    (∑ d∈Finset.range 1536,localSlice 6822 4952 d)=621797131998848 := by
+private theorem prefix_6849_4849_3072 :
+    (∑ d∈Finset.range 3072,localSlice 6849 4849 d)=935067228433664 := by
+  exact sum_add (localSlice 6849 4849) 2816 256 _ _ prefix_6849_4849_2816 chunk_6849_4849_2816
 
-  exact sum_add (localSlice 6822 4952) 1280 256 _ _ prefix_6822_4952_1280 chunk_6822_4952_1280
+private theorem prefix_6849_4849_3328 :
+    (∑ d∈Finset.range 3328,localSlice 6849 4849 d)=966114249384128 := by
+  exact sum_add (localSlice 6849 4849) 3072 256 _ _ prefix_6849_4849_3072 chunk_6849_4849_3072
 
-private theorem prefix_6822_4952_1792 :
-    (∑ d∈Finset.range 1792,localSlice 6822 4952 d)=693337329900096 := by
+private theorem prefix_6849_4849_3584 :
+    (∑ d∈Finset.range 3584,localSlice 6849 4849 d)=992122147443840 := by
+  exact sum_add (localSlice 6849 4849) 3328 256 _ _ prefix_6849_4849_3328 chunk_6849_4849_3328
 
-  exact sum_add (localSlice 6822 4952) 1536 256 _ _ prefix_6822_4952_1536 chunk_6822_4952_1536
+private theorem prefix_6849_4849_3840 :
+    (∑ d∈Finset.range 3840,localSlice 6849 4849 d)=1013540342286400 := by
+  exact sum_add (localSlice 6849 4849) 3584 256 _ _ prefix_6849_4849_3584 chunk_6849_4849_3584
 
-private theorem prefix_6822_4952_2048 :
-    (∑ d∈Finset.range 2048,localSlice 6822 4952 d)=757006731255296 := by
+private theorem prefix_6849_4849_4096 :
+    (∑ d∈Finset.range 4096,localSlice 6849 4849 d)=1030813958618112 := by
+  exact sum_add (localSlice 6849 4849) 3840 256 _ _ prefix_6849_4849_3840 chunk_6849_4849_3840
 
-  exact sum_add (localSlice 6822 4952) 1792 256 _ _ prefix_6822_4952_1792 chunk_6822_4952_1792
+private theorem prefix_6849_4849_4352 :
+    (∑ d∈Finset.range 4352,localSlice 6849 4849 d)=1044383826177984 := by
+  exact sum_add (localSlice 6849 4849) 4096 256 _ _ prefix_6849_4849_4096 chunk_6849_4849_4096
 
-private theorem prefix_6822_4952_2304 :
-    (∑ d∈Finset.range 2304,localSlice 6822 4952 d)=813282622693824 := by
+private theorem prefix_6849_4849_4608 :
+    (∑ d∈Finset.range 4608,localSlice 6849 4849 d)=1054686479737728 := by
+  exact sum_add (localSlice 6849 4849) 4352 256 _ _ prefix_6849_4849_4352 chunk_6849_4849_4352
 
-  exact sum_add (localSlice 6822 4952) 2048 256 _ _ prefix_6822_4952_2048 chunk_6822_4952_2048
+private theorem prefix_6849_4849_4850 :
+    (∑ d∈Finset.range 4850,localSlice 6849 4849 d)=1061799500291125 := by
+  exact sum_add (localSlice 6849 4849) 4608 242 _ _ prefix_6849_4849_4608 chunk_6849_4849_4608
 
-private theorem prefix_6822_4952_2560 :
-    (∑ d∈Finset.range 2560,localSlice 6822 4952 d)=862637995877760 := by
+theorem moment_6849_4849 : localMoment 6849 4849=1061799500291125 :=
+  prefix_6849_4849_4850
 
-  exact sum_add (localSlice 6822 4952) 2304 256 _ _ prefix_6822_4952_2304 chunk_6822_4952_2304
-
-private theorem prefix_6822_4952_2816 :
-    (∑ d∈Finset.range 2816,localSlice 6822 4952 d)=905541547501888 := by
-
-  exact sum_add (localSlice 6822 4952) 2560 256 _ _ prefix_6822_4952_2560 chunk_6822_4952_2560
-
-private theorem prefix_6822_4952_3072 :
-    (∑ d∈Finset.range 3072,localSlice 6822 4952 d)=942457679293696 := by
-
-  exact sum_add (localSlice 6822 4952) 2816 256 _ _ prefix_6822_4952_2816 chunk_6822_4952_2816
-
-private theorem prefix_6822_4952_3328 :
-    (∑ d∈Finset.range 3328,localSlice 6822 4952 d)=973846498013376 := by
-
-  exact sum_add (localSlice 6822 4952) 3072 256 _ _ prefix_6822_4952_3072 chunk_6822_4952_3072
-
-private theorem prefix_6822_4952_3584 :
-    (∑ d∈Finset.range 3584,localSlice 6822 4952 d)=1000163815453824 := by
-
-  exact sum_add (localSlice 6822 4952) 3328 256 _ _ prefix_6822_4952_3328 chunk_6822_4952_3328
-
-private theorem prefix_6822_4952_3840 :
-    (∑ d∈Finset.range 3840,localSlice 6822 4952 d)=1021861148440640 := by
-
-  exact sum_add (localSlice 6822 4952) 3584 256 _ _ prefix_6822_4952_3584 chunk_6822_4952_3584
-
-private theorem prefix_6822_4952_4096 :
-    (∑ d∈Finset.range 4096,localSlice 6822 4952 d)=1039385718832128 := by
-
-  exact sum_add (localSlice 6822 4952) 3840 256 _ _ prefix_6822_4952_3840 chunk_6822_4952_3840
-
-private theorem prefix_6822_4952_4352 :
-    (∑ d∈Finset.range 4352,localSlice 6822 4952 d)=1053180453519296 := by
-
-  exact sum_add (localSlice 6822 4952) 4096 256 _ _ prefix_6822_4952_4096 chunk_6822_4952_4096
-
-private theorem prefix_6822_4952_4608 :
-    (∑ d∈Finset.range 4608,localSlice 6822 4952 d)=1063683984425856 := by
-
-  exact sum_add (localSlice 6822 4952) 4352 256 _ _ prefix_6822_4952_4352 chunk_6822_4952_4352
-
-private theorem prefix_6822_4952_4864 :
-    (∑ d∈Finset.range 4864,localSlice 6822 4952 d)=1071330648508224 := by
-
-  exact sum_add (localSlice 6822 4952) 4608 256 _ _ prefix_6822_4952_4608 chunk_6822_4952_4608
-
-private theorem prefix_6822_4952_4953 :
-    (∑ d∈Finset.range 4953,localSlice 6822 4952 d)=1073387940340776 := by
-
-  exact sum_add (localSlice 6822 4952) 4864 89 _ _ prefix_6822_4952_4864 chunk_6822_4952_4864
-
-theorem moment_6822_4952 : localMoment 6822 4952=1073387940340776 :=
-  prefix_6822_4952_4953
-
-theorem rank_6914_4952 : rankKerD 6914 4952 = 172228910359 := by
+theorem rank_6941_4849 : rankKerD 6941 4849 = 171054611364 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_6914_4952_0 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (0+d)) = 133029529877440 := by decide +kernel
+private theorem chunk_6941_4849_0 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (0+d)) = 132114369874880 := by decide +kernel
 
-private theorem chunk_6914_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (256+d)) = 121984098188224 := by decide +kernel
+private theorem chunk_6941_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (256+d)) = 121127073270720 := by decide +kernel
 
-private theorem chunk_6914_4952_512 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (512+d)) = 111446353443776 := by decide +kernel
+private theorem chunk_6941_4849_512 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (512+d)) = 110645366459328 := by decide +kernel
 
-private theorem chunk_6914_4952_768 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (768+d)) = 101412000676800 := by decide +kernel
+private theorem chunk_6941_4849_768 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (768+d)) = 100664954473408 := by decide +kernel
 
-private theorem chunk_6914_4952_1024 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (1024+d)) = 91876744920000 := by decide +kernel
+private theorem chunk_6941_4849_1024 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (1024+d)) = 91181542345664 := by decide +kernel
 
-private theorem chunk_6914_4952_1280 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (1280+d)) = 82836291206080 := by decide +kernel
+private theorem chunk_6941_4849_1280 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (1280+d)) = 82190835108800 := by decide +kernel
 
-private theorem chunk_6914_4952_1536 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (1536+d)) = 74286344567744 := by decide +kernel
+private theorem chunk_6941_4849_1536 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (1536+d)) = 73688537795520 := by decide +kernel
 
-private theorem chunk_6914_4952_1792 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (1792+d)) = 66222610037696 := by decide +kernel
+private theorem chunk_6941_4849_1792 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (1792+d)) = 65670355438528 := by decide +kernel
 
-private theorem chunk_6914_4952_2048 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (2048+d)) = 58640792648640 := by decide +kernel
+private theorem chunk_6941_4849_2048 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (2048+d)) = 58131993070528 := by decide +kernel
 
-private theorem chunk_6914_4952_2304 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (2304+d)) = 51536597433280 := by decide +kernel
+private theorem chunk_6941_4849_2304 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (2304+d)) = 51069155724224 := by decide +kernel
 
-private theorem chunk_6914_4952_2560 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (2560+d)) = 44905729424320 := by decide +kernel
+private theorem chunk_6941_4849_2560 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (2560+d)) = 44477548432320 := by decide +kernel
 
-private theorem chunk_6914_4952_2816 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (2816+d)) = 38743893654464 := by decide +kernel
+private theorem chunk_6941_4849_2816 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (2816+d)) = 38352876227520 := by decide +kernel
 
-private theorem chunk_6914_4952_3072 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (3072+d)) = 33046795156416 := by decide +kernel
+private theorem chunk_6941_4849_3072 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (3072+d)) = 32690844142528 := by decide +kernel
 
-private theorem chunk_6914_4952_3328 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (3328+d)) = 27810138962880 := by decide +kernel
+private theorem chunk_6941_4849_3328 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (3328+d)) = 27487157210048 := by decide +kernel
 
-private theorem chunk_6914_4952_3584 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (3584+d)) = 23029630106560 := by decide +kernel
+private theorem chunk_6941_4849_3584 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (3584+d)) = 22737520462784 := by decide +kernel
 
-private theorem chunk_6914_4952_3840 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (3840+d)) = 18700973620160 := by decide +kernel
+private theorem chunk_6941_4849_3840 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (3840+d)) = 18437638933440 := by decide +kernel
 
-private theorem chunk_6914_4952_4096 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (4096+d)) = 14819874536384 := by decide +kernel
+private theorem chunk_6941_4849_4096 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (4096+d)) = 14583217654720 := by decide +kernel
 
-private theorem chunk_6914_4952_4352 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (4352+d)) = 11382037887936 := by decide +kernel
+private theorem chunk_6941_4849_4352 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 (4352+d)) = 11169961659328 := by decide +kernel
 
-private theorem chunk_6914_4952_4608 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 (4608+d)) = 8383168707520 := by decide +kernel
+private theorem chunk_6941_4849_4608 :
+    (∑ d∈Finset.range 242,localSlice 6941 4849 (4608+d)) = 7801499831577 := by decide +kernel
 
-private theorem chunk_6914_4952_4864 :
-    (∑ d∈Finset.range 89,localSlice 6914 4952 (4864+d)) = 2279715290772 := by decide +kernel
+private theorem prefix_6941_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 6941 4849 d)=132114369874880 := by
+  simpa only [Nat.zero_add] using chunk_6941_4849_0
 
-private theorem prefix_6914_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 6914 4952 d)=133029529877440 := by
+private theorem prefix_6941_4849_512 :
+    (∑ d∈Finset.range 512,localSlice 6941 4849 d)=253241443145600 := by
+  exact sum_add (localSlice 6941 4849) 256 256 _ _ prefix_6941_4849_256 chunk_6941_4849_256
 
-  simpa only [zero_add] using chunk_6914_4952_0
+private theorem prefix_6941_4849_768 :
+    (∑ d∈Finset.range 768,localSlice 6941 4849 d)=363886809604928 := by
+  exact sum_add (localSlice 6941 4849) 512 256 _ _ prefix_6941_4849_512 chunk_6941_4849_512
 
-private theorem prefix_6914_4952_512 :
-    (∑ d∈Finset.range 512,localSlice 6914 4952 d)=255013628065664 := by
+private theorem prefix_6941_4849_1024 :
+    (∑ d∈Finset.range 1024,localSlice 6941 4849 d)=464551764078336 := by
+  exact sum_add (localSlice 6941 4849) 768 256 _ _ prefix_6941_4849_768 chunk_6941_4849_768
 
-  exact sum_add (localSlice 6914 4952) 256 256 _ _ prefix_6914_4952_256 chunk_6914_4952_256
+private theorem prefix_6941_4849_1280 :
+    (∑ d∈Finset.range 1280,localSlice 6941 4849 d)=555733306424000 := by
+  exact sum_add (localSlice 6941 4849) 1024 256 _ _ prefix_6941_4849_1024 chunk_6941_4849_1024
 
-private theorem prefix_6914_4952_768 :
-    (∑ d∈Finset.range 768,localSlice 6914 4952 d)=366459981509440 := by
+private theorem prefix_6941_4849_1536 :
+    (∑ d∈Finset.range 1536,localSlice 6941 4849 d)=637924141532800 := by
+  exact sum_add (localSlice 6941 4849) 1280 256 _ _ prefix_6941_4849_1280 chunk_6941_4849_1280
 
-  exact sum_add (localSlice 6914 4952) 512 256 _ _ prefix_6914_4952_512 chunk_6914_4952_512
+private theorem prefix_6941_4849_1792 :
+    (∑ d∈Finset.range 1792,localSlice 6941 4849 d)=711612679328320 := by
+  exact sum_add (localSlice 6941 4849) 1536 256 _ _ prefix_6941_4849_1536 chunk_6941_4849_1536
 
-private theorem prefix_6914_4952_1024 :
-    (∑ d∈Finset.range 1024,localSlice 6914 4952 d)=467871982186240 := by
+private theorem prefix_6941_4849_2048 :
+    (∑ d∈Finset.range 2048,localSlice 6941 4849 d)=777283034766848 := by
+  exact sum_add (localSlice 6941 4849) 1792 256 _ _ prefix_6941_4849_1792 chunk_6941_4849_1792
 
-  exact sum_add (localSlice 6914 4952) 768 256 _ _ prefix_6914_4952_768 chunk_6914_4952_768
+private theorem prefix_6941_4849_2304 :
+    (∑ d∈Finset.range 2304,localSlice 6941 4849 d)=835415027837376 := by
+  exact sum_add (localSlice 6941 4849) 2048 256 _ _ prefix_6941_4849_2048 chunk_6941_4849_2048
 
-private theorem prefix_6914_4952_1280 :
-    (∑ d∈Finset.range 1280,localSlice 6914 4952 d)=559748727106240 := by
+private theorem prefix_6941_4849_2560 :
+    (∑ d∈Finset.range 2560,localSlice 6941 4849 d)=886484183561600 := by
+  exact sum_add (localSlice 6941 4849) 2304 256 _ _ prefix_6941_4849_2304 chunk_6941_4849_2304
 
-  exact sum_add (localSlice 6914 4952) 1024 256 _ _ prefix_6914_4952_1024 chunk_6914_4952_1024
+private theorem prefix_6941_4849_2816 :
+    (∑ d∈Finset.range 2816,localSlice 6941 4849 d)=930961731993920 := by
+  exact sum_add (localSlice 6941 4849) 2560 256 _ _ prefix_6941_4849_2560 chunk_6941_4849_2560
 
-private theorem prefix_6914_4952_1536 :
-    (∑ d∈Finset.range 1536,localSlice 6914 4952 d)=642585018312320 := by
+private theorem prefix_6941_4849_3072 :
+    (∑ d∈Finset.range 3072,localSlice 6941 4849 d)=969314608221440 := by
+  exact sum_add (localSlice 6941 4849) 2816 256 _ _ prefix_6941_4849_2816 chunk_6941_4849_2816
 
-  exact sum_add (localSlice 6914 4952) 1280 256 _ _ prefix_6914_4952_1280 chunk_6914_4952_1280
+private theorem prefix_6941_4849_3328 :
+    (∑ d∈Finset.range 3328,localSlice 6941 4849 d)=1002005452363968 := by
+  exact sum_add (localSlice 6941 4849) 3072 256 _ _ prefix_6941_4849_3072 chunk_6941_4849_3072
 
-private theorem prefix_6914_4952_1792 :
-    (∑ d∈Finset.range 1792,localSlice 6914 4952 d)=716871362880064 := by
+private theorem prefix_6941_4849_3584 :
+    (∑ d∈Finset.range 3584,localSlice 6941 4849 d)=1029492609574016 := by
+  exact sum_add (localSlice 6941 4849) 3328 256 _ _ prefix_6941_4849_3328 chunk_6941_4849_3328
 
-  exact sum_add (localSlice 6914 4952) 1536 256 _ _ prefix_6914_4952_1536 chunk_6914_4952_1536
+private theorem prefix_6941_4849_3840 :
+    (∑ d∈Finset.range 3840,localSlice 6941 4849 d)=1052230130036800 := by
+  exact sum_add (localSlice 6941 4849) 3584 256 _ _ prefix_6941_4849_3584 chunk_6941_4849_3584
 
-private theorem prefix_6914_4952_2048 :
-    (∑ d∈Finset.range 2048,localSlice 6914 4952 d)=783093972917760 := by
+private theorem prefix_6941_4849_4096 :
+    (∑ d∈Finset.range 4096,localSlice 6941 4849 d)=1070667768970240 := by
+  exact sum_add (localSlice 6941 4849) 3840 256 _ _ prefix_6941_4849_3840 chunk_6941_4849_3840
 
-  exact sum_add (localSlice 6914 4952) 1792 256 _ _ prefix_6914_4952_1792 chunk_6914_4952_1792
+private theorem prefix_6941_4849_4352 :
+    (∑ d∈Finset.range 4352,localSlice 6941 4849 d)=1085250986624960 := by
+  exact sum_add (localSlice 6941 4849) 4096 256 _ _ prefix_6941_4849_4096 chunk_6941_4849_4096
 
-private theorem prefix_6914_4952_2304 :
-    (∑ d∈Finset.range 2304,localSlice 6914 4952 d)=841734765566400 := by
+private theorem prefix_6941_4849_4608 :
+    (∑ d∈Finset.range 4608,localSlice 6941 4849 d)=1096420948284288 := by
+  exact sum_add (localSlice 6941 4849) 4352 256 _ _ prefix_6941_4849_4352 chunk_6941_4849_4352
 
-  exact sum_add (localSlice 6914 4952) 2048 256 _ _ prefix_6914_4952_2048 chunk_6914_4952_2048
+private theorem prefix_6941_4849_4850 :
+    (∑ d∈Finset.range 4850,localSlice 6941 4849 d)=1104222448115865 := by
+  exact sum_add (localSlice 6941 4849) 4608 242 _ _ prefix_6941_4849_4608 chunk_6941_4849_4608
 
-private theorem prefix_6914_4952_2560 :
-    (∑ d∈Finset.range 2560,localSlice 6914 4952 d)=893271362999680 := by
+theorem moment_6941_4849 : localMoment 6941 4849=1104222448115865 :=
+  prefix_6941_4849_4850
 
-  exact sum_add (localSlice 6914 4952) 2304 256 _ _ prefix_6914_4952_2304 chunk_6914_4952_2304
-
-private theorem prefix_6914_4952_2816 :
-    (∑ d∈Finset.range 2816,localSlice 6914 4952 d)=938177092424000 := by
-
-  exact sum_add (localSlice 6914 4952) 2560 256 _ _ prefix_6914_4952_2560 chunk_6914_4952_2560
-
-private theorem prefix_6914_4952_3072 :
-    (∑ d∈Finset.range 3072,localSlice 6914 4952 d)=976920986078464 := by
-
-  exact sum_add (localSlice 6914 4952) 2816 256 _ _ prefix_6914_4952_2816 chunk_6914_4952_2816
-
-private theorem prefix_6914_4952_3328 :
-    (∑ d∈Finset.range 3328,localSlice 6914 4952 d)=1009967781234880 := by
-
-  exact sum_add (localSlice 6914 4952) 3072 256 _ _ prefix_6914_4952_3072 chunk_6914_4952_3072
-
-private theorem prefix_6914_4952_3584 :
-    (∑ d∈Finset.range 3584,localSlice 6914 4952 d)=1037777920197760 := by
-
-  exact sum_add (localSlice 6914 4952) 3328 256 _ _ prefix_6914_4952_3328 chunk_6914_4952_3328
-
-private theorem prefix_6914_4952_3840 :
-    (∑ d∈Finset.range 3840,localSlice 6914 4952 d)=1060807550304320 := by
-
-  exact sum_add (localSlice 6914 4952) 3584 256 _ _ prefix_6914_4952_3584 chunk_6914_4952_3584
-
-private theorem prefix_6914_4952_4096 :
-    (∑ d∈Finset.range 4096,localSlice 6914 4952 d)=1079508523924480 := by
-
-  exact sum_add (localSlice 6914 4952) 3840 256 _ _ prefix_6914_4952_3840 chunk_6914_4952_3840
-
-private theorem prefix_6914_4952_4352 :
-    (∑ d∈Finset.range 4352,localSlice 6914 4952 d)=1094328398460864 := by
-
-  exact sum_add (localSlice 6914 4952) 4096 256 _ _ prefix_6914_4952_4096 chunk_6914_4952_4096
-
-private theorem prefix_6914_4952_4608 :
-    (∑ d∈Finset.range 4608,localSlice 6914 4952 d)=1105710436348800 := by
-
-  exact sum_add (localSlice 6914 4952) 4352 256 _ _ prefix_6914_4952_4352 chunk_6914_4952_4352
-
-private theorem prefix_6914_4952_4864 :
-    (∑ d∈Finset.range 4864,localSlice 6914 4952 d)=1114093605056320 := by
-
-  exact sum_add (localSlice 6914 4952) 4608 256 _ _ prefix_6914_4952_4608 chunk_6914_4952_4608
-
-private theorem prefix_6914_4952_4953 :
-    (∑ d∈Finset.range 4953,localSlice 6914 4952 d)=1116373320347092 := by
-
-  exact sum_add (localSlice 6914 4952) 4864 89 _ _ prefix_6914_4952_4864 chunk_6914_4952_4864
-
-theorem moment_6914_4952 : localMoment 6914 4952=1116373320347092 :=
-  prefix_6914_4952_4953
-
-theorem rank_6821_4952 : rankKerD 6821 4952 = 167042866543 := by
+theorem rank_6848_4849 : rankKerD 6848 4849 = 165928843824 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_6821_4952_0 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (0+d)) = 128985463361088 := by decide +kernel
+private theorem chunk_6848_4849_0 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (0+d)) = 128091776817472 := by decide +kernel
 
-private theorem chunk_6821_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (256+d)) = 118163139677760 := by decide +kernel
+private theorem chunk_6848_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (256+d)) = 117326990924096 := by decide +kernel
 
-private theorem chunk_6821_4952_512 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (512+d)) = 107843822095936 := by decide +kernel
+private theorem chunk_6848_4849_512 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (512+d)) = 107063113980224 := by decide +kernel
 
-private theorem chunk_6821_4952_768 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (768+d)) = 98023215648320 := by decide +kernel
+private theorem chunk_6848_4849_768 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (768+d)) = 97295851018560 := by decide +kernel
 
-private theorem chunk_6821_4952_1024 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (1024+d)) = 88697025367616 := by decide +kernel
+private theorem chunk_6848_4849_1024 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (1024+d)) = 88020907071808 := by decide +kernel
 
-private theorem chunk_6821_4952_1280 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (1280+d)) = 79860956286528 := by decide +kernel
+private theorem chunk_6848_4849_1280 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (1280+d)) = 79233987172672 := by decide +kernel
 
-private theorem chunk_6821_4952_1536 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (1536+d)) = 71510713437760 := by decide +kernel
+private theorem chunk_6848_4849_1536 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (1536+d)) = 70930796353856 := by decide +kernel
 
-private theorem chunk_6821_4952_1792 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (1792+d)) = 63642001854016 := by decide +kernel
+private theorem chunk_6848_4849_1792 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (1792+d)) = 63107039648064 := by decide +kernel
 
-private theorem chunk_6821_4952_2048 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (2048+d)) = 56250526568000 := by decide +kernel
+private theorem chunk_6848_4849_2048 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (2048+d)) = 55758422088000 := by decide +kernel
 
-private theorem chunk_6821_4952_2304 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (2304+d)) = 49331992612416 := by decide +kernel
+private theorem chunk_6848_4849_2304 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (2304+d)) = 48880648706368 := by decide +kernel
 
-private theorem chunk_6821_4952_2560 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (2560+d)) = 42882105019968 := by decide +kernel
+private theorem chunk_6848_4849_2560 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (2560+d)) = 42469424535872 := by decide +kernel
 
-private theorem chunk_6821_4952_2816 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (2816+d)) = 36896568823360 := by decide +kernel
+private theorem chunk_6848_4849_2816 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (2816+d)) = 36520454609216 := by decide +kernel
 
-private theorem chunk_6821_4952_3072 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (3072+d)) = 31371089055296 := by decide +kernel
+private theorem chunk_6848_4849_3072 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (3072+d)) = 31029443959104 := by decide +kernel
 
-private theorem chunk_6821_4952_3328 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (3328+d)) = 26301370748480 := by decide +kernel
+private theorem chunk_6848_4849_3328 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (3328+d)) = 25992097618240 := by decide +kernel
 
-private theorem chunk_6821_4952_3584 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (3584+d)) = 21683118935616 := by decide +kernel
+private theorem chunk_6848_4849_3584 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (3584+d)) = 21404120619328 := by decide +kernel
 
-private theorem chunk_6821_4952_3840 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (3840+d)) = 17512038649408 := by decide +kernel
+private theorem chunk_6848_4849_3840 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (3840+d)) = 17261217995072 := by decide +kernel
 
-private theorem chunk_6821_4952_4096 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (4096+d)) = 13783834922560 := by decide +kernel
+private theorem chunk_6848_4849_4096 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (4096+d)) = 13559094778176 := by decide +kernel
 
-private theorem chunk_6821_4952_4352 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (4352+d)) = 10494212787776 := by decide +kernel
+private theorem chunk_6848_4849_4352 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 (4352+d)) = 10293456001344 := by decide +kernel
 
-private theorem chunk_6821_4952_4608 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 (4608+d)) = 7638877277760 := by decide +kernel
+private theorem chunk_6848_4849_4608 :
+    (∑ d∈Finset.range 242,localSlice 6848 4849 (4608+d)) = 7105742602380 := by decide +kernel
 
-private theorem chunk_6821_4952_4864 :
-    (∑ d∈Finset.range 89,localSlice 6821 4952 (4864+d)) = 2054946949374 := by decide +kernel
+private theorem prefix_6848_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 6848 4849 d)=128091776817472 := by
+  simpa only [Nat.zero_add] using chunk_6848_4849_0
 
-private theorem prefix_6821_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 6821 4952 d)=128985463361088 := by
+private theorem prefix_6848_4849_512 :
+    (∑ d∈Finset.range 512,localSlice 6848 4849 d)=245418767741568 := by
+  exact sum_add (localSlice 6848 4849) 256 256 _ _ prefix_6848_4849_256 chunk_6848_4849_256
 
-  simpa only [zero_add] using chunk_6821_4952_0
+private theorem prefix_6848_4849_768 :
+    (∑ d∈Finset.range 768,localSlice 6848 4849 d)=352481881721792 := by
+  exact sum_add (localSlice 6848 4849) 512 256 _ _ prefix_6848_4849_512 chunk_6848_4849_512
 
-private theorem prefix_6821_4952_512 :
-    (∑ d∈Finset.range 512,localSlice 6821 4952 d)=247148603038848 := by
+private theorem prefix_6848_4849_1024 :
+    (∑ d∈Finset.range 1024,localSlice 6848 4849 d)=449777732740352 := by
+  exact sum_add (localSlice 6848 4849) 768 256 _ _ prefix_6848_4849_768 chunk_6848_4849_768
 
-  exact sum_add (localSlice 6821 4952) 256 256 _ _ prefix_6821_4952_256 chunk_6821_4952_256
+private theorem prefix_6848_4849_1280 :
+    (∑ d∈Finset.range 1280,localSlice 6848 4849 d)=537798639812160 := by
+  exact sum_add (localSlice 6848 4849) 1024 256 _ _ prefix_6848_4849_1024 chunk_6848_4849_1024
 
-private theorem prefix_6821_4952_768 :
-    (∑ d∈Finset.range 768,localSlice 6821 4952 d)=354992425134784 := by
+private theorem prefix_6848_4849_1536 :
+    (∑ d∈Finset.range 1536,localSlice 6848 4849 d)=617032626984832 := by
+  exact sum_add (localSlice 6848 4849) 1280 256 _ _ prefix_6848_4849_1280 chunk_6848_4849_1280
 
-  exact sum_add (localSlice 6821 4952) 512 256 _ _ prefix_6821_4952_512 chunk_6821_4952_512
+private theorem prefix_6848_4849_1792 :
+    (∑ d∈Finset.range 1792,localSlice 6848 4849 d)=687963423338688 := by
+  exact sum_add (localSlice 6848 4849) 1536 256 _ _ prefix_6848_4849_1536 chunk_6848_4849_1536
 
-private theorem prefix_6821_4952_1024 :
-    (∑ d∈Finset.range 1024,localSlice 6821 4952 d)=453015640783104 := by
+private theorem prefix_6848_4849_2048 :
+    (∑ d∈Finset.range 2048,localSlice 6848 4849 d)=751070462986752 := by
+  exact sum_add (localSlice 6848 4849) 1792 256 _ _ prefix_6848_4849_1792 chunk_6848_4849_1792
 
-  exact sum_add (localSlice 6821 4952) 768 256 _ _ prefix_6821_4952_768 chunk_6821_4952_768
+private theorem prefix_6848_4849_2304 :
+    (∑ d∈Finset.range 2304,localSlice 6848 4849 d)=806828885074752 := by
+  exact sum_add (localSlice 6848 4849) 2048 256 _ _ prefix_6848_4849_2048 chunk_6848_4849_2048
 
-private theorem prefix_6821_4952_1280 :
-    (∑ d∈Finset.range 1280,localSlice 6821 4952 d)=541712666150720 := by
+private theorem prefix_6848_4849_2560 :
+    (∑ d∈Finset.range 2560,localSlice 6848 4849 d)=855709533781120 := by
+  exact sum_add (localSlice 6848 4849) 2304 256 _ _ prefix_6848_4849_2304 chunk_6848_4849_2304
 
-  exact sum_add (localSlice 6821 4952) 1024 256 _ _ prefix_6821_4952_1024 chunk_6821_4952_1024
+private theorem prefix_6848_4849_2816 :
+    (∑ d∈Finset.range 2816,localSlice 6848 4849 d)=898178958316992 := by
+  exact sum_add (localSlice 6848 4849) 2560 256 _ _ prefix_6848_4849_2560 chunk_6848_4849_2560
 
-private theorem prefix_6821_4952_1536 :
-    (∑ d∈Finset.range 1536,localSlice 6821 4952 d)=621573622437248 := by
+private theorem prefix_6848_4849_3072 :
+    (∑ d∈Finset.range 3072,localSlice 6848 4849 d)=934699412926208 := by
+  exact sum_add (localSlice 6848 4849) 2816 256 _ _ prefix_6848_4849_2816 chunk_6848_4849_2816
 
-  exact sum_add (localSlice 6821 4952) 1280 256 _ _ prefix_6821_4952_1280 chunk_6821_4952_1280
+private theorem prefix_6848_4849_3328 :
+    (∑ d∈Finset.range 3328,localSlice 6848 4849 d)=965728856885312 := by
+  exact sum_add (localSlice 6848 4849) 3072 256 _ _ prefix_6848_4849_3072 chunk_6848_4849_3072
 
-private theorem prefix_6821_4952_1792 :
-    (∑ d∈Finset.range 1792,localSlice 6821 4952 d)=693084335875008 := by
+private theorem prefix_6848_4849_3584 :
+    (∑ d∈Finset.range 3584,localSlice 6848 4849 d)=991720954503552 := by
+  exact sum_add (localSlice 6848 4849) 3328 256 _ _ prefix_6848_4849_3328 chunk_6848_4849_3328
 
-  exact sum_add (localSlice 6821 4952) 1536 256 _ _ prefix_6821_4952_1536 chunk_6821_4952_1536
+private theorem prefix_6848_4849_3840 :
+    (∑ d∈Finset.range 3840,localSlice 6848 4849 d)=1013125075122880 := by
+  exact sum_add (localSlice 6848 4849) 3584 256 _ _ prefix_6848_4849_3584 chunk_6848_4849_3584
 
-private theorem prefix_6821_4952_2048 :
-    (∑ d∈Finset.range 2048,localSlice 6821 4952 d)=756726337729024 := by
+private theorem prefix_6848_4849_4096 :
+    (∑ d∈Finset.range 4096,localSlice 6848 4849 d)=1030386293117952 := by
+  exact sum_add (localSlice 6848 4849) 3840 256 _ _ prefix_6848_4849_3840 chunk_6848_4849_3840
 
-  exact sum_add (localSlice 6821 4952) 1792 256 _ _ prefix_6821_4952_1792 chunk_6821_4952_1792
+private theorem prefix_6848_4849_4352 :
+    (∑ d∈Finset.range 4352,localSlice 6848 4849 d)=1043945387896128 := by
+  exact sum_add (localSlice 6848 4849) 4096 256 _ _ prefix_6848_4849_4096 chunk_6848_4849_4096
 
-private theorem prefix_6821_4952_2304 :
-    (∑ d∈Finset.range 2304,localSlice 6821 4952 d)=812976864297024 := by
+private theorem prefix_6848_4849_4608 :
+    (∑ d∈Finset.range 4608,localSlice 6848 4849 d)=1054238843897472 := by
+  exact sum_add (localSlice 6848 4849) 4352 256 _ _ prefix_6848_4849_4352 chunk_6848_4849_4352
 
-  exact sum_add (localSlice 6821 4952) 2048 256 _ _ prefix_6821_4952_2048 chunk_6821_4952_2048
+private theorem prefix_6848_4849_4850 :
+    (∑ d∈Finset.range 4850,localSlice 6848 4849 d)=1061344586499852 := by
+  exact sum_add (localSlice 6848 4849) 4608 242 _ _ prefix_6848_4849_4608 chunk_6848_4849_4608
 
-private theorem prefix_6821_4952_2560 :
-    (∑ d∈Finset.range 2560,localSlice 6821 4952 d)=862308856909440 := by
+theorem moment_6848_4849 : localMoment 6848 4849=1061344586499852 :=
+  prefix_6848_4849_4850
 
-  exact sum_add (localSlice 6821 4952) 2304 256 _ _ prefix_6821_4952_2304 chunk_6821_4952_2304
-
-private theorem prefix_6821_4952_2816 :
-    (∑ d∈Finset.range 2816,localSlice 6821 4952 d)=905190961929408 := by
-
-  exact sum_add (localSlice 6821 4952) 2560 256 _ _ prefix_6821_4952_2560 chunk_6821_4952_2560
-
-private theorem prefix_6821_4952_3072 :
-    (∑ d∈Finset.range 3072,localSlice 6821 4952 d)=942087530752768 := by
-
-  exact sum_add (localSlice 6821 4952) 2816 256 _ _ prefix_6821_4952_2816 chunk_6821_4952_2816
-
-private theorem prefix_6821_4952_3328 :
-    (∑ d∈Finset.range 3328,localSlice 6821 4952 d)=973458619808064 := by
-
-  exact sum_add (localSlice 6821 4952) 3072 256 _ _ prefix_6821_4952_3072 chunk_6821_4952_3072
-
-private theorem prefix_6821_4952_3584 :
-    (∑ d∈Finset.range 3584,localSlice 6821 4952 d)=999759990556544 := by
-
-  exact sum_add (localSlice 6821 4952) 3328 256 _ _ prefix_6821_4952_3328 chunk_6821_4952_3328
-
-private theorem prefix_6821_4952_3840 :
-    (∑ d∈Finset.range 3840,localSlice 6821 4952 d)=1021443109492160 := by
-
-  exact sum_add (localSlice 6821 4952) 3584 256 _ _ prefix_6821_4952_3584 chunk_6821_4952_3584
-
-private theorem prefix_6821_4952_4096 :
-    (∑ d∈Finset.range 4096,localSlice 6821 4952 d)=1038955148141568 := by
-
-  exact sum_add (localSlice 6821 4952) 3840 256 _ _ prefix_6821_4952_3840 chunk_6821_4952_3840
-
-private theorem prefix_6821_4952_4352 :
-    (∑ d∈Finset.range 4352,localSlice 6821 4952 d)=1052738983064128 := by
-
-  exact sum_add (localSlice 6821 4952) 4096 256 _ _ prefix_6821_4952_4096 chunk_6821_4952_4096
-
-private theorem prefix_6821_4952_4608 :
-    (∑ d∈Finset.range 4608,localSlice 6821 4952 d)=1063233195851904 := by
-
-  exact sum_add (localSlice 6821 4952) 4352 256 _ _ prefix_6821_4952_4352 chunk_6821_4952_4352
-
-private theorem prefix_6821_4952_4864 :
-    (∑ d∈Finset.range 4864,localSlice 6821 4952 d)=1070872073129664 := by
-
-  exact sum_add (localSlice 6821 4952) 4608 256 _ _ prefix_6821_4952_4608 chunk_6821_4952_4608
-
-private theorem prefix_6821_4952_4953 :
-    (∑ d∈Finset.range 4953,localSlice 6821 4952 d)=1072927020079038 := by
-
-  exact sum_add (localSlice 6821 4952) 4864 89 _ _ prefix_6821_4952_4864 chunk_6821_4952_4864
-
-theorem moment_6821_4952 : localMoment 6821 4952=1072927020079038 :=
-  prefix_6821_4952_4953
-
-theorem rank_8498_4952 : rankKerD 8498 4952 = 273714609487 := by
+theorem rank_8598_4849 : rankKerD 8598 4849 = 276443796449 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_8498_4952_0 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (0+d)) = 215182284028864 := by decide +kernel
+private theorem chunk_8598_4849_0 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (0+d)) = 218274769969472 := by decide +kernel
 
-private theorem chunk_8498_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (256+d)) = 199988643740608 := by decide +kernel
+private theorem chunk_8598_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (256+d)) = 202942878540096 := by decide +kernel
 
-private theorem chunk_8498_4952_512 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (512+d)) = 185382415727552 := by decide +kernel
+private theorem chunk_8598_4849_512 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (512+d)) = 188199976444224 := by decide +kernel
 
-private theorem chunk_8498_4952_768 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (768+d)) = 171359305022400 := by decide +kernel
+private theorem chunk_8598_4849_768 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (768+d)) = 174041768714560 := by decide +kernel
 
-private theorem chunk_8498_4952_1024 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (1024+d)) = 157915016657856 := by decide +kernel
+private theorem chunk_8598_4849_1024 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (1024+d)) = 160463960383808 := by decide +kernel
 
-private theorem chunk_8498_4952_1280 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (1280+d)) = 145045255666624 := by decide +kernel
+private theorem chunk_8598_4849_1280 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (1280+d)) = 147462256484672 := by decide +kernel
 
-private theorem chunk_8498_4952_1536 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (1536+d)) = 132745727081408 := by decide +kernel
+private theorem chunk_8598_4849_1536 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (1536+d)) = 135032362049856 := by decide +kernel
 
-private theorem chunk_8498_4952_1792 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (1792+d)) = 121012135934912 := by decide +kernel
+private theorem chunk_8598_4849_1792 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (1792+d)) = 123169982112064 := by decide +kernel
 
-private theorem chunk_8498_4952_2048 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (2048+d)) = 109840187259840 := by decide +kernel
+private theorem chunk_8598_4849_2048 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (2048+d)) = 111870821704000 := by decide +kernel
 
-private theorem chunk_8498_4952_2304 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (2304+d)) = 99225586088896 := by decide +kernel
+private theorem chunk_8598_4849_2304 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (2304+d)) = 101130585858368 := by decide +kernel
 
-private theorem chunk_8498_4952_2560 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (2560+d)) = 89164037454784 := by decide +kernel
+private theorem chunk_8598_4849_2560 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (2560+d)) = 90944979607872 := by decide +kernel
 
-private theorem chunk_8498_4952_2816 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (2816+d)) = 79651246390208 := by decide +kernel
+private theorem chunk_8598_4849_2816 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (2816+d)) = 81309707985216 := by decide +kernel
 
-private theorem chunk_8498_4952_3072 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (3072+d)) = 70682917927872 := by decide +kernel
+private theorem chunk_8598_4849_3072 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (3072+d)) = 72220476023104 := by decide +kernel
 
-private theorem chunk_8498_4952_3328 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (3328+d)) = 62254757100480 := by decide +kernel
+private theorem chunk_8598_4849_3328 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (3328+d)) = 63672988754240 := by decide +kernel
 
-private theorem chunk_8498_4952_3584 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (3584+d)) = 54362468940736 := by decide +kernel
+private theorem chunk_8598_4849_3584 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (3584+d)) = 55662951211328 := by decide +kernel
 
-private theorem chunk_8498_4952_3840 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (3840+d)) = 47001758481344 := by decide +kernel
+private theorem chunk_8598_4849_3840 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (3840+d)) = 48186068427072 := by decide +kernel
 
-private theorem chunk_8498_4952_4096 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (4096+d)) = 40168330755008 := by decide +kernel
+private theorem chunk_8598_4849_4096 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (4096+d)) = 41238045434176 := by decide +kernel
 
-private theorem chunk_8498_4952_4352 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (4352+d)) = 33857890794432 := by decide +kernel
+private theorem chunk_8598_4849_4352 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 (4352+d)) = 34814587265344 := by decide +kernel
 
-private theorem chunk_8498_4952_4608 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 (4608+d)) = 28066143632320 := by decide +kernel
+private theorem chunk_8598_4849_4608 :
+    (∑ d∈Finset.range 242,localSlice 8598 4849 (4608+d)) = 27422603159380 := by decide +kernel
 
-private theorem chunk_8498_4952_4864 :
-    (∑ d∈Finset.range 89,localSlice 8498 4952 (4864+d)) = 8449039646340 := by decide +kernel
+private theorem prefix_8598_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 8598 4849 d)=218274769969472 := by
+  simpa only [Nat.zero_add] using chunk_8598_4849_0
 
-private theorem prefix_8498_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 8498 4952 d)=215182284028864 := by
+private theorem prefix_8598_4849_512 :
+    (∑ d∈Finset.range 512,localSlice 8598 4849 d)=421217648509568 := by
+  exact sum_add (localSlice 8598 4849) 256 256 _ _ prefix_8598_4849_256 chunk_8598_4849_256
 
-  simpa only [zero_add] using chunk_8498_4952_0
+private theorem prefix_8598_4849_768 :
+    (∑ d∈Finset.range 768,localSlice 8598 4849 d)=609417624953792 := by
+  exact sum_add (localSlice 8598 4849) 512 256 _ _ prefix_8598_4849_512 chunk_8598_4849_512
 
-private theorem prefix_8498_4952_512 :
-    (∑ d∈Finset.range 512,localSlice 8498 4952 d)=415170927769472 := by
+private theorem prefix_8598_4849_1024 :
+    (∑ d∈Finset.range 1024,localSlice 8598 4849 d)=783459393668352 := by
+  exact sum_add (localSlice 8598 4849) 768 256 _ _ prefix_8598_4849_768 chunk_8598_4849_768
 
-  exact sum_add (localSlice 8498 4952) 256 256 _ _ prefix_8498_4952_256 chunk_8498_4952_256
+private theorem prefix_8598_4849_1280 :
+    (∑ d∈Finset.range 1280,localSlice 8598 4849 d)=943923354052160 := by
+  exact sum_add (localSlice 8598 4849) 1024 256 _ _ prefix_8598_4849_1024 chunk_8598_4849_1024
 
-private theorem prefix_8498_4952_768 :
-    (∑ d∈Finset.range 768,localSlice 8498 4952 d)=600553343497024 := by
+private theorem prefix_8598_4849_1536 :
+    (∑ d∈Finset.range 1536,localSlice 8598 4849 d)=1091385610536832 := by
+  exact sum_add (localSlice 8598 4849) 1280 256 _ _ prefix_8598_4849_1280 chunk_8598_4849_1280
 
-  exact sum_add (localSlice 8498 4952) 512 256 _ _ prefix_8498_4952_512 chunk_8498_4952_512
+private theorem prefix_8598_4849_1792 :
+    (∑ d∈Finset.range 1792,localSlice 8598 4849 d)=1226417972586688 := by
+  exact sum_add (localSlice 8598 4849) 1536 256 _ _ prefix_8598_4849_1536 chunk_8598_4849_1536
 
-private theorem prefix_8498_4952_1024 :
-    (∑ d∈Finset.range 1024,localSlice 8498 4952 d)=771912648519424 := by
+private theorem prefix_8598_4849_2048 :
+    (∑ d∈Finset.range 2048,localSlice 8598 4849 d)=1349587954698752 := by
+  exact sum_add (localSlice 8598 4849) 1792 256 _ _ prefix_8598_4849_1792 chunk_8598_4849_1792
 
-  exact sum_add (localSlice 8498 4952) 768 256 _ _ prefix_8498_4952_768 chunk_8498_4952_768
+private theorem prefix_8598_4849_2304 :
+    (∑ d∈Finset.range 2304,localSlice 8598 4849 d)=1461458776402752 := by
+  exact sum_add (localSlice 8598 4849) 2048 256 _ _ prefix_8598_4849_2048 chunk_8598_4849_2048
 
-private theorem prefix_8498_4952_1280 :
-    (∑ d∈Finset.range 1280,localSlice 8498 4952 d)=929827665177280 := by
+private theorem prefix_8598_4849_2560 :
+    (∑ d∈Finset.range 2560,localSlice 8598 4849 d)=1562589362261120 := by
+  exact sum_add (localSlice 8598 4849) 2304 256 _ _ prefix_8598_4849_2304 chunk_8598_4849_2304
 
-  exact sum_add (localSlice 8498 4952) 1024 256 _ _ prefix_8498_4952_1024 chunk_8498_4952_1024
+private theorem prefix_8598_4849_2816 :
+    (∑ d∈Finset.range 2816,localSlice 8598 4849 d)=1653534341868992 := by
+  exact sum_add (localSlice 8598 4849) 2560 256 _ _ prefix_8598_4849_2560 chunk_8598_4849_2560
 
-private theorem prefix_8498_4952_1536 :
-    (∑ d∈Finset.range 1536,localSlice 8498 4952 d)=1074872920843904 := by
+private theorem prefix_8598_4849_3072 :
+    (∑ d∈Finset.range 3072,localSlice 8598 4849 d)=1734844049854208 := by
+  exact sum_add (localSlice 8598 4849) 2816 256 _ _ prefix_8598_4849_2816 chunk_8598_4849_2816
 
-  exact sum_add (localSlice 8498 4952) 1280 256 _ _ prefix_8498_4952_1280 chunk_8498_4952_1280
+private theorem prefix_8598_4849_3328 :
+    (∑ d∈Finset.range 3328,localSlice 8598 4849 d)=1807064525877312 := by
+  exact sum_add (localSlice 8598 4849) 3072 256 _ _ prefix_8598_4849_3072 chunk_8598_4849_3072
 
-private theorem prefix_8498_4952_1792 :
-    (∑ d∈Finset.range 1792,localSlice 8498 4952 d)=1207618647925312 := by
+private theorem prefix_8598_4849_3584 :
+    (∑ d∈Finset.range 3584,localSlice 8598 4849 d)=1870737514631552 := by
+  exact sum_add (localSlice 8598 4849) 3328 256 _ _ prefix_8598_4849_3328 chunk_8598_4849_3328
 
-  exact sum_add (localSlice 8498 4952) 1536 256 _ _ prefix_8498_4952_1536 chunk_8498_4952_1536
+private theorem prefix_8598_4849_3840 :
+    (∑ d∈Finset.range 3840,localSlice 8598 4849 d)=1926400465842880 := by
+  exact sum_add (localSlice 8598 4849) 3584 256 _ _ prefix_8598_4849_3584 chunk_8598_4849_3584
 
-private theorem prefix_8498_4952_2048 :
-    (∑ d∈Finset.range 2048,localSlice 8498 4952 d)=1328630783860224 := by
+private theorem prefix_8598_4849_4096 :
+    (∑ d∈Finset.range 4096,localSlice 8598 4849 d)=1974586534269952 := by
+  exact sum_add (localSlice 8598 4849) 3840 256 _ _ prefix_8598_4849_3840 chunk_8598_4849_3840
 
-  exact sum_add (localSlice 8498 4952) 1792 256 _ _ prefix_8498_4952_1792 chunk_8498_4952_1792
+private theorem prefix_8598_4849_4352 :
+    (∑ d∈Finset.range 4352,localSlice 8598 4849 d)=2015824579704128 := by
+  exact sum_add (localSlice 8598 4849) 4096 256 _ _ prefix_8598_4849_4096 chunk_8598_4849_4096
 
-private theorem prefix_8498_4952_2304 :
-    (∑ d∈Finset.range 2304,localSlice 8498 4952 d)=1438470971120064 := by
+private theorem prefix_8598_4849_4608 :
+    (∑ d∈Finset.range 4608,localSlice 8598 4849 d)=2050639166969472 := by
+  exact sum_add (localSlice 8598 4849) 4352 256 _ _ prefix_8598_4849_4352 chunk_8598_4849_4352
 
-  exact sum_add (localSlice 8498 4952) 2048 256 _ _ prefix_8498_4952_2048 chunk_8498_4952_2048
+private theorem prefix_8598_4849_4850 :
+    (∑ d∈Finset.range 4850,localSlice 8598 4849 d)=2078061770128852 := by
+  exact sum_add (localSlice 8598 4849) 4608 242 _ _ prefix_8598_4849_4608 chunk_8598_4849_4608
 
-private theorem prefix_8498_4952_2560 :
-    (∑ d∈Finset.range 2560,localSlice 8498 4952 d)=1537696557208960 := by
+theorem moment_8598_4849 : localMoment 8598 4849=2078061770128852 :=
+  prefix_8598_4849_4850
 
-  exact sum_add (localSlice 8498 4952) 2304 256 _ _ prefix_8498_4952_2304 chunk_8498_4952_2304
-
-private theorem prefix_8498_4952_2816 :
-    (∑ d∈Finset.range 2816,localSlice 8498 4952 d)=1626860594663744 := by
-
-  exact sum_add (localSlice 8498 4952) 2560 256 _ _ prefix_8498_4952_2560 chunk_8498_4952_2560
-
-private theorem prefix_8498_4952_3072 :
-    (∑ d∈Finset.range 3072,localSlice 8498 4952 d)=1706511841053952 := by
-
-  exact sum_add (localSlice 8498 4952) 2816 256 _ _ prefix_8498_4952_2816 chunk_8498_4952_2816
-
-private theorem prefix_8498_4952_3328 :
-    (∑ d∈Finset.range 3328,localSlice 8498 4952 d)=1777194758981824 := by
-
-  exact sum_add (localSlice 8498 4952) 3072 256 _ _ prefix_8498_4952_3072 chunk_8498_4952_3072
-
-private theorem prefix_8498_4952_3584 :
-    (∑ d∈Finset.range 3584,localSlice 8498 4952 d)=1839449516082304 := by
-
-  exact sum_add (localSlice 8498 4952) 3328 256 _ _ prefix_8498_4952_3328 chunk_8498_4952_3328
-
-private theorem prefix_8498_4952_3840 :
-    (∑ d∈Finset.range 3840,localSlice 8498 4952 d)=1893811985023040 := by
-
-  exact sum_add (localSlice 8498 4952) 3584 256 _ _ prefix_8498_4952_3584 chunk_8498_4952_3584
-
-private theorem prefix_8498_4952_4096 :
-    (∑ d∈Finset.range 4096,localSlice 8498 4952 d)=1940813743504384 := by
-
-  exact sum_add (localSlice 8498 4952) 3840 256 _ _ prefix_8498_4952_3840 chunk_8498_4952_3840
-
-private theorem prefix_8498_4952_4352 :
-    (∑ d∈Finset.range 4352,localSlice 8498 4952 d)=1980982074259392 := by
-
-  exact sum_add (localSlice 8498 4952) 4096 256 _ _ prefix_8498_4952_4096 chunk_8498_4952_4096
-
-private theorem prefix_8498_4952_4608 :
-    (∑ d∈Finset.range 4608,localSlice 8498 4952 d)=2014839965053824 := by
-
-  exact sum_add (localSlice 8498 4952) 4352 256 _ _ prefix_8498_4952_4352 chunk_8498_4952_4352
-
-private theorem prefix_8498_4952_4864 :
-    (∑ d∈Finset.range 4864,localSlice 8498 4952 d)=2042906108686144 := by
-
-  exact sum_add (localSlice 8498 4952) 4608 256 _ _ prefix_8498_4952_4608 chunk_8498_4952_4608
-
-private theorem prefix_8498_4952_4953 :
-    (∑ d∈Finset.range 4953,localSlice 8498 4952 d)=2051355148332484 := by
-
-  exact sum_add (localSlice 8498 4952) 4864 89 _ _ prefix_8498_4952_4864 chunk_8498_4952_4864
-
-theorem moment_8498_4952 : localMoment 8498 4952=2051355148332484 :=
-  prefix_8498_4952_4953
-
-theorem rank_8497_4952 : rankKerD 8497 4952 = 273642700425 := by
+theorem rank_8597_4849 : rankKerD 8597 4849 = 276372163272 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
 
-private theorem chunk_8497_4952_0 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (0+d)) = 215122057286208 := by decide +kernel
+private theorem chunk_8597_4849_0 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (0+d)) = 218214003379136 := by decide +kernel
 
-private theorem chunk_8497_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (256+d)) = 199931243303488 := by decide +kernel
+private theorem chunk_8597_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (256+d)) = 202884950969280 := by decide +kernel
 
-private theorem chunk_8497_4952_512 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (512+d)) = 185327791264320 := by decide +kernel
+private theorem chunk_8597_4849_512 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (512+d)) = 188144837561280 := by decide +kernel
 
-private theorem chunk_8497_4952_768 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (768+d)) = 171307406201408 := by decide +kernel
+private theorem chunk_8597_4849_768 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (768+d)) = 173989368187840 := by decide +kernel
 
-private theorem chunk_8497_4952_1024 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (1024+d)) = 157865793147456 := by decide +kernel
+private theorem chunk_8597_4849_1024 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (1024+d)) = 160414247881664 := by decide +kernel
 
-private theorem chunk_8497_4952_1280 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (1280+d)) = 144998657135168 := by decide +kernel
+private theorem chunk_8597_4849_1280 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (1280+d)) = 147415181675456 := by decide +kernel
 
-private theorem chunk_8497_4952_1536 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (1536+d)) = 132701703197248 := by decide +kernel
+private theorem chunk_8597_4849_1536 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (1536+d)) = 134987874601920 := by decide +kernel
 
-private theorem chunk_8497_4952_1792 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (1792+d)) = 120970636366400 := by decide +kernel
+private theorem chunk_8597_4849_1792 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (1792+d)) = 123128031693760 := by decide +kernel
 
-private theorem chunk_8497_4952_2048 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (2048+d)) = 109801161675328 := by decide +kernel
+private theorem chunk_8597_4849_2048 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (2048+d)) = 111831357983680 := by decide +kernel
 
-private theorem chunk_8497_4952_2304 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (2304+d)) = 99188984156736 := by decide +kernel
+private theorem chunk_8597_4849_2304 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (2304+d)) = 101093558504384 := by decide +kernel
 
-private theorem chunk_8497_4952_2560 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (2560+d)) = 89129808843328 := by decide +kernel
+private theorem chunk_8597_4849_2560 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (2560+d)) = 90910338288576 := by decide +kernel
 
-private theorem chunk_8497_4952_2816 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (2816+d)) = 79619340767808 := by decide +kernel
+private theorem chunk_8597_4849_2816 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (2816+d)) = 81277402368960 := by decide +kernel
 
-private theorem chunk_8497_4952_3072 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (3072+d)) = 70653284962880 := by decide +kernel
+private theorem chunk_8597_4849_3072 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (3072+d)) = 72190455778240 := by decide +kernel
 
-private theorem chunk_8497_4952_3328 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (3328+d)) = 62227346461248 := by decide +kernel
+private theorem chunk_8597_4849_3328 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (3328+d)) = 63645203549120 := by decide +kernel
 
-private theorem chunk_8497_4952_3584 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (3584+d)) = 54337230295616 := by decide +kernel
+private theorem chunk_8597_4849_3584 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (3584+d)) = 55637350714304 := by decide +kernel
 
-private theorem chunk_8497_4952_3840 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (3840+d)) = 46978641498688 := by decide +kernel
+private theorem chunk_8597_4849_3840 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (3840+d)) = 48162602306496 := by decide +kernel
 
-private theorem chunk_8497_4952_4096 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (4096+d)) = 40147285103168 := by decide +kernel
+private theorem chunk_8597_4849_4096 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (4096+d)) = 41216663358400 := by decide +kernel
 
-private theorem chunk_8497_4952_4352 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (4352+d)) = 33838866141760 := by decide +kernel
+private theorem chunk_8597_4849_4352 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 (4352+d)) = 34795238902720 := by decide +kernel
 
-private theorem chunk_8497_4952_4608 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 (4608+d)) = 28049089647168 := by decide +kernel
+private theorem chunk_8597_4849_4608 :
+    (∑ d∈Finset.range 242,localSlice 8597 4849 (4608+d)) = 27406169623617 := by decide +kernel
 
-private theorem chunk_8497_4952_4864 :
-    (∑ d∈Finset.range 89,localSlice 8497 4952 (4864+d)) = 8443593266502 := by decide +kernel
+private theorem prefix_8597_4849_256 :
+    (∑ d∈Finset.range 256,localSlice 8597 4849 d)=218214003379136 := by
+  simpa only [Nat.zero_add] using chunk_8597_4849_0
 
-private theorem prefix_8497_4952_256 :
-    (∑ d∈Finset.range 256,localSlice 8497 4952 d)=215122057286208 := by
+private theorem prefix_8597_4849_512 :
+    (∑ d∈Finset.range 512,localSlice 8597 4849 d)=421098954348416 := by
+  exact sum_add (localSlice 8597 4849) 256 256 _ _ prefix_8597_4849_256 chunk_8597_4849_256
 
-  simpa only [zero_add] using chunk_8497_4952_0
+private theorem prefix_8597_4849_768 :
+    (∑ d∈Finset.range 768,localSlice 8597 4849 d)=609243791909696 := by
+  exact sum_add (localSlice 8597 4849) 512 256 _ _ prefix_8597_4849_512 chunk_8597_4849_512
 
-private theorem prefix_8497_4952_512 :
-    (∑ d∈Finset.range 512,localSlice 8497 4952 d)=415053300589696 := by
+private theorem prefix_8597_4849_1024 :
+    (∑ d∈Finset.range 1024,localSlice 8597 4849 d)=783233160097536 := by
+  exact sum_add (localSlice 8597 4849) 768 256 _ _ prefix_8597_4849_768 chunk_8597_4849_768
 
-  exact sum_add (localSlice 8497 4952) 256 256 _ _ prefix_8497_4952_256 chunk_8497_4952_256
+private theorem prefix_8597_4849_1280 :
+    (∑ d∈Finset.range 1280,localSlice 8597 4849 d)=943647407979200 := by
+  exact sum_add (localSlice 8597 4849) 1024 256 _ _ prefix_8597_4849_1024 chunk_8597_4849_1024
 
-private theorem prefix_8497_4952_768 :
-    (∑ d∈Finset.range 768,localSlice 8497 4952 d)=600381091854016 := by
+private theorem prefix_8597_4849_1536 :
+    (∑ d∈Finset.range 1536,localSlice 8597 4849 d)=1091062589654656 := by
+  exact sum_add (localSlice 8597 4849) 1280 256 _ _ prefix_8597_4849_1280 chunk_8597_4849_1280
 
-  exact sum_add (localSlice 8497 4952) 512 256 _ _ prefix_8497_4952_512 chunk_8497_4952_512
+private theorem prefix_8597_4849_1792 :
+    (∑ d∈Finset.range 1792,localSlice 8597 4849 d)=1226050464256576 := by
+  exact sum_add (localSlice 8597 4849) 1536 256 _ _ prefix_8597_4849_1536 chunk_8597_4849_1536
 
-private theorem prefix_8497_4952_1024 :
-    (∑ d∈Finset.range 1024,localSlice 8497 4952 d)=771688498055424 := by
+private theorem prefix_8597_4849_2048 :
+    (∑ d∈Finset.range 2048,localSlice 8597 4849 d)=1349178495950336 := by
+  exact sum_add (localSlice 8597 4849) 1792 256 _ _ prefix_8597_4849_1792 chunk_8597_4849_1792
 
-  exact sum_add (localSlice 8497 4952) 768 256 _ _ prefix_8497_4952_768 chunk_8497_4952_768
+private theorem prefix_8597_4849_2304 :
+    (∑ d∈Finset.range 2304,localSlice 8597 4849 d)=1461009853934016 := by
+  exact sum_add (localSlice 8597 4849) 2048 256 _ _ prefix_8597_4849_2048 chunk_8597_4849_2048
 
-private theorem prefix_8497_4952_1280 :
-    (∑ d∈Finset.range 1280,localSlice 8497 4952 d)=929554291202880 := by
+private theorem prefix_8597_4849_2560 :
+    (∑ d∈Finset.range 2560,localSlice 8597 4849 d)=1562103412438400 := by
+  exact sum_add (localSlice 8597 4849) 2304 256 _ _ prefix_8597_4849_2304 chunk_8597_4849_2304
 
-  exact sum_add (localSlice 8497 4952) 1024 256 _ _ prefix_8497_4952_1024 chunk_8497_4952_1024
+private theorem prefix_8597_4849_2816 :
+    (∑ d∈Finset.range 2816,localSlice 8597 4849 d)=1653013750726976 := by
+  exact sum_add (localSlice 8597 4849) 2560 256 _ _ prefix_8597_4849_2560 chunk_8597_4849_2560
 
-private theorem prefix_8497_4952_1536 :
-    (∑ d∈Finset.range 1536,localSlice 8497 4952 d)=1074552948338048 := by
+private theorem prefix_8597_4849_3072 :
+    (∑ d∈Finset.range 3072,localSlice 8597 4849 d)=1734291153095936 := by
+  exact sum_add (localSlice 8597 4849) 2816 256 _ _ prefix_8597_4849_2816 chunk_8597_4849_2816
 
-  exact sum_add (localSlice 8497 4952) 1280 256 _ _ prefix_8497_4952_1280 chunk_8497_4952_1280
+private theorem prefix_8597_4849_3328 :
+    (∑ d∈Finset.range 3328,localSlice 8597 4849 d)=1806481608874176 := by
+  exact sum_add (localSlice 8597 4849) 3072 256 _ _ prefix_8597_4849_3072 chunk_8597_4849_3072
 
-private theorem prefix_8497_4952_1792 :
-    (∑ d∈Finset.range 1792,localSlice 8497 4952 d)=1207254651535296 := by
+private theorem prefix_8597_4849_3584 :
+    (∑ d∈Finset.range 3584,localSlice 8597 4849 d)=1870126812423296 := by
+  exact sum_add (localSlice 8597 4849) 3328 256 _ _ prefix_8597_4849_3328 chunk_8597_4849_3328
 
-  exact sum_add (localSlice 8497 4952) 1536 256 _ _ prefix_8497_4952_1536 chunk_8497_4952_1536
+private theorem prefix_8597_4849_3840 :
+    (∑ d∈Finset.range 3840,localSlice 8597 4849 d)=1925764163137600 := by
+  exact sum_add (localSlice 8597 4849) 3584 256 _ _ prefix_8597_4849_3584 chunk_8597_4849_3584
 
-private theorem prefix_8497_4952_2048 :
-    (∑ d∈Finset.range 2048,localSlice 8497 4952 d)=1328225287901696 := by
+private theorem prefix_8597_4849_4096 :
+    (∑ d∈Finset.range 4096,localSlice 8597 4849 d)=1973926765444096 := by
+  exact sum_add (localSlice 8597 4849) 3840 256 _ _ prefix_8597_4849_3840 chunk_8597_4849_3840
 
-  exact sum_add (localSlice 8497 4952) 1792 256 _ _ prefix_8497_4952_1792 chunk_8497_4952_1792
+private theorem prefix_8597_4849_4352 :
+    (∑ d∈Finset.range 4352,localSlice 8597 4849 d)=2015143428802496 := by
+  exact sum_add (localSlice 8597 4849) 4096 256 _ _ prefix_8597_4849_4096 chunk_8597_4849_4096
 
-private theorem prefix_8497_4952_2304 :
-    (∑ d∈Finset.range 2304,localSlice 8497 4952 d)=1438026449577024 := by
+private theorem prefix_8597_4849_4608 :
+    (∑ d∈Finset.range 4608,localSlice 8597 4849 d)=2049938667705216 := by
+  exact sum_add (localSlice 8597 4849) 4352 256 _ _ prefix_8597_4849_4352 chunk_8597_4849_4352
 
-  exact sum_add (localSlice 8497 4952) 2048 256 _ _ prefix_8497_4952_2048 chunk_8497_4952_2048
+private theorem prefix_8597_4849_4850 :
+    (∑ d∈Finset.range 4850,localSlice 8597 4849 d)=2077344837328833 := by
+  exact sum_add (localSlice 8597 4849) 4608 242 _ _ prefix_8597_4849_4608 chunk_8597_4849_4608
 
-private theorem prefix_8497_4952_2560 :
-    (∑ d∈Finset.range 2560,localSlice 8497 4952 d)=1537215433733760 := by
-
-  exact sum_add (localSlice 8497 4952) 2304 256 _ _ prefix_8497_4952_2304 chunk_8497_4952_2304
-
-private theorem prefix_8497_4952_2816 :
-    (∑ d∈Finset.range 2816,localSlice 8497 4952 d)=1626345242577088 := by
-
-  exact sum_add (localSlice 8497 4952) 2560 256 _ _ prefix_8497_4952_2560 chunk_8497_4952_2560
-
-private theorem prefix_8497_4952_3072 :
-    (∑ d∈Finset.range 3072,localSlice 8497 4952 d)=1705964583344896 := by
-
-  exact sum_add (localSlice 8497 4952) 2816 256 _ _ prefix_8497_4952_2816 chunk_8497_4952_2816
-
-private theorem prefix_8497_4952_3328 :
-    (∑ d∈Finset.range 3328,localSlice 8497 4952 d)=1776617868307776 := by
-
-  exact sum_add (localSlice 8497 4952) 3072 256 _ _ prefix_8497_4952_3072 chunk_8497_4952_3072
-
-private theorem prefix_8497_4952_3584 :
-    (∑ d∈Finset.range 3584,localSlice 8497 4952 d)=1838845214769024 := by
-
-  exact sum_add (localSlice 8497 4952) 3328 256 _ _ prefix_8497_4952_3328 chunk_8497_4952_3328
-
-private theorem prefix_8497_4952_3840 :
-    (∑ d∈Finset.range 3840,localSlice 8497 4952 d)=1893182445064640 := by
-
-  exact sum_add (localSlice 8497 4952) 3584 256 _ _ prefix_8497_4952_3584 chunk_8497_4952_3584
-
-private theorem prefix_8497_4952_4096 :
-    (∑ d∈Finset.range 4096,localSlice 8497 4952 d)=1940161086563328 := by
-
-  exact sum_add (localSlice 8497 4952) 3840 256 _ _ prefix_8497_4952_3840 chunk_8497_4952_3840
-
-private theorem prefix_8497_4952_4352 :
-    (∑ d∈Finset.range 4352,localSlice 8497 4952 d)=1980308371666496 := by
-
-  exact sum_add (localSlice 8497 4952) 4096 256 _ _ prefix_8497_4952_4096 chunk_8497_4952_4096
-
-private theorem prefix_8497_4952_4608 :
-    (∑ d∈Finset.range 4608,localSlice 8497 4952 d)=2014147237808256 := by
-
-  exact sum_add (localSlice 8497 4952) 4352 256 _ _ prefix_8497_4952_4352 chunk_8497_4952_4352
-
-private theorem prefix_8497_4952_4864 :
-    (∑ d∈Finset.range 4864,localSlice 8497 4952 d)=2042196327455424 := by
-
-  exact sum_add (localSlice 8497 4952) 4608 256 _ _ prefix_8497_4952_4608 chunk_8497_4952_4608
-
-private theorem prefix_8497_4952_4953 :
-    (∑ d∈Finset.range 4953,localSlice 8497 4952 d)=2050639920721926 := by
-
-  exact sum_add (localSlice 8497 4952) 4864 89 _ _ prefix_8497_4952_4864 chunk_8497_4952_4864
-
-theorem moment_8497_4952 : localMoment 8497 4952=2050639920721926 :=
-  prefix_8497_4952_4953
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+theorem moment_8597_4849 : localMoment 8597 4849=2077344837328833 :=
+  prefix_8597_4849_4850
 
 end ProximityPrize.SubmissionBinaryLower.B6407BetaMarked

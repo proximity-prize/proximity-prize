@@ -132,7 +132,7 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
     (b degree : ℤ)
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
-    (denCap : 2*(b:ℚ)≤2*(d:ℚ)-(cost:ℚ)+6*x 3-4*x 6)
+    (denCap : 2*(b:ℚ)≤2*(d:ℚ)-(cost:ℚ)+6*x 3-x 5-4*x 6)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3) :
     (degree:ℚ)≤(31/32:ℚ)*(g:ℚ)-3*d-x 3 := by
   by_contra! bad
@@ -146,7 +146,7 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
   exact terminalEasyFourth.exclude_rows x rows.intercept
     ⟨rows.base0,rows.base2,rows.base3,rows.base4,rows.base5,rows.base6,rows.base7,
       rows.base8,rows.base9,rows.base10,rows.base12,rows.base13,rows.base14,
-      rows.base15,rows.base16,rows.base17,oddCap,sRow,dRow⟩ rows.price rows.first
+      rows.base15,rows.base16,rows.base17,oddCap,sRow,dRow,rows.base1⟩ rows.price rows.first
 
 
 

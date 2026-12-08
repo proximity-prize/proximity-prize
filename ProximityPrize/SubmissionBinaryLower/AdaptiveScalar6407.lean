@@ -96,11 +96,11 @@ theorem list_of_covered {u : I→K} (F₀ : ContactPoly K) (f : Model u (fun _=>
     have h := Finset.card_le_univ (marked f.k)
     rwa [BinaryLargeGap.index_card] at h
   have w : width n≤W := by
-    change 2*(6336*1482349+64*n)-1≤19052761983
+    change 2*(6336*1482269+64*n)-1≤19051748223
     omega
   have j : width n/(wY-1)≤J := (Nat.div_le_div_right w).trans (by decide +kernel)
   have load : width n<2*((M-B)*A+B*n) := by
-    change 2*(6336*1482349+64*n)-1<2*(6336*1482349+64*n)
+    change 2*(6336*1482269+64*n)-1<2*(6336*1482269+64*n)
     omega
   exact list_with_budget F₀ f lift _ j load (pays f covered) S degree many roots
 
@@ -110,7 +110,7 @@ def RemainingScalar : Prop :=
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 → B6407UniformProtocol.Outside f → ¬ B6407SpatialStationary.SpatialStationary f →
     B6407ScalarShell.SmallAlphabet F₀ f → ¬B6407RegularMissProtocol.UniformEven F₀ f → ¬UpperUniform f → ¬Covered f →
     ∀ (S : Finset (K[X])) (anchor : K[X]),
-      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤578 →
+      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤660 →
       (∀ P∈S,P.natDegree≤wY) → (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,B6407ScalarShell.LowFits u P) →
       (∀ P∈S,evalContact F₀ P=0) → (∀ P∈S,G_val f.WF f.k (fits u P)<20972) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (fits u P)) → False
@@ -124,7 +124,8 @@ theorem scalar_reduction (rest : RemainingScalar) : B6407UniformUpperScalar.Rema
       shell roots gap dense
 
 theorem protocol_of_uncovered_scalar (labels : B6407LabelAlphabet.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
-  B6407UniformUpperScalar.protocol_outside_uniform_tickets labels (scalar_reduction scalar)
+    (band1b : B6407HardFactorResidual.Band1bLabels)
+    (scalar : RemainingScalar) (band1bS : B6407HardScalarResidual.Band1bScalar) : ProtocolClaim 6408 78705137 268435456 :=
+  B6407UniformUpperScalar.protocol_outside_uniform_tickets labels band1b (scalar_reduction scalar) band1bS
 
 end ProximityPrize.SubmissionBinaryLower.B6407AdaptiveScalar

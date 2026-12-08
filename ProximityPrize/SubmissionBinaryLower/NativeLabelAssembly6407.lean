@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.ZeroP0Protocol6407
+import ProximityPrize.SubmissionBinaryLower.LabelAlphabet6407
 import ProximityPrize.SubmissionBinaryLower.GateOrdinarySmallBudget6407
 import ProximityPrize.SubmissionBinaryLower.AffineFamily6407
 import ProximityPrize.SubmissionBinaryLower.TangentGenericSupply6407
@@ -149,7 +149,7 @@ private theorem avoid_four {F : Type*} [DecidableEq F] (z : F) (A B C D : Finset
 /-- Simultaneous seed exclusions for the quartic, resultant, local pivots,
 and the surviving generic fibre coefficient at each original site. -/
 theorem retained_supply {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (lo : 5242874≤f.WF) (hi : f.WF≤5872020) (seed : wYZ q f.F≤1755) (ht : mixed q f.F≤106*q)
+    (lo : 5242874≤f.WF) (hi : f.WF≤5872020) (seed : wYZ q f.F≤1902) (ht : mixed q f.F≤106*q)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (pd : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
@@ -185,14 +185,14 @@ theorem retained_supply {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Mo
   rw [f.quartic] at rel
   let R := resultant f₀ f₁ 5 4
   have Rn : R≠0 := resultant_54_ne_zero (f.degree 0) f.quartic ne rel
-  have h0 : ∀ j a,((f₀.coeff j).coeff a).natDegree≤1755 := fun j a => natDegree_Z_le_of_wYZ seed 0 j a
-  have h1 : ∀ j a,((f₁.coeff j).coeff a).natDegree≤1755 := fun j a => natDegree_Z_le_of_wYZ seed 1 j a
+  have h0 : ∀ j a,((f₀.coeff j).coeff a).natDegree≤1902 := fun j a => natDegree_Z_le_of_wYZ seed 0 j a
+  have h1 : ∀ j a,((f₁.coeff j).coeff a).natDegree≤1902 := fun j a => natDegree_Z_le_of_wYZ seed 1 j a
   let B₂ := S.filter fun z => (evalZBiPoly f₁ z).natDegree≠4
   let B₃ := S.filter fun z => R.map (evalRingHom z)=0
-  have c₂ : B₂.card≤1755 := by
+  have c₂ : B₂.card≤1902 := by
     simpa only [B₂,show f₁.natDegree=4 from f.quartic] using card_evalZBiPoly_natDegree_lt_le f₁ ne h1 S
-  have c₃ : B₃.card≤9*1755 := card_evalZ_poly_eq_zero_le R Rn
-    (degZ_resultant_biPoly_le f₀ f₁ 5 4 1755 h0 h1) S
+  have c₃ : B₃.card≤9*1902 := card_evalZ_poly_eq_zero_le R Rn
+    (degZ_resultant_biPoly_le f₀ f₁ 5 4 1902 h0 h1) S
   let E := (B₀∪B₁)∪(B₂∪B₃)
   refine ⟨E,?_,?_⟩
   · have e := (Finset.card_union_le (B₀∪B₁) (B₂∪B₃)).trans

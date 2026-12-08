@@ -20,8 +20,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def localCost (q T H m k : ℕ) : ℤ :=
-  (rankKerD m 392 : ℤ)*(T+1) - q*(localMoment m 392) -
-    ((rankKerD (m-k) 391 : ℤ)*((T:ℤ)-H+1) - q*(localMoment (m-k) 391))
+  (rankKerD m 520 : ℤ)*(T+1) - q*(localMoment m 520) -
+    ((rankKerD (m-k) 519 : ℤ)*((T:ℤ)-H+1) - q*(localMoment (m-k) 519))
 
 private theorem sum_int_sub {J : Type} [Fintype J] (f g : J→ℕ) :
     (∑ i : J,((f i:ℤ)-(g i:ℤ))) = (((∑ i : J,f i):ℕ):ℤ)-(((∑ i : J,g i):ℕ):ℤ) := by
@@ -33,54 +33,54 @@ private theorem cardinal_surplus (P A R C V lc lv : ℕ)
 
 theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (sourceRoom : wY*6006≤weight f) (cofactorRoom : wY*6001≤weight f-f.WF)
-    (budget : let T := 78095753*q
+    (sourceRoom : wY*8600≤weight f) (cofactorRoom : wY*8595≤weight f-f.WF)
+    (budget : let T := 1000000000*q
               let H := mixed q f.F
-      (linearDimension wY (weight f-f.WF) 391 q (T-H) 6001 2 : ℤ)+
+      (linearDimension wY (weight f-f.WF) 519 q (T-H) 8595 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
-            (regular f).card*(B6407TotalDegree.feeRows 2200 392 107 6006)*(T+392*H+1)) <
-        (linearDimension wY (weight f) 392 q T 6006 1 : ℤ)) :
+            (regular f).card*(B6407TotalDegree.feeRows 3080 520 80 8600)*(T+520*H+1)) <
+        (linearDimension wY (weight f) 520 q T 8600 1 : ℤ)) :
     Surplus f := by
   classical
   let H := mixed q f.F
-  let T := 78095753*q
+  let T := 1000000000*q
   have hT : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
-  have depth (i : I) : primaryDepth f i≤2776 := by
+  have depth (i : I) : primaryDepth f i≤4130 := by
     unfold primaryDepth
     split_ifs <;> decide
-  have room1 (i : I) : q*(392+2*primaryDepth f i)≤T+1 := by
-    have b := Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_left 2 (depth i)) 392)
+  have room1 (i : I) : q*(520+2*primaryDepth f i)≤T+1 := by
+    have b := Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_left 2 (depth i)) 520)
     rcases hq with rfl|rfl <;> dsimp [T] at * <;> omega
-  have room2 (i : I) : q*(391+2*(primaryDepth f i-f.k i))≤T-H+1 := by
+  have room2 (i : I) : q*(519+2*(primaryDepth f i-f.k i))≤T-H+1 := by
     have h := (Nat.sub_le (primaryDepth f i) (f.k i)).trans (depth i)
-    have b := Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_left 2 h) 391)
+    have b := Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_left 2 h) 519)
     rcases hq with rfl|rfl <;> dsimp [T,H] at * <;> omega
   have local_eq (i : I) : localCost q T H (primaryDepth f i) (f.k i) =
-      (Fintype.card (Seeds (primaryDepth f i) 392 q T) : ℤ) -
-        Fintype.card (Seeds (primaryDepth f i-f.k i) 391 q (T-H)) := by
-    have a := seeds_exact (primaryDepth f i) 392 q T (room1 i)
-    have b := seeds_exact (primaryDepth f i-f.k i) 391 q (T-H) (room2 i)
+      (Fintype.card (Seeds (primaryDepth f i) 520 q T) : ℤ) -
+        Fintype.card (Seeds (primaryDepth f i-f.k i) 519 q (T-H)) := by
+    have a := seeds_exact (primaryDepth f i) 520 q T (room1 i)
+    have b := seeds_exact (primaryDepth f i-f.k i) 519 q (T-H) (room2 i)
     unfold localCost
     zify [hT] at a b
     omega
-  have low := (linearDimension_bounds wY (weight f) 392 q T 6006 (by decide) sourceRoom).1
-  have high := (linearDimension_bounds wY (weight f-f.WF) 391 q (T-H) 6001 (by decide) cofactorRoom).2
+  have low := (linearDimension_bounds wY (weight f) 520 q T 8600 (by decide) sourceRoom).1
+  have high := (linearDimension_bounds wY (weight f-f.WF) 519 q (T-H) 8595 (by decide) cofactorRoom).2
   dsimp only at budget
-  change (linearDimension wY (weight f-f.WF) 391 q (T-H) 6001 2 : ℤ)+
+  change (linearDimension wY (weight f-f.WF) 519 q (T-H) 8595 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
-            (regular f).card*(B6407TotalDegree.feeRows 2200 392 107 6006)*(T+392*H+1)) <
-        (linearDimension wY (weight f) 392 q T 6006 1 : ℤ) at budget
+            (regular f).card*(B6407TotalDegree.feeRows 3080 520 80 8600)*(T+520*H+1)) <
+        (linearDimension wY (weight f) 520 q T 8600 1 : ℤ) at budget
   simp only [local_eq] at budget
   rw [sum_int_sub] at budget
   unfold Surplus
-  change (∑ i,Fintype.card (Seeds (primaryDepth f i) 392 q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 2200 392 107 6006 (T+392*H))+
-    Fintype.card (TotalSlots wY (weight f-f.WF) 391 q (T-H) 6001) <
-    Fintype.card (TotalSlots wY (weight f) 392 q T 6006)+
-    ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 391 q (T-H))
-  rw [B6402RegularSystem.card_tests 2200 392 107 6006 _ (by decide) (by decide)]
+  change (∑ i,Fintype.card (Seeds (primaryDepth f i) 520 q T))+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 3080 520 80 8600 (T+520*H))+
+    Fintype.card (TotalSlots wY (weight f-f.WF) 519 q (T-H) 8595) <
+    Fintype.card (TotalSlots wY (weight f) 520 q T 8600)+
+    ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 519 q (T-H))
+  rw [B6402RegularSystem.card_tests 3080 520 80 8600 _ (by decide) (by decide)]
   apply cardinal_surplus _ _ _ _ _ _ _ low high
-  change _+2*(_- _+(((regular f).card*(feeRows 2200 392 107 6006*(T+392*H+1)):ℕ):ℤ)) < _
+  change _+2*(_- _+(((regular f).card*(feeRows 3080 520 80 8600*(T+520*H+1)):ℕ):ℤ)) < _
   push_cast
   rw [←mul_assoc ((regular f).card:ℤ)]
   push_cast at budget
@@ -88,22 +88,22 @@ theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2
 
 /-- Exact five-way local fee with the unmarked order-two cost as baseline. -/
 def groupedLocalCost (q T H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
-  let c := localCost q T H 2093 2
-  2097152*c+(n₀:ℤ)*(localCost q T H 2093 0-c)+
-    n₁*(localCost q T H 2093 1-c)+n₃*(localCost q T H 2669 3-c)+
-    nᵣ*(localCost q T H 2200 2-c)
+  let c := localCost q T H 3000 2
+  2097152*c+(n₀:ℤ)*(localCost q T H 3000 0-c)+
+    n₁*(localCost q T H 3000 1-c)+n₃*(localCost q T H 4050 3-c)+
+    nᵣ*(localCost q T H 3080 2-c)
 
 theorem local_cost_grouped {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (T H : ℕ) (kcap : ∀ i,f.k i≤3) :
     (∑ i,localCost q T H (primaryDepth f i) (f.k i)) =
       groupedLocalCost q T H (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card := by
   classical
-  let c := localCost q T H 2093 2
+  let c := localCost q T H 3000 2
   have p (i : I) : localCost q T H (primaryDepth f i) (f.k i) =
-      c+(if f.k i=0 then localCost q T H 2093 0-c else 0)+
-      (if f.k i=1 then localCost q T H 2093 1-c else 0)+
-      (if f.k i=3 then localCost q T H 2669 3-c else 0)+
-      (if i∈regular f then localCost q T H 2200 2-c else 0) := by
+      c+(if f.k i=0 then localCost q T H 3000 0-c else 0)+
+      (if f.k i=1 then localCost q T H 3000 1-c else 0)+
+      (if f.k i=3 then localCost q T H 4050 3-c else 0)+
+      (if i∈regular f then localCost q T H 3080 2-c else 0) := by
     have h := kcap i
     interval_cases k : f.k i <;>
       simp [primaryDepth,regular,three,k,c] <;>

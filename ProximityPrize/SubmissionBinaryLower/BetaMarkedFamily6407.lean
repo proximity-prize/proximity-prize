@@ -24,7 +24,7 @@ private theorem reserved_room {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
     2097152*(106*q)+priceBudget q≤available f-500000000*q-escapeReserve q-denominatorReserve q := by
   unfold available escapeReserve denominatorReserve
   simp only [priceBudget]
-  split_ifs <;> omega
+  omega
 
 private theorem card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
     (regular f).card≤2097152 :=
@@ -33,8 +33,8 @@ private theorem card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
 theorem payment_of_surplus_at {u₀ u₁ : I→K} {q : ℕ} {marks : Bool}
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i,f.k i≤3) (hi : f.WF≤5538540) (n3 : (three f).card≤9999)
-    (nFinite : (finiteOnes f marks).card≤59999)
+    (cap : ∀ i,f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤10999)
+    (nFinite : (finiteOnes f marks).card≤65399)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
@@ -67,7 +67,7 @@ theorem payment_of_surplus_at {u₀ u₁ : I→K} {q : ℕ} {marks : Bool}
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(base:ℤ)*((Az z).card-1482349)≤priceGap := by
+        2*(base:ℤ)*((Az z).card-1482269)≤priceGap := by
     obtain ⟨d⟩ := native z hz
     exact cleaned_deficit _ f.WF _ _ _ _ _ _ _ _
       weight wf nFinite (gap z hz) (charge_identity d cap)
@@ -88,8 +88,8 @@ theorem payment_of_surplus_at {u₀ u₁ : I→K} {q : ℕ} {marks : Bool}
 theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i,f.k i≤3) (hi : f.WF≤5538540) (n3 : (three f).card≤9999)
-    (nFinite : (finiteOnes f marks).card≤59999)
+    (cap : ∀ i,f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤10999)
+    (nFinite : (finiteOnes f marks).card≤65399)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)

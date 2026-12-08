@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
-import ProximityPrize.SubmissionBinaryLower.ZeroMiddleProtocol6407
+import ProximityPrize.SubmissionBinaryLower.ZeroMiddleLabels6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407QuarticPencil

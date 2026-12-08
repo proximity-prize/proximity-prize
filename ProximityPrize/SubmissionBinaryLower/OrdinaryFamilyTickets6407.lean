@@ -28,23 +28,12 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop where
   lower : 5242874≤f.WF
   upper : f.WF<5872020
-  seed : wYZ q f.F≤1755
+  seed : wYZ q f.F≤1902
   height : mixed q f.F<106*q
   outside : B6407UniformProtocol.Outside f
   stationary : B6407StationaryQuartic.Stationary f
   spatial : ¬B6407SpatialStationary.SpatialStationary f
-  charge : B6407LabelAlphabet.charge f<30000
-  notSquare : ¬B6407RectangularLabel.CappedRegular f
-  notHigh : ¬B6407TotalDegreeMixedLabel.Covered f
-  notWide : ¬B6407GradedShear.WideCovered f
-  notZero : ¬B6407ZeroMiddle.FullCovered f
-  notPencil : ¬B6407QuarticPencil.Covered f
-  notEdge : ¬B6407ShearEdge.Covered f
-  notTangent : ¬B6407TangentInterpolation.Covered f
-  notHeight : ¬B6407ShearHeight.Covered f
-  notShear : ¬B6407ShearedP64.Covered f
-  notMixed : ¬B6407MixedP64.Covered f
-  notCovered : ¬B6407ZeroP0P64.Covered f
+  charge : B6407LabelAlphabet.charge f<33000
 
 theorem gap_native (D : KerD45Data) :
     G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ) := by
@@ -83,15 +72,13 @@ structure LowRepresentative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q
   orderCap : ∀ i,d.D.k i≤3
   affine : 11009985≤2*d.D.W_F+3*(N-d.D.n2)
   weightHi : d.D.W_F≤5518542+2*d.D.n3
-  n3Cap : d.D.n3≤9999
-  degreeHi : d.D.W_F≤5538540
-  nonzeroP0InBand : B6407ZeroP0Protocol.Band f → ¬B6407ZeroP0Protocol.NativeZeroP0 f z
+  n3Cap : d.D.n3≤10999
+  degreeHi : d.D.W_F≤5540540
 
 theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (window : ResidualWindow f) (d : NativeAt f z P Az)
     (low : Az.card<1483000) (gap : G_val f.WF f.k Az<20972)
-    (dense : 2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k Az)
-    (np : B6407ZeroP0Protocol.Band f → ¬B6407ZeroP0Protocol.NativeZeroP0 f z) :
+    (dense : 2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k Az) :
     LowRepresentative d := by
   have low' : d.D.Az.card≤1482999 := by rw [d.fitSet]; omega
   have gp : G_val d.D.W_F d.D.k d.D.Az<20972 := by rw [d.weight,d.orders,d.fitSet]; exact gap
@@ -108,13 +95,13 @@ theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
     have cap := kcap i
     omega
-  have n3cap : d.D.n3≤9999 := by
+  have n3cap : d.D.n3≤10999 := by
     have a := window.charge
     unfold B6407LabelAlphabet.charge at a
     omega
   have af := B6407UniformFamily.native_affine_bound d.D
   have hi := weight_from_shell d.D low' gp
-  exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,by omega,hi,n3cap,by omega,np⟩
+  exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,by omega,hi,n3cap,by omega⟩
 
 /-- The determinant and first-component inequalities supply a genuine native
 primitive syzygy or its escape branch; neither object is a caller premise. -/
@@ -133,8 +120,8 @@ theorem native_plane_or_escape (D : KerD45Data)
   · exact Or.inl ⟨p,c,b,pn,cop,rel,h⟩
   · exact Or.inr ⟨⟨p,c,b,pn,cop,rel,h⟩⟩
 
-noncomputable def available {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
-  q*6000000000000000000-(if B6407ZeroP0Protocol.Band f then 1000000000 else 0)
+noncomputable def available {u₀ u₁ : I→K} {q : ℕ} (_f : Model u₀ u₁ q) : ℕ :=
+  q*6000000000000000000
 
 /-- Remaining mathematical work in the native formulation. Its output is a
 checked interpolation capture or a native exclusion, rather than a label count. -/
@@ -145,34 +132,31 @@ def NativeRepresentativePricing : Prop :=
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
-      (∀ z∈S,B6407ZeroP0Protocol.Band f → ¬B6407ZeroP0Protocol.NativeZeroP0 f z) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
         FamilyPayment u₀ u₁ q S P Az (available f-500000000*q)
 
 theorem labels_of_native_pricing (pricing : NativeRepresentativePricing) :
-    B6407ZeroP0Protocol.RemainingLabels := by
+    B6407LabelAlphabet.RemainingLabels := by
   classical
-  intro u₀ u₁ q hq f lo hi seed ht outside stationary spatial charge notSquare notHigh notWide notZero
-    notPencil notEdge notTangent notHeight notShear notMixed notCovered S P Az deg van many agree bad gap dense np
+  intro u₀ u₁ q hq f lo hi seed ht outside stationary spatial charge S P Az deg van many agree bad gap dense
   let window : ResidualWindow f :=
-    ⟨lo,hi,seed,ht,outside,stationary,spatial,charge,notSquare,notHigh,notWide,notZero,
-      notPencil,notEdge,notTangent,notHeight,notShear,notMixed,notCovered⟩
+    ⟨lo,hi,seed,ht,outside,stationary,spatial,charge⟩
   obtain ⟨E,ec,supply⟩ := retained_supply hq f lo hi.le seed ht.le S P Az deg van many agree
   let clean := S\E
   have back (z : K) (hz : z∈clean) : z∈S := (Finset.mem_sdiff.mp hz).1
   have coverage : S.card≤clean.card+E.card := Finset.card_le_card_sdiff_add_card
   have room : 500000000*q≤available f := by
     unfold available
-    split_ifs <;> omega
+    omega
   have pay : clean.card≤available f-500000000*q := by
     by_cases low : ∃ z∈clean,(Az z).card<1483000
     · obtain ⟨z,hz,fit⟩ := low
       obtain ⟨d⟩ := supply z hz
       have zS := back z hz
-      have d' := make_low_representative window d fit (gap z zS) (dense z zS) (fun h => np h z zS)
+      have d' := make_low_representative window d fit (gap z zS) (dense z zS)
       exact card_le_of_family_payment hq (pricing hq f window clean P Az supply
         (fun w hw => bad w (back w hw)) (fun w hw => gap w (back w hw))
-        (fun w hw => dense w (back w hw)) (fun w hw hb => np hb w (back w hw)) z hz d d')
+        (fun w hw => dense w (back w hw)) z hz d d')
         (fun z hz => deg z (back z hz)) (fun z hz => many z (back z hz))
         (fun z hz => agree z (back z hz)) (fun z hz => bad z (back z hz))
     · have high (z : K) (hz : z∈clean) : B6407NativeHighFitLabels.threshold≤(Az z).card :=
@@ -181,12 +165,12 @@ theorem labels_of_native_pricing (pricing : NativeRepresentativePricing) :
         (fun z hz => deg z (back z hz)) high
         (fun z hz i hi => (agree z (back z hz) i).mp hi) (fun z hz => bad z (back z hz))
       unfold available
-      split_ifs <;> omega
+      omega
   change S.card≤available f
   omega
 
-theorem protocol (pricing : NativeRepresentativePricing) : ProtocolClaim 6407 78694863 268435456 :=
-  B6407ZeroP0Protocol.protocol (labels_of_native_pricing pricing)
+theorem protocol (pricing : NativeRepresentativePricing) : B6407LabelAlphabet.RemainingLabels :=
+  labels_of_native_pricing pricing
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 
@@ -230,7 +214,7 @@ theorem ordinary_payment_with_degree_cap {u₀ u₁ : I→K} {q : ℕ} (f : Mode
       (∅ : Finset I).card*(∑ l : Fin 0,(0-l.val))*(2*(height+1)+0*(degree+1)) <
       Fintype.card (Columns wY q W height degree) := by
     simpa only [Finset.card_empty,zero_mul,add_zero] using budget
-  obtain ⟨G,Gn,Gd,Gz,Gspace,Gord,Gjets⟩ :=
+  obtain ⟨G,Gn,Gd,Gz,Gspace,_,Gord,Gjets⟩ :=
     interpolate (w:=wY) (q:=q) (W:=W) (T:=height) (d:=degree) (s:=0) (H:=0)
       BinaryIRSProfile.domain y (B6407HybridP64.linePow_natDegree_le _ _ _)
       multiplicity (∅ : Finset I) (fun _ => 1) (by simp) (by simp)

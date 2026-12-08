@@ -24,7 +24,7 @@ local notation "I" => BinaryIRSProfile.Index
 
 
 def CappedRegular {u : I→K} (F₀ : ContactPoly K) (f : Model u (fun _=>0) 1) : Prop :=
-  5504993≤f.WF ∧ (∀ i,f.k i=2) ∧ ((F₀.coeff 1).coeff 4).derivative=0 ∧
+  5505300≤f.WF ∧ (∀ i,f.k i=2) ∧ ((F₀.coeff 1).coeff 4).derivative=0 ∧
     ∀ i,((F₀.coeff 1).coeff 4).eval (BinaryIRSProfile.domain i)≠0
 
 private theorem f0_cap {F : Type*} [Field F] [CharP F 2] (Q : ContactPoly F)
@@ -93,7 +93,7 @@ private theorem scalar_count_zero {F : Type*} [Field F] [Fintype F]
   exact B6402ScalarEquation.count Q proper 0 zcap E (by simpa only [add_zero] using room) S capture
 
 private theorem native_budget {u : I→K} (f : Model u (fun _=>0) 1)
-    (lo : 5504993≤f.WF) (h0 : mixed 0 f.F=0) (yd : ydeg f.F=4) :
+    (lo : 5505300≤f.WF) (h0 : mixed 0 f.F=0) (yd : ydeg f.F=4) :
     B6407RectangularRegular.Surplus («I»:=I) f.F wY W 32 0 0 0 32 10 70 := by
   apply B6407RectangularBudgetBridge.seedfree f.F wY W 32 32 10 70
     (by decide) (by decide) (by decide) h0
@@ -165,7 +165,7 @@ def RemainingScalar : Prop :=
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 → B6407UniformProtocol.Outside f → ¬ B6407SpatialStationary.SpatialStationary f →
     B6407ScalarShell.SmallAlphabet F₀ f → ¬B6407RegularMissProtocol.UniformEven F₀ f → ¬B6407UniformUpperScalar.UpperUniform f → ¬B6407AdaptiveScalar.Covered f → ¬CappedRegular F₀ f →
     ∀ (S : Finset (K[X])) (anchor : K[X]),
-      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤578 →
+      S.card=91681 → anchor∈S → (S.filter (B6407ScalarConcentration.distant u anchor)).card≤660 →
       (∀ P∈S,P.natDegree≤wY) → (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,B6407ScalarShell.LowFits u P) →
       (∀ P∈S,evalContact F₀ P=0) → (∀ P∈S,G_val f.WF f.k (fits u P)<20972) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (fits u P)) → False
@@ -179,7 +179,8 @@ theorem scalar_reduction (rest : RemainingScalar) : B6407AdaptiveScalar.Remainin
       S anchor size mem near pd pa shell roots gap dense
 
 theorem protocol_outside_rectangular (labels : B6407LabelAlphabet.RemainingLabels)
-    (scalar : RemainingScalar) : ProtocolClaim 6407 78694863 268435456 :=
-  B6407AdaptiveScalar.protocol_of_uncovered_scalar labels (scalar_reduction scalar)
+    (band1b : B6407HardFactorResidual.Band1bLabels)
+    (scalar : RemainingScalar) (band1bS : B6407HardScalarResidual.Band1bScalar) : ProtocolClaim 6408 78705137 268435456 :=
+  B6407AdaptiveScalar.protocol_of_uncovered_scalar labels band1b (scalar_reduction scalar) band1bS
 
 end ProximityPrize.SubmissionBinaryLower.B6407RectangularScalar

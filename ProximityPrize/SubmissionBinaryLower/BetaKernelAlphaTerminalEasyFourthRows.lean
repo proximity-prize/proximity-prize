@@ -12,7 +12,7 @@ local notation "z" => Form.zero
 def r0 : Row := ⟨(n 0 z (n 0 (n (-1) z z) z)), .le⟩
 def r1 : Row := ⟨(n 0 z (n 0 z (n (-1) z z))), .le⟩
 def r2 : Row := ⟨(n 0 (n 0 (n 0 (n (-1) z z) z) z) z), .le⟩
-def r3 : Row := ⟨(n (-29999) (n 0 (n 0 (n 1 z z) z) z) (n 0 z (n 3 z z))), .le⟩
+def r3 : Row := ⟨(n (-32999) (n 0 (n 0 (n 1 z z) z) z) (n 0 z (n 3 z z))), .le⟩
 def r4 : Row := ⟨(n (-5242874) (n (-1) z z) (n 1 z z)), .eq⟩
 def r5 : Row := ⟨(n 0 (n 0 (n 1 z z) (n (-1) z z)) (n 0 (n (-1) z z) z)), .eq⟩
 def r6 : Row := ⟨(n (-433774) (n 1 (n 2 z z) z) z), .lt⟩
@@ -27,305 +27,169 @@ def r14 : Row := ⟨(n 0 (n 0 (n 0 (n 0 (n (-2) z z) z) (n 1 z z)) (n 0 (n 0 (n 
 def r15 : Row := ⟨(n 24 (n (-9) (n 0 (n 0 (n 1 z z) z) z) z) (n 0 (n 0 (n 1 z z) z) (n 0 (n 4 (n (-2) z z) z) (n 4 z z)))), .le⟩
 def r16 : Row := ⟨(n 1 (n 0 (n 0 (n 0 (n (-1) z z) z) z) z) (n 0 z (n 0 (n 0 (n 2 z z) z) z))), .le⟩
 def r17 : Row := ⟨(n 1048576 (n 0 (n 0 z (n 0 (n (-1) z z) z)) (n (-4) z z)) (n 0 (n (-6) z z) (n 8 (n (-2) (n 1 z z) z) (n (-2) z z)))), .le⟩
-def r18 : Row := ⟨(n 200278016 (n 0 (n (-1088) (n 0 (n (-64) z z) z) (n (-128) (n (-95) z z) z)) (n 0 (n 0 (n (-160) z z) z) (n 128 z z))) (n 0 z (n 512 (n (-224) (n 63 z z) z) (n (-64) z z)))), .le⟩
-def r19 : Row := ⟨(n 356161991 (n 0 (n 0 (n (-214) z z) z) (n (-214) z z)) (n 0 (n (-214) z z) (n 938 z z))), .lt⟩
+def r18 : Row := ⟨(n 200278016 (n 0 (n (-1088) (n 0 (n (-64) z z) z) (n (-128) (n (-95) z z) z)) (n 128 (n 0 (n (-160) z z) z) (n 128 z z))) (n 0 z (n 512 (n (-224) (n 63 z z) z) (n (-64) z z)))), .le⟩
+def r19 : Row := ⟨(n 211413319 (n 0 (n 0 (n (-160) z z) z) (n (-160) z z)) (n 0 (n (-160) z z) (n 1940 z z))), .lt⟩
 def r20 : Row := ⟨(n 4 (n (-1) z (n 0 (n 0 (n 2 z z) z) z)) (n 0 (n 0 (n 0 (n (-2) z z) z) z) (n 0 z (n 2 z z)))), .le⟩
 def r21 : Row := ⟨(n 7 (n (-2) z (n 0 (n (-2) (n 4 z z) z) (n 2 z z))) (n 0 (n 0 (n 0 (n (-4) z z) z) (n 1 z z)) (n 0 z (n 4 z z)))), .le⟩
-def r22 : Row := ⟨(n 361404866 (n 0 (n 0 (n (-214) z z) z) (n (-214) z z)) (n (-1) (n (-214) z z) (n 938 z z))), .lt⟩
-def r23 : Row := ⟨(n (-978644384432373122594) (n 0 (n 0 (n 3114141268 z z) z) (n 243873668698644 z z)) (n 177531383717975 (n 487866514646810 z z) (n (-167009307299242) z z))), .le⟩
-def r24 : Row := ⟨(n (-244658530062681084636) (n 0 (n 0 (n 1614543223 z z) z) (n 60969174331867 z z)) (n 44382788527583 (n 121967306928667 z z) (n (-41737228304258) z z))), .le⟩
-def r25 : Row := ⟨(n (-1957288756333226740818) (n 0 (n 0 (n 6228282536 z z) z) (n 487747334274488 z z)) (n 355062765162607 (n 975733023046454 z z) (n (-334018612459906) z z))), .le⟩
-def r26 : Row := ⟨(n (-1957268227969929172718) (n 0 (n 0 (n 12916345784 z z) z) (n 487753391532136 z z)) (n 355062305947321 (n 975738449182170 z z) (n (-333897824295486) z z))), .le⟩
+def r22 : Row := ⟨(n 216656194 (n 0 (n 0 (n (-160) z z) z) (n (-160) z z)) (n (-1) (n (-160) z z) (n 1940 z z))), .lt⟩
+def r23 : Row := ⟨(n (-23877947191765590325652) (n 0 (n 0 (n 4708424560 z z) z) (n 5962028001004356 z z)) (n 4330922814895838 (n 11926129281111996 z z) (n (-3794857713416986) z z))), .le⟩
+def r24 : Row := ⟨(n (-23877913270984148265738) (n 0 (n 0 (n 9102643680 z z) z) (n 5962031793057234 z z)) (n 4330922377470696 (n 11926132470788754 z z) (n (-3794681763687052) z z))), .le⟩
+def r25 : Row := ⟨(n (-47755894359653189923270) (n 0 (n 0 (n 9416849120 z z) z) (n 11924055996046670 z z)) (n 8661845625460734 (n 23852258550297830 z z) (n (-7589715423039108) z z))), .le⟩
+def r26 : Row := ⟨(n (-47755826518090305803442) (n 0 (n 0 (n 18205287360 z z) z) (n 11924063580152426 z z)) (n 8661844750610450 (n 23852264929651346 z z) (n (-7589363523579240) z z))), .le⟩
+def r27 : Row := ⟨(n 0 (n 0 z (n (-1) z z)) z), .le⟩
 end AlphaTerminalEasyFourthRowTable
 namespace terminalEasyFourth
 open AlphaTerminalEasyFourthRowTable
 def rows : Array Row := #[
-  r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24,r25,r26
+  r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24,r25,r26,r27
 ]
 def Holds (x : ℕ → ℚ) (i : ℕ) : Prop := (sourceRow rows i).Holds x
-def active0 (i : ℕ) : Bool := (i < 19) || [19,20].contains i
-def active1 (i : ℕ) : Bool := (i < 19) || [19,21].contains i
-def active2 (i : ℕ) : Bool := (i < 19) || [20,22].contains i
-def active3 (i : ℕ) : Bool := (i < 19) || [21,22].contains i
-def active4 (i : ℕ) : Bool := (i < 19) || [20,23].contains i
-def active5 (i : ℕ) : Bool := (i < 19) || [21,23].contains i
-def active6 (i : ℕ) : Bool := (i < 19) || [20,24].contains i
-def active7 (i : ℕ) : Bool := (i < 19) || [21,24].contains i
-def active8 (i : ℕ) : Bool := (i < 19) || [20,25].contains i
-def active9 (i : ℕ) : Bool := (i < 19) || [21,25].contains i
-def active10 (i : ℕ) : Bool := (i < 19) || [20,26].contains i
-def active11 (i : ℕ) : Bool := (i < 19) || [21,26].contains i
+def active0 (i : ℕ) : Bool := (i < 19) || [19,20,27].contains i
+def active1 (i : ℕ) : Bool := (i < 19) || [19,21,27].contains i
+def active2 (i : ℕ) : Bool := (i < 19) || [20,22,27].contains i
+def active3 (i : ℕ) : Bool := (i < 19) || [21,22,27].contains i
+def active4 (i : ℕ) : Bool := (i < 19) || [20,23,27].contains i
+def active5 (i : ℕ) : Bool := (i < 19) || [21,23,27].contains i
+def active6 (i : ℕ) : Bool := (i < 19) || [20,24,27].contains i
+def active7 (i : ℕ) : Bool := (i < 19) || [21,24,27].contains i
+def active8 (i : ℕ) : Bool := (i < 19) || [20,25,27].contains i
+def active9 (i : ℕ) : Bool := (i < 19) || [21,25,27].contains i
+def active10 (i : ℕ) : Bool := (i < 19) || [20,26,27].contains i
+def active11 (i : ℕ) : Bool := (i < 19) || [21,26,27].contains i
 def active (branch : Fin 12) : ℕ → Bool := ![active0, active1, active2, active3, active4, active5, active6, active7, active8, active9, active10, active11] branch
 def Satisfies (branch : Fin 12) (x : ℕ → ℚ) : Prop := ∀ i, active branch i = true → Holds x i
 def common (i : ℕ) : Bool := i < 19
 def CommonSatisfies (x : ℕ → ℚ) : Prop := ∀ i, common i = true → Holds x i
-def mw0 : ℤ := 1592214839536056
-def mw1 : ℤ := 6368859358144224
-def mw2 : ℤ := 99518314825704
-def mw3 : ℤ := 398073259302816
-def mw4 : ℤ := 3184429658685144
-def mw5 : ℤ := 12737718634740576
-def mw6 : ℤ := 3184586054035560
-def mw7 : ℤ := 12738344216142240
-def wb0 : Weights := [(24,88)]
-def wb0q : List (ℤ × Form) := [(88,AlphaTerminalEasyFourthRowTable.r24.form)]
-theorem wb0_scan_active6 : scanOk active6 rows.toList 0 wb0 wb0q = true := by decide +kernel
-theorem wb0_valid_active6 : valid rows active6 wb0 = true := (scan_valid_pairs rows active6 wb0 wb0q wb0_scan_active6).1
-theorem wb0q_eq : pairs rows wb0 = wb0q := (scan_valid_pairs rows active6 wb0 wb0q wb0_scan_active6).2
-theorem wb0_scan_active7 : scanOk active7 rows.toList 0 wb0 wb0q = true := by decide +kernel
-theorem wb0_valid_active7 : valid rows active7 wb0 = true := (scan_valid_pairs rows active7 wb0 wb0q wb0_scan_active7).1
-def wb1 : Weights := [(25,352)]
-def wb1q : List (ℤ × Form) := [(352,AlphaTerminalEasyFourthRowTable.r25.form)]
-theorem wb1_scan_active8 : scanOk active8 rows.toList 0 wb1 wb1q = true := by decide +kernel
-theorem wb1_valid_active8 : valid rows active8 wb1 = true := (scan_valid_pairs rows active8 wb1 wb1q wb1_scan_active8).1
-theorem wb1q_eq : pairs rows wb1 = wb1q := (scan_valid_pairs rows active8 wb1 wb1q wb1_scan_active8).2
-theorem wb1_scan_active9 : scanOk active9 rows.toList 0 wb1 wb1q = true := by decide +kernel
-theorem wb1_valid_active9 : valid rows active9 wb1 = true := (scan_valid_pairs rows active9 wb1 wb1q wb1_scan_active9).1
-def wb2 : Weights := [(26,352)]
-def wb2q : List (ℤ × Form) := [(352,AlphaTerminalEasyFourthRowTable.r26.form)]
-theorem wb2_scan_active10 : scanOk active10 rows.toList 0 wb2 wb2q = true := by decide +kernel
-theorem wb2_valid_active10 : valid rows active10 wb2 = true := (scan_valid_pairs rows active10 wb2 wb2q wb2_scan_active10).1
-theorem wb2q_eq : pairs rows wb2 = wb2q := (scan_valid_pairs rows active10 wb2 wb2q wb2_scan_active10).2
-theorem wb2_scan_active11 : scanOk active11 rows.toList 0 wb2 wb2q = true := by decide +kernel
-theorem wb2_valid_active11 : valid rows active11 wb2 = true := (scan_valid_pairs rows active11 wb2 wb2q wb2_scan_active11).1
 namespace case0
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active0 i = true → Holds x i
-private def b0w : Weights := [(1,358144),(3,41088),(5,-41088),(6,78752),(7,2568),(8,4280),(9,10272),(10,2568),(11,-18832)]
-private def b0wq : List (ℤ × Form) := [(358144,AlphaTerminalEasyFourthRowTable.r1.form),(41088,AlphaTerminalEasyFourthRowTable.r3.form),(-41088,AlphaTerminalEasyFourthRowTable.r5.form),(78752,AlphaTerminalEasyFourthRowTable.r6.form),(2568,AlphaTerminalEasyFourthRowTable.r7.form),(4280,AlphaTerminalEasyFourthRowTable.r8.form),(10272,AlphaTerminalEasyFourthRowTable.r9.form),(2568,AlphaTerminalEasyFourthRowTable.r10.form),(-18832,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active0 : scanOk active0 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active0 : valid rows active0 b0w = true := (scan_valid_pairs rows active0 b0w b0wq b0w_scan_active0).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active0 b0w b0wq b0w_scan_active0).2
-private def b1w : Weights := [(12,10165),(13,10272),(14,13696),(15,5992),(16,856),(18,107),(19,192),(20,5136)]
-private def b1wq : List (ℤ × Form) := [(10165,AlphaTerminalEasyFourthRowTable.r12.form),(10272,AlphaTerminalEasyFourthRowTable.r13.form),(13696,AlphaTerminalEasyFourthRowTable.r14.form),(5992,AlphaTerminalEasyFourthRowTable.r15.form),(856,AlphaTerminalEasyFourthRowTable.r16.form),(107,AlphaTerminalEasyFourthRowTable.r18.form),(192,AlphaTerminalEasyFourthRowTable.r19.form),(5136,AlphaTerminalEasyFourthRowTable.r20.form)]
-private theorem b1w_scan_active0 : scanOk active0 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active0 : valid rows active0 b1w = true := (scan_valid_pairs rows active0 b1w b1wq b1w_scan_active0).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active0 b1w b1wq b1w_scan_active0).2
+private def b0w : Weights := [(1,31600),(3,1920),(5,-1920),(6,3680),(7,120),(8,200),(9,480),(10,120),(11,-880),(12,475),(13,480),(14,640),(15,280),(16,40),(18,5),(19,12),(20,240),(27,640)]
+private def b0wq : List (ℤ × Form) := [(31600,AlphaTerminalEasyFourthRowTable.r1.form),(1920,AlphaTerminalEasyFourthRowTable.r3.form),(-1920,AlphaTerminalEasyFourthRowTable.r5.form),(3680,AlphaTerminalEasyFourthRowTable.r6.form),(120,AlphaTerminalEasyFourthRowTable.r7.form),(200,AlphaTerminalEasyFourthRowTable.r8.form),(480,AlphaTerminalEasyFourthRowTable.r9.form),(120,AlphaTerminalEasyFourthRowTable.r10.form),(-880,AlphaTerminalEasyFourthRowTable.r11.form),(475,AlphaTerminalEasyFourthRowTable.r12.form),(480,AlphaTerminalEasyFourthRowTable.r13.form),(640,AlphaTerminalEasyFourthRowTable.r14.form),(280,AlphaTerminalEasyFourthRowTable.r15.form),(40,AlphaTerminalEasyFourthRowTable.r16.form),(5,AlphaTerminalEasyFourthRowTable.r18.form),(12,AlphaTerminalEasyFourthRowTable.r19.form),(240,AlphaTerminalEasyFourthRowTable.r20.form),(640,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active0 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active0 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    54419884752 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active0, b1w_valid_active0⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active0 b0w b0wq 1878713028 x hx h (by decide)
+    (scan_valid_pairs rows active0 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active0 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case0
 namespace case1
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active1 i = true → Holds x i
-private def b0w : Weights := [(1,358144),(3,41088),(5,-41088),(6,78752),(7,2568),(8,4280),(9,15408),(11,-18832)]
-private def b0wq : List (ℤ × Form) := [(358144,AlphaTerminalEasyFourthRowTable.r1.form),(41088,AlphaTerminalEasyFourthRowTable.r3.form),(-41088,AlphaTerminalEasyFourthRowTable.r5.form),(78752,AlphaTerminalEasyFourthRowTable.r6.form),(2568,AlphaTerminalEasyFourthRowTable.r7.form),(4280,AlphaTerminalEasyFourthRowTable.r8.form),(15408,AlphaTerminalEasyFourthRowTable.r9.form),(-18832,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active1 : scanOk active1 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active1 : valid rows active1 b0w = true := (scan_valid_pairs rows active1 b0w b0wq b0w_scan_active1).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active1 b0w b0wq b0w_scan_active1).2
-private def b1w : Weights := [(12,10165),(13,10272),(14,13696),(15,5992),(16,856),(18,107),(19,192),(21,2568)]
-private def b1wq : List (ℤ × Form) := [(10165,AlphaTerminalEasyFourthRowTable.r12.form),(10272,AlphaTerminalEasyFourthRowTable.r13.form),(13696,AlphaTerminalEasyFourthRowTable.r14.form),(5992,AlphaTerminalEasyFourthRowTable.r15.form),(856,AlphaTerminalEasyFourthRowTable.r16.form),(107,AlphaTerminalEasyFourthRowTable.r18.form),(192,AlphaTerminalEasyFourthRowTable.r19.form),(2568,AlphaTerminalEasyFourthRowTable.r21.form)]
-private theorem b1w_scan_active1 : scanOk active1 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active1 : valid rows active1 b1w = true := (scan_valid_pairs rows active1 b1w b1wq b1w_scan_active1).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active1 b1w b1wq b1w_scan_active1).2
+private def b0w : Weights := [(1,31600),(3,1920),(5,-1920),(6,3680),(7,120),(8,200),(9,720),(11,-880),(12,475),(13,480),(14,640),(15,280),(16,40),(18,5),(19,12),(21,120),(27,640)]
+private def b0wq : List (ℤ × Form) := [(31600,AlphaTerminalEasyFourthRowTable.r1.form),(1920,AlphaTerminalEasyFourthRowTable.r3.form),(-1920,AlphaTerminalEasyFourthRowTable.r5.form),(3680,AlphaTerminalEasyFourthRowTable.r6.form),(120,AlphaTerminalEasyFourthRowTable.r7.form),(200,AlphaTerminalEasyFourthRowTable.r8.form),(720,AlphaTerminalEasyFourthRowTable.r9.form),(-880,AlphaTerminalEasyFourthRowTable.r11.form),(475,AlphaTerminalEasyFourthRowTable.r12.form),(480,AlphaTerminalEasyFourthRowTable.r13.form),(640,AlphaTerminalEasyFourthRowTable.r14.form),(280,AlphaTerminalEasyFourthRowTable.r15.form),(40,AlphaTerminalEasyFourthRowTable.r16.form),(5,AlphaTerminalEasyFourthRowTable.r18.form),(12,AlphaTerminalEasyFourthRowTable.r19.form),(120,AlphaTerminalEasyFourthRowTable.r21.form),(640,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active1 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active1 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    54419884752 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active1, b1w_valid_active1⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active1 b0w b0wq 1878713028 x hx h (by decide)
+    (scan_valid_pairs rows active1 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active1 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case1
 namespace case2
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active2 i = true → Holds x i
-private def b0w : Weights := [(1,178816),(3,20544),(4,96),(5,-20544),(6,39104),(7,1272),(8,2120),(9,5088),(10,1272),(11,-9328)]
-private def b0wq : List (ℤ × Form) := [(178816,AlphaTerminalEasyFourthRowTable.r1.form),(20544,AlphaTerminalEasyFourthRowTable.r3.form),(96,AlphaTerminalEasyFourthRowTable.r4.form),(-20544,AlphaTerminalEasyFourthRowTable.r5.form),(39104,AlphaTerminalEasyFourthRowTable.r6.form),(1272,AlphaTerminalEasyFourthRowTable.r7.form),(2120,AlphaTerminalEasyFourthRowTable.r8.form),(5088,AlphaTerminalEasyFourthRowTable.r9.form),(1272,AlphaTerminalEasyFourthRowTable.r10.form),(-9328,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active2 : scanOk active2 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active2 : valid rows active2 b0w = true := (scan_valid_pairs rows active2 b0w b0wq b0w_scan_active2).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active2 b0w b0wq b0w_scan_active2).2
-private def b1w : Weights := [(12,5035),(13,5088),(14,6784),(15,2968),(16,424),(18,53),(20,2544),(22,96)]
-private def b1wq : List (ℤ × Form) := [(5035,AlphaTerminalEasyFourthRowTable.r12.form),(5088,AlphaTerminalEasyFourthRowTable.r13.form),(6784,AlphaTerminalEasyFourthRowTable.r14.form),(2968,AlphaTerminalEasyFourthRowTable.r15.form),(424,AlphaTerminalEasyFourthRowTable.r16.form),(53,AlphaTerminalEasyFourthRowTable.r18.form),(2544,AlphaTerminalEasyFourthRowTable.r20.form),(96,AlphaTerminalEasyFourthRowTable.r22.form)]
-private theorem b1w_scan_active2 : scanOk active2 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active2 : valid rows active2 b1w = true := (scan_valid_pairs rows active2 b1w b1wq b1w_scan_active2).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active2 b1w b1wq b1w_scan_active2).2
+private def b0w : Weights := [(1,505088),(3,30720),(4,192),(5,-30720),(6,58336),(7,1896),(8,3160),(9,7584),(10,1896),(11,-13904),(12,7505),(13,7584),(14,10112),(15,4424),(16,632),(18,79),(20,3792),(22,192),(27,10112)]
+private def b0wq : List (ℤ × Form) := [(505088,AlphaTerminalEasyFourthRowTable.r1.form),(30720,AlphaTerminalEasyFourthRowTable.r3.form),(192,AlphaTerminalEasyFourthRowTable.r4.form),(-30720,AlphaTerminalEasyFourthRowTable.r5.form),(58336,AlphaTerminalEasyFourthRowTable.r6.form),(1896,AlphaTerminalEasyFourthRowTable.r7.form),(3160,AlphaTerminalEasyFourthRowTable.r8.form),(7584,AlphaTerminalEasyFourthRowTable.r9.form),(1896,AlphaTerminalEasyFourthRowTable.r10.form),(-13904,AlphaTerminalEasyFourthRowTable.r11.form),(7505,AlphaTerminalEasyFourthRowTable.r12.form),(7584,AlphaTerminalEasyFourthRowTable.r13.form),(10112,AlphaTerminalEasyFourthRowTable.r14.form),(4424,AlphaTerminalEasyFourthRowTable.r15.form),(632,AlphaTerminalEasyFourthRowTable.r16.form),(79,AlphaTerminalEasyFourthRowTable.r18.form),(3792,AlphaTerminalEasyFourthRowTable.r20.form),(192,AlphaTerminalEasyFourthRowTable.r22.form),(10112,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active2 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active2 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    27227789040 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active2, b1w_valid_active2⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active2 b0w b0wq 30095101776 x hx h (by decide)
+    (scan_valid_pairs rows active2 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active2 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case2
 namespace case3
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active3 i = true → Holds x i
-private def b0w : Weights := [(1,178816),(3,20544),(4,96),(5,-20544),(6,39104),(7,1272),(8,2120),(9,7632),(11,-9328)]
-private def b0wq : List (ℤ × Form) := [(178816,AlphaTerminalEasyFourthRowTable.r1.form),(20544,AlphaTerminalEasyFourthRowTable.r3.form),(96,AlphaTerminalEasyFourthRowTable.r4.form),(-20544,AlphaTerminalEasyFourthRowTable.r5.form),(39104,AlphaTerminalEasyFourthRowTable.r6.form),(1272,AlphaTerminalEasyFourthRowTable.r7.form),(2120,AlphaTerminalEasyFourthRowTable.r8.form),(7632,AlphaTerminalEasyFourthRowTable.r9.form),(-9328,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active3 : scanOk active3 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active3 : valid rows active3 b0w = true := (scan_valid_pairs rows active3 b0w b0wq b0w_scan_active3).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active3 b0w b0wq b0w_scan_active3).2
-private def b1w : Weights := [(12,5035),(13,5088),(14,6784),(15,2968),(16,424),(18,53),(21,1272),(22,96)]
-private def b1wq : List (ℤ × Form) := [(5035,AlphaTerminalEasyFourthRowTable.r12.form),(5088,AlphaTerminalEasyFourthRowTable.r13.form),(6784,AlphaTerminalEasyFourthRowTable.r14.form),(2968,AlphaTerminalEasyFourthRowTable.r15.form),(424,AlphaTerminalEasyFourthRowTable.r16.form),(53,AlphaTerminalEasyFourthRowTable.r18.form),(1272,AlphaTerminalEasyFourthRowTable.r21.form),(96,AlphaTerminalEasyFourthRowTable.r22.form)]
-private theorem b1w_scan_active3 : scanOk active3 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active3 : valid rows active3 b1w = true := (scan_valid_pairs rows active3 b1w b1wq b1w_scan_active3).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active3 b1w b1wq b1w_scan_active3).2
+private def b0w : Weights := [(1,505088),(3,30720),(4,192),(5,-30720),(6,58336),(7,1896),(8,3160),(9,11376),(11,-13904),(12,7505),(13,7584),(14,10112),(15,4424),(16,632),(18,79),(21,1896),(22,192),(27,10112)]
+private def b0wq : List (ℤ × Form) := [(505088,AlphaTerminalEasyFourthRowTable.r1.form),(30720,AlphaTerminalEasyFourthRowTable.r3.form),(192,AlphaTerminalEasyFourthRowTable.r4.form),(-30720,AlphaTerminalEasyFourthRowTable.r5.form),(58336,AlphaTerminalEasyFourthRowTable.r6.form),(1896,AlphaTerminalEasyFourthRowTable.r7.form),(3160,AlphaTerminalEasyFourthRowTable.r8.form),(11376,AlphaTerminalEasyFourthRowTable.r9.form),(-13904,AlphaTerminalEasyFourthRowTable.r11.form),(7505,AlphaTerminalEasyFourthRowTable.r12.form),(7584,AlphaTerminalEasyFourthRowTable.r13.form),(10112,AlphaTerminalEasyFourthRowTable.r14.form),(4424,AlphaTerminalEasyFourthRowTable.r15.form),(632,AlphaTerminalEasyFourthRowTable.r16.form),(79,AlphaTerminalEasyFourthRowTable.r18.form),(1896,AlphaTerminalEasyFourthRowTable.r21.form),(192,AlphaTerminalEasyFourthRowTable.r22.form),(10112,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active3 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active3 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    27227789040 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active3, b1w_valid_active3⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active3 b0w b0wq 30095101776 x hx h (by decide)
+    (scan_valid_pairs rows active3 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active3 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case3
 namespace case4
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active4 i = true → Holds x i
-private def b0w : Weights := [(0,79053919112277024),(1,2506224386678976),(2,1096177726336),(4,-62491047068727200),(5,72180406058967872),(7,mw0),(8,945800733857408),(9,mw1),(10,mw0),(11,-11676242156597744)]
-private def b0wq : List (ℤ × Form) := [(79053919112277024,AlphaTerminalEasyFourthRowTable.r0.form),(2506224386678976,AlphaTerminalEasyFourthRowTable.r1.form),(1096177726336,AlphaTerminalEasyFourthRowTable.r2.form),(-62491047068727200,AlphaTerminalEasyFourthRowTable.r4.form),(72180406058967872,AlphaTerminalEasyFourthRowTable.r5.form),(mw0,AlphaTerminalEasyFourthRowTable.r7.form),(945800733857408,AlphaTerminalEasyFourthRowTable.r8.form),(mw1,AlphaTerminalEasyFourthRowTable.r9.form),(mw0,AlphaTerminalEasyFourthRowTable.r10.form),(-11676242156597744,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active4 : scanOk active4 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active4 : valid rows active4 b0w = true := (scan_valid_pairs rows active4 b0w b0wq b0w_scan_active4).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active4 b0w b0wq b0w_scan_active4).2
-private def b1w : Weights := [(12,9718298403902259),(13,mw1),(14,8491812477525632),(15,5423058624286816),(16,2238628945214704),(17,3415781330738704),(18,66342284980669),(20,3184429679072112),(23,352)]
-private def b1wq : List (ℤ × Form) := [(9718298403902259,AlphaTerminalEasyFourthRowTable.r12.form),(mw1,AlphaTerminalEasyFourthRowTable.r13.form),(8491812477525632,AlphaTerminalEasyFourthRowTable.r14.form),(5423058624286816,AlphaTerminalEasyFourthRowTable.r15.form),(2238628945214704,AlphaTerminalEasyFourthRowTable.r16.form),(3415781330738704,AlphaTerminalEasyFourthRowTable.r17.form),(66342284980669,AlphaTerminalEasyFourthRowTable.r18.form),(3184429679072112,AlphaTerminalEasyFourthRowTable.r20.form),(352,AlphaTerminalEasyFourthRowTable.r23.form)]
-private theorem b1w_scan_active4 : scanOk active4 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active4 : valid rows active4 b1w = true := (scan_valid_pairs rows active4 b1w b1wq b1w_scan_active4).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active4 b1w b1wq b1w_scan_active4).2
+private def b0w : Weights := [(0,176347568769316816),(2,150669585920),(4,-138589530076666816),(5,176509428433855424),(7,3893590333099752),(8,4091055572465284),(9,15574361332399008),(10,3893590333099752),(11,-28552995776064848),(12,20208651700588457),(13,15574361332399008),(14,20765815109865344),(15,11483305759933724),(16,3696125093734220),(17,4796523298735272),(18,162232930545823),(20,7787180666199504),(23,32),(27,15855189513208224)]
+private def b0wq : List (ℤ × Form) := [(176347568769316816,AlphaTerminalEasyFourthRowTable.r0.form),(150669585920,AlphaTerminalEasyFourthRowTable.r2.form),(-138589530076666816,AlphaTerminalEasyFourthRowTable.r4.form),(176509428433855424,AlphaTerminalEasyFourthRowTable.r5.form),(3893590333099752,AlphaTerminalEasyFourthRowTable.r7.form),(4091055572465284,AlphaTerminalEasyFourthRowTable.r8.form),(15574361332399008,AlphaTerminalEasyFourthRowTable.r9.form),(3893590333099752,AlphaTerminalEasyFourthRowTable.r10.form),(-28552995776064848,AlphaTerminalEasyFourthRowTable.r11.form),(20208651700588457,AlphaTerminalEasyFourthRowTable.r12.form),(15574361332399008,AlphaTerminalEasyFourthRowTable.r13.form),(20765815109865344,AlphaTerminalEasyFourthRowTable.r14.form),(11483305759933724,AlphaTerminalEasyFourthRowTable.r15.form),(3696125093734220,AlphaTerminalEasyFourthRowTable.r16.form),(4796523298735272,AlphaTerminalEasyFourthRowTable.r17.form),(162232930545823,AlphaTerminalEasyFourthRowTable.r18.form),(7787180666199504,AlphaTerminalEasyFourthRowTable.r20.form),(32,AlphaTerminalEasyFourthRowTable.r23.form),(15855189513208224,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active4 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active4 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    18639139683601205496 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active4, b1w_valid_active4⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active4 b0w b0wq 34711296794423386052 x hx h (by decide)
+    (scan_valid_pairs rows active4 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active4 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case4
 namespace case5
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active5 i = true → Holds x i
-private def b0w : Weights := [(0,79053919112277024),(1,2506224386678976),(2,1096177726336),(4,-62491047068727200),(5,72180406058967872),(7,mw0),(8,945800733857408),(9,9553289037216336),(11,-11676242156597744)]
-private def b0wq : List (ℤ × Form) := [(79053919112277024,AlphaTerminalEasyFourthRowTable.r0.form),(2506224386678976,AlphaTerminalEasyFourthRowTable.r1.form),(1096177726336,AlphaTerminalEasyFourthRowTable.r2.form),(-62491047068727200,AlphaTerminalEasyFourthRowTable.r4.form),(72180406058967872,AlphaTerminalEasyFourthRowTable.r5.form),(mw0,AlphaTerminalEasyFourthRowTable.r7.form),(945800733857408,AlphaTerminalEasyFourthRowTable.r8.form),(9553289037216336,AlphaTerminalEasyFourthRowTable.r9.form),(-11676242156597744,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active5 : scanOk active5 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active5 : valid rows active5 b0w = true := (scan_valid_pairs rows active5 b0w b0wq b0w_scan_active5).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active5 b0w b0wq b0w_scan_active5).2
-private def b1w : Weights := [(12,9718298403902259),(13,mw1),(14,8491812477525632),(15,5423058624286816),(16,2238628945214704),(17,3415781330738704),(18,66342284980669),(21,mw0),(23,352)]
-private def b1wq : List (ℤ × Form) := [(9718298403902259,AlphaTerminalEasyFourthRowTable.r12.form),(mw1,AlphaTerminalEasyFourthRowTable.r13.form),(8491812477525632,AlphaTerminalEasyFourthRowTable.r14.form),(5423058624286816,AlphaTerminalEasyFourthRowTable.r15.form),(2238628945214704,AlphaTerminalEasyFourthRowTable.r16.form),(3415781330738704,AlphaTerminalEasyFourthRowTable.r17.form),(66342284980669,AlphaTerminalEasyFourthRowTable.r18.form),(mw0,AlphaTerminalEasyFourthRowTable.r21.form),(352,AlphaTerminalEasyFourthRowTable.r23.form)]
-private theorem b1w_scan_active5 : scanOk active5 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active5 : valid rows active5 b1w = true := (scan_valid_pairs rows active5 b1w b1wq b1w_scan_active5).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active5 b1w b1wq b1w_scan_active5).2
+private def b0w : Weights := [(0,176347568769316816),(2,150669585920),(4,-138589530076666816),(5,176509428433855424),(7,3893590333099752),(8,4091055572465284),(9,23361541998598512),(11,-28552995776064848),(12,20208651700588457),(13,15574361332399008),(14,20765815109865344),(15,11483305759933724),(16,3696125093734220),(17,4796523298735272),(18,162232930545823),(21,3893590333099752),(23,32),(27,15855189513208224)]
+private def b0wq : List (ℤ × Form) := [(176347568769316816,AlphaTerminalEasyFourthRowTable.r0.form),(150669585920,AlphaTerminalEasyFourthRowTable.r2.form),(-138589530076666816,AlphaTerminalEasyFourthRowTable.r4.form),(176509428433855424,AlphaTerminalEasyFourthRowTable.r5.form),(3893590333099752,AlphaTerminalEasyFourthRowTable.r7.form),(4091055572465284,AlphaTerminalEasyFourthRowTable.r8.form),(23361541998598512,AlphaTerminalEasyFourthRowTable.r9.form),(-28552995776064848,AlphaTerminalEasyFourthRowTable.r11.form),(20208651700588457,AlphaTerminalEasyFourthRowTable.r12.form),(15574361332399008,AlphaTerminalEasyFourthRowTable.r13.form),(20765815109865344,AlphaTerminalEasyFourthRowTable.r14.form),(11483305759933724,AlphaTerminalEasyFourthRowTable.r15.form),(3696125093734220,AlphaTerminalEasyFourthRowTable.r16.form),(4796523298735272,AlphaTerminalEasyFourthRowTable.r17.form),(162232930545823,AlphaTerminalEasyFourthRowTable.r18.form),(3893590333099752,AlphaTerminalEasyFourthRowTable.r21.form),(32,AlphaTerminalEasyFourthRowTable.r23.form),(15855189513208224,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active5 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active5 (b0w ++ (b1w))
-    (b0wq ++ (b1wq))
-    18639139683601205496 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active5, b1w_valid_active5⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq])
+  checked_lin2 rows active5 b0w b0wq 34711296794423386052 x hx h (by decide)
+    (scan_valid_pairs rows active5 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active5 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case5
 namespace case6
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active6 i = true → Holds x i
-private def b0w : Weights := [(0,4940940467298876),(1,157762097051744),(2,142079803624),(4,-3905685390427304),(5,4511496938765248),(7,mw2),(8,59140057737959),(9,mw3),(10,mw2),(11,-729800975388496)]
-private def b0wq : List (ℤ × Form) := [(4940940467298876,AlphaTerminalEasyFourthRowTable.r0.form),(157762097051744,AlphaTerminalEasyFourthRowTable.r1.form),(142079803624,AlphaTerminalEasyFourthRowTable.r2.form),(-3905685390427304,AlphaTerminalEasyFourthRowTable.r4.form),(4511496938765248,AlphaTerminalEasyFourthRowTable.r5.form),(mw2,AlphaTerminalEasyFourthRowTable.r7.form),(59140057737959,AlphaTerminalEasyFourthRowTable.r8.form),(mw3,AlphaTerminalEasyFourthRowTable.r9.form),(mw2,AlphaTerminalEasyFourthRowTable.r10.form),(-729800975388496,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active6 : scanOk active6 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active6 : valid rows active6 b0w = true := (scan_valid_pairs rows active6 b0w b0wq b0w_scan_active6).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active6 b0w b0wq b0w_scan_active6).2
-private def b1w : Weights := [(12,607374263461507),(13,mw3),(14,530764345737088),(15,338933201564857),(16,139896571913449),(17,213447600609762),(18,4146596451071),(20,199036629651408)]
-private def b1wq : List (ℤ × Form) := [(607374263461507,AlphaTerminalEasyFourthRowTable.r12.form),(mw3,AlphaTerminalEasyFourthRowTable.r13.form),(530764345737088,AlphaTerminalEasyFourthRowTable.r14.form),(338933201564857,AlphaTerminalEasyFourthRowTable.r15.form),(139896571913449,AlphaTerminalEasyFourthRowTable.r16.form),(213447600609762,AlphaTerminalEasyFourthRowTable.r17.form),(4146596451071,AlphaTerminalEasyFourthRowTable.r18.form),(199036629651408,AlphaTerminalEasyFourthRowTable.r20.form)]
-private theorem b1w_scan_active6 : scanOk active6 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active6 : valid rows active6 b1w = true := (scan_valid_pairs rows active6 b1w b1wq b1w_scan_active6).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active6 b1w b1wq b1w_scan_active6).2
+private def b0w : Weights := [(0,264521677812973552),(2,436926896640),(4,-207884274118593408),(5,264773666724236096),(7,5840595589505208),(8,6137741477454468),(9,23362382358020832),(10,5840595589505208),(11,-42831034323038192),(12,30312193218566539),(13,23362382358020832),(14,31149843144027776),(15,17224640880566364),(16,5543449701555948),(17,7193169010108424),(18,243358149562717),(20,11681191179010416),(24,48),(27,23781026446105216)]
+private def b0wq : List (ℤ × Form) := [(264521677812973552,AlphaTerminalEasyFourthRowTable.r0.form),(436926896640,AlphaTerminalEasyFourthRowTable.r2.form),(-207884274118593408,AlphaTerminalEasyFourthRowTable.r4.form),(264773666724236096,AlphaTerminalEasyFourthRowTable.r5.form),(5840595589505208,AlphaTerminalEasyFourthRowTable.r7.form),(6137741477454468,AlphaTerminalEasyFourthRowTable.r8.form),(23362382358020832,AlphaTerminalEasyFourthRowTable.r9.form),(5840595589505208,AlphaTerminalEasyFourthRowTable.r10.form),(-42831034323038192,AlphaTerminalEasyFourthRowTable.r11.form),(30312193218566539,AlphaTerminalEasyFourthRowTable.r12.form),(23362382358020832,AlphaTerminalEasyFourthRowTable.r13.form),(31149843144027776,AlphaTerminalEasyFourthRowTable.r14.form),(17224640880566364,AlphaTerminalEasyFourthRowTable.r15.form),(5543449701555948,AlphaTerminalEasyFourthRowTable.r16.form),(7193169010108424,AlphaTerminalEasyFourthRowTable.r17.form),(243358149562717,AlphaTerminalEasyFourthRowTable.r18.form),(11681191179010416,AlphaTerminalEasyFourthRowTable.r20.form),(48,AlphaTerminalEasyFourthRowTable.r24.form),(23781026446105216,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active6 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active6 (b0w ++ (b1w ++ (wb0)))
-    (b0wq ++ (b1wq ++ (wb0q)))
-    1364444979998798985 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active6, b1w_valid_active6, wb0_valid_active6⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq, wb0q_eq])
+  checked_lin2 rows active6 b0w b0wq 53643806332251521332 x hx h (by decide)
+    (scan_valid_pairs rows active6 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active6 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case6
 namespace case7
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active7 i = true → Holds x i
-private def b0w : Weights := [(0,4940940467298876),(1,157762097051744),(2,142079803624),(4,-3905685390427304),(5,4511496938765248),(7,mw2),(8,59140057737959),(9,597109888954224),(11,-729800975388496)]
-private def b0wq : List (ℤ × Form) := [(4940940467298876,AlphaTerminalEasyFourthRowTable.r0.form),(157762097051744,AlphaTerminalEasyFourthRowTable.r1.form),(142079803624,AlphaTerminalEasyFourthRowTable.r2.form),(-3905685390427304,AlphaTerminalEasyFourthRowTable.r4.form),(4511496938765248,AlphaTerminalEasyFourthRowTable.r5.form),(mw2,AlphaTerminalEasyFourthRowTable.r7.form),(59140057737959,AlphaTerminalEasyFourthRowTable.r8.form),(597109888954224,AlphaTerminalEasyFourthRowTable.r9.form),(-729800975388496,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active7 : scanOk active7 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active7 : valid rows active7 b0w = true := (scan_valid_pairs rows active7 b0w b0wq b0w_scan_active7).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active7 b0w b0wq b0w_scan_active7).2
-private def b1w : Weights := [(12,607374263461507),(13,mw3),(14,530764345737088),(15,338933201564857),(16,139896571913449),(17,213447600609762),(18,4146596451071),(21,mw2)]
-private def b1wq : List (ℤ × Form) := [(607374263461507,AlphaTerminalEasyFourthRowTable.r12.form),(mw3,AlphaTerminalEasyFourthRowTable.r13.form),(530764345737088,AlphaTerminalEasyFourthRowTable.r14.form),(338933201564857,AlphaTerminalEasyFourthRowTable.r15.form),(139896571913449,AlphaTerminalEasyFourthRowTable.r16.form),(213447600609762,AlphaTerminalEasyFourthRowTable.r17.form),(4146596451071,AlphaTerminalEasyFourthRowTable.r18.form),(mw2,AlphaTerminalEasyFourthRowTable.r21.form)]
-private theorem b1w_scan_active7 : scanOk active7 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active7 : valid rows active7 b1w = true := (scan_valid_pairs rows active7 b1w b1wq b1w_scan_active7).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active7 b1w b1wq b1w_scan_active7).2
+private def b0w : Weights := [(0,264521677812973552),(2,436926896640),(4,-207884274118593408),(5,264773666724236096),(7,5840595589505208),(8,6137741477454468),(9,35043573537031248),(11,-42831034323038192),(12,30312193218566539),(13,23362382358020832),(14,31149843144027776),(15,17224640880566364),(16,5543449701555948),(17,7193169010108424),(18,243358149562717),(21,5840595589505208),(24,48),(27,23781026446105216)]
+private def b0wq : List (ℤ × Form) := [(264521677812973552,AlphaTerminalEasyFourthRowTable.r0.form),(436926896640,AlphaTerminalEasyFourthRowTable.r2.form),(-207884274118593408,AlphaTerminalEasyFourthRowTable.r4.form),(264773666724236096,AlphaTerminalEasyFourthRowTable.r5.form),(5840595589505208,AlphaTerminalEasyFourthRowTable.r7.form),(6137741477454468,AlphaTerminalEasyFourthRowTable.r8.form),(35043573537031248,AlphaTerminalEasyFourthRowTable.r9.form),(-42831034323038192,AlphaTerminalEasyFourthRowTable.r11.form),(30312193218566539,AlphaTerminalEasyFourthRowTable.r12.form),(23362382358020832,AlphaTerminalEasyFourthRowTable.r13.form),(31149843144027776,AlphaTerminalEasyFourthRowTable.r14.form),(17224640880566364,AlphaTerminalEasyFourthRowTable.r15.form),(5543449701555948,AlphaTerminalEasyFourthRowTable.r16.form),(7193169010108424,AlphaTerminalEasyFourthRowTable.r17.form),(243358149562717,AlphaTerminalEasyFourthRowTable.r18.form),(5840595589505208,AlphaTerminalEasyFourthRowTable.r21.form),(48,AlphaTerminalEasyFourthRowTable.r24.form),(23781026446105216,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active7 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active7 (b0w ++ (b1w ++ (wb0)))
-    (b0wq ++ (b1wq ++ (wb0q)))
-    1364444979998798985 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active7, b1w_valid_active7, wb0_valid_active7⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq, wb0q_eq])
+  checked_lin2 rows active7 b0w b0wq 53643806332251521332 x hx h (by decide)
+    (scan_valid_pairs rows active7 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active7 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case7
 namespace case8
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active8 i = true → Holds x i
-private def b0w : Weights := [(0,158107837212285408),(1,5012448741182656),(2,2192355452672),(4,-124982093337237664),(5,144360811193726528),(7,mw4),(8,1891601455613584),(9,mw5),(10,mw4),(11,-23352484163691056)]
-private def b0wq : List (ℤ × Form) := [(158107837212285408,AlphaTerminalEasyFourthRowTable.r0.form),(5012448741182656,AlphaTerminalEasyFourthRowTable.r1.form),(2192355452672,AlphaTerminalEasyFourthRowTable.r2.form),(-124982093337237664,AlphaTerminalEasyFourthRowTable.r4.form),(144360811193726528,AlphaTerminalEasyFourthRowTable.r5.form),(mw4,AlphaTerminalEasyFourthRowTable.r7.form),(1891601455613584,AlphaTerminalEasyFourthRowTable.r8.form),(mw5,AlphaTerminalEasyFourthRowTable.r9.form),(mw4,AlphaTerminalEasyFourthRowTable.r10.form),(-23352484163691056,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active8 : scanOk active8 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active8 : valid rows active8 b0w = true := (scan_valid_pairs rows active8 b0w b0wq b0w_scan_active8).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active8 b0w b0wq b0w_scan_active8).2
-private def b1w : Weights := [(12,19436596683352007),(13,mw5),(14,16983624846320768),(15,10846117179126992),(16,4477257861756704),(17,6831562617723312),(18,132684569111881),(20,6368859317370288)]
-private def b1wq : List (ℤ × Form) := [(19436596683352007,AlphaTerminalEasyFourthRowTable.r12.form),(mw5,AlphaTerminalEasyFourthRowTable.r13.form),(16983624846320768,AlphaTerminalEasyFourthRowTable.r14.form),(10846117179126992,AlphaTerminalEasyFourthRowTable.r15.form),(4477257861756704,AlphaTerminalEasyFourthRowTable.r16.form),(6831562617723312,AlphaTerminalEasyFourthRowTable.r17.form),(132684569111881,AlphaTerminalEasyFourthRowTable.r18.form),(6368859317370288,AlphaTerminalEasyFourthRowTable.r20.form)]
-private theorem b1w_scan_active8 : scanOk active8 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active8 : valid rows active8 b1w = true := (scan_valid_pairs rows active8 b1w b1wq b1w_scan_active8).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active8 b1w b1wq b1w_scan_active8).2
+private def b0w : Weights := [(0,88173784340571480),(2,75334792960),(4,-69294765003685872),(5,88254714172800064),(7,1946795165576472),(8,2045527785209862),(9,7787180662305888),(10,1946795165576472),(11,-14276497880894128),(12,10104325845242051),(13,7787180662305888),(14,10382907549741184),(15,5741652877096026),(16,1848062545943082),(17,2398261648168516),(18,81116465232353),(20,3893590331152944),(25,8),(27,7927594752640416)]
+private def b0wq : List (ℤ × Form) := [(88173784340571480,AlphaTerminalEasyFourthRowTable.r0.form),(75334792960,AlphaTerminalEasyFourthRowTable.r2.form),(-69294765003685872,AlphaTerminalEasyFourthRowTable.r4.form),(88254714172800064,AlphaTerminalEasyFourthRowTable.r5.form),(1946795165576472,AlphaTerminalEasyFourthRowTable.r7.form),(2045527785209862,AlphaTerminalEasyFourthRowTable.r8.form),(7787180662305888,AlphaTerminalEasyFourthRowTable.r9.form),(1946795165576472,AlphaTerminalEasyFourthRowTable.r10.form),(-14276497880894128,AlphaTerminalEasyFourthRowTable.r11.form),(10104325845242051,AlphaTerminalEasyFourthRowTable.r12.form),(7787180662305888,AlphaTerminalEasyFourthRowTable.r13.form),(10382907549741184,AlphaTerminalEasyFourthRowTable.r14.form),(5741652877096026,AlphaTerminalEasyFourthRowTable.r15.form),(1848062545943082,AlphaTerminalEasyFourthRowTable.r16.form),(2398261648168516,AlphaTerminalEasyFourthRowTable.r17.form),(81116465232353,AlphaTerminalEasyFourthRowTable.r18.form),(3893590331152944,AlphaTerminalEasyFourthRowTable.r20.form),(8,AlphaTerminalEasyFourthRowTable.r25.form),(7927594752640416,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active8 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active8 (b0w ++ (b1w ++ (wb1)))
-    (b0wq ++ (b1wq ++ (wb1q)))
-    37278279017326513032 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active8, b1w_valid_active8, wb1_valid_active8⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq, wb1q_eq])
+  checked_lin2 rows active8 b0w b0wq 17355648388035281394 x hx h (by decide)
+    (scan_valid_pairs rows active8 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active8 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case8
 namespace case9
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active9 i = true → Holds x i
-private def b0w : Weights := [(0,158107837212285408),(1,5012448741182656),(2,2192355452672),(4,-124982093337237664),(5,144360811193726528),(7,mw4),(8,1891601455613584),(9,19106577952110864),(11,-23352484163691056)]
-private def b0wq : List (ℤ × Form) := [(158107837212285408,AlphaTerminalEasyFourthRowTable.r0.form),(5012448741182656,AlphaTerminalEasyFourthRowTable.r1.form),(2192355452672,AlphaTerminalEasyFourthRowTable.r2.form),(-124982093337237664,AlphaTerminalEasyFourthRowTable.r4.form),(144360811193726528,AlphaTerminalEasyFourthRowTable.r5.form),(mw4,AlphaTerminalEasyFourthRowTable.r7.form),(1891601455613584,AlphaTerminalEasyFourthRowTable.r8.form),(19106577952110864,AlphaTerminalEasyFourthRowTable.r9.form),(-23352484163691056,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active9 : scanOk active9 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active9 : valid rows active9 b0w = true := (scan_valid_pairs rows active9 b0w b0wq b0w_scan_active9).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active9 b0w b0wq b0w_scan_active9).2
-private def b1w : Weights := [(12,19436596683352007),(13,mw5),(14,16983624846320768),(15,10846117179126992),(16,4477257861756704),(17,6831562617723312),(18,132684569111881),(21,mw4)]
-private def b1wq : List (ℤ × Form) := [(19436596683352007,AlphaTerminalEasyFourthRowTable.r12.form),(mw5,AlphaTerminalEasyFourthRowTable.r13.form),(16983624846320768,AlphaTerminalEasyFourthRowTable.r14.form),(10846117179126992,AlphaTerminalEasyFourthRowTable.r15.form),(4477257861756704,AlphaTerminalEasyFourthRowTable.r16.form),(6831562617723312,AlphaTerminalEasyFourthRowTable.r17.form),(132684569111881,AlphaTerminalEasyFourthRowTable.r18.form),(mw4,AlphaTerminalEasyFourthRowTable.r21.form)]
-private theorem b1w_scan_active9 : scanOk active9 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active9 : valid rows active9 b1w = true := (scan_valid_pairs rows active9 b1w b1wq b1w_scan_active9).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active9 b1w b1wq b1w_scan_active9).2
+private def b0w : Weights := [(0,88173784340571480),(2,75334792960),(4,-69294765003685872),(5,88254714172800064),(7,1946795165576472),(8,2045527785209862),(9,11680770993458832),(11,-14276497880894128),(12,10104325845242051),(13,7787180662305888),(14,10382907549741184),(15,5741652877096026),(16,1848062545943082),(17,2398261648168516),(18,81116465232353),(21,1946795165576472),(25,8),(27,7927594752640416)]
+private def b0wq : List (ℤ × Form) := [(88173784340571480,AlphaTerminalEasyFourthRowTable.r0.form),(75334792960,AlphaTerminalEasyFourthRowTable.r2.form),(-69294765003685872,AlphaTerminalEasyFourthRowTable.r4.form),(88254714172800064,AlphaTerminalEasyFourthRowTable.r5.form),(1946795165576472,AlphaTerminalEasyFourthRowTable.r7.form),(2045527785209862,AlphaTerminalEasyFourthRowTable.r8.form),(11680770993458832,AlphaTerminalEasyFourthRowTable.r9.form),(-14276497880894128,AlphaTerminalEasyFourthRowTable.r11.form),(10104325845242051,AlphaTerminalEasyFourthRowTable.r12.form),(7787180662305888,AlphaTerminalEasyFourthRowTable.r13.form),(10382907549741184,AlphaTerminalEasyFourthRowTable.r14.form),(5741652877096026,AlphaTerminalEasyFourthRowTable.r15.form),(1848062545943082,AlphaTerminalEasyFourthRowTable.r16.form),(2398261648168516,AlphaTerminalEasyFourthRowTable.r17.form),(81116465232353,AlphaTerminalEasyFourthRowTable.r18.form),(1946795165576472,AlphaTerminalEasyFourthRowTable.r21.form),(8,AlphaTerminalEasyFourthRowTable.r25.form),(7927594752640416,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active9 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active9 (b0w ++ (b1w ++ (wb1)))
-    (b0wq ++ (b1wq ++ (wb1q)))
-    37278279017326513032 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active9, b1w_valid_active9, wb1_valid_active9⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq, wb1q_eq])
+  checked_lin2 rows active9 b0w b0wq 17355648388035281394 x hx h (by decide)
+    (scan_valid_pairs rows active9 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active9 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case9
 namespace case10
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active10 i = true → Holds x i
-private def b0w : Weights := [(0,158110093941295392),(1,5048387073480512),(2,4546553715968),(4,-124981931693456992),(5,144367901116278720),(7,mw6),(8,1892481835513456),(9,mw7),(10,mw6),(11,-23353631062927440)]
-private def b0wq : List (ℤ × Form) := [(158110093941295392,AlphaTerminalEasyFourthRowTable.r0.form),(5048387073480512,AlphaTerminalEasyFourthRowTable.r1.form),(4546553715968,AlphaTerminalEasyFourthRowTable.r2.form),(-124981931693456992,AlphaTerminalEasyFourthRowTable.r4.form),(144367901116278720,AlphaTerminalEasyFourthRowTable.r5.form),(mw6,AlphaTerminalEasyFourthRowTable.r7.form),(1892481835513456,AlphaTerminalEasyFourthRowTable.r8.form),(mw7,AlphaTerminalEasyFourthRowTable.r9.form),(mw6,AlphaTerminalEasyFourthRowTable.r10.form),(-23353631062927440,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active10 : scanOk active10 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active10 : valid rows active10 b0w = true := (scan_valid_pairs rows active10 b0w b0wq b0w_scan_active10).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active10 b0w b0wq b0w_scan_active10).2
-private def b1w : Weights := [(12,19435976306315713),(13,mw7),(14,16984458954856320),(15,10845862380628784),(16,4476690272557664),(17,6830323175758288),(18,132691085584815),(20,6369172108071120)]
-private def b1wq : List (ℤ × Form) := [(19435976306315713,AlphaTerminalEasyFourthRowTable.r12.form),(mw7,AlphaTerminalEasyFourthRowTable.r13.form),(16984458954856320,AlphaTerminalEasyFourthRowTable.r14.form),(10845862380628784,AlphaTerminalEasyFourthRowTable.r15.form),(4476690272557664,AlphaTerminalEasyFourthRowTable.r16.form),(6830323175758288,AlphaTerminalEasyFourthRowTable.r17.form),(132691085584815,AlphaTerminalEasyFourthRowTable.r18.form),(6369172108071120,AlphaTerminalEasyFourthRowTable.r20.form)]
-private theorem b1w_scan_active10 : scanOk active10 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active10 : valid rows active10 b1w = true := (scan_valid_pairs rows active10 b1w b1wq b1w_scan_active10).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active10 b1w b1wq b1w_scan_active10).2
+private def b0w : Weights := [(0,529043355361425536),(2,873853793280),(4,-415768548029301600),(5,529547333183706304),(7,11681191173169992),(8,12275482948772256),(9,46724764692679968),(10,11681191173169992),(11,-85662068603246608),(12,60624386406820013),(13,46724764692679968),(14,62299686256906624),(15,34449281743907712),(16,11086899397567728),(17,14386338013022128),(18,486716298882083),(20,23362382346339984),(26,48),(27,47562052868428256)]
+private def b0wq : List (ℤ × Form) := [(529043355361425536,AlphaTerminalEasyFourthRowTable.r0.form),(873853793280,AlphaTerminalEasyFourthRowTable.r2.form),(-415768548029301600,AlphaTerminalEasyFourthRowTable.r4.form),(529547333183706304,AlphaTerminalEasyFourthRowTable.r5.form),(11681191173169992,AlphaTerminalEasyFourthRowTable.r7.form),(12275482948772256,AlphaTerminalEasyFourthRowTable.r8.form),(46724764692679968,AlphaTerminalEasyFourthRowTable.r9.form),(11681191173169992,AlphaTerminalEasyFourthRowTable.r10.form),(-85662068603246608,AlphaTerminalEasyFourthRowTable.r11.form),(60624386406820013,AlphaTerminalEasyFourthRowTable.r12.form),(46724764692679968,AlphaTerminalEasyFourthRowTable.r13.form),(62299686256906624,AlphaTerminalEasyFourthRowTable.r14.form),(34449281743907712,AlphaTerminalEasyFourthRowTable.r15.form),(11086899397567728,AlphaTerminalEasyFourthRowTable.r16.form),(14386338013022128,AlphaTerminalEasyFourthRowTable.r17.form),(486716298882083,AlphaTerminalEasyFourthRowTable.r18.form),(23362382346339984,AlphaTerminalEasyFourthRowTable.r20.form),(48,AlphaTerminalEasyFourthRowTable.r26.form),(47562052868428256,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active10 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active10 (b0w ++ (b1w ++ (wb2)))
-    (b0wq ++ (b1wq ++ (wb2q)))
-    43662239010085669560 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active10, b1w_valid_active10, wb2_valid_active10⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq, wb2q_eq])
+  checked_lin2 rows active10 b0w b0wq 107287612609444572872 x hx h (by decide)
+    (scan_valid_pairs rows active10 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active10 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case10
 namespace case11
 abbrev SatisfiesCase (x : ℕ → ℚ) : Prop := ∀ i, active11 i = true → Holds x i
-private def b0w : Weights := [(0,158110093941295392),(1,5048387073480512),(2,4546553715968),(4,-124981931693456992),(5,144367901116278720),(7,mw6),(8,1892481835513456),(9,19107516324213360),(11,-23353631062927440)]
-private def b0wq : List (ℤ × Form) := [(158110093941295392,AlphaTerminalEasyFourthRowTable.r0.form),(5048387073480512,AlphaTerminalEasyFourthRowTable.r1.form),(4546553715968,AlphaTerminalEasyFourthRowTable.r2.form),(-124981931693456992,AlphaTerminalEasyFourthRowTable.r4.form),(144367901116278720,AlphaTerminalEasyFourthRowTable.r5.form),(mw6,AlphaTerminalEasyFourthRowTable.r7.form),(1892481835513456,AlphaTerminalEasyFourthRowTable.r8.form),(19107516324213360,AlphaTerminalEasyFourthRowTable.r9.form),(-23353631062927440,AlphaTerminalEasyFourthRowTable.r11.form)]
-private theorem b0w_scan_active11 : scanOk active11 rows.toList 0 b0w b0wq = true := by decide +kernel
-private theorem b0w_valid_active11 : valid rows active11 b0w = true := (scan_valid_pairs rows active11 b0w b0wq b0w_scan_active11).1
-private theorem b0wq_eq : pairs rows b0w = b0wq := (scan_valid_pairs rows active11 b0w b0wq b0w_scan_active11).2
-private def b1w : Weights := [(12,19435976306315713),(13,mw7),(14,16984458954856320),(15,10845862380628784),(16,4476690272557664),(17,6830323175758288),(18,132691085584815),(21,mw6)]
-private def b1wq : List (ℤ × Form) := [(19435976306315713,AlphaTerminalEasyFourthRowTable.r12.form),(mw7,AlphaTerminalEasyFourthRowTable.r13.form),(16984458954856320,AlphaTerminalEasyFourthRowTable.r14.form),(10845862380628784,AlphaTerminalEasyFourthRowTable.r15.form),(4476690272557664,AlphaTerminalEasyFourthRowTable.r16.form),(6830323175758288,AlphaTerminalEasyFourthRowTable.r17.form),(132691085584815,AlphaTerminalEasyFourthRowTable.r18.form),(mw6,AlphaTerminalEasyFourthRowTable.r21.form)]
-private theorem b1w_scan_active11 : scanOk active11 rows.toList 0 b1w b1wq = true := by decide +kernel
-private theorem b1w_valid_active11 : valid rows active11 b1w = true := (scan_valid_pairs rows active11 b1w b1wq b1w_scan_active11).1
-private theorem b1wq_eq : pairs rows b1w = b1wq := (scan_valid_pairs rows active11 b1w b1wq b1w_scan_active11).2
+private def b0w : Weights := [(0,529043355361425536),(2,873853793280),(4,-415768548029301600),(5,529547333183706304),(7,11681191173169992),(8,12275482948772256),(9,70087147039019952),(11,-85662068603246608),(12,60624386406820013),(13,46724764692679968),(14,62299686256906624),(15,34449281743907712),(16,11086899397567728),(17,14386338013022128),(18,486716298882083),(21,11681191173169992),(26,48),(27,47562052868428256)]
+private def b0wq : List (ℤ × Form) := [(529043355361425536,AlphaTerminalEasyFourthRowTable.r0.form),(873853793280,AlphaTerminalEasyFourthRowTable.r2.form),(-415768548029301600,AlphaTerminalEasyFourthRowTable.r4.form),(529547333183706304,AlphaTerminalEasyFourthRowTable.r5.form),(11681191173169992,AlphaTerminalEasyFourthRowTable.r7.form),(12275482948772256,AlphaTerminalEasyFourthRowTable.r8.form),(70087147039019952,AlphaTerminalEasyFourthRowTable.r9.form),(-85662068603246608,AlphaTerminalEasyFourthRowTable.r11.form),(60624386406820013,AlphaTerminalEasyFourthRowTable.r12.form),(46724764692679968,AlphaTerminalEasyFourthRowTable.r13.form),(62299686256906624,AlphaTerminalEasyFourthRowTable.r14.form),(34449281743907712,AlphaTerminalEasyFourthRowTable.r15.form),(11086899397567728,AlphaTerminalEasyFourthRowTable.r16.form),(14386338013022128,AlphaTerminalEasyFourthRowTable.r17.form),(486716298882083,AlphaTerminalEasyFourthRowTable.r18.form),(11681191173169992,AlphaTerminalEasyFourthRowTable.r21.form),(48,AlphaTerminalEasyFourthRowTable.r26.form),(47562052868428256,AlphaTerminalEasyFourthRowTable.r27.form)]
+private theorem b0w_scan : scanOk active11 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active11 (b0w ++ (b1w ++ (wb2)))
-    (b0wq ++ (b1wq ++ (wb2q)))
-    43662239010085669560 x hx h (by decide)
-    (by simp only [valid_append, Bool.and_eq_true]; exact ⟨b0w_valid_active11, b1w_valid_active11, wb2_valid_active11⟩)
-    (by simp only [pairs_append, b0wq_eq, b1wq_eq, wb2q_eq])
+  checked_lin2 rows active11 b0w b0wq 107287612609444572872 x hx h (by decide)
+    (scan_valid_pairs rows active11 b0w b0wq b0w_scan).1
+    (scan_valid_pairs rows active11 b0w b0wq b0w_scan).2
     (by decide +kernel)
 end case11
 end terminalEasyFourth
@@ -361,7 +225,7 @@ theorem predicate2 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate2 x) :
   norm_num [r2,Row.Holds,Form.eval,hx]
   unfold Predicate2 at h
   linarith only [h]
-def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (29999 : ℚ))
+def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (32999 : ℚ))
 theorem predicate3 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate3 x) :
     BetaKernel.terminalEasyFourth.Holds x 3 := by
   change r3.Holds x
@@ -466,14 +330,14 @@ theorem predicate17 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate17 x) :
   norm_num [r17,Row.Holds,Form.eval,hx]
   unfold Predicate17 at h
   linarith only [h]
-def Predicate18 (x : ℕ → ℚ) : Prop := (((((31 : ℚ) / (32 : ℚ)) * ((524288 : ℚ) + (((x 18) - (x 19)) / (2 : ℚ)))) - (((3 : ℚ) / (2 : ℚ)) * ((x 17) + (x 19))) - (x 3)) ≤ (((((x 10) / (2 : ℚ)) - ((x 17) + (x 19))) + (((((x 17) + (x 19)) - (((1048576 : ℚ) + (x 13)) - (x 11) - (x 10))) + ((6 : ℚ) * (x 3)) + ((-4 : ℚ) * (x 6))) / (2 : ℚ))) + ((3 : ℚ) * (((((x 17) + (x 19)) - (((1048576 : ℚ) + (x 13)) - (x 11) - (x 10))) + ((6 : ℚ) * (x 3)) + ((-4 : ℚ) * (x 6))) / (2 : ℚ))) + (((x 10) + (x 14)) - ((524288 : ℚ) + (((x 18) - (x 19)) / (2 : ℚ)))) + ((x 15) - ((2 : ℚ) * (x 19))) + ((4 : ℚ) * (x 3))))
+def Predicate18 (x : ℕ → ℚ) : Prop := (((((31 : ℚ) / (32 : ℚ)) * ((524288 : ℚ) + (((x 18) - (x 19)) / (2 : ℚ)))) - (((3 : ℚ) / (2 : ℚ)) * ((x 17) + (x 19))) - (x 3)) ≤ (((((x 10) / (2 : ℚ)) - ((x 17) + (x 19))) + (((((x 17) + (x 19)) - (((1048576 : ℚ) + (x 13)) - (x 11) - (x 10))) + ((6 : ℚ) * (x 3)) + ((-1 : ℚ) * (x 5)) + ((-4 : ℚ) * (x 6))) / (2 : ℚ))) + ((3 : ℚ) * (((((x 17) + (x 19)) - (((1048576 : ℚ) + (x 13)) - (x 11) - (x 10))) + ((6 : ℚ) * (x 3)) + ((-1 : ℚ) * (x 5)) + ((-4 : ℚ) * (x 6))) / (2 : ℚ))) + (((x 10) + (x 14)) - ((524288 : ℚ) + (((x 18) - (x 19)) / (2 : ℚ)))) + ((x 15) - ((2 : ℚ) * (x 19))) + ((4 : ℚ) * (x 3))))
 theorem predicate18 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate18 x) :
     BetaKernel.terminalEasyFourth.Holds x 18 := by
   change r18.Holds x
   norm_num [r18,Row.Holds,Form.eval,hx]
   unfold Predicate18 at h
   linarith only [h]
-def Predicate19 (x : ℕ → ℚ) : Prop := (((356161991 : ℚ) + ((-(214 : ℚ)) * (x 4)) + ((-(214 : ℚ)) * (x 5)) + ((938 : ℚ) * (x 6)) + ((-(214 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate19 (x : ℕ → ℚ) : Prop := (((211413319 : ℚ) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 theorem predicate19 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate19 x) :
     BetaKernel.terminalEasyFourth.Holds x 19 := by
   change r19.Holds x
@@ -494,35 +358,42 @@ theorem predicate21 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate21 x) :
   norm_num [r21,Row.Holds,Form.eval,hx]
   unfold Predicate21 at h
   linarith only [h]
-def Predicate22 (x : ℕ → ℚ) : Prop := (((361404866 : ℚ) + ((-(1 : ℚ)) * (x 2)) + ((-(214 : ℚ)) * (x 4)) + ((-(214 : ℚ)) * (x 5)) + ((938 : ℚ) * (x 6)) + ((-(214 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate22 (x : ℕ → ℚ) : Prop := (((216656194 : ℚ) + ((-(1 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 theorem predicate22 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate22 x) :
     BetaKernel.terminalEasyFourth.Holds x 22 := by
   change r22.Holds x
   norm_num [r22,Row.Holds,Form.eval,hx]
   unfold Predicate22 at h
   linarith only [h]
-def Predicate23 (x : ℕ → ℚ) : Prop := (((-(978644384432373122594 : ℚ)) + ((177531383717975 : ℚ) * (x 2)) + ((487866514646810 : ℚ) * (x 4)) + ((243873668698644 : ℚ) * (x 5)) + ((-(167009307299242 : ℚ)) * (x 6)) + ((3114141268 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate23 (x : ℕ → ℚ) : Prop := (((-(23877947191765590325652 : ℚ)) + ((4330922814895838 : ℚ) * (x 2)) + ((11926129281111996 : ℚ) * (x 4)) + ((5962028001004356 : ℚ) * (x 5)) + ((-(3794857713416986 : ℚ)) * (x 6)) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate23 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate23 x) :
     BetaKernel.terminalEasyFourth.Holds x 23 := by
   change r23.Holds x
   norm_num [r23,Row.Holds,Form.eval,hx]
   unfold Predicate23 at h
   linarith only [h]
-def Predicate24 (x : ℕ → ℚ) : Prop := (((-(978634120250724338544 : ℚ)) + ((177531154110332 : ℚ) * (x 2)) + ((487869227714668 : ℚ) * (x 4)) + ((243876697327468 : ℚ) * (x 5)) + ((-(166948913217032 : ℚ)) * (x 6)) + ((6458172892 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate24 (x : ℕ → ℚ) : Prop := (((-(23877913270984148265738 : ℚ)) + ((4330922377470696 : ℚ) * (x 2)) + ((11926132470788754 : ℚ) * (x 4)) + ((5962031793057234 : ℚ) * (x 5)) + ((-(3794681763687052 : ℚ)) * (x 6)) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate24 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate24 x) :
     BetaKernel.terminalEasyFourth.Holds x 24 := by
   change r24.Holds x
   norm_num [r24,Row.Holds,Form.eval,hx]
   unfold Predicate24 at h
   linarith only [h]
-def Predicate25 (x : ℕ → ℚ) : Prop := (((-(1957288756333226740818 : ℚ)) + ((355062765162607 : ℚ) * (x 2)) + ((975733023046454 : ℚ) * (x 4)) + ((487747334274488 : ℚ) * (x 5)) + ((-(334018612459906 : ℚ)) * (x 6)) + ((6228282536 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate25 (x : ℕ → ℚ) : Prop := (((-(47755894359653189923270 : ℚ)) + ((8661845625460734 : ℚ) * (x 2)) + ((23852258550297830 : ℚ) * (x 4)) + ((11924055996046670 : ℚ) * (x 5)) + ((-(7589715423039108 : ℚ)) * (x 6)) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate25 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate25 x) :
     BetaKernel.terminalEasyFourth.Holds x 25 := by
   change r25.Holds x
   norm_num [r25,Row.Holds,Form.eval,hx]
   unfold Predicate25 at h
   linarith only [h]
-def Predicate26 (x : ℕ → ℚ) : Prop := (((-(1957268227969929172718 : ℚ)) + ((355062305947321 : ℚ) * (x 2)) + ((975738449182170 : ℚ) * (x 4)) + ((487753391532136 : ℚ) * (x 5)) + ((-(333897824295486 : ℚ)) * (x 6)) + ((12916345784 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate27 (x : ℕ → ℚ) : Prop := ((x 5) ≥ (0 : ℚ))
+def Predicate26 (x : ℕ → ℚ) : Prop := (((-(47755826518090305803442 : ℚ)) + ((8661844750610450 : ℚ) * (x 2)) + ((23852264929651346 : ℚ) * (x 4)) + ((11924063580152426 : ℚ) * (x 5)) + ((-(7589363523579240 : ℚ)) * (x 6)) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
+theorem predicate27 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate27 x) :
+    BetaKernel.terminalEasyFourth.Holds x 27 := by
+  change r27.Holds x
+  norm_num [r27,Row.Holds,Form.eval,hx]
+  unfold Predicate27 at h
+  linarith only [h]
 theorem predicate26 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate26 x) :
     BetaKernel.terminalEasyFourth.Holds x 26 := by
   change r26.Holds x
@@ -549,128 +420,141 @@ structure NativeRows (x : ℕ → ℚ) : Prop where
   row16 : Predicate16 x
   row17 : Predicate17 x
   row18 : Predicate18 x
+  row27 : Predicate27 x
 def PriceFailure (x : ℕ → ℚ) : Prop := Predicate19 x ∨ Predicate22 x ∨ Predicate23 x ∨ Predicate24 x ∨ Predicate25 x ∨ Predicate26 x
 def FirstPlaneUpper (x : ℕ → ℚ) : Prop := Predicate20 x ∨ Predicate21 x
 private theorem exclude_case0 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate19 x) (h : Predicate20 x) : False := by
+    (p : Predicate19 x) (h : Predicate20 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case0.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active0,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate19 x hx p
   · exact predicate20 x hx h
+  · exact predicate27 x hx n1
 private theorem exclude_case1 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate19 x) (h : Predicate21 x) : False := by
+    (p : Predicate19 x) (h : Predicate21 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case1.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active1,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate19 x hx p
   · exact predicate21 x hx h
+  · exact predicate27 x hx n1
 private theorem exclude_case2 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate22 x) (h : Predicate20 x) : False := by
+    (p : Predicate22 x) (h : Predicate20 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case2.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active2,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate20 x hx h
   · exact predicate22 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case3 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate22 x) (h : Predicate21 x) : False := by
+    (p : Predicate22 x) (h : Predicate21 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case3.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active3,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate21 x hx h
   · exact predicate22 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case4 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate23 x) (h : Predicate20 x) : False := by
+    (p : Predicate23 x) (h : Predicate20 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case4.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active4,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate20 x hx h
   · exact predicate23 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case5 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate23 x) (h : Predicate21 x) : False := by
+    (p : Predicate23 x) (h : Predicate21 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case5.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active5,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate21 x hx h
   · exact predicate23 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case6 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate24 x) (h : Predicate20 x) : False := by
+    (p : Predicate24 x) (h : Predicate20 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case6.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active6,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate20 x hx h
   · exact predicate24 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case7 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate24 x) (h : Predicate21 x) : False := by
+    (p : Predicate24 x) (h : Predicate21 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case7.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active7,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate21 x hx h
   · exact predicate24 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case8 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate25 x) (h : Predicate20 x) : False := by
+    (p : Predicate25 x) (h : Predicate20 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case8.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active8,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate20 x hx h
   · exact predicate25 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case9 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate25 x) (h : Predicate21 x) : False := by
+    (p : Predicate25 x) (h : Predicate21 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case9.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active9,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate21 x hx h
   · exact predicate25 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case10 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate26 x) (h : Predicate20 x) : False := by
+    (p : Predicate26 x) (h : Predicate20 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case10.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active10,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate20 x hx h
   · exact predicate26 x hx p
+  · exact predicate27 x hx n1
 private theorem exclude_case11 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i)
-    (p : Predicate26 x) (h : Predicate21 x) : False := by
+    (p : Predicate26 x) (h : Predicate21 x) (n1 : Predicate27 x) : False := by
   apply BetaKernel.terminalEasyFourth.case11.infeasible x hx
   intro i active
   simp [BetaKernel.terminalEasyFourth.active11,List.contains_cons] at active
-  rcases active with c | rfl | rfl
+  rcases active with c | rfl | rfl | rfl
   · exact rows i c
   · exact predicate21 x hx h
   · exact predicate26 x hx p
+  · exact predicate27 x hx n1
 theorem exclude_rows (x : ℕ → ℚ) (hx : x 0=1) (source : NativeRows x)
     (rows0 : PriceFailure x) (rows1 : FirstPlaneUpper x) : False := by
   have rows : ∀ i, i<19 → BetaKernel.terminalEasyFourth.Holds x i := by
@@ -698,18 +582,18 @@ theorem exclude_rows (x : ℕ → ℚ) (hx : x 0=1) (source : NativeRows x)
     · exact predicate17 x hx source.row17
     · exact predicate18 x hx source.row18
   rcases rows0 with p|p|p|p|p|p <;> rcases rows1 with h|h
-  · exact exclude_case0 x hx rows p h
-  · exact exclude_case1 x hx rows p h
-  · exact exclude_case2 x hx rows p h
-  · exact exclude_case3 x hx rows p h
-  · exact exclude_case4 x hx rows p h
-  · exact exclude_case5 x hx rows p h
-  · exact exclude_case6 x hx rows p h
-  · exact exclude_case7 x hx rows p h
-  · exact exclude_case8 x hx rows p h
-  · exact exclude_case9 x hx rows p h
-  · exact exclude_case10 x hx rows p h
-  · exact exclude_case11 x hx rows p h
+  · exact exclude_case0 x hx rows p h source.row27
+  · exact exclude_case1 x hx rows p h source.row27
+  · exact exclude_case2 x hx rows p h source.row27
+  · exact exclude_case3 x hx rows p h source.row27
+  · exact exclude_case4 x hx rows p h source.row27
+  · exact exclude_case5 x hx rows p h source.row27
+  · exact exclude_case6 x hx rows p h source.row27
+  · exact exclude_case7 x hx rows p h source.row27
+  · exact exclude_case8 x hx rows p h source.row27
+  · exact exclude_case9 x hx rows p h source.row27
+  · exact exclude_case10 x hx rows p h source.row27
+  · exact exclude_case11 x hx rows p h source.row27
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.terminalEasyFourth
 
 end Merged_BetaKernelAlphaTerminalEasyFourthRows

@@ -84,10 +84,10 @@ theorem j0_signed_degree_links {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fl
   · linarith only [rQ,rL]
 
 theorem native_marked_margin_failure (t n0 n1 n3 E F tax : ℤ)
-    (room₁ : 0≤1201747786-3354*n0-3354*n1-3354*E+184*F-4953*tax)
-    (room₂ : 0≤1201747787-t-3354*n0-3354*n1-3354*E+184*F-4952*tax)
+    (room₁ : 0≤1170598549-3500*n0-3500*n1-3500*E+184*F-4850*tax)
+    (room₂ : 0≤1170598550-t-3500*n0-3500*n1-3500*E+184*F-4849*tax)
     (failure : ¬AffinePass t n0 n1 n3 E F tax) :
-    -343726864050+1363823*t+3062315*n0+1531030*n1-1548125*n3+19*E+1644*F-169801*tax≤0 := by
+    -343890054421+1369897*t+3028826*n0+1514289*n1-1509084*n3+20*E+3045*F-162912*tax≤0 := by
   by_contra! positive
   apply failure
   refine ⟨?_,?_,?_⟩
@@ -101,12 +101,12 @@ theorem actual_marked_margin_failure {u₀ u₁ : I → Fld} {seed : ℕ} {f : B
     (low : LowRepresentative d) (geom : B6407SmallGateOrdinary.Geometry f)
     (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     (S : KerD45Syzygy d.D) (p0 : S.P0=0) (middle : d.D.gj 1≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤20999)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤59999)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
     (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) :
     let D := d.D
-    (-343726864050+1363823*j0Weight D+3062315*(D.n0:ℤ)+1531030*D.n1-1548125*D.n3+
-      19*J0Ledger.exceptionalCount D+1644*J0Ledger.finiteOneCount D-169801*J0Ledger.taxDegree D≤0) := by
+    (-343890054421+1369897*j0Weight D+3028826*(D.n0:ℤ)+1514289*D.n1-1509084*D.n3+
+      20*J0Ledger.exceptionalCount D+3045*J0Ledger.finiteOneCount D-162912*J0Ledger.taxDegree D≤0) := by
   let D := d.D
   have c (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   obtain ⟨c0,c1,_,c3⟩ := B6407GateOrdinary.same_counts d c

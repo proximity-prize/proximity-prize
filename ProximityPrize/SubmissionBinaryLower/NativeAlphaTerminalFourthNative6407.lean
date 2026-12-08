@@ -102,19 +102,19 @@ private noncomputable def fourthBlock (data : A.TerminalData B r) (z : L) : ℕ 
 
 private theorem easy_fourth_budget_nat {x : ℕ→ℚ} (rows : TerminalComparisonRows x)
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
-    (b l : ℕ) (degree : ℤ) (lCoord : x 3=(l:ℚ))
+    (b l n1 : ℕ) (degree : ℤ) (lCoord : x 3=(l:ℚ)) (n1Coord : x 5=(n1:ℚ))
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
-    (denCap : 2*(b:ℚ)≤2*(d:ℚ)-(cost:ℚ)+6*l-4*x 6)
+    (denCap : 2*(b:ℚ)≤2*(d:ℚ)-(cost:ℚ)+6*l-(n1:ℚ)-4*x 6)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*l) :
     (degree:ℚ)≤(31/32:ℚ)*(g:ℚ)-3*d-l := by
   have h := rows.easy_fourth_degree_budget links (b:ℤ) degree oddCap sLower
-    (by simpa only [Int.cast_natCast,lCoord] using denCap)
+    (by simpa only [Int.cast_natCast,lCoord,n1Coord] using denCap)
     (by simpa only [Int.cast_natCast,lCoord] using cleared)
   simpa only [lCoord] using h
 
-private theorem fourth_den_cast (b l n : ℕ) (d c : ℤ)
-    (h : 2*(b:ℤ)≤2*d-c+(6*(l:ℤ)-4*(n:ℤ))) :
-    2*(b:ℚ)≤2*(d:ℚ)-(c:ℚ)+6*(l:ℚ)-4*(n:ℚ) := by
+private theorem fourth_den_cast (b l n1 n : ℕ) (d c : ℤ)
+    (h : 2*(b:ℤ)≤2*d-c+(6*(l:ℤ)-(n1:ℤ)-4*(n:ℤ))) :
+    2*(b:ℚ)≤2*(d:ℚ)-(c:ℚ)+6*(l:ℚ)-(n1:ℚ)-4*(n:ℚ) := by
   have e := Int.cast_le (R:=ℚ).mpr h
   push_cast at e
   linarith only [e]
@@ -132,22 +132,27 @@ private theorem native_fourth_den_cap (data : A.TerminalData B r)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (cap : ∀ i,D.k i≤3) (localRows : TerminalFourthPlaceRows data) :
     2*((ratModel (ext (A.terminalV B))).denom.natDegree:ℚ)≤2*(spatialDegree (A.terminalD B):ℚ)-
-      (spatialDegree (terminalCost s p q r):ℚ)+6*((D.n0+D.n1:ℕ):ℚ)-4*(D.n3:ℚ) := by
+      (spatialDegree (terminalCost s p q r):ℚ)+6*((D.n0+D.n1:ℕ):ℚ)-(D.n1:ℚ)-4*(D.n3:ℚ) := by
   let v := ext (A.terminalV B)
   let u := ext (A.terminalD B)
   let c := ext (terminalCost s p q r)
-  let sites := fourthSupport A B r
-  have sv : terminalSupport v⊆sites := Finset.subset_union_left.trans Finset.subset_union_left
-  have su : terminalSupport u⊆sites := Finset.subset_union_right.trans Finset.subset_union_left
+  let sites := fourthSupport A B r ∪ orderOneSites D
+  have sv : terminalSupport v⊆sites :=
+    (Finset.subset_union_left.trans Finset.subset_union_left).trans Finset.subset_union_left
+  have su : terminalSupport u⊆sites :=
+    (Finset.subset_union_right.trans Finset.subset_union_left).trans Finset.subset_union_left
   have sc : terminalSupport c⊆sites :=
-    Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_right)
-  have st : alphaThreeSites D⊆sites := Finset.subset_union_right.trans Finset.subset_union_right
+    (Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_right)).trans Finset.subset_union_left
+  have st : alphaThreeSites D⊆sites :=
+    (Finset.subset_union_right.trans Finset.subset_union_right).trans Finset.subset_union_left
+  have so : orderOneSites D⊆sites := Finset.subset_union_right
   let l : ℤ := (D.n0+D.n1:ℕ)
   have low := sum_allowance_le D sites
+  have one := sum_one_credit D sites so
   have tri := sum_three_credit D cap sites st
-  let bonus (z : L) := 6*squarePolarAllowance D z-4*alphaThreeCredit D z
-  have bonusCap : (∑ z∈sites,bonus z)≤6*l-4*(D.n3:ℤ) := by
-    simp only [bonus,Finset.sum_sub_distrib,←Finset.mul_sum,tri]
+  let bonus (z : L) := 6*squarePolarAllowance D z-orderOneCredit D z-4*alphaThreeCredit D z
+  have bonusCap : (∑ z∈sites,bonus z)≤6*l-(D.n1:ℤ)-4*(D.n3:ℤ) := by
+    simp only [bonus,Finset.sum_sub_distrib,←Finset.mul_sum,tri,one]
     linarith only [low]
   have den := terminal_den_degree_bound v u c sites sv su sc bonus _ bonusCap
     (fun z _ => localRows.denominator z)
@@ -156,7 +161,7 @@ private theorem native_fourth_den_cap (data : A.TerminalData B r)
   rw [show u=ext (A.terminalD B) by rfl,spatialDegree_extend _ _ data.den_ne,
     show c=ext (terminalCost s p q r) by rfl,spatialDegree_extend _ _ cn] at den
 
-  exact fourth_den_cast (ratModel v).denom.natDegree (D.n0+D.n1) D.n3
+  exact fourth_den_cast (ratModel v).denom.natDegree (D.n0+D.n1) D.n1 D.n3
     (spatialDegree (A.terminalD B)) (spatialDegree (terminalCost s p q r)) den
 
 private theorem native_fourth_cleared_cap (data : A.TerminalData B r) :
@@ -196,6 +201,7 @@ private theorem native_fourth_degree_budget (data : A.TerminalData B r)
   have lcast : (terminalCoordinates A B r) 3=((D.n0+D.n1:ℕ):ℚ) := by
     change (((D.n0+D.n1:ℕ):ℤ):ℚ)=((D.n0+D.n1:ℕ):ℚ)
     exact Int.cast_natCast _
+  have n1cast : (terminalCoordinates A B r) 5=(D.n1:ℚ) := rfl
   have b₁ : 2*(terminalCoordinates A B r) 18+1≤(terminalCoordinates A B r) 15 := by
     change 2*(spatialDegree (rationalOdd A.layer.next):ℚ)+1≤(spatialDegree A.layer.next:ℚ)
     exact fourth_odd_cast _ _ (rationalOdd_spatial_cap _ A.nextOdd_ne)
@@ -203,8 +209,8 @@ private theorem native_fourth_degree_budget (data : A.TerminalData B r)
       3*(terminalCoordinates A B r) 4≤(spatialDegree data.S:ℚ) := by
     change 4*(D.n3:ℚ)-2*(D.n1:ℚ)-3*(D.n0:ℚ)≤_
     exact fourth_S_cast D.n3 D.n1 D.n0 _ sBound
-  exact easy_fourth_budget_nat rows box vDen.natDegree (D.n0+D.n1)
-    (spatialDegree (terminalFourthCleared data)) lcast b₁ b₂ (native_fourth_den_cap data p0 bn qn q2 r2 cap localRows)
+  exact easy_fourth_budget_nat rows box vDen.natDegree (D.n0+D.n1) D.n1
+    (spatialDegree (terminalFourthCleared data)) lcast n1cast b₁ b₂ (native_fourth_den_cap data p0 bn qn q2 r2 cap localRows)
       (native_fourth_cleared_cap data)
 
 theorem native_terminal_easy_fourth (data : A.TerminalData B r)

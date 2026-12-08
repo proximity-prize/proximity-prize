@@ -88,9 +88,9 @@ private theorem counts_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁
   exact profile_count_ext (classCount f) (nativeProfile d tau) eq0 eq1 eq2 eq3 eq4 eq5
 
 private theorem cast_cap (b m boost n : ℕ)
-    (nz : 1≤2*(b*1482349+m+boost*n)) :
-    ((2*(b*1482349+m+boost*n)-1:ℕ):ℤ)=
-      2*((b:ℤ)*1482349+m+(boost:ℤ)*n)-1 := by
+    (nz : 1≤2*(b*1482269+m+boost*n)) :
+    ((2*(b*1482269+m+boost*n)-1:ℕ):ℤ)=
+      2*((b:ℤ)*1482269+m+(boost:ℤ)*n)-1 := by
   rw [Nat.cast_sub nz]
   push_cast
   rfl
@@ -128,8 +128,8 @@ private theorem class_missed {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model
     (∑ i,missed p f i)=∑ c,classCount f c*classMiss p c :=
   (reclassify_missed p f cap).trans (sum_class_nat f (classMiss p))
 
-private theorem spatialCap_cast_positive (b m boost n : ℕ) (hb : 1≤b*1482349) :
-    ((2*(b*1482349+m+boost*n)-1:ℕ):ℤ)=2*((b:ℤ)*1482349+m+(boost:ℤ)*n)-1 := by
+private theorem spatialCap_cast_positive (b m boost n : ℕ) (hb : 1≤b*1482269) :
+    ((2*(b*1482269+m+boost*n)-1:ℕ):ℤ)=2*((b:ℤ)*1482269+m+(boost:ℤ)*n)-1 := by
   apply cast_cap
   omega
 
@@ -147,15 +147,15 @@ private theorem width_native (tag : Bool) {u₀ u₁ : I→K} {q : ℕ} (f : Mod
   let p := selectedPlan tag
   let m := ∑ i,missed p f i
   let n := (three f).card
-  have base : 1≤p.base*1482349 := by cases tag <;> decide
+  have base : 1≤p.base*1482269 := by cases tag <;> decide
   have castMiss : (m:ℤ)=∑ c,(classCount f c:ℤ)*classMiss p c :=
     (congrArg Int.ofNat (class_missed p f cap)).trans (cast_sum_six (classCount f) (classMiss p))
   have th' : (n:ℤ)=(classCount f 5:ℤ) := congrArg Int.ofNat (three_count f cap)
-  let form (v cnt : ℤ) := 2*((p.base:ℤ)*1482349+v+((p.b:ℤ)+p.boost)*cnt)-1
+  let form (v cnt : ℤ) := 2*((p.base:ℤ)*1482269+v+((p.b:ℤ)+p.boost)*cnt)-1
   calc
     (spatialCap p f:ℤ)=form m n := by
       have h := spatialCap_cast_positive p.base m (p.b+p.boost) n base
-      exact h.trans (congrArg (fun l : ℤ => 2*((p.base:ℤ)*1482349+m+l*n)-1)
+      exact h.trans (congrArg (fun l : ℤ => 2*((p.base:ℤ)*1482269+m+l*n)-1)
         (Nat.cast_add p.b p.boost))
     _ = planWidth tag (fun c => classCount f c) := congrArg₂ form castMiss th'
 
@@ -174,14 +174,14 @@ private theorem seed_rooms (tag : Bool) (q H h : ℕ) (hq : q=1 ∨ q=2)
   rcases hq with rfl|rfl <;> cases tag <;> norm_num [selectedPlan,plan13,plan16] at * <;> omega
 
 private theorem local_seed_rooms (tag : Bool) (q H m k : ℕ) (hq : q=1 ∨ q=2)
-    (hi : H≤106*q) (mv : m≤5000) :
+    (hi : H≤106*q) (mv : m≤12000) :
     let p := selectedPlan tag
     q*(p.s+2*m)≤q*p.seed+1 ∧ q*(p.s-1+2*(m-k))≤q*p.seed-H+1 := by
   have mm := Nat.sub_le m k
   rcases hq with rfl|rfl <;> cases tag <;> norm_num [selectedPlan,plan13,plan16] at * <;> omega
 
 private theorem primary_bound (tag : Bool) {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) :
-    primary (selectedPlan tag) f i≤5000 := by
+    primary (selectedPlan tag) f i≤12000 := by
   cases tag <;> unfold primary missed <;> split_ifs <;> decide
 
 private theorem rectangle_direct (w W s q T J tau h : ℕ) (a : ℤ) (hw : 1≤w) (hs : 0<s) :
@@ -193,40 +193,27 @@ private theorem source_eq (tag : Bool) (q h W tau : ℕ) :
     let p := selectedPlan tag
     rectangleDimension 1048575 W p.s q (q*p.seed) p.J tau h 1=
       momentFormula (sourceMoments tag) W ((q:ℤ)*p.seed) q h tau 1 := by
-  cases tag
-  · change rectangleDimension 1048575 W 521 q (q*76544720) 5642 tau h 1 =
-      momentFormula (sourceMoments false) W ((q:ℤ)*76544720) q h tau 1
-    have ht : ((q*76544720:ℕ):ℤ)=(q:ℤ)*76544720 := by push_cast <;> rfl
+  cases tag <;>
+  · change rectangleDimension 1048575 W 2760 q (q*979000000) 24735 tau h 1 =
+      momentFormula (sourceMoments _) W ((q:ℤ)*979000000) q h tau 1
+    have ht : ((q*979000000:ℕ):ℤ)=(q:ℤ)*979000000 := by push_cast <;> rfl
     rw [←ht]
-    exact (rectangle_direct 1048575 W 521 q (q*76544720) 5642 tau h 1 (by decide) (by decide)).trans
-      (congrArg (fun a => momentFormula a W (q*76544720:ℕ) q h tau 1) source_13)
-  · change rectangleDimension 1048575 W 765 q (q*65485680) 5966 tau h 1 =
-      momentFormula (sourceMoments true) W ((q:ℤ)*65485680) q h tau 1
-    have ht : ((q*65485680:ℕ):ℤ)=(q:ℤ)*65485680 := by push_cast <;> rfl
-    rw [←ht]
-    exact (rectangle_direct 1048575 W 765 q (q*65485680) 5966 tau h 1 (by decide) (by decide)).trans
-      (congrArg (fun a => momentFormula a W (q*65485680:ℕ) q h tau 1) source_16)
+    exact (rectangle_direct 1048575 W 2760 q (q*979000000) 24735 tau h 1 (by decide) (by decide)).trans
+      (congrArg (fun a => momentFormula a W (q*979000000:ℕ) q h tau 1) source_13)
 
 private theorem cofactor_eq (tag : Bool) (q H h W WF tau : ℕ)
     (hWF : WF≤W) (hH : H≤q*(selectedPlan tag).seed) :
     let p := selectedPlan tag
     rectangleDimension 1048575 (W-WF) (p.s-1) q (q*p.seed-H) (p.J-4) tau h 2=
       momentFormula (cofactorMoments tag) ((W:ℤ)-WF) ((q:ℤ)*p.seed-H) q h tau 2 := by
-  cases tag
-  · change H≤q*76544720 at hH
-    change rectangleDimension 1048575 (W-WF) 520 q (q*76544720-H) 5638 tau h 2 =
-      momentFormula (cofactorMoments false) ((W:ℤ)-WF) ((q:ℤ)*76544720-H) q h tau 2
-    have ht : (((q*76544720-H:ℕ):ℤ))=(q:ℤ)*76544720-H := by rw [Nat.cast_sub hH]; push_cast <;> rfl
+  cases tag <;>
+  · change H≤q*979000000 at hH
+    change rectangleDimension 1048575 (W-WF) 2759 q (q*979000000-H) 24731 tau h 2 =
+      momentFormula (cofactorMoments _) ((W:ℤ)-WF) ((q:ℤ)*979000000-H) q h tau 2
+    have ht : (((q*979000000-H:ℕ):ℤ))=(q:ℤ)*979000000-H := by rw [Nat.cast_sub hH]; push_cast <;> rfl
     rw [←Nat.cast_sub hWF,←ht]
-    exact (rectangle_direct 1048575 (W-WF) 520 q (q*76544720-H) 5638 tau h 2 (by decide) (by decide)).trans
-      (congrArg (fun a => momentFormula a (W-WF:ℕ) (q*76544720-H:ℕ) q h tau 2) cofactor_13)
-  · change H≤q*65485680 at hH
-    change rectangleDimension 1048575 (W-WF) 764 q (q*65485680-H) 5962 tau h 2 =
-      momentFormula (cofactorMoments true) ((W:ℤ)-WF) ((q:ℤ)*65485680-H) q h tau 2
-    have ht : (((q*65485680-H:ℕ):ℤ))=(q:ℤ)*65485680-H := by rw [Nat.cast_sub hH]; push_cast <;> rfl
-    rw [←Nat.cast_sub hWF,←ht]
-    exact (rectangle_direct 1048575 (W-WF) 764 q (q*65485680-H) 5962 tau h 2 (by decide) (by decide)).trans
-      (congrArg (fun a => momentFormula a (W-WF:ℕ) (q*65485680-H:ℕ) q h tau 2) cofactor_16)
+    exact (rectangle_direct 1048575 (W-WF) 2759 q (q*979000000-H) 24731 tau h 2 (by decide) (by decide)).trans
+      (congrArg (fun a => momentFormula a (W-WF:ℕ) (q*979000000-H:ℕ) q h tau 2) cofactor_13)
 
 private theorem fit_from_bounds
     (aRows aCols rRows eRows eCols cof src : ℕ) (rs rc debt : ℤ)

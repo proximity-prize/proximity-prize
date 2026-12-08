@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKernelPureRegularRows
-import ProximityPrize.SubmissionBinaryLower.BetaKernelPureShearPhysical
+import ProximityPrize.SubmissionBinaryLower.BetaKernelPurePhysical
 import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareLow6407
 set_option Elab.async false
 
@@ -31,6 +31,26 @@ private theorem scalar {D : KerD45Data} (S : KerD45Syzygy D) (kd : KerD45KData S
 private theorem native_table_complete : ∀ i : Fin 9, i.val ∈ Set.range realizedIndex := by
   intro i
   fin_cases i <;> change ∃ j, realizedIndex j = _ <;> decide +kernel
+
+theorem unmarked_alphabet_charge {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
+    {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
+    (low : LowRepresentative d) (window : ResidualWindow f) :
+    B6407H16Total.nativeExceptional d.D+3*d.D.n3≤32999 := by
+  have e : B6407H16Total.nativeExceptional d.D=(B6407LabelAlphabet.exceptions f).card := by
+    unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
+    apply congrArg Finset.card
+    ext i
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and,d.orders,d.slopeFibre]
+  have n : d.D.n3=(B6407LabelAlphabet.forced f).card := by
+    unfold KerD45Data.n3 B6407LabelAlphabet.forced
+    apply congrArg Finset.card
+    ext i
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
+    have cap := low.orderCap i
+    omega
+  have take := window.charge
+  unfold B6407LabelAlphabet.charge at take
+  omega
 
 /-- The regular-only j19900 and total-degree tickets cover the actual
 pure-square geometry without the mixed marker ceilings. -/
@@ -196,8 +216,8 @@ theorem exclude_physical {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u�
   · apply predicate20 x x0
     unfold Predicate20
     rw [v 6 (by decide) (by decide),v 5 (by decide) (by decide)]
-    change (B6407H16Total.nativeExceptional D : ℚ)+3*D.n3≤29999
-    exact_mod_cast pureShear.unmarked_alphabet_charge d low window
+    change (B6407H16Total.nativeExceptional D : ℚ)+3*D.n3≤32999
+    exact_mod_cast unmarked_alphabet_charge d low window
   · apply predicate21 x x0
     unfold Predicate21
     rw [v 7 (by decide) (by decide),v 3 (by decide) (by decide),v 4 (by decide) (by decide)]

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
 import ProximityPrize.SubmissionBinaryLower.ExteriorLocator6407
-import ProximityPrize.SubmissionBinaryLower.GradedShearWideLabels6407
+import ProximityPrize.SubmissionBinaryLower.LabelAlphabet6407
+import ProximityPrize.SubmissionBinaryLower.GradedShearLabels6407
 import ProximityPrize.SubmissionBinaryLower.ExteriorNativeContent6407
 import ProximityPrize.SubmissionBinaryLower.UniformNative6407
 set_option Elab.async false
@@ -256,7 +257,7 @@ noncomputable def retained_data {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u�
 theorem content_degree_of_witness (D : KerD45Data) (uniform : ∀ i,D.k i=2)
     (e : K[X]) (en : e≠0) (dv : e∣D.f1.eval D.P)
     (regular : ∀ i,e.eval (BinaryIRSProfile.domain i)≠0) :
-    e.natDegree+3*1482349≤D.W_F-wY+1 := by
+    e.natDegree+3*1482269≤D.W_F-wY+1 := by
   let ell (i : I) := (X-C (BinaryIRSProfile.domain i))^3
   have cp (i : I) : IsCoprime e (ell i) := by
     have c : IsCoprime (X-C (BinaryIRSProfile.domain i)) e :=
@@ -280,7 +281,7 @@ theorem content_degree_of_witness (D : KerD45Data) (uniform : ∀ i,D.k i=2)
   simp only [ell,natDegree_pow,natDegree_X_sub_C,mul_one,Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at d
   have w := D.natDegree_f1_eval_P_le
   have m := D.hAz_card
-  change 1482349≤D.Az.card at m
+  change 1482269≤D.Az.card at m
   omega
 
 attribute [local irreducible] retained_data
@@ -295,7 +296,7 @@ theorem retained_content_bound {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u�
     (res : resultant (evalZBiPoly (f.F.coeff 0) z) (evalZBiPoly (f.F.coeff 1) z) 5 4≠0)
     (e : K[X][X]) (ea : e∣(f.F.coeff 1).coeff 4) (ec : e∣(f.F.coeff 1).coeff 0)
     (lead : e.leadingCoeff.eval z≠0) :
-    5504993≤f.WF ∧ e.natDegree+3*1482349≤f.WF-wY+1 := by
+    5504993≤f.WF ∧ e.natDegree+3*1482269≤f.WF-wY+1 := by
   let j := evalRingHom z
   let a := ((f.F.coeff 1).coeff 4).map j
   let c := ((f.F.coeff 1).coeff 0).map j
@@ -372,7 +373,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 theorem few_or_reduced {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (lo : 5242874≤f.WF) (hi : f.WF≤5512419) (seed : wYZ q f.F≤1755)
+    (lo : 5242874≤f.WF) (hi : f.WF≤5512419) (seed : wYZ q f.F≤1902)
     (height : mixed q f.F≤106*q) (mid : ZeroMiddle f) (uniform : ∀ i,f.k i=2)
     (regular : ∀ i,evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
@@ -382,13 +383,13 @@ theorem few_or_reduced {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Mod
     (fit : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) :
     S.card≤500000000 ∨
       (5504993≤f.WF ∧ ∃ d : K[X][X],IsReduced ((f.F.coeff 1).coeff 4) d ∧
-        3*d.natDegree≤f.WF-(5*wY-1)+2*(f.WF-wY+1-3*1482349)) := by
+        3*d.natDegree≤f.WF-(5*wY-1)+2*(f.WF-wY+1-3*1482269)) := by
   classical
   obtain ⟨d,e,red,en,ea,ec,db⟩ := native_reduced_bound f hi mid uniform regular
   let a := (f.F.coeff 1).coeff 4
-  have aSeed : seedDegree a≤1755 :=
+  have aSeed : seedDegree a≤1902 :=
     (seedDegree_le _ _).mpr (fun i => natDegree_Z_le_of_wYZ seed 1 4 i)
-  have eSeed : seedDegree e≤1755 := by
+  have eSeed : seedDegree e≤1902 := by
     obtain ⟨v,hv⟩ := ea
     change a=e*v at hv
     have an : a≠0 := by
@@ -403,7 +404,7 @@ theorem few_or_reduced {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Mod
     rw [hv,seedDegree_mul en vn] at aSeed
     omega
   let L := e.leadingCoeff.roots.toFinset
-  have lcap : L.card≤1755 := (Multiset.toFinset_card_le _).trans
+  have lcap : L.card≤1902 := (Multiset.toFinset_card_le _).trans
     ((card_roots' _).trans (by rw [←coeff_natDegree]; exact (seedDegree_le _ _).mp eSeed _))
   have eh (z : K) (hz : z∉L) : e.leadingCoeff.eval z≠0 :=
     fun h => hz (Multiset.mem_toFinset.mpr ((mem_roots (leadingCoeff_ne_zero.mpr en)).mpr h))
@@ -419,13 +420,13 @@ theorem few_or_reduced {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Mod
   obtain ⟨_,_,related⟩ := resY_f0_f1_ne_zero_of_irred_deg1 f.F f.lifted f.slope (by rw [f.quartic]; decide)
   rw [f.quartic] at related
   have own : res≠0 := resultant_54_ne_zero (f.degree 0) f.quartic n1 related
-  have h0 : ∀ j a,((f0.coeff j).coeff a).natDegree≤1755 :=
+  have h0 : ∀ j a,((f0.coeff j).coeff a).natDegree≤1902 :=
     fun j a => natDegree_Z_le_of_wYZ seed 0 j a
-  have h1 : ∀ j a,((f1.coeff j).coeff a).natDegree≤1755 :=
+  have h1 : ∀ j a,((f1.coeff j).coeff a).natDegree≤1902 :=
     fun j a => natDegree_Z_le_of_wYZ seed 1 j a
   let D := S.filter fun z => res.map (evalRingHom z)=0
-  have rc : D.card≤9*1755 :=
-    card_evalZ_poly_eq_zero_le res own (degZ_resultant_biPoly_le f0 f1 5 4 1755 h0 h1) S
+  have rc : D.card≤9*1902 :=
+    card_evalZ_poly_eq_zero_le res own (degZ_resultant_biPoly_le f0 f1 5 4 1902 h0 h1) S
   by_cases existsSeed : ∃ z∈S,z∉E ∧ z∉L ∧ z∉D
   · obtain ⟨z,hz,hE,hL,hD⟩ := existsSeed
     have hr : res.map (evalRingHom z)≠0 := fun e => hD (Finset.mem_filter.mpr ⟨hz,e⟩)
@@ -450,31 +451,6 @@ theorem few_or_reduced {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Mod
     have split := Finset.card_union_le E L
     rw [Finset.card_univ,BinaryLargeGap.index_card,show N=2097152 from rfl] at esize
     rcases hq with rfl|rfl <;> omega
-
-/-- Uniform regular zero-middle factors above the stress weight, where the
-existing exact seed-graded ticket pays the reduced denominator. -/
-def Covered {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
-  ZeroMiddle f ∧ 5510000≤f.WF ∧ (∀ i,f.k i=2) ∧
-    ∀ i,evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0
-
-theorem labels_of_covered {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (seed : wYZ q f.F≤1755) (ht : mixed q f.F<106*q) (kind : Covered f)
-    (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
-    (pd : ∀ z∈S,(P z).natDegree≤wY)
-    (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (pa : ∀ z∈S,A≤(Az z).card)
-    (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) : S.card≤q*6000000000000000000 := by
-  obtain ⟨mid,wt,two,reg⟩ := kind
-  by_cases high : 5512420≤f.WF
-  · exact B6407TotalDegreeMixedLabel.labels_of_covered hq f ht ⟨high,two⟩ S P Az pd van pa agree bad
-  have low : 5242874≤f.WF := by omega
-  have upper : f.WF≤5512419 := by omega
-  rcases few_or_reduced hq f low upper seed ht.le mid two reg S P Az pd van pa
-    (fun z hz i hi => (agree z hz i).mp hi) with small | ⟨_,d,red,bound⟩
-  · exact small.trans (by rcases hq with rfl|rfl <;> decide +kernel)
-  · have ds : d.natDegree≤200878 := by have w : wY=1048575 := rfl; omega
-    exact labels_of_wide_covered hq f ht ⟨wt,two,reg,d,red,ds⟩ S P Az pd van pa agree bad
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
 
