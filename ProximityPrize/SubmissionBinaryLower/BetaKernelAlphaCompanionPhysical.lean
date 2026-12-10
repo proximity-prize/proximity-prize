@@ -28,7 +28,7 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
     (low : LowRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6409 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433613)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -93,9 +93,9 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
     omega
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
-  have width6409 := nonzeroSquare.native_plane6409 n low plane6409
-  have widthI : t+2*l<433613 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<433613 at width6409
+  have width6410 := nonzeroSquare.native_plane6410 n low plane6410
+  have widthI : t+2*l<433533 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<433533 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -216,7 +216,7 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
   have base2 : alphaNonzeroCross.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
   have base3 : alphaNonzeroCross.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
   have base4 : alphaNonzeroCross.Predicate4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤36773
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤40659
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
   have base5 : alphaNonzeroCross.Predicate5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874
@@ -225,7 +225,7 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
     ring
   have base6 : alphaNonzeroCross.Predicate6 x := by change (l:ℚ)=(D.n0:ℚ)+D.n1; simp [l]
   have base7 : alphaNonzeroCross.Predicate7 x := by
-    change (t:ℚ)+2*(l:ℚ)<433613
+    change (t:ℚ)+2*(l:ℚ)<433533
     exact_mod_cast widthI
   have base8 : alphaNonzeroCross.Predicate8 x := by change (a:ℚ)≤(t:ℚ); exact_mod_cast aCap
   have base9 : alphaNonzeroCross.Predicate9 x := by change (h:ℚ)+2≤(t:ℚ); exact_mod_cast hCap
@@ -314,8 +314,13 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
       change 2*((1048576+(φ:ℚ))-(e:ℚ))+2*(pole:ℚ)≤
         4*(k:ℚ)+(dp:ℚ)+(d₂:ℚ)+14*(l:ℚ)+(-16)*(D.n3:ℚ)
       linarith only [qH]
+    have P18 : alphaNonzeroCross.Predicate31 x := by
+      change 2*(dp:ℚ)+(d₁:ℚ)+1≤(a:ℚ)+(h:ℚ)
+      have hb := A.first_cross_degree bn Pzero
+      have intH : 2*dp+d₁+1≤a+h := by unfold a h dp d₁; linarith only [hb]
+      exact_mod_cast intH
     have source : alphaNonzeroCross.NativeRows x := ⟨base0,base1,base2,base3,base4,base5,base6,base7,
-      base8,base9,base10,base11,base12,base13,base14,base15,P16,P17⟩
+      base8,base9,base10,base11,base12,base13,base14,base15,P16,P17,P18⟩
     have plane : alphaNonzeroCross.FirstPlaneUpper x := by
       have lim := A.first_plane_degree_cap bn qn Pzero Rn p2 q2 width On
       rcases lim with lim|lim

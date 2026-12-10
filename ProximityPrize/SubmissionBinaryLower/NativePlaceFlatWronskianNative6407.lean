@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceFlatWronskianRatio6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceFlatWronskianLocal6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPolarMass6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 import ProximityPrize.SubmissionBinaryLower.HighThreeProfile6407
 set_option Elab.async false
 
@@ -462,6 +464,85 @@ theorem native_flat_wronskian_pole_budget_tight {D : KerD45Data} (S : KerD45Syzy
   have lo := sum_allowance_le D U
   refine ⟨(native_flat_wronskian_pole_budget S bn p q r qn p2 q2 r2 On qFlat productFlat R T norm cap).1,?_⟩
   change 2*((ratModel J).denom.natDegree:ℤ)+2*(D.n3:ℤ)≤_
+  omega
+
+theorem native_flat_wronskian_combined_budget {D : KerD45Data} (S : KerD45Syzygy D)
+    (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (On : rationalOdd (nativeBetaCoefficient D)≠0)
+    (qFlat : q.derivative=0) (productFlat : nativeDifferentiatedProduct D q=0)
+    (R T : E) (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774) :
+    2097152+spatialDegree (rationalOdd (nativeBetaCoefficient D))+2*(D.n3:ℤ)≤
+      2*spatialDegree (planeMap q*nativeShiftedQuotient S q r)+
+      2*spatialDegree (nativeDeterminantValue p q r)+
+      8*((D.n0+D.n1:ℕ):ℤ) := by
+  let O := ext (rationalOdd (nativeBetaCoefficient D))
+  let J := ext (nativePolarQuotient S p q)
+  let k := ext (nativeDeterminantValue p q r)
+  let U := ext (nativeShiftedQuotient S q r)
+  let sup (u : G) : Finset L := (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
+  let A := (sup k∪sup U)∪(sup O∪flatThreeSites D)
+  have kN := native_determinant_nonzero S p q r p2 q2 r2
+  have uN := native_shifted_quotient_nonzero S p0 q r q2 r2
+  have row (x : L) (_ : x∈A) :
+      2*flatThreeCredit D x-8*squarePolarAllowance D x≤2*ord x k+2*ord x U+ord x O := by
+    have hcomp := (native_general_companion_places S p0 bn p q r qn p2 q2 r2 R T Tn norm cap x).1
+    have hflat := native_flat_wronskian_place_tight S bn p q r qn p2 q2 r2 On qFlat productFlat R T norm cap x
+    have ho0 := (native_flat_wronskian_place S bn p q r qn p2 q2 r2 On qFlat productFlat R T norm cap x).1
+    change -4*squarePolarAllowance D x≤ord x k+max 0 (-ord x J)+ord x U at hcomp
+    change 2*max 0 (-ord x J)+2*flatThreeCredit D x≤ord x O+2*squarePolarAllowance D x at hflat
+    change 0≤ord x O at ho0
+    by_cases hlow : x∈squarePolarLowNodes D
+    · have hl1 : squarePolarAllowance D x=1 := by unfold squarePolarAllowance; exact if_pos hlow
+      have h30 : flatThreeCredit D x=0 := by
+        unfold flatThreeCredit
+        apply if_neg
+        intro h3
+        obtain ⟨i,hi,ix⟩ := Finset.mem_map.mp h3
+        obtain ⟨j,hj,jx⟩ := Finset.mem_map.mp hlow
+        have ij := BinaryIRSProfile.domain.injective ((jK).injective (ix.trans jx.symm))
+        have hki : D.k i=3 := (Finset.mem_filter.mp hi).2
+        have hkj : D.k j<2 := (Finset.mem_filter.mp hj).2
+        rw [ij] at hki
+        omega
+      by_cases jneg : ord x J<0
+      · have hneg := native_general_companion_place_low_neg_J S p0 p q r qn p2 q2 r2 x hl1 jneg
+        change -3≤ord x k+(-ord x J)+ord x U at hneg
+        rw [hl1,h30] at hflat ⊢
+        rw [max_eq_right (by omega)] at hflat
+        omega
+      · rw [hl1] at hcomp
+        rw [hl1,h30]
+        rw [max_eq_left (by omega)] at hcomp
+        omega
+    · have hl0 : squarePolarAllowance D x=0 := by unfold squarePolarAllowance; exact if_neg hlow
+      rw [hl0] at hcomp hflat ⊢
+      omega
+  have bound := Finset.sum_le_sum row
+  have cK : sup k⊆A := Finset.subset_union_left.trans Finset.subset_union_left
+  have cU : sup U⊆A := Finset.subset_union_right.trans Finset.subset_union_left
+  have cO : sup O⊆A := Finset.subset_union_left.trans Finset.subset_union_right
+  have cT : flatThreeSites D⊆A := Finset.subset_union_right.trans Finset.subset_union_right
+  have ks : (∑ x∈A,ord x k)=spatialDegree (nativeDeterminantValue p q r) := by
+    rw [sum_ord_eq_intDegree k A (Finset.subset_union_left.trans cK) (Finset.subset_union_right.trans cK)]
+    exact spatialDegree_extend jK _ kN
+  have us : (∑ x∈A,ord x U)=spatialDegree (nativeShiftedQuotient S q r) := by
+    rw [sum_ord_eq_intDegree U A (Finset.subset_union_left.trans cU) (Finset.subset_union_right.trans cU)]
+    exact spatialDegree_extend jK _ uN
+  have os : (∑ x∈A,ord x O)=spatialDegree (rationalOdd (nativeBetaCoefficient D)) := by
+    rw [sum_ord_eq_intDegree O A (Finset.subset_union_left.trans cO) (Finset.subset_union_right.trans cO)]
+    exact spatialDegree_extend jK _ On
+  have ts : (∑ x∈A,flatThreeCredit D x)=(D.n3:ℤ) := by
+    unfold flatThreeCredit
+    rw [Finset.sum_boole,Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr cT,flatThreeSites_card D cap]
+  have lo := sum_allowance_le D A
+  simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,ks,us,os,ts] at bound
+  have eqU : spatialDegree (planeMap q*nativeShiftedQuotient S q r)=
+      1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))+spatialDegree (nativeShiftedQuotient S q r) := by
+    rw [spatialDegree_mul (nz _ qn) uN,spatialDegree_algebraMap,native_nonsquare_q_degree bn q qn q2 width On]
   omega
 
 

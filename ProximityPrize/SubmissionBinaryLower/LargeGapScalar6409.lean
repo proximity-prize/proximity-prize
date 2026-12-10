@@ -1,2 +1,0 @@
-import ProximityPrize.SubmissionBinaryLower.LargeGapScalar6409_Band1
-import ProximityPrize.SubmissionBinaryLower.LargeGapScalar6409_Band2

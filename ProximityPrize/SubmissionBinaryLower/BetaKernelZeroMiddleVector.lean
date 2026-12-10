@@ -10,17 +10,17 @@ open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped BigOperators
+open scoped BigOperators Classical
 set_option Elab.async false
 set_option maxHeartbeats 3600000
-set_option maxRecDepth 4600
+set_option maxRecDepth 12000
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 
 namespace B6407Table4NonK
 
-private theorem step0B_bound2_zm6409
+private theorem step0B_bound2_zm6410
     (n0 m1 e1 e2 erem d2 L nu a1 g b rF c : ℕ)
     (hL : L % 2 = 0) (hn0 : n0 ≤ 1) (hm1 : m1 ≤ 1) (he1 : e1 ≤ 1) (he2 : e2 ≤ 1)
     (hd2 : d2 ≤ 1) (hnu : nu ≤ 1) (hb : b ≤ 1)
@@ -47,49 +47,85 @@ private theorem step0B_bound2_zm6409
       let t1 := 8 * a1 + 8 * d2 + 3 * m0 + 2 * m1 + vc0
       let t3 := 3 * nu + rF
       let t4 := 4 * d2 + 3 * m0 + 2 * m1 + c
-      t4 > t3 → t1 ≤ t3) :
-    (c : ℤ) - rF ≤ n0 - m1 + 4 * e1 + 5 * e2 + 3 * erem + 2 * L - d2 := by
+      t4 > t3 → t1 ≤ t3)
+    (hext_simple : nu = 0 → c = 1 → (1 ≤ a1 ∨ 1 ≤ d2) → 5 ≤ rF) :
+    ((c : ℤ) - rF + 3 * ((if (nu = 0 ∨ e2 = 1) ∧ c = 1 then (1 : ℕ) else 0) : ℤ) ≤
+      n0 - m1 + 4 * e1 + 5 * e2 + 3 * erem + 2 * L - d2) ∧
+    ((if c = 1 then (1 : ℕ) else 0) ≤
+      (if (nu = 0 ∨ e2 = 1) ∧ c = 1 then (1 : ℕ) else 0) + n0 + e1 + L / 2 + erem + d2) := by
   rcases hpt with ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ |
                   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ |
                   ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩
-  · by_cases h : 1 ≤ a1 ∨ 1 ≤ d2
-    · have htr := htri h
-      simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
-      omega
-    · omega
-  · by_cases h : 1 ≤ a1 ∨ 1 ≤ d2
-    · have htr := htri h
-      simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
-      omega
-    · omega
-  · by_cases hd : d2 = 0
-    · have ha0 := hirr_a1 (Or.inl rfl) hd
-      by_cases he : erem = 0
-      · have hc0 := hk1_c0 rfl hd he; omega
-      · omega
-    · have htr := htri (Or.inr (by omega))
-      simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
-      omega
-  · by_cases h : 1 ≤ a1 ∨ 1 ≤ d2
-    · have htr := htri h
-      simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
-      omega
-    · omega
-  · have hrF := hrF_k2hit rfl rfl rfl rfl rfl
-    by_cases hd : d2 = 0
-    · have ha0 := hirr_a1 (Or.inr ⟨rfl, rfl, rfl, rfl, rfl⟩) hd; omega
-    · have htr := htri (Or.inr (by omega))
-      simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
-      omega
-  · have hrF := hrF_k2mis rfl
+  · constructor
+    · by_cases hc1 : c = 1
+      · rw [if_pos ⟨Or.inl rfl, hc1⟩]
+        by_cases h : 1 ≤ a1 ∨ 1 ≤ d2
+        · have h5 := hext_simple rfl hc1 h; omega
+        · rw [hc1] at hode_raw; omega
+      · rw [if_neg (by omega : ¬((0 = 0 ∨ 0 = 1) ∧ c = 1))]
+        by_cases h : 1 ≤ a1 ∨ 1 ≤ d2
+        · have htr := htri h
+          simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
+          omega
+        · omega
+    · by_cases hc1 : c = 1
+      · rw [if_pos hc1, if_pos ⟨Or.inl rfl, hc1⟩]; omega
+      · rw [if_neg hc1]; omega
+  · have hne : ¬ ((1 = 0 ∨ 0 = 1) ∧ c = 1) := by omega
+    rw [if_neg hne]
+    refine ⟨?_, by split_ifs <;> omega⟩
     by_cases h : 1 ≤ a1 ∨ 1 ≤ d2
     · have htr := htri h
       simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
       omega
-    · have hsplit : (c : ℤ) - rF ≤ 5 + 3 * erem + 2 * L ∨ (c = 6 + 2 * L ∧ rF = 0 ∧ d2 = 0) := by omega
-      rcases hsplit with hok | ⟨hc, hrF0, hd20⟩
-      · omega
-      · rw [hc, hrF0] at hode_raw; omega
+    · omega
+  · have hne : ¬ ((1 = 0 ∨ 0 = 1) ∧ c = 1) := by omega
+    rw [if_neg hne]
+    by_cases hd : d2 = 0
+    · have ha0 := hirr_a1 (Or.inl rfl) hd
+      by_cases he : erem = 0
+      · have hc0 := hk1_c0 rfl hd he
+        refine ⟨by omega, by split_ifs <;> omega⟩
+      · refine ⟨by omega, by split_ifs <;> omega⟩
+    · have htr := htri (Or.inr (by omega))
+      simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
+      refine ⟨by omega, by split_ifs <;> omega⟩
+  · have hne : ¬ ((1 = 0 ∨ 0 = 1) ∧ c = 1) := by omega
+    rw [if_neg hne]
+    refine ⟨?_, by split_ifs <;> omega⟩
+    by_cases h : 1 ≤ a1 ∨ 1 ≤ d2
+    · have htr := htri h
+      simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
+      omega
+    · omega
+  · have hne : ¬ ((1 = 0 ∨ 0 = 1) ∧ c = 1) := by omega
+    rw [if_neg hne]
+    have hrF := hrF_k2hit rfl rfl rfl rfl rfl
+    by_cases hd : d2 = 0
+    · have ha0 := hirr_a1 (Or.inr ⟨rfl, rfl, rfl, rfl, rfl⟩) hd
+      refine ⟨by omega, ?_⟩
+      by_cases hc1 : c = 1
+      · rw [if_pos hc1]; rw [hc1] at hode_raw; omega
+      · rw [if_neg hc1]; omega
+    · have htr := htri (Or.inr (by omega))
+      simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
+      refine ⟨by omega, by split_ifs <;> omega⟩
+  · have hrF := hrF_k2mis rfl
+    constructor
+    · by_cases hc1 : c = 1
+      · rw [if_pos ⟨Or.inr rfl, hc1⟩]; omega
+      · rw [if_neg (by omega : ¬((1 = 0 ∨ 1 = 1) ∧ c = 1))]
+        by_cases h : 1 ≤ a1 ∨ 1 ≤ d2
+        · have htr := htri h
+          simp only [↓reduceIte, true_and, and_true, false_and, and_false, or_true, true_or, false_or, or_false, one_ne_zero, zero_ne_one] at htr
+          omega
+        · have hsplit : (c : ℤ) - rF ≤ 5 + 3 * erem + 2 * L ∨ (c = 6 + 2 * L ∧ rF = 0 ∧ d2 = 0) := by omega
+          rcases hsplit with hok | ⟨hc, hrF0, hd20⟩
+          · omega
+          · rw [hc, hrF0] at hode_raw; omega
+    · by_cases hc1 : c = 1
+      · rw [if_pos hc1, if_pos ⟨Or.inr rfl, hc1⟩]; omega
+      · rw [if_neg hc1]; omega
 
 theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P0 = 0) (hM21 : S.M21 = 0)
     (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen : ℕ)
@@ -103,7 +139,7 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
     ∃ (rGt r4g4 : Bool) (bCase : ℕ), bCase < 6 ∧
       let br := T4ABranch.b1c1 rGt r4g4 bCase
       let rows := buildT4ARows br cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen
-      ∃ (e1 e2 erem : ℕ) (x : Fin (t4aNumVars br) → ℚ),
+      ∃ (e1 e2 erem S2E : ℕ) (x : Fin (t4aNumVars br) → ℚ),
         (∀ j, 0 ≤ x j) ∧
         x ⟨0, by dsimp only [br, t4aNumVars]; omega⟩ = (D.n0 : ℚ) / (N : ℚ) ∧ x ⟨1, by dsimp only [br, t4aNumVars]; omega⟩ = (D.n1 : ℚ) / (N : ℚ) ∧
         x ⟨2, by dsimp only [br, t4aNumVars]; omega⟩ = (D.n2 : ℚ) / (N : ℚ) ∧ x ⟨3, by dsimp only [br, t4aNumVars]; omega⟩ = (D.n3 : ℚ) / (N : ℚ) ∧
@@ -124,8 +160,12 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
         (∀ r ∈ rows.2.toList, RowValid (t4aNumVars br) r ∧ RowSatEq x r) ∧
         ((Finset.univ.filter fun i : Idx => D.k i = 1 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0).card ≤ e1 + erem + S.D1.natDegree) ∧
         ((bCase = 0 ∨ bCase = 2 ∨ bCase = 4) →
-          (((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) - (D.n3 : ℤ) -
-            4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1 : ℤ) - 8 * (e2 : ℤ) - 3 * (erem : ℤ) + (S.D1.natDegree : ℤ) ≤ 0)) := by
+          ((((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) - (D.n3 : ℤ) -
+            4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1 : ℤ) - 8 * (e2 : ℤ) - 3 * (erem : ℤ) +
+            (S.D1.natDegree : ℤ) + 3 * (S2E : ℤ) ≤ 0) ∧
+          ((((D.gj 2).map (algebraMap Fld (AlgebraicClosure Fld))).roots.toFinset.filter fun a =>
+            ((D.gj 2).map (algebraMap Fld (AlgebraicClosure Fld))).rootMultiplicity a = 1).card ≤
+            S2E + D.n0 + e1 + D.n3 + D.nt + erem + S.D1.natDegree))) := by
   classical
   -- Step 1: M10 = 0, M20 ≠ 0, Cj 1 = Bj 1 = Pj 1 = gj 1 = 0!
   have hM10 : S.M10 = 0 := by
@@ -481,6 +521,13 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
       left; left; left; left; left; left; left; left; left; left; exact ⟨i, rfl⟩
     all_goals intro a ha; simp [ha]
   obtain ⟨S_fin, hS_dom, hS_g2, hS_RF, hS_H1, hS_Sb, hS_Hb, hS_D1, hS_M20, hS_p1, hS_p, hS_Res⟩ := hS_fin_def
+  let s2e_pred : E → Prop := fun a =>
+    (((S0.map ι).rootMultiplicity a + (S1U.map ι).rootMultiplicity a +
+      (S1noU.map ι).rootMultiplicity a + (S2U.map ι).rootMultiplicity a +
+      (S2noU.map ι).rootMultiplicity a = 0) ∨
+      (S2noU.map ι).rootMultiplicity a = 1) ∧
+    ((D.gj 2).map ι).rootMultiplicity a = 1
+  let s2e_cnt : ℕ := (S_fin.filter s2e_pred).card
   -- Key helper: D1^5 ∣ H1 implies 2*deg(D1) + (n1 - e1) + 3*(n2 + n3 - e2) ≤ deg(H1)!
   have hD1_H1_row183 : 2 * S.D1.natDegree + I1U.card + 3 * I2U.card ≤ S.H1.natDegree := by
     have hpt : ∀ a ∈ S_fin,
@@ -589,9 +636,11 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
       (((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + (D.n1 : ℤ) + 3 * (D.n2 : ℤ) - (D.n3 : ℤ) -
         4 * (D.nt : ℤ) - (D.n0 : ℤ) - 5 * (e1_cnt : ℤ) - 8 * (e2_cnt : ℤ) - 3 * (erem_cnt : ℤ) ≤ 0) ∧
       (2 * (I1U.card : ℤ) + 3 * (I2U.card : ℤ) - (erem_cnt : ℤ) ≤ (S.H1.natDegree : ℤ)) ∧
-      (((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) - (D.n3 : ℤ) -
+      ((((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) - (D.n3 : ℤ) -
         4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1_cnt : ℤ) - 8 * (e2_cnt : ℤ) - 3 * (erem_cnt : ℤ) +
-        (S.D1.natDegree : ℤ) ≤ 0) := by
+        (S.D1.natDegree : ℤ) + 3 * (s2e_cnt : ℤ) ≤ 0) ∧
+      ((((D.gj 2).map ι).roots.toFinset.filter fun a => ((D.gj 2).map ι).rootMultiplicity a = 1).card ≤
+        s2e_cnt + D.n0 + e1_cnt + D.n3 + D.nt + erem_cnt + S.D1.natDegree)) := by
     intro hz0
     have hzE : zRaw (ι c0) (ι c1) (R_F.map ι) (Q_raw.map ι) = 0 := by
       have hmap : zRaw (ι c0) (ι c1) (R_F.map ι) (Q_raw.map ι) = (zRaw c0 c1 R_F Q_raw).map ι := by
@@ -623,6 +672,7 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
     let b_l : E → ℕ := fun a => (H_b.map ι).rootMultiplicity a
     let rF_l : E → ℕ := fun a => (R_F.map ι).rootMultiplicity a
     let c_l : E → ℕ := fun a => ((D.gj 2).map ι).rootMultiplicity a
+    let s2e_l : E → ℕ := fun a => if (nu_l a = 0 ∨ e2_l a = 1) ∧ c_l a = 1 then 1 else 0
     -- Verify all hypotheses of step0B_bound1 & step0B_bound2 & k1U_row at EVERY a ∈ S_fin!
     have hpt_all : ∀ a ∈ S_fin,
         (2 * ((c_l a : ℤ) - (rF_l a : ℤ)) ≤
@@ -630,8 +680,10 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
         (((c_l a : ℤ) - (rF_l a : ℤ)) ≤
           (n0_l a : ℤ) + 4 * (e1_l a : ℤ) + 5 * (e2_l a : ℤ) + 3 * (erem_l a : ℤ) + 2 * (L_l a : ℤ)) ∧
         (2 * (m1_l a : ℤ) + 3 * (k2hit_l a : ℤ) - (erem_l a : ℤ) ≤ ((S.H1.map ι).rootMultiplicity a : ℤ)) ∧
-        (((c_l a : ℤ) - (rF_l a : ℤ)) ≤
-          (n0_l a : ℤ) - (m1_l a : ℤ) + 4 * (e1_l a : ℤ) + 5 * (e2_l a : ℤ) + 3 * (erem_l a : ℤ) + 2 * (L_l a : ℤ) - (d2_l a : ℤ)) := by
+        (((c_l a : ℤ) - (rF_l a : ℤ) + 3 * (s2e_l a : ℤ)) ≤
+          (n0_l a : ℤ) - (m1_l a : ℤ) + 4 * (e1_l a : ℤ) + 5 * (e2_l a : ℤ) + 3 * (erem_l a : ℤ) + 2 * (L_l a : ℤ) - (d2_l a : ℤ)) ∧
+        ((if c_l a = 1 then (1 : ℕ) else 0) ≤
+          s2e_l a + n0_l a + e1_l a + L_l a / 2 + erem_l a + d2_l a) := by
       intro a _
       have hd2_le : d2_l a ≤ 1 := by
         dsimp [d2_l]
@@ -1322,15 +1374,111 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
             · omega
         · have hm0 : m1_l a = 0 := by rcases hpt_cases with h | h | h | h | h | h <;> omega
           omega
-      have hb2_zm := step0B_bound2_zm6409 (n0_l a) (m1_l a) (e1_l a) (e2_l a) (erem_l a) (d2_l a) (L_l a)
+      have hext_simple : nu_l a = 0 → c_l a = 1 → (1 ≤ a1_l a ∨ 1 ≤ d2_l a) → 5 ≤ rF_l a := by
+        intro hnu hc1 hp_pos
+        have hp_rm2 : ((S.p.comp (X ^ 2)).map ι).rootMultiplicity a = 2 * (a1_l a + d2_l a) := by
+          have hp_comp : S.p.comp (X ^ 2) = S.D1 ^ 2 * p1.comp (X ^ 2) := by
+            rw [hp_fac, mul_comp, S.D1_sq]
+          have hD1E : S.D1.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr S.D1_ne_zero
+          have hp1cE : (p1.comp (X ^ 2)).map ι ≠ 0 :=
+            (Polynomial.map_ne_zero_iff ι.injective).mpr (mt (comp_X_sq_eq_zero_iff _).mp hp1_ne)
+          rw [hp_comp, Polynomial.map_mul, Polynomial.map_pow,
+            rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 2 hD1E) hp1cE),
+            rootMultiplicity_pow_eq (S.D1.map ι) hD1E 2 a,
+            rootMultiplicity_comp_X_sq_map_nonK p1 hp1_ne a]
+          dsimp [a1_l, d2_l]; ring
+        have hp_dvd2 : (X - C a) ^ 2 ∣ (S.p.comp (X ^ 2)).map ι :=
+          (pow_dvd_pow _ (by omega : 2 ≤ ((S.p.comp (X ^ 2)).map ι).rootMultiplicity a)).trans
+            (pow_rootMultiplicity_dvd _ a)
+        have hp_ev0 : (S.p.map ι).eval (a ^ 2) = 0 := by
+          have hd1 : (X - C a) ^ 1 ∣ (S.p.comp (X ^ 2)).map ι :=
+            (pow_dvd_pow (X - C a) (by omega : 1 ≤ 2)).trans hp_dvd2
+          rw [pow_one] at hd1
+          have hr : ((S.p.comp (X ^ 2)).map ι).eval a = 0 := dvd_iff_isRoot.mp hd1
+          rw [Polynomial.map_comp, Polynomial.map_pow, Polynomial.map_X, eval_comp, eval_pow, eval_X] at hr
+          exact hr
+        have hg2E : (D.gj 2).map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr D.g2_ne_zero
+        have hg2_dvd1 : X - C a ∣ (D.gj 2).map ι := by
+          have h1 : (X - C a) ^ 1 ∣ (D.gj 2).map ι :=
+            (pow_dvd_pow (X - C a) (by omega : 1 ≤ c_l a)).trans (pow_rootMultiplicity_dvd ((D.gj 2).map ι) a)
+          rwa [pow_one] at h1
+        have hg2_ev0 : ((D.gj 2).map ι).eval a = 0 := dvd_iff_isRoot.mp hg2_dvd1
+        have hB2_ne : ((D.Bj 2).map ι).eval (a ^ 2) ≠ 0 := by
+          intro hB0
+          rcases hg2_dvd1 with ⟨q, hq⟩
+          have hg2d : (D.gj 2).derivative = (D.Bj 2).comp (X ^ 2) := derivative_even_odd_char2 (D.Cj 2) (D.Bj 2)
+          have hg2' : ((D.gj 2).map ι).derivative = ((D.Bj 2).map ι).comp (X ^ 2) := by
+            rw [derivative_map, hg2d, Polynomial.map_comp, Polynomial.map_pow, Polynomial.map_X]
+          have hq' := congrArg Polynomial.derivative hq
+          rw [derivative_mul, derivative_sub, derivative_X, derivative_C, sub_zero, one_mul, hg2'] at hq'
+          have hev := congrArg (Polynomial.eval a) hq'
+          rw [eval_comp, eval_pow, eval_X, hB0, eval_add, eval_mul, eval_sub, eval_X, eval_C, sub_self, zero_mul, add_zero] at hev
+          rcases dvd_iff_isRoot.mpr hev.symm with ⟨w, hw⟩
+          have hd2 : (X - C a) ^ 2 ∣ (D.gj 2).map ι := ⟨w, by rw [hq, hw]; ring⟩
+          have hge2 : 2 ≤ c_l a := (le_rootMultiplicity_iff hg2E).mpr hd2
+          omega
+        have hC2_eq : ((D.Cj 2).map ι).eval (a ^ 2) = a * ((D.Bj 2).map ι).eval (a ^ 2) := by
+          have hdef : (D.gj 2).map ι = ((D.Cj 2).map ι).comp (X ^ 2) + X * ((D.Bj 2).map ι).comp (X ^ 2) := by
+            unfold KerD45Data.gj
+            simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_comp, Polynomial.map_pow, Polynomial.map_X]
+          rw [hdef, eval_add, eval_mul, eval_X, eval_comp, eval_comp, eval_pow, eval_X] at hg2_ev0
+          have hz := CharTwo.add_self_eq_zero (a * ((D.Bj 2).map ι).eval (a ^ 2))
+          linear_combination hg2_ev0 - hz
+        have hR_ev0 : (S.R.map ι).eval a = 0 := by
+          have hsyzE := congrArg (fun f : Fld[X] => (f.map ι).eval (a ^ 2)) (S.hsyz 2)
+          simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_zero,
+            eval_add, eval_mul, eval_zero, hp_ev0, zero_mul, zero_add, hC2_eq] at hsyzE
+          have hfac : ((S.b.map ι).eval (a ^ 2) + a * (S.c.map ι).eval (a ^ 2)) * ((D.Bj 2).map ι).eval (a ^ 2) = 0 := by
+            linear_combination hsyzE
+          have hR_eq : (S.R.map ι).eval a = (S.b.map ι).eval (a ^ 2) + a * (S.c.map ι).eval (a ^ 2) := by
+            unfold KerD45Syzygy.R
+            simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_comp, Polynomial.map_pow, Polynomial.map_X,
+              eval_add, eval_mul, eval_X, eval_comp, eval_pow]
+          rw [hR_eq]
+          exact (mul_eq_zero.mp hfac).resolve_right hB2_ne
+        have hR_dvd1 : X - C a ∣ S.R.map ι := dvd_iff_isRoot.mpr hR_ev0
+        have hH1_dvd5 : (X - C a) ^ 5 ∣ S.H1.map ι := by
+          have hH1E_eq : S.H1.map ι = ((S.p.comp (X ^ 2)).map ι) ^ 4 * (D.gj 0).map ι + (S.R.map ι) ^ 4 * (D.gj 2).map ι := by
+            rw [hH1_eq]; simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+          rw [hH1E_eq]
+          apply dvd_add
+          · have h8 : (X - C a) ^ 8 ∣ ((S.p.comp (X ^ 2)).map ι) ^ 4 := by
+              rw [show (8 : ℕ) = 2 * 4 by rfl, pow_mul]; exact pow_dvd_pow_of_dvd hp_dvd2 4
+            exact dvd_mul_of_dvd_left ((pow_dvd_pow _ (by omega : 5 ≤ 8)).trans h8) _
+          · rw [show (5 : ℕ) = 4 + 1 by rfl, pow_add, pow_one]
+            exact mul_dvd_mul (pow_dvd_pow_of_dvd hR_dvd1 4) hg2_dvd1
+        have hH1_ge5 : 5 ≤ (S.H1.map ι).rootMultiplicity a :=
+          (le_rootMultiplicity_iff ((Polynomial.map_ne_zero_iff ι.injective).mpr S.H1_ne_zero)).mpr hH1_dvd5
+        have hH1_rm : (S.H1.map ι).rootMultiplicity a = m1_l a + 3 * k2hit_l a + rF_l a := by
+          have hwE : S.H1.map ι = S1U.map ι * (S2U.map ι) ^ 3 * R_F.map ι := by
+            rw [hRF_def]; dsimp [Shit]; simp only [Polynomial.map_mul, Polynomial.map_pow]
+          have hS1E : S1U.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr (hlin_ne _)
+          have hS2E : S2U.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr (hlin_ne _)
+          rw [hwE, rootMultiplicity_mul (mul_ne_zero (mul_ne_zero hS1E (pow_ne_zero 3 hS2E)) hRF_E),
+            rootMultiplicity_mul (mul_ne_zero hS1E (pow_ne_zero 3 hS2E)),
+            rootMultiplicity_pow_eq (S2U.map ι) hS2E 3 a]
+        dsimp [nu_l] at hnu
+        omega
+      have hb2_zm := step0B_bound2_zm6410 (n0_l a) (m1_l a) (e1_l a) (e2_l a) (erem_l a) (d2_l a) (L_l a)
         (nu_l a) (a1_l a) (g_l a) (b_l a) (rF_l a) (c_l a) hL_ev
         (by rcases hpt_cases with h | h | h | h | h | h <;> omega)
         (by rcases hpt_cases with h | h | h | h | h | h <;> omega)
         (by rcases hpt_cases with h | h | h | h | h | h <;> omega)
         (by rcases hpt_cases with h | h | h | h | h | h <;> omega)
         hd2_le (by rcases hpt_cases with h | h | h | h | h | h <;> omega) hb_le
-        hpt_cases hS_bound htot hrF_k2hit hrF_k2mis hirr_a1 hk1_c0 (by simpa [rF_l] using hode_raw) htri
-      exact ⟨hb1, hb2, hrow211, hb2_zm⟩
+        hpt_cases hS_bound htot hrF_k2hit hrF_k2mis hirr_a1 hk1_c0 (by simpa [rF_l] using hode_raw) htri hext_simple
+      have hb2_zm1 : ((c_l a : ℤ) - (rF_l a : ℤ) + 3 * (s2e_l a : ℤ)) ≤
+          (n0_l a : ℤ) - (m1_l a : ℤ) + 4 * (e1_l a : ℤ) + 5 * (e2_l a : ℤ) + 3 * (erem_l a : ℤ) + 2 * (L_l a : ℤ) - (d2_l a : ℤ) := by
+        have h1 := hb2_zm.1
+        dsimp only [s2e_l, s2e_pred]
+        by_cases h : (nu_l a = 0 ∨ e2_l a = 1) ∧ c_l a = 1 <;> simp only [h, ↓reduceIte] at h1 ⊢ <;> exact h1
+      have hb2_zm2 : (if c_l a = 1 then (1 : ℕ) else 0) ≤
+          s2e_l a + n0_l a + e1_l a + L_l a / 2 + erem_l a + d2_l a := by
+        have h2 := hb2_zm.2
+        dsimp only [s2e_l, s2e_pred]
+        by_cases h : (nu_l a = 0 ∨ e2_l a = 1) ∧ c_l a = 1 <;> by_cases hc : c_l a = 1 <;>
+          simp only [h, hc, ↓reduceIte] at h2 ⊢ <;> exact h2
+      exact ⟨hb1, hb2, hrow211, hb2_zm1, hb2_zm2⟩
     -- Sum hpt_all over a ∈ S_fin!
     have hsum_dom : ∀ (s : Finset Idx), ∑ a ∈ S_fin, ((linProd s).map ι).rootMultiplicity a = s.card := fun s => by
       have hsub : ((linProd s).map ι).roots.toFinset ⊆ S_fin := fun a ha => by
@@ -1402,17 +1550,45 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
       sum_rootMultiplicity_map_eq_natDegree S.H1 S.H1_ne_zero S_fin hS_H1
     have hsum_D1 : ∑ a ∈ S_fin, d2_l a = S.D1.natDegree :=
       sum_rootMultiplicity_map_eq_natDegree S.D1 S.D1_ne_zero S_fin hS_D1
+    have hsum_s2e : ∑ a ∈ S_fin, s2e_l a = s2e_cnt := by
+      have hcongr : ∑ a ∈ S_fin, s2e_l a = ∑ a ∈ S_fin, if s2e_pred a then (1 : ℕ) else 0 := rfl
+      rw [hcongr, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_one]
+    have hsum_L_div2 : ∑ a ∈ S_fin, L_l a / 2 = D.n3 + D.nt := by
+      have h2 : 2 * ∑ a ∈ S_fin, L_l a / 2 = ∑ a ∈ S_fin, L_l a := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro a _
+        have hL_ev : L_l a % 2 = 0 := by dsimp [L_l]; split_ifs <;> omega
+        omega
+      omega
+    have hsum_c1 : (∑ a ∈ S_fin, if c_l a = 1 then (1 : ℕ) else 0) = (S_fin.filter fun a => c_l a = 1).card := by
+      rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_one]
+    have hsimple_le :
+        (((D.gj 2).map ι).roots.toFinset.filter fun a => ((D.gj 2).map ι).rootMultiplicity a = 1).card ≤
+          (S_fin.filter fun a => c_l a = 1).card := by
+      apply Finset.card_le_card
+      intro a ha
+      simp only [Finset.mem_filter] at ha ⊢
+      exact ⟨hS_g2 ha.1, ha.2⟩
     have h1 := Finset.sum_le_sum fun a ha => (hpt_all a ha).1
     have h2 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.1
     have h3 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.1
-    have h4 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.2
+    have h4 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.2.1
+    have h5 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.2.2
     simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Nat.cast_sum] at h1 h2 h3 h4
+    simp only [Finset.sum_add_distrib] at h5
     rw [hsum_c, hsum_rF, hsum_dom I0, hsum_dom I1noU, hsum_dom I2noU, hsum_erem, hsum_L] at h1 h2
-    rw [hsum_c, hsum_rF, hsum_dom I0, hsum_dom I1U, hsum_dom I1noU, hsum_dom I2noU, hsum_erem, hsum_L, hsum_D1] at h4
+    rw [hsum_c, hsum_rF, hsum_s2e, hsum_dom I0, hsum_dom I1U, hsum_dom I1noU, hsum_dom I2noU, hsum_erem, hsum_L, hsum_D1] at h4
+    rw [hsum_c1, hsum_s2e, hsum_dom I0, hsum_dom I1noU, hsum_L_div2, hsum_erem, hsum_D1, hI0_card] at h5
     rw [hsum_dom I1U, hsum_dom I2U, hsum_erem, hsum_H1] at h3
     change _ ≤ _ at h1 h2 h3 h4
     rw [hI0_card] at h1 h2 h4
-    refine ⟨by omega, by omega, by omega, by omega⟩
+    have h5' : (((D.gj 2).map ι).roots.toFinset.filter fun a => ((D.gj 2).map ι).rootMultiplicity a = 1).card ≤
+        s2e_cnt + D.n0 + e1_cnt + D.n3 + D.nt + erem_cnt + S.D1.natDegree := by
+      change (S_fin.filter fun a => c_l a = 1).card ≤
+        s2e_cnt + D.n0 + e1_cnt + (D.n3 + D.nt) + erem_cnt + S.D1.natDegree at h5
+      omega
+    refine ⟨by omega, by omega, by omega, by omega, h5'⟩
   -- Step 6: Master `ODE_fail` bound (proves row 214/222 when `zRaw c0 c1 R_F Q_raw ≠ 0`)!
   have hODE_fail_bound : zRaw c0 c1 R_F Q_raw ≠ 0 →
       8 * S.p.natDegree + 3 * D.n2 + 3 * D.n3 ≤
@@ -1611,7 +1787,7 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
   let x : Fin 21 → ℚ := b1c1Vec D.n0 D.n1 D.n2 D.n3 D.nt D.a0 D.a1 D.a2 D.a3
     S.p.natDegree (D.gj 2).natDegree S.M20.natDegree S.R.natDegree S.UP.natDegree
     e1_cnt e2_cnt erem_cnt S.H1.natDegree S.D1.natDegree D.W_F
-  refine ⟨e1_cnt, e2_cnt, erem_cnt, x, b1c1Vec_nonneg _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_⟩
+  refine ⟨e1_cnt, e2_cnt, erem_cnt, s2e_cnt, x, b1c1Vec_nonneg _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_⟩
   have hBS := D.baseT4Rows_sat (nv := 21) (ic := 20) (by omega) (by omega)
     cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen hcLoD hcHiD hloGD hhiGD x
     rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl hcLo hcHi hloG hhiG
@@ -2198,9 +2374,11 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
     have : I1noU.card = e1_cnt := rfl
     omega
   have h16_strong : (bCase = 0 ∨ bCase = 2 ∨ bCase = 4) →
-      (((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) - (D.n3 : ℤ) -
+      ((((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) - (D.n3 : ℤ) -
         4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1_cnt : ℤ) - 8 * (e2_cnt : ℤ) - 3 * (erem_cnt : ℤ) +
-        (S.D1.natDegree : ℤ) ≤ 0) := by
+        (S.D1.natDegree : ℤ) + 3 * (s2e_cnt : ℤ) ≤ 0) ∧
+      ((((D.gj 2).map ι).roots.toFinset.filter fun a => ((D.gj 2).map ι).rootMultiplicity a = 1).card ≤
+        s2e_cnt + D.n0 + e1_cnt + D.n3 + D.nt + erem_cnt + S.D1.natDegree)) := by
     rintro (hb0 | hb2 | hb4)
     · have hflags : thr_B1 = true ∧ hb_const = true ∧ d2_holds = true := by
         cases h1 : thr_B1 <;> cases h2 : hb_const <;> cases h3 : d2_holds <;> cases h4 : ode_holds <;>

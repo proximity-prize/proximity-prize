@@ -1,0 +1,9 @@
+import ProximityPrize.SubmissionBinaryLower.H16TotalDecision6407
+import ProximityPrize.SubmissionBinaryLower.H16TotalNativeFailure6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6410H16Total
+
+export B6407H16Total (EncodedPass encodedMargin either_payment_or_failed_with_reserve failed_at_native)
+
+end ProximityPrize.SubmissionBinaryLower.B6410H16Total

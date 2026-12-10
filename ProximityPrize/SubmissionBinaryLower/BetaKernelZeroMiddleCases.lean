@@ -10,10 +10,10 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 4000000
 
 def PriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
-  ((-23883137167532067343652 : ℚ) + 4330922814895838 * wf + 11926129281111996 * n0 + 5962028001004356 * n1 - 3794857713416986 * n3 + 4708424560 * E ≤ 0) ∨
-  ((-23883103459339244295738 : ℚ) + 4330922377470696 * wf + 11926132470788754 * n0 + 5962031793057234 * n1 - 3794681763687052 * n3 + 9102643680 * E ≤ 0) ∨
-  ((-47766274311180953965270 : ℚ) + 8661845625460734 * wf + 23852258550297830 * n0 + 11924055996046670 * n1 - 7589715423039108 * n3 + 9416849120 * E ≤ 0) ∨
-  ((-47766206894795307869442 : ℚ) + 8661844750610450 * wf + 23852264929651346 * n0 + 11924063580152426 * n1 - 7589363523579240 * n3 + 18205287360 * E ≤ 0)
+  ((-23888263069523649583652 : ℚ) + 4330922814895838 * wf + 11926129281111996 * n0 + 5962028001004356 * n1 - 3794857713416986 * n3 + 4708424560 * E ≤ 0) ∨
+  ((-23888229571294894695738 : ℚ) + 4330922377470696 * wf + 11926132470788754 * n0 + 5962031793057234 * n1 - 3794681763687052 * n3 + 9102643680 * E ≤ 0) ∨
+  ((-47776526115158992525270 : ℚ) + 8661845625460734 * wf + 23852258550297830 * n0 + 11924055996046670 * n1 - 7589715423039108 * n3 + 9416849120 * E ≤ 0) ∨
+  ((-47776459118701482749442 : ℚ) + 8661844750610450 * wf + 23852264929651346 * n0 + 11924063580152426 * n1 - 7589363523579240 * n3 + 18205287360 * E ≤ 0)
 
 private lemma phys_whi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
@@ -62,8 +62,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 36773 := by
-  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 36773 := by exact_mod_cast native_charge d window low
+    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 40659 := by
+  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 40659 := by exact_mod_cast native_charge d window low
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -71,8 +71,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
 private lemma phys_n3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (2097152 : ℚ) * w.point 3 ≤ 12258 := by
-  have h : (d.D.n3 : ℚ) ≤ 12258 := by exact_mod_cast low.n3Cap
+    (2097152 : ℚ) * w.point 3 ≤ 13553 := by
+  have h : (d.D.n3 : ℚ) ≤ 13553 := by exact_mod_cast low.n3Cap
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]

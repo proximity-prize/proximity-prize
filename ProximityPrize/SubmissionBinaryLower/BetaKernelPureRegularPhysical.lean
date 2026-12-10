@@ -35,7 +35,7 @@ private theorem native_table_complete : ∀ i : Fin 9, i.val ∈ Set.range reali
 theorem unmarked_alphabet_charge {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (low : LowRepresentative d) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional d.D+3*d.D.n3≤36773 := by
+    B6407H16Total.nativeExceptional d.D+3*d.D.n3≤40659 := by
   have e : B6407H16Total.nativeExceptional d.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -214,7 +214,7 @@ theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u�
   · apply predicate20 x x0
     unfold Predicate20
     rw [v 6 (by decide) (by decide),v 5 (by decide) (by decide)]
-    change (B6407H16Total.nativeExceptional D : ℚ)+3*D.n3≤36773
+    change (B6407H16Total.nativeExceptional D : ℚ)+3*D.n3≤40659
     exact_mod_cast unmarked_alphabet_charge d low window
   · apply predicate21 x x0
     unfold Predicate21

@@ -101,6 +101,42 @@ theorem general_companion_pole_off_high (x : F) {p q r v M J k U : E}
     · rw [min_eq_right g] at eU
       omega
 
+theorem general_companion_pole_off_high_neg_J (x : F) {p q r v M J k U : E}
+    (qn : q≠0) (Mn : M≠0) (Un : U≠0)
+    (line : M*J=q*v+p) (quot : M^2*U=r+q*v^2)
+    (me : ord x M=1)
+    (p0 : 0≤ord x p) (q0 : 0≤ord x q) (r0 : 0≤ord x r)
+    (km : max 0 (-ord x v)-2≤ord x k)
+    (jneg : ord x J<0) :
+    -3≤ord x k+(-ord x J)+ord x U := by
+  let m := max 0 (-ord x v)
+  let θ := ord x q
+  have m0 : 0≤m := le_max_left _ _
+  have eq0 : ord x q=θ := rfl
+  have eU := general_quotient_order x qn Mn Un quot (le_max_right _ _) (Or.inr r0)
+  rw [me] at eU
+  change min 0 (θ-2*m)-2≤ord x U at eU
+  change m-2≤ord x k at km
+  by_cases case : θ<m
+  · have pos : 0<m := lt_of_le_of_lt q0 case
+    have vo : ord x v= -m := by
+      unfold m at pos ⊢
+      have neg : ord x v<0 := by
+        by_contra! h
+        rw [max_eq_left (by omega)] at pos
+        omega
+      rw [max_eq_right (by omega),neg_neg]
+    have vn : v≠0 := fun z => by rw [z,general_ord_zero] at vo; omega
+    have j := (general_polar_quotient_order x qn vn Mn line (Or.inr (by rw [eq0,vo]; omega))).2
+    rw [me,eq0,vo] at j
+    rw [min_eq_right (by omega)] at eU
+    omega
+  · rcases le_total (0:ℤ) (θ-2*m) with g|g
+    · rw [min_eq_left g] at eU
+      omega
+    · rw [min_eq_right g] at eU
+      omega
+
 theorem general_companion_pole_high (x : F) {p q r V M J k U : E}
     (qn : q≠0) (Mn : M≠0) (Un : U≠0)
     (line : M*J=q*V+p) (quot : M^2*U=r+q*V^2) (M1 : ord x M=1)
@@ -388,6 +424,78 @@ theorem general_companion_T_poles_off_high_tight (x : F) {a b c p q r v H M J k 
   have nn : 0≤e := by rcases e01 with h|h <;> omega
   exact ⟨general_companion_pole_off_high x qn Mn Un line quot e nn me p0 q0 r0 kmin,
     general_T_pole_off_high_tight x an Mn Tn Md unit normal Hform a0 b0 c0 e e01 me kmin⟩
+
+theorem general_T_pole_off_high_no_a (x : F) {a b c v H M R T k : E}
+    (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
+    (unit : ord x (rationalDerivative M)=0)
+    (normal : H/a=M^3*R^4+M^4*T^4) (Hform : H=a*v^4+b*v^2+c)
+    (a0 : 0≤ord x a) (b0 : 0≤ord x b) (c0 : 0≤ord x c)
+    (e : ℤ) (e01 : e=0 ∨ e=1) (me : ord x M=e)
+    (kmin : max 0 (-ord x v)-2*e≤ord x k)
+    (ka : ord x a/2-2*e≤ord x k) :
+    max 0 (-ord x T)≤ord x k+3*e := by
+  let m := max 0 (-ord x v)
+  have m0 : 0≤m := le_max_left _ _
+  change m-2*e≤ord x k at kmin
+  obtain ⟨Hn,cap⟩ := general_quartic_T_upper_order x an Mn Tn Md unit normal
+  rw [me] at cap
+  have loc := quartic_lower_at_plane x an Hn Hform b0 c0
+  change min (ord x a-4*m) (-2*m)≤ord x H at loc
+  by_cases pole : ord x T<0
+  · rw [max_eq_right (by omega)]
+    rcases le_total (ord x a-4*m) (-2*m) with low|low
+    · rw [min_eq_left low] at loc
+      rcases e01 with rfl|rfl <;> omega
+    · rw [min_eq_right low] at loc
+      rcases e01 with rfl|rfl <;> omega
+  · rw [max_eq_left (by omega)]
+    rcases e01 with rfl|rfl <;> omega
+
+theorem general_T_pole_high_no_a (x : F) {a b c V H M R T k : E}
+    (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
+    (unit : ord x (rationalDerivative M)=0)
+    (normal : H/a=M^3*R^4+M^4*T^4) (Hform : H=a*V^4+b*V^2+c)
+    (a0 : 0≤ord x a) (b1 : 1≤ord x b) (c3 : c=0 ∨ 3≤ord x c)
+    (me : ord x M=1) (k0 : 0≤ord x k)
+    (km : V≠0 → ord x V≤0 → 1-ord x V≤ord x k)
+    (ka : (ord x a+1)/2≤ord x k) :
+    max 0 (-ord x T)≤ord x k := by
+  obtain ⟨Hn,cap⟩ := general_quartic_T_upper_order x an Mn Tn Md unit normal
+  rw [me] at cap
+  have c0 : 0≤ord x c := by
+    rcases c3 with z|z
+    · rw [z,general_ord_zero]
+    · omega
+  by_cases tp : ord x T<0
+  · rw [max_eq_right (by omega)]
+    by_cases fit : V=0 ∨ 1≤ord x V
+    · have aV : a*V^4=0 ∨ 3≤ord x (a*V^4) := by
+        by_cases z : V=0
+        · exact Or.inl (by rw [z,zero_pow (by decide : (4:ℕ)≠0),mul_zero])
+        rw [ord_mul x an (pow_ne_zero _ z),ord_pow x z]
+        exact Or.inr (by have v := fit.resolve_left z; omega)
+      have bn : b≠0 := fun z => by rw [z,general_ord_zero] at b1; omega
+      have bV : b*V^2=0 ∨ 3≤ord x (b*V^2) := by
+        by_cases z : V=0
+        · exact Or.inl (by rw [z,zero_pow (by decide : (2:ℕ)≠0),mul_zero])
+        rw [ord_mul x bn (pow_ne_zero _ z),ord_pow x z]
+        exact Or.inr (by have v := fit.resolve_left z; omega)
+      have o := sum_three_lower x (Hform ▸ Hn) aV bV c3
+      rw [←Hform] at o
+      omega
+    · have Vn : V≠0 := fun z => fit (Or.inl z)
+      have v0 : ord x V≤0 := by by_contra! h; exact fit (Or.inr (by omega))
+      have loc := quartic_lower_at_plane x an Hn Hform (by omega) c0
+      dsimp only at loc
+      rw [max_eq_right (by omega)] at loc
+      have ks := km Vn v0
+      rcases le_total (ord x a-4*(-ord x V)) (-2*(-ord x V)) with low|low
+      · rw [min_eq_left low] at loc
+        omega
+      · rw [min_eq_right low] at loc
+        omega
+  · rw [max_eq_left (by omega)]
+    omega
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
