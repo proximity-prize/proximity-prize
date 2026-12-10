@@ -1,0 +1,42 @@
+import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24BDefs
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 50000
+
+namespace Koala6978.Jet4.Subcase2bPers24B_5
+
+open Koala6978.Jet4.Subcase2bPers24BDefs
+
+def pt5_1_13_110000000 : PersTree5 := (PersTree5.split 2 49 (PersTree5.split 3 89 (PersTree5.split 0 1899 (PersTree5.split 4 1099 (PersTree5.leaf 19 0 1 6 17 424) (PersTree5.split 4 6199 (PersTree5.leaf 19 0 1 6 24 375) (PersTree5.split 4 12799 (PersTree5.leaf 19 0 1 6 27 285) (PersTree5.leaf 19 0 1 6 31 0)))) (PersTree5.split 0 7899 (PersTree5.split 0 3899 (PersTree5.leaf 22 0 1 6 31 0) (PersTree5.leaf 25 0 1 6 31 0)) (PersTree5.leaf 31 0 1 6 31 0))) (PersTree5.split 0 1899 (PersTree5.split 4 1099 (PersTree5.leaf 19 0 1 7 17 421) (PersTree5.split 4 6199 (PersTree5.leaf 19 0 1 7 24 375) (PersTree5.leaf 19 0 1 7 31 0))) (PersTree5.leaf 31 0 1 7 31 0))) (PersTree5.split 3 89 (PersTree5.split 0 1899 (PersTree5.split 4 1099 (PersTree5.leaf 19 0 2 6 17 421) (PersTree5.split 4 6199 (PersTree5.leaf 19 0 2 6 24 375) (PersTree5.leaf 19 0 2 6 31 0))) (PersTree5.leaf 31 0 2 6 31 0)) (PersTree5.leaf 31 0 2 7 31 0)))
+def pt5_0_13_11000001 : PersTree5 := (PersTree5.split 0 7899 (PersTree5.split 0 3899 (PersTree5.split 4 1099 (PersTree5.leaf 22 0 11 7 17 402) (PersTree5.split 4 4899 (PersTree5.leaf 22 0 11 7 23 365) (PersTree5.split 4 9999 (PersTree5.leaf 22 0 11 7 26 301) (PersTree5.leaf 22 0 11 7 30 71)))) (PersTree5.split 0 6199 (PersTree5.split 4 1099 (PersTree5.leaf 24 0 11 7 17 375) (PersTree5.split 4 4899 (PersTree5.leaf 24 0 11 7 23 341) (PersTree5.leaf 24 0 11 7 30 0))) (PersTree5.leaf 25 0 11 7 30 0))) (PersTree5.split 0 16499 (PersTree5.split 0 12799 (PersTree5.split 0 9999 (PersTree5.leaf 26 0 11 7 30 0) (PersTree5.leaf 27 0 11 7 30 0)) (PersTree5.leaf 28 0 11 7 30 0)) (PersTree5.leaf 31 0 11 7 30 0)))
+def pt5_1_4_r : PersTree5 := (PersTree5.split 2 1449 (PersTree5.split 4 1099 (PersTree5.leaf 0 0 18 0 17 437) (PersTree5.split 4 6199 (PersTree5.split 2 274 (PersTree5.split 2 89 (PersTree5.leaf 0 0 6 0 24 389) (PersTree5.leaf 0 0 11 0 24 380)) (PersTree5.leaf 0 0 18 0 24 375)) (PersTree5.split 2 274 (PersTree5.split 4 12799 (PersTree5.split 2 89 (PersTree5.split 2 59 (PersTree5.leaf 0 0 2 0 27 341) (PersTree5.leaf 0 0 6 0 27 341)) (PersTree5.leaf 0 0 11 0 27 337)) (PersTree5.split 4 20999 (PersTree5.split 4 16499 (PersTree5.leaf 0 0 11 0 28 274) (PersTree5.leaf 0 0 11 0 29 227)) (PersTree5.leaf 0 0 11 0 31 0))) (PersTree5.leaf 0 0 18 0 31 0)))) (PersTree5.leaf 0 0 31 0 31 0))
+def pt5_1_13_110000001 : PersTree5 := (PersTree5.split 2 71 (PersTree5.split 3 89 (PersTree5.split 0 1899 (PersTree5.split 4 1099 (PersTree5.leaf 19 0 5 6 17 421) (PersTree5.split 4 6199 (PersTree5.leaf 19 0 5 6 24 375) (PersTree5.leaf 19 0 5 6 31 0))) (PersTree5.leaf 31 0 5 6 31 0)) (PersTree5.leaf 31 0 5 7 31 0)) (PersTree5.split 3 89 (PersTree5.split 0 1899 (PersTree5.split 4 1099 (PersTree5.leaf 19 0 6 6 17 421) (PersTree5.split 4 6199 (PersTree5.leaf 19 0 6 6 24 375) (PersTree5.leaf 19 0 6 6 31 0))) (PersTree5.leaf 31 0 6 6 31 0)) (PersTree5.leaf 31 0 6 7 31 0)))
+def pt5_1_7_10001 : PersTree5 := (PersTree5.split 2 89 (PersTree5.split 4 20999 (PersTree5.split 2 59 (PersTree5.split 0 1899 (PersTree5.leaf 19 18 2 0 29 156) (PersTree5.leaf 31 18 2 0 29 0)) (PersTree5.leaf 31 18 6 0 29 0)) (PersTree5.leaf 31 18 6 0 31 0)) (PersTree5.split 4 20999 (PersTree5.split 2 199 (PersTree5.split 0 1899 (PersTree5.leaf 19 18 9 0 29 154) (PersTree5.leaf 31 18 9 0 29 0)) (PersTree5.leaf 31 18 11 0 29 0)) (PersTree5.leaf 31 18 11 0 31 0)))
+def pt5_0_6_00111 : PersTree5 := (PersTree5.split 1 3099 (PersTree5.split 2 274 (PersTree5.split 4 9999 (PersTree5.split 1 1449 (PersTree5.leaf 0 18 11 0 26 341) (PersTree5.leaf 0 21 11 0 26 328)) (PersTree5.split 1 1449 (PersTree5.leaf 0 18 11 0 30 162) (PersTree5.leaf 0 21 11 0 30 82))) (PersTree5.leaf 0 21 18 0 30 68)) (PersTree5.leaf 0 27 18 0 30 0))
+def pt5_0_6_000 : PersTree5 := (PersTree5.split 1 849 (PersTree5.split 2 274 (PersTree5.split 1 199 (PersTree5.leaf 0 9 11 0 17 481) (PersTree5.leaf 0 16 11 0 17 468)) (PersTree5.leaf 0 16 18 0 17 413)) (PersTree5.split 1 3099 (PersTree5.leaf 0 21 18 0 17 402) (PersTree5.leaf 0 27 18 0 17 281)))
+def pt5_0_11_11000000 : PersTree5 := (PersTree5.split 0 499 (PersTree5.split 1 274 (PersTree5.leaf 14 11 0 7 17 475) (PersTree5.leaf 14 18 0 7 17 421)) (PersTree5.split 0 1099 (PersTree5.leaf 17 18 0 7 17 413) (PersTree5.leaf 19 18 0 7 17 402)))
+def pt5_0_1_111 : PersTree5 := (PersTree5.leaf 31 0 0 0 30 0)
+def pt5_0_5_0 : PersTree5 := (PersTree5.infeas 0 6)
+def pt5_0_8_1000 : PersTree5 := (PersTree5.leaf 0 0 0 12 17 482)
+def pt5_0_12_101 : PersTree5 := (PersTree5.leaf 0 0 18 31 30 0)
+def pt5_1_0_0 : PersTree5 := (PersTree5.leaf 0 0 0 0 17 486)
+def pt5_1_11_111 : PersTree5 := (PersTree5.leaf 31 31 0 31 31 0)
+
+theorem pt5_1_13_110000000_chk : checkPersTree5 true 90 27500 0 0 25 59 50 124 0 27500 pt5_1_13_110000000 = true := by decide +kernel
+theorem pt5_0_13_11000001_chk : checkPersTree5 false 1900 27500 0 0 25 274 50 124 0 22168 pt5_0_13_11000001 = true := by decide +kernel
+theorem pt5_1_4_r_chk : checkPersTree5 true 0 0 0 0 25 27500 0 0 0 27500 pt5_1_4_r = true := by decide +kernel
+theorem pt5_1_13_110000001_chk : checkPersTree5 true 90 27500 0 0 60 89 50 124 0 27500 pt5_1_13_110000001 = true := by decide +kernel
+theorem pt5_1_7_10001_chk : checkPersTree5 true 90 27500 25 1449 25 274 0 0 12800 27500 pt5_1_7_10001 = true := by decide +kernel
+theorem pt5_0_6_00111_chk : checkPersTree5 false 0 0 850 12799 25 1449 0 0 4900 22168 pt5_0_6_00111 = true := by decide +kernel
+theorem pt5_0_6_000_chk : checkPersTree5 false 0 0 25 12799 25 1449 0 0 0 1099 pt5_0_6_000 = true := by decide +kernel
+theorem pt5_0_11_11000000_chk : checkPersTree5 false 90 1899 25 1449 0 0 50 124 0 1099 pt5_0_11_11000000 = true := by decide +kernel
+theorem pt5_0_1_111_chk : checkPersTree5 false 16500 27500 0 0 0 0 0 0 0 22168 pt5_0_1_111 = true := by decide +kernel
+theorem pt5_0_5_0_chk : checkPersTree5 false 25 89 0 0 25 27500 0 0 0 22168 pt5_0_5_0 = true := by decide +kernel
+theorem pt5_0_8_1000_chk : checkPersTree5 false 0 0 0 0 0 0 50 324 0 1099 pt5_0_8_1000 = true := by decide +kernel
+theorem pt5_0_12_101_chk : checkPersTree5 false 0 0 0 0 25 1449 1450 27500 0 22168 pt5_0_12_101 = true := by decide +kernel
+theorem pt5_1_0_0_chk : checkPersTree5 true 0 0 0 0 0 0 0 0 0 1099 pt5_1_0_0 = true := by decide +kernel
+theorem pt5_1_11_111_chk : checkPersTree5 true 90 27500 25 27500 0 0 1450 27500 0 27500 pt5_1_11_111 = true := by decide +kernel
+
+end Koala6978.Jet4.Subcase2bPers24B_5

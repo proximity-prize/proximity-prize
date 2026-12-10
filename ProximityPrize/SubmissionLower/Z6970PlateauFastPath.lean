@@ -7650,9 +7650,2306 @@ theorem kColumns_eq (f start n : ℕ) : kColumns f start n = fastColumns f start
     rw [kColumnsU_succ, ih]
     simp only [fastColumns, kColumnU_eq, nadd]
 
+/-! ### Fast piecewise cubic-Faulhaber c-summation for `kColumns` -/
+
+private theorem nadd' (a b : ℕ) : Nat.add a b = a + b := rfl
+private theorem nsub' (a b : ℕ) : Nat.sub a b = a - b := rfl
+private theorem nmul' (a b : ℕ) : Nat.mul a b = a * b := rfl
+private theorem ndiv' (a b : ℕ) : Nat.div a b = a / b := rfl
+
+private theorem cond_ble' {α : Type} (a b : ℕ) (x y : α) :
+    cond (Nat.ble a b) x y = if a ≤ b then x else y := by
+  by_cases h : a ≤ b
+  · simp [Nat.ble_eq_true_of_le h, h]
+  · have hf : Nat.ble a b = false :=
+      Bool.eq_false_iff.mpr (fun h' => h (Nat.le_of_ble_eq_true h'))
+    simp [hf, h]
+
+private theorem cond_blt' {α : Type} (a b : ℕ) (x y : α) :
+    cond (Nat.blt a b) x y = if a < b then x else y := by
+  by_cases h : a < b
+  · have ht : Nat.blt a b = true := Nat.blt_eq.mpr h
+    simp [ht, h]
+  · have hf : Nat.blt a b = false :=
+      Bool.eq_false_iff.mpr (fun h' => h (Nat.blt_eq.mp h'))
+    simp [hf, h]
+
+private theorem cond_beq' {α : Type} (a b : ℕ) (x y : α) :
+    cond (Nat.beq a b) x y = if a = b then x else y := by
+  by_cases h : a = b
+  · subst h; simp
+  · have hf : Nat.beq a b = false :=
+      Bool.eq_false_iff.mpr (fun h' => h (Nat.eq_of_beq_eq_true h'))
+    simp [hf, h]
+
+private theorem kPoly_eq' (a d n : ℕ) :
+    kPoly a d n = 6 * n * a * (a + 1) + 3 * d * (2 * a + 1) * n * (n - 1) +
+      d * d * n * (n - 1) * (2 * n - 1) := by
+  unfold kPoly
+  simp only [nadd', nsub', nmul']
+  cases n with
+  | zero => simp
+  | succ k =>
+    have h1 : k + 1 - 1 = k := by omega
+    have h2 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+    rw [h1, h2]; ring
+
+private theorem six_dvd_kPoly (a d n : ℕ) : 6 ∣ kPoly a d n := by
+  induction n with
+  | zero => simp [kPoly_eq']
+  | succ k ih =>
+    have hstep : kPoly a d (k + 1) = kPoly a d k + 6 * ((a + d * k) * (a + d * k + 1)) := by
+      rw [kPoly_eq', kPoly_eq']
+      cases k with
+      | zero => simp; ring
+      | succ m =>
+        have h1 : m + 1 + 1 - 1 = m + 1 := by omega
+        have h2 : 2 * (m + 1 + 1) - 1 = 2 * m + 3 := by omega
+        have h3 : m + 1 - 1 = m := by omega
+        have h4 : 2 * (m + 1) - 1 = 2 * m + 1 := by omega
+        rw [h1, h2, h3, h4]; ring
+    rw [hstep]
+    exact Nat.dvd_add ih ⟨(a + d * k) * (a + d * k + 1), rfl⟩
+
+private theorem kPoly_cast (a d n : ℕ) :
+    6 * ((kPoly a d n / 6 : ℕ) : ℤ) =
+      6 * (n : ℤ) * a * (a + 1) + 3 * d * (2 * a + 1) * n * (n - 1) +
+        d * d * n * (n - 1) * (2 * n - 1) := by
+  have hdvd : 6 * (kPoly a d n / 6) = kPoly a d n := Nat.mul_div_cancel' (six_dvd_kPoly a d n)
+  have hcast : 6 * ((kPoly a d n / 6 : ℕ) : ℤ) = (kPoly a d n : ℤ) := by exact_mod_cast hdvd
+  rw [hcast, kPoly_eq']
+  cases n with
+  | zero => simp
+  | succ k =>
+    have h1 : k + 1 - 1 = k := by omega
+    have h2 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+    rw [h1, h2]
+    push_cast
+    ring
+
+private theorem kPoly_div6_mono {a1 a2 d n1 n2 : ℕ} (ha : a1 ≤ a2) (hn : n1 ≤ n2) :
+    kPoly a1 d n1 / 6 ≤ kPoly a2 d n2 / 6 := by
+  apply Nat.div_le_div_right
+  rw [kPoly_eq', kPoly_eq']
+  have h1 : 6 * n1 * a1 * (a1 + 1) ≤ 6 * n2 * a2 * (a2 + 1) := by gcongr
+  have h2 : 3 * d * (2 * a1 + 1) * n1 * (n1 - 1) ≤ 3 * d * (2 * a2 + 1) * n2 * (n2 - 1) := by
+    have : n1 - 1 ≤ n2 - 1 := by omega
+    gcongr
+  have h3 : d * d * n1 * (n1 - 1) * (2 * n1 - 1) ≤ d * d * n2 * (n2 - 1) * (2 * n2 - 1) := by
+    have h3a : n1 - 1 ≤ n2 - 1 := by omega
+    have h3b : 2 * n1 - 1 ≤ 2 * n2 - 1 := by omega
+    gcongr
+  omega
+
+/-- Pure-Nat exact Newton summation of a cubic sequence `y_0, y_1, ..., y_{L-1}`. -/
+def cubicSum (y0 y1 y2 y3 L : ℕ) : ℕ :=
+  cond (Nat.ble L 3)
+    (cond (Nat.beq L 0) 0
+      (cond (Nat.beq L 1) y0
+        (cond (Nat.beq L 2) (Nat.add y0 y1)
+          (Nat.add (Nat.add y0 y1) y2))))
+    (let c2 := Nat.div (Nat.mul L (Nat.sub L 1)) 2
+     let c3 := Nat.div (Nat.mul (Nat.mul L (Nat.sub L 1)) (Nat.sub L 2)) 6
+     let c4 := Nat.div (Nat.mul (Nat.mul (Nat.mul L (Nat.sub L 1)) (Nat.sub L 2)) (Nat.sub L 3)) 24
+     let pos := Nat.add (Nat.add (Nat.add (Nat.mul L y0) (Nat.mul c2 y1))
+                  (Nat.mul c3 (Nat.add y0 y2)))
+                  (Nat.mul c4 (Nat.add (Nat.mul 3 y1) y3))
+     let neg := Nat.add (Nat.add (Nat.mul c2 y0) (Nat.mul (Nat.mul 2 c3) y1))
+                  (Nat.mul c4 (Nat.add y0 (Nat.mul 3 y2)))
+     Nat.sub pos neg)
+
+private theorem dvd_two_mul_pred (L : ℕ) : 2 ∣ L * (L - 1) := by
+  cases L with
+  | zero => simp
+  | succ k =>
+    simp only [Nat.add_sub_cancel]
+    rcases Nat.even_or_odd k with ⟨t, ht⟩ | ⟨t, ht⟩
+    · exact ⟨(k + 1) * t, by rw [ht]; ring⟩
+    · exact ⟨(t + 1) * k, by rw [ht]; ring⟩
+
+private theorem dvd_six_fall3 (L : ℕ) : 6 ∣ L * (L - 1) * (L - 2) := by
+  have h : ∀ m : ℕ, 6 ∣ (m + 2) * (m + 1) * m := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ k ih =>
+      have eq : (k + 1 + 2) * (k + 1 + 1) * (k + 1) =
+          (k + 2) * (k + 1) * k + 3 * ((k + 2) * (k + 1)) := by ring
+      rw [eq]
+      apply Nat.dvd_add ih
+      have h2 := dvd_two_mul_pred (k + 2)
+      have h2s : k + 2 - 1 = k + 1 := by omega
+      rw [h2s] at h2
+      rcases h2 with ⟨t, ht⟩
+      exact ⟨t, by rw [ht]; ring⟩
+  by_cases hL : L < 2
+  · interval_cases L <;> simp
+  · obtain ⟨m, rfl⟩ : ∃ m, L = m + 2 := ⟨L - 2, by omega⟩
+    simpa [Nat.add_sub_cancel] using h m
+
+private theorem dvd_24_fall4 (L : ℕ) : 24 ∣ L * (L - 1) * (L - 2) * (L - 3) := by
+  have h : ∀ m : ℕ, 24 ∣ (m + 3) * (m + 2) * (m + 1) * m := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ k ih =>
+      have eq : (k + 1 + 3) * (k + 1 + 2) * (k + 1 + 1) * (k + 1) =
+          (k + 3) * (k + 2) * (k + 1) * k + 4 * ((k + 3) * (k + 2) * (k + 1)) := by ring
+      rw [eq]
+      apply Nat.dvd_add ih
+      have h6 := dvd_six_fall3 (k + 3)
+      have e1 : k + 3 - 1 = k + 2 := by omega
+      have e2 : k + 3 - 2 = k + 1 := by omega
+      rw [e1, e2] at h6
+      rcases h6 with ⟨t, ht⟩
+      exact ⟨t, by rw [ht]; ring⟩
+  by_cases hL : L < 3
+  · interval_cases L <;> simp
+  · obtain ⟨m, rfl⟩ : ∃ m, L = m + 3 := ⟨L - 3, by omega⟩
+    have e1 : m + 3 - 1 = m + 2 := by omega
+    have e2 : m + 3 - 2 = m + 1 := by omega
+    have e3 : m + 3 - 3 = m := by omega
+    rw [e1, e2, e3]
+    exact h m
+
+private theorem faulhaber_cubic_int (A B C D : ℤ) (L : ℕ) :
+    24 * ∑ q ∈ Finset.range L, (A + B * (q : ℤ) + C * (q : ℤ) ^ 2 + D * (q : ℤ) ^ 3) =
+      24 * A * L + 12 * B * L * (L - 1) + 4 * C * L * (L - 1) * (2 * L - 1) +
+        6 * D * (L : ℤ) ^ 2 * ((L : ℤ) - 1) ^ 2 := by
+  induction L with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, mul_add, ih]
+    push_cast
+    ring
+
+private def IsAff (fn : ℕ → ℕ) (L : ℕ) : Prop :=
+  ∃ a0 da : ℤ, ∀ q, q < L → (fn q : ℤ) = a0 + da * (q : ℤ)
+
+private def IsCub (g : ℕ → ℕ) (L : ℕ) : Prop :=
+  ∃ A B C D : ℤ, ∀ q, q < L → 6 * (g q : ℤ) = A + B * (q : ℤ) + C * (q : ℤ) ^ 2 + D * (q : ℤ) ^ 3
+
+private theorem cubicSum_eq (g : ℕ → ℕ) (L : ℕ) (hc : IsCub g L) :
+    cubicSum (g 0) (g 1) (g 2) (g 3) L = ∑ q ∈ Finset.range L, g q := by
+  rcases hc with ⟨A, B, C, D, h⟩
+  by_cases hL : L ≤ 3
+  · interval_cases L <;> simp [cubicSum, Finset.sum_range_succ, nadd']
+  · have hL4 : 4 ≤ L := by omega
+    unfold cubicSum
+    rw [cond_ble', if_neg hL]
+    dsimp only
+    simp only [nadd', nsub', nmul', ndiv']
+    set c2 := L * (L - 1) / 2
+    set c3 := L * (L - 1) * (L - 2) / 6
+    set c4 := L * (L - 1) * (L - 2) * (L - 3) / 24
+    have hc2 : (2 : ℤ) * c2 = (L : ℤ) * ((L : ℤ) - 1) := by
+      have h1 : 2 * c2 = L * (L - 1) := Nat.mul_div_cancel' (dvd_two_mul_pred L)
+      have h2 : (2 * c2 : ℤ) = ((L * (L - 1) : ℕ) : ℤ) := by exact_mod_cast h1
+      rw [Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ L)] at h2
+      push_cast at h2; exact h2
+    have hc3 : (6 : ℤ) * c3 = (L : ℤ) * ((L : ℤ) - 1) * ((L : ℤ) - 2) := by
+      have h1 : 6 * c3 = L * (L - 1) * (L - 2) := Nat.mul_div_cancel' (dvd_six_fall3 L)
+      have h2 : (6 * c3 : ℤ) = ((L * (L - 1) * (L - 2) : ℕ) : ℤ) := by exact_mod_cast h1
+      rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ L),
+        Nat.cast_sub (by omega : 2 ≤ L)] at h2
+      push_cast at h2; exact h2
+    have hc4 : (24 : ℤ) * c4 = (L : ℤ) * ((L : ℤ) - 1) * ((L : ℤ) - 2) * ((L : ℤ) - 3) := by
+      have h1 : 24 * c4 = L * (L - 1) * (L - 2) * (L - 3) := Nat.mul_div_cancel' (dvd_24_fall4 L)
+      have h2 : (24 * c4 : ℤ) = ((L * (L - 1) * (L - 2) * (L - 3) : ℕ) : ℤ) := by exact_mod_cast h1
+      rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ L),
+        Nat.cast_sub (by omega : 2 ≤ L), Nat.cast_sub (by omega : 3 ≤ L)] at h2
+      push_cast at h2; exact h2
+    have h0 := h 0 (by omega); norm_num at h0
+    have h1 := h 1 (by omega); norm_num at h1
+    have h2 := h 2 (by omega); norm_num at h2
+    have h3 := h 3 (by omega); norm_num at h3
+    have hsum : 6 * (∑ q ∈ Finset.range L, (g q : ℤ)) =
+        ∑ q ∈ Finset.range L, (A + B * (q : ℤ) + C * (q : ℤ) ^ 2 + D * (q : ℤ) ^ 3) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun q hq => h q (Finset.mem_range.mp hq))
+    have hfaul := faulhaber_cubic_int A B C D L
+    rw [← hsum] at hfaul
+    set pos := L * g 0 + c2 * g 1 + c3 * (g 0 + g 2) + c4 * (3 * g 1 + g 3)
+    set neg := c2 * g 0 + 2 * c3 * g 1 + c4 * (g 0 + 3 * g 2)
+    have hdiff : ((pos : ℤ) - (neg : ℤ)) = ∑ q ∈ Finset.range L, (g q : ℤ) := by
+      have h144 : 144 * ((pos : ℤ) - (neg : ℤ)) = 144 * ∑ q ∈ Finset.range L, (g q : ℤ) := by
+        have hpos_z : (pos : ℤ) = L * g 0 + c2 * g 1 + c3 * (g 0 + g 2) + c4 * (3 * g 1 + g 3) := by
+          unfold pos; push_cast; ring
+        have hneg_z : (neg : ℤ) = c2 * g 0 + 2 * c3 * g 1 + c4 * (g 0 + 3 * g 2) := by
+          unfold neg; push_cast; ring
+        rw [hpos_z, hneg_z]
+        have heq : 144 * ((L : ℤ) * g 0 + c2 * g 1 + c3 * (g 0 + g 2) + c4 * (3 * g 1 + g 3) -
+            (c2 * g 0 + 2 * c3 * g 1 + c4 * (g 0 + 3 * g 2))) =
+            24 * L * (6 * (g 0 : ℤ)) +
+            12 * (2 * (c2 : ℤ)) * (6 * (g 1 : ℤ) - 6 * (g 0 : ℤ)) +
+            4 * (6 * (c3 : ℤ)) * (6 * (g 2 : ℤ) - 2 * (6 * (g 1 : ℤ)) + 6 * (g 0 : ℤ)) +
+            (24 * (c4 : ℤ)) * (6 * (g 3 : ℤ) - 3 * (6 * (g 2 : ℤ)) + 3 * (6 * (g 1 : ℤ)) - 6 * (g 0 : ℤ)) := by
+          ring
+        rw [heq, hc2, hc3, hc4, h0, h1, h2, h3]
+        linarith
+      linarith
+    have hle : neg ≤ pos := by
+      have hnn : (0 : ℤ) ≤ ∑ q ∈ Finset.range L, (g q : ℤ) :=
+        Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
+      omega
+    have hnat : ((pos - neg : ℕ) : ℤ) = ((∑ q ∈ Finset.range L, g q : ℕ) : ℤ) := by
+      rw [Nat.cast_sub hle, hdiff, Nat.cast_sum]
+    exact Int.ofNat.inj hnat
+
+private theorem IsCub.kPoly_div6 {a n : ℕ → ℕ} {m L : ℕ} (ha : IsAff a L) (hn : IsAff n L) :
+    IsCub (fun q => kPoly (a q) m (n q) / 6) L := by
+  rcases ha with ⟨a0, da, ha⟩
+  rcases hn with ⟨n0, dn, hn⟩
+  refine ⟨6 * n0 * a0 * (a0 + 1) + 3 * m * (2 * a0 + 1) * n0 * (n0 - 1) +
+            m * m * n0 * (n0 - 1) * (2 * n0 - 1),
+          6 * (dn * a0 * (a0 + 1) + n0 * da * (2 * a0 + 1)) +
+            3 * m * (2 * da * n0 * (n0 - 1) + (2 * a0 + 1) * dn * (2 * n0 - 1)) +
+            m * m * dn * (6 * n0 ^ 2 - 6 * n0 + 1),
+          6 * (dn * da * (2 * a0 + 1) + n0 * da ^ 2) +
+            3 * m * (2 * da * dn * (2 * n0 - 1) + (2 * a0 + 1) * dn ^ 2) +
+            m * m * dn ^ 2 * (6 * n0 - 3),
+          6 * dn * da ^ 2 + 6 * m * da * dn ^ 2 + 2 * m * m * dn ^ 3, ?_⟩
+  intro q hq
+  rw [kPoly_cast, ha q hq, hn q hq]
+  ring
+
+private theorem IsCub.add {g1 g2 : ℕ → ℕ} {L : ℕ} (h1 : IsCub g1 L) (h2 : IsCub g2 L) :
+    IsCub (fun q => g1 q + g2 q) L := by
+  rcases h1 with ⟨A1, B1, C1, D1, h1⟩
+  rcases h2 with ⟨A2, B2, C2, D2, h2⟩
+  refine ⟨A1 + A2, B1 + B2, C1 + C2, D1 + D2, fun q hq => ?_⟩
+  push_cast
+  have e1 := h1 q hq
+  have e2 := h2 q hq
+  linarith
+
+private theorem IsCub.sub {g1 g2 : ℕ → ℕ} {L : ℕ} (h1 : IsCub g1 L) (h2 : IsCub g2 L)
+    (hle : ∀ q, q < L → g2 q ≤ g1 q) :
+    IsCub (fun q => g1 q - g2 q) L := by
+  rcases h1 with ⟨A1, B1, C1, D1, h1⟩
+  rcases h2 with ⟨A2, B2, C2, D2, h2⟩
+  refine ⟨A1 - A2, B1 - B2, C1 - C2, D1 - D2, fun q hq => ?_⟩
+  rw [Nat.cast_sub (hle q hq)]
+  have e1 := h1 q hq
+  have e2 := h2 q hq
+  linarith
+
+private theorem IsAff.const (c L : ℕ) : IsAff (fun _ => c) L :=
+  ⟨c, 0, fun _ _ => by ring⟩
+
+private theorem IsAff.add {f1 f2 : ℕ → ℕ} {L : ℕ} (h1 : IsAff f1 L) (h2 : IsAff f2 L) :
+    IsAff (fun q => f1 q + f2 q) L := by
+  rcases h1 with ⟨a1, d1, h1⟩; rcases h2 with ⟨a2, d2, h2⟩
+  exact ⟨a1 + a2, d1 + d2, fun q hq => by push_cast; rw [h1 q hq, h2 q hq]; ring⟩
+
+private theorem IsAff.sub {f1 f2 : ℕ → ℕ} {L : ℕ} (h1 : IsAff f1 L) (h2 : IsAff f2 L)
+    (hle : ∀ q, q < L → f2 q ≤ f1 q) :
+    IsAff (fun q => f1 q - f2 q) L := by
+  rcases h1 with ⟨a1, d1, h1⟩; rcases h2 with ⟨a2, d2, h2⟩
+  exact ⟨a1 - a2, d1 - d2, fun q hq => by rw [Nat.cast_sub (hle q hq), h1 q hq, h2 q hq]; ring⟩
+
+private theorem IsAff.mul_const {f1 : ℕ → ℕ} {L : ℕ} (k : ℕ) (h1 : IsAff f1 L) :
+    IsAff (fun q => k * f1 q) L := by
+  rcases h1 with ⟨a1, d1, h1⟩
+  exact ⟨k * a1, k * d1, fun q hq => by push_cast; rw [h1 q hq]; ring⟩
+
+private theorem IsAff.div_pos_step (x0 k d L : ℕ) (hd : 0 < d) :
+    IsAff (fun q => (x0 + k * d * q) / d) L := by
+  refine ⟨(x0 / d : ℕ), (k : ℤ), fun q _ => ?_⟩
+  have heq : (x0 + k * d * q) / d = x0 / d + k * q := by
+    rw [show k * d * q = (k * q) * d by ring, Nat.add_mul_div_right _ _ hd]
+  dsimp only; rw [heq]; push_cast; ring
+
+private theorem IsAff.div_neg_step (x0 k d L : ℕ) (hd : 0 < d)
+    (hle : ∀ q, q < L → k * d * q ≤ x0) :
+    IsAff (fun q => (x0 - k * d * q) / d) L := by
+  refine ⟨(x0 / d : ℕ), -(k : ℤ), fun q hq => ?_⟩
+  have hle_q := hle q hq
+  have hdiv : k * q ≤ x0 / d := by
+    rw [Nat.le_div_iff_mul_le hd]
+    calc k * q * d = k * d * q := by ring
+      _ ≤ x0 := hle_q
+  have heq : (x0 - k * d * q) / d = x0 / d - k * q := by
+    have h1 : x0 = (x0 - k * d * q) + (k * q) * d := by
+      have : k * d * q = (k * q) * d := by ring
+      omega
+    have h2 : x0 / d = (x0 - k * d * q) / d + k * q := by
+      conv_lhs => rw [h1]
+      exact Nat.add_mul_div_right _ _ hd
+    omega
+  dsimp only; rw [heq, Nat.cast_sub hdiv]; push_cast; ring
+
+/-- Direct pure-Nat loop over `len` consecutive values starting at `lo`. -/
+def sumRangeRec (g : ℕ → ℕ) (lo len : ℕ) : ℕ :=
+  Nat.rec (motive := fun _ => ℕ) 0 (fun i acc => Nat.add acc (g (Nat.add lo i))) len
+
+private theorem sumRangeRec_eq (g : ℕ → ℕ) (lo len : ℕ) :
+    sumRangeRec g lo len = ∑ i ∈ Finset.range len, g (lo + i) := by
+  induction len with
+  | zero => rfl
+  | succ k ih =>
+    change Nat.add (sumRangeRec g lo k) (g (Nat.add lo k)) = _
+    rw [Finset.sum_range_succ, ← ih]; rfl
+
+/-- Sum `g (c0 + i)` over `i ∈ [0, len)` split by residue `mod P` using `cubicSum`. -/
+def sumRangeStride (g : ℕ → ℕ) (c P : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => Nat.add (sumRangeStride g c P n) (g (Nat.add c (Nat.mul P n)))
+
+private theorem sumRangeStride_eq (g : ℕ → ℕ) (c P n : ℕ) :
+    sumRangeStride g c P n = ∑ q ∈ Finset.range n, g (c + P * q) := by
+  induction n with
+  | zero => rfl
+  | succ t iht =>
+    simp only [sumRangeStride, nadd', nmul', Finset.sum_range_succ, iht]
+
+def sumStrideLoop (g : ℕ → ℕ) (c0 P len : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | rem + 1 =>
+    let cur := cond (Nat.blt rem len)
+      (let cnt := Nat.add (Nat.div (Nat.sub (Nat.sub len 1) rem) P) 1
+       let c := Nat.add c0 rem
+       cond (Nat.ble cnt 3)
+         (sumRangeStride g c P cnt)
+         (cubicSum (g c) (g (Nat.add c P)) (g (Nat.add c (Nat.mul P 2)))
+           (g (Nat.add c (Nat.mul P 3))) cnt))
+      0
+    Nat.add (sumStrideLoop g c0 P len rem) cur
+
+def sumStride (g : ℕ → ℕ) (c0 P len : ℕ) : ℕ :=
+  sumStrideLoop g c0 P len P
+
+private theorem sumStride_partition (g : ℕ → ℕ) (c0 P len : ℕ) (hP : 0 < P) :
+    (∑ rem ∈ Finset.range P,
+      if rem < len then ∑ q ∈ Finset.range ((len - 1 - rem) / P + 1), g (c0 + rem + P * q) else 0) =
+    ∑ i ∈ Finset.range len, g (c0 + i) := by
+  induction len with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ← ih]
+    set r0 := n % P
+    have hr0 : r0 ∈ Finset.range P := Finset.mem_range.mpr (Nat.mod_lt n hP)
+    rw [← Finset.add_sum_erase _ _ hr0, ← Finset.add_sum_erase _ _ hr0]
+    have hrest : ∀ rem ∈ (Finset.range P).erase r0,
+        (if rem < n + 1 then ∑ q ∈ Finset.range ((n + 1 - 1 - rem) / P + 1), g (c0 + rem + P * q) else 0) =
+        (if rem < n then ∑ q ∈ Finset.range ((n - 1 - rem) / P + 1), g (c0 + rem + P * q) else 0) := by
+      intro rem hmem
+      have hne : rem ≠ n % P := (Finset.mem_erase.mp hmem).1
+      have hltP : rem < P := Finset.mem_range.mp (Finset.mem_erase.mp hmem).2
+      by_cases hn : rem < n
+      · rw [if_pos (by omega), if_pos hn]
+        have heq : (n - rem) / P = (n - 1 - rem) / P := by
+          have hnd : ¬ P ∣ (n - rem) := by
+            intro ⟨k, hk⟩
+            have : n % P = rem := by
+              have : n = rem + P * k := by omega
+              rw [this, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hltP]
+            exact hne this.symm
+          have hpos : 0 < n - rem := by omega
+          have hmod : (n - rem) % P ≠ 0 := fun h0 => hnd (Nat.dvd_of_mod_eq_zero h0)
+          have hdiv := Nat.div_add_mod (n - rem) P
+          have hmodlt : (n - rem) % P < P := Nat.mod_lt _ hP
+          have h1 : n - 1 - rem = P * ((n - rem) / P) + ((n - rem) % P - 1) := by omega
+          rw [h1, Nat.mul_add_div hP, Nat.div_eq_of_lt (by omega : (n - rem) % P - 1 < P), Nat.add_zero]
+        simp only [Nat.add_sub_cancel, heq]
+      · have hnot : ¬ rem < n + 1 := by
+          intro h1
+          have hrem : rem = n := by omega
+          subst hrem
+          exact hne (Nat.mod_eq_of_lt hltP).symm
+        rw [if_neg hnot, if_neg hn]
+    rw [Finset.sum_congr rfl hrest]
+    have hr0_lt : r0 < n + 1 := by
+      have := Nat.mod_le n P; omega
+    rw [if_pos hr0_lt]
+    have hdiv0 : (n + 1 - 1 - r0) / P = n / P := by
+      simp only [Nat.add_sub_cancel]
+      have h1 : n - n % P = P * (n / P) := by
+        have := Nat.div_add_mod n P; omega
+      rw [h1, Nat.mul_div_cancel_left _ hP]
+    by_cases h0 : r0 < n
+    · rw [if_pos h0, hdiv0]
+      have hprev : (n - 1 - r0) / P + 1 = n / P := by
+        have h1 : n - r0 = P * (n / P) := by
+          have := Nat.div_add_mod n P; omega
+        have hqpos : 0 < n / P := by
+          by_contra hq
+          have hq0 : n / P = 0 := Nat.eq_zero_of_not_pos hq
+          rw [hq0, Nat.mul_zero] at h1
+          omega
+        have h2 : n - 1 - r0 = P * (n / P - 1) + (P - 1) := by
+          have : P * (n / P) = P * (n / P - 1) + P := by
+            conv_lhs => rw [show n / P = (n / P - 1) + 1 by omega]
+            ring
+          omega
+        rw [h2, Nat.mul_add_div hP, Nat.div_eq_of_lt (by omega : P - 1 < P), Nat.add_zero]
+        omega
+      rw [hprev, Finset.sum_range_succ]
+      have harg : c0 + r0 + P * (n / P) = c0 + n := by
+        have := Nat.div_add_mod n P; omega
+      rw [harg]; omega
+    · rw [if_neg h0, hdiv0]
+      have hq0 : n / P = 0 := by
+        have := Nat.div_add_mod n P
+        by_contra hq
+        have : P * (n / P) ≥ P := Nat.le_mul_of_pos_right P (Nat.pos_of_ne_zero hq)
+        omega
+      have hr0_eq : r0 = n := by
+        have := Nat.div_add_mod n P; rw [hq0] at this; omega
+      rw [hq0, Finset.sum_range_one, hr0_eq]
+      simp; omega
+
+private theorem sumStride_eq (g : ℕ → ℕ) (c0 P len : ℕ) (hP : 0 < P)
+    (hcubic : ∀ rem, rem < P → rem < len →
+      IsCub (fun q => g (c0 + rem + P * q)) ((len - 1 - rem) / P + 1)) :
+    sumStride g c0 P len = ∑ i ∈ Finset.range len, g (c0 + i) := by
+  rw [← sumStride_partition g c0 P len hP]
+  unfold sumStride
+  suffices h : ∀ k, k ≤ P →
+      sumStrideLoop g c0 P len k =
+        ∑ rem ∈ Finset.range k,
+          if rem < len then ∑ q ∈ Finset.range ((len - 1 - rem) / P + 1), g (c0 + rem + P * q) else 0 by
+    exact h P le_rfl
+  intro k hk
+  induction k with
+  | zero => simp [sumStrideLoop]
+  | succ m ih =>
+    rw [Finset.sum_range_succ, ← ih (by omega)]
+    conv_lhs => unfold sumStrideLoop
+    dsimp only
+    rw [nadd', cond_blt']
+    congr 1
+    by_cases hm : m < len
+    · simp only [if_pos hm, nadd', nsub', nmul', ndiv', cond_ble']
+      set cnt := (len - 1 - m) / P + 1
+      by_cases hcnt : cnt ≤ 3
+      · rw [if_pos hcnt]
+        exact sumRangeStride_eq g (c0 + m) P cnt
+      · rw [if_neg hcnt]
+        have hstep := cubicSum_eq (fun q => g (c0 + m + P * q)) cnt (hcubic m (by omega) hm)
+        simpa only [Nat.mul_zero, Nat.add_zero, Nat.mul_one] using hstep
+    · simp only [if_neg hm]
+
+end ExpandedPlateauNatural6970
+
+namespace ExpandedPlateauNatural6970
+
+/-! ### Division-free linear bounds + `kStopHit` and `kBillR` simplification helpers -/
+
+private theorem div_bounds (x d : ℕ) (hd : 0 < d) : d * (x / d) ≤ x ∧ x < d * (x / d) + d :=
+  ⟨Nat.mul_div_le x d, by have := Nat.div_add_mod x d; have := Nat.mod_lt x hd; omega⟩
+
+private theorem ceil_bounds (x d : ℕ) (hd : 0 < d) : x ≤ d * kCeil x d ∧ d * kCeil x d < x + d := by
+  unfold kCeil; simp only [nadd', nsub', ndiv']
+  have h := div_bounds (x + (d - 1)) d hd; omega
+
+private theorem kStopHit_win {lo b0 b1 dm acc : ℕ} (hdm : 0 < dm)
+    (h1 : b1 + dm * lo < b0) (h2 : b0 ≤ b1 + dm * acc) :
+    kStopHit lo b0 b1 dm acc = kCeil (b0 - b1) dm := by
+  have hc := ceil_bounds (b0 - b1) dm hdm
+  have hle : kCeil (b0 - b1) dm ≤ acc := by
+    have hlt : dm * kCeil (b0 - b1) dm < dm * (acc + 1) := by
+      have hm : dm * (acc + 1) = dm * acc + dm := by ring
+      omega
+    have := Nat.lt_of_mul_lt_mul_left hlt; omega
+  unfold kStopHit kMin
+  rw [cond_ble', if_neg (by simp only [nadd', nmul']; omega)]
+  rw [cond_ble', if_pos (by simp only [nsub']; exact hle)]
+  rfl
+
+private theorem kStopHit_lose {lo b0 b1 dm acc : ℕ} (hdm : 0 < dm)
+    (h1 : b1 + dm * lo < b0) (h2 : b1 + dm * acc < b0 + dm) :
+    kStopHit lo b0 b1 dm acc = acc := by
+  have hc := ceil_bounds (b0 - b1) dm hdm
+  have hle : acc ≤ kCeil (b0 - b1) dm := by
+    by_contra hlt
+    have hge : kCeil (b0 - b1) dm + 1 ≤ acc := by omega
+    have hm1 : dm * (kCeil (b0 - b1) dm + 1) ≤ dm * acc := Nat.mul_le_mul_left dm hge
+    have hm2 : dm * (kCeil (b0 - b1) dm + 1) = dm * kCeil (b0 - b1) dm + dm := by ring
+    omega
+  unfold kStopHit kMin
+  rw [cond_ble', if_neg (by simp only [nadd', nmul']; omega)]
+  rw [cond_ble']
+  by_cases he : kCeil (Nat.sub b0 b1) dm ≤ acc
+  · rw [if_pos he]; simp only [nsub'] at he ⊢; omega
+  · rw [if_neg he]
+
+private theorem kStopHit_skip {lo b0 b1 dm acc : ℕ}
+    (h1 : b0 ≤ b1 + dm * lo) :
+    kStopHit lo b0 b1 dm acc = lo := by
+  unfold kStopHit
+  rw [cond_ble', if_pos (by simp only [nadd', nmul']; omega)]
+
+private theorem kStopHit0_win {b0 b1 dm acc : ℕ} (hdm : 0 < dm)
+    (h1 : b1 < b0) (h2 : b0 ≤ b1 + dm * acc) :
+    kStopHit0 b0 b1 dm acc = kCeil (b0 - b1) dm := by
+  have hc := ceil_bounds (b0 - b1) dm hdm
+  have hle : kCeil (b0 - b1) dm ≤ acc := by
+    have hlt : dm * kCeil (b0 - b1) dm < dm * (acc + 1) := by
+      have hm : dm * (acc + 1) = dm * acc + dm := by ring
+      omega
+    have := Nat.lt_of_mul_lt_mul_left hlt; omega
+  unfold kStopHit0 kMin
+  rw [cond_ble', if_neg (by omega), cond_ble', if_pos (by simp only [nsub']; exact hle)]
+  rfl
+
+private theorem kStopHit0_lose {b0 b1 dm acc : ℕ} (hdm : 0 < dm)
+    (h1 : b1 < b0) (h2 : b1 + dm * acc < b0 + dm) :
+    kStopHit0 b0 b1 dm acc = acc := by
+  have hc := ceil_bounds (b0 - b1) dm hdm
+  have hle : acc ≤ kCeil (b0 - b1) dm := by
+    by_contra hlt
+    have hge : kCeil (b0 - b1) dm + 1 ≤ acc := by omega
+    have hm1 : dm * (kCeil (b0 - b1) dm + 1) ≤ dm * acc := Nat.mul_le_mul_left dm hge
+    have hm2 : dm * (kCeil (b0 - b1) dm + 1) = dm * kCeil (b0 - b1) dm + dm := by ring
+    omega
+  unfold kStopHit0 kMin
+  rw [cond_ble', if_neg (by omega), cond_ble']
+  by_cases he : kCeil (Nat.sub b0 b1) dm ≤ acc
+  · rw [if_pos he]; simp only [nsub'] at he ⊢; omega
+  · rw [if_neg he]
+
+private theorem kStopHit0_skip {b0 b1 dm acc : ℕ}
+    (h1 : b0 ≤ b1) :
+    kStopHit0 b0 b1 dm acc = 0 := by
+  unfold kStopHit0
+  rw [cond_ble', if_pos h1]
+
+private theorem le_kStopHit0 {t b0 b1 dm acc : ℕ} (hdm : 0 < dm)
+    (ht : t ≤ acc) (h1 : b1 < b0) (h2 : b1 + dm * t < b0 + dm) :
+    t ≤ kStopHit0 b0 b1 dm acc := by
+  have hc := ceil_bounds (b0 - b1) dm hdm
+  have hle : t ≤ kCeil (b0 - b1) dm := by
+    by_contra hlt
+    have hge : kCeil (b0 - b1) dm + 1 ≤ t := by omega
+    have hm1 : dm * (kCeil (b0 - b1) dm + 1) ≤ dm * t := Nat.mul_le_mul_left dm hge
+    have hm2 : dm * (kCeil (b0 - b1) dm + 1) = dm * kCeil (b0 - b1) dm + dm := by ring
+    omega
+  unfold kStopHit0 kMin
+  rw [cond_ble', if_neg (by omega), cond_ble']
+  split_ifs <;> simp only [nsub'] at * <;> omega
+
+private theorem kStopHit0_zero_acc (b0 b1 dm : ℕ) : kStopHit0 b0 b1 dm 0 = 0 := by
+  unfold kStopHit0 kMin
+  rw [cond_ble']
+  split_ifs
+  · rfl
+  · rw [cond_ble']; split_ifs <;> omega
+
+private theorem le_kStopHit {t lo b0 b1 dm acc : ℕ} (hdm : 0 < dm)
+    (ht : t ≤ acc) (hlo : lo ≤ t) (h1 : b1 + dm * lo < b0) (h2 : b1 + dm * t < b0 + dm) :
+    t ≤ kStopHit lo b0 b1 dm acc := by
+  have hc := ceil_bounds (b0 - b1) dm hdm
+  have hle : t ≤ kCeil (b0 - b1) dm := by
+    by_contra hlt
+    have hge : kCeil (b0 - b1) dm + 1 ≤ t := by omega
+    have hm1 : dm * (kCeil (b0 - b1) dm + 1) ≤ dm * t := Nat.mul_le_mul_left dm hge
+    have hm2 : dm * (kCeil (b0 - b1) dm + 1) = dm * kCeil (b0 - b1) dm + dm := by ring
+    omega
+  unfold kStopHit kMin
+  rw [cond_ble', if_neg (by simp only [nadd', nmul']; omega), cond_ble']
+  split_ifs <;> simp only [nsub'] at * <;> omega
+
+private theorem kStopHit_le_acc {lo b0 b1 dm acc : ℕ} (hlo : lo ≤ acc) :
+    kStopHit lo b0 b1 dm acc ≤ acc := by
+  unfold kStopHit kMin
+  rw [cond_ble']
+  split_ifs
+  · exact hlo
+  · rw [cond_ble']; split_ifs <;> omega
+
+private theorem kStopHit_eq_lo_of_acc (lo b0 b1 dm : ℕ) (hdm : 0 < dm) :
+    kStopHit lo b0 b1 dm lo = lo := by
+  unfold kStopHit kMin
+  rw [cond_ble']
+  split_ifs with h
+  · rfl
+  · rw [cond_ble']; split_ifs with h2
+    · exfalso
+      have hc := ceil_bounds (b0 - b1) dm hdm
+      have h2' : kCeil (b0 - b1) dm ≤ lo := by simpa only [nsub'] using h2
+      have hm : dm * kCeil (b0 - b1) dm ≤ dm * lo := Nat.mul_le_mul_left dm h2'
+      have h' : ¬ b0 ≤ b1 + dm * lo := by simpa only [nadd', nmul'] using h
+      omega
+    · rfl
+
+private theorem kStopHit0_eq_win_of_le {b0 b1 dm acc : ℕ}
+    (h1 : b1 < b0) (h2 : kCeil (b0 - b1) dm ≤ acc) :
+    kStopHit0 b0 b1 dm acc = kCeil (b0 - b1) dm := by
+  unfold kStopHit0 kMin
+  rw [cond_ble', if_neg (by omega), cond_ble', if_pos (by simp only [nsub']; exact h2)]
+  rfl
+
+private theorem kStopHit_eq_win_of_le {lo b0 b1 dm acc : ℕ}
+    (h1 : b1 + dm * lo < b0) (h2 : kCeil (b0 - b1) dm ≤ acc) :
+    kStopHit lo b0 b1 dm acc = kCeil (b0 - b1) dm := by
+  unfold kStopHit kMin
+  rw [cond_ble', if_neg (by simp only [nadd', nmul']; omega), cond_ble', if_pos (by simp only [nsub']; exact h2)]
+  rfl
+
+private theorem kBillR_empty (lo b m : ℕ) : kBillR lo lo b m = 0 := by
+  unfold kBillR; rw [cond_ble', if_pos le_rfl]
+
+private theorem kBillR_in_band {lo hi b m : ℕ} (hm : 0 < m)
+    (h1 : lo < hi) (h2 : 10000 ≤ b + m * lo) (h3 : b + m * (hi - 1) < 11835) :
+    kBillR lo hi b m = kPoly (b + m * lo - 10000) m (hi - lo) / 6 := by
+  unfold kBillR kBillRY kClipYR kClipFromR kMax kCeil
+  simp only [nadd', nsub', nmul', ndiv', cond_ble']
+  rw [if_neg (by omega), if_pos h2]
+  have hlt1 : ¬ (11835 ≤ b + m * lo) := by
+    have : m * lo ≤ m * (hi - 1) := Nat.mul_le_mul_left m (by omega)
+    omega
+  rw [if_neg hlt1]
+  have hceil : hi ≤ (11835 - b + (m - 1)) / m := by
+    rw [Nat.le_div_iff_mul_le hm]
+    have : hi * m = m * (hi - 1) + m := by
+      conv_lhs => rw [show hi = (hi - 1) + 1 by omega]
+      ring
+    omega
+  have hmax : hi ≤ if lo ≤ (11835 - b + (m - 1)) / m then (11835 - b + (m - 1)) / m else lo := by
+    split_ifs <;> omega
+  rw [if_pos hmax, Nat.sub_zero]
+
+private theorem kBillR_clip_lo {lo hi b m : ℕ} (hm : 0 < m)
+    (h1 : lo < hi) (h2 : b + m * lo < 10000)
+    (h3 : lo ≤ kCeil (10000 - b) m) (h4 : kCeil (10000 - b) m < hi)
+    (h5 : b + m * (hi - 1) < 11835) :
+    kBillR lo hi b m =
+      kPoly (b + m * kCeil (10000 - b) m - 10000) m (hi - kCeil (10000 - b) m) / 6 := by
+  unfold kBillR kBillRY kClipYR kClipFromR kMax
+  simp only [nadd', nsub', nmul', ndiv', cond_ble']
+  rw [if_neg (by omega), if_neg (by omega), if_pos h3, if_neg (by omega)]
+  have hlt1 : ¬ (11835 ≤ b + m * lo) := by omega
+  rw [if_neg hlt1]
+  have hceil : hi ≤ kCeil (11835 - b) m := by
+    unfold kCeil; simp only [nadd', nsub', ndiv']
+    rw [Nat.le_div_iff_mul_le hm]
+    have : hi * m = m * (hi - 1) + m := by
+      conv_lhs => rw [show hi = (hi - 1) + 1 by omega]
+      ring
+    omega
+  have hmax : hi ≤ if lo ≤ kCeil (11835 - b) m then kCeil (11835 - b) m else lo := by
+    split_ifs <;> omega
+  rw [if_pos hmax, Nat.sub_zero]
+
+private theorem kBillR_clip_hi {lo hi b m : ℕ}
+    (h1 : lo < hi) (h2 : 10000 ≤ b + m * lo) (h3 : b + m * lo < 11835)
+    (h4 : lo ≤ kCeil (11835 - b) m) (h5 : kCeil (11835 - b) m < hi) :
+    kBillR lo hi b m =
+      kPoly (b + m * lo - 10000) m (hi - lo) / 6 -
+      kPoly (b + m * kCeil (11835 - b) m - 11835) m (hi - kCeil (11835 - b) m) / 6 := by
+  unfold kBillR kBillRY kClipYR kClipFromR kMax
+  simp only [nadd', nsub', nmul', ndiv', cond_ble']
+  rw [if_neg (by omega), if_pos h2, if_neg (by omega), if_pos h4, if_neg (by omega)]
+
+private theorem kBillR_above {lo hi b m : ℕ}
+    (h1 : lo < hi) (h2 : 11835 ≤ b + m * lo) :
+    kBillR lo hi b m =
+      kPoly (b + m * lo - 10000) m (hi - lo) / 6 -
+      kPoly (b + m * lo - 11835) m (hi - lo) / 6 := by
+  unfold kBillR kBillRY kClipYR
+  simp only [nadd', nsub', nmul', ndiv', cond_ble']
+  rw [if_neg (by omega), if_pos (by omega), if_pos h2]
+
+/-! ### Explicit strip evaluator `kStripAt` and 6 regime closed forms -/
+
+def kStripAt (f r c : ℕ) : ℕ :=
+  let s := Nat.add (Nat.mul 2 c) (Nat.mul 3 f)
+  kStripR f c r (Nat.sub 1679 s) (Nat.sub 500 f) (Nat.div (Nat.sub (Nat.sub 1682 r) s) 3)
+
+private theorem kColumnsU_eq_sum_strips (f N : ℕ) :
+    kColumnsU f (Nat.sub 500 f) 0 N =
+      (∑ c ∈ Finset.range N, kStripAt f 0 c) +
+      (∑ c ∈ Finset.range N, kStripAt f 1 c) +
+      (∑ c ∈ Finset.range N, kStripAt f 2 c) := by
+  induction N with
+  | zero => simp [kColumnsU]
+  | succ k ih =>
+    change Nat.add (kColumnsU f (Nat.sub 500 f) 0 k) (kColumnU f (Nat.sub 500 f) (Nat.add 0 k)) = _
+    rw [nadd', ih, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ]
+    unfold kColumnU kColumnS kStripAt
+    simp only [nadd', nsub', nmul', ndiv', Nat.zero_add]
+    have e0 : 1682 - 0 = 1682 := rfl
+    have e1 : 1682 - 1 = 1681 := rfl
+    have e2 : 1682 - 2 = 1680 := rfl
+    rw [e0, e1, e2]; omega
+
+/-! ### Pure-Nat ray helper functions for the 6 regimes -/
+
+def rB0Lo (f r c : ℕ) : ℕ := Nat.add (Nat.add (Nat.add 9642 r) (Nat.mul 4 f)) (Nat.mul 2 c)
+def rB0Hi (f r c : ℕ) : ℕ := Nat.add (Nat.add (Nat.add 9142 r) (Nat.mul 5 f)) (Nat.mul 3 c)
+def rB1 (f r c : ℕ) : ℕ :=
+  Nat.sub (Nat.add (Nat.add (Nat.add 9642 (Nat.mul 2 r)) (Nat.mul 4 f)) (Nat.mul 3 c))
+    (Nat.div (Nat.sub (Nat.sub 1679 (Nat.mul 3 f)) c) 2)
+def rB2 (f r c : ℕ) : ℕ :=
+  Nat.sub (Nat.add (Nat.add (Nat.add 9642 (Nat.mul 2 r)) (Nat.mul 4 f)) (Nat.mul 3 c))
+    (Nat.div (Nat.sub (Nat.sub (Nat.sub 3858 (Nat.mul 7 f)) r) (Nat.mul 4 c)) 3)
+def rB3 (f r c : ℕ) : ℕ := Nat.add (Nat.add (Nat.add 7963 (Nat.mul 3 r)) (Nat.mul 7 f)) (Nat.mul 5 c)
+def rB5 (f r c : ℕ) : ℕ := Nat.add (Nat.add (Nat.add 6284 (Nat.mul 4 r)) (Nat.mul 10 f)) (Nat.mul 7 c)
+def rN (f r c : ℕ) : ℕ := Nat.div (Nat.sub (Nat.sub (Nat.sub 1682 r) (Nat.mul 3 f)) (Nat.mul 2 c)) 3
+
+def gR1_0 (f r c : ℕ) : ℕ :=
+  let b0 := rB0Lo f r c; let b1 := rB1 f r c
+  let s01 := kCeil (Nat.sub b0 b1) 3
+  let st0 := kCeil (Nat.sub 10000 b0) 3
+  Nat.div (kPoly (Nat.sub (Nat.add b0 (Nat.mul 3 st0)) 10000) 3 (Nat.sub s01 st0)) 6
+
+def gR1_13 (f r c : ℕ) : ℕ :=
+  let b0 := rB0Lo f r c; let b1 := rB1 f r c; let b3 := rB3 f r c; let b5 := rB5 f r c
+  let s01 := kCeil (Nat.sub b0 b1) 3
+  let s13 := kCeil (Nat.sub b1 b3) 2
+  let s35 := kCeil (Nat.sub b3 b5) 4
+  Nat.add
+    (Nat.div (kPoly (Nat.sub (Nat.add b1 (Nat.mul 6 s01)) 10000) 6 (Nat.sub s13 s01)) 6)
+    (Nat.div (kPoly (Nat.sub (Nat.add b3 (Nat.mul 8 s13)) 10000) 8 (Nat.sub s35 s13)) 6)
+
+def gR2_013 (f r c : ℕ) : ℕ :=
+  let b0 := rB0Lo f r c; let b1 := rB1 f r c; let b3 := rB3 f r c; let b5 := rB5 f r c
+  let s01 := kCeil (Nat.sub b0 b1) 3
+  let s13 := kCeil (Nat.sub b1 b3) 2
+  let s35 := kCeil (Nat.sub b3 b5) 4
+  Nat.add (Nat.add
+    (Nat.div (kPoly (Nat.sub b0 10000) 3 s01) 6)
+    (Nat.div (kPoly (Nat.sub (Nat.add b1 (Nat.mul 6 s01)) 10000) 6 (Nat.sub s13 s01)) 6))
+    (Nat.div (kPoly (Nat.sub (Nat.add b3 (Nat.mul 8 s13)) 10000) 8 (Nat.sub s35 s13)) 6)
+
+def gR5a (f r c : ℕ) : ℕ :=
+  let n := rN f r c; let b3 := rB3 f r c; let b5 := rB5 f r c
+  let s35 := kCeil (Nat.sub b3 b5) 4
+  Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 s35)) 10000) 12 (Nat.sub n s35)) 6
+
+def gR5b (f r c : ℕ) : ℕ :=
+  let n := rN f r c; let b5 := rB5 f r c
+  let st5 := kCeil (Nat.sub 11835 b5) 12
+  Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 st5)) 11835) 12 (Nat.sub n st5)) 6
+
+def gR3_6 (f r c : ℕ) : ℕ :=
+  let n := rN f r c; let b0 := rB0Lo f r c; let b1 := rB1 f r c
+  let b2 := rB2 f r c; let b3 := rB3 f r c; let b5 := rB5 f r c
+  let s01 := kCeil (Nat.sub b0 b1) 3
+  let s12 := Nat.sub b1 b2
+  let s23 := Nat.sub b2 b3
+  let s35 := kCeil (Nat.sub b3 b5) 4
+  Nat.add (Nat.add (Nat.add (Nat.add
+    (Nat.div (kPoly (Nat.sub b0 10000) 3 s01) 6)
+    (Nat.div (kPoly (Nat.sub (Nat.add b1 (Nat.mul 6 s01)) 10000) 6 (Nat.sub s12 s01)) 6))
+    (Nat.div (kPoly (Nat.sub (Nat.add b2 (Nat.mul 7 s12)) 10000) 7 (Nat.sub s23 s12)) 6))
+    (Nat.div (kPoly (Nat.sub (Nat.add b3 (Nat.mul 8 s23)) 10000) 8 (Nat.sub s35 s23)) 6))
+    (Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 s35)) 10000) 12 (Nat.sub n s35)) 6)
+
+def gR4_6 (f r c : ℕ) : ℕ :=
+  let n := rN f r c; let b0 := rB0Hi f r c
+  let b2 := rB2 f r c; let b3 := rB3 f r c; let b5 := rB5 f r c
+  let s02 := kCeil (Nat.sub b0 b2) 4
+  let s23 := Nat.sub b2 b3
+  let s35 := kCeil (Nat.sub b3 b5) 4
+  Nat.add (Nat.add (Nat.add
+    (Nat.div (kPoly (Nat.sub b0 10000) 3 s02) 6)
+    (Nat.div (kPoly (Nat.sub (Nat.add b2 (Nat.mul 7 s02)) 10000) 7 (Nat.sub s23 s02)) 6))
+    (Nat.div (kPoly (Nat.sub (Nat.add b3 (Nat.mul 8 s23)) 10000) 8 (Nat.sub s35 s23)) 6))
+    (Nat.sub
+      (Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 s35)) 10000) 12 (Nat.sub n s35)) 6)
+      (Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 s35)) 11835) 12 (Nat.sub n s35)) 6))
+
+def gR3b (f r c : ℕ) : ℕ :=
+  let b3 := rB3 f r c; let b5 := rB5 f r c
+  let s35 := kCeil (Nat.sub b3 b5) 4
+  let st3 := kCeil (Nat.sub 11835 b3) 8
+  Nat.div (kPoly (Nat.sub (Nat.add b3 (Nat.mul 8 st3)) 11835) 8 (Nat.sub s35 st3)) 6
+
+def gR5_6 (f r c : ℕ) : ℕ :=
+  let n := rN f r c; let b3 := rB3 f r c; let b5 := rB5 f r c
+  let s35 := kCeil (Nat.sub b3 b5) 4
+  Nat.add
+    (Nat.div (kPoly (Nat.sub b3 10000) 8 s35) 6)
+    (Nat.sub
+      (Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 s35)) 10000) 12 (Nat.sub n s35)) 6)
+      (Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 s35)) 11835) 12 (Nat.sub n s35)) 6))
+
+def gR6_6 (f r c : ℕ) : ℕ :=
+  let n := rN f r c; let b3 := rB3 f r c; let b5 := rB5 f r c
+  let s35 := kCeil (Nat.sub b3 b5) 4
+  Nat.add
+    (Nat.sub
+      (Nat.div (kPoly (Nat.sub b3 10000) 8 s35) 6)
+      (Nat.div (kPoly (Nat.sub b3 11835) 8 s35) 6))
+    (Nat.sub
+      (Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 s35)) 10000) 12 (Nat.sub n s35)) 6)
+      (Nat.div (kPoly (Nat.sub (Nat.add b5 (Nat.mul 12 s35)) 11835) 12 (Nat.sub n s35)) 6))
+
+def sumR1 (f r lo len : ℕ) : ℕ :=
+  Nat.sub (Nat.add (Nat.add (sumStride (gR1_0 f r) lo 6 len) (sumStride (gR1_13 f r) lo 4 len))
+    (sumStride (gR5a f r) lo 6 len)) (sumStride (gR5b f r) lo 12 len)
+
+def sumR2 (f r lo len : ℕ) : ℕ :=
+  Nat.sub (Nat.add (sumStride (gR2_013 f r) lo 4 len) (sumStride (gR5a f r) lo 6 len))
+    (sumStride (gR5b f r) lo 12 len)
+
+def sumR3 (f r lo len : ℕ) : ℕ :=
+  Nat.sub (sumStride (gR3_6 f r) lo 6 len) (sumStride (gR5b f r) lo 12 len)
+
+def sumR4 (f r lo len : ℕ) : ℕ :=
+  Nat.sub (sumStride (gR4_6 f r) lo 6 len) (sumStride (gR3b f r) lo 8 len)
+
+def sumR5 (f r lo len : ℕ) : ℕ :=
+  Nat.sub (sumStride (gR5_6 f r) lo 6 len) (sumStride (gR3b f r) lo 8 len)
+
+def sumR6 (f r lo len : ℕ) : ℕ :=
+  sumStride (gR6_6 f r) lo 6 len
+
+def kStripFast (f r : ℕ) : ℕ :=
+  let N := Nat.div (Nat.sub 1681 (Nat.mul 3 f)) 2
+  let cNo4 := Nat.div (Nat.sub f 311) 2
+  let cB0 := Nat.div (Nat.sub (Nat.sub 359 r) (Nat.mul 4 f)) 2
+  let cB3 := Nat.div (Nat.sub (Nat.sub 3872 (Nat.mul 3 r)) (Nat.mul 7 f)) 5
+  let a1 := kMin N (kMax 4 cNo4)
+  let b1 := kMax a1 (kMin N (kMin cB0 (Nat.sub 318 f)))
+  let a2 := kMax b1 (kMin N (kMax 4 (kMax cNo4 cB0)))
+  let b2 := kMax a2 (kMin N (Nat.sub 318 f))
+  let a3 := kMax b2 (kMin N (kMax 4 (kMax cNo4 (Nat.sub 330 f))))
+  let b3 := kMax a3 (kMin N (Nat.sub 493 f))
+  let a4 := kMax b3 (kMin N (kMax cNo4 (Nat.sub 524 f)))
+  let b4 := kMax a4 (cond (Nat.ble f 445) (kMin N (kMin (Nat.sub 583 f) cB3)) a4)
+  let a5 := kMax b4 (kMin N (kMax cNo4 (Nat.sub 590 f)))
+  let b5 := kMax a5 (kMin (Nat.sub N 6) cB3)
+  let a6 := kMax b5 (kMin N (kMax cNo4 (kMax (Nat.sub 590 f) (Nat.add cB3 1))))
+  let b6 := kMax a6 (Nat.sub N 6)
+  Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add
+    (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add
+      (sumRangeRec (kStripAt f r) 0 a1)
+      (sumR1 f r a1 (Nat.sub b1 a1)))
+      (sumRangeRec (kStripAt f r) b1 (Nat.sub a2 b1)))
+      (sumR2 f r a2 (Nat.sub b2 a2)))
+      (sumRangeRec (kStripAt f r) b2 (Nat.sub a3 b2)))
+      (sumR3 f r a3 (Nat.sub b3 a3)))
+      (sumRangeRec (kStripAt f r) b3 (Nat.sub a4 b3)))
+      (sumR4 f r a4 (Nat.sub b4 a4)))
+      (sumRangeRec (kStripAt f r) b4 (Nat.sub a5 b4)))
+      (sumR5 f r a5 (Nat.sub b5 a5)))
+      (sumRangeRec (kStripAt f r) b5 (Nat.sub a6 b5)))
+      (sumR6 f r a6 (Nat.sub b6 a6)))
+      (sumRangeRec (kStripAt f r) b6 (Nat.sub N b6))
+
+def kRowFast (f : ℕ) : ℕ :=
+  Nat.add (Nat.add (kStripFast f 0) (kStripFast f 1)) (kStripFast f 2)
+
+end ExpandedPlateauNatural6970
+
+namespace ExpandedPlateauNatural6970
+
+/-! ### `IsAff` helpers for ray quantities along `c = c0 + P * q` -/
+
+private theorem isAff_rB0Lo (f r c0 P L : ℕ) :
+    IsAff (fun q => rB0Lo f r (c0 + P * q)) L := by
+  refine ⟨(9642 + r + 4 * f + 2 * c0 : ℕ), (2 * P : ℕ), fun q _ => ?_⟩
+  unfold rB0Lo; simp only [nadd', nmul']; push_cast; ring
+
+private theorem isAff_rB0Hi (f r c0 P L : ℕ) :
+    IsAff (fun q => rB0Hi f r (c0 + P * q)) L := by
+  refine ⟨(9142 + r + 5 * f + 3 * c0 : ℕ), (3 * P : ℕ), fun q _ => ?_⟩
+  unfold rB0Hi; simp only [nadd', nmul']; push_cast; ring
+
+private theorem isAff_rB3 (f r c0 P L : ℕ) :
+    IsAff (fun q => rB3 f r (c0 + P * q)) L := by
+  refine ⟨(7963 + 3 * r + 7 * f + 5 * c0 : ℕ), (5 * P : ℕ), fun q _ => ?_⟩
+  unfold rB3; simp only [nadd', nmul']; push_cast; ring
+
+private theorem isAff_rB5 (f r c0 P L : ℕ) :
+    IsAff (fun q => rB5 f r (c0 + P * q)) L := by
+  refine ⟨(6284 + 4 * r + 10 * f + 7 * c0 : ℕ), (7 * P : ℕ), fun q _ => ?_⟩
+  unfold rB5; simp only [nadd', nmul']; push_cast; ring
+
+private theorem isAff_rN (f r c0 k L : ℕ)
+    (hle : ∀ q, q < L → 3 * f + 2 * (c0 + (3 * k) * q) ≤ 1682 - r) :
+    IsAff (fun q => rN f r (c0 + (3 * k) * q)) L := by
+  have h := IsAff.div_neg_step (1682 - r - 3 * f - 2 * c0) (2 * k) 3 L (by decide)
+    (fun q hq => by
+      have h1 := hle q hq
+      have h2 : 2 * k * 3 * q = 2 * (3 * k * q) := by ring
+      omega)
+  rcases h with ⟨a0, da, h⟩
+  refine ⟨a0, da, fun q hq => ?_⟩
+  have h2 : 2 * k * 3 * q = 2 * (3 * k * q) := by ring
+  have heq : rN f r (c0 + 3 * k * q) = (1682 - r - 3 * f - 2 * c0 - 2 * k * 3 * q) / 3 := by
+    unfold rN; simp only [nadd', nsub', nmul', ndiv']; congr 1; omega
+  dsimp only; rw [heq]; exact h q hq
+
+private theorem isAff_rB1 (f r c0 k L : ℕ)
+    (hle : ∀ q, q < L → 3 * f + (c0 + (2 * k) * q) ≤ 1679) :
+    IsAff (fun q => rB1 f r (c0 + (2 * k) * q)) L := by
+  have hd := IsAff.div_neg_step (1679 - 3 * f - c0) k 2 L (by decide)
+    (fun q hq => by
+      have h1 := hle q hq
+      have h2 : k * 2 * q = 2 * k * q := by ring
+      omega)
+  rcases hd with ⟨d0, dd, hd⟩
+  refine ⟨(9642 + 2 * r + 4 * f + 3 * c0 : ℕ) - d0, (6 * k : ℤ) - dd, fun q hq => ?_⟩
+  have h2 : k * 2 * q = 2 * k * q := by ring
+  have hsub : (1679 - 3 * f - c0 - k * 2 * q) / 2 ≤ 9642 + 2 * r + 4 * f + 3 * (c0 + 2 * k * q) := by omega
+  have heq : rB1 f r (c0 + 2 * k * q) =
+      (9642 + 2 * r + 4 * f + 3 * (c0 + 2 * k * q)) - (1679 - 3 * f - c0 - k * 2 * q) / 2 := by
+    unfold rB1; simp only [nadd', nsub', nmul', ndiv']
+    congr 2; omega
+  dsimp only; rw [heq, Nat.cast_sub hsub, hd q hq]
+  push_cast; ring
+
+private theorem isAff_rB2 (f r c0 k L : ℕ)
+    (hle : ∀ q, q < L → 7 * f + r + 4 * (c0 + (3 * k) * q) ≤ 3858) :
+    IsAff (fun q => rB2 f r (c0 + (3 * k) * q)) L := by
+  have hd := IsAff.div_neg_step (3858 - 7 * f - r - 4 * c0) (4 * k) 3 L (by decide)
+    (fun q hq => by
+      have h1 := hle q hq
+      have h2 : 4 * k * 3 * q = 4 * (3 * k * q) := by ring
+      omega)
+  rcases hd with ⟨d0, dd, hd⟩
+  refine ⟨(9642 + 2 * r + 4 * f + 3 * c0 : ℕ) - d0, (9 * k : ℤ) - dd, fun q hq => ?_⟩
+  have h2 : 4 * k * 3 * q = 4 * (3 * k * q) := by ring
+  have hsub : (3858 - 7 * f - r - 4 * c0 - 4 * k * 3 * q) / 3 ≤
+      9642 + 2 * r + 4 * f + 3 * (c0 + 3 * k * q) := by omega
+  have heq : rB2 f r (c0 + 3 * k * q) =
+      (9642 + 2 * r + 4 * f + 3 * (c0 + 3 * k * q)) - (3858 - 7 * f - r - 4 * c0 - 4 * k * 3 * q) / 3 := by
+    unfold rB2; simp only [nadd', nsub', nmul', ndiv']
+    congr 2; omega
+  dsimp only; rw [heq, Nat.cast_sub hsub, hd q hq]
+  push_cast; ring
+
+/-- Generic affine-div helper: if `fn q` is affine with slope `-k*d`, then `kCeil (fn q) d` is affine. -/
+private theorem isAff_kCeil_neg {fn : ℕ → ℕ} {d k L : ℕ} (hd : 0 < d)
+    (hstep : ∀ q, q < L → fn q + k * d * q = fn 0) :
+    IsAff (fun q => kCeil (fn q) d) L := by
+  have h := IsAff.div_neg_step (fn 0 + (d - 1)) k d L hd
+    (fun q hq => by have := hstep q hq; omega)
+  rcases h with ⟨a0, da, h⟩
+  refine ⟨a0, da, fun q hq => ?_⟩
+  have hs := hstep q hq
+  have heq : kCeil (fn q) d = (fn 0 + (d - 1) - k * d * q) / d := by
+    unfold kCeil; simp only [nadd', nsub', ndiv']; congr 1; omega
+  dsimp only; rw [heq]; exact h q hq
+
+private theorem isAff_s35 (f r c0 k L : ℕ)
+    (hle : ∀ q, q < L → rB5 f r (c0 + (2 * k) * q) ≤ rB3 f r (c0 + (2 * k) * q)) :
+    IsAff (fun q => kCeil (rB3 f r (c0 + (2 * k) * q) - rB5 f r (c0 + (2 * k) * q)) 4) L := by
+  apply isAff_kCeil_neg (d := 4) (k := k) (by decide)
+  intro q hq
+  have h0 := hle 0 (by omega)
+  have hq' := hle q hq
+  unfold rB3 rB5 at h0 hq' ⊢
+  simp only [nadd', nmul'] at h0 hq' ⊢
+  have hk : k * 4 * q = 2 * (2 * k * q) := by ring
+  omega
+
+private theorem isAff_s01 (f r c0 k L : ℕ)
+    (h1 : ∀ q, q < L → 3 * f + (c0 + (2 * k) * q) ≤ 1679)
+    (h2 : ∀ q, q < L → rB1 f r (c0 + (2 * k) * q) ≤ rB0Lo f r (c0 + (2 * k) * q)) :
+    IsAff (fun q => kCeil (rB0Lo f r (c0 + (2 * k) * q) - rB1 f r (c0 + (2 * k) * q)) 3) L := by
+  apply isAff_kCeil_neg (d := 3) (k := k) (by decide)
+  intro q hq
+  have h10 := h1 0 (by omega); have h1q := h1 q hq
+  have h20 := h2 0 (by omega); have h2q := h2 q hq
+  unfold rB0Lo rB1 at h20 h2q ⊢
+  simp only [nadd', nsub', nmul', ndiv'] at h20 h2q ⊢
+  set t := k * q
+  have ht2 : 2 * k * q = 2 * t := by ring
+  have ht3 : k * 3 * q = 3 * t := by ring
+  have hdiv : (1679 - 3 * f - (c0 + 2 * k * q)) / 2 + t = (1679 - 3 * f - c0) / 2 := by
+    have ha : 1679 - 3 * f - c0 = (1679 - 3 * f - (c0 + 2 * k * q)) + t * 2 := by omega
+    conv_rhs => rw [ha]
+    exact (Nat.add_mul_div_right _ _ (by decide)).symm
+  omega
+
+private theorem isAff_s13 (f r c0 k L : ℕ)
+    (h1 : ∀ q, q < L → 3 * f + (c0 + (4 * k) * q) ≤ 1679)
+    (h2 : ∀ q, q < L → rB3 f r (c0 + (4 * k) * q) ≤ rB1 f r (c0 + (4 * k) * q)) :
+    IsAff (fun q => kCeil (rB1 f r (c0 + (4 * k) * q) - rB3 f r (c0 + (4 * k) * q)) 2) L := by
+  apply isAff_kCeil_neg (d := 2) (k := 3 * k) (by decide)
+  intro q hq
+  have h10 := h1 0 (by omega); have h1q := h1 q hq
+  have h20 := h2 0 (by omega); have h2q := h2 q hq
+  unfold rB1 rB3 at h20 h2q ⊢
+  simp only [nadd', nsub', nmul', ndiv'] at h20 h2q ⊢
+  set t := k * q
+  have ht4 : 4 * k * q = 4 * t := by ring
+  have ht6 : 3 * k * 2 * q = 6 * t := by ring
+  have hdiv : (1679 - 3 * f - (c0 + 4 * k * q)) / 2 + 2 * t = (1679 - 3 * f - c0) / 2 := by
+    have ha : 1679 - 3 * f - c0 = (1679 - 3 * f - (c0 + 4 * k * q)) + (2 * t) * 2 := by omega
+    conv_rhs => rw [ha]
+    exact (Nat.add_mul_div_right _ _ (by decide)).symm
+  omega
+
+private theorem isAff_s02 (f r c0 k L : ℕ)
+    (h1 : ∀ q, q < L → 7 * f + r + 4 * (c0 + (3 * k) * q) ≤ 3858)
+    (h2 : ∀ q, q < L → rB2 f r (c0 + (3 * k) * q) ≤ rB0Hi f r (c0 + (3 * k) * q)) :
+    IsAff (fun q => kCeil (rB0Hi f r (c0 + (3 * k) * q) - rB2 f r (c0 + (3 * k) * q)) 4) L := by
+  apply isAff_kCeil_neg (d := 4) (k := k) (by decide)
+  intro q hq
+  have h10 := h1 0 (by omega); have h1q := h1 q hq
+  have h20 := h2 0 (by omega); have h2q := h2 q hq
+  unfold rB0Hi rB2 at h20 h2q ⊢
+  simp only [nadd', nsub', nmul', ndiv'] at h20 h2q ⊢
+  set t := k * q
+  have ht3 : 3 * k * q = 3 * t := by ring
+  have ht4 : k * 4 * q = 4 * t := by ring
+  have hdiv : (3858 - 7 * f - r - 4 * (c0 + 3 * k * q)) / 3 + 4 * t =
+      (3858 - 7 * f - r - 4 * c0) / 3 := by
+    have ha : 3858 - 7 * f - r - 4 * c0 =
+        (3858 - 7 * f - r - 4 * (c0 + 3 * k * q)) + (4 * t) * 3 := by omega
+    conv_rhs => rw [ha]
+    exact (Nat.add_mul_div_right _ _ (by decide)).symm
+  omega
+
+private theorem isAff_st0 (f r c0 k L : ℕ)
+    (h1 : ∀ q, q < L → rB0Lo f r (c0 + (3 * k) * q) ≤ 10000) :
+    IsAff (fun q => kCeil (10000 - rB0Lo f r (c0 + (3 * k) * q)) 3) L := by
+  apply isAff_kCeil_neg (d := 3) (k := 2 * k) (by decide)
+  intro q hq
+  have h0 := h1 0 (by omega); have hq' := h1 q hq
+  unfold rB0Lo at h0 hq' ⊢; simp only [nadd', nmul'] at h0 hq' ⊢
+  have hk : 2 * k * 3 * q = 2 * (3 * k * q) := by ring
+  omega
+
+private theorem isAff_st3 (f r c0 L : ℕ)
+    (h1 : ∀ q, q < L → rB3 f r (c0 + 8 * q) ≤ 11835) :
+    IsAff (fun q => kCeil (11835 - rB3 f r (c0 + 8 * q)) 8) L := by
+  apply isAff_kCeil_neg (d := 8) (k := 5) (by decide)
+  intro q hq
+  have h0 := h1 0 (by omega); have hq' := h1 q hq
+  unfold rB3 at h0 hq' ⊢; simp only [nadd', nmul'] at h0 hq' ⊢; omega
+
+private theorem isAff_st5 (f r c0 L : ℕ)
+    (h1 : ∀ q, q < L → rB5 f r (c0 + 12 * q) ≤ 11835) :
+    IsAff (fun q => kCeil (11835 - rB5 f r (c0 + 12 * q)) 12) L := by
+  apply isAff_kCeil_neg (d := 12) (k := 7) (by decide)
+  intro q hq
+  have h0 := h1 0 (by omega); have hq' := h1 q hq
+  unfold rB5 at h0 hq' ⊢; simp only [nadd', nmul'] at h0 hq' ⊢; omega
+
+/-! ### Helper linking `kStripAt` ray formulas to `rB0Lo..rB5, rN` -/
+
+private theorem kStripAt_unfold_lo (f r c : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hcu : c ≤ 500 - f) (hN : 2 * c + 3 * f ≤ 1679) (hn : 0 < rN f r c) :
+    kStripAt f r c =
+      kInt0 (rN f r c) (rB0Lo f r c) (rB1 f r c) (rB2 f r c)
+        (rB3 f r c) (rB3 f r c - (500 - f)) (rB5 f r c) := by
+  unfold kStripAt kStripR kStripB rN rB0Lo rB1 rB2 rB3 rB5 kMin
+  simp only [nadd', nsub', nmul', ndiv', cond_beq', cond_ble']
+  have hn' : (1682 - r - (2 * c + 3 * f)) / 3 ≠ 0 := by
+    unfold rN at hn; simp only [nadd', nsub', nmul', ndiv'] at hn; omega
+  rw [if_neg hn', if_pos hcu]
+  congr 1 <;> first | omega | (congr 1; omega) | (congr 2; omega)
+
+private theorem kStripAt_unfold_hi (f r c : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hcu : 500 - f ≤ c) (hN : 2 * c + 3 * f ≤ 1679) (hn : 0 < rN f r c) :
+    kStripAt f r c =
+      kInt0 (rN f r c) (rB0Hi f r c) (rB1 f r c) (rB2 f r c)
+        (rB3 f r c) (rB3 f r c - (500 - f)) (rB5 f r c) := by
+  unfold kStripAt kStripR kStripB rN rB0Hi rB1 rB2 rB3 rB5 kMin
+  simp only [nadd', nsub', nmul', ndiv', cond_beq', cond_ble']
+  have hn' : (1682 - r - (2 * c + 3 * f)) / 3 ≠ 0 := by
+    unfold rN at hn; simp only [nadd', nsub', nmul', ndiv'] at hn; omega
+  rw [if_neg hn']
+  have hmin : (if c ≤ 500 - f then c else 500 - f) = 500 - f := by split_ifs <;> omega
+  rw [hmin]
+  congr 1 <;> first | omega | (congr 1; omega) | (congr 2; omega)
+
+/-! ### Division-free ray linear bounds -/
+
+private theorem ray_lin_core (f r c : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (h23 : 2 * c + 3 * f ≤ 1679) (h3858 : 7 * f + r + 4 * c ≤ 3858) :
+    3 * rN f r c + r + 3 * f + 2 * c ≤ 1682 ∧
+    1680 ≤ 3 * rN f r c + r + 3 * f + 2 * c ∧
+    17605 + 4 * r + 11 * f + 7 * c ≤ 2 * rB1 f r c ∧
+    2 * rB1 f r c ≤ 17606 + 4 * r + 11 * f + 7 * c ∧
+    25068 + 7 * r + 19 * f + 13 * c ≤ 3 * rB2 f r c ∧
+    3 * rB2 f r c ≤ 25070 + 7 * r + 19 * f + 13 * c ∧
+    rB3 f r c = 7963 + 3 * r + 7 * f + 5 * c ∧
+    rB5 f r c = 6284 + 4 * r + 10 * f + 7 * c := by
+  have hN := div_bounds (1682 - r - 3 * f - 2 * c) 3 (by decide)
+  have h1 := div_bounds (1679 - 3 * f - c) 2 (by decide)
+  have h2 := div_bounds (3858 - 7 * f - r - 4 * c) 3 (by decide)
+  have eN : rN f r c = (1682 - r - 3 * f - 2 * c) / 3 := rfl
+  have e1 : rB1 f r c = (9642 + 2 * r + 4 * f + 3 * c) - (1679 - 3 * f - c) / 2 := rfl
+  have e2 : rB2 f r c = (9642 + 2 * r + 4 * f + 3 * c) - (3858 - 7 * f - r - 4 * c) / 3 := rfl
+  have e3 : rB3 f r c = 7963 + 3 * r + 7 * f + 5 * c := rfl
+  have e5 : rB5 f r c = 6284 + 4 * r + 10 * f + 7 * c := rfl
+  refine ⟨by omega, by omega, by omega, by omega, by omega, by omega, e3, e5⟩
+
+private theorem rB0Lo_eq (f r c : ℕ) : rB0Lo f r c = 9642 + r + 4 * f + 2 * c := rfl
+private theorem rB0Hi_eq (f r c : ℕ) : rB0Hi f r c = 9142 + r + 5 * f + 3 * c := rfl
+
+/-! ### Pointwise regime equalities for R1..R6 (division-free linear `omega`) -/
+
+private theorem reassoc_R1 {p0 p1 p3 p5a p5b : ℕ} (h : p5b ≤ p5a) :
+    p0 + (p1 + (p3 + (p5a - p5b))) = p0 + (p1 + p3) + p5a - p5b := by omega
+
+private theorem reassoc_R2 {p0 p1 p3 p5a p5b : ℕ} (h : p5b ≤ p5a) :
+    p0 + (p1 + (p3 + (p5a - p5b))) = p0 + p1 + p3 + p5a - p5b := by omega
+
+private theorem reassoc_R3 {p0 p1 p2 p3 p5a p5b : ℕ} (h : p5b ≤ p5a) :
+    p0 + (p1 + (p2 + (p3 + (p5a - p5b)))) = p0 + p1 + p2 + p3 + p5a - p5b ∧
+    p5b ≤ p0 + p1 + p2 + p3 + p5a := by omega
+
+private theorem reassoc_R4 {p0 p2 p3a p3b p5 : ℕ} (h : p3b ≤ p3a) :
+    p0 + (p2 + ((p3a - p3b) + p5)) = p0 + p2 + p3a + p5 - p3b ∧
+    p3b ≤ p0 + p2 + p3a + p5 := by omega
+
+private theorem reassoc_R5 {p3a p3b p5 : ℕ} (h : p3b ≤ p3a) :
+    (p3a - p3b) + p5 = p3a + p5 - p3b ∧ p3b ≤ p3a + p5 := by omega
+
+private theorem kStopHit0_lo_s01 {f r c n b0 b1 b2 b3 b4 b5 s01 : ℕ}
+    (hf : f ≤ 500) (hr : r ≤ 2) (hc1 : 4 ≤ c) (hc4 : f ≤ 2 * c + 312) (hhi : c + f < 493)
+    (hN1 : 3 * n + r + 3 * f + 2 * c ≤ 1682) (hN2 : 1680 ≤ 3 * n + r + 3 * f + 2 * c)
+    (hb0e : b0 = 9642 + r + 4 * f + 2 * c)
+    (hb1a : 17605 + 4 * r + 11 * f + 7 * c ≤ 2 * b1) (hb1b : 2 * b1 ≤ 17606 + 4 * r + 11 * f + 7 * c)
+    (hb2a : 25068 + 7 * r + 19 * f + 13 * c ≤ 3 * b2) (hb2b : 3 * b2 ≤ 25070 + 7 * r + 19 * f + 13 * c)
+    (hb3e : b3 = 7963 + 3 * r + 7 * f + 5 * c) (hb4 : b4 + 500 = b3 + f)
+    (hb5e : b5 = 6284 + 4 * r + 10 * f + 7 * c)
+    (hs01_def : kCeil (b0 - b1) 3 = s01)
+    (hs01a : b0 - b1 ≤ 3 * s01) (hs01b : 3 * s01 < b0 - b1 + 3) :
+    kStopHit0 b0 b1 3 (kStopHit0 b0 b2 4 (kStopHit0 b0 b3 5 (kStopHit0 b0 b4 6 (kStopHit0 b0 b5 9 n)))) = s01 := by
+  rw [kStopHit0_eq_win_of_le (by omega) (by
+    rw [hs01_def]
+    exact le_kStopHit0 (by decide)
+      (le_kStopHit0 (by decide)
+        (le_kStopHit0 (by decide)
+          (le_kStopHit0 (by decide) (by omega) (by omega) (by omega))
+          (by omega) (by omega))
+        (by omega) (by omega))
+      (by omega) (by omega)), hs01_def]
+
+private theorem kStopHit_R12_rest {f r c n b0 b1 b2 b3 b4 b5 s01 s13 s35 : ℕ}
+    (hf : f ≤ 500) (hr : r ≤ 2) (hc1 : 4 ≤ c) (hc4 : f ≤ 2 * c + 312) (hhi : c + f < 318)
+    (hN1 : 3 * n + r + 3 * f + 2 * c ≤ 1682) (hN2 : 1680 ≤ 3 * n + r + 3 * f + 2 * c)
+    (hb0e : b0 = 9642 + r + 4 * f + 2 * c)
+    (hb1a : 17605 + 4 * r + 11 * f + 7 * c ≤ 2 * b1) (hb1b : 2 * b1 ≤ 17606 + 4 * r + 11 * f + 7 * c)
+    (hb2a : 25068 + 7 * r + 19 * f + 13 * c ≤ 3 * b2) (hb2b : 3 * b2 ≤ 25070 + 7 * r + 19 * f + 13 * c)
+    (hb3e : b3 = 7963 + 3 * r + 7 * f + 5 * c) (hb4 : b4 + 500 = b3 + f)
+    (hb5e : b5 = 6284 + 4 * r + 10 * f + 7 * c)
+    (hs13_def : kCeil (b1 - b3) 2 = s13) (hs35_def : kCeil (b3 - b5) 4 = s35)
+    (hs01a : b0 - b1 ≤ 3 * s01) (hs01b : 3 * s01 < b0 - b1 + 3)
+    (hs13a : b1 - b3 ≤ 2 * s13) (hs13b : 2 * s13 < b1 - b3 + 2)
+    (hs35a : b3 - b5 ≤ 4 * s35) (hs35b : 4 * s35 < b3 - b5 + 4) :
+    kStopHit s01 b1 b2 1 (kStopHit s01 b1 b3 2 (kStopHit s01 b1 b4 3 (kStopHit s01 b1 b5 6 n))) = s13 ∧
+    kStopHit s13 b2 b3 1 (kStopHit s13 b2 b4 2 (kStopHit s13 b2 b5 5 n)) = s13 ∧
+    kStopHit s13 b3 b4 1 (kStopHit s13 b3 b5 4 n) = s35 ∧
+    kStopHit s35 b4 b5 3 n = s35 := by
+  refine ⟨?_, kStopHit_skip (dm := 1) (by omega), ?_, kStopHit_skip (dm := 3) (by omega)⟩
+  · rw [kStopHit_eq_win_of_le (lo := s01) (b0 := b1) (b1 := b3) (dm := 2) (by omega) (by
+      rw [hs13_def]
+      exact le_kStopHit (by decide)
+        (le_kStopHit (by decide) (by omega) (by omega) (by omega) (by omega))
+        (by omega) (by omega) (by omega)), hs13_def]
+    exact kStopHit_lose (dm := 1) (by decide) (by omega) (by omega)
+  · rw [kStopHit_win (dm := 4) (by decide) (by omega) (by omega), hs35_def]
+    exact kStopHit_lose (dm := 1) (by decide) (by omega) (by omega)
+
+private theorem kStripAt_eq_R1 (f r c : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc1 : 4 ≤ c) (hc4 : f ≤ 2 * c + 312) (hb0 : 2 * c + 4 * f + r < 358)
+    (hhi : c + f < 318) (hN : 2 * c + 3 * f ≤ 1679) :
+    kStripAt f r c = gR1_0 f r c + gR1_13 f r c + gR5a f r c - gR5b f r c ∧
+    gR5b f r c ≤ gR5a f r c := by
+  have hcu : c ≤ 500 - f := by omega
+  have h3858 : 7 * f + r + 4 * c ≤ 3858 := by omega
+  rcases ray_lin_core f r c hf hr hN h3858 with ⟨hN1, hN2, hb1a, hb1b, hb2a, hb2b, hb3e, hb5e⟩
+  have hb0e := rB0Lo_eq f r c
+  have hn : 0 < rN f r c := by omega
+  rw [kStripAt_unfold_lo f r c hf hr hcu hN hn]
+  clear hcu h3858 hn
+  unfold gR1_0 gR1_13 gR5a gR5b
+  dsimp only
+  simp only [nadd', nsub', nmul', ndiv']
+  set n := rN f r c; set b0 := rB0Lo f r c; set b1 := rB1 f r c
+  set b2 := rB2 f r c; set b3 := rB3 f r c; set b4 := b3 - (500 - f); set b5 := rB5 f r c
+  have hb4 : b4 + 500 = b3 + f := by omega
+  clear_value n b0 b1 b2 b3 b4 b5
+  set s01 := kCeil (b0 - b1) 3; set s13 := kCeil (b1 - b3) 2
+  set s35 := kCeil (b3 - b5) 4; set st0 := kCeil (10000 - b0) 3; set st5 := kCeil (11835 - b5) 12
+  have hs01_def : kCeil (b0 - b1) 3 = s01 := rfl
+  have hs13_def : kCeil (b1 - b3) 2 = s13 := rfl
+  have hs35_def : kCeil (b3 - b5) 4 = s35 := rfl
+  have hst0_def : kCeil (10000 - b0) 3 = st0 := rfl
+  have hst5_def : kCeil (11835 - b5) 12 = st5 := rfl
+  rcases ceil_bounds (b0 - b1) 3 (by decide) with ⟨hs01a, hs01b⟩; rw [hs01_def] at hs01a hs01b
+  rcases ceil_bounds (b1 - b3) 2 (by decide) with ⟨hs13a, hs13b⟩; rw [hs13_def] at hs13a hs13b
+  rcases ceil_bounds (b3 - b5) 4 (by decide) with ⟨hs35a, hs35b⟩; rw [hs35_def] at hs35a hs35b
+  rcases ceil_bounds (10000 - b0) 3 (by decide) with ⟨hst0a, hst0b⟩; rw [hst0_def] at hst0a hst0b
+  rcases ceil_bounds (11835 - b5) 12 (by decide) with ⟨hst5a, hst5b⟩; rw [hst5_def] at hst5a hst5b
+  clear_value s01 s13 s35 st0 st5
+  have hhit0 : kStopHit0 b0 b1 3 (kStopHit0 b0 b2 4 (kStopHit0 b0 b3 5 (kStopHit0 b0 b4 6 (kStopHit0 b0 b5 9 n)))) = s01 :=
+    kStopHit0_lo_s01 hf hr hc1 hc4 (by omega) hN1 hN2 hb0e hb1a hb1b hb2a hb2b hb3e hb4 hb5e hs01_def hs01a hs01b
+  rcases kStopHit_R12_rest hf hr hc1 hc4 hhi hN1 hN2 hb0e hb1a hb1b hb2a hb2b hb3e hb4 hb5e hs13_def hs35_def hs01a hs01b hs13a hs13b hs35a hs35b with
+    ⟨hhit1, hhit2, hhit3, hhit4⟩
+  unfold kInt0 kStep; rw [hhit0, cond_ble', if_neg (by omega : ¬ n ≤ s01)]
+  unfold kInt1 kStep; rw [hhit1, cond_ble', if_neg (by omega : ¬ n ≤ s13)]
+  unfold kInt2 kStep; rw [hhit2, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s13)]
+  unfold kInt3 kStep; rw [hhit3, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt4 kStep; rw [hhit4, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  clear hhit0 hhit1 hhit2 hhit3 hhit4 hs01_def hs13_def hs35_def hb2a hb2b hb4 b2 b4
+  unfold kInt5
+  rw [kBillR_clip_lo (lo := 0) (hi := s01) (b := b0) (m := 3) (by decide) (by omega) (by omega) (by rw [hst0_def]; omega) (by rw [hst0_def]; omega) (by omega), hst0_def]
+  rw [kBillR_in_band (lo := s01) (hi := s13) (b := b1) (m := 6) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_in_band (lo := s13) (hi := s35) (b := b3) (m := 8) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_clip_hi (lo := s35) (hi := n) (b := b5) (m := 12) (by omega) (by omega) (by omega) (by rw [hst5_def]; omega) (by rw [hst5_def]; omega), hst5_def]
+  have hle5 : kPoly (b5 + 12 * st5 - 11835) 12 (n - st5) / 6 ≤
+      kPoly (b5 + 12 * s35 - 10000) 12 (n - s35) / 6 := kPoly_div6_mono (by omega) (by omega)
+  simp only [nadd', Nat.zero_add]
+  exact ⟨reassoc_R1 hle5, hle5⟩
+
+private theorem kStripAt_eq_R2 (f r c : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc1 : 4 ≤ c) (hc4 : f ≤ 2 * c + 312) (hb0 : 358 ≤ 2 * c + 4 * f + r)
+    (hhi : c + f < 318) (hN : 2 * c + 3 * f ≤ 1679) :
+    kStripAt f r c = gR2_013 f r c + gR5a f r c - gR5b f r c ∧
+    gR5b f r c ≤ gR5a f r c := by
+  have hcu : c ≤ 500 - f := by omega
+  have h3858 : 7 * f + r + 4 * c ≤ 3858 := by omega
+  rcases ray_lin_core f r c hf hr hN h3858 with ⟨hN1, hN2, hb1a, hb1b, hb2a, hb2b, hb3e, hb5e⟩
+  have hb0e := rB0Lo_eq f r c
+  have hn : 0 < rN f r c := by omega
+  rw [kStripAt_unfold_lo f r c hf hr hcu hN hn]
+  clear hcu h3858 hn
+  unfold gR2_013 gR5a gR5b
+  dsimp only
+  simp only [nadd', nsub', nmul', ndiv']
+  set n := rN f r c; set b0 := rB0Lo f r c; set b1 := rB1 f r c
+  set b2 := rB2 f r c; set b3 := rB3 f r c; set b4 := b3 - (500 - f); set b5 := rB5 f r c
+  have hb4 : b4 + 500 = b3 + f := by omega
+  clear_value n b0 b1 b2 b3 b4 b5
+  set s01 := kCeil (b0 - b1) 3; set s13 := kCeil (b1 - b3) 2
+  set s35 := kCeil (b3 - b5) 4; set st5 := kCeil (11835 - b5) 12
+  have hs01_def : kCeil (b0 - b1) 3 = s01 := rfl
+  have hs13_def : kCeil (b1 - b3) 2 = s13 := rfl
+  have hs35_def : kCeil (b3 - b5) 4 = s35 := rfl
+  have hst5_def : kCeil (11835 - b5) 12 = st5 := rfl
+  rcases ceil_bounds (b0 - b1) 3 (by decide) with ⟨hs01a, hs01b⟩; rw [hs01_def] at hs01a hs01b
+  rcases ceil_bounds (b1 - b3) 2 (by decide) with ⟨hs13a, hs13b⟩; rw [hs13_def] at hs13a hs13b
+  rcases ceil_bounds (b3 - b5) 4 (by decide) with ⟨hs35a, hs35b⟩; rw [hs35_def] at hs35a hs35b
+  rcases ceil_bounds (11835 - b5) 12 (by decide) with ⟨hst5a, hst5b⟩; rw [hst5_def] at hst5a hst5b
+  clear_value s01 s13 s35 st5
+  have hhit0 : kStopHit0 b0 b1 3 (kStopHit0 b0 b2 4 (kStopHit0 b0 b3 5 (kStopHit0 b0 b4 6 (kStopHit0 b0 b5 9 n)))) = s01 :=
+    kStopHit0_lo_s01 hf hr hc1 hc4 (by omega) hN1 hN2 hb0e hb1a hb1b hb2a hb2b hb3e hb4 hb5e hs01_def hs01a hs01b
+  rcases kStopHit_R12_rest hf hr hc1 hc4 hhi hN1 hN2 hb0e hb1a hb1b hb2a hb2b hb3e hb4 hb5e hs13_def hs35_def hs01a hs01b hs13a hs13b hs35a hs35b with
+    ⟨hhit1, hhit2, hhit3, hhit4⟩
+  unfold kInt0 kStep; rw [hhit0, cond_ble', if_neg (by omega : ¬ n ≤ s01)]
+  unfold kInt1 kStep; rw [hhit1, cond_ble', if_neg (by omega : ¬ n ≤ s13)]
+  unfold kInt2 kStep; rw [hhit2, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s13)]
+  unfold kInt3 kStep; rw [hhit3, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt4 kStep; rw [hhit4, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  clear hhit0 hhit1 hhit2 hhit3 hhit4 hs01_def hs13_def hs35_def hb2a hb2b hb4 b2 b4
+  unfold kInt5
+  rw [kBillR_in_band (lo := 0) (hi := s01) (b := b0) (m := 3) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_in_band (lo := s01) (hi := s13) (b := b1) (m := 6) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_in_band (lo := s13) (hi := s35) (b := b3) (m := 8) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_clip_hi (lo := s35) (hi := n) (b := b5) (m := 12) (by omega) (by omega) (by omega) (by rw [hst5_def]; omega) (by rw [hst5_def]; omega), hst5_def]
+  have hle5 : kPoly (b5 + 12 * st5 - 11835) 12 (n - st5) / 6 ≤
+      kPoly (b5 + 12 * s35 - 10000) 12 (n - s35) / 6 := kPoly_div6_mono (by omega) (by omega)
+  simp only [nadd', Nat.mul_zero, Nat.add_zero, Nat.zero_add, Nat.sub_zero]
+  exact ⟨reassoc_R2 hle5, hle5⟩
+
+private theorem kStripAt_eq_R3 (f r c : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc1 : 4 ≤ c) (hc4 : f ≤ 2 * c + 312) (hlo : 330 ≤ c + f)
+    (hhi : c + f < 493) (hN : 2 * c + 3 * f ≤ 1679) :
+    kStripAt f r c = gR3_6 f r c - gR5b f r c ∧ gR5b f r c ≤ gR3_6 f r c := by
+  have hcu : c ≤ 500 - f := by omega
+  have h3858 : 7 * f + r + 4 * c ≤ 3858 := by omega
+  rcases ray_lin_core f r c hf hr hN h3858 with ⟨hN1, hN2, hb1a, hb1b, hb2a, hb2b, hb3e, hb5e⟩
+  have hb0e := rB0Lo_eq f r c
+  have hn : 0 < rN f r c := by omega
+  rw [kStripAt_unfold_lo f r c hf hr hcu hN hn]
+  clear hcu h3858 hn
+  unfold gR3_6 gR5b
+  dsimp only
+  simp only [nadd', nsub', nmul', ndiv']
+  set n := rN f r c; set b0 := rB0Lo f r c; set b1 := rB1 f r c
+  set b2 := rB2 f r c; set b3 := rB3 f r c; set b4 := b3 - (500 - f); set b5 := rB5 f r c
+  have hb4 : b4 + 500 = b3 + f := by omega
+  clear_value n b0 b1 b2 b3 b4 b5
+  set s01 := kCeil (b0 - b1) 3; set s12 := b1 - b2; set s23 := b2 - b3
+  set s35 := kCeil (b3 - b5) 4; set st5 := kCeil (11835 - b5) 12
+  have hs01_def : kCeil (b0 - b1) 3 = s01 := rfl
+  have hs12e : kCeil (b1 - b2) 1 = s12 := by unfold kCeil; simp only [nadd', nsub', ndiv']; omega
+  have hs23e : kCeil (b2 - b3) 1 = s23 := by unfold kCeil; simp only [nadd', nsub', ndiv']; omega
+  have hs12_eq : s12 + b2 = b1 := by omega
+  have hs23_eq : s23 + b3 = b2 := by omega
+  have hs35_def : kCeil (b3 - b5) 4 = s35 := rfl
+  have hst5_def : kCeil (11835 - b5) 12 = st5 := rfl
+  rcases ceil_bounds (b0 - b1) 3 (by decide) with ⟨hs01a, hs01b⟩; rw [hs01_def] at hs01a hs01b
+  rcases ceil_bounds (b3 - b5) 4 (by decide) with ⟨hs35a, hs35b⟩; rw [hs35_def] at hs35a hs35b
+  rcases ceil_bounds (11835 - b5) 12 (by decide) with ⟨hst5a, hst5b⟩; rw [hst5_def] at hst5a hst5b
+  clear_value s01 s12 s23 s35 st5
+  have hhit0 : kStopHit0 b0 b1 3 (kStopHit0 b0 b2 4 (kStopHit0 b0 b3 5 (kStopHit0 b0 b4 6 (kStopHit0 b0 b5 9 n)))) = s01 :=
+    kStopHit0_lo_s01 hf hr hc1 hc4 hhi hN1 hN2 hb0e hb1a hb1b hb2a hb2b hb3e hb4 hb5e hs01_def hs01a hs01b
+  have hhit1 : kStopHit s01 b1 b2 1 (kStopHit s01 b1 b3 2 (kStopHit s01 b1 b4 3 (kStopHit s01 b1 b5 6 n))) = s12 := by
+    rw [kStopHit_eq_win_of_le (lo := s01) (b0 := b1) (b1 := b2) (dm := 1) (by omega) (by
+      rw [hs12e]
+      exact le_kStopHit (by decide)
+        (le_kStopHit (by decide)
+          (le_kStopHit (by decide) (by omega) (by omega) (by omega) (by omega))
+          (by omega) (by omega) (by omega))
+        (by omega) (by omega) (by omega)), hs12e]
+  have hhit2 : kStopHit s12 b2 b3 1 (kStopHit s12 b2 b4 2 (kStopHit s12 b2 b5 5 n)) = s23 := by
+    rw [kStopHit_eq_win_of_le (lo := s12) (b0 := b2) (b1 := b3) (dm := 1) (by omega) (by
+      rw [hs23e]
+      exact le_kStopHit (by decide)
+        (le_kStopHit (by decide) (by omega) (by omega) (by omega) (by omega))
+        (by omega) (by omega) (by omega)), hs23e]
+  have hhit3 : kStopHit s23 b3 b4 1 (kStopHit s23 b3 b5 4 n) = s35 := by
+    rw [kStopHit_win (dm := 4) (by decide) (by omega) (by omega), hs35_def]
+    exact kStopHit_lose (dm := 1) (by decide) (by omega) (by omega)
+  have hhit4 : kStopHit s35 b4 b5 3 n = s35 := kStopHit_skip (dm := 3) (by omega)
+  unfold kInt0 kStep; rw [hhit0, cond_ble', if_neg (by omega : ¬ n ≤ s01)]
+  unfold kInt1 kStep; rw [hhit1, cond_ble', if_neg (by omega : ¬ n ≤ s12)]
+  unfold kInt2 kStep; rw [hhit2, cond_ble', if_neg (by omega : ¬ n ≤ s23)]
+  unfold kInt3 kStep; rw [hhit3, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt4 kStep; rw [hhit4, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  clear hhit0 hhit1 hhit2 hhit3 hhit4 hs01_def hs12e hs23e hs35_def
+  unfold kInt5
+  rw [kBillR_in_band (lo := 0) (hi := s01) (b := b0) (m := 3) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_in_band (lo := s01) (hi := s12) (b := b1) (m := 6) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_in_band (lo := s12) (hi := s23) (b := b2) (m := 7) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_in_band (lo := s23) (hi := s35) (b := b3) (m := 8) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_clip_hi (lo := s35) (hi := n) (b := b5) (m := 12) (by omega) (by omega) (by omega) (by rw [hst5_def]; omega) (by rw [hst5_def]; omega), hst5_def]
+  have hle5 : kPoly (b5 + 12 * st5 - 11835) 12 (n - st5) / 6 ≤
+      kPoly (b5 + 12 * s35 - 10000) 12 (n - s35) / 6 := kPoly_div6_mono (by omega) (by omega)
+  simp only [nadd', Nat.mul_zero, Nat.add_zero, Nat.zero_add, Nat.sub_zero]
+  exact reassoc_R3 hle5
+
+private theorem kStripAt_eq_R4 (f r c : ℕ) (hf : f ≤ 445) (hr : r ≤ 2)
+    (hc4 : f ≤ 2 * c + 312) (hlo : 524 ≤ c + f) (hhi : c + f < 583)
+    (hb3 : 5 * c + 7 * f + 3 * r + 5 ≤ 3872) (hN : 2 * c + 3 * f ≤ 1679) :
+    kStripAt f r c = gR4_6 f r c - gR3b f r c ∧ gR3b f r c ≤ gR4_6 f r c := by
+  have hcu : 500 - f ≤ c := by omega
+  have h3858 : 7 * f + r + 4 * c ≤ 3858 := by omega
+  rcases ray_lin_core f r c (by omega) hr hN h3858 with ⟨hN1, hN2, hb1a, hb1b, hb2a, hb2b, hb3e, hb5e⟩
+  have hb0e := rB0Hi_eq f r c
+  have hn : 0 < rN f r c := by omega
+  rw [kStripAt_unfold_hi f r c (by omega) hr hcu hN hn]
+  clear hcu h3858 hn
+  unfold gR4_6 gR3b
+  dsimp only
+  simp only [nadd', nsub', nmul', ndiv']
+  set n := rN f r c; set b0 := rB0Hi f r c; set b1 := rB1 f r c
+  set b2 := rB2 f r c; set b3 := rB3 f r c; set b4 := b3 - (500 - f); set b5 := rB5 f r c
+  have hb4 : b4 + 500 = b3 + f := by omega
+  clear_value n b0 b1 b2 b3 b4 b5
+  set s02 := kCeil (b0 - b2) 4; set s23 := b2 - b3
+  set s35 := kCeil (b3 - b5) 4; set st3 := kCeil (11835 - b3) 8
+  have hs02_def : kCeil (b0 - b2) 4 = s02 := rfl
+  have hs23e : kCeil (b2 - b3) 1 = s23 := by unfold kCeil; simp only [nadd', nsub', ndiv']; omega
+  have hs23_eq : s23 + b3 = b2 := by omega
+  have hs35_def : kCeil (b3 - b5) 4 = s35 := rfl
+  have hst3_def : kCeil (11835 - b3) 8 = st3 := rfl
+  rcases ceil_bounds (b0 - b2) 4 (by decide) with ⟨hs02a, hs02b⟩; rw [hs02_def] at hs02a hs02b
+  rcases ceil_bounds (b3 - b5) 4 (by decide) with ⟨hs35a, hs35b⟩; rw [hs35_def] at hs35a hs35b
+  rcases ceil_bounds (11835 - b3) 8 (by decide) with ⟨hst3a, hst3b⟩; rw [hst3_def] at hst3a hst3b
+  clear_value s02 s23 s35 st3
+  have hhit0 : kStopHit0 b0 b1 3 (kStopHit0 b0 b2 4 (kStopHit0 b0 b3 5 (kStopHit0 b0 b4 6 (kStopHit0 b0 b5 9 n)))) = s02 := by
+    rw [kStopHit0_eq_win_of_le (b0 := b0) (b1 := b2) (dm := 4) (by omega) (by
+      rw [hs02_def]
+      exact le_kStopHit0 (by decide)
+        (le_kStopHit0 (by decide)
+          (le_kStopHit0 (by decide) (by omega) (by omega) (by omega))
+          (by omega) (by omega))
+        (by omega) (by omega)), hs02_def]
+    exact kStopHit0_lose (dm := 3) (by decide) (by omega) (by omega)
+  have hhit1 : kStopHit s02 b1 b2 1 (kStopHit s02 b1 b3 2 (kStopHit s02 b1 b4 3 (kStopHit s02 b1 b5 6 n))) = s02 :=
+    kStopHit_skip (dm := 1) (by omega)
+  have hhit2 : kStopHit s02 b2 b3 1 (kStopHit s02 b2 b4 2 (kStopHit s02 b2 b5 5 n)) = s23 := by
+    rw [kStopHit_eq_win_of_le (lo := s02) (b0 := b2) (b1 := b3) (dm := 1) (by omega) (by
+      rw [hs23e]
+      exact le_kStopHit (by decide)
+        (le_kStopHit (by decide) (by omega) (by omega) (by omega) (by omega))
+        (by omega) (by omega) (by omega)), hs23e]
+  have hhit3 : kStopHit s23 b3 b4 1 (kStopHit s23 b3 b5 4 n) = s35 := by
+    rw [kStopHit_win (dm := 4) (by decide) (by omega) (by omega), hs35_def]
+    exact kStopHit_lose (dm := 1) (by decide) (by omega) (by omega)
+  have hhit4 : kStopHit s35 b4 b5 3 n = s35 := kStopHit_skip (dm := 3) (by omega)
+  unfold kInt0 kStep; rw [hhit0, cond_ble', if_neg (by omega : ¬ n ≤ s02)]
+  unfold kInt1 kStep; rw [hhit1, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s02)]
+  unfold kInt2 kStep; rw [hhit2, cond_ble', if_neg (by omega : ¬ n ≤ s23)]
+  unfold kInt3 kStep; rw [hhit3, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt4 kStep; rw [hhit4, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt5
+  rw [kBillR_in_band (lo := 0) (hi := s02) (b := b0) (m := 3) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_in_band (lo := s02) (hi := s23) (b := b2) (m := 7) (by decide) (by omega) (by omega) (by omega)]
+  rw [kBillR_clip_hi (lo := s23) (hi := s35) (b := b3) (m := 8) (by omega) (by omega) (by omega) (by rw [hst3_def]; omega) (by rw [hst3_def]; omega), hst3_def]
+  rw [kBillR_above (lo := s35) (hi := n) (b := b5) (m := 12) (by omega) (by omega)]
+  have hle3 : kPoly (b3 + 8 * st3 - 11835) 8 (s35 - st3) / 6 ≤
+      kPoly (b3 + 8 * s23 - 10000) 8 (s35 - s23) / 6 := kPoly_div6_mono (by omega) (by omega)
+  simp only [nadd', Nat.mul_zero, Nat.add_zero, Nat.zero_add, Nat.sub_zero]
+  exact reassoc_R4 hle3
+
+private theorem kStripAt_eq_R5 (f r c : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc4 : f ≤ 2 * c + 312) (hlo : 590 ≤ c + f)
+    (hb3 : 5 * c + 7 * f + 3 * r + 5 ≤ 3872) (hN : 2 * c + 3 * f ≤ 1667) :
+    kStripAt f r c = gR5_6 f r c - gR3b f r c ∧ gR3b f r c ≤ gR5_6 f r c := by
+  have hcu : 500 - f ≤ c := by omega
+  have h3858 : 7 * f + r + 4 * c ≤ 3858 := by omega
+  have hrc := ray_lin_core f r c hf hr (by omega) h3858
+  have hb0e := rB0Hi_eq f r c
+  have hn : 0 < rN f r c := by omega
+  rw [kStripAt_unfold_hi f r c hf hr hcu (by omega) hn]
+  unfold gR5_6 gR3b
+  dsimp only
+  simp only [nadd', nsub', nmul', ndiv']
+  set n := rN f r c; set b0 := rB0Hi f r c; set b1 := rB1 f r c
+  set b2 := rB2 f r c; set b3 := rB3 f r c; set b4 := b3 - (500 - f); set b5 := rB5 f r c
+  have hb4 : b4 + 500 = b3 + f := by omega
+  clear_value n b0 b1 b2 b3 b4 b5
+  set s35 := kCeil (b3 - b5) 4; set st3 := kCeil (11835 - b3) 8
+  have hs35 := ceil_bounds (b3 - b5) 4 (by decide)
+  have hst3 := ceil_bounds (11835 - b3) 8 (by decide)
+  have hhit0 : kStopHit0 b0 b1 3 (kStopHit0 b0 b2 4 (kStopHit0 b0 b3 5 (kStopHit0 b0 b4 6 (kStopHit0 b0 b5 9 n)))) = 0 := by
+    rw [kStopHit0_skip (b0 := b0) (b1 := b3) (dm := 5) (by omega),
+        kStopHit0_zero_acc, kStopHit0_zero_acc]
+  have hhit1 : kStopHit 0 b1 b2 1 (kStopHit 0 b1 b3 2 (kStopHit 0 b1 b4 3 (kStopHit 0 b1 b5 6 n))) = 0 := by
+    rw [kStopHit_skip (lo := 0) (b0 := b1) (b1 := b3) (dm := 2) (by omega),
+        kStopHit_eq_lo_of_acc _ _ _ _ (by decide)]
+  have hhit2 : kStopHit 0 b2 b3 1 (kStopHit 0 b2 b4 2 (kStopHit 0 b2 b5 5 n)) = 0 :=
+    kStopHit_skip (lo := 0) (b0 := b2) (b1 := b3) (dm := 1) (by omega)
+  have hhit3 : kStopHit 0 b3 b4 1 (kStopHit 0 b3 b5 4 n) = s35 := by
+    rw [kStopHit_win (dm := 4) (by decide) (by omega) (by omega)]
+    exact kStopHit_lose (dm := 1) (by decide) (by omega) (by omega)
+  have hhit4 : kStopHit s35 b4 b5 3 n = s35 := kStopHit_skip (dm := 3) (by omega)
+  unfold kInt0 kStep; rw [hhit0, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ 0)]
+  unfold kInt1 kStep; rw [hhit1, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ 0)]
+  unfold kInt2 kStep; rw [hhit2, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ 0)]
+  unfold kInt3 kStep; rw [hhit3, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt4 kStep; rw [hhit4, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt5
+  rw [kBillR_clip_hi (lo := 0) (hi := s35) (b := b3) (m := 8) (by omega) (by omega) (by omega) (by omega) (by omega)]
+  rw [kBillR_above (lo := s35) (hi := n) (b := b5) (m := 12) (by omega) (by omega)]
+  have hle3 : kPoly (b3 + 8 * st3 - 11835) 8 (s35 - st3) / 6 ≤
+      kPoly (b3 - 10000) 8 s35 / 6 := kPoly_div6_mono (by omega) (by omega)
+  simp only [nadd', Nat.mul_zero, Nat.add_zero, Nat.zero_add, Nat.sub_zero]
+  exact reassoc_R5 hle3
+
+private theorem kStripAt_eq_R6 (f r c : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc4 : f ≤ 2 * c + 312) (hlo : 590 ≤ c + f)
+    (hb3 : 3873 ≤ 5 * c + 7 * f + 3 * r) (hN : 2 * c + 3 * f ≤ 1667) :
+    kStripAt f r c = gR6_6 f r c := by
+  have hcu : 500 - f ≤ c := by omega
+  have h3858 : 7 * f + r + 4 * c ≤ 3858 := by omega
+  have hrc := ray_lin_core f r c hf hr (by omega) h3858
+  have hb0e := rB0Hi_eq f r c
+  have hn : 0 < rN f r c := by omega
+  rw [kStripAt_unfold_hi f r c hf hr hcu (by omega) hn]
+  unfold gR6_6
+  dsimp only
+  simp only [nadd', nsub', nmul', ndiv']
+  set n := rN f r c; set b0 := rB0Hi f r c; set b1 := rB1 f r c
+  set b2 := rB2 f r c; set b3 := rB3 f r c; set b4 := b3 - (500 - f); set b5 := rB5 f r c
+  have hb4 : b4 + 500 = b3 + f := by omega
+  clear_value n b0 b1 b2 b3 b4 b5
+  set s35 := kCeil (b3 - b5) 4
+  have hs35 := ceil_bounds (b3 - b5) 4 (by decide)
+  have hhit0 : kStopHit0 b0 b1 3 (kStopHit0 b0 b2 4 (kStopHit0 b0 b3 5 (kStopHit0 b0 b4 6 (kStopHit0 b0 b5 9 n)))) = 0 := by
+    rw [kStopHit0_skip (b0 := b0) (b1 := b3) (dm := 5) (by omega),
+        kStopHit0_zero_acc, kStopHit0_zero_acc]
+  have hhit1 : kStopHit 0 b1 b2 1 (kStopHit 0 b1 b3 2 (kStopHit 0 b1 b4 3 (kStopHit 0 b1 b5 6 n))) = 0 := by
+    rw [kStopHit_skip (lo := 0) (b0 := b1) (b1 := b3) (dm := 2) (by omega),
+        kStopHit_eq_lo_of_acc _ _ _ _ (by decide)]
+  have hhit2 : kStopHit 0 b2 b3 1 (kStopHit 0 b2 b4 2 (kStopHit 0 b2 b5 5 n)) = 0 :=
+    kStopHit_skip (lo := 0) (b0 := b2) (b1 := b3) (dm := 1) (by omega)
+  have hhit3 : kStopHit 0 b3 b4 1 (kStopHit 0 b3 b5 4 n) = s35 := by
+    rw [kStopHit_win (dm := 4) (by decide) (by omega) (by omega)]
+    exact kStopHit_lose (dm := 1) (by decide) (by omega) (by omega)
+  have hhit4 : kStopHit s35 b4 b5 3 n = s35 := kStopHit_skip (dm := 3) (by omega)
+  unfold kInt0 kStep; rw [hhit0, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ 0)]
+  unfold kInt1 kStep; rw [hhit1, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ 0)]
+  unfold kInt2 kStep; rw [hhit2, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ 0)]
+  unfold kInt3 kStep; rw [hhit3, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt4 kStep; rw [hhit4, kBillR_empty, cond_ble', if_neg (by omega : ¬ n ≤ s35)]
+  unfold kInt5
+  rw [kBillR_above (lo := 0) (hi := s35) (b := b3) (m := 8) (by omega) (by omega)]
+  rw [kBillR_above (lo := s35) (hi := n) (b := b5) (m := 12) (by omega) (by omega)]
+  simp only [nadd', Nat.mul_zero, Nat.add_zero, Nat.zero_add, Nat.sub_zero]
+
+/-! ### Sum-of-difference helper and `sumR1_eq` .. `sumR6_eq` -/
+
+private theorem finset_sum_sub_nat {α : Type*} (s : Finset α) (f g : α → ℕ)
+    (h : ∀ x ∈ s, g x ≤ f x) :
+    (∑ x ∈ s, (f x - g x)) = (∑ x ∈ s, f x) - (∑ x ∈ s, g x) := by
+  have hz : ((∑ x ∈ s, (f x - g x) : ℕ) : ℤ) =
+      ((∑ x ∈ s, f x : ℕ) : ℤ) - ((∑ x ∈ s, g x : ℕ) : ℤ) := by
+    rw [Nat.cast_sum, Nat.cast_sum, Nat.cast_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun x hx => Nat.cast_sub (h x hx))
+  have hle : ∑ x ∈ s, g x ≤ ∑ x ∈ s, f x := Finset.sum_le_sum h
+  have hcast : ((∑ x ∈ s, (f x - g x) : ℕ) : ℤ) = ((∑ x ∈ s, f x - ∑ x ∈ s, g x : ℕ) : ℤ) := by rw [Nat.cast_sub hle, hz]
+  exact Int.ofNat.inj hcast
+
+private theorem stride_in_range {rem P len q : ℕ} (hrem : rem < len)
+    (hq : q < (len - 1 - rem) / P + 1) : rem + P * q < len := by
+  have h1 : q ≤ (len - 1 - rem) / P := by omega
+  have h2 : P * q ≤ P * ((len - 1 - rem) / P) := Nat.mul_le_mul_left P h1
+  have h3 : P * ((len - 1 - rem) / P) ≤ len - 1 - rem := Nat.mul_div_le (len - 1 - rem) P
+  omega
+
+private theorem sumR1_eq (f r lo len : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc1 : 4 ≤ lo) (hc4 : (f - 311) / 2 ≤ lo)
+    (hb0 : lo + len ≤ (359 - r - 4 * f) / 2)
+    (hhi : lo + len ≤ 318 - f) (hN : lo + len ≤ (1681 - 3 * f) / 2) :
+    sumR1 f r lo len = ∑ i ∈ Finset.range len, kStripAt f r (lo + i) := by
+  have hc4' : f ≤ 2 * lo + 312 := by omega
+  have hb0' : ∀ c, lo ≤ c → c < lo + len → 2 * c + 4 * f + r < 358 := fun c _ hc => by omega
+  have hhi' : ∀ c, c < lo + len → c + f < 318 := fun c hc => by omega
+  have hN' : ∀ c, c < lo + len → 2 * c + 3 * f ≤ 1679 := fun c hc => by omega
+  unfold sumR1
+  simp only [nadd', nsub']
+  have h0 : sumStride (gR1_0 f r) lo 6 len = ∑ i ∈ Finset.range len, gR1_0 f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 6 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 6 * q ∧ c0 + 6 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 6 * q
+        rB1 f r c ≤ rB0Lo f r c ∧ rB0Lo f r c ≤ 10000 ∧
+        10000 ≤ rB0Lo f r c + 3 * kCeil (10000 - rB0Lo f r c) 3 ∧
+        kCeil (10000 - rB0Lo f r c) 3 ≤ kCeil (rB0Lo f r c - rB1 f r c) 3 := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h1 := hb0' _ hloq hhiq; have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 6 * q) hf hr h3 (by omega)
+      have hb0e := rB0Lo_eq f r (c0 + 6 * q)
+      have hs01 := ceil_bounds (rB0Lo f r (c0 + 6 * q) - rB1 f r (c0 + 6 * q)) 3 (by decide)
+      have hst0 := ceil_bounds (10000 - rB0Lo f r (c0 + 6 * q)) 3 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega⟩
+    have hb0_a := isAff_rB0Lo f r c0 6 L
+    have hs01_a : IsAff (fun q => kCeil (rB0Lo f r (c0 + (2 * 3) * q) - rB1 f r (c0 + (2 * 3) * q)) 3) L :=
+      isAff_s01 f r c0 3 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+        (fun q hq => (hlin q hq).1)
+    have hst0_a : IsAff (fun q => kCeil (10000 - rB0Lo f r (c0 + (3 * 2) * q)) 3) L :=
+      isAff_st0 f r c0 2 L (fun q hq => (hlin q hq).2.1)
+    exact IsCub.kPoly_div6
+      (IsAff.sub (IsAff.add hb0_a (IsAff.mul_const 3 hst0_a)) (IsAff.const 10000 L)
+        (fun q hq => (hlin q hq).2.2.1))
+      (IsAff.sub hs01_a hst0_a (fun q hq => (hlin q hq).2.2.2))
+  have h13 : sumStride (gR1_13 f r) lo 4 len = ∑ i ∈ Finset.range len, gR1_13 f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 4 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 4 * q ∧ c0 + 4 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 4 * q
+        rB1 f r c ≤ rB0Lo f r c ∧ rB3 f r c ≤ rB1 f r c ∧ rB5 f r c ≤ rB3 f r c ∧
+        10000 ≤ rB1 f r c + 6 * kCeil (rB0Lo f r c - rB1 f r c) 3 ∧
+        kCeil (rB0Lo f r c - rB1 f r c) 3 ≤ kCeil (rB1 f r c - rB3 f r c) 2 ∧
+        10000 ≤ rB3 f r c + 8 * kCeil (rB1 f r c - rB3 f r c) 2 ∧
+        kCeil (rB1 f r c - rB3 f r c) 2 ≤ kCeil (rB3 f r c - rB5 f r c) 4 := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h1 := hb0' _ hloq hhiq; have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 4 * q) hf hr h3 (by omega)
+      have hb0e := rB0Lo_eq f r (c0 + 4 * q)
+      have hs01 := ceil_bounds (rB0Lo f r (c0 + 4 * q) - rB1 f r (c0 + 4 * q)) 3 (by decide)
+      have hs13 := ceil_bounds (rB1 f r (c0 + 4 * q) - rB3 f r (c0 + 4 * q)) 2 (by decide)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 4 * q) - rB5 f r (c0 + 4 * q)) 4 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩
+    have hb1_a : IsAff (fun q => rB1 f r (c0 + (2 * 2) * q)) L :=
+      isAff_rB1 f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb3_a := isAff_rB3 f r c0 4 L
+    have hs01_a : IsAff (fun q => kCeil (rB0Lo f r (c0 + (2 * 2) * q) - rB1 f r (c0 + (2 * 2) * q)) 3) L :=
+      isAff_s01 f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega) (fun q hq => (hlin q hq).1)
+    have hs13_a : IsAff (fun q => kCeil (rB1 f r (c0 + (4 * 1) * q) - rB3 f r (c0 + (4 * 1) * q)) 2) L :=
+      isAff_s13 f r c0 1 L (fun q hq => by have := hN' _ (hin q hq).2; omega) (fun q hq => (hlin q hq).2.1)
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + (2 * 2) * q) - rB5 f r (c0 + (2 * 2) * q)) 4) L :=
+      isAff_s35 f r c0 2 L (fun q hq => (hlin q hq).2.2.1)
+    exact IsCub.add
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb1_a (IsAff.mul_const 6 hs01_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.1))
+        (IsAff.sub hs13_a hs01_a (fun q hq => (hlin q hq).2.2.2.2.1)))
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb3_a (IsAff.mul_const 8 hs13_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.2.1))
+        (IsAff.sub hs35_a hs13_a (fun q hq => (hlin q hq).2.2.2.2.2.2)))
+  have h5a : sumStride (gR5a f r) lo 6 len = ∑ i ∈ Finset.range len, gR5a f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 6 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 6 * q ∧ c0 + 6 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 6 * q
+        rB5 f r c ≤ rB3 f r c ∧
+        10000 ≤ rB5 f r c + 12 * kCeil (rB3 f r c - rB5 f r c) 4 ∧
+        kCeil (rB3 f r c - rB5 f r c) 4 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 6 * q) hf hr h3 (by omega)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4 (by decide)
+      exact ⟨by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 2) * q)) L :=
+      isAff_rN f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb5_a := isAff_rB5 f r c0 6 L
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4) L :=
+      isAff_s35 f r c0 3 L (fun q hq => (hlin q hq).1)
+    exact IsCub.kPoly_div6
+      (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.1))
+      (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2))
+  have h5b : sumStride (gR5b f r) lo 12 len = ∑ i ∈ Finset.range len, gR5b f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 12 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 12 * q ∧ c0 + 12 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 12 * q
+        rB5 f r c ≤ 11835 ∧
+        11835 ≤ rB5 f r c + 12 * kCeil (11835 - rB5 f r c) 12 ∧
+        kCeil (11835 - rB5 f r c) 12 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 12 * q) hf hr h3 (by omega)
+      have hst5 := ceil_bounds (11835 - rB5 f r (c0 + 12 * q)) 12 (by decide)
+      exact ⟨by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 4) * q)) L :=
+      isAff_rN f r c0 4 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb5_a := isAff_rB5 f r c0 12 L
+    have hst5_a : IsAff (fun q => kCeil (11835 - rB5 f r (c0 + 12 * q)) 12) L :=
+      isAff_st5 f r c0 L (fun q hq => (hlin q hq).1)
+    exact IsCub.kPoly_div6
+      (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hst5_a)) (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.1))
+      (IsAff.sub hn_a hst5_a (fun q hq => (hlin q hq).2.2))
+  rw [h0, h13, h5a, h5b, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  rw [← finset_sum_sub_nat]
+  · exact Finset.sum_congr rfl (fun i hi => by
+      have hi' := Finset.mem_range.mp hi
+      exact (kStripAt_eq_R1 f r (lo + i) hf hr (by omega) (by omega)
+        (hb0' _ (by omega) (by omega)) (hhi' _ (by omega)) (hN' _ (by omega))).1.symm)
+  · intro i hi
+    have hi' := Finset.mem_range.mp hi
+    have hle := (kStripAt_eq_R1 f r (lo + i) hf hr (by omega) (by omega)
+      (hb0' _ (by omega) (by omega)) (hhi' _ (by omega)) (hN' _ (by omega))).2
+    omega
+
+private theorem sumR2_eq (f r lo len : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc1 : 4 ≤ lo) (hc4 : (f - 311) / 2 ≤ lo)
+    (hb0 : (359 - r - 4 * f) / 2 ≤ lo)
+    (hhi : lo + len ≤ 318 - f) (hN : lo + len ≤ (1681 - 3 * f) / 2) :
+    sumR2 f r lo len = ∑ i ∈ Finset.range len, kStripAt f r (lo + i) := by
+  have hc4' : f ≤ 2 * lo + 312 := by omega
+  have hb0' : 358 ≤ 2 * lo + 4 * f + r := by omega
+  have hhi' : ∀ c, c < lo + len → c + f < 318 := fun c hc => by omega
+  have hN' : ∀ c, c < lo + len → 2 * c + 3 * f ≤ 1679 := fun c hc => by omega
+  unfold sumR2
+  simp only [nadd', nsub']
+  have h013 : sumStride (gR2_013 f r) lo 4 len = ∑ i ∈ Finset.range len, gR2_013 f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 4 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 4 * q ∧ c0 + 4 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 4 * q
+        rB1 f r c ≤ rB0Lo f r c ∧ rB3 f r c ≤ rB1 f r c ∧ rB5 f r c ≤ rB3 f r c ∧
+        10000 ≤ rB0Lo f r c ∧
+        10000 ≤ rB1 f r c + 6 * kCeil (rB0Lo f r c - rB1 f r c) 3 ∧
+        kCeil (rB0Lo f r c - rB1 f r c) 3 ≤ kCeil (rB1 f r c - rB3 f r c) 2 ∧
+        10000 ≤ rB3 f r c + 8 * kCeil (rB1 f r c - rB3 f r c) 2 ∧
+        kCeil (rB1 f r c - rB3 f r c) 2 ≤ kCeil (rB3 f r c - rB5 f r c) 4 := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 4 * q) hf hr h3 (by omega)
+      have hb0e := rB0Lo_eq f r (c0 + 4 * q)
+      have hs01 := ceil_bounds (rB0Lo f r (c0 + 4 * q) - rB1 f r (c0 + 4 * q)) 3 (by decide)
+      have hs13 := ceil_bounds (rB1 f r (c0 + 4 * q) - rB3 f r (c0 + 4 * q)) 2 (by decide)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 4 * q) - rB5 f r (c0 + 4 * q)) 4 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩
+    have hb0_a := isAff_rB0Lo f r c0 4 L
+    have hb1_a : IsAff (fun q => rB1 f r (c0 + (2 * 2) * q)) L :=
+      isAff_rB1 f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb3_a := isAff_rB3 f r c0 4 L
+    have hs01_a : IsAff (fun q => kCeil (rB0Lo f r (c0 + (2 * 2) * q) - rB1 f r (c0 + (2 * 2) * q)) 3) L :=
+      isAff_s01 f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega) (fun q hq => (hlin q hq).1)
+    have hs13_a : IsAff (fun q => kCeil (rB1 f r (c0 + (4 * 1) * q) - rB3 f r (c0 + (4 * 1) * q)) 2) L :=
+      isAff_s13 f r c0 1 L (fun q hq => by have := hN' _ (hin q hq).2; omega) (fun q hq => (hlin q hq).2.1)
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + (2 * 2) * q) - rB5 f r (c0 + (2 * 2) * q)) 4) L :=
+      isAff_s35 f r c0 2 L (fun q hq => (hlin q hq).2.2.1)
+    exact IsCub.add (IsCub.add
+      (IsCub.kPoly_div6
+        (IsAff.sub hb0_a (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.1))
+        hs01_a)
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb1_a (IsAff.mul_const 6 hs01_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.1))
+        (IsAff.sub hs13_a hs01_a (fun q hq => (hlin q hq).2.2.2.2.2.1))))
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb3_a (IsAff.mul_const 8 hs13_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.2.2.1))
+        (IsAff.sub hs35_a hs13_a (fun q hq => (hlin q hq).2.2.2.2.2.2.2)))
+  have h5a : sumStride (gR5a f r) lo 6 len = ∑ i ∈ Finset.range len, gR5a f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 6 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 6 * q ∧ c0 + 6 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 6 * q
+        rB5 f r c ≤ rB3 f r c ∧
+        10000 ≤ rB5 f r c + 12 * kCeil (rB3 f r c - rB5 f r c) 4 ∧
+        kCeil (rB3 f r c - rB5 f r c) 4 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 6 * q) hf hr h3 (by omega)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4 (by decide)
+      exact ⟨by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 2) * q)) L :=
+      isAff_rN f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb5_a := isAff_rB5 f r c0 6 L
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4) L :=
+      isAff_s35 f r c0 3 L (fun q hq => (hlin q hq).1)
+    exact IsCub.kPoly_div6
+      (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.1))
+      (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2))
+  have h5b : sumStride (gR5b f r) lo 12 len = ∑ i ∈ Finset.range len, gR5b f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 12 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 12 * q ∧ c0 + 12 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 12 * q
+        rB5 f r c ≤ 11835 ∧
+        11835 ≤ rB5 f r c + 12 * kCeil (11835 - rB5 f r c) 12 ∧
+        kCeil (11835 - rB5 f r c) 12 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 12 * q) hf hr h3 (by omega)
+      have hst5 := ceil_bounds (11835 - rB5 f r (c0 + 12 * q)) 12 (by decide)
+      exact ⟨by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 4) * q)) L :=
+      isAff_rN f r c0 4 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb5_a := isAff_rB5 f r c0 12 L
+    have hst5_a : IsAff (fun q => kCeil (11835 - rB5 f r (c0 + 12 * q)) 12) L :=
+      isAff_st5 f r c0 L (fun q hq => (hlin q hq).1)
+    exact IsCub.kPoly_div6
+      (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hst5_a)) (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.1))
+      (IsAff.sub hn_a hst5_a (fun q hq => (hlin q hq).2.2))
+  rw [h013, h5a, h5b, ← Finset.sum_add_distrib]
+  rw [← finset_sum_sub_nat]
+  · exact Finset.sum_congr rfl (fun i hi => by
+      have hi' := Finset.mem_range.mp hi
+      exact (kStripAt_eq_R2 f r (lo + i) hf hr (by omega) (by omega)
+        (by omega) (hhi' _ (by omega)) (hN' _ (by omega))).1.symm)
+  · intro i hi
+    have hi' := Finset.mem_range.mp hi
+    have hle := (kStripAt_eq_R2 f r (lo + i) hf hr (by omega) (by omega)
+      (by omega) (hhi' _ (by omega)) (hN' _ (by omega))).2
+    omega
+
+private theorem sumR3_eq (f r lo len : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc1 : 4 ≤ lo) (hc4 : (f - 311) / 2 ≤ lo) (hlo : 330 - f ≤ lo)
+    (hhi : lo + len ≤ 493 - f) (hN : lo + len ≤ (1681 - 3 * f) / 2) :
+    sumR3 f r lo len = ∑ i ∈ Finset.range len, kStripAt f r (lo + i) := by
+  have hc4' : f ≤ 2 * lo + 312 := by omega
+  have hlo' : 330 ≤ lo + f := by omega
+  have hhi' : ∀ c, c < lo + len → c + f < 493 := fun c hc => by omega
+  have hN' : ∀ c, c < lo + len → 2 * c + 3 * f ≤ 1679 := fun c hc => by omega
+  unfold sumR3
+  simp only [nsub']
+  have h6 : sumStride (gR3_6 f r) lo 6 len = ∑ i ∈ Finset.range len, gR3_6 f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 6 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 6 * q ∧ c0 + 6 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 6 * q
+        rB1 f r c ≤ rB0Lo f r c ∧ rB2 f r c ≤ rB1 f r c ∧ rB3 f r c ≤ rB2 f r c ∧ rB5 f r c ≤ rB3 f r c ∧
+        10000 ≤ rB0Lo f r c ∧
+        10000 ≤ rB1 f r c + 6 * kCeil (rB0Lo f r c - rB1 f r c) 3 ∧
+        kCeil (rB0Lo f r c - rB1 f r c) 3 ≤ rB1 f r c - rB2 f r c ∧
+        10000 ≤ rB2 f r c + 7 * (rB1 f r c - rB2 f r c) ∧
+        rB1 f r c - rB2 f r c ≤ rB2 f r c - rB3 f r c ∧
+        10000 ≤ rB3 f r c + 8 * (rB2 f r c - rB3 f r c) ∧
+        rB2 f r c - rB3 f r c ≤ kCeil (rB3 f r c - rB5 f r c) 4 ∧
+        10000 ≤ rB5 f r c + 12 * kCeil (rB3 f r c - rB5 f r c) 4 ∧
+        kCeil (rB3 f r c - rB5 f r c) 4 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 6 * q) hf hr h3 (by omega)
+      have hb0e := rB0Lo_eq f r (c0 + 6 * q)
+      have hs01 := ceil_bounds (rB0Lo f r (c0 + 6 * q) - rB1 f r (c0 + 6 * q)) 3 (by decide)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega,
+        by omega, by omega, by omega, by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 2) * q)) L :=
+      isAff_rN f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb0_a := isAff_rB0Lo f r c0 6 L
+    have hb1_a : IsAff (fun q => rB1 f r (c0 + (2 * 3) * q)) L :=
+      isAff_rB1 f r c0 3 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb2_a : IsAff (fun q => rB2 f r (c0 + (3 * 2) * q)) L :=
+      isAff_rB2 f r c0 2 L (fun q hq => by have := hhi' _ (hin q hq).2; omega)
+    have hb3_a := isAff_rB3 f r c0 6 L
+    have hb5_a := isAff_rB5 f r c0 6 L
+    have hs01_a : IsAff (fun q => kCeil (rB0Lo f r (c0 + (2 * 3) * q) - rB1 f r (c0 + (2 * 3) * q)) 3) L :=
+      isAff_s01 f r c0 3 L (fun q hq => by have := hN' _ (hin q hq).2; omega) (fun q hq => (hlin q hq).1)
+    have hs12_a : IsAff (fun q => rB1 f r (c0 + 6 * q) - rB2 f r (c0 + 6 * q)) L :=
+      IsAff.sub hb1_a hb2_a (fun q hq => (hlin q hq).2.1)
+    have hs23_a : IsAff (fun q => rB2 f r (c0 + 6 * q) - rB3 f r (c0 + 6 * q)) L :=
+      IsAff.sub hb2_a hb3_a (fun q hq => (hlin q hq).2.2.1)
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4) L :=
+      isAff_s35 f r c0 3 L (fun q hq => (hlin q hq).2.2.2.1)
+    exact IsCub.add (IsCub.add (IsCub.add (IsCub.add
+      (IsCub.kPoly_div6
+        (IsAff.sub hb0_a (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.1))
+        hs01_a)
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb1_a (IsAff.mul_const 6 hs01_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.2.1))
+        (IsAff.sub hs12_a hs01_a (fun q hq => (hlin q hq).2.2.2.2.2.2.1))))
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb2_a (IsAff.mul_const 7 hs12_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.2.2.2.1))
+        (IsAff.sub hs23_a hs12_a (fun q hq => (hlin q hq).2.2.2.2.2.2.2.2.1))))
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb3_a (IsAff.mul_const 8 hs23_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.2.2.2.2.2.1))
+        (IsAff.sub hs35_a hs23_a (fun q hq => (hlin q hq).2.2.2.2.2.2.2.2.2.2.1))))
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.2.2.2.2.2.2.2.1))
+        (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2.2.2.2.2.2.2.2.2.2.2)))
+  have h5b : sumStride (gR5b f r) lo 12 len = ∑ i ∈ Finset.range len, gR5b f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 12 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 12 * q ∧ c0 + 12 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 12 * q
+        rB5 f r c ≤ 11835 ∧
+        11835 ≤ rB5 f r c + 12 * kCeil (11835 - rB5 f r c) 12 ∧
+        kCeil (11835 - rB5 f r c) 12 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 12 * q) hf hr h3 (by omega)
+      have hst5 := ceil_bounds (11835 - rB5 f r (c0 + 12 * q)) 12 (by decide)
+      exact ⟨by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 4) * q)) L :=
+      isAff_rN f r c0 4 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb5_a := isAff_rB5 f r c0 12 L
+    have hst5_a : IsAff (fun q => kCeil (11835 - rB5 f r (c0 + 12 * q)) 12) L :=
+      isAff_st5 f r c0 L (fun q hq => (hlin q hq).1)
+    exact IsCub.kPoly_div6
+      (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hst5_a)) (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.1))
+      (IsAff.sub hn_a hst5_a (fun q hq => (hlin q hq).2.2))
+  rw [h6, h5b, ← finset_sum_sub_nat]
+  · exact Finset.sum_congr rfl (fun i hi => by
+      have hi' := Finset.mem_range.mp hi
+      exact (kStripAt_eq_R3 f r (lo + i) hf hr (by omega) (by omega)
+        (by omega) (hhi' _ (by omega)) (hN' _ (by omega))).1.symm)
+  · intro i hi
+    have hi' := Finset.mem_range.mp hi
+    exact (kStripAt_eq_R3 f r (lo + i) hf hr (by omega) (by omega)
+      (by omega) (hhi' _ (by omega)) (hN' _ (by omega))).2
+
+private theorem sumR4_eq (f r lo len : ℕ) (hf : f ≤ 445) (hr : r ≤ 2)
+    (hc4 : (f - 311) / 2 ≤ lo) (hlo : 524 - f ≤ lo)
+    (hhi : lo + len ≤ 583 - f) (hb3 : lo + len ≤ (3872 - 3 * r - 7 * f) / 5)
+    (hN : lo + len ≤ (1681 - 3 * f) / 2) :
+    sumR4 f r lo len = ∑ i ∈ Finset.range len, kStripAt f r (lo + i) := by
+  have hc4' : f ≤ 2 * lo + 312 := by omega
+  have hlo' : 524 ≤ lo + f := by omega
+  have hhi' : ∀ c, c < lo + len → c + f < 583 := fun c hc => by omega
+  have hb3' : ∀ c, c < lo + len → 5 * c + 7 * f + 3 * r + 5 ≤ 3872 := fun c hc => by omega
+  have hN' : ∀ c, c < lo + len → 2 * c + 3 * f ≤ 1679 := fun c hc => by omega
+  unfold sumR4
+  simp only [nsub']
+  have h6 : sumStride (gR4_6 f r) lo 6 len = ∑ i ∈ Finset.range len, gR4_6 f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 6 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 6 * q ∧ c0 + 6 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 6 * q
+        rB2 f r c ≤ rB0Hi f r c ∧ rB3 f r c ≤ rB2 f r c ∧ rB5 f r c ≤ rB3 f r c ∧
+        10000 ≤ rB0Hi f r c ∧
+        10000 ≤ rB2 f r c + 7 * kCeil (rB0Hi f r c - rB2 f r c) 4 ∧
+        kCeil (rB0Hi f r c - rB2 f r c) 4 ≤ rB2 f r c - rB3 f r c ∧
+        10000 ≤ rB3 f r c + 8 * (rB2 f r c - rB3 f r c) ∧
+        rB2 f r c - rB3 f r c ≤ kCeil (rB3 f r c - rB5 f r c) 4 ∧
+        11835 ≤ rB5 f r c + 12 * kCeil (rB3 f r c - rB5 f r c) 4 ∧
+        kCeil (rB3 f r c - rB5 f r c) 4 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hb3' _ hhiq; have h4 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 6 * q) (by omega) hr h4 (by omega)
+      have hb0e := rB0Hi_eq f r (c0 + 6 * q)
+      have hs02 := ceil_bounds (rB0Hi f r (c0 + 6 * q) - rB2 f r (c0 + 6 * q)) 4 (by decide)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega,
+        by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 2) * q)) L :=
+      isAff_rN f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb0_a := isAff_rB0Hi f r c0 6 L
+    have hb2_a : IsAff (fun q => rB2 f r (c0 + (3 * 2) * q)) L :=
+      isAff_rB2 f r c0 2 L (fun q hq => by have := hhi' _ (hin q hq).2; omega)
+    have hb3_a := isAff_rB3 f r c0 6 L
+    have hb5_a := isAff_rB5 f r c0 6 L
+    have hs02_a : IsAff (fun q => kCeil (rB0Hi f r (c0 + (3 * 2) * q) - rB2 f r (c0 + (3 * 2) * q)) 4) L :=
+      isAff_s02 f r c0 2 L (fun q hq => by have := hhi' _ (hin q hq).2; omega) (fun q hq => (hlin q hq).1)
+    have hs23_a : IsAff (fun q => rB2 f r (c0 + 6 * q) - rB3 f r (c0 + 6 * q)) L :=
+      IsAff.sub hb2_a hb3_a (fun q hq => (hlin q hq).2.1)
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4) L :=
+      isAff_s35 f r c0 3 L (fun q hq => (hlin q hq).2.2.1)
+    exact IsCub.add (IsCub.add (IsCub.add
+      (IsCub.kPoly_div6
+        (IsAff.sub hb0_a (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.1))
+        hs02_a)
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb2_a (IsAff.mul_const 7 hs02_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.1))
+        (IsAff.sub hs23_a hs02_a (fun q hq => (hlin q hq).2.2.2.2.2.1))))
+      (IsCub.kPoly_div6
+        (IsAff.sub (IsAff.add hb3_a (IsAff.mul_const 8 hs23_a)) (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.2.2.2.2.2.1))
+        (IsAff.sub hs35_a hs23_a (fun q hq => (hlin q hq).2.2.2.2.2.2.2.1))))
+      (IsCub.sub
+        (IsCub.kPoly_div6
+          (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 10000 L) (fun q hq => le_trans (by decide : 10000 ≤ 11835) (hlin q hq).2.2.2.2.2.2.2.2.1))
+          (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2.2.2.2.2.2.2.2)))
+        (IsCub.kPoly_div6
+          (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.2.2.2.2.2.2.2.1))
+          (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2.2.2.2.2.2.2.2)))
+        (fun q hq => kPoly_div6_mono (Nat.sub_le_sub_left (by decide) _) le_rfl))
+  have h3b : sumStride (gR3b f r) lo 8 len = ∑ i ∈ Finset.range len, gR3b f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 8 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 8 * q ∧ c0 + 8 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 8 * q
+        rB5 f r c ≤ rB3 f r c ∧ rB3 f r c ≤ 11835 ∧
+        11835 ≤ rB3 f r c + 8 * kCeil (11835 - rB3 f r c) 8 ∧
+        kCeil (11835 - rB3 f r c) 8 ≤ kCeil (rB3 f r c - rB5 f r c) 4 := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h2 := hhi' _ hhiq; have h3 := hb3' _ hhiq; have h4 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 8 * q) (by omega) hr h4 (by omega)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 8 * q) - rB5 f r (c0 + 8 * q)) 4 (by decide)
+      have hst3 := ceil_bounds (11835 - rB3 f r (c0 + 8 * q)) 8 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega⟩
+    have hb3_a := isAff_rB3 f r c0 8 L
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + (2 * 4) * q) - rB5 f r (c0 + (2 * 4) * q)) 4) L :=
+      isAff_s35 f r c0 4 L (fun q hq => (hlin q hq).1)
+    have hst3_a : IsAff (fun q => kCeil (11835 - rB3 f r (c0 + 8 * q)) 8) L :=
+      isAff_st3 f r c0 L (fun q hq => (hlin q hq).2.1)
+    exact IsCub.kPoly_div6
+      (IsAff.sub (IsAff.add hb3_a (IsAff.mul_const 8 hst3_a)) (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.2.1))
+      (IsAff.sub hs35_a hst3_a (fun q hq => (hlin q hq).2.2.2))
+  rw [h6, h3b, ← finset_sum_sub_nat]
+  · exact Finset.sum_congr rfl (fun i hi => by
+      have hi' := Finset.mem_range.mp hi
+      exact (kStripAt_eq_R4 f r (lo + i) hf hr (by omega) (by omega)
+        (hhi' _ (by omega)) (hb3' _ (by omega)) (hN' _ (by omega))).1.symm)
+  · intro i hi
+    have hi' := Finset.mem_range.mp hi
+    exact (kStripAt_eq_R4 f r (lo + i) hf hr (by omega) (by omega)
+      (hhi' _ (by omega)) (hb3' _ (by omega)) (hN' _ (by omega))).2
+
+private theorem sumR5_eq (f r lo len : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc4 : (f - 311) / 2 ≤ lo) (hlo : 590 - f ≤ lo)
+    (hb3 : lo + len ≤ (3872 - 3 * r - 7 * f) / 5) (hN : lo + len ≤ (1681 - 3 * f) / 2 - 6) :
+    sumR5 f r lo len = ∑ i ∈ Finset.range len, kStripAt f r (lo + i) := by
+  have hc4' : f ≤ 2 * lo + 312 := by omega
+  have hlo' : 590 ≤ lo + f := by omega
+  have hb3' : ∀ c, c < lo + len → 5 * c + 7 * f + 3 * r + 5 ≤ 3872 := fun c hc => by omega
+  have hN' : ∀ c, c < lo + len → 2 * c + 3 * f ≤ 1667 := fun c hc => by omega
+  unfold sumR5
+  simp only [nsub']
+  have h6 : sumStride (gR5_6 f r) lo 6 len = ∑ i ∈ Finset.range len, gR5_6 f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 6 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 6 * q ∧ c0 + 6 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 6 * q
+        rB5 f r c ≤ rB3 f r c ∧ 10000 ≤ rB3 f r c ∧
+        11835 ≤ rB5 f r c + 12 * kCeil (rB3 f r c - rB5 f r c) 4 ∧
+        kCeil (rB3 f r c - rB5 f r c) 4 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h3 := hb3' _ hhiq; have h4 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 6 * q) hf hr (by omega) (by omega)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 2) * q)) L :=
+      isAff_rN f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb3_a := isAff_rB3 f r c0 6 L
+    have hb5_a := isAff_rB5 f r c0 6 L
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4) L :=
+      isAff_s35 f r c0 3 L (fun q hq => (hlin q hq).1)
+    exact IsCub.add
+      (IsCub.kPoly_div6
+        (IsAff.sub hb3_a (IsAff.const 10000 L) (fun q hq => (hlin q hq).2.1))
+        hs35_a)
+      (IsCub.sub
+        (IsCub.kPoly_div6
+          (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 10000 L) (fun q hq => le_trans (by decide : 10000 ≤ 11835) (hlin q hq).2.2.1))
+          (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2.2)))
+        (IsCub.kPoly_div6
+          (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.2.1))
+          (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2.2)))
+        (fun q hq => kPoly_div6_mono (Nat.sub_le_sub_left (by decide) _) le_rfl))
+  have h3b : sumStride (gR3b f r) lo 8 len = ∑ i ∈ Finset.range len, gR3b f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 8 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 8 * q ∧ c0 + 8 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 8 * q
+        rB5 f r c ≤ rB3 f r c ∧ rB3 f r c ≤ 11835 ∧
+        11835 ≤ rB3 f r c + 8 * kCeil (11835 - rB3 f r c) 8 ∧
+        kCeil (11835 - rB3 f r c) 8 ≤ kCeil (rB3 f r c - rB5 f r c) 4 := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h3 := hb3' _ hhiq; have h4 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 8 * q) hf hr (by omega) (by omega)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 8 * q) - rB5 f r (c0 + 8 * q)) 4 (by decide)
+      have hst3 := ceil_bounds (11835 - rB3 f r (c0 + 8 * q)) 8 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega⟩
+    have hb3_a := isAff_rB3 f r c0 8 L
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + (2 * 4) * q) - rB5 f r (c0 + (2 * 4) * q)) 4) L :=
+      isAff_s35 f r c0 4 L (fun q hq => (hlin q hq).1)
+    have hst3_a : IsAff (fun q => kCeil (11835 - rB3 f r (c0 + 8 * q)) 8) L :=
+      isAff_st3 f r c0 L (fun q hq => (hlin q hq).2.1)
+    exact IsCub.kPoly_div6
+      (IsAff.sub (IsAff.add hb3_a (IsAff.mul_const 8 hst3_a)) (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.2.1))
+      (IsAff.sub hs35_a hst3_a (fun q hq => (hlin q hq).2.2.2))
+  rw [h6, h3b, ← finset_sum_sub_nat]
+  · exact Finset.sum_congr rfl (fun i hi => by
+      have hi' := Finset.mem_range.mp hi
+      exact (kStripAt_eq_R5 f r (lo + i) hf hr (by omega) (by omega)
+        (hb3' _ (by omega)) (hN' _ (by omega))).1.symm)
+  · intro i hi
+    have hi' := Finset.mem_range.mp hi
+    exact (kStripAt_eq_R5 f r (lo + i) hf hr (by omega) (by omega)
+      (hb3' _ (by omega)) (hN' _ (by omega))).2
+
+private theorem sumR6_eq (f r lo len : ℕ) (hf : f ≤ 500) (hr : r ≤ 2)
+    (hc4 : (f - 311) / 2 ≤ lo) (hlo : 590 - f ≤ lo)
+    (hb3 : (3872 - 3 * r - 7 * f) / 5 + 1 ≤ lo) (hN : lo + len ≤ (1681 - 3 * f) / 2 - 6) :
+    sumR6 f r lo len = ∑ i ∈ Finset.range len, kStripAt f r (lo + i) := by
+  have hc4' : f ≤ 2 * lo + 312 := by omega
+  have hlo' : 590 ≤ lo + f := by omega
+  have hb3' : 3873 ≤ 5 * lo + 7 * f + 3 * r := by omega
+  have hN' : ∀ c, c < lo + len → 2 * c + 3 * f ≤ 1667 := fun c hc => by omega
+  unfold sumR6
+  have h6 : sumStride (gR6_6 f r) lo 6 len = ∑ i ∈ Finset.range len, gR6_6 f r (lo + i) := by
+    apply sumStride_eq _ _ _ _ (by decide)
+    intro rem _ hrem
+    set L := (len - 1 - rem) / 6 + 1; set c0 := lo + rem
+    have hin : ∀ q, q < L → lo ≤ c0 + 6 * q ∧ c0 + 6 * q < lo + len := fun q hq => by
+      have := stride_in_range hrem hq; omega
+    have hlin : ∀ q, q < L →
+        let c := c0 + 6 * q
+        rB5 f r c ≤ rB3 f r c ∧ 11835 ≤ rB3 f r c ∧
+        11835 ≤ rB5 f r c + 12 * kCeil (rB3 f r c - rB5 f r c) 4 ∧
+        kCeil (rB3 f r c - rB5 f r c) 4 ≤ rN f r c := fun q hq => by
+      obtain ⟨hloq, hhiq⟩ := hin q hq
+      have h4 := hN' _ hhiq
+      have hrc := ray_lin_core f r (c0 + 6 * q) hf hr (by omega) (by omega)
+      have hs35 := ceil_bounds (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4 (by decide)
+      exact ⟨by omega, by omega, by omega, by omega⟩
+    have hn_a : IsAff (fun q => rN f r (c0 + (3 * 2) * q)) L :=
+      isAff_rN f r c0 2 L (fun q hq => by have := hN' _ (hin q hq).2; omega)
+    have hb3_a := isAff_rB3 f r c0 6 L
+    have hb5_a := isAff_rB5 f r c0 6 L
+    have hs35_a : IsAff (fun q => kCeil (rB3 f r (c0 + 6 * q) - rB5 f r (c0 + 6 * q)) 4) L :=
+      isAff_s35 f r c0 3 L (fun q hq => (hlin q hq).1)
+    exact IsCub.add
+      (IsCub.sub
+        (IsCub.kPoly_div6
+          (IsAff.sub hb3_a (IsAff.const 10000 L) (fun q hq => le_trans (by decide : 10000 ≤ 11835) (hlin q hq).2.1))
+          hs35_a)
+        (IsCub.kPoly_div6
+          (IsAff.sub hb3_a (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.1))
+          hs35_a)
+        (fun q hq => kPoly_div6_mono (Nat.sub_le_sub_left (by decide) _) le_rfl))
+      (IsCub.sub
+        (IsCub.kPoly_div6
+          (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 10000 L) (fun q hq => le_trans (by decide : 10000 ≤ 11835) (hlin q hq).2.2.1))
+          (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2.2)))
+        (IsCub.kPoly_div6
+          (IsAff.sub (IsAff.add hb5_a (IsAff.mul_const 12 hs35_a)) (IsAff.const 11835 L) (fun q hq => (hlin q hq).2.2.1))
+          (IsAff.sub hn_a hs35_a (fun q hq => (hlin q hq).2.2.2)))
+        (fun q hq => kPoly_div6_mono (Nat.sub_le_sub_left (by decide) _) le_rfl))
+  rw [h6]
+  exact Finset.sum_congr rfl (fun i hi => by
+    have hi' := Finset.mem_range.mp hi
+    exact (kStripAt_eq_R6 f r (lo + i) hf hr (by omega) (by omega)
+      (by omega) (hN' _ (by omega))).symm)
+
+private theorem sum_range_split {g : ℕ → ℕ} {a b : ℕ} (h : a ≤ b) :
+    (∑ i ∈ Finset.range a, g i) + (∑ i ∈ Finset.range (b - a), g (a + i)) =
+      ∑ i ∈ Finset.range b, g i := by
+  rw [← Finset.sum_range_add, Nat.add_sub_of_le h]
+
+private theorem kMin_eq' (a b : ℕ) : kMin a b = min a b := by
+  simp only [kMin, cond_ble', Nat.min_def]
+
+private theorem kMax_eq' (a b : ℕ) : kMax a b = max a b := by
+  simp only [kMax, cond_ble', Nat.max_def]
+
+private theorem kStripFast_eq (f r : ℕ) (hf : f ≤ 500) (hr : r ≤ 2) :
+    kStripFast f r = ∑ c ∈ Finset.range ((1681 - 3 * f) / 2), kStripAt f r c := by
+  unfold kStripFast
+  dsimp only
+  simp only [nadd', nsub', nmul', ndiv', kMin_eq', kMax_eq', cond_ble']
+  set N := (1681 - 3 * f) / 2
+  set cNo4 := (f - 311) / 2
+  set cB0 := (359 - r - 4 * f) / 2
+  set cB3 := (3872 - 3 * r - 7 * f) / 5
+  set a1 := min N (max 4 cNo4)
+  set b1 := max a1 (min N (min cB0 (318 - f)))
+  set a2 := max b1 (min N (max 4 (max cNo4 cB0)))
+  set b2 := max a2 (min N (318 - f))
+  set a3 := max b2 (min N (max 4 (max cNo4 (330 - f))))
+  set b3 := max a3 (min N (493 - f))
+  set a4 := max b3 (min N (max cNo4 (524 - f)))
+  set b4 := max a4 (if f ≤ 445 then min N (min (583 - f) cB3) else a4)
+  set a5 := max b4 (min N (max cNo4 (590 - f)))
+  set b5 := max a5 (min (N - 6) cB3)
+  set a6 := max b5 (min N (max cNo4 (max (590 - f) (cB3 + 1))))
+  set b6 := max a6 (N - 6)
+  have ha1_le_N : a1 ≤ N := Nat.min_le_left _ _
+  have hb1_le_N : b1 ≤ N := max_le ha1_le_N (Nat.min_le_left _ _)
+  have ha2_le_N : a2 ≤ N := max_le hb1_le_N (Nat.min_le_left _ _)
+  have hb2_le_N : b2 ≤ N := max_le ha2_le_N (Nat.min_le_left _ _)
+  have ha3_le_N : a3 ≤ N := max_le hb2_le_N (Nat.min_le_left _ _)
+  have hb3_le_N : b3 ≤ N := max_le ha3_le_N (Nat.min_le_left _ _)
+  have ha4_le_N : a4 ≤ N := max_le hb3_le_N (Nat.min_le_left _ _)
+  have hb4_le_N : b4 ≤ N := max_le ha4_le_N (by split_ifs; exact Nat.min_le_left _ _; exact ha4_le_N)
+  have ha5_le_N : a5 ≤ N := max_le hb4_le_N (Nat.min_le_left _ _)
+  have hb5_le_N : b5 ≤ N := max_le ha5_le_N (le_trans (Nat.min_le_left _ _) (Nat.sub_le _ _))
+  have ha6_le_N : a6 ≤ N := max_le hb5_le_N (Nat.min_le_left _ _)
+  have hb6_le_N : b6 ≤ N := max_le ha6_le_N (Nat.sub_le _ _)
+  have hord : a1 ≤ b1 ∧ b1 ≤ a2 ∧ a2 ≤ b2 ∧ b2 ≤ a3 ∧ a3 ≤ b3 ∧ b3 ≤ a4 ∧
+      a4 ≤ b4 ∧ b4 ≤ a5 ∧ a5 ≤ b5 ∧ b5 ≤ a6 ∧ a6 ≤ b6 ∧ b6 ≤ N :=
+    ⟨le_max_left _ _, le_max_left _ _, le_max_left _ _, le_max_left _ _, le_max_left _ _,
+     le_max_left _ _, le_max_left _ _, le_max_left _ _, le_max_left _ _, le_max_left _ _,
+     le_max_left _ _, hb6_le_N⟩
+  have hr1 : sumR1 f r a1 (b1 - a1) = ∑ i ∈ Finset.range (b1 - a1), kStripAt f r (a1 + i) := by
+    by_cases he : b1 = a1
+    · rw [he, Nat.sub_self]; rfl
+    · have hlt : a1 < b1 := lt_of_le_of_ne hord.1 (Ne.symm he)
+      have hb1_eq : b1 = min N (min cB0 (318 - f)) := max_eq_right_of_lt (by
+        by_contra h; exact absurd (max_eq_left (not_lt.mp h)) he)
+      have ha1_lt_N : a1 < N := lt_of_lt_of_le hlt hb1_le_N
+      have ha1_eq : a1 = max 4 cNo4 := min_eq_right (by
+        by_contra h; exact absurd (min_eq_left (le_of_not_ge h)) (ne_of_lt ha1_lt_N))
+      have h1 : 4 ≤ a1 := by rw [ha1_eq]; exact le_max_left _ _
+      have h2 : cNo4 ≤ a1 := by rw [ha1_eq]; exact le_max_right _ _
+      have h3 : a1 + (b1 - a1) = b1 := Nat.add_sub_of_le hord.1
+      apply sumR1_eq f r a1 (b1 - a1) hf hr h1 h2
+      · rw [h3, hb1_eq]; exact le_trans (Nat.min_le_right _ _) (Nat.min_le_left _ _)
+      · rw [h3, hb1_eq]; exact le_trans (Nat.min_le_right _ _) (Nat.min_le_right _ _)
+      · rw [h3]; exact hb1_le_N
+  have hr2 : sumR2 f r a2 (b2 - a2) = ∑ i ∈ Finset.range (b2 - a2), kStripAt f r (a2 + i) := by
+    by_cases he : b2 = a2
+    · rw [he, Nat.sub_self]; rfl
+    · have hlt : a2 < b2 := lt_of_le_of_ne hord.2.2.1 (Ne.symm he)
+      have hb2_eq : b2 = min N (318 - f) := max_eq_right_of_lt (by
+        by_contra h; exact absurd (max_eq_left (not_lt.mp h)) he)
+      have ha2_lt_N : a2 < N := lt_of_lt_of_le hlt hb2_le_N
+      have hge : min N (max 4 (max cNo4 cB0)) ≤ a2 := le_max_right _ _
+      have hmin_eq : min N (max 4 (max cNo4 cB0)) = max 4 (max cNo4 cB0) := min_eq_right (by
+        by_contra h; have := min_eq_left (le_of_not_ge h); omega)
+      rw [hmin_eq] at hge
+      have h3 : a2 + (b2 - a2) = b2 := Nat.add_sub_of_le hord.2.2.1
+      apply sumR2_eq f r a2 (b2 - a2) hf hr
+        (le_trans (le_max_left _ _) hge)
+        (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hge)
+        (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hge)
+        (by rw [h3, hb2_eq]; exact Nat.min_le_right _ _)
+        (by rw [h3]; exact hb2_le_N)
+  have hr3 : sumR3 f r a3 (b3 - a3) = ∑ i ∈ Finset.range (b3 - a3), kStripAt f r (a3 + i) := by
+    by_cases he : b3 = a3
+    · rw [he, Nat.sub_self]; rfl
+    · have hlt : a3 < b3 := lt_of_le_of_ne hord.2.2.2.2.1 (Ne.symm he)
+      have hb3_eq : b3 = min N (493 - f) := max_eq_right_of_lt (by
+        by_contra h; exact absurd (max_eq_left (not_lt.mp h)) he)
+      have ha3_lt_N : a3 < N := lt_of_lt_of_le hlt hb3_le_N
+      have hge : min N (max 4 (max cNo4 (330 - f))) ≤ a3 := le_max_right _ _
+      have hmin_eq : min N (max 4 (max cNo4 (330 - f))) = max 4 (max cNo4 (330 - f)) := min_eq_right (by
+        by_contra h; have := min_eq_left (le_of_not_ge h); omega)
+      rw [hmin_eq] at hge
+      have h3 : a3 + (b3 - a3) = b3 := Nat.add_sub_of_le hord.2.2.2.2.1
+      apply sumR3_eq f r a3 (b3 - a3) hf hr
+        (le_trans (le_max_left _ _) hge)
+        (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hge)
+        (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hge)
+        (by rw [h3, hb3_eq]; exact Nat.min_le_right _ _)
+        (by rw [h3]; exact hb3_le_N)
+  have hr4 : sumR4 f r a4 (b4 - a4) = ∑ i ∈ Finset.range (b4 - a4), kStripAt f r (a4 + i) := by
+    by_cases he : b4 = a4
+    · rw [he, Nat.sub_self]; rfl
+    · have hf445 : f ≤ 445 := by
+        by_contra h
+        have : b4 = a4 := by change max a4 (if f ≤ 445 then _ else a4) = a4; rw [if_neg h, max_self]
+        exact he this
+      have hlt : a4 < b4 := lt_of_le_of_ne hord.2.2.2.2.2.2.1 (Ne.symm he)
+      have hb4_def : b4 = max a4 (min N (min (583 - f) cB3)) := by
+        change max a4 (if f ≤ 445 then _ else a4) = _; rw [if_pos hf445]
+      have hb4_eq : b4 = min N (min (583 - f) cB3) := by
+        rw [hb4_def] at he ⊢
+        exact max_eq_right_of_lt (by by_contra h; exact absurd (max_eq_left (not_lt.mp h)) he)
+      have ha4_lt_N : a4 < N := lt_of_lt_of_le hlt hb4_le_N
+      have hge : min N (max cNo4 (524 - f)) ≤ a4 := le_max_right _ _
+      have hmin_eq : min N (max cNo4 (524 - f)) = max cNo4 (524 - f) := min_eq_right (by
+        by_contra h; have := min_eq_left (le_of_not_ge h); omega)
+      rw [hmin_eq] at hge
+      have h3 : a4 + (b4 - a4) = b4 := Nat.add_sub_of_le hord.2.2.2.2.2.2.1
+      apply sumR4_eq f r a4 (b4 - a4) hf445 hr
+        (le_trans (le_max_left _ _) hge)
+        (le_trans (le_max_right _ _) hge)
+        (by rw [h3, hb4_eq]; exact le_trans (Nat.min_le_right _ _) (Nat.min_le_left _ _))
+        (by rw [h3, hb4_eq]; exact le_trans (Nat.min_le_right _ _) (Nat.min_le_right _ _))
+        (by rw [h3]; exact hb4_le_N)
+  have hr5 : sumR5 f r a5 (b5 - a5) = ∑ i ∈ Finset.range (b5 - a5), kStripAt f r (a5 + i) := by
+    by_cases he : b5 = a5
+    · rw [he, Nat.sub_self]; rfl
+    · have hlt : a5 < b5 := lt_of_le_of_ne hord.2.2.2.2.2.2.2.2.1 (Ne.symm he)
+      have hb5_eq : b5 = min (N - 6) cB3 := max_eq_right_of_lt (by
+        by_contra h; exact absurd (max_eq_left (not_lt.mp h)) he)
+      have ha5_lt_N : a5 < N := lt_of_lt_of_le hlt hb5_le_N
+      have hge : min N (max cNo4 (590 - f)) ≤ a5 := le_max_right _ _
+      have hmin_eq : min N (max cNo4 (590 - f)) = max cNo4 (590 - f) := min_eq_right (by
+        by_contra h; have := min_eq_left (le_of_not_ge h); omega)
+      rw [hmin_eq] at hge
+      have h3 : a5 + (b5 - a5) = b5 := Nat.add_sub_of_le hord.2.2.2.2.2.2.2.2.1
+      apply sumR5_eq f r a5 (b5 - a5) hf hr
+        (le_trans (le_max_left _ _) hge)
+        (le_trans (le_max_right _ _) hge)
+        (by rw [h3, hb5_eq]; exact Nat.min_le_right _ _)
+        (by rw [h3, hb5_eq]; exact Nat.min_le_left _ _)
+  have hr6 : sumR6 f r a6 (b6 - a6) = ∑ i ∈ Finset.range (b6 - a6), kStripAt f r (a6 + i) := by
+    by_cases he : b6 = a6
+    · rw [he, Nat.sub_self]; rfl
+    · have hlt : a6 < b6 := lt_of_le_of_ne hord.2.2.2.2.2.2.2.2.2.2.1 (Ne.symm he)
+      have hb6_eq : b6 = N - 6 := max_eq_right_of_lt (by
+        by_contra h; exact absurd (max_eq_left (not_lt.mp h)) he)
+      have ha6_lt_N : a6 < N := lt_of_lt_of_le hlt hb6_le_N
+      have hge : min N (max cNo4 (max (590 - f) (cB3 + 1))) ≤ a6 := le_max_right _ _
+      have hmin_eq : min N (max cNo4 (max (590 - f) (cB3 + 1))) = max cNo4 (max (590 - f) (cB3 + 1)) :=
+        min_eq_right (by by_contra h; have := min_eq_left (le_of_not_ge h); omega)
+      rw [hmin_eq] at hge
+      have h3 : a6 + (b6 - a6) = b6 := Nat.add_sub_of_le hord.2.2.2.2.2.2.2.2.2.2.1
+      apply sumR6_eq f r a6 (b6 - a6) hf hr
+        (le_trans (le_max_left _ _) hge)
+        (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hge)
+        (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hge)
+        (by rw [h3, hb6_eq])
+  simp only [sumRangeRec_eq, Nat.zero_add, hr1, hr2, hr3, hr4, hr5, hr6]
+  rw [sum_range_split hord.1, sum_range_split hord.2.1, sum_range_split hord.2.2.1,
+    sum_range_split hord.2.2.2.1, sum_range_split hord.2.2.2.2.1,
+    sum_range_split hord.2.2.2.2.2.1, sum_range_split hord.2.2.2.2.2.2.1,
+    sum_range_split hord.2.2.2.2.2.2.2.1, sum_range_split hord.2.2.2.2.2.2.2.2.1,
+    sum_range_split hord.2.2.2.2.2.2.2.2.2.1, sum_range_split hord.2.2.2.2.2.2.2.2.2.2.1,
+    sum_range_split hord.2.2.2.2.2.2.2.2.2.2.2]
+
+theorem kRowFast_eq (f : ℕ) (hf : f ≤ 500) :
+    kRowFast f = kColumns f 0 ((1681 - 3 * f) / 2) := by
+  unfold kRowFast kColumns
+  rw [nadd', nadd', kColumnsU_eq_sum_strips,
+    kStripFast_eq f 0 hf (by decide),
+    kStripFast_eq f 1 hf (by decide),
+    kStripFast_eq f 2 hf (by decide)]
+
+
 theorem row_of_kernel_total (f v : ℕ) (hf : f ≤ 500)
-    (h : kColumns f 0 ((1681-3*f)/2) = v) : ExpandedPlateauSum6970.chunk f 1 = (v:ℤ) :=
-  row_of_fast_total f v hf ((kColumns_eq f 0 _).symm.trans h)
+    (h : kRowFast f = v) : ExpandedPlateauSum6970.chunk f 1 = (v:ℤ) :=
+  row_of_fast_total f v hf ((kColumns_eq f 0 _).symm.trans ((kRowFast_eq f hf).symm.trans h))
 
 end ExpandedPlateauNatural6970
 
