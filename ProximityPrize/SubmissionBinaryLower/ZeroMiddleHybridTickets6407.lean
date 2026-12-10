@@ -181,28 +181,28 @@ local notation "I" => BinaryIRSProfile.Index
 abbrev plan13 : Plan := ⟨10000,4400,1700,24564,0,1500000000,0,0,0⟩
 abbrev plan16 : Plan := ⟨7000,3080,1190,17195,0,850000000,0,0,0⟩
 
-abbrev priceWeight13 : ℕ := 44410644999
+abbrev priceWeight13 : ℕ := 44413723399
 abbrev priceGap13 : ℕ := 50600000
 abbrev priceSeed13 (q : ℕ) := 1500176000*q
 abbrev priceBudget13 (q : ℕ) := 4500000000000000000*q
 
 def priceWitness13 (q : ℕ) : CapWitness :=
-  {useP64:=true,h0:=293,q_aux:=9474261648,slack:=300,P0:=415,M0:=433198,
-   Cd:=2966799027,Ch:=9474431061*q,c1Bkt:=0,c0Bkt:=0}
+  {useP64:=true,h0:=293,q_aux:=9474932736,slack:=300,P0:=415,M0:=433118,
+   Cd:=2967341981,Ch:=9475102161*q,c1Bkt:=0,c0Bkt:=0}
 
 theorem priced_check13 (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance 8300 (plan13.J+4*plan13.s) priceWeight13 priceGap13 q (priceSeed13 q)
       (priceBudget13 q) (priceWitness13 q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
-abbrev priceWeight16 : ℕ := 31087451499
+abbrev priceWeight16 : ℕ := 31089606379
 abbrev priceGap16 : ℕ := 64590680
 abbrev priceSeed16 (q : ℕ) := 850123200*q
 abbrev priceBudget16 (q : ℕ) := 3300000000000000000*q
 
 def priceWitness16 (q : ℕ) : CapWitness :=
-  {useP64:=true,h0:=359,q_aux:=6631977561,slack:=300,P0:=346,M0:=433267,
-   Cd:=3778959718,Ch:=6632096150*q,c1Bkt:=0,c0Bkt:=0}
+  {useP64:=true,h0:=359,q_aux:=6632424954,slack:=300,P0:=346,M0:=433187,
+   Cd:=3779652573,Ch:=6632543551*q,c1Bkt:=0,c0Bkt:=0}
 
 theorem priced_check16 (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance 5810 (plan16.J+4*plan16.s) priceWeight16 priceGap16 q (priceSeed16 q)
@@ -225,7 +225,7 @@ theorem plan13_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (mid : (f.F.coeff 1).coeff 2=0)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (cap : ∀ i,f.k i≤3) (hi : f.WF≤5540540)
-    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤73547)
+    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤81319)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤11500)
@@ -259,7 +259,7 @@ theorem plan13_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(8300:ℤ)*((Az z).card-1482188)≤priceGap13 := by
+        2*(8300:ℤ)*((Az z).card-1482108)≤priceGap13 := by
     obtain ⟨b⟩ := native z hz
     exact cleaned_deficit_zm plan13 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 11500 _ _ _
       wt wf (gap z hz) (B6407BetaMarked.charge_identity b cap)
@@ -282,7 +282,7 @@ theorem plan16_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (mid : (f.F.coeff 1).coeff 2=0)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (cap : ∀ i,f.k i≤3) (hi : f.WF≤5540540)
-    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤73547)
+    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤81319)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
@@ -316,7 +316,7 @@ theorem plan16_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(5810:ℤ)*((Az z).card-1482188)≤priceGap16 := by
+        2*(5810:ℤ)*((Az z).card-1482108)≤priceGap16 := by
     obtain ⟨b⟩ := native z hz
     have hg : G_val f.WF f.k (Az z)≤(20971:ℤ) := by have := gap z hz; omega
     exact cleaned_deficit_zm plan16 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 20971 _ _ _

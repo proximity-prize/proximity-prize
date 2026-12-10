@@ -130,18 +130,19 @@ theorem native_terminal_high_degrees (data : A.TerminalData B r)
 
 theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows : TerminalComparisonRows x)
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
-    (b degree : ℤ)
+    (b degree mass : ℤ)
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
-    (denCap : 2*(b:ℚ)≤2*(d:ℚ)-(cost:ℚ)+6*x 3-x 5-5*x 6)
+    (combinedCap : 4*(b:ℚ)-(mass:ℚ)≤7*(d:ℚ)-(g:ℚ)-2*(cost:ℚ)+12*x 3-2*x 5-10*x 6)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3) :
-    (degree:ℚ)≤(31/32:ℚ)*(g:ℚ)-3*d-x 3 := by
+    degree≤mass := by
   by_contra! bad
+  have badQ : (mass:ℚ)<(degree:ℚ) := by exact_mod_cast bad
   have sRow : terminalEasyFourth.Predicate17 x := by
     unfold terminalEasyFourth.Predicate17
     linarith only [sLower,links.degree_S]
   have dRow : terminalEasyFourth.Predicate18 x := by
     unfold terminalEasyFourth.Predicate18
-    linarith only [bad,denCap,cleared,links.degree_G,links.degree_D,links.degree_K,links.degree_cost,
+    linarith only [badQ,combinedCap,cleared,links.degree_G,links.degree_D,links.degree_K,links.degree_cost,
       links.degree_V,links.degree_S,links.degree_Y]
   exact terminalEasyFourth.exclude_rows x rows.intercept
     ⟨rows.base0,rows.base2,rows.base3,rows.base4,rows.base5,rows.base6,rows.base7,

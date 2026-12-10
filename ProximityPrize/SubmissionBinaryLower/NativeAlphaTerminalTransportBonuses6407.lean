@@ -91,4 +91,32 @@ theorem terminalTransportLossBonusTight_sum (D : KerD45Data) (cap : ∀ i,D.k i�
     sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,one_card,zero_card]
   ring
 
+noncomputable def terminalLossDBonus6410 (D : KerD45Data) (x : L) : ℤ :=
+  -126*alphaThreeCredit D x+141*terminalSiteCredit (fun i => D.k i=1) x+
+    152*terminalSiteCredit (fun i => D.k i=0) x
+
+theorem terminalLossDBonus6410_sum (D : KerD45Data) (cap : ∀ i,D.k i≤3) (s : Finset L)
+    (ht : alphaThreeSites D⊆s)
+    (ho : terminalMarkedSites (fun i => D.k i=1)⊆s)
+    (hz : terminalMarkedSites (fun i => D.k i=0)⊆s) :
+    (∑ x∈s,terminalLossDBonus6410 D x)=
+      -126*(D.n3:ℤ)+141*(D.n1:ℤ)+152*(D.n0:ℤ) := by
+  unfold terminalLossDBonus6410
+  simp only [Finset.sum_add_distrib,←Finset.mul_sum]
+  rw [sum_three_credit D cap s ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,one_card,zero_card]
+
+noncomputable def terminalLossEBonus6410 (D : KerD45Data) (x : L) : ℤ :=
+  -13*alphaThreeCredit D x+28*terminalSiteCredit (fun i => D.k i=1) x+
+    30*terminalSiteCredit (fun i => D.k i=0) x
+
+theorem terminalLossEBonus6410_sum (D : KerD45Data) (cap : ∀ i,D.k i≤3) (s : Finset L)
+    (ht : alphaThreeSites D⊆s)
+    (ho : terminalMarkedSites (fun i => D.k i=1)⊆s)
+    (hz : terminalMarkedSites (fun i => D.k i=0)⊆s) :
+    (∑ x∈s,terminalLossEBonus6410 D x)=
+      -13*(D.n3:ℤ)+28*(D.n1:ℤ)+30*(D.n0:ℤ) := by
+  unfold terminalLossEBonus6410
+  simp only [Finset.sum_add_distrib,←Finset.mul_sum]
+  rw [sum_three_credit D cap s ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,one_card,zero_card]
+
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

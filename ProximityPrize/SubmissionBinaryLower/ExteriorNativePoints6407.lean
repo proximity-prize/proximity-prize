@@ -197,7 +197,7 @@ theorem common_exterior_points_with_unit {D : KerD45Data} (S : KerD45Syzygy D)
     (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
     ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-14862≤E.card ∧
+      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-15102≤E.card ∧
       (∀ x∈E, (∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
         ((pointFibre ((mapCPoly ι D.F).coeff 0) x).eval (exteriorOrdinate S x)=0) ∧
         taylor (exteriorOrdinate S x) (pointFibre ((mapCPoly ι D.F).coeff 1) x)=
@@ -214,7 +214,7 @@ theorem common_exterior_points {D : KerD45Data} (S : KerD45Syzygy D)
     (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
     ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-14862≤E.card ∧
+      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-15102≤E.card ∧
       (∀ x∈E, (∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
         ((pointFibre ((mapCPoly ι D.F).coeff 0) x).eval (exteriorOrdinate S x)=0) ∧
         taylor (exteriorOrdinate S x) (pointFibre ((mapCPoly ι D.F).coeff 1) x)=

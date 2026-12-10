@@ -37,24 +37,30 @@ theorem native_terminal_higher_excluded
     (j : ℕ) (level : 3≤j) (J e : K[X]) (Jn : J≠0) (en : e≠0)
     (gPow : A.secondG B=J^(2^j)) (dPow : B.den=e^(2^j)) (df : (J*e).derivative≠0) :
     False := by
-  by_cases h : j≤4
-  · have small : j=3 ∨ j=4 := by omega
-    exact native_terminal_small_power_excluded data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-      degreeRows j small J e Jn en gPow dPow df
-  have large : 5≤j := by omega
+  by_cases h : j=3
+  · exact native_terminal_small_power_excluded data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      degreeRows j h J e Jn en gPow dPow df
+  have large : 4≤j := by omega
   have fourth := native_terminal_fourth_place_rows data p0 bn qn p2 q2 r2 Tn norm width cap primitive
     j large J Jn gPow
   obtain ⟨C₄,cPow⟩ := native_terminal_easy_fourth data degreeRows p0 bn qn p2 q2 r2 Tn norm width
     cap primitive j large J e Jn gPow dPow fourth
-  have log := native_terminal_log_place_rows data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-    j large J Jn gPow
-  obtain ⟨root,ratioPow⟩ := native_terminal_transport_log data degreeRows p0 bn qn q2 r2 width cap
-    j large J e Jn gPow dPow C₄ cPow log
+  have hRoot : ∃ root : FractionRing (AlgebraicClosure K)[X],
+      terminalNormalizedV A B j e C₄=root^(2^(j-4)) := by
+    by_cases h4 : j=4
+    · subst h4
+      exact ⟨terminalNormalizedV A B 4 e C₄, by simp⟩
+    · have large5 : 5≤j := by omega
+      have log := native_terminal_log_place_rows data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+        j large5 J Jn gPow
+      exact native_terminal_transport_log data degreeRows p0 bn qn q2 r2 width cap
+        j large5 J e Jn gPow dPow C₄ cPow log
+  obtain ⟨root,ratioPow⟩ := hRoot
   exact native_terminal_transport_loss_excluded data degreeRows p0 bn qn q2 r2 width cap
     j J e Jn en df gPow dPow
-    (native_terminal_strong_place_row data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+    (native_terminal_loss_D_6410 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
-    (native_terminal_strong_place_row_tight data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+    (native_terminal_loss_E_6410 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
 
 

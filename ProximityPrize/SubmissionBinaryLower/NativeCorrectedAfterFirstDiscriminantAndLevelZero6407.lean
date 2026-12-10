@@ -25,7 +25,7 @@ local notation "I" => BinaryIRSProfile.Index
 def CorrectedCoverageAfterFirstDiscriminantAndLevelZero : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433613) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
@@ -42,7 +42,7 @@ def CorrectedCoverageAfterFirstDiscriminantAndLevelZero : Prop :=
             (denominator (d.D.gj 2)).natDegree=den.natDegree) →
           LowerJetsStable f z → MiddleStable f z →
           (¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) →
-          (¬B6409H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) →
+          (¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) →
           (s.P0≠0 → rationalDerivative (nativeBetaCoefficient d.D)≠0 → T≠0 →
             (∀ Q : K[X], Q^2=(d.D.gj 2*d.D.gj 1).derivative → nativeDifferentiatedProduct d.D Q=0) →
             (∀ Q : K[X], Q^2=(d.D.gj 2*d.D.gj 1).derivative → Q.derivative≠0) →
@@ -53,17 +53,17 @@ def CorrectedCoverageAfterFirstDiscriminantAndLevelZero : Prop :=
             ∀ p Q r : K[X], Q≠0 → p^2=(d.D.gj 2*d.D.gj 0).derivative →
             Q^2=(d.D.gj 2*d.D.gj 1).derivative → r^2=(d.D.gj 1*d.D.gj 0).derivative →
             ∀ data : NativeFlatBetaData s p Q r, (data.d*data.e).derivative=0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤26394 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤73547 →
-            ¬B6409BetaMarked.Long.AffinePassFor f den.natDegree true →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤29111 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤81319 →
+            ¬B6410BetaMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
 
 theorem coverage_after_first_discriminant_and_level_zero
     (core : CorrectedCoverageAfterFirstDiscriminantAndLevelZero) : CorrectedCoverageAfterLevelZero := by
-  intro u₀ u₁ q hq f window gates gate plane6409 S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle unpaid unpaid6409
-  have h := core hq f window gates gate plane6409 S P Az native gap density z hz d low s
-    R T normal wronskians den red stable clean middle unpaid unpaid6409
+  intro u₀ u₁ q hq f window gates gate plane6410 S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle unpaid unpaid6410
+  have h := core hq f window gates gate plane6410 S P Az native gap density z hz d low s
+    R T normal wronskians den red stable clean middle unpaid unpaid6410
   refine ⟨?_,h.2⟩
   intro pn nonsquare Tn flat qd
   have bn : d.D.gj 1≠0 := fun z => pn (native_P0_zero_of_middle_zero s z)
@@ -75,7 +75,7 @@ theorem coverage_after_first_discriminant_and_level_zero
   obtain ⟨p,Q,r,qn,p2,q2,r2⟩ := wronskians bn
   obtain ⟨A,Ysf,branch⟩ := native_alpha_discriminant_split s p Q p2 q2 On (flat Q q2) (qd Q q2) R T normal
   rcases branch with ⟨Cn,_⟩ | B
-  · exact (BetaKernel.Table.alphaDiscriminant.native_first_discriminant_excluded d low window gates gate plane6409 s pn
+  · exact (BetaKernel.Table.alphaDiscriminant.native_first_discriminant_excluded d low window gates gate plane6410 s pn
       p Q r qn p2 q2 r2 On R T Tn normal A Cn unpaid).elim
   · exact h.1 pn nonsquare Tn flat qd ⟨p,Q,r,qn,p2,q2,r2,A,Ysf,B⟩
 

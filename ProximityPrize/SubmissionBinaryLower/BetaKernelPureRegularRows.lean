@@ -183,7 +183,7 @@ theorem predicate19 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate19 x) :
   unfold Predicate19 at h
   linarith only [h]
 
-def Predicate20 (x : ℕ → ℚ) : Prop := (((x 6) + ((3 : ℚ) * (x 5))) ≤ (36773 : ℚ))
+def Predicate20 (x : ℕ → ℚ) : Prop := (((x 6) + ((3 : ℚ) * (x 5))) ≤ (40659 : ℚ))
 theorem predicate20 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate20 x) :
     BetaKernel.pureRegular.Holds x 20 := by
   change r20.Holds x
