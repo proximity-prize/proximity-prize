@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthNative6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSmallTransport6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointTransport6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalTransportGlobal6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossFBridge6411
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
@@ -61,6 +62,8 @@ theorem native_terminal_higher_excluded
     (native_terminal_loss_D_6410 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
     (native_terminal_loss_E_6410 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
+    (native_terminal_loss_F_6411 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
 
 

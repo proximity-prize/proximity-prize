@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.NativePlaceOriginalResultantSum6407
 import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareFinite6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceLowRepresentative6407
@@ -110,7 +111,7 @@ theorem low_representative_pure_square_rows {u₀ u₁ : I→K} {seedPower : ℕ
 
 theorem native_pure_square_derivative_gate {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
-    (low : LowRepresentative native) (gate : B6407SmallGateOrdinary.DerivativeGate f) :
+    (low : GeometricRepresentative native) (gate : B6407SmallGateOrdinary.DerivativeGate f) :
     3*(native.D.W_F-5242874)+4*(native.D.n0+native.D.n1)<1048576 := by
   obtain ⟨e0,e1,_,_⟩ := B6407GateOrdinary.same_counts native (native.orders ▸ low.orderCap)
   rw [native.weight,e0,e1]

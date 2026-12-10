@@ -32,16 +32,16 @@ theorem native_level_zero_scored_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq :
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (G : PlaceInputs d.D p q r) (p0 : S.P0 = 0)
     (diff : (data.d * data.e).derivative ≠ 0)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 29111)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 81319)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 31829)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 88841)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
     (unpaid : ¬B6410BetaMarked.Long.AffinePassFor f denDegree true) : False := by
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 29111 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 31829 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 81319 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 88841 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom S p0 G.middle
   have g := (native_representative_beta_gates d low geom).2

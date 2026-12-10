@@ -187,8 +187,7 @@ abbrev priceSeed13 (q : ℕ) := 1500176000*q
 abbrev priceBudget13 (q : ℕ) := 4500000000000000000*q
 
 def priceWitness13 (q : ℕ) : CapWitness :=
-  {useP64:=true,h0:=293,q_aux:=9474932736,slack:=300,P0:=415,M0:=433118,
-   Cd:=2967341981,Ch:=9475102161*q,c1Bkt:=0,c0Bkt:=0}
+  if q=1 then ⟨true,293,9973613407,285,413,433040,2967871437,9973782832,0,0⟩ else ⟨true,293,9973613407,285,413,433040,2967871437,19947565664,0,0⟩
 
 theorem priced_check13 (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance 8300 (plan13.J+4*plan13.s) priceWeight13 priceGap13 q (priceSeed13 q)
@@ -201,8 +200,7 @@ abbrev priceSeed16 (q : ℕ) := 850123200*q
 abbrev priceBudget16 (q : ℕ) := 3300000000000000000*q
 
 def priceWitness16 (q : ℕ) : CapWitness :=
-  {useP64:=true,h0:=359,q_aux:=6632424954,slack:=300,P0:=346,M0:=433187,
-   Cd:=3779652573,Ch:=6632543551*q,c1Bkt:=0,c0Bkt:=0}
+  if q=1 then ⟨true,373,9474892791,210,323,433130,3780145052,9475011388,0,0⟩ else ⟨true,373,9474892791,210,323,433130,3780145052,18950022776,0,0⟩
 
 theorem priced_check16 (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance 5810 (plan16.J+4*plan16.s) priceWeight16 priceGap16 q (priceSeed16 q)
@@ -259,7 +257,7 @@ theorem plan13_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(8300:ℤ)*((Az z).card-1482108)≤priceGap13 := by
+        2*(8300:ℤ)*((Az z).card-1482028)≤priceGap13 := by
     obtain ⟨b⟩ := native z hz
     exact cleaned_deficit_zm plan13 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 11500 _ _ _
       wt wf (gap z hz) (B6407BetaMarked.charge_identity b cap)
@@ -316,7 +314,7 @@ theorem plan16_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(5810:ℤ)*((Az z).card-1482108)≤priceGap16 := by
+        2*(5810:ℤ)*((Az z).card-1482028)≤priceGap16 := by
     obtain ⟨b⟩ := native z hz
     have hg : G_val f.WF f.k (Az z)≤(20971:ℤ) := by have := gap z hz; omega
     exact cleaned_deficit_zm plan16 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 20971 _ _ _

@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.ZeroMiddleFinalFiveTable6407
-import ProximityPrize.SubmissionBinaryLower.ZeroMiddleHybridAffine6407
+import ProximityPrize.SubmissionBinaryLower.ExteriorProfileBridge6411
+import ProximityPrize.SubmissionBinaryLower.ExteriorWitnessTable6411
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive
@@ -13,9 +13,6 @@ set_option maxHeartbeats 3300000
 set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
-noncomputable def physicalProfile (D : KerD45Data) : RationalProfile :=
-  ⟨D.W_F,tax D,D.n0,D.n1,D.n3,exceptional D,finiteOnes D,(D.W_F:ℚ)-5242874⟩
 
 private theorem actual_leading (D : KerD45Data) : ((D.gj 2).natDegree:ℚ)≤(D.W_F:ℚ)-5242874 := by
   have t := D.natDegree_gj_le 2
@@ -73,10 +70,10 @@ private theorem h16_of_witness {D : KerD45Data} {s : KerD45Syzygy D}
 
 private theorem h35_of_witness {D : KerD45Data} {s : KerD45Syzygy D}
     (w : Witness D s) (rem : Remaining w) :
-    (((3 : ℚ) * (physicalProfile D).tax) ≤
+    (((3 : ℚ) * (tax D:ℚ)) ≤
       ((2097152 : ℚ) * (w.point (10:Fin 21))) +
-      ((2 : ℚ) * ((w.s2e : ℚ) + (physicalProfile D).n0 + ((2097152 : ℚ) * (w.point (14:Fin 21))) +
-        (physicalProfile D).n3 + ((2097152 : ℚ) * (w.point (4:Fin 21))) +
+      ((2 : ℚ) * ((w.s2e : ℚ) + (D.n0:ℚ) + ((2097152 : ℚ) * (w.point (14:Fin 21))) +
+        (D.n3:ℚ) + ((2097152 : ℚ) * (w.point (4:Fin 21))) +
         ((2097152 : ℚ) * (w.point (16:Fin 21))) + ((2097152 : ℚ) * (w.point (18:Fin 21)))))) := by
   have hb : w.bCase.val = 0 ∨ w.bCase.val = 2 ∨ w.bCase.val = 4 := by
     rcases rem with ⟨_, _, hc⟩ | ⟨_, _, hc⟩ | ⟨_, _, hc⟩ | ⟨_, _, hc⟩ | ⟨_, _, hc⟩ <;> simp [hc]
@@ -86,134 +83,92 @@ private theorem h35_of_witness {D : KerD45Data} {s : KerD45Syzygy D}
     exact_mod_cast hN
   have h4 := w.nt; have h10 := w.leading; have h14 := w.fit1; have h16 := w.fitRemainder; have h18 := w.D1
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at h4 h10 h14 h16 h18
-  dsimp [physicalProfile]
   linarith only [hQ, h4, h10, h14, h16, h18]
 
-theorem common_of_witness {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+/-- Count the exterior roots after the native fitted orders have been charged. -/
+private theorem signed_supply6411 (D : KerD45Data) (r : ℕ)
+    (supply : tax D≤r+D.n0+finiteOnes D+exceptional D+D.n3+
+      (D.W_F-wY+1-B6407P0Profile.fitLoad D)) :
+    (1048574:ℚ)+D.a1+3*D.a2+5*D.a3-D.W_F+tax D-D.n0-D.n3-exceptional D-finiteOnes D-r≤0 := by
+  have sl := B6407P0Profile.fit_slack_le_signed_gap D
+  rw [←show D.a0=(D.Az.filter fun i => D.k i=0).card by unfold KerD45Data.a0; rfl,gap_native] at sl
+  have room := D.a1_3a2_5a3_le
+  change D.a1+3*D.a2+5*D.a3≤D.W_F-1048575+1 at room
+  have lo := D.hWF_lo
+  change 5242875≤D.W_F+1 at lo
+  have si : (1048574:ℤ)+D.a1+3*D.a2+5*D.a3-D.W_F+tax D-D.n0-D.n3-exceptional D-finiteOnes D-r≤0 := by
+    push_cast at sl
+    omega
+  exact_mod_cast si
+
+theorem native_exterior_rows6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (geom : B6407SmallGateOrdinary.Geometry f) (middle : d.D.gj 1=0)
     (s : KerD45Syzygy d.D) (w : Witness d.D s) (rem : Remaining w)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤29111)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤81319) :
-    Common (physicalProfile d.D) w.point (w.s2e : ℚ) := by
-  have table := table_common w rem
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤31829)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤88841)
+    (r : ℕ) (supply : tax d.D≤r+d.D.n0+finiteOnes d.D+exceptional d.D+d.D.n3+
+      (d.D.W_F-wY+1-B6407P0Profile.fitLoad d.D)) :
+    ExteriorProfileRows6411 (nativeProfile d (tax d.D)) r w.point w.s2e := by
+  have table := ExteriorWitnessTable6411.table6411 w rem
   have g := actual_gap low
-  obtain ⟨t₁,t₂⟩ := tax_bounds d low geom middle
+  obtain ⟨_,t₂⟩ := tax_bounds d low geom middle
   have finLe := finiteOnes_le d.D
-  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤29111 := by
-    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤29111 := by exact_mod_cast tangent
+  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤31829 := by
+    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤31829 := by exact_mod_cast tangent
     push_cast [Nat.cast_sub finLe] at t
     exact_mod_cast t
-  refine ⟨?_,?_,?_,?_,?_,rfl,?_,?_,?_,?_,?_,?_,
-    table.h12,table.h13,table.h14,table.h15,h16_of_witness w rem,table.h17,table.h18,table.h19,table.h20,
-    ?_,?_,?_,?_,?_,w.nonnegative 14,w.nonnegative 16,w.nonnegative 3,w.nonnegative 4,w.nonnegative 5,w.nonnegative 8,
-    w.nonnegative 18,?_,Nat.cast_nonneg _,h35_of_witness w rem,Nat.cast_nonneg _⟩
-  · exact Nat.cast_nonneg _
-  · exact Nat.cast_nonneg _
-  · exact Nat.cast_nonneg _
-  · change (finiteOnes d.D:ℚ)≤(d.D.n1:ℚ)
-    exact_mod_cast finLe
-  · simpa only [physicalProfile,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] using
-      (show (d.D.W_F:ℚ)≤(5518542+2*d.D.n3:ℕ) by exact_mod_cast low.weightHi)
-  · dsimp [physicalProfile]
-    linarith only [tan]
-  · have h : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤81319 := by exact_mod_cast alphabet
-    dsimp [physicalProfile]
-    linarith only [h]
+  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤88841 := by exact_mod_cast alphabet
+  simp only [ExteriorProfileRows6411,nativeProfile,Int.cast_natCast]
+  change ReceiverExteriorScalar6411.NativeRows w.point d.D.W_F (tax d.D) d.D.n0 d.D.n1 d.D.n3
+      (exceptional d.D) (finiteOnes d.D) ((d.D.W_F:ℚ)-5242874) w.s2e r
+  constructor
+  · linarith only [Nat.cast_nonneg (α:=ℚ) d.D.n0]
+  · linarith only [Nat.cast_nonneg (α:=ℚ) d.D.n3]
+  · linarith only [Nat.cast_nonneg (α:=ℚ) (exceptional d.D)]
+  · have hf : (finiteOnes d.D:ℚ)≤d.D.n1 := by exact_mod_cast finLe
+    linarith only [hf]
+  · have hb : (d.D.W_F:ℚ)≤5518542+2*d.D.n3 := by exact_mod_cast low.weightHi
+    linarith only [hb]
+  · ring
+  · linarith only [tan]
+  · linarith only [alph]
   · have ld := actual_leading d.D
     have a0 : 0≤(d.D.a0:ℚ) := Nat.cast_nonneg _
-    dsimp [physicalProfile]
     linarith only [t₂,g,ld,a0]
-  · rw [w.a0,w.a1,w.a2,w.a3]
-    have h := low.shell
-    rw [←d.D.a_sum_eq_card] at h
-    have hh : (d.D.a0:ℚ)+d.D.a1+d.D.a2+d.D.a3≤1482999 := by exact_mod_cast h
-    simp only [show N=2097152 from rfl,Nat.cast_ofNat]
-    linarith only [hh]
-  · rw [w.leading,w.a0,w.a1,w.a2,w.a3]
-    simp only [show N=2097152 from rfl,Nat.cast_ofNat,physicalProfile]
-    linarith only [t₁]
-  · rw [w.leading,w.a0,w.a1,w.a2,w.a3]
-    simp only [show N=2097152 from rfl,Nat.cast_ofNat,physicalProfile]
-    linarith only [t₂]
-  · rw [w.a0,w.a1,w.a2,w.a3]
-    simp only [show N=2097152 from rfl,Nat.cast_ofNat,physicalProfile]
-    linarith only [g]
+  · linarith only [table.h12]
+  · linarith only [table.h13]
+  · linarith only [table.h14]
+  · linarith only [h16_of_witness w rem]
+  · linarith only [table.h17]
+  · linarith only [table.h18]
+  · linarith only [table.h19]
+  · linarith only [table.h20]
   · rw [w.n0]
-    simp only [physicalProfile,show N=2097152 from rfl,Nat.cast_ofNat]
-    ring
+    norm_num [N,wY] <;> ring
   · rw [w.n1]
-    simp only [physicalProfile,show N=2097152 from rfl,Nat.cast_ofNat]
-    ring
+    norm_num [N,wY] <;> ring
   · rw [w.n3]
-    simp only [physicalProfile,show N=2097152 from rfl,Nat.cast_ofNat]
-    ring
+    norm_num [N,wY] <;> ring
   · rw [w.weight]
-    simp only [physicalProfile,show wY=1048575 from rfl,Nat.cast_ofNat]
-    ring
+    norm_num [N,wY] <;> ring
+  · linarith only [w.nonnegative 14]
+  · linarith only [w.nonnegative 16]
+  · linarith only [w.nonnegative 4]
+  · linarith only [w.nonnegative 8]
   · have hb : (finiteOnes d.D : ℚ) ≤ (w.e1 : ℚ) + w.erem + s.D1.natDegree := by
       exact_mod_cast finiteOnes_le_e1_erem_D1 w
     have h14 := w.fit1; have h16 := w.fitRemainder; have h18 := w.D1
     simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at h14 h16 h18
-    dsimp [physicalProfile]
-    linarith only [hb, h14, h16, h18]
+    linarith only [hb,h14,h16,h18]
+  · linarith only [Nat.cast_nonneg (α:=ℚ) (finiteOnes d.D)]
+  · have bound := h35_of_witness w rem
+    linarith only [bound]
+  · linarith only [Nat.cast_nonneg (α:=ℚ) w.s2e]
+  · linarith only [Nat.cast_nonneg (α:=ℚ) r]
+  · rw [w.a1,w.a2,w.a3]
+    simp only [show N=2097152 from rfl,Nat.cast_ofNat]
+    linarith only [signed_supply6411 d.D r supply]
 
-private theorem nonneg_int {a : ℤ} (h : 0≤(a:ℚ)) : 0≤a := by exact_mod_cast h
-private theorem pos_int {a : ℤ} (h : 0<(a:ℚ)) : 0<a := by exact_mod_cast h
-
-def rationalize (a : Profile) : RationalProfile :=
-  ⟨a.wf,a.tau,a.n0,a.n1,a.n3,a.e2,a.e1,(a.wf:ℚ)-5242874⟩
-
-theorem fail13 (a : Profile) (h : ¬LowerPass false a) : Failure13 (rationalize a) := by
-  by_contra no
-  unfold Failure13 at no
-  push_neg at no
-  apply h
-  obtain ⟨s,c,m⟩ := no
-  refine ⟨?_,?_,?_⟩
-  · apply nonneg_int
-    unfold lowerRoomSource
-    simp only [Bool.false_eq_true, ↓reduceIte]
-    push_cast
-    simp only [rationalize] at s
-    linarith only [s]
-  · apply nonneg_int
-    unfold lowerRoomCofactor
-    simp only [Bool.false_eq_true, ↓reduceIte]
-    push_cast
-    simp only [rationalize] at c
-    linarith only [c]
-  · apply pos_int
-    unfold lowerMargin
-    simp only [Bool.false_eq_true, ↓reduceIte]
-    push_cast
-    simp only [rationalize] at m
-    linarith only [m]
-
-theorem fail16 (a : Profile) (h : ¬LowerPass true a) : Failure16 (rationalize a) := by
-  by_contra no
-  unfold Failure16 at no
-  push_neg at no
-  apply h
-  obtain ⟨s,c,m⟩ := no
-  refine ⟨?_,?_,?_⟩
-  · apply nonneg_int
-    unfold lowerRoomSource
-    simp only [Bool.false_eq_true, ↓reduceIte]
-    push_cast
-    simp only [rationalize] at s
-    linarith only [s]
-  · apply nonneg_int
-    unfold lowerRoomCofactor
-    simp only [Bool.false_eq_true, ↓reduceIte]
-    push_cast
-    simp only [rationalize] at c
-    linarith only [c]
-  · apply pos_int
-    unfold lowerMargin
-    simp only [Bool.false_eq_true, ↓reduceIte]
-    push_cast
-    simp only [rationalize] at m
-    linarith only [m]
-
+#print axioms native_exterior_rows6411
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive

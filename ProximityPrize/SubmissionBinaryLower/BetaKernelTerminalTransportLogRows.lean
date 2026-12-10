@@ -13,10 +13,10 @@ def r0 : Row := ⟨(n 0 z (n 0 (n (-1) z z) z)), .le⟩
 def r1 : Row := ⟨(n 0 (n 0 z (n (-1) z z)) z), .le⟩
 def r2 : Row := ⟨(n 0 z (n 0 z (n (-1) z z))), .le⟩
 def r3 : Row := ⟨(n 0 (n 0 (n 0 (n (-1) z z) z) z) z), .le⟩
-def r4 : Row := ⟨(n (-40659) (n 0 (n 0 (n 1 z z) z) z) (n 0 z (n 3 z z))), .le⟩
+def r4 : Row := ⟨(n (-44420) (n 0 (n 0 (n 1 z z) z) z) (n 0 z (n 3 z z))), .le⟩
 def r5 : Row := ⟨(n (-5242874) (n (-1) z z) (n 1 z z)), .eq⟩
 def r6 : Row := ⟨(n 0 (n 0 (n 1 z z) (n (-1) z z)) (n 0 (n (-1) z z) z)), .eq⟩
-def r7 : Row := ⟨(n (-433533) (n 1 (n 2 z z) z) z), .lt⟩
+def r7 : Row := ⟨(n (-433453) (n 1 (n 2 z z) z) z), .lt⟩
 def r8 : Row := ⟨(n 0 z (n 0 (n 0 z (n (-1) z z)) z)), .le⟩
 def r9 : Row := ⟨(n 0 (n (-1) z z) (n 0 (n 0 (n 1 z z) z) z)), .le⟩
 def r10 : Row := ⟨(n 2 (n (-1) z (n 0 (n 1 z z) z)) z), .le⟩
@@ -28,14 +28,14 @@ def r15 : Row := ⟨(n 1 (n 0 (n 0 (n 0 (n 1 z z) z) z) (n 0 (n (-1) (n 2 z z) z
 def r16 : Row := ⟨(n 0 (n 0 (n 0 (n 0 (n (-2) z z) z) (n 1 z z)) (n 0 (n 0 (n (-1) z z) z) z)) (n 0 (n 0 (n 0 (n (-2) z z) z) z) (n 0 (n 0 (n 1 z z) z) (n (-2) z z)))), .eq⟩
 def r17 : Row := ⟨(n 24 (n (-9) (n 0 (n 0 (n 1 z z) z) z) z) (n 0 (n 0 (n 1 z z) z) (n 0 (n 4 (n (-2) z z) z) (n 4 z z)))), .le⟩
 def r18 : Row := ⟨(n 24117248 (n 0 (n 0 (n 16 z z) (n (-16) (n (-31) z z) z)) (n (-112) (n 0 (n (-24) z z) z) (n 16 z z))) (n 0 (n (-112) z z) (n 112 (n (-24) (n 7 z z) z) z))), .le⟩
-def r19 : Row := ⟨(n 210447319 (n 0 (n 0 (n (-160) z z) z) (n (-160) z z)) (n 0 (n (-160) z z) (n 1940 z z))), .lt⟩
+def r19 : Row := ⟨(n 209967319 (n 0 (n 0 (n (-160) z z) z) (n (-160) z z)) (n 0 (n (-160) z z) (n 1940 z z))), .lt⟩
 def r20 : Row := ⟨(n 2 (n (-1) (n 0 (n 0 (n (-2) z z) z) z) z) (n 0 (n 0 (n 2 (n (-2) z z) z) z) (n 0 (n 0 (n 2 z z) z) (n 2 z z)))), .le⟩
 def r21 : Row := ⟨(n 7 (n (-2) (n 0 (n 0 (n (-4) z z) z) z) (n 0 z (n 2 z z))) (n 0 (n 0 (n 2 (n (-4) z z) z) (n 1 z z)) (n 0 (n 0 (n 4 z z) z) (n 4 z z)))), .le⟩
-def r22 : Row := ⟨(n 215690194 (n 0 (n 0 (n (-160) z z) z) (n (-160) z z)) (n (-1) (n (-160) z z) (n 1940 z z))), .lt⟩
-def r23 : Row := ⟨(n (-23888263069523649583652) (n 0 (n 0 (n 4708424560 z z) z) (n 5962028001004356 z z)) (n 4330922814895838 (n 11926129281111996 z z) (n (-3794857713416986) z z))), .le⟩
-def r24 : Row := ⟨(n (-23888229571294894695738) (n 0 (n 0 (n 9102643680 z z) z) (n 5962031793057234 z z)) (n 4330922377470696 (n 11926132470788754 z z) (n (-3794681763687052) z z))), .le⟩
-def r25 : Row := ⟨(n (-47776526115158992525270) (n 0 (n 0 (n 9416849120 z z) z) (n 11924055996046670 z z)) (n 8661845625460734 (n 23852258550297830 z z) (n (-7589715423039108) z z))), .le⟩
-def r26 : Row := ⟨(n (-47776459118701482749442) (n 0 (n 0 (n 18205287360 z z) z) (n 11924063580152426 z z)) (n 8661844750610450 (n 23852264929651346 z z) (n (-7589363523579240) z z))), .le⟩
+def r22 : Row := ⟨(n 215210194 (n 0 (n 0 (n (-160) z z) z) (n (-160) z z)) (n (-1) (n (-160) z z) (n 1940 z z))), .lt⟩
+def r23 : Row := ⟨(n (-23893388971515231823652) (n 0 (n 0 (n 4708424560 z z) z) (n 5962028001004356 z z)) (n 4330922814895838 (n 11926129281111996 z z) (n (-3794857713416986) z z))), .le⟩
+def r24 : Row := ⟨(n (-23893355683250545095738) (n 0 (n 0 (n 9102643680 z z) z) (n 5962031793057234 z z)) (n 4330922377470696 (n 11926132470788754 z z) (n (-3794681763687052) z z))), .le⟩
+def r25 : Row := ⟨(n (-47786777919137031085270) (n 0 (n 0 (n 9416849120 z z) z) (n 11924055996046670 z z)) (n 8661845625460734 (n 23852258550297830 z z) (n (-7589715423039108) z z))), .le⟩
+def r26 : Row := ⟨(n (-47786711342607657629442) (n 0 (n 0 (n 18205287360 z z) z) (n 11924063580152426 z z)) (n 8661844750610450 (n 23852264929651346 z z) (n (-7589363523579240) z z))), .le⟩
 end TerminalTransportLogRowTable
 namespace terminalTransportLog
 open TerminalTransportLogRowTable
@@ -65,7 +65,7 @@ private def b0w : Weights := [(2,5160),(4,240),(6,-880),(7,440),(8,60),(10,100),
 private def b0wq : List (ℤ × Form) := [(5160,TerminalTransportLogRowTable.r2.form),(240,TerminalTransportLogRowTable.r4.form),(-880,TerminalTransportLogRowTable.r6.form),(440,TerminalTransportLogRowTable.r7.form),(60,TerminalTransportLogRowTable.r8.form),(100,TerminalTransportLogRowTable.r10.form),(40,TerminalTransportLogRowTable.r11.form),(20,TerminalTransportLogRowTable.r12.form),(-120,TerminalTransportLogRowTable.r13.form),(155,TerminalTransportLogRowTable.r14.form),(100,TerminalTransportLogRowTable.r15.form),(80,TerminalTransportLogRowTable.r16.form),(20,TerminalTransportLogRowTable.r17.form),(5,TerminalTransportLogRowTable.r18.form),(2,TerminalTransportLogRowTable.r19.form),(40,TerminalTransportLogRowTable.r20.form)]
 private theorem b0w_scan : scanOk active0 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active0 b0w b0wq 340969318 x hx h (by decide)
+  checked_lin2 rows active0 b0w b0wq 339141878 x hx h (by decide)
     (scan_valid_pairs rows active0 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active0 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -76,7 +76,7 @@ private def b0w : Weights := [(2,5160),(4,240),(6,-880),(7,440),(8,60),(9,40),(1
 private def b0wq : List (ℤ × Form) := [(5160,TerminalTransportLogRowTable.r2.form),(240,TerminalTransportLogRowTable.r4.form),(-880,TerminalTransportLogRowTable.r6.form),(440,TerminalTransportLogRowTable.r7.form),(60,TerminalTransportLogRowTable.r8.form),(40,TerminalTransportLogRowTable.r9.form),(100,TerminalTransportLogRowTable.r10.form),(40,TerminalTransportLogRowTable.r11.form),(-120,TerminalTransportLogRowTable.r13.form),(155,TerminalTransportLogRowTable.r14.form),(100,TerminalTransportLogRowTable.r15.form),(80,TerminalTransportLogRowTable.r16.form),(20,TerminalTransportLogRowTable.r17.form),(5,TerminalTransportLogRowTable.r18.form),(2,TerminalTransportLogRowTable.r19.form),(20,TerminalTransportLogRowTable.r21.form)]
 private theorem b0w_scan : scanOk active1 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active1 b0w b0wq 340969318 x hx h (by decide)
+  checked_lin2 rows active1 b0w b0wq 339141878 x hx h (by decide)
     (scan_valid_pairs rows active1 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active1 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -87,7 +87,7 @@ private def b0w : Weights := [(2,82496),(4,3856),(5,32),(6,-13968),(7,6984),(8,9
 private def b0wq : List (ℤ × Form) := [(82496,TerminalTransportLogRowTable.r2.form),(3856,TerminalTransportLogRowTable.r4.form),(32,TerminalTransportLogRowTable.r5.form),(-13968,TerminalTransportLogRowTable.r6.form),(6984,TerminalTransportLogRowTable.r7.form),(948,TerminalTransportLogRowTable.r8.form),(1580,TerminalTransportLogRowTable.r10.form),(632,TerminalTransportLogRowTable.r11.form),(316,TerminalTransportLogRowTable.r12.form),(-1896,TerminalTransportLogRowTable.r13.form),(2449,TerminalTransportLogRowTable.r14.form),(1580,TerminalTransportLogRowTable.r15.form),(1264,TerminalTransportLogRowTable.r16.form),(316,TerminalTransportLogRowTable.r17.form),(79,TerminalTransportLogRowTable.r18.form),(632,TerminalTransportLogRowTable.r20.form),(32,TerminalTransportLogRowTable.r22.form)]
 private theorem b0w_scan : scanOk active2 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active2 b0w b0wq 5455018952 x hx h (by decide)
+  checked_lin2 rows active2 b0w b0wq 5425715256 x hx h (by decide)
     (scan_valid_pairs rows active2 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active2 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -98,7 +98,7 @@ private def b0w : Weights := [(2,82496),(4,3856),(5,32),(6,-13968),(7,6984),(8,9
 private def b0wq : List (ℤ × Form) := [(82496,TerminalTransportLogRowTable.r2.form),(3856,TerminalTransportLogRowTable.r4.form),(32,TerminalTransportLogRowTable.r5.form),(-13968,TerminalTransportLogRowTable.r6.form),(6984,TerminalTransportLogRowTable.r7.form),(948,TerminalTransportLogRowTable.r8.form),(632,TerminalTransportLogRowTable.r9.form),(1580,TerminalTransportLogRowTable.r10.form),(632,TerminalTransportLogRowTable.r11.form),(-1896,TerminalTransportLogRowTable.r13.form),(2449,TerminalTransportLogRowTable.r14.form),(1580,TerminalTransportLogRowTable.r15.form),(1264,TerminalTransportLogRowTable.r16.form),(316,TerminalTransportLogRowTable.r17.form),(79,TerminalTransportLogRowTable.r18.form),(316,TerminalTransportLogRowTable.r21.form),(32,TerminalTransportLogRowTable.r22.form)]
 private theorem b0w_scan : scanOk active3 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active3 b0w b0wq 5455018952 x hx h (by decide)
+  checked_lin2 rows active3 b0w b0wq 5425715256 x hx h (by decide)
     (scan_valid_pairs rows active3 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active3 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -109,7 +109,7 @@ private def b0w : Weights := [(0,282218010734760896),(1,19797554410024736),(2,75
 private def b0wq : List (ℤ × Form) := [(282218010734760896,TerminalTransportLogRowTable.r0.form),(19797554410024736,TerminalTransportLogRowTable.r1.form),(75557938243819544,TerminalTransportLogRowTable.r2.form),(34647589689847344,TerminalTransportLogRowTable.r3.form),(-190560603855416872,TerminalTransportLogRowTable.r5.form),(25985536889375028,TerminalTransportLogRowTable.r8.form),(43309228148958380,TerminalTransportLogRowTable.r10.form),(17323691259583352,TerminalTransportLogRowTable.r11.form),(8661845629791676,TerminalTransportLogRowTable.r12.form),(-51971073778750056,TerminalTransportLogRowTable.r13.form),(67129303630885489,TerminalTransportLogRowTable.r14.form),(43309228148958380,TerminalTransportLogRowTable.r15.form),(34647382519166704,TerminalTransportLogRowTable.r16.form),(8661845629791676,TerminalTransportLogRowTable.r17.form),(2165461407447919,TerminalTransportLogRowTable.r18.form),(17323691259583352,TerminalTransportLogRowTable.r20.form),(44,TerminalTransportLogRowTable.r23.form)]
 private theorem b0w_scan : scanOk active4 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active4 b0w b0wq 227115180030073630208 x hx h (by decide)
+  checked_lin2 rows active4 b0w b0wq 1575492400455070208 x hx h (by decide)
     (scan_valid_pairs rows active4 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active4 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -120,7 +120,7 @@ private def b0w : Weights := [(0,282218010734760896),(1,19797554410024736),(2,75
 private def b0wq : List (ℤ × Form) := [(282218010734760896,TerminalTransportLogRowTable.r0.form),(19797554410024736,TerminalTransportLogRowTable.r1.form),(75557938243819544,TerminalTransportLogRowTable.r2.form),(34647589689847344,TerminalTransportLogRowTable.r3.form),(-190560603855416872,TerminalTransportLogRowTable.r5.form),(25985536889375028,TerminalTransportLogRowTable.r8.form),(17323691259583352,TerminalTransportLogRowTable.r9.form),(43309228148958380,TerminalTransportLogRowTable.r10.form),(17323691259583352,TerminalTransportLogRowTable.r11.form),(-51971073778750056,TerminalTransportLogRowTable.r13.form),(67129303630885489,TerminalTransportLogRowTable.r14.form),(43309228148958380,TerminalTransportLogRowTable.r15.form),(34647382519166704,TerminalTransportLogRowTable.r16.form),(8661845629791676,TerminalTransportLogRowTable.r17.form),(2165461407447919,TerminalTransportLogRowTable.r18.form),(8661845629791676,TerminalTransportLogRowTable.r21.form),(44,TerminalTransportLogRowTable.r23.form)]
 private theorem b0w_scan : scanOk active5 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active5 b0w b0wq 227115180030073630208 x hx h (by decide)
+  checked_lin2 rows active5 b0w b0wq 1575492400455070208 x hx h (by decide)
     (scan_valid_pairs rows active5 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active5 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -131,7 +131,7 @@ private def b0w : Weights := [(0,70554543894086550),(1,4949436439039830),(2,1889
 private def b0wq : List (ℤ × Form) := [(70554543894086550,TerminalTransportLogRowTable.r0.form),(4949436439039830,TerminalTransportLogRowTable.r1.form),(18891413884032172,TerminalTransportLogRowTable.r2.form),(8661944884021872,TerminalTransportLogRowTable.r3.form),(-47640146152177656,TerminalTransportLogRowTable.r5.form),(6496383566206044,TerminalTransportLogRowTable.r8.form),(10827305943676740,TerminalTransportLogRowTable.r10.form),(4330922377470696,TerminalTransportLogRowTable.r11.form),(2165461188735348,TerminalTransportLogRowTable.r12.form),(-12992767132412088,TerminalTransportLogRowTable.r13.form),(16782324212698947,TerminalTransportLogRowTable.r14.form),(10827305943676740,TerminalTransportLogRowTable.r15.form),(8661844754941392,TerminalTransportLogRowTable.r16.form),(2165461188735348,TerminalTransportLogRowTable.r17.form),(541365297183837,TerminalTransportLogRowTable.r18.form),(4330922377470696,TerminalTransportLogRowTable.r20.form),(11,TerminalTransportLogRowTable.r24.form)]
 private theorem b0w_scan : scanOk active6 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active6 b0w b0wq 57120729811302070290 x hx h (by decide)
+  checked_lin2 rows active6 b0w b0wq 733498299147670290 x hx h (by decide)
     (scan_valid_pairs rows active6 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active6 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -142,7 +142,7 @@ private def b0w : Weights := [(0,70554543894086550),(1,4949436439039830),(2,1889
 private def b0wq : List (ℤ × Form) := [(70554543894086550,TerminalTransportLogRowTable.r0.form),(4949436439039830,TerminalTransportLogRowTable.r1.form),(18891413884032172,TerminalTransportLogRowTable.r2.form),(8661944884021872,TerminalTransportLogRowTable.r3.form),(-47640146152177656,TerminalTransportLogRowTable.r5.form),(6496383566206044,TerminalTransportLogRowTable.r8.form),(4330922377470696,TerminalTransportLogRowTable.r9.form),(10827305943676740,TerminalTransportLogRowTable.r10.form),(4330922377470696,TerminalTransportLogRowTable.r11.form),(-12992767132412088,TerminalTransportLogRowTable.r13.form),(16782324212698947,TerminalTransportLogRowTable.r14.form),(10827305943676740,TerminalTransportLogRowTable.r15.form),(8661844754941392,TerminalTransportLogRowTable.r16.form),(2165461188735348,TerminalTransportLogRowTable.r17.form),(541365297183837,TerminalTransportLogRowTable.r18.form),(2165461188735348,TerminalTransportLogRowTable.r21.form),(11,TerminalTransportLogRowTable.r24.form)]
 private theorem b0w_scan : scanOk active7 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active7 b0w b0wq 57120729811302070290 x hx h (by decide)
+  checked_lin2 rows active7 b0w b0wq 733498299147670290 x hx h (by decide)
     (scan_valid_pairs rows active7 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active7 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -153,7 +153,7 @@ private def b0w : Weights := [(0,564436021187303416),(1,39595108800252376),(2,15
 private def b0wq : List (ℤ × Form) := [(564436021187303416,TerminalTransportLogRowTable.r0.form),(39595108800252376,TerminalTransportLogRowTable.r1.form),(151115876412080352,TerminalTransportLogRowTable.r2.form),(69295179345047152,TerminalTransportLogRowTable.r3.form),(-381121207520272296,TerminalTransportLogRowTable.r5.form),(51971073752764404,TerminalTransportLogRowTable.r8.form),(86618456254607340,TerminalTransportLogRowTable.r10.form),(34647382501842936,TerminalTransportLogRowTable.r11.form),(17323691250921468,TerminalTransportLogRowTable.r12.form),(-103942147505528808,TerminalTransportLogRowTable.r13.form),(134258607194641377,TerminalTransportLogRowTable.r14.form),(86618456254607340,TerminalTransportLogRowTable.r15.form),(69294765003685872,TerminalTransportLogRowTable.r16.form),(17323691250921468,TerminalTransportLogRowTable.r17.form),(4330922812730367,TerminalTransportLogRowTable.r18.form),(34647382501842936,TerminalTransportLogRowTable.r20.form),(44,TerminalTransportLogRowTable.r25.form)]
 private theorem b0w_scan : scanOk active8 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active8 b0w b0wq 454230359830292179048 x hx h (by decide)
+  checked_lin2 rows active8 b0w b0wq 3150984796595539048 x hx h (by decide)
     (scan_valid_pairs rows active8 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active8 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -164,7 +164,7 @@ private def b0w : Weights := [(0,564436021187303416),(1,39595108800252376),(2,15
 private def b0wq : List (ℤ × Form) := [(564436021187303416,TerminalTransportLogRowTable.r0.form),(39595108800252376,TerminalTransportLogRowTable.r1.form),(151115876412080352,TerminalTransportLogRowTable.r2.form),(69295179345047152,TerminalTransportLogRowTable.r3.form),(-381121207520272296,TerminalTransportLogRowTable.r5.form),(51971073752764404,TerminalTransportLogRowTable.r8.form),(34647382501842936,TerminalTransportLogRowTable.r9.form),(86618456254607340,TerminalTransportLogRowTable.r10.form),(34647382501842936,TerminalTransportLogRowTable.r11.form),(-103942147505528808,TerminalTransportLogRowTable.r13.form),(134258607194641377,TerminalTransportLogRowTable.r14.form),(86618456254607340,TerminalTransportLogRowTable.r15.form),(69294765003685872,TerminalTransportLogRowTable.r16.form),(17323691250921468,TerminalTransportLogRowTable.r17.form),(4330922812730367,TerminalTransportLogRowTable.r18.form),(17323691250921468,TerminalTransportLogRowTable.r21.form),(44,TerminalTransportLogRowTable.r25.form)]
 private theorem b0w_scan : scanOk active9 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active9 b0w b0wq 454230359830292179048 x hx h (by decide)
+  checked_lin2 rows active9 b0w b0wq 3150984796595539048 x hx h (by decide)
     (scan_valid_pairs rows active9 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active9 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -175,7 +175,7 @@ private def b0w : Weights := [(0,564436350870474024),(1,39595491492521544),(2,15
 private def b0wq : List (ℤ × Form) := [(564436350870474024,TerminalTransportLogRowTable.r0.form),(39595491492521544,TerminalTransportLogRowTable.r1.form),(151131310996698640,TerminalTransportLogRowTable.r2.form),(69295559037527440,TerminalTransportLogRowTable.r3.form),(-381121169026859800,TerminalTransportLogRowTable.r5.form),(51971068503662700,TerminalTransportLogRowTable.r8.form),(86618447506104500,TerminalTransportLogRowTable.r10.form),(34647379002441800,TerminalTransportLogRowTable.r11.form),(17323689501220900,TerminalTransportLogRowTable.r12.form),(-103942137007325400,TerminalTransportLogRowTable.r13.form),(134258593634461975,TerminalTransportLogRowTable.r14.form),(86618447506104500,TerminalTransportLogRowTable.r15.form),(69294758004883600,TerminalTransportLogRowTable.r16.form),(17323689501220900,TerminalTransportLogRowTable.r17.form),(4330922375305225,TerminalTransportLogRowTable.r18.form),(34647379002441800,TerminalTransportLogRowTable.r20.form),(44,TerminalTransportLogRowTable.r26.form)]
 private theorem b0w_scan : scanOk active10 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active10 b0w b0wq 456965838260561480952 x hx h (by decide)
+  checked_lin2 rows active10 b0w b0wq 5867986388866760952 x hx h (by decide)
     (scan_valid_pairs rows active10 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active10 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -186,7 +186,7 @@ private def b0w : Weights := [(0,564436350870474024),(1,39595491492521544),(2,15
 private def b0wq : List (ℤ × Form) := [(564436350870474024,TerminalTransportLogRowTable.r0.form),(39595491492521544,TerminalTransportLogRowTable.r1.form),(151131310996698640,TerminalTransportLogRowTable.r2.form),(69295559037527440,TerminalTransportLogRowTable.r3.form),(-381121169026859800,TerminalTransportLogRowTable.r5.form),(51971068503662700,TerminalTransportLogRowTable.r8.form),(34647379002441800,TerminalTransportLogRowTable.r9.form),(86618447506104500,TerminalTransportLogRowTable.r10.form),(34647379002441800,TerminalTransportLogRowTable.r11.form),(-103942137007325400,TerminalTransportLogRowTable.r13.form),(134258593634461975,TerminalTransportLogRowTable.r14.form),(86618447506104500,TerminalTransportLogRowTable.r15.form),(69294758004883600,TerminalTransportLogRowTable.r16.form),(17323689501220900,TerminalTransportLogRowTable.r17.form),(4330922375305225,TerminalTransportLogRowTable.r18.form),(17323689501220900,TerminalTransportLogRowTable.r21.form),(44,TerminalTransportLogRowTable.r26.form)]
 private theorem b0w_scan : scanOk active11 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active11 b0w b0wq 456965838260561480952 x hx h (by decide)
+  checked_lin2 rows active11 b0w b0wq 5867986388866760952 x hx h (by decide)
     (scan_valid_pairs rows active11 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active11 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -231,7 +231,7 @@ theorem predicate3 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate3 x) :
   norm_num [r3,Row.Holds,Form.eval,hx]
   unfold Predicate3 at h
   linarith only [h]
-def Predicate4 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (40659 : ℚ))
+def Predicate4 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (44420 : ℚ))
 theorem predicate4 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate4 x) :
     BetaKernel.terminalTransportLog.Holds x 4 := by
   change r4.Holds x
@@ -252,7 +252,7 @@ theorem predicate6 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate6 x) :
   norm_num [r6,Row.Holds,Form.eval,hx]
   unfold Predicate6 at h
   linarith only [h]
-def Predicate7 (x : ℕ → ℚ) : Prop := (((x 1) + ((2 : ℚ) * (x 3))) < (433533 : ℚ))
+def Predicate7 (x : ℕ → ℚ) : Prop := (((x 1) + ((2 : ℚ) * (x 3))) < (433453 : ℚ))
 theorem predicate7 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate7 x) :
     BetaKernel.terminalTransportLog.Holds x 7 := by
   change r7.Holds x
@@ -336,7 +336,7 @@ theorem predicate18 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate18 x) :
   norm_num [r18,Row.Holds,Form.eval,hx]
   unfold Predicate18 at h
   linarith only [h]
-def Predicate19 (x : ℕ → ℚ) : Prop := (((210447319 : ℚ) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate19 (x : ℕ → ℚ) : Prop := (((209967319 : ℚ) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 theorem predicate19 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate19 x) :
     BetaKernel.terminalTransportLog.Holds x 19 := by
   change r19.Holds x
@@ -357,35 +357,35 @@ theorem predicate21 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate21 x) :
   norm_num [r21,Row.Holds,Form.eval,hx]
   unfold Predicate21 at h
   linarith only [h]
-def Predicate22 (x : ℕ → ℚ) : Prop := (((215690194 : ℚ) + ((-(1 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate22 (x : ℕ → ℚ) : Prop := (((215210194 : ℚ) + ((-(1 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 theorem predicate22 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate22 x) :
     BetaKernel.terminalTransportLog.Holds x 22 := by
   change r22.Holds x
   norm_num [r22,Row.Holds,Form.eval,hx]
   unfold Predicate22 at h
   linarith only [h]
-def Predicate23 (x : ℕ → ℚ) : Prop := (((-(23888263069523649583652 : ℚ)) + ((4330922814895838 : ℚ) * (x 2)) + ((11926129281111996 : ℚ) * (x 4)) + ((5962028001004356 : ℚ) * (x 5)) + ((-(3794857713416986 : ℚ)) * (x 6)) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate23 (x : ℕ → ℚ) : Prop := (((-(23893388971515231823652 : ℚ)) + ((4330922814895838 : ℚ) * (x 2)) + ((11926129281111996 : ℚ) * (x 4)) + ((5962028001004356 : ℚ) * (x 5)) + ((-(3794857713416986 : ℚ)) * (x 6)) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate23 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate23 x) :
     BetaKernel.terminalTransportLog.Holds x 23 := by
   change r23.Holds x
   norm_num [r23,Row.Holds,Form.eval,hx]
   unfold Predicate23 at h
   linarith only [h]
-def Predicate24 (x : ℕ → ℚ) : Prop := (((-(23888229571294894695738 : ℚ)) + ((4330922377470696 : ℚ) * (x 2)) + ((11926132470788754 : ℚ) * (x 4)) + ((5962031793057234 : ℚ) * (x 5)) + ((-(3794681763687052 : ℚ)) * (x 6)) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate24 (x : ℕ → ℚ) : Prop := (((-(23893355683250545095738 : ℚ)) + ((4330922377470696 : ℚ) * (x 2)) + ((11926132470788754 : ℚ) * (x 4)) + ((5962031793057234 : ℚ) * (x 5)) + ((-(3794681763687052 : ℚ)) * (x 6)) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate24 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate24 x) :
     BetaKernel.terminalTransportLog.Holds x 24 := by
   change r24.Holds x
   norm_num [r24,Row.Holds,Form.eval,hx]
   unfold Predicate24 at h
   linarith only [h]
-def Predicate25 (x : ℕ → ℚ) : Prop := (((-(47776526115158992525270 : ℚ)) + ((8661845625460734 : ℚ) * (x 2)) + ((23852258550297830 : ℚ) * (x 4)) + ((11924055996046670 : ℚ) * (x 5)) + ((-(7589715423039108 : ℚ)) * (x 6)) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate25 (x : ℕ → ℚ) : Prop := (((-(47786777919137031085270 : ℚ)) + ((8661845625460734 : ℚ) * (x 2)) + ((23852258550297830 : ℚ) * (x 4)) + ((11924055996046670 : ℚ) * (x 5)) + ((-(7589715423039108 : ℚ)) * (x 6)) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate25 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate25 x) :
     BetaKernel.terminalTransportLog.Holds x 25 := by
   change r25.Holds x
   norm_num [r25,Row.Holds,Form.eval,hx]
   unfold Predicate25 at h
   linarith only [h]
-def Predicate26 (x : ℕ → ℚ) : Prop := (((-(47776459118701482749442 : ℚ)) + ((8661844750610450 : ℚ) * (x 2)) + ((23852264929651346 : ℚ) * (x 4)) + ((11924063580152426 : ℚ) * (x 5)) + ((-(7589363523579240 : ℚ)) * (x 6)) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate26 (x : ℕ → ℚ) : Prop := (((-(47786711342607657629442 : ℚ)) + ((8661844750610450 : ℚ) * (x 2)) + ((23852264929651346 : ℚ) * (x 4)) + ((11924063580152426 : ℚ) * (x 5)) + ((-(7589363523579240 : ℚ)) * (x 6)) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate26 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate26 x) :
     BetaKernel.terminalTransportLog.Holds x 26 := by
   change r26.Holds x

@@ -34,7 +34,7 @@ structure ResidualWindow {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
   outside : B6407UniformProtocol.Outside f
   stationary : B6407StationaryQuartic.Stationary f
   spatial : ¬B6407SpatialStationary.SpatialStationary f
-  charge : B6407LabelAlphabet.charge f<40660
+  charge : B6407LabelAlphabet.charge f<44421
 
 theorem gap_native (D : KerD45Data) :
     G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ) := by
@@ -73,7 +73,7 @@ structure LowRepresentative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q
   orderCap : ∀ i,d.D.k i≤3
   affine : 11009985≤2*d.D.W_F+3*(N-d.D.n2)
   weightHi : d.D.W_F≤5518542+2*d.D.n3
-  n3Cap : d.D.n3≤13553
+  n3Cap : d.D.n3≤14806
   degreeHi : d.D.W_F≤5540540
 
 theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -96,7 +96,7 @@ theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
     have cap := kcap i
     omega
-  have n3cap : d.D.n3≤13553 := by
+  have n3cap : d.D.n3≤14806 := by
     have a := window.charge
     unfold B6407LabelAlphabet.charge at a
     omega
@@ -142,7 +142,7 @@ theorem labels_of_native_pricing (pricing : NativeRepresentativePricing) :
   classical
   intro u₀ u₁ q hq f lo hi seed ht outside stationary spatial charge S P Az deg van many agree bad gap dense
   let window : ResidualWindow f :=
-    ⟨lo,by omega,hi,seed,ht,outside,stationary,spatial,charge⟩
+    ⟨lo,by omega,hi,seed,ht,outside,stationary,spatial,by omega⟩
   obtain ⟨E,ec,supply⟩ := retained_supply hq f lo (by omega) seed (ht.le.trans (by omega)) S P Az deg van many agree
   let clean := S\E
   have back (z : K) (hz : z∈clean) : z∈S := (Finset.mem_sdiff.mp hz).1

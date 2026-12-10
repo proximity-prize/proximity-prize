@@ -132,7 +132,8 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
     (b degree mass : ℤ)
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
-    (combinedCap : 4*(b:ℚ)-(mass:ℚ)≤7*(d:ℚ)-(g:ℚ)-2*(cost:ℚ)+12*x 3-2*x 5-10*x 6)
+    (combinedCap : 29*(g:ℚ)+40*(b:ℚ)≤109*(d:ℚ)+16*y+19*x 14+10*mass-63*x 6+49*x 5+59*x 4)
+    (allowance : x 3=x 4+x 5)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3) :
     degree≤mass := by
   by_contra! bad
@@ -140,9 +141,11 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
   have sRow : terminalEasyFourth.Predicate17 x := by
     unfold terminalEasyFourth.Predicate17
     linarith only [sLower,links.degree_S]
+  have hgap : mass+1≤degree := by omega
+  have hgapQ : (mass:ℚ)+1≤(degree:ℚ) := by exact_mod_cast hgap
   have dRow : terminalEasyFourth.Predicate18 x := by
     unfold terminalEasyFourth.Predicate18
-    linarith only [badQ,combinedCap,cleared,links.degree_G,links.degree_D,links.degree_K,links.degree_cost,
+    linarith only [hgapQ,allowance,combinedCap,cleared,links.degree_G,links.degree_D,links.degree_K,links.degree_cost,
       links.degree_V,links.degree_S,links.degree_Y]
   exact terminalEasyFourth.exclude_rows x rows.intercept
     ⟨rows.base0,rows.base2,rows.base3,rows.base4,rows.base5,rows.base6,rows.base7,

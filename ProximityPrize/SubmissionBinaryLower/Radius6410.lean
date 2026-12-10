@@ -8,9 +8,9 @@ open scoped NNReal
 set_option maxRecDepth 65536
 set_option exponentiation.threshold 14000
 
-abbrev numerator : ℕ := 78725685
+abbrev numerator : ℕ := 78735958
 abbrev denominator : ℕ := 268435456
-abbrev agreement : ℕ := 1482108
+abbrev agreement : ℕ := 1482028
 noncomputable abbrev radius := claimedRadius numerator denominator
 
 theorem admissible : radius ∈ Set.Ioo (0 : ℝ≥0) BinaryIRSProfile.minRelativeDistance := by
@@ -19,12 +19,12 @@ theorem admissible : radius ∈ Set.Ioo (0 : ℝ≥0) BinaryIRSProfile.minRelati
 theorem agreement_ge {n : ℕ} (h : (Fintype.card BinaryIRSProfile.Index : ℝ) * (1 - (radius : ℝ)) ≤ n) :
     agreement ≤ n := by
   rw [BinaryIRSProfile.card_index] at h
-  have h' : (1482107 : ℝ) < (2097152 : ℝ) * (1 - (radius : ℝ)) := by
+  have h' : (1482027 : ℝ) < (2097152 : ℝ) * (1 - (radius : ℝ)) := by
     norm_num [radius,claimedRadius]
   exact_mod_cast h'.trans_le h
 
 private theorem integer_score :
-    (189709771 : ℕ)^12800 * 2^6410 ≤ (268435456 : ℕ)^12800 := by decide
+    (189699498 : ℕ)^12800 * 2^6411 ≤ (268435456 : ℕ)^12800 := by decide
 
 private theorem score_from_nat {p q k : ℕ} (hq : 0 < q)
     (hbound : p^12800 * 2^k ≤ q^12800) :
@@ -37,16 +37,16 @@ private theorem score_from_nat {p q k : ℕ} (hq : 0 < q)
       div_le_div_iff₀ (pow_pos hv _) (pow_pos (by norm_num) _), one_mul]
   exact_mod_cast hbound
 
-theorem score : (1-radius)^BinaryIRSProfile.repetitions ≤ claimedError 6410 := by
+theorem score : (1-radius)^BinaryIRSProfile.repetitions ≤ claimedError 6411 := by
   have hsmall : radius ≤ 1 := by
-    change (78725685 : ℝ≥0) / 268435456 ≤ 1
+    change (78735958 : ℝ≥0) / 268435456 ≤ 1
     rw [div_le_iff₀ (by positivity)]
     norm_num
-  have hr : 1-radius = (189709771 : ℝ≥0)/268435456 := by
+  have hr : 1-radius = (189699498 : ℝ≥0)/268435456 := by
     apply NNReal.eq
     rw [NNReal.coe_sub hsmall]
     norm_num [radius,claimedRadius]
   rw [hr]
-  exact score_from_nat (p := 189709771) (q := 268435456) (k := 6410) (by decide) integer_score
+  exact score_from_nat (p := 189699498) (q := 268435456) (k := 6411) (by decide) integer_score
 
 end ProximityPrize.SubmissionBinaryLower.B6410Radius

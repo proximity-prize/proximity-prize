@@ -181,6 +181,100 @@ theorem exterior_partition_of_hasse_zero {D : KerD45Data} (S : KerD45Syzygy D)
     exact ⟨away x (Finset.mem_filter.mp hx).1,(Finset.mem_filter.mp hx).2⟩
 
 
+theorem simple_exterior_partition_of_hasse_zero {D : KerD45Data} (S : KerD45Syzygy D)
+    (κ : K[X]) (Oz : op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0) :
+    ∃ E C₁ : Finset L,
+      (denominator (D.gj 2)).natDegree-((D.W_F-5242874)-(denominator (D.gj 2)).natDegree)/2-
+        (exceptionalSites D).card≤E.card+C₁.card ∧ Disjoint E C₁ ∧
+      (∀ x∈E,((D.gj 2).map ι).eval x=0 ∧ ((D.gj 2).map ι).derivative.eval x≠0 ∧ ExteriorGood S x) ∧
+      (∀ x∈C₁,(∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
+        ((spatialContent D).map ι).eval x=0) := by
+  let a := (D.gj 2).map ι
+  let b := (D.gj 1).map ι
+  let c := (D.gj 0).map ι
+  let δ := (S.p.comp (X^2)).map ι
+  let B := S.R.map ι
+  let M := Ndom.map ι
+  let C₀ := (spatialContent D).map ι
+  let d := (denominator (D.gj 2)).map ι
+  have ain := D.g2_ne_zero
+  have na : a≠0 := (Polynomial.map_ne_zero_iff ι.injective).mpr ain
+  obtain ⟨g,ng,gFlat,factor⟩ := denominator_factor (D.gj 2) ain
+  have nf : g.map ι≠0 := (Polynomial.map_ne_zero_iff ι.injective).mpr ng
+  have nd : d≠0 := (Polynomial.map_ne_zero_iff ι.injective).mpr
+    (denominator_nonzero_and_relation _ ain).1
+  have cp : IsCoprime d d.derivative := by
+    rw [show d.derivative=(derivative (denominator (D.gj 2))).map ι by rw [derivative_map]]
+    exact (reduced_coprime _ ain).map (mapRingHom ι)
+  have ff : g.map ι*d=a := by
+    change g.map ι*(denominator (D.gj 2)).map ι=(D.gj 2).map ι
+    rw [←Polynomial.map_mul,factor]
+  have gZ : (g.map ι).derivative=0 := by rw [derivative_map,gFlat,Polynomial.map_zero]
+  have ad : a.natDegree≤(D.W_F-5242874) := natDegree_map_le.trans (by simpa [wY] using D.natDegree_gj_le 2)
+  obtain ⟨E,size,selected⟩ := simple_roots_of_factorization a 1 (g.map ι) d na one_ne_zero nf nd gZ ff cp
+    (D.W_F-5242874) 0 ad (by simp) (IsAlgClosed.splits _)
+  have dt : d.natDegree=(denominator (D.gj 2)).natDegree := natDegree_map_eq_of_injective ι.injective _
+  rw [dt] at size
+  have Oz' : op a (κ.map ι) (M*(b*B^2+c*δ^2))=0 := by
+    have e := congrArg (Polynomial.map ι) Oz
+    simpa only [map_op,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_zero] using e
+  have syz (j : Fin 3) : (((D.gj j).map ι)*B).derivative=δ*((D.Pj j).comp (X^2)).map ι := by
+    have e := congrArg (Polynomial.map ι) (syzygy_derivative S j)
+    simpa only [←derivative_map,Polynomial.map_mul] using e
+  let bad := Finset.univ.filter (fun i : I => (D.gj 2).eval (BinaryIRSProfile.domain i)=0)
+  let em : I ↪ L := ⟨fun i => ι (BinaryIRSProfile.domain i),
+    fun _ _ e => BinaryIRSProfile.domain.injective (ι.injective e)⟩
+  let E' := E \ bad.map em
+  have count : E.card≤E'.card+(exceptionalSites D).card := by
+    simpa only [E',exceptionalSites,bad,Finset.card_map] using (show E.card≤(E \ bad.map em).card+(bad.map em).card from Finset.card_le_card_sdiff_add_card)
+  have away (x : L) (hx : x∈E') (i : I) : ι (BinaryIRSProfile.domain i)≠x := by
+    intro eq
+    have xa := (selected x (Finset.mem_sdiff.mp hx).1).1
+    have iz : (D.gj 2).eval (BinaryIRSProfile.domain i)=0 := by
+      rw [←eq] at xa
+      exact ι.injective (by simpa only [a,eval_map_apply,map_zero] using xa)
+    exact (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr
+      ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,iz⟩,eq⟩)
+  let plain := E'.filter (fun x => C₀.eval x≠0)
+  let common := E'.filter (fun x => C₀.eval x=0)
+  have sums : plain.card+common.card=E'.card := by
+    simpa only [plain,common,not_ne_iff] using
+      (Finset.card_filter_add_card_filter_not (s:=E') (fun x => C₀.eval x≠0))
+  refine ⟨plain,common,by omega,?_,?_,?_⟩
+  · exact Finset.disjoint_left.mpr (fun x hx hy =>
+      (Finset.mem_filter.mp hx).2 (Finset.mem_filter.mp hy).2)
+  · intro x hx
+    have hE : x∈E' := (Finset.mem_filter.mp hx).1
+    have xc : C₀.eval x≠0 := (Finset.mem_filter.mp hx).2
+    have apart := away x hE
+    obtain ⟨xa,xad,_⟩ := selected x (Finset.mem_sdiff.mp hE).1
+    have xm : M.eval x≠0 := map_locator_at x apart
+    have off : ¬(b.eval x=0∧c.eval x=0) := by
+      intro h
+      have e := gcd_of_joint_roots (D.gj 1) (D.gj 0) x h.1 h.2
+      exact xc (gcd_of_joint_roots (D.gj 2) _ x xa e)
+    have pp : δ.eval x=0 → B.eval x=0 → B.derivative.eval x≠0 := by
+      have eqδ : δ=(S.p.map ι).comp (X^2) := by simp [δ,Polynomial.map_comp]
+      have eqB : B=(S.b.map ι).comp (X^2)+X*(S.c.map ι).comp (X^2) := by
+        simp [B,KerD45Syzygy.R,Polynomial.map_comp,Polynomial.map_add,Polynomial.map_mul]
+      rw [eqδ,eqB]
+      exact no_joint_syzygy_zero _ _ _ (syzygy_no_joint_roots S) x
+    have δn := denominator_nonzero_at_simple_root a b c δ B _ _ _ x xa xad off pp (syz 2) (syz 1) (syz 0)
+    obtain ⟨bn,root⟩ := exterior_quadratic a b c δ B M (κ.map ι) x Oz' xa xad xm δn off
+    refine ⟨xa,xad,apart,?_,bn,δn⟩
+    let y := exteriorOrdinate S x
+    have r : b.eval x*y^2+c.eval x=0 := root
+    rw [slope_at_point]
+    change taylor y (C (a.eval x)*X^4+C (b.eval x)*X^2+C (c.eval x))=_
+    rw [xa,C_0,zero_mul,zero_add]
+    simp only [map_add,taylor_mul,taylor_C,taylor_X_pow]
+    rw [add_pow_char _ _ 2,mul_add,←map_pow,←C_mul,add_assoc,←map_add,r,map_zero,add_zero,
+      C_mul_X_pow_eq_monomial]
+
+  · intro x hx
+    exact ⟨away x (Finset.mem_filter.mp hx).1,(Finset.mem_filter.mp hx).2⟩
+
+
 noncomputable def fitLoad (D : KerD45Data) : ℕ :=
   ∑ i∈D.Az, (2*D.k i-1)
 

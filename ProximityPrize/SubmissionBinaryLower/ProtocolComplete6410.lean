@@ -13,7 +13,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 
-theorem protocol_6410 : ProtocolClaim 6410 78725685 268435456 := by
+theorem protocol_6410 : ProtocolClaim 6411 78735958 268435456 := by
   have hquad : B6410FactorCases.QuadraticCount 1_500_000_000_000_000_000 := by
     intro u₀ u₁ F hirr hD hdeg hf1 hW hZ S P Az hP hmatch hvan
     exact B6410QuadraticCase.quadratic u₀ u₁ F hirr hD hdeg hf1 hW hZ S P Az hP hmatch hvan

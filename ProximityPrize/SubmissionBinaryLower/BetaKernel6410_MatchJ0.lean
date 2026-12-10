@@ -15,8 +15,8 @@ theorem j0_size7 : j0Physical.rows.size = 436 := by decide +kernel
 theorem j0_size10 : BetaKernel6410.J0.rows.size = 436 := by decide +kernel
 
 def j0_extras : List (ℕ × BetaKernel6410.Row) := [
-  (91, ⟨[(0, -81319), (490, 6), (491, 1), (492, 2)], false⟩),
-  (435, ⟨[(0, -250505236818), (1, 1000000), (489, 2028124), (490, -1058692), (492, 49), (495, 1013993), (498, -144290)], false⟩)
+  (91, ⟨[(0, -88841), (490, 6), (491, 1), (492, 2)], false⟩),
+  (435, ⟨[(0, -250253504017), (1, 1000000), (489, 2042614), (490, -1073439), (492, 22), (495, 1021178), (498, -145566)], false⟩)
 ]
 theorem j0_extras_ok : checkExtras 0 BetaKernel6410.J0.rows.toList j0_extras = true := by decide +kernel
 
