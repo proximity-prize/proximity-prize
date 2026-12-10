@@ -1,23 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.RectangularLabel6407
-import ProximityPrize.SubmissionBinaryLower.RectangularScalar6407
+import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
+import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 set_option Elab.async false
-
--- merged module RectangularProtocol6407
-section Merged_RectangularProtocol6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407RectangularProtocol
-
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-theorem protocol (labels : B6407RectangularLabel.RemainingLabels)
-    (band1b : B6407HardFactorResidual.Band1bLabels)
-    (scalar : B6407RectangularScalar.RemainingScalar) (band1bS : B6407HardScalarResidual.Band1bScalar) : ProtocolClaim 6408 78705137 268435456 :=
-  B6407RectangularScalar.protocol_outside_rectangular (B6407RectangularLabel.labels_reduction labels) band1b scalar band1bS
-
-end ProximityPrize.SubmissionBinaryLower.B6407RectangularProtocol
-
-end Merged_RectangularProtocol6407
 
 -- merged module ShearOrdinate6407
 section Merged_ShearOrdinate6407

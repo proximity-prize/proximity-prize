@@ -1,5 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.ScalarShell6407
+import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.ScalarSecant6407
+import ProximityPrize.SubmissionBinaryLower.B6401KerD2
+import ProximityPrize.SubmissionBinaryLower.DensityCover6407
 set_option Elab.async false
 
 -- merged module RegularMissResultant6407

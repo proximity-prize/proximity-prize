@@ -54,17 +54,23 @@ structure Witness (D : KerD45Data) (S : KerD45Syzygy D) where
   weight : point 20 = D.W_F / (wY : ℚ)
   upper : ∀ r ∈ (rows rGt r4g4 bCase).1.toList, RowSatLe point r
   equal : ∀ r ∈ (rows rGt r4g4 bCase).2.toList, RowSatEq point r
+  e1Bound : (Finset.univ.filter fun i : I => D.k i = 1 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0).card ≤
+    e1 + erem + S.D1.natDegree
+  h16Strong : (bCase.val = 0 ∨ bCase.val = 2 ∨ bCase.val = 4) →
+    (((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) - (D.n3 : ℤ) -
+      4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1 : ℤ) - 8 * (e2 : ℤ) - 3 * (erem : ℤ) +
+      (S.D1.natDegree : ℤ) ≤ 0)
 
 theorem realize {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0 = 0)
     (m21 : S.M21 = 0) (window : Window D) : Nonempty (Witness D S) := by
   obtain ⟨a,b,c,hc,e1,e2,erem,x,nn,x0,x1,x2,x3,x4,x5,x6,x7,x8,xw,
-      x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,ub,eq⟩ :=
+      x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,ub,eq,he1b,hh16⟩ :=
     table4_b1c1_sat_degrees S p0 m21 5242874 1048575 28 5 0 1 1 1
       (by decide) (by decide) (by decide) (by decide) Window.lower window.upper
       (by simpa using window.gapLo) (by omega)
   exact ⟨⟨a,b,⟨c,hc⟩,x,e1,e2,erem,nn,x0,x1,x2,x3,x4,x5,x6,x7,x8,
     x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,xw,
-    fun r hr => (ub r hr).2, fun r hr => (eq r hr).2⟩⟩
+    fun r hr => (ub r hr).2, fun r hr => (eq r hr).2, he1b, hh16⟩⟩
 
 theorem native_three_tax {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
@@ -98,10 +104,18 @@ theorem finiteOnes_le (D : KerD45Data) : finiteOnes D ≤ D.n1 := by
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2.1⟩
 
 
+theorem finiteOnes_le_e1_erem_D1 {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S) :
+    finiteOnes D ≤ w.e1 + w.erem + S.D1.natDegree := by
+  refine (Finset.card_le_card ?_).trans w.e1Bound
+  intro i hi
+  simp only [nativeFiniteOneSites, Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+  exact ⟨hi.1, ((slope_fibre_zero_iff_of_positive (D := D) i (by omega) (by omega)).mp hi.2).1⟩
+
+
 theorem native_charge {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d) :
-    exceptional d.D + 3*d.D.n3 ≤ 32999 := by
+    exceptional d.D + 3*d.D.n3 ≤ 36773 := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   have n3 := (B6407GateOrdinary.same_counts d cap).2.2.2
   have ex := congrArg Finset.card (native_representative_marker_sites d).2

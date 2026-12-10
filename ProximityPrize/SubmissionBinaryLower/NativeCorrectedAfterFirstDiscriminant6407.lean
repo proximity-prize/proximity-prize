@@ -1,8 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.NativeCorrectedRegions6407
-import ProximityPrize.SubmissionBinaryLower.BetaMarkedFamily6407
-import ProximityPrize.SubmissionBinaryLower.BetaMarkedRows6407
-import ProximityPrize.SubmissionBinaryLower.BetaRegularPurePayment6407
-import ProximityPrize.SubmissionBinaryLower.NativePureRegularDispatch6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelNonzeroSquarePhysical
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralTzero6407
@@ -19,7 +15,7 @@ open B6402HardFactor B6407Table4Common B6407NativePlace
 open B6407HybridP64 (BadOn6407)
 open B6401FactorBound (G_val)
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
-open BetaKernel.Table.NonzeroFields B6407BetaMarked
+open BetaKernel.Table.NonzeroFields
 
 set_option autoImplicit false
 set_option maxHeartbeats 2300000

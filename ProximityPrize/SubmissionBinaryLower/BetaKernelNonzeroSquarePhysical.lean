@@ -83,7 +83,7 @@ theorem total_failure {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℤ}
 theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : LowRepresentative n) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤32999 := by
+    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤36773 := by
   have e : B6407H16Total.nativeExceptional n.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -100,11 +100,23 @@ theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ 
   unfold B6407LabelAlphabet.charge at ch
   omega
 
+theorem native_plane6409 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+    {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
+    (low : LowRepresentative native)
+    (plane6409 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433613) :
+    native.D.W_F + 1 - 5 * wY + 2 * (native.D.n0 + native.D.n1) < 433613 := by
+  have cap (i : I) : f.k i ≤ 3 := native.orders ▸ low.orderCap i
+  have hs := B6407GateOrdinary.same_counts native cap
+  rw [native.weight, hs.1, hs.2.1]
+  norm_num [wY]
+  omega
+
 /-- The actual nonzero-P₀ square-coefficient branch contradicts failure of
 the single total-degree price. -/
 theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az) (low : LowRepresentative n)
     (window : ResidualWindow f) (geometry : B6407SmallGateOrdinary.Geometry f)
+    (plane6409 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433613)
     (S : KerD45Syzygy n.D) (p0 : S.P0≠0)
     (square : rationalDerivative (nativeBetaCoefficient n.D)=0)
     (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
@@ -265,11 +277,11 @@ theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
     · unfold Predicate19
       rw [x2,x3]
       have wf : 5242874≤D.W_F := by have h := D.hWF_lo; change 5242875≤D.W_F+1 at h; omega
-      have g := gate
-      change D.W_F+1-5242875+2*(D.n0+D.n1)<433774 at g
+      have g := native_plane6409 n low plane6409
+      change D.W_F+1-5242875+2*(D.n0+D.n1)<433613 at g
       have ins : D.W_F+1-5242875=D.W_F-5242874 := by omega
       rw [ins] at g
-      have gQ : (↑(D.W_F-5242874:ℕ):ℚ)+2*((D.n0:ℚ)+D.n1)<433774 := by exact_mod_cast g
+      have gQ : (↑(D.W_F-5242874:ℕ):ℚ)+2*((D.n0:ℚ)+D.n1)<433613 := by exact_mod_cast g
       simpa only [Nat.cast_sub wf,Nat.cast_ofNat] using gQ
     · unfold Predicate20
       rw [x8,x2]
@@ -335,7 +347,7 @@ theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
     · unfold Predicate32
       rw [x12,x11,plane_excess_coordinate S,vCoord]
       exact le_max_right _ _
-  exact exclude_rows x x0 (common_rows S (physicalBase d) (nativeWindow low) p0 gate nativeRows) tot pole upper
+  exact exclude_rows x x0 (common_rows S (physicalBase d) (nativeWindow low) p0 (native_plane6409 n low plane6409) nativeRows) tot pole upper
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.nonzeroSquare

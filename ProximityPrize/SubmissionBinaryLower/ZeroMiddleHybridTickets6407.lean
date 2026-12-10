@@ -32,8 +32,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-/-- The exact mixed native slot test. The spatial and seed degrees of the
-reduced denominator are used in every width. -/
 def NativeSurplus {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) : Prop :=
   let S := p.s
   let J := p.J
@@ -180,51 +178,72 @@ set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-abbrev plan13 : Plan := ⟨9600,2760,1080,24735,0,979000000,0,348,720⟩
-abbrev plan16 : Plan := plan13
-abbrev priceWeight : ℕ := 37726535039
-abbrev priceGap : ℕ := 104967239
-abbrev priceSeed (q : ℕ) := 979292560*q
-abbrev priceBudget (q : ℕ) := 5999999000000000000*q
+abbrev plan13 : Plan := ⟨10000,4400,1700,24564,0,1500000000,0,0,0⟩
+abbrev plan16 : Plan := ⟨7000,3080,1190,17195,0,850000000,0,0,0⟩
 
-def priceWitness (q : ℕ) : CapWitness :=
-  {useP64:=true,h0:=604,q_aux:=5976467923,slack:=404,P0:=234,M0:=433460,
-   Cd:=6121465328,Ch:=5976611838*q,c1Bkt:=0,c0Bkt:=0}
+abbrev priceWeight13 : ℕ := 44410644999
+abbrev priceGap13 : ℕ := 50600000
+abbrev priceSeed13 (q : ℕ) := 1500176000*q
+abbrev priceBudget13 (q : ℕ) := 4500000000000000000*q
 
-theorem priced_check (q : ℕ) (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 8520 (plan13.J+4*plan13.s) priceWeight priceGap q (priceSeed q)
-      (priceBudget q) (priceWitness q)=true := by
+def priceWitness13 (q : ℕ) : CapWitness :=
+  {useP64:=true,h0:=293,q_aux:=9474261648,slack:=300,P0:=415,M0:=433198,
+   Cd:=2966799027,Ch:=9474431061*q,c1Bkt:=0,c0Bkt:=0}
+
+theorem priced_check13 (q : ℕ) (hq : q=1 ∨ q=2) :
+    Binary6407NativeCaps.allowance 8300 (plan13.J+4*plan13.s) priceWeight13 priceGap13 q (priceSeed13 q)
+      (priceBudget13 q) (priceWitness13 q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
-private theorem room_budget {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    2097152*(106*q)+priceBudget q≤available f-500000000*q-escapeReserve q-denominatorReserve q := by
-  unfold available escapeReserve denominatorReserve
-  simp only [priceBudget]
+abbrev priceWeight16 : ℕ := 31087451499
+abbrev priceGap16 : ℕ := 64590680
+abbrev priceSeed16 (q : ℕ) := 850123200*q
+abbrev priceBudget16 (q : ℕ) := 3300000000000000000*q
+
+def priceWitness16 (q : ℕ) : CapWitness :=
+  {useP64:=true,h0:=359,q_aux:=6631977561,slack:=300,P0:=346,M0:=433267,
+   Cd:=3778959718,Ch:=6632096150*q,c1Bkt:=0,c0Bkt:=0}
+
+theorem priced_check16 (q : ℕ) (hq : q=1 ∨ q=2) :
+    Binary6407NativeCaps.allowance 5810 (plan16.J+4*plan16.s) priceWeight16 priceGap16 q (priceSeed16 q)
+      (priceBudget16 q) (priceWitness16 q)=true := by
+  rcases hq with rfl|rfl <;> decide +kernel
+
+private theorem room_budget13 {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
+    2097152*(40*q)+priceBudget13 q≤5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q := by
+  unfold escapeReserve denominatorReserve
+  simp only [priceBudget13]
+  omega
+
+private theorem room_budget16 {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
+    2097152*(40*q)+priceBudget16 q≤5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q := by
+  unfold escapeReserve denominatorReserve
+  simp only [priceBudget16]
   omega
 
 theorem plan13_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (mid : (f.F.coeff 1).coeff 2=0)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (cap : ∀ i,f.k i≤3) (hi : f.WF≤5540540)
-    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤65399)
+    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤73547)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤11500)
     (test : NativeSurplus plan13 f d) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) := by
+    FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
-  have ht : mixed q f.F≤106*q := window.height.le
+  have ht : mixed q f.F≤40*q := window.height.le
   have hH : mixed q f.F≤q*plan13.seed :=
-    ht.trans (by simpa only [Nat.mul_comm 106 q] using Nat.mul_le_mul_left q (by decide : 106≤plan13.seed))
+    ht.trans (by simpa only [Nat.mul_comm 40 q] using Nat.mul_le_mul_left q (by decide : 40≤plan13.seed))
   have wf : wY-1≤f.WF := (by decide : wY-1≤5242874).trans window.lower
   obtain ⟨Q,E,qn,qd,loss,seed,wt,ord,capture⟩ := model_capture_r0 plan13 rfl f mid d red
     (by decide) hH (by decide) wf test
-  have qw : weightedSupportDegree Q wY≤priceWeight :=
-    cleaned_weight_zm plan13 rfl rfl rfl rfl rfl rfl rfl f cap hi alphabet wt
-  have zc (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤priceSeed q := by
+  have qw : weightedSupportDegree Q wY≤priceWeight13 :=
+    cleaned_weight_zm plan13 rfl rfl rfl rfl (by decide) f cap hi alphabet wt (by decide)
+  have zc (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤priceSeed13 q := by
     have h1 := seed j a
-    have h2 : q*plan13.seed+plan13.s*(mixed q f.F)≤priceSeed q := by
-      simp only [plan13,priceSeed]
+    have h2 : q*plan13.seed+plan13.s*(mixed q f.F)≤priceSeed13 q := by
+      simp only [plan13,priceSeed13]
       omega
     exact h1.trans h2
   have root (z : K) (hz : z∈S) (he : z∉E) : BCHKSSubstitutionVanish.triEval Q z (P z)=0 := by
@@ -240,36 +259,82 @@ theorem plan13_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(8520:ℤ)*((Az z).card-1482269)≤priceGap := by
+        2*(8300:ℤ)*((Az z).card-1482188)≤priceGap13 := by
     obtain ⟨b⟩ := native z hz
-    exact cleaned_deficit_zm plan13 rfl rfl rfl rfl rfl rfl rfl f cap _ f.WF _ _ _ _
-      wt wf alphabet (gap z hz) (B6407BetaMarked.charge_identity b cap)
-      (order_sum_zm plan13 rfl rfl rfl rfl rfl b cap
+    exact cleaned_deficit_zm plan13 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 11500 _ _ _
+      wt wf (gap z hz) (B6407BetaMarked.charge_identity b cap)
+      (order_sum_zm plan13 rfl rfl b cap
         (fun i => lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)) ord)
-  have tk : SliceTicket u₀ u₁ q (S\E) P Az (priceBudget q) :=
-    SliceTicket.lineOrder Q 8520 (plan13.J+4*plan13.s) (priceSeed q) priceWeight priceGap
-      (priceWitness q) (priced_check q hq) qn qd zc qw
+  have tk : SliceTicket u₀ u₁ q (S\E) P Az (priceBudget13 q) :=
+    SliceTicket.lineOrder Q 8300 (plan13.J+4*plan13.s) (priceSeed13 q) priceWeight13 priceGap13
+      (priceWitness13 q) (priced_check13 q hq) qn qd zc qw
       (fun z hz => root z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
       (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
-  refine ⟨E,1,fun _ => S\E,fun _ => priceBudget q,fun _ => Finset.sdiff_subset,?_,fun _ => tk,?_⟩
+  refine ⟨E,1,fun _ => S\E,fun _ => priceBudget13 q,fun _ => Finset.sdiff_subset,?_,fun _ => tk,?_⟩
   · intro z hz
     by_cases en : z∈E
     · exact Finset.mem_union_left _ en
     · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,en⟩⟩)
   · rw [Fin.sum_univ_one]
-    exact (Nat.add_le_add_right (loss.trans (Nat.mul_le_mul_left 2097152 ht)) _).trans (room_budget f)
+    exact (Nat.add_le_add_right (loss.trans (Nat.mul_le_mul_left 2097152 ht)) _).trans (room_budget13 f)
 
 theorem plan16_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (mid : (f.F.coeff 1).coeff 2=0)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (cap : ∀ i,f.k i≤3) (hi : f.WF≤5540540)
-    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤65399)
+    (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤73547)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
     (test : NativeSurplus plan16 f d) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) :=
-  plan13_payment hq f window mid d red cap hi alphabet S P Az native gap test
+    FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
+  classical
+  have ht : mixed q f.F≤40*q := window.height.le
+  have hH : mixed q f.F≤q*plan16.seed :=
+    ht.trans (by simpa only [Nat.mul_comm 40 q] using Nat.mul_le_mul_left q (by decide : 40≤plan16.seed))
+  have wf : wY-1≤f.WF := (by decide : wY-1≤5242874).trans window.lower
+  obtain ⟨Q,E,qn,qd,loss,seed,wt,ord,capture⟩ := model_capture_r0 plan16 rfl f mid d red
+    (by decide) hH (by decide) wf test
+  have qw : weightedSupportDegree Q wY≤priceWeight16 :=
+    cleaned_weight_zm plan16 rfl rfl rfl rfl (by decide) f cap hi alphabet wt (by decide)
+  have zc (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤priceSeed16 q := by
+    have h1 := seed j a
+    have h2 : q*plan16.seed+plan16.s*(mixed q f.F)≤priceSeed16 q := by
+      simp only [plan16,priceSeed16]
+      omega
+    exact h1.trans h2
+  have root (z : K) (hz : z∈S) (he : z∉E) : BCHKSSubstitutionVanish.triEval Q z (P z)=0 := by
+    obtain ⟨b⟩ := native z hz
+    have pd : (P z).natDegree≤wY := b.message ▸ b.D.hPdeg
+    have eq : evalContact (evalZContact f.F z) (P z)=0 := by
+      rw [←b.message,←b.contact]
+      unfold B6407Table4Common.KerD45Data.F
+      exact b.D.hFvan
+    have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
+      rw [eval_linePow,←b.fitSet,b.fullFits,b.message,b.received]
+    exact capture z he (P z) (Az z) pd eq fit (native_load plan16 (by decide) b)
+  have deficit (z : K) (hz : z∈S) :
+      (weightedSupportDegree Q wY:ℤ)-
+        (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
+        2*(5810:ℤ)*((Az z).card-1482188)≤priceGap16 := by
+    obtain ⟨b⟩ := native z hz
+    have hg : G_val f.WF f.k (Az z)≤(20971:ℤ) := by have := gap z hz; omega
+    exact cleaned_deficit_zm plan16 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 20971 _ _ _
+      wt wf hg (B6407BetaMarked.charge_identity b cap)
+      (order_sum_zm plan16 rfl rfl b cap
+        (fun i => lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)) ord)
+  have tk : SliceTicket u₀ u₁ q (S\E) P Az (priceBudget16 q) :=
+    SliceTicket.lineOrder Q 5810 (plan16.J+4*plan16.s) (priceSeed16 q) priceWeight16 priceGap16
+      (priceWitness16 q) (priced_check16 q hq) qn qd zc qw
+      (fun z hz => root z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
+      (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
+  refine ⟨E,1,fun _ => S\E,fun _ => priceBudget16 q,fun _ => Finset.sdiff_subset,?_,fun _ => tk,?_⟩
+  · intro z hz
+    by_cases en : z∈E
+    · exact Finset.mem_union_left _ en
+    · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,en⟩⟩)
+  · rw [Fin.sum_univ_one]
+    exact (Nat.add_le_add_right (loss.trans (Nat.mul_le_mul_left 2097152 ht)) _).trans (room_budget16 f)
 
 attribute [local irreducible] NativeSurplus
 

@@ -54,6 +54,8 @@ theorem native_terminal_higher_excluded
     j J e Jn en df gPow dPow
     (native_terminal_strong_place_row data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
+    (native_terminal_strong_place_row_tight data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

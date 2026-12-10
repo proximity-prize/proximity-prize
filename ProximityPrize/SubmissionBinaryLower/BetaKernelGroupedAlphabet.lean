@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BetaKernelGroupedAlphabetPrice
+import ProximityPrize.SubmissionBinaryLower.GradedTail6409
 import ProximityPrize.SubmissionBinaryLower.LabelAlphabet6407
 import ProximityPrize.SubmissionBinaryLower.BetaMarkedProfile6407
 import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
@@ -10,7 +10,7 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
 open B6401ContactKerD B6401QuotInterp B6402MixedDegree B6402HardFactor B6407NativeLabelAssembly
 open B6407HybridP64 (A linePow eval_linePow)
-open B6407GradedTailPrice B6407GroupedTail B6407LabelFibre
+open B6407GroupedTail B6407LabelFibre
 open B6407GradedTailBox (InBox)
 open scoped BigOperators Classical
 
@@ -25,14 +25,14 @@ noncomputable def twiceCharge {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
   2*(B6407LabelAlphabet.exceptions f).card + (B6407BetaMarked.finiteOnes f).card +
     6*(B6407LabelAlphabet.forced f).card
 
-abbrev ticketPrice (q : ℕ) : ℕ := 1500000000000000000*q
+abbrev ticketPrice (q : ℕ) : ℕ := 944999000000000000*q
 
 private def witnessGT (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,265,4757850686,200,443,433251,2686466408,4757907404,0,0⟩
-  else ⟨true,265,4757850686,200,443,433251,2686466408,9515814808,0,0⟩
+  ⟨true,266,5255694500,163,436,433177,2697813264,5255745562*q,0,0⟩
 
 private theorem priced (q : ℕ) (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 5000 dG WG 45779999 q (seedG q) (ticketPrice q) (witnessGT q)=true := by
+    Binary6407NativeCaps.allowance 4500 B6409GroupedAlphabet.dG B6409GroupedAlphabet.WG 45967499 q
+      (B6409GroupedAlphabet.seedG q) (ticketPrice q) (witnessGT q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem native_vanish {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -45,14 +45,14 @@ private theorem native_vanish {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁
   exact root
 
 theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (height : mixed q f.F<106*q) (big : 65400≤twiceCharge f)
+    (f : Model u₀ u₁ q) (height : mixed q f.F<106*q) (big : 73548≤twiceCharge f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) :
     FamilyPayment u₀ u₁ q S P Az
-      (available f-500000000*q-escapeReserve q-denominatorReserve q) := by
+      (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
   obtain ⟨E,F,B,half,sE,sF,sB,cF,charge⟩ :=
-    select (B6407LabelAlphabet.exceptions f) (B6407BetaMarked.finiteOnes f)
+    B6409GroupedAlphabet.select (B6407LabelAlphabet.exceptions f) (B6407BetaMarked.finiteOnes f)
       (B6407LabelAlphabet.forced f) big
   have two (i : I) (hi : i∈E) : f.k i=2 := (Finset.mem_filter.mp (sE hi)).2.1
   have eex (i : I) (hi : i∈E) : exceptional f i := (Finset.mem_filter.mp (sE hi)).2.2
@@ -80,34 +80,36 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     apply leadingCoeff_ne_zero.mp
     rw [tlead ⟨i,hi⟩]
     exact leading_ne f i (tex i hi)
-  have tb (i : I) (hi : i∈tails) : InBox (Tfun i) (degreeCap E i) (120*q) := by
+  have tb (i : I) (hi : i∈tails) : InBox (Tfun i) (B6409GroupedAlphabet.degreeCap E i) (120*q) := by
     rw [lookup i hi]
     refine ⟨?_,tail_seed_cap f i Hcap (tex i hi) _ (tform ⟨i,hi⟩)⟩
     by_cases e : i∈E
-    · simpa [degreeCap,e,two i e] using tdegree ⟨i,hi⟩
+    · simpa [B6409GroupedAlphabet.degreeCap,e,two i e] using tdegree ⟨i,hi⟩
     · have ff : i∈F := (Finset.mem_union.mp hi).resolve_left e
-      simpa [degreeCap,e,(one i ff).1] using tdegree ⟨i,hi⟩
-  have seedRoom : q*dG≤seedG q := Nat.mul_le_mul_left q (by decide : dG≤500000000) |>.trans_eq (Nat.mul_comm q 500000000)
-  have width (i : I) (_ : i∈tails) : degreeCap E i*tailDepth E i≤dG := by
-    unfold degreeCap tailDepth
+      simpa [B6409GroupedAlphabet.degreeCap,e,(one i ff).1] using tdegree ⟨i,hi⟩
+  have seedRoom : q*B6409GroupedAlphabet.dG≤B6409GroupedAlphabet.seedG q :=
+    Nat.mul_le_mul_left q (by decide : B6409GroupedAlphabet.dG≤350000000) |>.trans_eq (Nat.mul_comm q 350000000)
+  have width (i : I) (_ : i∈tails) : B6409GroupedAlphabet.degreeCap E i*B6409GroupedAlphabet.tailDepth E i≤B6409GroupedAlphabet.dG := by
+    unfold B6409GroupedAlphabet.degreeCap B6409GroupedAlphabet.tailDepth
     split_ifs <;> decide
-  have heightRoom (i : I) (_ : i∈tails) : 120*q*tailDepth E i≤seedG q := by
-    unfold tailDepth
+  have heightRoom (i : I) (_ : i∈tails) : 120*q*B6409GroupedAlphabet.tailDepth E i≤B6409GroupedAlphabet.seedG q := by
+    unfold B6409GroupedAlphabet.tailDepth
     rcases hq with rfl|rfl <;> split_ifs <;> decide +kernel
-  have fee := dimension BinaryLargeGap.index_card q hq E F B ef eb fb half cF charge
+  have fee := B6409GroupedAlphabet.dimension BinaryLargeGap.index_card q hq E F B ef eb fb half cF charge
   obtain ⟨G,Gn,Gd,Gz,Gspace,Gwt,Gord,Gjet⟩ :=
-    interpolate BinaryIRSProfile.domain (linePow u₀ u₁ q)
-      (B6407HybridP64.linePow_natDegree_le _ _ _) (primary E F B) tails Tfun
-      (degreeCap E) (tailDepth E) tn tb (by decide : 1048575*dG≤WG) seedRoom width heightRoom fee
+    B6407GroupedTail.interpolate BinaryIRSProfile.domain (linePow u₀ u₁ q)
+      (B6407HybridP64.linePow_natDegree_le _ _ _) (B6409GroupedAlphabet.primary E F B) tails Tfun
+      (B6409GroupedAlphabet.degreeCap E) (B6409GroupedAlphabet.tailDepth E) tn tb
+      (by decide : 1048575*B6409GroupedAlphabet.dG≤B6409GroupedAlphabet.WG) seedRoom width heightRoom fee
   let sites := tails∪B
   let Sbad := sites.biUnion fun i => S.filter fun z => (leading f i).eval z=0
   let good := S\Sbad
-  have Sbad_count : Sbad.card≤65400*(120*q) := by
+  have Sbad_count : Sbad.card≤73548*(120*q) := by
     have site (i : I) (hi : i∈sites) : exceptional f i :=
       (Finset.mem_union.mp hi).elim (tex i) (bex i)
     have bound := seed_union_bound f Hcap sites site S
     have c := (Finset.card_union_le tails B).trans (Nat.add_le_add_right (Finset.card_union_le E F) _)
-    have d : sites.card≤65400 := c.trans (by omega)
+    have d : sites.card≤73548 := c.trans (by omega)
     exact bound.trans (Nat.mul_le_mul_right _ d)
   let data (z : K) (hz : z∈S) := Classical.choice (native z hz)
   have back {z : K} (h : z∈good) : z∈S := (Finset.mem_sdiff.mp h).1
@@ -126,18 +128,18 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     rw [rep.fitSet,rep.message,rep.received] at a
     rw [eval_linePow]
     exact a
-  have tailLoad : (∑ i∈tails,tailDepth E i)+4200*B.card=1400*32700 := by
-    change (∑ i∈E∪F,tailDepth E i)+4200*B.card=1400*32700
+  have tailLoad : (∑ i∈tails,B6409GroupedAlphabet.tailDepth E i)+3750*B.card=1250*36774 := by
+    change (∑ i∈E∪F,B6409GroupedAlphabet.tailDepth E i)+3750*B.card=1250*36774
     rw [Finset.sum_union ef]
-    have ee : (∑ i∈E,tailDepth E i)=1400*E.card := by
-      rw [show 1400*E.card=∑ _i∈E,1400 by simp [nsmul_eq_mul,Nat.mul_comm]]
-      exact Finset.sum_congr rfl fun i h => by simp [tailDepth,h]
-    have ff : (∑ i∈F,tailDepth E i)=700*F.card := by
-      rw [show 700*F.card=∑ _i∈F,700 by simp [nsmul_eq_mul,Nat.mul_comm]]
+    have ee : (∑ i∈E,B6409GroupedAlphabet.tailDepth E i)=1250*E.card := by
+      rw [show 1250*E.card=∑ _i∈E,1250 by simp [Nat.mul_comm]]
+      exact Finset.sum_congr rfl fun i h => by simp [B6409GroupedAlphabet.tailDepth,h]
+    have ff : (∑ i∈F,B6409GroupedAlphabet.tailDepth E i)=625*F.card := by
+      rw [show 625*F.card=∑ _i∈F,625 by simp [Nat.mul_comm]]
       apply Finset.sum_congr rfl
       intro i hi
       have n : i∉E := fun h => Finset.disjoint_left.mp ef h hi
-      simp [tailDepth,n]
+      simp [B6409GroupedAlphabet.tailDepth,n]
     rw [ee,ff]
     omega
   have roots (z : K) (hz : z∈good) : BCHKSSubstitutionVanish.triEval G z (P z)=0 := by
@@ -153,26 +155,26 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       rcases (twitness ⟨i,hi⟩ z (safe z hz i (Finset.mem_union_left _ hi))).2 (P z) (van z (back hz)) with fit|bad
       · exact False.elim (no ((agree z (back hz) i).mpr (by rw [eval_linePow]; exact fit)))
       · exact bad
-    have load : WG<mG*(Az z).card+(∑ i∈tails,tailDepth E i)+4200*B.card := by
+    have load : B6409GroupedAlphabet.WG<B6409GroupedAlphabet.mG*(Az z).card+(∑ i∈tails,B6409GroupedAlphabet.tailDepth E i)+3750*B.card := by
       have n : A≤(Az z).card := (data z (back hz)).fitSet ▸ (data z (back hz)).D.hAz_card
       rw [add_assoc,tailLoad]
-      exact (by decide : WG<mG*A+1400*32700).trans_le
-        (Nat.add_le_add_right (Nat.mul_le_mul_left mG n) _)
+      exact (by decide : B6409GroupedAlphabet.WG<B6409GroupedAlphabet.mG*A+1250*36774).trans_le
+        (Nat.add_le_add_right (Nat.mul_le_mul_left B6409GroupedAlphabet.mG n) _)
     exact capture BinaryIRSProfile.domain (linePow u₀ u₁ q) G z (P z)
-      mG 4200 WG (Az z) tails B bfit Tfun (tailDepth E)
+      B6409GroupedAlphabet.mG 3750 B6409GroupedAlphabet.WG (Az z) tails B bfit Tfun (B6409GroupedAlphabet.tailDepth E)
       (fun i hi => (agree z (back hz) i).mp hi) Gord Gjet miss (Gspace z (P z) (deg z (back hz))) load
   have deficit (z : K) (hz : z∈good) :
       (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)-
         (∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(5000:ℤ)*((Az z).card-1482269)≤45779999 := by
-    have lo_each (i : I) (_ : i∈Az z) : (10000:ℤ)≤(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
-      have h1 : mG≤primary E F B i := by unfold primary; omega
-      have h2 := (P64LineOrder.ordGE_iff Gn (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (primary E F B i)).mp (Gord i)
+        2*(4500:ℤ)*((Az z).card-1482188)≤45967499 := by
+    have lo_each (i : I) (_ : i∈Az z) : (9000:ℤ)≤(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
+      have h1 : B6409GroupedAlphabet.mG≤B6409GroupedAlphabet.primary E F B i := by unfold B6409GroupedAlphabet.primary; omega
+      have h2 := (P64LineOrder.ordGE_iff Gn (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (B6409GroupedAlphabet.primary E F B i)).mp (Gord i)
       exact_mod_cast h1.trans h2
-    have hsum : (Az z).card*(10000:ℤ)≤∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
-      calc (Az z).card*(10000:ℤ)=∑ _i∈Az z,(10000:ℤ) := by simp
+    have hsum : (Az z).card*(9000:ℤ)≤∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
+      calc (Az z).card*(9000:ℤ)=∑ _i∈Az z,(9000:ℤ) := by simp
         _ ≤ _ := Finset.sum_le_sum lo_each
-    have hwt : (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)≤(14868469999:ℤ) := by exact_mod_cast Gwt
+    have hwt : (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)≤(13385659499:ℤ) := by exact_mod_cast Gwt
     linarith only [hsum,hwt]
   refine ⟨Sbad,1,fun _=>good,fun _=>ticketPrice q,fun _=>Finset.sdiff_subset,?_,?_,?_⟩
   · intro z hz
@@ -181,10 +183,11 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
         ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,bad⟩⟩)
   · intro _
-    exact SliceTicket.lineOrder G 5000 dG (seedG q) WG 45779999 (witnessGT q) (priced q hq) Gn Gd Gz Gwt roots deficit
+    exact SliceTicket.lineOrder G 4500 B6409GroupedAlphabet.dG (B6409GroupedAlphabet.seedG q)
+      B6409GroupedAlphabet.WG 45967499 (witnessGT q) (priced q hq) Gn Gd Gz Gwt roots deficit
   · simp only [Fin.sum_univ_one]
-    have budget : 65400*(120*q)+ticketPrice q≤available f-500000000*q-escapeReserve q-denominatorReserve q := by
-      unfold available escapeReserve denominatorReserve ticketPrice
+    have budget : 73548*(120*q)+ticketPrice q≤5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q := by
+      unfold escapeReserve denominatorReserve ticketPrice
       rcases hq with rfl|rfl <;> decide
     exact (Nat.add_le_add_right Sbad_count _).trans budget
 
@@ -193,10 +196,9 @@ theorem payment_or_small {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) :
     FamilyPayment u₀ u₁ q S P Az
-      (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨ twiceCharge f≤65399 := by
-  by_cases big : 65400≤twiceCharge f
+      (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨ twiceCharge f≤73547 := by
+  by_cases big : 73548≤twiceCharge f
   · exact Or.inl (payment_of_large_charge hq f height big S P Az native)
   · exact Or.inr (by omega)
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407GroupedAlphabet

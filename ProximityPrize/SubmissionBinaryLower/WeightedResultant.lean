@@ -1,4 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.OrderCap
+import ProximityPrize.SubmissionBinaryLower.OrderProfile
+import ProximityPrize.SubmissionBinaryLower.ResidualGap
+import ProximityPrize.SubmissionBinaryLower.WitnessRootLoad
 set_option Elab.async false
 
 -- merged module WeightedMultiplicity

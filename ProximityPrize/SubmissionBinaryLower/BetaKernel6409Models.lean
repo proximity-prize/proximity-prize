@@ -1,0 +1,72 @@
+import ProximityPrize.SubmissionBinaryLower.BetaKernel6409_J0
+import ProximityPrize.SubmissionBinaryLower.BetaKernel6409_PM0
+import ProximityPrize.SubmissionBinaryLower.BetaKernel6409_PM1
+import ProximityPrize.SubmissionBinaryLower.BetaKernel6409_PM2
+import ProximityPrize.SubmissionBinaryLower.BetaKernel6409_PM3
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.BetaKernel6409Models
+
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401Params B6402HardFactor B6407Table4Common B6407Table4K
+open B6407NativePlace B6407NativeLabelAssembly B6407GradedShear B6407ScaledShearPullback
+open B6401FactorBound (G_val)
+open B6407MixedTotal (three)
+open B6407GateOrdinary (count same_counts)
+open BetaKernel BetaKernel6409 BetaKernel6409Bridge BetaKernel.NativeTypes BetaKernel.Table
+open scoped Classical
+
+set_option autoImplicit false
+set_option maxHeartbeats 5200000
+set_option maxRecDepth 10000
+
+local notation "Fld" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+
+
+/-! ### Positive beta levels payment wrapper (`j ≥ 1`, using Long + Short for PM2) -/
+
+theorem native_positive_levels_payment_6409 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨ seed = 2)
+    (f : Model u₀ u₁ seed) (window : ResidualWindow f)
+    (geom : B6407SmallGateOrdinary.Geometry f) (deriv : B6407SmallGateOrdinary.DerivativeGate f)
+    (seeds : Finset Fld) (P : Fld → Fld[X]) (Az : Fld → Finset I)
+    (native : ∀ z ∈ seeds, Nonempty (NativeAt f z (P z) (Az z)))
+    (gap : ∀ z ∈ seeds, G_val f.WF f.k (Az z) < 20972)
+    {z : Fld} (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
+    (s : KerD45Syzygy d.D) (p0 : s.P0 = 0) {p Q r : Fld[X]}
+    (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
+    (F : NativeRootLevel data) (hpos : 1 ≤ F.j)
+    (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
+    (stable : J0Ledger.taxDegree d.D = den.natDegree)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 26394)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 73547)
+    (unpaidLong : ¬B6409BetaMarked.Long.AffinePassFor f den.natDegree true) :
+    FamilyPayment u₀ u₁ seed seeds P Az
+      (5000000000000000000 * seed - 500000000 * seed - escapeReserve seed - denominatorReserve seed) := by
+  by_cases j1 : F.j = 1
+  · exact (native_level_one_excluded_6409 hq d low geom deriv p0 data G F j1 tangent alphabet
+      den.natDegree stable unpaidLong).elim
+  by_cases j2 : F.j = 2
+  · exact (native_pm1_excluded_6409 hq d low geom deriv p0 data G F j2 tangent alphabet
+      den.natDegree stable unpaidLong).elim
+  by_cases j3 : F.j = 3
+  · have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
+    have hi : f.WF ≤ 5540540 := d.weight ▸ low.degreeHi
+    have n3 : (three f).card ≤ 12258 := by
+      change count f.k 3 ≤ 12258
+      rw [← (same_counts d cap).2.2.2]
+      exact low.n3Cap
+    have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 73547 := by
+      have eq := congrArg Finset.card (native_representative_marker_sites d).1
+      change (nativeFiniteOneSites d.D).card = (B6407BetaMarked.finiteOnes f true).card at eq
+      omega
+    rcases B6409BetaMarked.Short.payment_or_affine_failure (marks := true) hq f window den red
+        cap hi n3 nF seeds P Az native gap with paid | unpaidShort
+    · exact paid
+    · exact (native_pm2_excluded_6409 hq d low geom deriv p0 data G F j3 tangent alphabet
+        den.natDegree stable unpaidLong unpaidShort).elim
+  · exact (native_pm3_excluded_6409 hq d low geom deriv p0 data G F (by omega) tangent alphabet
+      den.natDegree stable unpaidLong).elim
+
+end ProximityPrize.SubmissionBinaryLower.BetaKernel6409Models
+

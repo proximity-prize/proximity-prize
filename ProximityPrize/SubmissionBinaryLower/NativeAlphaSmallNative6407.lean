@@ -131,7 +131,7 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     let nr := ord x (ext (planeMap J))
     2*max 0 (-ord x (ext (nativeShiftedQuotient s q r)))≤
       2*ord x (ext (nativeDeterminantValue p q r))+ord x (ext A.P)+ord x (ext B.next)+
-        (H:ℤ)*(nr-nr%2)+10*squarePolarAllowance D x := by
+        (H:ℤ)*(nr-nr%2)+10*squarePolarAllowance D x-8*alphaThreeCredit D x := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let Q₀ := ext (planeMap q)
@@ -251,10 +251,9 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     rw [me] at abO
     unfold α h
     linarith only [abO]
-  have k0 : 2*((m+1)/2)-2*i≤ord x (ext (nativeDeterminantValue p q r)) := by
-    have c0 : 0≤c := by unfold c alphaThreeCredit; split <;> decide
+  have k0 : 2*((m+1)/2)-2*i≤ord x (ext (nativeDeterminantValue p q r))-4*c := by
     change 2*((m+1)/2)-2*i+4*c≤ord x (ext (nativeDeterminantValue p q r)) at kC
-    linarith only [kC,c0]
+    linarith only [kC]
   have i0 : 0 ≤ i := by
     change 0 ≤ squarePolarAllowance D x
     rcases site with ⟨_,h⟩ | ⟨_,h⟩ | ⟨_,h⟩ <;> rw [h] <;> decide
@@ -351,13 +350,15 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     have e : G₁=(ext (planeMap J))^H := by
       simpa only [G₁,map_pow] using congrArg ext (congrArg planeMap power)
     rw [e,ord_pow x ((_root_.map_ne_zero ext).mpr (nz _ Jn))]
-  exact alpha_small_scalar (ord x f₁) (ord x g) α h (ord x yf) m
-    (ord x (ext (nativeDeterminantValue p q r))) (ord x (ext A.P))
+  have res := alpha_small_scalar (ord x f₁) (ord x g) α h (ord x yf) m
+    (ord x (ext (nativeDeterminantValue p q r))-4*c) (ord x (ext A.P))
     (max 0 (-ord x (ext (nativeShiftedQuotient s q r)))) (ord x R₀) (ord x T₀)
     (ord x Q₀) (ord x G₁) (ord x Y₁) (ord x f₂) (ord x WP) (ord x zd) (ord x yd)
     i e H (ord x (ext (planeMap J)))
     ⟨site,a0,(A.factor_orders bn x).1,bh,factor,qOrd,m0,mθ,k0,ul,bo _ y1p,z0 _, 
       coprime_orders x _ _ g₁n B.den_ne (A.second_G_reduced B),f₂Ord,zunit,polar.2,z0 _,wOrder,pay,
       z0 _,tr,companion,yroot,separate,minBound⟩ (cast_small_power H Hcase) powOrd
+  dsimp only at res ⊢
+  linarith only [res]
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

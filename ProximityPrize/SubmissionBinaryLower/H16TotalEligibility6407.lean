@@ -40,22 +40,24 @@ def exactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
   2*(groupedLocalCost q T H n₀ n₁ n₃ nᵣ+
     nᵣ*(feeRows 3080 520 80 8600)*(T+520*H+1))
 
-/-- The solver's integer margin at the endpoints of the native height range (P64 64.08). -/
+/-- The solver's integer margin at the endpoints of the native height range (P64 64.09). -/
 def encodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ :=
   if q=1 then
     if upper then
-      -23877913270984148265738+4330922377470696*WF+11926132470788754*n₀+5962031793057234*n₁-3794681763687052*n₃+9102643680*nₑ
+      -23883103459339244295738+4330922377470696*WF+11926132470788754*n₀+5962031793057234*n₁-3794681763687052*n₃+9102643680*nₑ
     else
-      -23877947191765590325652+4330922814895838*WF+11926129281111996*n₀+5962028001004356*n₁-3794857713416986*n₃+4708424560*nₑ
+      -23883137167532067343652+4330922814895838*WF+11926129281111996*n₀+5962028001004356*n₁-3794857713416986*n₃+4708424560*nₑ
   else if upper then
-      -47755826518090305803442+8661844750610450*WF+23852264929651346*n₀+11924063580152426*n₁-7589363523579240*n₃+18205287360*nₑ
+      -47766206894795307869442+8661844750610450*WF+23852264929651346*n₀+11924063580152426*n₁-7589363523579240*n₃+18205287360*nₑ
     else
-      -47755894359653189923270+8661845625460734*WF+23852258550297830*n₀+11924055996046670*n₁-7589715423039108*n₃+9416849120*nₑ
+      -47766274311180953965270+8661845625460734*WF+23852258550297830*n₀+11924055996046670*n₁-7589715423039108*n₃+9416849120*nₑ
+
+attribute [local irreducible] rankKerD localMoment
 
 theorem exact_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀+n₁+n₃+nᵣ+nₑ=2097152)
-    (weight : W=2*(3000*1482269+80*(nᵣ:ℤ)+1050*(n₃:ℤ))-1) :
+    (weight : W=2*(3000*1482188+80*(nᵣ:ℤ)+1050*(n₃:ℤ))-1) :
     exactMargin q W WF ((if upper then 106 else 5)*q) n₀ n₁ n₃ nᵣ=
       encodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [weight]
@@ -198,14 +200,14 @@ theorem mixed_lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : 5*q�
   omega
 
 private theorem weight_int_aux (reg n3 : ℕ) :
-    ((2*(3000*1482269+80*reg+1050*n3)-1:ℕ):ℤ)=
-      2*(3000*1482269+80*(reg:ℤ)+1050*(n3:ℤ))-1 := by
-  have ap : 1≤2*(3000*1482269+80*reg+1050*n3) := by omega
+    ((2*(3000*1482188+80*reg+1050*n3)-1:ℕ):ℤ)=
+      2*(3000*1482188+80*(reg:ℤ)+1050*(n3:ℤ))-1 := by
+  have ap : 1≤2*(3000*1482188+80*reg+1050*n3) := by omega
   rw [Nat.cast_sub ap]
   push_cast <;> rfl
 
 theorem weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (weight f:ℤ)=2*(3000*1482269+80*((regular f).card:ℤ)+1050*(count f.k 3:ℤ))-1 :=
+    (weight f:ℤ)=2*(3000*1482188+80*((regular f).card:ℤ)+1050*(count f.k 3:ℤ))-1 :=
   weight_int_aux (regular f).card (three f).card
 
 private theorem exceptional_part {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -230,7 +232,7 @@ attribute [local irreducible] exactMargin encodedMargin Surplus
 
 theorem endpoint_bridge (q W WF H n0 n1 n3 nr ne : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5*q≤H) (hi : H≤106*q) (part : n0+n1+n3+nr+ne=2097152)
-    (weight : (W:ℤ)=2*(3000*1482269+80*(nr:ℤ)+1050*(n3:ℤ))-1)
+    (weight : (W:ℤ)=2*(3000*1482188+80*(nr:ℤ)+1050*(n3:ℤ))-1)
     (positive : ∀ upper : Bool,0<encodedMargin q upper WF n0 n1 n3 ne) :
     0<exactMargin q W WF H n0 n1 n3 nr := by
   have atEnd (upper : Bool) :
@@ -247,10 +249,11 @@ theorem surplus_of_passes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have passed : Pass f := Classical.not_not.mp ok
   obtain ⟨src,cof,positive⟩ := passed
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
+  have h106 : mixed q f.F ≤ 106 * q := window.height.le.trans (by omega)
   have pos := endpoint_bridge q (weight f) f.WF (mixed q f.F)
     (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card (exceptionalCount f) hq
-    (mixed_lower f) window.height.le (exceptional_part d cap) (weight_int f) (positive q hq)
-  exact surplus_of_exact_margin hq f window.height.le cap src cof pos
+    (mixed_lower f) h106 (exceptional_part d cap) (weight_int f) (positive q hq)
+  exact surplus_of_exact_margin hq f h106 cap src cof pos
 
 end ProximityPrize.SubmissionBinaryLower.B6407H16Total
 

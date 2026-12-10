@@ -28,10 +28,8 @@ namespace B6401Main
 
 open Polynomial B6401Params B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6401KerD2 B6401FarkasVerifier B6401HybridP64 B6401IntFarkas
-open B6401IntSmallCerts B6401T4Rows B6401T4Grid
-open B6401CertsT1 B6401CertsT2 B6401CertsT3 B6401CertsT4a B6401CertsT4b1 B6401CertsT4b2
 open B6401SmallAlg B6401ResLineOrd B6401QuotBridge B6401PointSurplus
-open B6401Table4Common B6401Table4NonK B6401Table4K B6401ListAndMCA B6401FactorBound
+open B6401Table4Common B6401ListAndMCA B6401FactorBound
 open ReedSolomon ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 

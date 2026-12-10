@@ -24,6 +24,21 @@ set_option maxHeartbeats 1400000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
+private theorem charge_gap (W : ℕ) (k : I → ℕ) (S : Finset I) :
+    (W:ℤ)-(wY-1:ℕ)-(∑ i∈S,charge (k i))=G_val W k S := by
+  have hsum : (∑ i∈S,charge (k i)) =
+      (((S.filter fun i => k i = 1).card + 3 * (S.filter fun i => k i = 2).card +
+        5 * (S.filter fun i => 3 ≤ k i).card : ℕ) : ℤ) -
+      ((S.filter fun i => k i = 0).card : ℤ) := by
+    have term (i : I) : charge (k i) = (if k i = 1 then (1:ℤ) else 0) + (if k i = 2 then 3 else 0) +
+        (if 3 ≤ k i then 5 else 0) - (if k i = 0 then 1 else 0) := by
+      unfold charge; split_ifs <;> omega
+    simp only [term, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_ite,
+      Finset.sum_const_zero, add_zero, sub_zero, Finset.sum_const, nsmul_eq_mul]
+    push_cast; ring
+  unfold G_val
+  omega
+
 private theorem broad_lower (WF : ℕ) (wlo : wY-1≤WF) (k : I → ℕ) (U : Finset I) :
     -5*(N:ℤ)≤(WF:ℤ)-(wY-1:ℕ)-∑ i∈U,charge (k i) := by
   have point (i : I) (_ : i∈U) : charge (k i)≤5 := by unfold charge; omega
@@ -122,7 +137,7 @@ theorem uniform_equation {u₀ u₁ : I → K} {q : ℕ} (f : B6402HardFactor.Mo
     simpa only [B6407HybridP64.eval_linePow] using hit i hi
   have hi : a-∑ i∈V,charge (f.k i)≤20971 := by
     change (f.WF:ℤ)-(wY-1:ℕ)-∑ i∈V,charge (f.k i)≤20971
-    rw [B6402ProfileMatch.charge_gap]
+    rw [charge_gap]
     omega
   obtain ⟨zero,h⟩ := each z P V deg many fit onF (broad_lower f.WF f.lower f.k V) hi
   refine ⟨zero,?_⟩
@@ -145,7 +160,7 @@ theorem of_witness {u₀ u₁ : I → K} {q : ℕ} (f : B6402HardFactor.Model u�
   have nn j : 0≤x j := by unfold x profile profileOf; split_ifs <;> positivity
   have rows : ∀ r∈source.toList,lhs r x≤r.bound := by
     apply valid_rows f.k V f.WF hi small
-    rw [B6402ProfileMatch.charge_gap]
+    rw [charge_gap]
     omega
   have cval : x 22=(f.WF:ℚ)/wY := rfl
   have cs (j : Fin 4) : x ⟨j.val,by omega⟩=(count f.k j:ℚ)/N := by
@@ -161,6 +176,7 @@ end ProximityPrize.SubmissionBinaryLower.B6407Density
 
 end Merged_UniformEquation6407
 
+
 -- merged module Binary6407DensityPacket
 section Merged_Binary6407DensityPacket
 set_option Elab.async false
@@ -170,74 +186,74 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 20000000
 namespace ProximityPrize.SubmissionBinaryLower.B6407Density
 attribute [local irreducible] certifies target
-theorem src0 : varsKerDExact 1048575 1185815199 40=13121014116075 ∧ gMoment 1048575 1185815199 40=5112321386398170 := B6402DimensionBudget.fm_bridgeEG _ _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem cof0 : varsKerDExact 1048575 1179943179 39=12679833058575 ∧ gMoment 1048575 1179943179 39=4912621343519910 := B6402DimensionBudget.fm_bridgeEG _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+theorem src0 : varsKerDExact 1048575 1185750399 40=13119555921675 ∧ gMoment 1048575 1185750399 40=5111483194186170 := B6402DimensionBudget.fm_bridgeEG _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+theorem cof0 : varsKerDExact 1048575 1179878379 39=12678416627775 ∧ gMoment 1048575 1179878379 39=4911811048874310 := B6402DimensionBudget.fm_bridgeEG _ _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local0n0 : rankKerD 400 40=6178860 ∧ localMoment 400 40=1728418470 := B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local0n1 : rankKerD 400 39=6033680 ∧ localMoment 400 39=1685726190 := B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local0n2 : rankKerD 399 39=6002860 ∧ localMoment 399 39=1673117010 := B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local0n3 : rankKerD 398 39=5972119 ∧ localMoment 398 39=1660570872 := B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local0n4 : rankKerD 397 39=5941457 ∧ localMoment 397 39=1648087618 := B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem quot0L : B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (5242874/1048575) = (1195165237761051819/938249027584000000) := by
-  change ((varsKerDExact 1048575 1185815199 40:ℚ)-varsKerDUpperQ 1048575 ((1185815199:ℚ)-(5242874/1048575)*1048575) 39) / _ = _
-  rw [src0.1, show ((1185815199:ℚ)-(5242874/1048575)*1048575)=(((1180572325:ℤ):ℚ)/((1:ℤ):ℚ)) by norm_num]
-  rw [←B6407IntFarkas.varsKerDUpperNum_eq 1048575 39 (by decide) 1180572325 1 (by decide)]
-  have atom : B6407IntFarkas.varsKerDUpperNum 1048575 39 1180572325 1=106481443300823589543 := by decide +kernel
+theorem quot0L : B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (5242874/1048575) = (1195049694318704619/938249027584000000) := by
+  change ((varsKerDExact 1048575 1185750399 40:ℚ)-varsKerDUpperQ 1048575 ((1185750399:ℚ)-(5242874/1048575)*1048575) 39) / _ = _
+  rw [src0.1, show ((1185750399:ℚ)-(5242874/1048575)*1048575)=(((1180507525:ℤ):ℚ)/((1:ℤ):ℚ)) by norm_num]
+  rw [←B6407IntFarkas.varsKerDUpperNum_eq 1048575 39 (by decide) 1180507525 1 (by decide)]
+  have atom : B6407IntFarkas.varsKerDUpperNum 1048575 39 1180507525 1=106469557721606791143 := by decide +kernel
   rw [atom]; decide +kernel
-theorem quot0R : B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (28/5) = (3700865266047208961/2814747082752000000) := by
-  change ((varsKerDExact 1048575 1185815199 40:ℚ)-varsKerDUpperQ 1048575 ((1185815199:ℚ)-(28/5)*1048575) 39) / _ = _
-  rw [src0.1, show ((1185815199:ℚ)-(28/5)*1048575)=(((1179943179:ℤ):ℚ)/((1:ℤ):ℚ)) by norm_num]
-  rw [←B6407IntFarkas.varsKerDUpperNum_eq 1048575 39 (by decide) 1179943179 1 (by decide)]
-  have atom : B6407IntFarkas.varsKerDUpperNum 1048575 39 1179943179 1=106366073748059536039 := by decide +kernel
+theorem quot0R : B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (28/5) = (3700512194271760961/2814747082752000000) := by
+  change ((varsKerDExact 1048575 1185750399 40:ℚ)-varsKerDUpperQ 1048575 ((1185750399:ℚ)-(28/5)*1048575) 39) / _ = _
+  rw [src0.1, show ((1185750399:ℚ)-(28/5)*1048575)=(((1179878379:ℤ):ℚ)/((1:ℤ):ℚ)) by norm_num]
+  rw [←B6407IntFarkas.varsKerDUpperNum_eq 1048575 39 (by decide) 1179878379 1 (by decide)]
+  have atom : B6407IntFarkas.varsKerDUpperNum 1048575 39 1179878379 1=106354194610291144039 := by decide +kernel
   rw [atom]; decide +kernel
-def packet1 : Ticket := ⟨⟨1185815199,5872020,400,40,0,0,1,26647203648,(5242874/1048575),(28/5)⟩,0,1378753039,1314,838840,⟨true,6,17646275789,5,16182,417512,78800018,18714285715,0,0⟩⟩
+def packet1 : Ticket := ⟨⟨1185750399,5872020,400,40,0,0,1,26644001856,(5242874/1048575),(28/5)⟩,0,1378688239,1314,838840,⟨true,6,17646275789,5,16179,417434,78809467,19142857143,0,0⟩⟩
 theorem packet1_ok : Suitable 1 packet1 := by
   refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> decide +kernel
-theorem packet1Slope : B6402EndpointBudget.slope packet1.plan=(179077001/2621440000) := by
-  change (B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (28/5)-B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (5242874/1048575))/(_-_)=_
+theorem packet1Slope : B6402EndpointBudget.slope packet1.plan=(2865072041/41943040000) := by
+  change (B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (28/5)-B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (5242874/1048575))/(_-_)=_
   rw [quot0R,quot0L]; decide +kernel
-def packet1e0w : Weights := [(0,(5865016138432541/200000)),(1,(16610105757085561709/10485760000)),(2,(170220112399307/50000)),(3,(510660337197921/100000))]
-def packet1e0r : Row := ⟨[(0,(193432049210097/8000)),(1,(117247694543421/4000)),(2,(2754534725131353/80000)),(3,(316306299488969/8000)),(22,(-4771901278683776449/2621440000))],(69924511997952277509947947969/2814747082752000000)⟩
-theorem packet1e0c0 : weightedCost packet1.plan packet1.d 0 26647203448 5=3868640984201940 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 400 39)*(26647203448+1)+5*(rankKerD 400 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 400 39)=_
+def packet1e0w : Weights := [(0,(117233606658621/4000)),(1,(8350569457973631811/5242880000)),(2,(136510540372999/40000)),(3,(409531621118997/80000))]
+def packet1e0r : Row := ⟨[(0,(193408807401969/8000)),(1,(117233606658621/4000)),(2,(2754203754291417/80000)),(3,(1581341468688301/40000)),(22,(-76336984207828371937/41943040000))],(69908304820211224587673766017/2814747082752000000)⟩
+theorem packet1e0c0 : weightedCost packet1.plan packet1.d 0 26644001656 5=3868176148039380 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 400 39)*(26644001656+1)+5*(rankKerD 400 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 400 39)=_
   rw [local0n0.1,local0n1.1,local0n0.2,local0n1.2]; decide +kernel
-theorem packet1e0c1 : weightedCost packet1.plan packet1.d 1 26647203448 5=4689907781736840 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 399 39)*(26647203448+1)+5*(rankKerD 399 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 399 39)=_
+theorem packet1e0c1 : weightedCost packet1.plan packet1.d 1 26644001656 5=4689344266344840 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 399 39)*(26644001656+1)+5*(rankKerD 399 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 399 39)=_
   rw [local0n0.1,local0n2.1,local0n0.2,local0n2.2]; decide +kernel
-theorem packet1e0c2 : weightedCost packet1.plan packet1.d 2 26647203448 5=5509069450262706 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 398 39)*(26647203448+1)+5*(rankKerD 398 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 398 39)=_
+theorem packet1e0c2 : weightedCost packet1.plan packet1.d 2 26644001656 5=5508407508582834 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 398 39)*(26644001656+1)+5*(rankKerD 398 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 398 39)=_
   rw [local0n0.1,local0n3.1,local0n0.2,local0n3.2]; decide +kernel
-theorem packet1e0c3 : weightedCost packet1.plan packet1.d 3 26647203448 5=6326125989779380 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 397 39)*(26647203448+1)+5*(rankKerD 397 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 397 39)=_
+theorem packet1e0c3 : weightedCost packet1.plan packet1.d 3 26644001656 5=6325365874753204 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 397 39)*(26644001656+1)+5*(rankKerD 397 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 397 39)=_
   rw [local0n0.1,local0n4.1,local0n0.2,local0n4.2]; decide +kernel
-theorem packet1e0T : (packet1.plan.cap:ℚ)-packet1.plan.s*5=26647203448 := by decide +kernel
-theorem packet1e0bound : B6402EndpointBudget.rhs packet1.plan 5=(69924511997952277509947947969/2814747082752000000) := by
+theorem packet1e0T : (packet1.plan.cap:ℚ)-packet1.plan.s*5=26644001656 := by decide +kernel
+theorem packet1e0bound : B6402EndpointBudget.rhs packet1.plan 5=(69908304820211224587673766017/2814747082752000000) := by
   unfold B6402EndpointBudget.rhs; dsimp only; rw [packet1e0T]
-  change (B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (5242874/1048575)-B6402EndpointBudget.slope packet1.plan*(5242874/1048575))*(26647203448+1)+
-    (5*(varsKerDExact 1048575 1179943179 39:ℚ)-1*((gMoment 1048575 1185815199 40:ℚ)-gMoment 1048575 1179943179 39))/_=_
+  change (B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (5242874/1048575)-B6402EndpointBudget.slope packet1.plan*(5242874/1048575))*(26644001656+1)+
+    (5*(varsKerDExact 1048575 1179878379 39:ℚ)-1*((gMoment 1048575 1185750399 40:ℚ)-gMoment 1048575 1179878379 39))/_=_
   rw [quot0L,packet1Slope,cof0.1,src0.2,cof0.2]; decide +kernel
 theorem packet1e0_value : target packet1.plan packet1.d 5=packet1e0r := by
   unfold target; dsimp only
   rw [packet1e0T,packet1e0bound,packet1Slope,packet1e0c0,packet1e0c1,packet1e0c2,packet1e0c3]; decide +kernel
 theorem packet1e0_proof : certifies 23 source packet1e0w packet1e0r true=true := (B6402LinearCertificate.fm_certifies_eq _ _ _ _ _).trans (by decide +kernel)
-def packet1e1w : Weights := [(0,(2932506835066681/100000)),(1,(4152513972733120401/2621440000)),(2,(21277451913051/6250)),(3,(63832355739153/12500))]
-def packet1e1r : Row := ⟨[(0,(193432070703049/8000)),(1,(14655955666391/500)),(2,(688633136195981/20000)),(3,(3163059621514503/80000)),(22,(-4771887683157860529/2621440000))],(68352409247523466036712063/2751463424000000)⟩
-theorem packet1e1c0 : weightedCost packet1.plan packet1.d 0 26647127528 1903=3868641414060980 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 400 39)*(26647127528+1)+1903*(rankKerD 400 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 400 39)=_
+def packet1e1w : Weights := [(0,(14654194680791/500)),(1,(66804355112657502483/41943040000)),(2,(34127535418119/10000)),(3,(102382606254357/20000))]
+def packet1e1r : Row := ⟨[(0,(193408828894921/8000)),(1,(14654194680791/500)),(2,(688550393485997/20000)),(3,(632535912800283/16000)),(22,(-76336766691559019217/41943040000))],(2118433560065592511855685409/85295366144000000)⟩
+theorem packet1e1c0 : weightedCost packet1.plan packet1.d 0 26643925736 1903=3868176577898420 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 400 39)*(26643925736+1)+1903*(rankKerD 400 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 400 39)=_
   rw [local0n0.1,local0n1.1,local0n0.2,local0n1.2]; decide +kernel
-theorem packet1e1c1 : weightedCost packet1.plan packet1.d 1 26647127528 1903=4689905813245120 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 399 39)*(26647127528+1)+1903*(rankKerD 399 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 399 39)=_
+theorem packet1e1c1 : weightedCost packet1.plan packet1.d 1 26643925736 1903=4689342297853120 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 399 39)*(26643925736+1)+1903*(rankKerD 399 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 399 39)=_
   rw [local0n0.1,local0n2.1,local0n0.2,local0n2.2]; decide +kernel
-theorem packet1e1c2 : weightedCost packet1.plan packet1.d 2 26647127528 1903=5509065089567848 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 398 39)*(26647127528+1)+1903*(rankKerD 398 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 398 39)=_
+theorem packet1e1c2 : weightedCost packet1.plan packet1.d 2 26643925736 1903=5508403147887976 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 398 39)*(26643925736+1)+1903*(rankKerD 398 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 398 39)=_
   rw [local0n0.1,local0n3.1,local0n0.2,local0n3.2]; decide +kernel
-theorem packet1e1c3 : weightedCost packet1.plan packet1.d 3 26647127528 1903=6326119243029006 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 397 39)*(26647127528+1)+1903*(rankKerD 397 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 397 39)=_
+theorem packet1e1c3 : weightedCost packet1.plan packet1.d 3 26643925736 1903=6325359128002830 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 397 39)*(26643925736+1)+1903*(rankKerD 397 39:ℚ)-1*((localMoment 400 40:ℚ)-localMoment 397 39)=_
   rw [local0n0.1,local0n4.1,local0n0.2,local0n4.2]; decide +kernel
-theorem packet1e1T : (packet1.plan.cap:ℚ)-packet1.plan.s*1903=26647127528 := by decide +kernel
-theorem packet1e1bound : B6402EndpointBudget.rhs packet1.plan 1903=(68352409247523466036712063/2751463424000000) := by
+theorem packet1e1T : (packet1.plan.cap:ℚ)-packet1.plan.s*1903=26643925736 := by decide +kernel
+theorem packet1e1bound : B6402EndpointBudget.rhs packet1.plan 1903=(2118433560065592511855685409/85295366144000000) := by
   unfold B6402EndpointBudget.rhs; dsimp only; rw [packet1e1T]
-  change (B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (5242874/1048575)-B6402EndpointBudget.slope packet1.plan*(5242874/1048575))*(26647127528+1)+
-    (1903*(varsKerDExact 1048575 1179943179 39:ℚ)-1*((gMoment 1048575 1185815199 40:ℚ)-gMoment 1048575 1179943179 39))/_=_
+  change (B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (5242874/1048575)-B6402EndpointBudget.slope packet1.plan*(5242874/1048575))*(26643925736+1)+
+    (1903*(varsKerDExact 1048575 1179878379 39:ℚ)-1*((gMoment 1048575 1185750399 40:ℚ)-gMoment 1048575 1179878379 39))/_=_
   rw [quot0L,packet1Slope,cof0.1,src0.2,cof0.2]; decide +kernel
 theorem packet1e1_value : target packet1.plan packet1.d 1903=packet1e1r := by
   unfold target; dsimp only
@@ -249,55 +265,55 @@ theorem funded1 : Funded 1 := by
     exact BinaryRowFive.checked_as _ _ packet1e0_value packet1e0_proof
   · rw [show (1902:ℚ)+(((1:ℕ):ℚ))=1903 by norm_num]
     exact BinaryRowFive.checked_as _ _ packet1e1_value packet1e1_proof
-def packet2 : Ticket := ⟨⟨1185815199,5872020,400,40,0,0,2,53294719334,(5242874/1048575),(28/5)⟩,0,1378753039,1314,838840,⟨true,6,8823137895,10,16182,417512,78800018,18714285715,0,0⟩⟩
+def packet2 : Ticket := ⟨⟨1185750399,5872020,400,40,0,0,2,53288322857,(5242874/1048575),(28/5)⟩,0,1378688239,1314,838840,⟨true,6,8823137895,10,16179,417434,78809467,19142857143,0,0⟩⟩
 theorem packet2_ok : Suitable 2 packet2 := by
   refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> decide +kernel
-theorem packet2Slope : B6402EndpointBudget.slope packet2.plan=(179077001/2621440000) := by
-  change (B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (28/5)-B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (5242874/1048575))/(_-_)=_
+theorem packet2Slope : B6402EndpointBudget.slope packet2.plan=(2865072041/41943040000) := by
+  change (B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (28/5)-B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (5242874/1048575))/(_-_)=_
   rw [quot0R,quot0L]; decide +kernel
-def packet2e0w : Weights := [(0,(234602019116374643/4000000)),(1,(132881624069695088261/41943040000)),(2,(6808844361299347/1000000)),(3,(20426533083898041/2000000))]
-def packet2e0r : Row := ⟨[(0,(386866363496777/8000)),(1,(117248381024821/2000)),(2,(11018203411366829/160000)),(3,(12652326058078671/160000)),(22,(-1908771687203542787/524288000))],(27969968561471005266730817147/562949416550400000)⟩
-theorem packet2e0c0 : weightedCost packet2.plan packet2.d 0 53294718934 10=7737327269935540 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 400 39)*(53294718934+1)+10*(rankKerD 400 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 400 39)=_
+def packet2e0w : Weights := [(0,(117234308775421/2000)),(1,(33402477879489625343/10485760000)),(2,(136511357940141/20000)),(3,(409534073820423/40000))]
+def packet2e0r : Row := ⟨[(0,(193409965735117/4000)),(1,(117234308775421/2000)),(2,(2754220249328843/40000)),(3,(79067546970309/1000)),(22,(-76337441393104098389/20971520000))],(69908723503873791561710760149/1407373541376000000)⟩
+theorem packet2e0c0 : weightedCost packet2.plan packet2.d 0 53288322457 10=7736398629404680 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 400 39)*(53288322457+1)+10*(rankKerD 400 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 400 39)=_
   rw [local0n0.1,local0n1.1,local0n0.2,local0n1.2]; decide +kernel
-theorem packet2e0c1 : weightedCost packet2.plan packet2.d 1 53294718934 10=9379870481985680 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 399 39)*(53294718934+1)+10*(rankKerD 399 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 399 39)=_
+theorem packet2e0c1 : weightedCost packet2.plan packet2.d 1 53288322457 10=9378744702033680 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 399 39)*(53288322457+1)+10*(rankKerD 399 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 399 39)=_
   rw [local0n0.1,local0n2.1,local0n0.2,local0n2.2]; decide +kernel
-theorem packet2e0c2 : weightedCost packet2.plan packet2.d 2 53294718934 10=11018203411366829 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 398 39)*(53294718934+1)+10*(rankKerD 398 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 398 39)=_
+theorem packet2e0c2 : weightedCost packet2.plan packet2.d 2 53288322457 10=11016880997315372 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 398 39)*(53288322457+1)+10*(rankKerD 398 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 398 39)=_
   rw [local0n0.1,local0n3.1,local0n0.2,local0n3.2]; decide +kernel
-theorem packet2e0c3 : weightedCost packet2.plan packet2.d 3 53294718934 10=12652326058078671 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 397 39)*(53294718934+1)+10*(rankKerD 397 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 397 39)=_
+theorem packet2e0c3 : weightedCost packet2.plan packet2.d 3 53288322457 10=12650807515249440 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 397 39)*(53288322457+1)+10*(rankKerD 397 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 397 39)=_
   rw [local0n0.1,local0n4.1,local0n0.2,local0n4.2]; decide +kernel
-theorem packet2e0T : (packet2.plan.cap:ℚ)-packet2.plan.s*10=53294718934 := by decide +kernel
-theorem packet2e0bound : B6402EndpointBudget.rhs packet2.plan 10=(27969968561471005266730817147/562949416550400000) := by
+theorem packet2e0T : (packet2.plan.cap:ℚ)-packet2.plan.s*10=53288322457 := by decide +kernel
+theorem packet2e0bound : B6402EndpointBudget.rhs packet2.plan 10=(69908723503873791561710760149/1407373541376000000) := by
   unfold B6402EndpointBudget.rhs; dsimp only; rw [packet2e0T]
-  change (B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (5242874/1048575)-B6402EndpointBudget.slope packet2.plan*(5242874/1048575))*(53294718934+1)+
-    (10*(varsKerDExact 1048575 1179943179 39:ℚ)-2*((gMoment 1048575 1185815199 40:ℚ)-gMoment 1048575 1179943179 39))/_=_
+  change (B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (5242874/1048575)-B6402EndpointBudget.slope packet2.plan*(5242874/1048575))*(53288322457+1)+
+    (10*(varsKerDExact 1048575 1179878379 39:ℚ)-2*((gMoment 1048575 1185750399 40:ℚ)-gMoment 1048575 1179878379 39))/_=_
   rw [quot0L,packet2Slope,cof0.1,src0.2,cof0.2]; decide +kernel
 theorem packet2e0_value : target packet2.plan packet2.d 10=packet2e0r := by
   unfold target; dsimp only
   rw [packet2e0T,packet2e0bound,packet2Slope,packet2e0c0,packet2e0c1,packet2e0c2,packet2e0c3]; decide +kernel
 theorem packet2e0_proof : certifies 23 source packet2e0w packet2e0r true=true := (B6402LinearCertificate.fm_certifies_eq _ _ _ _ _).trans (by decide +kernel)
-def packet2e1w : Weights := [(0,(234601969854429097/4000000)),(1,(132881425025450145217/41943040000)),(2,(6808834440353719/1000000)),(3,(20426503321061157/2000000))]
-def packet2e1r : Row := ⟨[(0,(386866384944433/8000)),(1,(234496712941063/4000)),(2,(2203639811972411/32000)),(3,(12652319325546949/160000)),(22,(-381753794765764727/104857600))],(5593993818560343272464867007/112589883310080000)⟩
-theorem packet2e1c0 : weightedCost packet2.plan packet2.d 0 53294643174 1904=7737327698888660 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 400 39)*(53294643174+1)+1904*(rankKerD 400 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 400 39)=_
+def packet2e1w : Weights := [(0,(234468568442263/4000)),(1,(133609711389484760857/41943040000)),(2,(273022318020013/40000)),(3,(819066954060039/80000))]
+def packet2e1r : Row := ⟨[(0,(38681995291789/800)),(1,(234468568442263/4000)),(2,(5508438322905299/80000)),(3,(6325400391358859/80000)),(22,(-76337332864175185309/20971520000))],(69908724832045446937619594869/1407373541376000000)⟩
+theorem packet2e1c0 : weightedCost packet2.plan packet2.d 0 53288246697 1904=7736399058357800 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 400 39)*(53288246697+1)+1904*(rankKerD 400 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 400 39)=_
   rw [local0n0.1,local0n1.1,local0n0.2,local0n1.2]; decide +kernel
-theorem packet2e1c1 : weightedCost packet2.plan packet2.d 1 53294643174 1904=9379868517642520 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 399 39)*(53294643174+1)+1904*(rankKerD 399 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 399 39)=_
+theorem packet2e1c1 : weightedCost packet2.plan packet2.d 1 53288246697 1904=9378742737690520 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 399 39)*(53288246697+1)+1904*(rankKerD 399 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 399 39)=_
   rw [local0n0.1,local0n2.1,local0n0.2,local0n2.2]; decide +kernel
-theorem packet2e1c2 : weightedCost packet2.plan packet2.d 2 53294643174 1904=11018199059862055 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 398 39)*(53294643174+1)+1904*(rankKerD 398 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 398 39)=_
+theorem packet2e1c2 : weightedCost packet2.plan packet2.d 2 53288246697 1904=11016876645810598 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 398 39)*(53288246697+1)+1904*(rankKerD 398 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 398 39)=_
   rw [local0n0.1,local0n3.1,local0n0.2,local0n3.2]; decide +kernel
-theorem packet2e1c3 : weightedCost packet2.plan packet2.d 3 53294643174 1904=12652319325546949 := by
-  change ((rankKerD 400 40:ℚ)-rankKerD 397 39)*(53294643174+1)+1904*(rankKerD 397 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 397 39)=_
+theorem packet2e1c3 : weightedCost packet2.plan packet2.d 3 53288246697 1904=12650800782717718 := by
+  change ((rankKerD 400 40:ℚ)-rankKerD 397 39)*(53288246697+1)+1904*(rankKerD 397 39:ℚ)-2*((localMoment 400 40:ℚ)-localMoment 397 39)=_
   rw [local0n0.1,local0n4.1,local0n0.2,local0n4.2]; decide +kernel
-theorem packet2e1T : (packet2.plan.cap:ℚ)-packet2.plan.s*1904=53294643174 := by decide +kernel
-theorem packet2e1bound : B6402EndpointBudget.rhs packet2.plan 1904=(5593993818560343272464867007/112589883310080000) := by
+theorem packet2e1T : (packet2.plan.cap:ℚ)-packet2.plan.s*1904=53288246697 := by decide +kernel
+theorem packet2e1bound : B6402EndpointBudget.rhs packet2.plan 1904=(69908724832045446937619594869/1407373541376000000) := by
   unfold B6402EndpointBudget.rhs; dsimp only; rw [packet2e1T]
-  change (B6402ProfileSecant.vquotLbQ 1185815199 1 400 40 (5242874/1048575)-B6402EndpointBudget.slope packet2.plan*(5242874/1048575))*(53294643174+1)+
-    (1904*(varsKerDExact 1048575 1179943179 39:ℚ)-2*((gMoment 1048575 1185815199 40:ℚ)-gMoment 1048575 1179943179 39))/_=_
+  change (B6402ProfileSecant.vquotLbQ 1185750399 1 400 40 (5242874/1048575)-B6402EndpointBudget.slope packet2.plan*(5242874/1048575))*(53288246697+1)+
+    (1904*(varsKerDExact 1048575 1179878379 39:ℚ)-2*((gMoment 1048575 1185750399 40:ℚ)-gMoment 1048575 1179878379 39))/_=_
   rw [quot0L,packet2Slope,cof0.1,src0.2,cof0.2]; decide +kernel
 theorem packet2e1_value : target packet2.plan packet2.d 1904=packet2e1r := by
   unfold target; dsimp only

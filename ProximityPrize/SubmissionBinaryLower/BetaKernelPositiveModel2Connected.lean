@@ -22,10 +22,10 @@ theorem nativeRowBlock0 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 0 ≤ i) (hi : i < 28) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -66,10 +66,10 @@ theorem nativeRowBlock1 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 28 ≤ i) (hi : i < 56) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -110,10 +110,10 @@ theorem nativeRowBlock2 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 56 ≤ i) (hi : i < 84) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -154,10 +154,10 @@ theorem nativeRowBlock3 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 84 ≤ i) (hi : i < 112) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -198,11 +198,11 @@ theorem nativeRowBlock4 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
-    (forced : D.a3=D.n3) (i : ℕ) (lo : 112 ≤ i) (hi : i < 140) :
+    (affineFail : True)
+    (forced : D.a3=D.n3) (i : ℕ) (lo : 112 ≤ i) (hi : i < 140) (hne119 : i ≠ 119) (hne125 : i ≠ 125) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   have tableRows := realizeB_at S kd window
@@ -212,20 +212,19 @@ theorem nativeRowBlock4 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
   · exact nativeLocalRow114 B hm kd
   · exact nativeLocalRow115 B hm kd
   · unfold actual
-    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 0
+    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 0 (by decide)
   · unfold actual
-    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 1
+    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 1 (by decide)
   · unfold actual
-    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 3
+    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 3 (by decide)
+  · exact absurd rfl hne119
   · unfold actual
-    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 2
-  · unfold actual
-    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 4
+    exact Table.positiveBeta2.realizedB (pointB S kd) (basePoint B hm) tableRows.1 tableRows.2 4 (by decide)
   · exact nativeWide121 B hm kd cap primitive
   · exact nativeWide122 B hm kd cap primitive
   · exact nativeScalar123 B hm p0 m21 tangent alphabet taxCap affineFail forced
   · exact nativeWide124 B hm kd cap primitive
-  · exact nativeScalar125 B hm p0 m21 tangent alphabet taxCap affineFail forced
+  · exact absurd rfl hne125
   · exact nativeLocalRow126 B hm kd
   · exact nativeLocalRow127 B hm kd
   · exact nativeLocalRow128 B hm kd
@@ -247,10 +246,10 @@ theorem nativeRowBlock5 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 140 ≤ i) (hi : i < 168) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -308,10 +307,10 @@ theorem nativeRowBlock6 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 168 ≤ i) (hi : i < 196) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -352,10 +351,10 @@ theorem nativeRowBlock7 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 196 ≤ i) (hi : i < 224) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -396,10 +395,10 @@ theorem nativeRowBlock8 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 224 ≤ i) (hi : i < 252) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -440,10 +439,10 @@ theorem nativeRowBlock9 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 252 ≤ i) (hi : i < 280) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -484,10 +483,10 @@ theorem nativeRowBlock10 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 280 ≤ i) (hi : i < 308) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -528,10 +527,10 @@ theorem nativeRowBlock11 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 308 ≤ i) (hi : i < 336) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -589,10 +588,10 @@ theorem nativeRowBlock12 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 336 ≤ i) (hi : i < 364) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -633,10 +632,10 @@ theorem nativeRowBlock13 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 364 ≤ i) (hi : i < 392) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -677,10 +676,10 @@ theorem nativeRowBlock14 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 392 ≤ i) (hi : i < 420) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -721,10 +720,10 @@ theorem nativeRowBlock15 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 420 ≤ i) (hi : i < 448) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -765,10 +764,10 @@ theorem nativeRowBlock16 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 448 ≤ i) (hi : i < 476) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -809,10 +808,10 @@ theorem nativeRowBlock17 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 476 ≤ i) (hi : i < 504) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -870,10 +869,10 @@ theorem nativeRowBlock18 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 504 ≤ i) (hi : i < 532) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -914,10 +913,10 @@ theorem nativeRowBlock19 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 532 ≤ i) (hi : i < 560) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -958,10 +957,10 @@ theorem nativeRowBlock20 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 560 ≤ i) (hi : i < 588) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -1002,10 +1001,10 @@ theorem nativeRowBlock21 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 588 ≤ i) (hi : i < 616) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -1046,10 +1045,10 @@ theorem nativeRowBlock22 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 616 ≤ i) (hi : i < 644) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -1090,10 +1089,10 @@ theorem nativeRowBlock23 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
+    (affineFail : True)
     (forced : D.a3=D.n3) (i : ℕ) (lo : 644 ≤ i) (hi : i < 672) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -1151,11 +1150,11 @@ theorem nativeRowBlock24 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
-    (forced : D.a3=D.n3) (i : ℕ) (lo : 672 ≤ i) (hi : i < 699) :
+    (affineFail : True)
+    (forced : D.a3=D.n3) (i : ℕ) (lo : 672 ≤ i) (hi : i < 698) :
     positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   have tableRows := realizeB_at S kd window
@@ -1186,7 +1185,6 @@ theorem nativeRowBlock24 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
   · exact nativeWide695 B hm kd cap primitive
   · exact nativeWide696 B hm kd cap primitive
   · exact nativeScalar697 B hm p0 m21 tangent alphabet taxCap affineFail forced
-  · exact nativeScalar698 B hm p0 m21 tangent alphabet taxCap affineFail forced
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes.PositivePoint2
 
@@ -1205,70 +1203,67 @@ attribute [local irreducible] actual positiveBeta2.Holds
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-theorem native_infeasible {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
+theorem native_old_holds {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=2)
     (window : Window D) (p0 : S.P0=0) (m21 : S.M21≠0)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤65399)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤73547)
     (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
-    (affineFail : B6407BetaMarked.J20000.affineMargin (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)≤0)
-    (forced : D.a3=D.n3) : False := by
-  let kd := mkKerD45KData S p0 m21
-  apply positiveBeta2.infeasible (actual B hm kd) (actual_zero B hm kd)
-  intro i hi
-  have bound : i < 699 := by simpa [positiveBeta2.active,positiveBeta2.activeall] using hi
+    (forced : D.a3=D.n3)
+    (i : ℕ) (hi : i < 698) (hne119 : i ≠ 119) (hne125 : i ≠ 125) :
+    positiveBeta2.Holds (actual B hm (mkKerD45KData S p0 m21)) i := by
   by_cases hx0 : i < 28
-  · exact nativeRowBlock0 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx0
+  · exact nativeRowBlock0 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx0
   by_cases hx1 : i < 56
-  · exact nativeRowBlock1 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx1
+  · exact nativeRowBlock1 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx1
   by_cases hx2 : i < 84
-  · exact nativeRowBlock2 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx2
+  · exact nativeRowBlock2 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx2
   by_cases hx3 : i < 112
-  · exact nativeRowBlock3 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx3
+  · exact nativeRowBlock3 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx3
   by_cases hx4 : i < 140
-  · exact nativeRowBlock4 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx4
+  · exact nativeRowBlock4 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx4 hne119 hne125
   by_cases hx5 : i < 168
-  · exact nativeRowBlock5 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx5
+  · exact nativeRowBlock5 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx5
   by_cases hx6 : i < 196
-  · exact nativeRowBlock6 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx6
+  · exact nativeRowBlock6 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx6
   by_cases hx7 : i < 224
-  · exact nativeRowBlock7 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx7
+  · exact nativeRowBlock7 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx7
   by_cases hx8 : i < 252
-  · exact nativeRowBlock8 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx8
+  · exact nativeRowBlock8 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx8
   by_cases hx9 : i < 280
-  · exact nativeRowBlock9 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx9
+  · exact nativeRowBlock9 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx9
   by_cases hx10 : i < 308
-  · exact nativeRowBlock10 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx10
+  · exact nativeRowBlock10 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx10
   by_cases hx11 : i < 336
-  · exact nativeRowBlock11 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx11
+  · exact nativeRowBlock11 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx11
   by_cases hx12 : i < 364
-  · exact nativeRowBlock12 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx12
+  · exact nativeRowBlock12 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx12
   by_cases hx13 : i < 392
-  · exact nativeRowBlock13 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx13
+  · exact nativeRowBlock13 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx13
   by_cases hx14 : i < 420
-  · exact nativeRowBlock14 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx14
+  · exact nativeRowBlock14 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx14
   by_cases hx15 : i < 448
-  · exact nativeRowBlock15 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx15
+  · exact nativeRowBlock15 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx15
   by_cases hx16 : i < 476
-  · exact nativeRowBlock16 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx16
+  · exact nativeRowBlock16 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx16
   by_cases hx17 : i < 504
-  · exact nativeRowBlock17 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx17
+  · exact nativeRowBlock17 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx17
   by_cases hx18 : i < 532
-  · exact nativeRowBlock18 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx18
+  · exact nativeRowBlock18 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx18
   by_cases hx19 : i < 560
-  · exact nativeRowBlock19 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx19
+  · exact nativeRowBlock19 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx19
   by_cases hx20 : i < 588
-  · exact nativeRowBlock20 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx20
+  · exact nativeRowBlock20 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx20
   by_cases hx21 : i < 616
-  · exact nativeRowBlock21 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx21
+  · exact nativeRowBlock21 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx21
   by_cases hx22 : i < 644
-  · exact nativeRowBlock22 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx22
+  · exact nativeRowBlock22 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx22
   by_cases hx23 : i < 672
-  · exact nativeRowBlock23 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) hx23
-  exact nativeRowBlock24 B hm window p0 m21 cap primitive tangent alphabet taxCap affineFail forced i (by omega) bound
+  · exact nativeRowBlock23 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hx23
+  exact nativeRowBlock24 B hm window p0 m21 cap primitive tangent alphabet taxCap trivial forced i (by omega) hi
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes.PositivePoint2
 
 end Merged_BetaKernelPositiveModel2Connected

@@ -90,68 +90,6 @@ theorem fit_counts_sum {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     exact filter_card _ _ _ (fun _ => Iff.rfl)
   rw [e,sum_by_k d.D.Az d.D.k cap m,eq0,eq1,eq2,eq3,z3]
 
-private theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (kcap : ∀ i,f.k i≤3)
-    (gap : G_val f.WF f.k Az<20972) :
-    spatial f.WF (count f.k 3)<∑ i∈Az,primary (f.k i) := by
-  have n3 := (same_counts d kcap).2.2.2
-  have gp : G_val d.D.W_F d.D.k d.D.Az<20972 := by
-    rw [d.weight,d.orders,d.fitSet]
-    exact gap
-  rw [gap_native] at gp
-  push_cast at gp
-  have a := d.D.a_sum_eq_card
-  have l := d.D.hWF_lo
-  have many := d.D.hAz_card
-  have f3 := forced_a3 d kcap
-  have load : spatial d.D.W_F d.D.n3<
-      d.D.a0*primary 0+d.D.a1*primary 1+d.D.a2*primary 2+d.D.n3*primary 3 := by
-    change 1482269≤d.D.Az.card at many
-    norm_num [wY,primary,spatial] at l ⊢
-    omega
-  rw [fit_counts_sum d kcap primary]
-  exact (congrArg₂ spatial d.weight n3) ▸ load
-
-private theorem price (q : ℕ) (hq : q=1 ∨ q=2) :
-    max ((seed q:ℕ):ℚ) (arklibBoundPowQ q J (seed q))≤((5999999900000000000*q:ℕ):ℚ) := by
-  rcases hq with rfl|rfl <;> decide +kernel
-
-/-- One ordinary interpolation ticket for the full native retained family. -/
-theorem payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (window : ResidualWindow f)
-    (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
-    (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
-    (kcap : ∀ i,f.k i≤3)
-    (partition : count f.k 0+count f.k 1+count f.k 2+count f.k 3=2097152)
-    (positive : 0<margin q f.WF (count f.k 0) (count f.k 1) (count f.k 3)) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q) := by
-  classical
-  let W := spatial f.WF (count f.k 3)
-  let y := linePow u₀ u₁ q
-  have fee : Fintype.card (OrdRows (fun i : I => primary (f.k i)) q (seed q))+
-      (∅ : Finset I).card*(∑ l : Fin 0,(0-l.val))*(2*(seed q+1)+0*(J+1)) <
-      Fintype.card (Columns wY q W (seed q) J) := by
-    simp only [Finset.card_empty,zero_mul,add_zero,ord_row_count]
-    have upper := Finset.sum_le_sum (s:=Finset.univ) (fun i _ => local_cost_upper q (f.k i) (kcap i))
-    rw [←Finset.sum_mul,sum_by_k _ f.k kcap costs] at upper
-    change (∑ i : I,∑ j∈Finset.range (primary (f.k i)),
-      (primary (f.k i)-j)*(seed q-q*j+1))≤_ at upper
-    rw [show wY=1048575 from rfl]
-    exact upper.trans_lt (budget q f.WF (count f.k 0) (count f.k 1) (count f.k 2) (count f.k 3)
-      hq window.lower partition positive)
-  have budget' : Fintype.card (OrdRows (fun i : I => primary (f.k i)) q (seed q))<
-      Fintype.card (Columns wY q W (seed q) J) :=
-    (Nat.le_add_right _ _).trans_lt fee
-  apply ordinary_payment f S P Az native W (seed q) J (5999999900000000000*q)
-    (available f-500000000*q) (fun i => primary (f.k i)) (span f.WF _ window.lower)
-    (by unfold seed J; omega) budget' ?_ (price q hq) ?_
-  · intro z hz
-    obtain ⟨d⟩ := native z hz
-    exact fit_load d kcap (gap z hz)
-  · unfold available
-    omega
-
 theorem determinant_sum (k : I→ℕ) (cap : ∀ i,k i≤3) :
     (∑ i : I,KerD45Data.detOrd (k i))=count k 2*2+count k 3*5 := by
   have h := sum_by_k (Finset.univ : Finset I) k cap KerD45Data.detOrd

@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.QuarticMinorDensity6407
 import ProximityPrize.SubmissionBinaryLower.UniformProtocol6407
-import ProximityPrize.SubmissionBinaryLower.ProfileMatch
 import ProximityPrize.SubmissionBinaryLower.P64Frobenius
 set_option Elab.async false
 
@@ -190,9 +189,22 @@ private theorem gap_of_sum (k : I→ℕ) (T : Finset I) (W : ℕ) (cap : ∀ i,k
     unfold charge
     rw [min_eq_left (cap i)]
     omega
-  rw [←B6402ProfileMatch.charge_gap]
+  have hcg : (W:ℤ)-(wY-1:ℕ)-(∑ i∈T,charge (k i))=G_val W k T := by
+    have hsum : (∑ i∈T,charge (k i)) =
+        (((T.filter fun i => k i = 1).card + 3 * (T.filter fun i => k i = 2).card +
+          5 * (T.filter fun i => 3 ≤ k i).card : ℕ) : ℤ) -
+        ((T.filter fun i => k i = 0).card : ℤ) := by
+      have term (i : I) : charge (k i) = (if k i = 1 then (1:ℤ) else 0) + (if k i = 2 then 3 else 0) +
+          (if 3 ≤ k i then 5 else 0) - (if k i = 0 then 1 else 0) := by
+        unfold charge; split_ifs <;> omega
+      simp only [term, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_ite,
+        Finset.sum_const_zero, add_zero, sub_zero, Finset.sum_const, nsmul_eq_mul]
+      push_cast; ring
+    unfold G_val
+    omega
+  rw [←hcg]
   have w : wY=1048575 := rfl
-  change 1482269≤T.card at many
+  change 1482188≤T.card at many
   have base : 6*wY≤2*W := by omega
   have load := Int.ofNat_le.mpr orders
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_sum,Nat.cast_sub base] at load

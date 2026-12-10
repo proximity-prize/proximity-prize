@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.LowTangentNative6407
-import ProximityPrize.SubmissionBinaryLower.TangentPrice6407
+import ProximityPrize.SubmissionBinaryLower.LowTangent6409
 import ProximityPrize.SubmissionBinaryLower.TangentGenericSupply6407
 import ProximityPrize.SubmissionBinaryLower.BetaMarkedProfile6407
 import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
@@ -11,7 +11,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
 open B6401ContactKerD B6401QuotInterp B6402HardFactor B6402MixedDegree B6407Table4Common
-open B6407NativeLabelAssembly B6407TangentInterpolation B6407TerminalResultant
+open B6407NativeLabelAssembly B6407TangentInterpolation B6409TangentPrice B6407TerminalResultant
 open B6407GradedTailBox (InBox)
 open B6407LabelFibre (exceptional)
 open B6407HybridP64 (A linePow eval_linePow arklibBoundPowQ)
@@ -30,7 +30,7 @@ noncomputable def regularOnes {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
   Finset.univ.filter (fun i => f.k i=1 ∧ ¬exceptional f i)
 
 def TangentCeiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
-  6*(zeroSites f).card+3*(regularOnes f).card≤23699
+  6*(zeroSites f).card+3*(regularOnes f).card≤26394
 
 private theorem complement_card {ι : Type*} [Fintype ι] [DecidableEq ι] (s : Finset ι) :
     Fintype.card {i : ι // i∉s}+s.card=Fintype.card ι := by
@@ -43,8 +43,8 @@ private theorem ark_price (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem reserved_room {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    3000000000000000000*q≤available f-500000000*q-escapeReserve q-denominatorReserve q := by
-  unfold available escapeReserve denominatorReserve
+    3000000000000000000*q≤5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q := by
+  unfold escapeReserve denominatorReserve
   omega
 
 theorem regular_one_count {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
@@ -89,13 +89,25 @@ private theorem fee_of_two_classes {J : Type} [Fintype J] [DecidableEq J]
   rw [cb,es,s,←Nat.add_assoc]
   exact price
 
+private theorem cols_eq_card_aux (w q W T d : ℕ) :
+    (∑ j∈Finset.range (d+1),(W-w*j+1)*(T-q*j+1)) =
+      Fintype.card (B6407GradedTailSource.Columns w q W T d) := by
+  unfold B6407GradedTailSource.Columns
+  simp only [Fintype.card_sigma, Fintype.card_prod, Fintype.card_fin]
+  exact (Fin.sum_univ_eq_sum_range (fun j => (W - w * j + 1) * (T - q * j + 1)) (d + 1)).symm
+
+private theorem cols_eq_card (q : ℕ) :
+    B6409TangentPrice.cols q =
+      Fintype.card (B6407GradedTailSource.Columns wY q spatial (seed q) ordinate) :=
+  cols_eq_card_aux wY q spatial (seed q) ordinate
+
 private theorem fee {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (hq : q=1 ∨ q=2)
     (many : ¬TangentCeiling f) :
     let E := zeroSites f∪regularOnes f
-    Fintype.card {i : I // i∉E}*ordinaryCost B6407TangentInterpolation.multiplicity q (seed q)+
-      E.card*markedCost B6407TangentInterpolation.multiplicity (seed q) <
+    Fintype.card {i : I // i∉E}*B6407TangentInterpolation.ordinaryCost B6409TangentPrice.multiplicity q (seed q)+
+      E.card*B6407TangentInterpolation.markedCost B6409TangentPrice.multiplicity (seed q) <
       Fintype.card (B6407GradedTailSource.Columns wY q spatial (seed q) ordinate)+
-        ∑ i : E,multiplierGain B6407TangentInterpolation.multiplicity (cutoff f i.val+1) (seed q) (coeffCap q) := by
+        ∑ i : E,B6407TangentInterpolation.multiplierGain B6409TangentPrice.multiplicity (cutoff f i.val+1) (seed q) (coeffCap q) := by
   classical
   let zeros := zeroSites f
   let ones := regularOnes f
@@ -105,18 +117,20 @@ private theorem fee {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (hq : 
     (by decide : (0:ℕ)≠1) ((zj i hz).symm.trans (oj i ho)))
   have total : (zeros∪ones).card≤2097152 := (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
   have n : zeros.card+ones.card≤2097152 := by rw [←Finset.card_union_of_disjoint dj]; exact total
-  have m : 23700≤6*zeros.card+3*ones.card := by
+  have m : 26395≤6*zeros.card+3*ones.card := by
     unfold TangentCeiling at many
-    change ¬6*zeros.card+3*ones.card≤23699 at many
+    change ¬6*zeros.card+3*ones.card≤26394 at many
     omega
+  have hsur := mixed_price_surplus q zeros.card ones.card hq n m
+  rw [cols_eq_card q] at hsur
   exact fee_of_two_classes zeros ones dj
-    (fun i => multiplierGain B6407TangentInterpolation.multiplicity (cutoff f i+1) (seed q) (coeffCap q))
-    (multiplierGain B6407TangentInterpolation.multiplicity 1 (seed q) (coeffCap q))
-    (multiplierGain B6407TangentInterpolation.multiplicity 3 (seed q) (coeffCap q))
+    (fun i => B6407TangentInterpolation.multiplierGain B6409TangentPrice.multiplicity (cutoff f i+1) (seed q) (coeffCap q))
+    (B6407TangentInterpolation.multiplierGain B6409TangentPrice.multiplicity 1 (seed q) (coeffCap q))
+    (B6407TangentInterpolation.multiplierGain B6409TangentPrice.multiplicity 3 (seed q) (coeffCap q))
     _ _ _ 2097152 BinaryLargeGap.index_card
     (fun i hi => by simp only [cutoff,zj i hi,ite_true,zero_add])
     (fun i hi => by simp only [cutoff,oj i hi,one_ne_zero,ite_false])
-    (mixed_price_surplus q zeros.card ones.card hq n m)
+    hsur
 
 theorem payment_of_large_tangent_charge {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (hq : q=1 ∨ q=2) (window : ResidualWindow f)
@@ -127,7 +141,7 @@ theorem payment_of_large_tangent_charge {u₀ u₁ : I→K} {q : ℕ} (f : Model
     (R T : L) (normal : (d.D.f1.map planeMap).eval (planeValue s) / planeMap (d.D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (many : ¬TangentCeiling f) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) := by
+    FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
   let E := zeroSites f∪regularOnes f
   let y := linePow u₀ u₁ q
@@ -140,11 +154,11 @@ theorem payment_of_large_tangent_charge {u₀ u₁ : I→K} {q : ℕ} (f : Model
     tangentAt_box f.F _ _ q _ _ (window.height.le.trans (Nat.mul_le_mul_right q (by decide)))
       (B6407HybridP64.linePow_natDegree_le u₀ u₁ q i)
   obtain ⟨G,gn,gd,sz,sp,ord,_,jets⟩ := interpolate_with_variable_orders
-    (w:=wY) (q:=q) (W:=spatial) (T:=seed q) (d:=ordinate) (m:=B6407TangentInterpolation.multiplicity) (H:=coeffCap q)
+    (w:=wY) (q:=q) (W:=spatial) (T:=seed q) (d:=ordinate) (m:=B6409TangentPrice.multiplicity) (H:=coeffCap q)
     BinaryIRSProfile.domain y (B6407HybridP64.linePow_natDegree_le u₀ u₁ q)
     E (fun i => cutoff f i+1) (siteTangent f)
     (fun i hi => (prop i hi).1) (fun i _ => box i)
-    (by decide) (by unfold seed ordinate; omega) (by unfold coeffCap seed B6407TangentInterpolation.multiplicity; omega) (fee f hq many)
+    (by decide) (by unfold seed ordinate; omega) (by unfold coeffCap seed B6409TangentPrice.multiplicity; omega) (fee f hq many)
   have root (z : K) (hz : z∈S) : BCHKSSubstitutionVanish.triEval G z (P z)=0 := by
     obtain ⟨b⟩ := native z hz
     have pd : (P z).natDegree≤wY := b.message ▸ b.D.hPdeg
@@ -153,10 +167,10 @@ theorem payment_of_large_tangent_charge {u₀ u₁ : I→K} {q : ℕ} (f : Model
       rw [show (y i).eval z=u₀ i+z^q*u₁ i from eval_linePow ..,←b.message,←b.received]
       apply (b.fullFits i).mp
       rwa [b.fitSet]
-    exact B6407TangentInterpolation.capture BinaryIRSProfile.domain y G z (P z) B6407TangentInterpolation.multiplicity spatial (Az z) E
+    exact B6407TangentInterpolation.capture BinaryIRSProfile.domain y G z (P z) B6409TangentPrice.multiplicity spatial (Az z) E
       (siteTangent f) fits ord jets
       (fun i hi hit => tangent_roots b i (prop i hi).2 hit)
-      (sp z (P z) pd) ((by decide : spatial<B6407TangentInterpolation.multiplicity*A).trans_le (Nat.mul_le_mul_left _ pa))
+      (sp z (P z) pd) ((by decide : spatial<B6409TangentPrice.multiplicity*A).trans_le (Nat.mul_le_mul_left _ pa))
   let c := 3000000000000000000*q
   have ticket : SliceTicket u₀ u₁ q S P Az c :=
     SliceTicket.ordinary G ordinate (seed q) gn gd sz root (ark_price q hq)
@@ -172,7 +186,7 @@ theorem payment_or_ceiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (s : KerD45Syzygy d.D) (p0 : s.P0=0)
     (R T : L) (normal : (d.D.f1.map planeMap).eval (planeValue s) / planeMap (d.D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨
+    FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
     TangentCeiling f :=
   (Classical.em (TangentCeiling f)).elim Or.inr
     (fun many => Or.inl (payment_of_large_tangent_charge f hq window S P Az native d clean s p0 R T normal many))
@@ -180,7 +194,7 @@ theorem payment_or_ceiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
 theorem native_ceiling {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (small : TangentCeiling f) :
-    6*d.D.n0+3*(d.D.n1-(B6407NativePlace.nativeFiniteOneSites d.D).card)≤23699 := by
+    6*d.D.n0+3*(d.D.n1-(B6407NativePlace.nativeFiniteOneSites d.D).card)≤26394 := by
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   obtain ⟨n0,n1,_,_⟩ := B6407GateOrdinary.same_counts d cap
   rw [n0,n1,(B6407NativePlace.native_representative_marker_sites d).1]

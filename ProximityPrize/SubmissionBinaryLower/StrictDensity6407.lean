@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6407DensityPacket
-import ProximityPrize.SubmissionBinaryLower.Conditional6407
+import ProximityPrize.SubmissionBinaryLower.HardFactorResidual6407
+import ProximityPrize.SubmissionBinaryLower.HardScalarResidual6407
+import ProximityPrize.SubmissionBinaryLower.ScalarLift
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407Density

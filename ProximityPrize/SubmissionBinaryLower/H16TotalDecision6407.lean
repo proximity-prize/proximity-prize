@@ -31,15 +31,15 @@ theorem either_payment_or_failed_with_reserve {u₀ u₁ : I→K} {q : ℕ} (hq 
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
     (z : K) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-2000000000*q) ∨ Failed f := by
+    FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-2000000000*q) ∨ Failed f := by
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   have hi : f.WF≤5540540 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card≤10999 := by
-    change count f.k 3≤10999
+  have n3 : (three f).card≤12258 := by
+    change count f.k 3≤12258
     rw [←(same_counts d cap).2.2.2]
     exact low.n3Cap
   exact pay_or_fail (pay:=FamilyPayment u₀ u₁ q S P Az
-    (available f-500000000*q-escapeReserve q-2000000000*q)) (fails:=Failed f)
-    (fun ok => payment_with_denominator_reserve hq f window.height.le cap hi n3 S P Az native gap (surplus_of_passes hq f window d low ok))
+    (5000000000000000000*q-500000000*q-escapeReserve q-2000000000*q)) (fails:=Failed f)
+    (fun ok => payment_with_denominator_reserve hq f (window.height.le.trans (by omega)) cap hi n3 S P Az native gap (surplus_of_passes hq f window d low ok))
 
 end ProximityPrize.SubmissionBinaryLower.B6407H16Total

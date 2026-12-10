@@ -4,10 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import ProximityPrize.SubmissionBinaryLower.B6401FarkasVerifier
 import ProximityPrize.SubmissionBinaryLower.B6401HybridP64
 import ProximityPrize.SubmissionBinaryLower.B6401IntFarkas
-import ProximityPrize.SubmissionBinaryLower.B6401T4Grid
-import ProximityPrize.SubmissionBinaryLower.B6401CertsT4a
-import ProximityPrize.SubmissionBinaryLower.B6401CertsT4b1
-import ProximityPrize.SubmissionBinaryLower.B6401CertsT4b2
 import ProximityPrize.SubmissionBinaryLower.B6401ResLineOrd
 import Mathlib.Tactic
 
@@ -37,8 +33,7 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401QuotBridge
 
 open Polynomial B6401Params B6401ContactKerD B6401QuotInterp B6401FarkasVerifier
-open B6401HybridP64 B6401IntFarkas B6401T4Rows B6401T4Grid B6401ResLineOrd
-open B6401CertsT4a B6401CertsT4b1 B6401CertsT4b2
+open B6401HybridP64 B6401IntFarkas B6401ResLineOrd
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 
@@ -1019,52 +1014,6 @@ theorem card_le_of_degZ_zero_surplus
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
   simpa [Polynomial.eval_C] using hi
 
-/-! ### Part 5: Kernel-`decide` Verification That No Table 4 `hiG = 1` Bucket Uses `useP64` -/
-
-def binNoP64AtHi1 (bin : T4BinCert) : Bool :=
-  bin.buckets.all fun b => !(b.hiGNum == b.hiGDen) || (!b.cap1.useP64 && !b.cap2.useP64)
-
-theorem t4a_hi1_no_p64 (br : T4ABranch)
-    (hvalid : match br with
-      | .det | .p0Zero => True
-      | .p0 m21Nz _ p0M10D4 q2M21M10 => m21Nz = false → p0M10D4 = true ∧ q2M21M10 = false
-      | .b1c1 _ _ bCase => bCase < 6) :
-    (t4aBins br).all binNoP64AtHi1 = true := by
-  cases br with
-  | det => decide
-  | p0Zero => decide
-  | p0 m21Nz rGt p0M10D4 q2M21M10 =>
-      cases m21Nz <;> cases rGt <;> cases p0M10D4 <;> cases q2M21M10
-      all_goals first | decide | (exfalso; have := hvalid rfl; simp at this)
-  | b1c1 rGt r4g4 bCase =>
-      cases rGt <;> cases r4g4 <;>
-        (rcases (show bCase = 0 ∨ bCase = 1 ∨ bCase = 2 ∨ bCase = 3 ∨ bCase = 4 ∨ bCase = 5 by omega) with
-          rfl | rfl | rfl | rfl | rfl | rfl) <;> decide
-
-theorem t4b1_hi1_no_p64 (br : T4BBranch) (hr : br.rGt = false) (hq1 : br.q1Case < 3) (hode : br.odeCase < 7) :
-    (t4b1Bins br).all binNoP64AtHi1 = true := by
-  rcases br with ⟨rGt, vCan, q1Case, odeCase⟩
-  dsimp only at hr hq1 hode; subst hr
-  cases vCan <;>
-    (rcases (show q1Case = 0 ∨ q1Case = 1 ∨ q1Case = 2 by omega) with rfl | rfl | rfl) <;>
-    (rcases (show odeCase = 0 ∨ odeCase = 1 ∨ odeCase = 2 ∨ odeCase = 3 ∨ odeCase = 4 ∨ odeCase = 5 ∨ odeCase = 6 by omega) with
-      rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;> decide
-
-theorem t4b2_hi1_no_p64 (br : T4BBranch) (hr : br.rGt = true) (hq1 : br.q1Case < 3) (hode : br.odeCase < 7) :
-    (t4b2Bins br).all binNoP64AtHi1 = true := by
-  rcases br with ⟨rGt, vCan, q1Case, odeCase⟩
-  dsimp only at hr hq1 hode; subst hr
-  cases vCan <;>
-    (rcases (show q1Case = 0 ∨ q1Case = 1 ∨ q1Case = 2 by omega) with rfl | rfl | rfl) <;>
-    (rcases (show odeCase = 0 ∨ odeCase = 1 ∨ odeCase = 2 ∨ odeCase = 3 ∨ odeCase = 4 ∨ odeCase = 5 ∨ odeCase = 6 by omega) with
-      rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;> decide
-
-lemma no_p64_of_binNoP64AtHi1 {bin : T4BinCert} (h : binNoP64AtHi1 bin = true)
-    {b : T4BucketCert} (hb : b ∈ bin.buckets) (hhi : b.hiGNum = b.hiGDen) :
-    b.cap1.useP64 = false ∧ b.cap2.useP64 = false := by
-  have hb' := List.all_eq_true.mp h b hb
-  simp only [hhi, beq_self_eq_true, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true'] at hb'
-  exact hb'
 
 end B6401QuotBridge
 end ProximityPrize.SubmissionBinaryLower

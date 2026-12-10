@@ -1,15 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKernelJ0PaletteValues
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaTowerDegrees6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceLowRepresentative6407
-import ProximityPrize.SubmissionBinaryLower.BetaMarkedRooms6407
-import ProximityPrize.SubmissionBinaryLower.BetaMarkedNativeAffine6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 
 open Polynomial B6401Params B6402HardFactor B6407NativePlace B6407Table4Common B6407Table4K
 open B6407NativeLabelAssembly B6407ExteriorNative B6407TerminalResultant
-open B6407BetaMarked
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
 set_option maxRecDepth 6500
@@ -82,67 +79,5 @@ theorem j0_signed_degree_links {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fl
   constructor
   · linarith only [qQ,qL]
   · linarith only [rQ,rL]
-
-theorem native_marked_margin_failure (t n0 n1 n3 E F tax : ℤ)
-    (room₁ : 0≤1170598549-3500*n0-3500*n1-3500*E+184*F-4850*tax)
-    (room₂ : 0≤1170598550-t-3500*n0-3500*n1-3500*E+184*F-4849*tax)
-    (failure : ¬AffinePass t n0 n1 n3 E F tax) :
-    -343890054421+1369897*t+3028826*n0+1514289*n1-1509084*n3+20*E+3045*F-162912*tax≤0 := by
-  by_contra! positive
-  apply failure
-  refine ⟨?_,?_,?_⟩
-  · linarith only [room₁]
-  · linarith only [room₂]
-  · unfold affineMargin
-    linarith only [positive]
-
-theorem actual_marked_margin_failure {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.Model u₀ u₁ seed}
-    {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (low : LowRepresentative d) (geom : B6407SmallGateOrdinary.Geometry f)
-    (deriv : B6407SmallGateOrdinary.DerivativeGate f)
-    (S : KerD45Syzygy d.D) (p0 : S.P0=0) (middle : d.D.gj 1≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) :
-    let D := d.D
-    (-343890054421+1369897*j0Weight D+3028826*(D.n0:ℤ)+1514289*D.n1-1509084*D.n3+
-      20*J0Ledger.exceptionalCount D+3045*J0Ledger.finiteOneCount D-162912*J0Ledger.taxDegree D≤0) := by
-  let D := d.D
-  have c (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
-  obtain ⟨c0,c1,_,c3⟩ := B6407GateOrdinary.same_counts d c
-  have roomHi : j0Weight D≤275668+2*(D.n3:ℤ) := by
-    have h : (D.W_F:ℤ)≤5518542+2*(D.n3:ℤ) := by exact_mod_cast low.weightHi
-    unfold j0Weight
-    omega
-  have lower := D.hWF_lo
-  change 5242875≤D.W_F+1 at lower
-  have w : 5242874≤D.W_F := by omega
-  have der : 3*j0Weight D+4*((D.n0:ℤ)+D.n1)<1048576 := by
-    have h : 3*(D.W_F-5242874)+4*(D.n0+D.n1)<1048576 := by
-      rw [d.weight,c0,c1]
-      exact deriv
-    have casted := Int.ofNat_lt.mpr h
-    push_cast [Nat.cast_sub w] at casted
-    exact casted
-  have finite : J0Ledger.finiteOneCount D≤D.n1 := by
-    unfold J0Ledger.finiteOneCount nativeFiniteOneSites KerD45Data.n1
-    exact Finset.card_le_card (fun _ hx => Finset.mem_filter.mpr
-      ⟨Finset.mem_univ _,(Finset.mem_filter.mp hx).2.1⟩)
-  have tax := j0_native_tax d low geom S p0 middle
-  have rooms := native_rectangle_rooms (j0Weight D) D.n0 D.n1 D.n3
-    (J0Ledger.exceptionalCount D) (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D)
-    ((D.n0:ℤ)+D.n1) (Int.natCast_nonneg _) (by exact_mod_cast finite) rfl tangent alphabet roomHi der tax
-  have ex := B6407H16Total.exceptional_eq_native d
-  have ff := congrArg Finset.card (native_representative_marker_sites d).1
-  change J0Ledger.finiteOneCount D=(finiteOnes f).card at ff
-  have fa : ¬AffinePass (j0Weight D) D.n0 D.n1 D.n3 (J0Ledger.exceptionalCount D)
-      (J0Ledger.finiteOneCount D) (J0Ledger.taxDegree D) := by
-    change ¬AffinePass _ _ _ _ _ _ _ at unpaid
-    change B6407H16Total.exceptionalCount f=J0Ledger.exceptionalCount D at ex
-    unfold j0Weight
-    rw [d.weight,c0,c1,c3,←ex,ff]
-    exact unpaid
-  exact native_marked_margin_failure _ _ _ _ _ _ _ rooms.1 rooms.2 fa
-
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes

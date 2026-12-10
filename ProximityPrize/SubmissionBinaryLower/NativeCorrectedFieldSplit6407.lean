@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NativeCorrectedZeroMiddle6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelNonzeroSquarePhysical
-import ProximityPrize.SubmissionBinaryLower.NativePureRegularDispatch6407
+import ProximityPrize.SubmissionBinaryLower.BetaKernel6409Bridge
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
@@ -26,6 +26,7 @@ local notation "I" => BinaryIRSProfile.Index
 def CorrectedCoverageAfterFieldSplit : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433613) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
@@ -42,32 +43,33 @@ def CorrectedCoverageAfterFieldSplit : Prop :=
             (denominator (d.D.gj 2)).natDegree=den.natDegree) →
           LowerJetsStable f z → MiddleStable f z →
           (¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) →
-          (s.P0 ≠ 0 → rationalDerivative (nativeBetaCoefficient d.D)≠0 → FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨
+          (¬B6409H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) →
+          (s.P0 ≠ 0 → rationalDerivative (nativeBetaCoefficient d.D)≠0 → FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             NonzeroSupportedRealization s) ∧
           (s.P0 = 0 → d.D.gj 1≠0 →
             ∀ p Q r : K[X], Q≠0 → p^2=(d.D.gj 2*d.D.gj 0).derivative →
             Q^2=(d.D.gj 2*d.D.gj 1).derivative → r^2=(d.D.gj 1*d.D.gj 0).derivative →
             NativeFlatBetaData s p Q r →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤23699 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤65399 →
-            marginAt f den.natDegree (seedDegree den)≤0 → ¬AffinePassFor f den.natDegree →
-            FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) ∨
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤26394 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤73547 →
+            ¬B6409BetaMarked.Long.AffinePassFor f den.natDegree true →
+            FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
 
 theorem coverage_after_field_split (core : CorrectedCoverageAfterFieldSplit) : CorrectedCoverageAfterZeroMiddle := by
-  intro u₀ u₁ q hq f window gates derivativeGate S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle unpaid
-  have h := core hq f window gates derivativeGate S P Az native gap density z hz d low s
-    R T normal wronskians den red stable clean middle unpaid
+  intro u₀ u₁ q hq f window gates derivativeGate plane6409 S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle unpaid unpaid6409
+  have h := core hq f window gates derivativeGate plane6409 S P Az native gap density z hz d low s
+    R T normal wronskians den red stable clean middle unpaid unpaid6409
   refine ⟨?_,?_⟩
   · intro p0
     by_cases square : rationalDerivative (nativeBetaCoefficient d.D)=0
-    · exact (BetaKernel.Table.nonzeroSquare.native_nonzero_square_excluded d low window gates s p0 square unpaid).elim
+    · exact (BetaKernel.Table.nonzeroSquare.native_nonzero_square_excluded d low window gates plane6409 s p0 square unpaid).elim
     · exact h.1 p0 square
-  · intro p0 bn nonpure tan marks trueMargin affine
+  · intro p0 bn nonpure tan marks affine
     obtain paid | ⟨p,Q,r,qn,p2,q2,r2,⟨flat⟩⟩ :=
-      pure_regular_payment_or_flat_beta hq f window gates derivativeGate S P Az native gap d low s p0 bn den red (stable z hz d) unpaid
+      BetaKernel6409.PureRegular.pure_regular_payment_or_flat_beta_6409 hq f window gates derivativeGate plane6409 S P Az native gap d low s p0 bn den red (stable z hz d) unpaid
     · exact Or.inl paid
-    · exact h.2 p0 bn p Q r qn p2 q2 r2 flat tan marks trueMargin affine
+    · exact h.2 p0 bn p Q r qn p2 q2 r2 flat tan marks affine
 
 theorem protocol_of_corrected_field_split (core : CorrectedCoverageAfterFieldSplit) :
     B6407LabelAlphabet.RemainingLabels :=

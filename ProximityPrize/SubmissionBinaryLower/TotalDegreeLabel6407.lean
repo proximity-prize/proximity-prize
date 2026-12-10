@@ -160,8 +160,8 @@ theorem labels_of_covered {u₀ u₁ : I→K} {q : ℕ}
 
 def RemainingLabels : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
-    5242874≤f.WF → f.WF<5872020 → wYZ q f.F≤1902 → mixed q f.F<106*q →
-    B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f → ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<33000 → ¬B6407RectangularLabel.CappedRegular f → ¬Covered f →
+    5242874≤f.WF → f.WF≤5540540 → wYZ q f.F≤1902 → mixed q f.F<40*q →
+    B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f → ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<36774 → ¬B6407RectangularLabel.CappedRegular f → ¬Covered f →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
       (∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) →
@@ -175,7 +175,7 @@ def RemainingLabels : Prop :=
 theorem labels_reduction (rest : RemainingLabels) : B6407RectangularLabel.RemainingLabels := by
   intro u₀ u₁ q hq f lo hi seed' height outside stationary spatial charge notSquare S P Az deg van many agree bad gap dense
   by_cases kind : Covered f
-  · exact labels_of_covered hq f height kind S P Az deg van many agree bad
+  · exact labels_of_covered hq f (height.trans (by omega)) kind S P Az deg van many agree bad
   · exact rest hq f lo hi seed' height outside stationary spatial charge notSquare kind
       S P Az deg van many agree bad gap dense
 

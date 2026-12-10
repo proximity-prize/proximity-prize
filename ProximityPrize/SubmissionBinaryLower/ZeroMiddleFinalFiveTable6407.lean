@@ -14,9 +14,8 @@ structure TableCommon (x : Fin 21→ℚ) : Prop where
   h13 : (((0 : ℚ) + ((-(1 : ℚ)) * (x (0 : Fin 21))) + ((1 : ℚ) * (x (5 : Fin 21)))) ≤ (0 : ℚ))
   h14 : (((0 : ℚ) + ((-(1 : ℚ)) * (x (1 : Fin 21))) + ((1 : ℚ) * (x (6 : Fin 21)))) ≤ (0 : ℚ))
   h15 : (((0 : ℚ) + ((-(1 : ℚ)) * (x (3 : Fin 21))) + ((1 : ℚ) * (x (8 : Fin 21)))) ≤ (0 : ℚ))
-  h16 : (((0 : ℚ) + ((-(1048576 : ℚ)) * (x (0 : Fin 21))) + ((1048576 : ℚ) * (x (1 : Fin 21))) + ((3145728 : ℚ) * (x (2 : Fin 21))) + ((-(1048576 : ℚ)) * (x (3 : Fin 21))) + ((-(4194304 : ℚ)) * (x (4 : Fin 21))) + ((1048576 : ℚ) * (x (10 : Fin 21))) + ((-(5242880 : ℚ)) * (x (14 : Fin 21))) + ((-(8388608 : ℚ)) * (x (15 : Fin 21))) + ((-(3145728 : ℚ)) * (x (16 : Fin 21))) + ((-(1048576 : ℚ)) * (x (17 : Fin 21)))) ≤ (15 : ℚ))
   h17 : (((0 : ℚ) + ((-(1048576 : ℚ)) * (x (10 : Fin 21))) + ((8388608 : ℚ) * (x (11 : Fin 21))) + ((1048576 : ℚ) * (x (17 : Fin 21))) + ((-(4194304 : ℚ)) * (x (20 : Fin 21)))) ≤ (-(10485745 : ℚ)))
-  h18 : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ)))
+  h18 : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482188 : ℚ)))
   h19 : (((0 : ℚ) + ((1 : ℚ) * (x (2 : Fin 21))) + ((3 : ℚ) * (x (3 : Fin 21))) + ((2 : ℚ) * (x (4 : Fin 21))) + ((-(1 : ℚ)) * (x (11 : Fin 21))) + ((1 : ℚ) * (x (14 : Fin 21))) + ((1 : ℚ) * (x (15 : Fin 21))) + ((1 : ℚ) * (x (16 : Fin 21)))) ≤ (0 : ℚ))
   h20 : (((0 : ℚ) + ((1048576 : ℚ) * (x (10 : Fin 21))) + ((-(524288 : ℚ)) * (x (20 : Fin 21)))) ≤ (-(2621425 : ℚ)))
 private def projected2_12 : SparseRow := ⟨[(0,-8388608), (1,-8388608), (2,-8388608), (3,-8388608)], -1, 1⟩
@@ -79,12 +78,12 @@ theorem native2_17 (x : Fin 21 → ℚ)
   norm_num [projected2_17, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected2_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
+private def projected2_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482188, 2097152⟩
 private theorem checked2_18 : checkPick (rows false false 2) projected2_18 (0,4) = true := by decide +kernel
 theorem native2_18 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 2).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 2).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482188 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked2_18
   norm_num [projected2_18, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -169,12 +168,12 @@ theorem native8_17 (x : Fin 21 → ℚ)
   norm_num [projected8_17, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected8_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
+private def projected8_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482188, 2097152⟩
 private theorem checked8_18 : checkPick (rows false true 2) projected8_18 (0,4) = true := by decide +kernel
 theorem native8_18 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 2).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 2).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482188 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked8_18
   norm_num [projected8_18, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -259,12 +258,12 @@ theorem native14_17 (x : Fin 21 → ℚ)
   norm_num [projected14_17, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected14_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
+private def projected14_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482188, 2097152⟩
 private theorem checked14_18 : checkPick (rows true false 2) projected14_18 (0,4) = true := by decide +kernel
 theorem native14_18 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 2).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 2).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482188 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked14_18
   norm_num [projected14_18, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -349,12 +348,12 @@ theorem native18_17 (x : Fin 21 → ℚ)
   norm_num [projected18_17, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected18_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
+private def projected18_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482188, 2097152⟩
 private theorem checked18_18 : checkPick (rows true true 0) projected18_18 (0,4) = true := by decide +kernel
 theorem native18_18 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 0).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482188 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked18_18
   norm_num [projected18_18, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -439,12 +438,12 @@ theorem native20_17 (x : Fin 21 → ℚ)
   norm_num [projected20_17, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projected20_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482269, 2097152⟩
+private def projected20_18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1482188, 2097152⟩
 private theorem checked20_18 : checkPick (rows true true 2) projected20_18 (0,4) = true := by decide +kernel
 theorem native20_18 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 2).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 2).2.toList, RowSatEq x r) :
-    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482269 : ℚ))) := by
+    (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1482188 : ℚ))) := by
   have sat := checkPick_sound x _ ub eq _ _ checked20_18
   norm_num [projected20_18, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -474,35 +473,35 @@ private theorem assemble2 {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S
   have upper := w.upper
   have equal := w.equal
   rw [ha,hb,hc] at upper equal
-  exact ⟨native2_12 _ upper equal, native2_13 _ upper equal, native2_14 _ upper equal, native2_15 _ upper equal, native2_16 _ upper equal, native2_17 _ upper equal, native2_18 _ upper equal, native2_19 _ upper equal, native2_20 _ upper equal⟩
+  exact ⟨native2_12 _ upper equal, native2_13 _ upper equal, native2_14 _ upper equal, native2_15 _ upper equal, native2_17 _ upper equal, native2_18 _ upper equal, native2_19 _ upper equal, native2_20 _ upper equal⟩
 
 private theorem assemble8 {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S)
     (ha : w.rGt=false) (hb : w.r4g4=true) (hc : w.bCase=2) : TableCommon w.point := by
   have upper := w.upper
   have equal := w.equal
   rw [ha,hb,hc] at upper equal
-  exact ⟨native8_12 _ upper equal, native8_13 _ upper equal, native8_14 _ upper equal, native8_15 _ upper equal, native8_16 _ upper equal, native8_17 _ upper equal, native8_18 _ upper equal, native8_19 _ upper equal, native8_20 _ upper equal⟩
+  exact ⟨native8_12 _ upper equal, native8_13 _ upper equal, native8_14 _ upper equal, native8_15 _ upper equal, native8_17 _ upper equal, native8_18 _ upper equal, native8_19 _ upper equal, native8_20 _ upper equal⟩
 
 private theorem assemble14 {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S)
     (ha : w.rGt=true) (hb : w.r4g4=false) (hc : w.bCase=2) : TableCommon w.point := by
   have upper := w.upper
   have equal := w.equal
   rw [ha,hb,hc] at upper equal
-  exact ⟨native14_12 _ upper equal, native14_13 _ upper equal, native14_14 _ upper equal, native14_15 _ upper equal, native14_16 _ upper equal, native14_17 _ upper equal, native14_18 _ upper equal, native14_19 _ upper equal, native14_20 _ upper equal⟩
+  exact ⟨native14_12 _ upper equal, native14_13 _ upper equal, native14_14 _ upper equal, native14_15 _ upper equal, native14_17 _ upper equal, native14_18 _ upper equal, native14_19 _ upper equal, native14_20 _ upper equal⟩
 
 private theorem assemble18 {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S)
     (ha : w.rGt=true) (hb : w.r4g4=true) (hc : w.bCase=0) : TableCommon w.point := by
   have upper := w.upper
   have equal := w.equal
   rw [ha,hb,hc] at upper equal
-  exact ⟨native18_12 _ upper equal, native18_13 _ upper equal, native18_14 _ upper equal, native18_15 _ upper equal, native18_16 _ upper equal, native18_17 _ upper equal, native18_18 _ upper equal, native18_19 _ upper equal, native18_20 _ upper equal⟩
+  exact ⟨native18_12 _ upper equal, native18_13 _ upper equal, native18_14 _ upper equal, native18_15 _ upper equal, native18_17 _ upper equal, native18_18 _ upper equal, native18_19 _ upper equal, native18_20 _ upper equal⟩
 
 private theorem assemble20 {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S)
     (ha : w.rGt=true) (hb : w.r4g4=true) (hc : w.bCase=2) : TableCommon w.point := by
   have upper := w.upper
   have equal := w.equal
   rw [ha,hb,hc] at upper equal
-  exact ⟨native20_12 _ upper equal, native20_13 _ upper equal, native20_14 _ upper equal, native20_15 _ upper equal, native20_16 _ upper equal, native20_17 _ upper equal, native20_18 _ upper equal, native20_19 _ upper equal, native20_20 _ upper equal⟩
+  exact ⟨native20_12 _ upper equal, native20_13 _ upper equal, native20_14 _ upper equal, native20_15 _ upper equal, native20_17 _ upper equal, native20_18 _ upper equal, native20_19 _ upper equal, native20_20 _ upper equal⟩
 
 theorem table_common {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S)
     (remaining : Remaining w) : TableCommon w.point := by

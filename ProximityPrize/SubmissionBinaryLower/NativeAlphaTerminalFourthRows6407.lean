@@ -34,7 +34,7 @@ noncomputable def terminalContactOrder (data : A.TerminalData B r) (z : L) : ℤ
 
 structure TerminalFourthPlaceRows (data : A.TerminalData B r) : Prop where
   denominator : ∀ z : L, 2*max 0 (-ord z (ext (A.terminalV B)))-2*ord z (ext (A.terminalD B))+
-    ord z (ext (terminalCost s p q r))≤6*squarePolarAllowance D z-orderOneCredit D z-4*alphaThreeCredit D z
+    ord z (ext (terminalCost s p q r))≤6*squarePolarAllowance D z-orderOneCredit D z-5*alphaThreeCredit D z
   active_root : ∀ z : L, 0<terminalExcess A B z → 0<ord z (ext (planeMap (A.secondG B)))
   contact : ∀ z : L, 0<terminalExcess A B z →
     terminalExcess A B z-1-squarePolarAllowance D z≤

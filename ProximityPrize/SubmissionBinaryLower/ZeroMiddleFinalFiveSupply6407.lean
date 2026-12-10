@@ -51,24 +51,45 @@ private theorem tax_bounds {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
   · exact_mod_cast (show 3*(tax d.D:ℤ)≤(d.D.gj 2).natDegree+2*(d.D.n0+d.D.n3+
       ((d.D.W_F:ℤ)-1048574-d.D.a1-3*d.D.a2-5*d.D.a3)+finiteOnes d.D) by unfold tax finiteOnes; linarith only [h.1])
 
+private theorem h16_of_witness {D : KerD45Data} {s : KerD45Syzygy D}
+    (w : Witness D s) (rem : Remaining w) :
+    (((0 : ℚ) + ((-(1048576 : ℚ)) * (w.point (0:Fin 21))) + ((2097152 : ℚ) * (w.point (1:Fin 21))) +
+      ((3145728 : ℚ) * (w.point (2:Fin 21))) + ((-(1048576 : ℚ)) * (w.point (3:Fin 21))) +
+      ((-(4194304 : ℚ)) * (w.point (4:Fin 21))) + ((1048576 : ℚ) * (w.point (10:Fin 21))) +
+      ((-(6291456 : ℚ)) * (w.point (14:Fin 21))) + ((-(8388608 : ℚ)) * (w.point (15:Fin 21))) +
+      ((-(3145728 : ℚ)) * (w.point (16:Fin 21))) + ((-(1048576 : ℚ)) * (w.point (17:Fin 21))) +
+      ((1048576 : ℚ) * (w.point (18:Fin 21)))) ≤ (15 : ℚ)) := by
+  have hb : w.bCase.val = 0 ∨ w.bCase.val = 2 ∨ w.bCase.val = 4 := by
+    rcases rem with ⟨_, _, hc⟩ | ⟨_, _, hc⟩ | ⟨_, _, hc⟩ | ⟨_, _, hc⟩ | ⟨_, _, hc⟩ <;> simp [hc]
+  have hZ := w.h16Strong hb
+  have hQ : ((D.gj 2).natDegree : ℚ) - (s.H1.natDegree : ℚ) + 2 * (D.n1 : ℚ) + 3 * (D.n2 : ℚ) - (D.n3 : ℚ) -
+      4 * (D.nt : ℚ) - (D.n0 : ℚ) - 6 * (w.e1 : ℚ) - 8 * (w.e2 : ℚ) - 3 * (w.erem : ℚ) +
+      (s.D1.natDegree : ℚ) ≤ 0 := by exact_mod_cast hZ
+  have h0 := w.n0; have h1 := w.n1; have h2 := w.n2; have h3 := w.n3; have h4 := w.nt
+  have h10 := w.leading; have h14 := w.fit1; have h15 := w.fit2; have h16 := w.fitRemainder
+  have h17 := w.H1; have h18 := w.D1
+  simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at h0 h1 h2 h3 h4 h10 h14 h15 h16 h17 h18
+  linarith only [hQ, h0, h1, h2, h3, h4, h10, h14, h15, h16, h17, h18]
+
 theorem common_of_witness {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (geom : B6407SmallGateOrdinary.Geometry f) (middle : d.D.gj 1=0)
     (s : KerD45Syzygy d.D) (w : Witness d.D s) (rem : Remaining w)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤23699)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤65399) :
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤26394)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤73547) :
     Common (physicalProfile d.D) w.point := by
   have table := table_common w rem
   have g := actual_gap low
   obtain ⟨t₁,t₂⟩ := tax_bounds d low geom middle
   have finLe := finiteOnes_le d.D
-  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤23699 := by
-    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤23699 := by exact_mod_cast tangent
+  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤26394 := by
+    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤26394 := by exact_mod_cast tangent
     push_cast [Nat.cast_sub finLe] at t
     exact_mod_cast t
   refine ⟨?_,?_,?_,?_,?_,rfl,?_,?_,?_,?_,?_,?_,
-    table.h12,table.h13,table.h14,table.h15,table.h16,table.h17,table.h18,table.h19,table.h20,
-    ?_,?_,?_,?_,?_,w.nonnegative 14,w.nonnegative 16,w.nonnegative 3,w.nonnegative 4,w.nonnegative 5,w.nonnegative 8⟩
+    table.h12,table.h13,table.h14,table.h15,h16_of_witness w rem,table.h17,table.h18,table.h19,table.h20,
+    ?_,?_,?_,?_,?_,w.nonnegative 14,w.nonnegative 16,w.nonnegative 3,w.nonnegative 4,w.nonnegative 5,w.nonnegative 8,
+    w.nonnegative 18,?_,Nat.cast_nonneg _⟩
   · exact Nat.cast_nonneg _
   · exact Nat.cast_nonneg _
   · exact Nat.cast_nonneg _
@@ -78,7 +99,7 @@ theorem common_of_witness {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
       (show (d.D.W_F:ℚ)≤(5518542+2*d.D.n3:ℕ) by exact_mod_cast low.weightHi)
   · dsimp [physicalProfile]
     linarith only [tan]
-  · have h : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤65399 := by exact_mod_cast alphabet
+  · have h : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤73547 := by exact_mod_cast alphabet
     dsimp [physicalProfile]
     linarith only [h]
   · have ld := actual_leading d.D
@@ -112,6 +133,12 @@ theorem common_of_witness {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
   · rw [w.weight]
     simp only [physicalProfile,show wY=1048575 from rfl,Nat.cast_ofNat]
     ring
+  · have hb : (finiteOnes d.D : ℚ) ≤ (w.e1 : ℚ) + w.erem + s.D1.natDegree := by
+      exact_mod_cast finiteOnes_le_e1_erem_D1 w
+    have h14 := w.fit1; have h16 := w.fitRemainder; have h18 := w.D1
+    simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at h14 h16 h18
+    dsimp [physicalProfile]
+    linarith only [hb, h14, h16, h18]
 
 private theorem nonneg_int {a : ℤ} (h : 0≤(a:ℚ)) : 0≤a := by exact_mod_cast h
 private theorem pos_int {a : ℤ} (h : 0<(a:ℚ)) : 0<a := by exact_mod_cast h
@@ -128,21 +155,47 @@ theorem fail13 (a : Profile) (h : ¬LowerPass false a) : Failure13 (rationalize 
   refine ⟨?_,?_,?_⟩
   · apply nonneg_int
     unfold lowerRoomSource
+    simp only [Bool.false_eq_true, ↓reduceIte]
     push_cast
     simp only [rationalize] at s
     linarith only [s]
   · apply nonneg_int
     unfold lowerRoomCofactor
+    simp only [Bool.false_eq_true, ↓reduceIte]
     push_cast
     simp only [rationalize] at c
     linarith only [c]
   · apply pos_int
     unfold lowerMargin
+    simp only [Bool.false_eq_true, ↓reduceIte]
     push_cast
     simp only [rationalize] at m
     linarith only [m]
 
-theorem fail16 (a : Profile) (h : ¬LowerPass true a) : Failure16 (rationalize a) :=
-  fail13 a h
+theorem fail16 (a : Profile) (h : ¬LowerPass true a) : Failure16 (rationalize a) := by
+  by_contra no
+  unfold Failure16 at no
+  push_neg at no
+  apply h
+  obtain ⟨s,c,m⟩ := no
+  refine ⟨?_,?_,?_⟩
+  · apply nonneg_int
+    unfold lowerRoomSource
+    simp only [Bool.false_eq_true, ↓reduceIte]
+    push_cast
+    simp only [rationalize] at s
+    linarith only [s]
+  · apply nonneg_int
+    unfold lowerRoomCofactor
+    simp only [Bool.false_eq_true, ↓reduceIte]
+    push_cast
+    simp only [rationalize] at c
+    linarith only [c]
+  · apply pos_int
+    unfold lowerMargin
+    simp only [Bool.false_eq_true, ↓reduceIte]
+    push_cast
+    simp only [rationalize] at m
+    linarith only [m]
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive

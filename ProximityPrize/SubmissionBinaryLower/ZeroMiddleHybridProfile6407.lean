@@ -59,7 +59,7 @@ noncomputable def tailPower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q
   if f.k i=1 then 1 else 4
 
 noncomputable def spatialCap {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
-  2*(p.base*1482269+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
+  2*(p.base*1482188+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
 
 theorem missed_site {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I)
     (n : missed p f i≠0) : i∈regularSites f ∨ i∈exceptionalSites f := by
@@ -72,8 +72,8 @@ theorem missed_site {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u�
   · exact Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ _,possible,a⟩)
 
 private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
-    (subset : B⊆A) (fit : 1482269≤A.card) (base boost : ℕ) (pos : 0<base) (miss : J→ℕ) :
-    2*(base*1482269+(∑ i,miss i)+boost*B.card)-1 <
+    (subset : B⊆A) (fit : 1482188≤A.card) (base boost : ℕ) (pos : 0<base) (miss : J→ℕ) :
+    2*(base*1482188+(∑ i,miss i)+boost*B.card)-1 <
       ∑ i,if i∈A then 2*(base+miss i+(if i∈B then boost else 0)) else 2*miss i := by
   have h (i : J) :
       (if i∈A then 2*(base+miss i+(if i∈B then boost else 0)) else 2*miss i) =
@@ -86,7 +86,7 @@ private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
   simp only [h,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter,
     Finset.sum_const,Finset.mul_sum,nsmul_eq_mul,Nat.cast_id]
   calc
-    _ < 2*(base*1482269+(∑ i,miss i)+boost*B.card) := by
+    _ < 2*(base*1482188+(∑ i,miss i)+boost*B.card) := by
       apply Nat.sub_lt _ (by decide)
       positivity
     _ ≤ 2*(base*A.card+(∑ i,miss i)+boost*B.card) :=
@@ -104,95 +104,163 @@ theorem native_load {u₀ u₁ : I→K} {q : ℕ} (p : Plan) {f : Model u₀ u�
   unfold spatialCap primary
   simpa only [agree] using root
 
+private theorem sum_ite_card {J : Type} [Fintype J] [DecidableEq J] (s : Finset J) (c : ℕ) :
+    (∑ i : J, if i ∈ s then c else 0) = c * s.card := by
+  classical
+  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter, Finset.sum_const, smul_eq_mul, mul_comm]
+
 theorem missed_sum_r0 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
     (cap : ∀ i,f.k i≤3) :
     (∑ i,missed p f i)=p.b*(regular f).card+p.u*(ex1 f).card+p.v*(ex2 f).card := by
   have pt (i : I) : missed p f i=
       (if i∈regular f then p.b else 0)+(if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0) := by
+    have hreg : i ∈ regular f ↔ f.k i = 2 ∧ ¬exceptional f i := by
+      simp only [regular, Finset.mem_filter, Finset.mem_univ, true_and]
+    have hex1 : i ∈ ex1 f ↔ f.k i = 1 ∧ exceptional f i := by
+      simp only [ex1, Finset.mem_filter, Finset.mem_univ, true_and]
+    have hex2 : i ∈ ex2 f ↔ f.k i = 2 ∧ exceptional f i := by
+      simp only [ex2, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [hreg, hex1, hex2]
     have hk := cap i
-    interval_cases h : f.k i <;> by_cases e : exceptional f i <;>
-      simp [missed,regular,ex1,ex2,hr,h,e]
-  simp only [pt,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter,
-    Finset.sum_const,nsmul_eq_mul,Nat.cast_id]
-  ring
+    by_cases h1 : f.k i = 1
+    · by_cases e : exceptional f i <;> simp [missed, hr, h1, e]
+    · by_cases h2 : f.k i = 2
+      · by_cases e : exceptional f i <;> simp [missed, hr, h1, h2, e]
+      · simp [missed, hr, h1, h2]
+  calc (∑ i, missed p f i)
+      = ∑ i, ((if i ∈ regular f then p.b else 0) + (if i ∈ ex1 f then p.u else 0) + (if i ∈ ex2 f then p.v else 0)) :=
+        Finset.sum_congr rfl fun i _ => pt i
+    _ = (∑ i, if i ∈ regular f then p.b else 0) + (∑ i, if i ∈ ex1 f then p.u else 0) +
+        (∑ i, if i ∈ ex2 f then p.v else 0) := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+    _ = p.b * (regular f).card + p.u * (ex1 f).card + p.v * (ex2 f).card := by
+        rw [sum_ite_card, sum_ite_card, sum_ite_card]
 
 theorem primary_r0_eq {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (hr : p.r=0) (hb : p.boost=0)
     (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) (i : I) :
     primary p f i=p.base+(if i∈regular f then p.b else 0)+(if i∈three f then p.b else 0)+
       ((if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)) := by
-  have hk := cap i
-  interval_cases h : f.k i <;> by_cases e : exceptional f i <;>
-    simp [primary,missed,regular,three,ex1,ex2,hr,hb,h,e] <;> omega
+  have hreg : i ∈ regular f ↔ f.k i = 2 ∧ ¬exceptional f i := by
+    simp only [regular, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hthr : i ∈ three f ↔ f.k i = 3 := by
+    simp only [three, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hex1 : i ∈ ex1 f ↔ f.k i = 1 ∧ exceptional f i := by
+    simp only [ex1, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hex2 : i ∈ ex2 f ↔ f.k i = 2 ∧ exceptional f i := by
+    simp only [ex2, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [hreg, hthr, hex1, hex2]
+  by_cases h1 : f.k i = 1
+  · by_cases e : exceptional f i <;> simp [primary, missed, hr, hb, h1, e, Nat.add_assoc]
+  · by_cases h2 : f.k i = 2
+    · by_cases e : exceptional f i <;> simp [primary, missed, hr, hb, h1, h2, e, Nat.add_assoc]
+    · by_cases h3 : f.k i = 3 <;> simp [primary, missed, hr, hb, h1, h2, h3, Nat.add_assoc]
 
-private theorem order_at_zm (k r t e l : ℕ) (hk : k≤3)
-    (eq : resultantOrder (8520+r+t+e) k 2760≤l+2*r) :
-    (2*8520:ℤ)+2*t+2760*(2*(k:ℤ)-1)≤l := by
+private theorem order_at_zm (base s k r t e l : ℕ) (hk : k≤3)
+    (eq : resultantOrder (base+r+t+e) k s≤l+2*r) :
+    (2*(base:ℤ))+2*t+(s:ℤ)*(2*(k:ℤ)-1)≤l := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
+private theorem sum_ite_inter_card {J : Type} [DecidableEq J] (A B : Finset J) (hBA : B ⊆ A) (c : ℤ) :
+    (∑ i ∈ A, if i ∈ B then c else 0) = c * (B.card : ℤ) := by
+  classical
+  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr hBA,
+    Finset.sum_const, nsmul_eq_mul, mul_comm]
+
 theorem order_sum_zm {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
-    (hbase : p.base=8520) (hs : p.s=2760) (hbb : p.b=1080) (hboost : p.boost=0) (hr : p.r=0)
+    (hboost : p.boost=0) (hr : p.r=0)
     {f : Model u₀ u₁ q} {z : K} {P : K[X]} {Az : Finset I}
     (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3) (L : I→ℕ)
-    (low : ∀ i,resultantOrder (primary p f i) (f.k i) p.s≤L i+(if i∈regular f then 2*1080 else 0)) :
-    (2*8520:ℤ)*Az.card+2*1080*(three f).card+2760*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤∑ i∈Az,(L i:ℤ) := by
-  classical
+    (low : ∀ i,resultantOrder (primary p f i) (f.k i) p.s≤L i+(if i∈regular f then 2*p.b else 0)) :
+    (2*(p.base:ℤ))*Az.card+2*(p.b:ℤ)*(three f).card+(p.s:ℤ)*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤∑ i∈Az,(L i:ℤ) := by
   have site (i : I) :
-      (2*8520:ℤ)+(if i∈three f then (2*1080:ℤ) else 0)+2760*(2*(f.k i:ℤ)-1)≤L i := by
+      (2*(p.base:ℤ))+(if i∈three f then (2*(p.b:ℤ)) else 0)+(p.s:ℤ)*(2*(f.k i:ℤ)-1)≤L i := by
     have li := low i
-    rw [primary_r0_eq p hr hboost f cap i,hbase,hbb,hs] at li
-    have h := order_at_zm (f.k i) (if i∈regular f then 1080 else 0)
-      (if i∈three f then 1080 else 0)
+    rw [primary_r0_eq p hr hboost f cap i] at li
+    have h := order_at_zm p.base p.s (f.k i) (if i∈regular f then p.b else 0)
+      (if i∈three f then p.b else 0)
       ((if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)) (L i) (cap i)
       (by simpa only [mul_ite,mul_zero] using li)
     push_cast at h
-    norm_num [mul_ite,mul_zero] at h ⊢
-    exact h
+    simpa only [mul_ite,mul_zero] using h
   have h := Finset.sum_le_sum (s:=Az) (fun i _ => site i)
-  rw [Finset.sum_add_distrib,Finset.sum_add_distrib] at h
-  rw [←Finset.sum_filter,Finset.filter_mem_eq_inter,
-    Finset.inter_eq_right.mpr (B6407BetaMarked.all_three_fits d),
-    Finset.sum_const,Finset.sum_const,←Finset.mul_sum] at h
-  simpa only [nsmul_eq_mul,mul_comm] using h
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
+    sum_ite_inter_card Az (three f) (B6407BetaMarked.all_three_fits d) (2*(p.b:ℤ)),
+    ← Finset.mul_sum] at h
+  linarith only [h]
+
+private theorem cleaned_weight_zm_aux (W base s b reg n3 WF Wcap : ℕ)
+    (hpos : 1≤2*(base*1482188)) (hwf : WF≤5540540) (hn3 : n3≤12257)
+    (raw : W+2*b*reg≤2*(base*1482188+b*reg+b*n3)-1+s*(WF-1048574))
+    (hcap : 2*(base*1482188+b*12257)-1+s*(5540540-1048574)≤Wcap) : W≤Wcap := by
+  have h1 : b*n3≤b*12257 := Nat.mul_le_mul_left b hn3
+  have h2 : s*(WF-1048574)≤s*(5540540-1048574) := Nat.mul_le_mul_left s (Nat.sub_le_sub_right hwf _)
+  have hpos' : 1 ≤ 2*(base*1482188+b*n3) := hpos.trans (Nat.mul_le_mul_left 2 (Nat.le_add_right _ _))
+  have h3 : 2*(base*1482188+b*reg+b*n3)-1 = 2*(base*1482188+b*n3)-1 + 2*b*reg := by
+    have eq : 2*(base*1482188+b*reg+b*n3) = 2*(base*1482188+b*n3) + 2*b*reg := by ring
+    rw [eq, Nat.sub_add_comm hpos']
+  have h4 : W + 2*b*reg ≤ (2*(base*1482188+b*n3)-1 + s*(WF-1048574)) + 2*b*reg := by
+    rw [h3] at raw
+    calc W + 2*b*reg ≤ 2*(base*1482188+b*n3)-1 + 2*b*reg + s*(WF-1048574) := raw
+      _ = (2*(base*1482188+b*n3)-1 + s*(WF-1048574)) + 2*b*reg := by ring
+  have h5 : W ≤ 2*(base*1482188+b*n3)-1 + s*(WF-1048574) := Nat.le_of_add_le_add_right h4
+  have h6 : 2*(base*1482188+b*n3)-1 ≤ 2*(base*1482188+b*12257)-1 :=
+    Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 (Nat.add_le_add_left h1 _)) 1
+  exact h5.trans ((Nat.add_le_add h6 h2).trans hcap)
+
+private theorem base_pos_mul (b : ℕ) (hb : 1 ≤ b) : 1 ≤ 2 * (b * 1482188) := by omega
+private theorem six_le_bound (a b c : ℕ) (h : a + 2 * b + 6 * c ≤ 73547) : c ≤ 12257 := by omega
 
 theorem cleaned_weight_zm {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
-    (hbase : p.base=8520) (hs : p.s=2760) (hbb : p.b=1080) (hboost : p.boost=0)
-    (hr : p.r=0) (hu : p.u=348) (hv : p.v=720)
-    (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) {W WF : ℕ}
-    (wf : WF≤5540540) (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤65399)
-    (raw : W+2*1080*(regular f).card≤spatialCap p f+2760*(WF-1048574)) :
-    W≤37726535039 := by
+    (hboost : p.boost=0) (hr : p.r=0) (hu : p.u=0) (hv : p.v=0) (hbase : 1≤p.base)
+    (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) {W WF Wcap : ℕ}
+    (wf : WF≤5540540) (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤73547)
+    (raw : W+2*p.b*(regular f).card≤spatialCap p f+p.s*(WF-1048574))
+    (hcap : 2*(p.base*1482188+p.b*12257)-1+p.s*(5540540-1048574)≤Wcap) :
+    W≤Wcap := by
   have ms := missed_sum_r0 p hr f cap
   unfold spatialCap at raw
-  rw [ms,hbase,hbb,hboost,hu,hv] at raw
-  have raw' := raw.trans (Nat.add_le_add_left (Nat.mul_le_mul_left 2760 (Nat.sub_le_sub_right wf 1048574)) _)
-  have sp : 1≤2*(8520*1482269+(1080*(regular f).card+348*(ex1 f).card+720*(ex2 f).card)+(1080+0)*(three f).card) :=
-    (by decide : 1≤2*(8520*1482269)).trans
-      (Nat.mul_le_mul_left _ ((Nat.le_add_right ..).trans (Nat.le_add_right ..)))
-  have a1 : (ex1 f).card+2*(ex2 f).card≤65399 := by omega
-  have a3 : (three f).card≤10999 := by omega
-  have ge0 : (0:ℤ)≤(ex1 f).card := Nat.cast_nonneg _
-  zify [sp] at raw' a1 a3 ⊢
-  linarith only [raw',a1,a3,ge0]
+  rw [ms,hboost,hu,hv,add_zero,zero_mul,zero_mul,add_zero,add_zero] at raw
+  exact cleaned_weight_zm_aux W p.base p.s p.b (regular f).card (three f).card WF Wcap
+    (base_pos_mul p.base hbase) wf (six_le_bound _ _ _ alphabet) raw hcap
+
+private theorem cleaned_deficit_zm_aux (W base s b reg n3 WF fits Gmax : ℕ) (lineSum G charge : ℤ)
+    (hpos : 1≤2*(base*1482188)) (hwf : 1048574≤WF)
+    (raw : W+2*b*reg≤2*(base*1482188+b*reg+b*n3)-1+s*(WF-1048574))
+    (gap : G≤(Gmax:ℤ)) (rootGap : G=(WF:ℤ)-1048574-charge)
+    (order : (2*(base:ℤ))*fits+2*(b:ℤ)*n3+(s:ℤ)*charge≤lineSum) :
+    (W:ℤ)-lineSum+2*(base:ℤ)*(fits-1482188)≤(s*Gmax:ℕ) := by
+  have sp : 1≤2*(base*1482188+b*reg+b*n3) :=
+    hpos.trans (Nat.mul_le_mul_left 2 ((Nat.le_add_right _ _).trans (Nat.le_add_right _ _)))
+  have rawZ : (W:ℤ)+2*(b:ℤ)*reg≤2*((base:ℤ)*1482188+(b:ℤ)*reg+(b:ℤ)*n3)-1+(s:ℤ)*((WF:ℤ)-1048574) := by
+    zify [sp,hwf] at raw
+    exact raw
+  have sG : (s:ℤ)*G≤(s:ℤ)*(Gmax:ℤ) := mul_le_mul_of_nonneg_left gap (Nat.cast_nonneg s)
+  have sRoot : (s:ℤ)*G=(s:ℤ)*((WF:ℤ)-1048574)-(s:ℤ)*charge := by rw [rootGap]; ring
+  have hraw' : (W:ℤ)+2*(b:ℤ)*reg≤2*((base:ℤ)*1482188)+2*((b:ℤ)*reg)+2*((b:ℤ)*n3)-1+(s:ℤ)*((WF:ℤ)-1048574) := by
+    calc (W:ℤ)+2*(b:ℤ)*reg ≤ 2*((base:ℤ)*1482188+(b:ℤ)*reg+(b:ℤ)*n3)-1+(s:ℤ)*((WF:ℤ)-1048574) := rawZ
+    _ = 2*((base:ℤ)*1482188)+2*((b:ℤ)*reg)+2*((b:ℤ)*n3)-1+(s:ℤ)*((WF:ℤ)-1048574) := by ring
+  have hgoal : (W:ℤ)-lineSum+2*(base:ℤ)*(fits-1482188) = (W:ℤ)-lineSum+2*((base:ℤ)*fits)-2*((base:ℤ)*1482188) := by ring
+  have hord' : 2*((base:ℤ)*fits)+2*((b:ℤ)*n3)+(s:ℤ)*charge≤lineSum := by
+    calc 2*((base:ℤ)*fits)+2*((b:ℤ)*n3)+(s:ℤ)*charge = (2*(base:ℤ))*fits+2*(b:ℤ)*n3+(s:ℤ)*charge := by ring
+    _ ≤ lineSum := order
+  have hreg : 2*((b:ℤ)*reg) = 2*(b:ℤ)*reg := by ring
+  rw [hgoal]
+  push_cast
+  linarith only [hraw',sG,sRoot,hord',hreg]
 
 theorem cleaned_deficit_zm {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
-    (hbase : p.base=8520) (hs : p.s=2760) (hbb : p.b=1080) (hboost : p.boost=0)
-    (hr : p.r=0) (hu : p.u=348) (hv : p.v=720)
+    (hboost : p.boost=0) (hr : p.r=0) (hu : p.u=0) (hv : p.v=0) (hbase : 1≤p.base)
     (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3)
-    (W WF fits : ℕ) (G lineSum charge : ℤ)
-    (raw : W+2*1080*(regular f).card≤spatialCap p f+2760*(WF-1048574))
-    (wf : 1048574≤WF) (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤65399)
-    (gap : G<20972) (rootGap : G=(WF:ℤ)-1048574-charge)
-    (order : (2*8520:ℤ)*fits+2*1080*(three f).card+2760*charge≤lineSum) :
-    (W:ℤ)-lineSum+2*8520*(fits-1482269)≤104967239 := by
+    (W WF fits Gmax : ℕ) (G lineSum charge : ℤ)
+    (raw : W+2*p.b*(regular f).card≤spatialCap p f+p.s*(WF-1048574))
+    (wf : 1048574≤WF)
+    (gap : G≤(Gmax:ℤ)) (rootGap : G=(WF:ℤ)-1048574-charge)
+    (order : (2*(p.base:ℤ))*fits+2*(p.b:ℤ)*(three f).card+(p.s:ℤ)*charge≤lineSum) :
+    (W:ℤ)-lineSum+2*(p.base:ℤ)*(fits-1482188)≤(p.s*Gmax:ℕ) := by
   have ms := missed_sum_r0 p hr f cap
   unfold spatialCap at raw
-  rw [ms,hbase,hbb,hboost,hu,hv] at raw
-  have sp : 1≤2*(8520*1482269+(1080*(regular f).card+348*(ex1 f).card+720*(ex2 f).card)+(1080+0)*(three f).card) :=
-    (by decide : 1≤2*(8520*1482269)).trans
-      (Nat.mul_le_mul_left _ ((Nat.le_add_right ..).trans (Nat.le_add_right ..)))
-  have a1 : (ex1 f).card+2*(ex2 f).card≤65399 := by omega
-  have ge0 : (0:ℤ)≤(ex1 f).card := Nat.cast_nonneg _
-  zify [sp,wf] at raw a1
-  linarith only [raw,a1,ge0,gap,rootGap,order]
+  rw [ms,hboost,hu,hv,add_zero,zero_mul,zero_mul,add_zero,add_zero] at raw
+  exact cleaned_deficit_zm_aux W p.base p.s p.b (regular f).card (three f).card WF fits Gmax
+    lineSum G charge (base_pos_mul p.base hbase) wf raw gap rootGap order
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

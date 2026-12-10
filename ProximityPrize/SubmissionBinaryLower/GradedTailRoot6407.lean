@@ -1,5 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.FibreSlice
-import ProximityPrize.SubmissionBinaryLower.ScalarFibre6407
+import ProximityPrize.SubmissionBinaryLower.ScalarSecant6407
+import ProximityPrize.SubmissionBinaryLower.WeightedResultant
+import ProximityPrize.SubmissionBinaryLower.Binary6407Hybrid12
+import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.MixedDegree
 import ProximityPrize.SubmissionBinaryLower.ExceptionalQuartic
 set_option Elab.async false

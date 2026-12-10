@@ -199,5 +199,91 @@ theorem flat_odd_order_nonnegative (x : F) {f O : E} (fn : f≠0) (On : O≠0)
   have ordOdd : ord x O%2=1 := by rw [oe]; decide
   exact (rational_derivative_odd_order x On ordOdd).1 flat
 
+theorem flat_odd_order_two (x : F) {f O : E} (fn : f≠0) (On : O≠0)
+    (fD : rationalDerivative f=O^2) (flat : rationalDerivative O=0)
+    (lower : 2≤ord x f) : 2≤ord x O := by
+  have h := rational_derivative_lower_of_bound x fn (fD.symm ▸ pow_ne_zero _ On) 2 lower
+  rw [fD,ord_pow x On] at h
+  change 2-(2:ℤ)%2≤2*ord x O at h
+  by_contra! low
+  have oe : ord x O=1 := by omega
+  have ordOdd : ord x O%2=1 := by rw [oe]; decide
+  exact (rational_derivative_odd_order x On ordOdd).1 flat
+
+private theorem square_polar_leading_order_two (x : F) {a q py M J V : E}
+    (an : a≠0) (qn : q≠0) (jn : J≠0)
+    (line : q*V+py=M*J) (flat : rationalDerivative (a*J/q)=0)
+    (mdn : rationalDerivative M≠0) (mdUnit : ord x (rationalDerivative M)=0)
+    (contact : rationalDerivative (a*V)=0 ∨ 2≤ord x (rationalDerivative (a*V)))
+    (higher : py=0 ∨ ord x J<ord x py-1) :
+    2≤ord x a+ord x J-ord x q := by
+  let w := a*J/q
+  have wn : w≠0 := div_ne_zero (mul_ne_zero an jn) qn
+  have eq : a*V=a*py/q+M*w := by
+    have rel : q*V=M*J+py := by rw [←line,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+    unfold w
+    rw [←mul_div_assoc M (a*J) q,←add_div,eq_div_iff qn]
+    linear_combination a*rel
+  have ed : rationalDerivative (a*V)=rationalDerivative (a*py/q)+rationalDerivative M*w := by
+    rw [eq,rationalDerivative_add,rationalDerivative_mul,show rationalDerivative w=0 from flat,
+      mul_zero,add_zero]
+  have zon := mul_ne_zero mdn wn
+  have zo : ord x (rationalDerivative M*w)=ord x a+ord x J-ord x q := by
+    rw [ord_mul x mdn wn,mdUnit,zero_add]
+    unfold w
+    rw [ord_div x (mul_ne_zero an jn) qn,ord_mul x an jn]
+  by_cases h : rationalDerivative (a*py/q)=0
+  · rw [ed,h,zero_add] at contact
+    simpa only [zo] using contact.resolve_left zon
+  have pn : py≠0 := fun z => h (by rw [z,mul_zero,zero_div,general_derivative_zero])
+  have d := rational_derivative_lower_order x (div_ne_zero (mul_ne_zero an pn) qn) h
+  rw [ord_div x (mul_ne_zero an pn) qn,ord_mul x an pn] at d
+  have strict : ord x (rationalDerivative M*w)<ord x (rationalDerivative (a*py/q)) := by
+    have hp := higher.resolve_left pn
+    omega
+  obtain ⟨nz,ordEq⟩ := ord_add_of_lt x zon h strict
+  rw [add_comm,←ed] at nz ordEq
+  have hc := contact.resolve_left nz
+  omega
+
+theorem flat_wronskian_pole_charge_three (x : F) {a b q p M j v f O ratio lam : E}
+    (an : a≠0) (bn : b≠0) (qn : q≠0) (Mn : M≠0) (jn : j≠0) (On : O≠0) (ln : lam≠0)
+    (line : q*v+p=M*j) (ab : a*b=M*f) (fh : rationalDerivative f=O^2)
+    (flatJ : rationalDerivative (j/a)=0) (flatA : rationalDerivative (a*j/q)=0)
+    (flatQ : rationalDerivative q=0)
+    (qRatio : q=O*ratio^2) (fRatio : lam*f=O^2*(M+ratio^4))
+    (Md : rationalDerivative M≠0) (Md0 : ord x (rationalDerivative M)=0) (lam0 : ord x lam=0)
+    (me : ord x M=1) (b2 : 2≤ord x b) (jp : ord x j<0)
+    (θb : -ord x j≤ord x q)
+    (ca : rationalDerivative (a*v)=0 ∨ 2≤ord x (rationalDerivative (a*v)))
+    (cb : rationalDerivative (b*v)=0 ∨ 4≤ord x (rationalDerivative (b*v)))
+    (pOrd : p=0 ∨ -ord x j+1≤ord x p) :
+    2*(-ord x j)+2≤ord x O := by
+  let σ := -ord x j
+  have strict : p=0 ∨ ord x j<ord x p-1 := pOrd.imp_right (by omega)
+  have alpha := square_polar_leading_order_two x an qn jn line flatA Md Md0 ca strict
+  have b := flat_middle_order x an bn qn Mn jn On line ab fh flatJ flatQ (σ+1) 4 cb pOrd
+  rw [me] at b
+  let b₁ := 4-2-ord x j+ord x a+ord x q
+  let b₂ := ord x f+(σ+1)-1-ord x j-1
+  change min b₁ b₂≤2*ord x O at b
+  have fn : f≠0 := fun z => mul_ne_zero an bn (by rw [ab,z,mul_zero])
+  have cmp := congrArg (ord x) ab
+  rw [ord_mul x an bn,ord_mul x Mn fn,me] at cmp
+  have fo := ratio_controls_coefficient_order x qn On Mn ln qRatio fRatio fn (by omega) lam0
+  rcases le_total b₁ b₂ with h|h
+  · rw [min_eq_left h] at b
+    unfold b₁ at b
+    omega
+  · rw [min_eq_right h] at b
+    unfold b₂ at b
+    by_cases L0 : 0≤ord x ratio
+    · have z := fo.1 L0
+      unfold σ at b
+      omega
+    · have z := fo.2 (lt_of_not_ge L0)
+      unfold σ at b
+      omega
+
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

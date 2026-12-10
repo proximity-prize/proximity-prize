@@ -28,2785 +28,3509 @@ private theorem sum_add (f : ℕ→ℕ) (a b av bv : ℕ)
     (∑ j∈Finset.range (a+b),f j)=av+bv := by
   rw [Finset.sum_range_add,left,right]
 
-private theorem chunk_2760_0 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (0+d)) = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_256 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (256+d)) = ![98432,39146752,0,41048285905024,16867898760961984,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_512 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (512+d)) = ![163968,106255616,0,111416929419392,73127594891009984,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_768 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (768+d)) = ![229504,206918912,0,216969894690944,196923596633972672,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_1024 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (1024+d)) = ![295040,341136640,0,357707181719680,415277463099367360,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_1280 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (1280+d)) = ![360576,508908800,0,533628790505600,755210753396711360,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_1536 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (1536+d)) = ![426112,710235392,0,744734721048704,1243745026635521984,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_1792 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (1792+d)) = ![491648,945116416,0,991024973348992,1907901841925316544,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_2048 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (2048+d)) = ![557184,1213551872,0,1272499547406464,2774702758375612352,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_2304 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (2304+d)) = ![622720,1515541760,0,1589158443221120,3871169335095926720,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_2560 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (2560+d)) = ![686688,1846700636,0,1936403198207600,5211461684252863790,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_2816 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (2816+d)) = ![706688,2080136064,0,2181177698256000,6424343227469187840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_3072 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (3072+d)) = ![706688,2261048192,0,2370877632873600,7589669641851882240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_3328 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (3328+d)) = ![706688,2441960320,0,2560577567491200,8852122422758787840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_3584 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (3584+d)) = ![706688,2622872448,0,2750277502108800,10211701570189904640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_3840 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (3840+d)) = ![706688,2803784576,0,2939977436726400,11668407084145232640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_4096 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (4096+d)) = ![706688,2984696704,0,3129677371344000,13222238964624771840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_4352 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (4352+d)) = ![706688,3165608832,0,3319377305961600,14873197211628522240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_4608 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (4608+d)) = ![706688,3346520960,0,3509077240579200,16621281825156483840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_4864 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (4864+d)) = ![706688,3527433088,0,3698777175196800,18466492805208656640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_5120 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (5120+d)) = ![706688,3708345216,0,3888477109814400,20408830151785040640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_5376 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (5376+d)) = ![706688,3889257344,0,4078177044432000,22448293864885635840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_5632 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (5632+d)) = ![706688,4070169472,0,4267876979049600,24584883944510442240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_5888 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (5888+d)) = ![706688,4251081600,0,4457576913667200,26818600390659459840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_6144 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (6144+d)) = ![706688,4431993728,0,4647276848284800,29149443203332688640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_6400 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (6400+d)) = ![706688,4612905856,0,4836976782902400,31577412382530128640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_6656 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (6656+d)) = ![706688,4793817984,0,5026676717520000,34102507928251779840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_6912 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (6912+d)) = ![706688,4974730112,0,5216376652137600,36724729840497642240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_7168 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (7168+d)) = ![706688,5155642240,0,5406076586755200,39444078119267715840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_7424 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (7424+d)) = ![706688,5336554368,0,5595776521372800,42260552764562000640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_7680 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (7680+d)) = ![706688,5517466496,0,5785476455990400,45174153776380496640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_7936 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (7936+d)) = ![706688,5698378624,0,5975176390608000,48184881154723203840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_8192 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (8192+d)) = ![706688,5879290752,0,6164876325225600,51292734899590122240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_8448 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (8448+d)) = ![706688,6060202880,0,6354576259843200,54497715010981251840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_8704 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (8704+d)) = ![706688,6241115008,0,6544276194460800,57799821488896592640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_8960 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (8960+d)) = ![706688,6422027136,0,6733976129078400,61199054333336144640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_9216 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (9216+d)) = ![706688,6602939264,0,6923676063696000,64695413544299907840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_9472 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (9472+d)) = ![706688,6783851392,0,7113375998313600,68288899121787882240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_9728 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (9728+d)) = ![706688,6964763520,0,7303075932931200,71979511065800067840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_9984 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (9984+d)) = ![706688,7145675648,0,7492775867548800,75767249376336464640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_10240 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (10240+d)) = ![706688,7326587776,0,7682475802166400,79652114053397072640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_10496 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (10496+d)) = ![706688,7507499904,0,7872175736784000,83634105096981891840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_10752 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (10752+d)) = ![706688,7688412032,0,8061875671401600,87713222507090922240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_11008 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (11008+d)) = ![706688,7869324160,0,8251575606019200,91889466283724163840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_11264 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (11264+d)) = ![706688,8050236288,0,8441275540636800,96162836426881616640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_11520 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (11520+d)) = ![706688,8231148416,0,8630975475254400,100533332936563280640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_11776 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (11776+d)) = ![706688,8412060544,0,8820675409872000,105000955812769155840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_12032 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (12032+d)) = ![706688,8592972672,0,9010375344489600,109565705055499242240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_12288 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (12288+d)) = ![706688,8773884800,0,9200075279107200,114227580664753539840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_12544 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (12544+d)) = ![706688,8954796928,0,9389775213724800,118986582640532048640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_12800 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (12800+d)) = ![706688,9135709056,0,9579475148342400,123842710982834768640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_13056 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (13056+d)) = ![706688,9316621184,0,9769175082960000,128795965691661699840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_13312 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (13312+d)) = ![706688,9497533312,0,9958875017577600,133846346767012842240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_13568 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (13568+d)) = ![706688,9678445440,0,10148574952195200,138993854208888195840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_13824 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (13824+d)) = ![706688,9859357568,0,10338274886812800,144238488017287760640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_14080 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (14080+d)) = ![706688,10040269696,0,10527974821430400,149580248192211536640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_14336 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (14336+d)) = ![706688,10221181824,0,10717674756048000,155019134733659523840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_14592 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (14592+d)) = ![706688,10402093952,0,10907374690665600,160555147641631722240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_14848 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (14848+d)) = ![706688,10583006080,0,11097074625283200,166188286916128131840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_15104 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (15104+d)) = ![706688,10763918208,0,11286774559900800,171918552557148752640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_15360 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (15360+d)) = ![706688,10944830336,0,11476474494518400,177745944564693584640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_15616 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (15616+d)) = ![706688,11125742464,0,11666174429136000,183670462938762627840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_15872 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (15872+d)) = ![706688,11306654592,0,11855874363753600,189692107679355882240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_16128 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (16128+d)) = ![706688,11487566720,0,12045574298371200,195810878786473347840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_16384 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (16384+d)) = ![706688,11668478848,0,12235274232988800,202026776260115024640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_16640 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (16640+d)) = ![706688,11849390976,0,12424974167606400,208339800100280912640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_16896 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (16896+d)) = ![706688,12030303104,0,12614674102224000,214749950306971011840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_17152 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (17152+d)) = ![706688,12211215232,0,12804374036841600,221257226880185322240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_17408 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (17408+d)) = ![706688,12392127360,0,12994073971459200,227861629819923843840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_17664 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (17664+d)) = ![706688,12573039488,0,13183773906076800,234563159126186576640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_17920 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (17920+d)) = ![706688,12753951616,0,13373473840694400,241361814798973520640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_18176 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (18176+d)) = ![706688,12934863744,0,13563173775312000,248257596838284675840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_18432 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (18432+d)) = ![706688,13115775872,0,13752873709929600,255250505244120042240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_18688 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (18688+d)) = ![706688,13296688000,0,13942573644547200,262340540016479619840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_18944 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (18944+d)) = ![706688,13477600128,0,14132273579164800,269527701155363408640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_19200 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (19200+d)) = ![706688,13658512256,0,14321973513782400,276811988660771408640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_19456 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (19456+d)) = ![706688,13839424384,0,14511673448400000,284193402532703619840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_19712 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (19712+d)) = ![706688,14020336512,0,14701373383017600,291671942771160042240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_19968 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (19968+d)) = ![706688,14201248640,0,14891073317635200,299247609376140675840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_20224 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (20224+d)) = ![706688,14382160768,0,15080773252252800,306920402347645520640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_20480 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (20480+d)) = ![706688,14563072896,0,15270473186870400,314690321685674576640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_20736 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (20736+d)) = ![706688,14743985024,0,15460173121488000,322557367390227843840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_20992 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (20992+d)) = ![706688,14924897152,0,15649873056105600,330521539461305322240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_21248 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (21248+d)) = ![706688,15105809280,0,15839572990723200,338582837898907011840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_21504 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (21504+d)) = ![706688,15286721408,0,16029272925340800,346741262703032912640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_21760 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (21760+d)) = ![706688,15467633536,0,16218972859958400,354996813873683024640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_22016 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (22016+d)) = ![706688,15648545664,0,16408672794576000,363349491410857347840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_22272 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (22272+d)) = ![706688,15829457792,0,16598372729193600,371799295314555882240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_22528 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (22528+d)) = ![706688,16010369920,0,16788072663811200,380346225584778627840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_22784 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (22784+d)) = ![706688,16191282048,0,16977772598428800,388990282221525584640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_23040 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (23040+d)) = ![706688,16372194176,0,17167472533046400,397731465224796752640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_23296 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (23296+d)) = ![706688,16553106304,0,17357172467664000,406569774594592131840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_23552 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (23552+d)) = ![706688,16734018432,0,17546872402281600,415505210330911722240,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_23808 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (23808+d)) = ![706688,16914930560,0,17736572336899200,424537772433755523840,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_24064 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (24064+d)) = ![706688,17095842688,0,17926272271516800,433667460903123536640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_24320 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (24320+d)) = ![706688,17276754816,0,18115972206134400,442894275739015760640,0,0,0] := by decide +kernel
-
-private theorem chunk_2760_24576 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (24576+d)) = ![702032,17342201248,12553328,18184597698716240,449215648970076908440,326433707395107640,311311756544,805188464] := by decide +kernel
-
-private theorem chunk_2760_24832 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (24832+d)) = ![649216,16202708608,144350848,16989754210702336,424022895881644012352,3781325479921731392,3606156638208,35638412928] := by decide +kernel
-
-private theorem chunk_2760_25088 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (25088+d)) = ![583680,14716384896,279060096,15431232347460608,389072614312421241664,7381082197983102784,7039155664896,136604190336] := by decide +kernel
-
-private theorem chunk_2760_25344 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (25344+d)) = ![518144,13196506752,380214912,13837526162461696,352428172097580593984,10156962469090543424,9686444111872,281828263552] := by decide +kernel
-
-private theorem chunk_2760_25600 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (25600+d)) = ![452608,11643074176,447815296,12208635655705600,314062547678012552000,12081944734134536000,11522252175360,445540828800] := by decide +kernel
-
-private theorem chunk_2760_25856 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (25856+d)) = ![387072,10056087168,481861248,10544560827192320,273948719494607598400,13129007434005563200,12520810051584,601972082304] := by decide +kernel
-
-private theorem chunk_2760_26112 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (26112+d)) = ![321536,8435545728,482352768,8845301676921856,232059665988256215872,13271129009594107712,12656347936768,725352220288] := by decide +kernel
-
-private theorem chunk_2760_26368 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (26368+d)) = ![256000,6781449856,449289856,7110858204894208,188368365599848887104,12481287901790652224,11903096027136,789911438976] := by decide +kernel
-
-private theorem chunk_2760_26624 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (26624+d)) = ![190464,5093799552,382672512,5341230411109376,142847796770276094784,10732462551485679424,10235284518912,769879934592] := by decide +kernel
-
-private theorem chunk_2760_26880 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (26880+d)) = ![124928,3372594816,282500736,3536418295567360,95470937940428321600,7997631399569672000,7627143608320,639487903360] := by decide +kernel
-
-private theorem chunk_2760_27136 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (27136+d)) = ![59392,1617835648,148774528,1696421858268160,46210767551196050240,4249772886933112640,4052903491584,372965541504] := by decide +kernel
-
-private theorem chunk_2760_27392 :
-    (∑ d∈Finset.range 104,affineMomentAt 1048575 2760 24735 (27392+d)) = ![5408,148320692,14553812,155525354875280,4265467211575666330,418547558735615530,399158475456,39169935636] := by decide +kernel
-
-private theorem prefix_2760_256 : affineMoments 1048575 2760 24735 256 = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by
-  simpa only [zero_add,affineMoments] using chunk_2760_0
-
-private theorem prefix_2760_512 : affineMoments 1048575 2760 24735 512 = ![131328,44739072,0,46912250052864,17990847895273344,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 256 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (256+d) :=
-      moment_add _ _ _ 256 256
-    _ = _ := by rw [prefix_2760_256,chunk_2760_256]; decide +kernel
-
-private theorem prefix_2760_768 : affineMoments 1048575 2760 24735 768 = ![295296,150994688,0,158329179472256,91118442786283328,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 512 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (512+d) :=
-      moment_add _ _ _ 512 256
-    _ = _ := by rw [prefix_2760_512,chunk_2760_512]; decide +kernel
-
-private theorem prefix_2760_1024 : affineMoments 1048575 2760 24735 1024 = ![524800,357913600,0,375299074163200,288042039420256000,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 768 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (768+d) :=
-      moment_add _ _ _ 768 256
-    _ = _ := by rw [prefix_2760_768,chunk_2760_768]; decide +kernel
-
-private theorem prefix_2760_1280 : affineMoments 1048575 2760 24735 1280 = ![819840,699050240,0,733006255882880,703319502519623360,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 1024 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (1024+d) :=
-      moment_add _ _ _ 1024 256
-    _ = _ := by rw [prefix_2760_1024,chunk_2760_1024]; decide +kernel
-
-private theorem prefix_2760_1536 : affineMoments 1048575 2760 24735 1536 = ![1180416,1207959040,0,1266635046388480,1458530255916334720,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 1280 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (1280+d) :=
-      moment_add _ _ _ 1280 256
-    _ = _ := by rw [prefix_2760_1280,chunk_2760_1280]; decide +kernel
-
-private theorem prefix_2760_1792 : affineMoments 1048575 2760 24735 1792 = ![1606528,1918194432,0,2011369767437184,2702275282551856704,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 1536 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (1536+d) :=
-      moment_add _ _ _ 1536 256
-    _ = _ := by rw [prefix_2760_1536,chunk_2760_1536]; decide +kernel
-
-private theorem prefix_2760_2048 : affineMoments 1048575 2760 24735 2048 = ![2098176,2863310848,0,3002394740786176,4610177124477173248,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 1792 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (1792+d) :=
-      moment_add _ _ _ 1792 256
-    _ = _ := by rw [prefix_2760_1792,chunk_2760_1792]; decide +kernel
-
-private theorem prefix_2760_2304 : affineMoments 1048575 2760 24735 2304 = ![2655360,4076862720,0,4274894288192640,7384879882852785600,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 2048 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (2048+d) :=
-      moment_add _ _ _ 2048 256
-    _ = _ := by rw [prefix_2760_2048,chunk_2760_2048]; decide +kernel
-
-private theorem prefix_2760_2560 : affineMoments 1048575 2760 24735 2560 = ![3278080,5592404480,0,5864052731413760,11256049217948712320,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 2304 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (2304+d) :=
-      moment_add _ _ _ 2304 256
-    _ = _ := by rw [prefix_2760_2304,chunk_2760_2304]; decide +kernel
-
-private theorem prefix_2760_2816 : affineMoments 1048575 2760 24735 2816 = ![3964768,7439105116,0,7800455929621360,16467510902201576110,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 2560 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (2560+d) :=
-      moment_add _ _ _ 2560 256
-    _ = _ := by rw [prefix_2760_2560,chunk_2760_2560]; decide +kernel
-
-private theorem prefix_2760_3072 : affineMoments 1048575 2760 24735 3072 = ![4671456,9519241180,0,9981633627877360,22891854129670763950,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 2816 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (2816+d) :=
-      moment_add _ _ _ 2816 256
-    _ = _ := by rw [prefix_2760_2816,chunk_2760_2816]; decide +kernel
-
-private theorem prefix_2760_3328 : affineMoments 1048575 2760 24735 3328 = ![5378144,11780289372,0,12352511260750960,30481523771522646190,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 3072 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (3072+d) :=
-      moment_add _ _ _ 3072 256
-    _ = _ := by rw [prefix_2760_3072,chunk_2760_3072]; decide +kernel
-
-private theorem prefix_2760_3584 : affineMoments 1048575 2760 24735 3584 = ![6084832,14222249692,0,14913088828242160,39333646194281434030,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 3328 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (3328+d) :=
-      moment_add _ _ _ 3328 256
-    _ = _ := by rw [prefix_2760_3328,chunk_2760_3328]; decide +kernel
-
-private theorem prefix_2760_3840 : affineMoments 1048575 2760 24735 3840 = ![6791520,16845122140,0,17663366330350960,49545347764471338670,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 3584 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (3584+d) :=
-      moment_add _ _ _ 3584 256
-    _ = _ := by rw [prefix_2760_3584,chunk_2760_3584]; decide +kernel
-
-private theorem prefix_2760_4096 : affineMoments 1048575 2760 24735 4096 = ![7498208,19648906716,0,20603343767077360,61213754848616571310,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 3840 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (3840+d) :=
-      moment_add _ _ _ 3840 256
-    _ = _ := by rw [prefix_2760_3840,chunk_2760_3840]; decide +kernel
-
-private theorem prefix_2760_4352 : affineMoments 1048575 2760 24735 4352 = ![8204896,22633603420,0,23733021138421360,74435993813241343150,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 4096 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (4096+d) :=
-      moment_add _ _ _ 4096 256
-    _ = _ := by rw [prefix_2760_4096,chunk_2760_4096]; decide +kernel
-
-private theorem prefix_2760_4608 : affineMoments 1048575 2760 24735 4608 = ![8911584,25799212252,0,27052398444382960,89309191024869865390,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 4352 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (4352+d) :=
-      moment_add _ _ _ 4352 256
-    _ = _ := by rw [prefix_2760_4352,chunk_2760_4352]; decide +kernel
-
-private theorem prefix_2760_4864 : affineMoments 1048575 2760 24735 4864 = ![9618272,29145733212,0,30561475684962160,105930472850026349230,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 4608 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (4608+d) :=
-      moment_add _ _ _ 4608 256
-    _ = _ := by rw [prefix_2760_4608,chunk_2760_4608]; decide +kernel
-
-private theorem prefix_2760_5120 : affineMoments 1048575 2760 24735 5120 = ![10324960,32673166300,0,34260252860158960,124396965655235005870,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 4864 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (4864+d) :=
-      moment_add _ _ _ 4864 256
-    _ = _ := by rw [prefix_2760_4864,chunk_2760_4864]; decide +kernel
-
-private theorem prefix_2760_5376 : affineMoments 1048575 2760 24735 5376 = ![11031648,36381511516,0,38148729969973360,144805795807020046510,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 5120 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (5120+d) :=
-      moment_add _ _ _ 5120 256
-    _ = _ := by rw [prefix_2760_5120,chunk_2760_5120]; decide +kernel
-
-private theorem prefix_2760_5632 : affineMoments 1048575 2760 24735 5632 = ![11738336,40270768860,0,42226907014405360,167254089671905682350,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 5376 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (5376+d) :=
-      moment_add _ _ _ 5376 256
-    _ = _ := by rw [prefix_2760_5376,chunk_2760_5376]; decide +kernel
-
-private theorem prefix_2760_5888 : affineMoments 1048575 2760 24735 5888 = ![12445024,44340938332,0,46494783993454960,191838973616416124590,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 5632 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (5632+d) :=
-      moment_add _ _ _ 5632 256
-    _ = _ := by rw [prefix_2760_5632,chunk_2760_5632]; decide +kernel
-
-private theorem prefix_2760_6144 : affineMoments 1048575 2760 24735 6144 = ![13151712,48592019932,0,50952360907122160,218657574007075584430,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 5888 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (5888+d) :=
-      moment_add _ _ _ 5888 256
-    _ = _ := by rw [prefix_2760_5888,chunk_2760_5888]; decide +kernel
-
-private theorem prefix_2760_6400 : affineMoments 1048575 2760 24735 6400 = ![13858400,53024013660,0,55599637755406960,247807017210408273070,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 6144 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (6144+d) :=
-      moment_add _ _ _ 6144 256
-    _ = _ := by rw [prefix_2760_6144,chunk_2760_6144]; decide +kernel
-
-private theorem prefix_2760_6656 : affineMoments 1048575 2760 24735 6656 = ![14565088,57636919516,0,60436614538309360,279384429592938401710,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 6400 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (6400+d) :=
-      moment_add _ _ _ 6400 256
-    _ = _ := by rw [prefix_2760_6400,chunk_2760_6400]; decide +kernel
-
-private theorem prefix_2760_6912 : affineMoments 1048575 2760 24735 6912 = ![15271776,62430737500,0,65463291255829360,313486937521190181550,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 6656 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (6656+d) :=
-      moment_add _ _ _ 6656 256
-    _ = _ := by rw [prefix_2760_6656,chunk_2760_6656]; decide +kernel
-
-private theorem prefix_2760_7168 : affineMoments 1048575 2760 24735 7168 = ![15978464,67405467612,0,70679667907966960,350211667361687823790,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 6912 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (6912+d) :=
-      moment_add _ _ _ 6912 256
-    _ = _ := by rw [prefix_2760_6912,chunk_2760_6912]; decide +kernel
-
-private theorem prefix_2760_7424 : affineMoments 1048575 2760 24735 7424 = ![16685152,72561109852,0,76085744494722160,389655745480955539630,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 7168 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (7168+d) :=
-      moment_add _ _ _ 7168 256
-    _ = _ := by rw [prefix_2760_7168,chunk_2760_7168]; decide +kernel
-
-private theorem prefix_2760_7680 : affineMoments 1048575 2760 24735 7680 = ![17391840,77897664220,0,81681521016094960,431916298245517540270,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 7424 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (7424+d) :=
-      moment_add _ _ _ 7424 256
-    _ = _ := by rw [prefix_2760_7424,chunk_2760_7424]; decide +kernel
-
-private theorem prefix_2760_7936 : affineMoments 1048575 2760 24735 7936 = ![18098528,83415130716,0,87466997472085360,477090452021898036910,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 7680 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (7680+d) :=
-      moment_add _ _ _ 7680 256
-    _ = _ := by rw [prefix_2760_7680,chunk_2760_7680]; decide +kernel
-
-private theorem prefix_2760_8192 : affineMoments 1048575 2760 24735 8192 = ![18805216,89113509340,0,93442173862693360,525275333176621240750,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 7936 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (7936+d) :=
-      moment_add _ _ _ 7936 256
-    _ = _ := by rw [prefix_2760_7936,chunk_2760_7936]; decide +kernel
-
-private theorem prefix_2760_8448 : affineMoments 1048575 2760 24735 8448 = ![19511904,94992800092,0,99607050187918960,576568068076211362990,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 8192 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (8192+d) :=
-      moment_add _ _ _ 8192 256
-    _ = _ := by rw [prefix_2760_8192,chunk_2760_8192]; decide +kernel
-
-private theorem prefix_2760_8704 : affineMoments 1048575 2760 24735 8704 = ![20218592,101053002972,0,105961626447762160,631065783087192614830,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 8448 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (8448+d) :=
-      moment_add _ _ _ 8448 256
-    _ = _ := by rw [prefix_2760_8448,chunk_2760_8448]; decide +kernel
-
-private theorem prefix_2760_8960 : affineMoments 1048575 2760 24735 8960 = ![20925280,107294117980,0,112505902642222960,688865604576089207470,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 8704 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (8704+d) :=
-      moment_add _ _ _ 8704 256
-    _ = _ := by rw [prefix_2760_8704,chunk_2760_8704]; decide +kernel
-
-private theorem prefix_2760_9216 : affineMoments 1048575 2760 24735 9216 = ![21631968,113716145116,0,119239878771301360,750064658909425352110,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 8960 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (8960+d) :=
-      moment_add _ _ _ 8960 256
-    _ = _ := by rw [prefix_2760_8960,chunk_2760_8960]; decide +kernel
-
-private theorem prefix_2760_9472 : affineMoments 1048575 2760 24735 9472 = ![22338656,120319084380,0,126163554834997360,814760072453725259950,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 9216 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (9216+d) :=
-      moment_add _ _ _ 9216 256
-    _ = _ := by rw [prefix_2760_9216,chunk_2760_9216]; decide +kernel
-
-private theorem prefix_2760_9728 : affineMoments 1048575 2760 24735 9728 = ![23045344,127102935772,0,133276930833310960,883048971575513142190,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 9472 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (9472+d) :=
-      moment_add _ _ _ 9472 256
-    _ = _ := by rw [prefix_2760_9472,chunk_2760_9472]; decide +kernel
-
-private theorem prefix_2760_9984 : affineMoments 1048575 2760 24735 9984 = ![23752032,134067699292,0,140580006766242160,955028482641313210030,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 9728 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (9728+d) :=
-      moment_add _ _ _ 9728 256
-    _ = _ := by rw [prefix_2760_9728,chunk_2760_9728]; decide +kernel
-
-private theorem prefix_2760_10240 : affineMoments 1048575 2760 24735 10240 = ![24458720,141213374940,0,148072782633790960,1030795732017649674670,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 9984 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (9984+d) :=
-      moment_add _ _ _ 9984 256
-    _ = _ := by rw [prefix_2760_9984,chunk_2760_9984]; decide +kernel
-
-private theorem prefix_2760_10496 : affineMoments 1048575 2760 24735 10496 = ![25165408,148539962716,0,155755258435957360,1110447846071046747310,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 10240 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (10240+d) :=
-      moment_add _ _ _ 10240 256
-    _ = _ := by rw [prefix_2760_10240,chunk_2760_10240]; decide +kernel
-
-private theorem prefix_2760_10752 : affineMoments 1048575 2760 24735 10752 = ![25872096,156047462620,0,163627434172741360,1194081951168028639150,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 10496 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (10496+d) :=
-      moment_add _ _ _ 10496 256
-    _ = _ := by rw [prefix_2760_10496,chunk_2760_10496]; decide +kernel
-
-private theorem prefix_2760_11008 : affineMoments 1048575 2760 24735 11008 = ![26578784,163735874652,0,171689309844142960,1281795173675119561390,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 10752 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (10752+d) :=
-      moment_add _ _ _ 10752 256
-    _ = _ := by rw [prefix_2760_10752,chunk_2760_10752]; decide +kernel
-
-private theorem prefix_2760_11264 : affineMoments 1048575 2760 24735 11264 = ![27285472,171605198812,0,179940885450162160,1373684639958843725230,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 11008 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (11008+d) :=
-      moment_add _ _ _ 11008 256
-    _ = _ := by rw [prefix_2760_11008,chunk_2760_11008]; decide +kernel
-
-private theorem prefix_2760_11520 : affineMoments 1048575 2760 24735 11520 = ![27992160,179655435100,0,188382160990798960,1469847476385725341870,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 11264 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (11264+d) :=
-      moment_add _ _ _ 11264 256
-    _ = _ := by rw [prefix_2760_11264,chunk_2760_11264]; decide +kernel
-
-private theorem prefix_2760_11776 : affineMoments 1048575 2760 24735 11776 = ![28698848,187886583516,0,197013136466053360,1570380809322288622510,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 11520 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (11520+d) :=
-      moment_add _ _ _ 11520 256
-    _ = _ := by rw [prefix_2760_11520,chunk_2760_11520]; decide +kernel
-
-private theorem prefix_2760_12032 : affineMoments 1048575 2760 24735 12032 = ![29405536,196298644060,0,205833811875925360,1675381765135057778350,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 11776 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (11776+d) :=
-      moment_add _ _ _ 11776 256
-    _ = _ := by rw [prefix_2760_11776,chunk_2760_11776]; decide +kernel
-
-private theorem prefix_2760_12288 : affineMoments 1048575 2760 24735 12288 = ![30112224,204891616732,0,214844187220414960,1784947470190557020590,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 12032 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (12032+d) :=
-      moment_add _ _ _ 12032 256
-    _ = _ := by rw [prefix_2760_12032,chunk_2760_12032]; decide +kernel
-
-private theorem prefix_2760_12544 : affineMoments 1048575 2760 24735 12544 = ![30818912,213665501532,0,224044262499522160,1899175050855310560430,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 12288 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (12288+d) :=
-      moment_add _ _ _ 12288 256
-    _ = _ := by rw [prefix_2760_12288,chunk_2760_12288]; decide +kernel
-
-private theorem prefix_2760_12800 : affineMoments 1048575 2760 24735 12800 = ![31525600,222620298460,0,233434037713246960,2018161633495842609070,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 12544 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (12544+d) :=
-      moment_add _ _ _ 12544 256
-    _ = _ := by rw [prefix_2760_12544,chunk_2760_12544]; decide +kernel
-
-private theorem prefix_2760_13056 : affineMoments 1048575 2760 24735 13056 = ![32232288,231756007516,0,243013512861589360,2142004344478677377710,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 12800 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (12800+d) :=
-      moment_add _ _ _ 12800 256
-    _ = _ := by rw [prefix_2760_12800,chunk_2760_12800]; decide +kernel
-
-private theorem prefix_2760_13312 : affineMoments 1048575 2760 24735 13312 = ![32938976,241072628700,0,252782687944549360,2270800310170339077550,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 13056 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (13056+d) :=
-      moment_add _ _ _ 13056 256
-    _ = _ := by rw [prefix_2760_13056,chunk_2760_13056]; decide +kernel
-
-private theorem prefix_2760_13568 : affineMoments 1048575 2760 24735 13568 = ![33645664,250570162012,0,262741562962126960,2404646656937351919790,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 13312 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (13312+d) :=
-      moment_add _ _ _ 13312 256
-    _ = _ := by rw [prefix_2760_13312,chunk_2760_13312]; decide +kernel
-
-private theorem prefix_2760_13824 : affineMoments 1048575 2760 24735 13824 = ![34352352,260248607452,0,272890137914322160,2543640511146240115630,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 13568 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (13568+d) :=
-      moment_add _ _ _ 13568 256
-    _ = _ := by rw [prefix_2760_13568,chunk_2760_13568]; decide +kernel
-
-private theorem prefix_2760_14080 : affineMoments 1048575 2760 24735 14080 = ![35059040,270107965020,0,283228412801134960,2687878999163527876270,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 13824 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (13824+d) :=
-      moment_add _ _ _ 13824 256
-    _ = _ := by rw [prefix_2760_13824,chunk_2760_13824]; decide +kernel
-
-private theorem prefix_2760_14336 : affineMoments 1048575 2760 24735 14336 = ![35765728,280148234716,0,293756387622565360,2837459247355739412910,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 14080 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (14080+d) :=
-      moment_add _ _ _ 14080 256
-    _ = _ := by rw [prefix_2760_14080,chunk_2760_14080]; decide +kernel
-
-private theorem prefix_2760_14592 : affineMoments 1048575 2760 24735 14592 = ![36472416,290369416540,0,304474062378613360,2992478382089398936750,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 14336 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (14336+d) :=
-      moment_add _ _ _ 14336 256
-    _ = _ := by rw [prefix_2760_14336,chunk_2760_14336]; decide +kernel
-
-private theorem prefix_2760_14848 : affineMoments 1048575 2760 24735 14848 = ![37179104,300771510492,0,315381437069278960,3153033529731030658990,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 14592 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (14592+d) :=
-      moment_add _ _ _ 14592 256
-    _ = _ := by rw [prefix_2760_14592,chunk_2760_14592]; decide +kernel
-
-private theorem prefix_2760_15104 : affineMoments 1048575 2760 24735 15104 = ![37885792,311354516572,0,326478511694562160,3319221816647158790830,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 14848 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (14848+d) :=
-      moment_add _ _ _ 14848 256
-    _ = _ := by rw [prefix_2760_14848,chunk_2760_14848]; decide +kernel
-
-private theorem prefix_2760_15360 : affineMoments 1048575 2760 24735 15360 = ![38592480,322118434780,0,337765286254462960,3491140369204307543470,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 15104 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (15104+d) :=
-      moment_add _ _ _ 15104 256
-    _ = _ := by rw [prefix_2760_15104,chunk_2760_15104]; decide +kernel
-
-private theorem prefix_2760_15616 : affineMoments 1048575 2760 24735 15616 = ![39299168,333063265116,0,349241760748981360,3668886313769001128110,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 15360 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (15360+d) :=
-      moment_add _ _ _ 15360 256
-    _ = _ := by rw [prefix_2760_15360,chunk_2760_15360]; decide +kernel
-
-private theorem prefix_2760_15872 : affineMoments 1048575 2760 24735 15872 = ![40005856,344189007580,0,360907935178117360,3852556776707763755950,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 15616 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (15616+d) :=
-      moment_add _ _ _ 15616 256
-    _ = _ := by rw [prefix_2760_15616,chunk_2760_15616]; decide +kernel
-
-private theorem prefix_2760_16128 : affineMoments 1048575 2760 24735 16128 = ![40712544,355495662172,0,372763809541870960,4042248884387119638190,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 15872 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (15872+d) :=
-      moment_add _ _ _ 15872 256
-    _ = _ := by rw [prefix_2760_15872,chunk_2760_15872]; decide +kernel
-
-private theorem prefix_2760_16384 : affineMoments 1048575 2760 24735 16384 = ![41419232,366983228892,0,384809383840242160,4238059763173592986030,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 16128 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (16128+d) :=
-      moment_add _ _ _ 16128 256
-    _ = _ := by rw [prefix_2760_16128,chunk_2760_16128]; decide +kernel
-
-private theorem prefix_2760_16640 : affineMoments 1048575 2760 24735 16640 = ![42125920,378651707740,0,397044658073230960,4440086539433708010670,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 16384 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (16384+d) :=
-      moment_add _ _ _ 16384 256
-    _ = _ := by rw [prefix_2760_16384,chunk_2760_16384]; decide +kernel
-
-private theorem prefix_2760_16896 : affineMoments 1048575 2760 24735 16896 = ![42832608,390501098716,0,409469632240837360,4648426339533988923310,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 16640 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (16640+d) :=
-      moment_add _ _ _ 16640 256
-    _ = _ := by rw [prefix_2760_16640,chunk_2760_16640]; decide +kernel
-
-private theorem prefix_2760_17152 : affineMoments 1048575 2760 24735 17152 = ![43539296,402531401820,0,422084306343061360,4863176289840959935150,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 16896 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (16896+d) :=
-      moment_add _ _ _ 16896 256
-    _ = _ := by rw [prefix_2760_16896,chunk_2760_16896]; decide +kernel
-
-private theorem prefix_2760_17408 : affineMoments 1048575 2760 24735 17408 = ![44245984,414742617052,0,434888680379902960,5084433516721145257390,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 17152 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (17152+d) :=
-      moment_add _ _ _ 17152 256
-    _ = _ := by rw [prefix_2760_17152,chunk_2760_17152]; decide +kernel
-
-private theorem prefix_2760_17664 : affineMoments 1048575 2760 24735 17664 = ![44952672,427134744412,0,447882754351362160,5312295146541069101230,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 17408 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (17408+d) :=
-      moment_add _ _ _ 17408 256
-    _ = _ := by rw [prefix_2760_17408,chunk_2760_17408]; decide +kernel
-
-private theorem prefix_2760_17920 : affineMoments 1048575 2760 24735 17920 = ![45659360,439707783900,0,461066528257438960,5546858305667255677870,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 17664 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (17664+d) :=
-      moment_add _ _ _ 17664 256
-    _ = _ := by rw [prefix_2760_17664,chunk_2760_17664]; decide +kernel
-
-private theorem prefix_2760_18176 : affineMoments 1048575 2760 24735 18176 = ![46366048,452461735516,0,474440002098133360,5788220120466229198510,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 17920 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (17920+d) :=
-      moment_add _ _ _ 17920 256
-    _ = _ := by rw [prefix_2760_17920,chunk_2760_17920]; decide +kernel
-
-private theorem prefix_2760_18432 : affineMoments 1048575 2760 24735 18432 = ![47072736,465396599260,0,488003175873445360,6036477717304513874350,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 18176 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (18176+d) :=
-      moment_add _ _ _ 18176 256
-    _ = _ := by rw [prefix_2760_18176,chunk_2760_18176]; decide +kernel
-
-private theorem prefix_2760_18688 : affineMoments 1048575 2760 24735 18688 = ![47779424,478512375132,0,501756049583374960,6291728222548633916590,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 18432 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (18432+d) :=
-      moment_add _ _ _ 18432 256
-    _ = _ := by rw [prefix_2760_18432,chunk_2760_18432]; decide +kernel
-
-private theorem prefix_2760_18944 : affineMoments 1048575 2760 24735 18944 = ![48486112,491809063132,0,515698623227922160,6554068762565113536430,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 18688 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (18688+d) :=
-      moment_add _ _ _ 18688 256
-    _ = _ := by rw [prefix_2760_18688,chunk_2760_18688]; decide +kernel
-
-private theorem prefix_2760_19200 : affineMoments 1048575 2760 24735 19200 = ![49192800,505286663260,0,529830896807086960,6823596463720476945070,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 18944 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (18944+d) :=
-      moment_add _ _ _ 18944 256
-    _ = _ := by rw [prefix_2760_18944,chunk_2760_18944]; decide +kernel
-
-private theorem prefix_2760_19456 : affineMoments 1048575 2760 24735 19456 = ![49899488,518945175516,0,544152870320869360,7100408452381248353710,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 19200 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (19200+d) :=
-      moment_add _ _ _ 19200 256
-    _ = _ := by rw [prefix_2760_19200,chunk_2760_19200]; decide +kernel
-
-private theorem prefix_2760_19712 : affineMoments 1048575 2760 24735 19712 = ![50606176,532784599900,0,558664543769269360,7384601854913951973550,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 19456 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (19456+d) :=
-      moment_add _ _ _ 19456 256
-    _ = _ := by rw [prefix_2760_19456,chunk_2760_19456]; decide +kernel
-
-private theorem prefix_2760_19968 : affineMoments 1048575 2760 24735 19968 = ![51312864,546804936412,0,573365917152286960,7676273797685112015790,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 19712 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (19712+d) :=
-      moment_add _ _ _ 19712 256
-    _ = _ := by rw [prefix_2760_19712,chunk_2760_19712]; decide +kernel
-
-private theorem prefix_2760_20224 : affineMoments 1048575 2760 24735 20224 = ![52019552,561006185052,0,588256990469922160,7975521407061252691630,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 19968 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (19968+d) :=
-      moment_add _ _ _ 19968 256
-    _ = _ := by rw [prefix_2760_19968,chunk_2760_19968]; decide +kernel
-
-private theorem prefix_2760_20480 : affineMoments 1048575 2760 24735 20480 = ![52726240,575388345820,0,603337763722174960,8282441809408898212270,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 20224 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (20224+d) :=
-      moment_add _ _ _ 20224 256
-    _ = _ := by rw [prefix_2760_20224,chunk_2760_20224]; decide +kernel
-
-private theorem prefix_2760_20736 : affineMoments 1048575 2760 24735 20736 = ![53432928,589951418716,0,618608236909045360,8597132131094572788910,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 20480 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (20480+d) :=
-      moment_add _ _ _ 20480 256
-    _ = _ := by rw [prefix_2760_20480,chunk_2760_20480]; decide +kernel
-
-private theorem prefix_2760_20992 : affineMoments 1048575 2760 24735 20992 = ![54139616,604695403740,0,634068410030533360,8919689498484800632750,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 20736 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (20736+d) :=
-      moment_add _ _ _ 20736 256
-    _ = _ := by rw [prefix_2760_20736,chunk_2760_20736]; decide +kernel
-
-private theorem prefix_2760_21248 : affineMoments 1048575 2760 24735 21248 = ![54846304,619620300892,0,649718283086638960,9250211037946105954990,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 20992 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (20992+d) :=
-      moment_add _ _ _ 20992 256
-    _ = _ := by rw [prefix_2760_20992,chunk_2760_20992]; decide +kernel
-
-private theorem prefix_2760_21504 : affineMoments 1048575 2760 24735 21504 = ![55552992,634726110172,0,665557856077362160,9588793875845012966830,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 21248 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (21248+d) :=
-      moment_add _ _ _ 21248 256
-    _ = _ := by rw [prefix_2760_21248,chunk_2760_21248]; decide +kernel
-
-private theorem prefix_2760_21760 : affineMoments 1048575 2760 24735 21760 = ![56259680,650012831580,0,681587129002702960,9935535138548045879470,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 21504 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (21504+d) :=
-      moment_add _ _ _ 21504 256
-    _ = _ := by rw [prefix_2760_21504,chunk_2760_21504]; decide +kernel
-
-private theorem prefix_2760_22016 : affineMoments 1048575 2760 24735 22016 = ![56966368,665480465116,0,697806101862661360,10290531952421728904110,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 21760 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (21760+d) :=
-      moment_add _ _ _ 21760 256
-    _ = _ := by rw [prefix_2760_21760,chunk_2760_21760]; decide +kernel
-
-private theorem prefix_2760_22272 : affineMoments 1048575 2760 24735 22272 = ![57673056,681129010780,0,714214774657237360,10653881443832586251950,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 22016 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (22016+d) :=
-      moment_add _ _ _ 22016 256
-    _ = _ := by rw [prefix_2760_22016,chunk_2760_22016]; decide +kernel
-
-private theorem prefix_2760_22528 : affineMoments 1048575 2760 24735 22528 = ![58379744,696958468572,0,730813147386430960,11025680739147142134190,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 22272 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (22272+d) :=
-      moment_add _ _ _ 22272 256
-    _ = _ := by rw [prefix_2760_22272,chunk_2760_22272]; decide +kernel
-
-private theorem prefix_2760_22784 : affineMoments 1048575 2760 24735 22784 = ![59086432,712968838492,0,747601220050242160,11406026964731920762030,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 22528 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (22528+d) :=
-      moment_add _ _ _ 22528 256
-    _ = _ := by rw [prefix_2760_22528,chunk_2760_22528]; decide +kernel
-
-private theorem prefix_2760_23040 : affineMoments 1048575 2760 24735 23040 = ![59793120,729160120540,0,764578992648670960,11795017246953446346670,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 22784 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (22784+d) :=
-      moment_add _ _ _ 22784 256
-    _ = _ := by rw [prefix_2760_22784,chunk_2760_22784]; decide +kernel
-
-private theorem prefix_2760_23296 : affineMoments 1048575 2760 24735 23296 = ![60499808,745532314716,0,781746465181717360,12192748712178243099310,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 23040 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (23040+d) :=
-      moment_add _ _ _ 23040 256
-    _ = _ := by rw [prefix_2760_23040,chunk_2760_23040]; decide +kernel
-
-private theorem prefix_2760_23552 : affineMoments 1048575 2760 24735 23552 = ![61206496,762085421020,0,799103637649381360,12599318486772835231150,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 23296 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (23296+d) :=
-      moment_add _ _ _ 23296 256
-    _ = _ := by rw [prefix_2760_23296,chunk_2760_23296]; decide +kernel
-
-private theorem prefix_2760_23808 : affineMoments 1048575 2760 24735 23808 = ![61913184,778819439452,0,816650510051662960,13014823697103746953390,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 23552 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (23552+d) :=
-      moment_add _ _ _ 23552 256
-    _ = _ := by rw [prefix_2760_23552,chunk_2760_23552]; decide +kernel
-
-private theorem prefix_2760_24064 : affineMoments 1048575 2760 24735 24064 = ![62619872,795734370012,0,834387082388562160,13439361469537502477230,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 23808 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (23808+d) :=
-      moment_add _ _ _ 23808 256
-    _ = _ := by rw [prefix_2760_23808,chunk_2760_23808]; decide +kernel
-
-private theorem prefix_2760_24320 : affineMoments 1048575 2760 24735 24320 = ![63326560,812830212700,0,852313354660078960,13873028930440626013870,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 24064 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (24064+d) :=
-      moment_add _ _ _ 24064 256
-    _ = _ := by rw [prefix_2760_24064,chunk_2760_24064]; decide +kernel
-
-private theorem prefix_2760_24576 : affineMoments 1048575 2760 24735 24576 = ![64033248,830106967516,0,870429326866213360,14315923206179641774510,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 24320 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (24320+d) :=
-      moment_add _ _ _ 24320 256
-    _ = _ := by rw [prefix_2760_24320,chunk_2760_24320]; decide +kernel
-
-private theorem prefix_2760_24832 : affineMoments 1048575 2760 24735 24832 = ![64735280,847449168764,12553328,888613924564929600,14765138855149718682950,326433707395107640,311311756544,805188464] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 24576 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (24576+d) :=
-      moment_add _ _ _ 24576 256
-    _ = _ := by rw [prefix_2760_24576,chunk_2760_24576]; decide +kernel
-
-private theorem prefix_2760_25088 : affineMoments 1048575 2760 24735 25088 = ![65384496,863651877372,156904176,905603678775631936,15189161751031362695302,4107759187316839032,3917468394752,36443601392] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 24832 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (24832+d) :=
-      moment_add _ _ _ 24832 256
-    _ = _ := by rw [prefix_2760_24832,chunk_2760_24832]; decide +kernel
-
-private theorem prefix_2760_25344 : affineMoments 1048575 2760 24735 25344 = ![65968176,878368262268,435964272,921034911123092544,15578234365343783936966,11488841385299941816,10956624059648,173047791728] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 25088 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (25088+d) :=
-      moment_add _ _ _ 25088 256
-    _ = _ := by rw [prefix_2760_25088,chunk_2760_25088]; decide +kernel
-
-private theorem prefix_2760_25600 : affineMoments 1048575 2760 24735 25600 = ![66486320,891564769020,816179184,934872437285554240,15930662537441364530950,21645803854390485240,20643068171520,454876055280] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 25344 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (25344+d) :=
-      moment_add _ _ _ 25344 256
-    _ = _ := by rw [prefix_2760_25344,chunk_2760_25344]; decide +kernel
-
-private theorem prefix_2760_25856 : affineMoments 1048575 2760 24735 25856 = ![66938928,903207843196,1263994480,947081072941259840,16244725085119377082950,33727748588525021240,32165320346880,900416884080] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 25600 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (25600+d) :=
-      moment_add _ _ _ 25600 256
-    _ = _ := by rw [prefix_2760_25600,chunk_2760_25600]; decide +kernel
-
-private theorem prefix_2760_26112 : affineMoments 1048575 2760 24735 26112 = ![67326000,913263930364,1745855728,957625633768452160,16518673804613984681350,46856756022530584440,44686130398464,1502388966384] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 25856 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (25856+d) :=
-      moment_add _ _ _ 25856 256
-    _ = _ := by rw [prefix_2760_25856,chunk_2760_25856]; decide +kernel
-
-private theorem prefix_2760_26368 : affineMoments 1048575 2760 24735 26368 = ![67647536,921699476092,2228208496,966470935445374016,16750733470602240897222,60127885032124692152,57342478335232,2227741186672] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 26112 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (26112+d) :=
-      moment_add _ _ _ 26112 256
-    _ = _ := by rw [prefix_2760_26112,chunk_2760_26112]; decide +kernel
-
-private theorem prefix_2760_26624 : affineMoments 1048575 2760 24735 26624 = ![67903536,928480925948,2677498352,973581793650268224,16939101836202089784326,72609172933915344376,69245574362368,3017652625648] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 26368 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (26368+d) :=
-      moment_add _ _ _ 26368 256
-    _ = _ := by rw [prefix_2760_26368,chunk_2760_26368]; decide +kernel
-
-private theorem prefix_2760_26880 : affineMoments 1048575 2760 24735 26880 = ![68094000,933574725500,3060170864,978923024061377600,17081949632972365879110,83341635485401023800,79480858881280,3787532560240] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 26624 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (26624+d) :=
-      moment_add _ _ _ 26624 256
-    _ = _ := by rw [prefix_2760_26624,chunk_2760_26624]; decide +kernel
-
-private theorem prefix_2760_27136 : affineMoments 1048575 2760 24735 27136 = ![68218928,936947320316,3342671600,982459442356944960,17177420570912794200710,91339266884970695800,87108002489600,4427020463600] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 26880 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (26880+d) :=
-      moment_add _ _ _ 26880 256
-    _ = _ := by rw [prefix_2760_26880,chunk_2760_26880]; decide +kernel
-
-private theorem prefix_2760_27392 : affineMoments 1048575 2760 24735 27392 = ![68278320,938565155964,3491446128,984155864215213120,17223631338463990250950,95589039771903808440,91160905981184,4799986005104] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 27136 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2760 24735 (27136+d) :=
-      moment_add _ _ _ 27136 256
-    _ = _ := by rw [prefix_2760_27136,chunk_2760_27136]; decide +kernel
-
-theorem source_13 : affineMoments 1048575 2760 24735 27496 = ![68283728,938713476656,3505999940,984311389570088400,17227896805675565917280,96007587330639423970,91560064456640,4839155940740] := by
-  calc
-    _ = affineMoments 1048575 2760 24735 27392 + ∑ d∈Finset.range 104,affineMomentAt 1048575 2760 24735 (27392+d) :=
-      moment_add _ _ _ 27392 104
-    _ = _ := by rw [prefix_2760_27392,chunk_2760_27392]; decide +kernel
-
-private theorem chunk_2759_0 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (0+d)) = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_256 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (256+d)) = ![98432,39146752,0,41048285905024,16867898760961984,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_512 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (512+d)) = ![163968,106255616,0,111416929419392,73127594891009984,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_768 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (768+d)) = ![229504,206918912,0,216969894690944,196923596633972672,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_1024 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (1024+d)) = ![295040,341136640,0,357707181719680,415277463099367360,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_1280 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (1280+d)) = ![360576,508908800,0,533628790505600,755210753396711360,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_1536 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (1536+d)) = ![426112,710235392,0,744734721048704,1243745026635521984,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_1792 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (1792+d)) = ![491648,945116416,0,991024973348992,1907901841925316544,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_2048 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (2048+d)) = ![557184,1213551872,0,1272499547406464,2774702758375612352,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_2304 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (2304+d)) = ![622720,1515541760,0,1589158443221120,3871169335095926720,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_2560 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (2560+d)) = ![686632,1846544564,0,1936239545164732,5211005567896418474,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_2816 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (2816+d)) = ![706432,2079382656,0,2180387694168832,6422016779516025216,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_3072 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (3072+d)) = ![706432,2260229248,0,2370018909375232,7586921119455975808,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_3328 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (3328+d)) = ![706432,2441075840,0,2559650124581632,8848916641581603200,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_3584 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (3584+d)) = ![706432,2621922432,0,2749281339788032,10208003345892907392,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_3840 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (3840+d)) = ![706432,2802769024,0,2938912554994432,11664181232389888384,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_4096 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (4096+d)) = ![706432,2983615616,0,3128543770200832,13217450301072546176,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_4352 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (4352+d)) = ![706432,3164462208,0,3318174985407232,14867810551940880768,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_4608 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (4608+d)) = ![706432,3345308800,0,3507806200613632,16615261984994892160,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_4864 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (4864+d)) = ![706432,3526155392,0,3697437415820032,18459804600234580352,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_5120 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (5120+d)) = ![706432,3707001984,0,3887068631026432,20401438397659945344,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_5376 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (5376+d)) = ![706432,3887848576,0,4076699846232832,22440163377270987136,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_5632 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (5632+d)) = ![706432,4068695168,0,4266331061439232,24575979539067705728,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_5888 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (5888+d)) = ![706432,4249541760,0,4455962276645632,26808886883050101120,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_6144 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (6144+d)) = ![706432,4430388352,0,4645593491852032,29138885409218173312,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_6400 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (6400+d)) = ![706432,4611234944,0,4835224707058432,31565975117571922304,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_6656 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (6656+d)) = ![706432,4792081536,0,5024855922264832,34090156008111348096,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_6912 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (6912+d)) = ![706432,4972928128,0,5214487137471232,36711428080836450688,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_7168 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (7168+d)) = ![706432,5153774720,0,5404118352677632,39429791335747230080,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_7424 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (7424+d)) = ![706432,5334621312,0,5593749567884032,42245245772843686272,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_7680 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (7680+d)) = ![706432,5515467904,0,5783380783090432,45157791392125819264,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_7936 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (7936+d)) = ![706432,5696314496,0,5973011998296832,48167428193593629056,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_8192 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (8192+d)) = ![706432,5877161088,0,6162643213503232,51274156177247115648,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_8448 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (8448+d)) = ![706432,6058007680,0,6352274428709632,54477975343086279040,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_8704 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (8704+d)) = ![706432,6238854272,0,6541905643916032,57778885691111119232,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_8960 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (8960+d)) = ![706432,6419700864,0,6731536859122432,61176887221321636224,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_9216 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (9216+d)) = ![706432,6600547456,0,6921168074328832,64671979933717830016,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_9472 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (9472+d)) = ![706432,6781394048,0,7110799289535232,68264163828299700608,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_9728 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (9728+d)) = ![706432,6962240640,0,7300430504741632,71953438905067248000,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_9984 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (9984+d)) = ![706432,7143087232,0,7490061719948032,75739805164020472192,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_10240 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (10240+d)) = ![706432,7323933824,0,7679692935154432,79623262605159373184,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_10496 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (10496+d)) = ![706432,7504780416,0,7869324150360832,83603811228483950976,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_10752 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (10752+d)) = ![706432,7685627008,0,8058955365567232,87681451033994205568,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_11008 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (11008+d)) = ![706432,7866473600,0,8248586580773632,91856182021690136960,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_11264 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (11264+d)) = ![706432,8047320192,0,8438217795980032,96128004191571745152,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_11520 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (11520+d)) = ![706432,8228166784,0,8627849011186432,100496917543639030144,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_11776 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (11776+d)) = ![706432,8409013376,0,8817480226392832,104962922077891991936,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_12032 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (12032+d)) = ![706432,8589859968,0,9007111441599232,109526017794330630528,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_12288 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (12288+d)) = ![706432,8770706560,0,9196742656805632,114186204692954945920,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_12544 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (12544+d)) = ![706432,8951553152,0,9386373872012032,118943482773764938112,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_12800 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (12800+d)) = ![706432,9132399744,0,9576005087218432,123797852036760607104,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_13056 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (13056+d)) = ![706432,9313246336,0,9765636302424832,128749312481941952896,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_13312 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (13312+d)) = ![706432,9494092928,0,9955267517631232,133797864109308975488,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_13568 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (13568+d)) = ![706432,9674939520,0,10144898732837632,138943506918861674880,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_13824 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (13824+d)) = ![706432,9855786112,0,10334529948044032,144186240910600051072,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_14080 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (14080+d)) = ![706432,10036632704,0,10524161163250432,149526066084524104064,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_14336 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (14336+d)) = ![706432,10217479296,0,10713792378456832,154962982440633833856,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_14592 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (14592+d)) = ![706432,10398325888,0,10903423593663232,160496989978929240448,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_14848 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (14848+d)) = ![706432,10579172480,0,11093054808869632,166128088699410323840,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_15104 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (15104+d)) = ![706432,10760019072,0,11282686024076032,171856278602077084032,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_15360 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (15360+d)) = ![706432,10940865664,0,11472317239282432,177681559686929521024,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_15616 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (15616+d)) = ![706432,11121712256,0,11661948454488832,183603931953967634816,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_15872 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (15872+d)) = ![706432,11302558848,0,11851579669695232,189623395403191425408,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_16128 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (16128+d)) = ![706432,11483405440,0,12041210884901632,195739950034600892800,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_16384 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (16384+d)) = ![706432,11664252032,0,12230842100108032,201953595848196036992,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_16640 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (16640+d)) = ![706432,11845098624,0,12420473315314432,208264332843976857984,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_16896 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (16896+d)) = ![706432,12025945216,0,12610104530520832,214672161021943355776,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_17152 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (17152+d)) = ![706432,12206791808,0,12799735745727232,221177080382095530368,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_17408 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (17408+d)) = ![706432,12387638400,0,12989366960933632,227779090924433381760,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_17664 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (17664+d)) = ![706432,12568484992,0,13178998176140032,234478192648956909952,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_17920 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (17920+d)) = ![706432,12749331584,0,13368629391346432,241274385555666114944,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_18176 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (18176+d)) = ![706432,12930178176,0,13558260606552832,248167669644560996736,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_18432 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (18432+d)) = ![706432,13111024768,0,13747891821759232,255158044915641555328,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_18688 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (18688+d)) = ![706432,13291871360,0,13937523036965632,262245511368907790720,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_18944 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (18944+d)) = ![706432,13472717952,0,14127154252172032,269430069004359702912,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_19200 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (19200+d)) = ![706432,13653564544,0,14316785467378432,276711717821997291904,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_19456 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (19456+d)) = ![706432,13834411136,0,14506416682584832,284090457821820557696,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_19712 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (19712+d)) = ![706432,14015257728,0,14696047897791232,291566289003829500288,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_19968 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (19968+d)) = ![706432,14196104320,0,14885679112997632,299139211368024119680,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_20224 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (20224+d)) = ![706432,14376950912,0,15075310328204032,306809224914404415872,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_20480 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (20480+d)) = ![706432,14557797504,0,15264941543410432,314576329642970388864,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_20736 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (20736+d)) = ![706432,14738644096,0,15454572758616832,322440525553722038656,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_20992 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (20992+d)) = ![706432,14919490688,0,15644203973823232,330401812646659365248,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_21248 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (21248+d)) = ![706432,15100337280,0,15833835189029632,338460190921782368640,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_21504 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (21504+d)) = ![706432,15281183872,0,16023466404236032,346615660379091048832,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_21760 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (21760+d)) = ![706432,15462030464,0,16213097619442432,354868221018585405824,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_22016 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (22016+d)) = ![706432,15642877056,0,16402728834648832,363217872840265439616,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_22272 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (22272+d)) = ![706432,15823723648,0,16592360049855232,371664615844131150208,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_22528 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (22528+d)) = ![706432,16004570240,0,16781991265061632,380208450030182537600,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_22784 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (22784+d)) = ![706432,16185416832,0,16971622480268032,388849375398419601792,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_23040 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (23040+d)) = ![706432,16366263424,0,17161253695474432,397587391948842342784,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_23296 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (23296+d)) = ![706432,16547110016,0,17350884910680832,406422499681450760576,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_23552 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (23552+d)) = ![706432,16727956608,0,17540516125887232,415354698596244855168,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_23808 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (23808+d)) = ![706432,16908803200,0,17730147341093632,424383988693224626560,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_24064 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (24064+d)) = ![706432,17089649792,0,17919778556300032,433510369972390074752,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_24320 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (24320+d)) = ![706432,17270496384,0,18109409771506432,442733842433741199744,0,0,0] := by decide +kernel
-
-private theorem chunk_2759_24576 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (24576+d)) = ![701382,17326113076,13597150,18167728044486982,448798104765297386011,353557758473771075,337179293500,908176850] := by decide +kernel
-
-private theorem chunk_2759_24832 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (24832+d)) = ![647936,16170760576,146655360,16956254303985792,423186750980003178688,3841625788130556736,3663663551744,36729843584] := by decide +kernel
-
-private theorem chunk_2759_25088 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (25088+d)) = ![582400,14684109184,280774784,15397388843950208,388219229504065202368,7426406004332608320,7082379859200,138538676096] := by decide +kernel
-
-private theorem chunk_2759_25344 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (25344+d)) = ![516864,13163903360,381339776,13803339062157440,351557371460950894784,10186993114735246144,9715083597056,284169596800] := by decide +kernel
-
-private theorem chunk_2759_25600 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (25600+d)) = ![451328,11610143104,448350336,12174104958607488,313174155291550738624,12096365560228952896,11536004961536,447852801920] := by decide +kernel
-
-private theorem chunk_2759_25856 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (25856+d)) = ![385792,10022828416,481806464,10509686533300352,273042559436755216576,13127501781704211264,12519374148864,603818487680] := by decide +kernel
-
-private theorem chunk_2759_26112 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (26112+d)) = ![320256,8401959296,481708160,8810083786236032,231135562337454811328,13253380220051503936,12639421355264,726296850304] := by decide +kernel
-
-private theorem chunk_2759_26368 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (26368+d)) = ![254720,6747535744,448055424,7075296717414528,187426142434540005568,12446979316161313600,11870376776960,789518086016] := by decide +kernel
-
-private theorem chunk_2759_26624 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (26624+d)) = ![189184,5059557760,380848256,5305325326835840,141887278168901281984,10681277510924122944,10186470610176,767712391040] := by decide +kernel
-
-private theorem chunk_2759_26880 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (26880+d)) = ![123648,3338025344,280086656,3500169614499968,94491947981429123264,7929253245230414656,7561933051136,635109961600] := by decide +kernel
-
-private theorem chunk_2759_27136 :
-    (∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (27136+d)) = ![58112,1582938496,145770624,1659829580406912,45213130313014012096,4163884959970671424,3970994296064,365940993920] := by decide +kernel
-
-private theorem chunk_2759_27392 :
-    (∑ d∈Finset.range 99,affineMomentAt 1048575 2759 24731 (27392+d)) = ![4900,134380050,13198150,140907547571350,3864321834735178425,379537275748121575,361955331500,35551883850] := by decide +kernel
-
-private theorem prefix_2759_256 : affineMoments 1048575 2759 24731 256 = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by
-  simpa only [zero_add,affineMoments] using chunk_2759_0
-
-private theorem prefix_2759_512 : affineMoments 1048575 2759 24731 512 = ![131328,44739072,0,46912250052864,17990847895273344,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 256 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (256+d) :=
-      moment_add _ _ _ 256 256
-    _ = _ := by rw [prefix_2759_256,chunk_2759_256]; decide +kernel
-
-private theorem prefix_2759_768 : affineMoments 1048575 2759 24731 768 = ![295296,150994688,0,158329179472256,91118442786283328,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 512 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (512+d) :=
-      moment_add _ _ _ 512 256
-    _ = _ := by rw [prefix_2759_512,chunk_2759_512]; decide +kernel
-
-private theorem prefix_2759_1024 : affineMoments 1048575 2759 24731 1024 = ![524800,357913600,0,375299074163200,288042039420256000,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 768 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (768+d) :=
-      moment_add _ _ _ 768 256
-    _ = _ := by rw [prefix_2759_768,chunk_2759_768]; decide +kernel
-
-private theorem prefix_2759_1280 : affineMoments 1048575 2759 24731 1280 = ![819840,699050240,0,733006255882880,703319502519623360,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 1024 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (1024+d) :=
-      moment_add _ _ _ 1024 256
-    _ = _ := by rw [prefix_2759_1024,chunk_2759_1024]; decide +kernel
-
-private theorem prefix_2759_1536 : affineMoments 1048575 2759 24731 1536 = ![1180416,1207959040,0,1266635046388480,1458530255916334720,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 1280 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (1280+d) :=
-      moment_add _ _ _ 1280 256
-    _ = _ := by rw [prefix_2759_1280,chunk_2759_1280]; decide +kernel
-
-private theorem prefix_2759_1792 : affineMoments 1048575 2759 24731 1792 = ![1606528,1918194432,0,2011369767437184,2702275282551856704,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 1536 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (1536+d) :=
-      moment_add _ _ _ 1536 256
-    _ = _ := by rw [prefix_2759_1536,chunk_2759_1536]; decide +kernel
-
-private theorem prefix_2759_2048 : affineMoments 1048575 2759 24731 2048 = ![2098176,2863310848,0,3002394740786176,4610177124477173248,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 1792 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (1792+d) :=
-      moment_add _ _ _ 1792 256
-    _ = _ := by rw [prefix_2759_1792,chunk_2759_1792]; decide +kernel
-
-private theorem prefix_2759_2304 : affineMoments 1048575 2759 24731 2304 = ![2655360,4076862720,0,4274894288192640,7384879882852785600,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 2048 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (2048+d) :=
-      moment_add _ _ _ 2048 256
-    _ = _ := by rw [prefix_2759_2048,chunk_2759_2048]; decide +kernel
-
-private theorem prefix_2759_2560 : affineMoments 1048575 2759 24731 2560 = ![3278080,5592404480,0,5864052731413760,11256049217948712320,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 2304 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (2304+d) :=
-      moment_add _ _ _ 2304 256
-    _ = _ := by rw [prefix_2759_2304,chunk_2759_2304]; decide +kernel
-
-private theorem prefix_2759_2816 : affineMoments 1048575 2759 24731 2816 = ![3964712,7438949044,0,7800292276578492,16467054785845130794,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 2560 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (2560+d) :=
-      moment_add _ _ _ 2560 256
-    _ = _ := by rw [prefix_2759_2560,chunk_2759_2560]; decide +kernel
-
-private theorem prefix_2759_3072 : affineMoments 1048575 2759 24731 3072 = ![4671144,9518331700,0,9980679970747324,22889071565361156010,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 2816 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (2816+d) :=
-      moment_add _ _ _ 2816 256
-    _ = _ := by rw [prefix_2759_2816,chunk_2759_2816]; decide +kernel
-
-private theorem prefix_2759_3328 : affineMoments 1048575 2759 24731 3328 = ![5377576,11778560948,0,12350698880122556,30475992684817131818,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 3072 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (3072+d) :=
-      moment_add _ _ _ 3072 256
-    _ = _ := by rw [prefix_2759_3072,chunk_2759_3072]; decide +kernel
-
-private theorem prefix_2759_3584 : affineMoments 1048575 2759 24731 3584 = ![6084008,14219636788,0,14910349004704188,39324909326398735018,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 3328 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (3328+d) :=
-      moment_add _ _ _ 3328 256
-    _ = _ := by rw [prefix_2759_3328,chunk_2759_3328]; decide +kernel
-
-private theorem prefix_2759_3840 : affineMoments 1048575 2759 24731 3840 = ![6790440,16841559220,0,17659630344492220,49532912672291642410,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 3584 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (3584+d) :=
-      moment_add _ _ _ 3584 256
-    _ = _ := by rw [prefix_2759_3584,chunk_2759_3584]; decide +kernel
-
-private theorem prefix_2759_4096 : affineMoments 1048575 2759 24731 4096 = ![7496872,19644328244,0,20598542899486652,61197093904681530794,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 3840 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (3840+d) :=
-      moment_add _ _ _ 3840 256
-    _ = _ := by rw [prefix_2759_3840,chunk_2759_3840]; decide +kernel
-
-private theorem prefix_2759_4352 : affineMoments 1048575 2759 24731 4352 = ![8203304,22627943860,0,23727086669687484,74414544205754076970,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 4096 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (4096+d) :=
-      moment_add _ _ _ 4096 256
-    _ = _ := by rw [prefix_2759_4096,chunk_2759_4096]; decide +kernel
-
-private theorem prefix_2759_4608 : affineMoments 1048575 2759 24731 4608 = ![8909736,25792406068,0,27045261655094716,89282354757694957738,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 4352 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (4352+d) :=
-      moment_add _ _ _ 4352 256
-    _ = _ := by rw [prefix_2759_4352,chunk_2759_4352]; decide +kernel
-
-private theorem prefix_2759_4864 : affineMoments 1048575 2759 24731 4864 = ![9616168,29137714868,0,30553067855708348,105897616742689849898,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 4608 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (4608+d) :=
-      moment_add _ _ _ 4608 256
-    _ = _ := by rw [prefix_2759_4608,chunk_2759_4608]; decide +kernel
-
-private theorem prefix_2759_5120 : affineMoments 1048575 2759 24731 5120 = ![10322600,32663870260,0,34250505271528380,124357421342924430250,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 4864 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (4864+d) :=
-      moment_add _ _ _ 4864 256
-    _ = _ := by rw [prefix_2759_4864,chunk_2759_4864]; decide +kernel
-
-private theorem prefix_2759_5376 : affineMoments 1048575 2759 24731 5376 = ![11029032,36370872244,0,38137573902554812,144758859740584375594,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 5120 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (5120+d) :=
-      moment_add _ _ _ 5120 256
-    _ = _ := by rw [prefix_2759_5120,chunk_2759_5120]; decide +kernel
-
-private theorem prefix_2759_5632 : affineMoments 1048575 2759 24731 5632 = ![11735464,40258720820,0,42214273748787644,167199023117855362730,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 5376 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (5376+d) :=
-      moment_add _ _ _ 5376 256
-    _ = _ := by rw [prefix_2759_5376,chunk_2759_5376]; decide +kernel
-
-private theorem prefix_2759_5888 : affineMoments 1048575 2759 24731 5888 = ![12441896,44327415988,0,46480604810226876,191775002656923068458,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 5632 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (5632+d) :=
-      moment_add _ _ _ 5632 256
-    _ = _ := by rw [prefix_2759_5632,chunk_2759_5632]; decide +kernel
-
-private theorem prefix_2759_6144 : affineMoments 1048575 2759 24731 6144 = ![13148328,48576957748,0,50936567086872508,218583889539973169578,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 5888 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (5888+d) :=
-      moment_add _ _ _ 5888 256
-    _ = _ := by rw [prefix_2759_5888,chunk_2759_5888]; decide +kernel
-
-private theorem prefix_2759_6400 : affineMoments 1048575 2759 24731 6400 = ![13854760,53007346100,0,55582160578724540,247722774949191342890,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 6144 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (6144+d) :=
-      moment_add _ _ _ 6144 256
-    _ = _ := by rw [prefix_2759_6144,chunk_2759_6144]; decide +kernel
-
-private theorem prefix_2759_6656 : affineMoments 1048575 2759 24731 6656 = ![14561192,57618581044,0,60417385285782972,279288750066763265194,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 6400 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (6400+d) :=
-      moment_add _ _ _ 6400 256
-    _ = _ := by rw [prefix_2759_6400,chunk_2759_6400]; decide +kernel
-
-private theorem prefix_2759_6912 : affineMoments 1048575 2759 24731 6912 = ![15267624,62410662580,0,65442241208047804,313378906074874613290,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 6656 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (6656+d) :=
-      moment_add _ _ _ 6656 256
-    _ = _ := by rw [prefix_2759_6656,chunk_2759_6656]; decide +kernel
-
-private theorem prefix_2759_7168 : affineMoments 1048575 2759 24731 7168 = ![15974056,67383590708,0,70656728345519036,350090334155711063978,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 6912 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (6912+d) :=
-      moment_add _ _ _ 6912 256
-    _ = _ := by rw [prefix_2759_6912,chunk_2759_6912]; decide +kernel
-
-private theorem prefix_2759_7424 : affineMoments 1048575 2759 24731 7424 = ![16680488,72537365428,0,76060846698196668,389520125491458294058,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 7168 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (7168+d) :=
-      moment_add _ _ _ 7168 256
-    _ = _ := by rw [prefix_2759_7168,chunk_2759_7168]; decide +kernel
-
-private theorem prefix_2759_7680 : affineMoments 1048575 2759 24731 7680 = ![17386920,77871986740,0,81654596266080700,431765371264301980330,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 7424 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (7424+d) :=
-      moment_add _ _ _ 7424 256
-    _ = _ := by rw [prefix_2759_7424,chunk_2759_7424]; decide +kernel
-
-private theorem prefix_2759_7936 : affineMoments 1048575 2759 24731 7936 = ![18093352,83387454644,0,87437977049171132,476923162656427799594,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 7680 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (7680+d) :=
-      moment_add _ _ _ 7680 256
-    _ = _ := by rw [prefix_2759_7680,chunk_2759_7680]; decide +kernel
-
-private theorem prefix_2759_8192 : affineMoments 1048575 2759 24731 8192 = ![18799784,89083769140,0,93410989047467964,525090590850021428650,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 7936 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (7936+d) :=
-      moment_add _ _ _ 7936 256
-    _ = _ := by rw [prefix_2759_7936,chunk_2759_7936]; decide +kernel
-
-private theorem prefix_2759_8448 : affineMoments 1048575 2759 24731 8448 = ![19506216,94960930228,0,99573632260971196,576364747027268544298,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 8192 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (8192+d) :=
-      moment_add _ _ _ 8192 256
-    _ = _ := by rw [prefix_2759_8192,chunk_2759_8192]; decide +kernel
-
-private theorem prefix_2759_8704 : affineMoments 1048575 2759 24731 8704 = ![20212648,101018937908,0,105925906689680828,630842722370354823338,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 8448 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (8448+d) :=
-      moment_add _ _ _ 8448 256
-    _ = _ := by rw [prefix_2759_8448,chunk_2759_8448]; decide +kernel
-
-private theorem prefix_2759_8960 : affineMoments 1048575 2759 24731 8960 = ![20919080,107257792180,0,112467812333596860,688621608061465942570,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 8704 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (8704+d) :=
-      moment_add _ _ _ 8704 256
-    _ = _ := by rw [prefix_2759_8704,chunk_2759_8704]; decide +kernel
-
-private theorem prefix_2759_9216 : affineMoments 1048575 2759 24731 9216 = ![21625512,113677493044,0,119199349192719292,749798495282787578794,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 8960 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (8960+d) :=
-      moment_add _ _ _ 8960 256
-    _ = _ := by rw [prefix_2759_8960,chunk_2759_8960]; decide +kernel
-
-private theorem prefix_2759_9472 : affineMoments 1048575 2759 24731 9472 = ![22331944,120278040500,0,126120517267048124,814470475216505408810,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 9216 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (9216+d) :=
-      moment_add _ _ _ 9216 256
-    _ = _ := by rw [prefix_2759_9216,chunk_2759_9216]; decide +kernel
-
-private theorem prefix_2759_9728 : affineMoments 1048575 2759 24731 9728 = ![23038376,127059434548,0,133231316556583356,882734639044805109418,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 9472 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (9472+d) :=
-      moment_add _ _ _ 9472 256
-    _ = _ := by rw [prefix_2759_9472,chunk_2759_9472]; decide +kernel
-
-private theorem prefix_2759_9984 : affineMoments 1048575 2759 24731 9984 = ![23744808,134021675188,0,140531747061324988,954688077949872357418,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 9728 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (9728+d) :=
-      moment_add _ _ _ 9728 256
-    _ = _ := by rw [prefix_2759_9728,chunk_2759_9728]; decide +kernel
-
-private theorem prefix_2759_10240 : affineMoments 1048575 2759 24731 10240 = ![24451240,141164762420,0,148021808781273020,1030427883113892829610,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 9984 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (9984+d) :=
-      moment_add _ _ _ 9984 256
-    _ = _ := by rw [prefix_2759_9984,chunk_2759_9984]; decide +kernel
-
-private theorem prefix_2759_10496 : affineMoments 1048575 2759 24731 10496 = ![25157672,148488696244,0,155701501716427452,1110051145719052202794,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 10240 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (10240+d) :=
-      moment_add _ _ _ 10240 256
-    _ = _ := by rw [prefix_2759_10240,chunk_2759_10240]; decide +kernel
-
-private theorem prefix_2759_10752 : affineMoments 1048575 2759 24731 10752 = ![25864104,155993476660,0,163570825866788284,1193654956947536153770,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 10496 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (10496+d) :=
-      moment_add _ _ _ 10496 256
-    _ = _ := by rw [prefix_2759_10496,chunk_2759_10496]; decide +kernel
-
-private theorem prefix_2759_11008 : affineMoments 1048575 2759 24731 11008 = ![26570536,163679103668,0,171629781232355516,1281336407981530359338,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 10752 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (10752+d) :=
-      moment_add _ _ _ 10752 256
-    _ = _ := by rw [prefix_2759_10752,chunk_2759_10752]; decide +kernel
-
-private theorem prefix_2759_11264 : affineMoments 1048575 2759 24731 11264 = ![27276968,171545577268,0,179878367813129148,1373192590003220496298,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 11008 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (11008+d) :=
-      moment_add _ _ _ 11008 256
-    _ = _ := by rw [prefix_2759_11008,chunk_2759_11008]; decide +kernel
-
-private theorem prefix_2759_11520 : affineMoments 1048575 2759 24731 11520 = ![27983400,179592897460,0,188316585609109180,1469320594194792241450,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 11264 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (11264+d) :=
-      moment_add _ _ _ 11264 256
-    _ = _ := by rw [prefix_2759_11264,chunk_2759_11264]; decide +kernel
-
-private theorem prefix_2759_11776 : affineMoments 1048575 2759 24731 11776 = ![28689832,187821064244,0,196944434620295612,1569817511738431271594,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 11520 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (11520+d) :=
-      moment_add _ _ _ 11520 256
-    _ = _ := by rw [prefix_2759_11520,chunk_2759_11520]; decide +kernel
-
-private theorem prefix_2759_12032 : affineMoments 1048575 2759 24731 12032 = ![29396264,196230077620,0,205761914846688444,1674780433816323263530,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 11776 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (11776+d) :=
-      moment_add _ _ _ 11776 256
-    _ = _ := by rw [prefix_2759_11776,chunk_2759_11776]; decide +kernel
-
-private theorem prefix_2759_12288 : affineMoments 1048575 2759 24731 12288 = ![30102696,204819937588,0,214769026288287676,1784306451610653894058,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 12032 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (12032+d) :=
-      moment_add _ _ _ 12032 256
-    _ = _ := by rw [prefix_2759_12032,chunk_2759_12032]; decide +kernel
-
-private theorem prefix_2759_12544 : affineMoments 1048575 2759 24731 12544 = ![30809128,213590644148,0,223965768945093308,1898492656303608839978,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 12288 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (12288+d) :=
-      moment_add _ _ _ 12288 256
-    _ = _ := by rw [prefix_2759_12288,chunk_2759_12288]; decide +kernel
-
-private theorem prefix_2759_12800 : affineMoments 1048575 2759 24731 12800 = ![31515560,222542197300,0,233352142817105340,2017436139077373778090,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 12544 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (12544+d) :=
-      moment_add _ _ _ 12544 256
-    _ = _ := by rw [prefix_2759_12544,chunk_2759_12544]; decide +kernel
-
-private theorem prefix_2759_13056 : affineMoments 1048575 2759 24731 13056 = ![32221992,231674597044,0,242928147904323772,2141233991114134385194,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 12800 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (12800+d) :=
-      moment_add _ _ _ 12800 256
-    _ = _ := by rw [prefix_2759_12800,chunk_2759_12800]; decide +kernel
-
-private theorem prefix_2759_13312 : affineMoments 1048575 2759 24731 13312 = ![32928424,240987843380,0,252693784206748604,2269983303596076338090,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 13056 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (13056+d) :=
-      moment_add _ _ _ 13056 256
-    _ = _ := by rw [prefix_2759_13056,chunk_2759_13056]; decide +kernel
-
-private theorem prefix_2759_13568 : affineMoments 1048575 2759 24731 13568 = ![33634856,250481936308,0,262649051724379836,2403781167705385313578,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 13312 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (13312+d) :=
-      moment_add _ _ _ 13312 256
-    _ = _ := by rw [prefix_2759_13312,chunk_2759_13312]; decide +kernel
-
-private theorem prefix_2759_13824 : affineMoments 1048575 2759 24731 13824 = ![34341288,260156875828,0,272793950457217468,2542724674624246988458,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 13568 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (13568+d) :=
-      moment_add _ _ _ 13568 256
-    _ = _ := by rw [prefix_2759_13568,chunk_2759_13568]; decide +kernel
-
-private theorem prefix_2759_14080 : affineMoments 1048575 2759 24731 14080 = ![35047720,270012661940,0,283128480405261500,2686910915534847039530,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 13824 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (13824+d) :=
-      moment_add _ _ _ 13824 256
-    _ = _ := by rw [prefix_2759_13824,chunk_2759_13824]; decide +kernel
-
-private theorem prefix_2759_14336 : affineMoments 1048575 2759 24731 14336 = ![35754152,280049294644,0,293652641568511932,2836436981619371143594,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 14080 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (14080+d) :=
-      moment_add _ _ _ 14080 256
-    _ = _ := by rw [prefix_2759_14080,chunk_2759_14080]; decide +kernel
-
-private theorem prefix_2759_14592 : affineMoments 1048575 2759 24731 14592 = ![36460584,290266773940,0,304366433946968764,2991399964060004977450,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 14336 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (14336+d) :=
-      moment_add _ _ _ 14336 256
-    _ = _ := by rw [prefix_2759_14336,chunk_2759_14336]; decide +kernel
-
-private theorem prefix_2759_14848 : affineMoments 1048575 2759 24731 14848 = ![37167016,300665099828,0,315269857540631996,3151896954038934217898,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 14592 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (14592+d) :=
-      moment_add _ _ _ 14592 256
-    _ = _ := by rw [prefix_2759_14592,chunk_2759_14592]; decide +kernel
-
-private theorem prefix_2759_15104 : affineMoments 1048575 2759 24731 15104 = ![37873448,311244272308,0,326362912349501628,3318025042738344541738,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 14848 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (14848+d) :=
-      moment_add _ _ _ 14848 256
-    _ = _ := by rw [prefix_2759_14848,chunk_2759_14848]; decide +kernel
-
-private theorem prefix_2759_15360 : affineMoments 1048575 2759 24731 15360 = ![38579880,322004291380,0,337645598373577660,3489881321340421625770,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 15104 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (15104+d) :=
-      moment_add _ _ _ 15104 256
-    _ = _ := by rw [prefix_2759_15104,chunk_2759_15104]; decide +kernel
-
-private theorem prefix_2759_15616 : affineMoments 1048575 2759 24731 15616 = ![39286312,332945157044,0,349117915612860092,3667562881027351146794,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 15360 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (15360+d) :=
-      moment_add _ _ _ 15360 256
-    _ = _ := by rw [prefix_2759_15360,chunk_2759_15360]; decide +kernel
-
-private theorem prefix_2759_15872 : affineMoments 1048575 2759 24731 15872 = ![39992744,344066869300,0,360779864067348924,3851166812981318781610,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 15616 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (15616+d) :=
-      moment_add _ _ _ 15616 256
-    _ = _ := by rw [prefix_2759_15616,chunk_2759_15616]; decide +kernel
-
-private theorem prefix_2759_16128 : affineMoments 1048575 2759 24731 16128 = ![40699176,355369428148,0,372631443737044156,4040790208384510207018,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 15872 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (15872+d) :=
-      moment_add _ _ _ 15872 256
-    _ = _ := by rw [prefix_2759_15872,chunk_2759_15872]; decide +kernel
-
-private theorem prefix_2759_16384 : affineMoments 1048575 2759 24731 16384 = ![41405608,366852833588,0,384672654621945788,4236530158419111099818,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 16128 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (16128+d) :=
-      moment_add _ _ _ 16128 256
-    _ = _ := by rw [prefix_2759_16128,chunk_2759_16128]; decide +kernel
-
-private theorem prefix_2759_16640 : affineMoments 1048575 2759 24731 16640 = ![42112040,378517085620,0,396903496722053820,4438483754267307136810,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 16384 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (16384+d) :=
-      moment_add _ _ _ 16384 256
-    _ = _ := by rw [prefix_2759_16384,chunk_2759_16384]; decide +kernel
-
-private theorem prefix_2759_16896 : affineMoments 1048575 2759 24731 16896 = ![42818472,390362184244,0,409323970037368252,4646748087111283994794,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 16640 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (16640+d) :=
-      moment_add _ _ _ 16640 256
-    _ = _ := by rw [prefix_2759_16640,chunk_2759_16640]; decide +kernel
-
-private theorem prefix_2759_17152 : affineMoments 1048575 2759 24731 17152 = ![43524904,402388129460,0,421934074567889084,4861420248133227350570,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 16896 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (16896+d) :=
-      moment_add _ _ _ 16896 256
-    _ = _ := by rw [prefix_2759_16896,chunk_2759_16896]; decide +kernel
-
-private theorem prefix_2759_17408 : affineMoments 1048575 2759 24731 17408 = ![44231336,414594921268,0,434733810313616316,5082597328515322880938,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 17152 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (17152+d) :=
-      moment_add _ _ _ 17152 256
-    _ = _ := by rw [prefix_2759_17152,chunk_2759_17152]; decide +kernel
-
-private theorem prefix_2759_17664 : affineMoments 1048575 2759 24731 17664 = ![44937768,426982559668,0,447723177274549948,5310376419439756262698,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 17408 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (17408+d) :=
-      moment_add _ _ _ 17408 256
-    _ = _ := by rw [prefix_2759_17408,chunk_2759_17408]; decide +kernel
-
-private theorem prefix_2759_17920 : affineMoments 1048575 2759 24731 17920 = ![45644200,439551044660,0,460902175450689980,5544854612088713172650,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 17664 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (17664+d) :=
-      moment_add _ _ _ 17664 256
-    _ = _ := by rw [prefix_2759_17664,chunk_2759_17664]; decide +kernel
-
-private theorem prefix_2759_18176 : affineMoments 1048575 2759 24731 18176 = ![46350632,452300376244,0,474270804842036412,5786128997644379287594,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 17920 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (17920+d) :=
-      moment_add _ _ _ 17920 256
-    _ = _ := by rw [prefix_2759_17920,chunk_2759_17920]; decide +kernel
-
-private theorem prefix_2759_18432 : affineMoments 1048575 2759 24731 18432 = ![47057064,465230554420,0,487829065448589244,6034296667288940284330,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 18176 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (18176+d) :=
-      moment_add _ _ _ 18176 256
-    _ = _ := by rw [prefix_2759_18176,chunk_2759_18176]; decide +kernel
-
-private theorem prefix_2759_18688 : affineMoments 1048575 2759 24731 18688 = ![47763496,478341579188,0,501576957270348476,6289454712204581839658,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 18432 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (18432+d) :=
-      moment_add _ _ _ 18432 256
-    _ = _ := by rw [prefix_2759_18432,chunk_2759_18432]; decide +kernel
-
-private theorem prefix_2759_18944 : affineMoments 1048575 2759 24731 18944 = ![48469928,491633450548,0,515514480307314108,6551700223573489630378,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 18688 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (18688+d) :=
-      moment_add _ _ _ 18688 256
-    _ = _ := by rw [prefix_2759_18688,chunk_2759_18688]; decide +kernel
-
-private theorem prefix_2759_19200 : affineMoments 1048575 2759 24731 19200 = ![49176360,505106168500,0,529641634559486140,6821130292577849333290,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 18944 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (18944+d) :=
-      moment_add _ _ _ 18944 256
-    _ = _ := by rw [prefix_2759_18944,chunk_2759_18944]; decide +kernel
-
-private theorem prefix_2759_19456 : affineMoments 1048575 2759 24731 19456 = ![49882792,518759733044,0,543958420026864572,7097842010399846625194,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 19200 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (19200+d) :=
-      moment_add _ _ _ 19200 256
-    _ = _ := by rw [prefix_2759_19200,chunk_2759_19200]; decide +kernel
-
-private theorem prefix_2759_19712 : affineMoments 1048575 2759 24731 19712 = ![50589224,532594144180,0,558464836709449404,7381932468221667182890,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 19456 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (19456+d) :=
-      moment_add _ _ _ 19456 256
-    _ = _ := by rw [prefix_2759_19456,chunk_2759_19456]; decide +kernel
-
-private theorem prefix_2759_19968 : affineMoments 1048575 2759 24731 19968 = ![51295656,546609401908,0,573160884607240636,7673498757225496683178,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 19712 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (19712+d) :=
-      moment_add _ _ _ 19712 256
-    _ = _ := by rw [prefix_2759_19712,chunk_2759_19712]; decide +kernel
-
-private theorem prefix_2759_20224 : affineMoments 1048575 2759 24731 20224 = ![52002088,560805506228,0,588046563720238268,7972637968593520802858,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 19968 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (19968+d) :=
-      moment_add _ _ _ 19968 256
-    _ = _ := by rw [prefix_2759_19968,chunk_2759_19968]; decide +kernel
-
-private theorem prefix_2759_20480 : affineMoments 1048575 2759 24731 20480 = ![52708520,575182457140,0,603121874048442300,8279447193507925218730,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 20224 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (20224+d) :=
-      moment_add _ _ _ 20224 256
-    _ = _ := by rw [prefix_2759_20224,chunk_2759_20224]; decide +kernel
-
-private theorem prefix_2759_20736 : affineMoments 1048575 2759 24731 20736 = ![53414952,589740254644,0,618386815591852732,8594023523150895607594,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 20480 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (20480+d) :=
-      moment_add _ _ _ 20480 256
-    _ = _ := by rw [prefix_2759_20480,chunk_2759_20480]; decide +kernel
-
-private theorem prefix_2759_20992 : affineMoments 1048575 2759 24731 20992 = ![54121384,604478898740,0,633841388350469564,8916464048704617646250,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 20736 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (20736+d) :=
-      moment_add _ _ _ 20736 256
-    _ = _ := by rw [prefix_2759_20736,chunk_2759_20736]; decide +kernel
-
-private theorem prefix_2759_21248 : affineMoments 1048575 2759 24731 21248 = ![54827816,619398389428,0,649485592324292796,9246865861351277011498,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 20992 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (20992+d) :=
-      moment_add _ _ _ 20992 256
-    _ = _ := by rw [prefix_2759_20992,chunk_2759_20992]; decide +kernel
-
-private theorem prefix_2759_21504 : affineMoments 1048575 2759 24731 21504 = ![55534248,634498726708,0,665319427513322428,9585326052273059380138,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 21248 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (21248+d) :=
-      moment_add _ _ _ 21248 256
-    _ = _ := by rw [prefix_2759_21248,chunk_2759_21248]; decide +kernel
-
-private theorem prefix_2759_21760 : affineMoments 1048575 2759 24731 21760 = ![56240680,649779910580,0,681342893917558460,9931941712652150428970,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 21504 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (21504+d) :=
-      moment_add _ _ _ 21504 256
-    _ = _ := by rw [prefix_2759_21504,chunk_2759_21504]; decide +kernel
-
-private theorem prefix_2759_22016 : affineMoments 1048575 2759 24731 22016 = ![56947112,665241941044,0,697555991537000892,10286809933670735834794,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 21760 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (21760+d) :=
-      moment_add _ _ _ 21760 256
-    _ = _ := by rw [prefix_2759_21760,chunk_2759_21760]; decide +kernel
-
-private theorem prefix_2759_22272 : affineMoments 1048575 2759 24731 22272 = ![57653544,680884818100,0,713958720371649724,10650027806511001274410,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 22016 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (22016+d) :=
-      moment_add _ _ _ 22016 256
-    _ = _ := by rw [prefix_2759_22016,chunk_2759_22016]; decide +kernel
-
-private theorem prefix_2759_22528 : affineMoments 1048575 2759 24731 22528 = ![58359976,696708541748,0,730551080421504956,11021692422355132424618,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 22272 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (22272+d) :=
-      moment_add _ _ _ 22272 256
-    _ = _ := by rw [prefix_2759_22272,chunk_2759_22272]; decide +kernel
-
-private theorem prefix_2759_22784 : affineMoments 1048575 2759 24731 22784 = ![59066408,712713111988,0,747333071686566588,11401900872385314962218,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 22528 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (22528+d) :=
-      moment_add _ _ _ 22528 256
-    _ = _ := by rw [prefix_2759_22528,chunk_2759_22528]; decide +kernel
-
-private theorem prefix_2759_23040 : affineMoments 1048575 2759 24731 23040 = ![59772840,728898528820,0,764304694166834620,11790750247783734564010,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 22784 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (22784+d) :=
-      moment_add _ _ _ 22784 256
-    _ = _ := by rw [prefix_2759_22784,chunk_2759_22784]; decide +kernel
-
-private theorem prefix_2759_23296 : affineMoments 1048575 2759 24731 23296 = ![60479272,745264792244,0,781465947862309052,12188337639732576906794,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 23040 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (23040+d) :=
-      moment_add _ _ _ 23040 256
-    _ = _ := by rw [prefix_2759_23040,chunk_2759_23040]; decide +kernel
-
-private theorem prefix_2759_23552 : affineMoments 1048575 2759 24731 23552 = ![61185704,761811902260,0,798816832772989884,12594760139414027667370,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 23296 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (23296+d) :=
-      moment_add _ _ _ 23296 256
-    _ = _ := by rw [prefix_2759_23296,chunk_2759_23296]; decide +kernel
-
-private theorem prefix_2759_23808 : affineMoments 1048575 2759 24731 23808 = ![61892136,778539858868,0,816357348898877116,13010114838010272522538,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 23552 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (23552+d) :=
-      moment_add _ _ _ 23552 256
-    _ = _ := by rw [prefix_2759_23552,chunk_2759_23552]; decide +kernel
-
-private theorem prefix_2759_24064 : affineMoments 1048575 2759 24731 24064 = ![62598568,795448662068,0,834087496239970748,13434498826703497149098,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 23808 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (23808+d) :=
-      moment_add _ _ _ 23808 256
-    _ = _ := by rw [prefix_2759_23808,chunk_2759_23808]; decide +kernel
-
-private theorem prefix_2759_24320 : affineMoments 1048575 2759 24731 24320 = ![63305000,812538311860,0,852007274796270780,13868009196675887223850,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 24064 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (24064+d) :=
-      moment_add _ _ _ 24064 256
-    _ = _ := by rw [prefix_2759_24064,chunk_2759_24064]; decide +kernel
-
-private theorem prefix_2759_24576 : affineMoments 1048575 2759 24731 24576 = ![64011432,829808808244,0,870116684567777212,14310743039109628423594,0,0,0] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 24320 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (24320+d) :=
-      moment_add _ _ _ 24320 256
-    _ = _ := by rw [prefix_2759_24320,chunk_2759_24320]; decide +kernel
-
-private theorem prefix_2759_24832 : affineMoments 1048575 2759 24731 24832 = ![64712814,847134921320,13597150,888284412612264194,14759541143874925809605,353557758473771075,337179293500,908176850] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 24576 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (24576+d) :=
-      moment_add _ _ _ 24576 256
-    _ = _ := by rw [prefix_2759_24576,chunk_2759_24576]; decide +kernel
-
-private theorem prefix_2759_25088 : affineMoments 1048575 2759 24731 25088 = ![65360750,863305681896,160252510,905240666916249986,15182727894854928988293,4195183546604327811,4000842845244,37638020434] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 24832 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (24832+d) :=
-      moment_add _ _ _ 24832 256
-    _ = _ := by rw [prefix_2759_24832,chunk_2759_24832]; decide +kernel
-
-private theorem prefix_2759_25344 : affineMoments 1048575 2759 24731 25344 = ![65943150,877989791080,441027294,920638055760200194,15570947124358994190661,11621589550936936131,11083222704444,176176696530] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 25088 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (25088+d) :=
-      moment_add _ _ _ 25088 256
-    _ = _ := by rw [prefix_2759_25088,chunk_2759_25088]; decide +kernel
-
-private theorem prefix_2759_25600 : affineMoments 1048575 2759 24731 25600 = ![66460014,891153694440,822367070,934441394822357634,15922504495819945085445,21808582665672182275,20798306301500,460346293330] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 25344 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (25344+d) :=
-      moment_add _ _ _ 25344 256
-    _ = _ := by rw [prefix_2759_25344,chunk_2759_25344]; decide +kernel
-
-private theorem prefix_2759_25856 : affineMoments 1048575 2759 24731 25856 = ![66911342,902763837544,1270717406,946615499780965122,16235678651111495824069,33904948225901135171,32334311263036,908199095250] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 25600 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (25600+d) :=
-      moment_add _ _ _ 25600 256
-    _ = _ := by rw [prefix_2759_25600,chunk_2759_25600]; decide +kernel
-
-private theorem prefix_2759_26112 : affineMoments 1048575 2759 24731 26112 = ![67297134,912786665960,1752523870,957125186314265474,16508721210548251040645,47032450007605346435,44853685411900,1512017582930] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 25856 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (25856+d) :=
-      moment_add _ _ _ 25856 256
-    _ = _ := by rw [prefix_2759_25856,chunk_2759_25856]; decide +kernel
-
-private theorem prefix_2759_26368 : affineMoments 1048575 2759 24731 26368 = ![67617390,921188625256,2234232030,965935270100501506,16739856772885705851973,60285830227656850371,57493106767164,2238314433234] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 26112 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (26112+d) :=
-      moment_add _ _ _ 26112 256
-    _ = _ := by rw [prefix_2759_26112,chunk_2759_26112]; decide +kernel
-
-private theorem prefix_2759_26624 : affineMoments 1048575 2759 24731 26624 = ![67872110,927936161000,2682287454,973010566817916034,16927282915320245857541,72732809543818163971,69363483544124,3027832519250] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 26368 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (26368+d) :=
-      moment_add _ _ _ 26368 256
-    _ = _ := by rw [prefix_2759_26368,chunk_2759_26368]; decide +kernel
-
-private theorem prefix_2759_26880 : affineMoments 1048575 2759 24731 26880 = ![68061294,932995718760,3063135710,978315892144751874,17069170193489147139525,83414087054742286915,79549954154300,3795544910290] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 26624 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (26624+d) :=
-      moment_add _ _ _ 26624 256
-    _ = _ := by rw [prefix_2759_26624,chunk_2759_26624]; decide +kernel
-
-private theorem prefix_2759_27136 : affineMoments 1048575 2759 24731 27136 = ![68184942,936333744104,3343222366,981816061759251842,17163662141470576262789,91343340299972701571,87111887205436,4430654871890] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 26880 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (26880+d) :=
-      moment_add _ _ _ 26880 256
-    _ = _ := by rw [prefix_2759_26880,chunk_2759_26880]; decide +kernel
-
-private theorem prefix_2759_27392 : affineMoments 1048575 2759 24731 27392 = ![68243054,937916682600,3488992990,983475891339658754,17208875271783590274885,95507225259943372995,91082881501500,4796595865810] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 27136 + ∑ d∈Finset.range 256,affineMomentAt 1048575 2759 24731 (27136+d) :=
-      moment_add _ _ _ 27136 256
-    _ = _ := by rw [prefix_2759_27136,chunk_2759_27136]; decide +kernel
-
-theorem cofactor_13 : affineMoments 1048575 2759 24731 27491 = ![68247954,938051062650,3502191140,983616798887230104,17212739593618325453310,95886762535691494570,91444836833000,4832147749660] := by
-  calc
-    _ = affineMoments 1048575 2759 24731 27392 + ∑ d∈Finset.range 99,affineMomentAt 1048575 2759 24731 (27392+d) :=
-      moment_add _ _ _ 27392 99
-    _ = _ := by rw [prefix_2759_27392,chunk_2759_27392]; decide +kernel
-
-abbrev source_16 := source_13
-abbrev cofactor_16 := cofactor_13
-
-private theorem rank_8519_2759 : rankKerD 8519 2759 = 171354575000 := by
+private theorem chunk_s13_0 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (0+d)) = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by decide +kernel
+private theorem chunk_s13_256 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (256+d)) = ![98432,39146752,0,41048285905024,16867898760961984,0,0,0] := by decide +kernel
+private theorem chunk_s13_512 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (512+d)) = ![163968,106255616,0,111416929419392,73127594891009984,0,0,0] := by decide +kernel
+private theorem chunk_s13_768 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (768+d)) = ![229504,206918912,0,216969894690944,196923596633972672,0,0,0] := by decide +kernel
+private theorem chunk_s13_1024 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (1024+d)) = ![295040,341136640,0,357707181719680,415277463099367360,0,0,0] := by decide +kernel
+private theorem chunk_s13_1280 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (1280+d)) = ![360576,508908800,0,533628790505600,755210753396711360,0,0,0] := by decide +kernel
+private theorem chunk_s13_1536 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (1536+d)) = ![426112,710235392,0,744734721048704,1243745026635521984,0,0,0] := by decide +kernel
+private theorem chunk_s13_1792 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (1792+d)) = ![491648,945116416,0,991024973348992,1907901841925316544,0,0,0] := by decide +kernel
+private theorem chunk_s13_2048 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (2048+d)) = ![557184,1213551872,0,1272499547406464,2774702758375612352,0,0,0] := by decide +kernel
+private theorem chunk_s13_2304 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (2304+d)) = ![622720,1515541760,0,1589158443221120,3871169335095926720,0,0,0] := by decide +kernel
+private theorem chunk_s13_2560 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (2560+d)) = ![688256,1851086080,0,1941001660792960,5224323131195776960,0,0,0] := by decide +kernel
+private theorem chunk_s13_2816 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (2816+d)) = ![753792,2220184832,0,2328029200121984,6861185705784680384,0,0,0] := by decide +kernel
+private theorem chunk_s13_3072 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (3072+d)) = ![819328,2622838016,0,2750241061208192,8808778617972154304,0,0,0] := by decide +kernel
+private theorem chunk_s13_3328 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (3328+d)) = ![884864,3059045632,0,3207637244051584,11094123426867716032,0,0,0] := by decide +kernel
+private theorem chunk_s13_3584 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (3584+d)) = ![950400,3528807680,0,3700217748652160,13744241691580882880,0,0,0] := by decide +kernel
+private theorem chunk_s13_3840 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (3840+d)) = ![1015936,4032124160,0,4227982575009920,16786154971221172160,0,0,0] := by decide +kernel
+private theorem chunk_s13_4096 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (4096+d)) = ![1081472,4568995072,0,4790931723124864,20246884824898101184,0,0,0] := by decide +kernel
+private theorem chunk_s13_4352 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (4352+d)) = ![1125376,5041250760,0,5286127042637376,23686247649194039076,0,0,0] := by decide +kernel
+private theorem chunk_s13_4608 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (4608+d)) = ![1126528,5334673280,0,5593802556496000,26495902785127635200,0,0,0] := by decide +kernel
+private theorem chunk_s13_4864 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (4864+d)) = ![1126528,5623064448,0,5896202325481600,29437344669302380800,0,0,0] := by decide +kernel
+private theorem chunk_s13_5120 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (5120+d)) = ![1126528,5911455616,0,6198602094467200,32533615235197753600,0,0,0] := by decide +kernel
+private theorem chunk_s13_5376 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (5376+d)) = ![1126528,6199846784,0,6501001863452800,35784714482813753600,0,0,0] := by decide +kernel
+private theorem chunk_s13_5632 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (5632+d)) = ![1126528,6488237952,0,6803401632438400,39190642412150380800,0,0,0] := by decide +kernel
+private theorem chunk_s13_5888 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (5888+d)) = ![1126528,6776629120,0,7105801401424000,42751399023207635200,0,0,0] := by decide +kernel
+private theorem chunk_s13_6144 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (6144+d)) = ![1126528,7065020288,0,7408201170409600,46466984315985516800,0,0,0] := by decide +kernel
+private theorem chunk_s13_6400 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (6400+d)) = ![1126528,7353411456,0,7710600939395200,50337398290484025600,0,0,0] := by decide +kernel
+private theorem chunk_s13_6656 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (6656+d)) = ![1126528,7641802624,0,8013000708380800,54362640946703161600,0,0,0] := by decide +kernel
+private theorem chunk_s13_6912 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (6912+d)) = ![1126528,7930193792,0,8315400477366400,58542712284642924800,0,0,0] := by decide +kernel
+private theorem chunk_s13_7168 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (7168+d)) = ![1126528,8218584960,0,8617800246352000,62877612304303315200,0,0,0] := by decide +kernel
+private theorem chunk_s13_7424 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (7424+d)) = ![1126528,8506976128,0,8920200015337600,67367341005684332800,0,0,0] := by decide +kernel
+private theorem chunk_s13_7680 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (7680+d)) = ![1126528,8795367296,0,9222599784323200,72011898388785977600,0,0,0] := by decide +kernel
+private theorem chunk_s13_7936 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (7936+d)) = ![1126528,9083758464,0,9524999553308800,76811284453608249600,0,0,0] := by decide +kernel
+private theorem chunk_s13_8192 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (8192+d)) = ![1126528,9372149632,0,9827399322294400,81765499200151148800,0,0,0] := by decide +kernel
+private theorem chunk_s13_8448 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (8448+d)) = ![1126528,9660540800,0,10129799091280000,86874542628414675200,0,0,0] := by decide +kernel
+private theorem chunk_s13_8704 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (8704+d)) = ![1126528,9948931968,0,10432198860265600,92138414738398828800,0,0,0] := by decide +kernel
+private theorem chunk_s13_8960 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (8960+d)) = ![1126528,10237323136,0,10734598629251200,97557115530103609600,0,0,0] := by decide +kernel
+private theorem chunk_s13_9216 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (9216+d)) = ![1126528,10525714304,0,11036998398236800,103130645003529017600,0,0,0] := by decide +kernel
+private theorem chunk_s13_9472 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (9472+d)) = ![1126528,10814105472,0,11339398167222400,108859003158675052800,0,0,0] := by decide +kernel
+private theorem chunk_s13_9728 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (9728+d)) = ![1126528,11102496640,0,11641797936208000,114742189995541715200,0,0,0] := by decide +kernel
+private theorem chunk_s13_9984 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (9984+d)) = ![1126528,11390887808,0,11944197705193600,120780205514129004800,0,0,0] := by decide +kernel
+private theorem chunk_s13_10240 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (10240+d)) = ![1126528,11679278976,0,12246597474179200,126973049714436921600,0,0,0] := by decide +kernel
+private theorem chunk_s13_10496 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (10496+d)) = ![1126528,11967670144,0,12548997243164800,133320722596465465600,0,0,0] := by decide +kernel
+private theorem chunk_s13_10752 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (10752+d)) = ![1126528,12256061312,0,12851397012150400,139823224160214636800,0,0,0] := by decide +kernel
+private theorem chunk_s13_11008 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (11008+d)) = ![1126528,12544452480,0,13153796781136000,146480554405684435200,0,0,0] := by decide +kernel
+private theorem chunk_s13_11264 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (11264+d)) = ![1126528,12832843648,0,13456196550121600,153292713332874860800,0,0,0] := by decide +kernel
+private theorem chunk_s13_11520 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (11520+d)) = ![1126528,13121234816,0,13758596319107200,160259700941785913600,0,0,0] := by decide +kernel
+private theorem chunk_s13_11776 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (11776+d)) = ![1126528,13409625984,0,14060996088092800,167381517232417593600,0,0,0] := by decide +kernel
+private theorem chunk_s13_12032 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (12032+d)) = ![1126528,13698017152,0,14363395857078400,174658162204769900800,0,0,0] := by decide +kernel
+private theorem chunk_s13_12288 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (12288+d)) = ![1126528,13986408320,0,14665795626064000,182089635858842835200,0,0,0] := by decide +kernel
+private theorem chunk_s13_12544 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (12544+d)) = ![1126528,14274799488,0,14968195395049600,189675938194636396800,0,0,0] := by decide +kernel
+private theorem chunk_s13_12800 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (12800+d)) = ![1126528,14563190656,0,15270595164035200,197417069212150585600,0,0,0] := by decide +kernel
+private theorem chunk_s13_13056 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (13056+d)) = ![1126528,14851581824,0,15572994933020800,205313028911385401600,0,0,0] := by decide +kernel
+private theorem chunk_s13_13312 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (13312+d)) = ![1126528,15139972992,0,15875394702006400,213363817292340844800,0,0,0] := by decide +kernel
+private theorem chunk_s13_13568 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (13568+d)) = ![1126528,15428364160,0,16177794470992000,221569434355016915200,0,0,0] := by decide +kernel
+private theorem chunk_s13_13824 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (13824+d)) = ![1126528,15716755328,0,16480194239977600,229929880099413612800,0,0,0] := by decide +kernel
+private theorem chunk_s13_14080 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (14080+d)) = ![1126528,16005146496,0,16782594008963200,238445154525530937600,0,0,0] := by decide +kernel
+private theorem chunk_s13_14336 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (14336+d)) = ![1126528,16293537664,0,17084993777948800,247115257633368889600,0,0,0] := by decide +kernel
+private theorem chunk_s13_14592 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (14592+d)) = ![1126528,16581928832,0,17387393546934400,255940189422927468800,0,0,0] := by decide +kernel
+private theorem chunk_s13_14848 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (14848+d)) = ![1126528,16870320000,0,17689793315920000,264919949894206675200,0,0,0] := by decide +kernel
+private theorem chunk_s13_15104 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (15104+d)) = ![1126528,17158711168,0,17992193084905600,274054539047206508800,0,0,0] := by decide +kernel
+private theorem chunk_s13_15360 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (15360+d)) = ![1126528,17447102336,0,18294592853891200,283343956881926969600,0,0,0] := by decide +kernel
+private theorem chunk_s13_15616 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (15616+d)) = ![1126528,17735493504,0,18596992622876800,292788203398368057600,0,0,0] := by decide +kernel
+private theorem chunk_s13_15872 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (15872+d)) = ![1126528,18023884672,0,18899392391862400,302387278596529772800,0,0,0] := by decide +kernel
+private theorem chunk_s13_16128 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (16128+d)) = ![1126528,18312275840,0,19201792160848000,312141182476412115200,0,0,0] := by decide +kernel
+private theorem chunk_s13_16384 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (16384+d)) = ![1126528,18600667008,0,19504191929833600,322049915038015084800,0,0,0] := by decide +kernel
+private theorem chunk_s13_16640 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (16640+d)) = ![1126528,18889058176,0,19806591698819200,332113476281338681600,0,0,0] := by decide +kernel
+private theorem chunk_s13_16896 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (16896+d)) = ![1126528,19177449344,0,20108991467804800,342331866206382905600,0,0,0] := by decide +kernel
+private theorem chunk_s13_17152 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (17152+d)) = ![1126528,19465840512,0,20411391236790400,352705084813147756800,0,0,0] := by decide +kernel
+private theorem chunk_s13_17408 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (17408+d)) = ![1126528,19754231680,0,20713791005776000,363233132101633235200,0,0,0] := by decide +kernel
+private theorem chunk_s13_17664 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (17664+d)) = ![1126528,20042622848,0,21016190774761600,373916008071839340800,0,0,0] := by decide +kernel
+private theorem chunk_s13_17920 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (17920+d)) = ![1126528,20331014016,0,21318590543747200,384753712723766073600,0,0,0] := by decide +kernel
+private theorem chunk_s13_18176 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (18176+d)) = ![1126528,20619405184,0,21620990312732800,395746246057413433600,0,0,0] := by decide +kernel
+private theorem chunk_s13_18432 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (18432+d)) = ![1126528,20907796352,0,21923390081718400,406893608072781420800,0,0,0] := by decide +kernel
+private theorem chunk_s13_18688 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (18688+d)) = ![1126528,21196187520,0,22225789850704000,418195798769870035200,0,0,0] := by decide +kernel
+private theorem chunk_s13_18944 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (18944+d)) = ![1126528,21484578688,0,22528189619689600,429652818148679276800,0,0,0] := by decide +kernel
+private theorem chunk_s13_19200 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (19200+d)) = ![1126528,21772969856,0,22830589388675200,441264666209209145600,0,0,0] := by decide +kernel
+private theorem chunk_s13_19456 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (19456+d)) = ![1126528,22061361024,0,23132989157660800,453031342951459641600,0,0,0] := by decide +kernel
+private theorem chunk_s13_19712 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (19712+d)) = ![1126528,22349752192,0,23435388926646400,464952848375430764800,0,0,0] := by decide +kernel
+private theorem chunk_s13_19968 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (19968+d)) = ![1126528,22638143360,0,23737788695632000,477029182481122515200,0,0,0] := by decide +kernel
+private theorem chunk_s13_20224 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (20224+d)) = ![1126528,22926534528,0,24040188464617600,489260345268534892800,0,0,0] := by decide +kernel
+private theorem chunk_s13_20480 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (20480+d)) = ![1126528,23214925696,0,24342588233603200,501646336737667897600,0,0,0] := by decide +kernel
+private theorem chunk_s13_20736 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (20736+d)) = ![1126528,23503316864,0,24644988002588800,514187156888521529600,0,0,0] := by decide +kernel
+private theorem chunk_s13_20992 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (20992+d)) = ![1126528,23791708032,0,24947387771574400,526882805721095788800,0,0,0] := by decide +kernel
+private theorem chunk_s13_21248 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (21248+d)) = ![1126528,24080099200,0,25249787540560000,539733283235390675200,0,0,0] := by decide +kernel
+private theorem chunk_s13_21504 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (21504+d)) = ![1126528,24368490368,0,25552187309545600,552738589431406188800,0,0,0] := by decide +kernel
+private theorem chunk_s13_21760 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (21760+d)) = ![1126528,24656881536,0,25854587078531200,565898724309142329600,0,0,0] := by decide +kernel
+private theorem chunk_s13_22016 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (22016+d)) = ![1126528,24945272704,0,26156986847516800,579213687868599097600,0,0,0] := by decide +kernel
+private theorem chunk_s13_22272 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (22272+d)) = ![1126528,25233663872,0,26459386616502400,592683480109776492800,0,0,0] := by decide +kernel
+private theorem chunk_s13_22528 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (22528+d)) = ![1126528,25522055040,0,26761786385488000,606308101032674515200,0,0,0] := by decide +kernel
+private theorem chunk_s13_22784 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (22784+d)) = ![1126528,25810446208,0,27064186154473600,620087550637293164800,0,0,0] := by decide +kernel
+private theorem chunk_s13_23040 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (23040+d)) = ![1126528,26098837376,0,27366585923459200,634021828923632441600,0,0,0] := by decide +kernel
+private theorem chunk_s13_23296 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (23296+d)) = ![1126528,26387228544,0,27668985692444800,648110935891692345600,0,0,0] := by decide +kernel
+private theorem chunk_s13_23552 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (23552+d)) = ![1126528,26675619712,0,27971385461430400,662354871541472876800,0,0,0] := by decide +kernel
+private theorem chunk_s13_23808 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (23808+d)) = ![1126528,26964010880,0,28273785230416000,676753635872974035200,0,0,0] := by decide +kernel
+private theorem chunk_s13_24064 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (24064+d)) = ![1126528,27252402048,0,28576184999401600,691307228886195820800,0,0,0] := by decide +kernel
+private theorem chunk_s13_24320 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (24320+d)) = ![1126462,27539171486,289924,28876884262852670,705973866325479120105,7469958951690125,7123915400,2222264] := by decide +kernel
+private theorem chunk_s13_24576 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (24576+d)) = ![1090816,26945574912,150770688,28254453738442496,697953927733923393856,3911526102821922112,3730325868800,26794688768] := by decide +kernel
+private theorem chunk_s13_24832 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (24832+d)) = ![1025280,25589078016,404100096,26832065023217408,669684206148713312576,10581360918400902464,10091182690560,164867932416] := by decide +kernel
+private theorem chunk_s13_25088 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (25088+d)) = ![959744,24199026688,623875072,25374491986235136,639799031276039713088,16500010126159832384,15735652389120,410785120512] := by decide +kernel
+private theorem chunk_s13_25344 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (25344+d)) = ![894208,22775420928,810095616,23881734627495680,608271381556793078080,21640452166989194560,20637965160704,738776449280] := by decide +kernel
+private theorem chunk_s13_25600 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (25600+d)) = ![828672,21318260736,962761728,22353792946999040,575074235431863890240,25975665481779471680,24772351201536,1123072114944] := by decide +kernel
+private theorem chunk_s13_25856 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (25856+d)) = ![763136,19827546112,1081873408,20790666944745216,540180571342142632256,29478628511421146432,28113040707840,1537902313728] := by decide +kernel
+private theorem chunk_s13_26112 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (26112+d)) = ![697600,18303277056,1167430656,19192356620734208,503563367728519786816,32122319696804701504,30634263875840,1957497241856] := by decide +kernel
+private theorem chunk_s13_26368 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (26368+d)) = ![632064,16745453568,1219433472,17558861974966016,465195603031885836608,33879717478820619584,32310250901760,2356087095552] := by decide +kernel
+private theorem chunk_s13_26624 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (26624+d)) = ![566528,15154075648,1237881856,15890183007440640,425050255693131264320,34723800298359383360,33115231981824,2707902071040] := by decide +kernel
+private theorem chunk_s13_26880 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (26880+d)) = ![500992,13529143296,1222775808,14186319718158080,383100304153146552640,34627546596311475520,33023437312256,2987172364544] := by decide +kernel
+private theorem chunk_s13_27136 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (27136+d)) = ![435456,11870656512,1174115328,12447272107118336,339318726852822184256,33563934813567378752,32009097089280,3168128172288] := by decide +kernel
+private theorem chunk_s13_27392 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (27392+d)) = ![369920,10178615296,1091900416,10673040174321408,293678502233048641856,31505943391017575744,30046441509120,3224999690496] := by decide +kernel
+private theorem chunk_s13_27648 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (27648+d)) = ![304384,8453019648,976131072,8863623919767296,246152608734716408128,28426550769552549184,27109700768000,3132017115392] := by decide +kernel
+private theorem chunk_s13_27904 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (27904+d)) = ![238848,6693869568,826807296,7019023343456000,196714024798715965760,24298735390062781760,23173105062144,2863410643200] := by decide +kernel
+private theorem chunk_s13_28160 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (28160+d)) = ![173312,4901165056,643929088,5139238445387520,145335728865937797440,19095475693438756160,18210884587776,2393410470144] := by decide +kernel
+private theorem chunk_s13_28416 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (28416+d)) = ![107776,3074906112,427496448,3224269225561856,91990699377272385856,12789750120570955072,12197269541120,1696246792448] := by decide +kernel
+private theorem chunk_s13_28672 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4400 24564 (28672+d)) = ![42240,1215092736,177509376,1274115683979008,36651914773610213696,5354537112349861184,5106490118400,746149806336] := by decide +kernel
+private theorem chunk_s13_28928 :
+    (∑ d∈Finset.range 37,affineMomentAt 1048575 4400 24564 (28928+d)) = ![685,19823792,2997452,20786729690836,601564734697054223,90959506571358719,86745840520,13116429592] := by decide +kernel
+private theorem prefix_s13_256 :
+    affineMoments 1048575 4400 24564 256 = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by
+  unfold affineMoments
+  simpa only [Nat.zero_add] using chunk_s13_0
+private theorem prefix_s13_512 :
+    affineMoments 1048575 4400 24564 512 = ![131328,44739072,0,46912250052864,17990847895273344,0,0,0] := by
+  rw [show 512=256+256 from rfl,moment_add,prefix_s13_256,chunk_s13_256]
+  decide
+private theorem prefix_s13_768 :
+    affineMoments 1048575 4400 24564 768 = ![295296,150994688,0,158329179472256,91118442786283328,0,0,0] := by
+  rw [show 768=512+256 from rfl,moment_add,prefix_s13_512,chunk_s13_512]
+  decide
+private theorem prefix_s13_1024 :
+    affineMoments 1048575 4400 24564 1024 = ![524800,357913600,0,375299074163200,288042039420256000,0,0,0] := by
+  rw [show 1024=768+256 from rfl,moment_add,prefix_s13_768,chunk_s13_768]
+  decide
+private theorem prefix_s13_1280 :
+    affineMoments 1048575 4400 24564 1280 = ![819840,699050240,0,733006255882880,703319502519623360,0,0,0] := by
+  rw [show 1280=1024+256 from rfl,moment_add,prefix_s13_1024,chunk_s13_1024]
+  decide
+private theorem prefix_s13_1536 :
+    affineMoments 1048575 4400 24564 1536 = ![1180416,1207959040,0,1266635046388480,1458530255916334720,0,0,0] := by
+  rw [show 1536=1280+256 from rfl,moment_add,prefix_s13_1280,chunk_s13_1280]
+  decide
+private theorem prefix_s13_1792 :
+    affineMoments 1048575 4400 24564 1792 = ![1606528,1918194432,0,2011369767437184,2702275282551856704,0,0,0] := by
+  rw [show 1792=1536+256 from rfl,moment_add,prefix_s13_1536,chunk_s13_1536]
+  decide
+private theorem prefix_s13_2048 :
+    affineMoments 1048575 4400 24564 2048 = ![2098176,2863310848,0,3002394740786176,4610177124477173248,0,0,0] := by
+  rw [show 2048=1792+256 from rfl,moment_add,prefix_s13_1792,chunk_s13_1792]
+  decide
+private theorem prefix_s13_2304 :
+    affineMoments 1048575 4400 24564 2304 = ![2655360,4076862720,0,4274894288192640,7384879882852785600,0,0,0] := by
+  rw [show 2304=2048+256 from rfl,moment_add,prefix_s13_2048,chunk_s13_2048]
+  decide
+private theorem prefix_s13_2560 :
+    affineMoments 1048575 4400 24564 2560 = ![3278080,5592404480,0,5864052731413760,11256049217948712320,0,0,0] := by
+  rw [show 2560=2304+256 from rfl,moment_add,prefix_s13_2304,chunk_s13_2304]
+  decide
+private theorem prefix_s13_2816 :
+    affineMoments 1048575 4400 24564 2816 = ![3966336,7443490560,0,7805054392206720,16480372349144489280,0,0,0] := by
+  rw [show 2816=2560+256 from rfl,moment_add,prefix_s13_2560,chunk_s13_2560]
+  decide
+private theorem prefix_s13_3072 :
+    affineMoments 1048575 4400 24564 3072 = ![4720128,9663675392,0,10133083592328704,23341558054929169664,0,0,0] := by
+  rw [show 3072=2816+256 from rfl,moment_add,prefix_s13_2816,chunk_s13_2816]
+  decide
+private theorem prefix_s13_3328 :
+    affineMoments 1048575 4400 24564 3328 = ![5539456,12286513408,0,12883324653536896,32150336672901323968,0,0,0] := by
+  rw [show 3328=3072+256 from rfl,moment_add,prefix_s13_3072,chunk_s13_3072]
+  decide
+private theorem prefix_s13_3584 :
+    affineMoments 1048575 4400 24564 3584 = ![6424320,15345559040,0,16090961897588480,43244460099769040000,0,0,0] := by
+  rw [show 3584=3328+256 from rfl,moment_add,prefix_s13_3328,chunk_s13_3328]
+  decide
+private theorem prefix_s13_3840 :
+    affineMoments 1048575 4400 24564 3840 = ![7374720,18874366720,0,19791179646240640,56988701791349922880,0,0,0] := by
+  rw [show 3840=3584+256 from rfl,moment_add,prefix_s13_3584,chunk_s13_3584]
+  decide
+private theorem prefix_s13_4096 :
+    affineMoments 1048575 4400 24564 4096 = ![8390656,22906490880,0,24019162221250560,73774856762571095040,0,0,0] := by
+  rw [show 4096=3840+256 from rfl,moment_add,prefix_s13_3840,chunk_s13_3840]
+  decide
+private theorem prefix_s13_4352 :
+    affineMoments 1048575 4400 24564 4352 = ![9472128,27475485952,0,28810093944375424,94021741587469196224,0,0,0] := by
+  rw [show 4352=4096+256 from rfl,moment_add,prefix_s13_4096,chunk_s13_4096]
+  decide
+private theorem prefix_s13_4608 :
+    affineMoments 1048575 4400 24564 4608 = ![10597504,32516736712,0,34096220987012800,117707989236663235300,0,0,0] := by
+  rw [show 4608=4352+256 from rfl,moment_add,prefix_s13_4352,chunk_s13_4352]
+  decide
+private theorem prefix_s13_4864 :
+    affineMoments 1048575 4400 24564 4864 = ![11724032,37851409992,0,39690023543508800,144203892021790870500,0,0,0] := by
+  rw [show 4864=4608+256 from rfl,moment_add,prefix_s13_4608,chunk_s13_4608]
+  decide
+private theorem prefix_s13_5120 :
+    affineMoments 1048575 4400 24564 5120 = ![12850560,43474474440,0,45586225868990400,173641236691093251300,0,0,0] := by
+  rw [show 5120=4864+256 from rfl,moment_add,prefix_s13_4864,chunk_s13_4864]
+  decide
+private theorem prefix_s13_5376 :
+    affineMoments 1048575 4400 24564 5376 = ![13977088,49385930056,0,51784827963457600,206174851926291004900,0,0,0] := by
+  rw [show 5376=5120+256 from rfl,moment_add,prefix_s13_5120,chunk_s13_5120]
+  decide
+private theorem prefix_s13_5632 :
+    affineMoments 1048575 4400 24564 5632 = ![15103616,55585776840,0,58285829826910400,241959566409104758500,0,0,0] := by
+  rw [show 5632=5376+256 from rfl,moment_add,prefix_s13_5376,chunk_s13_5376]
+  decide
+private theorem prefix_s13_5888 :
+    affineMoments 1048575 4400 24564 5888 = ![16230144,62074014792,0,65089231459348800,281150208821255139300,0,0,0] := by
+  rw [show 5888=5632+256 from rfl,moment_add,prefix_s13_5632,chunk_s13_5632]
+  decide
+private theorem prefix_s13_6144 :
+    affineMoments 1048575 4400 24564 6144 = ![17356672,68850643912,0,72195032860772800,323901607844462774500,0,0,0] := by
+  rw [show 6144=5888+256 from rfl,moment_add,prefix_s13_5888,chunk_s13_5888]
+  decide
+private theorem prefix_s13_6400 :
+    affineMoments 1048575 4400 24564 6400 = ![18483200,75915664200,0,79603234031182400,370368592160448291300,0,0,0] := by
+  rw [show 6400=6144+256 from rfl,moment_add,prefix_s13_6144,chunk_s13_6144]
+  decide
+private theorem prefix_s13_6656 :
+    affineMoments 1048575 4400 24564 6656 = ![19609728,83269075656,0,87313834970577600,420705990450932316900,0,0,0] := by
+  rw [show 6656=6400+256 from rfl,moment_add,prefix_s13_6400,chunk_s13_6400]
+  decide
+private theorem prefix_s13_6912 :
+    affineMoments 1048575 4400 24564 6912 = ![20736256,90910878280,0,95326835678958400,475068631397635478500,0,0,0] := by
+  rw [show 6912=6656+256 from rfl,moment_add,prefix_s13_6656,chunk_s13_6656]
+  decide
+private theorem prefix_s13_7168 :
+    affineMoments 1048575 4400 24564 7168 = ![21862784,98841072072,0,103642236156324800,533611343682278403300,0,0,0] := by
+  rw [show 7168=6912+256 from rfl,moment_add,prefix_s13_6912,chunk_s13_6912]
+  decide
+private theorem prefix_s13_7424 :
+    affineMoments 1048575 4400 24564 7424 = ![22989312,107059657032,0,112260036402676800,596488955986581718500,0,0,0] := by
+  rw [show 7424=7168+256 from rfl,moment_add,prefix_s13_7168,chunk_s13_7168]
+  decide
+private theorem prefix_s13_7680 :
+    affineMoments 1048575 4400 24564 7680 = ![24115840,115566633160,0,121180236418014400,663856296992266051300,0,0,0] := by
+  rw [show 7680=7424+256 from rfl,moment_add,prefix_s13_7424,chunk_s13_7424]
+  decide
+private theorem prefix_s13_7936 :
+    affineMoments 1048575 4400 24564 7936 = ![25242368,124362000456,0,130402836202337600,735868195381052028900,0,0,0] := by
+  rw [show 7936=7680+256 from rfl,moment_add,prefix_s13_7680,chunk_s13_7680]
+  decide
+private theorem prefix_s13_8192 :
+    affineMoments 1048575 4400 24564 8192 = ![26368896,133445758920,0,139927835755646400,812679479834660278500,0,0,0] := by
+  rw [show 8192=7936+256 from rfl,moment_add,prefix_s13_7936,chunk_s13_7936]
+  decide
+private theorem prefix_s13_8448 :
+    affineMoments 1048575 4400 24564 8448 = ![27495424,142817908552,0,149755235077940800,894444979034811427300,0,0,0] := by
+  rw [show 8448=8192+256 from rfl,moment_add,prefix_s13_8192,chunk_s13_8192]
+  decide
+private theorem prefix_s13_8704 :
+    affineMoments 1048575 4400 24564 8704 = ![28621952,152478449352,0,159885034169220800,981319521663226102500,0,0,0] := by
+  rw [show 8704=8448+256 from rfl,moment_add,prefix_s13_8448,chunk_s13_8448]
+  decide
+private theorem prefix_s13_8960 :
+    affineMoments 1048575 4400 24564 8960 = ![29748480,162427381320,0,170317233029486400,1073457936401624931300,0,0,0] := by
+  rw [show 8960=8704+256 from rfl,moment_add,prefix_s13_8704,chunk_s13_8704]
+  decide
+private theorem prefix_s13_9216 :
+    affineMoments 1048575 4400 24564 9216 = ![30875008,172664704456,0,181051831658737600,1171015051931728540900,0,0,0] := by
+  rw [show 9216=8960+256 from rfl,moment_add,prefix_s13_8960,chunk_s13_8960]
+  decide
+private theorem prefix_s13_9472 :
+    affineMoments 1048575 4400 24564 9472 = ![32001536,183190418760,0,192088830056974400,1274145696935257558500,0,0,0] := by
+  rw [show 9472=9216+256 from rfl,moment_add,prefix_s13_9216,chunk_s13_9216]
+  decide
+private theorem prefix_s13_9728 :
+    affineMoments 1048575 4400 24564 9728 = ![33128064,194004524232,0,203428228224196800,1383004700093932611300,0,0,0] := by
+  rw [show 9728=9472+256 from rfl,moment_add,prefix_s13_9472,chunk_s13_9472]
+  decide
+private theorem prefix_s13_9984 :
+    affineMoments 1048575 4400 24564 9984 = ![34254592,205107020872,0,215070026160404800,1497746890089474326500,0,0,0] := by
+  rw [show 9984=9728+256 from rfl,moment_add,prefix_s13_9728,chunk_s13_9728]
+  decide
+private theorem prefix_s13_10240 :
+    affineMoments 1048575 4400 24564 10240 = ![35381120,216497908680,0,227014223865598400,1618527095603603331300,0,0,0] := by
+  rw [show 10240=9984+256 from rfl,moment_add,prefix_s13_9984,chunk_s13_9984]
+  decide
+private theorem prefix_s13_10496 :
+    affineMoments 1048575 4400 24564 10496 = ![36507648,228177187656,0,239260821339777600,1745500145318040252900,0,0,0] := by
+  rw [show 10496=10240+256 from rfl,moment_add,prefix_s13_10240,chunk_s13_10240]
+  decide
+private theorem prefix_s13_10752 :
+    affineMoments 1048575 4400 24564 10752 = ![37634176,240144857800,0,251809818582942400,1878820867914505718500,0,0,0] := by
+  rw [show 10752=10496+256 from rfl,moment_add,prefix_s13_10496,chunk_s13_10496]
+  decide
+private theorem prefix_s13_11008 :
+    affineMoments 1048575 4400 24564 11008 = ![38760704,252400919112,0,264661215595092800,2018644092074720355300,0,0,0] := by
+  rw [show 11008=10752+256 from rfl,moment_add,prefix_s13_10752,chunk_s13_10752]
+  decide
+private theorem prefix_s13_11264 :
+    affineMoments 1048575 4400 24564 11264 = ![39887232,264945371592,0,277815012376228800,2165124646480404790500,0,0,0] := by
+  rw [show 11264=11008+256 from rfl,moment_add,prefix_s13_11008,chunk_s13_11008]
+  decide
+private theorem prefix_s13_11520 :
+    affineMoments 1048575 4400 24564 11520 = ![41013760,277778215240,0,291271208926350400,2318417359813279651300,0,0,0] := by
+  rw [show 11520=11264+256 from rfl,moment_add,prefix_s13_11264,chunk_s13_11264]
+  decide
+private theorem prefix_s13_11776 :
+    affineMoments 1048575 4400 24564 11776 = ![42140288,290899450056,0,305029805245457600,2478677060755065564900,0,0,0] := by
+  rw [show 11776=11520+256 from rfl,moment_add,prefix_s13_11520,chunk_s13_11520]
+  decide
+private theorem prefix_s13_12032 :
+    affineMoments 1048575 4400 24564 12032 = ![43266816,304309076040,0,319090801333550400,2646058577987483158500,0,0,0] := by
+  rw [show 12032=11776+256 from rfl,moment_add,prefix_s13_11776,chunk_s13_11776]
+  decide
+private theorem prefix_s13_12288 :
+    affineMoments 1048575 4400 24564 12288 = ![44393344,318007093192,0,333454197190628800,2820716740192253059300,0,0,0] := by
+  rw [show 12288=12032+256 from rfl,moment_add,prefix_s13_12032,chunk_s13_12032]
+  decide
+private theorem prefix_s13_12544 :
+    affineMoments 1048575 4400 24564 12544 = ![45519872,331993501512,0,348119992816692800,3002806376051095894500,0,0,0] := by
+  rw [show 12544=12288+256 from rfl,moment_add,prefix_s13_12288,chunk_s13_12288]
+  decide
+private theorem prefix_s13_12800 :
+    affineMoments 1048575 4400 24564 12800 = ![46646400,346268301000,0,363088188211742400,3192482314245732291300,0,0,0] := by
+  rw [show 12800=12544+256 from rfl,moment_add,prefix_s13_12544,chunk_s13_12544]
+  decide
+private theorem prefix_s13_13056 :
+    affineMoments 1048575 4400 24564 13056 = ![47772928,360831491656,0,378358783375777600,3389899383457882876900,0,0,0] := by
+  rw [show 13056=12800+256 from rfl,moment_add,prefix_s13_12800,chunk_s13_12800]
+  decide
+private theorem prefix_s13_13312 :
+    affineMoments 1048575 4400 24564 13312 = ![48899456,375683073480,0,393931778308798400,3595212412369268278500,0,0,0] := by
+  rw [show 13312=13056+256 from rfl,moment_add,prefix_s13_13056,chunk_s13_13056]
+  decide
+private theorem prefix_s13_13568 :
+    affineMoments 1048575 4400 24564 13568 = ![50025984,390823046472,0,409807173010804800,3808576229661609123300,0,0,0] := by
+  rw [show 13568=13312+256 from rfl,moment_add,prefix_s13_13312,chunk_s13_13312]
+  decide
+private theorem prefix_s13_13824 :
+    affineMoments 1048575 4400 24564 13824 = ![51152512,406251410632,0,425984967481796800,4030145664016626038500,0,0,0] := by
+  rw [show 13824=13568+256 from rfl,moment_add,prefix_s13_13568,chunk_s13_13568]
+  decide
+private theorem prefix_s13_14080 :
+    affineMoments 1048575 4400 24564 14080 = ![52279040,421968165960,0,442465161721774400,4260075544116039651300,0,0,0] := by
+  rw [show 14080=13824+256 from rfl,moment_add,prefix_s13_13824,chunk_s13_13824]
+  decide
+private theorem prefix_s13_14336 :
+    affineMoments 1048575 4400 24564 14336 = ![53405568,437973312456,0,459247755730737600,4498520698641570588900,0,0,0] := by
+  rw [show 14336=14080+256 from rfl,moment_add,prefix_s13_14080,chunk_s13_14080]
+  decide
+private theorem prefix_s13_14592 :
+    affineMoments 1048575 4400 24564 14592 = ![54532096,454266850120,0,476332749508686400,4745635956274939478500,0,0,0] := by
+  rw [show 14592=14336+256 from rfl,moment_add,prefix_s13_14336,chunk_s13_14336]
+  decide
+private theorem prefix_s13_14848 :
+    affineMoments 1048575 4400 24564 14848 = ![55658624,470848778952,0,493720143055620800,5001576145697866947300,0,0,0] := by
+  rw [show 14848=14592+256 from rfl,moment_add,prefix_s13_14592,chunk_s13_14592]
+  decide
+private theorem prefix_s13_15104 :
+    affineMoments 1048575 4400 24564 15104 = ![56785152,487719098952,0,511409936371540800,5266496095592073622500,0,0,0] := by
+  rw [show 15104=14848+256 from rfl,moment_add,prefix_s13_14848,chunk_s13_14848]
+  decide
+private theorem prefix_s13_15360 :
+    affineMoments 1048575 4400 24564 15360 = ![57911680,504877810120,0,529402129456446400,5540550634639280131300,0,0,0] := by
+  rw [show 15360=15104+256 from rfl,moment_add,prefix_s13_15104,chunk_s13_15104]
+  decide
+private theorem prefix_s13_15616 :
+    affineMoments 1048575 4400 24564 15616 = ![59038208,522324912456,0,547696722310337600,5823894591521207100900,0,0,0] := by
+  rw [show 15616=15360+256 from rfl,moment_add,prefix_s13_15360,chunk_s13_15360]
+  decide
+private theorem prefix_s13_15872 :
+    affineMoments 1048575 4400 24564 15872 = ![60164736,540060405960,0,566293714933214400,6116682794919575158500,0,0,0] := by
+  rw [show 15872=15616+256 from rfl,moment_add,prefix_s13_15616,chunk_s13_15616]
+  decide
+private theorem prefix_s13_16128 :
+    affineMoments 1048575 4400 24564 16128 = ![61291264,558084290632,0,585193107325076800,6419070073516104931300,0,0,0] := by
+  rw [show 16128=15872+256 from rfl,moment_add,prefix_s13_15872,chunk_s13_15872]
+  decide
+private theorem prefix_s13_16384 :
+    affineMoments 1048575 4400 24564 16384 = ![62417792,576396566472,0,604394899485924800,6731211255992517046500,0,0,0] := by
+  rw [show 16384=16128+256 from rfl,moment_add,prefix_s13_16128,chunk_s13_16128]
+  decide
+private theorem prefix_s13_16640 :
+    affineMoments 1048575 4400 24564 16640 = ![63544320,594997233480,0,623899091415758400,7053261171030532131300,0,0,0] := by
+  rw [show 16640=16384+256 from rfl,moment_add,prefix_s13_16384,chunk_s13_16384]
+  decide
+private theorem prefix_s13_16896 :
+    affineMoments 1048575 4400 24564 16896 = ![64670848,613886291656,0,643705683114577600,7385374647311870812900,0,0,0] := by
+  rw [show 16896=16640+256 from rfl,moment_add,prefix_s13_16640,chunk_s13_16640]
+  decide
+private theorem prefix_s13_17152 :
+    affineMoments 1048575 4400 24564 17152 = ![65797376,633063741000,0,663814674582382400,7727706513518253718500,0,0,0] := by
+  rw [show 17152=16896+256 from rfl,moment_add,prefix_s13_16896,chunk_s13_16896]
+  decide
+private theorem prefix_s13_17408 :
+    affineMoments 1048575 4400 24564 17408 = ![66923904,652529581512,0,684226065819172800,8080411598331401475300,0,0,0] := by
+  rw [show 17408=17152+256 from rfl,moment_add,prefix_s13_17152,chunk_s13_17152]
+  decide
+private theorem prefix_s13_17664 :
+    affineMoments 1048575 4400 24564 17664 = ![68050432,672283813192,0,704939856824948800,8443644730433034710500,0,0,0] := by
+  rw [show 17664=17408+256 from rfl,moment_add,prefix_s13_17408,chunk_s13_17408]
+  decide
+private theorem prefix_s13_17920 :
+    affineMoments 1048575 4400 24564 17920 = ![69176960,692326436040,0,725956047599710400,8817560738504874051300,0,0,0] := by
+  rw [show 17920=17664+256 from rfl,moment_add,prefix_s13_17664,chunk_s13_17664]
+  decide
+private theorem prefix_s13_18176 :
+    affineMoments 1048575 4400 24564 18176 = ![70303488,712657450056,0,747274638143457600,9202314451228640124900,0,0,0] := by
+  rw [show 18176=17920+256 from rfl,moment_add,prefix_s13_17920,chunk_s13_17920]
+  decide
+private theorem prefix_s13_18432 :
+    affineMoments 1048575 4400 24564 18432 = ![71430016,733276855240,0,768895628456190400,9598060697286053558500,0,0,0] := by
+  rw [show 18432=18176+256 from rfl,moment_add,prefix_s13_18176,chunk_s13_18176]
+  decide
+private theorem prefix_s13_18688 :
+    affineMoments 1048575 4400 24564 18688 = ![72556544,754184651592,0,790819018537908800,10004954305358834979300,0,0,0] := by
+  rw [show 18688=18432+256 from rfl,moment_add,prefix_s13_18432,chunk_s13_18432]
+  decide
+private theorem prefix_s13_18944 :
+    affineMoments 1048575 4400 24564 18944 = ![73683072,775380839112,0,813044808388612800,10423150104128705014500,0,0,0] := by
+  rw [show 18944=18688+256 from rfl,moment_add,prefix_s13_18688,chunk_s13_18688]
+  decide
+private theorem prefix_s13_19200 :
+    affineMoments 1048575 4400 24564 19200 = ![74809600,796865417800,0,835572998008302400,10852802922277384291300,0,0,0] := by
+  rw [show 19200=18944+256 from rfl,moment_add,prefix_s13_18944,chunk_s13_18944]
+  decide
+private theorem prefix_s13_19456 :
+    affineMoments 1048575 4400 24564 19456 = ![75936128,818638387656,0,858403587396977600,11294067588486593436900,0,0,0] := by
+  rw [show 19456=19200+256 from rfl,moment_add,prefix_s13_19200,chunk_s13_19200]
+  decide
+private theorem prefix_s13_19712 :
+    affineMoments 1048575 4400 24564 19712 = ![77062656,840699748680,0,881536576554638400,11747098931438053078500,0,0,0] := by
+  rw [show 19712=19456+256 from rfl,moment_add,prefix_s13_19456,chunk_s13_19456]
+  decide
+private theorem prefix_s13_19968 :
+    affineMoments 1048575 4400 24564 19968 = ![78189184,863049500872,0,904971965481284800,12212051779813483843300,0,0,0] := by
+  rw [show 19968=19712+256 from rfl,moment_add,prefix_s13_19712,chunk_s13_19712]
+  decide
+private theorem prefix_s13_20224 :
+    affineMoments 1048575 4400 24564 20224 = ![79315712,885687644232,0,928709754176916800,12689080962294606358500,0,0,0] := by
+  rw [show 20224=19968+256 from rfl,moment_add,prefix_s13_19968,chunk_s13_19968]
+  decide
+private theorem prefix_s13_20480 :
+    affineMoments 1048575 4400 24564 20480 = ![80442240,908614178760,0,952749942641534400,13178341307563141251300,0,0,0] := by
+  rw [show 20480=20224+256 from rfl,moment_add,prefix_s13_20224,chunk_s13_20224]
+  decide
+private theorem prefix_s13_20736 :
+    affineMoments 1048575 4400 24564 20736 = ![81568768,931829104456,0,977092530875137600,13679987644300809148900,0,0,0] := by
+  rw [show 20736=20480+256 from rfl,moment_add,prefix_s13_20480,chunk_s13_20480]
+  decide
+private theorem prefix_s13_20992 :
+    affineMoments 1048575 4400 24564 20992 = ![82695296,955332421320,0,1001737518877726400,14194174801189330678500,0,0,0] := by
+  rw [show 20992=20736+256 from rfl,moment_add,prefix_s13_20736,chunk_s13_20736]
+  decide
+private theorem prefix_s13_21248 :
+    affineMoments 1048575 4400 24564 21248 = ![83821824,979124129352,0,1026684906649300800,14721057606910426467300,0,0,0] := by
+  rw [show 21248=20992+256 from rfl,moment_add,prefix_s13_20992,chunk_s13_20992]
+  decide
+private theorem prefix_s13_21504 :
+    affineMoments 1048575 4400 24564 21504 = ![84948352,1003204228552,0,1051934694189860800,15260790890145817142500,0,0,0] := by
+  rw [show 21504=21248+256 from rfl,moment_add,prefix_s13_21248,chunk_s13_21248]
+  decide
+private theorem prefix_s13_21760 :
+    affineMoments 1048575 4400 24564 21760 = ![86074880,1027572718920,0,1077486881499406400,15813529479577223331300,0,0,0] := by
+  rw [show 21760=21504+256 from rfl,moment_add,prefix_s13_21504,chunk_s13_21504]
+  decide
+private theorem prefix_s13_22016 :
+    affineMoments 1048575 4400 24564 22016 = ![87201408,1052229600456,0,1103341468577937600,16379428203886365660900,0,0,0] := by
+  rw [show 22016=21760+256 from rfl,moment_add,prefix_s13_21760,chunk_s13_21760]
+  decide
+private theorem prefix_s13_22272 :
+    affineMoments 1048575 4400 24564 22272 = ![88327936,1077174873160,0,1129498455425454400,16958641891754964758500,0,0,0] := by
+  rw [show 22272=22016+256 from rfl,moment_add,prefix_s13_22016,chunk_s13_22016]
+  decide
+private theorem prefix_s13_22528 :
+    affineMoments 1048575 4400 24564 22528 = ![89454464,1102408537032,0,1155957842041956800,17551325371864741251300,0,0,0] := by
+  rw [show 22528=22272+256 from rfl,moment_add,prefix_s13_22272,chunk_s13_22272]
+  decide
+private theorem prefix_s13_22784 :
+    affineMoments 1048575 4400 24564 22784 = ![90580992,1127930592072,0,1182719628427444800,18157633472897415766500,0,0,0] := by
+  rw [show 22784=22528+256 from rfl,moment_add,prefix_s13_22528,chunk_s13_22528]
+  decide
+private theorem prefix_s13_23040 :
+    affineMoments 1048575 4400 24564 23040 = ![91707520,1153741038280,0,1209783814581918400,18777721023534708931300,0,0,0] := by
+  rw [show 23040=22784+256 from rfl,moment_add,prefix_s13_22784,chunk_s13_22784]
+  decide
+private theorem prefix_s13_23296 :
+    affineMoments 1048575 4400 24564 23296 = ![92834048,1179839875656,0,1237150400505377600,19411742852458341372900,0,0,0] := by
+  rw [show 23296=23040+256 from rfl,moment_add,prefix_s13_23040,chunk_s13_23040]
+  decide
+private theorem prefix_s13_23552 :
+    affineMoments 1048575 4400 24564 23552 = ![93960576,1206227104200,0,1264819386197822400,20059853788350033718500,0,0,0] := by
+  rw [show 23552=23296+256 from rfl,moment_add,prefix_s13_23296,chunk_s13_23296]
+  decide
+private theorem prefix_s13_23808 :
+    affineMoments 1048575 4400 24564 23808 = ![95087104,1232902723912,0,1292790771659252800,20722208659891506595300,0,0,0] := by
+  rw [show 23808=23552+256 from rfl,moment_add,prefix_s13_23552,chunk_s13_23552]
+  decide
+private theorem prefix_s13_24064 :
+    affineMoments 1048575 4400 24564 24064 = ![96213632,1259866734792,0,1321064556889668800,21398962295764480630500,0,0,0] := by
+  rw [show 24064=23808+256 from rfl,moment_add,prefix_s13_23808,chunk_s13_23808]
+  decide
+private theorem prefix_s13_24320 :
+    affineMoments 1048575 4400 24564 24320 = ![97340160,1287119136840,0,1349640741889070400,22090269524650676451300,0,0,0] := by
+  rw [show 24320=24064+256 from rfl,moment_add,prefix_s13_24064,chunk_s13_24064]
+  decide
+private theorem prefix_s13_24576 :
+    affineMoments 1048575 4400 24564 24576 = ![98466622,1314658308326,289924,1378517626151923070,22796243390976155571405,7469958951690125,7123915400,2222264] := by
+  rw [show 24576=24320+256 from rfl,moment_add,prefix_s13_24320,chunk_s13_24320]
+  decide
+private theorem prefix_s13_24832 :
+    affineMoments 1048575 4400 24564 24832 = ![99557438,1341603883238,151060612,1406772079890365566,23494197318710078965261,3918996061773612237,3737449784200,26796911032] := by
+  rw [show 24832=24576+256 from rfl,moment_add,prefix_s13_24576,chunk_s13_24576]
+  decide
+private theorem prefix_s13_25088 :
+    affineMoments 1048575 4400 24564 25088 = ![100582718,1367192961254,555160708,1433604144913582974,24163881524858792277837,14500356980174514701,13828632474760,191664843448] := by
+  rw [show 25088=24832+256 from rfl,moment_add,prefix_s13_24832,chunk_s13_24832]
+  decide
+private theorem prefix_s13_25344 :
+    affineMoments 1048575 4400 24564 25344 = ![101542462,1391391987942,1179035780,1458978636899818110,24803680556134831990925,31000367106334347085,29564284863880,602449963960] := by
+  rw [show 25344=25088+256 from rfl,moment_add,prefix_s13_25088,chunk_s13_25088]
+  decide
+private theorem prefix_s13_25600 :
+    affineMoments 1048575 4400 24564 25600 = ![102436670,1414167408870,1989131396,1482860371527313790,25411951937691625069005,52640819273323541645,50202250024584,1341226413240] := by
+  rw [show 25600=25344+256 from rfl,moment_add,prefix_s13_25344,chunk_s13_25344]
+  decide
+private theorem prefix_s13_25856 :
+    affineMoments 1048575 4400 24564 25856 = ![103265342,1435485669606,2951893124,1505214164474312830,25987026173123488959245,78616484755103013325,74974601226120,2464298528184] := by
+  rw [show 25856=25600+256 from rfl,moment_add,prefix_s13_25600,chunk_s13_25600]
+  decide
+private theorem prefix_s13_26112 :
+    affineMoments 1048575 4400 24564 26112 = ![104028478,1455313215718,4033766532,1526004831419058046,26527206744465631591501,108095113266524159757,103087641933960,4002200841912] := by
+  rw [show 26112=25856+256 from rfl,moment_add,prefix_s13_25856,chunk_s13_25856]
+  decide
+private theorem prefix_s13_26368 :
+    affineMoments 1048575 4400 24564 26368 = ![104726078,1473616492774,5201197188,1545197188039792254,27030770112194151378317,140217432963328861261,133721905809800,5959698083768] := by
+  rw [show 26368=26112+256 from rfl,moment_add,prefix_s13_26112,chunk_s13_26112]
+  decide
+private theorem prefix_s13_26624 :
+    affineMoments 1048575 4400 24564 26624 = ![105358142,1490361946342,6420630660,1562756050014758270,27495965715226037214925,174097150442149480845,166032156711560,8315785179320] := by
+  rw [show 26624=26368+256 from rfl,moment_add,prefix_s13_26368,chunk_s13_26368]
+  decide
+private theorem prefix_s13_26880 :
+    affineMoments 1048575 4400 24564 26880 = ![105924670,1505516021990,7658512516,1578646233022198910,27921015970919168479245,208820950740508864205,199147388693384,11023687250360] := by
+  rw [show 26880=26624+256 from rfl,moment_add,prefix_s13_26624,chunk_s13_26624]
+  decide
+private theorem prefix_s13_27136 :
+    affineMoments 1048575 4400 24564 27136 = ![106425662,1519045165286,8881288324,1592832552740356990,28304116275072315031885,243448497336820339725,232170826005640,14010859614904] := by
+  rw [show 27136=26880+256 from rfl,moment_add,prefix_s13_26880,chunk_s13_26880]
+  decide
+private theorem prefix_s13_27392 :
+    affineMoments 1048575 4400 24564 27392 = ![106861118,1530915821798,10055403652,1605279824847475326,28643435001925137216141,277012432150387718477,264179923094920,17178987787192] := by
+  rw [show 27392=27136+256 from rfl,moment_add,prefix_s13_27136,chunk_s13_27136]
+  decide
+private theorem prefix_s13_27648 :
+    affineMoments 1048575 4400 24564 27648 = ![107231038,1541094437094,11147304068,1615952865021796734,28937113504158185857997,308518375541405294221,294226364604040,20403987477688] := by
+  rw [show 27648=27392+256 from rfl,moment_add,prefix_s13_27392,chunk_s13_27392]
+  decide
+private theorem prefix_s13_27904 :
+    affineMoments 1048575 4400 24564 27904 = ![107535422,1549547456742,12123435140,1624816488941564030,29183266112892902266125,336944926310957843405,321336065372040,23536004593080] := by
+  rw [show 27904=27648+256 from rfl,moment_add,prefix_s13_27648,chunk_s13_27648]
+  decide
+private theorem prefix_s13_28160 :
+    affineMoments 1048575 4400 24564 28160 = ![107774270,1556241326310,12950242436,1631835512285020030,29379980137691618231885,361243661701020625165,344509170434184,26399415236280] := by
+  rw [show 28160=27904+256 from rfl,moment_add,prefix_s13_27904,chunk_s13_27904]
+  decide
+private theorem prefix_s13_28416 :
+    affineMoments 1048575 4400 24564 28416 = ![107947582,1561142491366,13594171524,1636974750730407550,29525315866557556029325,380339137394459381325,362720055021960,28792825706424] := by
+  rw [show 28416=28160+256 from rfl,moment_add,prefix_s13_28160,chunk_s13_28160]
+  decide
+private theorem prefix_s13_28672 :
+    affineMoments 1048575 4400 24564 28672 = ![108055358,1564217397478,14021667972,1640199019955969406,29617306565934828415181,393128887515030336397,374917324563080,30489072498872] := by
+  rw [show 28672=28416+256 from rfl,moment_add,prefix_s13_28416,chunk_s13_28416]
+  decide
+private theorem prefix_s13_28928 :
+    affineMoments 1048575 4400 24564 28928 = ![108097598,1565432490214,14199177348,1641473135639948414,29653958480708438628877,398483424627380197581,380023814681480,31235222305208] := by
+  rw [show 28928=28672+256 from rfl,moment_add,prefix_s13_28672,chunk_s13_28672]
+  decide
+private theorem prefix_s13_28965 :
+    affineMoments 1048575 4400 24564 28965 = ![108098283,1565452314006,14202174800,1641493922369639250,29654560045443135683100,398574384133951556300,380110560522000,31248338734800] := by
+  rw [show 28965=28928+37 from rfl,moment_add,prefix_s13_28928,chunk_s13_28928]
+  decide
+theorem source_13 : affineMoments 1048575 4400 24564 28965 = ![108098283,1565452314006,14202174800,1641493922369639250,29654560045443135683100,398574384133951556300,380110560522000,31248338734800] := prefix_s13_28965
+
+private theorem chunk_c13_0 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (0+d)) = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by decide +kernel
+private theorem chunk_c13_256 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (256+d)) = ![98432,39146752,0,41048285905024,16867898760961984,0,0,0] := by decide +kernel
+private theorem chunk_c13_512 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (512+d)) = ![163968,106255616,0,111416929419392,73127594891009984,0,0,0] := by decide +kernel
+private theorem chunk_c13_768 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (768+d)) = ![229504,206918912,0,216969894690944,196923596633972672,0,0,0] := by decide +kernel
+private theorem chunk_c13_1024 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (1024+d)) = ![295040,341136640,0,357707181719680,415277463099367360,0,0,0] := by decide +kernel
+private theorem chunk_c13_1280 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (1280+d)) = ![360576,508908800,0,533628790505600,755210753396711360,0,0,0] := by decide +kernel
+private theorem chunk_c13_1536 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (1536+d)) = ![426112,710235392,0,744734721048704,1243745026635521984,0,0,0] := by decide +kernel
+private theorem chunk_c13_1792 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (1792+d)) = ![491648,945116416,0,991024973348992,1907901841925316544,0,0,0] := by decide +kernel
+private theorem chunk_c13_2048 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (2048+d)) = ![557184,1213551872,0,1272499547406464,2774702758375612352,0,0,0] := by decide +kernel
+private theorem chunk_c13_2304 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (2304+d)) = ![622720,1515541760,0,1589158443221120,3871169335095926720,0,0,0] := by decide +kernel
+private theorem chunk_c13_2560 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (2560+d)) = ![688256,1851086080,0,1941001660792960,5224323131195776960,0,0,0] := by decide +kernel
+private theorem chunk_c13_2816 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (2816+d)) = ![753792,2220184832,0,2328029200121984,6861185705784680384,0,0,0] := by decide +kernel
+private theorem chunk_c13_3072 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (3072+d)) = ![819328,2622838016,0,2750241061208192,8808778617972154304,0,0,0] := by decide +kernel
+private theorem chunk_c13_3328 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (3328+d)) = ![884864,3059045632,0,3207637244051584,11094123426867716032,0,0,0] := by decide +kernel
+private theorem chunk_c13_3584 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (3584+d)) = ![950400,3528807680,0,3700217748652160,13744241691580882880,0,0,0] := by decide +kernel
+private theorem chunk_c13_3840 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (3840+d)) = ![1015936,4032124160,0,4227982575009920,16786154971221172160,0,0,0] := by decide +kernel
+private theorem chunk_c13_4096 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (4096+d)) = ![1081472,4568995072,0,4790931723124864,20246884824898101184,0,0,0] := by decide +kernel
+private theorem chunk_c13_4352 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (4352+d)) = ![1125168,5040314136,0,5285144923041672,23681824378391105964,0,0,0] := by decide +kernel
+private theorem chunk_c13_4608 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (4608+d)) = ![1126272,5333461120,0,5592531516950272,26489882946953985920,0,0,0] := by decide +kernel
+private theorem chunk_c13_4864 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (4864+d)) = ![1126272,5621786752,0,5894862566524672,29430656466423725952,0,0,0] := by decide +kernel
+private theorem chunk_c13_5120 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (5120+d)) = ![1126272,5910112384,0,6197193616099072,32526223483275558784,0,0,0] := by decide +kernel
+private theorem chunk_c13_5376 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (5376+d)) = ![1126272,6198438016,0,6499524665673472,35776583997509484416,0,0,0] := by decide +kernel
+private theorem chunk_c13_5632 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (5632+d)) = ![1126272,6486763648,0,6801855715247872,39181738009125502848,0,0,0] := by decide +kernel
+private theorem chunk_c13_5888 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (5888+d)) = ![1126272,6775089280,0,7104186764822272,42741685518123614080,0,0,0] := by decide +kernel
+private theorem chunk_c13_6144 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (6144+d)) = ![1126272,7063414912,0,7406517814396672,46456426524503818112,0,0,0] := by decide +kernel
+private theorem chunk_c13_6400 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (6400+d)) = ![1126272,7351740544,0,7708848863971072,50325961028266114944,0,0,0] := by decide +kernel
+private theorem chunk_c13_6656 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (6656+d)) = ![1126272,7640066176,0,8011179913545472,54350289029410504576,0,0,0] := by decide +kernel
+private theorem chunk_c13_6912 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (6912+d)) = ![1126272,7928391808,0,8313510963119872,58529410527936987008,0,0,0] := by decide +kernel
+private theorem chunk_c13_7168 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (7168+d)) = ![1126272,8216717440,0,8615842012694272,62863325523845562240,0,0,0] := by decide +kernel
+private theorem chunk_c13_7424 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (7424+d)) = ![1126272,8505043072,0,8918173062268672,67352034017136230272,0,0,0] := by decide +kernel
+private theorem chunk_c13_7680 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (7680+d)) = ![1126272,8793368704,0,9220504111843072,71995536007808991104,0,0,0] := by decide +kernel
+private theorem chunk_c13_7936 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (7936+d)) = ![1126272,9081694336,0,9522835161417472,76793831495863844736,0,0,0] := by decide +kernel
+private theorem chunk_c13_8192 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (8192+d)) = ![1126272,9370019968,0,9825166210991872,81746920481300791168,0,0,0] := by decide +kernel
+private theorem chunk_c13_8448 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (8448+d)) = ![1126272,9658345600,0,10127497260566272,86854802964119830400,0,0,0] := by decide +kernel
+private theorem chunk_c13_8704 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (8704+d)) = ![1126272,9946671232,0,10429828310140672,92117478944320962432,0,0,0] := by decide +kernel
+private theorem chunk_c13_8960 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (8960+d)) = ![1126272,10234996864,0,10732159359715072,97534948421904187264,0,0,0] := by decide +kernel
+private theorem chunk_c13_9216 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (9216+d)) = ![1126272,10523322496,0,11034490409289472,103107211396869504896,0,0,0] := by decide +kernel
+private theorem chunk_c13_9472 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (9472+d)) = ![1126272,10811648128,0,11336821458863872,108834267869216915328,0,0,0] := by decide +kernel
+private theorem chunk_c13_9728 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (9728+d)) = ![1126272,11099973760,0,11639152508438272,114716117838946418560,0,0,0] := by decide +kernel
+private theorem chunk_c13_9984 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (9984+d)) = ![1126272,11388299392,0,11941483558012672,120752761306058014592,0,0,0] := by decide +kernel
+private theorem chunk_c13_10240 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (10240+d)) = ![1126272,11676625024,0,12243814607587072,126944198270551703424,0,0,0] := by decide +kernel
+private theorem chunk_c13_10496 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (10496+d)) = ![1126272,11964950656,0,12546145657161472,133290428732427485056,0,0,0] := by decide +kernel
+private theorem chunk_c13_10752 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (10752+d)) = ![1126272,12253276288,0,12848476706735872,139791452691685359488,0,0,0] := by decide +kernel
+private theorem chunk_c13_11008 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (11008+d)) = ![1126272,12541601920,0,13150807756310272,146447270148325326720,0,0,0] := by decide +kernel
+private theorem chunk_c13_11264 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (11264+d)) = ![1126272,12829927552,0,13453138805884672,153257881102347386752,0,0,0] := by decide +kernel
+private theorem chunk_c13_11520 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (11520+d)) = ![1126272,13118253184,0,13755469855459072,160223285553751539584,0,0,0] := by decide +kernel
+private theorem chunk_c13_11776 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (11776+d)) = ![1126272,13406578816,0,14057800905033472,167343483502537785216,0,0,0] := by decide +kernel
+private theorem chunk_c13_12032 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (12032+d)) = ![1126272,13694904448,0,14360131954607872,174618474948706123648,0,0,0] := by decide +kernel
+private theorem chunk_c13_12288 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (12288+d)) = ![1126272,13983230080,0,14662463004182272,182048259892256554880,0,0,0] := by decide +kernel
+private theorem chunk_c13_12544 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (12544+d)) = ![1126272,14271555712,0,14964794053756672,189632838333189078912,0,0,0] := by decide +kernel
+private theorem chunk_c13_12800 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (12800+d)) = ![1126272,14559881344,0,15267125103331072,197372210271503695744,0,0,0] := by decide +kernel
+private theorem chunk_c13_13056 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (13056+d)) = ![1126272,14848206976,0,15569456152905472,205266375707200405376,0,0,0] := by decide +kernel
+private theorem chunk_c13_13312 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (13312+d)) = ![1126272,15136532608,0,15871787202479872,213315334640279207808,0,0,0] := by decide +kernel
+private theorem chunk_c13_13568 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (13568+d)) = ![1126272,15424858240,0,16174118252054272,221519087070740103040,0,0,0] := by decide +kernel
+private theorem chunk_c13_13824 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (13824+d)) = ![1126272,15713183872,0,16476449301628672,229877632998583091072,0,0,0] := by decide +kernel
+private theorem chunk_c13_14080 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (14080+d)) = ![1126272,16001509504,0,16778780351203072,238390972423808171904,0,0,0] := by decide +kernel
+private theorem chunk_c13_14336 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (14336+d)) = ![1126272,16289835136,0,17081111400777472,247059105346415345536,0,0,0] := by decide +kernel
+private theorem chunk_c13_14592 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (14592+d)) = ![1126272,16578160768,0,17383442450351872,255882031766404611968,0,0,0] := by decide +kernel
+private theorem chunk_c13_14848 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (14848+d)) = ![1126272,16866486400,0,17685773499926272,264859751683775971200,0,0,0] := by decide +kernel
+private theorem chunk_c13_15104 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (15104+d)) = ![1126272,17154812032,0,17988104549500672,273992265098529423232,0,0,0] := by decide +kernel
+private theorem chunk_c13_15360 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (15360+d)) = ![1126272,17443137664,0,18290435599075072,283279572010664968064,0,0,0] := by decide +kernel
+private theorem chunk_c13_15616 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (15616+d)) = ![1126272,17731463296,0,18592766648649472,292721672420182605696,0,0,0] := by decide +kernel
+private theorem chunk_c13_15872 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (15872+d)) = ![1126272,18019788928,0,18895097698223872,302318566327082336128,0,0,0] := by decide +kernel
+private theorem chunk_c13_16128 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (16128+d)) = ![1126272,18308114560,0,19197428747798272,312070253731364159360,0,0,0] := by decide +kernel
+private theorem chunk_c13_16384 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (16384+d)) = ![1126272,18596440192,0,19499759797372672,321976734633028075392,0,0,0] := by decide +kernel
+private theorem chunk_c13_16640 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (16640+d)) = ![1126272,18884765824,0,19802090846947072,332038009032074084224,0,0,0] := by decide +kernel
+private theorem chunk_c13_16896 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (16896+d)) = ![1126272,19173091456,0,20104421896521472,342254076928502185856,0,0,0] := by decide +kernel
+private theorem chunk_c13_17152 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (17152+d)) = ![1126272,19461417088,0,20406752946095872,352624938322312380288,0,0,0] := by decide +kernel
+private theorem chunk_c13_17408 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (17408+d)) = ![1126272,19749742720,0,20709083995670272,363150593213504667520,0,0,0] := by decide +kernel
+private theorem chunk_c13_17664 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (17664+d)) = ![1126272,20038068352,0,21011415045244672,373831041602079047552,0,0,0] := by decide +kernel
+private theorem chunk_c13_17920 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (17920+d)) = ![1126272,20326393984,0,21313746094819072,384666283488035520384,0,0,0] := by decide +kernel
+private theorem chunk_c13_18176 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (18176+d)) = ![1126272,20614719616,0,21616077144393472,395656318871374086016,0,0,0] := by decide +kernel
+private theorem chunk_c13_18432 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (18432+d)) = ![1126272,20903045248,0,21918408193967872,406801147752094744448,0,0,0] := by decide +kernel
+private theorem chunk_c13_18688 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (18688+d)) = ![1126272,21191370880,0,22220739243542272,418100770130197495680,0,0,0] := by decide +kernel
+private theorem chunk_c13_18944 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (18944+d)) = ![1126272,21479696512,0,22523070293116672,429555186005682339712,0,0,0] := by decide +kernel
+private theorem chunk_c13_19200 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (19200+d)) = ![1126272,21768022144,0,22825401342691072,441164395378549276544,0,0,0] := by decide +kernel
+private theorem chunk_c13_19456 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (19456+d)) = ![1126272,22056347776,0,23127732392265472,452928398248798306176,0,0,0] := by decide +kernel
+private theorem chunk_c13_19712 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (19712+d)) = ![1126272,22344673408,0,23430063441839872,464847194616429428608,0,0,0] := by decide +kernel
+private theorem chunk_c13_19968 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (19968+d)) = ![1126272,22632999040,0,23732394491414272,476920784481442643840,0,0,0] := by decide +kernel
+private theorem chunk_c13_20224 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (20224+d)) = ![1126272,22921324672,0,24034725540988672,489149167843837951872,0,0,0] := by decide +kernel
+private theorem chunk_c13_20480 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (20480+d)) = ![1126272,23209650304,0,24337056590563072,501532344703615352704,0,0,0] := by decide +kernel
+private theorem chunk_c13_20736 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (20736+d)) = ![1126272,23497975936,0,24639387640137472,514070315060774846336,0,0,0] := by decide +kernel
+private theorem chunk_c13_20992 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (20992+d)) = ![1126272,23786301568,0,24941718689711872,526763078915316432768,0,0,0] := by decide +kernel
+private theorem chunk_c13_21248 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (21248+d)) = ![1126272,24074627200,0,25244049739286272,539610636267240112000,0,0,0] := by decide +kernel
+private theorem chunk_c13_21504 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (21504+d)) = ![1126272,24362952832,0,25546380788860672,552612987116545884032,0,0,0] := by decide +kernel
+private theorem chunk_c13_21760 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (21760+d)) = ![1126272,24651278464,0,25848711838435072,565770131463233748864,0,0,0] := by decide +kernel
+private theorem chunk_c13_22016 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (22016+d)) = ![1126272,24939604096,0,26151042888009472,579082069307303706496,0,0,0] := by decide +kernel
+private theorem chunk_c13_22272 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (22272+d)) = ![1126272,25227929728,0,26453373937583872,592548800648755756928,0,0,0] := by decide +kernel
+private theorem chunk_c13_22528 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (22528+d)) = ![1126272,25516255360,0,26755704987158272,606170325487589900160,0,0,0] := by decide +kernel
+private theorem chunk_c13_22784 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (22784+d)) = ![1126272,25804580992,0,27058036036732672,619946643823806136192,0,0,0] := by decide +kernel
+private theorem chunk_c13_23040 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (23040+d)) = ![1126272,26092906624,0,27360367086307072,633877755657404465024,0,0,0] := by decide +kernel
+private theorem chunk_c13_23296 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (23296+d)) = ![1126272,26381232256,0,27662698135881472,647963660988384886656,0,0,0] := by decide +kernel
+private theorem chunk_c13_23552 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (23552+d)) = ![1126272,26669557888,0,27965029185455872,662204359816747401088,0,0,0] := by decide +kernel
+private theorem chunk_c13_23808 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (23808+d)) = ![1126272,26957883520,0,28267360235030272,676599852142492008320,0,0,0] := by decide +kernel
+private theorem chunk_c13_24064 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (24064+d)) = ![1126272,27246209152,0,28569691284604672,691150137965618708352,0,0,0] := by decide +kernel
+private theorem chunk_c13_24320 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (24320+d)) = ![1126152,27531586344,526704,28868930673706632,705779254156102421364,13569913342842924,12941291280,5441040] := by decide +kernel
+private theorem chunk_c13_24576 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (24576+d)) = ![1089536,26913954560,154950400,28221297429114752,697134846832136300736,4019781973077991616,3833566819584,27984995584] := by decide +kernel
+private theorem chunk_c13_24832 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (24832+d)) = ![1024000,25557129984,407689984,26798565117095808,668848061261921773760,10675301986048729280,10180771968256,167905961216] := by decide +kernel
+private theorem chunk_c13_25088 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (25088+d)) = ![958464,24166750976,626875136,25340648483319680,638945646482685274304,16579319732353933504,15811288003840,415234663680] := by decide +kernel
+private theorem chunk_c13_25344 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (25344+d)) = ![892928,22742817536,812505856,23847547527786368,607400580935317285056,21704813652884086976,20699345122560,744201299200] := by decide +kernel
+private theorem chunk_c13_25600 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (25600+d)) = ![827392,21285329664,964582144,22319262250495872,574185843060708288704,26024762188529672384,24819173520640,1129036064000] := by decide +kernel
+private theorem chunk_c13_25856 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (25856+d)) = ![761856,19794287360,1083104000,20755792651448192,539274411299748767936,29512143780181172416,28145003394304,1543969154304] := by decide +kernel
+private theorem chunk_c13_26112 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (26112+d)) = ![696320,18269690624,1168071424,19157138730643328,502639264093329205440,32139936868729069760,30651064939776,1963230766336] := by decide +kernel
+private theorem chunk_c13_26368 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (26368+d)) = ![630784,16711539456,1219484416,17523300488081280,464253379882340083904,33881119895063847104,32311588353280,2361051096320] := by decide +kernel
+private theorem chunk_c13_26624 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (26624+d)) = ![565248,15119833856,1237342976,15854277923762048,424089737107671886016,34708671300075987136,33100803831040,2711660340480] := by decide +kernel
+private theorem chunk_c13_26880 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (26880+d)) = ![499712,13494573824,1221647104,14150071037685632,382121314210215094464,34595569524655972544,32992941569280,2989288695040] := by decide +kernel
+private theorem chunk_c13_27136 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (27136+d)) = ![434176,11835759360,1172396800,12410679829852032,338321089630860191936,33514793009694286016,31962231764224,3168166356224] := by decide +kernel
+private theorem chunk_c13_27392 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (27392+d)) = ![368640,10143390464,1089592064,10636104300261248,292662041810497661120,31439320196081410240,29982904612096,3222523520256] := by decide +kernel
+private theorem chunk_c13_27648 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (27648+d)) = ![303104,8417467136,973232896,8826344448913280,245117149190017984704,28342129524707827904,27029190309120,3126590383360] := by decide +kernel
+private theorem chunk_c13_27904 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (27904+d)) = ![237568,6657989376,823319296,6981400275808128,195659390210311645376,24196199436464021696,23075319051520,2854597141760] := by decide +kernel
+private theorem chunk_c13_28160 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (28160+d)) = ![172032,4864957184,639851264,5101271780945792,144261743312269125824,18974508372240474304,18095521035520,2380773991680] := by decide +kernel
+private theorem chunk_c13_28416 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (28416+d)) = ![106496,3038370560,422828800,3185958964326272,90897186936780908736,12650034772927668416,12064026457344,1679351129344] := by decide +kernel
+private theorem chunk_c13_28672 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 4399 24560 (28672+d)) = ![40960,1178229504,172251904,1235461825949568,35538699524737476800,5195757079416086720,4955065513216,724558750976] := by decide +kernel
+private theorem chunk_c13_28928 :
+    (∑ d∈Finset.range 32,affineMomentAt 1048575 4399 24560 (28928+d)) = ![512,14816352,2241632,15536054051568,449585275770687640,68019788264177560,64868796320,9814314400] := by decide +kernel
+private theorem prefix_c13_256 :
+    affineMoments 1048575 4399 24560 256 = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by
+  unfold affineMoments
+  simpa only [Nat.zero_add] using chunk_c13_0
+private theorem prefix_c13_512 :
+    affineMoments 1048575 4399 24560 512 = ![131328,44739072,0,46912250052864,17990847895273344,0,0,0] := by
+  rw [show 512=256+256 from rfl,moment_add,prefix_c13_256,chunk_c13_256]
+  decide
+private theorem prefix_c13_768 :
+    affineMoments 1048575 4399 24560 768 = ![295296,150994688,0,158329179472256,91118442786283328,0,0,0] := by
+  rw [show 768=512+256 from rfl,moment_add,prefix_c13_512,chunk_c13_512]
+  decide
+private theorem prefix_c13_1024 :
+    affineMoments 1048575 4399 24560 1024 = ![524800,357913600,0,375299074163200,288042039420256000,0,0,0] := by
+  rw [show 1024=768+256 from rfl,moment_add,prefix_c13_768,chunk_c13_768]
+  decide
+private theorem prefix_c13_1280 :
+    affineMoments 1048575 4399 24560 1280 = ![819840,699050240,0,733006255882880,703319502519623360,0,0,0] := by
+  rw [show 1280=1024+256 from rfl,moment_add,prefix_c13_1024,chunk_c13_1024]
+  decide
+private theorem prefix_c13_1536 :
+    affineMoments 1048575 4399 24560 1536 = ![1180416,1207959040,0,1266635046388480,1458530255916334720,0,0,0] := by
+  rw [show 1536=1280+256 from rfl,moment_add,prefix_c13_1280,chunk_c13_1280]
+  decide
+private theorem prefix_c13_1792 :
+    affineMoments 1048575 4399 24560 1792 = ![1606528,1918194432,0,2011369767437184,2702275282551856704,0,0,0] := by
+  rw [show 1792=1536+256 from rfl,moment_add,prefix_c13_1536,chunk_c13_1536]
+  decide
+private theorem prefix_c13_2048 :
+    affineMoments 1048575 4399 24560 2048 = ![2098176,2863310848,0,3002394740786176,4610177124477173248,0,0,0] := by
+  rw [show 2048=1792+256 from rfl,moment_add,prefix_c13_1792,chunk_c13_1792]
+  decide
+private theorem prefix_c13_2304 :
+    affineMoments 1048575 4399 24560 2304 = ![2655360,4076862720,0,4274894288192640,7384879882852785600,0,0,0] := by
+  rw [show 2304=2048+256 from rfl,moment_add,prefix_c13_2048,chunk_c13_2048]
+  decide
+private theorem prefix_c13_2560 :
+    affineMoments 1048575 4399 24560 2560 = ![3278080,5592404480,0,5864052731413760,11256049217948712320,0,0,0] := by
+  rw [show 2560=2304+256 from rfl,moment_add,prefix_c13_2304,chunk_c13_2304]
+  decide
+private theorem prefix_c13_2816 :
+    affineMoments 1048575 4399 24560 2816 = ![3966336,7443490560,0,7805054392206720,16480372349144489280,0,0,0] := by
+  rw [show 2816=2560+256 from rfl,moment_add,prefix_c13_2560,chunk_c13_2560]
+  decide
+private theorem prefix_c13_3072 :
+    affineMoments 1048575 4399 24560 3072 = ![4720128,9663675392,0,10133083592328704,23341558054929169664,0,0,0] := by
+  rw [show 3072=2816+256 from rfl,moment_add,prefix_c13_2816,chunk_c13_2816]
+  decide
+private theorem prefix_c13_3328 :
+    affineMoments 1048575 4399 24560 3328 = ![5539456,12286513408,0,12883324653536896,32150336672901323968,0,0,0] := by
+  rw [show 3328=3072+256 from rfl,moment_add,prefix_c13_3072,chunk_c13_3072]
+  decide
+private theorem prefix_c13_3584 :
+    affineMoments 1048575 4399 24560 3584 = ![6424320,15345559040,0,16090961897588480,43244460099769040000,0,0,0] := by
+  rw [show 3584=3328+256 from rfl,moment_add,prefix_c13_3328,chunk_c13_3328]
+  decide
+private theorem prefix_c13_3840 :
+    affineMoments 1048575 4399 24560 3840 = ![7374720,18874366720,0,19791179646240640,56988701791349922880,0,0,0] := by
+  rw [show 3840=3584+256 from rfl,moment_add,prefix_c13_3584,chunk_c13_3584]
+  decide
+private theorem prefix_c13_4096 :
+    affineMoments 1048575 4399 24560 4096 = ![8390656,22906490880,0,24019162221250560,73774856762571095040,0,0,0] := by
+  rw [show 4096=3840+256 from rfl,moment_add,prefix_c13_3840,chunk_c13_3840]
+  decide
+private theorem prefix_c13_4352 :
+    affineMoments 1048575 4399 24560 4352 = ![9472128,27475485952,0,28810093944375424,94021741587469196224,0,0,0] := by
+  rw [show 4352=4096+256 from rfl,moment_add,prefix_c13_4096,chunk_c13_4096]
+  decide
+private theorem prefix_c13_4608 :
+    affineMoments 1048575 4399 24560 4608 = ![10597296,32515800088,0,34095238867417096,117703565965860302188,0,0,0] := by
+  rw [show 4608=4352+256 from rfl,moment_add,prefix_c13_4352,chunk_c13_4352]
+  decide
+private theorem prefix_c13_4864 :
+    affineMoments 1048575 4399 24560 4864 = ![11723568,37849261208,0,39687770384367368,144193448912814288108,0,0,0] := by
+  rw [show 4864=4608+256 from rfl,moment_add,prefix_c13_4608,chunk_c13_4608]
+  decide
+private theorem prefix_c13_5120 :
+    affineMoments 1048575 4399 24560 5120 = ![12849840,43471047960,0,45582632950892040,173624105379238014060,0,0,0] := by
+  rw [show 5120=4864+256 from rfl,moment_add,prefix_c13_4864,chunk_c13_4864]
+  decide
+private theorem prefix_c13_5376 :
+    affineMoments 1048575 4399 24560 5376 = ![13976112,49381160344,0,51779826566991112,206150328862513572844,0,0,0] := by
+  rw [show 5376=5120+256 from rfl,moment_add,prefix_c13_5120,chunk_c13_5120]
+  decide
+private theorem prefix_c13_5632 :
+    affineMoments 1048575 4399 24560 5632 = ![15102384,55579598360,0,58279351232664584,241926912860023057260,0,0,0] := by
+  rw [show 5632=5376+256 from rfl,moment_add,prefix_c13_5376,chunk_c13_5376]
+  decide
+private theorem prefix_c13_5888 :
+    affineMoments 1048575 4399 24560 5888 = ![16228656,62066362008,0,65081206947912456,281108650869148560108,0,0,0] := by
+  rw [show 5888=5632+256 from rfl,moment_add,prefix_c13_5632,chunk_c13_5632]
+  decide
+private theorem prefix_c13_6144 :
+    affineMoments 1048575 4399 24560 6144 = ![17354928,68841451288,0,72185393712734728,323850336387272174188,0,0,0] := by
+  rw [show 6144=5888+256 from rfl,moment_add,prefix_c13_5888,chunk_c13_5888]
+  decide
+private theorem prefix_c13_6400 :
+    affineMoments 1048575 4399 24560 6400 = ![18481200,75904866200,0,79591911527131400,370306762911775992300,0,0,0] := by
+  rw [show 6400=6144+256 from rfl,moment_add,prefix_c13_6144,chunk_c13_6144]
+  decide
+private theorem prefix_c13_6656 :
+    affineMoments 1048575 4399 24560 6656 = ![19607472,83256606744,0,87300760391102472,420632723940042107244,0,0,0] := by
+  rw [show 6656=6400+256 from rfl,moment_add,prefix_c13_6400,chunk_c13_6400]
+  decide
+private theorem prefix_c13_6912 :
+    affineMoments 1048575 4399 24560 6912 = ![20733744,90896672920,0,95311940304647944,474983012969452611820,0,0,0] := by
+  rw [show 6912=6656+256 from rfl,moment_add,prefix_c13_6656,chunk_c13_6656]
+  decide
+private theorem prefix_c13_7168 :
+    affineMoments 1048575 4399 24560 7168 = ![21860016,98825064728,0,103625451267767816,533512423497389598828,0,0,0] := by
+  rw [show 7168=6912+256 from rfl,moment_add,prefix_c13_6912,chunk_c13_6912]
+  decide
+private theorem prefix_c13_7424 :
+    affineMoments 1048575 4399 24560 7424 = ![22986288,107041782168,0,112241293280462088,596375749021235161068,0,0,0] := by
+  rw [show 7424=7168+256 from rfl,moment_add,prefix_c13_7168,chunk_c13_7168]
+  decide
+private theorem prefix_c13_7680 :
+    affineMoments 1048575 4399 24560 7680 = ![24112560,115546825240,0,121159466342730760,663727783038371391340,0,0,0] := by
+  rw [show 7680=7424+256 from rfl,moment_add,prefix_c13_7424,chunk_c13_7424]
+  decide
+private theorem prefix_c13_7936 :
+    affineMoments 1048575 4399 24560 7936 = ![25238832,124340193944,0,130379970454573832,735723319046180382444,0,0,0] := by
+  rw [show 7936=7680+256 from rfl,moment_add,prefix_c13_7680,chunk_c13_7680]
+  decide
+private theorem prefix_c13_8192 :
+    affineMoments 1048575 4399 24560 8192 = ![26365104,133421888280,0,139902805615991304,812517150542044227180,0,0,0] := by
+  rw [show 8192=7936+256 from rfl,moment_add,prefix_c13_7936,chunk_c13_7936]
+  decide
+private theorem prefix_c13_8448 :
+    affineMoments 1048575 4399 24560 8448 = ![27491376,142791908248,0,149727971826983176,894264071023345018348,0,0,0] := by
+  rw [show 8448=8192+256 from rfl,moment_add,prefix_c13_8192,chunk_c13_8192]
+  decide
+private theorem prefix_c13_8704 :
+    affineMoments 1048575 4399 24560 8704 = ![28617648,152450253848,0,159855469087549448,981118873987464848748,0,0,0] := by
+  rw [show 8704=8448+256 from rfl,moment_add,prefix_c13_8448,chunk_c13_8448]
+  decide
+private theorem prefix_c13_8960 :
+    affineMoments 1048575 4399 24560 8960 = ![29743920,162396925080,0,170285297397690120,1073236352931785811180,0,0,0] := by
+  rw [show 8960=8704+256 from rfl,moment_add,prefix_c13_8704,chunk_c13_8704]
+  decide
+private theorem prefix_c13_9216 :
+    affineMoments 1048575 4399 24560 9216 = ![30870192,172631921944,0,181017456757405192,1170771301353689998444,0,0,0] := by
+  rw [show 9216=8960+256 from rfl,moment_add,prefix_c13_8960,chunk_c13_8960]
+  decide
+private theorem prefix_c13_9472 :
+    affineMoments 1048575 4399 24560 9472 = ![31996464,183155244440,0,192051947166694664,1273878512750559503340,0,0,0] := by
+  rw [show 9472=9216+256 from rfl,moment_add,prefix_c13_9216,chunk_c13_9216]
+  decide
+private theorem prefix_c13_9728 :
+    affineMoments 1048575 4399 24560 9728 = ![33122736,193966892568,0,203388768625558536,1382712780619776418668,0,0,0] := by
+  rw [show 9728=9472+256 from rfl,moment_add,prefix_c13_9472,chunk_c13_9472]
+  decide
+private theorem prefix_c13_9984 :
+    affineMoments 1048575 4399 24560 9984 = ![34249008,205066866328,0,215027921133996808,1497428898458722837228,0,0,0] := by
+  rw [show 9984=9728+256 from rfl,moment_add,prefix_c13_9728,chunk_c13_9728]
+  decide
+private theorem prefix_c13_10240 :
+    affineMoments 1048575 4399 24560 10240 = ![35375280,216455165720,0,226969404692009480,1618181659764780851820,0,0,0] := by
+  rw [show 10240=9984+256 from rfl,moment_add,prefix_c13_9984,chunk_c13_9984]
+  decide
+private theorem prefix_c13_10496 :
+    affineMoments 1048575 4399 24560 10496 = ![36501552,228131790744,0,239213219299596552,1745125858035332555244,0,0,0] := by
+  rw [show 10496=10240+256 from rfl,moment_add,prefix_c13_10240,chunk_c13_10240]
+  decide
+private theorem prefix_c13_10752 :
+    affineMoments 1048575 4399 24560 10752 = ![37627824,240096741400,0,251759364956758024,1878416286767760040300,0,0,0] := by
+  rw [show 10752=10496+256 from rfl,moment_add,prefix_c13_10496,chunk_c13_10496]
+  decide
+private theorem prefix_c13_11008 :
+    affineMoments 1048575 4399 24560 11008 = ![38754096,252350017688,0,264607841663493896,2018207739459445399788,0,0,0] := by
+  rw [show 11008=10752+256 from rfl,moment_add,prefix_c13_10752,chunk_c13_10752]
+  decide
+private theorem prefix_c13_11264 :
+    affineMoments 1048575 4399 24560 11264 = ![39880368,264891619608,0,277758649419804168,2164655009607770726508,0,0,0] := by
+  rw [show 11264=11008+256 from rfl,moment_add,prefix_c13_11008,chunk_c13_11008]
+  decide
+private theorem prefix_c13_11520 :
+    affineMoments 1048575 4399 24560 11520 = ![41006640,277721547160,0,291211788225688840,2317912890710118113260,0,0,0] := by
+  rw [show 11520=11264+256 from rfl,moment_add,prefix_c13_11264,chunk_c13_11264]
+  decide
+private theorem prefix_c13_11776 :
+    affineMoments 1048575 4399 24560 11776 = ![42132912,290839800344,0,304967258081147912,2478136176263869652844,0,0,0] := by
+  rw [show 11776=11520+256 from rfl,moment_add,prefix_c13_11520,chunk_c13_11520]
+  decide
+private theorem prefix_c13_12032 :
+    affineMoments 1048575 4399 24560 12032 = ![43259184,304246379160,0,319025058986181384,2645479659766407438060,0,0,0] := by
+  rw [show 12032=11776+256 from rfl,moment_add,prefix_c13_11776,chunk_c13_11776]
+  decide
+private theorem prefix_c13_12288 :
+    affineMoments 1048575 4399 24560 12288 = ![44385456,317941283608,0,333385190940789256,2820098134715113561708,0,0,0] := by
+  rw [show 12288=12032+256 from rfl,moment_add,prefix_c13_12032,chunk_c13_12032]
+  decide
+private theorem prefix_c13_12544 :
+    affineMoments 1048575 4399 24560 12544 = ![45511728,331924513688,0,348047653944971528,3002146394607370116588,0,0,0] := by
+  rw [show 12544=12288+256 from rfl,moment_add,prefix_c13_12288,chunk_c13_12288]
+  decide
+private theorem prefix_c13_12800 :
+    affineMoments 1048575 4399 24560 12800 = ![46638000,346196069400,0,363012447998728200,3191779232940559195500,0,0,0] := by
+  rw [show 12800=12544+256 from rfl,moment_add,prefix_c13_12544,chunk_c13_12544]
+  decide
+private theorem prefix_c13_13056 :
+    affineMoments 1048575 4399 24560 13056 = ![47764272,360755950744,0,378279573102059272,3389151443212062891244,0,0,0] := by
+  rw [show 13056=12800+256 from rfl,moment_add,prefix_c13_12800,chunk_c13_12800]
+  decide
+private theorem prefix_c13_13312 :
+    affineMoments 1048575 4399 24560 13312 = ![48890544,375604157720,0,393849029254964744,3594417818919263296620,0,0,0] := by
+  rw [show 13312=13056+256 from rfl,moment_add,prefix_c13_13056,chunk_c13_13056]
+  decide
+private theorem prefix_c13_13568 :
+    affineMoments 1048575 4399 24560 13568 = ![50016816,390740690328,0,409720816457444616,3807733153559542504428,0,0,0] := by
+  rw [show 13568=13312+256 from rfl,moment_add,prefix_c13_13312,chunk_c13_13312]
+  decide
+private theorem prefix_c13_13824 :
+    affineMoments 1048575 4399 24560 13824 = ![51143088,406165548568,0,425894934709498888,4029252240630282607468,0,0,0] := by
+  rw [show 13824=13568+256 from rfl,moment_add,prefix_c13_13568,chunk_c13_13568]
+  decide
+private theorem prefix_c13_14080 :
+    affineMoments 1048575 4399 24560 14080 = ![52269360,421878732440,0,442371384011127560,4259129873628865698540,0,0,0] := by
+  rw [show 14080=13824+256 from rfl,moment_add,prefix_c13_13824,chunk_c13_13824]
+  decide
+private theorem prefix_c13_14336 :
+    affineMoments 1048575 4399 24560 14336 = ![53395632,437880241944,0,459150164362330632,4497520846052673870444,0,0,0] := by
+  rw [show 14336=14080+256 from rfl,moment_add,prefix_c13_14080,chunk_c13_14080]
+  decide
+private theorem prefix_c13_14592 :
+    affineMoments 1048575 4399 24560 14592 = ![54521904,454170077080,0,476231275763108104,4744579951399089215980,0,0,0] := by
+  rw [show 14592=14336+256 from rfl,moment_add,prefix_c13_14336,chunk_c13_14336]
+  decide
+private theorem prefix_c13_14848 :
+    affineMoments 1048575 4399 24560 14848 = ![55648176,470748237848,0,493614718213459976,5000461983165493827948,0,0,0] := by
+  rw [show 14848=14592+256 from rfl,moment_add,prefix_c13_14592,chunk_c13_14592]
+  decide
+private theorem prefix_c13_15104 :
+    affineMoments 1048575 4399 24560 15104 = ![56774448,487614724248,0,511300491713386248,5265321734849269799148,0,0,0] := by
+  rw [show 15104=14848+256 from rfl,moment_add,prefix_c13_14848,chunk_c13_14848]
+  decide
+private theorem prefix_c13_15360 :
+    affineMoments 1048575 4399 24560 15360 = ![57900720,504769536280,0,529288596262886920,5539313999947799222380,0,0,0] := by
+  rw [show 15360=15104+256 from rfl,moment_add,prefix_c13_15104,chunk_c13_15104]
+  decide
+private theorem prefix_c13_15616 :
+    affineMoments 1048575 4399 24560 15616 = ![59026992,522212673944,0,547579031861961992,5822593571958464190444,0,0,0] := by
+  rw [show 15616=15360+256 from rfl,moment_add,prefix_c13_15360,chunk_c13_15360]
+  decide
+private theorem prefix_c13_15872 :
+    affineMoments 1048575 4399 24560 15872 = ![60153264,539944137240,0,566171798510611464,6115315244378646796140,0,0,0] := by
+  rw [show 15872=15616+256 from rfl,moment_add,prefix_c13_15616,chunk_c13_15616]
+  decide
+private theorem prefix_c13_16128 :
+    affineMoments 1048575 4399 24560 16128 = ![61279536,557963926168,0,585066896208835336,6417633810705729132268,0,0,0] := by
+  rw [show 16128=15872+256 from rfl,moment_add,prefix_c13_15872,chunk_c13_15872]
+  decide
+private theorem prefix_c13_16384 :
+    affineMoments 1048575 4399 24560 16384 = ![62405808,576272040728,0,604264324956633608,6729704064437093291628,0,0,0] := by
+  rw [show 16384=16128+256 from rfl,moment_add,prefix_c13_16128,chunk_c13_16128]
+  decide
+private theorem prefix_c13_16640 :
+    affineMoments 1048575 4399 24560 16640 = ![63532080,594868480920,0,623764084754006280,7051680799070121367020,0,0,0] := by
+  rw [show 16640=16384+256 from rfl,moment_add,prefix_c13_16384,chunk_c13_16384]
+  decide
+private theorem prefix_c13_16896 :
+    affineMoments 1048575 4399 24560 16896 = ![64658352,613753246744,0,643566175600953352,7383718808102195451244,0,0,0] := by
+  rw [show 16896=16640+256 from rfl,moment_add,prefix_c13_16640,chunk_c13_16640]
+  decide
+private theorem prefix_c13_17152 :
+    affineMoments 1048575 4399 24560 17152 = ![65784624,632926338200,0,663670597497474824,7725972885030697637100,0,0,0] := by
+  rw [show 17152=16896+256 from rfl,moment_add,prefix_c13_16896,chunk_c13_16896]
+  decide
+private theorem prefix_c13_17408 :
+    affineMoments 1048575 4399 24560 17408 = ![66910896,652387755288,0,684077350443570696,8078597823353010017388,0,0,0] := by
+  rw [show 17408=17152+256 from rfl,moment_add,prefix_c13_17152,chunk_c13_17152]
+  decide
+private theorem prefix_c13_17664 :
+    affineMoments 1048575 4399 24560 17664 = ![68037168,672137498008,0,704786434439240968,8441748416566514684908,0,0,0] := by
+  rw [show 17664=17408+256 from rfl,moment_add,prefix_c13_17408,chunk_c13_17408]
+  decide
+private theorem prefix_c13_17920 :
+    affineMoments 1048575 4399 24560 17920 = ![69163440,692175566360,0,725797849484485640,8815579458168593732460,0,0,0] := by
+  rw [show 17920=17664+256 from rfl,moment_add,prefix_c13_17664,chunk_c13_17664]
+  decide
+private theorem prefix_c13_18176 :
+    affineMoments 1048575 4399 24560 18176 = ![70289712,712501960344,0,747111595579304712,9200245741656629252844,0,0,0] := by
+  rw [show 18176=17920+256 from rfl,moment_add,prefix_c13_17920,chunk_c13_17920]
+  decide
+private theorem prefix_c13_18432 :
+    affineMoments 1048575 4399 24560 18432 = ![71415984,733116679960,0,768727672723698184,9595902060528003338860,0,0,0] := by
+  rw [show 18432=18176+256 from rfl,moment_add,prefix_c13_18176,chunk_c13_18176]
+  decide
+private theorem prefix_c13_18688 :
+    affineMoments 1048575 4399 24560 18688 = ![72542256,754019725208,0,790646080917666056,10002703208280098083308,0,0,0] := by
+  rw [show 18688=18432+256 from rfl,moment_add,prefix_c13_18432,chunk_c13_18432]
+  decide
+private theorem prefix_c13_18944 :
+    affineMoments 1048575 4399 24560 18944 = ![73668528,775211096088,0,812866820161208328,10420803978410295578988,0,0,0] := by
+  rw [show 18944=18688+256 from rfl,moment_add,prefix_c13_18688,chunk_c13_18688]
+  decide
+private theorem prefix_c13_19200 :
+    affineMoments 1048575 4399 24560 19200 = ![74794800,796690792600,0,835389890454325000,10850359164415977918700,0,0,0] := by
+  rw [show 19200=18944+256 from rfl,moment_add,prefix_c13_18944,chunk_c13_18944]
+  decide
+private theorem prefix_c13_19456 :
+    affineMoments 1048575 4399 24560 19456 = ![75921072,818458814744,0,858215291797016072,11291523559794527195244,0,0,0] := by
+  rw [show 19456=19200+256 from rfl,moment_add,prefix_c13_19200,chunk_c13_19200]
+  decide
+private theorem prefix_c13_19712 :
+    affineMoments 1048575 4399 24560 19712 = ![77047344,840515162520,0,881343024189281544,11744451958043325501420,0,0,0] := by
+  rw [show 19712=19456+256 from rfl,moment_add,prefix_c13_19456,chunk_c13_19456]
+  decide
+private theorem prefix_c13_19968 :
+    affineMoments 1048575 4399 24560 19968 = ![78173616,862859835928,0,904773087631121416,12209299152659754930028,0,0,0] := by
+  rw [show 19968=19712+256 from rfl,moment_add,prefix_c13_19712,chunk_c13_19712]
+  decide
+private theorem prefix_c13_20224 :
+    affineMoments 1048575 4399 24560 20224 = ![79299888,885492834968,0,928505482122535688,12686219937141197573868,0,0,0] := by
+  rw [show 20224=19968+256 from rfl,moment_add,prefix_c13_19968,chunk_c13_19968]
+  decide
+private theorem prefix_c13_20480 :
+    affineMoments 1048575 4399 24560 20480 = ![80426160,908414159640,0,952540207663524360,13175369104985035525740,0,0,0] := by
+  rw [show 20480=20224+256 from rfl,moment_add,prefix_c13_20224,chunk_c13_20224]
+  decide
+private theorem prefix_c13_20736 :
+    affineMoments 1048575 4399 24560 20736 = ![81552432,931623809944,0,976877264254087432,13676901449688650878444,0,0,0] := by
+  rw [show 20736=20480+256 from rfl,moment_add,prefix_c13_20480,chunk_c13_20480]
+  decide
+private theorem prefix_c13_20992 :
+    affineMoments 1048575 4399 24560 20992 = ![82678704,955121785880,0,1001516651894224904,14190971764749425724780,0,0,0] := by
+  rw [show 20992=20736+256 from rfl,moment_add,prefix_c13_20736,chunk_c13_20736]
+  decide
+private theorem prefix_c13_21248 :
+    affineMoments 1048575 4399 24560 21248 = ![83804976,978908087448,0,1026458370583936776,14717734843664742157548,0,0,0] := by
+  rw [show 21248=20992+256 from rfl,moment_add,prefix_c13_20992,chunk_c13_20992]
+  decide
+private theorem prefix_c13_21504 :
+    affineMoments 1048575 4399 24560 21504 = ![84931248,1002982714648,0,1051702420323223048,15257345479931982269548,0,0,0] := by
+  rw [show 21504=21248+256 from rfl,moment_add,prefix_c13_21248,chunk_c13_21248]
+  decide
+private theorem prefix_c13_21760 :
+    affineMoments 1048575 4399 24560 21760 = ![86057520,1027345667480,0,1077248801112083720,15809958467048528153580,0,0,0] := by
+  rw [show 21760=21504+256 from rfl,moment_add,prefix_c13_21504,chunk_c13_21504]
+  decide
+private theorem prefix_c13_22016 :
+    affineMoments 1048575 4399 24560 22016 = ![87183792,1051996945944,0,1103097512950518792,16375728598511761902444,0,0,0] := by
+  rw [show 22016=21760+256 from rfl,moment_add,prefix_c13_21760,chunk_c13_21760]
+  decide
+private theorem prefix_c13_22272 :
+    affineMoments 1048575 4399 24560 22272 = ![88310064,1076936550040,0,1129248555838528264,16954810667819065608940,0,0,0] := by
+  rw [show 22272=22016+256 from rfl,moment_add,prefix_c13_22016,chunk_c13_22016]
+  decide
+private theorem prefix_c13_22528 :
+    affineMoments 1048575 4399 24560 22528 = ![89436336,1102164479768,0,1155701929776112136,17547359468467821365868,0,0,0] := by
+  rw [show 22528=22272+256 from rfl,moment_add,prefix_c13_22272,chunk_c13_22272]
+  decide
+private theorem prefix_c13_22784 :
+    affineMoments 1048575 4399 24560 22784 = ![90562608,1127680735128,0,1182457634763270408,18153529793955411266028,0,0,0] := by
+  rw [show 22784=22528+256 from rfl,moment_add,prefix_c13_22528,chunk_c13_22528]
+  decide
+private theorem prefix_c13_23040 :
+    affineMoments 1048575 4399 24560 23040 = ![91688880,1153485316120,0,1209515670800003080,18773476437779217402220,0,0,0] := by
+  rw [show 23040=22784+256 from rfl,moment_add,prefix_c13_22784,chunk_c13_22784]
+  decide
+private theorem prefix_c13_23296 :
+    affineMoments 1048575 4399 24560 23296 = ![92815152,1179578222744,0,1236876037886310152,19407354193436621867244,0,0,0] := by
+  rw [show 23296=23040+256 from rfl,moment_add,prefix_c13_23040,chunk_c13_23040]
+  decide
+private theorem prefix_c13_23552 :
+    affineMoments 1048575 4399 24560 23552 = ![93941424,1205959455000,0,1264538736022191624,20055317854425006753900,0,0,0] := by
+  rw [show 23552=23296+256 from rfl,moment_add,prefix_c13_23296,chunk_c13_23296]
+  decide
+private theorem prefix_c13_23808 :
+    affineMoments 1048575 4399 24560 23808 = ![95067696,1232629012888,0,1292503765207647496,20717522214241754154988,0,0,0] := by
+  rw [show 23808=23552+256 from rfl,moment_add,prefix_c13_23552,chunk_c13_23552]
+  decide
+private theorem prefix_c13_24064 :
+    affineMoments 1048575 4399 24560 24064 = ![96193968,1259586896408,0,1320771125442677768,21394122066384246163308,0,0,0] := by
+  rw [show 24064=23808+256 from rfl,moment_add,prefix_c13_23808,chunk_c13_23808]
+  decide
+private theorem prefix_c13_24320 :
+    affineMoments 1048575 4399 24560 24320 = ![97320240,1286833105560,0,1349340816727282440,22085272204349864871660,0,0,0] := by
+  rw [show 24320=24064+256 from rfl,moment_add,prefix_c13_24064,chunk_c13_24064]
+  decide
+private theorem prefix_c13_24576 :
+    affineMoments 1048575 4399 24560 24576 = ![98446392,1314364691904,526704,1378209747400989072,22791051458505967293024,13569913342842924,12941291280,5441040] := by
+  rw [show 24576=24320+256 from rfl,moment_add,prefix_c13_24320,chunk_c13_24320]
+  decide
+private theorem prefix_c13_24832 :
+    affineMoments 1048575 4399 24560 24832 = ![99535928,1341278646464,155477104,1406431044830103824,23488186305338103593760,4033351886420834540,3846508110864,27990436624] := by
+  rw [show 24832=24576+256 from rfl,moment_add,prefix_c13_24576,chunk_c13_24576]
+  decide
+private theorem prefix_c13_25088 :
+    affineMoments 1048575 4399 24560 25088 = ![100559928,1366835776448,563167088,1433229609947199632,24157034366600025367520,14708653872469563820,14027280079120,195896397840] := by
+  rw [show 25088=24832+256 from rfl,moment_add,prefix_c13_24832,chunk_c13_24832]
+  decide
+private theorem prefix_c13_25344 :
+    affineMoments 1048575 4399 24560 25344 = ![101518392,1391002527424,1190042224,1458570258430519312,24795980013082710641824,31287973604823497324,29838568082960,611131061520] := by
+  rw [show 25344=25088+256 from rfl,moment_add,prefix_c13_25088,chunk_c13_25088]
+  decide
+private theorem prefix_c13_25600 :
+    affineMoments 1048575 4399 24560 25600 = ![102411320,1413745344960,2002548080,1482417805958305680,25403380594018027926880,52992787257707584300,50537913205520,1355332360720] := by
+  rw [show 25600=25344+256 from rfl,moment_add,prefix_c13_25344,chunk_c13_25344]
+  decide
+private theorem prefix_c13_25856 :
+    affineMoments 1048575 4399 24560 25856 = ![103238712,1435030674624,2967130224,1504737068208801552,25977566437078736215584,79017549446237256684,75357086726160,2484368424720] := by
+  rw [show 25856=25600+256 from rfl,moment_add,prefix_c13_25600,chunk_c13_25600]
+  decide
+private theorem prefix_c13_26112 :
+    affineMoments 1048575 4399 24560 26112 = ![104000568,1454824961984,4050234224,1525492860860249744,26516840848378484983520,108529693226418429100,103502090120464,4028337579024] := by
+  rw [show 26112=25856+256 from rfl,moment_add,prefix_c13_25856,chunk_c13_25856]
+  decide
+private theorem prefix_c13_26368 :
+    affineMoments 1048575 4399 24560 26368 = ![104696888,1473094652608,5218305648,1544649999590893072,27019480112471814188960,140669630095147498860,134153155060240,5991568345360] := by
+  rw [show 26368=26112+256 from rfl,moment_add,prefix_c13_26112,chunk_c13_26112]
+  decide
+private theorem prefix_c13_26624 :
+    affineMoments 1048575 4399 24560 26624 = ![105327672,1489806192064,6437790064,1562173300078974352,27483733492354154272864,174550749990211345964,166464743413520,8352619441680] := by
+  rw [show 26624=26368+256 from rfl,moment_add,prefix_c13_26368,chunk_c13_26368]
+  decide
+private theorem prefix_c13_26880 :
+    affineMoments 1048575 4399 24560 26880 = ![105892920,1504926025920,7675133040,1578027578002736400,27907823229461826158880,209259421290287333100,199565547244560,11064279782160] := by
+  rw [show 26880=26624+256 from rfl,moment_add,prefix_c13_26624,chunk_c13_26624]
+  decide
+private theorem prefix_c13_27136 :
+    affineMoments 1048575 4399 24560 27136 = ![106392632,1518420599744,8896780144,1592177649040422032,28289944543672041253344,243854990814943305644,232558488813840,14053568477200] := by
+  rw [show 27136=26880+256 from rfl,moment_add,prefix_c13_26880,chunk_c13_26880]
+  decide
+private theorem prefix_c13_27392 :
+    affineMoments 1048575 4399 24560 27392 = ![106826808,1530256359104,10069176944,1604588328870274064,28628265633302901445280,277369783824637591660,264520720578064,17221734833424] := by
+  rw [show 27392=27136+256 from rfl,moment_add,prefix_c13_27136,chunk_c13_27136]
+  decide
+private theorem prefix_c13_27648 :
+    affineMoments 1048575 4399 24560 27648 = ![107195448,1540399749568,11158769008,1615224433170535312,28920927675113399106400,308809104020719001900,294503625190160,20444258353680] := by
+  rw [show 27648=27392+256 from rfl,moment_add,prefix_c13_27392,chunk_c13_27392]
+  decide
+private theorem prefix_c13_27904 :
+    affineMoments 1048575 4399 24560 27904 = ![107498552,1548817216704,12132001904,1624050777619448592,29166044824303417091104,337151233545426829804,321532815499280,23570848737040] := by
+  rw [show 27904=27648+256 from rfl,moment_add,prefix_c13_27648,chunk_c13_27648]
+  decide
+private theorem prefix_c13_28160 :
+    affineMoments 1048575 4399 24560 28160 = ![107736120,1555475206080,12955321200,1631032177895256720,29361704214513728736480,361347432981890851500,344608134550800,26425445878800] := by
+  rw [show 28160=27904+256 from rfl,moment_add,prefix_c13_27904,chunk_c13_27904]
+  decide
+private theorem prefix_c13_28416 :
+    affineMoments 1048575 4399 24560 28416 = ![107908152,1560340163264,13595172464,1636133449676202512,29505965957825997862304,380321941354131325804,362703655586320,28806219870480] := by
+  rw [show 28416=28160+256 from rfl,moment_add,prefix_c13_28160,chunk_c13_28160]
+  decide
+private theorem prefix_c13_28672 :
+    affineMoments 1048575 4399 24560 28672 = ![108014648,1563378533824,14018001264,1639319408640528784,29596863144762778771040,392971976127058994220,374767682043664,30485570999824] := by
+  rw [show 28672=28416+256 from rfl,moment_add,prefix_c13_28416,chunk_c13_28416]
+  decide
+private theorem prefix_c13_28928 :
+    affineMoments 1048575 4399 24560 28928 = ![108055608,1564556763328,14190253168,1640554870466478352,29632401844287516247840,398167733206475080940,379722747556880,31210129750800] := by
+  rw [show 28928=28672+256 from rfl,moment_add,prefix_c13_28672,chunk_c13_28672]
+  decide
+private theorem prefix_c13_28960 :
+    affineMoments 1048575 4399 24560 28960 = ![108056120,1564571579680,14192494800,1640570406520529920,29632851429563286935480,398235752994739258500,379787616353200,31219944065200] := by
+  rw [show 28960=28928+32 from rfl,moment_add,prefix_c13_28928,chunk_c13_28928]
+  decide
+theorem cofactor_13 : affineMoments 1048575 4399 24560 28960 = ![108056120,1564571579680,14192494800,1640570406520529920,29632851429563286935480,398235752994739258500,379787616353200,31219944065200] := prefix_c13_28960
+
+private theorem chunk_s16_0 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (0+d)) = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by decide +kernel
+private theorem chunk_s16_256 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (256+d)) = ![98432,39146752,0,41048285905024,16867898760961984,0,0,0] := by decide +kernel
+private theorem chunk_s16_512 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (512+d)) = ![163968,106255616,0,111416929419392,73127594891009984,0,0,0] := by decide +kernel
+private theorem chunk_s16_768 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (768+d)) = ![229504,206918912,0,216969894690944,196923596633972672,0,0,0] := by decide +kernel
+private theorem chunk_s16_1024 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (1024+d)) = ![295040,341136640,0,357707181719680,415277463099367360,0,0,0] := by decide +kernel
+private theorem chunk_s16_1280 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (1280+d)) = ![360576,508908800,0,533628790505600,755210753396711360,0,0,0] := by decide +kernel
+private theorem chunk_s16_1536 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (1536+d)) = ![426112,710235392,0,744734721048704,1243745026635521984,0,0,0] := by decide +kernel
+private theorem chunk_s16_1792 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (1792+d)) = ![491648,945116416,0,991024973348992,1907901841925316544,0,0,0] := by decide +kernel
+private theorem chunk_s16_2048 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (2048+d)) = ![557184,1213551872,0,1272499547406464,2774702758375612352,0,0,0] := by decide +kernel
+private theorem chunk_s16_2304 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (2304+d)) = ![622720,1515541760,0,1589158443221120,3871169335095926720,0,0,0] := by decide +kernel
+private theorem chunk_s16_2560 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (2560+d)) = ![688256,1851086080,0,1941001660792960,5224323131195776960,0,0,0] := by decide +kernel
+private theorem chunk_s16_2816 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (2816+d)) = ![753792,2220184832,0,2328029200121984,6861185705784680384,0,0,0] := by decide +kernel
+private theorem chunk_s16_3072 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (3072+d)) = ![788576,2523052860,0,2645608938513776,8469154503961992606,0,0,0] := by decide +kernel
+private theorem chunk_s16_3328 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (3328+d)) = ![788608,2725034880,0,2857402235036800,9878269178818149120,0,0,0] := by decide +kernel
+private theorem chunk_s16_3584 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (3584+d)) = ![788608,2926918528,0,3069092381238400,11395452111434955520,0,0,0] := by decide +kernel
+private theorem chunk_s16_3840 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (3840+d)) = ![788608,3128802176,0,3280782527440000,13021020398906981120,0,0,0] := by decide +kernel
+private theorem chunk_s16_4096 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (4096+d)) = ![788608,3330685824,0,3492472673641600,14754974041234225920,0,0,0] := by decide +kernel
+private theorem chunk_s16_4352 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (4352+d)) = ![788608,3532569472,0,3704162819843200,16597313038416689920,0,0,0] := by decide +kernel
+private theorem chunk_s16_4608 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (4608+d)) = ![788608,3734453120,0,3915852966044800,18548037390454373120,0,0,0] := by decide +kernel
+private theorem chunk_s16_4864 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (4864+d)) = ![788608,3936336768,0,4127543112246400,20607147097347275520,0,0,0] := by decide +kernel
+private theorem chunk_s16_5120 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (5120+d)) = ![788608,4138220416,0,4339233258448000,22774642159095397120,0,0,0] := by decide +kernel
+private theorem chunk_s16_5376 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (5376+d)) = ![788608,4340104064,0,4550923404649600,25050522575698737920,0,0,0] := by decide +kernel
+private theorem chunk_s16_5632 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (5632+d)) = ![788608,4541987712,0,4762613550851200,27434788347157297920,0,0,0] := by decide +kernel
+private theorem chunk_s16_5888 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (5888+d)) = ![788608,4743871360,0,4974303697052800,29927439473471077120,0,0,0] := by decide +kernel
+private theorem chunk_s16_6144 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (6144+d)) = ![788608,4945755008,0,5185993843254400,32528475954640075520,0,0,0] := by decide +kernel
+private theorem chunk_s16_6400 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (6400+d)) = ![788608,5147638656,0,5397683989456000,35237897790664293120,0,0,0] := by decide +kernel
+private theorem chunk_s16_6656 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (6656+d)) = ![788608,5349522304,0,5609374135657600,38055704981543729920,0,0,0] := by decide +kernel
+private theorem chunk_s16_6912 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (6912+d)) = ![788608,5551405952,0,5821064281859200,40981897527278385920,0,0,0] := by decide +kernel
+private theorem chunk_s16_7168 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (7168+d)) = ![788608,5753289600,0,6032754428060800,44016475427868261120,0,0,0] := by decide +kernel
+private theorem chunk_s16_7424 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (7424+d)) = ![788608,5955173248,0,6244444574262400,47159438683313355520,0,0,0] := by decide +kernel
+private theorem chunk_s16_7680 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (7680+d)) = ![788608,6157056896,0,6456134720464000,50410787293613669120,0,0,0] := by decide +kernel
+private theorem chunk_s16_7936 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (7936+d)) = ![788608,6358940544,0,6667824866665600,53770521258769201920,0,0,0] := by decide +kernel
+private theorem chunk_s16_8192 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (8192+d)) = ![788608,6560824192,0,6879515012867200,57238640578779953920,0,0,0] := by decide +kernel
+private theorem chunk_s16_8448 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (8448+d)) = ![788608,6762707840,0,7091205159068800,60815145253645925120,0,0,0] := by decide +kernel
+private theorem chunk_s16_8704 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (8704+d)) = ![788608,6964591488,0,7302895305270400,64500035283367115520,0,0,0] := by decide +kernel
+private theorem chunk_s16_8960 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (8960+d)) = ![788608,7166475136,0,7514585451472000,68293310667943525120,0,0,0] := by decide +kernel
+private theorem chunk_s16_9216 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (9216+d)) = ![788608,7368358784,0,7726275597673600,72194971407375153920,0,0,0] := by decide +kernel
+private theorem chunk_s16_9472 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (9472+d)) = ![788608,7570242432,0,7937965743875200,76205017501662001920,0,0,0] := by decide +kernel
+private theorem chunk_s16_9728 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (9728+d)) = ![788608,7772126080,0,8149655890076800,80323448950804069120,0,0,0] := by decide +kernel
+private theorem chunk_s16_9984 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (9984+d)) = ![788608,7974009728,0,8361346036278400,84550265754801355520,0,0,0] := by decide +kernel
+private theorem chunk_s16_10240 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (10240+d)) = ![788608,8175893376,0,8573036182480000,88885467913653861120,0,0,0] := by decide +kernel
+private theorem chunk_s16_10496 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (10496+d)) = ![788608,8377777024,0,8784726328681600,93329055427361585920,0,0,0] := by decide +kernel
+private theorem chunk_s16_10752 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (10752+d)) = ![788608,8579660672,0,8996416474883200,97881028295924529920,0,0,0] := by decide +kernel
+private theorem chunk_s16_11008 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (11008+d)) = ![788608,8781544320,0,9208106621084800,102541386519342693120,0,0,0] := by decide +kernel
+private theorem chunk_s16_11264 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (11264+d)) = ![788608,8983427968,0,9419796767286400,107310130097616075520,0,0,0] := by decide +kernel
+private theorem chunk_s16_11520 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (11520+d)) = ![788608,9185311616,0,9631486913488000,112187259030744677120,0,0,0] := by decide +kernel
+private theorem chunk_s16_11776 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (11776+d)) = ![788608,9387195264,0,9843177059689600,117172773318728497920,0,0,0] := by decide +kernel
+private theorem chunk_s16_12032 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (12032+d)) = ![788608,9589078912,0,10054867205891200,122266672961567537920,0,0,0] := by decide +kernel
+private theorem chunk_s16_12288 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (12288+d)) = ![788608,9790962560,0,10266557352092800,127468957959261797120,0,0,0] := by decide +kernel
+private theorem chunk_s16_12544 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (12544+d)) = ![788608,9992846208,0,10478247498294400,132779628311811275520,0,0,0] := by decide +kernel
+private theorem chunk_s16_12800 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (12800+d)) = ![788608,10194729856,0,10689937644496000,138198684019215973120,0,0,0] := by decide +kernel
+private theorem chunk_s16_13056 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (13056+d)) = ![788608,10396613504,0,10901627790697600,143726125081475889920,0,0,0] := by decide +kernel
+private theorem chunk_s16_13312 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (13312+d)) = ![788608,10598497152,0,11113317936899200,149361951498591025920,0,0,0] := by decide +kernel
+private theorem chunk_s16_13568 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (13568+d)) = ![788608,10800380800,0,11325008083100800,155106163270561381120,0,0,0] := by decide +kernel
+private theorem chunk_s16_13824 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (13824+d)) = ![788608,11002264448,0,11536698229302400,160958760397386955520,0,0,0] := by decide +kernel
+private theorem chunk_s16_14080 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (14080+d)) = ![788608,11204148096,0,11748388375504000,166919742879067749120,0,0,0] := by decide +kernel
+private theorem chunk_s16_14336 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (14336+d)) = ![788608,11406031744,0,11960078521705600,172989110715603761920,0,0,0] := by decide +kernel
+private theorem chunk_s16_14592 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (14592+d)) = ![788608,11607915392,0,12171768667907200,179166863906994993920,0,0,0] := by decide +kernel
+private theorem chunk_s16_14848 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (14848+d)) = ![788608,11809799040,0,12383458814108800,185453002453241445120,0,0,0] := by decide +kernel
+private theorem chunk_s16_15104 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (15104+d)) = ![788608,12011682688,0,12595148960310400,191847526354343115520,0,0,0] := by decide +kernel
+private theorem chunk_s16_15360 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (15360+d)) = ![788608,12213566336,0,12806839106512000,198350435610300005120,0,0,0] := by decide +kernel
+private theorem chunk_s16_15616 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (15616+d)) = ![788608,12415449984,0,13018529252713600,204961730221112113920,0,0,0] := by decide +kernel
+private theorem chunk_s16_15872 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (15872+d)) = ![788608,12617333632,0,13230219398915200,211681410186779441920,0,0,0] := by decide +kernel
+private theorem chunk_s16_16128 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (16128+d)) = ![788608,12819217280,0,13441909545116800,218509475507301989120,0,0,0] := by decide +kernel
+private theorem chunk_s16_16384 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (16384+d)) = ![788608,13021100928,0,13653599691318400,225445926182679755520,0,0,0] := by decide +kernel
+private theorem chunk_s16_16640 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (16640+d)) = ![788608,13222984576,0,13865289837520000,232490762212912741120,0,0,0] := by decide +kernel
+private theorem chunk_s16_16896 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (16896+d)) = ![788608,13424868224,0,14076979983721600,239643983598000945920,0,0,0] := by decide +kernel
+private theorem chunk_s16_17152 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (17152+d)) = ![766030,13235324612,66352926,13878229292356686,239789854961328246407,1206156755823254807,1150281918472,9343355902] := by decide +kernel
+private theorem chunk_s16_17408 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (17408+d)) = ![701440,12298702976,237442176,12896111274295808,226118067993373335104,4369434631856916544,4167021948416,84203732096] := by decide +kernel
+private theorem chunk_s16_17664 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (17664+d)) = ![635904,11312287872,377918592,11861781087289856,211016436352885890624,7053110556936816704,6726377467392,228067277952] := by decide +kernel
+private theorem chunk_s16_17920 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (17920+d)) = ![570368,10292318336,484840576,10792266578526720,194750238609738620480,9177214791971670080,8752083299840,415249595520] := by decide +kernel
+private theorem chunk_s16_18176 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (18176+d)) = ![504832,9238794368,558208128,9687567748006400,177292453204822007360,10714725777851959360,10218369641984,619980881024] := by decide +kernel
+private theorem chunk_s16_18432 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (18432+d)) = ![439296,8151715968,598021248,8547684595728896,158616058579026533952,11638621955468167232,11099466690048,816491330688] := by decide +kernel
+private theorem chunk_s16_18688 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (18688+d)) = ![373760,7031083136,604279936,7372617121694208,138694033173242682944,11921881765710776384,11369604640256,979011140736] := by decide +kernel
+private theorem chunk_s16_18944 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (18944+d)) = ![308224,5876895872,576984192,6162365325902336,117499355428360937024,11537483649470269504,11003013688832,1081770507392] := by decide +kernel
+private theorem chunk_s16_19200 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (19200+d)) = ![242688,4689154176,516134016,4916929208353280,95005003785271778880,10458406047637129280,9973924032000,1098999626880] := by decide +kernel
+private theorem chunk_s16_19456 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (19456+d)) = ![177152,3467858048,421729408,3636308769047040,71183956684865691200,8657627401101838400,8256565865984,1004928695424] := by decide +kernel
+private theorem chunk_s16_19712 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (19712+d)) = ![111616,2213007488,293770368,2320504007983616,46009192568033156672,6108126150754879552,5825169387008,773787909248] := by decide +kernel
+private theorem chunk_s16_19968 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3080 17195 (19968+d)) = ![46080,924602496,132256896,969514925163008,19453689875664657984,2782880737486735424,2653964791296,379807464576] := by decide +kernel
+private theorem chunk_s16_20224 :
+    (∑ d∈Finset.range 52,affineMomentAt 1048575 3080 17195 (20224+d)) = ![1352,27365598,4117958,28694877782116,580808267456885559,87399843993400939,83351077992,12542790182] := by decide +kernel
+private theorem prefix_s16_256 :
+    affineMoments 1048575 3080 17195 256 = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by
+  unfold affineMoments
+  simpa only [Nat.zero_add] using chunk_s16_0
+private theorem prefix_s16_512 :
+    affineMoments 1048575 3080 17195 512 = ![131328,44739072,0,46912250052864,17990847895273344,0,0,0] := by
+  rw [show 512=256+256 from rfl,moment_add,prefix_s16_256,chunk_s16_256]
+  decide
+private theorem prefix_s16_768 :
+    affineMoments 1048575 3080 17195 768 = ![295296,150994688,0,158329179472256,91118442786283328,0,0,0] := by
+  rw [show 768=512+256 from rfl,moment_add,prefix_s16_512,chunk_s16_512]
+  decide
+private theorem prefix_s16_1024 :
+    affineMoments 1048575 3080 17195 1024 = ![524800,357913600,0,375299074163200,288042039420256000,0,0,0] := by
+  rw [show 1024=768+256 from rfl,moment_add,prefix_s16_768,chunk_s16_768]
+  decide
+private theorem prefix_s16_1280 :
+    affineMoments 1048575 3080 17195 1280 = ![819840,699050240,0,733006255882880,703319502519623360,0,0,0] := by
+  rw [show 1280=1024+256 from rfl,moment_add,prefix_s16_1024,chunk_s16_1024]
+  decide
+private theorem prefix_s16_1536 :
+    affineMoments 1048575 3080 17195 1536 = ![1180416,1207959040,0,1266635046388480,1458530255916334720,0,0,0] := by
+  rw [show 1536=1280+256 from rfl,moment_add,prefix_s16_1280,chunk_s16_1280]
+  decide
+private theorem prefix_s16_1792 :
+    affineMoments 1048575 3080 17195 1792 = ![1606528,1918194432,0,2011369767437184,2702275282551856704,0,0,0] := by
+  rw [show 1792=1536+256 from rfl,moment_add,prefix_s16_1536,chunk_s16_1536]
+  decide
+private theorem prefix_s16_2048 :
+    affineMoments 1048575 3080 17195 2048 = ![2098176,2863310848,0,3002394740786176,4610177124477173248,0,0,0] := by
+  rw [show 2048=1792+256 from rfl,moment_add,prefix_s16_1792,chunk_s16_1792]
+  decide
+private theorem prefix_s16_2304 :
+    affineMoments 1048575 3080 17195 2304 = ![2655360,4076862720,0,4274894288192640,7384879882852785600,0,0,0] := by
+  rw [show 2304=2048+256 from rfl,moment_add,prefix_s16_2048,chunk_s16_2048]
+  decide
+private theorem prefix_s16_2560 :
+    affineMoments 1048575 3080 17195 2560 = ![3278080,5592404480,0,5864052731413760,11256049217948712320,0,0,0] := by
+  rw [show 2560=2304+256 from rfl,moment_add,prefix_s16_2304,chunk_s16_2304]
+  decide
+private theorem prefix_s16_2816 :
+    affineMoments 1048575 3080 17195 2816 = ![3966336,7443490560,0,7805054392206720,16480372349144489280,0,0,0] := by
+  rw [show 2816=2560+256 from rfl,moment_add,prefix_s16_2560,chunk_s16_2560]
+  decide
+private theorem prefix_s16_3072 :
+    affineMoments 1048575 3080 17195 3072 = ![4720128,9663675392,0,10133083592328704,23341558054929169664,0,0,0] := by
+  rw [show 3072=2816+256 from rfl,moment_add,prefix_s16_2816,chunk_s16_2816]
+  decide
+private theorem prefix_s16_3328 :
+    affineMoments 1048575 3080 17195 3328 = ![5508704,12186728252,0,12778692530842480,31810712558891162270,0,0,0] := by
+  rw [show 3328=3072+256 from rfl,moment_add,prefix_s16_3072,chunk_s16_3072]
+  decide
+private theorem prefix_s16_3584 :
+    affineMoments 1048575 3080 17195 3584 = ![6297312,14911763132,0,15636094765879280,41688981737709311390,0,0,0] := by
+  rw [show 3584=3328+256 from rfl,moment_add,prefix_s16_3328,chunk_s16_3328]
+  decide
+private theorem prefix_s16_3840 :
+    affineMoments 1048575 3080 17195 3840 = ![7085920,17838681660,0,18705187147117680,53084433849144266910,0,0,0] := by
+  rw [show 3840=3584+256 from rfl,moment_add,prefix_s16_3584,chunk_s16_3584]
+  decide
+private theorem prefix_s16_4096 :
+    affineMoments 1048575 3080 17195 4096 = ![7874528,20967483836,0,21985969674557680,66105454248051248030,0,0,0] := by
+  rw [show 4096=3840+256 from rfl,moment_add,prefix_s16_3840,chunk_s16_3840]
+  decide
+private theorem prefix_s16_4352 :
+    affineMoments 1048575 3080 17195 4352 = ![8663136,24298169660,0,25478442348199280,80860428289285473950,0,0,0] := by
+  rw [show 4352=4096+256 from rfl,moment_add,prefix_s16_4096,chunk_s16_4096]
+  decide
+private theorem prefix_s16_4608 :
+    affineMoments 1048575 3080 17195 4608 = ![9451744,27830739132,0,29182605168042480,97457741327702163870,0,0,0] := by
+  rw [show 4608=4352+256 from rfl,moment_add,prefix_s16_4352,chunk_s16_4352]
+  decide
+private theorem prefix_s16_4864 :
+    affineMoments 1048575 3080 17195 4864 = ![10240352,31565192252,0,33098458134087280,116005778718156536990,0,0,0] := by
+  rw [show 4864=4608+256 from rfl,moment_add,prefix_s16_4608,chunk_s16_4608]
+  decide
+private theorem prefix_s16_5120 :
+    affineMoments 1048575 3080 17195 5120 = ![11028960,35501529020,0,37226001246333680,136612925815503812510,0,0,0] := by
+  rw [show 5120=4864+256 from rfl,moment_add,prefix_s16_4864,chunk_s16_4864]
+  decide
+private theorem prefix_s16_5376 :
+    affineMoments 1048575 3080 17195 5376 = ![11817568,39639749436,0,41565234504781680,159387567974599209630,0,0,0] := by
+  rw [show 5376=5120+256 from rfl,moment_add,prefix_s16_5120,chunk_s16_5120]
+  decide
+private theorem prefix_s16_5632 :
+    affineMoments 1048575 3080 17195 5632 = ![12606176,43979853500,0,46116157909431280,184438090550297947550,0,0,0] := by
+  rw [show 5632=5376+256 from rfl,moment_add,prefix_s16_5376,chunk_s16_5376]
+  decide
+private theorem prefix_s16_5888 :
+    affineMoments 1048575 3080 17195 5888 = ![13394784,48521841212,0,50878771460282480,211872878897455245470,0,0,0] := by
+  rw [show 5888=5632+256 from rfl,moment_add,prefix_s16_5632,chunk_s16_5632]
+  decide
+private theorem prefix_s16_6144 :
+    affineMoments 1048575 3080 17195 6144 = ![14183392,53265712572,0,55853075157335280,241800318370926322590,0,0,0] := by
+  rw [show 6144=5888+256 from rfl,moment_add,prefix_s16_5888,chunk_s16_5888]
+  decide
+private theorem prefix_s16_6400 :
+    affineMoments 1048575 3080 17195 6400 = ![14972000,58211467580,0,61039069000589680,274328794325566398110,0,0,0] := by
+  rw [show 6400=6144+256 from rfl,moment_add,prefix_s16_6144,chunk_s16_6144]
+  decide
+private theorem prefix_s16_6656 :
+    affineMoments 1048575 3080 17195 6656 = ![15760608,63359106236,0,66436752990045680,309566692116230691230,0,0,0] := by
+  rw [show 6656=6400+256 from rfl,moment_add,prefix_s16_6400,chunk_s16_6400]
+  decide
+private theorem prefix_s16_6912 :
+    affineMoments 1048575 3080 17195 6912 = ![16549216,68708628540,0,72046127125703280,347622397097774421150,0,0,0] := by
+  rw [show 6912=6656+256 from rfl,moment_add,prefix_s16_6656,chunk_s16_6656]
+  decide
+private theorem prefix_s16_7168 :
+    affineMoments 1048575 3080 17195 7168 = ![17337824,74260034492,0,77867191407562480,388604294625052807070,0,0,0] := by
+  rw [show 7168=6912+256 from rfl,moment_add,prefix_s16_6912,chunk_s16_6912]
+  decide
+private theorem prefix_s16_7424 :
+    affineMoments 1048575 3080 17195 7424 = ![18126432,80013324092,0,83899945835623280,432620770052921068190,0,0,0] := by
+  rw [show 7424=7168+256 from rfl,moment_add,prefix_s16_7168,chunk_s16_7168]
+  decide
+private theorem prefix_s16_7680 :
+    affineMoments 1048575 3080 17195 7680 = ![18915040,85968497340,0,90144390409885680,479780208736234423710,0,0,0] := by
+  rw [show 7680=7424+256 from rfl,moment_add,prefix_s16_7424,chunk_s16_7424]
+  decide
+private theorem prefix_s16_7936 :
+    affineMoments 1048575 3080 17195 7936 = ![19703648,92125554236,0,96600525130349680,530190996029848092830,0,0,0] := by
+  rw [show 7936=7680+256 from rfl,moment_add,prefix_s16_7680,chunk_s16_7680]
+  decide
+private theorem prefix_s16_8192 :
+    affineMoments 1048575 3080 17195 8192 = ![20492256,98484494780,0,103268349997015280,583961517288617294750,0,0,0] := by
+  rw [show 8192=7936+256 from rfl,moment_add,prefix_s16_7936,chunk_s16_7936]
+  decide
+private theorem prefix_s16_8448 :
+    affineMoments 1048575 3080 17195 8448 = ![21280864,105045318972,0,110147865009882480,641200157867397248670,0,0,0] := by
+  rw [show 8448=8192+256 from rfl,moment_add,prefix_s16_8192,chunk_s16_8192]
+  decide
+private theorem prefix_s16_8704 :
+    affineMoments 1048575 3080 17195 8704 = ![22069472,111808026812,0,117239070168951280,702015303121043173790,0,0,0] := by
+  rw [show 8704=8448+256 from rfl,moment_add,prefix_s16_8448,chunk_s16_8448]
+  decide
+private theorem prefix_s16_8960 :
+    affineMoments 1048575 3080 17195 8960 = ![22858080,118772618300,0,124541965474221680,766515338404410289310,0,0,0] := by
+  rw [show 8960=8704+256 from rfl,moment_add,prefix_s16_8704,chunk_s16_8704]
+  decide
+private theorem prefix_s16_9216 :
+    affineMoments 1048575 3080 17195 9216 = ![23646688,125939093436,0,132056550925693680,834808649072353814430,0,0,0] := by
+  rw [show 9216=8960+256 from rfl,moment_add,prefix_s16_8960,chunk_s16_8960]
+  decide
+private theorem prefix_s16_9472 :
+    affineMoments 1048575 3080 17195 9472 = ![24435296,133307452220,0,139782826523367280,907003620479728968350,0,0,0] := by
+  rw [show 9472=9216+256 from rfl,moment_add,prefix_s16_9216,chunk_s16_9216]
+  decide
+private theorem prefix_s16_9728 :
+    affineMoments 1048575 3080 17195 9728 = ![25223904,140877694652,0,147720792267242480,983208637981390970270,0,0,0] := by
+  rw [show 9728=9472+256 from rfl,moment_add,prefix_s16_9472,chunk_s16_9472]
+  decide
+private theorem prefix_s16_9984 :
+    affineMoments 1048575 3080 17195 9984 = ![26012512,148649820732,0,155870448157319280,1063532086932195039390,0,0,0] := by
+  rw [show 9984=9728+256 from rfl,moment_add,prefix_s16_9728,chunk_s16_9728]
+  decide
+private theorem prefix_s16_10240 :
+    affineMoments 1048575 3080 17195 10240 = ![26801120,156623830460,0,164231794193597680,1148082352686996394910,0,0,0] := by
+  rw [show 10240=9984+256 from rfl,moment_add,prefix_s16_9984,chunk_s16_9984]
+  decide
+private theorem prefix_s16_10496 :
+    affineMoments 1048575 3080 17195 10496 = ![27589728,164799723836,0,172804830376077680,1236967820600650256030,0,0,0] := by
+  rw [show 10496=10240+256 from rfl,moment_add,prefix_s16_10240,chunk_s16_10240]
+  decide
+private theorem prefix_s16_10752 :
+    affineMoments 1048575 3080 17195 10752 = ![28378336,173177500860,0,181589556704759280,1330296876028011841950,0,0,0] := by
+  rw [show 10752=10496+256 from rfl,moment_add,prefix_s16_10496,chunk_s16_10496]
+  decide
+private theorem prefix_s16_11008 :
+    affineMoments 1048575 3080 17195 11008 = ![29166944,181757161532,0,190585973179642480,1428177904323936371870,0,0,0] := by
+  rw [show 11008=10752+256 from rfl,moment_add,prefix_s16_10752,chunk_s16_10752]
+  decide
+private theorem prefix_s16_11264 :
+    affineMoments 1048575 3080 17195 11264 = ![29955552,190538705852,0,199794079800727280,1530719290843279064990,0,0,0] := by
+  rw [show 11264=11008+256 from rfl,moment_add,prefix_s16_11008,chunk_s16_11008]
+  decide
+private theorem prefix_s16_11520 :
+    affineMoments 1048575 3080 17195 11520 = ![30744160,199522133820,0,209213876568013680,1638029420940895140510,0,0,0] := by
+  rw [show 11520=11264+256 from rfl,moment_add,prefix_s16_11264,chunk_s16_11264]
+  decide
+private theorem prefix_s16_11776 :
+    affineMoments 1048575 3080 17195 11776 = ![31532768,208707445436,0,218845363481501680,1750216679971639817630,0,0,0] := by
+  rw [show 11776=11520+256 from rfl,moment_add,prefix_s16_11520,chunk_s16_11520]
+  decide
+private theorem prefix_s16_12032 :
+    affineMoments 1048575 3080 17195 12032 = ![32321376,218094640700,0,228688540541191280,1867389453290368315550,0,0,0] := by
+  rw [show 12032=11776+256 from rfl,moment_add,prefix_s16_11776,chunk_s16_11776]
+  decide
+private theorem prefix_s16_12288 :
+    affineMoments 1048575 3080 17195 12288 = ![33109984,227683719612,0,238743407747082480,1989656126251935853470,0,0,0] := by
+  rw [show 12288=12032+256 from rfl,moment_add,prefix_s16_12032,chunk_s16_12032]
+  decide
+private theorem prefix_s16_12544 :
+    affineMoments 1048575 3080 17195 12544 = ![33898592,237474682172,0,249009965099175280,2117125084211197650590,0,0,0] := by
+  rw [show 12544=12288+256 from rfl,moment_add,prefix_s16_12288,chunk_s16_12288]
+  decide
+private theorem prefix_s16_12800 :
+    affineMoments 1048575 3080 17195 12800 = ![34687200,247467528380,0,259488212597469680,2249904712523008926110,0,0,0] := by
+  rw [show 12800=12544+256 from rfl,moment_add,prefix_s16_12544,chunk_s16_12544]
+  decide
+private theorem prefix_s16_13056 :
+    affineMoments 1048575 3080 17195 13056 = ![35475808,257662258236,0,270178150241965680,2388103396542224899230,0,0,0] := by
+  rw [show 13056=12800+256 from rfl,moment_add,prefix_s16_12800,chunk_s16_12800]
+  decide
+private theorem prefix_s16_13312 :
+    affineMoments 1048575 3080 17195 13312 = ![36264416,268058871740,0,281079778032663280,2531829521623700789150,0,0,0] := by
+  rw [show 13312=13056+256 from rfl,moment_add,prefix_s16_13056,chunk_s16_13056]
+  decide
+private theorem prefix_s16_13568 :
+    affineMoments 1048575 3080 17195 13568 = ![37053024,278657368892,0,292193095969562480,2681191473122291815070,0,0,0] := by
+  rw [show 13568=13312+256 from rfl,moment_add,prefix_s16_13312,chunk_s16_13312]
+  decide
+private theorem prefix_s16_13824 :
+    affineMoments 1048575 3080 17195 13824 = ![37841632,289457749692,0,303518104052663280,2836297636392853196190,0,0,0] := by
+  rw [show 13824=13568+256 from rfl,moment_add,prefix_s16_13568,chunk_s16_13568]
+  decide
+private theorem prefix_s16_14080 :
+    affineMoments 1048575 3080 17195 14080 = ![38630240,300460014140,0,315054802281965680,2997256396790240151710,0,0,0] := by
+  rw [show 14080=13824+256 from rfl,moment_add,prefix_s16_13824,chunk_s16_13824]
+  decide
+private theorem prefix_s16_14336 :
+    affineMoments 1048575 3080 17195 14336 = ![39418848,311664162236,0,326803190657469680,3164176139669307900830,0,0,0] := by
+  rw [show 14336=14080+256 from rfl,moment_add,prefix_s16_14080,chunk_s16_14080]
+  decide
+private theorem prefix_s16_14592 :
+    affineMoments 1048575 3080 17195 14592 = ![40207456,323070193980,0,338763269179175280,3337165250384911662750,0,0,0] := by
+  rw [show 14592=14336+256 from rfl,moment_add,prefix_s16_14336,chunk_s16_14336]
+  decide
+private theorem prefix_s16_14848 :
+    affineMoments 1048575 3080 17195 14848 = ![40996064,334678109372,0,350935037847082480,3516332114291906656670,0,0,0] := by
+  rw [show 14848=14592+256 from rfl,moment_add,prefix_s16_14592,chunk_s16_14592]
+  decide
+private theorem prefix_s16_15104 :
+    affineMoments 1048575 3080 17195 15104 = ![41784672,346487908412,0,363318496661191280,3701785116745148101790,0,0,0] := by
+  rw [show 15104=14848+256 from rfl,moment_add,prefix_s16_14848,chunk_s16_14848]
+  decide
+private theorem prefix_s16_15360 :
+    affineMoments 1048575 3080 17195 15360 = ![42573280,358499591100,0,375913645621501680,3893632643099491217310,0,0,0] := by
+  rw [show 15360=15104+256 from rfl,moment_add,prefix_s16_15104,chunk_s16_15104]
+  decide
+private theorem prefix_s16_15616 :
+    affineMoments 1048575 3080 17195 15616 = ![43361888,370713157436,0,388720484728013680,4091983078709791222430,0,0,0] := by
+  rw [show 15616=15360+256 from rfl,moment_add,prefix_s16_15360,chunk_s16_15360]
+  decide
+private theorem prefix_s16_15872 :
+    affineMoments 1048575 3080 17195 15872 = ![44150496,383128607420,0,401739013980727280,4296944808930903336350,0,0,0] := by
+  rw [show 15872=15616+256 from rfl,moment_add,prefix_s16_15616,chunk_s16_15616]
+  decide
+private theorem prefix_s16_16128 :
+    affineMoments 1048575 3080 17195 16128 = ![44939104,395745941052,0,414969233379642480,4508626219117682778270,0,0,0] := by
+  rw [show 16128=15872+256 from rfl,moment_add,prefix_s16_15872,chunk_s16_15872]
+  decide
+private theorem prefix_s16_16384 :
+    affineMoments 1048575 3080 17195 16384 = ![45727712,408565158332,0,428411142924759280,4727135694624984767390,0,0,0] := by
+  rw [show 16384=16128+256 from rfl,moment_add,prefix_s16_16128,chunk_s16_16128]
+  decide
+private theorem prefix_s16_16640 :
+    affineMoments 1048575 3080 17195 16640 = ![46516320,421586259260,0,442064742616077680,4952581620807664522910,0,0,0] := by
+  rw [show 16640=16384+256 from rfl,moment_add,prefix_s16_16384,chunk_s16_16384]
+  decide
+private theorem prefix_s16_16896 :
+    affineMoments 1048575 3080 17195 16896 = ![47304928,434809243836,0,455930032453597680,5185072383020577264030,0,0,0] := by
+  rw [show 16896=16640+256 from rfl,moment_add,prefix_s16_16640,chunk_s16_16640]
+  decide
+private theorem prefix_s16_17152 :
+    affineMoments 1048575 3080 17195 17152 = ![48093536,448234112060,0,470007012437319280,5424716366618578209950,0,0,0] := by
+  rw [show 17152=16896+256 from rfl,moment_add,prefix_s16_16896,chunk_s16_16896]
+  decide
+private theorem prefix_s16_17408 :
+    affineMoments 1048575 3080 17195 17408 = ![48859566,461469436672,66352926,483885241729675966,5664506221579906456357,1206156755823254807,1150281918472,9343355902] := by
+  rw [show 17408=17152+256 from rfl,moment_add,prefix_s16_17152,chunk_s16_17152]
+  decide
+private theorem prefix_s16_17664 :
+    affineMoments 1048575 3080 17195 17664 = ![49561006,473768139648,303795102,496781353003971774,5890624289573279791461,5575591387680171351,5317303866888,93547087998] := by
+  rw [show 17664=17408+256 from rfl,moment_add,prefix_s16_17408,chunk_s16_17408]
+  decide
+private theorem prefix_s16_17920 :
+    affineMoments 1048575 3080 17195 17920 = ![50196910,485080427520,681713694,508643134091261630,6101640725926165682085,12628701944616988055,12043681334280,321614365950] := by
+  rw [show 17920=17664+256 from rfl,moment_add,prefix_s16_17664,chunk_s16_17664]
+  decide
+private theorem prefix_s16_18176 :
+    affineMoments 1048575 3080 17195 18176 = ![50767278,495372745856,1166554270,519435400669788350,6296390964535904302565,21805916736588658135,20795764634120,736863961470] := by
+  rw [show 18176=17920+256 from rfl,moment_add,prefix_s16_17920,chunk_s16_17920]
+  decide
+private theorem prefix_s16_18432 :
+    affineMoments 1048575 3080 17195 18432 = ![51272110,504611540224,1724762398,529122968417794750,6473683417740726309925,32520642514440617495,31014134276104,1356844842494] := by
+  rw [show 18432=18176+256 from rfl,moment_add,prefix_s16_18176,chunk_s16_18176]
+  decide
+private theorem prefix_s16_18688 :
+    affineMoments 1048575 3080 17195 18688 = ![51711406,512763256192,2322783646,537670653013523646,6632299476319752843877,44159264469908784727,42113600966152,2173336173182] := by
+  rw [show 18688=18432+256 from rfl,moment_add,prefix_s16_18432,chunk_s16_18432]
+  decide
+private theorem prefix_s16_18944 :
+    affineMoments 1048575 3080 17195 18944 = ![52085166,519794339328,2927063582,545043270135217854,6770993509492995526821,56081146235619561111,53483205606408,3152347313918] := by
+  rw [show 18944=18688+256 from rfl,moment_add,prefix_s16_18688,chunk_s16_18688]
+  decide
+private theorem prefix_s16_19200 :
+    affineMoments 1048575 3080 17195 19200 = ![52393390,525671235200,3504047774,551205635461120190,6888492864921356463845,67618629885089830615,64486219295240,4234117821310] := by
+  rw [show 19200=18944+256 from rfl,moment_add,prefix_s16_18944,chunk_s16_18944]
+  decide
+private theorem prefix_s16_19456 :
+    affineMoments 1048575 3080 17195 19456 = ![52636078,530360389376,4020181790,556122564669473470,6983497868706628242725,78077035932726959895,74460143327240,5333117448190] := by
+  rw [show 19456=19200+256 from rfl,moment_add,prefix_s16_19200,chunk_s16_19200]
+  decide
+private theorem prefix_s16_19712 :
+    affineMoments 1048575 3080 17195 19712 = ![52813230,533828247424,4441911198,559758873438520510,7054681825391493933925,86734663333828798295,82716709193224,6338046143614] := by
+  rw [show 19712=19456+256 from rfl,moment_add,prefix_s16_19456,chunk_s16_19456]
+  decide
+private theorem prefix_s16_19968 :
+    affineMoments 1048575 3080 17195 19968 = ![52924846,536041254912,4735681566,562079377446504126,7100691017959527090597,92842789484583677847,88541878580232,7111834052862] := by
+  rw [show 19968=19712+256 from rfl,moment_add,prefix_s16_19712,chunk_s16_19712]
+  decide
+private theorem prefix_s16_20224 :
+    affineMoments 1048575 3080 17195 20224 = ![52970926,536965857408,4867938462,563048892371667134,7120144707835191748581,95625670222070413271,91195843371528,7491641517438] := by
+  rw [show 20224=19968+256 from rfl,moment_add,prefix_s16_19968,chunk_s16_19968]
+  decide
+private theorem prefix_s16_20276 :
+    affineMoments 1048575 3080 17195 20276 = ![52972278,536993223006,4872056420,563077587249449250,7120725516102648634140,95713070066063814210,91279194449520,7504184307620] := by
+  rw [show 20276=20224+52 from rfl,moment_add,prefix_s16_20224,chunk_s16_20224]
+  decide
+theorem source_16 : affineMoments 1048575 3080 17195 20276 = ![52972278,536993223006,4872056420,563077587249449250,7120725516102648634140,95713070066063814210,91279194449520,7504184307620] := prefix_s16_20276
+
+private theorem chunk_c16_0 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (0+d)) = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by decide +kernel
+private theorem chunk_c16_256 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (256+d)) = ![98432,39146752,0,41048285905024,16867898760961984,0,0,0] := by decide +kernel
+private theorem chunk_c16_512 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (512+d)) = ![163968,106255616,0,111416929419392,73127594891009984,0,0,0] := by decide +kernel
+private theorem chunk_c16_768 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (768+d)) = ![229504,206918912,0,216969894690944,196923596633972672,0,0,0] := by decide +kernel
+private theorem chunk_c16_1024 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (1024+d)) = ![295040,341136640,0,357707181719680,415277463099367360,0,0,0] := by decide +kernel
+private theorem chunk_c16_1280 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (1280+d)) = ![360576,508908800,0,533628790505600,755210753396711360,0,0,0] := by decide +kernel
+private theorem chunk_c16_1536 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (1536+d)) = ![426112,710235392,0,744734721048704,1243745026635521984,0,0,0] := by decide +kernel
+private theorem chunk_c16_1792 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (1792+d)) = ![491648,945116416,0,991024973348992,1907901841925316544,0,0,0] := by decide +kernel
+private theorem chunk_c16_2048 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (2048+d)) = ![557184,1213551872,0,1272499547406464,2774702758375612352,0,0,0] := by decide +kernel
+private theorem chunk_c16_2304 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (2304+d)) = ![622720,1515541760,0,1589158443221120,3871169335095926720,0,0,0] := by decide +kernel
+private theorem chunk_c16_2560 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (2560+d)) = ![688256,1851086080,0,1941001660792960,5224323131195776960,0,0,0] := by decide +kernel
+private theorem chunk_c16_2816 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (2816+d)) = ![753792,2220184832,0,2328029200121984,6861185705784680384,0,0,0] := by decide +kernel
+private theorem chunk_c16_3072 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (3072+d)) = ![788328,2522258516,0,2644776010017692,8466485301250210554,0,0,0] := by decide +kernel
+private theorem chunk_c16_3328 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (3328+d)) = ![788352,2724150400,0,2856474792209152,9875063397923998080,0,0,0] := by decide +kernel
+private theorem chunk_c16_3584 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (3584+d)) = ![788352,2925968512,0,3068096218999552,11391753887441963392,0,0,0] := by decide +kernel
+private theorem chunk_c16_3840 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (3840+d)) = ![788352,3127786624,0,3279717645789952,13016794547476613504,0,0,0] := by decide +kernel
+private theorem chunk_c16_4096 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (4096+d)) = ![788352,3329604736,0,3491339072580352,14750185378027948416,0,0,0] := by decide +kernel
+private theorem chunk_c16_4352 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (4352+d)) = ![788352,3531422848,0,3702960499370752,16591926379095968128,0,0,0] := by decide +kernel
+private theorem chunk_c16_4608 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (4608+d)) = ![788352,3733240960,0,3914581926161152,18542017550680672640,0,0,0] := by decide +kernel
+private theorem chunk_c16_4864 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (4864+d)) = ![788352,3935059072,0,4126203352951552,20600458892782061952,0,0,0] := by decide +kernel
+private theorem chunk_c16_5120 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (5120+d)) = ![788352,4136877184,0,4337824779741952,22767250405400136064,0,0,0] := by decide +kernel
+private theorem chunk_c16_5376 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (5376+d)) = ![788352,4338695296,0,4549446206532352,25042392088534894976,0,0,0] := by decide +kernel
+private theorem chunk_c16_5632 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (5632+d)) = ![788352,4540513408,0,4761067633322752,27425883942186338688,0,0,0] := by decide +kernel
+private theorem chunk_c16_5888 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (5888+d)) = ![788352,4742331520,0,4972689060113152,29917725966354467200,0,0,0] := by decide +kernel
+private theorem chunk_c16_6144 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (6144+d)) = ![788352,4944149632,0,5184310486903552,32517918161039280512,0,0,0] := by decide +kernel
+private theorem chunk_c16_6400 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (6400+d)) = ![788352,5145967744,0,5395931913693952,35226460526240778624,0,0,0] := by decide +kernel
+private theorem chunk_c16_6656 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (6656+d)) = ![788352,5347785856,0,5607553340484352,38043353061958961536,0,0,0] := by decide +kernel
+private theorem chunk_c16_6912 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (6912+d)) = ![788352,5549603968,0,5819174767274752,40968595768193829248,0,0,0] := by decide +kernel
+private theorem chunk_c16_7168 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (7168+d)) = ![788352,5751422080,0,6030796194065152,44002188644945381760,0,0,0] := by decide +kernel
+private theorem chunk_c16_7424 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (7424+d)) = ![788352,5953240192,0,6242417620855552,47144131692213619072,0,0,0] := by decide +kernel
+private theorem chunk_c16_7680 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (7680+d)) = ![788352,6155058304,0,6454039047645952,50394424909998541184,0,0,0] := by decide +kernel
+private theorem chunk_c16_7936 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (7936+d)) = ![788352,6356876416,0,6665660474436352,53753068298300148096,0,0,0] := by decide +kernel
+private theorem chunk_c16_8192 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (8192+d)) = ![788352,6558694528,0,6877281901226752,57220061857118439808,0,0,0] := by decide +kernel
+private theorem chunk_c16_8448 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (8448+d)) = ![788352,6760512640,0,7088903328017152,60795405586453416320,0,0,0] := by decide +kernel
+private theorem chunk_c16_8704 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (8704+d)) = ![788352,6962330752,0,7300524754807552,64479099486305077632,0,0,0] := by decide +kernel
+private theorem chunk_c16_8960 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (8960+d)) = ![788352,7164148864,0,7512146181597952,68271143556673423744,0,0,0] := by decide +kernel
+private theorem chunk_c16_9216 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (9216+d)) = ![788352,7365966976,0,7723767608388352,72171537797558454656,0,0,0] := by decide +kernel
+private theorem chunk_c16_9472 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (9472+d)) = ![788352,7567785088,0,7935389035178752,76180282208960170368,0,0,0] := by decide +kernel
+private theorem chunk_c16_9728 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (9728+d)) = ![788352,7769603200,0,8147010461969152,80297376790878570880,0,0,0] := by decide +kernel
+private theorem chunk_c16_9984 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (9984+d)) = ![788352,7971421312,0,8358631888759552,84522821543313656192,0,0,0] := by decide +kernel
+private theorem chunk_c16_10240 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (10240+d)) = ![788352,8173239424,0,8570253315549952,88856616466265426304,0,0,0] := by decide +kernel
+private theorem chunk_c16_10496 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (10496+d)) = ![788352,8375057536,0,8781874742340352,93298761559733881216,0,0,0] := by decide +kernel
+private theorem chunk_c16_10752 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (10752+d)) = ![788352,8576875648,0,8993496169130752,97849256823719020928,0,0,0] := by decide +kernel
+private theorem chunk_c16_11008 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (11008+d)) = ![788352,8778693760,0,9205117595921152,102508102258220845440,0,0,0] := by decide +kernel
+private theorem chunk_c16_11264 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (11264+d)) = ![788352,8980511872,0,9416739022711552,107275297863239354752,0,0,0] := by decide +kernel
+private theorem chunk_c16_11520 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (11520+d)) = ![788352,9182329984,0,9628360449501952,112150843638774548864,0,0,0] := by decide +kernel
+private theorem chunk_c16_11776 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (11776+d)) = ![788352,9384148096,0,9839981876292352,117134739584826427776,0,0,0] := by decide +kernel
+private theorem chunk_c16_12032 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (12032+d)) = ![788352,9585966208,0,10051603303082752,122226985701394991488,0,0,0] := by decide +kernel
+private theorem chunk_c16_12288 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (12288+d)) = ![788352,9787784320,0,10263224729873152,127427581988480240000,0,0,0] := by decide +kernel
+private theorem chunk_c16_12544 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (12544+d)) = ![788352,9989602432,0,10474846156663552,132736528446082173312,0,0,0] := by decide +kernel
+private theorem chunk_c16_12800 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (12800+d)) = ![788352,10191420544,0,10686467583453952,138153825074200791424,0,0,0] := by decide +kernel
+private theorem chunk_c16_13056 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (13056+d)) = ![788352,10393238656,0,10898089010244352,143679471872836094336,0,0,0] := by decide +kernel
+private theorem chunk_c16_13312 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (13312+d)) = ![788352,10595056768,0,11109710437034752,149313468841988082048,0,0,0] := by decide +kernel
+private theorem chunk_c16_13568 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (13568+d)) = ![788352,10796874880,0,11321331863825152,155055815981656754560,0,0,0] := by decide +kernel
+private theorem chunk_c16_13824 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (13824+d)) = ![788352,10998692992,0,11532953290615552,160906513291842111872,0,0,0] := by decide +kernel
+private theorem chunk_c16_14080 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (14080+d)) = ![788352,11200511104,0,11744574717405952,166865560772544153984,0,0,0] := by decide +kernel
+private theorem chunk_c16_14336 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (14336+d)) = ![788352,11402329216,0,11956196144196352,172932958423762880896,0,0,0] := by decide +kernel
+private theorem chunk_c16_14592 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (14592+d)) = ![788352,11604147328,0,12167817570986752,179108706245498292608,0,0,0] := by decide +kernel
+private theorem chunk_c16_14848 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (14848+d)) = ![788352,11805965440,0,12379438997777152,185392804237750389120,0,0,0] := by decide +kernel
+private theorem chunk_c16_15104 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (15104+d)) = ![788352,12007783552,0,12591060424567552,191785252400519170432,0,0,0] := by decide +kernel
+private theorem chunk_c16_15360 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (15360+d)) = ![788352,12209601664,0,12802681851357952,198286050733804636544,0,0,0] := by decide +kernel
+private theorem chunk_c16_15616 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (15616+d)) = ![788352,12411419776,0,13014303278148352,204895199237606787456,0,0,0] := by decide +kernel
+private theorem chunk_c16_15872 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (15872+d)) = ![788352,12613237888,0,13225924704938752,211612697911925623168,0,0,0] := by decide +kernel
+private theorem chunk_c16_16128 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (16128+d)) = ![788352,12815056000,0,13437546131729152,218438546756761143680,0,0,0] := by decide +kernel
+private theorem chunk_c16_16384 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (16384+d)) = ![788352,13016874112,0,13649167558519552,225372745772113348992,0,0,0] := by decide +kernel
+private theorem chunk_c16_16640 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (16640+d)) = ![788352,13218692224,0,13860788985309952,232415294957982239104,0,0,0] := by decide +kernel
+private theorem chunk_c16_16896 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (16896+d)) = ![788352,13420510336,0,14072410412100352,239566194314367814016,0,0,0] := by decide +kernel
+private theorem chunk_c16_17152 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (17152+d)) = ![764916,13216057576,68788620,13858026360962932,239440432890579104958,1250333969421597246,1192412636424,9867470004] := by decide +kernel
+private theorem chunk_c16_17408 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (17408+d)) = ![700160,12276257664,239807104,12872575682403968,225705354645373217728,4412906089166603840,4208479604480,85955679616] := by decide +kernel
+private theorem chunk_c16_17664 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (17664+d)) = ![634624,11289514880,379693696,11837901898604160,210591584825363278784,7086213286459164224,6757946724096,230632396160] := by decide +kernel
+private theorem chunk_c16_17920 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (17920+d)) = ![569088,10269217664,486025856,10768043793047168,194313072981135059904,9199632134861194816,8773462167296,418191676800] := by decide +kernel
+private theorem chunk_c16_18176 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (18176+d)) = ![503552,9215366016,558803584,9663001365732992,176842797553579043776,10726141075263178304,10229256130304,622863717760] := by decide +kernel
+private theorem chunk_c16_18432 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (18432+d)) = ![438016,8127959936,598026880,8522774616661632,158153736983585713088,11638718548555597376,11099558809344,818878715264] := by decide +kernel
+private theorem chunk_c16_18688 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (18688+d)) = ![372480,7006999424,603695744,7347363545833088,138218869712045550528,11910342995628934720,11358600400640,980466865536] := by decide +kernel
+private theorem chunk_c16_18944 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (18944+d)) = ![306944,5852484480,575810176,6136768153247360,117011174179849038784,11513992857373673024,10980611100416,1081858364800] := by decide +kernel
+private theorem chunk_c16_19200 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (19200+d)) = ![241408,4664415104,514370176,4890988438904448,94503628827886660544,10422646574680294976,9939821104896,1097283409280] := by decide +kernel
+private theorem chunk_c16_19456 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (19456+d)) = ![175872,3442791296,419375744,3610024402804352,70669212097048898496,8609282588439283264,8210460610304,1000972195200] := by decide +kernel
+private theorem chunk_c16_19712 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (19712+d)) = ![110336,2187613056,290826880,2293876044947072,45480902428226235328,6046879339541120576,5766759812864,767154918784] := by decide +kernel
+private theorem chunk_c16_19968 :
+    (∑ d∈Finset.range 256,affineMomentAt 1048575 3079 17191 (19968+d)) = ![44800,898880384,128723584,942543365332608,18911678262309153728,2708415268876289600,2582948908800,370061776256] := by decide +kernel
+private theorem chunk_c16_20224 :
+    (∑ d∈Finset.range 47,affineMomentAt 1048575 3079 17191 (20224+d)) = ![1104,22344040,3365176,23429398361080,474191640106683924,71416852881357644,68108493136,10257752520] := by decide +kernel
+private theorem prefix_c16_256 :
+    affineMoments 1048575 3079 17191 256 = ![32896,5592320,0,5863964147840,1122949134311360,0,0,0] := by
+  unfold affineMoments
+  simpa only [Nat.zero_add] using chunk_c16_0
+private theorem prefix_c16_512 :
+    affineMoments 1048575 3079 17191 512 = ![131328,44739072,0,46912250052864,17990847895273344,0,0,0] := by
+  rw [show 512=256+256 from rfl,moment_add,prefix_c16_256,chunk_c16_256]
+  decide
+private theorem prefix_c16_768 :
+    affineMoments 1048575 3079 17191 768 = ![295296,150994688,0,158329179472256,91118442786283328,0,0,0] := by
+  rw [show 768=512+256 from rfl,moment_add,prefix_c16_512,chunk_c16_512]
+  decide
+private theorem prefix_c16_1024 :
+    affineMoments 1048575 3079 17191 1024 = ![524800,357913600,0,375299074163200,288042039420256000,0,0,0] := by
+  rw [show 1024=768+256 from rfl,moment_add,prefix_c16_768,chunk_c16_768]
+  decide
+private theorem prefix_c16_1280 :
+    affineMoments 1048575 3079 17191 1280 = ![819840,699050240,0,733006255882880,703319502519623360,0,0,0] := by
+  rw [show 1280=1024+256 from rfl,moment_add,prefix_c16_1024,chunk_c16_1024]
+  decide
+private theorem prefix_c16_1536 :
+    affineMoments 1048575 3079 17191 1536 = ![1180416,1207959040,0,1266635046388480,1458530255916334720,0,0,0] := by
+  rw [show 1536=1280+256 from rfl,moment_add,prefix_c16_1280,chunk_c16_1280]
+  decide
+private theorem prefix_c16_1792 :
+    affineMoments 1048575 3079 17191 1792 = ![1606528,1918194432,0,2011369767437184,2702275282551856704,0,0,0] := by
+  rw [show 1792=1536+256 from rfl,moment_add,prefix_c16_1536,chunk_c16_1536]
+  decide
+private theorem prefix_c16_2048 :
+    affineMoments 1048575 3079 17191 2048 = ![2098176,2863310848,0,3002394740786176,4610177124477173248,0,0,0] := by
+  rw [show 2048=1792+256 from rfl,moment_add,prefix_c16_1792,chunk_c16_1792]
+  decide
+private theorem prefix_c16_2304 :
+    affineMoments 1048575 3079 17191 2304 = ![2655360,4076862720,0,4274894288192640,7384879882852785600,0,0,0] := by
+  rw [show 2304=2048+256 from rfl,moment_add,prefix_c16_2048,chunk_c16_2048]
+  decide
+private theorem prefix_c16_2560 :
+    affineMoments 1048575 3079 17191 2560 = ![3278080,5592404480,0,5864052731413760,11256049217948712320,0,0,0] := by
+  rw [show 2560=2304+256 from rfl,moment_add,prefix_c16_2304,chunk_c16_2304]
+  decide
+private theorem prefix_c16_2816 :
+    affineMoments 1048575 3079 17191 2816 = ![3966336,7443490560,0,7805054392206720,16480372349144489280,0,0,0] := by
+  rw [show 2816=2560+256 from rfl,moment_add,prefix_c16_2560,chunk_c16_2560]
+  decide
+private theorem prefix_c16_3072 :
+    affineMoments 1048575 3079 17191 3072 = ![4720128,9663675392,0,10133083592328704,23341558054929169664,0,0,0] := by
+  rw [show 3072=2816+256 from rfl,moment_add,prefix_c16_2816,chunk_c16_2816]
+  decide
+private theorem prefix_c16_3328 :
+    affineMoments 1048575 3079 17191 3328 = ![5508456,12185933908,0,12777859602346396,31808043356179380218,0,0,0] := by
+  rw [show 3328=3072+256 from rfl,moment_add,prefix_c16_3072,chunk_c16_3072]
+  decide
+private theorem prefix_c16_3584 :
+    affineMoments 1048575 3079 17191 3584 = ![6296808,14910084308,0,15634334394555548,41683106754103378298,0,0,0] := by
+  rw [show 3584=3328+256 from rfl,moment_add,prefix_c16_3328,chunk_c16_3328]
+  decide
+private theorem prefix_c16_3840 :
+    affineMoments 1048575 3079 17191 3840 = ![7085160,17836052820,0,18702430613555100,53074860641545341690,0,0,0] := by
+  rw [show 3840=3584+256 from rfl,moment_add,prefix_c16_3584,chunk_c16_3584]
+  decide
+private theorem prefix_c16_4096 :
+    affineMoments 1048575 3079 17191 4096 = ![7873512,20963839444,0,21982148259345052,66091655189021955194,0,0,0] := by
+  rw [show 4096=3840+256 from rfl,moment_add,prefix_c16_3840,chunk_c16_3840]
+  decide
+private theorem prefix_c16_4352 :
+    affineMoments 1048575 3079 17191 4352 = ![8661864,24293444180,0,25473487331925404,80841840567049903610,0,0,0] := by
+  rw [show 4352=4096+256 from rfl,moment_add,prefix_c16_4096,chunk_c16_4096]
+  decide
+private theorem prefix_c16_4608 :
+    affineMoments 1048575 3079 17191 4608 = ![9450216,27824867028,0,29176447831296156,97433766946145871738,0,0,0] := by
+  rw [show 4608=4352+256 from rfl,moment_add,prefix_c16_4352,chunk_c16_4352]
+  decide
+private theorem prefix_c16_4864 :
+    affineMoments 1048575 3079 17191 4864 = ![10238568,31558107988,0,33091029757457308,115975784496826544378,0,0,0] := by
+  rw [show 4864=4608+256 from rfl,moment_add,prefix_c16_4608,chunk_c16_4608]
+  decide
+private theorem prefix_c16_5120 :
+    affineMoments 1048575 3079 17191 5120 = ![11026920,35493167060,0,37217233110408860,136576243389608606330,0,0,0] := by
+  rw [show 5120=4864+256 from rfl,moment_add,prefix_c16_4864,chunk_c16_4864]
+  decide
+private theorem prefix_c16_5376 :
+    affineMoments 1048575 3079 17191 5376 = ![11815272,39630044244,0,41555057890150812,159343493795008742394,0,0,0] := by
+  rw [show 5376=5120+256 from rfl,moment_add,prefix_c16_5120,chunk_c16_5120]
+  decide
+private theorem prefix_c16_5632 :
+    affineMoments 1048575 3079 17191 5632 = ![12603624,43968739540,0,46104504096683164,184385885883543637370,0,0,0] := by
+  rw [show 5632=5376+256 from rfl,moment_add,prefix_c16_5376,chunk_c16_5376]
+  decide
+private theorem prefix_c16_5888 :
+    affineMoments 1048575 3079 17191 5888 = ![13391976,48509252948,0,50865571730005916,211811769825729976058,0,0,0] := by
+  rw [show 5888=5632+256 from rfl,moment_add,prefix_c16_5632,chunk_c16_5632]
+  decide
+private theorem prefix_c16_6144 :
+    affineMoments 1048575 3079 17191 6144 = ![14180328,53251584468,0,55838260790119068,241729495792084443258,0,0,0] := by
+  rw [show 6144=5888+256 from rfl,moment_add,prefix_c16_5888,chunk_c16_5888]
+  decide
+private theorem prefix_c16_6400 :
+    affineMoments 1048575 3079 17191 6400 = ![14968680,58195734100,0,61022571277022620,274247413953123723770,0,0,0] := by
+  rw [show 6400=6144+256 from rfl,moment_add,prefix_c16_6144,chunk_c16_6144]
+  decide
+private theorem prefix_c16_6656 :
+    affineMoments 1048575 3079 17191 6656 = ![15757032,63341701844,0,66418503190716572,309473874479364502394,0,0,0] := by
+  rw [show 6656=6400+256 from rfl,moment_add,prefix_c16_6400,chunk_c16_6400]
+  decide
+private theorem prefix_c16_6912 :
+    affineMoments 1048575 3079 17191 6912 = ![16545384,68689487700,0,72026056531200924,347517227541323463930,0,0,0] := by
+  rw [show 6912=6656+256 from rfl,moment_add,prefix_c16_6656,chunk_c16_6656]
+  decide
+private theorem prefix_c16_7168 :
+    affineMoments 1048575 3079 17191 7168 = ![17333736,74239091668,0,77845231298475676,388485823309517293178,0,0,0] := by
+  rw [show 7168=6912+256 from rfl,moment_add,prefix_c16_6912,chunk_c16_6912]
+  decide
+private theorem prefix_c16_7424 :
+    affineMoments 1048575 3079 17191 7424 = ![18122088,79990513748,0,83876027492540828,432488011954462674938,0,0,0] := by
+  rw [show 7424=7168+256 from rfl,moment_add,prefix_c16_7168,chunk_c16_7168]
+  decide
+private theorem prefix_c16_7680 :
+    affineMoments 1048575 3079 17191 7680 = ![18910440,85943753940,0,90118445113396380,479632143646676294010,0,0,0] := by
+  rw [show 7680=7424+256 from rfl,moment_add,prefix_c16_7424,chunk_c16_7424]
+  decide
+private theorem prefix_c16_7936 :
+    affineMoments 1048575 3079 17191 7936 = ![19698792,92098812244,0,96572484161042332,530026568556674835194,0,0,0] := by
+  rw [show 7936=7680+256 from rfl,moment_add,prefix_c16_7680,chunk_c16_7680]
+  decide
+private theorem prefix_c16_8192 :
+    affineMoments 1048575 3079 17191 8192 = ![20487144,98455688660,0,103238144635478684,583779636854974983290,0,0,0] := by
+  rw [show 8192=7936+256 from rfl,moment_add,prefix_c16_7936,chunk_c16_7936]
+  decide
+private theorem prefix_c16_8448 :
+    affineMoments 1048575 3079 17191 8448 = ![21275496,105014383188,0,110115426536705436,640999698712093423098,0,0,0] := by
+  rw [show 8448=8192+256 from rfl,moment_add,prefix_c16_8192,chunk_c16_8192]
+  decide
+private theorem prefix_c16_8704 :
+    affineMoments 1048575 3079 17191 8704 = ![22063848,111774895828,0,117204329864722588,701795104298546839418,0,0,0] := by
+  rw [show 8704=8448+256 from rfl,moment_add,prefix_c16_8448,chunk_c16_8448]
+  decide
+private theorem prefix_c16_8960 :
+    affineMoments 1048575 3079 17191 8960 = ![22852200,118737226580,0,124504854619530140,766274203784851917050,0,0,0] := by
+  rw [show 8960=8704+256 from rfl,moment_add,prefix_c16_8704,chunk_c16_8704]
+  decide
+private theorem prefix_c16_9216 :
+    affineMoments 1048575 3079 17191 9216 = ![23640552,125901375444,0,132017000801128092,834545347341525340794,0,0,0] := by
+  rw [show 9216=8960+256 from rfl,moment_add,prefix_c16_8960,chunk_c16_8960]
+  decide
+private theorem prefix_c16_9472 :
+    affineMoments 1048575 3079 17191 9472 = ![24428904,133267342420,0,139740768409516444,906716885139083795450,0,0,0] := by
+  rw [show 9472=9216+256 from rfl,moment_add,prefix_c16_9216,chunk_c16_9216]
+  decide
+private theorem prefix_c16_9728 :
+    affineMoments 1048575 3079 17191 9728 = ![25217256,140835127508,0,147676157444695196,982897167348043965818,0,0,0] := by
+  rw [show 9728=9472+256 from rfl,moment_add,prefix_c16_9472,chunk_c16_9472]
+  decide
+private theorem prefix_c16_9984 :
+    affineMoments 1048575 3079 17191 9984 = ![26005608,148604730708,0,155823167906664348,1063194544138922536698,0,0,0] := by
+  rw [show 9984=9728+256 from rfl,moment_add,prefix_c16_9728,chunk_c16_9728]
+  decide
+private theorem prefix_c16_10240 :
+    affineMoments 1048575 3079 17191 10240 = ![26793960,156576152020,0,164181799795423900,1147717365682236192890,0,0,0] := by
+  rw [show 10240=9984+256 from rfl,moment_add,prefix_c16_9984,chunk_c16_9984]
+  decide
+private theorem prefix_c16_10496 :
+    affineMoments 1048575 3079 17191 10496 = ![27582312,164749391444,0,172752053110973852,1236573982148501619194,0,0,0] := by
+  rw [show 10496=10240+256 from rfl,moment_add,prefix_c16_10240,chunk_c16_10240]
+  decide
+private theorem prefix_c16_10752 :
+    affineMoments 1048575 3079 17191 10752 = ![28370664,173124448980,0,181533927853314204,1329872743708235500410,0,0,0] := by
+  rw [show 10752=10496+256 from rfl,moment_add,prefix_c16_10496,chunk_c16_10496]
+  decide
+private theorem prefix_c16_11008 :
+    affineMoments 1048575 3079 17191 11008 = ![29159016,181701324628,0,190527424022444956,1427722000531954521338,0,0,0] := by
+  rw [show 11008=10752+256 from rfl,moment_add,prefix_c16_10752,chunk_c16_10752]
+  decide
+private theorem prefix_c16_11264 :
+    affineMoments 1048575 3079 17191 11264 = ![29947368,190480018388,0,199732541618366108,1530230102790175366778,0,0,0] := by
+  rw [show 11264=11008+256 from rfl,moment_add,prefix_c16_11008,chunk_c16_11008]
+  decide
+private theorem prefix_c16_11520 :
+    affineMoments 1048575 3079 17191 11520 = ![30735720,199460530260,0,209149280641077660,1637505400653414721530,0,0,0] := by
+  rw [show 11520=11264+256 from rfl,moment_add,prefix_c16_11264,chunk_c16_11264]
+  decide
+private theorem prefix_c16_11776 :
+    affineMoments 1048575 3079 17191 11776 = ![31524072,208642860244,0,218777641090579612,1749656244292189270394,0,0,0] := by
+  rw [show 11776=11520+256 from rfl,moment_add,prefix_c16_11520,chunk_c16_11520]
+  decide
+private theorem prefix_c16_12032 :
+    affineMoments 1048575 3079 17191 12032 = ![32312424,218027008340,0,228617622966871964,1866790983877015698170,0,0,0] := by
+  rw [show 12032=11776+256 from rfl,moment_add,prefix_c16_11776,chunk_c16_11776]
+  decide
+private theorem prefix_c16_12288 :
+    affineMoments 1048575 3079 17191 12288 = ![33100776,227612974548,0,238669226269954716,1989017969578410689658,0,0,0] := by
+  rw [show 12288=12032+256 from rfl,moment_add,prefix_c16_12032,chunk_c16_12032]
+  decide
+private theorem prefix_c16_12544 :
+    affineMoments 1048575 3079 17191 12544 = ![33889128,237400758868,0,248932450999827868,2116445551566890929658,0,0,0] := by
+  rw [show 12544=12288+256 from rfl,moment_add,prefix_c16_12288,chunk_c16_12288]
+  decide
+private theorem prefix_c16_12800 :
+    affineMoments 1048575 3079 17191 12800 = ![34677480,247390361300,0,259407297156491420,2249182080012973102970,0,0,0] := by
+  rw [show 12800=12544+256 from rfl,moment_add,prefix_c16_12544,chunk_c16_12544]
+  decide
+private theorem prefix_c16_13056 :
+    affineMoments 1048575 3079 17191 13056 = ![35465832,257581781844,0,270093764739945372,2387335905087173894394,0,0,0] := by
+  rw [show 13056=12800+256 from rfl,moment_add,prefix_c16_12800,chunk_c16_12800]
+  decide
+private theorem prefix_c16_13312 :
+    affineMoments 1048575 3079 17191 13312 = ![36254184,267975020500,0,280991853750189724,2531015376960009988730,0,0,0] := by
+  rw [show 13312=13056+256 from rfl,moment_add,prefix_c16_13056,chunk_c16_13056]
+  decide
+private theorem prefix_c16_13568 :
+    affineMoments 1048575 3079 17191 13568 = ![37042536,278570077268,0,292101564187224476,2680328845801998070778,0,0,0] := by
+  rw [show 13568=13312+256 from rfl,moment_add,prefix_c16_13312,chunk_c16_13312]
+  decide
+private theorem prefix_c16_13824 :
+    affineMoments 1048575 3079 17191 13824 = ![37830888,289366952148,0,303422896051049628,2835384661783654825338,0,0,0] := by
+  rw [show 13824=13568+256 from rfl,moment_add,prefix_c16_13568,chunk_c16_13568]
+  decide
+private theorem prefix_c16_14080 :
+    affineMoments 1048575 3079 17191 14080 = ![38619240,300365645140,0,314955849341665180,2996291175075496937210,0,0,0] := by
+  rw [show 14080=13824+256 from rfl,moment_add,prefix_c16_13824,chunk_c16_13824]
+  decide
+private theorem prefix_c16_14336 :
+    affineMoments 1048575 3079 17191 14336 = ![39407592,311566156244,0,326700424059071132,3163156735848041091194,0,0,0] := by
+  rw [show 14336=14080+256 from rfl,moment_add,prefix_c16_14080,chunk_c16_14080]
+  decide
+private theorem prefix_c16_14592 :
+    affineMoments 1048575 3079 17191 14592 = ![40195944,322968485460,0,338656620203267484,3336089694271803972090,0,0,0] := by
+  rw [show 14592=14336+256 from rfl,moment_add,prefix_c16_14336,chunk_c16_14336]
+  decide
+private theorem prefix_c16_14848 :
+    affineMoments 1048575 3079 17191 14848 = ![40984296,334572632788,0,350824437774254236,3515198400517302264698,0,0,0] := by
+  rw [show 14848=14592+256 from rfl,moment_add,prefix_c16_14592,chunk_c16_14592]
+  decide
+private theorem prefix_c16_15104 :
+    affineMoments 1048575 3079 17191 15104 = ![41772648,346378598228,0,363203876772031388,3700591204755052653818,0,0,0] := by
+  rw [show 15104=14848+256 from rfl,moment_add,prefix_c16_14848,chunk_c16_14848]
+  decide
+private theorem prefix_c16_15360 :
+    affineMoments 1048575 3079 17191 15360 = ![42561000,358386381780,0,375794937196598940,3892376457155571824250,0,0,0] := by
+  rw [show 15360=15104+256 from rfl,moment_add,prefix_c16_15104,chunk_c16_15104]
+  decide
+private theorem prefix_c16_15616 :
+    affineMoments 1048575 3079 17191 15616 = ![43349352,370595983444,0,388597619047956892,4090662507889376460794,0,0,0] := by
+  rw [show 15616=15360+256 from rfl,moment_add,prefix_c16_15360,chunk_c16_15360]
+  decide
+private theorem prefix_c16_15872 :
+    affineMoments 1048575 3079 17191 15872 = ![44137704,383007403220,0,401611922326105244,4295557707126983248250,0,0,0] := by
+  rw [show 15872=15616+256 from rfl,moment_add,prefix_c16_15616,chunk_c16_15616]
+  decide
+private theorem prefix_c16_16128 :
+    affineMoments 1048575 3079 17191 16128 = ![44926056,395620641108,0,414837847031043996,4507170405038908871418,0,0,0] := by
+  rw [show 16128=15872+256 from rfl,moment_add,prefix_c16_15872,chunk_c16_15872]
+  decide
+private theorem prefix_c16_16384 :
+    affineMoments 1048575 3079 17191 16384 = ![45714408,408435697108,0,428275393162773148,4725608951795670015098,0,0,0] := by
+  rw [show 16384=16128+256 from rfl,moment_add,prefix_c16_16128,chunk_c16_16128]
+  decide
+private theorem prefix_c16_16640 :
+    affineMoments 1048575 3079 17191 16640 = ![46502760,421452571220,0,441924560721292700,4950981697567783364090,0,0,0] := by
+  rw [show 16640=16384+256 from rfl,moment_add,prefix_c16_16384,chunk_c16_16384]
+  decide
+private theorem prefix_c16_16896 :
+    affineMoments 1048575 3079 17191 16896 = ![47291112,434671263444,0,455785349706602652,5183396992525765603194,0,0,0] := by
+  rw [show 16896=16640+256 from rfl,moment_add,prefix_c16_16640,chunk_c16_16640]
+  decide
+private theorem prefix_c16_17152 :
+    affineMoments 1048575 3079 17191 17152 = ![48079464,448091773780,0,469857760118703004,5422963186840133417210,0,0,0] := by
+  rw [show 17152=16896+256 from rfl,moment_add,prefix_c16_16896,chunk_c16_16896]
+  decide
+private theorem prefix_c16_17408 :
+    affineMoments 1048575 3079 17191 17408 = ![48844380,461307831356,68788620,483715786479665936,5662403619730712522168,1250333969421597246,1192412636424,9867470004] := by
+  rw [show 17408=17152+256 from rfl,moment_add,prefix_c16_17152,chunk_c16_17152]
+  decide
+private theorem prefix_c16_17664 :
+    affineMoments 1048575 3079 17191 17664 = ![49544540,473584089020,308595724,496588362162069904,5888108974376085739896,5663240058588201086,5400892240904,95823149620] := by
+  rw [show 17664=17408+256 from rfl,moment_add,prefix_c16_17408,chunk_c16_17408]
+  decide
+private theorem prefix_c16_17920 :
+    affineMoments 1048575 3079 17191 17920 = ![50179164,484873603900,688289420,508426264060674064,6098700559201449018680,12749453345047365310,12158838965000,326455545780] := by
+  rw [show 17920=17664+256 from rfl,moment_add,prefix_c16_17664,chunk_c16_17664]
+  decide
+private theorem prefix_c16_18176 :
+    affineMoments 1048575 3079 17191 18176 = ![50748252,495142821564,1174315276,519194307853721232,6293013632182584078584,21949085479908560126,20932301132296,744647222580] := by
+  rw [show 18176=17920+256 from rfl,moment_add,prefix_c16_17920,chunk_c16_17920]
+  decide
+private theorem prefix_c16_18432 :
+    affineMoments 1048575 3079 17191 18432 = ![51251804,504358187580,1733118860,528857309219454224,6469856429736163122360,32675226555171738430,31161557262600,1367510940340] := by
+  rw [show 18432=18176+256 from rfl,moment_add,prefix_c16_18176,chunk_c16_18176]
+  decide
+private theorem prefix_c16_18688 :
+    affineMoments 1048575 3079 17191 18688 = ![51689820,512486147516,2331145740,537380083836115856,6628010166719748835448,44313945103727335806,42261116071944,2186389655604] := by
+  rw [show 18688=18432+256 from rfl,moment_add,prefix_c16_18432,chunk_c16_18432]
+  decide
+private theorem prefix_c16_18944 :
+    affineMoments 1048575 3079 17191 18944 = ![52062300,519493146940,2934841484,544727447381948944,6766229036431794385976,56224288099356270526,53619716472584,3166856521140] := by
+  rw [show 18944=18688+256 from rfl,moment_add,prefix_c16_18688,chunk_c16_18688]
+  decide
+private theorem prefix_c16_19200 :
+    affineMoments 1048575 3079 17191 19200 = ![52369244,525345631420,3510651660,550864215535196304,6883240210611643424760,67738280956729943550,64600327573000,4248714885940] := by
+  rw [show 19200=18944+256 from rfl,moment_add,prefix_c16_18944,chunk_c16_18944]
+  decide
+private theorem prefix_c16_19456 :
+    affineMoments 1048575 3079 17191 19456 = ![52610652,530010046524,4025021836,555755203974100752,6977743839439530085304,78160927531410238526,74540148677896,5345998295220] := by
+  rw [show 19456=19200+256 from rfl,moment_add,prefix_c16_19200,chunk_c16_19200]
+  decide
+private theorem prefix_c16_19712 :
+    affineMoments 1048575 3079 17191 19712 = ![52786524,533452837820,4444397580,559365228376905104,7048413051536578983800,86770210119849521790,82750609288200,6346970490420] := by
+  rw [show 19712=19456+256 from rfl,moment_add,prefix_c16_19456,chunk_c16_19456]
+  decide
+private theorem prefix_c16_19968 :
+    affineMoments 1048575 3079 17191 19968 = ![52896860,535640450876,4735224460,561659104421852176,7093893953964805219128,92817089459390642366,88517369101064,7114125409204] := by
+  rw [show 19968=19712+256 from rfl,moment_add,prefix_c16_19712,chunk_c16_19712]
+  decide
+private theorem prefix_c16_20224 :
+    affineMoments 1048575 3079 17191 20224 = ![52941660,536539331260,4863948044,562601647787184784,7112805632227114372856,95525504728266931966,91100318009864,7484187185460] := by
+  rw [show 20224=19968+256 from rfl,moment_add,prefix_c16_19968,chunk_c16_19968]
+  decide
+private theorem prefix_c16_20271 :
+    affineMoments 1048575 3079 17191 20271 = ![52942764,536561675300,4867313220,562625077185545864,7113279823867221056780,95596921581148289610,91168426503000,7494444937980] := by
+  rw [show 20271=20224+47 from rfl,moment_add,prefix_c16_20224,chunk_c16_20224]
+  decide
+theorem cofactor_16 : affineMoments 1048575 3079 17191 20271 = ![52942764,536561675300,4867313220,562625077185545864,7113279823867221056780,95596921581148289610,91168426503000,7494444937980] := prefix_c16_20271
+
+private theorem rank_8298_4399 : rankKerD 8298 4399=236853286649 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_8298_4399_0 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (0+d)) = 188497667399872 := by decide +kernel
+private theorem lchunk_8298_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (256+d)) = 174616443183296 := by decide +kernel
+private theorem lchunk_8298_4399_512 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (512+d)) = 161294009311424 := by decide +kernel
+private theorem lchunk_8298_4399_768 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (768+d)) = 148526070816960 := by decide +kernel
+private theorem lchunk_8298_4399_1024 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (1024+d)) = 136308332732608 := by decide +kernel
+private theorem lchunk_8298_4399_1280 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (1280+d)) = 124636500091072 := by decide +kernel
+private theorem lchunk_8298_4399_1536 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (1536+d)) = 113506277925056 := by decide +kernel
+private theorem lchunk_8298_4399_1792 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (1792+d)) = 102913371267264 := by decide +kernel
+private theorem lchunk_8298_4399_2048 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (2048+d)) = 92853485150400 := by decide +kernel
+private theorem lchunk_8298_4399_2304 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (2304+d)) = 83322324607168 := by decide +kernel
+private theorem lchunk_8298_4399_2560 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (2560+d)) = 74315594670272 := by decide +kernel
+private theorem lchunk_8298_4399_2816 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (2816+d)) = 65829000372416 := by decide +kernel
+private theorem lchunk_8298_4399_3072 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (3072+d)) = 57858246746304 := by decide +kernel
+private theorem lchunk_8298_4399_3328 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (3328+d)) = 50399038824640 := by decide +kernel
+private theorem lchunk_8298_4399_3584 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (3584+d)) = 43447081640128 := by decide +kernel
+private theorem lchunk_8298_4399_3840 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (3840+d)) = 36998080225472 := by decide +kernel
+private theorem lchunk_8298_4399_4096 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 (4096+d)) = 31047739613376 := by decide +kernel
+private theorem lchunk_8298_4399_4352 :
+    (∑ d∈Finset.range 48,localSlice 8298 4399 (4352+d)) = 5146033890874 := by decide +kernel
+private theorem lprefix_8298_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 8298 4399 d) = 188497667399872 := by
+  simpa only [Nat.zero_add] using lchunk_8298_4399_0
+private theorem lprefix_8298_4399_512 :
+    (∑ d∈Finset.range 512,localSlice 8298 4399 d) = 363114110583168 := by
+  exact sum_add (localSlice 8298 4399) 256 256 _ _ lprefix_8298_4399_256 lchunk_8298_4399_256
+private theorem lprefix_8298_4399_768 :
+    (∑ d∈Finset.range 768,localSlice 8298 4399 d) = 524408119894592 := by
+  exact sum_add (localSlice 8298 4399) 512 256 _ _ lprefix_8298_4399_512 lchunk_8298_4399_512
+private theorem lprefix_8298_4399_1024 :
+    (∑ d∈Finset.range 1024,localSlice 8298 4399 d) = 672934190711552 := by
+  exact sum_add (localSlice 8298 4399) 768 256 _ _ lprefix_8298_4399_768 lchunk_8298_4399_768
+private theorem lprefix_8298_4399_1280 :
+    (∑ d∈Finset.range 1280,localSlice 8298 4399 d) = 809242523444160 := by
+  exact sum_add (localSlice 8298 4399) 1024 256 _ _ lprefix_8298_4399_1024 lchunk_8298_4399_1024
+private theorem lprefix_8298_4399_1536 :
+    (∑ d∈Finset.range 1536,localSlice 8298 4399 d) = 933879023535232 := by
+  exact sum_add (localSlice 8298 4399) 1280 256 _ _ lprefix_8298_4399_1280 lchunk_8298_4399_1280
+private theorem lprefix_8298_4399_1792 :
+    (∑ d∈Finset.range 1792,localSlice 8298 4399 d) = 1047385301460288 := by
+  exact sum_add (localSlice 8298 4399) 1536 256 _ _ lprefix_8298_4399_1536 lchunk_8298_4399_1536
+private theorem lprefix_8298_4399_2048 :
+    (∑ d∈Finset.range 2048,localSlice 8298 4399 d) = 1150298672727552 := by
+  exact sum_add (localSlice 8298 4399) 1792 256 _ _ lprefix_8298_4399_1792 lchunk_8298_4399_1792
+private theorem lprefix_8298_4399_2304 :
+    (∑ d∈Finset.range 2304,localSlice 8298 4399 d) = 1243152157877952 := by
+  exact sum_add (localSlice 8298 4399) 2048 256 _ _ lprefix_8298_4399_2048 lchunk_8298_4399_2048
+private theorem lprefix_8298_4399_2560 :
+    (∑ d∈Finset.range 2560,localSlice 8298 4399 d) = 1326474482485120 := by
+  exact sum_add (localSlice 8298 4399) 2304 256 _ _ lprefix_8298_4399_2304 lchunk_8298_4399_2304
+private theorem lprefix_8298_4399_2816 :
+    (∑ d∈Finset.range 2816,localSlice 8298 4399 d) = 1400790077155392 := by
+  exact sum_add (localSlice 8298 4399) 2560 256 _ _ lprefix_8298_4399_2560 lchunk_8298_4399_2560
+private theorem lprefix_8298_4399_3072 :
+    (∑ d∈Finset.range 3072,localSlice 8298 4399 d) = 1466619077527808 := by
+  exact sum_add (localSlice 8298 4399) 2816 256 _ _ lprefix_8298_4399_2816 lchunk_8298_4399_2816
+private theorem lprefix_8298_4399_3328 :
+    (∑ d∈Finset.range 3328,localSlice 8298 4399 d) = 1524477324274112 := by
+  exact sum_add (localSlice 8298 4399) 3072 256 _ _ lprefix_8298_4399_3072 lchunk_8298_4399_3072
+private theorem lprefix_8298_4399_3584 :
+    (∑ d∈Finset.range 3584,localSlice 8298 4399 d) = 1574876363098752 := by
+  exact sum_add (localSlice 8298 4399) 3328 256 _ _ lprefix_8298_4399_3328 lchunk_8298_4399_3328
+private theorem lprefix_8298_4399_3840 :
+    (∑ d∈Finset.range 3840,localSlice 8298 4399 d) = 1618323444738880 := by
+  exact sum_add (localSlice 8298 4399) 3584 256 _ _ lprefix_8298_4399_3584 lchunk_8298_4399_3584
+private theorem lprefix_8298_4399_4096 :
+    (∑ d∈Finset.range 4096,localSlice 8298 4399 d) = 1655321524964352 := by
+  exact sum_add (localSlice 8298 4399) 3840 256 _ _ lprefix_8298_4399_3840 lchunk_8298_4399_3840
+private theorem lprefix_8298_4399_4352 :
+    (∑ d∈Finset.range 4352,localSlice 8298 4399 d) = 1686369264577728 := by
+  exact sum_add (localSlice 8298 4399) 4096 256 _ _ lprefix_8298_4399_4096 lchunk_8298_4399_4096
+private theorem lprefix_8298_4399_4400 :
+    (∑ d∈Finset.range 4400,localSlice 8298 4399 d) = 1691515298468602 := by
+  exact sum_add (localSlice 8298 4399) 4352 48 _ _ lprefix_8298_4399_4352 lchunk_8298_4399_4352
+theorem local_8298_4399 : rankKerD 8298 4399=236853286649 ∧ localMoment 8298 4399=1691515298468602 :=
+  ⟨rank_8298_4399, lprefix_8298_4399_4400⟩
 
-private theorem lchunk_8519_2759_0 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (0+d)) = 158752608928832 := by decide +kernel
-
-private theorem lchunk_8519_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (256+d)) = 146428865840192 := by decide +kernel
-
-private theorem lchunk_8519_2759_512 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (512+d)) = 134620007121984 := by decide +kernel
-
-private theorem lchunk_8519_2759_768 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (768+d)) = 123321737806912 := by decide +kernel
-
-private theorem lchunk_8519_2759_1024 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (1024+d)) = 112529762927680 := by decide +kernel
-
-private theorem lchunk_8519_2759_1280 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (1280+d)) = 102239787516992 := by decide +kernel
-
-private theorem lchunk_8519_2759_1536 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (1536+d)) = 92447516607552 := by decide +kernel
-
-private theorem lchunk_8519_2759_1792 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (1792+d)) = 83148655232064 := by decide +kernel
-
-private theorem lchunk_8519_2759_2048 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (2048+d)) = 74338908423232 := by decide +kernel
-
-private theorem lchunk_8519_2759_2304 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 (2304+d)) = 66013981213760 := by decide +kernel
-
-private theorem lchunk_8519_2759_2560 :
-    (∑ d∈Finset.range 200,localSlice 8519 2759 (2560+d)) = 45981608292810 := by decide +kernel
-
-private theorem lprefix_8519_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 8519 2759 d) = 158752608928832 := by
-  simpa only [Nat.zero_add] using lchunk_8519_2759_0
-
-private theorem lprefix_8519_2759_512 :
-    (∑ d∈Finset.range 512,localSlice 8519 2759 d) = 305181474769024 := by
-  exact sum_add (localSlice 8519 2759) 256 256 _ _ lprefix_8519_2759_256 lchunk_8519_2759_256
-
-private theorem lprefix_8519_2759_768 :
-    (∑ d∈Finset.range 768,localSlice 8519 2759 d) = 439801481891008 := by
-  exact sum_add (localSlice 8519 2759) 512 256 _ _ lprefix_8519_2759_512 lchunk_8519_2759_512
-
-private theorem lprefix_8519_2759_1024 :
-    (∑ d∈Finset.range 1024,localSlice 8519 2759 d) = 563123219697920 := by
-  exact sum_add (localSlice 8519 2759) 768 256 _ _ lprefix_8519_2759_768 lchunk_8519_2759_768
-
-private theorem lprefix_8519_2759_1280 :
-    (∑ d∈Finset.range 1280,localSlice 8519 2759 d) = 675652982625600 := by
-  exact sum_add (localSlice 8519 2759) 1024 256 _ _ lprefix_8519_2759_1024 lchunk_8519_2759_1024
-
-private theorem lprefix_8519_2759_1536 :
-    (∑ d∈Finset.range 1536,localSlice 8519 2759 d) = 777892770142592 := by
-  exact sum_add (localSlice 8519 2759) 1280 256 _ _ lprefix_8519_2759_1280 lchunk_8519_2759_1280
-
-private theorem lprefix_8519_2759_1792 :
-    (∑ d∈Finset.range 1792,localSlice 8519 2759 d) = 870340286750144 := by
-  exact sum_add (localSlice 8519 2759) 1536 256 _ _ lprefix_8519_2759_1536 lchunk_8519_2759_1536
-
-private theorem lprefix_8519_2759_2048 :
-    (∑ d∈Finset.range 2048,localSlice 8519 2759 d) = 953488941982208 := by
-  exact sum_add (localSlice 8519 2759) 1792 256 _ _ lprefix_8519_2759_1792 lchunk_8519_2759_1792
-
-private theorem lprefix_8519_2759_2304 :
-    (∑ d∈Finset.range 2304,localSlice 8519 2759 d) = 1027827850405440 := by
-  exact sum_add (localSlice 8519 2759) 2048 256 _ _ lprefix_8519_2759_2048 lchunk_8519_2759_2048
-
-private theorem lprefix_8519_2759_2560 :
-    (∑ d∈Finset.range 2560,localSlice 8519 2759 d) = 1093841831619200 := by
-  exact sum_add (localSlice 8519 2759) 2304 256 _ _ lprefix_8519_2759_2304 lchunk_8519_2759_2304
-
-private theorem lprefix_8519_2759_2760 :
-    (∑ d∈Finset.range 2760,localSlice 8519 2759 d) = 1139823439912010 := by
-  exact sum_add (localSlice 8519 2759) 2560 200 _ _ lprefix_8519_2759_2560 lchunk_8519_2759_2560
-
-theorem local_8519_2759 : rankKerD 8519 2759=171354575000 ∧ localMoment 8519 2759=1139823439912010 :=
-  ⟨rank_8519_2759, lprefix_8519_2759_2760⟩
-
-private theorem rank_8520_2759 : rankKerD 8520 2759 = 171397789460 := by
+private theorem rank_8299_4399 : rankKerD 8299 4399=236916631750 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_8299_4399_0 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (0+d)) = 188552728980032 := by decide +kernel
+private theorem lchunk_8299_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (256+d)) = 174668803107392 := by decide +kernel
+private theorem lchunk_8299_4399_512 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (512+d)) = 161343717911104 := by decide +kernel
+private theorem lchunk_8299_4399_768 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (768+d)) = 148573178423872 := by decide +kernel
+private theorem lchunk_8299_4399_1024 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (1024+d)) = 136352889678400 := by decide +kernel
+private theorem lchunk_8299_4399_1280 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (1280+d)) = 124678556707392 := by decide +kernel
+private theorem lchunk_8299_4399_1536 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (1536+d)) = 113545884543552 := by decide +kernel
+private theorem lchunk_8299_4399_1792 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (1792+d)) = 102950578219584 := by decide +kernel
+private theorem lchunk_8299_4399_2048 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (2048+d)) = 92888342768192 := by decide +kernel
+private theorem lchunk_8299_4399_2304 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (2304+d)) = 83354883222080 := by decide +kernel
+private theorem lchunk_8299_4399_2560 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (2560+d)) = 74345904613952 := by decide +kernel
+private theorem lchunk_8299_4399_2816 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (2816+d)) = 65857111976512 := by decide +kernel
+private theorem lchunk_8299_4399_3072 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (3072+d)) = 57884210342464 := by decide +kernel
+private theorem lchunk_8299_4399_3328 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (3328+d)) = 50422904744512 := by decide +kernel
+private theorem lchunk_8299_4399_3584 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (3584+d)) = 43468900215360 := by decide +kernel
+private theorem lchunk_8299_4399_3840 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (3840+d)) = 37017901787712 := by decide +kernel
+private theorem lchunk_8299_4399_4096 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 (4096+d)) = 31065614494272 := by decide +kernel
+private theorem lchunk_8299_4399_4352 :
+    (∑ d∈Finset.range 48,localSlice 8299 4399 (4352+d)) = 5149140442516 := by decide +kernel
+private theorem lprefix_8299_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 8299 4399 d) = 188552728980032 := by
+  simpa only [Nat.zero_add] using lchunk_8299_4399_0
+private theorem lprefix_8299_4399_512 :
+    (∑ d∈Finset.range 512,localSlice 8299 4399 d) = 363221532087424 := by
+  exact sum_add (localSlice 8299 4399) 256 256 _ _ lprefix_8299_4399_256 lchunk_8299_4399_256
+private theorem lprefix_8299_4399_768 :
+    (∑ d∈Finset.range 768,localSlice 8299 4399 d) = 524565249998528 := by
+  exact sum_add (localSlice 8299 4399) 512 256 _ _ lprefix_8299_4399_512 lchunk_8299_4399_512
+private theorem lprefix_8299_4399_1024 :
+    (∑ d∈Finset.range 1024,localSlice 8299 4399 d) = 673138428422400 := by
+  exact sum_add (localSlice 8299 4399) 768 256 _ _ lprefix_8299_4399_768 lchunk_8299_4399_768
+private theorem lprefix_8299_4399_1280 :
+    (∑ d∈Finset.range 1280,localSlice 8299 4399 d) = 809491318100800 := by
+  exact sum_add (localSlice 8299 4399) 1024 256 _ _ lprefix_8299_4399_1024 lchunk_8299_4399_1024
+private theorem lprefix_8299_4399_1536 :
+    (∑ d∈Finset.range 1536,localSlice 8299 4399 d) = 934169874808192 := by
+  exact sum_add (localSlice 8299 4399) 1280 256 _ _ lprefix_8299_4399_1280 lchunk_8299_4399_1280
+private theorem lprefix_8299_4399_1792 :
+    (∑ d∈Finset.range 1792,localSlice 8299 4399 d) = 1047715759351744 := by
+  exact sum_add (localSlice 8299 4399) 1536 256 _ _ lprefix_8299_4399_1536 lchunk_8299_4399_1536
+private theorem lprefix_8299_4399_2048 :
+    (∑ d∈Finset.range 2048,localSlice 8299 4399 d) = 1150666337571328 := by
+  exact sum_add (localSlice 8299 4399) 1792 256 _ _ lprefix_8299_4399_1792 lchunk_8299_4399_1792
+private theorem lprefix_8299_4399_2304 :
+    (∑ d∈Finset.range 2304,localSlice 8299 4399 d) = 1243554680339520 := by
+  exact sum_add (localSlice 8299 4399) 2048 256 _ _ lprefix_8299_4399_2048 lchunk_8299_4399_2048
+private theorem lprefix_8299_4399_2560 :
+    (∑ d∈Finset.range 2560,localSlice 8299 4399 d) = 1326909563561600 := by
+  exact sum_add (localSlice 8299 4399) 2304 256 _ _ lprefix_8299_4399_2304 lchunk_8299_4399_2304
+private theorem lprefix_8299_4399_2816 :
+    (∑ d∈Finset.range 2816,localSlice 8299 4399 d) = 1401255468175552 := by
+  exact sum_add (localSlice 8299 4399) 2560 256 _ _ lprefix_8299_4399_2560 lchunk_8299_4399_2560
+private theorem lprefix_8299_4399_3072 :
+    (∑ d∈Finset.range 3072,localSlice 8299 4399 d) = 1467112580152064 := by
+  exact sum_add (localSlice 8299 4399) 2816 256 _ _ lprefix_8299_4399_2816 lchunk_8299_4399_2816
+private theorem lprefix_8299_4399_3328 :
+    (∑ d∈Finset.range 3328,localSlice 8299 4399 d) = 1524996790494528 := by
+  exact sum_add (localSlice 8299 4399) 3072 256 _ _ lprefix_8299_4399_3072 lchunk_8299_4399_3072
+private theorem lprefix_8299_4399_3584 :
+    (∑ d∈Finset.range 3584,localSlice 8299 4399 d) = 1575419695239040 := by
+  exact sum_add (localSlice 8299 4399) 3328 256 _ _ lprefix_8299_4399_3328 lchunk_8299_4399_3328
+private theorem lprefix_8299_4399_3840 :
+    (∑ d∈Finset.range 3840,localSlice 8299 4399 d) = 1618888595454400 := by
+  exact sum_add (localSlice 8299 4399) 3584 256 _ _ lprefix_8299_4399_3584 lchunk_8299_4399_3584
+private theorem lprefix_8299_4399_4096 :
+    (∑ d∈Finset.range 4096,localSlice 8299 4399 d) = 1655906497242112 := by
+  exact sum_add (localSlice 8299 4399) 3840 256 _ _ lprefix_8299_4399_3840 lchunk_8299_4399_3840
+private theorem lprefix_8299_4399_4352 :
+    (∑ d∈Finset.range 4352,localSlice 8299 4399 d) = 1686972111736384 := by
+  exact sum_add (localSlice 8299 4399) 4096 256 _ _ lprefix_8299_4399_4096 lchunk_8299_4399_4096
+private theorem lprefix_8299_4399_4400 :
+    (∑ d∈Finset.range 4400,localSlice 8299 4399 d) = 1692121252178900 := by
+  exact sum_add (localSlice 8299 4399) 4352 48 _ _ lprefix_8299_4399_4352 lchunk_8299_4399_4352
+theorem local_8299_4399 : rankKerD 8299 4399=236916631750 ∧ localMoment 8299 4399=1692121252178900 :=
+  ⟨rank_8299_4399, lprefix_8299_4399_4400⟩
 
-private theorem lchunk_8520_2759_0 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (0+d)) = 158801493352640 := by decide +kernel
-
-private theorem lchunk_8520_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (256+d)) = 146475205632192 := by decide +kernel
-
-private theorem lchunk_8520_2759_512 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (512+d)) = 134663852613824 := by decide +kernel
-
-private theorem lchunk_8520_2759_768 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (768+d)) = 123363139330240 := by decide +kernel
-
-private theorem lchunk_8520_2759_1024 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (1024+d)) = 112568770814144 := by decide +kernel
-
-private theorem lchunk_8520_2759_1280 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (1280+d)) = 102276452098240 := by decide +kernel
-
-private theorem lchunk_8520_2759_1536 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (1536+d)) = 92481888215232 := by decide +kernel
-
-private theorem lchunk_8520_2759_1792 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (1792+d)) = 83180784197824 := by decide +kernel
-
-private theorem lchunk_8520_2759_2048 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (2048+d)) = 74368845078720 := by decide +kernel
-
-private theorem lchunk_8520_2759_2304 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 (2304+d)) = 66041775890624 := by decide +kernel
-
-private theorem lchunk_8520_2759_2560 :
-    (∑ d∈Finset.range 200,localSlice 8520 2759 (2560+d)) = 46001815891470 := by decide +kernel
-
-private theorem lprefix_8520_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 8520 2759 d) = 158801493352640 := by
-  simpa only [Nat.zero_add] using lchunk_8520_2759_0
-
-private theorem lprefix_8520_2759_512 :
-    (∑ d∈Finset.range 512,localSlice 8520 2759 d) = 305276698984832 := by
-  exact sum_add (localSlice 8520 2759) 256 256 _ _ lprefix_8520_2759_256 lchunk_8520_2759_256
-
-private theorem lprefix_8520_2759_768 :
-    (∑ d∈Finset.range 768,localSlice 8520 2759 d) = 439940551598656 := by
-  exact sum_add (localSlice 8520 2759) 512 256 _ _ lprefix_8520_2759_512 lchunk_8520_2759_512
-
-private theorem lprefix_8520_2759_1024 :
-    (∑ d∈Finset.range 1024,localSlice 8520 2759 d) = 563303690928896 := by
-  exact sum_add (localSlice 8520 2759) 768 256 _ _ lprefix_8520_2759_768 lchunk_8520_2759_768
-
-private theorem lprefix_8520_2759_1280 :
-    (∑ d∈Finset.range 1280,localSlice 8520 2759 d) = 675872461743040 := by
-  exact sum_add (localSlice 8520 2759) 1024 256 _ _ lprefix_8520_2759_1024 lchunk_8520_2759_1024
-
-private theorem lprefix_8520_2759_1536 :
-    (∑ d∈Finset.range 1536,localSlice 8520 2759 d) = 778148913841280 := by
-  exact sum_add (localSlice 8520 2759) 1280 256 _ _ lprefix_8520_2759_1280 lchunk_8520_2759_1280
-
-private theorem lprefix_8520_2759_1792 :
-    (∑ d∈Finset.range 1792,localSlice 8520 2759 d) = 870630802056512 := by
-  exact sum_add (localSlice 8520 2759) 1536 256 _ _ lprefix_8520_2759_1536 lchunk_8520_2759_1536
-
-private theorem lprefix_8520_2759_2048 :
-    (∑ d∈Finset.range 2048,localSlice 8520 2759 d) = 953811586254336 := by
-  exact sum_add (localSlice 8520 2759) 1792 256 _ _ lprefix_8520_2759_1792 lchunk_8520_2759_1792
-
-private theorem lprefix_8520_2759_2304 :
-    (∑ d∈Finset.range 2304,localSlice 8520 2759 d) = 1028180431333056 := by
-  exact sum_add (localSlice 8520 2759) 2048 256 _ _ lprefix_8520_2759_2048 lchunk_8520_2759_2048
-
-private theorem lprefix_8520_2759_2560 :
-    (∑ d∈Finset.range 2560,localSlice 8520 2759 d) = 1094222207223680 := by
-  exact sum_add (localSlice 8520 2759) 2304 256 _ _ lprefix_8520_2759_2304 lchunk_8520_2759_2304
-
-private theorem lprefix_8520_2759_2760 :
-    (∑ d∈Finset.range 2760,localSlice 8520 2759 d) = 1140224023115150 := by
-  exact sum_add (localSlice 8520 2759) 2560 200 _ _ lprefix_8520_2759_2560 lchunk_8520_2759_2560
-
-theorem local_8520_2759 : rankKerD 8520 2759=171397789460 ∧ localMoment 8520 2759=1140224023115150 :=
-  ⟨rank_8520_2759, lprefix_8520_2759_2760⟩
-
-private theorem rank_8520_2760 : rankKerD 8520 2760 = 171450680600 := by
+private theorem rank_8300_4399 : rankKerD 8300 4399=236979985650 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_8300_4399_0 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (0+d)) = 188607801179840 := by decide +kernel
+private theorem lchunk_8300_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (256+d)) = 174721173388992 := by decide +kernel
+private theorem lchunk_8300_4399_512 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (512+d)) = 161393436606144 := by decide +kernel
+private theorem lchunk_8300_4399_768 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (768+d)) = 148620295864000 := by decide +kernel
+private theorem lchunk_8300_4399_1024 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (1024+d)) = 136397456195264 := by decide +kernel
+private theorem lchunk_8300_4399_1280 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (1280+d)) = 124720622632640 := by decide +kernel
+private theorem lchunk_8300_4399_1536 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (1536+d)) = 113585500208832 := by decide +kernel
+private theorem lchunk_8300_4399_1792 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (1792+d)) = 102987793956544 := by decide +kernel
+private theorem lchunk_8300_4399_2048 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (2048+d)) = 92923208908480 := by decide +kernel
+private theorem lchunk_8300_4399_2304 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (2304+d)) = 83387450097344 := by decide +kernel
+private theorem lchunk_8300_4399_2560 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (2560+d)) = 74376222555840 := by decide +kernel
+private theorem lchunk_8300_4399_2816 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (2816+d)) = 65885231316672 := by decide +kernel
+private theorem lchunk_8300_4399_3072 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (3072+d)) = 57910181412544 := by decide +kernel
+private theorem lchunk_8300_4399_3328 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (3328+d)) = 50446777876160 := by decide +kernel
+private theorem lchunk_8300_4399_3584 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (3584+d)) = 43490725740224 := by decide +kernel
+private theorem lchunk_8300_4399_3840 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (3840+d)) = 37037730037440 := by decide +kernel
+private theorem lchunk_8300_4399_4096 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 (4096+d)) = 31083495800512 := by decide +kernel
+private theorem lchunk_8300_4399_4352 :
+    (∑ d∈Finset.range 48,localSlice 8300 4399 (4352+d)) = 5152248157528 := by decide +kernel
+private theorem lprefix_8300_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 8300 4399 d) = 188607801179840 := by
+  simpa only [Nat.zero_add] using lchunk_8300_4399_0
+private theorem lprefix_8300_4399_512 :
+    (∑ d∈Finset.range 512,localSlice 8300 4399 d) = 363328974568832 := by
+  exact sum_add (localSlice 8300 4399) 256 256 _ _ lprefix_8300_4399_256 lchunk_8300_4399_256
+private theorem lprefix_8300_4399_768 :
+    (∑ d∈Finset.range 768,localSlice 8300 4399 d) = 524722411174976 := by
+  exact sum_add (localSlice 8300 4399) 512 256 _ _ lprefix_8300_4399_512 lchunk_8300_4399_512
+private theorem lprefix_8300_4399_1024 :
+    (∑ d∈Finset.range 1024,localSlice 8300 4399 d) = 673342707038976 := by
+  exact sum_add (localSlice 8300 4399) 768 256 _ _ lprefix_8300_4399_768 lchunk_8300_4399_768
+private theorem lprefix_8300_4399_1280 :
+    (∑ d∈Finset.range 1280,localSlice 8300 4399 d) = 809740163234240 := by
+  exact sum_add (localSlice 8300 4399) 1024 256 _ _ lprefix_8300_4399_1024 lchunk_8300_4399_1024
+private theorem lprefix_8300_4399_1536 :
+    (∑ d∈Finset.range 1536,localSlice 8300 4399 d) = 934460785866880 := by
+  exact sum_add (localSlice 8300 4399) 1280 256 _ _ lprefix_8300_4399_1280 lchunk_8300_4399_1280
+private theorem lprefix_8300_4399_1792 :
+    (∑ d∈Finset.range 1792,localSlice 8300 4399 d) = 1048046286075712 := by
+  exact sum_add (localSlice 8300 4399) 1536 256 _ _ lprefix_8300_4399_1536 lchunk_8300_4399_1536
+private theorem lprefix_8300_4399_2048 :
+    (∑ d∈Finset.range 2048,localSlice 8300 4399 d) = 1151034080032256 := by
+  exact sum_add (localSlice 8300 4399) 1792 256 _ _ lprefix_8300_4399_1792 lchunk_8300_4399_1792
+private theorem lprefix_8300_4399_2304 :
+    (∑ d∈Finset.range 2304,localSlice 8300 4399 d) = 1243957288940736 := by
+  exact sum_add (localSlice 8300 4399) 2048 256 _ _ lprefix_8300_4399_2048 lchunk_8300_4399_2048
+private theorem lprefix_8300_4399_2560 :
+    (∑ d∈Finset.range 2560,localSlice 8300 4399 d) = 1327344739038080 := by
+  exact sum_add (localSlice 8300 4399) 2304 256 _ _ lprefix_8300_4399_2304 lchunk_8300_4399_2304
+private theorem lprefix_8300_4399_2816 :
+    (∑ d∈Finset.range 2816,localSlice 8300 4399 d) = 1401720961593920 := by
+  exact sum_add (localSlice 8300 4399) 2560 256 _ _ lprefix_8300_4399_2560 lchunk_8300_4399_2560
+private theorem lprefix_8300_4399_3072 :
+    (∑ d∈Finset.range 3072,localSlice 8300 4399 d) = 1467606192910592 := by
+  exact sum_add (localSlice 8300 4399) 2816 256 _ _ lprefix_8300_4399_2816 lchunk_8300_4399_2816
+private theorem lprefix_8300_4399_3328 :
+    (∑ d∈Finset.range 3328,localSlice 8300 4399 d) = 1525516374323136 := by
+  exact sum_add (localSlice 8300 4399) 3072 256 _ _ lprefix_8300_4399_3072 lchunk_8300_4399_3072
+private theorem lprefix_8300_4399_3584 :
+    (∑ d∈Finset.range 3584,localSlice 8300 4399 d) = 1575963152199296 := by
+  exact sum_add (localSlice 8300 4399) 3328 256 _ _ lprefix_8300_4399_3328 lchunk_8300_4399_3328
+private theorem lprefix_8300_4399_3840 :
+    (∑ d∈Finset.range 3840,localSlice 8300 4399 d) = 1619453877939520 := by
+  exact sum_add (localSlice 8300 4399) 3584 256 _ _ lprefix_8300_4399_3584 lchunk_8300_4399_3584
+private theorem lprefix_8300_4399_4096 :
+    (∑ d∈Finset.range 4096,localSlice 8300 4399 d) = 1656491607976960 := by
+  exact sum_add (localSlice 8300 4399) 3840 256 _ _ lprefix_8300_4399_3840 lchunk_8300_4399_3840
+private theorem lprefix_8300_4399_4352 :
+    (∑ d∈Finset.range 4352,localSlice 8300 4399 d) = 1687575103777472 := by
+  exact sum_add (localSlice 8300 4399) 4096 256 _ _ lprefix_8300_4399_4096 lchunk_8300_4399_4096
+private theorem lprefix_8300_4399_4400 :
+    (∑ d∈Finset.range 4400,localSlice 8300 4399 d) = 1692727351935000 := by
+  exact sum_add (localSlice 8300 4399) 4352 48 _ _ lprefix_8300_4399_4352 lchunk_8300_4399_4352
+theorem local_8300_4399 : rankKerD 8300 4399=236979985650 ∧ localMoment 8300 4399=1692727351935000 :=
+  ⟨rank_8300_4399, lprefix_8300_4399_4400⟩
 
-private theorem lchunk_8520_2760_0 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (0+d)) = 158825453525440 := by decide +kernel
-
-private theorem lchunk_8520_2760_256 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (256+d)) = 146497901746624 := by decide +kernel
-
-private theorem lchunk_8520_2760_512 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (512+d)) = 134685318224320 := by decide +kernel
-
-private theorem lchunk_8520_2760_768 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (768+d)) = 123383407991232 := by decide +kernel
-
-private theorem lchunk_8520_2760_1024 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (1024+d)) = 112587876080064 := by decide +kernel
-
-private theorem lchunk_8520_2760_1280 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (1280+d)) = 102294427523520 := by decide +kernel
-
-private theorem lchunk_8520_2760_1536 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (1536+d)) = 92498767354304 := by decide +kernel
-
-private theorem lchunk_8520_2760_1792 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (1792+d)) = 83196600605120 := by decide +kernel
-
-private theorem lchunk_8520_2760_2048 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (2048+d)) = 74383632308672 := by decide +kernel
-
-private theorem lchunk_8520_2760_2304 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 (2304+d)) = 66055567497664 := by decide +kernel
-
-private theorem lchunk_8520_2760_2560 :
-    (∑ d∈Finset.range 201,localSlice 8520 2760 (2560+d)) = 46230907527830 := by decide +kernel
-
-private theorem lprefix_8520_2760_256 :
-    (∑ d∈Finset.range 256,localSlice 8520 2760 d) = 158825453525440 := by
-  simpa only [Nat.zero_add] using lchunk_8520_2760_0
-
-private theorem lprefix_8520_2760_512 :
-    (∑ d∈Finset.range 512,localSlice 8520 2760 d) = 305323355272064 := by
-  exact sum_add (localSlice 8520 2760) 256 256 _ _ lprefix_8520_2760_256 lchunk_8520_2760_256
-
-private theorem lprefix_8520_2760_768 :
-    (∑ d∈Finset.range 768,localSlice 8520 2760 d) = 440008673496384 := by
-  exact sum_add (localSlice 8520 2760) 512 256 _ _ lprefix_8520_2760_512 lchunk_8520_2760_512
-
-private theorem lprefix_8520_2760_1024 :
-    (∑ d∈Finset.range 1024,localSlice 8520 2760 d) = 563392081487616 := by
-  exact sum_add (localSlice 8520 2760) 768 256 _ _ lprefix_8520_2760_768 lchunk_8520_2760_768
-
-private theorem lprefix_8520_2760_1280 :
-    (∑ d∈Finset.range 1280,localSlice 8520 2760 d) = 675979957567680 := by
-  exact sum_add (localSlice 8520 2760) 1024 256 _ _ lprefix_8520_2760_1024 lchunk_8520_2760_1024
-
-private theorem lprefix_8520_2760_1536 :
-    (∑ d∈Finset.range 1536,localSlice 8520 2760 d) = 778274385091200 := by
-  exact sum_add (localSlice 8520 2760) 1280 256 _ _ lprefix_8520_2760_1280 lchunk_8520_2760_1280
-
-private theorem lprefix_8520_2760_1792 :
-    (∑ d∈Finset.range 1792,localSlice 8520 2760 d) = 870773152445504 := by
-  exact sum_add (localSlice 8520 2760) 1536 256 _ _ lprefix_8520_2760_1536 lchunk_8520_2760_1536
-
-private theorem lprefix_8520_2760_2048 :
-    (∑ d∈Finset.range 2048,localSlice 8520 2760 d) = 953969753050624 := by
-  exact sum_add (localSlice 8520 2760) 1792 256 _ _ lprefix_8520_2760_1792 lchunk_8520_2760_1792
-
-private theorem lprefix_8520_2760_2304 :
-    (∑ d∈Finset.range 2304,localSlice 8520 2760 d) = 1028353385359296 := by
-  exact sum_add (localSlice 8520 2760) 2048 256 _ _ lprefix_8520_2760_2048 lchunk_8520_2760_2048
-
-private theorem lprefix_8520_2760_2560 :
-    (∑ d∈Finset.range 2560,localSlice 8520 2760 d) = 1094408952856960 := by
-  exact sum_add (localSlice 8520 2760) 2304 256 _ _ lprefix_8520_2760_2304 lchunk_8520_2760_2304
-
-private theorem lprefix_8520_2760_2761 :
-    (∑ d∈Finset.range 2761,localSlice 8520 2760 d) = 1140639860384790 := by
-  exact sum_add (localSlice 8520 2760) 2560 201 _ _ lprefix_8520_2760_2560 lchunk_8520_2760_2560
-
-theorem local_8520_2760 : rankKerD 8520 2760=171450680600 ∧ localMoment 8520 2760=1140639860384790 :=
-  ⟨rank_8520_2760, lprefix_8520_2760_2761⟩
-
-private theorem rank_8867_2759 : rankKerD 8867 2759 = 186726433262 := by
+private theorem rank_8300_4400 : rankKerD 8300 4400=237022041750 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_8300_4400_0 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (0+d)) = 188634104167360 := by decide +kernel
+private theorem lchunk_8300_4400_256 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (256+d)) = 174746133674944 := by decide +kernel
+private theorem lchunk_8300_4400_512 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (512+d)) = 161417087744960 := by decide +kernel
+private theorem lchunk_8300_4400_768 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (768+d)) = 148642671410112 := by decide +kernel
+private theorem lchunk_8300_4400_1024 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (1024+d)) = 136418589703104 := by decide +kernel
+private theorem lchunk_8300_4400_1280 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (1280+d)) = 124740547656640 := by decide +kernel
+private theorem lchunk_8300_4400_1536 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (1536+d)) = 113604250303424 := by decide +kernel
+private theorem lchunk_8300_4400_1792 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (1792+d)) = 103005402676160 := by decide +kernel
+private theorem lchunk_8300_4400_2048 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (2048+d)) = 92939709807552 := by decide +kernel
+private theorem lchunk_8300_4400_2304 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (2304+d)) = 83402876730304 := by decide +kernel
+private theorem lchunk_8300_4400_2560 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (2560+d)) = 74390608477120 := by decide +kernel
+private theorem lchunk_8300_4400_2816 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (2816+d)) = 65898610080704 := by decide +kernel
+private theorem lchunk_8300_4400_3072 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (3072+d)) = 57922586573760 := by decide +kernel
+private theorem lchunk_8300_4400_3328 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (3328+d)) = 50458242988992 := by decide +kernel
+private theorem lchunk_8300_4400_3584 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (3584+d)) = 43501284359104 := by decide +kernel
+private theorem lchunk_8300_4400_3840 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (3840+d)) = 37047415716800 := by decide +kernel
+private theorem lchunk_8300_4400_4096 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 (4096+d)) = 31092342094784 := by decide +kernel
+private theorem lchunk_8300_4400_4352 :
+    (∑ d∈Finset.range 49,localSlice 8300 4400 (4352+d)) = 5260303271776 := by decide +kernel
+private theorem lprefix_8300_4400_256 :
+    (∑ d∈Finset.range 256,localSlice 8300 4400 d) = 188634104167360 := by
+  simpa only [Nat.zero_add] using lchunk_8300_4400_0
+private theorem lprefix_8300_4400_512 :
+    (∑ d∈Finset.range 512,localSlice 8300 4400 d) = 363380237842304 := by
+  exact sum_add (localSlice 8300 4400) 256 256 _ _ lprefix_8300_4400_256 lchunk_8300_4400_256
+private theorem lprefix_8300_4400_768 :
+    (∑ d∈Finset.range 768,localSlice 8300 4400 d) = 524797325587264 := by
+  exact sum_add (localSlice 8300 4400) 512 256 _ _ lprefix_8300_4400_512 lchunk_8300_4400_512
+private theorem lprefix_8300_4400_1024 :
+    (∑ d∈Finset.range 1024,localSlice 8300 4400 d) = 673439996997376 := by
+  exact sum_add (localSlice 8300 4400) 768 256 _ _ lprefix_8300_4400_768 lchunk_8300_4400_768
+private theorem lprefix_8300_4400_1280 :
+    (∑ d∈Finset.range 1280,localSlice 8300 4400 d) = 809858586700480 := by
+  exact sum_add (localSlice 8300 4400) 1024 256 _ _ lprefix_8300_4400_1024 lchunk_8300_4400_1024
+private theorem lprefix_8300_4400_1536 :
+    (∑ d∈Finset.range 1536,localSlice 8300 4400 d) = 934599134357120 := by
+  exact sum_add (localSlice 8300 4400) 1280 256 _ _ lprefix_8300_4400_1280 lchunk_8300_4400_1280
+private theorem lprefix_8300_4400_1792 :
+    (∑ d∈Finset.range 1792,localSlice 8300 4400 d) = 1048203384660544 := by
+  exact sum_add (localSlice 8300 4400) 1536 256 _ _ lprefix_8300_4400_1536 lchunk_8300_4400_1536
+private theorem lprefix_8300_4400_2048 :
+    (∑ d∈Finset.range 2048,localSlice 8300 4400 d) = 1151208787336704 := by
+  exact sum_add (localSlice 8300 4400) 1792 256 _ _ lprefix_8300_4400_1792 lchunk_8300_4400_1792
+private theorem lprefix_8300_4400_2304 :
+    (∑ d∈Finset.range 2304,localSlice 8300 4400 d) = 1244148497144256 := by
+  exact sum_add (localSlice 8300 4400) 2048 256 _ _ lprefix_8300_4400_2048 lchunk_8300_4400_2048
+private theorem lprefix_8300_4400_2560 :
+    (∑ d∈Finset.range 2560,localSlice 8300 4400 d) = 1327551373874560 := by
+  exact sum_add (localSlice 8300 4400) 2304 256 _ _ lprefix_8300_4400_2304 lchunk_8300_4400_2304
+private theorem lprefix_8300_4400_2816 :
+    (∑ d∈Finset.range 2816,localSlice 8300 4400 d) = 1401941982351680 := by
+  exact sum_add (localSlice 8300 4400) 2560 256 _ _ lprefix_8300_4400_2560 lchunk_8300_4400_2560
+private theorem lprefix_8300_4400_3072 :
+    (∑ d∈Finset.range 3072,localSlice 8300 4400 d) = 1467840592432384 := by
+  exact sum_add (localSlice 8300 4400) 2816 256 _ _ lprefix_8300_4400_2816 lchunk_8300_4400_2816
+private theorem lprefix_8300_4400_3328 :
+    (∑ d∈Finset.range 3328,localSlice 8300 4400 d) = 1525763179006144 := by
+  exact sum_add (localSlice 8300 4400) 3072 256 _ _ lprefix_8300_4400_3072 lchunk_8300_4400_3072
+private theorem lprefix_8300_4400_3584 :
+    (∑ d∈Finset.range 3584,localSlice 8300 4400 d) = 1576221421995136 := by
+  exact sum_add (localSlice 8300 4400) 3328 256 _ _ lprefix_8300_4400_3328 lchunk_8300_4400_3328
+private theorem lprefix_8300_4400_3840 :
+    (∑ d∈Finset.range 3840,localSlice 8300 4400 d) = 1619722706354240 := by
+  exact sum_add (localSlice 8300 4400) 3584 256 _ _ lprefix_8300_4400_3584 lchunk_8300_4400_3584
+private theorem lprefix_8300_4400_4096 :
+    (∑ d∈Finset.range 4096,localSlice 8300 4400 d) = 1656770122071040 := by
+  exact sum_add (localSlice 8300 4400) 3840 256 _ _ lprefix_8300_4400_3840 lchunk_8300_4400_3840
+private theorem lprefix_8300_4400_4352 :
+    (∑ d∈Finset.range 4352,localSlice 8300 4400 d) = 1687862464165824 := by
+  exact sum_add (localSlice 8300 4400) 4096 256 _ _ lprefix_8300_4400_4096 lchunk_8300_4400_4096
+private theorem lprefix_8300_4400_4401 :
+    (∑ d∈Finset.range 4401,localSlice 8300 4400 d) = 1693122767437600 := by
+  exact sum_add (localSlice 8300 4400) 4352 49 _ _ lprefix_8300_4400_4352 lchunk_8300_4400_4352
+theorem local_8300_4400 : rankKerD 8300 4400=237022041750 ∧ localMoment 8300 4400=1693122767437600 :=
+  ⟨rank_8300_4400, lprefix_8300_4400_4401⟩
 
-private theorem lchunk_8867_2759_0 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (0+d)) = 176375677827136 := by decide +kernel
-
-private theorem lchunk_8867_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (256+d)) = 163150575138880 := by decide +kernel
-
-private theorem lchunk_8867_2759_512 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (512+d)) = 150457872234560 := by decide +kernel
-
-private theorem lchunk_8867_2759_768 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (768+d)) = 138293274146880 := by decide +kernel
-
-private theorem lchunk_8867_2759_1024 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (1024+d)) = 126652485908544 := by decide +kernel
-
-private theorem lchunk_8867_2759_1280 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (1280+d)) = 115531212552256 := by decide +kernel
-
-private theorem lchunk_8867_2759_1536 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (1536+d)) = 104925159110720 := by decide +kernel
-
-private theorem lchunk_8867_2759_1792 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (1792+d)) = 94830030616640 := by decide +kernel
-
-private theorem lchunk_8867_2759_2048 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (2048+d)) = 85241532102720 := by decide +kernel
-
-private theorem lchunk_8867_2759_2304 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 (2304+d)) = 76155368601664 := by decide +kernel
-
-private theorem lchunk_8867_2759_2560 :
-    (∑ d∈Finset.range 200,localSlice 8867 2759 (2560+d)) = 53368244678658 := by decide +kernel
-
-private theorem lprefix_8867_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 8867 2759 d) = 176375677827136 := by
-  simpa only [Nat.zero_add] using lchunk_8867_2759_0
-
-private theorem lprefix_8867_2759_512 :
-    (∑ d∈Finset.range 512,localSlice 8867 2759 d) = 339526252966016 := by
-  exact sum_add (localSlice 8867 2759) 256 256 _ _ lprefix_8867_2759_256 lchunk_8867_2759_256
-
-private theorem lprefix_8867_2759_768 :
-    (∑ d∈Finset.range 768,localSlice 8867 2759 d) = 489984125200576 := by
-  exact sum_add (localSlice 8867 2759) 512 256 _ _ lprefix_8867_2759_512 lchunk_8867_2759_512
-
-private theorem lprefix_8867_2759_1024 :
-    (∑ d∈Finset.range 1024,localSlice 8867 2759 d) = 628277399347456 := by
-  exact sum_add (localSlice 8867 2759) 768 256 _ _ lprefix_8867_2759_768 lchunk_8867_2759_768
-
-private theorem lprefix_8867_2759_1280 :
-    (∑ d∈Finset.range 1280,localSlice 8867 2759 d) = 754929885256000 := by
-  exact sum_add (localSlice 8867 2759) 1024 256 _ _ lprefix_8867_2759_1024 lchunk_8867_2759_1024
-
-private theorem lprefix_8867_2759_1536 :
-    (∑ d∈Finset.range 1536,localSlice 8867 2759 d) = 870461097808256 := by
-  exact sum_add (localSlice 8867 2759) 1280 256 _ _ lprefix_8867_2759_1280 lchunk_8867_2759_1280
-
-private theorem lprefix_8867_2759_1792 :
-    (∑ d∈Finset.range 1792,localSlice 8867 2759 d) = 975386256918976 := by
-  exact sum_add (localSlice 8867 2759) 1536 256 _ _ lprefix_8867_2759_1536 lchunk_8867_2759_1536
-
-private theorem lprefix_8867_2759_2048 :
-    (∑ d∈Finset.range 2048,localSlice 8867 2759 d) = 1070216287535616 := by
-  exact sum_add (localSlice 8867 2759) 1792 256 _ _ lprefix_8867_2759_1792 lchunk_8867_2759_1792
-
-private theorem lprefix_8867_2759_2304 :
-    (∑ d∈Finset.range 2304,localSlice 8867 2759 d) = 1155457819638336 := by
-  exact sum_add (localSlice 8867 2759) 2048 256 _ _ lprefix_8867_2759_2048 lchunk_8867_2759_2048
-
-private theorem lprefix_8867_2759_2560 :
-    (∑ d∈Finset.range 2560,localSlice 8867 2759 d) = 1231613188240000 := by
-  exact sum_add (localSlice 8867 2759) 2304 256 _ _ lprefix_8867_2759_2304 lchunk_8867_2759_2304
-
-private theorem lprefix_8867_2759_2760 :
-    (∑ d∈Finset.range 2760,localSlice 8867 2759 d) = 1284981432918658 := by
-  exact sum_add (localSlice 8867 2759) 2560 200 _ _ lprefix_8867_2759_2560 lchunk_8867_2759_2560
-
-theorem local_8867_2759 : rankKerD 8867 2759=186726433262 ∧ localMoment 8867 2759=1284981432918658 :=
-  ⟨rank_8867_2759, lprefix_8867_2759_2760⟩
-
-private theorem rank_8868_2760 : rankKerD 8868 2760 = 186829550366 := by
+private theorem rank_9997_4399 : rankKerD 9997 4399=357168739597 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_9997_4399_0 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (0+d)) = 298201143132736 := by decide +kernel
+private theorem lchunk_9997_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (256+d)) = 279351675388480 := by decide +kernel
+private theorem lchunk_9997_4399_512 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (512+d)) = 261146511458880 := by decide +kernel
+private theorem lchunk_9997_4399_768 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (768+d)) = 243581356376640 := by decide +kernel
+private theorem lchunk_9997_4399_1024 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (1024+d)) = 226651915174464 := by decide +kernel
+private theorem lchunk_9997_4399_1280 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (1280+d)) = 210353892885056 := by decide +kernel
+private theorem lchunk_9997_4399_1536 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (1536+d)) = 194682994541120 := by decide +kernel
+private theorem lchunk_9997_4399_1792 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (1792+d)) = 179634925175360 := by decide +kernel
+private theorem lchunk_9997_4399_2048 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (2048+d)) = 165205389820480 := by decide +kernel
+private theorem lchunk_9997_4399_2304 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (2304+d)) = 151390093509184 := by decide +kernel
+private theorem lchunk_9997_4399_2560 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (2560+d)) = 138184741274176 := by decide +kernel
+private theorem lchunk_9997_4399_2816 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (2816+d)) = 125585038148160 := by decide +kernel
+private theorem lchunk_9997_4399_3072 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (3072+d)) = 113586689163840 := by decide +kernel
+private theorem lchunk_9997_4399_3328 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (3328+d)) = 102185399353920 := by decide +kernel
+private theorem lchunk_9997_4399_3584 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (3584+d)) = 91376873751104 := by decide +kernel
+private theorem lchunk_9997_4399_3840 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (3840+d)) = 81156817388096 := by decide +kernel
+private theorem lchunk_9997_4399_4096 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 (4096+d)) = 71520935297600 := by decide +kernel
+private theorem lchunk_9997_4399_4352 :
+    (∑ d∈Finset.range 48,localSlice 9997 4399 (4352+d)) = 12257199175812 := by decide +kernel
+private theorem lprefix_9997_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 9997 4399 d) = 298201143132736 := by
+  simpa only [Nat.zero_add] using lchunk_9997_4399_0
+private theorem lprefix_9997_4399_512 :
+    (∑ d∈Finset.range 512,localSlice 9997 4399 d) = 577552818521216 := by
+  exact sum_add (localSlice 9997 4399) 256 256 _ _ lprefix_9997_4399_256 lchunk_9997_4399_256
+private theorem lprefix_9997_4399_768 :
+    (∑ d∈Finset.range 768,localSlice 9997 4399 d) = 838699329980096 := by
+  exact sum_add (localSlice 9997 4399) 512 256 _ _ lprefix_9997_4399_512 lchunk_9997_4399_512
+private theorem lprefix_9997_4399_1024 :
+    (∑ d∈Finset.range 1024,localSlice 9997 4399 d) = 1082280686356736 := by
+  exact sum_add (localSlice 9997 4399) 768 256 _ _ lprefix_9997_4399_768 lchunk_9997_4399_768
+private theorem lprefix_9997_4399_1280 :
+    (∑ d∈Finset.range 1280,localSlice 9997 4399 d) = 1308932601531200 := by
+  exact sum_add (localSlice 9997 4399) 1024 256 _ _ lprefix_9997_4399_1024 lchunk_9997_4399_1024
+private theorem lprefix_9997_4399_1536 :
+    (∑ d∈Finset.range 1536,localSlice 9997 4399 d) = 1519286494416256 := by
+  exact sum_add (localSlice 9997 4399) 1280 256 _ _ lprefix_9997_4399_1280 lchunk_9997_4399_1280
+private theorem lprefix_9997_4399_1792 :
+    (∑ d∈Finset.range 1792,localSlice 9997 4399 d) = 1713969488957376 := by
+  exact sum_add (localSlice 9997 4399) 1536 256 _ _ lprefix_9997_4399_1536 lchunk_9997_4399_1536
+private theorem lprefix_9997_4399_2048 :
+    (∑ d∈Finset.range 2048,localSlice 9997 4399 d) = 1893604414132736 := by
+  exact sum_add (localSlice 9997 4399) 1792 256 _ _ lprefix_9997_4399_1792 lchunk_9997_4399_1792
+private theorem lprefix_9997_4399_2304 :
+    (∑ d∈Finset.range 2304,localSlice 9997 4399 d) = 2058809803953216 := by
+  exact sum_add (localSlice 9997 4399) 2048 256 _ _ lprefix_9997_4399_2048 lchunk_9997_4399_2048
+private theorem lprefix_9997_4399_2560 :
+    (∑ d∈Finset.range 2560,localSlice 9997 4399 d) = 2210199897462400 := by
+  exact sum_add (localSlice 9997 4399) 2304 256 _ _ lprefix_9997_4399_2304 lchunk_9997_4399_2304
+private theorem lprefix_9997_4399_2816 :
+    (∑ d∈Finset.range 2816,localSlice 9997 4399 d) = 2348384638736576 := by
+  exact sum_add (localSlice 9997 4399) 2560 256 _ _ lprefix_9997_4399_2560 lchunk_9997_4399_2560
+private theorem lprefix_9997_4399_3072 :
+    (∑ d∈Finset.range 3072,localSlice 9997 4399 d) = 2473969676884736 := by
+  exact sum_add (localSlice 9997 4399) 2816 256 _ _ lprefix_9997_4399_2816 lchunk_9997_4399_2816
+private theorem lprefix_9997_4399_3328 :
+    (∑ d∈Finset.range 3328,localSlice 9997 4399 d) = 2587556366048576 := by
+  exact sum_add (localSlice 9997 4399) 3072 256 _ _ lprefix_9997_4399_3072 lchunk_9997_4399_3072
+private theorem lprefix_9997_4399_3584 :
+    (∑ d∈Finset.range 3584,localSlice 9997 4399 d) = 2689741765402496 := by
+  exact sum_add (localSlice 9997 4399) 3328 256 _ _ lprefix_9997_4399_3328 lchunk_9997_4399_3328
+private theorem lprefix_9997_4399_3840 :
+    (∑ d∈Finset.range 3840,localSlice 9997 4399 d) = 2781118639153600 := by
+  exact sum_add (localSlice 9997 4399) 3584 256 _ _ lprefix_9997_4399_3584 lchunk_9997_4399_3584
+private theorem lprefix_9997_4399_4096 :
+    (∑ d∈Finset.range 4096,localSlice 9997 4399 d) = 2862275456541696 := by
+  exact sum_add (localSlice 9997 4399) 3840 256 _ _ lprefix_9997_4399_3840 lchunk_9997_4399_3840
+private theorem lprefix_9997_4399_4352 :
+    (∑ d∈Finset.range 4352,localSlice 9997 4399 d) = 2933796391839296 := by
+  exact sum_add (localSlice 9997 4399) 4096 256 _ _ lprefix_9997_4399_4096 lchunk_9997_4399_4096
+private theorem lprefix_9997_4399_4400 :
+    (∑ d∈Finset.range 4400,localSlice 9997 4399 d) = 2946053591015108 := by
+  exact sum_add (localSlice 9997 4399) 4352 48 _ _ lprefix_9997_4399_4352 lchunk_9997_4399_4352
+theorem local_9997_4399 : rankKerD 9997 4399=357168739597 ∧ localMoment 9997 4399=2946053591015108 :=
+  ⟨rank_9997_4399, lprefix_9997_4399_4400⟩
 
-private theorem lchunk_8868_2760_0 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (0+d)) = 176453838571968 := by decide +kernel
-
-private theorem lchunk_8868_2760_256 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (256+d)) = 163224790354368 := by decide +kernel
-
-private theorem lchunk_8868_2760_512 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (512+d)) = 150528225806784 := by decide +kernel
-
-private theorem lchunk_8868_2760_768 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (768+d)) = 138359849961920 := by decide +kernel
-
-private theorem lchunk_8868_2760_1024 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (1024+d)) = 126715367852480 := by decide +kernel
-
-private theorem lchunk_8868_2760_1280 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (1280+d)) = 115590484511168 := by decide +kernel
-
-private theorem lchunk_8868_2760_1536 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (1536+d)) = 104980904970688 := by decide +kernel
-
-private theorem lchunk_8868_2760_1792 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (1792+d)) = 94882334263744 := by decide +kernel
-
-private theorem lchunk_8868_2760_2048 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (2048+d)) = 85290477423040 := by decide +kernel
-
-private theorem lchunk_8868_2760_2304 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 (2304+d)) = 76201039481280 := by decide +kernel
-
-private theorem lchunk_8868_2760_2560 :
-    (∑ d∈Finset.range 201,localSlice 8868 2760 (2560+d)) = 53656549461778 := by decide +kernel
-
-private theorem lprefix_8868_2760_256 :
-    (∑ d∈Finset.range 256,localSlice 8868 2760 d) = 176453838571968 := by
-  simpa only [Nat.zero_add] using lchunk_8868_2760_0
-
-private theorem lprefix_8868_2760_512 :
-    (∑ d∈Finset.range 512,localSlice 8868 2760 d) = 339678628926336 := by
-  exact sum_add (localSlice 8868 2760) 256 256 _ _ lprefix_8868_2760_256 lchunk_8868_2760_256
-
-private theorem lprefix_8868_2760_768 :
-    (∑ d∈Finset.range 768,localSlice 8868 2760 d) = 490206854733120 := by
-  exact sum_add (localSlice 8868 2760) 512 256 _ _ lprefix_8868_2760_512 lchunk_8868_2760_512
-
-private theorem lprefix_8868_2760_1024 :
-    (∑ d∈Finset.range 1024,localSlice 8868 2760 d) = 628566704695040 := by
-  exact sum_add (localSlice 8868 2760) 768 256 _ _ lprefix_8868_2760_768 lchunk_8868_2760_768
-
-private theorem lprefix_8868_2760_1280 :
-    (∑ d∈Finset.range 1280,localSlice 8868 2760 d) = 755282072547520 := by
-  exact sum_add (localSlice 8868 2760) 1024 256 _ _ lprefix_8868_2760_1024 lchunk_8868_2760_1024
-
-private theorem lprefix_8868_2760_1536 :
-    (∑ d∈Finset.range 1536,localSlice 8868 2760 d) = 870872557058688 := by
-  exact sum_add (localSlice 8868 2760) 1280 256 _ _ lprefix_8868_2760_1280 lchunk_8868_2760_1280
-
-private theorem lprefix_8868_2760_1792 :
-    (∑ d∈Finset.range 1792,localSlice 8868 2760 d) = 975853462029376 := by
-  exact sum_add (localSlice 8868 2760) 1536 256 _ _ lprefix_8868_2760_1536 lchunk_8868_2760_1536
-
-private theorem lprefix_8868_2760_2048 :
-    (∑ d∈Finset.range 2048,localSlice 8868 2760 d) = 1070735796293120 := by
-  exact sum_add (localSlice 8868 2760) 1792 256 _ _ lprefix_8868_2760_1792 lchunk_8868_2760_1792
-
-private theorem lprefix_8868_2760_2304 :
-    (∑ d∈Finset.range 2304,localSlice 8868 2760 d) = 1156026273716160 := by
-  exact sum_add (localSlice 8868 2760) 2048 256 _ _ lprefix_8868_2760_2048 lchunk_8868_2760_2048
-
-private theorem lprefix_8868_2760_2560 :
-    (∑ d∈Finset.range 2560,localSlice 8868 2760 d) = 1232227313197440 := by
-  exact sum_add (localSlice 8868 2760) 2304 256 _ _ lprefix_8868_2760_2304 lchunk_8868_2760_2304
-
-private theorem lprefix_8868_2760_2761 :
-    (∑ d∈Finset.range 2761,localSlice 8868 2760 d) = 1285883862659218 := by
-  exact sum_add (localSlice 8868 2760) 2560 201 _ _ lprefix_8868_2760_2560 lchunk_8868_2760_2560
-
-theorem local_8868_2760 : rankKerD 8868 2760=186829550366 ∧ localMoment 8868 2760=1285883862659218 :=
-  ⟨rank_8868_2760, lprefix_8868_2760_2761⟩
-
-private theorem rank_9238_2759 : rankKerD 9238 2759 = 203850341539 := by
+private theorem rank_9998_4399 : rankKerD 9998 4399=357247034199 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_9998_4399_0 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (0+d)) = 298275724564672 := by decide +kernel
+private theorem lchunk_9998_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (256+d)) = 279423109781696 := by decide +kernel
+private theorem lchunk_9998_4399_512 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (512+d)) = 261214849145024 := by decide +kernel
+private theorem lchunk_9998_4399_768 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (768+d)) = 243646647687360 := by decide +kernel
+private theorem lchunk_9998_4399_1024 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (1024+d)) = 226714210441408 := by decide +kernel
+private theorem lchunk_9998_4399_1280 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (1280+d)) = 210413242439872 := by decide +kernel
+private theorem lchunk_9998_4399_1536 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (1536+d)) = 194739448715456 := by decide +kernel
+private theorem lchunk_9998_4399_1792 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (1792+d)) = 179688534300864 := by decide +kernel
+private theorem lchunk_9998_4399_2048 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (2048+d)) = 165256204228800 := by decide +kernel
+private theorem lchunk_9998_4399_2304 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (2304+d)) = 151438163531968 := by decide +kernel
+private theorem lchunk_9998_4399_2560 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (2560+d)) = 138230117243072 := by decide +kernel
+private theorem lchunk_9998_4399_2816 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (2816+d)) = 125627770394816 := by decide +kernel
+private theorem lchunk_9998_4399_3072 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (3072+d)) = 113626828019904 := by decide +kernel
+private theorem lchunk_9998_4399_3328 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (3328+d)) = 102222995151040 := by decide +kernel
+private theorem lchunk_9998_4399_3584 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (3584+d)) = 91411976820928 := by decide +kernel
+private theorem lchunk_9998_4399_3840 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (3840+d)) = 81189478062272 := by decide +kernel
+private theorem lchunk_9998_4399_4096 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 (4096+d)) = 71551203907776 := by decide +kernel
+private theorem lchunk_9998_4399_4352 :
+    (∑ d∈Finset.range 48,localSlice 9998 4399 (4352+d)) = 12262556358774 := by decide +kernel
+private theorem lprefix_9998_4399_256 :
+    (∑ d∈Finset.range 256,localSlice 9998 4399 d) = 298275724564672 := by
+  simpa only [Nat.zero_add] using lchunk_9998_4399_0
+private theorem lprefix_9998_4399_512 :
+    (∑ d∈Finset.range 512,localSlice 9998 4399 d) = 577698834346368 := by
+  exact sum_add (localSlice 9998 4399) 256 256 _ _ lprefix_9998_4399_256 lchunk_9998_4399_256
+private theorem lprefix_9998_4399_768 :
+    (∑ d∈Finset.range 768,localSlice 9998 4399 d) = 838913683491392 := by
+  exact sum_add (localSlice 9998 4399) 512 256 _ _ lprefix_9998_4399_512 lchunk_9998_4399_512
+private theorem lprefix_9998_4399_1024 :
+    (∑ d∈Finset.range 1024,localSlice 9998 4399 d) = 1082560331178752 := by
+  exact sum_add (localSlice 9998 4399) 768 256 _ _ lprefix_9998_4399_768 lchunk_9998_4399_768
+private theorem lprefix_9998_4399_1280 :
+    (∑ d∈Finset.range 1280,localSlice 9998 4399 d) = 1309274541620160 := by
+  exact sum_add (localSlice 9998 4399) 1024 256 _ _ lprefix_9998_4399_1024 lchunk_9998_4399_1024
+private theorem lprefix_9998_4399_1536 :
+    (∑ d∈Finset.range 1536,localSlice 9998 4399 d) = 1519687784060032 := by
+  exact sum_add (localSlice 9998 4399) 1280 256 _ _ lprefix_9998_4399_1280 lchunk_9998_4399_1280
+private theorem lprefix_9998_4399_1792 :
+    (∑ d∈Finset.range 1792,localSlice 9998 4399 d) = 1714427232775488 := by
+  exact sum_add (localSlice 9998 4399) 1536 256 _ _ lprefix_9998_4399_1536 lchunk_9998_4399_1536
+private theorem lprefix_9998_4399_2048 :
+    (∑ d∈Finset.range 2048,localSlice 9998 4399 d) = 1894115767076352 := by
+  exact sum_add (localSlice 9998 4399) 1792 256 _ _ lprefix_9998_4399_1792 lchunk_9998_4399_1792
+private theorem lprefix_9998_4399_2304 :
+    (∑ d∈Finset.range 2304,localSlice 9998 4399 d) = 2059371971305152 := by
+  exact sum_add (localSlice 9998 4399) 2048 256 _ _ lprefix_9998_4399_2048 lchunk_9998_4399_2048
+private theorem lprefix_9998_4399_2560 :
+    (∑ d∈Finset.range 2560,localSlice 9998 4399 d) = 2210810134837120 := by
+  exact sum_add (localSlice 9998 4399) 2304 256 _ _ lprefix_9998_4399_2304 lchunk_9998_4399_2304
+private theorem lprefix_9998_4399_2816 :
+    (∑ d∈Finset.range 2816,localSlice 9998 4399 d) = 2349040252080192 := by
+  exact sum_add (localSlice 9998 4399) 2560 256 _ _ lprefix_9998_4399_2560 lchunk_9998_4399_2560
+private theorem lprefix_9998_4399_3072 :
+    (∑ d∈Finset.range 3072,localSlice 9998 4399 d) = 2474668022475008 := by
+  exact sum_add (localSlice 9998 4399) 2816 256 _ _ lprefix_9998_4399_2816 lchunk_9998_4399_2816
+private theorem lprefix_9998_4399_3328 :
+    (∑ d∈Finset.range 3328,localSlice 9998 4399 d) = 2588294850494912 := by
+  exact sum_add (localSlice 9998 4399) 3072 256 _ _ lprefix_9998_4399_3072 lchunk_9998_4399_3072
+private theorem lprefix_9998_4399_3584 :
+    (∑ d∈Finset.range 3584,localSlice 9998 4399 d) = 2690517845645952 := by
+  exact sum_add (localSlice 9998 4399) 3328 256 _ _ lprefix_9998_4399_3328 lchunk_9998_4399_3328
+private theorem lprefix_9998_4399_3840 :
+    (∑ d∈Finset.range 3840,localSlice 9998 4399 d) = 2781929822466880 := by
+  exact sum_add (localSlice 9998 4399) 3584 256 _ _ lprefix_9998_4399_3584 lchunk_9998_4399_3584
+private theorem lprefix_9998_4399_4096 :
+    (∑ d∈Finset.range 4096,localSlice 9998 4399 d) = 2863119300529152 := by
+  exact sum_add (localSlice 9998 4399) 3840 256 _ _ lprefix_9998_4399_3840 lchunk_9998_4399_3840
+private theorem lprefix_9998_4399_4352 :
+    (∑ d∈Finset.range 4352,localSlice 9998 4399 d) = 2934670504436928 := by
+  exact sum_add (localSlice 9998 4399) 4096 256 _ _ lprefix_9998_4399_4096 lchunk_9998_4399_4096
+private theorem lprefix_9998_4399_4400 :
+    (∑ d∈Finset.range 4400,localSlice 9998 4399 d) = 2946933060795702 := by
+  exact sum_add (localSlice 9998 4399) 4352 48 _ _ lprefix_9998_4399_4352 lchunk_9998_4399_4352
+theorem local_9998_4399 : rankKerD 9998 4399=357247034199 ∧ localMoment 9998 4399=2946933060795702 :=
+  ⟨rank_9998_4399, lprefix_9998_4399_4400⟩
 
-private theorem lchunk_9238_2759_0 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (0+d)) = 196546510082752 := by decide +kernel
-
-private theorem lchunk_9238_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (256+d)) = 182325511852736 := by decide +kernel
-
-private theorem lchunk_9238_2759_512 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (512+d)) = 168655586448064 := by decide +kernel
-
-private theorem lchunk_9238_2759_768 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (768+d)) = 155532438901440 := by decide +kernel
-
-private theorem lchunk_9238_2759_1024 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (1024+d)) = 142951774245568 := by decide +kernel
-
-private theorem lchunk_9238_2759_1280 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (1280+d)) = 130909297513152 := by decide +kernel
-
-private theorem lchunk_9238_2759_1536 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (1536+d)) = 119400713736896 := by decide +kernel
-
-private theorem lchunk_9238_2759_1792 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (1792+d)) = 108421727949504 := by decide +kernel
-
-private theorem lchunk_9238_2759_2048 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (2048+d)) = 97968045183680 := by decide +kernel
-
-private theorem lchunk_9238_2759_2304 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 (2304+d)) = 88035370472128 := by decide +kernel
-
-private theorem lchunk_9238_2759_2560 :
-    (∑ d∈Finset.range 200,localSlice 9238 2759 (2560+d)) = 62051400322632 := by decide +kernel
-
-private theorem lprefix_9238_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 9238 2759 d) = 196546510082752 := by
-  simpa only [Nat.zero_add] using lchunk_9238_2759_0
-
-private theorem lprefix_9238_2759_512 :
-    (∑ d∈Finset.range 512,localSlice 9238 2759 d) = 378872021935488 := by
-  exact sum_add (localSlice 9238 2759) 256 256 _ _ lprefix_9238_2759_256 lchunk_9238_2759_256
-
-private theorem lprefix_9238_2759_768 :
-    (∑ d∈Finset.range 768,localSlice 9238 2759 d) = 547527608383552 := by
-  exact sum_add (localSlice 9238 2759) 512 256 _ _ lprefix_9238_2759_512 lchunk_9238_2759_512
-
-private theorem lprefix_9238_2759_1024 :
-    (∑ d∈Finset.range 1024,localSlice 9238 2759 d) = 703060047284992 := by
-  exact sum_add (localSlice 9238 2759) 768 256 _ _ lprefix_9238_2759_768 lchunk_9238_2759_768
-
-private theorem lprefix_9238_2759_1280 :
-    (∑ d∈Finset.range 1280,localSlice 9238 2759 d) = 846011821530560 := by
-  exact sum_add (localSlice 9238 2759) 1024 256 _ _ lprefix_9238_2759_1024 lchunk_9238_2759_1024
-
-private theorem lprefix_9238_2759_1536 :
-    (∑ d∈Finset.range 1536,localSlice 9238 2759 d) = 976921119043712 := by
-  exact sum_add (localSlice 9238 2759) 1280 256 _ _ lprefix_9238_2759_1280 lchunk_9238_2759_1280
-
-private theorem lprefix_9238_2759_1792 :
-    (∑ d∈Finset.range 1792,localSlice 9238 2759 d) = 1096321832780608 := by
-  exact sum_add (localSlice 9238 2759) 1536 256 _ _ lprefix_9238_2759_1536 lchunk_9238_2759_1536
-
-private theorem lprefix_9238_2759_2048 :
-    (∑ d∈Finset.range 2048,localSlice 9238 2759 d) = 1204743560730112 := by
-  exact sum_add (localSlice 9238 2759) 1792 256 _ _ lprefix_9238_2759_1792 lchunk_9238_2759_1792
-
-private theorem lprefix_9238_2759_2304 :
-    (∑ d∈Finset.range 2304,localSlice 9238 2759 d) = 1302711605913792 := by
-  exact sum_add (localSlice 9238 2759) 2048 256 _ _ lprefix_9238_2759_2048 lchunk_9238_2759_2048
-
-private theorem lprefix_9238_2759_2560 :
-    (∑ d∈Finset.range 2560,localSlice 9238 2759 d) = 1390746976385920 := by
-  exact sum_add (localSlice 9238 2759) 2304 256 _ _ lprefix_9238_2759_2304 lchunk_9238_2759_2304
-
-private theorem lprefix_9238_2759_2760 :
-    (∑ d∈Finset.range 2760,localSlice 9238 2759 d) = 1452798376708552 := by
-  exact sum_add (localSlice 9238 2759) 2560 200 _ _ lprefix_9238_2759_2560 lchunk_9238_2759_2560
-
-theorem local_9238_2759 : rankKerD 9238 2759=203850341539 ∧ localMoment 9238 2759=1452798376708552 :=
-  ⟨rank_9238_2759, lprefix_9238_2759_2760⟩
-
-private theorem rank_9240_2760 : rankKerD 9240 2760 = 204008404160 := by
+private theorem rank_10000_4400 : rankKerD 10000 4400=357469337600 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_10000_4400_0 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (0+d)) = 298460995124160 := by decide +kernel
+private theorem lchunk_10000_4400_256 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (256+d)) = 279600519953344 := by decide +kernel
+private theorem lchunk_10000_4400_512 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (512+d)) = 261384533146560 := by decide +kernel
+private theorem lchunk_10000_4400_768 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (768+d)) = 243808739736512 := by decide +kernel
+private theorem lchunk_10000_4400_1024 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (1024+d)) = 226868844755904 := by decide +kernel
+private theorem lchunk_10000_4400_1280 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (1280+d)) = 210560553237440 := by decide +kernel
+private theorem lchunk_10000_4400_1536 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (1536+d)) = 194879570213824 := by decide +kernel
+private theorem lchunk_10000_4400_1792 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (1792+d)) = 179821600717760 := by decide +kernel
+private theorem lchunk_10000_4400_2048 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (2048+d)) = 165382349781952 := by decide +kernel
+private theorem lchunk_10000_4400_2304 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (2304+d)) = 151557522439104 := by decide +kernel
+private theorem lchunk_10000_4400_2560 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (2560+d)) = 138342823721920 := by decide +kernel
+private theorem lchunk_10000_4400_2816 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (2816+d)) = 125733958663104 := by decide +kernel
+private theorem lchunk_10000_4400_3072 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (3072+d)) = 113726632295360 := by decide +kernel
+private theorem lchunk_10000_4400_3328 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (3328+d)) = 102316549651392 := by decide +kernel
+private theorem lchunk_10000_4400_3584 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (3584+d)) = 91499415763904 := by decide +kernel
+private theorem lchunk_10000_4400_3840 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (3840+d)) = 81270935665600 := by decide +kernel
+private theorem lchunk_10000_4400_4096 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 (4096+d)) = 71626814389184 := by decide +kernel
+private theorem lchunk_10000_4400_4352 :
+    (∑ d∈Finset.range 49,localSlice 10000 4400 (4352+d)) = 12531067266676 := by decide +kernel
+private theorem lprefix_10000_4400_256 :
+    (∑ d∈Finset.range 256,localSlice 10000 4400 d) = 298460995124160 := by
+  simpa only [Nat.zero_add] using lchunk_10000_4400_0
+private theorem lprefix_10000_4400_512 :
+    (∑ d∈Finset.range 512,localSlice 10000 4400 d) = 578061515077504 := by
+  exact sum_add (localSlice 10000 4400) 256 256 _ _ lprefix_10000_4400_256 lchunk_10000_4400_256
+private theorem lprefix_10000_4400_768 :
+    (∑ d∈Finset.range 768,localSlice 10000 4400 d) = 839446048224064 := by
+  exact sum_add (localSlice 10000 4400) 512 256 _ _ lprefix_10000_4400_512 lchunk_10000_4400_512
+private theorem lprefix_10000_4400_1024 :
+    (∑ d∈Finset.range 1024,localSlice 10000 4400 d) = 1083254787960576 := by
+  exact sum_add (localSlice 10000 4400) 768 256 _ _ lprefix_10000_4400_768 lchunk_10000_4400_768
+private theorem lprefix_10000_4400_1280 :
+    (∑ d∈Finset.range 1280,localSlice 10000 4400 d) = 1310123632716480 := by
+  exact sum_add (localSlice 10000 4400) 1024 256 _ _ lprefix_10000_4400_1024 lchunk_10000_4400_1024
+private theorem lprefix_10000_4400_1536 :
+    (∑ d∈Finset.range 1536,localSlice 10000 4400 d) = 1520684185953920 := by
+  exact sum_add (localSlice 10000 4400) 1280 256 _ _ lprefix_10000_4400_1280 lchunk_10000_4400_1280
+private theorem lprefix_10000_4400_1792 :
+    (∑ d∈Finset.range 1792,localSlice 10000 4400 d) = 1715563756167744 := by
+  exact sum_add (localSlice 10000 4400) 1536 256 _ _ lprefix_10000_4400_1536 lchunk_10000_4400_1536
+private theorem lprefix_10000_4400_2048 :
+    (∑ d∈Finset.range 2048,localSlice 10000 4400 d) = 1895385356885504 := by
+  exact sum_add (localSlice 10000 4400) 1792 256 _ _ lprefix_10000_4400_1792 lchunk_10000_4400_1792
+private theorem lprefix_10000_4400_2304 :
+    (∑ d∈Finset.range 2304,localSlice 10000 4400 d) = 2060767706667456 := by
+  exact sum_add (localSlice 10000 4400) 2048 256 _ _ lprefix_10000_4400_2048 lchunk_10000_4400_2048
+private theorem lprefix_10000_4400_2560 :
+    (∑ d∈Finset.range 2560,localSlice 10000 4400 d) = 2212325229106560 := by
+  exact sum_add (localSlice 10000 4400) 2304 256 _ _ lprefix_10000_4400_2304 lchunk_10000_4400_2304
+private theorem lprefix_10000_4400_2816 :
+    (∑ d∈Finset.range 2816,localSlice 10000 4400 d) = 2350668052828480 := by
+  exact sum_add (localSlice 10000 4400) 2560 256 _ _ lprefix_10000_4400_2560 lchunk_10000_4400_2560
+private theorem lprefix_10000_4400_3072 :
+    (∑ d∈Finset.range 3072,localSlice 10000 4400 d) = 2476402011491584 := by
+  exact sum_add (localSlice 10000 4400) 2816 256 _ _ lprefix_10000_4400_2816 lchunk_10000_4400_2816
+private theorem lprefix_10000_4400_3328 :
+    (∑ d∈Finset.range 3328,localSlice 10000 4400 d) = 2590128643786944 := by
+  exact sum_add (localSlice 10000 4400) 3072 256 _ _ lprefix_10000_4400_3072 lchunk_10000_4400_3072
+private theorem lprefix_10000_4400_3584 :
+    (∑ d∈Finset.range 3584,localSlice 10000 4400 d) = 2692445193438336 := by
+  exact sum_add (localSlice 10000 4400) 3328 256 _ _ lprefix_10000_4400_3328 lchunk_10000_4400_3328
+private theorem lprefix_10000_4400_3840 :
+    (∑ d∈Finset.range 3840,localSlice 10000 4400 d) = 2783944609202240 := by
+  exact sum_add (localSlice 10000 4400) 3584 256 _ _ lprefix_10000_4400_3584 lchunk_10000_4400_3584
+private theorem lprefix_10000_4400_4096 :
+    (∑ d∈Finset.range 4096,localSlice 10000 4400 d) = 2865215544867840 := by
+  exact sum_add (localSlice 10000 4400) 3840 256 _ _ lprefix_10000_4400_3840 lchunk_10000_4400_3840
+private theorem lprefix_10000_4400_4352 :
+    (∑ d∈Finset.range 4352,localSlice 10000 4400 d) = 2936842359257024 := by
+  exact sum_add (localSlice 10000 4400) 4096 256 _ _ lprefix_10000_4400_4096 lchunk_10000_4400_4096
+private theorem lprefix_10000_4400_4401 :
+    (∑ d∈Finset.range 4401,localSlice 10000 4400 d) = 2949373426523700 := by
+  exact sum_add (localSlice 10000 4400) 4352 49 _ _ lprefix_10000_4400_4352 lchunk_10000_4400_4352
+theorem local_10000_4400 : rankKerD 10000 4400=357469337600 ∧ localMoment 10000 4400=2949373426523700 :=
+  ⟨rank_10000_4400, lprefix_10000_4400_4401⟩
 
-private theorem lchunk_9240_2760_0 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (0+d)) = 196686902557120 := by decide +kernel
-
-private theorem lchunk_9240_2760_256 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (256+d)) = 182459079408064 := by decide +kernel
-
-private theorem lchunk_9240_2760_512 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (512+d)) = 168782463302080 := by decide +kernel
-
-private theorem lchunk_9240_2760_768 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (768+d)) = 155652759271872 := by decide +kernel
-
-private theorem lchunk_9240_2760_1024 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (1024+d)) = 143065672350144 := by decide +kernel
-
-private theorem lchunk_9240_2760_1280 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (1280+d)) = 131016907569600 := by decide +kernel
-
-private theorem lchunk_9240_2760_1536 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (1536+d)) = 119502169962944 := by decide +kernel
-
-private theorem lchunk_9240_2760_1792 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (1792+d)) = 108517164562880 := by decide +kernel
-
-private theorem lchunk_9240_2760_2048 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (2048+d)) = 98057596402112 := by decide +kernel
-
-private theorem lchunk_9240_2760_2304 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 (2304+d)) = 88119170513344 := by decide +kernel
-
-private theorem lchunk_9240_2760_2560 :
-    (∑ d∈Finset.range 201,localSlice 9240 2760 (2560+d)) = 62410144201190 := by decide +kernel
-
-private theorem lprefix_9240_2760_256 :
-    (∑ d∈Finset.range 256,localSlice 9240 2760 d) = 196686902557120 := by
-  simpa only [Nat.zero_add] using lchunk_9240_2760_0
-
-private theorem lprefix_9240_2760_512 :
-    (∑ d∈Finset.range 512,localSlice 9240 2760 d) = 379145981965184 := by
-  exact sum_add (localSlice 9240 2760) 256 256 _ _ lprefix_9240_2760_256 lchunk_9240_2760_256
-
-private theorem lprefix_9240_2760_768 :
-    (∑ d∈Finset.range 768,localSlice 9240 2760 d) = 547928445267264 := by
-  exact sum_add (localSlice 9240 2760) 512 256 _ _ lprefix_9240_2760_512 lchunk_9240_2760_512
-
-private theorem lprefix_9240_2760_1024 :
-    (∑ d∈Finset.range 1024,localSlice 9240 2760 d) = 703581204539136 := by
-  exact sum_add (localSlice 9240 2760) 768 256 _ _ lprefix_9240_2760_768 lchunk_9240_2760_768
-
-private theorem lprefix_9240_2760_1280 :
-    (∑ d∈Finset.range 1280,localSlice 9240 2760 d) = 846646876889280 := by
-  exact sum_add (localSlice 9240 2760) 1024 256 _ _ lprefix_9240_2760_1024 lchunk_9240_2760_1024
-
-private theorem lprefix_9240_2760_1536 :
-    (∑ d∈Finset.range 1536,localSlice 9240 2760 d) = 977663784458880 := by
-  exact sum_add (localSlice 9240 2760) 1280 256 _ _ lprefix_9240_2760_1280 lchunk_9240_2760_1280
-
-private theorem lprefix_9240_2760_1792 :
-    (∑ d∈Finset.range 1792,localSlice 9240 2760 d) = 1097165954421824 := by
-  exact sum_add (localSlice 9240 2760) 1536 256 _ _ lprefix_9240_2760_1536 lchunk_9240_2760_1536
-
-private theorem lprefix_9240_2760_2048 :
-    (∑ d∈Finset.range 2048,localSlice 9240 2760 d) = 1205683118984704 := by
-  exact sum_add (localSlice 9240 2760) 1792 256 _ _ lprefix_9240_2760_1792 lchunk_9240_2760_1792
-
-private theorem lprefix_9240_2760_2304 :
-    (∑ d∈Finset.range 2304,localSlice 9240 2760 d) = 1303740715386816 := by
-  exact sum_add (localSlice 9240 2760) 2048 256 _ _ lprefix_9240_2760_2048 lchunk_9240_2760_2048
-
-private theorem lprefix_9240_2760_2560 :
-    (∑ d∈Finset.range 2560,localSlice 9240 2760 d) = 1391859885900160 := by
-  exact sum_add (localSlice 9240 2760) 2304 256 _ _ lprefix_9240_2760_2304 lchunk_9240_2760_2304
-
-private theorem lprefix_9240_2760_2761 :
-    (∑ d∈Finset.range 2761,localSlice 9240 2760 d) = 1454270030101350 := by
-  exact sum_add (localSlice 9240 2760) 2560 201 _ _ lprefix_9240_2760_2560 lchunk_9240_2760_2560
-
-theorem local_9240_2760 : rankKerD 9240 2760=204008404160 ∧ localMoment 9240 2760=1454270030101350 :=
-  ⟨rank_9240_2760, lprefix_9240_2760_2761⟩
-
-private theorem rank_9597_2759 : rankKerD 9597 2759 = 221143558937 := by
+private theorem rank_5808_3079 : rankKerD 5808 3079=81223622304 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_5808_3079_0 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (0+d)) = 63608894382272 := by decide +kernel
+private theorem lchunk_5808_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (256+d)) = 56925882261696 := by decide +kernel
+private theorem lchunk_5808_3079_512 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (512+d)) = 50632042832064 := by decide +kernel
+private theorem lchunk_5808_3079_768 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (768+d)) = 44723081126080 := by decide +kernel
+private theorem lchunk_5808_3079_1024 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (1024+d)) = 39194702176448 := by decide +kernel
+private theorem lchunk_5808_3079_1280 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (1280+d)) = 34042611015872 := by decide +kernel
+private theorem lchunk_5808_3079_1536 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (1536+d)) = 29262512677056 := by decide +kernel
+private theorem lchunk_5808_3079_1792 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (1792+d)) = 24850112192704 := by decide +kernel
+private theorem lchunk_5808_3079_2048 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (2048+d)) = 20801114595520 := by decide +kernel
+private theorem lchunk_5808_3079_2304 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (2304+d)) = 17111224918208 := by decide +kernel
+private theorem lchunk_5808_3079_2560 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (2560+d)) = 13776148193472 := by decide +kernel
+private theorem lchunk_5808_3079_2816 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 (2816+d)) = 10791589454016 := by decide +kernel
+private theorem lchunk_5808_3079_3072 :
+    (∑ d∈Finset.range 8,localSlice 5808 3079 (3072+d)) = 274702689814 := by decide +kernel
+private theorem lprefix_5808_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 5808 3079 d) = 63608894382272 := by
+  simpa only [Nat.zero_add] using lchunk_5808_3079_0
+private theorem lprefix_5808_3079_512 :
+    (∑ d∈Finset.range 512,localSlice 5808 3079 d) = 120534776643968 := by
+  exact sum_add (localSlice 5808 3079) 256 256 _ _ lprefix_5808_3079_256 lchunk_5808_3079_256
+private theorem lprefix_5808_3079_768 :
+    (∑ d∈Finset.range 768,localSlice 5808 3079 d) = 171166819476032 := by
+  exact sum_add (localSlice 5808 3079) 512 256 _ _ lprefix_5808_3079_512 lchunk_5808_3079_512
+private theorem lprefix_5808_3079_1024 :
+    (∑ d∈Finset.range 1024,localSlice 5808 3079 d) = 215889900602112 := by
+  exact sum_add (localSlice 5808 3079) 768 256 _ _ lprefix_5808_3079_768 lchunk_5808_3079_768
+private theorem lprefix_5808_3079_1280 :
+    (∑ d∈Finset.range 1280,localSlice 5808 3079 d) = 255084602778560 := by
+  exact sum_add (localSlice 5808 3079) 1024 256 _ _ lprefix_5808_3079_1024 lchunk_5808_3079_1024
+private theorem lprefix_5808_3079_1536 :
+    (∑ d∈Finset.range 1536,localSlice 5808 3079 d) = 289127213794432 := by
+  exact sum_add (localSlice 5808 3079) 1280 256 _ _ lprefix_5808_3079_1280 lchunk_5808_3079_1280
+private theorem lprefix_5808_3079_1792 :
+    (∑ d∈Finset.range 1792,localSlice 5808 3079 d) = 318389726471488 := by
+  exact sum_add (localSlice 5808 3079) 1536 256 _ _ lprefix_5808_3079_1536 lchunk_5808_3079_1536
+private theorem lprefix_5808_3079_2048 :
+    (∑ d∈Finset.range 2048,localSlice 5808 3079 d) = 343239838664192 := by
+  exact sum_add (localSlice 5808 3079) 1792 256 _ _ lprefix_5808_3079_1792 lchunk_5808_3079_1792
+private theorem lprefix_5808_3079_2304 :
+    (∑ d∈Finset.range 2304,localSlice 5808 3079 d) = 364040953259712 := by
+  exact sum_add (localSlice 5808 3079) 2048 256 _ _ lprefix_5808_3079_2048 lchunk_5808_3079_2048
+private theorem lprefix_5808_3079_2560 :
+    (∑ d∈Finset.range 2560,localSlice 5808 3079 d) = 381152178177920 := by
+  exact sum_add (localSlice 5808 3079) 2304 256 _ _ lprefix_5808_3079_2304 lchunk_5808_3079_2304
+private theorem lprefix_5808_3079_2816 :
+    (∑ d∈Finset.range 2816,localSlice 5808 3079 d) = 394928326371392 := by
+  exact sum_add (localSlice 5808 3079) 2560 256 _ _ lprefix_5808_3079_2560 lchunk_5808_3079_2560
+private theorem lprefix_5808_3079_3072 :
+    (∑ d∈Finset.range 3072,localSlice 5808 3079 d) = 405719915825408 := by
+  exact sum_add (localSlice 5808 3079) 2816 256 _ _ lprefix_5808_3079_2816 lchunk_5808_3079_2816
+private theorem lprefix_5808_3079_3080 :
+    (∑ d∈Finset.range 3080,localSlice 5808 3079 d) = 405994618515222 := by
+  exact sum_add (localSlice 5808 3079) 3072 8 _ _ lprefix_5808_3079_3072 lchunk_5808_3079_3072
+theorem local_5808_3079 : rankKerD 5808 3079=81223622304 ∧ localMoment 5808 3079=405994618515222 :=
+  ⟨rank_5808_3079, lprefix_5808_3079_3080⟩
 
-private theorem lchunk_9597_2759_0 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (0+d)) = 217471892754496 := by decide +kernel
-
-private theorem lchunk_9597_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (256+d)) = 202252861198400 := by decide +kernel
-
-private theorem lchunk_9597_2759_512 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (512+d)) = 187602971529280 := by decide +kernel
-
-private theorem lchunk_9597_2759_768 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (768+d)) = 173517928779840 := by decide +kernel
-
-private theorem lchunk_9597_2759_1024 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (1024+d)) = 159993437982784 := by decide +kernel
-
-private theorem lchunk_9597_2759_1280 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (1280+d)) = 147025204170816 := by decide +kernel
-
-private theorem lchunk_9597_2759_1536 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (1536+d)) = 134608932376640 := by decide +kernel
-
-private theorem lchunk_9597_2759_1792 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (1792+d)) = 122740327632960 := by decide +kernel
-
-private theorem lchunk_9597_2759_2048 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (2048+d)) = 111415094972480 := by decide +kernel
-
-private theorem lchunk_9597_2759_2304 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 (2304+d)) = 100628939427904 := by decide +kernel
-
-private theorem lchunk_9597_2759_2560 :
-    (∑ d∈Finset.range 200,localSlice 9597 2759 (2560+d)) = 71285416587498 := by decide +kernel
-
-private theorem lprefix_9597_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 9597 2759 d) = 217471892754496 := by
-  simpa only [Nat.zero_add] using lchunk_9597_2759_0
-
-private theorem lprefix_9597_2759_512 :
-    (∑ d∈Finset.range 512,localSlice 9597 2759 d) = 419724753952896 := by
-  exact sum_add (localSlice 9597 2759) 256 256 _ _ lprefix_9597_2759_256 lchunk_9597_2759_256
-
-private theorem lprefix_9597_2759_768 :
-    (∑ d∈Finset.range 768,localSlice 9597 2759 d) = 607327725482176 := by
-  exact sum_add (localSlice 9597 2759) 512 256 _ _ lprefix_9597_2759_512 lchunk_9597_2759_512
-
-private theorem lprefix_9597_2759_1024 :
-    (∑ d∈Finset.range 1024,localSlice 9597 2759 d) = 780845654262016 := by
-  exact sum_add (localSlice 9597 2759) 768 256 _ _ lprefix_9597_2759_768 lchunk_9597_2759_768
-
-private theorem lprefix_9597_2759_1280 :
-    (∑ d∈Finset.range 1280,localSlice 9597 2759 d) = 940839092244800 := by
-  exact sum_add (localSlice 9597 2759) 1024 256 _ _ lprefix_9597_2759_1024 lchunk_9597_2759_1024
-
-private theorem lprefix_9597_2759_1536 :
-    (∑ d∈Finset.range 1536,localSlice 9597 2759 d) = 1087864296415616 := by
-  exact sum_add (localSlice 9597 2759) 1280 256 _ _ lprefix_9597_2759_1280 lchunk_9597_2759_1280
-
-private theorem lprefix_9597_2759_1792 :
-    (∑ d∈Finset.range 1792,localSlice 9597 2759 d) = 1222473228792256 := by
-  exact sum_add (localSlice 9597 2759) 1536 256 _ _ lprefix_9597_2759_1536 lchunk_9597_2759_1536
-
-private theorem lprefix_9597_2759_2048 :
-    (∑ d∈Finset.range 2048,localSlice 9597 2759 d) = 1345213556425216 := by
-  exact sum_add (localSlice 9597 2759) 1792 256 _ _ lprefix_9597_2759_1792 lchunk_9597_2759_1792
-
-private theorem lprefix_9597_2759_2304 :
-    (∑ d∈Finset.range 2304,localSlice 9597 2759 d) = 1456628651397696 := by
-  exact sum_add (localSlice 9597 2759) 2048 256 _ _ lprefix_9597_2759_2048 lchunk_9597_2759_2048
-
-private theorem lprefix_9597_2759_2560 :
-    (∑ d∈Finset.range 2560,localSlice 9597 2759 d) = 1557257590825600 := by
-  exact sum_add (localSlice 9597 2759) 2304 256 _ _ lprefix_9597_2759_2304 lchunk_9597_2759_2304
-
-private theorem lprefix_9597_2759_2760 :
-    (∑ d∈Finset.range 2760,localSlice 9597 2759 d) = 1628543007413098 := by
-  exact sum_add (localSlice 9597 2759) 2560 200 _ _ lprefix_9597_2759_2560 lchunk_9597_2759_2560
-
-theorem local_9597_2759 : rankKerD 9597 2759=221143558937 ∧ localMoment 9597 2759=1628543007413098 :=
-  ⟨rank_9597_2759, lprefix_9597_2759_2760⟩
-
-private theorem rank_9598_2759 : rankKerD 9598 2759 = 221192722879 := by
+private theorem rank_5809_3079 : rankKerD 5809 3079=81254658275 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_5809_3079_0 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (0+d)) = 63635586004032 := by decide +kernel
+private theorem lchunk_5809_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (256+d)) = 56950697980992 := by decide +kernel
+private theorem lchunk_5809_3079_512 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (512+d)) = 50655032980544 := by decide +kernel
+private theorem lchunk_5809_3079_768 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (768+d)) = 44744296035392 := by decide +kernel
+private theorem lchunk_5809_3079_1024 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (1024+d)) = 39214192178240 := by decide +kernel
+private theorem lchunk_5809_3079_1280 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (1280+d)) = 34060426441792 := by decide +kernel
+private theorem lchunk_5809_3079_1536 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (1536+d)) = 29278703858752 := by decide +kernel
+private theorem lchunk_5809_3079_1792 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (1792+d)) = 24864729461824 := by decide +kernel
+private theorem lchunk_5809_3079_2048 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (2048+d)) = 20814208283712 := by decide +kernel
+private theorem lchunk_5809_3079_2304 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (2304+d)) = 17122845357120 := by decide +kernel
+private theorem lchunk_5809_3079_2560 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (2560+d)) = 13786345714752 := by decide +kernel
+private theorem lchunk_5809_3079_2816 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 (2816+d)) = 10800414389312 := by decide +kernel
+private theorem lchunk_5809_3079_3072 :
+    (∑ d∈Finset.range 8,localSlice 5809 3079 (3072+d)) = 274941051266 := by decide +kernel
+private theorem lprefix_5809_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 5809 3079 d) = 63635586004032 := by
+  simpa only [Nat.zero_add] using lchunk_5809_3079_0
+private theorem lprefix_5809_3079_512 :
+    (∑ d∈Finset.range 512,localSlice 5809 3079 d) = 120586283985024 := by
+  exact sum_add (localSlice 5809 3079) 256 256 _ _ lprefix_5809_3079_256 lchunk_5809_3079_256
+private theorem lprefix_5809_3079_768 :
+    (∑ d∈Finset.range 768,localSlice 5809 3079 d) = 171241316965568 := by
+  exact sum_add (localSlice 5809 3079) 512 256 _ _ lprefix_5809_3079_512 lchunk_5809_3079_512
+private theorem lprefix_5809_3079_1024 :
+    (∑ d∈Finset.range 1024,localSlice 5809 3079 d) = 215985613000960 := by
+  exact sum_add (localSlice 5809 3079) 768 256 _ _ lprefix_5809_3079_768 lchunk_5809_3079_768
+private theorem lprefix_5809_3079_1280 :
+    (∑ d∈Finset.range 1280,localSlice 5809 3079 d) = 255199805179200 := by
+  exact sum_add (localSlice 5809 3079) 1024 256 _ _ lprefix_5809_3079_1024 lchunk_5809_3079_1024
+private theorem lprefix_5809_3079_1536 :
+    (∑ d∈Finset.range 1536,localSlice 5809 3079 d) = 289260231620992 := by
+  exact sum_add (localSlice 5809 3079) 1280 256 _ _ lprefix_5809_3079_1280 lchunk_5809_3079_1280
+private theorem lprefix_5809_3079_1792 :
+    (∑ d∈Finset.range 1792,localSlice 5809 3079 d) = 318538935479744 := by
+  exact sum_add (localSlice 5809 3079) 1536 256 _ _ lprefix_5809_3079_1536 lchunk_5809_3079_1536
+private theorem lprefix_5809_3079_2048 :
+    (∑ d∈Finset.range 2048,localSlice 5809 3079 d) = 343403664941568 := by
+  exact sum_add (localSlice 5809 3079) 1792 256 _ _ lprefix_5809_3079_1792 lchunk_5809_3079_1792
+private theorem lprefix_5809_3079_2304 :
+    (∑ d∈Finset.range 2304,localSlice 5809 3079 d) = 364217873225280 := by
+  exact sum_add (localSlice 5809 3079) 2048 256 _ _ lprefix_5809_3079_2048 lchunk_5809_3079_2048
+private theorem lprefix_5809_3079_2560 :
+    (∑ d∈Finset.range 2560,localSlice 5809 3079 d) = 381340718582400 := by
+  exact sum_add (localSlice 5809 3079) 2304 256 _ _ lprefix_5809_3079_2304 lchunk_5809_3079_2304
+private theorem lprefix_5809_3079_2816 :
+    (∑ d∈Finset.range 2816,localSlice 5809 3079 d) = 395127064297152 := by
+  exact sum_add (localSlice 5809 3079) 2560 256 _ _ lprefix_5809_3079_2560 lchunk_5809_3079_2560
+private theorem lprefix_5809_3079_3072 :
+    (∑ d∈Finset.range 3072,localSlice 5809 3079 d) = 405927478686464 := by
+  exact sum_add (localSlice 5809 3079) 2816 256 _ _ lprefix_5809_3079_2816 lchunk_5809_3079_2816
+private theorem lprefix_5809_3079_3080 :
+    (∑ d∈Finset.range 3080,localSlice 5809 3079 d) = 406202419737730 := by
+  exact sum_add (localSlice 5809 3079) 3072 8 _ _ lprefix_5809_3079_3072 lchunk_5809_3079_3072
+theorem local_5809_3079 : rankKerD 5809 3079=81254658275 ∧ localMoment 5809 3079=406202419737730 :=
+  ⟨rank_5809_3079, lprefix_5809_3079_3080⟩
 
-private theorem lchunk_9598_2759_0 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (0+d)) = 217532158374592 := by decide +kernel
-
-private theorem lchunk_9598_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (256+d)) = 202310299595456 := by decide +kernel
-
-private theorem lchunk_9598_2759_512 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (512+d)) = 187657633034944 := by decide +kernel
-
-private theorem lchunk_9598_2759_768 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (768+d)) = 173569863725760 := by decide +kernel
-
-private theorem lchunk_9598_2759_1024 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (1024+d)) = 160042696700608 := by decide +kernel
-
-private theorem lchunk_9598_2759_1280 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (1280+d)) = 147071836992192 := by decide +kernel
-
-private theorem lchunk_9598_2759_1536 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (1536+d)) = 134652989633216 := by decide +kernel
-
-private theorem lchunk_9598_2759_1792 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (1792+d)) = 122781859656384 := by decide +kernel
-
-private theorem lchunk_9598_2759_2048 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (2048+d)) = 111454152094400 := by decide +kernel
-
-private theorem lchunk_9598_2759_2304 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 (2304+d)) = 100665571979968 := by decide +kernel
-
-private theorem lchunk_9598_2759_2560 :
-    (∑ d∈Finset.range 200,localSlice 9598 2759 (2560+d)) = 71312315594112 := by decide +kernel
-
-private theorem lprefix_9598_2759_256 :
-    (∑ d∈Finset.range 256,localSlice 9598 2759 d) = 217532158374592 := by
-  simpa only [Nat.zero_add] using lchunk_9598_2759_0
-
-private theorem lprefix_9598_2759_512 :
-    (∑ d∈Finset.range 512,localSlice 9598 2759 d) = 419842457970048 := by
-  exact sum_add (localSlice 9598 2759) 256 256 _ _ lprefix_9598_2759_256 lchunk_9598_2759_256
-
-private theorem lprefix_9598_2759_768 :
-    (∑ d∈Finset.range 768,localSlice 9598 2759 d) = 607500091004992 := by
-  exact sum_add (localSlice 9598 2759) 512 256 _ _ lprefix_9598_2759_512 lchunk_9598_2759_512
-
-private theorem lprefix_9598_2759_1024 :
-    (∑ d∈Finset.range 1024,localSlice 9598 2759 d) = 781069954730752 := by
-  exact sum_add (localSlice 9598 2759) 768 256 _ _ lprefix_9598_2759_768 lchunk_9598_2759_768
-
-private theorem lprefix_9598_2759_1280 :
-    (∑ d∈Finset.range 1280,localSlice 9598 2759 d) = 941112651431360 := by
-  exact sum_add (localSlice 9598 2759) 1024 256 _ _ lprefix_9598_2759_1024 lchunk_9598_2759_1024
-
-private theorem lprefix_9598_2759_1536 :
-    (∑ d∈Finset.range 1536,localSlice 9598 2759 d) = 1088184488423552 := by
-  exact sum_add (localSlice 9598 2759) 1280 256 _ _ lprefix_9598_2759_1280 lchunk_9598_2759_1280
-
-private theorem lprefix_9598_2759_1792 :
-    (∑ d∈Finset.range 1792,localSlice 9598 2759 d) = 1222837478056768 := by
-  exact sum_add (localSlice 9598 2759) 1536 256 _ _ lprefix_9598_2759_1536 lchunk_9598_2759_1536
-
-private theorem lprefix_9598_2759_2048 :
-    (∑ d∈Finset.range 2048,localSlice 9598 2759 d) = 1345619337713152 := by
-  exact sum_add (localSlice 9598 2759) 1792 256 _ _ lprefix_9598_2759_1792 lchunk_9598_2759_1792
-
-private theorem lprefix_9598_2759_2304 :
-    (∑ d∈Finset.range 2304,localSlice 9598 2759 d) = 1457073489807552 := by
-  exact sum_add (localSlice 9598 2759) 2048 256 _ _ lprefix_9598_2759_2048 lchunk_9598_2759_2048
-
-private theorem lprefix_9598_2759_2560 :
-    (∑ d∈Finset.range 2560,localSlice 9598 2759 d) = 1557739061787520 := by
-  exact sum_add (localSlice 9598 2759) 2304 256 _ _ lprefix_9598_2759_2304 lchunk_9598_2759_2304
-
-private theorem lprefix_9598_2759_2760 :
-    (∑ d∈Finset.range 2760,localSlice 9598 2759 d) = 1629051377381632 := by
-  exact sum_add (localSlice 9598 2759) 2560 200 _ _ lprefix_9598_2759_2560 lchunk_9598_2759_2560
-
-theorem local_9598_2759 : rankKerD 9598 2759=221192722879 ∧ localMoment 9598 2759=1629051377381632 :=
-  ⟨rank_9598_2759, lprefix_9598_2759_2760⟩
-
-private theorem rank_9600_2760 : rankKerD 9600 2760 = 221360548340 := by
+private theorem rank_5810_3079 : rankKerD 5810 3079=81285700405 := by
   rw [←B6401IntSmallCerts.rankKerDFast_eq]
   decide +kernel
+private theorem lchunk_5810_3079_0 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (0+d)) = 63662285019840 := by decide +kernel
+private theorem lchunk_5810_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (256+d)) = 56975520832192 := by decide +kernel
+private theorem lchunk_5810_3079_512 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (512+d)) = 50678029998784 := by decide +kernel
+private theorem lchunk_5810_3079_768 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (768+d)) = 44765517552320 := by decide +kernel
+private theorem lchunk_5810_3079_1024 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (1024+d)) = 39233688525504 := by decide +kernel
+private theorem lchunk_5810_3079_1280 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (1280+d)) = 34078247951040 := by decide +kernel
+private theorem lchunk_5810_3079_1536 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (1536+d)) = 29294900861632 := by decide +kernel
+private theorem lchunk_5810_3079_1792 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (1792+d)) = 24879352289984 := by decide +kernel
+private theorem lchunk_5810_3079_2048 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (2048+d)) = 20827307268800 := by decide +kernel
+private theorem lchunk_5810_3079_2304 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (2304+d)) = 17134470830784 := by decide +kernel
+private theorem lchunk_5810_3079_2560 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (2560+d)) = 13796548008640 := by decide +kernel
+private theorem lchunk_5810_3079_2816 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 (2816+d)) = 10809243835072 := by decide +kernel
+private theorem lchunk_5810_3079_3072 :
+    (∑ d∈Finset.range 8,localSlice 5810 3079 (3072+d)) = 275179540908 := by decide +kernel
+private theorem lprefix_5810_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 5810 3079 d) = 63662285019840 := by
+  simpa only [Nat.zero_add] using lchunk_5810_3079_0
+private theorem lprefix_5810_3079_512 :
+    (∑ d∈Finset.range 512,localSlice 5810 3079 d) = 120637805852032 := by
+  exact sum_add (localSlice 5810 3079) 256 256 _ _ lprefix_5810_3079_256 lchunk_5810_3079_256
+private theorem lprefix_5810_3079_768 :
+    (∑ d∈Finset.range 768,localSlice 5810 3079 d) = 171315835850816 := by
+  exact sum_add (localSlice 5810 3079) 512 256 _ _ lprefix_5810_3079_512 lchunk_5810_3079_512
+private theorem lprefix_5810_3079_1024 :
+    (∑ d∈Finset.range 1024,localSlice 5810 3079 d) = 216081353403136 := by
+  exact sum_add (localSlice 5810 3079) 768 256 _ _ lprefix_5810_3079_768 lchunk_5810_3079_768
+private theorem lprefix_5810_3079_1280 :
+    (∑ d∈Finset.range 1280,localSlice 5810 3079 d) = 255315041928640 := by
+  exact sum_add (localSlice 5810 3079) 1024 256 _ _ lprefix_5810_3079_1024 lchunk_5810_3079_1024
+private theorem lprefix_5810_3079_1536 :
+    (∑ d∈Finset.range 1536,localSlice 5810 3079 d) = 289393289879680 := by
+  exact sum_add (localSlice 5810 3079) 1280 256 _ _ lprefix_5810_3079_1280 lchunk_5810_3079_1280
+private theorem lprefix_5810_3079_1792 :
+    (∑ d∈Finset.range 1792,localSlice 5810 3079 d) = 318688190741312 := by
+  exact sum_add (localSlice 5810 3079) 1536 256 _ _ lprefix_5810_3079_1536 lchunk_5810_3079_1536
+private theorem lprefix_5810_3079_2048 :
+    (∑ d∈Finset.range 2048,localSlice 5810 3079 d) = 343567543031296 := by
+  exact sum_add (localSlice 5810 3079) 1792 256 _ _ lprefix_5810_3079_1792 lchunk_5810_3079_1792
+private theorem lprefix_5810_3079_2304 :
+    (∑ d∈Finset.range 2304,localSlice 5810 3079 d) = 364394850300096 := by
+  exact sum_add (localSlice 5810 3079) 2048 256 _ _ lprefix_5810_3079_2048 lchunk_5810_3079_2048
+private theorem lprefix_5810_3079_2560 :
+    (∑ d∈Finset.range 2560,localSlice 5810 3079 d) = 381529321130880 := by
+  exact sum_add (localSlice 5810 3079) 2304 256 _ _ lprefix_5810_3079_2304 lchunk_5810_3079_2304
+private theorem lprefix_5810_3079_2816 :
+    (∑ d∈Finset.range 2816,localSlice 5810 3079 d) = 395325869139520 := by
+  exact sum_add (localSlice 5810 3079) 2560 256 _ _ lprefix_5810_3079_2560 lchunk_5810_3079_2560
+private theorem lprefix_5810_3079_3072 :
+    (∑ d∈Finset.range 3072,localSlice 5810 3079 d) = 406135112974592 := by
+  exact sum_add (localSlice 5810 3079) 2816 256 _ _ lprefix_5810_3079_2816 lchunk_5810_3079_2816
+private theorem lprefix_5810_3079_3080 :
+    (∑ d∈Finset.range 3080,localSlice 5810 3079 d) = 406410292515500 := by
+  exact sum_add (localSlice 5810 3079) 3072 8 _ _ lprefix_5810_3079_3072 lchunk_5810_3079_3072
+theorem local_5810_3079 : rankKerD 5810 3079=81285700405 ∧ localMoment 5810 3079=406410292515500 :=
+  ⟨rank_5810_3079, lprefix_5810_3079_3080⟩
 
-private theorem lchunk_9600_2760_0 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (0+d)) = 217682385242560 := by decide +kernel
+private theorem rank_5810_3080 : rankKerD 5810 3080=81306309175 := by
+  rw [←B6401IntSmallCerts.rankKerDFast_eq]
+  decide +kernel
+private theorem lchunk_5810_3080_0 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (0+d)) = 63675031947200 := by decide +kernel
+private theorem lchunk_5810_3080_256 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (256+d)) = 56987337934784 := by decide +kernel
+private theorem lchunk_5810_3080_512 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (512+d)) = 50688950831040 := by decide +kernel
+private theorem lchunk_5810_3080_768 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (768+d)) = 44775575668672 := by decide +kernel
+private theorem lchunk_5810_3080_1024 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (1024+d)) = 39242917480384 := by decide +kernel
+private theorem lchunk_5810_3080_1280 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (1280+d)) = 34086681298880 := by decide +kernel
+private theorem lchunk_5810_3080_1536 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (1536+d)) = 29302572156864 := by decide +kernel
+private theorem lchunk_5810_3080_1792 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (1792+d)) = 24886295087040 := by decide +kernel
+private theorem lchunk_5810_3080_2048 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (2048+d)) = 20833555122112 := by decide +kernel
+private theorem lchunk_5810_3080_2304 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (2304+d)) = 17140057294784 := by decide +kernel
+private theorem lchunk_5810_3080_2560 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (2560+d)) = 13801506637760 := by decide +kernel
+private theorem lchunk_5810_3080_2816 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 (2816+d)) = 10813608183744 := by decide +kernel
+private theorem lchunk_5810_3080_3072 :
+    (∑ d∈Finset.range 9,localSlice 5810 3080 (3072+d)) = 311834333656 := by decide +kernel
+private theorem lprefix_5810_3080_256 :
+    (∑ d∈Finset.range 256,localSlice 5810 3080 d) = 63675031947200 := by
+  simpa only [Nat.zero_add] using lchunk_5810_3080_0
+private theorem lprefix_5810_3080_512 :
+    (∑ d∈Finset.range 512,localSlice 5810 3080 d) = 120662369881984 := by
+  exact sum_add (localSlice 5810 3080) 256 256 _ _ lprefix_5810_3080_256 lchunk_5810_3080_256
+private theorem lprefix_5810_3080_768 :
+    (∑ d∈Finset.range 768,localSlice 5810 3080 d) = 171351320713024 := by
+  exact sum_add (localSlice 5810 3080) 512 256 _ _ lprefix_5810_3080_512 lchunk_5810_3080_512
+private theorem lprefix_5810_3080_1024 :
+    (∑ d∈Finset.range 1024,localSlice 5810 3080 d) = 216126896381696 := by
+  exact sum_add (localSlice 5810 3080) 768 256 _ _ lprefix_5810_3080_768 lchunk_5810_3080_768
+private theorem lprefix_5810_3080_1280 :
+    (∑ d∈Finset.range 1280,localSlice 5810 3080 d) = 255369813862080 := by
+  exact sum_add (localSlice 5810 3080) 1024 256 _ _ lprefix_5810_3080_1024 lchunk_5810_3080_1024
+private theorem lprefix_5810_3080_1536 :
+    (∑ d∈Finset.range 1536,localSlice 5810 3080 d) = 289456495160960 := by
+  exact sum_add (localSlice 5810 3080) 1280 256 _ _ lprefix_5810_3080_1280 lchunk_5810_3080_1280
+private theorem lprefix_5810_3080_1792 :
+    (∑ d∈Finset.range 1792,localSlice 5810 3080 d) = 318759067317824 := by
+  exact sum_add (localSlice 5810 3080) 1536 256 _ _ lprefix_5810_3080_1536 lchunk_5810_3080_1536
+private theorem lprefix_5810_3080_2048 :
+    (∑ d∈Finset.range 2048,localSlice 5810 3080 d) = 343645362404864 := by
+  exact sum_add (localSlice 5810 3080) 1792 256 _ _ lprefix_5810_3080_1792 lchunk_5810_3080_1792
+private theorem lprefix_5810_3080_2304 :
+    (∑ d∈Finset.range 2304,localSlice 5810 3080 d) = 364478917526976 := by
+  exact sum_add (localSlice 5810 3080) 2048 256 _ _ lprefix_5810_3080_2048 lchunk_5810_3080_2048
+private theorem lprefix_5810_3080_2560 :
+    (∑ d∈Finset.range 2560,localSlice 5810 3080 d) = 381618974821760 := by
+  exact sum_add (localSlice 5810 3080) 2304 256 _ _ lprefix_5810_3080_2304 lchunk_5810_3080_2304
+private theorem lprefix_5810_3080_2816 :
+    (∑ d∈Finset.range 2816,localSlice 5810 3080 d) = 395420481459520 := by
+  exact sum_add (localSlice 5810 3080) 2560 256 _ _ lprefix_5810_3080_2560 lchunk_5810_3080_2560
+private theorem lprefix_5810_3080_3072 :
+    (∑ d∈Finset.range 3072,localSlice 5810 3080 d) = 406234089643264 := by
+  exact sum_add (localSlice 5810 3080) 2816 256 _ _ lprefix_5810_3080_2816 lchunk_5810_3080_2816
+private theorem lprefix_5810_3080_3081 :
+    (∑ d∈Finset.range 3081,localSlice 5810 3080 d) = 406545923976920 := by
+  exact sum_add (localSlice 5810 3080) 3072 9 _ _ lprefix_5810_3080_3072 lchunk_5810_3080_3072
+theorem local_5810_3080 : rankKerD 5810 3080=81306309175 ∧ localMoment 5810 3080=406545923976920 :=
+  ⟨rank_5810_3080, lprefix_5810_3080_3081⟩
 
-private theorem lchunk_9600_2760_256 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (256+d)) = 202453465614784 := by decide +kernel
+private theorem rank_6997_3079 : rankKerD 6997 3079=122475284117 := by
+  rw [←B6401IntSmallCerts.rankKerDFast_eq]
+  decide +kernel
+private theorem lchunk_6997_3079_0 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (0+d)) = 100853549975616 := by decide +kernel
+private theorem lchunk_6997_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (256+d)) = 91754946431040 := by decide +kernel
+private theorem lchunk_6997_3079_512 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (512+d)) = 83105359906880 := by decide +kernel
+private theorem lchunk_6997_3079_768 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (768+d)) = 74900495435840 := by decide +kernel
+private theorem lchunk_6997_3079_1024 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (1024+d)) = 67136058050624 := by decide +kernel
+private theorem lchunk_6997_3079_1280 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (1280+d)) = 59807752783936 := by decide +kernel
+private theorem lchunk_6997_3079_1536 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (1536+d)) = 52911284668480 := by decide +kernel
+private theorem lchunk_6997_3079_1792 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (1792+d)) = 46442358736960 := by decide +kernel
+private theorem lchunk_6997_3079_2048 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (2048+d)) = 40396680022080 := by decide +kernel
+private theorem lchunk_6997_3079_2304 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (2304+d)) = 34769953556544 := by decide +kernel
+private theorem lchunk_6997_3079_2560 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (2560+d)) = 29557884373056 := by decide +kernel
+private theorem lchunk_6997_3079_2816 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 (2816+d)) = 24756177504320 := by decide +kernel
+private theorem lchunk_6997_3079_3072 :
+    (∑ d∈Finset.range 8,localSlice 6997 3079 (3072+d)) = 657034072202 := by decide +kernel
+private theorem lprefix_6997_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 6997 3079 d) = 100853549975616 := by
+  simpa only [Nat.zero_add] using lchunk_6997_3079_0
+private theorem lprefix_6997_3079_512 :
+    (∑ d∈Finset.range 512,localSlice 6997 3079 d) = 192608496406656 := by
+  exact sum_add (localSlice 6997 3079) 256 256 _ _ lprefix_6997_3079_256 lchunk_6997_3079_256
+private theorem lprefix_6997_3079_768 :
+    (∑ d∈Finset.range 768,localSlice 6997 3079 d) = 275713856313536 := by
+  exact sum_add (localSlice 6997 3079) 512 256 _ _ lprefix_6997_3079_512 lchunk_6997_3079_512
+private theorem lprefix_6997_3079_1024 :
+    (∑ d∈Finset.range 1024,localSlice 6997 3079 d) = 350614351749376 := by
+  exact sum_add (localSlice 6997 3079) 768 256 _ _ lprefix_6997_3079_768 lchunk_6997_3079_768
+private theorem lprefix_6997_3079_1280 :
+    (∑ d∈Finset.range 1280,localSlice 6997 3079 d) = 417750409800000 := by
+  exact sum_add (localSlice 6997 3079) 1024 256 _ _ lprefix_6997_3079_1024 lchunk_6997_3079_1024
+private theorem lprefix_6997_3079_1536 :
+    (∑ d∈Finset.range 1536,localSlice 6997 3079 d) = 477558162583936 := by
+  exact sum_add (localSlice 6997 3079) 1280 256 _ _ lprefix_6997_3079_1280 lchunk_6997_3079_1280
+private theorem lprefix_6997_3079_1792 :
+    (∑ d∈Finset.range 1792,localSlice 6997 3079 d) = 530469447252416 := by
+  exact sum_add (localSlice 6997 3079) 1536 256 _ _ lprefix_6997_3079_1536 lchunk_6997_3079_1536
+private theorem lprefix_6997_3079_2048 :
+    (∑ d∈Finset.range 2048,localSlice 6997 3079 d) = 576911805989376 := by
+  exact sum_add (localSlice 6997 3079) 1792 256 _ _ lprefix_6997_3079_1792 lchunk_6997_3079_1792
+private theorem lprefix_6997_3079_2304 :
+    (∑ d∈Finset.range 2304,localSlice 6997 3079 d) = 617308486011456 := by
+  exact sum_add (localSlice 6997 3079) 2048 256 _ _ lprefix_6997_3079_2048 lchunk_6997_3079_2048
+private theorem lprefix_6997_3079_2560 :
+    (∑ d∈Finset.range 2560,localSlice 6997 3079 d) = 652078439568000 := by
+  exact sum_add (localSlice 6997 3079) 2304 256 _ _ lprefix_6997_3079_2304 lchunk_6997_3079_2304
+private theorem lprefix_6997_3079_2816 :
+    (∑ d∈Finset.range 2816,localSlice 6997 3079 d) = 681636323941056 := by
+  exact sum_add (localSlice 6997 3079) 2560 256 _ _ lprefix_6997_3079_2560 lchunk_6997_3079_2560
+private theorem lprefix_6997_3079_3072 :
+    (∑ d∈Finset.range 3072,localSlice 6997 3079 d) = 706392501445376 := by
+  exact sum_add (localSlice 6997 3079) 2816 256 _ _ lprefix_6997_3079_2816 lchunk_6997_3079_2816
+private theorem lprefix_6997_3079_3080 :
+    (∑ d∈Finset.range 3080,localSlice 6997 3079 d) = 707049535517578 := by
+  exact sum_add (localSlice 6997 3079) 3072 8 _ _ lprefix_6997_3079_3072 lchunk_6997_3079_3072
+theorem local_6997_3079 : rankKerD 6997 3079=122475284117 ∧ localMoment 6997 3079=707049535517578 :=
+  ⟨rank_6997_3079, lprefix_6997_3079_3080⟩
 
-private theorem lchunk_9600_2760_512 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (512+d)) = 187793872423360 := by decide +kernel
+private theorem rank_6998_3079 : rankKerD 6998 3079=122513643139 := by
+  rw [←B6401IntSmallCerts.rankKerDFast_eq]
+  decide +kernel
+private theorem lchunk_6998_3079_0 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (0+d)) = 100889756336832 := by decide +kernel
+private theorem lchunk_6998_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (256+d)) = 91788965200576 := by decide +kernel
+private theorem lchunk_6998_3079_512 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (512+d)) = 83137241416384 := by decide +kernel
+private theorem lchunk_6998_3079_768 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (768+d)) = 74930290016960 := by decide +kernel
+private theorem lchunk_6998_3079_1024 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (1024+d)) = 67163816035008 := by decide +kernel
+private theorem lchunk_6998_3079_1280 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (1280+d)) = 59833524503232 := by decide +kernel
+private theorem lchunk_6998_3079_1536 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (1536+d)) = 52935120454336 := by decide +kernel
+private theorem lchunk_6998_3079_1792 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (1792+d)) = 46464308921024 := by decide +kernel
+private theorem lchunk_6998_3079_2048 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (2048+d)) = 40416794936000 := by decide +kernel
+private theorem lchunk_6998_3079_2304 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (2304+d)) = 34788283531968 := by decide +kernel
+private theorem lchunk_6998_3079_2560 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (2560+d)) = 29574479741632 := by decide +kernel
+private theorem lchunk_6998_3079_2816 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 (2816+d)) = 24771088597696 := by decide +kernel
+private theorem lchunk_6998_3079_3072 :
+    (∑ d∈Finset.range 8,localSlice 6998 3079 (3072+d)) = 657446039544 := by decide +kernel
+private theorem lprefix_6998_3079_256 :
+    (∑ d∈Finset.range 256,localSlice 6998 3079 d) = 100889756336832 := by
+  simpa only [Nat.zero_add] using lchunk_6998_3079_0
+private theorem lprefix_6998_3079_512 :
+    (∑ d∈Finset.range 512,localSlice 6998 3079 d) = 192678721537408 := by
+  exact sum_add (localSlice 6998 3079) 256 256 _ _ lprefix_6998_3079_256 lchunk_6998_3079_256
+private theorem lprefix_6998_3079_768 :
+    (∑ d∈Finset.range 768,localSlice 6998 3079 d) = 275815962953792 := by
+  exact sum_add (localSlice 6998 3079) 512 256 _ _ lprefix_6998_3079_512 lchunk_6998_3079_512
+private theorem lprefix_6998_3079_1024 :
+    (∑ d∈Finset.range 1024,localSlice 6998 3079 d) = 350746252970752 := by
+  exact sum_add (localSlice 6998 3079) 768 256 _ _ lprefix_6998_3079_768 lchunk_6998_3079_768
+private theorem lprefix_6998_3079_1280 :
+    (∑ d∈Finset.range 1280,localSlice 6998 3079 d) = 417910069005760 := by
+  exact sum_add (localSlice 6998 3079) 1024 256 _ _ lprefix_6998_3079_1024 lchunk_6998_3079_1024
+private theorem lprefix_6998_3079_1536 :
+    (∑ d∈Finset.range 1536,localSlice 6998 3079 d) = 477743593508992 := by
+  exact sum_add (localSlice 6998 3079) 1280 256 _ _ lprefix_6998_3079_1280 lchunk_6998_3079_1280
+private theorem lprefix_6998_3079_1792 :
+    (∑ d∈Finset.range 1792,localSlice 6998 3079 d) = 530678713963328 := by
+  exact sum_add (localSlice 6998 3079) 1536 256 _ _ lprefix_6998_3079_1536 lchunk_6998_3079_1536
+private theorem lprefix_6998_3079_2048 :
+    (∑ d∈Finset.range 2048,localSlice 6998 3079 d) = 577143022884352 := by
+  exact sum_add (localSlice 6998 3079) 1792 256 _ _ lprefix_6998_3079_1792 lchunk_6998_3079_1792
+private theorem lprefix_6998_3079_2304 :
+    (∑ d∈Finset.range 2304,localSlice 6998 3079 d) = 617559817820352 := by
+  exact sum_add (localSlice 6998 3079) 2048 256 _ _ lprefix_6998_3079_2048 lchunk_6998_3079_2048
+private theorem lprefix_6998_3079_2560 :
+    (∑ d∈Finset.range 2560,localSlice 6998 3079 d) = 652348101352320 := by
+  exact sum_add (localSlice 6998 3079) 2304 256 _ _ lprefix_6998_3079_2304 lchunk_6998_3079_2304
+private theorem lprefix_6998_3079_2816 :
+    (∑ d∈Finset.range 2816,localSlice 6998 3079 d) = 681922581093952 := by
+  exact sum_add (localSlice 6998 3079) 2560 256 _ _ lprefix_6998_3079_2560 lchunk_6998_3079_2560
+private theorem lprefix_6998_3079_3072 :
+    (∑ d∈Finset.range 3072,localSlice 6998 3079 d) = 706693669691648 := by
+  exact sum_add (localSlice 6998 3079) 2816 256 _ _ lprefix_6998_3079_2816 lchunk_6998_3079_2816
+private theorem lprefix_6998_3079_3080 :
+    (∑ d∈Finset.range 3080,localSlice 6998 3079 d) = 707351115731192 := by
+  exact sum_add (localSlice 6998 3079) 3072 8 _ _ lprefix_6998_3079_3072 lchunk_6998_3079_3072
+theorem local_6998_3079 : rankKerD 6998 3079=122513643139 ∧ localMoment 6998 3079=707351115731192 :=
+  ⟨rank_6998_3079, lprefix_6998_3079_3080⟩
 
-private theorem lchunk_9600_2760_768 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (768+d)) = 173699310700992 := by decide +kernel
-
-private theorem lchunk_9600_2760_1024 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (1024+d)) = 160165485480384 := by decide +kernel
-
-private theorem lchunk_9600_2760_1280 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (1280+d)) = 147188101794240 := by decide +kernel
-
-private theorem lchunk_9600_2760_1536 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (1536+d)) = 134762864675264 := by decide +kernel
-
-private theorem lchunk_9600_2760_1792 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (1792+d)) = 122885479156160 := by decide +kernel
-
-private theorem lchunk_9600_2760_2048 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (2048+d)) = 111551650269632 := by decide +kernel
-
-private theorem lchunk_9600_2760_2304 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 (2304+d)) = 100757083048384 := by decide +kernel
-
-private theorem lchunk_9600_2760_2560 :
-    (∑ d∈Finset.range 201,localSlice 9600 2760 (2560+d)) = 71722087529870 := by decide +kernel
-
-private theorem lprefix_9600_2760_256 :
-    (∑ d∈Finset.range 256,localSlice 9600 2760 d) = 217682385242560 := by
-  simpa only [Nat.zero_add] using lchunk_9600_2760_0
-
-private theorem lprefix_9600_2760_512 :
-    (∑ d∈Finset.range 512,localSlice 9600 2760 d) = 420135850857344 := by
-  exact sum_add (localSlice 9600 2760) 256 256 _ _ lprefix_9600_2760_256 lchunk_9600_2760_256
-
-private theorem lprefix_9600_2760_768 :
-    (∑ d∈Finset.range 768,localSlice 9600 2760 d) = 607929723280704 := by
-  exact sum_add (localSlice 9600 2760) 512 256 _ _ lprefix_9600_2760_512 lchunk_9600_2760_512
-
-private theorem lprefix_9600_2760_1024 :
-    (∑ d∈Finset.range 1024,localSlice 9600 2760 d) = 781629033981696 := by
-  exact sum_add (localSlice 9600 2760) 768 256 _ _ lprefix_9600_2760_768 lchunk_9600_2760_768
-
-private theorem lprefix_9600_2760_1280 :
-    (∑ d∈Finset.range 1280,localSlice 9600 2760 d) = 941794519462080 := by
-  exact sum_add (localSlice 9600 2760) 1024 256 _ _ lprefix_9600_2760_1024 lchunk_9600_2760_1024
-
-private theorem lprefix_9600_2760_1536 :
-    (∑ d∈Finset.range 1536,localSlice 9600 2760 d) = 1088982621256320 := by
-  exact sum_add (localSlice 9600 2760) 1280 256 _ _ lprefix_9600_2760_1280 lchunk_9600_2760_1280
-
-private theorem lprefix_9600_2760_1792 :
-    (∑ d∈Finset.range 1792,localSlice 9600 2760 d) = 1223745485931584 := by
-  exact sum_add (localSlice 9600 2760) 1536 256 _ _ lprefix_9600_2760_1536 lchunk_9600_2760_1536
-
-private theorem lprefix_9600_2760_2048 :
-    (∑ d∈Finset.range 2048,localSlice 9600 2760 d) = 1346630965087744 := by
-  exact sum_add (localSlice 9600 2760) 1792 256 _ _ lprefix_9600_2760_1792 lchunk_9600_2760_1792
-
-private theorem lprefix_9600_2760_2304 :
-    (∑ d∈Finset.range 2304,localSlice 9600 2760 d) = 1458182615357376 := by
-  exact sum_add (localSlice 9600 2760) 2048 256 _ _ lprefix_9600_2760_2048 lchunk_9600_2760_2048
-
-private theorem lprefix_9600_2760_2560 :
-    (∑ d∈Finset.range 2560,localSlice 9600 2760 d) = 1558939698405760 := by
-  exact sum_add (localSlice 9600 2760) 2304 256 _ _ lprefix_9600_2760_2304 lchunk_9600_2760_2304
-
-private theorem lprefix_9600_2760_2761 :
-    (∑ d∈Finset.range 2761,localSlice 9600 2760 d) = 1630661785935630 := by
-  exact sum_add (localSlice 9600 2760) 2560 201 _ _ lprefix_9600_2760_2560 lchunk_9600_2760_2560
-
-theorem local_9600_2760 : rankKerD 9600 2760=221360548340 ∧ localMoment 9600 2760=1630661785935630 :=
-  ⟨rank_9600_2760, lprefix_9600_2760_2761⟩
+private theorem rank_7000_3080 : rankKerD 7000 3080=122622568320 := by
+  rw [←B6401IntSmallCerts.rankKerDFast_eq]
+  decide +kernel
+private theorem lchunk_7000_3080_0 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (0+d)) = 100979704564160 := by decide +kernel
+private theorem lchunk_7000_3080_256 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (256+d)) = 91873451657664 := by decide +kernel
+private theorem lchunk_7000_3080_512 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (512+d)) = 83216400320960 := by decide +kernel
+private theorem lchunk_7000_3080_768 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (768+d)) = 75004255586752 := by decide +kernel
+private theorem lchunk_7000_3080_1024 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (1024+d)) = 67232722487744 := by decide +kernel
+private theorem lchunk_7000_3080_1280 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (1280+d)) = 59897506056640 := by decide +kernel
+private theorem lchunk_7000_3080_1536 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (1536+d)) = 52994311326144 := by decide +kernel
+private theorem lchunk_7000_3080_1792 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (1792+d)) = 46518843328960 := by decide +kernel
+private theorem lchunk_7000_3080_2048 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (2048+d)) = 40466807097792 := by decide +kernel
+private theorem lchunk_7000_3080_2304 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (2304+d)) = 34833907665344 := by decide +kernel
+private theorem lchunk_7000_3080_2560 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (2560+d)) = 29615850064320 := by decide +kernel
+private theorem lchunk_7000_3080_2816 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 (2816+d)) = 24808339327424 := by decide +kernel
+private theorem lchunk_7000_3080_3072 :
+    (∑ d∈Finset.range 9,localSlice 7000 3080 (3072+d)) = 745988456086 := by decide +kernel
+private theorem lprefix_7000_3080_256 :
+    (∑ d∈Finset.range 256,localSlice 7000 3080 d) = 100979704564160 := by
+  simpa only [Nat.zero_add] using lchunk_7000_3080_0
+private theorem lprefix_7000_3080_512 :
+    (∑ d∈Finset.range 512,localSlice 7000 3080 d) = 192853156221824 := by
+  exact sum_add (localSlice 7000 3080) 256 256 _ _ lprefix_7000_3080_256 lchunk_7000_3080_256
+private theorem lprefix_7000_3080_768 :
+    (∑ d∈Finset.range 768,localSlice 7000 3080 d) = 276069556542784 := by
+  exact sum_add (localSlice 7000 3080) 512 256 _ _ lprefix_7000_3080_512 lchunk_7000_3080_512
+private theorem lprefix_7000_3080_1024 :
+    (∑ d∈Finset.range 1024,localSlice 7000 3080 d) = 351073812129536 := by
+  exact sum_add (localSlice 7000 3080) 768 256 _ _ lprefix_7000_3080_768 lchunk_7000_3080_768
+private theorem lprefix_7000_3080_1280 :
+    (∑ d∈Finset.range 1280,localSlice 7000 3080 d) = 418306534617280 := by
+  exact sum_add (localSlice 7000 3080) 1024 256 _ _ lprefix_7000_3080_1024 lchunk_7000_3080_1024
+private theorem lprefix_7000_3080_1536 :
+    (∑ d∈Finset.range 1536,localSlice 7000 3080 d) = 478204040673920 := by
+  exact sum_add (localSlice 7000 3080) 1280 256 _ _ lprefix_7000_3080_1280 lchunk_7000_3080_1280
+private theorem lprefix_7000_3080_1792 :
+    (∑ d∈Finset.range 1792,localSlice 7000 3080 d) = 531198352000064 := by
+  exact sum_add (localSlice 7000 3080) 1536 256 _ _ lprefix_7000_3080_1536 lchunk_7000_3080_1536
+private theorem lprefix_7000_3080_2048 :
+    (∑ d∈Finset.range 2048,localSlice 7000 3080 d) = 577717195329024 := by
+  exact sum_add (localSlice 7000 3080) 1792 256 _ _ lprefix_7000_3080_1792 lchunk_7000_3080_1792
+private theorem lprefix_7000_3080_2304 :
+    (∑ d∈Finset.range 2304,localSlice 7000 3080 d) = 618184002426816 := by
+  exact sum_add (localSlice 7000 3080) 2048 256 _ _ lprefix_7000_3080_2048 lchunk_7000_3080_2048
+private theorem lprefix_7000_3080_2560 :
+    (∑ d∈Finset.range 2560,localSlice 7000 3080 d) = 653017910092160 := by
+  exact sum_add (localSlice 7000 3080) 2304 256 _ _ lprefix_7000_3080_2304 lchunk_7000_3080_2304
+private theorem lprefix_7000_3080_2816 :
+    (∑ d∈Finset.range 2816,localSlice 7000 3080 d) = 682633760156480 := by
+  exact sum_add (localSlice 7000 3080) 2560 256 _ _ lprefix_7000_3080_2560 lchunk_7000_3080_2560
+private theorem lprefix_7000_3080_3072 :
+    (∑ d∈Finset.range 3072,localSlice 7000 3080 d) = 707442099483904 := by
+  exact sum_add (localSlice 7000 3080) 2816 256 _ _ lprefix_7000_3080_2816 lchunk_7000_3080_2816
+private theorem lprefix_7000_3080_3081 :
+    (∑ d∈Finset.range 3081,localSlice 7000 3080 d) = 708188087939990 := by
+  exact sum_add (localSlice 7000 3080) 3072 9 _ _ lprefix_7000_3080_3072 lchunk_7000_3080_3072
+theorem local_7000_3080 : rankKerD 7000 3080=122622568320 ∧ localMoment 7000 3080=708188087939990 :=
+  ⟨rank_7000_3080, lprefix_7000_3080_3081⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

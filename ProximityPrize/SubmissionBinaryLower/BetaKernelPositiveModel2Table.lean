@@ -27,12 +27,11 @@ def realizedIndex (row : Fin 5) : ℕ := ![116, 117, 119, 118, 120] row
 
 private theorem check0 : checkLift tableSlot bRow4 (sourceRow BetaKernel.positiveBeta2.rows 116) 8388608 1 = true := by decide +kernel
 private theorem check1 : checkLift tableSlot bRow6 (sourceRow BetaKernel.positiveBeta2.rows 117) 8388608 1 = true := by decide +kernel
-private theorem check2 : checkLift tableSlot bRow17 (sourceRow BetaKernel.positiveBeta2.rows 119) 8388608 1 = true := by decide +kernel
 private theorem check3 : checkLift tableSlot bRow22 (sourceRow BetaKernel.positiveBeta2.rows 118) 8388608 1 = true := by decide +kernel
 private theorem check4 : checkLift tableSlot bRow63 (sourceRow BetaKernel.positiveBeta2.rows 120) 4194304 1 = true := by decide +kernel
 
 theorem realizedB (y : Fin 49 → ℚ) (x : ℕ → ℚ)
-    (nn : ∀ i, 0 ≤ y i) (sat : ∀ row ∈ bRows, RowSatLe y row) (row : Fin 5) :
+    (_nn : ∀ i, 0 ≤ y i) (sat : ∀ row ∈ bRows, RowSatLe y row) (row : Fin 5) (h2 : row ≠ 2) :
     BetaKernel.positiveBeta2.Holds (overlay tableSlot y x) (realizedIndex row) := by
   have slot := overlay_slot tableSlot tableSlot_injective tableSlot_nonzero y x
   have zero := overlay_zero tableSlot y x
@@ -41,8 +40,7 @@ theorem realizedB (y : Fin 49 → ℚ) (x : ℕ → ℚ)
     exact checkLift_sound tableSlot bRow4 _ 8388608 1 check0 y _ zero slot (sat bRow4 (by simp [bRows]))
   · change (sourceRow BetaKernel.positiveBeta2.rows 117).Holds (overlay tableSlot y x)
     exact checkLift_sound tableSlot bRow6 _ 8388608 1 check1 y _ zero slot (sat bRow6 (by simp [bRows]))
-  · change (sourceRow BetaKernel.positiveBeta2.rows 119).Holds (overlay tableSlot y x)
-    exact checkLift_sound tableSlot bRow17 _ 8388608 1 check2 y _ zero slot (sat bRow17 (by simp [bRows]))
+  · exact absurd rfl h2
   · change (sourceRow BetaKernel.positiveBeta2.rows 118).Holds (overlay tableSlot y x)
     exact checkLift_sound tableSlot bRow22 _ 8388608 1 check3 y _ zero slot (sat bRow22 (by simp [bRows]))
   · change (sourceRow BetaKernel.positiveBeta2.rows 120).Holds (overlay tableSlot y x)

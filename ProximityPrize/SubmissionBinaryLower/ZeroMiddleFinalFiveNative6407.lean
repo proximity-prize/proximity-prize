@@ -16,8 +16,8 @@ local notation "I" => BinaryIRSProfile.Index
 
 private theorem alphabet_to_model {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤65399) :
-    (ex1 f).card+2*(ex2 f).card+6*(three f).card≤65399 := by
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤73547) :
+    (ex1 f).card+2*(ex2 f).card+6*(three f).card≤73547 := by
   have h1 : (ex1 f).card=finiteOnes d.D := by
     have b : B6407BetaMarked.finiteOnes f=ex1 f := by simp only [B6407BetaMarked.finiteOnes,ex1,ite_true]
     exact (congrArg Finset.card (b.symm.trans (native_representative_marker_sites d).1.symm))
@@ -39,9 +39,27 @@ private theorem alphabet_to_model {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ 
   rw [h1,h2,h3]
   exact alphabet
 
+private theorem hi_gap_bound {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+    {z z₀ : K} {P P₀ : K[X]} {Az Az₀ : Finset I}
+    (d : NativeAt f z P Az) (d₀ : NativeAt f z₀ P₀ Az₀)
+    (cap : ∀ i, f.k i ≤ 3) (hhi : 11500 < G_val f.WF f.k Az₀) :
+    (5506639 : ℚ) ≤ (d.D.W_F : ℚ) + 4 * d.D.n0 + 2 * d.D.n1 := by
+  have hg : G_val d₀.D.W_F d₀.D.k d₀.D.Az = G_val f.WF f.k Az₀ := by
+    rw [d₀.weight, d₀.orders, d₀.fitSet]
+  rw [← hg, gap_native] at hhi
+  have hcard : 1482188 ≤ d₀.D.a0 + d₀.D.a1 + d₀.D.a2 + d₀.D.a3 := by
+    rw [d₀.D.a_sum_eq_card]; exact d₀.D.hAz_card
+  have hle := d₀.D.a_le_n
+  have hw : d₀.D.W_F = d.D.W_F := d₀.weight.trans d.weight.symm
+  have hn0 : d₀.D.n0 = d.D.n0 :=
+    (B6407GateOrdinary.same_counts d₀ cap).1.trans (B6407GateOrdinary.same_counts d cap).1.symm
+  have hn1 : d₀.D.n1 = d.D.n1 :=
+    (B6407GateOrdinary.same_counts d₀ cap).2.1.trans (B6407GateOrdinary.same_counts d cap).2.1.symm
+  have hZ : (5506639 : ℤ) ≤ (d.D.W_F : ℤ) + 4 * d.D.n0 + 2 * d.D.n1 := by omega
+  exact_mod_cast hZ
+
 /-- The clean zero-middle representative pays by the P64 hybrid ticket.
-Native Table 4A and the checked arithmetic sums exclude failure without
-a geometry coverage premise. -/
+Case-splits on whether some `z₀ ∈ S` has gap `> 11500` so each branch uses a single ticket. -/
 theorem payment_of_middle_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (geom : B6407SmallGateOrdinary.Geometry f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
@@ -50,28 +68,41 @@ theorem payment_of_middle_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     {z : K} (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤23699)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤65399)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤26394)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤73547)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) :
-    FamilyPayment u₀ u₁ q S P Az (available f-500000000*q-escapeReserve q-denominatorReserve q) := by
+    FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
   let a := nativeProfile d den.natDegree
   have k (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   have hi : f.WF≤5540540 := d.weight ▸ low.degreeHi
   have mzero := d.generic_middle_zero clean mid
-  by_cases pass13 : LowerPass false a
-  · exact plan13_payment hq f window mzero den red k hi (alphabet_to_model d k alphabet) S P Az native gap
-      (surplus_of_lower false hq f window d k den red pass13)
-  by_cases pass16 : LowerPass true a
-  · exact plan16_payment hq f window mzero den red k hi (alphabet_to_model d k alphabet) S P Az native gap
-      (surplus_of_lower true hq f window d k den red pass16)
-  obtain ⟨w,rem⟩ := remaining_of_middle_zero d window low s mid unpaid
   have phys : rationalize a=physicalProfile d.D := by
     simp only [rationalize,a,nativeProfile,physicalProfile,stable,exceptional,finiteOnes,Int.cast_natCast]
-  have one := fail13 a pass13
-  have two := fail16 a pass16
-  rw [phys] at one two
-  exact (impossible (physicalProfile d.D) w.point
-    (common_of_witness d low geom mid s w rem tangent alphabet) one two).elim
+  by_cases hhi : ∃ z₀ ∈ S, 11500 < G_val f.WF f.k (Az z₀)
+  · by_cases pass16 : LowerPass true a
+    · exact plan16_payment hq f window mzero den red k hi (alphabet_to_model d k alphabet) S P Az native gap
+        (surplus_of_lower true hq f window d k den red pass16)
+    · obtain ⟨z₀, hz₀, hgt⟩ := hhi
+      obtain ⟨d₀⟩ := native z₀ hz₀
+      obtain ⟨w, rem⟩ := remaining_of_middle_zero d window low s mid unpaid
+      have hgap : (5506639 : ℚ) ≤ (physicalProfile d.D).wf + 4 * (physicalProfile d.D).n0 + 2 * (physicalProfile d.D).n1 :=
+        hi_gap_bound d d₀ k hgt
+      have two := fail16 a pass16
+      rw [phys] at two
+      exact (impossible_hi (physicalProfile d.D) w.point
+        (common_of_witness d low geom mid s w rem tangent alphabet) hgap two).elim
+  · have gap13 : ∀ z' ∈ S, G_val f.WF f.k (Az z') ≤ 11500 := by
+      intro z' hz'
+      by_contra hlt
+      exact hhi ⟨z', hz', by omega⟩
+    by_cases pass13 : LowerPass false a
+    · exact plan13_payment hq f window mzero den red k hi (alphabet_to_model d k alphabet) S P Az native gap13
+        (surplus_of_lower false hq f window d k den red pass13)
+    · obtain ⟨w, rem⟩ := remaining_of_middle_zero d window low s mid unpaid
+      have one := fail13 a pass13
+      rw [phys] at one
+      exact (impossible_low (physicalProfile d.D) w.point
+        (common_of_witness d low geom mid s w rem tangent alphabet) one).elim
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive

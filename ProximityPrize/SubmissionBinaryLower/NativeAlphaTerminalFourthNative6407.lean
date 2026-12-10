@@ -104,7 +104,7 @@ private theorem easy_fourth_budget_nat {x : ℕ→ℚ} (rows : TerminalCompariso
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
     (b l n1 : ℕ) (degree : ℤ) (lCoord : x 3=(l:ℚ)) (n1Coord : x 5=(n1:ℚ))
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
-    (denCap : 2*(b:ℚ)≤2*(d:ℚ)-(cost:ℚ)+6*l-(n1:ℚ)-4*x 6)
+    (denCap : 2*(b:ℚ)≤2*(d:ℚ)-(cost:ℚ)+6*l-(n1:ℚ)-5*x 6)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*l) :
     (degree:ℚ)≤(31/32:ℚ)*(g:ℚ)-3*d-l := by
   have h := rows.easy_fourth_degree_budget links (b:ℤ) degree oddCap sLower
@@ -113,8 +113,8 @@ private theorem easy_fourth_budget_nat {x : ℕ→ℚ} (rows : TerminalCompariso
   simpa only [lCoord] using h
 
 private theorem fourth_den_cast (b l n1 n : ℕ) (d c : ℤ)
-    (h : 2*(b:ℤ)≤2*d-c+(6*(l:ℤ)-(n1:ℤ)-4*(n:ℤ))) :
-    2*(b:ℚ)≤2*(d:ℚ)-(c:ℚ)+6*(l:ℚ)-(n1:ℚ)-4*(n:ℚ) := by
+    (h : 2*(b:ℤ)≤2*d-c+(6*(l:ℤ)-(n1:ℤ)-5*(n:ℤ))) :
+    2*(b:ℚ)≤2*(d:ℚ)-(c:ℚ)+6*(l:ℚ)-(n1:ℚ)-5*(n:ℚ) := by
   have e := Int.cast_le (R:=ℚ).mpr h
   push_cast at e
   linarith only [e]
@@ -132,7 +132,7 @@ private theorem native_fourth_den_cap (data : A.TerminalData B r)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (cap : ∀ i,D.k i≤3) (localRows : TerminalFourthPlaceRows data) :
     2*((ratModel (ext (A.terminalV B))).denom.natDegree:ℚ)≤2*(spatialDegree (A.terminalD B):ℚ)-
-      (spatialDegree (terminalCost s p q r):ℚ)+6*((D.n0+D.n1:ℕ):ℚ)-(D.n1:ℚ)-4*(D.n3:ℚ) := by
+      (spatialDegree (terminalCost s p q r):ℚ)+6*((D.n0+D.n1:ℕ):ℚ)-(D.n1:ℚ)-5*(D.n3:ℚ) := by
   let v := ext (A.terminalV B)
   let u := ext (A.terminalD B)
   let c := ext (terminalCost s p q r)
@@ -150,8 +150,8 @@ private theorem native_fourth_den_cap (data : A.TerminalData B r)
   have low := sum_allowance_le D sites
   have one := sum_one_credit D sites so
   have tri := sum_three_credit D cap sites st
-  let bonus (z : L) := 6*squarePolarAllowance D z-orderOneCredit D z-4*alphaThreeCredit D z
-  have bonusCap : (∑ z∈sites,bonus z)≤6*l-(D.n1:ℤ)-4*(D.n3:ℤ) := by
+  let bonus (z : L) := 6*squarePolarAllowance D z-orderOneCredit D z-5*alphaThreeCredit D z
+  have bonusCap : (∑ z∈sites,bonus z)≤6*l-(D.n1:ℤ)-5*(D.n3:ℤ) := by
     simp only [bonus,Finset.sum_sub_distrib,←Finset.mul_sum,tri,one]
     linarith only [low]
   have den := terminal_den_degree_bound v u c sites sv su sc bonus _ bonusCap

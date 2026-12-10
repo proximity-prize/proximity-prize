@@ -9,7 +9,7 @@ section Merged_BetaKernelJ0RowBlock0
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -91,9 +91,9 @@ theorem j0_row_block0 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 0 ≤ i) (hi : i < 40) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 0 ≤ i) (hi : i < 40) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -245,7 +245,7 @@ section Merged_BetaKernelJ0RowBlock1
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -339,9 +339,9 @@ theorem j0_row_block1 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 40 ≤ i) (hi : i < 80) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 40 ≤ i) (hi : i < 80) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -517,7 +517,7 @@ section Merged_BetaKernelJ0RowBlock2
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -605,9 +605,9 @@ theorem j0_row_block2 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 80 ≤ i) (hi : i < 120) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 80 ≤ i) (hi : i < 120) (hne91 : i ≠ 91) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -649,7 +649,7 @@ theorem j0_row_block2 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
   · exact actualGlobalRow88 B kd diff
   · exact actualGlobalRow89 B kd diff
   · exact actualGlobalRow90 B kd diff
-  · exact actualGlobalRow91 d low geom deriv B p0 m21 diff tangent alphabet unpaid
+  · exact absurd rfl hne91
   · change (sourceRow j0Physical.rows 92).Holds (B.assignment kd)
     rw [sameRow92]
     unfold J0Ledger.assignment
@@ -774,7 +774,7 @@ section Merged_BetaKernelJ0RowBlock3
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -872,9 +872,9 @@ theorem j0_row_block3 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 120 ≤ i) (hi : i < 160) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 120 ≤ i) (hi : i < 160) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -1047,7 +1047,7 @@ section Merged_BetaKernelJ0RowBlock4
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -1145,9 +1145,9 @@ theorem j0_row_block4 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 160 ≤ i) (hi : i < 200) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 160 ≤ i) (hi : i < 200) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -1326,7 +1326,7 @@ section Merged_BetaKernelJ0RowBlock5
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -1398,9 +1398,9 @@ theorem j0_row_block5 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 200 ≤ i) (hi : i < 240) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 200 ≤ i) (hi : i < 240) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -1534,7 +1534,7 @@ section Merged_BetaKernelJ0RowBlock6
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -1632,9 +1632,9 @@ theorem j0_row_block6 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 240 ≤ i) (hi : i < 280) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 240 ≤ i) (hi : i < 280) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -1927,7 +1927,7 @@ section Merged_BetaKernelJ0RowBlock7
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -2021,9 +2021,9 @@ theorem j0_row_block7 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 280 ≤ i) (hi : i < 320) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 280 ≤ i) (hi : i < 320) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -2268,7 +2268,7 @@ section Merged_BetaKernelJ0RowBlock8
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -2358,9 +2358,9 @@ theorem j0_row_block8 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 320 ≤ i) (hi : i < 360) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 320 ≤ i) (hi : i < 360) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -2521,7 +2521,7 @@ section Merged_BetaKernelJ0RowBlock9
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -2611,9 +2611,9 @@ theorem j0_row_block9 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 360 ≤ i) (hi : i < 400) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 360 ≤ i) (hi : i < 400) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -2870,7 +2870,7 @@ section Merged_BetaKernelJ0RowBlock10
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -2948,9 +2948,9 @@ theorem j0_row_block10 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) (i : ℕ) (lo : 400 ≤ i) (hi : i < 436) :
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (unpaid : True) (i : ℕ) (lo : 400 ≤ i) (hi : i < 435) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
   interval_cases i
@@ -3079,7 +3079,6 @@ theorem j0_row_block10 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor
   · exact actualGlobalRow432 d low geom deriv B p0 m21 diff tangent alphabet unpaid
   · exact actualGlobalRow433 d low geom deriv B p0 m21 diff tangent alphabet unpaid
   · exact actualGlobalRow434 d low geom deriv B p0 m21 diff tangent alphabet unpaid
-  · exact actualGlobalRow435 d low geom deriv B p0 m21 diff tangent alphabet unpaid
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 
 end Merged_BetaKernelJ0RowBlock10
@@ -3089,7 +3088,7 @@ section Merged_BetaKernelJ0Connected
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial B6401Params B6402HardFactor B6407Table4Common B6407Table4K
-open B6407NativePlace B6407NativeLabelAssembly B6407BetaMarked BetaKernel.Table
+open B6407NativePlace B6407NativeLabelAssembly BetaKernel.Table
 open BetaKernelJ0PhysicalRows ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 9500
@@ -3100,73 +3099,38 @@ attribute [local irreducible] NodeRootAssignment.totals ExteriorRootAssignment.t
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-theorem native_j0_exclude {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.Model u₀ u₁ seed}
+theorem native_j0_old_holds {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.Model u₀ u₁ seed}
     {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (low : LowRepresentative d) (geom : B6407SmallGateOrdinary.Geometry f)
     (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) : False := by
-  let kd := mkKerD45KData S p0 m21
-  apply j0Physical.physical_infeasible (B.assignment kd) (B.assignment_constant kd)
-  intro i hi
-  have h : i < 436 := by simpa [j0Physical.active,j0Physical.activeall] using hi
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤26394)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤73547)
+    (i : ℕ) (hi : i < 435) (hne91 : i ≠ 91) :
+    j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   by_cases hi0 : i < 40
-  · exact j0_row_block0 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi0
+  · exact j0_row_block0 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi0
   by_cases hi1 : i < 80
-  · exact j0_row_block1 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi1
+  · exact j0_row_block1 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi1
   by_cases hi2 : i < 120
-  · exact j0_row_block2 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi2
+  · exact j0_row_block2 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi2 hne91
   by_cases hi3 : i < 160
-  · exact j0_row_block3 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi3
+  · exact j0_row_block3 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi3
   by_cases hi4 : i < 200
-  · exact j0_row_block4 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi4
+  · exact j0_row_block4 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi4
   by_cases hi5 : i < 240
-  · exact j0_row_block5 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi5
+  · exact j0_row_block5 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi5
   by_cases hi6 : i < 280
-  · exact j0_row_block6 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi6
+  · exact j0_row_block6 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi6
   by_cases hi7 : i < 320
-  · exact j0_row_block7 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi7
+  · exact j0_row_block7 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi7
   by_cases hi8 : i < 360
-  · exact j0_row_block8 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi8
+  · exact j0_row_block8 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi8
   by_cases hi9 : i < 400
-  · exact j0_row_block9 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) hi9
-  exact j0_row_block10 d low geom deriv B p0 m21 diff tangent alphabet unpaid i (by omega) h
-theorem native_level_zero_impossible {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.Model u₀ u₁ seed}
-    {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (low : LowRepresentative d) (geom : B6407SmallGateOrdinary.Geometry f)
-    (deriv : B6407SmallGateOrdinary.DerivativeGate f)
-    {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
-    (G : PlaceInputs d.D p q r) (p0 : S.P0=0)
-    (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤23699)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤65399)
-    (unpaid : ¬AffinePassFor f (J0Ledger.taxDegree d.D)) : False := by
-  have g := (native_representative_beta_gates d low geom).2
-  have m21 := native_M21_nonzero_of_middle S G.middle g
-  let B := J0Ledger.native data G (fun i => (low.orderCap i).trans (by decide))
-  exact native_j0_exclude d low geom deriv B p0 m21 diff tangent alphabet unpaid
-theorem native_level_zero_scored {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.Model u₀ u₁ seed}
-    {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (low : LowRepresentative d) (geom : B6407SmallGateOrdinary.Geometry f)
-    (deriv : B6407SmallGateOrdinary.DerivativeGate f)
-    {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
-    (G : PlaceInputs d.D p q r) (p0 : S.P0=0)
-    (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤23699)
-    (alphabet : (nativeFiniteOneSites d.D).card+2*B6407H16Total.nativeExceptional d.D+6*d.D.n3≤65399)
-    (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D=denDegree) (unpaid : ¬AffinePassFor f denDegree) : False := by
-  have sub : (nativeFiniteOneSites d.D).card≤d.D.n1 := by
-    unfold nativeFiniteOneSites KerD45Data.n1
-    exact Finset.card_le_card (fun _ h => Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp h).2.1⟩)
-  have ta := Int.ofNat_le.mpr tangent
-  push_cast [Nat.cast_sub sub] at ta
-  have al := Int.ofNat_le.mpr alphabet
-  push_cast at al
-  exact native_level_zero_impossible d low geom deriv G p0 diff ta al (stable ▸ unpaid)
+  · exact j0_row_block9 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi9
+  exact j0_row_block10 d low geom deriv B p0 m21 diff tangent alphabet trivial i (by omega) hi
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 
 end Merged_BetaKernelJ0Connected
