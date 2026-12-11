@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Z6970ExpandedAmbientCore
 import ProximityPrize.SubmissionLower.Z6970ExpandedCappedArithmetic
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxRecDepth 25000
 set_option maxHeartbeats 3500000

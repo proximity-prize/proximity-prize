@@ -1,13 +1,281 @@
-import ProximityPrize.SubmissionLower.Low48BentCycle
-import ProximityPrize.SubmissionLower.Low48BentSupport
-import ProximityPrize.SubmissionLower.R6960Low6960ActiveCycleBound
 import ProximityPrize.SubmissionLower.Low48BentCycleCap
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Low48BentSupport
+import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
+
+set_option Elab.async true
+-- merged module: R6960Low6960ActiveCycleBound
+section
+set_option Elab.async true
+
+set_option autoImplicit false
+set_option Elab.async true
+
+namespace Low6960ActiveCycle
+
+noncomputable section
+
+open Low48BentCycle (Family mixedDegree properCut cycleComparison divisorBound diagonalExponents)
+
+
+
+
+
+open P0_9_6_2_3 (cylinder_comparison)
+open K1_13 (Row)
+open K1_13_6 (GeoJets GeoField toGeneric intersectionIdeal cycleLength)
+open K1_13_6_2 (JetPoint GeoJets5)
+open K1_13_6_2_4 (Exponent Component DimLE OfDim LengthAt ambient_dim cylinder cylinder_injective
+  dim_le_after_section oldEmbedding pointIdeal sectionIdeal)
+open K1_13_6_2_4_1 (positiveDiagonal)
+open MvPolynomial
+open scoped BigOperators Pointwise
+
+open K1_13_6_2_4 (eval_surjective pointIdeal_injective point_component exists_coordinate_cut)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+
+end Low6960ActiveCycle
+
+end
+
+-- merged module: Low48BentCyclePrice
+section
+set_option Elab.async true
 
 -- merged module R6960Low6960ActiveCycleCaps
 section Merged_R6960Low6960ActiveCycleCaps
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Low49ActiveSupport
 section Merged_Low49ActiveSupport
@@ -138,7 +406,7 @@ end Merged_Low49ActiveSupport
 section Merged_R6960Low6960ActiveCycleCaps
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6960ActiveCycle
 noncomputable section
@@ -329,7 +597,7 @@ end Merged_R6960Low6960ActiveCycleCaps
 -- merged module Low48BentCyclePrice
 section Merged_Low48BentCyclePrice
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Low48BentCount
 section Merged_Low48BentCount
@@ -858,7 +1126,7 @@ end Merged_Low48BentPolarization
 section Merged_Low48BentCyclePrice
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low48BentCycle
 
@@ -931,3 +1199,5 @@ end Low48BentCycle
 end Merged_Low48BentCyclePrice
 
 end Merged_Low48BentCyclePrice
+
+end

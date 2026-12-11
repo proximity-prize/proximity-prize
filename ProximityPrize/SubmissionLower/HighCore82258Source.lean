@@ -1,15 +1,16 @@
 import ProximityPrize.SubmissionLower.FrontBranch3
 import ProximityPrize.SubmissionLower.ListProofA
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module GoldBranch3
 section Merged_GoldBranch3
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module FrontBranch5
 section Merged_FrontBranch5
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_5
@@ -496,14 +497,14 @@ end Merged_FrontBranch5
 
 -- merged module GoldBranch5
 section Merged_GoldBranch5
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 
 end Merged_GoldBranch5
 
 -- merged module GoldBranch3
 section Merged_GoldBranch3
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_3
@@ -521,11 +522,11 @@ end Merged_GoldBranch3
 -- merged module UpperBranch5
 section Merged_UpperBranch5
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module GoldBranch6
 section Merged_GoldBranch6
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_6
@@ -611,7 +612,7 @@ end Merged_GoldBranch6
 
 -- merged module GoldBranch6N4
 section Merged_GoldBranch6N4
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_6_4
@@ -1304,7 +1305,7 @@ end Merged_GoldBranch6N4
 
 -- merged module UpperBranch5
 section Merged_UpperBranch5
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_7_5
@@ -1392,7 +1393,7 @@ end Merged_UpperBranch5
 
 -- merged module GoldBranch6N8
 section Merged_GoldBranch6N8
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_6_2
@@ -2009,11 +2010,11 @@ end Merged_GoldBranch6N8
 -- merged module KoalaRectPoleBalance
 section Merged_KoalaRectPoleBalance
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module UpperBranch1
 section Merged_UpperBranch1
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_7_1
@@ -4190,7 +4191,7 @@ end Merged_UpperBranch1
 -- merged module KoalaRectPoleBalance
 section Merged_KoalaRectPoleBalance
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
@@ -4343,7 +4344,7 @@ end Merged_KoalaRectPoleBalance
 -- merged module KoalaRectCutoff
 section Merged_KoalaRectCutoff
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module KoalaRectPosition
 section Merged_KoalaRectPosition
@@ -4351,7 +4352,7 @@ section Merged_KoalaRectPosition
 -- merged module KoalaRectSource
 section Merged_KoalaRectSource
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KoalaRect
 noncomputable section
@@ -4609,7 +4610,7 @@ end Merged_KoalaRectCharge
 -- merged module KoalaRectPosition
 section Merged_KoalaRectPosition
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KoalaRect
 open Finset
@@ -4737,7 +4738,7 @@ section Merged_KoalaRectCutoff
 -- merged module KoalaRectQuotient
 section Merged_KoalaRectQuotient
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
@@ -4870,7 +4871,7 @@ end Merged_KoalaRectQuotient
 -- merged module KoalaRectCutoff
 section Merged_KoalaRectCutoff
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
@@ -4969,12 +4970,12 @@ end Merged_KoalaRectCutoff
 -- merged module KoalaRectRank
 section Merged_KoalaRectRank
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module KoalaRectPhysical
 section Merged_KoalaRectPhysical
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 set_option maxSynthPendingDepth 16
@@ -5138,7 +5139,7 @@ end Merged_KoalaRectPhysical
 -- merged module KoalaRectRank
 section Merged_KoalaRectRank
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
 
@@ -5276,11 +5277,11 @@ end Merged_KoalaRectRank
 -- merged module FrontCore82258Model
 section Merged_FrontCore82258Model
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module GoldBranch6N5
 section Merged_GoldBranch6N5
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_6_5
@@ -5644,7 +5645,7 @@ end Merged_GoldBranch6N5
 
 -- merged module UpperBranch7
 section Merged_UpperBranch7
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_7_7
@@ -5809,7 +5810,7 @@ end Merged_UpperBranch7
 
 -- merged module GoldBranch7
 section Merged_GoldBranch7
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_7
@@ -6031,7 +6032,7 @@ end Merged_GoldBranch7
 -- merged module HighCore82258Data
 section Merged_HighCore82258Data
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 
@@ -6162,7 +6163,7 @@ end Merged_HighCore82258Data
 -- merged module FrontCore82258Model
 section Merged_FrontCore82258Model
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 
@@ -6212,11 +6213,11 @@ end Merged_FrontCore82258Model
 -- merged module HighCore82258Source
 section Merged_HighCore82258Source
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module GoldBranch7N1
 section Merged_GoldBranch7N1
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_7_1
@@ -6313,7 +6314,7 @@ end Merged_GoldBranch7N1
 -- merged module HighCore82258Source
 section Merged_HighCore82258Source
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 

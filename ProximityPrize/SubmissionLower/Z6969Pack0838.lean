@@ -1,16 +1,16 @@
-import ProximityPrize.SubmissionLower.Z6970ExpandedRankBudget
-import ProximityPrize.SubmissionLower.Z6970H2307AllocWeight
-import ProximityPrize.SubmissionLower.Z6969Pack0837
-import ProximityPrize.SubmissionLower.Z6969Pack0836
 import ProximityPrize.SubmissionLower.AnchorNinth82190
 import ProximityPrize.SubmissionLower.Z6969Pack0832
+import ProximityPrize.SubmissionLower.Z6969Pack0836
+import ProximityPrize.SubmissionLower.Z6969Pack0837
+import ProximityPrize.SubmissionLower.Z6970ExpandedPivotContact
+import ProximityPrize.SubmissionLower.Z6970H2307AllocWeight
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- Source: ProximityPrize.SubmissionLower.Low6969SharedCycleFour
 section Z6969Source2292
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969SharedCycleFour
 noncomputable section
@@ -122,9 +122,9 @@ end Z6969Source2292
 -- Source: ProximityPrize.SubmissionLower.Low6969RetainedWitness
 section Z6969Source2293
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 namespace Low6969RetainedCut
 noncomputable section
 open KoalaRetainedCut (orderAt_off_quotient)
@@ -294,11 +294,11 @@ end Z6969Source2293
 -- Source: ProximityPrize.SubmissionLower.Low6969RetainedAssembly
 section Z6969Source2294
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6969SharedCycleLegacy
 section Merged_R6960Low6969SharedCycleLegacy
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969SharedCycleLegacy
 noncomputable section
@@ -457,7 +457,7 @@ end Merged_R6960Low6969SharedCycleLegacy
 -- merged module R6960Low6969SharedTally
 section Merged_R6960Low6969SharedTally
 
-set_option Elab.async false
+set_option Elab.async true
 namespace Low6969SharedTally
 noncomputable section
 
@@ -735,7 +735,7 @@ end Merged_R6960Low6969SharedTally
 section Merged_R6960Low6969RetainedGeometry
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 900000
 
 namespace Low6969RetainedCut
@@ -802,7 +802,7 @@ end Merged_R6960Low6969RetainedGeometry
 section Merged_R6960Low6969RetainedAssembly
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 900000
 namespace Low6969RetainedCut
 noncomputable section
@@ -876,7 +876,7 @@ end Z6969Source2294
 -- Source: ProximityPrize.SubmissionLower.Low6969AllocWeight
 section Z6969Source2295
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 /-! Low-side copy of `KoalaAllocationWeight` for the 69.61 box (142, 58, 15): full charge from index 56, denominator 374. -/
 

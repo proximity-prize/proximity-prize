@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
+import ProximityPrize.SubmissionLower.Opt6972MidPhase
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphMarks
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.HelperWeightCap
 open Polynomial Finset Module

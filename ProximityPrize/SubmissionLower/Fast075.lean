@@ -1,13 +1,14 @@
+import ProximityPrize.SubmissionLower.Fast068
+import ProximityPrize.SubmissionLower.Fast070
+import ProximityPrize.SubmissionLower.Fast071
 import ProximityPrize.SubmissionLower.Fast074
 import ProximityPrize.SubmissionLower.ListProofA
-import ProximityPrize.SubmissionLower.Fast068
-import ProximityPrize.SubmissionLower.Fast071
-import ProximityPrize.SubmissionLower.Fast070
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module PortLowBase
 section Merged_PortLowBase
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P0_9
@@ -650,7 +651,7 @@ end Merged_PortLowBase
 
 -- merged module Fast073
 section Merged_Fast073
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false
@@ -5881,7 +5882,7 @@ end Merged_Fast073
 
 -- merged module Fast075
 section Merged_Fast075
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false

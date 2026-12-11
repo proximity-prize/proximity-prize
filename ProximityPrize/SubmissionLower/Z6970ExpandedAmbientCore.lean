@@ -1,12 +1,13 @@
-import ProximityPrize.SubmissionLower.Z6970ExpandedCappedArithmetic
 import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Z6970ExpandedCappedArithmetic
+
+set_option Elab.async true
 
 -- merged module Z6970H2307Cofactor
 section Merged_Z6970H2307Cofactor
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2000000
 
 namespace Height2307Cofactor
@@ -148,7 +149,7 @@ end Merged_Z6970H2307Cofactor
 -- merged module Z6970ExpandedAmbientCore
 section Merged_Z6970ExpandedAmbientCore
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace ExpandedLayerBank6970

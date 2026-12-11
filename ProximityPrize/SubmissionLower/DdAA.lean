@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionLower.DdCP
 import Mathlib.Algebra.AffineMonoid.UniqueSums
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.DdCP
+
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Code.closeCodewordsRel→ oq,Finset→mD,Finset.card_image_of_injective→ oj,Finset.range→lJ,Fintype.card→n5,IsCoprime→lV,Nat.add→cy,Nat.div→nI,Nat.land→nX,Nat.mul→lI,Nat.shiftRight→nq,Nat.sub→c9
 set_option autoImplicit true

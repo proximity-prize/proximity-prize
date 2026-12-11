@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionLower.Low48BentCycle
-import ProximityPrize.SubmissionLower.Low48BentCyclePrice
 import Mathlib.Algebra.MvPolynomial.Coeff
+import ProximityPrize.SubmissionLower.Low48BentCycleCap
+import ProximityPrize.SubmissionLower.Low48BentCyclePrice
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Low49ActiveCount
 section Merged_Low49ActiveCount
@@ -401,7 +401,7 @@ end Merged_Low49ActiveVolume
 section Merged_R6960Low6960ActiveCyclePrice
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6960ActiveCycle
 noncomputable section

@@ -49,9 +49,10 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.DdCP
 import ProximityPrize.SubmissionLower.DdAA
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.DdCP
+
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2500000

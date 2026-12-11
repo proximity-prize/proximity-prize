@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.R6966ProofPadeCutoff
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PadeResidualBank
 open Polynomial Finset Module

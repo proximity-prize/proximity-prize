@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionLower.Fast055
-import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Fast056
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.RingHomShortcuts
+
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false
@@ -2662,14 +2663,14 @@ end
 section
 namespace K1_13_1_1
 set_option maxRecDepth 30000
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 end K1_13_1_1
 end
 section
 namespace K1_13_2_3_4
 open K1_13_2
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 50000
 set_option maxHeartbeats 0
 private def daTriple (x : ℤ) : ℤ :=

@@ -1,14 +1,14 @@
-import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
-import ProximityPrize.SubmissionLower.HighCore82258Source
-import ProximityPrize.SubmissionLower.Wide50EulerPrimaryBlock
 import Mathlib.Algebra.BigOperators.Intervals
+import ProximityPrize.SubmissionLower.HighCore82258Source
+import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
+import ProximityPrize.SubmissionLower.Wide50EulerPrimaryBlock
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module PrimaryTaperMoments
 section Merged_PrimaryTaperMoments
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 20000
 
@@ -186,7 +186,7 @@ end Merged_PrimaryTaperMoments
 -- merged module PrimaryTaperColumns
 section Merged_PrimaryTaperColumns
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 20000
 
@@ -564,7 +564,7 @@ end Merged_PrimaryTaperColumns
 
 -- merged module PrimaryTaperColumnData
 section Merged_PrimaryTaperColumnData
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 namespace TaperColumns
@@ -993,7 +993,7 @@ end Merged_PrimaryTaperColumnData
 -- merged module PrimaryTaperFamily
 section Merged_PrimaryTaperFamily
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2500000
 
@@ -1142,7 +1142,7 @@ end Merged_PrimaryTaperFamily
 -- merged module Wide50EulerPrimaryFamily
 section Merged_Wide50EulerPrimaryFamily
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2500000
 

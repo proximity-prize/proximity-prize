@@ -1,29 +1,29 @@
-import ProximityPrize.SubmissionLower.R6960Low6960SurfaceLinearFour
+import ProximityPrize.SubmissionLower.AnchorNinth82190
+import ProximityPrize.SubmissionLower.Fast066
+import ProximityPrize.SubmissionLower.Fat6966Defs
 import ProximityPrize.SubmissionLower.Final50Price
 import ProximityPrize.SubmissionLower.HighCore82258Source
-import ProximityPrize.SubmissionLower.AnchorNinth82190
-import ProximityPrize.SubmissionLower.R6960Anchor6966Local
 import ProximityPrize.SubmissionLower.Low50Euler2367JetDegree
-import ProximityPrize.SubmissionLower.Low6966Order
 import ProximityPrize.SubmissionLower.Low6966Retained
-import ProximityPrize.SubmissionLower.Fat6966Defs
-import ProximityPrize.SubmissionLower.RingHomShortcuts
-import ProximityPrize.SubmissionLower.Fast066
-import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.R6960Anchor6966Local
+import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
+import ProximityPrize.SubmissionLower.RingHomShortcuts
+import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
+
+set_option Elab.async true
 
 -- merged module Low6966Monotone
 section Merged_Low6966Monotone
 
-set_option Elab.async false
+set_option Elab.async true
 
 
 
 -- merged module R6960Low6966RetainedFees
 section Merged_R6960Low6966RetainedFees
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 16000
 namespace LowProfile6966
@@ -510,7 +510,7 @@ end Merged_R6960Low6966RetainedFees
 section Merged_R6960Low6966Width
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 18000
 
@@ -570,7 +570,7 @@ end Merged_R6960Low6966Width
 -- merged module R6960Low6966Prices
 section Merged_R6960Low6966Prices
 
-set_option Elab.async false
+set_option Elab.async true
 namespace Low6966Prices
 noncomputable section
 open P3 (I K node)
@@ -753,7 +753,7 @@ end Merged_R6960Low6966Prices
 
 -- merged module R6960Low6966Monotone
 section Merged_R6960Low6966Monotone
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6966Monotone
 open K1_13 (Shape InBox chart liftedChart mixed32 ceilDiv)
@@ -894,7 +894,7 @@ end Merged_Low6966Monotone
 -- merged module Fat6966Chart
 section Merged_Fat6966Chart
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1000000
 /-! Low-specific chart for the isolated-point bound: copy of `Fast056`/`Fast062` chart machinery
 with the new resultant box (367,443,000, 124,200,000). -/
@@ -1011,12 +1011,12 @@ end Merged_Fat6966Chart
 -- merged module Z6969Pack0832
 section Merged_Z6969Pack0832
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- Source: ProximityPrize.SubmissionLower.Low6969Primary
 section Z6969Source2261
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 12000
 
 namespace Research6969.Low6969Primary
@@ -1056,14 +1056,14 @@ end Z6969Source2261
 -- Source: ProximityPrize.SubmissionLower.Low6969Order
 section Z6969Source2262
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 section Merged_Low6969Order
 
 -- merged module R6960Low6966Profile
 section Merged_R6960Low6966Profile
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace LowProfile6969
 open P3 (I K node)
@@ -1089,7 +1089,7 @@ end Merged_R6960Low6966Profile
 
 -- merged module R6960Low6969Order
 section Merged_R6960Low6969Order
-set_option Elab.async false
+set_option Elab.async true
 namespace Low6969Order
 noncomputable section
 open K1_13 (Geom Row shape InBox Contact)
@@ -1615,12 +1615,12 @@ end Z6969Source2262
 -- Source: ProximityPrize.SubmissionLower.Low6969Retained
 section Z6969Source2263
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6969Retained
 section Merged_R6960Low6969Retained
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2400000
 
@@ -1661,7 +1661,7 @@ end Z6969Source2263
 -- Source: ProximityPrize.SubmissionLower.Low6969Inventory
 section Z6969Source2268
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 18000
@@ -1675,7 +1675,7 @@ open Final50Price (ActiveFits)
 open Final50GeoCover (activeDegree activeFits_iff)
 open K1_13_1 (coeff_flatten anchorLead_term index_bounds)
 open scoped BigOperators Polynomial Classical
-abbrev anchorCutoff : ℕ := 107*agreement-1+60+2331
+abbrev anchorCutoff : ℕ := 107*agreement-1+60
 def fullCap (top : ℕ) : Shape := ⟨143, 60, top⟩
 def Fits (top : ℕ) {n : ℕ} (a : Fin n → Shape) : Prop :=
   (∀ i, K1_13_8.Valid (a i)) ∧ (∑ i, (a i).b) ≤ 143 ∧ (∑ i, (a i).j) ≤ 60 ∧
@@ -1822,12 +1822,12 @@ end Z6969Source2268
 -- Source: ProximityPrize.SubmissionLower.Low6969FatDefs
 section Z6969Source2269
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6969FatDefs
 section Merged_R6960Low6969FatDefs
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969Fat
 noncomputable section

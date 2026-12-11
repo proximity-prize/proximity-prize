@@ -1,20 +1,21 @@
-import ProximityPrize.SubmissionLower.R6960ChartIntegrality
-import ProximityPrize.SubmissionLower.R6966ProofFarChart
 import Mathlib.Algebra.Field.Subfield.Basic
-import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
 import Mathlib.RingTheory.Localization.Integral
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.R6960ChartIntegrality
+import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
+import ProximityPrize.SubmissionLower.R6966ProofFarChart
+
+set_option Elab.async true
 
 -- merged module R6960MarkedMatrixNorm
 section Merged_R6960MarkedMatrixNorm
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960ChartTraceTests
 section Merged_R6960ChartTraceTests
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.ChartTraceTests
 
 open Algebra Submodule
@@ -73,7 +74,7 @@ end Merged_R6960ChartTraceTests
 
 -- merged module R6960MonicChartProbes
 section Merged_R6960MonicChartProbes
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 4200000
 set_option backward.isDefEq.respectTransparency.types false
@@ -267,7 +268,7 @@ end Merged_R6960MonicChartProbes
 -- merged module R6960MarkedScalarAxis
 section Merged_R6960MarkedScalarAxis
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1300000
@@ -383,7 +384,7 @@ end Merged_R6960MarkedScalarAxis
 section Merged_R6960MarkedMatrixNorm
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
@@ -514,12 +515,12 @@ end Merged_R6960MarkedMatrixNorm
 -- merged module R6960ChartGlobalTests
 section Merged_R6960ChartGlobalTests
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960ChartOverlapTests
 section Merged_R6960ChartOverlapTests
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.ChartOverlapTests
 open MonicFourChartDescent MonicChart ChartSections Polynomial Algebra Submodule
@@ -663,7 +664,7 @@ end Merged_R6960ChartOverlapTests
 -- merged module R6960ChartGlobalTests
 section Merged_R6960ChartGlobalTests
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.ChartGlobalTests
 open MonicChart MonicFourChartDescent ChartSections ChartOverlapTests Algebra

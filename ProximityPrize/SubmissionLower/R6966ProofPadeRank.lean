@@ -1,13 +1,13 @@
-import ProximityPrize.SubmissionLower.R6966ProofTerminalProjection
 import Mathlib.Algebra.Polynomial.Taylor
-import ProximityPrize.SubmissionLower.R6966ProofPadeCoverage
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Tactic
+import ProximityPrize.SubmissionLower.R6966ProofPadeCoverage
+import ProximityPrize.SubmissionLower.R6966ProofTerminalProjection
 
 section ZMerged_R6966ProofPadeJetOrder
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PadeJetOrder
 open Polynomial Finset Ideal
@@ -157,7 +157,7 @@ end Research6966.PadeJetOrder
 end ZMerged_R6966ProofPadeJetOrder
 
 section ZMerged_R6966ProofPadePowers
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.Pade
 open Polynomial Finset
@@ -394,7 +394,7 @@ end Research6966.Pade
 end ZMerged_R6966ProofPadePowers
 
 section ZMerged_R6966ProofPadeRank
-set_option Elab.async false
+set_option Elab.async true
 
 set_option maxHeartbeats 1200000
 set_option maxSynthPendingDepth 12

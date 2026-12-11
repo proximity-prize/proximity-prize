@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
-import ProximityPrize.SubmissionLower.PortHighFinish
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+import ProximityPrize.SubmissionLower.PortHighFinish
+import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.NativeGraphMarks
 open Polynomial Finset

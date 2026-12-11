@@ -1,11 +1,12 @@
-import ProximityPrize.SubmissionLower.R6966ProofPhysicalChartAtMark
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphMarks
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.R6966ProofPhysicalChartAtMark
+
+set_option Elab.async true
 
 -- merged module R6966ProofCRTChartSpecialization
 section Merged_R6966ProofCRTChartSpecialization
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.CRTChartSpecialization
 open Finset Polynomial
@@ -124,7 +125,7 @@ end Merged_R6966ProofCRTChartSpecialization
 -- merged module R6966ProofPhysicalSeparant
 section Merged_R6966ProofPhysicalSeparant
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PhysicalSeparant
 open Polynomial

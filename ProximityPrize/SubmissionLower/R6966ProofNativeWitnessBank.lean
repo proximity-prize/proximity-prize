@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.R6966ProofHelperWeightCap
 import ProximityPrize.SubmissionLower.Z6969Pack0096
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.NativeWitnessBank
 open Polynomial Finset Module

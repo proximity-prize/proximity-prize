@@ -1,13 +1,13 @@
-import ProximityPrize.SubmissionLower.R6960QuadraticProjection
 import Mathlib.RingTheory.AdjoinRoot
 import ArkLib.Data.Polynomial.FractionFieldResultant
+import ProximityPrize.SubmissionLower.R6960QuadraticProjection
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960BranchCollisions
 section Merged_R6960BranchCollisions
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 namespace Lower6960.BranchCollisions
 open Polynomial Finset
@@ -194,7 +194,7 @@ end Merged_R6960BranchCollisions
 -- merged module R6960MarkedRoot
 section Merged_R6960MarkedRoot
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.MarkedRoot
 open Polynomial Finset
 open scoped Polynomial

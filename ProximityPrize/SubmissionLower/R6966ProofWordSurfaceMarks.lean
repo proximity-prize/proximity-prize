@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.R6966ProofWordSurfaceInterpolation
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofWordSurfaceCount
 section Merged_R6966ProofWordSurfaceCount

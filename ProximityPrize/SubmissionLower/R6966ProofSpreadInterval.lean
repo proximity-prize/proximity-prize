@@ -1,12 +1,13 @@
-import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
+import ProximityPrize.SubmissionLower.Opt6972MidPhase
 import ProximityPrize.SubmissionLower.R6966ProofNativeWitnessBank
 import ProximityPrize.SubmissionLower.R6966ProofPadeCutoff
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module R6966ProofHelperWindowNative
 section Merged_R6966ProofHelperWindowNative
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.HelperWindowNative
 open Polynomial Finset
@@ -163,7 +164,7 @@ end Merged_R6966ProofHelperWindowNative
 -- merged module R6966ProofSpreadGain
 section Merged_R6966ProofSpreadGain
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofSpreadStrip
 section Merged_R6966ProofSpreadStrip
@@ -613,7 +614,7 @@ end Merged_R6966ProofSpreadGain
 -- merged module R6966ProofSpreadWindow
 section Merged_R6966ProofSpreadWindow
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.SpreadWindow
 open Finset
@@ -796,7 +797,7 @@ end Merged_R6966ProofSpreadWindow
 -- merged module R6966ProofSpreadBucket
 section Merged_R6966ProofSpreadBucket
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.SpreadBucket
 open Finset
@@ -924,7 +925,7 @@ end Merged_R6966ProofSpreadBucket
 -- merged module R6966ProofSpreadInterval
 section Merged_R6966ProofSpreadInterval
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.SpreadInterval
 open Finset

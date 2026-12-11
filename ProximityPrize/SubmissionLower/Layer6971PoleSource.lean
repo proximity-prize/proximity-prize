@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Fast050
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Koala6971.PoleSource
 noncomputable section

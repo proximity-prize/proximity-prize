@@ -1,11 +1,12 @@
-import ProximityPrize.SubmissionLower.Z6970ExpandedRankBudget
 import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Z6970ExpandedPivotContact
+
+set_option Elab.async true
 
 -- merged module Z6970ExpandedColumns
 section Merged_Z6970ExpandedColumns
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 20000
 set_option maxHeartbeats 3000000
 
@@ -364,7 +365,7 @@ end Merged_Z6970ExpandedColumns
 -- merged module Z6970ExpandedCappedArithmetic
 section Merged_Z6970ExpandedCappedArithmetic
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 25000
 
 namespace Low6969GateCell

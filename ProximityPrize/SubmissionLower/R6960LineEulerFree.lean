@@ -15,7 +15,7 @@ import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Localization.Module
 
 section ZMerged_R6960LineEulerPolynomial
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 3500000
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -84,7 +84,7 @@ end Lower6960.LineEuler
 end ZMerged_R6960LineEulerPolynomial
 
 section ZMerged_R6960LineEulerComparison
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 3400000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.LineEuler
@@ -154,11 +154,11 @@ end Lower6960.LineEuler
 end ZMerged_R6960LineEulerComparison
 
 section ZMerged_R6960LineEulerFree
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960LineEulerCharts
 section Merged_R6960LineEulerCharts
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 3400000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.LineEuler
@@ -314,7 +314,7 @@ end Merged_R6960LineEulerCharts
 
 -- merged module R6960LineEulerTransition
 section Merged_R6960LineEulerTransition
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4300000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.LineEuler
@@ -409,7 +409,7 @@ end Merged_R6960LineEulerTransition
 
 -- merged module R6960LineEuler
 section Merged_R6960LineEuler
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4400000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.LineEuler
@@ -498,7 +498,7 @@ end Merged_R6960LineEuler
 
 -- merged module R6960LineEulerNormalization
 section Merged_R6960LineEulerNormalization
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 5200000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.LineEuler
@@ -662,7 +662,7 @@ end Merged_R6960LineEulerNormalization
 
 -- merged module R6960LineEulerFree
 section Merged_R6960LineEulerFree
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 4700000
 set_option backward.isDefEq.respectTransparency.types false

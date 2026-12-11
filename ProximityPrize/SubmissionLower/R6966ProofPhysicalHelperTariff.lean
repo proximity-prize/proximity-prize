@@ -1,17 +1,17 @@
-import ProximityPrize.SubmissionLower.R6966ProofPhysicalChartAtMark
-import ProximityPrize.SubmissionLower.R6966ProofNativeWitnessBank
+import Mathlib.Algebra.MvPolynomial.Nilpotent
 import ProximityPrize.SubmissionLower.R6966ProofFixedNodeRows
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional
-import Mathlib.Algebra.MvPolynomial.Nilpotent
+import ProximityPrize.SubmissionLower.R6966ProofNativeWitnessBank
+import ProximityPrize.SubmissionLower.R6966ProofPhysicalChartAtMark
 import ProximityPrize.SubmissionLower.R6966ProofPhysicalSeparant
 
 section ZMerged_R6966ProofFixedNodeTariff
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofIntegralGraphModels
 section Merged_R6966ProofIntegralGraphModels
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.IntegralGraphModels
 open Polynomial Finset
@@ -113,7 +113,7 @@ end Merged_R6966ProofIntegralGraphModels
 -- merged module R6966ProofFixedNodeTariff
 section Merged_R6966ProofFixedNodeTariff
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.FixedNodeTariff
 open Polynomial Finset Module WordSurfaceMarks
@@ -188,7 +188,7 @@ end Merged_R6966ProofFixedNodeTariff
 end ZMerged_R6966ProofFixedNodeTariff
 
 section ZMerged_R6966ProofPhysicalOriginal
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PhysicalOriginal
 open Polynomial Finset Module
@@ -331,12 +331,12 @@ end Research6966.PhysicalOriginal
 end ZMerged_R6966ProofPhysicalOriginal
 
 section ZMerged_R6966ProofPhysicalHelperTariff
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofPhysicalMonitor
 section Merged_R6966ProofPhysicalMonitor
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PhysicalMonitor
 open Polynomial Finset
@@ -475,7 +475,7 @@ end Merged_R6966ProofPhysicalMonitor
 -- merged module R6966ProofPhysicalHelperTariff
 section Merged_R6966ProofPhysicalHelperTariff
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PhysicalHelperTariff
 open Polynomial Finset

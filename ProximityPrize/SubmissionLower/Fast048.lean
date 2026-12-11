@@ -24,7 +24,8 @@ import Mathlib.RingTheory.RingHom.Unramified
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
-set_option Elab.async false
+
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_5

@@ -1,11 +1,10 @@
-import ProximityPrize.SubmissionLower.Opt6972MidPhase
 import ProximityPrize.SubmissionLower.MiscMomFast
-import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
-import ProximityPrize.SubmissionLower.R6960PrefixReceipt
+import ProximityPrize.SubmissionLower.Opt6972MidPhase
 import ProximityPrize.SubmissionLower.R6960ExceptionalStage
+import ProximityPrize.SubmissionLower.R6960PrefixReceipt
 
 section ZMerged_R6960RescueSourceReceipt5
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 
@@ -202,12 +201,12 @@ end Lower6960.RescueSource
 end ZMerged_R6960RescueSourceReceipt5
 
 section ZMerged_R6960RescueSourceReceipt7
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RescueSourceLargest
 section Merged_R6960RescueSourceLargest
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 
@@ -256,7 +255,7 @@ end Merged_R6960RescueSourceLargest
 -- merged module R6960RescueSourceReceipt7
 section Merged_R6960RescueSourceReceipt7
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 
@@ -346,7 +345,7 @@ end Merged_R6960RescueSourceReceipt7
 end ZMerged_R6960RescueSourceReceipt7
 
 section ZMerged_R6960RescueSourceReceipt6
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 
@@ -456,7 +455,7 @@ end Lower6960.RescueSource
 end ZMerged_R6960RescueSourceReceipt6
 
 section ZMerged_R6960RescueSourceReceipt4
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 
@@ -656,7 +655,7 @@ end Lower6960.RescueSource
 end ZMerged_R6960RescueSourceReceipt4
 
 section ZMerged_R6960RescueSourceReceipt3
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 
@@ -940,12 +939,12 @@ end Lower6960.RescueSource
 end ZMerged_R6960RescueSourceReceipt3
 
 section ZMerged_R6960RescueGeometryBills
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RescueSource6960
 section Merged_R6960RescueSource6960
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 
@@ -1001,7 +1000,7 @@ end Merged_R6960RescueSource6960
 -- merged module R6960RescueSourceException
 section Merged_R6960RescueSourceException
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 18000
 
@@ -1056,7 +1055,7 @@ end Merged_R6960RescueSourceException
 -- merged module R6960RescueGeometry
 section Merged_R6960RescueGeometry
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 18000
 namespace Lower6960.RescueGeometry
@@ -1240,7 +1239,7 @@ end Merged_R6960RescueGeometry
 -- merged module R6960RescueGeometryHistory
 section Merged_R6960RescueGeometryHistory
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 18000
 namespace Lower6960.RescueGeometry
@@ -1384,7 +1383,7 @@ end Merged_R6960RescueGeometryHistory
 -- merged module R6960RescueGeometryCuts
 section Merged_R6960RescueGeometryCuts
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -1628,7 +1627,7 @@ end Merged_R6960RescueGeometryCuts
 -- merged module R6960RescueGeometryBills
 section Merged_R6960RescueGeometryBills
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 18000
 namespace Lower6960.RescueGeometry

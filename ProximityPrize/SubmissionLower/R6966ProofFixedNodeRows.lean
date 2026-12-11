@@ -1,8 +1,8 @@
+import ProximityPrize.SubmissionLower.R6966ProofAffineODE
 import ProximityPrize.SubmissionLower.R6966ProofGenericPhysicalCentre
 import ProximityPrize.SubmissionLower.R6966ProofWordUnconstrainedPrice
-import ProximityPrize.SubmissionLower.R6966ProofAffineODE
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.FixedNodeRows
 open Polynomial Finset Module

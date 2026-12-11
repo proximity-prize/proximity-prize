@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.Z6970PlateauFastPath
 
 section Pack_Z6970PlateauNatRows000
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 0
 set_option maxRecDepth 30000
 
@@ -28,7 +28,7 @@ end Pack_Z6970PlateauNatRows000
 
 section Pack_Z6970PlateauNatRows005
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 0
 set_option maxRecDepth 30000
 
@@ -54,7 +54,7 @@ end Pack_Z6970PlateauNatRows005
 
 section Pack_Z6970PlateauNatRows010
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 0
 set_option maxRecDepth 30000
 
@@ -80,7 +80,7 @@ end Pack_Z6970PlateauNatRows010
 
 section Pack_Z6970PlateauNatRows015
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 0
 set_option maxRecDepth 30000
 
@@ -106,7 +106,7 @@ end Pack_Z6970PlateauNatRows015
 
 section Pack_Z6970PlateauNatRows020
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 0
 set_option maxRecDepth 30000
 
@@ -132,7 +132,7 @@ end Pack_Z6970PlateauNatRows020
 
 section Pack_Z6970PlateauNatRows025
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 0
 set_option maxRecDepth 30000
 

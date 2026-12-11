@@ -1,15 +1,15 @@
-import ProximityPrize.SubmissionLower.Final50Price
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.LinearAlgebra.Matrix.ToLin
-import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import ProximityPrize.SubmissionLower.Final50Price
+import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import ProximityPrize.SubmissionLower.R6960ChartIntegrality
 
 section ZMerged_R6960ChartImage
-set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.ChartImage
 open Polynomial MonicChart
 open scoped Polynomial BigOperators
@@ -84,14 +84,14 @@ end
 end ZMerged_R6960ChartImage
 
 section ZMerged_R6960RetainedCrossingLift
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RetainedLineRestriction
 section Merged_R6960RetainedLineRestriction
 
 -- merged module R6960MonicChartLaurent
 section Merged_R6960MonicChartLaurent
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 4500000
 set_option backward.isDefEq.respectTransparency.types false
@@ -379,7 +379,7 @@ end Merged_R6960MonicChartLaurent
 
 -- merged module R6960MonicScalarCorrection
 section Merged_R6960MonicScalarCorrection
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3600000
 set_option backward.isDefEq.respectTransparency.types false
@@ -448,7 +448,7 @@ end Merged_R6960MonicScalarCorrection
 -- merged module R6960RetainedChartGluing
 section Merged_R6960RetainedChartGluing
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedChartGluing
 open ChartSections (Chart)
@@ -549,7 +549,7 @@ end Merged_R6960RetainedChartGluing
 -- merged module R6960RetainedLineRestriction
 section Merged_R6960RetainedLineRestriction
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedLineRestriction
 open MonicFourChartDescent ChartSections MonicChart RetainedChartGluing
@@ -634,7 +634,7 @@ section Merged_R6960RetainedCrossingLift
 -- merged module R6960TwoRulings
 section Merged_R6960TwoRulings
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.TwoRulings
 open Polynomial
 open scoped Polynomial
@@ -731,7 +731,7 @@ end Merged_R6960TwoRulings
 section Merged_R6960RetainedRestrictionTorus
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedRestrictionTorus
 open K1_14 (L)
@@ -879,7 +879,7 @@ end Merged_R6960RetainedRestrictionTorus
 -- merged module R6960RetainedCrossingLift
 section Merged_R6960RetainedCrossingLift
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2100000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedRestrictionTorus

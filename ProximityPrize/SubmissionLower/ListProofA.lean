@@ -1,14 +1,14 @@
 import ProximityPrize.SubmissionLower.Fast068
 import ProximityPrize.SubmissionLower.Fast074
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module PortHighBase
 section Merged_PortHighBase
 
 -- merged module PortBase
 section Merged_PortBase
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option maxRecDepth 12000
@@ -129,7 +129,7 @@ end Merged_PortBase
 
 -- merged module PortHighBase
 section Merged_PortHighBase
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P0_10
@@ -885,7 +885,7 @@ end Merged_PortHighBase
 
 -- merged module ListProofA
 section Merged_ListProofA
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace CJ0

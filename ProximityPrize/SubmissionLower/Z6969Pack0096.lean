@@ -1,13 +1,13 @@
+import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional
 import ProximityPrize.SubmissionLower.R6966ProofPadeRawField
-import ProximityPrize.SubmissionLower.HighCore82258Source
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofNativeProjectedWitness
 section Merged_R6966ProofNativeProjectedWitness
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.NativeProjectedWitness
 open Polynomial Finset

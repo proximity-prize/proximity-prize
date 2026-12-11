@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionLower.Fast077
 import ProximityPrize.SubmissionLower.Fast075
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.PortHighFinish
+
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P0_9_6

@@ -12,7 +12,7 @@ import Mathlib.RingTheory.Trace.Quotient
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 
 section ZMerged_R6960CollisionTameSmith
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 5100000
 set_option backward.isDefEq.respectTransparency.types false
@@ -166,12 +166,12 @@ end Lower6960.CollisionTame
 end ZMerged_R6960CollisionTameSmith
 
 section ZMerged_R6960CollisionTameBranch
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960TraceSpecialization
 section Merged_R6960TraceSpecialization
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.TraceSpecialization
 open LinearMap
 variable {K A : Type*} [Field K] [CommRing A] [Algebra K A] [FiniteDimensional K A]
@@ -256,7 +256,7 @@ end Merged_R6960TraceSpecialization
 -- merged module R6960TameTrace
 section Merged_R6960TameTrace
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.TameTrace
 open Algebra
 variable {A B K C : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
@@ -305,7 +305,7 @@ end Merged_R6960TameTrace
 
 -- merged module R6960CollisionTameOrder
 section Merged_R6960CollisionTameOrder
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 5100000
 set_option backward.isDefEq.respectTransparency.types false
@@ -442,7 +442,7 @@ end Merged_R6960CollisionTameOrder
 
 -- merged module R6960CollisionTameBranch
 section Merged_R6960CollisionTameBranch
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 17000
 set_option maxHeartbeats 4700000
 set_option backward.isDefEq.respectTransparency.types false

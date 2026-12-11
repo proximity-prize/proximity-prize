@@ -1,7 +1,5 @@
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.StandardMonomials
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
-import ProximityPrize.SubmissionLower.Fast029
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic
@@ -27,12 +25,14 @@ import Mathlib.RingTheory.KrullDimension.LocalRing
 import Mathlib.RingTheory.RingHom.Unramified
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
+import ProximityPrize.SubmissionLower.Fast029
+import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module FiltrationLift
 section Merged_FiltrationLift
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false
@@ -110,7 +110,7 @@ end Merged_FiltrationLift
 
 -- merged module Numeric5Defs
 section Merged_Numeric5Defs
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace CJ6_8
@@ -131,7 +131,7 @@ end Merged_Numeric5Defs
 
 -- merged module Numeric5Certificate
 section Merged_Numeric5Certificate
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_2_3_5
@@ -158,7 +158,7 @@ end Merged_Numeric5Certificate
 
 -- merged module Pack_K1_14_2_2Split
 section Merged_Pack_K1_14_2_2Split
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
@@ -178,7 +178,7 @@ end Merged_Pack_K1_14_2_2Split
 
 -- merged module Pack_K1_14_2_2_4Split
 section Merged_Pack_K1_14_2_2_4Split
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
@@ -300,7 +300,7 @@ end Merged_Pack_K1_14_2_2_4Split
 
 -- merged module Pack_K1_14_3_2_5_3Proof
 section Merged_Pack_K1_14_3_2_5_3Proof
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false
@@ -319,7 +319,7 @@ end Merged_Pack_K1_14_3_2_5_3Proof
 
 -- merged module Fast049
 section Merged_Fast049
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_2_3_5

@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.R6966ProofWordSurfacePrice
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.Bidegree
+import ProximityPrize.SubmissionLower.R6966ProofWordSurfacePrice
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.WordUnconstrainedPrice
 open Finset Module MvPolynomial WordSurfaceJets WordSurfaceInterpolation WordSurfaceMarks

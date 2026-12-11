@@ -1,26 +1,26 @@
-import ProximityPrize.SubmissionLower.Final50Price
 import Mathlib.FieldTheory.KummerPolynomial
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.Algebra.Polynomial.Expand
-import ProximityPrize.SubmissionLower.R6960QuadraticProjection
 import Mathlib.FieldTheory.Perfect
 import Mathlib.RingTheory.Localization.NumDen
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.RingTheory.Etale.Field
-import ProximityPrize.SubmissionLower.R6960MonicChartActual
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.Data.Finsupp.Basic
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finset.Union
+import ProximityPrize.SubmissionLower.Final50Price
+import ProximityPrize.SubmissionLower.R6960MonicChartActual
+import ProximityPrize.SubmissionLower.R6960QuadraticProjection
 import ProximityPrize.SubmissionLower.R6960RetainedCompressionDiscriminant
 
 section ZMerged_R6960MonicChartFrobenius
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960FrobeniusConstants
 section Merged_R6960FrobeniusConstants
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.FrobeniusConstants
 open Polynomial Algebra
 open scoped Differential Polynomial
@@ -82,7 +82,7 @@ end Merged_R6960FrobeniusConstants
 -- merged module R6960PlaneConstants
 section Merged_R6960PlaneConstants
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.PlaneConstants
 open Polynomial
 open scoped Polynomial
@@ -217,7 +217,7 @@ end Merged_R6960PlaneConstants
 -- merged module R6960ChartDerivations
 section Merged_R6960ChartDerivations
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.ChartDerivations
 open Polynomial Algebra TrivSqZeroExt
 open scoped Polynomial
@@ -336,7 +336,7 @@ end Merged_R6960ChartDerivations
 -- merged module R6960MonicChartPlane
 section Merged_R6960MonicChartPlane
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 2600000
 
@@ -457,7 +457,7 @@ end Merged_R6960MonicChartPlane
 
 -- merged module R6960MonicChartDerivationRings
 section Merged_R6960MonicChartDerivationRings
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2900000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MonicChart
@@ -573,7 +573,7 @@ end Merged_R6960MonicChartDerivationRings
 
 -- merged module R6960MonicChartFrobenius
 section Merged_R6960MonicChartFrobenius
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3700000
 set_option backward.isDefEq.respectTransparency.types false
@@ -684,7 +684,7 @@ end Merged_R6960MonicChartFrobenius
 end ZMerged_R6960MonicChartFrobenius
 
 section ZMerged_R6966ProofFarChart
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960MonicFourChartDescent
 section Merged_R6960MonicFourChartDescent
@@ -771,7 +771,7 @@ end Merged_R6960ChartSections
 
 -- merged module R6960MonicFourChartDescent
 section Merged_R6960MonicFourChartDescent
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3900000
 set_option backward.isDefEq.respectTransparency.types false
@@ -929,7 +929,7 @@ section Merged_R6966ProofFarChart
 
 section Merged_R6960MonicChartActual
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 4200000
 
@@ -1039,7 +1039,7 @@ end Lower6960.MonicChart
 end Merged_R6960MonicChartActual
 
 section Merged_R6960MonicChartFrobenius
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3700000
 set_option backward.isDefEq.respectTransparency.types false
@@ -1113,7 +1113,7 @@ end Lower6960.MonicChart
 end Merged_R6960MonicChartFrobenius
 
 section Merged_R6960MonicFourChartDescent
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3900000
 set_option backward.isDefEq.respectTransparency.types false

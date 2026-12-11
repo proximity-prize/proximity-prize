@@ -2,7 +2,8 @@ import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
-set_option Elab.async false
+
+set_option Elab.async true
 set_option maxRecDepth 17000
 set_option maxHeartbeats 4700000
 set_option backward.isDefEq.respectTransparency.types false

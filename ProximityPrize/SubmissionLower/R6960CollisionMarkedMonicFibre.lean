@@ -1,14 +1,14 @@
-import ProximityPrize.SubmissionLower.R6960RetainedPairedResidues
-import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
 import Mathlib.RingTheory.Discriminant
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
+import ProximityPrize.SubmissionLower.R6960RetainedPairedResidues
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960CollisionMarkedMonicTrace
 section Merged_R6960CollisionMarkedMonicTrace
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2300000
 set_option backward.isDefEq.respectTransparency.types false
@@ -110,7 +110,7 @@ end Merged_R6960CollisionMarkedMonicTrace
 
 -- merged module R6960CollisionMarkedMonicFibre
 section Merged_R6960CollisionMarkedMonicFibre
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2200000
 set_option backward.isDefEq.respectTransparency.types false

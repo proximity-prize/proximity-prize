@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.R6966ProofWordSurfaceMarks
 import Mathlib.Algebra.Polynomial.Roots
+import ProximityPrize.SubmissionLower.R6966ProofWordSurfaceMarks
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.WordSurfacePrice
 open Finset Module MvPolynomial WordSurfaceJets WordSurfaceInterpolation WordSurfaceCount WordSurfaceMarks

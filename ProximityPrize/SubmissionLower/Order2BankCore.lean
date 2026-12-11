@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Fast065
 import ProximityPrize.SubmissionLower.ListProofA
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000

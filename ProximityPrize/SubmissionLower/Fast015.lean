@@ -1,15 +1,15 @@
 import ProximityPrize.Benchmark.TargetLower
-import ProximityPrize.SubmissionLower.Fast012
 import ArkLib.Data.CodingTheory.ListDecodability.AgreementRadius
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.TotallySplit
+import ProximityPrize.SubmissionLower.Fast012
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Fast014
 section Merged_Fast014
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
@@ -2744,7 +2744,7 @@ end Merged_Fast014
 
 -- merged module Fast015
 section Merged_Fast015
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace Sol1.C42

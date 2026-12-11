@@ -1,22 +1,23 @@
-import ProximityPrize.SubmissionLower.PortFoundation
 import Mathlib.Algebra.MvPolynomial.Coeff
-import ProximityPrize.SubmissionLower.Fast029
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import Mathlib.LinearAlgebra.FreeModule.Norm
 import Mathlib.NumberTheory.RatFunc.Ostrowski
 import Mathlib.RingTheory.Artinian.Algebra
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.Localization.NormTrace
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Fast029
+import ProximityPrize.SubmissionLower.LocalFrobenius6978
+
+set_option Elab.async true
 
 -- merged module Fast042
 section Merged_Fast042
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Numeric2Aux
 section Merged_Numeric2Aux
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace CJ0
@@ -523,7 +524,7 @@ end Merged_Numeric2Aux
 
 -- merged module Pack_K1_14_3Split
 section Merged_Pack_K1_14_3Split
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
@@ -545,7 +546,7 @@ end Merged_Pack_K1_14_3Split
 
 -- merged module Fast035
 section Merged_Fast035
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
@@ -581,7 +582,7 @@ end Merged_Fast035
 
 -- merged module Fast042
 section Merged_Fast042
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
@@ -791,11 +792,11 @@ end Merged_Fast042
 -- merged module Pack_K1_14_3_2_7Proof
 section Merged_Pack_K1_14_3_2_7Proof
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Numeric6Defs
 section Merged_Numeric6Defs
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace CJ6
@@ -1324,7 +1325,7 @@ end Merged_Numeric6Defs
 
 -- merged module Numeric6AuxCert
 section Merged_Numeric6AuxCert
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace CJ6_1
@@ -1347,7 +1348,7 @@ end Merged_Numeric6AuxCert
 
 -- merged module Pack_K1_14_2_1Arithmetic
 section Merged_Pack_K1_14_2_1Arithmetic
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_14_2_1
@@ -1444,7 +1445,7 @@ end Merged_Pack_K1_14_2_1Arithmetic
 
 -- merged module Pack_K1_14_2_1Split
 section Merged_Pack_K1_14_2_1Split
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option maxSynthPendingDepth 8
@@ -1466,7 +1467,7 @@ end Merged_Pack_K1_14_2_1Split
 
 -- merged module Pack_K1_14_3_2_7Proof
 section Merged_Pack_K1_14_3_2_7Proof
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false

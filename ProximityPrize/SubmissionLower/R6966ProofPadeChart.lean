@@ -1,16 +1,16 @@
-import ProximityPrize.SubmissionLower.R6966ProofPadeCoverage
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.FieldTheory.IsSepClosed
 import Mathlib.RingTheory.Polynomial.GaussLemma
-import ProximityPrize.SubmissionLower.PortHighFinish
 import Mathlib.FieldTheory.Minpoly.IsConjRoot
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic
+import ProximityPrize.SubmissionLower.PortHighFinish
+import ProximityPrize.SubmissionLower.R6966ProofPadeCoverage
 import ProximityPrize.SubmissionLower.R6966ProofPadeRank
 import ProximityPrize.SubmissionLower.R6966ProofTerminalBanks
 
 section ZMerged_R6966ProofPadeDescent
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.Pade
 open Polynomial Finset
@@ -103,7 +103,7 @@ end Research6966.Pade
 end ZMerged_R6966ProofPadeDescent
 
 section ZMerged_R6966ProofPadePacket
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.Pade
 open Polynomial Finset
@@ -304,7 +304,7 @@ end Research6966.Pade
 end ZMerged_R6966ProofPadePacket
 
 section ZMerged_R6966ProofBoundaryRank
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.BoundaryRank
 open Module Submodule
@@ -367,7 +367,7 @@ end Research6966.BoundaryRank
 end ZMerged_R6966ProofBoundaryRank
 
 section ZMerged_R6966ProofPadeChart
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofPadeBankRank
 section Merged_R6966ProofPadeBankRank

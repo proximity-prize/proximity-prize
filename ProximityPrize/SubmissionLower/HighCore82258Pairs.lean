@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionLower.HighCore82258Source
-import ProximityPrize.SubmissionLower.UpperBranch6
+import ProximityPrize.SubmissionLower.R6960TerminalReceipts
 
 section ZMerged_GoldBranch7N4
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_7_4
@@ -741,11 +741,11 @@ end
 end ZMerged_GoldBranch7N4
 
 section ZMerged_HighCore82258Pairs
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module UpperBranch2
 section Merged_UpperBranch2
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_7_2
@@ -820,7 +820,7 @@ end Merged_UpperBranch2
 
 -- merged module FrontBranch4
 section Merged_FrontBranch4
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false
@@ -1173,7 +1173,7 @@ end Merged_FrontBranch4
 
 -- merged module SilverBase
 section Merged_SilverBase
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option maxRecDepth 12000
@@ -2737,7 +2737,7 @@ end Merged_SilverBase
 
 -- merged module GoldBranch7N2
 section Merged_GoldBranch7N2
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_7_2
@@ -2809,7 +2809,7 @@ end Merged_GoldBranch7N2
 -- merged module HighCore82258Stages
 section Merged_HighCore82258Stages
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 
@@ -2831,7 +2831,7 @@ end Merged_HighCore82258Stages
 -- merged module HighCore82258StageReceipts
 section Merged_HighCore82258StageReceipts
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 
@@ -2857,7 +2857,7 @@ end Merged_HighCore82258StageReceipts
 -- merged module HighCore82258Pairs
 section Merged_HighCore82258Pairs
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 

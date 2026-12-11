@@ -1,16 +1,17 @@
-import ProximityPrize.SubmissionLower.AnchorNinth82190
-import ProximityPrize.SubmissionLower.Fast075
-import ProximityPrize.SubmissionLower.Fast063
 import Mathlib.Algebra.BigOperators.Intervals
-import ProximityPrize.SubmissionLower.Low50Euler2367JetDegree
-import ProximityPrize.SubmissionLower.Fast068
 import Mathlib.Data.Int.Interval
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.AnchorNinth82190
+import ProximityPrize.SubmissionLower.Fast068
+import ProximityPrize.SubmissionLower.Fast075
+import ProximityPrize.SubmissionLower.Low50Euler2367JetDegree
+import ProximityPrize.SubmissionLower.Shared50OrderDivision
+
+set_option Elab.async true
 
 -- merged module R6960Low6960AnchorColumns
 section Merged_R6960Low6960AnchorColumns
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 10000
 
@@ -369,12 +370,12 @@ end Merged_R6960Low6960AnchorColumns
 -- merged module PrimaryTaperBudget
 section Merged_PrimaryTaperBudget
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Primary82170
 section Merged_Primary82170
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Primary82170
 
@@ -392,7 +393,7 @@ end Merged_Primary82170
 -- merged module PrimaryTaperRank
 section Merged_PrimaryTaperRank
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5000
 
@@ -829,7 +830,7 @@ end Merged_PrimaryTaperRank
 -- merged module PrimaryTaperBudget
 section Merged_PrimaryTaperBudget
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 20000
 
@@ -1156,12 +1157,12 @@ end Merged_PrimaryTaperBudget
 -- merged module Low48PrimaryPivotRect
 section Merged_Low48PrimaryPivotRect
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Low48PrimaryPivotRows
 section Merged_Low48PrimaryPivotRows
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 20000
 
@@ -1398,7 +1399,7 @@ end Merged_Low48PrimaryPivotRows
 -- merged module Low48PrimaryPivotCore
 section Merged_Low48PrimaryPivotCore
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 10000
 
@@ -1586,7 +1587,7 @@ end Merged_Low48PrimaryPivotCore
 -- merged module Low48PrimaryPivotRect
 section Merged_Low48PrimaryPivotRect
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 30000
 set_option backward.isDefEq.respectTransparency false

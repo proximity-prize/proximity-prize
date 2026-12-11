@@ -6,7 +6,8 @@ import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.LocalProperties.Reduced
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import ProximityPrize.SubmissionLower.Fast015
-set_option Elab.async false
+
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option maxRecDepth 12000

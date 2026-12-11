@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkDegrees
 import ProximityPrize.SubmissionLower.FrontBranch3
+import ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkDegrees
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- Source: Research6969.ShortenedOdeRows
 set_option autoImplicit true

@@ -1,18 +1,18 @@
+import ProximityPrize.SubmissionLower.Fast075
 import ProximityPrize.SubmissionLower.Fast076
 import ProximityPrize.SubmissionLower.ListProofA
 import ProximityPrize.SubmissionLower.PortHighFinish
-import ProximityPrize.SubmissionLower.Fast077
-import ProximityPrize.SubmissionLower.Fast075
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module UpperBranch3
 section Merged_UpperBranch3
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module RungSplit
 section Merged_RungSplit
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace CJ0_5
@@ -1017,11 +1017,11 @@ end Merged_RungSplit
 -- merged module UpperBranch3
 section Merged_UpperBranch3
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module UpperBase
 section Merged_UpperBase
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_7
@@ -1962,7 +1962,7 @@ end Merged_UpperBase
 
 -- merged module UpperBranch3
 section Merged_UpperBranch3
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_7_3
@@ -2407,7 +2407,7 @@ end Merged_UpperBranch3
 
 -- merged module FrontBranch12
 section Merged_FrontBranch12
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option maxRecDepth 12000
@@ -2689,11 +2689,11 @@ end Merged_FrontBranch12
 -- merged module FrontBranch3
 section Merged_FrontBranch3
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module PortLow5
 section Merged_PortLow5
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P0_9_5
@@ -2931,7 +2931,7 @@ end Merged_PortLow5
 
 -- merged module PortLow4
 section Merged_PortLow4
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P0_9_4
@@ -3505,7 +3505,7 @@ end Merged_PortLow4
 
 -- merged module PortFrontB
 section Merged_PortFrontB
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P0_6
@@ -3863,7 +3863,7 @@ end Merged_PortFrontB
 
 -- merged module FrontBranch3
 section Merged_FrontBranch3
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_3

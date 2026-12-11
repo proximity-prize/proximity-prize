@@ -1,5 +1,3 @@
-import ProximityPrize.SubmissionLower.DdB6
-import ProximityPrize.SubmissionLower.DdA3
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic
@@ -44,7 +42,6 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.DdCP
 import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import Mathlib.LinearAlgebra.FreeModule.Norm
@@ -53,11 +50,15 @@ import Mathlib.RingTheory.Artinian.Algebra
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.Localization.NormTrace
 import Mathlib.Algebra.MvPolynomial.Coeff
+import ProximityPrize.SubmissionLower.DdA3
 import ProximityPrize.SubmissionLower.DdAA
-import ProximityPrize.SubmissionLower.DdZ3EWiUc
+import ProximityPrize.SubmissionLower.DdB6
 import ProximityPrize.SubmissionLower.DdBG
+import ProximityPrize.SubmissionLower.DdCP
+import ProximityPrize.SubmissionLower.DdZ3EWiUc
 import ProximityPrize.SubmissionLower.RingHomShortcuts
-set_option Elab.async false
+
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 12000
 set_option maxHeartbeats 2000000

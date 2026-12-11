@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionLower.Fast053
-import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Fast055
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.RingHomShortcuts
+
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option maxRecDepth 6000
@@ -2208,6 +2209,7 @@ private theorem coeff_piece [DecidableEq ι] (b : Module.Basis ι k E) (p : MvPo
     simp only [hs, map_smul, Module.Basis.coord_apply, smul_eq_mul, mul_comm]
   | add t u ht hu =>
     simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ht, hu]
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem mem_map_iff [DecidableEq ι] (b : Module.Basis ι k E)
     (I : Ideal (MvPolynomial σ k)) (p : MvPolynomial σ E) :
     p ∈ I.map scalarMap ↔ ∀ i, piece b p i ∈ I := by
@@ -4739,6 +4741,7 @@ private theorem coeff_piece [DecidableEq ι] (b : Module.Basis ι k E) (p : MvPo
     simp only [hs, map_smul, Module.Basis.coord_apply, smul_eq_mul, mul_comm]
   | add t u ht hu =>
     simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ht, hu]
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem mem_map_iff [DecidableEq ι] (b : Module.Basis ι k E)
     (I : Ideal (MvPolynomial σ k)) (p : MvPolynomial σ E) :
     p ∈ I.map scalarMap ↔ ∀ i, piece b p i ∈ I := by

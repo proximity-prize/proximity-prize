@@ -1,18 +1,18 @@
 import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.RingTheory.Ideal.Quotient.Operations
-import ProximityPrize.SubmissionLower.R6960RetainedSurfaceClass
 import Mathlib.RingTheory.Polynomial.Ideal
 import ProximityPrize.SubmissionLower.R6960LineEulerFree
+import ProximityPrize.SubmissionLower.R6960RetainedSurfaceClass
 
 section ZMerged_R6960RetainedCrossingComparison
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RetainedFibreQuotient
 section Merged_R6960RetainedFibreQuotient
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedFibreQuotient
 open Algebra
@@ -55,7 +55,7 @@ end Merged_R6960RetainedFibreQuotient
 section Merged_R6960RetainedCrossingComparison
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency false
 namespace Lower6960.RetainedSurfaceClass
@@ -241,12 +241,12 @@ end Merged_R6960RetainedCrossingComparison
 end ZMerged_R6960RetainedCrossingComparison
 
 section ZMerged_R6960RetainedAxisTransition
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RetainedAxisCharts
 section Merged_R6960RetainedAxisCharts
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1800000
@@ -388,7 +388,7 @@ end Merged_R6960RetainedAxisCharts
 -- merged module R6960RetainedAxisFree
 section Merged_R6960RetainedAxisFree
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1300000
@@ -494,7 +494,7 @@ end Merged_R6960RetainedAxisFree
 -- merged module R6960RetainedAxisTransition
 section Merged_R6960RetainedAxisTransition
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1500000

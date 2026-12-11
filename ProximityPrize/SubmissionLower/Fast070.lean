@@ -1,13 +1,13 @@
-import ProximityPrize.SubmissionLower.Fast063
 import ProximityPrize.SubmissionLower.Fast064
 import ProximityPrize.SubmissionLower.Fast065
 import ProximityPrize.SubmissionLower.Fast066
+import ProximityPrize.SubmissionLower.Shared50OrderDivision
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- Source: ProximityPrize.SubmissionLower.Fast070
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false

@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.R6960CollisionTamePlaneDiscriminant
 import Mathlib.RingTheory.Trace.Basic
+import ProximityPrize.SubmissionLower.R6960CollisionTameFibreTrace
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2600000
 set_option backward.isDefEq.respectTransparency.types false

@@ -1,7 +1,3 @@
-import ProximityPrize.SubmissionLower.DdZCUPQZb
-import ProximityPrize.SubmissionLower.DdZ1iXjHc
-import ProximityPrize.SubmissionLower.DdB6
-import ProximityPrize.SubmissionLower.DdBG
 import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import Mathlib.LinearAlgebra.FreeModule.Norm
@@ -29,8 +25,6 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.DdCP
-import ProximityPrize.SubmissionLower.DdAA
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic
@@ -56,13 +50,19 @@ import Mathlib.RingTheory.KrullDimension.LocalRing
 import Mathlib.RingTheory.RingHom.Unramified
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
-import ProximityPrize.SubmissionLower.DdZ3EWiUc
-import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.DdA3
+import ProximityPrize.SubmissionLower.DdAA
+import ProximityPrize.SubmissionLower.DdB6
+import ProximityPrize.SubmissionLower.DdBG
+import ProximityPrize.SubmissionLower.DdCP
+import ProximityPrize.SubmissionLower.DdZ1iXjHc
+import ProximityPrize.SubmissionLower.DdZ3EWiUc
+import ProximityPrize.SubmissionLower.DdZCUPQZb
 import ProximityPrize.SubmissionLower.DdZqZuDUb
+import ProximityPrize.SubmissionLower.RingHomShortcuts
 
 section ZMerged_DdZW31ykd
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming DFunLike.congr_fun→lJ,Finset.sum_eq_zero→lI,Function.Injective→mD,Int.toNat_of_nonneg→lV,P5_8_2.offset→c9,ite_eq_left→nq,ite_eq_right→lz,max_eq_left→nI,qxVnKgd.region→aU,qxVnKgd.score→cy
 section
@@ -422,7 +422,7 @@ end
 end ZMerged_DdZW31ykd
 
 section ZMerged_DdZZ4xzRc
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 4000
 set_option maxHeartbeats 600000
@@ -749,7 +749,7 @@ end
 end ZMerged_DdZZ4xzRc
 
 section ZMerged_DdZvOdgMc
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Finsupp.optionElim_some → zX5, Finsupp.some_optionElim → zpo, Finsupp.weight_optionElim → zVB, Function.Injective → zq4, LinearMap.finrank_le_finrank_of_injective → zdv, Module.Finite → zAa, Module.finrank → zsE, MvPolynomial → z3y, Submodule.mem_bot → zLn
 set_option maxRecDepth 20000
@@ -962,7 +962,7 @@ end
 end ZMerged_DdZvOdgMc
 
 section ZMerged_DdZdwiBha
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Fin.last → zym, Finset → zJe, Finset.sum_add_distrib → zfW, Finset.sum_mul → zkq, Fintype.card → zhP, Fintype.equivFinOfCardEq → zFl, MvPolynomial.eval → zY9, Nat.add_le_add → z9f, Nat.add_le_add_left → z3b, Nat.cast_nonneg → zqJ, Nat.le_add_right → z8K, Nat.mul_add → zws, Nat.mul_le_mul_left → zBI
 section
@@ -1635,7 +1635,7 @@ end
 end ZMerged_DdZdwiBha
 
 section ZMerged_DdZZ6ou4c
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Fin.sum_univ_succ → zCS, Int.reduceAdd → z10, Int.reduceDiv → zS8, Int.reduceMod → z6y, Int.reduceSub → zci, MvPolynomial.eval → zY9, Nat.add_le_add_left → z3b, Nat.sub_le_sub_right → zIu, Polynomial → zM1, Polynomial.C → z1z, Polynomial.coeff_C → zFI, RingHom.injective → zyB, Submodule.subset_span → zBO
 section

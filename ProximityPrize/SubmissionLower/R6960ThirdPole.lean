@@ -1,7 +1,8 @@
-import ProximityPrize.SubmissionLower.Fast012
 import ArkLib.Data.Polynomial.ResultantDegree
 import ArkLib.Data.Polynomial.ResultantSpecialization
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Fast012
+
+set_option Elab.async true
 set_option maxHeartbeats 800000
 noncomputable section
 namespace Lower6960.ThirdPole

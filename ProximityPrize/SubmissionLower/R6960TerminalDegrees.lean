@@ -1,11 +1,10 @@
 import Mathlib.Data.Nat.Basic
-import ProximityPrize.SubmissionLower.HighCore82258Source
-import ProximityPrize.SubmissionLower.UpperBranch6
-import ProximityPrize.SubmissionLower.R6960RescueGeometryBills
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
+import ProximityPrize.SubmissionLower.HighCore82258Source
+import ProximityPrize.SubmissionLower.R6960RescueGeometryBills
 import ProximityPrize.SubmissionLower.R6960TerminalReceipts
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module HighCore82258RectangleOrder
 section Merged_HighCore82258RectangleOrder
@@ -108,7 +107,7 @@ end Merged_KoalaRectAxes
 -- merged module R6960TerminalDegrees
 section Merged_R6960TerminalDegrees
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.TerminalDegrees
 open Polynomial Finset
 open K1_14 (Equation L atMark jetAt)

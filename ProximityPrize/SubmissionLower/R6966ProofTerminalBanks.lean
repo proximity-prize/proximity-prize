@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.R6960HelperPrefix
 import ProximityPrize.SubmissionLower.R6966ProofTerminalProjection
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.TerminalBanks
 open Polynomial

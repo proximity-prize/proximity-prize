@@ -6,7 +6,7 @@ import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.RingTheory.Localization.FractionRing
 
 section ZMerged_R6966ProofQuadraticWeight
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.QuadraticWeight
 open Polynomial
@@ -187,7 +187,7 @@ end Research6966.QuadraticWeight
 end ZMerged_R6966ProofQuadraticWeight
 
 section ZMerged_R6966ProofGenericPhysicalCentre
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.GenericPhysicalCentre
 open Polynomial

@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.R6960HelperPrefix
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960HelperSource6960
 section Merged_R6960HelperSource6960
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 18000
 namespace Lower6960.HelperSource
@@ -312,7 +312,7 @@ end Merged_R6960DifferentialContact
 -- merged module R6960PrefixRows
 section Merged_R6960PrefixRows
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.PrefixRows
 open Polynomial Finset
 open K1 (I K)
@@ -419,7 +419,7 @@ end Merged_R6960PrefixRows
 -- merged module R6960PrefixReceipt
 section Merged_R6960PrefixReceipt
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.PrefixRows
 open Polynomial Finset
 open K1_14 (Shape Jet L liftPoly)

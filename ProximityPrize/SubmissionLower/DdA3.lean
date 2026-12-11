@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.DdBG
 import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import Mathlib.LinearAlgebra.FreeModule.Norm
@@ -26,8 +25,6 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.DdCP
-import ProximityPrize.SubmissionLower.DdAA
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic
@@ -53,13 +50,17 @@ import Mathlib.RingTheory.KrullDimension.LocalRing
 import Mathlib.RingTheory.RingHom.Unramified
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
+import ProximityPrize.SubmissionLower.DdAA
+import ProximityPrize.SubmissionLower.DdBG
+import ProximityPrize.SubmissionLower.DdCP
 import ProximityPrize.SubmissionLower.DdZ3EWiUc
 import ProximityPrize.SubmissionLower.RingHomShortcuts
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module DdA2
 section Merged_DdA2
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming AlgHom.coe_toRingHom→zlv,AlgHom.toRingHom_eq_coe→ziQ,Algebra→yU,Algebra.algebraMap→cy,Algebra.algebraMap_self_apply→zEi,Algebra.smul_def→Oc,CharP.cast_eq_zero_iff→zX2,CommRing→qJ,DFunLike.congr_fun→Ze,DecidableEq→t7,Disjoint→Mj,Field→zc,Filter→Df,Filter.atTop→pG,Filter.eventually_ge_atTop→ZJ,Fin.castSucc→uz,Fin.last→pC,Fin.lastCases→G0,Fin.range_fin_succ→Aa,Fin.sum_univ_eq_sum_range→Ok,Fin.sum_univ_four→zmM,Finite→qy,Finset→nI,Finset.add_sum_erase→zT2,Finset.card_univ→S1,Finset.finite_toSet→WD,Finset.induction_on→Kl,Finset.le_sup→WX,Finset.mem_filter→zO0,Finset.mem_insert_of_mem→ IU,Finset.mem_insert_self→Kc,Finset.mem_univ→vk,Finset.mul_sum→ze,Finset.prod_congr→Dz,Finset.prod_insert→zqX,Finset.range→p7,Finset.single_le_sum→Pc,Finset.sum_add_distrib→zfW,Finset.sum_apply→Zh,Finset.sum_attach→zKD,Finset.sum_congr→qx,Finset.sum_const→Mw,Finset.sum_filter→Np,Finset.sum_insert→Mk,Finset.sum_le_sum→uW
 open _root_ renaming Finset.sum_nonneg→zlo,Finset.sum_subset→Wl,Finset.sup_le→X4,Finset.univ→Kv,Finsupp.add_apply→Dv,Finsupp.degree_eq_sum→zFi,Finsupp.filter_apply→zfF,Finsupp.finsetSum_apply→Xu,Finsupp.induction_linear→FK,Finsupp.single→Pk,Finsupp.single_apply→EK,Finsupp.smul_single_one→zrt,Finsupp.tsub_apply→VH,Finsupp.weight→ oy,Finsupp.weight_apply→SW,Finsupp.weight_eq_sum→Fz,Finsupp.weight_single→qG,Finsupp.weight_sub_single_add→Zg,Fintype→ oK,Fintype.card_fin→Pj,Fintype.equivFin→G8,Fintype.ofFinite→Gk,FractionRing→t5,Function.Injective→p9,Function.Surjective→vh,Function.comp_apply→Sd,Function.update→Wm,Ideal→aU,Ideal.IsPrime.comap→zm,Ideal.Quotient.eq_zero_iff_mem→G7,Ideal.Quotient.factorₐ→z5F,Ideal.Quotient.liftₐ→zTA,Ideal.Quotient.mk→mD,Ideal.Quotient.mk_surjective→Et,Ideal.Quotient.mkₐ→Fa,Ideal.comap_comap→Pf,Ideal.comap_isPrime→zG1,Ideal.comap_map_of_bijective→zFA,Ideal.comap_map_of_surjective→zEk,Ideal.comap_mono→Vl,Ideal.coprime_of_no_prime_ge→zQx,Ideal.height_add_one_le_of_lt_of_isPrime→zSK,Ideal.isPrime_map_of_isLocalizationAtPrime→zlD,Ideal.map_isPrime_of_surjective→TI,Ideal.map_map→zf,Ideal.map_span→y5,Ideal.mem_homogeneousCore_of_homogeneous_of_mem→zFp,Ideal.mem_map_of_mem→zh
@@ -505,7 +506,7 @@ end Merged_DdA2
 
 -- merged module DdB4
 section Merged_DdB4
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option autoImplicit true
@@ -642,7 +643,7 @@ end Merged_DdB4
 
 -- merged module DdCS
 section Merged_DdCS
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Algebra.algebraMap→xL,CommRing→zc,DFunLike.congr_fun→vl,Fin.last→aU,Fin.sum_univ_eq_sum_range→KA,Fin.sum_univ_three→EK,Fin.sum_univ_two→zi,Fin.val→ oj,Finset→ oz,Finset.card_le_card→xW,Finset.filter_subset→FK,Finset.mem_univ→u9,Finset.mul_sum→sH,Finset.prod_mul_distrib→KH,Finset.prod_pow_eq_pow_sum→JW,Finset.range→t3,Finset.sum_add_distrib→vi,Finset.sum_congr→pQ,Finset.sum_const→Ef,Finset.sum_eq_single_of_mem→LR,Finset.sum_eq_zero→y5,Finset.sum_le_sum→yQ,Finset.sum_mul→vk,Finset.sup_le_iff→JM,Finsupp.degree_apply→Mk,Finsupp.degree_eq_sum→ In,Finsupp.single→uh,Finsupp.weight→qM,Finsupp.weight_single→FQ,Fintype.card→Bf,Function.Injective→sS,Ideal→uz,Ideal.Quotient.mk→pU,Ideal.Quotient.mkₐ→GF,Ideal.kerLiftAlg_injective→Mw,Ideal.span→G2,Ideal.span_singleton_prime→Mz,IsFractionRing.injective→GR,IsLocalization.Away.algebraMap_isUnit→G7,IsScalarTower.toAlgHom→HZ,KoalaBear.Field→C9,LinearMap.finrank_le_finrank_of_injective→FU,LinearMap.ker→Eg,LinearMap.mulLeft→G4,Matrix.blockDiagonal'→z7,Matrix.blockDiagonal'_apply_eq→KI,Matrix.blockDiagonal'_apply_ne→ Iw,Matrix.rank_eq_finrank_span_cols→G5
 open _root_ renaming Matrix.rank_submatrix_le→G9,Module.finrank→qJ,MulZeroClass.mul_zero→zf,MulZeroClass.zero_mul→uW,Multiset.toFinset_prod_dvd_prod→Kv,MvPolynomial→u5,MvPolynomial.C→ ov,MvPolynomial.X→c9,MvPolynomial.aeval→qm,MvPolynomial.aeval_eq_eval→Gr,MvPolynomial.affineDegree→ ox,MvPolynomial.affineHilbertPolynomial→pL,MvPolynomial.algHom_ext→LQ,MvPolynomial.coeff_C_mul→Dw,MvPolynomial.coeff_homogeneousComponent→ IT,MvPolynomial.coeff_map→Aa,MvPolynomial.coeff_monomial→Dz,MvPolynomial.eval→cy,MvPolynomial.eval_map→LP,MvPolynomial.eval₂→t9,MvPolynomial.eval₂Hom→u8,MvPolynomial.eval₂Hom_monomial→ II,MvPolynomial.eval₂_comp→G8,MvPolynomial.hom_eval₂→JK,MvPolynomial.homogeneousComponent→Du,MvPolynomial.le_weightedTotalDegree→Ee,MvPolynomial.map→lV,MvPolynomial.mem_support_iff→GB,MvPolynomial.monomial→qU,MvPolynomial.optionEquivLeft→Gj,MvPolynomial.optionEquivRight→G1,MvPolynomial.pderiv→pC,MvPolynomial.pderiv_eq_zero_of_degreeOf_eq_zero→Mj,MvPolynomial.pderiv_mul→Fa,MvPolynomial.restrictWeightedDegree→zR,MvPolynomial.ringHom_ext→Ar,MvPolynomial.weightedTotalDegree→Au,MvPolynomial.weightedTotalDegree_le_of_dvd→Fz,MvPolynomial.weightedTotalDegree_one→zS,MvPolynomial.weightedTotalDegree_piSingle→t4,MvPolynomial.weightedTotalDegree_prod→J4,MvPolynomial.zeroLocus→qy,Nat.add_assoc→FR,Nat.add_comm→ze,Nat.add_le_add→v8,Nat.add_le_add_left→x7,Nat.add_le_add_right→C4,Nat.add_mul→z9
@@ -2908,7 +2909,7 @@ end Merged_DdCS
 
 -- merged module DdZZ0RELd
 section Merged_DdZZ0RELd
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 set_option autoImplicit true
 namespace P5_8
@@ -2984,7 +2985,7 @@ end Merged_DdZZ0RELd
 
 -- merged module DdZENrqsd
 section Merged_DdZENrqsd
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Finset.range→aU,Finset.range_mono→mD,Finset.sum_congr→lz,MvPolynomial.X→c9,Nat.mul_le_mul_left→nI,Nat.sub_add_cancel→n5,Nat.sub_le_sub_right→nX,P5_8.Moments→lI,P5_8.legacySmall→cy,Submodule→nq,min_le_left→lV,min_le_right→lJ
 section
@@ -3365,7 +3366,7 @@ end Merged_DdZENrqsd
 
 -- merged module DdZ8H1fka
 section Merged_DdZ8H1fka
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Finset.mem_filter→n5,Finset.sum_congr→lJ,Finset.sum_eq_zero→ oq,Finset.sum_fin_eq_sum_range→ oz,Fintype.card_sigma→ oy,MvPolynomial.X→lI,MvPolynomial.monomial→cy,Nat.add_sub_of_le→ oK,Nat.cast_add→nI,Nat.cast_mul→nq,Nat.cast_ofNat→ oj,Or.inr→lz,P5_8_1.contactChange→c9,ite_eq_left→ oY,ite_eq_right→nX,ju.total→aU,min_eq_left→lV,min_eq_right→mD,min_le_left→ ov,not_false_eq_true→ ox,not_true_eq_false→ oD
 section
@@ -3695,7 +3696,7 @@ end Merged_DdZ8H1fka
 
 -- merged module DdA3
 section Merged_DdA3
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1000000

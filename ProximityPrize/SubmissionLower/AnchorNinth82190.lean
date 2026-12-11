@@ -1,15 +1,16 @@
-import ProximityPrize.SubmissionLower.Fast075
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 import ProximityPrize.SubmissionLower.Fast054
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Fast075
+
+set_option Elab.async true
 
 -- merged module KoalaRetainedCut
 section Merged_KoalaRetainedCut
 
-set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KoalaRetainedCut
 noncomputable section
@@ -97,14 +98,14 @@ end Merged_KoalaRetainedCut
 -- merged module AnchorNinth82190
 section Merged_AnchorNinth82190
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module AnchorPivotRank82180
 section Merged_AnchorPivotRank82180
 
 -- merged module AnchorTopFactor
 section Merged_AnchorTopFactor
-set_option Elab.async false
+set_option Elab.async true
 namespace SoundnessAnchor
 open K1_13 K1_13_1_1 MvPolynomial
 open K1_13_1_1 (monomial_band capX)
@@ -122,7 +123,7 @@ end Merged_AnchorTopFactor
 -- merged module AnchorPivot82180
 section Merged_AnchorPivot82180
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1800000
 
@@ -265,7 +266,7 @@ end Merged_AnchorPivot82180
 -- merged module AnchorPivotFactors82180
 section Merged_AnchorPivotFactors82180
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 namespace AnchorPivot82180
 open K1_13 (Geom)
@@ -361,7 +362,7 @@ end Merged_AnchorPivotFactors82180
 -- merged module AnchorPivotRank82180
 section Merged_AnchorPivotRank82180
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 6000
 set_option maxHeartbeats 1200000
 
@@ -423,7 +424,7 @@ end Merged_AnchorPivotRank82180
 -- merged module AnchorNinth82190
 section Merged_AnchorNinth82190
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 namespace AnchorPivot82190
 open AnchorPivot82180

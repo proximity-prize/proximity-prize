@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.HighCore82258Pairs
-set_option Elab.async false
+
+set_option Elab.async true
 
 section RankFourBankData
 set_option autoImplicit false

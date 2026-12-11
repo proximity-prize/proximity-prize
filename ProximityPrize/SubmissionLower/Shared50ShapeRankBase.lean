@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic
-set_option Elab.async false
+
+set_option Elab.async true
 
 open scoped BigOperators
 

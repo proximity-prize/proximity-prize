@@ -1,10 +1,11 @@
 import ProximityPrize.SubmissionLower.DdA3
 import ProximityPrize.SubmissionLower.DdZqZuDUb
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module DdZQtCuFa
 section Merged_DdZQtCuFa
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Fin.sum_univ_succ→c9,Finset.sum_le_sum→nI,Int.toNat_of_nonneg→lz,Module.finrank→mD,Nat.add_sub_cancel→nq,P5_8_1.blockFlags→lV,P5_8_1.flagSpace→lJ,P5_8_2.factorFlags→lI,P5_8_2.initialFlags→cy,ju.total→aU,mul_left_cancel₀→nX
 section
@@ -368,7 +369,7 @@ end Merged_DdZQtCuFa
 
 -- merged module DdZkuTDfa
 section Merged_DdZkuTDfa
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming DFunLike.congr_fun → zmU, Fin.last → zym, Fin.sum_univ_three → zCj, Fin.val → zf5, Finsupp.degree_eq_sum → zFi, Ideal.Quotient.mk → zVv, Ideal.Quotient.mk_surjective → zld, Ideal.span → zye, Module.finrank → zsE, MvPolynomial → z3y, MvPolynomial.X → z9v, MvPolynomial.algHom_ext → zpH
 section
@@ -933,7 +934,7 @@ end Merged_DdZkuTDfa
 
 -- merged module DdZeLOjNb
 section Merged_DdZeLOjNb
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Finsupp.add_apply→mD,Finsupp.single_apply→ oD,Function.Injective→ oK,Ideal.Quotient.mk→lJ,LinearMap.finrank_le_finrank_of_injective→ ov,LinearMap.mulLeft→ oj,Module.finrank→nI,Nat.le_mul_of_pos_right→ oZ,Nat.one_mul→lV,Nat.sub_add_cancel→ oY,Nat.succ_mul→ oq,P5_8.chartCaps→nq,P5_8_1.factorForm→cy,P5_8_1.factorOrders→n5,P5_8_1.flagSpace→aU,P5_8_1.sourceOrders→c9,P5_8_1.targetOrders→lI,P5_8_5.localize→lz,Submodule.finrank_map_le→ oz,Subtype.ext→ ox,Subtype.val→ oy,congrArg→nX
 section

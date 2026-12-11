@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.Z6969Pack0096
 import ProximityPrize.SubmissionLower.Fast069
+import ProximityPrize.SubmissionLower.Z6969Pack0096
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.NativeSeedDegree
 open Polynomial Finset

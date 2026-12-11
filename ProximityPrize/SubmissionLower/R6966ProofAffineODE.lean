@@ -3,7 +3,7 @@ import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Tactic
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.AffineODE
 

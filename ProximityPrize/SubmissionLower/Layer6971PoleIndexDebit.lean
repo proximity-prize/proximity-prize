@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.Layer6971PoleDebit
 import ProximityPrize.SubmissionLower.Layer6971PoleIndexTests
 import ProximityPrize.SubmissionLower.Layer6971PoleLayerTests
 
-set_option Elab.async false
+set_option Elab.async true
 namespace Koala6971.PoleRanks
 open Koala6971.PolePower
 noncomputable section

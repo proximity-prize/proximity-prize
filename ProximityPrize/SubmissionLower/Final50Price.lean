@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
 import Mathlib.RingTheory.Discriminant
 import Mathlib.RingTheory.Derivation.MapCoeffs
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
@@ -8,17 +7,19 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import ProximityPrize.SubmissionLower.HighCore82258Source
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
+
+set_option Elab.async true
 
 -- merged module R6960MonicChartInfinityRing
 section Merged_R6960MonicChartInfinityRing
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960DifferentialPoles
 section Merged_R6960DifferentialPoles
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.DifferentialPoles
 open Polynomial Algebra Module
 open scoped Polynomial Differential
@@ -199,7 +200,7 @@ end Merged_R6960DifferentialPoles
 
 -- merged module R6960MonicChartReverse
 section Merged_R6960MonicChartReverse
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2400000
 namespace Lower6960.MonicChart
@@ -328,7 +329,7 @@ end Merged_R6960MonicChartReverse
 -- merged module R6960MonicChartBasis
 section Merged_R6960MonicChartBasis
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2200000
 
@@ -438,7 +439,7 @@ end Merged_R6960MonicChartBasis
 
 -- merged module R6960MonicChartClearing
 section Merged_R6960MonicChartClearing
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3200000
 namespace Lower6960.MonicChart
@@ -576,7 +577,7 @@ end Merged_R6960MonicChartClearing
 
 -- merged module R6960MonicChartLocal
 section Merged_R6960MonicChartLocal
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2200000
 namespace Lower6960.MonicChart
@@ -620,7 +621,7 @@ end Merged_R6960MonicChartLocal
 
 -- merged module R6960MonicChartScaled
 section Merged_R6960MonicChartScaled
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 16000
 set_option maxHeartbeats 2900000
 namespace Lower6960.MonicChart
@@ -828,7 +829,7 @@ end Merged_R6960MonicChartScaled
 
 -- merged module R6960MonicChartInfinityPolynomial
 section Merged_R6960MonicChartInfinityPolynomial
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 17000
 set_option maxHeartbeats 3100000
 namespace Lower6960.MonicChart
@@ -966,7 +967,7 @@ end Merged_R6960MonicChartInfinityPolynomial
 
 -- merged module R6960MonicChartInfinityRing
 section Merged_R6960MonicChartInfinityRing
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 16000
 set_option maxHeartbeats 2700000
 namespace Lower6960.MonicChart
@@ -1051,7 +1052,7 @@ end Merged_R6960MonicChartInfinityRing
 -- merged module Final50Price
 section Merged_Final50Price
 
-set_option Elab.async false
+set_option Elab.async true
 namespace Final50Price
 noncomputable section
 open P3 (I K node)

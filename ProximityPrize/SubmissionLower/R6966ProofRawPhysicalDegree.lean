@@ -1,12 +1,13 @@
-import ProximityPrize.SubmissionLower.R6966ProofPadeChart
-import ProximityPrize.SubmissionLower.ListProofA
 import Mathlib.Tactic
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.ListProofA
+import ProximityPrize.SubmissionLower.R6966ProofPadeChart
+
+set_option Elab.async true
 
 -- merged module R6966ProofPadeFiltered
 section Merged_R6966ProofPadeFiltered
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PadeFiltered
 open Polynomial Finset Module
@@ -182,7 +183,7 @@ end Merged_R6966ProofPadeFiltered
 -- merged module R6966ProofRawPhysicalDegree
 section Merged_R6966ProofRawPhysicalDegree
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.RawPhysicalDegree
 open Polynomial

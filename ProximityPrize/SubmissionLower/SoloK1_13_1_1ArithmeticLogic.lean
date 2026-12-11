@@ -7,11 +7,11 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.Localization.NormTrace
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Fast040
 section Merged_Fast040
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_1
@@ -258,7 +258,7 @@ end Merged_Fast040
 
 -- merged module SoloK1_13_1_1ArithmeticLogic
 section Merged_SoloK1_13_1_1ArithmeticLogic
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_1_1

@@ -1,36 +1,34 @@
-import ProximityPrize.SubmissionLower.Fast063
 import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
 import Mathlib.RingTheory.RegularLocalRing.Polynomial
-import ProximityPrize.SubmissionLower.R6960Low6960Retained
 import Mathlib.RingTheory.Localization.Integer
-import ProximityPrize.SubmissionLower.R6960Low6960SurfaceLinearFour
-import ProximityPrize.SubmissionLower.Shared50ShapeRankBase
-import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
-import ProximityPrize.SubmissionLower.Low48BentSupport
-import ProximityPrize.SubmissionLower.Final50SurfaceLinearFive
-import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
-import ProximityPrize.SubmissionLower.Low48BentCyclePrice
-import ProximityPrize.SubmissionLower.R6960Low6960ActiveCyclePrice
-import ProximityPrize.SubmissionLower.R6960Low6960ActiveCycleBound
-import ProximityPrize.SubmissionLower.AnchorNinth82190
-import ProximityPrize.SubmissionLower.Final50Price
-import ProximityPrize.SubmissionLower.Shared50OrderDivision
-import ProximityPrize.SubmissionLower.RingHomShortcuts
-import ProximityPrize.SubmissionLower.FrontBranch3
-import ProximityPrize.SubmissionLower.HighCore82258Source
-import ProximityPrize.SubmissionLower.Fast066
 import ProximityPrize.Benchmark.TargetLower
 import Mathlib.Tactic
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.AnchorNinth82190
+import ProximityPrize.SubmissionLower.Fast066
+import ProximityPrize.SubmissionLower.Final50Price
+import ProximityPrize.SubmissionLower.Final50SurfaceLinearFive
+import ProximityPrize.SubmissionLower.FrontBranch3
+import ProximityPrize.SubmissionLower.HighCore82258Source
+import ProximityPrize.SubmissionLower.Low48BentCyclePrice
+import ProximityPrize.SubmissionLower.Low48BentSupport
+import ProximityPrize.SubmissionLower.R6960Low6960ActiveCyclePrice
+import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
+import ProximityPrize.SubmissionLower.R6960Low6960Retained
+import ProximityPrize.SubmissionLower.RingHomShortcuts
+import ProximityPrize.SubmissionLower.Shared50OrderDivision
+import ProximityPrize.SubmissionLower.Shared50ShapeRankBase
+import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
+
+set_option Elab.async true
 
 -- merged module R6960Low6960SharedTallyNew
 section Merged_R6960Low6960SharedTallyNew
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Shared50MultiplicityLocal
 section Merged_Shared50MultiplicityLocal
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 650000
 namespace Shared50Multiplicity
 noncomputable section
@@ -277,7 +275,7 @@ end Merged_Shared50MultiplicityLocal
 -- merged module Shared50Multiplicity
 section Merged_Shared50Multiplicity
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 750000
 
 namespace Shared50Multiplicity
@@ -327,7 +325,7 @@ end Merged_Shared50Multiplicity
 
 -- merged module R6960Low6960SharedChooseCut
 section Merged_R6960Low6960SharedChooseCut
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.style.haveILetI false
 set_option maxRecDepth 12000
 
@@ -464,7 +462,7 @@ end Merged_R6960Low6960SharedChooseCut
 -- merged module R6960Low6960SharedTallyNew
 section Merged_R6960Low6960SharedTallyNew
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 20000
 namespace Low6960SharedTallyNew
@@ -654,7 +652,7 @@ end Merged_R6960Low6960SharedTallyNew
 -- merged module R6960Low6960WeightedCut
 section Merged_R6960Low6960WeightedCut
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6960WeightedTally
 section Merged_R6960Low6960WeightedTally
@@ -662,7 +660,7 @@ section Merged_R6960Low6960WeightedTally
 -- merged module R6960Low6960SharedThirdCut
 section Merged_R6960Low6960SharedThirdCut
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace Low6960SharedThirdCut
@@ -911,7 +909,7 @@ end Merged_R6960Low6960SharedThirdCut
 -- merged module R6960Low6960SharedCount
 section Merged_R6960Low6960SharedCount
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 20000
 namespace Low6960SharedCount
@@ -1225,7 +1223,7 @@ end Merged_R6960Low6960SharedCount
 -- merged module R6960Low6960WeightedTally
 section Merged_R6960Low6960WeightedTally
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 
 namespace Low6960WeightedTally
@@ -1403,7 +1401,7 @@ section Merged_R6960Low6960WeightedCut
 -- merged module KoalaSeparantCharge
 section Merged_KoalaSeparantCharge
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 750000
 namespace KoalaFarBridge
 noncomputable section
@@ -1567,7 +1565,7 @@ end Merged_KoalaSeparantCharge
 -- merged module R6960Low6960WeightedCut
 section Merged_R6960Low6960WeightedCut
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 
 namespace Low6960WeightedCut
@@ -1732,7 +1730,7 @@ end Merged_R6960Low6960WeightedCut
 -- merged module R6960Low6960Leading
 section Merged_R6960Low6960Leading
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 
 section
@@ -4803,10 +4801,10 @@ end Merged_R6960Low6960Leading
 -- merged module R6960Low6960FatCount
 section Merged_R6960Low6960FatCount
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 200000
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace Low6960FatCount
@@ -8453,11 +8451,11 @@ end Merged_R6960Low6960FatCount
 -- merged module R6960Front6960Rank2
 section Merged_R6960Front6960Rank2
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Front6960Radius
 section Merged_R6960Front6960Radius
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 12000
 namespace ProximityPrize.SubmissionLower.Front6960Radius
 open ProximityPrize.Benchmark ToyProblem CoreDefinitions ProximityGap
@@ -8548,7 +8546,7 @@ end Merged_R6960Front6960Radius
 -- merged module R6960Front6960ProtocolTarget
 section Merged_R6960Front6960ProtocolTarget
 
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
@@ -8699,7 +8697,7 @@ end Merged_R6960Front6960ProtocolTarget
 -- merged module R6960Front6960Params
 section Merged_R6960Front6960Params
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option maxRecDepth 12000
@@ -8863,7 +8861,7 @@ end Merged_R6960Front6960Params
 -- merged module R6960Front6960Cases
 section Merged_R6960Front6960Cases
 
-set_option Elab.async false
+set_option Elab.async true
 
 section
 set_option backward.isDefEq.respectTransparency false
@@ -9660,7 +9658,7 @@ end Merged_R6960Front6960Cases
 
 -- merged module R6960Front6960Rank1
 section Merged_R6960Front6960Rank1
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
@@ -9807,7 +9805,7 @@ end Merged_R6960Front6960Rank1
 -- merged module R6960Front6960Rank2
 section Merged_R6960Front6960Rank2
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false

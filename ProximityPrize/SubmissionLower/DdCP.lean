@@ -6,11 +6,12 @@ import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.LocalProperties.Reduced
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import ProximityPrize.SubmissionLower.DdAD
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module DdAE
 section Merged_DdAE
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Finset→cy,Finset.range→lI,IsCoprime→aU,MvPolynomial.eval₂→mD,MvPolynomial.restrictSupport→lV,MvPolynomial.restrictSupport_finite→lJ,Polynomial.Bivariate.swap→nq,Polynomial.C→c9,Polynomial.X→lz
 set_option autoImplicit true
@@ -77,7 +78,7 @@ end Merged_DdAE
 
 -- merged module DdCP
 section Merged_DdCP
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 12000
 open _root_ renaming Algebra.algebraMap→c9,Fin.last→lI,Finset→cy,Finset.range→lz,IsCoprime→lJ,MvPolynomial→aU,MvPolynomial.eval→mD,Polynomial.Bivariate.swap→ oj,Polynomial.C→nq,PolynomialDifferential.DifferentialPolynomial→lV,ProximityPrize.Benchmark.IRSProfile.domain→nI,ReedSolomon.closePolynomialSet→nX,add_sub_cancel_right→n5

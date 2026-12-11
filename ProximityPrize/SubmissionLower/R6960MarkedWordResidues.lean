@@ -1,21 +1,22 @@
-import ProximityPrize.SubmissionLower.R6960RetainedPairedResidues
-import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
-import ProximityPrize.SubmissionLower.R6960RetainedAxisTransition
-import ProximityPrize.SubmissionLower.R6960RetainedSurfaceClass
-import ProximityPrize.SubmissionLower.R6960LineEulerFree
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Projection
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
+import ProximityPrize.SubmissionLower.R6960LineEulerFree
+import ProximityPrize.SubmissionLower.R6960RetainedAxisTransition
+import ProximityPrize.SubmissionLower.R6960RetainedPairedResidues
+import ProximityPrize.SubmissionLower.R6960RetainedSurfaceClass
+
+set_option Elab.async true
 
 -- merged module R6960RetainedGlobalEvaluation
 section Merged_R6960RetainedGlobalEvaluation
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RetainedLineEvaluation
 section Merged_R6960RetainedLineEvaluation
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.RetainedLineEvaluation
 open Polynomial Algebra Module
 open scoped Polynomial
@@ -108,7 +109,7 @@ section Merged_R6960RetainedAxisPoint
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -225,7 +226,7 @@ section Merged_R6960RetainedNativeEuler
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1600000
@@ -303,7 +304,7 @@ section Merged_R6960RetainedGlobalEvaluation
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1400000
@@ -412,9 +413,9 @@ end Merged_R6960RetainedGlobalEvaluation
 -- merged module R6960RetainedTwoLineBound
 section Merged_R6960RetainedTwoLineBound
 
-set_option Elab.async false
+set_option Elab.async true
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedTwoLineBound
 open Module Submodule LinearMap LineEuler
@@ -458,10 +459,10 @@ end Merged_R6960RetainedTwoLineBound
 -- merged module R6960RetainedSurfaceDimension
 section Merged_R6960RetainedSurfaceDimension
 
-set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1700000
@@ -605,13 +606,13 @@ end Merged_R6960RetainedSurfaceDimension
 -- merged module R6960MarkedWordResidues
 section Merged_R6960MarkedWordResidues
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RetainedCodimension
 section Merged_R6960RetainedCodimension
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.RetainedCodimension
 open Module Submodule LinearMap
 variable {k U V W : Type*} [Field k] [AddCommGroup U] [Module k U]
@@ -680,7 +681,7 @@ section Merged_R6960RetainedTwistedRestriction
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1800000
@@ -825,7 +826,7 @@ section Merged_R6960RetainedTwistedBudget
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -1000,7 +1001,7 @@ section Merged_R6960MarkedPrincipalParts
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1700000
@@ -1112,7 +1113,7 @@ end Merged_R6960MarkedPrincipalParts
 section Merged_R6960MarkedWordResidues
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1700000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false

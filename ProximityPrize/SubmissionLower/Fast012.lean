@@ -2,7 +2,6 @@ import ArkLib.Data.MvPolynomial.WeightedOrder
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.NumberTheory.FLT.MasonStothers
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import ProximityPrize.SubmissionLower.Fast005
 import ArkLib.Data.CodingTheory.HiddenDerivative.Interpolation.Symbolic.SourceColumn
 import Mathlib.Data.Int.Interval
 import ArkLib.Data.CodingTheory.HiddenDerivative.Interpolation.Local.GradedRank
@@ -15,9 +14,10 @@ import ArkLib.Data.MvPolynomial.WeightedDegree.Products
 import ArkLib.Data.Polynomial.Differential.OrderZeroPresentation
 import ArkLib.Data.Polynomial.ResultantDegree
 import Mathlib.Data.Int.Star
+import ProximityPrize.SubmissionLower.Fast005
 
 section ZMerged_Fast006
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_5_5_2_3
@@ -2977,11 +2977,11 @@ end
 end ZMerged_Fast006
 
 section ZMerged_Fast012
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Fast008
 section Merged_Fast008
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace Sol1.C42
@@ -3029,7 +3029,7 @@ end Merged_Fast008
 
 -- merged module Fast012
 section Merged_Fast012
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace Sol1.C42

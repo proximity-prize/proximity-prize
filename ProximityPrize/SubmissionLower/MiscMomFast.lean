@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.HighCore82258Source
-set_option Elab.async false
+
+set_option Elab.async true
 set_option autoImplicit false
 
 /-! Kernel-fast evaluator for `P1_7_1_3.momentEstimate` (explicit `Nat.*` constants only). -/

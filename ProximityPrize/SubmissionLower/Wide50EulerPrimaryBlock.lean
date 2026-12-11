@@ -4,12 +4,13 @@ import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Data.Int.Interval
 import Mathlib.Tactic.Ring
 import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module Low48PrimaryPivotBinParity
 section Merged_Low48PrimaryPivotBinParity
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Low48PrimaryPivotAggregate
 section Merged_Low48PrimaryPivotAggregate
@@ -79,7 +80,7 @@ end Merged_KoalaAffineTriangle
 section Merged_KoalaPiecewiseTriangle
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KoalaPiecewiseTriangle
 open Finset
@@ -156,7 +157,7 @@ end Merged_KoalaPiecewiseTriangle
 -- merged module Low48PrimaryPivotAggregate
 section Merged_Low48PrimaryPivotAggregate
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 20000
 
@@ -322,7 +323,7 @@ end Merged_KoalaLinearWindow
 
 -- merged module Low48PrimaryPivotThreshold
 section Merged_Low48PrimaryPivotThreshold
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 namespace Low48PrimaryPivot
@@ -393,7 +394,7 @@ end Merged_Low48PrimaryPivotThreshold
 -- merged module Low48PrimaryPivotSectionSum
 section Merged_Low48PrimaryPivotSectionSum
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
@@ -544,7 +545,7 @@ end Merged_Low48PrimaryPivotSectionSum
 -- merged module Low48PrimaryPivotBinParity
 section Merged_Low48PrimaryPivotBinParity
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
@@ -611,7 +612,7 @@ end Merged_Low48PrimaryPivotBinParity
 -- merged module Wide50EulerPrimaryBlock
 section Merged_Wide50EulerPrimaryBlock
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2000000
 namespace Wide50EulerPrimary
 open K1_13_2 K1_13_2_3

@@ -3,7 +3,6 @@ import Mathlib.RingTheory.GradedAlgebra.Radical
 import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.RingTheory.Regular.Flat
-import ProximityPrize.SubmissionLower.Fast017
 import Mathlib.Algebra.DualNumber
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib.Algebra.Module.LocalizedModule.Exact
@@ -18,12 +17,13 @@ import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+import ProximityPrize.SubmissionLower.Fast017
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Pack_K1_13_6_1_4Geometry
 section Merged_Pack_K1_13_6_1_4Geometry
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_6
@@ -456,7 +456,7 @@ end Merged_Pack_K1_13_6_1_4Geometry
 
 -- merged module Fast023
 section Merged_Fast023
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_14
@@ -583,7 +583,7 @@ end Merged_Fast023
 
 -- merged module Fast029
 section Merged_Fast029
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_14_2

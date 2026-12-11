@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.Fast050
 import ProximityPrize.SubmissionLower.SoloK1_13_1_1ArithmeticLogic
-set_option Elab.async false
+
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_14_3_7
@@ -235,7 +236,7 @@ end
 section
 namespace K1_13_1_1
 set_option maxRecDepth 30000
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 private def bfPlane (r o : ℕ) : ℕ :=
   let lo := 48 - (r : ℤ)

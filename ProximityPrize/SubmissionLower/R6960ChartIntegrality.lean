@@ -7,12 +7,12 @@ import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.RingTheory.Localization.NumDen
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960NormalizedFiber
 section Merged_R6960NormalizedFiber
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.NormalizedFiber
 open Polynomial
 open scoped Polynomial
@@ -179,7 +179,7 @@ end Merged_R6960NormalizedFiber
 section Merged_R6960ChartIntegrality
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.ChartIntegrality
 open Polynomial
 open scoped Polynomial

@@ -1,15 +1,15 @@
-import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.TensorProduct.Basic
+import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import ProximityPrize.SubmissionLower.R6960RetainedCrossingLift
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RetainedCrossingBasis
 section Merged_R6960RetainedCrossingBasis
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedCrossingBasis
 open Algebra Module
@@ -133,7 +133,7 @@ end Merged_R6960RetainedCrossingBasis
 section Merged_R6960RetainedCrossingTrace
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedCrossingBasis
 open Algebra Module Matrix
@@ -198,7 +198,7 @@ end Merged_R6960RetainedCrossingTrace
 -- merged module R6960RetainedGoodCrossing
 section Merged_R6960RetainedGoodCrossing
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedCrossingBasis
 open Module Algebra Matrix Polynomial
@@ -304,7 +304,7 @@ end Merged_R6960RetainedGoodCrossing
 section Merged_R6960RetainedAxisResidues
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedRestrictionTorus
@@ -445,7 +445,7 @@ end Merged_R6960RetainedAxisResidues
 section Merged_R6960RetainedPairedResidues
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1600000
 namespace Lower6960.RetainedRestrictionTorus

@@ -1,21 +1,21 @@
-import ProximityPrize.SubmissionLower.R6960ChartIntegrality
 import Mathlib.RingTheory.Polynomial.Quotient
 import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.RingTheory.TensorProduct.Maps
-import ProximityPrize.SubmissionLower.R6960CollisionMarkedMonicFibre
-import ProximityPrize.SubmissionLower.Final50Price
-import ProximityPrize.SubmissionLower.R6960MarkedRoot
-import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
 import Mathlib.LinearAlgebra.Basis.SMul
-import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
-import ProximityPrize.SubmissionLower.R6960RetainedAxisTransition
 import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+import ProximityPrize.SubmissionLower.Final50Price
+import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
+import ProximityPrize.SubmissionLower.R6960ChartIntegrality
+import ProximityPrize.SubmissionLower.R6960CollisionMarkedMonicFibre
+import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
+import ProximityPrize.SubmissionLower.R6960MarkedRoot
+import ProximityPrize.SubmissionLower.R6960RetainedAxisTransition
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960CollisionMarkedFibreBaseChange
 section Merged_R6960CollisionMarkedFibreBaseChange
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 17000
 set_option maxHeartbeats 2100000
 set_option backward.isDefEq.respectTransparency.types false
@@ -104,7 +104,7 @@ end Merged_R6960CollisionMarkedFibreBaseChange
 
 -- merged module R6960CollisionMarkedActualSheet
 section Merged_R6960CollisionMarkedActualSheet
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2600000
 set_option backward.isDefEq.respectTransparency.types false
@@ -268,7 +268,7 @@ end Merged_R6960CollisionMarkedActualSheet
 
 -- merged module R6960CollisionMarkedProjected
 section Merged_R6960CollisionMarkedProjected
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2100000
 set_option backward.isDefEq.respectTransparency.types false
@@ -324,7 +324,7 @@ end Merged_R6960CollisionMarkedProjected
 -- merged module R6960MarkedTranslatedEquation
 section Merged_R6960MarkedTranslatedEquation
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 namespace Lower6960.MarkedEvaluation

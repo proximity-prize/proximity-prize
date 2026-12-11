@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionLower.HighCore82258Pairs
 import ProximityPrize.SubmissionLower.R6960Front6960Rank2
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Front6960Charts
 section Merged_R6960Front6960Charts
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace Front6960_4
@@ -312,7 +312,7 @@ end Merged_R6960Front6960Charts
 
 -- merged module R6960Front6960Rank4
 section Merged_R6960Front6960Rank4
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false

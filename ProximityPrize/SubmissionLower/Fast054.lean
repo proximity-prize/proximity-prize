@@ -1,13 +1,14 @@
+import ProximityPrize.SubmissionLower.Fast050
 import ProximityPrize.SubmissionLower.Fast051
-import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Fast052
 import ProximityPrize.SubmissionLower.Fast053
-import ProximityPrize.SubmissionLower.Fast050
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.RingHomShortcuts
+
+set_option Elab.async true
 
 -- merged module Fast057
 section Merged_Fast057
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option maxSynthPendingDepth 8
@@ -3355,7 +3356,7 @@ end Merged_Fast057
 
 -- merged module Fast054
 section Merged_Fast054
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
@@ -3594,7 +3595,7 @@ end
 section
 namespace K1_13_1_1
 set_option maxRecDepth 30000
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 end K1_13_1_1
 end

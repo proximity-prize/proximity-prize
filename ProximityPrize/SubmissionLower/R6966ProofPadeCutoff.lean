@@ -1,11 +1,12 @@
 import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
 import ProximityPrize.SubmissionLower.R6966ProofRawPhysicalDegree
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module R6966ProofPadePhysicalQuotient
 section Merged_R6966ProofPadePhysicalQuotient
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PadePhysicalQuotient
 open Polynomial Finset
@@ -116,7 +117,7 @@ end Merged_R6966ProofPadePhysicalQuotient
 -- merged module R6966ProofPadeCutoff
 section Merged_R6966ProofPadeCutoff
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PadeCutoff
 open Polynomial Finset Module

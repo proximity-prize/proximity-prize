@@ -1,38 +1,34 @@
-import ProximityPrize.SubmissionLower.FrontBranch3
-import ProximityPrize.SubmissionLower.R6960Front6960Rank2
-import ProximityPrize.SubmissionLower.R6960Low6960SurfaceLinearFour
-import ProximityPrize.SubmissionLower.Low48BentSupport
-import ProximityPrize.SubmissionLower.Final50SurfaceLinearFive
-import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
-import ProximityPrize.SubmissionLower.Low48BentCyclePrice
-import ProximityPrize.SubmissionLower.R6960Low6960ActiveCyclePrice
-import ProximityPrize.SubmissionLower.R6960Low6960ActiveCycleBound
-import ProximityPrize.SubmissionLower.AnchorNinth82190
-import ProximityPrize.SubmissionLower.R6960Low6960Retained
-import ProximityPrize.SubmissionLower.Final50Price
-import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
-import ProximityPrize.SubmissionLower.Low48BentCycle
-import ProximityPrize.SubmissionLower.Low48BentCycleCap
 import Mathlib.Algebra.MvPolynomial.Coeff
-import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
 import Mathlib.RingTheory.Localization.Integer
-import ProximityPrize.SubmissionLower.Shared50ShapeRankBase
-import ProximityPrize.SubmissionLower.ListProofA
-import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
-import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
-import ProximityPrize.SubmissionLower.R6960Front6960Rank4
-import ProximityPrize.SubmissionLower.HighCore82258Source
-import ProximityPrize.SubmissionLower.R6960RetainedCompressionPureNodes
-import ProximityPrize.SubmissionLower.R6960RetainedCompressionDiscriminant
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.Localization.NumDen
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.AdjoinRoot
-import ProximityPrize.SubmissionLower.R6960ChartIntegrality
 import Mathlib.LinearAlgebra.Basis.SMul
+import ProximityPrize.SubmissionLower.AnchorNinth82190
+import ProximityPrize.SubmissionLower.Final50Price
+import ProximityPrize.SubmissionLower.Final50SurfaceLinearFive
+import ProximityPrize.SubmissionLower.FrontBranch3
+import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
+import ProximityPrize.SubmissionLower.HighCore82258Source
+import ProximityPrize.SubmissionLower.ListProofA
+import ProximityPrize.SubmissionLower.Low48BentCycleCap
+import ProximityPrize.SubmissionLower.Low48BentCyclePrice
+import ProximityPrize.SubmissionLower.Low48BentSupport
+import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
+import ProximityPrize.SubmissionLower.R6960ChartIntegrality
+import ProximityPrize.SubmissionLower.R6960Front6960Rank2
+import ProximityPrize.SubmissionLower.R6960Front6960Rank4
+import ProximityPrize.SubmissionLower.R6960Low6960ActiveCyclePrice
+import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
+import ProximityPrize.SubmissionLower.R6960Low6960Retained
+import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
+import ProximityPrize.SubmissionLower.R6960RetainedCompressionDiscriminant
+import ProximityPrize.SubmissionLower.Shared50ShapeRankBase
+import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
 
 section ZMerged_R6960Front6960Rank3
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace Front6960_3
@@ -927,12 +923,12 @@ end
 end ZMerged_R6960Front6960Rank3
 
 section ZMerged_R6960MonicChartActual
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6960Tiles18
 section Merged_R6960Low6960Tiles18
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 22000
 set_option maxHeartbeats 6000000
 
@@ -1214,7 +1210,7 @@ end Merged_R6960Low6960Tiles18
 -- merged module R6960Low6960Count
 section Merged_R6960Low6960Count
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Lower6960.Low
 
@@ -1259,7 +1255,7 @@ end Merged_R6960Low6960Count
 
 -- merged module R6960Front6960Assembly
 section Merged_R6960Front6960Assembly
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960
 open ProximityPrize.Benchmark
 open ProximityPrize.SubmissionLower.Front6960Radius (p q)
@@ -1287,7 +1283,7 @@ end Merged_R6960Front6960Assembly
 -- merged module R6960RetainedCompressionAssembly
 section Merged_R6960RetainedCompressionAssembly
 
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960
 
 
@@ -1304,7 +1300,7 @@ end Merged_R6960RetainedCompressionAssembly
 
 -- merged module R6960RetainedLinearBase
 section Merged_R6960RetainedLinearBase
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 14000
 set_option maxHeartbeats 2500000
 namespace Lower6960.RetainedLinear
@@ -1405,7 +1401,7 @@ end Merged_R6960RetainedLinearBase
 
 -- merged module R6960RetainedLinearFactor
 section Merged_R6960RetainedLinearFactor
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2300000
 namespace Lower6960.RetainedLinear
@@ -1573,7 +1569,7 @@ end Merged_R6960RetainedLinearFactor
 -- merged module R6960RetainedLinearConjugacy
 section Merged_R6960RetainedLinearConjugacy
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2700000
 
@@ -1691,7 +1687,7 @@ end Merged_R6960RetainedLinearConjugacy
 
 -- merged module R6960RetainedLinearSpecialization
 section Merged_R6960RetainedLinearSpecialization
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 16000
 set_option maxHeartbeats 3000000
 namespace Lower6960.RetainedLinear
@@ -1797,7 +1793,7 @@ end Merged_R6960RetainedLinearSpecialization
 
 -- merged module R6960RetainedLinearAssembly
 section Merged_R6960RetainedLinearAssembly
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 16000
 set_option maxHeartbeats 2400000
 namespace Lower6960.RetainedLinear
@@ -1917,7 +1913,7 @@ end Merged_R6960RetainedLinearAssembly
 
 -- merged module R6960MonicChartFinite
 section Merged_R6960MonicChartFinite
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 16000
 set_option maxHeartbeats 3000000
 namespace Lower6960.MonicChart
@@ -2022,7 +2018,7 @@ end Merged_R6960MonicChartFinite
 -- merged module R6960MonicChartInfinityClearing
 section Merged_R6960MonicChartInfinityClearing
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 17000
 set_option maxHeartbeats 3600000
 
@@ -2141,7 +2137,7 @@ end Merged_R6960MonicChartInfinityClearing
 
 -- merged module R6960MonicChartCoboundary
 section Merged_R6960MonicChartCoboundary
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3600000
 namespace Lower6960.MonicChart
@@ -2242,7 +2238,7 @@ end Merged_R6960MonicChartCoboundary
 -- merged module R6960MonicChartActual
 section Merged_R6960MonicChartActual
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 4200000
 

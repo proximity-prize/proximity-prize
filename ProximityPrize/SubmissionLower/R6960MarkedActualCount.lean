@@ -1,15 +1,14 @@
-import ProximityPrize.SubmissionLower.R6960CollisionMarkedAxisIndex
-import ProximityPrize.SubmissionLower.R6960CollisionTameOverlapFreeTrace
-import ProximityPrize.SubmissionLower.R6960RetainedCompressionProjection
-import ProximityPrize.SubmissionLower.R6960MarkedNativeNorm
-import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedAxisFamily
+import ProximityPrize.SubmissionLower.R6960CollisionMarkedPlaneOverlap
+import ProximityPrize.SubmissionLower.R6960CollisionTameOverlapFreeTrace
+import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
+import ProximityPrize.SubmissionLower.R6960MarkedNativeNorm
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960CollisionMarkedGlobalSum
 section Merged_R6960CollisionMarkedGlobalSum
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2800000
 set_option backward.isDefEq.respectTransparency.types false
@@ -103,7 +102,7 @@ section Merged_R6960MarkedActualCount
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 5000
 set_option maxHeartbeats 2200000
 set_option backward.isDefEq.respectTransparency false

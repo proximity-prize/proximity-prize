@@ -2,11 +2,12 @@ import ProximityPrize.SubmissionLower.Fast068
 import ProximityPrize.SubmissionLower.Fast069
 import ProximityPrize.SubmissionLower.Fast070
 import ProximityPrize.SubmissionLower.Fast071
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module Fast072
 section Merged_Fast072
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false
@@ -3406,7 +3407,7 @@ end Merged_Fast072
 
 -- merged module Fast074
 section Merged_Fast074
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_3

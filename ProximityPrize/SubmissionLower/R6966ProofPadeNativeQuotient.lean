@@ -1,11 +1,12 @@
-import ProximityPrize.SubmissionLower.R6966ProofPadeRawField
 import ProximityPrize.SubmissionLower.R6966ProofPadeChart
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.R6966ProofPadeRawField
+
+set_option Elab.async true
 
 -- merged module R6966ProofPadeIntegralGraph
 section Merged_R6966ProofPadeIntegralGraph
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PadeIntegralGraph
 open Polynomial Finset Module
@@ -147,7 +148,7 @@ end Merged_R6966ProofPadeIntegralGraph
 -- merged module R6966ProofHelperPhysicalModel
 section Merged_R6966ProofHelperPhysicalModel
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.HelperPhysicalModel
 open Polynomial
@@ -297,7 +298,7 @@ end Merged_R6966ProofHelperPhysicalModel
 -- merged module R6966ProofPadeConcentration
 section Merged_R6966ProofPadeConcentration
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PadeConcentration
 open Polynomial Finset
@@ -399,7 +400,7 @@ end Merged_R6966ProofPadeConcentration
 -- merged module R6966ProofPadeNativeQuotient
 section Merged_R6966ProofPadeNativeQuotient
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PadeNativeQuotient
 open Polynomial Finset Module

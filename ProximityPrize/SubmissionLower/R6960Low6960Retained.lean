@@ -1,20 +1,21 @@
-import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
 import ProximityPrize.SubmissionLower.Final50Price
 import ProximityPrize.SubmissionLower.HighCore82258Source
-import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
+import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.SoloK1_13_1_1ArithmeticLogic
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
+
+set_option Elab.async true
 
 -- merged module Final50Order
 section Merged_Final50Order
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module PrimaryTaperActive
 section Merged_PrimaryTaperActive
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace PrimaryTaperActive
 
@@ -49,7 +50,7 @@ end Merged_PrimaryTaperActive
 
 -- merged module Final50Order
 section Merged_Final50Order
-set_option Elab.async false
+set_option Elab.async true
 namespace Final50Order
 noncomputable section
 open K1_13 (Geom Row shape InBox Contact)
@@ -614,7 +615,7 @@ end Merged_Final50Order
 -- merged module R6960Low6960FatContacts
 section Merged_R6960Low6960FatContacts
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6960FatContacts
 noncomputable section
@@ -907,7 +908,7 @@ end Merged_R6960Low6960FatContacts
 -- merged module R6960Low6960Retained
 section Merged_R6960Low6960Retained
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6960Fat
 section Merged_R6960Low6960Fat
@@ -915,7 +916,7 @@ section Merged_R6960Low6960Fat
 -- merged module ModelExactPole
 section Merged_ModelExactPole
 
-set_option Elab.async false
+set_option Elab.async true
 namespace ModelExactPole
 noncomputable section
 open P1 (I K node)
@@ -1001,7 +1002,7 @@ end Merged_ModelExactPole
 section Merged_R6960Low6960Primary
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.Low
 open P3 (I K node)
 open K1_13 (Row Geom Shape shape InBox Contact)
@@ -1051,7 +1052,7 @@ end Merged_R6960Low6960Primary
 section Merged_R6960Low6960Fat
 
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6960Fat
 noncomputable section
@@ -1140,7 +1141,7 @@ section Merged_R6960Low6960Order
 -- merged module R6960Low6960Profile
 section Merged_R6960Low6960Profile
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Lower6960.Low
 open P3 (I K node)
@@ -1172,7 +1173,7 @@ end Merged_R6960Low6960Profile
 
 -- merged module R6960Low6960Order
 section Merged_R6960Low6960Order
-set_option Elab.async false
+set_option Elab.async true
 namespace Low6960Order
 noncomputable section
 open K1_13 (Geom Row shape InBox Contact)
@@ -1867,7 +1868,7 @@ section Merged_R6960Low6960Retained
 -- merged module Final50PriceLayer
 section Merged_Final50PriceLayer
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 namespace Final50PriceLayer
 open K1_13 (Shape)
@@ -1913,7 +1914,7 @@ end Merged_Final50PriceLayer
 -- merged module R6960Low6960Retained
 section Merged_R6960Low6960Retained
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2400000
 

@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionLower.Z6969Pack0836
 import ProximityPrize.SubmissionLower.Z6969Pack0832
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Z6969Pack0836
+
+set_option Elab.async true
 
 -- merged module Z6970H2307BankBase
 section Merged_Z6970H2307BankBase
@@ -8,12 +9,12 @@ section Merged_Z6970H2307BankBase
 -- Source: ProximityPrize.SubmissionLower.Low6969RetainedCount
 section Z6969Source2398
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6969RetainedBank
 section Merged_R6960Low6969RetainedBank
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 namespace Low6969RetainedCut
 noncomputable section
@@ -77,7 +78,7 @@ end Merged_Z6970H2307BankBase
 
 -- merged module Z6970H2307AllocWeight
 section Merged_Z6970H2307AllocWeight
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969AllocWeight
 open K1_13 (Shape)

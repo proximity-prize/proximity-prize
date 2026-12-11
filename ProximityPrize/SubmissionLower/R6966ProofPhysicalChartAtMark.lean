@@ -1,10 +1,10 @@
-import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
 import Mathlib.RingTheory.Localization.Away.Basic
-import ProximityPrize.SubmissionLower.R6966ProofFixedNodeRows
 import Mathlib.Algebra.MvPolynomial.Equiv
+import ProximityPrize.SubmissionLower.R6966ProofFixedNodeRows
+import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
 
 section ZMerged_R6966ProofGlobalPrimitive
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.GlobalPrimitive
 open Polynomial
@@ -173,12 +173,12 @@ end Research6966.GlobalPrimitive
 end ZMerged_R6966ProofGlobalPrimitive
 
 section ZMerged_R6966ProofPhysicalChartAtMark
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofRegularPhysicalChart
 section Merged_R6966ProofRegularPhysicalChart
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofPhysicalPrimitiveCoeffs
 section Merged_R6966ProofPhysicalPrimitiveCoeffs
@@ -393,7 +393,7 @@ end Merged_R6966ProofRegularPhysicalChart
 -- merged module R6966ProofPhysicalChartAtMark
 section Merged_R6966ProofPhysicalChartAtMark
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.PhysicalChartAtMark
 open Finset Polynomial

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.Final50Price
 import ProximityPrize.SubmissionLower.Low48BentSupport
-set_option Elab.async false
+
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 800000

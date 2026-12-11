@@ -1,12 +1,12 @@
-import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
+import ProximityPrize.SubmissionLower.HighCore82258Source
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module KoalaRectPoleLocal
 section Merged_KoalaRectPoleLocal
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
@@ -151,7 +151,7 @@ end Merged_KoalaRectPoleLocal
 -- merged module KoalaRectPole
 section Merged_KoalaRectPole
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
@@ -343,7 +343,7 @@ end Merged_KoalaRectPole
 -- merged module KoalaRectPoleBridge
 section Merged_KoalaRectPoleBridge
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace KoalaRect
@@ -369,7 +369,7 @@ end Merged_KoalaRectPoleBridge
 -- merged module KoalaRectBridgeCore
 section Merged_KoalaRectBridgeCore
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
@@ -467,7 +467,7 @@ end Merged_KoalaRectBridgeCore
 -- merged module R6960HelperPrefix
 section Merged_R6960HelperPrefix
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 namespace Lower6960.HelperPrefix
 open Polynomial Finset

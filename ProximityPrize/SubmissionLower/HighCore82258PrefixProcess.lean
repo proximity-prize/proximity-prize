@@ -1,19 +1,20 @@
-import ProximityPrize.SubmissionLower.PortLow6
-import ProximityPrize.SubmissionLower.HighCore82258Source
 import Mathlib.Algebra.Order.Sub.Prod
 import ProximityPrize.SubmissionLower.FrontBranch3
 import ProximityPrize.SubmissionLower.HighCore82258Pairs
-import ProximityPrize.SubmissionLower.UpperBranch6
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.HighCore82258Source
+import ProximityPrize.SubmissionLower.PortLow6
+import ProximityPrize.SubmissionLower.R6960TerminalReceipts
+
+set_option Elab.async true
 
 -- merged module R6960HelperSourceArithmetic
 section Merged_R6960HelperSourceArithmetic
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module PortLow7
 section Merged_PortLow7
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P0_9_7
@@ -493,7 +494,7 @@ end Merged_PortLow7
 
 -- merged module GoldBranch6N6
 section Merged_GoldBranch6N6
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_6_6
@@ -722,7 +723,7 @@ end Merged_GoldBranch6N6
 
 -- merged module GoldBranch6N7
 section Merged_GoldBranch6N7
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P3_6_7
@@ -829,7 +830,7 @@ end Merged_GoldBranch6N7
 
 -- merged module LowerBase
 section Merged_LowerBase
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_6
@@ -870,7 +871,7 @@ end Merged_LowerBase
 
 -- merged module UpperBranch8
 section Merged_UpperBranch8
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_7_8
@@ -1210,7 +1211,7 @@ end Merged_UpperBranch8
 
 -- merged module UpperBranch4
 section Merged_UpperBranch4
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace P1_7_4
@@ -2538,7 +2539,7 @@ end Merged_UpperBranch4
 -- merged module R6960PowerLayers
 section Merged_R6960PowerLayers
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1400000
 namespace Lower6960.PowerLayers
 open K1_14 (Shape Jet Equation Seeds FX triangle)
@@ -2748,7 +2749,7 @@ end Merged_R6960PowerLayers
 
 -- merged module R6960HelperSource
 section Merged_R6960HelperSource
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 18000
 namespace Lower6960.HelperSource
@@ -3061,7 +3062,7 @@ end Merged_R6960HelperSource
 
 -- merged module R6960HelperSourceArithmetic
 section Merged_R6960HelperSourceArithmetic
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 18000
 namespace Lower6960.HelperSource
@@ -3217,12 +3218,12 @@ end Merged_R6960HelperSourceArithmetic
 -- merged module HighCore82258ScheduleData
 section Merged_HighCore82258ScheduleData
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module HighCore82268JointRankBase
 section Merged_HighCore82268JointRankBase
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace HighCore82268JointRank
 
@@ -3290,11 +3291,11 @@ end Merged_HighCore82268JointRankBase
 -- merged module HighCore82258ScheduleData
 section Merged_HighCore82258ScheduleData
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 open HighCore82258 (start finish  retainedCap)
 set_option maxHeartbeats 2000000
@@ -3442,11 +3443,11 @@ end Merged_HighCore82258ScheduleData
 -- merged module HighCore82258PrefixProcess
 section Merged_HighCore82258PrefixProcess
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module HighCore82258UpperGeometry
 section Merged_HighCore82258UpperGeometry
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace HighCore82258Upper
@@ -4895,7 +4896,7 @@ section Merged_HighCore82258UpperCertificates
 namespace HighCore82258GeometryGoals
 end HighCore82258GeometryGoals
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false
@@ -5087,7 +5088,7 @@ end Merged_HighCore82258UpperCertificates
 -- merged module HighCore82258Regular
 section Merged_HighCore82258Regular
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 
@@ -5148,7 +5149,7 @@ end Merged_HighCore82258Regular
 -- merged module HighCore82258PrefixProcess
 section Merged_HighCore82258PrefixProcess
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 set_option maxRecDepth 18000
 

@@ -2,7 +2,8 @@ import Mathlib.Algebra.Polynomial.Reverse
 import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.PrincipalIdealDomain
-set_option Elab.async false
+
+set_option Elab.async true
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
 set_option backward.isDefEq.respectTransparency.types false

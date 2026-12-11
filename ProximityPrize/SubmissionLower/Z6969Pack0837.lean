@@ -1,14 +1,13 @@
-import ProximityPrize.SubmissionLower.Z6970ExpandedRankBudget
-import ProximityPrize.SubmissionLower.Z6969Pack0836
+import Mathlib.Algebra.MvPolynomial.Coeff
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
-import ProximityPrize.SubmissionLower.Low48BentCycle
+import ProximityPrize.SubmissionLower.Low48BentCycleCap
 import ProximityPrize.SubmissionLower.Low48BentCyclePrice
 import ProximityPrize.SubmissionLower.Low48BentSupport
-import ProximityPrize.SubmissionLower.Low48BentCycleCap
 import ProximityPrize.SubmissionLower.R6960Low6960ActiveCyclePrice
-import Mathlib.Algebra.MvPolynomial.Coeff
+import ProximityPrize.SubmissionLower.Z6969Pack0836
+import ProximityPrize.SubmissionLower.Z6970ExpandedPivotContact
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 50000
 
 namespace Height2307CutEnvelope
@@ -144,7 +143,7 @@ end Height2307CutEnvelope
 -- Source: ProximityPrize.SubmissionLower.Low6969FatPad
 section Z6969Source2285
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatPad
 noncomputable section
@@ -531,7 +530,7 @@ end Z6969Source2285
 -- Source: ProximityPrize.SubmissionLower.Low6969GeometryCut
 section Z6969Source2286
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace Low6969GeometryCut
@@ -3924,10 +3923,10 @@ end Z6969Source2286
 -- Source: ProximityPrize.SubmissionLower.Low6969ActiveCycleBound
 section Z6969Source2287
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969ActiveCycle
 
@@ -4189,7 +4188,7 @@ end Z6969Source2287
 -- Source: ProximityPrize.SubmissionLower.Low6969ActiveCycleCaps
 section Z6969Source2288
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 
 
@@ -4197,7 +4196,7 @@ set_option Elab.async false
 section Merged_R6960Low6969ActiveCycleCaps
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969ActiveCycle
 noncomputable section
@@ -4387,7 +4386,7 @@ end Z6969Source2288
 -- Source: ProximityPrize.SubmissionLower.Low6969ActiveCyclePrice
 section Z6969Source2289
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 
 
@@ -4397,7 +4396,7 @@ set_option Elab.async false
 section Merged_R6960Low6969ActiveCyclePrice
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969ActiveCycle
 noncomputable section
@@ -4620,7 +4619,7 @@ end Z6969Source2289
 -- Source: ProximityPrize.SubmissionLower.Low6969ActiveCycleMixed
 section Z6969Source2290
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Low6969SharedBentCaps
 section Merged_Low6969SharedBentCaps
@@ -4629,7 +4628,7 @@ section Merged_Low6969SharedBentCaps
 section Merged_R6960Low6969ActiveCycleChart
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969ActiveCycle
 
@@ -4746,7 +4745,7 @@ end Merged_R6960Low6969ActiveCycleChart
 
 -- merged module R6960Low6969SharedBentCaps
 section Merged_R6960Low6969SharedBentCaps
-set_option Elab.async false
+set_option Elab.async true
 namespace Low6969SharedBentCaps
 noncomputable section
 
@@ -4850,7 +4849,7 @@ end Merged_Low6969SharedBentCaps
 section Merged_Low6969ActiveCycleMixed
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969ActiveCycle
 
@@ -5041,10 +5040,10 @@ end Z6969Source2290
 -- Source: ProximityPrize.SubmissionLower.Low6969SharedCycleBound
 section Z6969Source2291
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969SharedCycleBound
 

@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionLower.Fast058
 import ProximityPrize.SubmissionLower.Fast061
 import ProximityPrize.SubmissionLower.Fast062
-set_option Elab.async false
+
+set_option Elab.async true
 set_option autoImplicit true
 section
 set_option autoImplicit false

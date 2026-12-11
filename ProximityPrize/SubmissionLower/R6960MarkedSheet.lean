@@ -1,13 +1,13 @@
-import ProximityPrize.SubmissionLower.R6960QuadraticProjection
 import Mathlib.RingTheory.EuclideanDomain
 import Mathlib.GroupTheory.GroupAction.Basic
+import ProximityPrize.SubmissionLower.R6960QuadraticProjection
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960CubicOdd
 section Merged_R6960CubicOdd
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 namespace Lower6960.CubicOdd
 open Polynomial Finset CurvatureSquares ProximityPrize.SubmissionLower.MatrixRootMultiplicity
@@ -159,7 +159,7 @@ end Merged_R6960CubicOdd
 -- merged module R6960CubicJump
 section Merged_R6960CubicJump
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 namespace Lower6960.CubicJump
 open Polynomial Finset CurvatureSquares ProximityPrize.SubmissionLower.MatrixRootMultiplicity

@@ -1,17 +1,17 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic
-import ProximityPrize.SubmissionLower.Fast074
 import Mathlib.Algebra.BigOperators.Intervals
-import ProximityPrize.SubmissionLower.Z6969Pack0832
-import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
+import ProximityPrize.SubmissionLower.Fast074
 import ProximityPrize.SubmissionLower.FrontBranch3
+import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.HighCore82258Source
+import ProximityPrize.SubmissionLower.Low6966Retained
 import ProximityPrize.SubmissionLower.RingHomShortcuts
-import ProximityPrize.SubmissionLower.Low6966Order
+import ProximityPrize.SubmissionLower.Z6969Pack0832
 
 section ZMerged_R6970LayerMass
-set_option Elab.async false
+set_option Elab.async true
 
 namespace R6970LayerMass
 open Finset
@@ -65,12 +65,12 @@ end R6970LayerMass
 end ZMerged_R6970LayerMass
 
 section ZMerged_R6970FatMoments2297
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6970FatMomentsBase
 section Merged_R6970FatMomentsBase
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 
 namespace R6970FatMoments
@@ -142,7 +142,7 @@ end Merged_R6970FatMomentsBase
 -- merged module R6970FatMoments2297
 section Merged_R6970FatMoments2297
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1500000
 namespace R6970FatMoments2297
 open R6970FatMoments
@@ -225,7 +225,7 @@ end Merged_R6970FatMoments2297
 end ZMerged_R6970FatMoments2297
 
 section ZMerged_Z6969Pack0836
-set_option Elab.async false
+set_option Elab.async true
 
 -- Source: ProximityPrize.SubmissionLower.ActualDegreeChart
 section Z6969Source2273
@@ -446,7 +446,7 @@ end MiddleActualDegree6970
 -- Source: ProximityPrize.SubmissionLower.Low6969CubicTariff
 section Z6969Source2274
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6969.Low6969CubicTariff
 
@@ -542,7 +542,7 @@ end Z6969Source2274
 -- Source: ProximityPrize.SubmissionLower.Low6969Prices
 section Z6969Source2275
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 
 namespace Low6969Prices
@@ -587,7 +587,7 @@ end Z6969Source2275
 -- Source: ProximityPrize.SubmissionLower.Low6969LeadingPrices
 section Z6969Source2276
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit true
 
 namespace Low6969Prices
@@ -630,12 +630,12 @@ end Z6969Source2276
 -- Source: ProximityPrize.SubmissionLower.Low6969FatBank24000
 section Z6969Source2277
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6969FatBank24000Defs
 section Merged_R6960Low6969FatBank24000Defs
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatBank24000
 noncomputable section
@@ -676,7 +676,7 @@ end Merged_R6960Low6969FatBank24000Defs
 
 -- merged module R6960Low6969FatBank24000Seed
 section Merged_R6960Low6969FatBank24000Seed
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatBank24000Seed
 noncomputable section
@@ -1014,7 +1014,7 @@ end Merged_R6960Low6969FatBank24000Seed
 -- merged module R6960Low6969FatBank24000Banks
 section Merged_R6960Low6969FatBank24000Banks
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatBank24000Banks
 open K1_13_4_2 (Bank)
@@ -1244,12 +1244,12 @@ end Z6969Source2277
 -- Source: ProximityPrize.SubmissionLower.Low6969FatBank32000
 section Z6969Source2278
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6969FatBank32000Defs
 section Merged_R6960Low6969FatBank32000Defs
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatBank32000
 noncomputable section
@@ -1290,7 +1290,7 @@ end Merged_R6960Low6969FatBank32000Defs
 
 -- merged module R6960Low6969FatBank32000Seed
 section Merged_R6960Low6969FatBank32000Seed
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatBank32000Seed
 noncomputable section
@@ -1628,7 +1628,7 @@ end Merged_R6960Low6969FatBank32000Seed
 -- merged module R6960Low6969FatBank32000Banks
 section Merged_R6960Low6969FatBank32000Banks
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatBank32000Banks
 open K1_13_4_2 (Bank)
@@ -1858,7 +1858,7 @@ end Z6969Source2278
 -- Source: ProximityPrize.SubmissionLower.Low6969FatFactors
 section Z6969Source2279
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Low6969FatBanks
 section Merged_Low6969FatBanks
@@ -1878,7 +1878,7 @@ section Merged_Low6969FatFactors
 -- merged module R6960Low6969FatSlots
 section Merged_R6960Low6969FatSlots
 
-set_option Elab.async false
+set_option Elab.async true
 /-! Low-specific copies of the seed-cap dependent slot count of `Fast050` (K1_13_4_4),
 at seed degree at most 27,000, i.e. 27,001 seed slots. -/
 section
@@ -2011,7 +2011,7 @@ end Merged_R6960Low6969FatSlots
 -- merged module R6960Low6969FatFactors
 section Merged_R6960Low6969FatFactors
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatFactors
 noncomputable section
@@ -2769,7 +2769,7 @@ end Z6969Source2279
 -- Source: ProximityPrize.SubmissionLower.Low6969FatContacts
 section Z6969Source2280
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969FatContacts
 noncomputable section
@@ -3061,12 +3061,12 @@ end Z6969Source2280
 -- Source: ProximityPrize.SubmissionLower.Low6969FatPadding
 section Z6969Source2281
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6969FatEliminate
 section Merged_R6960Low6969FatEliminate
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969Fat
 noncomputable section
@@ -3492,7 +3492,7 @@ end Merged_R6960Low6969FatEliminate
 -- merged module Low6969FatPadding
 section Merged_Low6969FatPadding
 
-set_option Elab.async false
+set_option Elab.async true
 /-! Low-specific padding of a coprime pair to seed degree exactly 27,000 and the resulting
 resultant box (367,443,000, 124,200,000); a copy of the padding part of `Fast074`. -/
 section
@@ -3589,13 +3589,13 @@ end Z6969Source2281
 -- Source: ProximityPrize.SubmissionLower.Low6969FatFamily
 section Z6969Source2282
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6969Fat
 section Merged_R6960Low6969Fat
 
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969Fat
 noncomputable section
@@ -3681,7 +3681,7 @@ end Z6969Source2282
 -- Source: ProximityPrize.SubmissionLower.Low6969MarkInventory
 section Z6969Source2283
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 18000
 
@@ -3773,7 +3773,7 @@ end Z6969Source2283
 -- Source: ProximityPrize.SubmissionLower.Low6969SurfaceLinearFour
 section Z6969Source2284
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Low6969Prices
 
@@ -3906,7 +3906,7 @@ end Low6969Prices
 
 -- merged module R6960Low6969Monotone
 section Merged_R6960Low6969Monotone
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6969Monotone
 open K1_13 (Shape InBox chart liftedChart mixed32 ceilDiv)
@@ -4047,7 +4047,7 @@ section Merged_Low6969SurfaceLinearFour
 
 -- merged module R6960Low6969SharedPrice
 section Merged_R6960Low6969SharedPrice
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 namespace Low6969SharedPrice
 open K1_13 (Shape chart ceilDiv mixed32 shape OnFactor extend)
@@ -4232,7 +4232,7 @@ end Merged_R6960Low6969SharedPrice
 
 -- merged module R6960Low6969SurfaceLinearFour
 section Merged_R6960Low6969SurfaceLinearFour
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxHeartbeats 900000
 namespace Low6969SharedPrice

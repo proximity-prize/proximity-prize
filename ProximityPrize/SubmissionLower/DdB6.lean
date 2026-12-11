@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.DdA3
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic
@@ -43,7 +42,6 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.DdCP
 import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import Mathlib.LinearAlgebra.FreeModule.Norm
@@ -52,11 +50,14 @@ import Mathlib.RingTheory.Artinian.Algebra
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.Localization.NormTrace
 import Mathlib.Algebra.MvPolynomial.Coeff
+import ProximityPrize.SubmissionLower.DdA3
 import ProximityPrize.SubmissionLower.DdAA
-import ProximityPrize.SubmissionLower.DdZ3EWiUc
 import ProximityPrize.SubmissionLower.DdBG
+import ProximityPrize.SubmissionLower.DdCP
+import ProximityPrize.SubmissionLower.DdZ3EWiUc
 import ProximityPrize.SubmissionLower.RingHomShortcuts
-set_option Elab.async false
+
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 12000
 open _root_ renaming CharP.cast_eq_zero_iff→v9,DFunLike.congr_fun→xu,Equiv.apply_symm_apply→vk,Equiv.optionCongr→qU,Fin.last→cy,Fin.lastCases→t8,Finset.card_le_card→uJ,Finset.single_le_sum→wR,Finset.sum_add_distrib→wY,Finset.sum_le_sum→t3,Function.Injective→qJ,Irreducible→ oz,Multiset.count_le_of_le→vj,Multiset.prod_eq_zero_iff→uh,Multiset.toFinset_prod_dvd_prod→t6,MvPolynomial.X→nX,MvPolynomial.aeval→n5,MvPolynomial.aeval_eq_eval→ oy,MvPolynomial.aeval_monomialPoint→t9,MvPolynomial.affineHilbertPolynomial→pL,MvPolynomial.cappedDegreeMixedVolume→sH,MvPolynomial.degreeOf_def→u9,MvPolynomial.degreeOf_le_totalDegree→vH,MvPolynomial.degrees_map_le→xW,MvPolynomial.eval→lI,MvPolynomial.map→ oq,MvPolynomial.map_injective→vG,MvPolynomial.mem_vanishingIdeal_iff→pC,MvPolynomial.monomialLift→p9,MvPolynomial.monomialPoint→ oD,MvPolynomial.optionEquivRight→x7,MvPolynomial.ringHom_ext→wA,MvPolynomial.sum_weightedTotalDegree_le_of_prod_dvd→qm,MvPolynomial.support_map_of_injective→xI,MvPolynomial.totalDegree_monomialLift_le_one→vw,MvPolynomial.vanishingIdeal→pz,MvPolynomial.weightedTotalDegree_le_of_dvd→vl,MvPolynomial.weightedTotalDegree_piSingle→u8,MvPolynomial.weightedTotalDegree_rename_of_injective→vh,Nat.add_le_add_left→u5,Nat.mul_le_mul_left→nI,Nat.mul_le_mul_right→qM,Nat.mul_one→th,Nat.pos_of_ne_zero→pU,Nat.sub_le_sub_right→sS,Pi.single→p7,Polynomial.coeff_map→uz,Polynomial.eval₂_eq_eval_map→wB

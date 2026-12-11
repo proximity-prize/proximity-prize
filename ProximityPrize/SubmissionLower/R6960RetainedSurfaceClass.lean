@@ -3,12 +3,12 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Abel
 import ProximityPrize.SubmissionLower.R6960RetainedPairedResidues
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960RetainedNodalIndex
 section Merged_R6960RetainedNodalIndex
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.RetainedNodalIndex
 open Module LinearMap Submodule
 variable {k M N U V C : Type*} [Field k] [AddCommGroup M] [Module k M]
@@ -83,7 +83,7 @@ end Merged_R6960RetainedNodalIndex
 section Merged_R6960RetainedSurfaceClass
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3000000
 set_option backward.isDefEq.respectTransparency.types false

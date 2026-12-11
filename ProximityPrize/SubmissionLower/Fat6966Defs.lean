@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.RingHomShortcuts
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960Low6966FatDefs
 section Merged_R6960Low6966FatDefs
 
-set_option Elab.async false
+set_option Elab.async true
 section
 namespace Low6966Fat
 noncomputable section
@@ -124,4 +124,3 @@ end Low6966Fat
 end
 
 end Merged_R6960Low6966FatDefs
-

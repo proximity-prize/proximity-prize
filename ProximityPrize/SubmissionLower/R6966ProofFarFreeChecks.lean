@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
+import ProximityPrize.SubmissionLower.Opt6972MidPhase
 import ProximityPrize.SubmissionLower.R6960RescueGeometryBills
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofFarSourceData
 section Merged_R6966ProofFarSourceData

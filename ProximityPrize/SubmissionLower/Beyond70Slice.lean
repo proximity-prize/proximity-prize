@@ -1,10 +1,11 @@
-import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import Mathlib.Data.Nat.Prime.Factorial
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
+
+set_option Elab.async true
 
 -- merged module Beyond70Binomial
 section Merged_Beyond70Binomial
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Beyond70Binomial
 open CJ0
@@ -173,7 +174,7 @@ end RankPartition
 
 section
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2000000
 
 namespace Beyond70Slice

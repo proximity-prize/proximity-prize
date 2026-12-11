@@ -2,7 +2,7 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.Tactic
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6966ProofPadeClassification
 section Merged_R6966ProofPadeClassification

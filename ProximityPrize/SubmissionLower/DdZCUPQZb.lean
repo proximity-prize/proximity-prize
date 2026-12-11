@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.DdZqZuDUb
-set_option Elab.async false
+
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming AddMonoidAlgebra.supported→p7,AlgHom.comp_apply→qJ,Fin.sum_univ_three→pG,FiniteDimensional→qx,Finset.range→aU,Finset.sum_add_distrib→pQ,Finset.sum_congr→lJ,Finset.sum_filter→ ov,Finset.sum_range_succ→qU,Finsupp.add_apply→n5,Finsupp.degree_eq_sum→qm,Finsupp.single→nI,Finsupp.single_apply→ oj,Function.Injective→ oz,Function.LeftInverse→p9,Int.natCast_nonneg→qz,KoalaBear.is_prime→p6,LinearMap.finrank_le_finrank_of_injective→qG,LinearMap.ker→ oZ,LinearMap.mulLeft→sS,Module.Finite.of_fg→sH,Module.finrank→mD,MvPolynomial.algHom_ext→pU,MvPolynomial.homogeneousSubmodule→ ox,MvPolynomial.support_mul→pL,Nat.add_sub_cancel→ oK,Nat.cast_add→ oY,Nat.le_add_left→qM,Nat.lt_succ_of_le→pC,P5_8.bo8→nX,P5_8_2.Multiplicities→ oq,P5_8_2.Orders→c9,P5_8_2.factorFlags→lz,P5_8_2.initialFlags→lV,P5_8_2.offset→lI,P5_8_2.planeSpace→cy,Submodule.inclusion→sI,Submodule.inclusion_injective→qy,Submodule.mem_iInf→ oD,Subtype.ext→ oy,congrArg→nq,le_max_left→pz,mul_left_cancel₀→p5
 section

@@ -3,7 +3,7 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Tactic
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.TerminalProjection
 open Polynomial

@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.R6966ProofNativeGraphMarks
 import ProximityPrize.SubmissionLower.R6960ThirdPole
+import ProximityPrize.SubmissionLower.R6966ProofNativeGraphMarks
 
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.NativeGraphExceptional
 open Polynomial Finset

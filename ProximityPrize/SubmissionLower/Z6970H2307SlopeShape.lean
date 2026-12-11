@@ -1,13 +1,13 @@
-import ProximityPrize.SubmissionLower.Z6970ExpandedCappedArithmetic
 import ProximityPrize.SubmissionLower.Z6969Pack0832
+import ProximityPrize.SubmissionLower.Z6970ExpandedCappedArithmetic
 
 section ZMerged_Z6970ExpandedMomentCompute
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Z6970ExpandedPrimarySupport
 section Merged_Z6970ExpandedPrimarySupport
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxRecDepth 25000
 set_option maxHeartbeats 3500000
@@ -143,7 +143,7 @@ end Merged_Z6970ExpandedPrimarySupport
 -- merged module Z6970ExpandedRankCharge
 section Merged_Z6970ExpandedRankCharge
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxRecDepth 25000
 set_option maxHeartbeats 3000000
@@ -178,7 +178,7 @@ end Merged_Z6970ExpandedRankCharge
 -- merged module Z6970ExpandedNodeRank
 section Merged_Z6970ExpandedNodeRank
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxRecDepth 25000
 set_option maxHeartbeats 3000000
@@ -216,7 +216,7 @@ end Merged_Z6970ExpandedNodeRank
 -- merged module Z6970ExpandedWordRank
 section Merged_Z6970ExpandedWordRank
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxRecDepth 25000
 set_option maxHeartbeats 3000000
@@ -270,7 +270,7 @@ end Merged_Z6970ExpandedWordRank
 -- merged module Z6970ExpandedMoments
 section Merged_Z6970ExpandedMoments
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 
@@ -389,7 +389,7 @@ end Merged_Z6970ExpandedMoments
 -- merged module Z6970ExpandedMomentCompute
 section Merged_Z6970ExpandedMomentCompute
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 30000
@@ -486,7 +486,7 @@ end Merged_Z6970ExpandedMomentCompute
 end ZMerged_Z6970ExpandedMomentCompute
 
 section ZMerged_Z6970ExpandedMomentData
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 20000
 set_option maxHeartbeats 0
 
@@ -863,7 +863,7 @@ end ExpandedColumns6970
 end ZMerged_Z6970ExpandedMomentData
 
 section ZMerged_Z6970ExpandedColumnsExact
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 20000
@@ -892,7 +892,7 @@ end ExpandedColumns6970
 end ZMerged_Z6970ExpandedColumnsExact
 
 section ZMerged_Z6970ExpandedFamily
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxRecDepth 25000
 set_option maxHeartbeats 3000000
@@ -958,12 +958,12 @@ end ExpandedWidePrimary6970
 end ZMerged_Z6970ExpandedFamily
 
 section ZMerged_Z6970H2307SlopeShape
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module Z6970ExpandedOrderH2307
 section Merged_Z6970ExpandedOrderH2307
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 25000
 set_option maxHeartbeats 3500000
 
@@ -1635,7 +1635,7 @@ end Merged_Z6970ExpandedOrderH2307
 -- merged module Z6970H2307SlopeShape
 section Merged_Z6970H2307SlopeShape
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 25000
 set_option maxHeartbeats 0
 

@@ -1,18 +1,18 @@
-import ProximityPrize.SubmissionLower.R6960MarkedSheet
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.FieldTheory.RatFunc.Valuation
 import Mathlib.RingTheory.Norm.Transitivity
-import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
 import Mathlib.FieldTheory.Galois.Basic
-import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
 import Mathlib.RingTheory.Valuation.LocalSubring
+import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
+import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
+import ProximityPrize.SubmissionLower.R6960MarkedSheet
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960SheetDeterminant
 section Merged_R6960SheetDeterminant
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.SheetDeterminant
 open Polynomial Finset Matrix
 open scoped BigOperators Matrix Polynomial
@@ -62,7 +62,7 @@ end Merged_R6960SheetDeterminant
 -- merged module R6960SheetNorm
 section Merged_R6960SheetNorm
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.SheetNorm
 open Polynomial Finset
 open scoped Polynomial BigOperators
@@ -107,7 +107,7 @@ end Merged_R6960SheetNorm
 -- merged module R6960MarkedEvaluationDeterminant
 section Merged_R6960MarkedEvaluationDeterminant
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
 open Finset Matrix Polynomial
@@ -181,7 +181,7 @@ end Merged_R6960MarkedEvaluationDeterminant
 section Merged_R6960MarkedEvaluationNorm
 
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
 open Polynomial Algebra Module Finset Matrix
@@ -251,7 +251,7 @@ end Merged_R6960MarkedEvaluationNorm
 -- merged module R6960MarkedPrimitiveMinor
 section Merged_R6960MarkedPrimitiveMinor
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
@@ -298,7 +298,7 @@ end Merged_R6960MarkedPrimitiveMinor
 -- merged module R6960MarkedHorizontalRows
 section Merged_R6960MarkedHorizontalRows
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
@@ -358,7 +358,7 @@ end Merged_R6960MarkedHorizontalRows
 -- merged module R6960MarkedHorizontalBasis
 section Merged_R6960MarkedHorizontalBasis
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
@@ -454,7 +454,7 @@ end Merged_R6960MarkedHorizontalBasis
 -- merged module R6960MarkedSheetFrame
 section Merged_R6960MarkedSheetFrame
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1700000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
@@ -543,7 +543,7 @@ end Merged_R6960MarkedSheetFrame
 -- merged module R6960MarkedResidueRows
 section Merged_R6960MarkedResidueRows
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
@@ -621,7 +621,7 @@ end Merged_R6960MarkedResidueRows
 -- merged module R6960MarkedScalarPlace
 section Merged_R6960MarkedScalarPlace
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 namespace Lower6960.MarkedEvaluation
 open Polynomial IsLocalRing

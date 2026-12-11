@@ -1,0 +1,1786 @@
+import ProximityPrize.SubmissionLower.Jet4_Subcase2bAncLeadDefs
+import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_0
+
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 50000
+
+namespace Koala6978.Jet4.Subcase2bPers24Tree
+
+open Koala6978.Jet4.Subcase2bCore Koala6978.Jet4.Subcase2bCertBase Koala6978.Jet4.Subcase2bSound
+open Koala6978.Jet4.Subcase2bPers24Base Koala6978.Jet4.Subcase2bPers24Defs
+open Koala6978.Jet4.Subcase2bPers24Mrl_0 Koala6978.Jet4.Subcase2bPers24Mrl_1 Koala6978.Jet4.Subcase2bPers24Mrl_2 Koala6978.Jet4.Subcase2bPers24Mrl_3
+open Koala6978.Jet4.Subcase2bPers24Mrl_4 Koala6978.Jet4.Subcase2bPers24Mrl_5 Koala6978.Jet4.Subcase2bPers24Mrl_6 Koala6978.Jet4.Subcase2bPers24Mrl_7
+open Koala6978.Jet4.Subcase2bPers24Mrl_8 Koala6978.Jet4.Subcase2bPers24Mrl_9 Koala6978.Jet4.Subcase2bPers24Mrl_10 Koala6978.Jet4.Subcase2bPers24Mrl_11
+open Koala6978.Jet4.Subcase2bPers24Mrl_12 Koala6978.Jet4.Subcase2bPers24Mrl_13
+open Koala6978.Jet4.Row4Bank24000 (maxOrder24000 layerNeed24000 symCount24000)
+open Koala6978.Jet4.Case2C (maxPersistentB totalPrice78)
+open K1_13 (Shape InBox)
+
+export Koala6978.Jet4.Subcase2bPers24Defs (PersTree checkPersTree checkPersTree_split_0 checkPersTree_split_1 checkPersTree_split_2 checkPersTree_split_3 checkOnePersTree)
+
+/-- Upgraded per-step bound adding `eV` into `c2`'s total linear weight (`Lw_tot = eV + Lw`). -/
+def cellStepCostR2 (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) : ℕ :=
+  let eV0 := if a0 == 0 then 0 else (a0 * evalBucketRVGo r false 0 r0) / 1000000
+  let eV1 := if a1 == 0 then 0 else (a1 * evalBucketRVGo r false 0 r1) / 1000000
+  let eV2 := if a2 == 0 then 0 else (a2 * evalBucketRVGo r false 0 r2) / 1000000
+  let eV3 := if a3 == 0 then 0 else (a3 * evalBucketRVGo r false 0 r3) / 1000000
+  let eV := eV0 + eV1 + eV2 + eV3
+  let vidx := eV / PERS24_VSTEP
+  let Lw := if W_need == 0 then 0 else if r == 1 then W_need else (r * W_need + 1) / 2
+  let widx := min (Lw / PERS24_WSTEP) (PERS24_NW - 1)
+  let c1 := if PERS24_NV <= vidx then 0 else boxMaxVW24Get vidx widx
+  let Lw_tot := eV + Lw
+  let c2 :=
+    if Lw_tot == 0 then S4_24000
+    else if B_MAX24000 + 5 * J_MAX24000 + 9 * T_MAX24000 < Lw_tot then 0
+    else S4_24000 - (wSubPers24Get (min (Lw_tot / PERS24_WSTEP) (PERS24_NW - 1))).2.2.2
+  min c1 c2
+
+def cellStepCost2 (a0 a1 a2 a3 ci0 ci1 ci2 ci3 W_need r : ℕ) : ℕ :=
+  cellStepCostR2 a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r
+
+def cellStepCostR2Fast (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) : ℕ :=
+  let eV0 := bif Nat.beq a0 0 then 0 else Nat.div (Nat.mul a0 (evalBucketRVGoFast r false 0 r0)) 1000000
+  let eV1 := bif Nat.beq a1 0 then 0 else Nat.div (Nat.mul a1 (evalBucketRVGoFast r false 0 r1)) 1000000
+  let eV2 := bif Nat.beq a2 0 then 0 else Nat.div (Nat.mul a2 (evalBucketRVGoFast r false 0 r2)) 1000000
+  let eV3 := bif Nat.beq a3 0 then 0 else Nat.div (Nat.mul a3 (evalBucketRVGoFast r false 0 r3)) 1000000
+  let eV := Nat.add (Nat.add (Nat.add eV0 eV1) eV2) eV3
+  let vidx := Nat.div eV PERS24_VSTEP
+  let Lw := bif Nat.beq W_need 0 then 0 else bif Nat.beq r 1 then W_need else Nat.div (Nat.add (Nat.mul r W_need) 1) 2
+  let wq := Nat.div Lw PERS24_WSTEP
+  let widx := bif Nat.ble wq 192 then wq else 192
+  let c1 := bif Nat.ble PERS24_NV vidx then 0 else boxMaxVW24Get vidx widx
+  let Lw_tot := Nat.add eV Lw
+  let c2 :=
+    bif Nat.beq Lw_tot 0 then S4_24000
+    else bif Nat.blt 140640 Lw_tot then 0
+    else
+      let wtq := Nat.div Lw_tot PERS24_WSTEP
+      let wtidx := bif Nat.ble wtq 192 then wtq else 192
+      Nat.sub S4_24000 (wSubPers24Get wtidx).2.2.2
+  bif Nat.ble c1 c2 then c1 else c2
+
+theorem cellStepCostR2Fast_eq (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) :
+    cellStepCostR2Fast a0 a1 a2 a3 r0 r1 r2 r3 W_need r =
+      cellStepCostR2 a0 a1 a2 a3 r0 r1 r2 r3 W_need r := by
+  have hmin : ∀ x y : ℕ, (bif Nat.ble x y then x else y) = min x y := by
+    intro x y; cases h : Nat.ble x y
+    · have hlt : y < x := by
+        by_contra hle; push_neg at hle
+        have := Nat.ble_eq_true_of_le hle; rw [h] at this; cases this
+      simp [min_eq_right (le_of_lt hlt)]
+    · simp [min_eq_left (Nat.le_of_ble_eq_true h)]
+  have hbeq0 : ∀ (x y z : ℕ), (bif Nat.beq x 0 then y else z) = (if x == 0 then y else z) := by
+    intro x y z; cases h : Nat.beq x 0
+    · have : (x == 0) = false := h; simp [this]
+    · have : (x == 0) = true := h; simp [this]
+  have hbeq1 : ∀ (x y z : ℕ), (bif Nat.beq x 1 then y else z) = (if x == 1 then y else z) := by
+    intro x y z; cases h : Nat.beq x 1
+    · have : (x == 1) = false := h; simp [this]
+    · have : (x == 1) = true := h; simp [this]
+  have hble_ite : ∀ (a b y z : ℕ), (bif Nat.ble a b then y else z) = (if a ≤ b then y else z) := by
+    intro a b y z; cases h : Nat.ble a b
+    · have : ¬ (a ≤ b) := by intro hle; have := Nat.ble_eq_true_of_le hle; rw [h] at this; cases this
+      simp [this]
+    · simp [Nat.le_of_ble_eq_true h]
+  have hblt_ite : ∀ (a b y z : ℕ), (bif Nat.blt a b then y else z) = (if a < b then y else z) := by
+    intro a b y z; cases h : Nat.blt a b
+    · have : ¬ (a < b) := by intro hlt; rw [Nat.blt_eq.mpr hlt] at h; cases h
+      simp [this]
+    · simp [Nat.blt_eq.mp h]
+  unfold cellStepCostR2Fast cellStepCostR2
+  simp only [evalBucketRVGoFast_eq, hmin, hbeq0, hbeq1, hble_ite, hblt_ite]
+  rfl
+
+def checkPersLeafGoR2Step (step need : ℕ) (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need : ℕ) (r tot : ℕ) : ℕ → Bool
+  | 0 => false
+  | fuel + 1 =>
+    let cc := cellStepCostR2Fast a0 a1 a2 a3 r0 r1 r2 r3 W_need r
+    bif Nat.beq cc 0 then Nat.blt tot need
+    else
+      let tot' := Nat.add tot (Nat.mul step cc)
+      bif Nat.ble need tot' then false
+      else checkPersLeafGoR2Step step need a0 a1 a2 a3 r0 r1 r2 r3 W_need (Nat.add r step) tot' fuel
+
+def checkPersLeafGoR2 (need : ℕ) (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need : ℕ) (r tot : ℕ) : ℕ → Bool
+  | 0 => false
+  | fuel + 1 =>
+    let cc := cellStepCostR2 a0 a1 a2 a3 r0 r1 r2 r3 W_need r
+    if cc == 0 then (tot < need)
+    else checkPersLeafGoR2 need a0 a1 a2 a3 r0 r1 r2 r3 W_need (r + 1) (tot + cc) fuel
+
+def checkPersLeaf2 (target wKill need : ℕ) (a0 b0 a1 b1 a2 b2 a3 b3 ci0 ci1 ci2 ci3 W_need : ℕ) : Bool :=
+  let ub0 := bUb b0; let ub1 := bUb b1; let ub2 := bUb b2; let ub3 := bUb b3
+  let sumUb := ub0 + ub1 + ub2 + ub3
+  (ci0 < 32) && (ci1 < 32) && (ci2 < 32) && (ci3 < 32) &&
+  (b0 == 0 || 1 <= ci0) && (b1 == 0 || 1 <= ci1) && (b2 == 0 || 1 <= ci2) && (b3 == 0 || 1 <= ci3) &&
+  (ub0 <= persCaps[ci0]!) && (ub1 <= persCaps[ci1]!) && (ub2 <= persCaps[ci2]!) && (ub3 <= persCaps[ci3]!) &&
+  (W_need == 0 || (W_need <= wKill && sumUb < target && capW8000 (W_need - 1) <= target - sumUb)) &&
+  let r0 := mrlEnvGet 0 ci0; let r1 := mrlEnvGet 1 ci1; let r2 := mrlEnvGet 2 ci2; let r3 := mrlEnvGet 3 ci3
+  (checkPersLeafGoR2Step 8 need a0 a1 a2 a3 r0 r1 r2 r3 W_need 6 0 250 ||
+   checkPersLeafGoR2Step 2 need a0 a1 a2 a3 r0 r1 r2 r3 W_need 6 0 900 ||
+   checkPersLeafGoR2Step 1 need a0 a1 a2 a3 r0 r1 r2 r3 W_need 6 0 1800)
+
+def checkPersTree2 (target wKill need : ℕ) (a0 b0 a1 b1 a2 b2 a3 b3 : ℕ) : PersTree → Bool
+  | .leaf ci0 ci1 ci2 ci3 W_need => checkPersLeaf2 target wKill need a0 b0 a1 b1 a2 b2 a3 b3 ci0 ci1 ci2 ci3 W_need
+  | .infeas bk ci =>
+    let bval := match bk with | 0 => b0 | 1 => b1 | 2 => b2 | _ => b3
+    (bk < 4) && (ci < 32) && (0 < bval) && (bUb bval <= persCaps[ci]!) && !((persFeas[bk]!)[ci]!)
+  | .split bk mid lo hi =>
+    match bk with
+    | 0 => (a0 <= mid) && (mid < b0) && checkPersTree2 target wKill need a0 mid a1 b1 a2 b2 a3 b3 lo && checkPersTree2 target wKill need (mid + 1) b0 a1 b1 a2 b2 a3 b3 hi
+    | 1 => (a1 <= mid) && (mid < b1) && checkPersTree2 target wKill need a0 b0 a1 mid a2 b2 a3 b3 lo && checkPersTree2 target wKill need a0 b0 (mid + 1) b1 a2 b2 a3 b3 hi
+    | 2 => (a2 <= mid) && (mid < b2) && checkPersTree2 target wKill need a0 b0 a1 b1 a2 mid a3 b3 lo && checkPersTree2 target wKill need a0 b0 a1 b1 (mid + 1) b2 a3 b3 hi
+    | 3 => (a3 <= mid) && (mid < b3) && checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 a3 mid lo && checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 (mid + 1) b3 hi
+    | _ => false
+
+theorem checkPersTree2_split_0 {target wKill need a0 b0 a1 b1 a2 b2 a3 b3 mid : ℕ} {lo hi : PersTree}
+    (h1 : decide (a0 ≤ mid) = true) (h2 : decide (mid < b0) = true)
+    (hlo : checkPersTree2 target wKill need a0 mid a1 b1 a2 b2 a3 b3 lo = true)
+    (hhi : checkPersTree2 target wKill need (mid + 1) b0 a1 b1 a2 b2 a3 b3 hi = true) :
+    checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 a3 b3 (.split 0 mid lo hi) = true := by
+  simp [checkPersTree2, h1, h2, hlo, hhi]
+
+theorem checkPersTree2_split_1 {target wKill need a0 b0 a1 b1 a2 b2 a3 b3 mid : ℕ} {lo hi : PersTree}
+    (h1 : decide (a1 ≤ mid) = true) (h2 : decide (mid < b1) = true)
+    (hlo : checkPersTree2 target wKill need a0 b0 a1 mid a2 b2 a3 b3 lo = true)
+    (hhi : checkPersTree2 target wKill need a0 b0 (mid + 1) b1 a2 b2 a3 b3 hi = true) :
+    checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 a3 b3 (.split 1 mid lo hi) = true := by
+  simp [checkPersTree2, h1, h2, hlo, hhi]
+
+theorem checkPersTree2_split_2 {target wKill need a0 b0 a1 b1 a2 b2 a3 b3 mid : ℕ} {lo hi : PersTree}
+    (h1 : decide (a2 ≤ mid) = true) (h2 : decide (mid < b2) = true)
+    (hlo : checkPersTree2 target wKill need a0 b0 a1 b1 a2 mid a3 b3 lo = true)
+    (hhi : checkPersTree2 target wKill need a0 b0 a1 b1 (mid + 1) b2 a3 b3 hi = true) :
+    checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 a3 b3 (.split 2 mid lo hi) = true := by
+  simp [checkPersTree2, h1, h2, hlo, hhi]
+
+theorem checkPersTree2_split_3 {target wKill need a0 b0 a1 b1 a2 b2 a3 b3 mid : ℕ} {lo hi : PersTree}
+    (h1 : decide (a3 ≤ mid) = true) (h2 : decide (mid < b3) = true)
+    (hlo : checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 a3 mid lo = true)
+    (hhi : checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 (mid + 1) b3 hi = true) :
+    checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 a3 b3 (.split 3 mid lo hi) = true := by
+  simp [checkPersTree2, h1, h2, hlo, hhi]
+
+def checkOnePersTree2 (target wKill need : ℕ) (mask : ℕ) (tr : PersTree) : Bool :=
+  let a0 := if mask % 2 == 1 then 25 else 0; let b0 := if mask % 2 == 1 then 27500 else 0
+  let a1 := if (mask / 2) % 2 == 1 then 25 else 0; let b1 := if (mask / 2) % 2 == 1 then 27500 else 0
+  let a2 := if (mask / 4) % 2 == 1 then 25 else 0; let b2 := if (mask / 4) % 2 == 1 then 27500 else 0
+  let a3 := if (mask / 8) % 2 == 1 then 25 else 0; let b3 := if (mask / 8) % 2 == 1 then 27500 else 0
+  checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 a3 b3 tr
+
+private theorem minRatioL_chk (bk ci : ℕ) (hbk : bk < 4) (hci : ci < 32) : checkMinRatioOne bk ci = true := by
+  rcases bk with _ | _ | _ | _ | _
+  · if h0 : ci < 8 then
+      have h := List.all_eq_true.mp minRatioL_b0_0 ci (List.mem_range.mpr h0); simpa using h
+    else if h1 : ci < 16 then
+      have h := List.all_eq_true.mp minRatioL_b0_8 (ci - 8) (List.mem_range.mpr (by omega))
+      rwa [show 8 + (ci - 8) = ci by omega] at h
+    else if h2 : ci < 24 then
+      have h := List.all_eq_true.mp minRatioL_b0_16 (ci - 16) (List.mem_range.mpr (by omega))
+      rwa [show 16 + (ci - 16) = ci by omega] at h
+    else
+      have h := List.all_eq_true.mp minRatioL_b0_24 (ci - 24) (List.mem_range.mpr (by omega))
+      rwa [show 24 + (ci - 24) = ci by omega] at h
+  · if h0 : ci < 8 then
+      have h := List.all_eq_true.mp minRatioL_b1_0 ci (List.mem_range.mpr h0); simpa using h
+    else if h1 : ci < 16 then
+      have h := List.all_eq_true.mp minRatioL_b1_8 (ci - 8) (List.mem_range.mpr (by omega))
+      rwa [show 8 + (ci - 8) = ci by omega] at h
+    else if h2 : ci < 20 then
+      have h := List.all_eq_true.mp minRatioL_b1_16 (ci - 16) (List.mem_range.mpr (by omega))
+      rwa [show 16 + (ci - 16) = ci by omega] at h
+    else if h3 : ci < 24 then
+      have h := List.all_eq_true.mp minRatioL_b1_20 (ci - 20) (List.mem_range.mpr (by omega))
+      rwa [show 20 + (ci - 20) = ci by omega] at h
+    else if h4 : ci < 28 then
+      have h := List.all_eq_true.mp minRatioL_b1_24 (ci - 24) (List.mem_range.mpr (by omega))
+      rwa [show 24 + (ci - 24) = ci by omega] at h
+    else
+      have h := List.all_eq_true.mp minRatioL_b1_28 (ci - 28) (List.mem_range.mpr (by omega))
+      rwa [show 28 + (ci - 28) = ci by omega] at h
+  · if h0 : ci < 8 then
+      have h := List.all_eq_true.mp minRatioL_b2_0 ci (List.mem_range.mpr h0); simpa using h
+    else if h1 : ci < 12 then
+      have h := List.all_eq_true.mp minRatioL_b2_8 (ci - 8) (List.mem_range.mpr (by omega))
+      rwa [show 8 + (ci - 8) = ci by omega] at h
+    else if h2 : ci < 16 then
+      have h := List.all_eq_true.mp minRatioL_b2_12 (ci - 12) (List.mem_range.mpr (by omega))
+      rwa [show 12 + (ci - 12) = ci by omega] at h
+    else if h3 : ci < 20 then
+      have h := List.all_eq_true.mp minRatioL_b2_16 (ci - 16) (List.mem_range.mpr (by omega))
+      rwa [show 16 + (ci - 16) = ci by omega] at h
+    else if h4 : ci < 24 then
+      have h := List.all_eq_true.mp minRatioL_b2_20 (ci - 20) (List.mem_range.mpr (by omega))
+      rwa [show 20 + (ci - 20) = ci by omega] at h
+    else if h5 : ci < 28 then
+      have h := List.all_eq_true.mp minRatioL_b2_24 (ci - 24) (List.mem_range.mpr (by omega))
+      rwa [show 24 + (ci - 24) = ci by omega] at h
+    else
+      have h := List.all_eq_true.mp minRatioL_b2_28 (ci - 28) (List.mem_range.mpr (by omega))
+      rwa [show 28 + (ci - 28) = ci by omega] at h
+  · if h0 : ci < 8 then
+      have h := List.all_eq_true.mp minRatioL_b3_0 ci (List.mem_range.mpr h0); simpa using h
+    else if h1 : ci < 16 then
+      have h := List.all_eq_true.mp minRatioL_b3_8 (ci - 8) (List.mem_range.mpr (by omega))
+      rwa [show 8 + (ci - 8) = ci by omega] at h
+    else if h2 : ci < 24 then
+      have h := List.all_eq_true.mp minRatioL_b3_16 (ci - 16) (List.mem_range.mpr (by omega))
+      rwa [show 16 + (ci - 16) = ci by omega] at h
+    else
+      have h := List.all_eq_true.mp minRatioL_b3_24 (ci - 24) (List.mem_range.mpr (by omega))
+      rwa [show 24 + (ci - 24) = ci by omega] at h
+  · omega
+
+private theorem checkRowRange_sound (fbk : Bool) (m_cap ba8 bas cw num lo : ℕ) :
+    ∀ (xs : List (ℕ × ℕ)) (nextL : ℕ),
+      checkRowRange fbk m_cap ba8 bas cw num lo xs nextL = true →
+      ∀ L, lo ≤ L → L ≤ nextL →
+        cw < (if L == 0 then m_cap else min m_cap (ba8 / L + bas)) →
+        ∃ rat, (L, rat) ∈ xs ∧ fbk = true ∧
+          rat * (if L == 0 then m_cap else min m_cap (ba8 / L + bas)) ≤ num := by
+  intro xs
+  induction xs with
+  | nil =>
+    intro nextL h L hlo hle _
+    simp only [checkRowRange, decide_eq_true_eq] at h
+    omega
+  | cons p xs ih =>
+    intro nextL h L hlo hle hmub
+    rcases p with ⟨L0, rat0⟩
+    unfold checkRowRange at h
+    dsimp only at h
+    by_cases hlt_lo : nextL < lo
+    · omega
+    · simp only [hlt_lo, ↓reduceIte] at h
+      by_cases hgt : nextL < L0
+      · simp only [hgt, ↓reduceIte] at h
+        obtain ⟨rat, hmem, hfbk, hrat⟩ := ih nextL h L hlo hle hmub
+        exact ⟨rat, List.mem_cons_of_mem _ hmem, hfbk, hrat⟩
+      · simp only [hgt, ↓reduceIte] at h
+        by_cases heq : L0 = nextL
+        · have heqb : (L0 == nextL) = true := beq_iff_eq.mpr heq
+          simp only [heqb, ↓reduceIte] at h
+          set m_ub0 := if L0 == 0 then m_cap else min m_cap (ba8 / L0 + bas)
+          set ok0 := if m_ub0 ≤ cw then true else fbk && decide (rat0 * m_ub0 ≤ num)
+          have hok0 : ok0 = true := by
+            by_cases hok : ok0 = true
+            · exact hok
+            · have hokf : ok0 = false := Bool.eq_false_iff.mpr hok
+              simp only [hokf, Bool.not_false, ↓reduceIte] at h
+              exact absurd h (by decide)
+          by_cases hL_eq : L = nextL
+          · subst hL_eq; subst heq
+            have hnot_le : ¬ (m_ub0 ≤ cw) := Nat.not_le.mpr hmub
+            simp only [ok0, hnot_le, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hok0
+            exact ⟨rat0, List.mem_cons_self .., hok0.1, hok0.2⟩
+          · have hL0_ne_lo : (L0 == lo) = false := beq_eq_false_iff_ne.mpr (by omega)
+            simp only [hok0, Bool.not_true, Bool.false_eq_true, hL0_ne_lo, ↓reduceIte] at h
+            obtain ⟨rat, hmem, hfbk, hrat⟩ := ih (L0 - 1) h L hlo (by omega) hmub
+            exact ⟨rat, List.mem_cons_of_mem _ hmem, hfbk, hrat⟩
+        · have heqb : (L0 == nextL) = false := beq_eq_false_iff_ne.mpr heq
+          simp only [heqb, Bool.false_eq_true, ↓reduceIte] at h
+
+
+/-! ## Algebraic Soundness Proofs -/
+
+open scoped Classical
+
+private theorem jetSubmoduleShift24_t_le_j_div_3 {k : Type*} [Field k] (rb rj rt shift : ℕ)
+    (_hrt : min T_MAX24000 (rj / 3) ≤ rt) :
+    jetSubmoduleShift24 k rb rj rt shift ≤ jetSubmoduleShift24 k rb rj (min T_MAX24000 (rj / 3)) shift := by
+  intro f hf
+  rw [jetSubmoduleShift24, MvPolynomial.mem_restrictSupport_iff] at hf ⊢
+  intro m hm
+  obtain ⟨h1, h2, h3, h4⟩ := hf hm
+  have h3t : 3 * m 3 ≤ m.weight K1_13_2_2.oldWeight := by
+    simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.oldWeight, Fin.sum_univ_four]
+    omega
+  have hmj : m.weight K1_13_2_2.oldWeight ≤ rj := h2.trans (min_le_left _ _)
+  have hmtT : m 3 ≤ T_MAX24000 := h3.trans (min_le_right _ _)
+  exact ⟨h1, h2, le_min (le_min hmtT (by omega)) hmtT, h4⟩
+
+private theorem shape4_list_prod {k : Type*} [Field k] :
+    ∀ (l : List (MvPolynomial (Fin 4) k)), (∀ f ∈ l, f ≠ 0) →
+      l.prod ≠ 0 ∧
+      (shape4 l.prod).b = (l.map fun f => (shape4 f).b).sum ∧
+      (shape4 l.prod).j = (l.map fun f => (shape4 f).j).sum ∧
+      (shape4 l.prod).t = (l.map fun f => (shape4 f).t).sum := by
+  intro l
+  induction l with
+  | nil =>
+    intro _
+    have h1 : (1 : MvPolynomial (Fin 4) k) = MvPolynomial.C 1 := by simp
+    refine ⟨one_ne_zero, ?_, ?_, ?_⟩ <;> (rw [List.prod_nil, h1, shape4_C]; rfl)
+  | cons a t ih =>
+    intro hne
+    have ha : a ≠ 0 := hne a (List.mem_cons_self ..)
+    obtain ⟨ht0, htb, htj, htt⟩ := ih (fun f hf => hne f (List.mem_cons_of_mem _ hf))
+    have hmul := shape4_mul_eq ha ht0
+    refine ⟨mul_ne_zero ha ht0, ?_, ?_, ?_⟩
+    · simp only [List.prod_cons, List.map_cons, List.sum_cons, hmul.1, htb]
+    · simp only [List.prod_cons, List.map_cons, List.sum_cons, hmul.2.1, htj]
+    · simp only [List.prod_cons, List.map_cons, List.sum_cons, hmul.2.2, htt]
+
+private theorem list_prod_dvd_of_pairwise_not_associated {R : Type*} [CommRing R] [IsDomain R]
+    [UniqueFactorizationMonoid R] :
+    ∀ (l : List (R × ℕ)) (f : R),
+      (∀ p ∈ l, Irreducible p.1) →
+      l.Pairwise (fun p q => ¬ Associated p.1 q.1) →
+      (∀ p ∈ l, p.1 ^ p.2 ∣ f) →
+      (l.map fun p => p.1 ^ p.2).prod ∣ f := by
+  intro l
+  induction l with
+  | nil => intro f _ _ _; simp
+  | cons a t ih =>
+    intro f hirr hpw hdvd
+    rw [List.pairwise_cons] at hpw
+    have ha_irr : Irreducible a.1 := hirr a (List.mem_cons_self ..)
+    have ha_dvd : a.1 ^ a.2 ∣ f := hdvd a (List.mem_cons_self ..)
+    have ht_dvd : (t.map fun p => p.1 ^ p.2).prod ∣ f :=
+      ih f (fun p hp => hirr p (List.mem_cons_of_mem _ hp)) hpw.2
+        (fun p hp => hdvd p (List.mem_cons_of_mem _ hp))
+    have hcop : IsRelPrime (a.1 ^ a.2) (t.map fun p => p.1 ^ p.2).prod := by
+      refine IsRelPrime.pow_left ?_
+      have hlist : ∀ (u : List (R × ℕ)), (∀ q ∈ u, Irreducible q.1) →
+          (∀ q ∈ u, ¬ Associated a.1 q.1) → IsRelPrime a.1 (u.map fun p => p.1 ^ p.2).prod := by
+        intro u; induction u with
+        | nil => intro _ _; simp [isRelPrime_one_right]
+        | cons q qs ihq =>
+          intro hqi hqa
+          simp only [List.map_cons, List.prod_cons]
+          have hq_irr : Irreducible q.1 := hqi q (List.mem_cons_self ..)
+          have hna : ¬ Associated a.1 q.1 := hqa q (List.mem_cons_self ..)
+          have hrel : IsRelPrime a.1 q.1 := by
+            intro d hd1 hd2
+            obtain ⟨c, h1⟩ := hd1; obtain ⟨c', h2⟩ := hd2
+            rcases ha_irr.isUnit_or_isUnit h1 with hu | hc
+            · exact hu
+            · rcases hq_irr.isUnit_or_isUnit h2 with hu' | hc'
+              · exact hu'
+              · exfalso
+                exact hna (Associated.trans (Associated.symm ⟨hc.unit, by rw [h1]; rfl⟩) ⟨hc'.unit, by rw [h2]; rfl⟩)
+          exact IsRelPrime.mul_right (IsRelPrime.pow_right hrel)
+            (ihq (fun x hx => hqi x (List.mem_cons_of_mem _ hx))
+                 (fun x hx => hqa x (List.mem_cons_of_mem _ hx)))
+      exact hlist t (fun q hq => hirr q (List.mem_cons_of_mem _ hq)) hpw.1
+    simp only [List.map_cons, List.prod_cons]
+    exact hcop.mul_dvd ha_dvd ht_dvd
+
+private theorem mem_symPow_of_mul_not_mem {k ι : Type*} [Field k]
+    {T : Finset ι} {P : ι → Ideal (MvPolynomial (Fin 4) k)} {hP : ∀ i ∈ T, (P i).IsPrime}
+    {r : ℕ} {h q : MvPolynomial (Fin 4) k}
+    (hmul : h * q ∈ symPowSubmodule T P hP r)
+    (hh : ∀ i ∈ T, h ∉ P i) :
+    q ∈ symPowSubmodule T P hP r := by
+  intro i hi
+  have := hP i hi
+  have h1 := hmul i hi
+  unfold MemSymbolicPower at h1 ⊢
+  rw [map_mul] at h1
+  have hu : IsUnit (algebraMap (MvPolynomial (Fin 4) k) (Localization.AtPrime (P i)) h) :=
+    IsLocalization.map_units (Localization.AtPrime (P i)) (⟨h, hh i hi⟩ : (P i).primeCompl)
+  obtain ⟨u, hu_eq⟩ := hu
+  have h2 := Ideal.mul_mem_left _ (↑u⁻¹ : Localization.AtPrime (P i)) h1
+  rw [← hu_eq, ← mul_assoc, Units.inv_mul, one_mul] at h2
+  exact h2
+
+private theorem persData_lookup {b j t : ℕ}
+    (ht1 : 1 ≤ t) (ht3 : t ≤ 3) (h3tj : 3 * t ≤ j) (hj10 : j ≤ 10)
+    (hb1 : 1 ≤ b) (hbmax : b ≤ maxPersistentB j) (h2bt : j ≤ 2 * b + t) :
+    ∃ idx < 289, persData24[idx]!.1 = b ∧ persData24[idx]!.2.1 = j ∧ persData24[idx]!.2.2.1 = t := by
+  have hsz : persData24.size = 289 := persData_sz
+  have hcov := List.all_eq_true.mp persData_cov_chk (t - 1) (List.mem_range.mpr (by omega))
+  dsimp only at hcov
+  rw [show t - 1 + 1 = t by omega] at hcov
+  have hcovJ := List.all_eq_true.mp hcov j (List.mem_range.mpr (by omega))
+  simp only [show ¬ j < 3 * t by omega, ite_false] at hcovJ
+  have hcovB := List.all_eq_true.mp hcovJ (b - 1) (List.mem_range.mpr (by omega))
+  rw [show b - 1 + 1 = b by omega, ite_eq_right (by omega : ¬ 2 * b + t < j)] at hcovB
+  obtain ⟨e, he_mem, he_eq⟩ := List.any_eq_true.mp hcovB
+  simp only [Bool.and_eq_true, beq_iff_eq] at he_eq
+  rw [Array.mem_toList_iff] at he_mem
+  obtain ⟨idx, hidx, rfl⟩ := Array.mem_iff_getElem.mp he_mem
+  refine ⟨idx, by omega, ?_, ?_, ?_⟩ <;> rw [getElem!_pos persData24 idx hidx]
+  · exact he_eq.1.1
+  · exact he_eq.1.2
+  · exact he_eq.2
+
+private theorem persData_props {idx : ℕ} (hidx : idx < 289) :
+    let e := persData24[idx]!
+    let b := e.1; let j := e.2.1; let t := e.2.2.1
+    let tp := e.2.2.2.1; let ba8 := e.2.2.2.2.1; let bas := e.2.2.2.2.2
+    let g0 := g0Box b j t
+    let cR := chShape ⟨b, j, t⟩
+    let cw := capW8000 (b + 5 * j + 9 * t) * CAP_UNIT
+    (1 ≤ t ∧ t ≤ 3 ∧ 3 * t ≤ j ∧ j ≤ 10 ∧ 1 ≤ b ∧ b ≤ maxPersistentB j) ∧
+    (∀ k : Fin 4, totalPrice78 k b j t ≤ tp) ∧
+    tp ≤ 27500 * CAP_UNIT ∧
+    B_A g0 cR ⟨B_MAX24000, J_MAX24000, T_MAX24000⟩ / 1920 = ba8 ∧
+    B_A g0 cR cR / 3840 = bas ∧
+    bas < cw ∧
+    25 ≤ capW8000 (b + 5 * j + 9 * t) ∧
+    ba8 / (cw + 1 - bas) ≤ 289 := by
+  have hsz : persData24.size = 289 := persData_sz
+  have hi : idx < persData24.size := by omega
+  have hm := List.all_eq_true.mp persData_entries_chk persData24[idx] (Array.getElem_mem_toList hi)
+  rw [← getElem!_pos persData24 idx hi] at hm
+  generalize persData24[idx]! = e at hm ⊢
+  rcases e with ⟨b, j, t, tp, ba8, bas⟩
+  unfold checkPersDataEntry at hm
+  dsimp only at hm ⊢
+  simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hm
+  rw [baFast_eq_B_A, baFast_eq_B_A] at hm
+  refine ⟨⟨hm.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1, hm.1.1.1.1.1.1.1.1.1.1.1.1.1.1.2,
+           hm.1.1.1.1.1.1.1.1.1.1.1.1.1.2, hm.1.1.1.1.1.1.1.1.1.1.1.1.2,
+           hm.1.1.1.1.1.1.1.1.1.1.1.2, hm.1.1.1.1.1.1.1.1.1.1.2⟩,
+    fun k => ?_, hm.1.1.1.1.1.2, hm.1.1.1.1.2, hm.1.1.1.2, hm.1.1.2, hm.1.2, hm.2⟩
+  rw [totalPrice78_eq_fastPers]
+  fin_cases k
+  · exact hm.1.1.1.1.1.1.1.1.1.2
+  · exact hm.1.1.1.1.1.1.1.1.2
+  · exact hm.1.1.1.1.1.1.1.2
+  · exact hm.1.1.1.1.1.1.2
+
+private theorem wSubPers_props (wi : ℕ) (hwi : wi < PERS24_NW) :
+    wSubPers24Get wi = wSubPers24[wi]! ∧
+    let (b, j, t, c) := wSubPers24[wi]!
+    c ≤ ambCount24000 b j t ∧ (c = 0 ∨ b + 5 * j + 9 * t < wi * PERS24_WSTEP) := by
+  have hchk := wSubPers24_chk
+  unfold checkWSubPers24 at hchk
+  simp only [Bool.and_eq_true, beq_iff_eq, List.all_eq_true, List.mem_range] at hchk
+  have hw := hchk.2 wi hwi
+  simp only [Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hw
+  exact ⟨hw.1.1, hw.1.2.trans (ambCount24000_lb32_le _ _ _), hw.2⟩
+
+private theorem evalBucketRVGo_le_mem (r : ℕ) :
+    ∀ (xs : List (ℕ × ℕ)) (has : Bool) (best : ℕ),
+      (has = true → evalBucketRVGo r has best xs ≤ best) ∧
+      (∀ p ∈ xs, evalBucketRVGo r has best xs ≤ (r - p.1) * p.2) := by
+  intro xs
+  induction xs with
+  | nil =>
+    intro has best
+    refine ⟨fun h => by simp [evalBucketRVGo, h], fun _ hp => by simp at hp⟩
+  | cons x xs ih =>
+    intro has best
+    rcases x with ⟨l0, r0⟩
+    by_cases hrl : r ≤ l0
+    · unfold evalBucketRVGo
+      simp only [hrl, ↓reduceIte]
+      exact ⟨fun _ => Nat.zero_le _, fun _ _ => Nat.zero_le _⟩
+    · unfold evalBucketRVGo
+      simp only [hrl, ↓reduceIte]
+      set v := (r - l0) * r0
+      set best' := if has then min best v else v
+      have ih' := ih true best'
+      refine ⟨fun hh => ?_, fun p hp => ?_⟩
+      · exact (ih'.1 rfl).trans (by simp [best', hh])
+      · rcases List.mem_cons.mp hp with rfl | hxs
+        · exact (ih'.1 rfl).trans (by by_cases hh : has <;> simp [best', hh, v])
+        · exact ih'.2 p hxs
+
+private theorem envDomPair_sound {L s r : ℕ} {env : List (ℕ × ℕ)}
+    (hdom : envDomPair L s env = true) :
+    evalBucketRVGo r false 0 env ≤ (r - L) * s := by
+  have hmem_le : ∀ p ∈ env, evalBucketRVGo r false 0 env ≤ (r - p.1) * p.2 :=
+    (evalBucketRVGo_le_mem r env false 0).2
+  unfold envDomPair at hdom
+  rcases Bool.or_eq_true_iff.mp hdom with h1 | h2
+  · obtain ⟨⟨L2, s2⟩, hp, hchk⟩ := List.any_eq_true.mp h1
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+    exact (hmem_le (L2, s2) hp).trans (Nat.mul_le_mul (Nat.sub_le_sub_left hchk.1 r) hchk.2)
+  · obtain ⟨⟨L1, s1⟩, hp1, h2'⟩ := List.any_eq_true.mp h2
+    obtain ⟨⟨L2, s2⟩, hp2, hchk⟩ := List.any_eq_true.mp h2'
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+    obtain ⟨⟨⟨⟨hL1, hL2⟩, hs1⟩, hs2⟩, hconv⟩ := hchk
+    have h1le := hmem_le (L1, s1) hp1
+    have h2le := hmem_le (L2, s2) hp2
+    by_cases hr2 : r ≤ L2
+    · have h0 : (r - L2) * s2 = 0 := by rw [Nat.sub_eq_zero_of_le hr2, zero_mul]
+      exact h2le.trans (by rw [h0]; exact Nat.zero_le _)
+    · by_cases hs_eq : s1 = s2
+      · have hse : s = s2 := by omega
+        exact h2le.trans (by rw [hse]; exact Nat.mul_le_mul_right s2 (Nat.sub_le_sub_left hL2 r))
+      · set E := evalBucketRVGo r false 0 env
+        have hA : (E : ℤ) ≤ ((r : ℤ) - (L1 : ℤ)) * (s1 : ℤ) := by
+          have : (E : ℤ) ≤ (((r - L1) * s1 : ℕ) : ℤ) := Nat.cast_le.mpr h1le
+          push_cast [show L1 ≤ r by omega] at this; exact this
+        have hB : (E : ℤ) ≤ ((r : ℤ) - (L2 : ℤ)) * (s2 : ℤ) := by
+          have : (E : ℤ) ≤ (((r - L2) * s2 : ℕ) : ℤ) := Nat.cast_le.mpr h2le
+          push_cast [show L2 ≤ r by omega] at this; exact this
+        have hC : ((s2 : ℤ) - (s1 : ℤ)) * (L : ℤ) * (s : ℤ) ≤
+            ((s2 : ℤ) - (s : ℤ)) * (L1 : ℤ) * (s1 : ℤ) + ((s : ℤ) - (s1 : ℤ)) * (L2 : ℤ) * (s2 : ℤ) := by
+          have : (((s2 - s1) * L * s : ℕ) : ℤ) ≤ (((s2 - s) * L1 * s1 + (s - s1) * L2 * s2 : ℕ) : ℤ) :=
+            Nat.cast_le.mpr hconv
+          push_cast [show s1 ≤ s2 by omega, show s ≤ s2 by omega, show s1 ≤ s by omega] at this
+          exact this
+        have hEz : (E : ℤ) ≤ ((r : ℤ) - (L : ℤ)) * (s : ℤ) := by
+          have hs_pos : (0 : ℤ) < (s2 : ℤ) - (s1 : ℤ) := by omega
+          have hmul : ((s2 : ℤ) - (s1 : ℤ)) * (E : ℤ) ≤
+              ((s2 : ℤ) - (s1 : ℤ)) * (((r : ℤ) - (L : ℤ)) * (s : ℤ)) := by
+            nlinarith [show (0 : ℤ) ≤ (s2 : ℤ) - (s : ℤ) by omega,
+                       show (0 : ℤ) ≤ (s : ℤ) - (s1 : ℤ) by omega]
+          exact le_of_mul_le_mul_left hmul hs_pos
+        have hnat : (E : ℤ) ≤ (((r - L) * s : ℕ) : ℤ) := by
+          push_cast [show L ≤ r by omega]; exact hEz
+        exact Nat.cast_le.mp hnat
+
+private theorem mrlEnv_dom_chk (bk ci : ℕ) (hbk : bk < 4) (hci : ci < 32) :
+    checkEnvDomOne bk ci = true := by
+  rcases bk with _ | _ | _ | _ | _
+  · exact List.all_eq_true.mp mrlEnv_dom_b0 ci (List.mem_range.mpr hci)
+  · exact List.all_eq_true.mp mrlEnv_dom_b1 ci (List.mem_range.mpr hci)
+  · exact List.all_eq_true.mp mrlEnv_dom_b2 ci (List.mem_range.mpr hci)
+  · exact List.all_eq_true.mp mrlEnv_dom_b3 ci (List.mem_range.mpr hci)
+  · omega
+
+private theorem evalBucketRV_le (bk ci r L rat : ℕ)
+    (hbk : bk < 4) (hci : ci < 32)
+    (hmem : (L, rat) ∈ mrlGet bk ci) :
+    evalBucketRV bk ci r ≤ (r - L) * rat := by
+  unfold evalBucketRV
+  have hdom := List.all_eq_true.mp (mrlEnv_dom_chk bk ci hbk hci) (L, rat) hmem
+  exact envDomPair_sound hdom
+
+private theorem minRatioOne_sound {bk ci idx L : ℕ}
+    (hbk : bk < 4) (hci : 1 ≤ ci) (hci32 : ci < 32) (hidx : idx < 289)
+    (hLlo : persLlo[bk]! ≤ L) (hLhi : L ≤ persLhi[bk]!)
+    {m m1 : ℕ}
+    (hm_gt : capW8000 (persData24[idx]!.1 + 5 * persData24[idx]!.2.1 + 9 * persData24[idx]!.2.2.1) * CAP_UNIT < m)
+    (hm_tp : m ≤ persData24[idx]!.2.2.2.1)
+    (hm_cap : m ≤ persCaps[ci]! * CAP_UNIT)
+    (hm1_le : m1 ≤ m)
+    (hm1_ge : m ≤ m1 + persData24[idx]!.2.2.2.2.2)
+    (hL_eq : L = persData24[idx]!.2.2.2.2.1 / m1) :
+    (persFeas[bk]!)[ci]! = true ∧
+    ∃ rat : ℕ, (L, rat) ∈ mrlGet bk ci ∧
+      rat * m ≤ 1000000 * (persData24[idx]!.1 + 5 * persData24[idx]!.2.1) * CAP_UNIT := by
+  have hchk := minRatioL_chk bk ci hbk hci32
+  unfold checkMinRatioOne at hchk
+  have hci0 : ¬ (ci == 0) = true := by simp; omega
+  rw [ite_eq_right (fun h => absurd h hci0)] at hchk
+  dsimp only at hchk
+  have hp := persData_props hidx
+  have hsz : persData24.size = 289 := persData_sz
+  have hi : idx < persData24.size := by omega
+  have he := List.all_eq_true.mp hchk persData24[idx] (Array.getElem_mem_toList hi)
+  rw [← getElem!_pos persData24 idx hi] at he
+  generalize persData24[idx]! = e at hm_gt hm_tp hm_cap hm1_le hm1_ge hL_eq hp he ⊢
+  rcases e with ⟨b, j, t, tp, ba8, bas⟩
+  dsimp only at hm_gt hm_tp hm_cap hm1_le hm1_ge hL_eq hp he ⊢
+  set cw := capW8000 (b + 5 * j + 9 * t) * CAP_UNIT
+  set m_cap := min tp (persCaps[ci]! * CAP_UNIT)
+  have hm_le_mcap : m ≤ m_cap := le_min hm_tp hm_cap
+  have hmcap_gt : ¬ (m_cap ≤ cw) := by omega
+  simp only [hmcap_gt, ite_false] at he
+  have hm1_pos : 0 < m1 := by have := hp.2.2.2.2.2.1; omega
+  have hm1_lb : cw + 1 - bas ≤ m1 := by omega
+  have hLmin : ba8 / m_cap ≤ L := by
+    rw [hL_eq]; exact Nat.div_le_div_left (hm1_le.trans hm_le_mcap) hm1_pos
+  have hLmax : L ≤ ba8 / (cw + 1 - bas) := by
+    rw [hL_eq]; exact Nat.div_le_div_left hm1_lb (by have := hp.2.2.2.2.2.1; omega)
+  set lo := max persLlo[bk]! (ba8 / m_cap)
+  set hiL := min persLhi[bk]! (ba8 / (cw + 1 - bas))
+  have hlo_le : lo ≤ L := max_le hLlo hLmin
+  have hL_le_hi : L ≤ hiL := le_min hLhi hLmax
+  have hnot_lt : ¬ (hiL < lo) := by omega
+  simp only [hnot_lt, ite_false] at he
+  set m_ub := if L == 0 then m_cap else min m_cap (ba8 / L + bas)
+  have hm_le_mub : m ≤ m_ub := by
+    by_cases hL0 : L = 0
+    · simp [m_ub, hL0, hm_le_mcap]
+    · simp only [m_ub, beq_iff_eq, hL0, ite_false]
+      refine le_min hm_le_mcap ?_
+      have hdiv : L * m1 ≤ ba8 := by
+        rw [hL_eq]; exact Nat.div_mul_le_self ba8 m1
+      have hm1_div : m1 ≤ ba8 / L := (Nat.le_div_iff_mul_le (Nat.pos_of_ne_zero hL0)).mpr (by rw [mul_comm]; exact hdiv)
+      omega
+  obtain ⟨rat, hmem, hfbk, hrat⟩ :=
+    checkRowRange_sound _ m_cap ba8 bas cw (1000000 * (b + 5 * j) * CAP_UNIT) lo (mrlGet bk ci) hiL he L hlo_le hL_le_hi (by omega)
+  exact ⟨hfbk, rat, hmem, (Nat.mul_le_mul_left rat hm_le_mub).trans hrat⟩
+
+private theorem boxMaxVW_sound {k ι : Type*} [Field k]
+    {T_good : Finset ι} {P : ι → Ideal (MvPolynomial (Fin 4) k)} {hP : ∀ i ∈ T_good, (P i).IsPrime}
+    {r : ℕ} {U : Submodule k (MvPolynomial (Fin 4) k)}
+    (hU_jet : U ≤ jetSubmodule24000 k)
+    {H : MvPolynomial (Fin 4) k} (hH0 : H ≠ 0)
+    (hH_dvd : ∀ f ∈ U, H ∣ f)
+    (hQ_good : ∀ q : MvPolynomial (Fin 4) k, H * q ∈ U → q ∈ symPowSubmodule T_good P hP r)
+    {v wi Lw : ℕ} (hv : v < PERS24_NV) (hwi : wi < PERS24_NW)
+    (hv_le : v * PERS24_VSTEP ≤ (shape4 H).b + 5 * (shape4 H).j)
+    (hLw_wi : wi * PERS24_WSTEP ≤ Lw)
+    (hW_lb : wi ≠ 0 → ∀ q : MvPolynomial (Fin 4) k, q ≠ 0 → q ∈ symPowSubmodule T_good P hP r →
+      Lw ≤ linWeight 1 5 9 (shape4 q)) :
+    Module.finrank k U ≤ boxMaxVW24Get v wi := by
+  classical
+  by_cases hUbot : U = ⊥
+  · rw [hUbot, finrank_bot]; exact Nat.zero_le _
+  by_cases hHb : B_MAX24000 < (shape4 H).b ∨ J_MAX24000 < (shape4 H).j
+  · exfalso
+    obtain ⟨f, hfU, hf0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hUbot
+    obtain ⟨q, rfl⟩ := hH_dvd f hfU
+    have hq0 : q ≠ 0 := right_ne_zero_of_mul hf0
+    have hfm := shape4_mul_eq hH0 hq0
+    have hf_box : InBox (shape4 (H * q)) ⟨B_MAX24000, J_MAX24000, T_MAX24000⟩ := by
+      have hmem := (MvPolynomial.mem_restrictSupport_iff k).mp (hU_jet hfU)
+      refine ⟨?_, ?_, ?_⟩
+      · simp only [shape4, MvPolynomial.totalDegree]
+        refine Finset.sup_le fun m hm => ?_
+        have h1 := (hmem hm).1
+        have hg : m.sum (fun _ c => c) = m.weight K1_13_2_2.gradeWeight := by
+          simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.gradeWeight, Fin.sum_univ_four]
+        rw [hg]; exact h1
+      · simp only [shape4, MvPolynomial.weightedTotalDegree]
+        refine Finset.sup_le fun m hm => ?_
+        have h2 := (hmem hm).2.1
+        have ho : Finsupp.weight (fun i : Fin 4 => i.val) m = m.weight K1_13_2_2.oldWeight := by
+          simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.oldWeight, Fin.sum_univ_four]
+        rw [ho]; exact h2
+      · simp only [shape4, MvPolynomial.degreeOf_eq_sup]
+        exact Finset.sup_le fun m hm => (hmem hm).2.2.1
+    rcases hHb with h1 | h2
+    · have h1' : (shape4 (H * q)).b ≤ B_MAX24000 := hf_box.1; rw [hfm.1] at h1'; omega
+    · have h2' : (shape4 (H * q)).j ≤ J_MAX24000 := hf_box.2.1; rw [hfm.2.1] at h2'; omega
+  push Not at hHb
+  obtain ⟨hHb_le, hHj_le⟩ := hHb
+  set ij_act := (shape4 H).j / PERS24_SJ
+  set ib_act := (shape4 H).b / PERS24_SB
+  set ij_max := if v * PERS24_VSTEP <= PERS24_PAD then 0 else (v * PERS24_VSTEP - PERS24_PAD + 5 * PERS24_SJ - 1) / (5 * PERS24_SJ)
+  set ij := min ij_act ij_max
+  have hij_le_act : ij ≤ ij_act := min_le_left _ _
+  have hij_lt : ij < min (J_MAX24000 / PERS24_SJ + 1) (ij_max + 1) := by
+    have : ij_act < J_MAX24000 / PERS24_SJ + 1 := by
+      dsimp only [ij_act, J_MAX24000, PERS24_SJ] at hHj_le ⊢; omega
+    exact lt_min (lt_of_le_of_lt hij_le_act this) (Nat.lt_succ_of_le (min_le_right _ _))
+  have hib_act_lt : ib_act < B_MAX24000 / PERS24_SB + 1 := by
+    dsimp only [ib_act, B_MAX24000, PERS24_SB] at hHb_le ⊢; omega
+  have hchk := boxMaxVW_chk v hv
+  unfold checkBoxMaxRowWith24 at hchk
+  have hrow := List.all_eq_true.mp hchk ij (List.mem_range.mpr hij_lt)
+  dsimp only at hrow
+  set lhs := PERS24_PAD + 5 * ij * PERS24_SJ
+  set ib := if v * PERS24_VSTEP <= lhs then 0 else (v * PERS24_VSTEP - lhs + PERS24_SB - 1) / PERS24_SB
+  have hib_le_act : ib ≤ ib_act := by
+    dsimp only [ib]
+    split_ifs with hle
+    · exact Nat.zero_le _
+    · have hij_eq : ij = ij_act := by
+        by_contra hne
+        have hlt : ij_max < ij_act := by omega
+        have hijm : ij = ij_max := min_eq_right (le_of_lt hlt)
+        have hge : v * PERS24_VSTEP ≤ PERS24_PAD + 5 * ij_max * PERS24_SJ := by
+          dsimp only [ij_max]; split_ifs with h0
+          · omega
+          · dsimp only [PERS24_SJ] at *; omega
+        have : lhs = PERS24_PAD + 5 * ij_max * PERS24_SJ := by simp only [lhs, hijm]
+        rw [this] at hle; exact hle hge
+      have h1 : (shape4 H).b ≤ ib_act * PERS24_SB + (PERS24_SB - 1) := by
+        dsimp only [ib_act, PERS24_SB]; omega
+      have h2 : (shape4 H).j ≤ ij * PERS24_SJ + (PERS24_SJ - 1) := by
+        rw [hij_eq]; dsimp only [ij_act, PERS24_SJ]; omega
+      dsimp only [lhs, PERS24_PAD, PERS24_SB, PERS24_SJ] at hle h1 h2 ⊢
+      omega
+  have hib_lt_NB : ¬ (B_MAX24000 / PERS24_SB + 1 ≤ ib) := by omega
+  simp only [hib_lt_NB, ite_false] at hrow
+  rw [ambCount24000_ub_shift_fast_eq] at hrow
+  have hwsub_sz : wSubPers24.size = PERS24_NW := by
+    have h := wSubPers24_chk; unfold checkWSubPers24 at h; simp only [Bool.and_eq_true, beq_iff_eq] at h; exact h.1
+  have hcell_raw := checkBoxRowFn24_sound (boxMaxVW24Get v) (B_MAX24000 - ib * PERS24_SB) (J_MAX24000 - ij * PERS24_SJ)
+    (min T_MAX24000 ((J_MAX24000 - ij * PERS24_SJ) / 3))
+    (ambCount24000_ub_shift (B_MAX24000 - ib * PERS24_SB) (J_MAX24000 - ij * PERS24_SJ)
+      (min T_MAX24000 ((J_MAX24000 - ij * PERS24_SJ) / 3)) (ib * PERS24_SB))
+    0 wSubPers24.toList hrow wi (by simp [hwsub_sz, hwi])
+  have hcell : (let (wsb, wsj, wst, wsc) := wSubPers24[wi]!
+    if wi == 0 then ambCount24000_ub_shift (B_MAX24000 - ib * PERS24_SB) (J_MAX24000 - ij * PERS24_SJ)
+      (min T_MAX24000 ((J_MAX24000 - ij * PERS24_SJ) / 3)) (ib * PERS24_SB)
+    else if wi * PERS24_WSTEP > B_MAX24000 - ib * PERS24_SB + 5 * (J_MAX24000 - ij * PERS24_SJ) + 9 * min T_MAX24000 ((J_MAX24000 - ij * PERS24_SJ) / 3) then 0
+    else if wsc == 0 then ambCount24000_ub_shift (B_MAX24000 - ib * PERS24_SB) (J_MAX24000 - ij * PERS24_SJ)
+        (min T_MAX24000 ((J_MAX24000 - ij * PERS24_SJ) / 3)) (ib * PERS24_SB)
+    else
+        let mb := min wsb (B_MAX24000 - ib * PERS24_SB); let mj := min wsj (J_MAX24000 - ij * PERS24_SJ)
+        let mt := min wst (min T_MAX24000 ((J_MAX24000 - ij * PERS24_SJ) / 3))
+        let sub := if mb == wsb && mj == wsj && mt == wst then wsc else subMaxLB24 mb mj mt
+        ambCount24000_ub_shift (B_MAX24000 - ib * PERS24_SB) (J_MAX24000 - ij * PERS24_SJ)
+          (min T_MAX24000 ((J_MAX24000 - ij * PERS24_SJ) / 3)) (ib * PERS24_SB) - sub) ≤ boxMaxVW24Get v wi := by
+    rw [Nat.zero_add, Array.getElem_toList, ← getElem!_pos wSubPers24 wi (by omega)] at hcell_raw
+    exact hcell_raw
+  set rb := B_MAX24000 - ib * PERS24_SB
+  set rj := J_MAX24000 - ij * PERS24_SJ
+  set rt := min T_MAX24000 (rj / 3)
+  set Q := quotientSubmodule U H
+  have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
+  have : Module.Finite k U := Module.Finite.of_injective (Submodule.inclusion hU_jet) (Submodule.inclusion_injective hU_jet)
+  have hQ_eq : Module.finrank k U = Module.finrank k Q := by
+    have hmul_inj : Function.Injective (fun q : MvPolynomial (Fin 4) k => H * q) := mul_right_injective₀ hH0
+    let e : Q ≃ₗ[k] U :=
+      { toFun := fun q => ⟨H * q.1, q.2⟩
+        map_add' := fun x y => Subtype.ext (mul_add H x.1 y.1)
+        map_smul' := fun c x => Subtype.ext (by simp [Algebra.smul_def, mul_left_comm])
+        invFun := fun f => ⟨Classical.choose (hH_dvd f.1 f.2), by
+          change H * Classical.choose (hH_dvd f.1 f.2) ∈ U
+          rw [← Classical.choose_spec (hH_dvd f.1 f.2)]; exact f.2⟩
+        left_inv := fun q => Subtype.ext (hmul_inj (Classical.choose_spec (hH_dvd (H * q.1) q.2)).symm)
+        right_inv := fun f => Subtype.ext (Classical.choose_spec (hH_dvd f.1 f.2)).symm }
+    exact e.finrank_eq.symm
+  have hU_box : U ≤ Box4Submodule k B_MAX24000 J_MAX24000 T_MAX24000 := by
+    intro f hf
+    rw [Box4Submodule, MvPolynomial.mem_restrictSupport_iff]
+    intro m hm
+    obtain ⟨h1, h2, h3, _⟩ := (MvPolynomial.mem_restrictSupport_iff k).mp (hU_jet hf) hm
+    have hg : m.sum (fun _ c => c) = m.weight K1_13_2_2.gradeWeight := by
+      simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.gradeWeight, Fin.sum_univ_four]
+    have ho : m.sum (fun i c => i.val * c) = m.weight K1_13_2_2.oldWeight := by
+      simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.oldWeight, Fin.sum_univ_four]; omega
+    exact ⟨hg ▸ h1, ho ▸ h2, h3⟩
+  have hQ_shift0 : Q ≤ jetSubmoduleShift24 k rb rj T_MAX24000 (ib * PERS24_SB) := by
+    have h1 := quotientSubmodule_le_jetSubmoduleShift24 hU_jet hU_box hH0
+      (hb_lo := ib * PERS24_SB) (hj_lo := ij * PERS24_SJ) (ht_lo := 0)
+      (by have : ib * PERS24_SB ≤ ib_act * PERS24_SB := Nat.mul_le_mul_right _ hib_le_act; dsimp only [ib_act, PERS24_SB] at this ⊢; omega) (by have : ij * PERS24_SJ ≤ ij_act * PERS24_SJ := Nat.mul_le_mul_right _ hij_le_act; dsimp only [ij_act, PERS24_SJ] at this ⊢; omega) (Nat.zero_le _)
+    simpa only [Nat.sub_zero] using h1
+  have hQ_shift : Q ≤ jetSubmoduleShift24 k rb rj rt (ib * PERS24_SB) :=
+    hQ_shift0.trans (jetSubmoduleShift24_t_le_j_div_3 rb rj T_MAX24000 (ib * PERS24_SB) (min_le_left _ _))
+  have : Module.Finite k (jetSubmoduleShift24 k rb rj rt (ib * PERS24_SB)) :=
+    jetSubmoduleShift24_finite rb rj rt (ib * PERS24_SB)
+  have hsc_le : Module.finrank k Q ≤ ambCount24000_ub_shift rb rj rt (ib * PERS24_SB) :=
+    (Submodule.finrank_mono hQ_shift).trans (jetSubmoduleShift24_finrank_le rb rj rt (ib * PERS24_SB))
+  rw [hQ_eq]
+  refine le_trans ?_ hcell
+  rcases hws : wSubPers24[wi]! with ⟨wsb, wsj, wst, wsc⟩
+  dsimp only
+  by_cases hwi0 : wi = 0
+  · simp [hwi0]; exact hsc_le
+  · have hwi0b : (wi == 0) = false := by simp [hwi0]
+    simp only [hwi0b, Bool.false_eq_true, ite_false]
+    by_cases hkill : wi * PERS24_WSTEP > rb + 5 * rj + 9 * rt
+    · simp only [hkill, ite_true]
+      suffices hQbot : Q = ⊥ by rw [hQbot, finrank_bot]
+      rw [Submodule.eq_bot_iff]
+      intro q hq
+      by_contra hq0
+      have hqW := hW_lb hwi0 q hq0 (hQ_good q hq)
+      have hqs := (MvPolynomial.mem_restrictSupport_iff k).mp (hQ_shift hq)
+      have hqb : (shape4 q).b ≤ rb := by
+        simp only [shape4, MvPolynomial.totalDegree]
+        refine Finset.sup_le fun m hm => ?_
+        have h1 := (hqs hm).1.trans (min_le_left _ _)
+        have hg : m.sum (fun _ c => c) = m.weight K1_13_2_2.gradeWeight := by
+          simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.gradeWeight, Fin.sum_univ_four]
+        rw [hg]; exact h1
+      have hqj : (shape4 q).j ≤ rj := by
+        simp only [shape4, MvPolynomial.weightedTotalDegree]
+        refine Finset.sup_le fun m hm => ?_
+        have h2 := (hqs hm).2.1.trans (min_le_left _ _)
+        have ho : Finsupp.weight (fun i : Fin 4 => i.val) m = m.weight K1_13_2_2.oldWeight := by
+          simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.oldWeight, Fin.sum_univ_four]
+        rw [ho]; exact h2
+      have hqt : (shape4 q).t ≤ rt := by
+        simp only [shape4, MvPolynomial.degreeOf_eq_sup]
+        exact Finset.sup_le fun m hm => (hqs hm).2.2.1.trans (min_le_left _ _)
+      simp only [linWeight] at hqW
+      omega
+    · rw [ite_eq_right (fun h => absurd h hkill)]
+      by_cases hwsc0 : wsc = 0
+      · simp [hwsc0]; exact hsc_le
+      · have hwsc0b : (wsc == 0) = false := by simp [hwsc0]
+        simp only [hwsc0b, Bool.false_eq_true, ite_false]
+        have hwp := wSubPers_props wi hwi
+        rw [hws] at hwp
+        dsimp only at hwp
+        have hWlt : wsb + 5 * wsj + 9 * wst < wi * PERS24_WSTEP := hwp.2.2.resolve_left hwsc0
+        set mb := min wsb rb; set mj := min wsj rj; set mt := min wst rt
+        set S := jetBoxSubmodule24 k mb mj mt
+        have hS_shift : S ≤ jetSubmoduleShift24 k rb rj rt (ib * PERS24_SB) :=
+          jetBoxSubmodule24_le_jetSubmoduleShift24 (min_le_right _ _) (min_le_right _ _) (min_le_right _ _)
+        have hdisj : Q ⊓ S = ⊥ := by
+          rw [Submodule.eq_bot_iff]
+          intro q ⟨hqQ, hqS⟩
+          by_contra hq0
+          have hqW := hW_lb hwi0 q hq0 (hQ_good q hqQ)
+          have hqB := mem_box4Submodule_iff.mp (jetBoxSubmodule24_le_box4 mb mj mt hqS)
+          simp only [linWeight] at hqW
+          have : mb ≤ wsb := min_le_left _ _
+          have : mj ≤ wsj := min_le_left _ _
+          have : mt ≤ wst := min_le_left _ _
+          omega
+        have hgr := grassmann_inf_finrank hQ_shift hS_shift
+        rw [hdisj, finrank_bot, add_zero] at hgr
+        have hfrS : Module.finrank k S = ambCount24000 mb mj mt := jetBoxSubmodule24_finrank mb mj mt
+        have hfrShift := jetSubmoduleShift24_finrank_le (k := k) rb rj rt (ib * PERS24_SB)
+        have hsub_le : (if mb == wsb && mj == wsj && mt == wst then wsc else subMaxLB24 mb mj mt) ≤ ambCount24000 mb mj mt := by
+          split_ifs with heq
+          · simp only [Bool.and_eq_true, beq_iff_eq] at heq
+            rw [heq.1.1, heq.1.2, heq.2]; exact hwp.2.1
+          · exact subMaxLB24_le mb mj mt
+        omega
+
+/-- **Main Export (`Jet4_Subcase2bPers24`):**
+    If `badR` is ANY non-empty finite list of pairwise non-associated irreducible persistent `Row 4`
+    polynomials with `capW8000 (W R) * CAP_UNIT < mass(T_R) ≤ max_k totalPrice78 k (shape R)`,
+    and `T_good` avoids all `R ∈ badR` and satisfies the non-persistent `capW8000` cap,
+    while `jetSubmodule24000 ⊓ symPowSubmodule T P hP` has at least `need` layers,
+    then **`mass(T_good) + ∑ R ∈ badR, mass(T_R) ≤ 27393 * CAP_UNIT`** (`target/100 × 10^{15}`)! -/
+theorem pers_bad_total_mass_le_24_generic {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
+    (target wKill need : ℕ)
+    (htarget_le : target ≤ 27500)
+    (persTreeGet : ℕ → PersTree)
+    (hall : ∀ mask, 1 ≤ mask → mask ≤ 15 → checkOnePersTree2 target wKill need mask (persTreeGet mask) = true)
+    (T : Finset ι)
+    (P : ι → Ideal (MvPolynomial (Fin 4) k))
+    (hP : ∀ i ∈ T, (P i).IsPrime)
+    (w : ι → ℕ)
+    (vP : ι → MvPolynomial (Fin 4) k → ℕ)
+    (hvP_zero : ∀ i ∈ T, ∀ f, f ∉ P i → vP i f = 0)
+    (hvP_pos : ∀ i ∈ T, ∀ f, f ∈ P i → f ≠ 0 → 1 ≤ vP i f)
+    (hvP_mul : ∀ i ∈ T, ∀ f g, f ≠ 0 → g ≠ 0 → vP i (f * g) = vP i f + vP i g)
+    (hvP_deriv3 : ∀ i ∈ T, ∀ f, f ≠ 0 → MvPolynomial.pderiv 3 f ≠ 0 → vP i f - 1 ≤ vP i (MvPolynomial.pderiv 3 f))
+    (hvP_sym : ∀ (i : ι) (hi : i ∈ T), ∀ r f, f ≠ 0 → @MemSymbolicPower 4 k _ (P i) (hP i hi) r f → r ≤ vP i f)
+    (hbent_sub : ∀ (T' : Finset ι), T' ⊆ T → ∀ (g0_box : Shape) (g0 : MvPolynomial (Fin 4) k),
+      Irreducible g0 → 1 ≤ (shape4 g0).t → (shape4 g0).t < K1.p →
+      (∀ i ∈ T', g0 ∈ P i) → InBox (shape4 g0) g0_box →
+      g0_box.j ≤ g0_box.b → 1 ≤ g0_box.t → 3 * g0_box.t + 3 ≤ g0_box.j →
+      ∀ f₁ f₂ : MvPolynomial (Fin 4) k, f₁ ≠ 0 → f₂ ≠ 0 → IsRelPrime f₁ f₂ →
+        1920 * (∑ i ∈ T', vP i f₁ * vP i f₂ * w i) ≤
+          B_A g0_box (chShape (shape4 f₁)) (chShape (shape4 f₂)))
+    (badR : List (MvPolynomial (Fin 4) k))
+    (hbad_ne : badR ≠ [])
+    (hbad_irred : ∀ R ∈ badR, Irreducible R)
+    (hbad_pw : badR.Pairwise (fun R₁ R₂ => ¬ Associated R₁ R₂))
+    (hbad_pers : ∀ R ∈ badR,
+      let s := shape4 R
+      1 ≤ s.t ∧ s.t ≤ 3 ∧ 3 * s.t ≤ s.j ∧ s.j ≤ 10 ∧ 1 ≤ s.b ∧ s.b ≤ maxPersistentB s.j)
+    (hbad_gt : ∀ R ∈ badR,
+      capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT < ∑ i ∈ T.filter (fun i => R ∈ P i), w i)
+    (hbad_tp : ∀ R ∈ badR, ∃ kf : Fin 4,
+      ∑ i ∈ T.filter (fun i => R ∈ P i), w i ≤ totalPrice78 kf (shape4 R).b (shape4 R).j (shape4 R).t)
+    (hgood_cap : ∀ (W_cut : ℕ), 1 ≤ W_cut → W_cut ≤ wKill →
+      capW8000 (W_cut - 1) * CAP_UNIT < ∑ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), w i →
+      ∀ g : MvPolynomial (Fin 4) k, g ≠ 0 →
+        (∀ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), g ∈ P i) →
+        W_cut ≤ linWeight 1 5 9 (shape4 g))
+    (hgood_r7 : ∀ (r : ℕ) (W_cut : ℕ), 1 ≤ r → 1 ≤ W_cut →
+      (∀ g : MvPolynomial (Fin 4) k, g ≠ 0 →
+        (∀ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), g ∈ P i) →
+        W_cut ≤ linWeight 1 5 9 (shape4 g)) →
+      ∀ q : MvPolynomial (Fin 4) k, q ≠ 0 →
+        q ∈ symPowSubmodule (T.filter (fun i => ∀ R ∈ badR, R ∉ P i)) P
+          (fun i hi => hP i (Finset.filter_subset _ _ hi)) r →
+        (if r = 1 then W_cut else (r * W_cut + 1) / 2) ≤ linWeight 1 5 9 (shape4 q))
+    (hlayers : need ≤ ∑ r ∈ Finset.Icc 6 maxOrder24000,
+      Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r)) :
+    (∑ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), w i) +
+      (badR.map fun R => ∑ i ∈ T.filter (fun i => R ∈ P i), w i).sum ≤ target * CAP_UNIT := by
+  classical
+  by_contra hgt_tot; push Not at hgt_tot
+  set T_good := T.filter fun i => ∀ R ∈ badR, R ∉ P i
+  set hPg : ∀ i ∈ T_good, (P i).IsPrime := fun i hi => hP i (Finset.filter_subset _ _ hi)
+  set mGood := ∑ i ∈ T_good, w i
+  -- Per-factor `T_R`, `T_R1`, `idx R`, `m R`, `m1 R`, `L R`, and bucket `bk R ∈ {0,1,2,3}`!
+  let TR (R : MvPolynomial (Fin 4) k) : Finset ι := T.filter fun i => R ∈ P i
+  let TR1 (R : MvPolynomial (Fin 4) k) : Finset ι := (TR R).filter fun i => vP i R = 1
+  let mR (R : MvPolynomial (Fin 4) k) : ℕ := ∑ i ∈ TR R, w i
+  let m1R (R : MvPolynomial (Fin 4) k) : ℕ := ∑ i ∈ TR1 R, w i
+  have hR_idx (R : MvPolynomial (Fin 4) k) (hR : R ∈ badR) :
+      ∃ idx < 289, persData24[idx]!.1 = (shape4 R).b ∧ persData24[idx]!.2.1 = (shape4 R).j ∧
+        persData24[idx]!.2.2.1 = (shape4 R).t := by
+    obtain ⟨ht1, ht3, h3tj, hj10, hb1, hbmax⟩ := hbad_pers R hR
+    exact persData_lookup ht1 ht3 h3tj hj10 hb1 hbmax (shape4_j_le_two_b_add_t R)
+  let idxOf (R : MvPolynomial (Fin 4) k) : ℕ :=
+    if hR : R ∈ badR then Classical.choose (hR_idx R hR) else 0
+  have hidx_spec (R : MvPolynomial (Fin 4) k) (hR : R ∈ badR) :
+      idxOf R < 289 ∧ persData24[idxOf R]!.1 = (shape4 R).b ∧
+      persData24[idxOf R]!.2.1 = (shape4 R).j ∧ persData24[idxOf R]!.2.2.1 = (shape4 R).t := by
+    simp only [idxOf, hR, dite_true]; exact Classical.choose_spec (hR_idx R hR)
+  let LR (R : MvPolynomial (Fin 4) k) : ℕ := persData24[idxOf R]!.2.2.2.2.1 / m1R R
+  let bkOf (R : MvPolynomial (Fin 4) k) : ℕ :=
+    let L := LR R
+    if L ≤ 14 then 0 else if L ≤ 55 then 1 else if L ≤ 145 then 2 else 3
+  -- Prove `mR R ≤ m1R R + baSelf`, `LR R ≤ 289`, and `R ^ (r - LR R) ∣ f` for every `f ∈ U_r`!
+  have hR_props (R : MvPolynomial (Fin 4) k) (hR : R ∈ badR) :
+      m1R R ≤ mR R ∧
+      mR R ≤ m1R R + persData24[idxOf R]!.2.2.2.2.2 ∧
+      mR R ≤ persData24[idxOf R]!.2.2.2.1 ∧
+      LR R ≤ 289 ∧
+      persLlo[bkOf R]! ≤ LR R ∧ LR R ≤ persLhi[bkOf R]! ∧
+      ∀ (r : ℕ) (f : MvPolynomial (Fin 4) k),
+        f ∈ jetSubmodule24000 k ⊓ symPowSubmodule T P hP r →
+        R ^ (r - LR R) ∣ f := by
+    obtain ⟨hi289, hsb, hsj, hst⟩ := hidx_spec R hR
+    have hshape_eq : shape4 R = ⟨persData24[idxOf R]!.1, persData24[idxOf R]!.2.1, persData24[idxOf R]!.2.2.1⟩ := by
+      cases hs : shape4 R; rw [hs] at hsb hsj hst; dsimp only at hsb hsj hst; rw [hsb, hsj, hst]
+    have hp := persData_props hi289
+    have hirr := hbad_irred R hR
+    have hm1_le : m1R R ≤ mR R := Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)
+    -- Bound `TR2 := {i ∈ TR R : vP i R ≥ 2}` via `hbent_sub` on `(R, pderiv 3 R)`!
+    have hm_le_m1 : mR R ≤ m1R R + persData24[idxOf R]!.2.2.2.2.2 := by
+      set TR2 := (TR R).filter fun i => ¬ (vP i R = 1)
+      have hsplit : mR R = m1R R + ∑ i ∈ TR2, w i := by
+        dsimp only [mR, m1R, TR1, TR2]
+        exact (Finset.sum_filter_add_sum_filter_not (TR R) (fun i => vP i R = 1) w).symm
+      rw [hsplit]; apply Nat.add_le_add_left
+      have ht1 : 1 ≤ (shape4 R).t := by have := hp.1.1; rw [hst] at this; exact this
+      have htp : (shape4 R).t < K1.p := by
+        have : 15000 < K1.p := by decide
+        have := hp.1.2.1; rw [hst] at this; omega
+      have hp3_ne : MvPolynomial.pderiv 3 R ≠ 0 := (pderiv3_ne_zero_and_t ht1 htp).1
+      have hrel := isRelPrime_pderiv3 hirr ht1 htp
+      set g0B := g0Box (shape4 R).b (shape4 R).j (shape4 R).t
+      have hg0_ch := g0Box_chamber (b_hi := (shape4 R).b) (j_hi := (shape4 R).j) (t_hi := (shape4 R).t) ht1
+      have hbent := hbent_sub (TR R) (Finset.filter_subset _ _) g0B R hirr ht1 htp
+        (fun i hi => (Finset.mem_filter.mp hi).2) (inBox_g0Box le_rfl le_rfl le_rfl)
+        hg0_ch.1 hg0_ch.2.1 hg0_ch.2.2 R (MvPolynomial.pderiv 3 R) hirr.ne_zero hp3_ne hrel
+      have h2_le : 2 * ∑ i ∈ TR2, w i ≤ ∑ i ∈ TR R, vP i R * vP i (MvPolynomial.pderiv 3 R) * w i := by
+        rw [Finset.mul_sum]
+        calc ∑ i ∈ TR2, 2 * w i
+            ≤ ∑ i ∈ TR2, vP i R * vP i (MvPolynomial.pderiv 3 R) * w i := by
+              refine Finset.sum_le_sum fun i hi => ?_
+              have hiTR := (Finset.mem_filter.mp hi).1
+              have hiT := (Finset.mem_filter.mp hiTR).1
+              have hne1 := (Finset.mem_filter.mp hi).2
+              have hpos := hvP_pos i hiT R (Finset.mem_filter.mp hiTR).2 hirr.ne_zero
+              have h2 : 2 ≤ vP i R := by omega
+              have hd := hvP_deriv3 i hiT R hirr.ne_zero hp3_ne
+              have h1 : 1 ≤ vP i (MvPolynomial.pderiv 3 R) := by omega
+              exact Nat.mul_le_mul_right _ (by nlinarith)
+        _ ≤ ∑ i ∈ TR R, vP i R * vP i (MvPolynomial.pderiv 3 R) * w i :=
+              Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)
+      have hBA_le : B_A g0B (chShape (shape4 R)) (chShape (shape4 (MvPolynomial.pderiv 3 R))) ≤
+          B_A g0B (chShape (shape4 R)) (chShape (shape4 R)) := by
+        have hdp := shape4_pderiv3_le R
+        have hch : InBox (chShape (shape4 (MvPolynomial.pderiv 3 R))) (chShape (shape4 R)) := by
+          refine ⟨max_le ((hdp.1.trans (Nat.sub_le _ _)).trans (le_max_left _ _))
+              ((hdp.2.1.trans (Nat.sub_le _ _)).trans (le_max_right _ _)),
+            hdp.2.1.trans (Nat.sub_le _ _), hdp.2.2.trans (Nat.sub_le _ _)⟩
+        exact B_A_mono hg0_ch.1 hg0_ch.2.1 hg0_ch.2.2
+          (chShape_chamber (shape4_three_t_le_j (MvPolynomial.pderiv 3 R)))
+          (chShape_chamber (shape4_three_t_le_j R))
+          ⟨le_rfl, le_rfl, le_rfl⟩ hch
+      have h3840 : 3840 * ∑ i ∈ TR2, w i ≤ B_A g0B (chShape (shape4 R)) (chShape (shape4 R)) := by
+        calc 3840 * ∑ i ∈ TR2, w i = 1920 * (2 * ∑ i ∈ TR2, w i) := by ring
+          _ ≤ 1920 * ∑ i ∈ TR R, vP i R * vP i (MvPolynomial.pderiv 3 R) * w i := Nat.mul_le_mul_left _ h2_le
+          _ ≤ B_A g0B (chShape (shape4 R)) (chShape (shape4 (MvPolynomial.pderiv 3 R))) := hbent
+          _ ≤ B_A g0B (chShape (shape4 R)) (chShape (shape4 R)) := hBA_le
+      have hbas_eq : B_A g0B (chShape (shape4 R)) (chShape (shape4 R)) / 3840 = persData24[idxOf R]!.2.2.2.2.2 := by
+        have h4 := hp.2.2.2.2.1
+        dsimp only [g0B]
+        rw [hshape_eq]
+        exact h4
+      rw [← hbas_eq]
+      exact (Nat.le_div_iff_mul_le (by omega)).mpr (by rw [mul_comm]; exact h3840)
+    have hm_tp : mR R ≤ persData24[idxOf R]!.2.2.2.1 := by
+      obtain ⟨kf, hkf⟩ := hbad_tp R hR
+      have h1 := hp.2.1 kf
+      rw [hsb, hsj, hst] at h1
+      exact hkf.trans h1
+    have hL289 : LR R ≤ 289 := by
+      have hgt := hbad_gt R hR
+      have h8 := hp.2.2.2.2.2.2.2
+      have hcw_eq : capW8000 (persData24[idxOf R]!.1 + 5 * persData24[idxOf R]!.2.1 + 9 * persData24[idxOf R]!.2.2.1) * CAP_UNIT =
+          capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT := by
+        rw [hsb, hsj, hst]; simp only [linWeight, one_mul]
+      rw [hcw_eq] at h8
+      have hbas_lt : persData24[idxOf R]!.2.2.2.2.2 < capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT := by
+        have := hp.2.2.2.2.2.1; rw [hcw_eq] at this; exact this
+      have hgt' : capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT < mR R := hgt
+      have hm1_lb : capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT + 1 - persData24[idxOf R]!.2.2.2.2.2 ≤ m1R R := by
+        omega
+      exact (Nat.div_le_div_left hm1_lb (by omega)).trans h8
+    have hbk_bounds : persLlo[bkOf R]! ≤ LR R ∧ LR R ≤ persLhi[bkOf R]! := by
+      dsimp only [bkOf]
+      split_ifs with h1 h2 h3
+      · change 0 ≤ LR R ∧ LR R ≤ 14; omega
+      · change 15 ≤ LR R ∧ LR R ≤ 55; omega
+      · change 56 ≤ LR R ∧ LR R ≤ 145; omega
+      · change 146 ≤ LR R ∧ LR R ≤ 289; omega
+    refine ⟨hm1_le, hm_le_m1, hm_tp, hL289, hbk_bounds.1, hbk_bounds.2, ?_⟩
+    -- Divisibility: `R ^ (r - LR R) ∣ f`!
+    intro r f ⟨hf_jet, hf_sym⟩
+    by_cases hf0 : f = 0
+    · rw [hf0]; exact dvd_zero _
+    by_cases hre : r ≤ LR R
+    · rw [Nat.sub_eq_zero_of_le hre, pow_zero]; exact one_dvd _
+    -- Write `f = R^e * q` with `¬ (R ∣ q)` via `UniqueFactorizationMonoid` / strong descent on degree!
+    have hex_fac : ∃ e q, f = R ^ e * q ∧ ¬ (R ∣ q) := by
+      have hR_deg : 0 < (shape4 R).b := by have := hp.1.2.2.2.2.1; rw [hsb] at this; omega
+      suffices ∀ n (g : MvPolynomial (Fin 4) k), g ≠ 0 → (shape4 g).b ≤ n →
+          ∃ e q, g = R ^ e * q ∧ ¬ (R ∣ q) from this (shape4 f).b f hf0 le_rfl
+      intro n
+      induction n using Nat.strong_induction_on with
+      | _ n ih =>
+        intro g hg0 hgb
+        by_cases hdvd : R ∣ g
+        · obtain ⟨g', rfl⟩ := hdvd
+          have hg'0 : g' ≠ 0 := right_ne_zero_of_mul hg0
+          have hgm := shape4_mul_eq hirr.ne_zero hg'0
+          have hg'b : (shape4 g').b < n := by rw [hgm.1] at hgb; omega
+          obtain ⟨e, q, hq_eq, hq_nd⟩ := ih (shape4 g').b hg'b g' hg'0 le_rfl
+          exact ⟨e + 1, q, by rw [hq_eq, pow_succ', mul_assoc], hq_nd⟩
+        · exact ⟨0, g, by simp, hdvd⟩
+    obtain ⟨e, q, hfq, hq_nd⟩ := hex_fac
+    have hq0 : q ≠ 0 := by intro h; rw [h, mul_zero] at hfq; exact hf0 hfq
+    by_cases he : r - LR R ≤ e
+    · refine dvd_trans (pow_dvd_pow R he) ⟨q, hfq⟩
+    · exfalso
+      -- `r - e > LR R`, so `bent_bound` on `TR1 R` and `(R, q)` gives contradiction!
+      have hrel : IsRelPrime R q := by
+        intro d hd1 hd2
+        obtain ⟨c, hc⟩ := hd1
+        rcases hirr.isUnit_or_isUnit hc with hu | hcu
+        · exact hu
+        · exfalso
+          have hspec : (hcu.unit : MvPolynomial (Fin 4) k) = c := hcu.unit_spec
+          have hRd : R ∣ d := ⟨↑hcu.unit⁻¹, by calc d = d * ((hcu.unit : MvPolynomial (Fin 4) k) * ↑hcu.unit⁻¹) := by simp
+            _ = (d * c) * ↑hcu.unit⁻¹ := by rw [hspec, mul_assoc]
+            _ = R * ↑hcu.unit⁻¹ := by rw [← hc]⟩
+          exact hq_nd (dvd_trans hRd hd2)
+      set g0B := g0Box (shape4 R).b (shape4 R).j (shape4 R).t
+      have ht1 : 1 ≤ (shape4 R).t := by have := hp.1.1; rw [hst] at this; exact this
+      have htp : (shape4 R).t < K1.p := by
+        have hp15 : 15000 < K1.p := by decide
+        have ht3 := hp.1.2.1; rw [hst] at ht3; omega
+      have hg0_ch := g0Box_chamber (b_hi := (shape4 R).b) (j_hi := (shape4 R).j) (t_hi := (shape4 R).t) ht1
+      have hbent := hbent_sub (TR1 R) ((Finset.filter_subset _ _).trans (Finset.filter_subset _ _))
+        g0B R hirr ht1 htp (fun i hi => (Finset.mem_filter.mp (Finset.filter_subset _ _ hi)).2)
+        (inBox_g0Box le_rfl le_rfl le_rfl) hg0_ch.1 hg0_ch.2.1 hg0_ch.2.2 R q hirr.ne_zero hq0 hrel
+      -- Show `shape4 q ≤ ⟨B_MAX24000, J_MAX24000, T_MAX24000⟩`
+      have hq_box : InBox (chShape (shape4 q)) ⟨B_MAX24000, J_MAX24000, T_MAX24000⟩ := by
+        have hfm := shape4_mul_eq (pow_ne_zero e hirr.ne_zero) hq0
+        have hmem := (MvPolynomial.mem_restrictSupport_iff k).mp hf_jet
+        have hfb : (shape4 f).b ≤ B_MAX24000 := by
+          simp only [shape4, MvPolynomial.totalDegree]
+          refine Finset.sup_le fun m hm => ?_
+          have h1 := (hmem hm).1
+          have hg : m.sum (fun _ c => c) = m.weight K1_13_2_2.gradeWeight := by
+            simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.gradeWeight, Fin.sum_univ_four]
+          rw [hg]; exact h1
+        have hfj : (shape4 f).j ≤ J_MAX24000 := by
+          simp only [shape4, MvPolynomial.weightedTotalDegree]
+          refine Finset.sup_le fun m hm => ?_
+          have h2 := (hmem hm).2.1
+          have ho : Finsupp.weight (fun i : Fin 4 => i.val) m = m.weight K1_13_2_2.oldWeight := by
+            simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.oldWeight, Fin.sum_univ_four]
+          rw [ho]; exact h2
+        have hft : (shape4 f).t ≤ T_MAX24000 := by
+          simp only [shape4, MvPolynomial.degreeOf_eq_sup]
+          exact Finset.sup_le fun m hm => (hmem hm).2.2.1
+        rw [hfq, hfm.1] at hfb; rw [hfq, hfm.2.1] at hfj; rw [hfq, hfm.2.2] at hft
+        dsimp only [B_MAX24000, J_MAX24000, T_MAX24000] at hfb hfj hft
+        refine ⟨?_, ?_, ?_⟩
+        · change max (shape4 q).b (shape4 q).j ≤ 32160; omega
+        · change (shape4 q).j ≤ 13920; omega
+        · change (shape4 q).t ≤ 4320; omega
+      have hBA_le : B_A g0B (chShape (shape4 R)) (chShape (shape4 q)) ≤
+          B_A g0B (chShape (shape4 R)) ⟨B_MAX24000, J_MAX24000, T_MAX24000⟩ :=
+        B_A_mono hg0_ch.1 hg0_ch.2.1 hg0_ch.2.2
+          (chShape_chamber (shape4_three_t_le_j q)) (chShape_chamber (shape4_three_t_le_j R)) ⟨le_rfl, le_rfl, le_rfl⟩ hq_box
+      have hsum_ge : (r - e) * m1R R ≤ ∑ i ∈ TR1 R, vP i R * vP i q * w i := by
+        dsimp only [m1R]; rw [Finset.mul_sum]
+        refine Finset.sum_le_sum fun i hi => ?_
+        have hiTR := (Finset.mem_filter.mp hi).1
+        have hiT := (Finset.mem_filter.mp hiTR).1
+        have hv1 : vP i R = 1 := (Finset.mem_filter.mp hi).2
+        have hvf : r ≤ vP i f := hvP_sym i hiT r f hf0 (hf_sym i hiT)
+        have hvpow : ∀ n, vP i (R ^ n) = n * vP i R := by
+          intro n; induction n with
+          | zero =>
+            have h1 : (1 : MvPolynomial (Fin 4) k) ∉ P i := (hP i hiT).one_notMem
+            simp [hvP_zero i hiT 1 h1]
+          | succ n ihn =>
+            rw [pow_succ', hvP_mul i hiT R (R ^ n) hirr.ne_zero (pow_ne_zero n hirr.ne_zero), ihn]
+            ring
+        rw [hfq, hvP_mul i hiT (R ^ e) q (pow_ne_zero e hirr.ne_zero) hq0, hvpow e, hv1, mul_one] at hvf
+        rw [hv1, one_mul]
+        exact Nat.mul_le_mul_right _ (by omega)
+      have h1920 : 1920 * ((r - e) * m1R R) ≤ B_A g0B (chShape (shape4 R)) ⟨B_MAX24000, J_MAX24000, T_MAX24000⟩ :=
+        (Nat.mul_le_mul_left 1920 hsum_ge).trans (hbent.trans hBA_le)
+      have hba8_eq : B_A g0B (chShape (shape4 R)) ⟨B_MAX24000, J_MAX24000, T_MAX24000⟩ / 1920 =
+          persData24[idxOf R]!.2.2.2.2.1 := by
+        have h3 := hp.2.2.2.1
+        dsimp only [g0B]
+        rw [hshape_eq]
+        exact h3
+      have hle_ba8 : (r - e) * m1R R ≤ persData24[idxOf R]!.2.2.2.2.1 := by
+        rw [← hba8_eq]
+        exact (Nat.le_div_iff_mul_le (by omega)).mpr (by rw [mul_comm]; exact h1920)
+      have hm1_pos : 0 < m1R R := by
+        have hgt := hbad_gt R hR
+        have hcw_eq : capW8000 (persData24[idxOf R]!.1 + 5 * persData24[idxOf R]!.2.1 + 9 * persData24[idxOf R]!.2.2.1) * CAP_UNIT =
+            capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT := by
+          rw [hsb, hsj, hst]; simp only [linWeight, one_mul]
+        have hbas_lt := hp.2.2.2.2.2.1
+        rw [hcw_eq] at hbas_lt
+        have hgt' : capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT < mR R := hgt
+        omega
+      have hle_L : r - e ≤ LR R :=
+        (Nat.le_div_iff_mul_le hm1_pos).mpr hle_ba8
+      omega
+  -- Partition `badR` into 4 buckets `B 0, B 1, B 2, B 3`!
+  let B (bk : ℕ) : List (MvPolynomial (Fin 4) k) := badR.filter fun R => bkOf R == bk
+  let MB (bk : ℕ) : ℕ := ((B bk).map mR).sum
+  have hMB_sum : MB 0 + MB 1 + MB 2 + MB 3 = (badR.map mR).sum := by
+    suffices ∀ l : List (MvPolynomial (Fin 4) k), (∀ R ∈ l, bkOf R < 4) →
+        ((l.filter fun R => bkOf R == 0).map mR).sum +
+        ((l.filter fun R => bkOf R == 1).map mR).sum +
+        ((l.filter fun R => bkOf R == 2).map mR).sum +
+        ((l.filter fun R => bkOf R == 3).map mR).sum = (l.map mR).sum by
+      exact this badR (fun R _ => by dsimp only [bkOf]; split_ifs <;> omega)
+    intro l
+    induction l with
+    | nil => intro _; simp
+    | cons a t ih =>
+      intro hlt
+      have ha4 := hlt a (List.mem_cons_self ..)
+      have iht := ih (fun R hR => hlt R (List.mem_cons_of_mem _ hR))
+      have : bkOf a = 0 ∨ bkOf a = 1 ∨ bkOf a = 2 ∨ bkOf a = 3 := by omega
+      rcases this with h | h | h | h <;> simp [h] <;> omega
+  -- Define clamped bucket coordinates `q bk := min (MB bk / CAP_UNIT) 27500`!
+  let q (bk : ℕ) : ℕ := min (MB bk / CAP_UNIT) 27500
+  have hMB_nonempty_ge25 (bk : ℕ) (hne : B bk ≠ []) : 25 ≤ q bk := by
+    obtain ⟨R, hRmem⟩ := List.exists_mem_of_ne_nil (B bk) hne
+    have hRbad : R ∈ badR := (List.mem_filter.mp hRmem).1
+    have hgt := hbad_gt R hRbad
+    obtain ⟨hi289, hsb, hsj, hst⟩ := hidx_spec R hRbad
+    have h25 := (persData_props hi289).2.2.2.2.2.2.1
+    have hcw25 : 25 * CAP_UNIT < mR R := by
+      have hcw_eq : capW8000 (persData24[idxOf R]!.1 + 5 * persData24[idxOf R]!.2.1 + 9 * persData24[idxOf R]!.2.2.1) =
+          capW8000 (linWeight 1 5 9 (shape4 R)) := by rw [hsb, hsj, hst]; simp only [linWeight, one_mul]
+      rw [hcw_eq] at h25
+      calc 25 * CAP_UNIT ≤ capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT := Nat.mul_le_mul_right _ h25
+        _ < mR R := hgt
+    have hm_le_MB : mR R ≤ MB bk := List.le_sum_of_mem (List.mem_map_of_mem hRmem)
+    have hdiv25 : 25 ≤ MB bk / CAP_UNIT := (Nat.le_div_iff_mul_le (by decide)).mpr (by omega)
+    exact le_min hdiv25 (by omega)
+  have hMB_zero_iff (bk : ℕ) : MB bk = 0 ↔ B bk = [] := by
+    constructor
+    · intro h0
+      by_contra hne
+      have h25 := hMB_nonempty_ge25 bk hne
+      dsimp only [q] at h25; rw [h0] at h25; simp at h25
+    · intro he; simp [MB, he]
+  -- Pick the active mask `mask ∈ 1..15`!
+  let m0 := if B 0 = [] then 0 else 1
+  let m1 := if B 1 = [] then 0 else 1
+  let m2 := if B 2 = [] then 0 else 1
+  let m3 := if B 3 = [] then 0 else 1
+  let mask := m0 + 2 * m1 + 4 * m2 + 8 * m3
+  have hmask_pos : 1 ≤ mask := by
+    by_contra h0
+    have hb0 : B 0 = [] := by dsimp only [mask, m0, m1, m2, m3] at h0; split_ifs at h0 <;> omega
+    have hb1 : B 1 = [] := by dsimp only [mask, m0, m1, m2, m3] at h0; split_ifs at h0 <;> omega
+    have hb2 : B 2 = [] := by dsimp only [mask, m0, m1, m2, m3] at h0; split_ifs at h0 <;> omega
+    have hb3 : B 3 = [] := by dsimp only [mask, m0, m1, m2, m3] at h0; split_ifs at h0 <;> omega
+    obtain ⟨R, hR⟩ := List.exists_mem_of_ne_nil badR hbad_ne
+    have h4 : bkOf R < 4 := by dsimp only [bkOf]; split_ifs <;> omega
+    have : bkOf R = 0 ∨ bkOf R = 1 ∨ bkOf R = 2 ∨ bkOf R = 3 := by omega
+    rcases this with h | h | h | h
+    · have : R ∈ B 0 := List.mem_filter.mpr ⟨hR, by simp [h]⟩; rw [hb0] at this; simp at this
+    · have : R ∈ B 1 := List.mem_filter.mpr ⟨hR, by simp [h]⟩; rw [hb1] at this; simp at this
+    · have : R ∈ B 2 := List.mem_filter.mpr ⟨hR, by simp [h]⟩; rw [hb2] at this; simp at this
+    · have : R ∈ B 3 := List.mem_filter.mpr ⟨hR, by simp [h]⟩; rw [hb3] at this; simp at this
+  have hmask_le : mask ≤ 15 := by dsimp only [mask, m0, m1, m2, m3]; split_ifs <;> omega
+  have htree_ok : checkPersTree2 target wKill need
+      (if mask % 2 == 1 then 25 else 0) (if mask % 2 == 1 then 27500 else 0)
+      (if (mask / 2) % 2 == 1 then 25 else 0) (if (mask / 2) % 2 == 1 then 27500 else 0)
+      (if (mask / 4) % 2 == 1 then 25 else 0) (if (mask / 4) % 2 == 1 then 27500 else 0)
+      (if (mask / 8) % 2 == 1 then 25 else 0) (if (mask / 8) % 2 == 1 then 27500 else 0)
+      (persTreeGet mask) = true := by
+    exact hall mask (by omega) hmask_le
+  -- Structural induction on `PersTree`: any covered `(q 0, q 1, q 2, q 3)` leads to `False`!
+  have hwalk : ∀ (tr : PersTree) (a0 b0 a1 b1 a2 b2 a3 b3 : ℕ),
+      checkPersTree2 target wKill need a0 b0 a1 b1 a2 b2 a3 b3 tr = true →
+      (a0 ≤ q 0 ∧ q 0 ≤ b0) → (a1 ≤ q 1 ∧ q 1 ≤ b1) →
+      (a2 ≤ q 2 ∧ q 2 ≤ b2) → (a3 ≤ q 3 ∧ q 3 ≤ b3) →
+      (b0 = 0 ↔ B 0 = []) → (b1 = 0 ↔ B 1 = []) →
+      (b2 = 0 ↔ B 2 = []) → (b3 = 0 ↔ B 3 = []) →
+      False := by
+    intro tr
+    induction tr with
+    | split bk mid lo hi ih_lo ih_hi =>
+      intro a0 b0 a1 b1 a2 b2 a3 b3 hchk hq0 hq1 hq2 hq3 hz0 hz1 hz2 hz3
+      unfold checkPersTree2 at hchk
+      match bk with
+      | 0 =>
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+        by_cases h : q 0 ≤ mid
+        · exact ih_lo a0 mid a1 b1 a2 b2 a3 b3 hchk.1.2 ⟨hq0.1, h⟩ hq1 hq2 hq3
+            ⟨fun hm0 => by exfalso; have hq00 : q 0 = 0 := by omega
+                           have hne : B 0 ≠ [] := fun he => by rw [← hz0] at he; omega
+                           have := hMB_nonempty_ge25 0 hne; omega,
+             fun he => by rw [← hz0] at he; omega⟩ hz1 hz2 hz3
+        · exact ih_hi (mid + 1) b0 a1 b1 a2 b2 a3 b3 hchk.2 ⟨by omega, hq0.2⟩ hq1 hq2 hq3 hz0 hz1 hz2 hz3
+      | 1 =>
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+        by_cases h : q 1 ≤ mid
+        · exact ih_lo a0 b0 a1 mid a2 b2 a3 b3 hchk.1.2 hq0 ⟨hq1.1, h⟩ hq2 hq3 hz0
+            ⟨fun hm0 => by exfalso; have hq00 : q 1 = 0 := by omega
+                           have hne : B 1 ≠ [] := fun he => by rw [← hz1] at he; omega
+                           have := hMB_nonempty_ge25 1 hne; omega,
+             fun he => by rw [← hz1] at he; omega⟩ hz2 hz3
+        · exact ih_hi a0 b0 (mid + 1) b1 a2 b2 a3 b3 hchk.2 hq0 ⟨by omega, hq1.2⟩ hq2 hq3 hz0 hz1 hz2 hz3
+      | 2 =>
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+        by_cases h : q 2 ≤ mid
+        · exact ih_lo a0 b0 a1 b1 a2 mid a3 b3 hchk.1.2 hq0 hq1 ⟨hq2.1, h⟩ hq3 hz0 hz1
+            ⟨fun hm0 => by exfalso; have hq00 : q 2 = 0 := by omega
+                           have hne : B 2 ≠ [] := fun he => by rw [← hz2] at he; omega
+                           have := hMB_nonempty_ge25 2 hne; omega,
+             fun he => by rw [← hz2] at he; omega⟩ hz3
+        · exact ih_hi a0 b0 a1 b1 (mid + 1) b2 a3 b3 hchk.2 hq0 hq1 ⟨by omega, hq2.2⟩ hq3 hz0 hz1 hz2 hz3
+      | 3 =>
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+        by_cases h : q 3 ≤ mid
+        · exact ih_lo a0 b0 a1 b1 a2 b2 a3 mid hchk.1.2 hq0 hq1 hq2 ⟨hq3.1, h⟩ hz0 hz1 hz2
+            ⟨fun hm0 => by exfalso; have hq00 : q 3 = 0 := by omega
+                           have hne : B 3 ≠ [] := fun he => by rw [← hz3] at he; omega
+                           have := hMB_nonempty_ge25 3 hne; omega,
+             fun he => by rw [← hz3] at he; omega⟩
+        · exact ih_hi a0 b0 a1 b1 a2 b2 (mid + 1) b3 hchk.2 hq0 hq1 hq2 ⟨by omega, hq3.2⟩ hz0 hz1 hz2 hz3
+      | bk + 4 => simp at hchk
+    | infeas bk ci =>
+      intro a0 b0 a1 b1 a2 b2 a3 b3 hchk hq0 hq1 hq2 hq3 hz0 hz1 hz2 hz3
+      unfold checkPersTree2 at hchk
+      dsimp only at hchk
+      set bval := match bk with | 0 => b0 | 1 => b1 | 2 => b2 | _ => b3
+      simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hchk
+      obtain ⟨⟨⟨⟨hbk4, hci32⟩, hbpos_raw⟩, hub_le_raw⟩, hfeas_f⟩ := hchk
+      have hbpos : 0 < bval := hbpos_raw
+      have hub_le : bUb bval ≤ persCaps[ci]! := hub_le_raw
+      have hbval_eq : (bk = 0 → bval = b0) ∧ (bk = 1 → bval = b1) ∧ (bk = 2 → bval = b2) ∧ (bk = 3 → bval = b3) :=
+        ⟨fun h => by subst h; rfl, fun h => by subst h; rfl, fun h => by subst h; rfl, fun h => by subst h; rfl⟩
+      have hne_bk : B bk ≠ [] := by
+        have hbk_cases : bk = 0 ∨ bk = 1 ∨ bk = 2 ∨ bk = 3 := by omega
+        rcases hbk_cases with h | h | h | h
+        · have hb := hbval_eq.1 h; rw [h]; intro he; rw [← hz0] at he; omega
+        · have hb := hbval_eq.2.1 h; rw [h]; intro he; rw [← hz1] at he; omega
+        · have hb := hbval_eq.2.2.1 h; rw [h]; intro he; rw [← hz2] at he; omega
+        · have hb := hbval_eq.2.2.2 h; rw [h]; intro he; rw [← hz3] at he; omega
+      have hq_le_b : q bk ≤ bval := by
+        rcases bk with _ | _ | _ | _ | _
+        · exact hq0.2
+        · exact hq1.2
+        · exact hq2.2
+        · exact hq3.2
+        · omega
+      obtain ⟨R, hRmem⟩ := List.exists_mem_of_ne_nil (B bk) hne_bk
+      have hRbad : R ∈ badR := (List.mem_filter.mp hRmem).1
+      have hRbk : bkOf R = bk := by simpa using (List.mem_filter.mp hRmem).2
+      obtain ⟨hi289, hsb, hsj, hst⟩ := hidx_spec R hRbad
+      obtain ⟨hm1_le, hm_le_m1, hm_tp, _, hLlo, hLhi, _⟩ := hR_props R hRbad
+      have hm_le_cap : mR R ≤ persCaps[ci]! * CAP_UNIT := by
+        by_cases h27 : 27500 ≤ bval
+        · have hub27 : bUb bval = 27500 := by unfold bUb; simp [show bval ≠ 0 by omega, h27]
+          have htp27 := (persData_props hi289).2.2.1
+          calc mR R ≤ persData24[idxOf R]!.2.2.2.1 := hm_tp
+            _ ≤ 27500 * CAP_UNIT := htp27
+            _ = bUb bval * CAP_UNIT := by rw [hub27]
+            _ ≤ persCaps[ci]! * CAP_UNIT := Nat.mul_le_mul_right _ hub_le
+        · have hub_eq : bUb bval = bval + 1 := by unfold bUb; simp [show bval ≠ 0 by omega, show ¬ 27500 ≤ bval by omega]
+          have hdiv_lt : MB bk / CAP_UNIT ≤ bval := by
+            have hq' : min (MB bk / CAP_UNIT) 27500 ≤ bval := hq_le_b
+            by_cases hlt : MB bk / CAP_UNIT ≤ 27500
+            · rwa [min_eq_left hlt] at hq'
+            · rw [min_eq_right (by omega)] at hq'; omega
+          have hMB_lt : MB bk < (bval + 1) * CAP_UNIT := by
+            have := Nat.lt_mul_of_div_lt (show MB bk / CAP_UNIT < bval + 1 by omega) (by decide : 0 < CAP_UNIT)
+            exact this
+          have hm_le_MB : mR R ≤ MB bk := List.le_sum_of_mem (List.mem_map_of_mem hRmem)
+          calc mR R ≤ (bval + 1) * CAP_UNIT := by omega
+            _ = bUb bval * CAP_UNIT := by rw [hub_eq]
+            _ ≤ persCaps[ci]! * CAP_UNIT := Nat.mul_le_mul_right _ hub_le
+      have hci1 : 1 ≤ ci := by
+        by_contra hc0
+        have hcz : ci = 0 := by omega
+        subst hcz
+        have : persCaps[0]! = 0 := by decide
+        have hbpos' : 0 < bval := hbpos
+        have hbub : 0 < bUb bval := by
+          unfold bUb; split_ifs with h1 h2
+          · simp at h1; omega
+          · omega
+          · omega
+        have hub_le' : bUb bval ≤ 0 := by simpa [this] using hub_le
+        omega
+      have hgtR : capW8000 (persData24[idxOf R]!.1 + 5 * persData24[idxOf R]!.2.1 + 9 * persData24[idxOf R]!.2.2.1) * CAP_UNIT < mR R := by
+        rw [hsb, hsj, hst]; have h := hbad_gt R hRbad; simp only [linWeight, one_mul] at h; exact h
+      rw [hRbk] at hLlo hLhi
+      have hres := minRatioOne_sound hbk4 hci1 hci32 hi289 hLlo hLhi hgtR hm_tp hm_le_cap hm1_le hm_le_m1 rfl
+      have hres1 := hres.1; rw [hfeas_f] at hres1; simp at hres1
+    | leaf ci0 ci1 ci2 ci3 W_need =>
+      intro a0 b0 a1 b1 a2 b2 a3 b3 hchk hq0 hq1 hq2 hq3 hz0 hz1 hz2 hz3
+      unfold checkPersTree2 checkPersLeaf2 at hchk
+      dsimp only at hchk
+      simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hchk
+      obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hci0_lt, hci1_lt⟩, hci2_lt⟩, hci3_lt⟩, hci0_ge⟩, hci1_ge⟩, hci2_ge⟩, hci3_ge⟩,
+        hub0⟩, hub1⟩, hub2⟩, hub3⟩, hWcap⟩, hleaf⟩ := hchk
+      set ub0 := bUb b0; set ub1 := bUb b1; set ub2 := bUb b2; set ub3 := bUb b3
+      set sumUb := ub0 + ub1 + ub2 + ub3
+      -- Helper: for any bucket `bk`, `a_bk * evalBucketRV bk ci_bk r / 10^6 ≤ ∑_{R ∈ B bk} (r - LR R) * (b_R + 5*j_R)`!
+      have hbk_V_lb : ∀ (bk a_bk b_bk ci_bk : ℕ), bk < 4 →
+          a_bk ≤ q bk → q bk ≤ b_bk → (b_bk = 0 ↔ B bk = []) →
+          ci_bk < 32 → (b_bk = 0 ∨ 1 ≤ ci_bk) →
+          bUb b_bk ≤ persCaps[ci_bk]! →
+          ∀ r : ℕ, (if a_bk == 0 then 0 else (a_bk * evalBucketRV bk ci_bk r) / 1000000) ≤
+            ((B bk).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum := by
+        intro bk a_bk b_bk ci_bk hbk4 haq hqb hzb hci32 hci1_or hub_cap r
+        by_cases ha0 : a_bk = 0
+        · simp [ha0]
+        have ha0b : (a_bk == 0) = false := by simp [ha0]
+        simp only [ha0b, Bool.false_eq_true, ite_false]
+        have hbne : b_bk ≠ 0 := by omega
+        have hci1 : 1 ≤ ci_bk := hci1_or.resolve_left hbne
+        have hMB_ge : a_bk * CAP_UNIT ≤ MB bk := by
+          have h1 : a_bk ≤ MB bk / CAP_UNIT := haq.trans (min_le_left _ _)
+          exact (Nat.le_div_iff_mul_le (by decide)).mp h1
+        -- For every `R ∈ B bk`, `evalBucketRV bk ci_bk r * mR R ≤ 1000000 * (r - LR R) * (b_R + 5*j_R) * CAP_UNIT`!
+        have hperR : ∀ R ∈ B bk, evalBucketRV bk ci_bk r * mR R ≤
+            1000000 * ((r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)) * CAP_UNIT := by
+          intro R hRmem
+          have hRbad : R ∈ badR := (List.mem_filter.mp hRmem).1
+          have hRbk : bkOf R = bk := by simpa using (List.mem_filter.mp hRmem).2
+          obtain ⟨hi289, hsb, hsj, hst⟩ := hidx_spec R hRbad
+          obtain ⟨hm1_le, hm_le_m1, hm_tp, _, hLlo, hLhi, _⟩ := hR_props R hRbad
+          have hm_le_cap : mR R ≤ persCaps[ci_bk]! * CAP_UNIT := by
+            by_cases h27 : 27500 ≤ b_bk
+            · have hub27 : bUb b_bk = 27500 := by unfold bUb; simp [hbne, h27]
+              calc mR R ≤ persData24[idxOf R]!.2.2.2.1 := hm_tp
+                _ ≤ 27500 * CAP_UNIT := (persData_props hi289).2.2.1
+                _ = bUb b_bk * CAP_UNIT := by rw [hub27]
+                _ ≤ persCaps[ci_bk]! * CAP_UNIT := Nat.mul_le_mul_right _ hub_cap
+            · have hub_eq : bUb b_bk = b_bk + 1 := by unfold bUb; simp [hbne, h27]
+              have hdiv_lt : MB bk / CAP_UNIT ≤ b_bk := by
+                dsimp only [q] at hqb
+                by_cases hlt : MB bk / CAP_UNIT ≤ 27500
+                · rwa [min_eq_left hlt] at hqb
+                · rw [min_eq_right (by omega)] at hqb; omega
+              have hMB_lt := Nat.lt_mul_of_div_lt (show MB bk / CAP_UNIT < b_bk + 1 by omega) (by decide : 0 < CAP_UNIT)
+              have hm_le_MB : mR R ≤ MB bk := List.le_sum_of_mem (List.mem_map_of_mem hRmem)
+              calc mR R ≤ (b_bk + 1) * CAP_UNIT := by omega
+                _ = bUb b_bk * CAP_UNIT := by rw [hub_eq]
+                _ ≤ persCaps[ci_bk]! * CAP_UNIT := Nat.mul_le_mul_right _ hub_cap
+          have hgtR : capW8000 (persData24[idxOf R]!.1 + 5 * persData24[idxOf R]!.2.1 + 9 * persData24[idxOf R]!.2.2.1) * CAP_UNIT < mR R := by
+            rw [hsb, hsj, hst]; have h := hbad_gt R hRbad; simp only [linWeight, one_mul] at h; exact h
+          rw [hRbk] at hLlo hLhi
+          obtain ⟨_, rat, hmem_rat, hrat⟩ := minRatioOne_sound hbk4 hci1 hci32 hi289 hLlo hLhi hgtR hm_tp hm_le_cap hm1_le hm_le_m1 rfl
+          have hev := evalBucketRV_le bk ci_bk r (LR R) rat hbk4 hci32 hmem_rat
+          rw [hsb, hsj] at hrat
+          calc evalBucketRV bk ci_bk r * mR R
+              ≤ ((r - LR R) * rat) * mR R := Nat.mul_le_mul_right _ hev
+            _ = (r - LR R) * (rat * mR R) := by ring
+            _ ≤ (r - LR R) * (1000000 * ((shape4 R).b + 5 * (shape4 R).j) * CAP_UNIT) :=
+                Nat.mul_le_mul_left _ hrat
+            _ = 1000000 * ((r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)) * CAP_UNIT := by ring
+        -- Sum `hperR` over `R ∈ B bk`!
+        have hsum_perR : evalBucketRV bk ci_bk r * MB bk ≤
+            1000000 * ((B bk).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum * CAP_UNIT := by
+          dsimp only [MB]
+          suffices ∀ l : List (MvPolynomial (Fin 4) k),
+              (∀ R ∈ l, evalBucketRV bk ci_bk r * mR R ≤
+                1000000 * ((r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)) * CAP_UNIT) →
+              evalBucketRV bk ci_bk r * (l.map mR).sum ≤
+                1000000 * (l.map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum * CAP_UNIT from
+            this (B bk) hperR
+          intro l
+          induction l with
+          | nil => intro _; simp
+          | cons x xs ihx =>
+            intro hl
+            rw [List.map_cons, List.sum_cons, List.map_cons, List.sum_cons, mul_add, mul_add, add_mul]
+            exact Nat.add_le_add (hl x (List.mem_cons_self ..))
+              (ihx (fun R hR => hl R (List.mem_cons_of_mem _ hR)))
+        have hmul_cap : (a_bk * evalBucketRV bk ci_bk r) * CAP_UNIT ≤
+            (1000000 * ((B bk).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum) * CAP_UNIT := by
+          calc (a_bk * evalBucketRV bk ci_bk r) * CAP_UNIT
+              = evalBucketRV bk ci_bk r * (a_bk * CAP_UNIT) := by ring
+            _ ≤ evalBucketRV bk ci_bk r * MB bk := Nat.mul_le_mul_left _ hMB_ge
+            _ ≤ 1000000 * ((B bk).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum * CAP_UNIT := hsum_perR
+        have hcancel : a_bk * evalBucketRV bk ci_bk r ≤
+            1000000 * ((B bk).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum :=
+          Nat.le_of_mul_le_mul_right hmul_cap (by decide : 0 < CAP_UNIT)
+        exact (Nat.div_le_iff_le_mul_add_pred (by omega)).mpr (by omega)
+      -- Establish `W_cut` lower bound on `T_good` whenever `W_need > 0`!
+      have hgood_W : W_need ≠ 0 → ∀ g : MvPolynomial (Fin 4) k, g ≠ 0 →
+          (∀ i ∈ T_good, g ∈ P i) → W_need ≤ linWeight 1 5 9 (shape4 g) := by
+        intro hWne
+        obtain ⟨⟨hW_le, hsum_lt⟩, hcap_le⟩ := hWcap.resolve_left hWne
+        have hMB_le_ub : ∀ (bk b_bk : ℕ), q bk ≤ b_bk → (b_bk = 0 ↔ B bk = []) →
+            bUb b_bk < 27500 → MB bk ≤ bUb b_bk * CAP_UNIT := by
+          intro bk b_bk hqb hzb hlt27
+          by_cases hb0 : b_bk = 0
+          · have he := hzb.mp hb0; rw [(hMB_zero_iff bk).mpr he]; exact Nat.zero_le _
+          · have hb27 : ¬ (27500 ≤ b_bk) := by
+              intro hge; have : bUb b_bk = 27500 := by unfold bUb; simp [hb0, hge]
+              omega
+            have hub_eq : bUb b_bk = b_bk + 1 := by unfold bUb; simp [hb0, hb27]
+            have hdiv_le : MB bk / CAP_UNIT ≤ b_bk := by
+              dsimp only [q] at hqb
+              by_cases hlt : MB bk / CAP_UNIT ≤ 27500
+              · rwa [min_eq_left hlt] at hqb
+              · rw [min_eq_right (by omega)] at hqb; omega
+            have := Nat.lt_mul_of_div_lt (show MB bk / CAP_UNIT < b_bk + 1 by omega) (by decide : 0 < CAP_UNIT)
+            rw [hub_eq]; omega
+        have hsum_lt' : ub0 + ub1 + ub2 + ub3 < target := hsum_lt
+        have hMbad_le : MB 0 + MB 1 + MB 2 + MB 3 ≤ sumUb * CAP_UNIT := by
+          have h0 := hMB_le_ub 0 b0 hq0.2 hz0 (by omega)
+          have h1 := hMB_le_ub 1 b1 hq1.2 hz1 (by omega)
+          have h2 := hMB_le_ub 2 b2 hq2.2 hz2 (by omega)
+          have h3 := hMB_le_ub 3 b3 hq3.2 hz3 (by omega)
+          dsimp only [sumUb]; linarith
+        have hmGood_gt : capW8000 (W_need - 1) * CAP_UNIT < mGood := by
+          have htot : target * CAP_UNIT < mGood + (MB 0 + MB 1 + MB 2 + MB 3) := by
+            rw [hMB_sum]; exact hgt_tot
+          have h1 : capW8000 (W_need - 1) * CAP_UNIT ≤ (target - sumUb) * CAP_UNIT :=
+            Nat.mul_le_mul_right _ hcap_le
+          have h2 : (target - sumUb) * CAP_UNIT + sumUb * CAP_UNIT = target * CAP_UNIT := by
+            rw [← add_mul, Nat.sub_add_cancel (by omega)]
+          have h3 : (target - sumUb) * CAP_UNIT < mGood := by linarith
+          exact lt_of_le_of_lt h1 h3
+        exact hgood_cap W_need (Nat.pos_of_ne_zero hWne) hW_le hmGood_gt
+      -- Now for EVERY `r ≥ 1`, `finrank U_r ≤ cellStepCost2 ... r`!
+      have hstep_bound : ∀ r : ℕ, 1 ≤ r →
+          Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) ≤
+            cellStepCost2 a0 a1 a2 a3 ci0 ci1 ci2 ci3 W_need r := by
+        intro r hr1
+        set U := jetSubmodule24000 k ⊓ symPowSubmodule T P hP r
+        set H := (badR.map fun R => R ^ (r - LR R)).prod
+        have hH_ne : H ≠ 0 := (shape4_list_prod (badR.map fun R => R ^ (r - LR R)) fun p hp => by
+          obtain ⟨R, hR, rfl⟩ := List.mem_map.mp hp
+          exact pow_ne_zero _ (hbad_irred R hR).ne_zero).1
+        have hH_dvd : ∀ f ∈ U, H ∣ f := by
+          intro f hf
+          have h1 := list_prod_dvd_of_pairwise_not_associated (badR.map fun R => (R, r - LR R)) f
+            (fun p hp => by obtain ⟨R, hR, rfl⟩ := List.mem_map.mp hp; exact hbad_irred R hR)
+            (List.Pairwise.map _ (fun _ _ h => h) hbad_pw)
+            (fun p hp => by obtain ⟨R, hR, rfl⟩ := List.mem_map.mp hp; exact (hR_props R hR).2.2.2.2.2.2 r f hf)
+          simpa only [List.map_map, Function.comp_def] using h1
+        have hH_not_good : ∀ i ∈ T_good, H ∉ P i := by
+          intro i hi
+          have := hPg i hi
+          have hnot : ∀ R ∈ badR, R ∉ P i := (Finset.mem_filter.mp hi).2
+          suffices ∀ l : List (MvPolynomial (Fin 4) k), (∀ R ∈ l, R ∉ P i) →
+              (l.map fun R => R ^ (r - LR R)).prod ∉ P i from this badR hnot
+          intro l; induction l with
+          | nil => intro _; simp [(hPg i hi).one_notMem]
+          | cons x xs ihx =>
+            intro hl
+            simp only [List.map_cons, List.prod_cons]
+            exact (hPg i hi).mul_notMem ((fun hpow => hl x (List.mem_cons_self ..) ((hPg i hi).mem_of_pow_mem _ hpow)))
+              (ihx (fun R hR => hl R (List.mem_cons_of_mem _ hR)))
+        have hQ_good : ∀ q : MvPolynomial (Fin 4) k, H * q ∈ U → q ∈ symPowSubmodule T_good P hPg r := by
+          intro q hq
+          have hqT : H * q ∈ symPowSubmodule T_good P hPg r := fun i hi => hq.2 i (Finset.filter_subset _ _ hi)
+          exact mem_symPow_of_mul_not_mem hqT hH_not_good
+        -- Compute `V(H) = (shape4 H).b + 5 * (shape4 H).j`!
+        have hVH_eq : (shape4 H).b + 5 * (shape4 H).j =
+            (badR.map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum := by
+          obtain ⟨_, hHb, hHj, _⟩ := shape4_list_prod (badR.map fun R => R ^ (r - LR R)) fun p hp => by
+            obtain ⟨R, hR, rfl⟩ := List.mem_map.mp hp
+            exact pow_ne_zero _ (hbad_irred R hR).ne_zero
+          rw [hHb, hHj]
+          suffices ∀ l : List (MvPolynomial (Fin 4) k), (∀ R ∈ l, R ≠ 0) →
+              ((l.map fun R => R ^ (r - LR R)).map fun f => (shape4 f).b).sum +
+              5 * ((l.map fun R => R ^ (r - LR R)).map fun f => (shape4 f).j).sum =
+              (l.map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum from
+            this badR (fun R hR => (hbad_irred R hR).ne_zero)
+          intro l; induction l with
+          | nil => intro _; simp
+          | cons x xs ihx =>
+            intro hl
+            have hx0 := hl x (List.mem_cons_self ..)
+            have hpow := shape4_pow_eq hx0 (r - LR x)
+            have ih := ihx (fun R hR => hl R (List.mem_cons_of_mem _ hR))
+            simp only [List.map_cons, List.sum_cons, hpow]
+            linarith
+        have hVH_split :
+            ((B 0).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum +
+            ((B 1).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum +
+            ((B 2).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum +
+            ((B 3).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum =
+            (badR.map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum := by
+          let fV (R : MvPolynomial (Fin 4) k) := (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)
+          suffices ∀ l : List (MvPolynomial (Fin 4) k), (∀ R ∈ l, bkOf R < 4) →
+              ((l.filter fun R => bkOf R == 0).map fV).sum +
+              ((l.filter fun R => bkOf R == 1).map fV).sum +
+              ((l.filter fun R => bkOf R == 2).map fV).sum +
+              ((l.filter fun R => bkOf R == 3).map fV).sum = (l.map fV).sum from
+            this badR (fun R _ => by dsimp only [bkOf]; split_ifs <;> omega)
+          intro l; induction l with
+          | nil => intro _; simp
+          | cons x xs ihx =>
+            intro hl
+            have h4 := hl x (List.mem_cons_self ..)
+            have ih := ihx (fun R hR => hl R (List.mem_cons_of_mem _ hR))
+            have : bkOf x = 0 ∨ bkOf x = 1 ∨ bkOf x = 2 ∨ bkOf x = 3 := by omega
+            rcases this with h | h | h | h <;> simp [h] <;> omega
+        unfold cellStepCost2 cellStepCostR2
+        dsimp only
+        set eV := (if a0 == 0 then 0 else (a0 * evalBucketRV 0 ci0 r) / 1000000) +
+                  (if a1 == 0 then 0 else (a1 * evalBucketRV 1 ci1 r) / 1000000) +
+                  (if a2 == 0 then 0 else (a2 * evalBucketRV 2 ci2 r) / 1000000) +
+                  (if a3 == 0 then 0 else (a3 * evalBucketRV 3 ci3 r) / 1000000)
+        have heV_le : eV ≤ (shape4 H).b + 5 * (shape4 H).j := by
+          rw [hVH_eq, ← hVH_split]
+          exact Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
+            (hbk_V_lb 0 a0 b0 ci0 (by omega) hq0.1 hq0.2 hz0 hci0_lt hci0_ge hub0 r)
+            (hbk_V_lb 1 a1 b1 ci1 (by omega) hq1.1 hq1.2 hz1 hci1_lt hci1_ge hub1 r))
+            (hbk_V_lb 2 a2 b2 ci2 (by omega) hq2.1 hq2.2 hz2 hci2_lt hci2_ge hub2 r))
+            (hbk_V_lb 3 a3 b3 ci3 (by omega) hq3.1 hq3.2 hz3 hci3_lt hci3_ge hub3 r)
+        set vidx := eV / PERS24_VSTEP
+        set Lw := if W_need == 0 then 0 else if r == 1 then W_need else (r * W_need + 1) / 2
+        set widx := min (Lw / PERS24_WSTEP) (PERS24_NW - 1)
+        set Lw_tot := eV + Lw
+        change Module.finrank k ↥U ≤
+          min (if PERS24_NV ≤ vidx then 0 else boxMaxVW24Get vidx widx)
+              (if Lw_tot == 0 then S4_24000
+               else if B_MAX24000 + 5 * J_MAX24000 + 9 * T_MAX24000 < Lw_tot then 0
+               else S4_24000 - (wSubPers24Get (min (Lw_tot / PERS24_WSTEP) (PERS24_NW - 1))).2.2.2)
+        have hLw_wi : widx * PERS24_WSTEP ≤ Lw := by
+          calc widx * PERS24_WSTEP ≤ (Lw / PERS24_WSTEP) * PERS24_WSTEP := Nat.mul_le_mul_right _ (min_le_left _ _)
+            _ ≤ Lw := Nat.div_mul_le_self _ _
+        have hW_lb_q : W_need ≠ 0 → ∀ q : MvPolynomial (Fin 4) k, q ≠ 0 →
+            q ∈ symPowSubmodule T_good P hPg r → Lw ≤ linWeight 1 5 9 (shape4 q) := by
+          intro hWne q hq0 hqsym
+          have h1 := hgood_r7 r W_need hr1 (Nat.pos_of_ne_zero hWne) (hgood_W hWne) q hq0 hqsym
+          have hWnb : (W_need == 0) = false := by simp [hWne]
+          have hLw_eq : Lw = (if r = 1 then W_need else (r * W_need + 1) / 2) := by
+            dsimp only [Lw]; rw [hWnb]; simp
+          rw [hLw_eq]; exact h1
+        refine le_min ?_ ?_
+        · -- `c1`: `(boxMaxVW[vidx]!)[widx]!` (or `0` when `PERS24_NV ≤ vidx`)!
+          by_cases hv : PERS24_NV ≤ vidx
+          · simp only [hv, ite_true]
+            suffices hUbot : U = ⊥ by rw [hUbot, finrank_bot]
+            rw [Submodule.eq_bot_iff]
+            intro f hfU
+            by_contra hf0
+            obtain ⟨q, rfl⟩ := hH_dvd f hfU
+            have hq0 : q ≠ 0 := right_ne_zero_of_mul hf0
+            have hfm := shape4_mul_eq hH_ne hq0
+            have hmem := (MvPolynomial.mem_restrictSupport_iff k).mp hfU.1
+            have hfb : (shape4 (H * q)).b ≤ B_MAX24000 := by
+              simp only [shape4, MvPolynomial.totalDegree]
+              refine Finset.sup_le fun m hm => ?_
+              have h1 := (hmem hm).1
+              have hg : m.sum (fun _ c => c) = m.weight K1_13_2_2.gradeWeight := by
+                simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.gradeWeight, Fin.sum_univ_four]
+              rw [hg]; exact h1
+            have hfj : (shape4 (H * q)).j ≤ J_MAX24000 := by
+              simp only [shape4, MvPolynomial.weightedTotalDegree]
+              refine Finset.sup_le fun m hm => ?_
+              have h2 := (hmem hm).2.1
+              have ho : Finsupp.weight (fun i : Fin 4 => i.val) m = m.weight K1_13_2_2.oldWeight := by
+                simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.oldWeight, Fin.sum_univ_four]
+              rw [ho]; exact h2
+            rw [hfm.1] at hfb; rw [hfm.2.1] at hfj
+            have heV_ge : PERS24_NV * PERS24_VSTEP ≤ eV :=
+              (Nat.le_div_iff_mul_le (by decide)).mp hv
+            dsimp only [PERS24_NV, PERS24_VSTEP, B_MAX24000, J_MAX24000] at heV_ge hfb hfj
+            omega
+          · simp only [show ¬ PERS24_NV ≤ vidx by omega, ite_false]
+            have hv_le : vidx * PERS24_VSTEP ≤ (shape4 H).b + 5 * (shape4 H).j :=
+              (Nat.div_mul_le_self eV PERS24_VSTEP).trans heV_le
+            refine boxMaxVW_sound (T_good := T_good) (P := P) (hP := hPg) (r := r)
+              inf_le_left hH_ne hH_dvd hQ_good (by omega) (by dsimp only [widx, PERS24_NW]; omega) hv_le hLw_wi ?_
+            intro hwi_ne q hq0 hqsym
+            have hWne : W_need ≠ 0 := by
+              intro hW0; apply hwi_ne; simp [widx, Lw, hW0]
+            exact hW_lb_q hWne q hq0 hqsym
+        · -- `c2`: `wSubPers24` cap on `U` using `Lw_tot = eV + Lw`!
+          have hf_W : ∀ f ∈ U, f ≠ 0 → Lw_tot ≤ linWeight 1 5 9 (shape4 f) := by
+            intro f hfU hf0
+            obtain ⟨q, rfl⟩ := hH_dvd f hfU
+            have hq0 : q ≠ 0 := right_ne_zero_of_mul hf0
+            have hfm := shape4_mul_eq hH_ne hq0
+            have hq_lb : Lw ≤ linWeight 1 5 9 (shape4 q) := by
+              by_cases hW0 : W_need = 0
+              · simp [Lw, hW0]
+              · exact hW_lb_q hW0 q hq0 (hQ_good q hfU)
+            simp only [linWeight] at hq_lb ⊢
+            rw [hfm.1, hfm.2.1, hfm.2.2]
+            dsimp only [Lw_tot]; omega
+          have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
+          by_cases hL0 : Lw_tot = 0
+          · simp only [hL0, beq_self_eq_true, ↓reduceIte]
+            calc Module.finrank k U ≤ Module.finrank k (jetSubmodule24000 k) := Submodule.finrank_mono inf_le_left
+              _ = S4_24000 := jetSubmodule24000_finrank
+          · have hL0b : (Lw_tot == 0) = false := beq_eq_false_iff_ne.mpr hL0
+            simp only [hL0b, Bool.false_eq_true, ↓reduceIte]
+            by_cases hkill : B_MAX24000 + 5 * J_MAX24000 + 9 * T_MAX24000 < Lw_tot
+            · simp only [hkill, ↓reduceIte]
+              suffices hUbot : U = ⊥ by rw [hUbot, finrank_bot]
+              rw [Submodule.eq_bot_iff]
+              intro f hfU; by_contra hf0
+              have hfW := hf_W f hfU hf0
+              have hmem := (MvPolynomial.mem_restrictSupport_iff k).mp hfU.1
+              have hfb : (shape4 f).b ≤ B_MAX24000 := by
+                simp only [shape4, MvPolynomial.totalDegree]
+                refine Finset.sup_le fun m hm => ?_
+                have h1 := (hmem hm).1
+                have hg : m.sum (fun _ c => c) = m.weight K1_13_2_2.gradeWeight := by
+                  simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.gradeWeight, Fin.sum_univ_four]
+                rw [hg]; exact h1
+              have hfj : (shape4 f).j ≤ J_MAX24000 := by
+                simp only [shape4, MvPolynomial.weightedTotalDegree]
+                refine Finset.sup_le fun m hm => ?_
+                have h2 := (hmem hm).2.1
+                have ho : Finsupp.weight (fun i : Fin 4 => i.val) m = m.weight K1_13_2_2.oldWeight := by
+                  simp [Finsupp.weight_apply, Finsupp.sum_fintype, K1_13_2_2.oldWeight, Fin.sum_univ_four]
+                rw [ho]; exact h2
+              have hft : (shape4 f).t ≤ T_MAX24000 := by
+                simp only [shape4, MvPolynomial.degreeOf_eq_sup]
+                exact Finset.sup_le fun m hm => (hmem hm).2.2.1
+              simp only [linWeight] at hfW; omega
+            · simp only [hkill, ↓reduceIte]
+              set widx_t := min (Lw_tot / PERS24_WSTEP) (PERS24_NW - 1)
+              have hLt_wi : widx_t * PERS24_WSTEP ≤ Lw_tot :=
+                (Nat.mul_le_mul_right _ (min_le_left _ _)).trans (Nat.div_mul_le_self _ _)
+              have hwp := wSubPers_props widx_t (by dsimp only [widx_t, PERS24_NW]; omega)
+              rw [hwp.1]
+              rcases hws : wSubPers24[widx_t]! with ⟨wsb, wsj, wst, wsc⟩
+              rw [hws] at hwp; dsimp only at hwp ⊢
+              by_cases hwsc0 : wsc = 0
+              · rw [hwsc0, Nat.sub_zero]
+                calc Module.finrank k U ≤ Module.finrank k (jetSubmodule24000 k) := Submodule.finrank_mono inf_le_left
+                  _ = S4_24000 := jetSubmodule24000_finrank
+              · have hWlt : wsb + 5 * wsj + 9 * wst < widx_t * PERS24_WSTEP := hwp.2.2.resolve_left hwsc0
+                set S := jetBoxSubmodule24 k wsb wsj wst
+                have hdisj : U ⊓ S = ⊥ := by
+                  rw [Submodule.eq_bot_iff]
+                  intro f ⟨hfU, hfS⟩; by_contra hf0
+                  have hfW := hf_W f hfU hf0
+                  have hfB := mem_box4Submodule_iff.mp (jetBoxSubmodule24_le_box4 wsb wsj wst hfS)
+                  simp only [linWeight] at hfW; have := hfB.1; have := hfB.2.1; have := hfB.2.2; have := hLt_wi; omega
+                have hgr := grassmann_inf_finrank (inf_le_left : U ≤ jetSubmodule24000 k)
+                  (jetBoxSubmodule24_le_jetSubmodule24000 wsb wsj wst)
+                rw [hdisj, finrank_bot, add_zero, jetSubmodule24000_finrank, jetBoxSubmodule24_finrank] at hgr
+                have h1 : wsc ≤ ambCount24000 wsb wsj wst := hwp.2.1
+                have h2 : Module.finrank k ↥U + ambCount24000 wsb wsj wst ≤ S4_24000 := hgr
+                omega
+      -- Unwind `checkPersLeafGoR2Step` (any `step ≥ 1`) to get `∑ r ∈ Icc 6 maxOrder24000, finrank U_r < need`!
+      have hleaf_step : ∀ (step : ℕ), 1 ≤ step → ∀ fuel r tot,
+          checkPersLeafGoR2Step step need a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r tot fuel = true →
+          1 ≤ r →
+          tot + ∑ j ∈ Finset.Icc r maxOrder24000,
+            Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) < need := by
+        intro step hstep1 fuel
+        induction fuel with
+        | zero => intro r tot h _; simp [checkPersLeafGoR2Step] at h
+        | succ f ih =>
+          intro r tot h hr1
+          unfold checkPersLeafGoR2Step at h
+          dsimp only at h
+          rw [cellStepCostR2Fast_eq] at h
+          set cc := cellStepCost2 a0 a1 a2 a3 ci0 ci1 ci2 ci3 W_need r
+          have hcc_eq : cellStepCostR2 a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r = cc := rfl
+          rw [hcc_eq] at h
+          have hmono_r : ∀ j, r ≤ j →
+              Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) ≤
+                Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) := by
+            intro j hrj
+            have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
+            have : Module.Finite k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) :=
+              Module.Finite.of_injective (Submodule.inclusion inf_le_left) (Submodule.inclusion_injective inf_le_left)
+            exact Submodule.finrank_mono (inf_le_inf_left _ fun f hf i hi => Ideal.pow_le_pow_right hrj (hf i hi))
+          cases hcc0 : Nat.beq cc 0
+          · rw [hcc0] at h; simp only [Bool.cond_false] at h
+            cases hge : Nat.ble need (Nat.add tot (Nat.mul step cc))
+            · rw [hge] at h; simp only [Bool.cond_false] at h
+              have ih' := ih (r + step) (tot + step * cc) h (by omega)
+              have hsub : Finset.Icc r maxOrder24000 ⊆
+                  Finset.Icc r (r + step - 1) ∪ Finset.Icc (r + step) maxOrder24000 := by
+                intro x hx; simp only [Finset.mem_Icc, Finset.mem_union] at hx ⊢; omega
+              have hsum_le : ∑ j ∈ Finset.Icc r maxOrder24000,
+                    Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) ≤
+                  (∑ j ∈ Finset.Icc r (r + step - 1),
+                    Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j)) +
+                  (∑ j ∈ Finset.Icc (r + step) maxOrder24000,
+                    Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j)) := by
+                refine (Finset.sum_le_sum_of_subset hsub).trans ?_
+                rw [← Finset.sum_union_inter]; exact Nat.le_add_right _ _
+              have hblk_le : ∑ j ∈ Finset.Icc r (r + step - 1),
+                    Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) ≤ step * cc := by
+                calc ∑ j ∈ Finset.Icc r (r + step - 1),
+                      Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j)
+                    ≤ ∑ _ ∈ Finset.Icc r (r + step - 1), cc :=
+                      Finset.sum_le_sum fun j hj => (hmono_r j (Finset.mem_Icc.mp hj).1).trans (hstep_bound r hr1)
+                  _ = (Finset.Icc r (r + step - 1)).card * cc := by rw [Finset.sum_const, smul_eq_mul]
+                  _ ≤ step * cc := Nat.mul_le_mul_right cc (by rw [Nat.card_Icc]; omega)
+              omega
+            · rw [hge] at h; simp only [Bool.cond_true] at h; cases h
+          · rw [hcc0] at h; simp only [Bool.cond_true] at h
+            have hcc_zero : cc = 0 := by simpa using hcc0
+            have htot_lt : tot < need := Nat.blt_eq.mp h
+            have hfr0 : Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) = 0 :=
+              Nat.eq_zero_of_le_zero ((hstep_bound r hr1).trans (le_of_eq hcc_zero))
+            have hsum0 : ∑ j ∈ Finset.Icc r maxOrder24000,
+                Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) = 0 :=
+              Finset.sum_eq_zero fun j hj => Nat.eq_zero_of_le_zero ((hmono_r j (Finset.mem_Icc.mp hj).1).trans (le_of_eq hfr0))
+            omega
+      have hfinal : 0 + ∑ j ∈ Finset.Icc 6 maxOrder24000,
+          Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) < need := by
+        rcases hleaf with (h8 | h2) | h1
+        · exact hleaf_step 8 (by omega) 250 6 0 h8 (by omega)
+        · exact hleaf_step 2 (by omega) 900 6 0 h2 (by omega)
+        · exact hleaf_step 1 (by omega) 1800 6 0 h1 (by omega)
+      rw [zero_add] at hfinal
+      omega
+  -- Invoke `hwalk` on the root tree `(persTreeGet mask)`!
+  have hbit0 : ((mask % 2 == 1) = true) ↔ (B 0 ≠ []) := by
+    dsimp only [mask, m0, m1, m2, m3]; split_ifs <;> simp_all only [ne_eq, not_true_eq_false, not_false_eq_true, iff_false, iff_true] <;> decide
+  have hbit1 : (((mask / 2) % 2 == 1) = true) ↔ (B 1 ≠ []) := by
+    dsimp only [mask, m0, m1, m2, m3]; split_ifs <;> simp_all only [ne_eq, not_true_eq_false, not_false_eq_true, iff_false, iff_true] <;> decide
+  have hbit2 : (((mask / 4) % 2 == 1) = true) ↔ (B 2 ≠ []) := by
+    dsimp only [mask, m0, m1, m2, m3]; split_ifs <;> simp_all only [ne_eq, not_true_eq_false, not_false_eq_true, iff_false, iff_true] <;> decide
+  have hbit3 : (((mask / 8) % 2 == 1) = true) ↔ (B 3 ≠ []) := by
+    dsimp only [mask, m0, m1, m2, m3]; split_ifs <;> simp_all only [ne_eq, not_true_eq_false, not_false_eq_true, iff_false, iff_true] <;> decide
+  refine hwalk (persTreeGet mask)
+    (if mask % 2 == 1 then 25 else 0) (if mask % 2 == 1 then 27500 else 0)
+    (if (mask / 2) % 2 == 1 then 25 else 0) (if (mask / 2) % 2 == 1 then 27500 else 0)
+    (if (mask / 4) % 2 == 1 then 25 else 0) (if (mask / 4) % 2 == 1 then 27500 else 0)
+    (if (mask / 8) % 2 == 1 then 25 else 0) (if (mask / 8) % 2 == 1 then 27500 else 0)
+    htree_ok ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · split_ifs with h
+    · have hne : B 0 ≠ [] := hbit0.mp h
+      exact ⟨hMB_nonempty_ge25 0 hne, min_le_right _ _⟩
+    · have he : B 0 = [] := by by_contra hne; exact h (hbit0.mpr hne)
+      have h0 := (hMB_zero_iff 0).mpr he; simp [q, h0]
+  · split_ifs with h
+    · have hne : B 1 ≠ [] := hbit1.mp h
+      exact ⟨hMB_nonempty_ge25 1 hne, min_le_right _ _⟩
+    · have he : B 1 = [] := by by_contra hne; exact h (hbit1.mpr hne)
+      have h0 := (hMB_zero_iff 1).mpr he; simp [q, h0]
+  · split_ifs with h
+    · have hne : B 2 ≠ [] := hbit2.mp h
+      exact ⟨hMB_nonempty_ge25 2 hne, min_le_right _ _⟩
+    · have he : B 2 = [] := by by_contra hne; exact h (hbit2.mpr hne)
+      have h0 := (hMB_zero_iff 2).mpr he; simp [q, h0]
+  · split_ifs with h
+    · have hne : B 3 ≠ [] := hbit3.mp h
+      exact ⟨hMB_nonempty_ge25 3 hne, min_le_right _ _⟩
+    · have he : B 3 = [] := by by_contra hne; exact h (hbit3.mpr hne)
+      have h0 := (hMB_zero_iff 3).mpr he; simp [q, h0]
+  · split_ifs with h
+    · have hne : B 0 ≠ [] := hbit0.mp h
+      exact ⟨fun h0 => by norm_num at h0, fun he => absurd he hne⟩
+    · have he : B 0 = [] := by by_contra hne; exact h (hbit0.mpr hne)
+      exact ⟨fun _ => he, fun _ => rfl⟩
+  · split_ifs with h
+    · have hne : B 1 ≠ [] := hbit1.mp h
+      exact ⟨fun h0 => by norm_num at h0, fun he => absurd he hne⟩
+    · have he : B 1 = [] := by by_contra hne; exact h (hbit1.mpr hne)
+      exact ⟨fun _ => he, fun _ => rfl⟩
+  · split_ifs with h
+    · have hne : B 2 ≠ [] := hbit2.mp h
+      exact ⟨fun h0 => by norm_num at h0, fun he => absurd he hne⟩
+    · have he : B 2 = [] := by by_contra hne; exact h (hbit2.mpr hne)
+      exact ⟨fun _ => he, fun _ => rfl⟩
+  · split_ifs with h
+    · have hne : B 3 ≠ [] := hbit3.mp h
+      exact ⟨fun h0 => by norm_num at h0, fun he => absurd he hne⟩
+    · have he : B 3 = [] := by by_contra hne; exact h (hbit3.mpr hne)
+      exact ⟨fun _ => he, fun _ => rfl⟩
+
+
+
+end Koala6978.Jet4.Subcase2bPers24Tree

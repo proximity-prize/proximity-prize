@@ -1,13 +1,13 @@
-import ProximityPrize.SubmissionLower.R6960PrefixReceipt
-import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
 import ProximityPrize.SubmissionLower.Fast069
+import ProximityPrize.SubmissionLower.Opt6972MidPhase
+import ProximityPrize.SubmissionLower.R6960PrefixReceipt
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- merged module R6960MainPrefixSource
 section Merged_R6960MainPrefixSource
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.MainPrefixSource
 open Polynomial
 open K1_14 (Jet L liftPoly)
@@ -68,7 +68,7 @@ end Merged_R6960MainPrefixSource
 -- merged module R6960PrefixStage
 section Merged_R6960PrefixStage
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.PrefixStage
 open Polynomial
 open K1_14 (Jet Shape jetAt)
@@ -136,7 +136,7 @@ end Merged_R6960PrefixStage
 -- merged module R6960ExceptionalStage
 section Merged_R6960ExceptionalStage
 noncomputable section
-set_option Elab.async false
+set_option Elab.async true
 namespace Lower6960.ExceptionalStage
 open Polynomial Finset
 open K1_14 (Jet Shape jetAt)

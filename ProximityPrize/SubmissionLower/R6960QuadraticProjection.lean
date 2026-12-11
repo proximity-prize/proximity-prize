@@ -1,9 +1,10 @@
-import ProximityPrize.SubmissionLower.Fast055
 import ArkLib.Data.Polynomial.ResultantDegree
 import Mathlib.Algebra.Polynomial.Bivariate
 import Mathlib.Algebra.Squarefree.Basic
 import Mathlib.RingTheory.Polynomial.GaussLemma
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.Fast055
+
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 namespace RetainedShortening
 open K1 Polynomial

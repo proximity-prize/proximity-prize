@@ -1,17 +1,18 @@
-import ProximityPrize.SubmissionLower.R6966ProofGenericPhysicalCentre
-import ProximityPrize.SubmissionLower.R6966ProofAffineODE
 import ArkLib.Data.MvPolynomial.WeightAtMost
 import Mathlib.Algebra.MvPolynomial.Polynomial
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.R6966ProofAffineODE
+import ProximityPrize.SubmissionLower.R6966ProofGenericPhysicalCentre
+
+set_option Elab.async true
 
 -- merged module R6966ProofNonlinearMarkRows
 section Merged_R6966ProofNonlinearMarkRows
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- Source: ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkRows
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.NonlinearMarkRows
 open Polynomial Finset
@@ -144,11 +145,11 @@ end Merged_R6966ProofNonlinearMarkRows
 -- merged module R6966ProofNonlinearMarkDegrees
 section Merged_R6966ProofNonlinearMarkDegrees
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- Source: ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkDegrees
 set_option autoImplicit true
-set_option Elab.async false
+set_option Elab.async true
 
 namespace Research6966.NonlinearMarkDegrees
 open Polynomial Finset

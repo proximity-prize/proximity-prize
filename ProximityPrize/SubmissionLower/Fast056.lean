@@ -1,16 +1,17 @@
 import ProximityPrize.SubmissionLower.Fast051
 import ProximityPrize.SubmissionLower.Fast052
-set_option Elab.async false
+
+set_option Elab.async true
 set_option autoImplicit true
 section
 namespace K1_13_1_1
 set_option maxRecDepth 30000
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 end K1_13_1_1
 end
 section
-set_option Elab.async false
+set_option Elab.async true
 namespace K1_13_2_3_3
 open K1_13_2 K1_13_2_3 Finset
 open K1_13_2_3_1 (denPrefix denPrefix_of_nonpos)

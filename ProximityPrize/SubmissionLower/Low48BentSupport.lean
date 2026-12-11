@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
-set_option Elab.async false
+
+set_option Elab.async true
 
 -- merged module Low48BentLattice
 section Merged_Low48BentLattice

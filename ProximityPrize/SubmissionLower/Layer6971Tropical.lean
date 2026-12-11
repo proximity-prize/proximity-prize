@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Tactic
 
-set_option Elab.async false
+set_option Elab.async true
 namespace Koala6971.DiscreteResultant
 open Polynomial
 open scoped BigOperators

@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Layer6971Tropical
 
-set_option Elab.async false
+set_option Elab.async true
 namespace Koala6971.LayerHull2308
 open Polynomial
 open Koala6971.DiscreteResultant (slopeValue sum_trim determinant)

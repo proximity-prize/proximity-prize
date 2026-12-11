@@ -1,7 +1,7 @@
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.Bidegree
 import Mathlib.Tactic
 
-set_option Elab.async false
+set_option Elab.async true
 
 -- Source: Research6969.ScaledBidegree
 set_option autoImplicit true
