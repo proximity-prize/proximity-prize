@@ -45,7 +45,7 @@ theorem native_first_discriminant_place {D : KerD45Data} {s : KerD45Syzygy D}
     -5*ord x (ext (nativeShiftedQuotient s q r)) ≤ 
       5*ord x (ext (nativeDeterminantValue p q r))+4*ord x (ext A.P)+
         2*ord x (ext A.discriminant)+ord x (ext A.layer.next)+
-        23*squarePolarAllowance D x-20*alphaThreeCredit D x := by
+        23*squarePolarAllowance D x-21*alphaThreeCredit D x := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let M := ext (planeMap Ndom)
@@ -119,7 +119,7 @@ theorem native_first_discriminant_place {D : KerD45Data} {s : KerD45Syzygy D}
   let shiftedV (y : K) := ext (planeValue s+planeMap (C y))
   let shiftedP (y : K) := ext (planeMap (p+q*C y))
   let shiftedR (y : K) := ext (planeMap (r+q*(C y)^2))
-  change -5*ord x u ≤ 5*ord x k+4*ord x P+2*ord x C₀+ord x f₁+23*i₀-20*c₀
+  change -5*ord x u ≤ 5*ord x k+4*ord x P+2*ord x C₀+ord x f₁+23*i₀-21*c₀
   have row (e m : ℤ) (y : K) (me : ord x M=e) (sh : i₀ ≤ e) (site : i₀=0 ∨ i₀=1)
       (bH : -i₀ ≤ ord x b-e)
       (m0 : 0 ≤ m) (mC : m ≤ 2*ord x Q₀) (kC : 2*((m+1)/2)-2*i₀+4*c₀ ≤ ord x k)
@@ -127,8 +127,9 @@ theorem native_first_discriminant_place {D : KerD45Data} {s : KerD45Syzygy D}
       (deep : ord x Q₀ < m → shiftedV y≠0 ∧ ord x (shiftedV y)=e-i₀-m ∧
         (shiftedP y=0 ∨ (m+1)/2+(e-i₀) ≤ ord x (shiftedP y)))
       (ad : rationalDerivative (a*shiftedV y)=0 ∨ 0 ≤ ord x (rationalDerivative (a*shiftedV y)))
-      (bd : rationalDerivative (b*shiftedV y)=0 ∨ 2*(e-i₀) ≤ ord x (rationalDerivative (b*shiftedV y))) :
-      -5*ord x u ≤ 5*ord x k+4*ord x P+2*ord x C₀+ord x f₁+23*i₀-20*c₀ := by
+      (bd : rationalDerivative (b*shiftedV y)=0 ∨ 2*(e-i₀) ≤ ord x (rationalDerivative (b*shiftedV y)))
+      (h3 : c₀=0 ∨ (c₀=1 ∧ i₀=0 ∧ ord x a=1 ∧ 2 ≤ ord x b-e ∧ (ord x Q₀ < m → m+4 ≤ 2*ord x Q₀))) :
+      -5*ord x u ≤ 5*ord x k+4*ord x P+2*ord x C₀+ord x f₁+23*i₀-21*c₀ := by
     let h := ord x b-e
     have ha : ord x a+h=2*ord x f₁+ord x Y₀ := by
       unfold h
@@ -159,16 +160,35 @@ theorem native_first_discriminant_place {D : KerD45Data} {s : KerD45Syzygy D}
         γ0 L₁ B₁ A₁ e i₀ m me sh m0 vo (by rw [θ]; exact hh) py bd ad
       rw [θ] at pay
       exact ⟨pay.1.symm,pay.2.1,pay.2.2⟩
-    have lo : -5*ord x u ≤ 5*(ord x k-4*c₀)+4*ord x P+2*ord x C₀+ord x f₁+23*i₀ := by
-      have hC : 2*((m+1)/2)-2*i₀ ≤ ord x k-4*c₀ := by linarith only [kC]
-      rw [θ] at mC uC
-      have H := alpha_first_discriminant_scalar i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
-        (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
-        site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ payoff
+    rcases h3 with hc0 | ⟨hc1,hi0,ha1,hb2,hdeep4⟩
+    · have lo : -5*ord x u ≤ 5*(ord x k-4*c₀)+4*ord x P+2*ord x C₀+ord x f₁+23*i₀ := by
+        have hC : 2*((m+1)/2)-2*i₀ ≤ ord x k-4*c₀ := by linarith only [kC]
+        rw [θ] at mC uC
+        have H := alpha_first_discriminant_scalar i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
+          (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
+          site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ payoff
+        linarith only [H]
+      rw [hc0] at lo ⊢
+      linarith only [lo]
+    · have fo1 : 1 ≤ ord x f₁ := by omega
+      have hC : 2*((m+1)/2) ≤ ord x k-4 := by rw [hi0,hc1] at kC; linarith only [kC]
+      have uC' : -ord x u ≤ max 0 (2*m-(ord x f₁+2*ord x g)) := by rw [hi0,θ] at uC; linarith only [uC]
+      rw [θ] at mC hdeep4
+      have payoff' (hh : ord x f₁+2*ord x g < m) :
+          ord x f₁+2*ord x g-m-ord x a=2*ord x r₀ ∧
+          ord x g-ord x r₀-(max 0 (ord x f₁+2*ord x g-(m+1)/2-h)+1)/2 ≤ ord x P ∧
+          ord x f₁+ord x g-ord x a-ord x r₀-
+            (max 0 (ord x f₁+2*ord x g-(m+1)/2-ord x a)+1)/2 ≤ ord x Q := by
+        have p := payoff hh
+        rw [hi0] at p
+        simpa only [sub_zero] using p
+      have H := alpha_first_discriminant_scalar_three (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
+        (ord x k-4) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
+        ⟨fo1,g0,ha1,hb2,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC',hdeep4⟩ ⟨pc,yp,yq,cp,cq⟩ payoff'
+      rw [hi0,hc1]
       linarith only [H]
-    linarith only [lo]
   have off (e : ℤ) (me : ord x M=e) (low : i₀=e) (site : e=0 ∨ e=1) (credit : c₀=0) :
-      -5*ord x u ≤ 5*ord x k+4*ord x P+2*ord x C₀+ord x f₁+23*i₀-20*c₀ := by
+      -5*ord x u ≤ 5*ord x k+4*ord x P+2*ord x C₀+ord x f₁+23*i₀-21*c₀ := by
     have Pv : 0 ≤ ord x (P₀^2*v) := polynomial_product_regular s 2 0 p p2 x
     have Qv : 0 ≤ ord x (Q₀^2*v) := polynomial_product_regular s 2 1 q q2 x
     have Bv : 0 ≤ ord x (B₀^2*v) := polynomial_product_regular s 1 0 r r2 x
@@ -194,7 +214,7 @@ theorem native_first_discriminant_place {D : KerD45Data} {s : KerD45Syzygy D}
       rw [low,sub_self,mul_zero]
       simpa only [shiftedV,C_0,map_zero,add_zero] using bd
     exact row e m 0 me (by rw [low]) (by rw [low]; exact site) (by rw [low]; linarith only [b0])
-      m0 mC kC' uC' deep' ad' bd'
+      m0 mC kC' uC' deep' ad' bd' (Or.inl credit)
   by_cases loc : ∃ j : I, x=jK (BinaryIRSProfile.domain j)
   · obtain ⟨j,ix⟩ := loc
     have me : ord x M=1 := square_polar_order_locator x ⟨j,ix⟩
@@ -248,10 +268,32 @@ theorem native_first_discriminant_place {D : KerD45Data} {s : KerD45Syzygy D}
         rw [low,←map_mul,rationalDerivative_extend,ix]
         have d : (2:ℤ) ≤ ↑(2*D.k j-2:ℕ) := by omega
         exact extended_order_at_least _ _ 2 (bd.imp_right (d.trans ·))
+      have h3 : c₀=0 ∨ (c₀=1 ∧ i₀=0 ∧ ord x a=1 ∧ 2 ≤ ord x b-1 ∧ (ord x Q₀ < m → m+4 ≤ 2*ord x Q₀)) := by
+        by_cases hk3 : D.k j=3
+        · right
+          have hc1 : c₀=1 := by rw [credit,if_pos hk3]
+          have ha1 : ord x a=1 := by
+            dsimp only [a]
+            rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+            exact_mod_cast (B6407HighThreeProfile.order_three_fibre j hk3 (primitive j)).2.2.2
+          have hb3 : 3 ≤ ord x b := by
+            dsimp only [b]
+            rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+            have hm := (le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact (D:=D) j)
+            rw [hk3] at hm
+            exact_mod_cast hm
+          refine ⟨hc1,low,ha1,by omega,?_⟩
+          intro hdeep
+          obtain ⟨vn,vo,_⟩ := deep hdeep
+          have hq := (mix vn (by omega)).2.1
+          rw [hc1,vo] at hq
+          omega
+        · left
+          rw [credit,if_neg hk3]
       exact row 1 m y me (by rw [low]; omega) (Or.inl low) (by rw [low]; linarith only [b1]) m0 mC
         (by simpa only [low,mul_zero,sub_zero] using kC)
         (by simpa only [low,mul_zero,add_zero] using uC)
-        (by simpa only [low,sub_zero] using deep) ad' bd'
+        (by simpa only [low,sub_zero] using deep) ad' bd' h3
     · have low : i₀=1 := by
         unfold i₀ squarePolarAllowance
         apply if_pos

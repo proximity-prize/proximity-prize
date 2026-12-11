@@ -59,7 +59,7 @@ theorem upper_failure (q : ℕ) (hq : q=1 ∨ q=2) (wf n₀ n₁ n₃ e : ℤ)
 
 theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (height : mixed q f.F≤40*q)
-    (lo : 5454043≤f.WF) (hi : f.WF≤5519477)
+    (lo : 5440001≤f.WF) (hi : f.WF≤5521685)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
@@ -67,12 +67,12 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤26999)
+    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤28999)
     {z : K} (hz : z∈S) (d : NativeAt f z (P z) (Az z))
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
     (s : KerD45Syzygy d.D) (p0 : s.P0=0) :
-    FamilyPayment u₀ u₁ q S P Az (115000000000000000*q) := by
+    FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) := by
   have cap (i : I) : f.k i≤3 :=
     BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
   obtain ⟨c0,c1,c2,c3⟩ := same_counts d cap
@@ -91,8 +91,8 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have budget := window.charge
   unfold B6407LabelAlphabet.charge at budget
   rw [nforced] at budget
-  have cap3 : (three f).card≤15940 := by rw [n3eq]; omega
-  have charge : (B6407H16Total.exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤47821 := by omega
+  have cap3 : (three f).card≤17252 := by rw [n3eq]; omega
+  have charge : (B6407H16Total.exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤51757 := by omega
   have a := d.D.a_sum_eq_card
   have n := d.D.hAz_card
   have paid3 := B6407GateOrdinary.forced_a3 d cap
@@ -100,8 +100,8 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   rw [d.weight,d.orders,d.fitSet] at g
   obtain ⟨a0,a1,_,_⟩ := d.D.a_le_n
   rw [c0] at a0; rw [c1] at a1; rw [c3] at paid3
-  push_cast at g; change 1481948≤d.D.Az.card at n
-  have fit : 3*1481948+1048574+G_val f.WF f.k (Az z)-(f.WF:ℤ)≤4*(count f.k 0:ℤ)+2*(count f.k 1:ℤ)-2*(count f.k 3:ℤ) := by omega
+  push_cast at g; change 1481867≤d.D.Az.card at n
+  have fit : 3*1481867+1048574+G_val f.WF f.k (Az z)-(f.WF:ℤ)≤4*(count f.k 0:ℤ)+2*(count f.k 1:ℤ)-2*(count f.k 3:ℤ) := by omega
   rw [←e] at failUpper
   have ep := B6412PureTiltBounds.pass_of_tax hq (by exact_mod_cast lo) (by exact_mod_cast hi)
     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (gap z hz).2 charge fit tax
@@ -113,5 +113,4 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   apply B6412TiltCapture.surplus_of_affine hq f window.lower hi height cap den red
   simpa only [B6412TiltCapture.AffinePassFor,hfi,Nat.cast_zero] using fp
 
-#print axioms payment_of_p0_zero
 end ProximityPrize.SubmissionBinaryLower.B6411FullBandNative

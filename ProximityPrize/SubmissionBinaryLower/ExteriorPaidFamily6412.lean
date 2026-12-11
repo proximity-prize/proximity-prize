@@ -19,7 +19,7 @@ private theorem small_exterior_payment6411 {u₀ u₁ : I→K} {q : ℕ} (hq : q
   simp only [Finset.univ_eq_empty,Finset.sum_empty,add_zero]
   exact small.trans (by rcases hq with rfl|rfl <;> decide)
 
-attribute [local irreducible] NativeExteriorFactor6411 NativeExteriorSurplus6411
+attribute [local irreducible] NativeExteriorFactor641112 NativeExteriorSurplus641112
 
 theorem payment_of_middle_zero_package6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (geom : B6407SmallGateOrdinary.Geometry f)
@@ -29,21 +29,21 @@ theorem payment_of_middle_zero_package6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q
     {z : K} (hz:z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤36000)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤95643)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤37301)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤103515)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     : FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
   by_cases large : 1000000<S.card
-  · have agree (t : K) (ht : t∈S) : 1481948≤(Az t).card := by
+  · have agree (t : K) (ht : t∈S) : 1481867≤(Az t).card := by
       obtain ⟨rep⟩:=native t ht
       exact rep.fitSet ▸ rep.D.hAz_card
     obtain ⟨Q,E,qn,qd,loss,seed,weight,root,deficit⟩ :=
       native_priced_exterior_certificate6412 hq f window geom S P Az native gap hz d low s mid clean den red stable tangent alphabet unpaid large agree
-    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,386,10140522178,225,315,433058,4841006824,10140658173*q,0,0⟩
-    have checked : Binary6407NativeCaps.allowance 6000 33730 35650372299 82835450 q (1000158000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
+    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,480,382083396,5972,977,432315,6054465280,4034912085*q,0,0⟩
+    have checked : Binary6407NativeCaps.allowance 6000 33700 35653259049 103538250 q (700158000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
     have tk : SliceTicket u₀ u₁ q (S\E) P Az (4900000000000000000*q) :=
-      SliceTicket.lineOrder Q 6000 33730 (1000158000*q) 35650372299 82835450
+      SliceTicket.lineOrder Q 6000 33700 (700158000*q) 35653259049 103538250
         (wit q) checked qn qd seed weight
         (fun z h => root z (Finset.mem_sdiff.mp h).1 (Finset.mem_sdiff.mp h).2)
         (fun z h => deficit z (Finset.mem_sdiff.mp h).1)
@@ -54,5 +54,4 @@ theorem payment_of_middle_zero_package6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q
       · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨ht,he⟩⟩)
     · rw [Fin.sum_univ_one];unfold escapeReserve denominatorReserve;omega
   · exact small_exterior_payment6411 hq (by omega)
-#print axioms payment_of_middle_zero_package6412
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive

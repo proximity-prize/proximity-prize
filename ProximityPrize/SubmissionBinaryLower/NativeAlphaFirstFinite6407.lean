@@ -55,7 +55,7 @@ theorem native_first_discriminant_signed_sum {D : KerD45Data} {s : KerD45Syzygy 
     -5*spatialDegree (nativeShiftedQuotient s q r)≤
       5*spatialDegree (nativeDeterminantValue p q r)+4*spatialDegree A.P+
         2*spatialDegree A.discriminant+spatialDegree A.layer.next+
-        23*((D.n0+D.n1:ℕ):ℤ)-20*(D.n3:ℤ) := by
+        23*((D.n0+D.n1:ℕ):ℤ)-21*(D.n3:ℤ) := by
   let u := nativeShiftedQuotient s q r
   let k := nativeDeterminantValue p q r
   let a := support (ext u)∪support (ext k)
@@ -76,7 +76,7 @@ theorem native_first_discriminant_signed_sum {D : KerD45Data} {s : KerD45Syzygy 
     native_first_discriminant_place A p0 bn qn r p2 q2 r2 Cn cap primitive x)
   change (∑ x∈set,-5*ord x (ext u))≤
       ∑ x∈set,(5*ord x (ext k)+4*ord x (ext A.P)+2*ord x (ext A.discriminant)+
-        ord x (ext A.layer.next)+23*squarePolarAllowance D x-20*alphaThreeCredit D x) at h
+        ord x (ext A.layer.next)+23*squarePolarAllowance D x-21*alphaThreeCredit D x) at h
   rw [←Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
     Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,←Finset.mul_sum,
     ←Finset.mul_sum,←Finset.mul_sum] at h
@@ -102,7 +102,7 @@ theorem native_first_discriminant_pole_degree {D : KerD45Data} {s : KerD45Syzygy
       5*spatialDegree (planeMap q*nativeShiftedQuotient s q r)+
       5*spatialDegree (nativeDeterminantValue p q r)+4*spatialDegree A.P+
         2*spatialDegree A.discriminant+spatialDegree A.layer.next+
-        23*((D.n0+D.n1:ℕ):ℤ)-20*(D.n3:ℤ) := by
+        23*((D.n0+D.n1:ℕ):ℤ)-21*(D.n3:ℤ) := by
   have h := native_first_discriminant_signed_sum A p0 bn qn r p2 q2 r2 Cn cap primitive
   have un := native_shifted_quotient_nonzero s p0 q r q2 r2
   rw [spatialDegree_mul (nz _ qn) un,spatialDegree_algebraMap,

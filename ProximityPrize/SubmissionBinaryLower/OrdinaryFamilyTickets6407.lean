@@ -34,7 +34,7 @@ structure ResidualWindow {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
   outside : B6407UniformProtocol.Outside f
   stationary : B6407StationaryQuartic.Stationary f
   spatial : ¬B6407SpatialStationary.SpatialStationary f
-  charge : B6407LabelAlphabet.charge f<47822
+  charge : B6407LabelAlphabet.charge f<51758
 
 theorem gap_native (D : KerD45Data) :
     G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ) := by
@@ -73,7 +73,7 @@ structure LowRepresentative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q
   orderCap : ∀ i,d.D.k i≤3
   affine : 11009985≤2*d.D.W_F+3*(N-d.D.n2)
   weightHi : d.D.W_F≤5518542+2*d.D.n3
-  n3Cap : d.D.n3≤15940
+  n3Cap : d.D.n3≤17252
   degreeHi : d.D.W_F≤5540540
 
 theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -96,7 +96,7 @@ theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
     have cap := kcap i
     omega
-  have n3cap : d.D.n3≤15940 := by
+  have n3cap : d.D.n3≤17252 := by
     have a := window.charge
     unfold B6407LabelAlphabet.charge at a
     omega

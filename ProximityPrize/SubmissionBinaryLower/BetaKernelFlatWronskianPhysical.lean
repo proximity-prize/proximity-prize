@@ -41,7 +41,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433373)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416044)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -83,8 +83,8 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<433373 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<433373 at width6410
+  have widthI : t+2*l<416044 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<416044 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -162,7 +162,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤47821
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤51757
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -170,7 +170,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       ring
     · change (l:ℚ)=(D.n0:ℚ)+D.n1
       simp [l]
-    · change (t:ℚ)+2*(l:ℚ)<433373
+    · change (t:ℚ)+2*(l:ℚ)<416044
       exact_mod_cast widthI
     · change (0:ℚ)≤(ε:ℚ)
       exact_mod_cast (le_max_left (0:ℤ) (spatialDegree (planeValue s)-wY))
@@ -202,10 +202,9 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
     (by change 3*(t:ℚ)+4*(l:ℚ)≤1048575; exact_mod_cast (show 3*t+4*l≤1048575 by omega)) scope6412
   rcases extctx with ⟨w,hi,hc,np,fp⟩|⟨gate,fit,hi,lo,jp⟩
   · exact flatWronskianNative6412.exclude_rows x ⟨nr.row0,nr.row1,nr.row2,nr.row3,nr.row4,nr.row5,nr.row6,nr.row7,nr.row8,nr.row9,nr.row10,nr.row11,nr.row12⟩
-      (by unfold flatWronskianNative6412.P101; linarith) (by unfold flatWronskianNative6412.P106; linarith) np companion polarity fp
-  · exact flatWronskianJoint6412.exclude_rows x ⟨nr.row0,nr.row1,nr.row2,nr.row3,nr.row4,nr.row5,nr.row6,nr.row7,nr.row8,nr.row9,nr.row10,nr.row11,nr.row12⟩ (by unfold flatWronskianJoint6412.P102; linarith)
-      (by unfold flatWronskianJoint6412.P105; linarith) (by unfold flatWronskianJoint6412.P107; linarith) jp companion polarity
+      (by unfold flatWronskianNative6412.P100; linarith) (by unfold flatWronskianNative6412.P101; linarith) (by unfold flatWronskianNative6412.P106; linarith) np companion polarity fp
+  · exact flatWronskianJoint6412.exclude_rows x ⟨nr.row0,nr.row1,nr.row2,nr.row3,nr.row4,nr.row5,nr.row6,nr.row7,nr.row8,nr.row9,nr.row10,nr.row11,nr.row12⟩
+      (by unfold flatWronskianJoint6412.P102; linarith) (by unfold flatWronskianJoint6412.P105; linarith)
+      (by unfold flatWronskianJoint6412.P107; linarith) (by unfold flatWronskianJoint6412.P109; linarith) jp companion polarity tot
 
-
-#print axioms native_flat_wronskian_excluded
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.flatWronskian

@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionBinaryLower.ZeroMiddleHybridAffine6407
 import ProximityPrize.SubmissionBinaryLower.ExteriorNativeCapture6412
 import ProximityPrize.SubmissionBinaryLower.ExteriorPlanDefs6412
 import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleProfile

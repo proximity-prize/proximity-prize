@@ -16,7 +16,7 @@ set_option maxRecDepth 5500
 set_option Elab.async false
 
 abbrev multiplicity : ℕ := 5600
-abbrev spatial : ℕ := 8298908799
+abbrev spatial : ℕ := 8298455199
 abbrev ordinate : ℕ := 7914
 abbrev seed (q : ℕ) : ℕ := 35000000*q
 abbrev coeffCap (q : ℕ) : ℕ := 45*q
@@ -58,10 +58,10 @@ def multiplierGain (m r T H : ℕ) : ℕ :=
 
 private theorem price_columns (q : ℕ) (hq : q=1 ∨ q=2) :
     (cols q:ℤ)=
-      if q=1 then 1149483350848697673750 else 2298966668852539437125 := by
+      if q=1 then 1149357706511702937750 else 2298715380182140209125 := by
   unfold cols
   have h := sum6 (ordinate+1) (spatial+1) 1048575 (seed q+1) q
-    (by intro j hj; change j<7915 at hj; change 1048575*j≤8298908800; omega)
+    (by intro j hj; change j<7915 at hj; change 1048575*j≤8298455200; omega)
     (by intro j hj; have e := Nat.mul_le_mul_left q (show j≤35000000 by change j<7915 at hj; omega)
         ; simpa [seed,mul_comm] using e.trans (Nat.le_add_right _ 1))
   have eq (j : ℕ) (hj : j∈Finset.range (ordinate+1)) :
@@ -70,7 +70,7 @@ private theorem price_columns (q : ℕ) (hq : q=1 ∨ q=2) :
     have je := Finset.mem_range.mp hj
     have t : q*j≤seed q := by
       simpa [seed,mul_comm] using Nat.mul_le_mul_left q (show j≤35000000 by change j<7915 at je; omega)
-    have w : 1048575*j≤spatial := by change j<7915 at je; change 1048575*j≤8298908799; omega
+    have w : 1048575*j≤spatial := by change j<7915 at je; change 1048575*j≤8298455199; omega
     have a : spatial+1-1048575*j=spatial-1048575*j+1 := by omega
     have b : seed q+1-q*j=seed q-q*j+1 := by omega
     rw [a,b]
@@ -215,7 +215,7 @@ private theorem price_gain_3 (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> norm_num [seed,coeffCap] at e ⊢ <;> omega
 
 theorem mixed_price_surplus (q n₀ n₁ : ℕ) (hq : q=1 ∨ q=2)
-    (size : n₀+n₁≤2097152) (charge : 34548≤6*n₀+3*n₁) :
+    (size : n₀+n₁≤2097152) (charge : 37302≤6*n₀+3*n₁) :
     (2097152-(n₀+n₁))*ordinaryCost multiplicity q (seed q)+(n₀+n₁)*markedCost multiplicity (seed q) <
       cols q+
         n₀*multiplierGain multiplicity 1 (seed q) (coeffCap q)+
@@ -223,7 +223,7 @@ theorem mixed_price_surplus (q n₀ n₁ : ℕ) (hq : q=1 ∨ q=2)
   apply (Int.ofNat_lt).mp
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub size,Nat.cast_ofNat]
   rw [price_ordinary q hq,price_marked q hq,price_columns q hq,price_gain_1 q hq,price_gain_3 q hq]
-  have ch : (34548:ℤ)≤6*(n₀:ℤ)+3*n₁ := by exact_mod_cast charge
+  have ch : (37302:ℤ)≤6*(n₀:ℤ)+3*n₁ := by exact_mod_cast charge
   have zx : 0≤(n₀:ℤ) := by positivity
   have zy : 0≤(n₁:ℤ) := by positivity
   rcases hq with rfl|rfl <;> norm_num <;> linarith only [ch,zx,zy]
@@ -232,18 +232,18 @@ def p64Side (q deficit h aux slack p₀ m₀ cd ch : ℕ) : Prop :=
   let w := 1048575
   let n := 2097152
   let mW := 4*spatial/w
-  let excess := 433373+deficit
+  let excess := 433292+deficit
   let slope := n-w
   let psi := 1+(2*w-1)*(2*h-1)+2*(h-(2*w+1))
   (2*ordinate*spatial<2^64) ∧ ((mW+ordinate)*(4*spatial)<2^64) ∧
   1≤h ∧ 1≤aux ∧ 0<m₀ ∧ ordinate≤5600*(h+1) ∧
-  1481948+4*deficit+1≤4*(h+1)*w ∧ 4*ordinate≤aux ∧ mW*(8*n)≤aux*slack ∧
-  8*w*slack*(h+1)^2+16*w*(433373+10000)*(h+1)+(w+2)^2≤64*w*p₀*(h+1)^2 ∧
-  p₀+m₀=433373 ∧ 2*excess≤m₀*(h+1) ∧
-  (2*h-1)*433373+slope*psi≤cd*433373 ∧ 208984≤cd ∧
+  1481867+4*deficit+1≤4*(h+1)*w ∧ 4*ordinate≤aux ∧ mW*(8*n)≤aux*slack ∧
+  8*w*slack*(h+1)^2+16*w*(433292+10000)*(h+1)+(w+2)^2≤64*w*p₀*(h+1)^2 ∧
+  p₀+m₀=433292 ∧ 2*excess≤m₀*(h+1) ∧
+  (2*h-1)*433292+slope*psi≤cd*433292 ∧ 208984≤cd ∧
   2*excess*n*6+n*m₀≤cd*m₀ ∧ 16*excess*n+n*10000^2≤cd*10000^2 ∧
-  q*(aux+mW)≤ch ∧ 140803854282≤ch*(h+1) ∧
-  q*(slope+(n-w-1)*433373)≤ch*433373 ∧
+  q*(aux+mW)≤ch ∧ 143309002317≤ch*(h+1) ∧
+  q*(slope+(n-w-1)*433292)≤ch*433292 ∧
   2*excess*n*(2*q+2)≤ch*m₀ ∧ 2*excess*(4*q+1)≤ch*10000
 
 private instance (q deficit h aux slack p₀ m₀ cd ch : ℕ) :
@@ -258,24 +258,24 @@ def price (q cd ch : ℕ) : ℕ :=
 /-- The zero-deficit receipt applies if the caller proves the full
 line-order bound on its captured labels. -/
 theorem zero_deficit_price (q : ℕ) (hq : q=1 ∨ q=2) :
-    p64Side q 0 3 13277908173 40 28740 404633 29050438 35200963571 ∧
-      price q 29050438 35200963571≤10000000000000000*q := by
+    p64Side q 0 3 3540663665 150 28749 404543 29051395 35827250580 ∧
+      price q 29051395 35827250580≤10000000000000000*q := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 /-- Pricing arithmetic with an allowance for the ordinary marked-site
 line-order loss. -/
 theorem marked_price (q : ℕ) (hq : q=1 ∨ q=2) :
-    p64Side q 13585599 81 885193879 600 1430 431943 818869231 1770451072 ∧
-      price q 818869231 1770451072≤30000000000000000*q := by
+    p64Side q 13585599 66 1327748875 400 1708 431584 819543915 2655561062 ∧
+      price q 819543915 2655561062≤30000000000000000*q := by
   rcases hq with rfl|rfl <;> decide +kernel
 
-/-- The marked subset can be chosen with scaled charge at least 34548 and
+/-- The marked subset can be chosen with scaled charge at least 37302 and
 a total potential loss bounded by twice the marked-one loss per selected
 order-zero site. -/
-theorem select_counts (n₀ n₁ : ℕ) (large : 34548≤6*n₀+3*n₁) :
-    ∃ c₀≤n₀, ∃ c₁≤n₁, 34548≤6*c₀+3*c₁ ∧ 2*c₀+c₁≤11516 := by
-  let c₀ := min n₀ 5758
-  let c₁ := 11516-2*c₀
+theorem select_counts (n₀ n₁ : ℕ) (large : 37302≤6*n₀+3*n₁) :
+    ∃ c₀≤n₀, ∃ c₁≤n₁, 37302≤6*c₀+3*c₁ ∧ 2*c₀+c₁≤12434 := by
+  let c₀ := min n₀ 6217
+  let c₁ := 12434-2*c₀
   refine ⟨c₀,min_le_left _ _,c₁,?_,?_,?_⟩ <;> dsimp only [c₀, c₁] <;> omega
 
 end ProximityPrize.SubmissionBinaryLower.B6410TangentPrice

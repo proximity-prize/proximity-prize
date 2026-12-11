@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.ExteriorPricedCapture6411
-import ProximityPrize.SubmissionBinaryLower.ZeroMiddleHybridTickets6407
+import ProximityPrize.SubmissionBinaryLower.ZeroMiddleHybridProfile6407
+import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
+import ProximityPrize.SubmissionBinaryLower.GradedShearNativeFactor6407
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 
@@ -25,7 +27,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
 noncomputable def spatialCap12 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
-  2*(p.base*1481948+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
+  2*(p.base*1481867+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
 
 
 def NativeExteriorSurplus641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) (rho : K[X]) : Prop :=
@@ -162,5 +164,4 @@ theorem model_exterior_capture_r0641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
   exact ⟨Q,drop,qn,qd,loss.trans (Nat.mul_le_mul_right _ card),seed,wt,ord,capture⟩
 
 
-#print axioms model_exterior_capture_r0641112
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

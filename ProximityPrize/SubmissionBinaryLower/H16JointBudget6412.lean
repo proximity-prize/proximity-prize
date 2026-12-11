@@ -34,7 +34,7 @@ private theorem cardinal_surplus (P A R C V lc lv : ℕ)
 theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
     (sourceRoom : wY*39284≤weight f) (cofactorRoom : wY*39279≤weight f-f.WF)
-    (budget : let T := 1061143704*q
+    (budget : let T := 988000000*q
               let H := mixed q f.F
       (linearDimension wY (weight f-f.WF) 3163 q (T-H) 39279 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
@@ -43,9 +43,9 @@ theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2
     Surplus f := by
   classical
   let H := mixed q f.F
-  let T := 1061143704*q
+  let T := 988000000*q
   have hT : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
-  have depth (i : I) : primaryDepth f i≤17258 := by
+  have depth (i : I) : primaryDepth f i≤18442 := by
     unfold primaryDepth
     split_ifs <;> decide
   have room1 (i : I) : q*(3164+2*primaryDepth f i)≤T+1 := by
@@ -90,7 +90,7 @@ theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2
 def groupedLocalCost (q T H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
   let c := localCost q T H 13606 2
   2097152*c+(n₀:ℤ)*(localCost q T H 13606 0-c)+
-    n₁*(localCost q T H 13606 1-c)+n₃*(localCost q T H 17022 3-c)+
+    n₁*(localCost q T H 13606 1-c)+n₃*(localCost q T H 18206 3-c)+
     nᵣ*(localCost q T H 13842 2-c)
 
 theorem local_cost_grouped {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
@@ -102,7 +102,7 @@ theorem local_cost_grouped {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   have p (i : I) : localCost q T H (primaryDepth f i) (f.k i) =
       c+(if f.k i=0 then localCost q T H 13606 0-c else 0)+
       (if f.k i=1 then localCost q T H 13606 1-c else 0)+
-      (if f.k i=3 then localCost q T H 17022 3-c else 0)+
+      (if f.k i=3 then localCost q T H 18206 3-c else 0)+
       (if i∈regular f then localCost q T H 13842 2-c else 0) := by
     have h := kcap i
     interval_cases k : f.k i <;>

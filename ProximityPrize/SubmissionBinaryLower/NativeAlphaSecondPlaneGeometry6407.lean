@@ -32,7 +32,7 @@ private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
 
 /-- Native shifted plane information used by the second alpha layer.
 The integer m is its effective local pole order. -/
-theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D)
+theorem native_alpha_shifted_plane_geometry_credit {D : KerD45Data} (s : KerD45Syzygy D)
     (p0 : s.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
@@ -52,7 +52,7 @@ theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D
       let U := ext (nativeShiftedQuotient s q r)
       let F := ext (planeMap (D.f1.eval (C y)))
       ((e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)) ∧
-      ord x M=e ∧ -i ≤ ord x b-e ∧ 0 ≤ m ∧ m ≤ 2*ord x Q ∧
+      ord x M=e ∧ -i ≤ ord x b-e ∧ 0 ≤ m ∧ m+4*c ≤ 2*ord x Q ∧
       2*((m+1)/2)-2*i+4*c ≤ ord x k ∧
       -ord x U ≤ max 0 (2*m-ord x Q)+2*i ∧
       (V=0 ∨ e-i-m ≤ ord x V) ∧ (P=0 ∨ (m+1)/2+e-i ≤ ord x P) ∧
@@ -91,7 +91,7 @@ theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D
   have Bv : 0 ≤ ord x (B₀^2*v) := polynomial_product_regular s 1 0 r r2 x
   have off (e : ℤ) (me : ord x M=e) (ic : i=e) (site : e=0 ∨ e=1) (cc : c=0) :
       ∃ m : ℤ, ((e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)) ∧
-        ord x M=e ∧ -i ≤ ord x b-e ∧ 0 ≤ m ∧ m ≤ 2*ord x Q ∧
+        ord x M=e ∧ -i ≤ ord x b-e ∧ 0 ≤ m ∧ m+4*c ≤ 2*ord x Q ∧
         2*((m+1)/2)-2*i+4*c ≤ ord x k ∧
         -ord x U ≤ max 0 (2*m-ord x Q)+2*i ∧
         (v=0 ∨ e-i-m ≤ ord x v) ∧ (P₀=0 ∨ (m+1)/2+e-i ≤ ord x P₀) ∧
@@ -108,7 +108,7 @@ theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D
       · exact Or.inr (Or.inr ⟨h,ic.trans h⟩)
     have b0 : 0 ≤ ord x b := reg _
     have bh : -i ≤ ord x b-e := by rw [ic]; linarith only [b0]
-    refine ⟨m,side,me,bh,m0,mθ,?_,?_,?_,?_,?_,?_,?_,?_⟩
+    refine ⟨m,side,me,bh,m0,by rw [cc,mul_zero,add_zero]; exact mθ,?_,?_,?_,?_,?_,?_,?_,?_⟩
     · simpa only [ic,cc,mul_zero,add_zero] using kC
     · simpa only [ic] using uC
     · right
@@ -211,5 +211,38 @@ theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D
       exact loc ⟨j,e.symm⟩
     obtain ⟨m,h⟩ := off 0 me ic (Or.inl rfl) (alphaThreeCredit_exterior D x loc)
     exact ⟨0,0,m,by simpa only [C_0,map_zero,add_zero,mul_zero] using h⟩
+
+theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D)
+    (p0 : s.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (cap : ∀ i,D.k i ≤ 3)
+    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
+    ∃ (y : K) (e m : ℤ),
+      let i := squarePolarAllowance D x
+      let c := alphaThreeCredit D x
+      let V := ext (planeValue s+planeMap (C y))
+      let P := ext (planeMap (p+q*C y))
+      let Q := ext (planeMap q)
+      let a := ext (planeMap (D.gj 2))
+      let b := ext (planeMap (D.gj 1))
+      let M := ext (planeMap Ndom)
+      let k := ext (nativeDeterminantValue p q r)
+      let U := ext (nativeShiftedQuotient s q r)
+      let F := ext (planeMap (D.f1.eval (C y)))
+      ((e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)) ∧
+      ord x M=e ∧ -i ≤ ord x b-e ∧ 0 ≤ m ∧ m ≤ 2*ord x Q ∧
+      2*((m+1)/2)-2*i+4*c ≤ ord x k ∧
+      -ord x U ≤ max 0 (2*m-ord x Q)+2*i ∧
+      (V=0 ∨ e-i-m ≤ ord x V) ∧ (P=0 ∨ (m+1)/2+e-i ≤ ord x P) ∧
+      (0 < m → V≠0 ∧ ord x V=e-i-m) ∧
+      (rationalDerivative (a*V)=0 ∨ 0 ≤ ord x (rationalDerivative (a*V))) ∧
+      (rationalDerivative (b*V)=0 ∨ 2*(e-i) ≤ ord x (rationalDerivative (b*V))) ∧
+      (F=0 ∨ 3*(e-i) ≤ ord x F) := by
+  obtain ⟨y,e,m,site,me,bh,m0,mθ,rest⟩ :=
+    native_alpha_shifted_plane_geometry_credit s p0 bn p q r qn p2 q2 r2 cap primitive x
+  have c0 : 0 ≤ alphaThreeCredit D x := by unfold alphaThreeCredit; split <;> decide
+  exact ⟨y,e,m,site,me,bh,m0,by linarith only [mθ,c0],rest⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

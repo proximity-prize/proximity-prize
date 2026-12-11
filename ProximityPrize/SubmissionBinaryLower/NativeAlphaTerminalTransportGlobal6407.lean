@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaTerminalTransport
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalTransportBonuses6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLogNative6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLogTight6413
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossI6413
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalGlobalSums6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaDerivativeCap6407
 set_option Elab.async false
@@ -22,30 +24,38 @@ local notation "ext" => extend (algebraMap K L)
 
 theorem TerminalComparisonRows.transport_log_degree_positive {x : ℕ→ℚ} (rows : TerminalComparisonRows x)
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
-    (b : ℤ) (credits : x 7+7*x 6-7*x 5-7*x 4≤(b:ℚ)) :
-    0<7*g-24*d-8*k+8*cost+8*b := by
+    (b bTight : ℤ) (credits : x 7+7*x 6-7*x 5-7*x 4≤(b:ℚ))
+    (creditsTight : 6*x 6-4*x 5-6*x 4≤(bTight:ℚ)) :
+    0<7*g-24*d-8*k+8*cost+8*b ∨ 0<7*g-32*d+4*cost-12*y+4*bTight := by
   by_contra! bad
+  obtain ⟨bad1,bad2⟩ := bad
   apply rows.exclude_transport_log
-  unfold terminalTransportLog.Predicate18
-  have h := Int.cast_le (R:=ℚ).mpr bad
-  push_cast at h
-  linarith only [h,credits,links.degree_G,links.degree_D,links.degree_K,links.degree_cost]
+  · unfold terminalTransportLog.Predicate18
+    have h := Int.cast_le (R:=ℚ).mpr bad1
+    push_cast at h
+    linarith only [h,credits,links.degree_G,links.degree_D,links.degree_K,links.degree_cost]
+  · unfold terminalTransportLog.Predicate18Tight
+    have h := Int.cast_le (R:=ℚ).mpr bad2
+    push_cast at h
+    linarith only [h,creditsTight,links.degree_G,links.degree_D,links.degree_cost,links.degree_Y]
 
 theorem TerminalComparisonRows.transport_loss_degree_contradiction {x : ℕ→ℚ} (rows : TerminalComparisonRows x)
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
-    (rDeg detDeg bonusD bonusE bonusF bonusG bonusH : ℤ)
+    (rDeg detDeg bonusD bonusE bonusF bonusG bonusH bonusI : ℤ)
     (rEq : (rDeg:ℚ)=x 14) (detEq : (detDeg:ℚ)=x 10)
     (creditD : (bonusD:ℚ)≤-126*x 6+141*x 5+152*x 4)
     (creditE : (bonusE:ℚ)≤-13*x 6+28*x 5+30*x 4)
     (creditF : (bonusF:ℚ)≤-13*x 6+14*x 5+16*x 4)
     (creditG : (bonusG:ℚ)≤-33*x 6+45*x 5+42*x 4)
     (creditH : (bonusH:ℚ)≤-17*x 6+26*x 5+28*x 4)
+    (creditI : (bonusI:ℚ)≤-24*x 6+15*x 5+23*x 4)
     (lossG : 34*(g-rDeg)≤10*detDeg+90*d+29*y+2*bonusG)
     (lossH : 22*(g-rDeg)≤6*detDeg+60*d+19*y+2*bonusH)
     (lossF : 6*(g-rDeg)≤2*detDeg+15*d+4*y+bonusF)
     (lossD : 56*cost≤96*d+15*y+2*bonusD)
-    (lossE : 22*(g-rDeg)≤6*detDeg+60*d+15*y+2*bonusE) : False := by
-  refine rows.exclude_transport_loss ?_ ?_ ?_ ?_ ?_
+    (lossE : 22*(g-rDeg)≤6*detDeg+60*d+15*y+2*bonusE)
+    (lossI : 18*(g-rDeg)≤4*detDeg+52*d+19*y+2*bonusI) : False := by
+  refine rows.exclude_transport_loss ?_ ?_ ?_ ?_ ?_ ?_
   · unfold terminalTransportLoss.Predicate17
     have h := Int.cast_le (R:=ℚ).mpr lossD
     push_cast at h
@@ -66,6 +76,10 @@ theorem TerminalComparisonRows.transport_loss_degree_contradiction {x : ℕ→�
     have h := Int.cast_le (R:=ℚ).mpr lossH
     push_cast at h
     linarith only [h,creditH,rEq,detEq,links.degree_G,links.degree_D,links.degree_Y]
+  · unfold terminalTransportLoss.Predicate1352
+    have h := Int.cast_le (R:=ℚ).mpr lossI
+    push_cast at h
+    linarith only [h,creditI,rEq,detEq,links.degree_G,links.degree_D,links.degree_Y]
 
 
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
@@ -80,9 +94,11 @@ theorem native_terminal_transport_log (data : A.TerminalData B r)
     (j : ℕ) (level : 5≤j) (J e : K[X]) (Jn : J≠0)
     (gPow : A.secondG B=J^(2^j)) (dPow : B.den=e^(2^j))
     (C₄ : EL) (cPow : C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
-    (localRows : TerminalLogPlaceRows data (terminalTransportLogBonus D)) :
+    (localRows : TerminalLogPlaceRows data (terminalTransportLogBonus D))
+    (localRowsTight : TerminalLogTightPlaceRows data (terminalTransportLogTightBonus D)) :
     ∃ root : EL,terminalNormalizedV A B j e C₄=root^(2^(j-4)) := by
   let b : ℤ := (B6407H16Total.nativeExceptional D:ℤ)+7*D.n3-7*((D.n0+D.n1:ℕ):ℤ)
+  let bTight : ℤ := 6*(D.n3:ℤ)-4*(D.n1:ℤ)-6*(D.n0:ℤ)
   have links := native_terminal_high_degrees data bn qn p0 q2 r2 width
   have credit : (terminalCoordinates A B r) 7+7*(terminalCoordinates A B r) 6-
       7*(terminalCoordinates A B r) 5-7*(terminalCoordinates A B r) 4≤(b:ℚ) := by
@@ -91,11 +107,21 @@ theorem native_terminal_transport_log (data : A.TerminalData B r)
     push_cast
     ring_nf
     exact le_rfl
-  have pos := rows.transport_log_degree_positive links b credit
-  exact native_terminal_log_lift data p0 q2 r2 j level J e Jn gPow dPow C₄ cPow
-    (terminalTransportLogBonus D) localRows (terminalTransportLogSites D)
-    (fun x out => terminalTransportLogBonus_zero D x out) b
-    (terminalTransportLogBonus_sum D cap) pos
+  have creditTight : 6*(terminalCoordinates A B r) 6-4*(terminalCoordinates A B r) 5-
+      6*(terminalCoordinates A B r) 4≤(bTight:ℚ) := by
+    change 6*(D.n3:ℚ)-4*(D.n1:ℚ)-6*(D.n0:ℚ)≤(bTight:ℚ)
+    unfold bTight
+    push_cast
+    exact le_rfl
+  rcases rows.transport_log_degree_positive links b bTight credit creditTight with pos|posTight
+  · exact native_terminal_log_lift data p0 q2 r2 j level J e Jn gPow dPow C₄ cPow
+      (terminalTransportLogBonus D) localRows (terminalTransportLogSites D)
+      (fun x out => terminalTransportLogBonus_zero D x out) b
+      (terminalTransportLogBonus_sum D cap) pos
+  · exact native_terminal_log_lift_tight data p0 q2 r2 j level J e Jn gPow dPow C₄ cPow
+      (terminalTransportLogTightBonus D) localRowsTight (terminalTransportLogTightSites D)
+      (fun x out => terminalTransportLogTightBonus_zero D x out) bTight
+      (terminalTransportLogTightBonus_sum D cap) posTight
 
 private theorem nz (f : K[X]) (h : f≠0) : planeMap f≠0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
@@ -172,6 +198,21 @@ private theorem terminal_loss_H_degree_bound {F : Type*} [Field F] [IsAlgClosed 
     terminal_sum_degree y sites hy] at h
   linarith only [h,sum,mass]
 
+private theorem terminal_loss_I_degree_bound {F : Type*} [Field F] [IsAlgClosed F]
+    (g rV det d y : FractionRing F[X]) (sites : Finset F)
+    (hg : terminalSupport g⊆sites) (hr : terminalSupport rV⊆sites)
+    (hdet : terminalSupport det⊆sites) (hd : terminalSupport d⊆sites) (hy : terminalSupport y⊆sites)
+    (w bonus : F→ℤ) (b : ℤ)
+    (sum : (∑ z∈sites,bonus z)≤b) (mass : 2*(∑ x∈sites,w x)≤spatialDegree y)
+    (point : ∀ x∈sites, 9*(ord x g-ord x rV)≤2*ord x det+26*ord x d+8*ord x y+3*w x+bonus x) :
+    18*(spatialDegree g-spatialDegree rV)≤4*spatialDegree det+52*spatialDegree d+19*spatialDegree y+2*b := by
+  have h := Finset.sum_le_sum point
+  simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
+    terminal_sum_degree g sites hg,terminal_sum_degree rV sites hr,
+    terminal_sum_degree det sites hdet,terminal_sum_degree d sites hd,
+    terminal_sum_degree y sites hy] at h
+  linarith only [h,sum,mass]
+
 theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
     (rows : TerminalComparisonRows (terminalCoordinates A B r))
     (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
@@ -197,7 +238,11 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
     (localRowH : ∀ z : L, let m := ord z (ext (planeMap J));
       11*(ord z (ext (planeMap (A.secondG B)))-ord z (ext R))≤
         3*ord z (ext (nativeDeterminantValue p q r))+30*ord z (ext (A.terminalD B))+
-        8*ord z (ext (A.terminalY B))+3*((2^j:ℕ):ℤ)*(m-m%2)+terminalLossHBonus6412 D z) : False := by
+        8*ord z (ext (A.terminalY B))+3*((2^j:ℕ):ℤ)*(m-m%2)+terminalLossHBonus6412 D z)
+    (localRowI : ∀ z : L, let m := ord z (ext (planeMap J));
+      9*(ord z (ext (planeMap (A.secondG B)))-ord z (ext R))≤
+        2*ord z (ext (nativeDeterminantValue p q r))+26*ord z (ext (A.terminalD B))+
+        8*ord z (ext (A.terminalY B))+3*((2^j:ℕ):ℤ)*(m-m%2)+terminalLossIBonus6413 D z) : False := by
   let d := ext (A.terminalD B)
   let c := ext (terminalCost s p q r)
   let yV := ext (A.terminalY B)
@@ -224,6 +269,7 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
   let bF : ℤ := -13*(D.n3:ℤ)+14*D.n1+16*D.n0
   let bG : ℤ := -33*(D.n3:ℤ)+45*D.n1+42*D.n0
   let bH : ℤ := -17*(D.n3:ℤ)+26*D.n1+28*D.n0
+  let bI : ℤ := -24*(D.n3:ℤ)+15*D.n1+23*D.n0
   have sumD : (∑ x∈sites,terminalLossDBonus6410 D x)≤bD :=
     (terminalLossDBonus6410_sum D cap sites thh oh zh).le
   have sumE : (∑ x∈sites,terminalLossEBonus6410 D x)≤bE :=
@@ -234,6 +280,8 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
     (terminalLossGBonus6412_sum D cap sites thh oh zh).le
   have sumH : (∑ x∈sites,terminalLossHBonus6412 D x)≤bH :=
     (terminalLossHBonus6412_sum D cap sites thh oh zh).le
+  have sumI : (∑ x∈sites,terminalLossIBonus6413 D x)≤bI :=
+    (terminalLossIBonus6413_sum D cap sites thh oh zh).le
   let w (x : L) := ((2^j:ℕ):ℤ)*(ord x (ext (planeMap J))-ord x (ext (planeMap J))%2)
   have yDeg : spatialDegree yV=(alphaY (C A.eta) B.num B.den).natDegree := by
     dsimp only [yV]
@@ -254,17 +302,19 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
     bG sumG mass (fun x _ => by dsimp only [w]; simpa only [mul_assoc] using localRowG x)
   have limH := terminal_loss_H_degree_bound gV rV detV d yV sites gh rh deth dh yh w (terminalLossHBonus6412 D)
     bH sumH mass (fun x _ => by dsimp only [w]; simpa only [mul_assoc] using localRowH x)
+  have limI := terminal_loss_I_degree_bound gV rV detV d yV sites gh rh deth dh yh w (terminalLossIBonus6413 D)
+    bI sumI mass (fun x _ => by dsimp only [w]; simpa only [mul_assoc] using localRowI x)
   have un := native_shifted_quotient_nonzero s p0 q r q2 r2
   have cn : terminalCost s p q r≠0 := inv_ne_zero (mul_ne_zero un data.det_ne)
   unfold c d yV at limD
-  unfold gV rV detV d yV at limE limF limG limH
+  unfold gV rV detV d yV at limE limF limG limH limI
   rw [spatialDegree_extend _ _ cn,spatialDegree_extend _ _ data.den_ne,
     spatialDegree_extend _ _ (A.terminalY_ne B)] at limD
   rw [spatialDegree_extend _ _ (nz _ data.secondG_ne),spatialDegree_extend _ _ data.R_ne,
     spatialDegree_extend _ _ data.det_ne,spatialDegree_extend _ _ data.den_ne,
-    spatialDegree_extend _ _ (A.terminalY_ne B)] at limE limF limG limH
+    spatialDegree_extend _ _ (A.terminalY_ne B)] at limE limF limG limH limI
   have links := native_terminal_high_degrees data bn qn p0 q2 r2 width
-  apply rows.transport_loss_degree_contradiction links (spatialDegree R) (spatialDegree (nativeDeterminantValue p q r)) bD bE bF bG bH
+  apply rows.transport_loss_degree_contradiction links (spatialDegree R) (spatialDegree (nativeDeterminantValue p q r)) bD bE bF bG bH bI
   · rfl
   · rfl
   · change (bD:ℚ)≤-126*(D.n3:ℚ)+141*D.n1+152*D.n0
@@ -287,11 +337,15 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
     unfold bH
     push_cast
     exact le_rfl
+  · change (bI:ℚ)≤-24*(D.n3:ℚ)+15*D.n1+23*D.n0
+    unfold bI
+    push_cast
+    exact le_rfl
   · exact limG
   · exact limH
   · exact limF
   · exact limD
   · exact limE
+  · exact limI
 
-#print axioms native_terminal_transport_loss_excluded
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

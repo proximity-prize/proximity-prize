@@ -96,11 +96,11 @@ private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
       ring
 
 theorem native_load {u₀ u₁ : I→K} {q : ℕ} (p : Plan) {f : Model u₀ u₁ q} (pos : 0<p.base)
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) :
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (agreement : 1481948≤Az.card) :
     spatialCap p f <∑ i,if i∈Az then 2*primary p f i else 2*missed p f i := by
   have agree (i : I) : i∈three f ↔ f.k i=3 := by simp [three]
   have root := load Az (three f) (B6407BetaMarked.all_three_fits d)
-    (d.fitSet ▸ d.D.hAz_card) p.base (p.b+p.boost) pos (missed p f)
+    agreement p.base (p.b+p.boost) pos (missed p f)
   unfold spatialCap primary
   simpa only [agree] using root
 

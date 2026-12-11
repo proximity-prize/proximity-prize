@@ -45,5 +45,4 @@ theorem failed_at_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     (low : LowRepresentative d) (failed : Failed f) :
     ¬EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D) := by
   exact fun h => h.elim (B6412H16Total.failed_at_native d low failed.1) (B6412FlatH16Total.failed_at_native d low failed.2)
-#print axioms either_payment_or_failed_with_reserve
 end ProximityPrize.SubmissionBinaryLower.B6410H16Total

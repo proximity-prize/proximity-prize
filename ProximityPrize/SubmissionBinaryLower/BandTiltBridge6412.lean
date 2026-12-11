@@ -31,5 +31,4 @@ theorem affine_of_encoded {q : ℕ} (hq : q=1 ∨ q=2) (wf n₀ n₁ n₃ e tau 
   · change 0<(if q=1 then height2 t n₀ n₁ n₃ e tau else height5 t n₀ n₁ n₃ e tau) at h2
     rcases hq with rfl|rfl <;> simpa [cornerScale,encodedCorner,height2,height5] using h2
 
-#print axioms affine_of_encoded
 end ProximityPrize.SubmissionBinaryLower.B6412TiltCapture

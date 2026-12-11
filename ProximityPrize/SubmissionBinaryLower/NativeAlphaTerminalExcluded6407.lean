@@ -56,8 +56,10 @@ theorem native_terminal_higher_excluded
     · have large5 : 5≤j := by omega
       have log := native_terminal_log_place_rows data p0 bn qn p2 q2 r2 Tn norm width cap primitive
         j large5 J Jn gPow
+      have logTight := native_terminal_log_tight_place_rows data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+        j large5 J Jn gPow
       exact native_terminal_transport_log data degreeRows p0 bn qn q2 r2 width cap
-        j large5 J e Jn gPow dPow C₄ cPow log
+        j large5 J e Jn gPow dPow C₄ cPow log logTight
   obtain ⟨root,ratioPow⟩ := hRoot
   exact native_terminal_transport_loss_excluded data degreeRows p0 bn qn q2 r2 width cap
     j J e Jn en df gPow dPow
@@ -70,6 +72,8 @@ theorem native_terminal_higher_excluded
     (native_terminal_loss_G_6412 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
     (native_terminal_loss_H_6412 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
+    (native_terminal_loss_I_6413 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
 
 

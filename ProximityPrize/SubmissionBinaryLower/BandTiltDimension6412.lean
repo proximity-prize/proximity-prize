@@ -109,7 +109,7 @@ set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 2800000
 
-def affineWeight (t n₀ n₁ E f : ℤ) : ℤ := 7551764479-512*t-640*(n₀+n₁+E)+0*f
+def affineWeight (t n₀ n₁ E f : ℤ) : ℤ := 7551308287-512*t-640*(n₀+n₁+E)+0*f
 
 def sourcePart (q h : ℕ) (W tau : ℤ) : ℤ :=
   let T : ℤ := 72000000*q
@@ -202,7 +202,7 @@ def AffinePassFor {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (tau : �
   AffinePass q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3)
     (exceptionalCount f) (finiteOnes f marks).card tau
 
-private theorem weight_affine (r n₀ n₁ n₃ E f wf : ℕ) (hi : wf≤5519477) (part : n₀+n₁+n₃+r+E=2097152) :
+private theorem weight_affine (r n₀ n₁ n₃ E f wf : ℕ) (hi : wf≤5521685) (part : n₀+n₁+n₃+r+E=2097152) :
     (sourceWeight r n₃ f wf:ℤ)=affineWeight ((wf:ℤ)-5242874) n₀ n₁ E f := by
   rw [weight_int6412 _ _ _ _ hi]
   unfold affineWeight
@@ -259,7 +259,7 @@ private theorem total_linear (W WF : ℤ) (q H h : ℕ)
   rw [ww,tw,rr]
 
 theorem surplus_of_affine {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (wfLo : 5242874≤f.WF) (wfHi : f.WF≤5519477) (height : mixed q f.F≤40*q)
+    (wfLo : 5242874≤f.WF) (wfHi : f.WF≤5521685) (height : mixed q f.F≤40*q)
     (cap : ∀ i,f.k i≤3)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (pass : AffinePassFor f d.natDegree marks) : NativeSurplus f d marks := by
@@ -354,13 +354,13 @@ private theorem localRows3072_896 : rankKerD 3072 896=7348574912 ∧ localMoment
 
 def encodedCorner (q : ℕ) (corner : Fin 3) (t n₀ n₁ n₃ E f tau : ℤ) : ℤ :=
   if q=1 then
-    ![-3246683439382346992+33386409907014*t+317607724390588*n₀+64392253503804*n₁+203408914493188*n₃+14655599040*E-28898847865216*tau,
-      -3226138293580208902+33289985919144*t+317316313129398*n₀+64267554273974*n₁+203579994860688*n₃+23674903040*E-28903036902656*tau,
-      -3239437557143430342+33292990113064*t+317325304668598*n₀+64276545813174*n₁+203579994860688*n₃+32666442240*E-28894644778496*tau] corner
+    ![-3561436027394322160+33386409907014*t+317607724390588*n₀+64392253503804*n₁+203408914493188*n₃+14655599040*E-28898847865216*tau,
+      -3540976627892134150+33289985919144*t+317316313129398*n₀+64267554273974*n₁+203579994860688*n₃+23674903040*E-28903036902656*tau,
+      -3554269482286213830+33292990113064*t+317325304668598*n₀+64276545813174*n₁+203579994860688*n₃+32666442240*E-28894644778496*tau] corner
   else
-    ![-6493366834400659786+66772819350210*t+635215444369526*n₀+128784506113270*n₁+406817826161420*n₃+29311198080*E-57797695329024*tau,
-      -6452276542796383606+66579971374470*t+634632621847146*n₀+128535107653610*n₁+407159986896420*n₃+47349806080*E-57806073403904*tau,
-      -6478875069922826486+66585979762310*t+634650604925546*n₀+128553090732010*n₁+407159986896420*n₃+65332884480*E-57789289155584*tau] corner
+    ![-7122872006052922186+66772819350210*t+635215444369526*n₀+128784506113270*n₁+406817826161420*n₃+29311198080*E-57797695329024*tau,
+      -7081953207048546166+66579971374470*t+634632621847146*n₀+128535107653610*n₁+407159986896420*n₃+47349806080*E-57806073403904*tau,
+      -7108538915836705526+66585979762310*t+634650604925546*n₀+128553090732010*n₁+407159986896420*n₃+65332884480*E-57789289155584*tau] corner
 
 def cornerScale (_q : ℕ) (_corner : Fin 3) : ℤ := 1
 
@@ -396,6 +396,4 @@ theorem corner_scale_pos (q : ℕ) (hq : q=1 ∨ q=2) (corner : Fin 3) :
     0<cornerScale q corner := by
   rcases hq with rfl|rfl <;> fin_cases corner <;> decide +kernel
 
-#print axioms raw_margin_eq_corner
-#print axioms surplus_of_affine
 end ProximityPrize.SubmissionBinaryLower.B6412TiltCapture

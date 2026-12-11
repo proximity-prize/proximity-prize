@@ -17,15 +17,15 @@ set_option maxHeartbeats 2500000
 
 theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (height : mixed q f.F≤40*q)
-    (lo : 5454043≤f.WF) (hi : f.WF≤5519477) (geom : Geometry f)
+    (lo : 5440001≤f.WF) (hi : f.WF≤5521685) (geom : Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (failUpper : ¬∀ up : Bool, 0<B6410Band1b.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤26999) :
-    FamilyPayment u₀ u₁ q S P Az (115000000000000000*q) ∨
+    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤28999) :
+    FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) ∨
     ∃ z∈S, ∃ d : NativeAt f z (P z) (Az z), ∃ s : KerD45Syzygy d.D, ∃ den : K[X][X],
       (Az z).card<1483000 ∧ s.P0≠0 ∧ IsReduced ((f.F.coeff 1).coeff 4) den ∧
       (denominator (d.D.gj 2)).natDegree=den.natDegree := by
@@ -56,7 +56,7 @@ theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
         hz (d z hz) den red eq s zero)
     · exact Or.inr ⟨z,hz,d z hz,s,den,small,zero,red,eq⟩
   · left
-    have ticketH : SliceTicket u₀ u₁ q H P Az (1000000000000000*q) := by
+    have ticketH : SliceTicket u₀ u₁ q H P Az (2000000000000000*q) := by
       apply B6411HighFitPrice.ticket hq H P Az
       · intro z hz; have v:= d z (Finset.mem_filter.mp hz).1
         rw [←v.message]; exact v.D.hPdeg
@@ -74,7 +74,7 @@ theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
         exact van z hz (fun h => fresh (Finset.mem_union_left _ h)) esc
       · rcases hq with rfl|rfl <;> decide +kernel
     let parts (i : Fin 2) := if i=0 then H else L'
-    let cost (i : Fin 2) := if i=0 then 1000000000000000*q else 1000000000000*q
+    let cost (i : Fin 2) := if i=0 then 2000000000000000*q else 1000000000000*q
     refine ⟨E,2,parts,cost,?_,?_,?_,?_⟩
     · intro i; fin_cases i
       · exact Finset.filter_subset _ _
@@ -91,5 +91,4 @@ theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       · exact ticketL
     · have card : E.card≤EQ.card+ED.card := Finset.card_union_le _ _
       simp [Fin.sum_univ_two,cost]; omega
-#print axioms residue
 end ProximityPrize.SubmissionBinaryLower.B6411RemainingBand

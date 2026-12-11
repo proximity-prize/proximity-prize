@@ -61,5 +61,4 @@ theorem scalar_of_native_payment {u : I → K} {F₀ : ContactPoly K}
     (fun P hP z hz => hinv P hP z (Finset.mem_sdiff.mp hz).1) Az paid
   omega
 
-#print axioms scalar_of_native_payment
 end ProximityPrize.SubmissionBinaryLower.B6412JointBandScalar

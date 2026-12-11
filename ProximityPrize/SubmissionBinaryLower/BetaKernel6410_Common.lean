@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.MarkedThirdFamily6412
+import ProximityPrize.SubmissionBinaryLower.MarkedThirdFamilyB6413
 import ProximityPrize.SubmissionBinaryLower.BetaKernelSparseCore6410
 import ProximityPrize.SubmissionBinaryLower.BetaKernelJ0Scalar
 set_option Elab.async false
@@ -48,6 +49,37 @@ theorem deriv_int {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed
   push_cast [Nat.cast_sub w] at hZ
   unfold j0Weight; omega
 
+theorem j0_native_tax_tight {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
+    {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
+    (low : LowRepresentative d) (geom : B6407SmallGateOrdinary.Geometry f)
+    (S : KerD45Syzygy d.D) (hP0 : S.P0 = 0) (middle : d.D.gj 1 ≠ 0) :
+    let D := d.D
+    27 * (J0Ledger.taxDegree D : ℤ) ≤ -3984642 + 18 * j0Weight D + 7 * (D.gj 2).natDegree +
+      42 * D.n0 + 16 * D.n1 - 16 * D.n3 + 16 * J0Ledger.exceptionalCount D + 16 * J0Ledger.finiteOneCount D := by
+  dsimp only
+  obtain ⟨highGate, planeGate⟩ := native_representative_beta_gates d low geom
+  have e := native_zero_P0_global_odd_bound S hP0 middle low.orderCap (fun i _ => d.primitiveFibre i) highGate planeGate
+  rw [sum_nativeOddSite_base d.D low.orderCap, sum_nativeOddSite_allowance d.D low.orderCap] at e
+  have r := d.D.natDegree_ResY_le
+  have n := d.D.n_sum_eq_N
+  have lo := d.D.hWF_lo
+  have sx : d.D.W_F - wY + 1 - B6407P0Profile.fitLoad d.D ≤ (G_val d.D.W_F d.D.k d.D.Az - ((d.D.Az.filter fun i => d.D.k i = 0).card : ℤ)).toNat :=
+    B6407P0Profile.fit_slack_le_signed_gap d.D
+  have gy : (G_val d.D.W_F d.D.k d.D.Az - ((d.D.Az.filter fun i => d.D.k i = 0).card : ℤ)).toNat ≤ 20971 := by
+    have hi := low.gapHi
+    change G_val d.D.W_F d.D.k d.D.Az ≤ 20971 at hi
+    omega
+  have ex : (nativeExceptionalTwoSites d.D).card = J0Ledger.exceptionalCount d.D := by
+    rw [nativeExceptionalTwoSites_fibre]; rfl
+  change d.D.ResY.natDegree ≤ 9 * d.D.W_F - 26214375 + 5 at r
+  change d.D.n0 + d.D.n1 + d.D.n2 + d.D.n3 = 2097152 at n
+  change 5242875 ≤ d.D.W_F + 1 at lo
+  rw [ex] at e
+  change 27 * (J0Ledger.taxDegree d.D : ℤ) ≤ _ at e
+  simp only [show wY = 1048575 from rfl] at e sx ⊢
+  unfold j0Weight J0Ledger.finiteOneCount
+  omega
+
 theorem longPass_to_native {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (low : LowRepresentative d) (tau : ℕ)
@@ -64,22 +96,38 @@ theorem longPass_to_native {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ 
   rw [d.weight, c0, c1, c3, ← ex, ff]
   exact unpaid
 
+theorem longPassB_to_native {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
+    {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
+    (low : LowRepresentative d) (tau : ℕ)
+    (unpaid : ¬B6413ThirdMarkedB.Long.AffinePassFor f tau true) :
+    ¬B6413ThirdMarkedB.Long.AffinePass seed (j0Weight d.D) d.D.n0 d.D.n1 d.D.n3
+      (J0Ledger.exceptionalCount d.D) (J0Ledger.finiteOneCount d.D) tau := by
+  have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
+  obtain ⟨c0, c1, _, c3⟩ := same_counts d cap
+  have ex := B6407H16Total.exceptional_eq_native d
+  have ff := congrArg Finset.card (native_representative_marker_sites d).1
+  change J0Ledger.finiteOneCount d.D = (B6407BetaMarked.finiteOnes f true).card at ff
+  change B6407H16Total.exceptionalCount f = J0Ledger.exceptionalCount d.D at ex
+  unfold j0Weight
+  rw [d.weight, c0, c1, c3, ← ex, ff]
+  exact unpaid
+
 /-! ### Common row-satisfaction helpers -/
 
 theorem row_al {x : ℕ → ℚ} {k0 k1 k2 : ℕ} {n3 f1 ex : ℕ}
     (h0 : x 0 = 1) (hn3 : x k0 = n3) (hf1 : x k1 = f1) (hex : x k2 = ex)
-    (hal : f1 + 2 * ex + 6 * n3 ≤ 95643) :
-    (BetaKernel6410.Row.mk [(0, -95643), (k0, 6), (k1, 1), (k2, 2)] false).Holds x := by
-  have hq : (f1 : ℚ) + 2 * ex + 6 * n3 ≤ 95643 := by exact_mod_cast hal
+    (hal : f1 + 2 * ex + 6 * n3 ≤ 103515) :
+    (BetaKernel6410.Row.mk [(0, -103515), (k0, 6), (k1, 1), (k2, 2)] false).Holds x := by
+  have hq : (f1 : ℚ) + 2 * ex + 6 * n3 ≤ 103515 := by exact_mod_cast hal
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, hn3, hf1, hex]
   norm_num; linarith only [hq]
 
 theorem row_tan10 {x : ℕ → ℚ} {k0 k1 : ℕ} {n0 n1 f1 : ℤ}
     (h0 : x 0 = 1) (h10 : x 10 = (n0 : ℚ) + n1) (hn0 : x k0 = n0) (hf1 : x k1 = f1)
-    (hta : 6 * n0 + 3 * (n1 - f1) ≤ 34547) :
-    (BetaKernel6410.Row.mk [(0, -34547), (10, 3), (k0, 3), (k1, -3)] false).Holds x := by
-  have hq : 6 * (n0 : ℚ) + 3 * ((n1 : ℚ) - f1) ≤ 34547 := by exact_mod_cast hta
+    (hta : 6 * n0 + 3 * (n1 - f1) ≤ 37301) :
+    (BetaKernel6410.Row.mk [(0, -37301), (10, 3), (k0, 3), (k1, -3)] false).Holds x := by
+  have hq : 6 * (n0 : ℚ) + 3 * ((n1 : ℚ) - f1) ≤ 37301 := by exact_mod_cast hta
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, h10, hn0, hf1]
   norm_num; linarith only [hq]
@@ -87,11 +135,23 @@ theorem row_tan10 {x : ℕ → ℚ} {k0 k1 : ℕ} {n0 n1 f1 : ℤ}
 theorem row_card {x : ℕ → ℚ} {k0 k1 k2 k3 : ℕ} {a0 a1 a2 a3 : ℕ}
     (h0 : x 0 = 1) (ha0 : x k0 = (a0 : ℚ) / 2097152) (ha1 : x k1 = (a1 : ℚ) / 2097152)
     (ha2 : x k2 = (a2 : ℚ) / 2097152) (ha3 : x k3 = (a3 : ℚ) / 2097152)
-    (hcard : 1481948 ≤ a0 + a1 + a2 + a3) :
-    (BetaKernel6410.Row.mk [(0, 370487), (k0, -524288), (k1, -524288), (k2, -524288), (k3, -524288)] false).Holds x := by
-  have hq : (1481948 : ℚ) ≤ a0 + a1 + a2 + a3 := by exact_mod_cast hcard
+    (hcard : 1481867 ≤ a0 + a1 + a2 + a3) :
+    (BetaKernel6410.Row.mk [(0, 1481867), (k0, -2097152), (k1, -2097152), (k2, -2097152), (k3, -2097152)] false).Holds x := by
+  have hq : (1481867 : ℚ) ≤ a0 + a1 + a2 + a3 := by exact_mod_cast hcard
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, ha0, ha1, ha2, ha3]
+  norm_num; linarith only [hq]
+
+theorem row_taxCap_7x2 {x : ℕ → ℚ} {t g2 n0 n1 n3 E f tau : ℤ}
+    (h0 : x 0 = 1) (ht : x 1 = t) (hg2 : x 2 = g2)
+    (hn0 : x 489 = n0) (hn3 : x 490 = n3) (hf : x 491 = f) (hE : x 492 = E)
+    (hn1 : x 495 = n1) (htau : x 498 = tau)
+    (htax : 27 * tau ≤ -3984642 + 18 * t + 7 * g2 + 42 * n0 + 16 * n1 - 16 * n3 + 16 * E + 16 * f) :
+    (BetaKernel6410.Row.mk [(0, 3984642), (1, -18), (2, -7), (489, -42), (490, 16), (491, -16), (492, -16), (495, -16), (498, 27)] false).Holds x := by
+  have hq : 27 * (tau : ℚ) ≤ -3984642 + 18 * t + 7 * g2 + 42 * n0 + 16 * n1 - 16 * n3 + 16 * E + 16 * f := by
+    exact_mod_cast htax
+  simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, h0, ht, hg2, hn0, hn3, hf, hE, hn1, htau]
   norm_num; linarith only [hq]
 
 theorem row_bm {x : ℕ → ℚ} {kn0 kn3 kE kn1 ktau : ℕ}
@@ -101,18 +161,42 @@ theorem row_bm {x : ℕ → ℚ} {kn0 kn3 kE kn1 ktau : ℕ}
     (hE : x kE = E) (hn1 : x kn1 = n1) (htau : x ktau = tau)
     (ht0 : 0 ≤ t) (hn00 : 0 ≤ n0) (hn10 : 0 ≤ n1) (hn30 : 0 ≤ n3)
     (hE0 : 0 ≤ E) (hf0 : 0 ≤ f) (htau0 : 0 ≤ tau)
-    (htan : 6 * n0 + 3 * (n1 - f) ≤ 34547)
-    (halp : f + 2 * E + 6 * n3 ≤ 95643)
+    (htan : 6 * n0 + 3 * (n1 - f) ≤ 37301)
+    (halp : f + 2 * E + 6 * n3 ≤ 103515)
     (hder : 3 * t + 4 * (n0 + n1) ≤ 1048575)
     (htax : 27 * tau ≤ -3984642 + 25 * t + 42 * n0 + 16 * n1 - 16 * n3 + 16 * E + 16 * f)
     (hsub : f ≤ n1) (hfail : ¬B6412ThirdMarked.Long.AffinePass seed t n0 n1 n3 E f tau) :
-    (BetaKernel6410.Row.mk [(0, -250570448644275), (1, 1000000000), (kn0, 2043922042),
-      (kn1, 1021697420), (kn3, -1015315087), (kE, 3513), (ktau, -143862437)] false).Holds x := by
+    (BetaKernel6410.Row.mk [(0, -250923615364803), (1, 1000000000), (kn0, 2045245730),
+      (kn3, -1016321762), (kE, 3735), (kn1, 1022362472), (ktau, -144281995)] false).Holds x := by
   have hi := B6412ThirdMarked.Long.conservative_of_failure_polytope seed hq
     ht0 hn00 hn10 hn30 hE0 hf0 htau0 hsub htan halp hder htax hfail
   simp only [zero_mul, add_zero] at hi
-  have hr : ((-250570448644275 + 1000000000 * t + 2043922042 * n0 + 1021697420 * n1 - 1015315087 * n3 +
-      3513 * E - 143862437 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
+  have hr : ((-250923615364803 + 1000000000 * t + 2045245730 * n0 + 1022362472 * n1 - 1016321762 * n3 +
+      3735 * E - 144281995 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
+  push_cast at hr
+  simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, h0, ht, hn0, hn3, hE, hn1, htau]
+  norm_num; linarith only [hr]
+
+theorem row_bm_B {x : ℕ → ℚ} {kn0 kn3 kE kn1 ktau : ℕ}
+    {seed : ℕ} (hq : seed = 1 ∨ seed = 2)
+    {t n0 n1 n3 E f tau : ℤ}
+    (h0 : x 0 = 1) (ht : x 1 = t) (hn0 : x kn0 = n0) (hn3 : x kn3 = n3)
+    (hE : x kE = E) (hn1 : x kn1 = n1) (htau : x ktau = tau)
+    (ht0 : 0 ≤ t) (hn00 : 0 ≤ n0) (hn10 : 0 ≤ n1) (hn30 : 0 ≤ n3)
+    (hE0 : 0 ≤ E) (hf0 : 0 ≤ f) (htau0 : 0 ≤ tau)
+    (htan : 6 * n0 + 3 * (n1 - f) ≤ 37301)
+    (halp : f + 2 * E + 6 * n3 ≤ 103515)
+    (hder : 3 * t + 4 * (n0 + n1) ≤ 1048575)
+    (htax : 27 * tau ≤ -3984642 + 25 * t + 42 * n0 + 16 * n1 - 16 * n3 + 16 * E + 16 * f)
+    (hsub : f ≤ n1) (hfail : ¬B6413ThirdMarkedB.Long.AffinePass seed t n0 n1 n3 E f tau) :
+    (BetaKernel6410.Row.mk [(0, -253154557071080), (1, 1000000000), (kn0, 2207165965),
+      (kn3, -1089177830), (kE, 2910), (kn1, 1103315222), (ktau, -121184478)] false).Holds x := by
+  have hi := B6413ThirdMarkedB.Long.conservative_of_failure_polytope seed hq
+    ht0 hn00 hn10 hn30 hE0 hf0 htau0 hsub htan halp hder htax hfail
+  simp only [zero_mul, add_zero] at hi
+  have hr : ((-253154557071080 + 1000000000 * t + 2207165965 * n0 + 1103315222 * n1 - 1089177830 * n3 +
+      2910 * E - 121184478 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
   push_cast at hr
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, ht, hn0, hn3, hE, hn1, htau]
@@ -152,9 +236,24 @@ theorem row_le_int_rev {x : ℕ → ℚ} {k1 k2 : ℕ} {a b : ℤ}
     List.map, List.sum_cons, List.sum_nil, h1, h2]
   norm_num; exact hle
 
+theorem row_le_int_fwd {x : ℕ → ℚ} {k1 k2 : ℕ} {a b : ℤ}
+    (h1 : x k1 = a) (h2 : x k2 = b) (hle : a ≤ b) :
+    (BetaKernel6410.Row.mk [(k1, 1), (k2, -1)] false).Holds x := by
+  simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, h1, h2]
+  norm_num; exact hle
+
 theorem row_eq_scale {x : ℕ → ℚ} {k1 k2 : ℕ} {c a b : ℤ}
     (h1 : x k1 = a) (h2 : x k2 = b) (heq : b = c * a) :
     (BetaKernel6410.Row.mk [(k1, -c), (k2, 1)] true).Holds x := by
+  have hq : (b : ℚ) = (c : ℚ) * a := by exact_mod_cast heq
+  simp only [BetaKernel6410.Row.Holds, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, h1, h2]
+  push_cast; norm_num; linarith only [hq]
+
+theorem row_eq_scale_rev {x : ℕ → ℚ} {k1 k2 : ℕ} {c a b : ℤ}
+    (h1 : x k1 = b) (h2 : x k2 = a) (heq : b = c * a) :
+    (BetaKernel6410.Row.mk [(k1, 1), (k2, -c)] true).Holds x := by
   have hq : (b : ℚ) = (c : ℚ) * a := by exact_mod_cast heq
   simp only [BetaKernel6410.Row.Holds, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h1, h2]
@@ -168,6 +267,40 @@ theorem row_5m {x : ℕ → ℚ} {kn ku ka kmid km : ℕ} {c n u a mid m : ℤ}
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, hn, hu, ha, hmid, hm]
   push_cast; norm_num; linarith only [hq]
+
+theorem row_e5m {x : ℕ → ℚ} {ku ka kmid km : ℕ} {u a mid m : ℤ}
+    (hu : x ku = u) (ha : x ka = a) (hmid : x kmid = mid) (hm : x km = m)
+    (hle : 5 * m ≤ a + mid + 8 * u) :
+    (BetaKernel6410.Row.mk [(ku, -8), (ka, -1), (kmid, -1), (km, 5)] false).Holds x := by
+  have hq : 5 * (m : ℚ) ≤ a + mid + 8 * u := by exact_mod_cast hle
+  simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, hu, ha, hmid, hm]
+  push_cast; norm_num; linarith only [hq]
+
+theorem row_det0 {x : ℕ → ℚ} {ka krho : ℕ} {a rho : ℤ}
+    (ha : x ka = a) (hrho : x krho = rho) (hle : 0 ≤ a + 2 * rho) :
+    (BetaKernel6410.Row.mk [(ka, -1), (krho, -2)] false).Holds x := by
+  have hq : (0 : ℚ) ≤ a + 2 * rho := by exact_mod_cast hle
+  simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, ha, hrho]
+  norm_num; linarith only [hq]
+
+theorem row_pl0 {x : ℕ → ℚ} {kn ka km krho : ℕ} {n a m rho : ℤ}
+    (hn : x kn = n) (ha : x ka = a) (hm : x km = m) (hrho : x krho = rho)
+    (hle : m ≤ 2 * a + 4 * rho - n) :
+    (BetaKernel6410.Row.mk [(kn, 1), (ka, -2), (km, 1), (krho, -4)] false).Holds x := by
+  have hq : (m : ℚ) ≤ 2 * a + 4 * rho - n := by exact_mod_cast hle
+  simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, hn, ha, hm, hrho]
+  norm_num; linarith only [hq]
+
+theorem row_g52_0 {x : ℕ → ℚ} {ka krho : ℕ} {a rho : ℤ}
+    (ha : x ka = a) (hrho : x krho = rho) (hle : 0 ≤ a + 4 * rho) :
+    (BetaKernel6410.Row.mk [(ka, -1), (krho, -4)] false).Holds x := by
+  have hq : (0 : ℚ) ≤ a + 4 * rho := by exact_mod_cast hle
+  simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, ha, hrho]
+  norm_num; linarith only [hq]
 
 theorem row_4m_cap {x : ℕ → ℚ} {kn ka km : ℕ} {n a m : ℤ}
     (hn : x kn = n) (ha : x ka = a) (hm : x km = m)

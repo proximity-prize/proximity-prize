@@ -93,5 +93,4 @@ theorem exterior_positive6412 (tag : Bool) (q H h : ℕ) (hq : q=1 ∨ q=2) (hi 
     omega
 
 
-#print axioms nativeRows_pass6412
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

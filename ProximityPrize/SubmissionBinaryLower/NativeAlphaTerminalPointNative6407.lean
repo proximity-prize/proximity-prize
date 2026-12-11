@@ -267,6 +267,7 @@ structure TerminalPointRows (kind : TerminalSiteKind) (n : TerminalPointNumbers)
   zero_resultant : kind=.zero → 0≤11+n.leading+n.finalSource+4*n.resultantDirection
   three_resultant : kind=.three → 29≤11+n.leading+n.finalSource+4*n.resultantDirection
   one_resultant : kind=.one → 1≤11+n.leading+n.finalSource+4*n.resultantDirection
+  three_effective_pole_cap : kind=.three → n.effectivePole+4≤2*n.wronskianOrder
 
 noncomputable def NativeAlphaData.TerminalData.pointNumbers
     {D : KerD45Data} {s : KerD45Syzygy D}
@@ -347,7 +348,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
     ∃ m, TerminalPointRows kind (data.pointNumbers x m) := by
   obtain ⟨y,e,m,site,me,aReg,bh,ol,factor,qOrd,m0,mθ,kC,uC,vO,pos,cO,zB,yB,oB,
     polar,polarLower,payer,wL,tL,nodes⟩ :=
-    native_alpha_terminal_plane_orders A B p0 bn qn r p2 q2 r2 data.R_ne Tn data norm width cap primitive x
+    native_alpha_terminal_plane_orders_credit A B p0 bn qn r p2 q2 r2 data.R_ne Tn data norm width cap primitive x
   let n := data.pointNumbers x m
   obtain ⟨me',allow,three⟩ := atSite.site_values
   have en : e=kind.isNode := me.symm.trans me'
@@ -462,7 +463,9 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
     cross_nonneg := A.cross_order_nonnegative bn x Pn
     cross_polynomial_nonneg := cross0
     effective_pole_nonneg := m0
-    effective_pole_cap := mθ
+    effective_pole_cap := by
+      change n.effectivePole+4*alphaThreeCredit D x≤2*n.wronskianOrder at mθ
+      linarith only [mθ, third0]
     first_source_simple := yB
     second_source_simple := zB
     first_factor := ?_
@@ -503,6 +506,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
     zero_resultant := ?_
     three_resultant := ?_
     one_resultant := ?_
+    three_effective_pole_cap := ?_
   }⟩
   · rw [allow] at bh
     simpa only [n,NativeAlphaData.TerminalData.pointNumbers,me'] using bh
@@ -591,6 +595,15 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
     | one j jx th =>
       have u := terminal_resultant_lower (D:=D) j x jx
       rwa [th] at u
+  · intro h
+    subst kind
+    cases atSite with
+    | three j jx th =>
+      have tc : alphaThreeCredit D x=1 := by
+        rw [alphaThreeCredit_at D j x jx, if_pos th]
+      change n.effectivePole+4*alphaThreeCredit D x≤2*n.wronskianOrder at mθ
+      rw [tc] at mθ
+      linarith only [mθ]
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

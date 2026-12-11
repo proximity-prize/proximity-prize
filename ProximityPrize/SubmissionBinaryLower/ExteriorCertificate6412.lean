@@ -55,5 +55,4 @@ theorem concrete_exterior_certificate6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q=
     window.height.le.trans (by simpa only [Nat.mul_comm 40 q] using Nat.mul_le_mul_left q (by decide : 40≤plan6412.seed))
   have wf : wY-1≤f.WF := (by decide : wY-1≤5242874).trans window.lower
   exact model_exterior_capture_r0641112 plan6412 rfl f mid d red (by decide) seed (by decide) wf rho pn away jetFactor rank
-#print axioms concrete_exterior_certificate6412
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

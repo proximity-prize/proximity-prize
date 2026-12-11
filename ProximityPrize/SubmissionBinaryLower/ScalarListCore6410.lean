@@ -26,7 +26,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-/-! ### Part 1: Degree/height extraction from `SliceTicket` at `q = 1`, `A = 1481948` -/
+/-! ### Part 1: Degree/height extraction from `SliceTicket` at `q = 1`, `A = 1481867` -/
 
 theorem arklibBoundPowQ_one_ge {deg height : ℕ} (hdeg : 1 ≤ deg) :
     ((1048576 * deg : ℕ) : ℚ) ≤ arklibBoundPowQ 1 deg height := by
@@ -95,7 +95,7 @@ private theorem ticket_scalar_bounds {u₀ u₁ : I → K} {S : Finset K}
       exact ⟨Q, deg, height, nonzero, hdeg, hseed, hcap, hH, hD⟩
     · simp only [Binary6407NativeCaps.allowance, ite_eq_right hp64, decide_eq_true_eq] at chk
       rcases chk with ⟨hdeg1, hprice⟩
-      set den : ℕ := 1481948 - 1048575
+      set den : ℕ := 1481867 - 1048575
       have hden_pos : 0 < den := by decide
       have hH : height ≤ budget := by
         have h1 : 1 ≤ 2 * deg - 1 := by omega
@@ -320,7 +320,7 @@ theorem exists_disjoint_blocks {α : Type*} [DecidableEq α] [Nonempty α]
     exact ⟨fun _ => ∅, fun _ => Classical.arbitrary _, fun _ h => (Finset.notMem_empty _ h).elim,
       fun _ h => (Finset.notMem_empty _ h).elim⟩
 
-/-! ### Part 2: Degree-zero quotient surplus (`T1` & `T2/T3` ordinary) at `A = 1481948` -/
+/-! ### Part 2: Degree-zero quotient surplus (`T1` & `T2/T3` ordinary) at `A = 1481867` -/
 
 theorem card_le_of_degZ_zero_surplus_6410 (u : I → K)
     {d m s W_F cHiNum cHiDen δNum δDen : ℕ}
@@ -442,11 +442,11 @@ theorem card_le_of_degZ_zero_surplus_6410 (u : I → K)
     · omega
     · have h1 := arklibBoundPowQ_one_ge
         (deg := B6410PointSurplus.resultantDegree d m s cHiNum cHiDen)
-        (height := d * B6410PointSurplus.auxiliaryHeight d m s cHiNum cHiDen δNum δDen 1 + s * 198) hpos
+        (height := d * B6410PointSurplus.auxiliaryHeight d m s cHiNum cHiDen δNum δDen 1 + s * 201) hpos
       have heq : arklibBoundPowQ 1 (B6410PointSurplus.resultantDegree d m s cHiNum cHiDen)
-          (d * B6410PointSurplus.auxiliaryHeight d m s cHiNum cHiDen δNum δDen 1 + s * 198) =
+          (d * B6410PointSurplus.auxiliaryHeight d m s cHiNum cHiDen δNum δDen 1 + s * 201) =
           B6410ArkLib.arklibBoundPowQ 1 (B6410PointSurplus.resultantDegree d m s cHiNum cHiDen)
-            (d * B6410PointSurplus.auxiliaryHeight d m s cHiNum cHiDen δNum δDen 1 + s * 198) := rfl
+            (d * B6410PointSurplus.auxiliaryHeight d m s cHiNum cHiDen δNum δDen 1 + s * 201) := rfl
       rw [heq] at h1
       have h2 : ((1048576 * B6410PointSurplus.resultantDegree d m s cHiNum cHiDen : ℕ) : ℚ) ≤
           (B6410PointSurplus.priceLimit d : ℚ) :=
@@ -464,7 +464,7 @@ theorem card_le_of_degZ_zero_surplus_6410 (u : I → K)
         simpa [Fpoly, fc] using B6401PointSurplus.evalZContact_sum_kerD fc z
       rw [heq]; exact (hT P hP).2.2
     have hGz : evalContact (evalZContact G z) P = 0 := by
-      refine hGvan A (by unfold W A; have h1 : 1 ≤ 2 * 1481948 * m := Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm); omega)
+      refine hGvan A (by unfold W A; have h1 : 1 ≤ 2 * 1481867 * m := Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm); omega)
         z P (hT P hP).1 (fits u P) (hT P hP).2.1 (fun i hi => by simpa [fits] using (Finset.mem_filter.mp hi).2) hFP
     exact triEval_resultant_eq_zero Fpoly G d s hFdeg.le hGdeg (by omega) z P hFP hGz
   exact (B6402ScalarEquation.count Φ hΦne 0 hHZ ∅ hroom T hvan).trans (hB.trans hdeg_cap)

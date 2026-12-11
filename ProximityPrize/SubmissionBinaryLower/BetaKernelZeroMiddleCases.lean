@@ -10,10 +10,10 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 4000000
 
 def PriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
-  ((-23898514873506814063652 : ℚ) + 4330922814895838 * wf + 11926129281111996 * n0 + 5962028001004356 * n1 - 3794857713416986 * n3 + 4708424560 * E ≤ 0) ∨
-  ((-23898481795206195495738 : ℚ) + 4330922377470696 * wf + 11926132470788754 * n0 + 5962031793057234 * n1 - 3794681763687052 * n3 + 9102643680 * E ≤ 0) ∨
-  ((-47797029723115069645270 : ℚ) + 8661845625460734 * wf + 23852258550297830 * n0 + 11924055996046670 * n1 - 7589715423039108 * n3 + 9416849120 * E ≤ 0) ∨
-  ((-47796963566513832509442 : ℚ) + 8661844750610450 * wf + 23852264929651346 * n0 + 11924063580152426 * n1 - 7589363523579240 * n3 + 18205287360 * E ≤ 0)
+  ((-23903704849273291081652 : ℚ) + 4330922814895838 * wf + 11926129281111996 * n0 + 5962028001004356 * n1 - 3794857713416986 * n3 + 4708424560 * E ≤ 0) ∨
+  ((-23903671983561291525738 : ℚ) + 4330922377470696 * wf + 11926132470788754 * n0 + 5962031793057234 * n1 - 3794681763687052 * n3 + 9102643680 * E ≤ 0) ∨
+  ((-47807409674642833687270 : ℚ) + 8661845625460734 * wf + 23852258550297830 * n0 + 11924055996046670 * n1 - 7589715423039108 * n3 + 9416849120 * E ≤ 0) ∨
+  ((-47807343943218834575442 : ℚ) + 8661844750610450 * wf + 23852264929651346 * n0 + 11924063580152426 * n1 - 7589363523579240 * n3 + 18205287360 * E ≤ 0)
 
 private lemma phys_whi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
@@ -62,8 +62,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 47821 := by
-  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 47821 := by exact_mod_cast native_charge d window low
+    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 51757 := by
+  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 51757 := by exact_mod_cast native_charge d window low
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -71,8 +71,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
 private lemma phys_n3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (2097152 : ℚ) * w.point 3 ≤ 15940 := by
-  have h : (d.D.n3 : ℚ) ≤ 15940 := by exact_mod_cast low.n3Cap
+    (2097152 : ℚ) * w.point 3 ≤ 17252 := by
+  have h : (d.D.n3 : ℚ) ≤ 17252 := by exact_mod_cast low.n3Cap
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -1623,10 +1623,10 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
   rcases fail with hfail | hfail | hfail | hfail
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
+  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
+  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
+  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
+  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
 
 private def p_22_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
 private theorem c_22_0 : checkPick (rows true true 4) p_22_0 (1, 1) = true := by decide +kernel

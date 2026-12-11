@@ -20,23 +20,23 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private abbrev wideWeight : ℕ := 12705947201
+private abbrev wideWeight : ℕ := 12706248401
 private def wideWitness (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,109,1457302657,558,1079,432294,1101692722,1457351126,0,0⟩ else ⟨true,109,1457302657,558,1079,432294,1101692722,2914702252,0,0⟩
+  if q=1 then ⟨true,108,2032979149,400,1069,432223,1101868634,2033027619,0,0⟩ else ⟨true,108,2032979149,400,1069,432223,1101868634,4066055238,0,0⟩
 private theorem widePrice (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance base priceDegree wideWeight priceGap q (priceSeed q)
       (priceBudget q) (wideWitness q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem wideCleaned {W WF nReg nThree nFinite : ℕ}
-    (wf : WF≤5540540) (three : nThree≤15940) (finite : nFinite≤81319)
+    (wf : WF≤5540540) (three : nThree≤17252) (finite : nFinite≤81319)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)) :
     W≤wideWeight := by
   have raw' := raw.trans (Nat.add_le_add_left
     (Nat.mul_le_mul_left slopeCap (Nat.sub_le_sub_right wf 1048574))
     (sourceWeight nReg nThree nFinite))
-  have pos : 1≤2*(base*1481948+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
-    exact (by decide : 1≤2*(base*1481948)).trans
+  have pos : 1≤2*(base*1481867+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
+    exact (by decide : 1≤2*(base*1481867)).trans
       (Nat.mul_le_mul_left _ ((Nat.le_add_right ..).trans (Nat.le_add_right ..)))
   unfold sourceWeight at raw'
   zify [pos] at raw' three finite ⊢
@@ -56,7 +56,7 @@ private theorem wide_card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ 
 theorem payment_of_native_surplus_wide6412 {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5540540) (n3 : (three f).card ≤ 15940)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5540540) (n3 : (three f).card ≤ 17252)
     (nFinite : (finiteOnes f marks).card ≤ 81319)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
@@ -82,7 +82,7 @@ theorem payment_of_native_surplus_wide6412 {u₀ u₁ : I→K} {q : ℕ} {marks 
       exact d.D.hFvan
     have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
       rw [B6407HybridP64.eval_linePow,←d.fitSet,d.fullFits,d.message,d.received]
-    have many : 1481948 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
+    have many : 1481867 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
     exact root z he (P z) (Az z) pd onF fit (fit_load (marks:=marks) d many)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
@@ -108,5 +108,4 @@ theorem payment_of_native_surplus_wide6412 {u₀ u₁ : I→K} {q : ℕ} {marks 
     · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,zz⟩⟩)
   · rw [Fin.sum_univ_one]
     exact (Nat.add_le_add_right (loss.trans (Nat.mul_le_mul (wide_card_regular f) ht)) _).trans (wide_reserved_room f)
-#print axioms payment_of_native_surplus_wide6412
 end ProximityPrize.SubmissionBinaryLower.B6411BandCollarShear

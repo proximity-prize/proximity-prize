@@ -70,7 +70,7 @@ theorem native_alpha_terminal_shifted_slope_eq {D : KerD45Data} (s : KerD45Syzyg
   simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
   exact (quartic_translate_unchanged _ _ _ _ _).symm
 
-theorem native_alpha_terminal_plane_orders {D : KerD45Data} {s : KerD45Syzygy D}
+theorem native_alpha_terminal_plane_orders_credit {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
@@ -102,7 +102,7 @@ theorem native_alpha_terminal_plane_orders {D : KerD45Data} {s : KerD45Syzygy D}
       ((e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)) ∧
       ord x (ext (planeMap Ndom))=e ∧
       0≤a ∧ -i≤h ∧ -i≤o ∧ a+h=2*o+y₁ ∧ θ=o+2*g ∧
-      0≤m ∧ m≤2*θ ∧ 2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤k ∧
+      0≤m ∧ m+4*alphaThreeCredit D x≤2*θ ∧ 2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤k ∧
       loss≤max 0 (2*m-θ)+2*i ∧
       (V=0 ∨ e-i-m≤ord x V) ∧ (0<m→V≠0 ∧ ord x V=e-i-m) ∧
       (cY=0 ∨ 3*(e-i)≤ord x cY) ∧
@@ -196,7 +196,7 @@ theorem native_alpha_terminal_plane_orders {D : KerD45Data} {s : KerD45Syzygy D}
     have h := rootMultiplicity_le_one_of_separable (sep.map (f:=jK)) x
     omega
   obtain ⟨y,e,m,site,me,bh,m0,mθ,kC,uC,vO,pO,positive,aD,bD,cO⟩ :=
-    native_alpha_shifted_plane_geometry s p0 bn p q r qn p2 q2 r2 cap primitive x
+    native_alpha_shifted_plane_geometry_credit s p0 bn p q r qn p2 q2 r2 cap primitive x
   let V := ext (planeValue s+planeMap (C y))
   let P := ext (planeMap (p+q*C y))
   let cY := ext (planeMap (D.f1.eval (C y)))
@@ -246,5 +246,53 @@ theorem native_alpha_terminal_plane_orders {D : KerD45Data} {s : KerD45Syzygy D}
   exact ⟨node_source_order x A.gamma A.gamma_ne A.layer.den A.Y A.G yp
     (fun z => gn (by dsimp only [g]; rw [z,map_zero,map_zero])) loc₀ order,
     node_source_order x A.gamma A.gamma_ne B.den _ _ y1p g₁n loc₁ order⟩
+
+theorem native_alpha_terminal_plane_orders {D : KerD45Data} {s : KerD45Syzygy D}
+    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (Rn : R≠0) (Tn : T≠0) (data : A.TerminalData B r)
+    (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (cap : ∀ i,D.k i ≤ 3)
+    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
+    ∃ (y : K) (e m : ℤ),
+      let a := ord x (ext (planeMap (D.gj 2)))
+      let h := ord x (ext (planeMap (D.gj 1)))-e
+      let o := ord x (ext A.layer.next)
+      let g := ord x (ext (planeMap A.G))
+      let g₁ := ord x (ext (planeMap (A.secondG B)))
+      let z := ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
+      let y₁ := ord x (ext (planeMap A.Y))
+      let i := squarePolarAllowance D x
+      let θ := ord x (ext (planeMap q))
+      let ρ := ord x (ext R)
+      let k := ord x (ext (nativeDeterminantValue p q r))
+      let loss := -ord x (ext (nativeShiftedQuotient s q r))
+      let piLimit := max (a+3*i) (max (4*m+4*i-e) (2*m+a+2*i-h))
+      let V := ext (planeValue s+planeMap (C y))
+      let cY := ext (planeMap (D.f1.eval (C y)))
+      ((e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)) ∧
+      ord x (ext (planeMap Ndom))=e ∧
+      0≤a ∧ -i≤h ∧ -i≤o ∧ a+h=2*o+y₁ ∧ θ=o+2*g ∧
+      0≤m ∧ m≤2*θ ∧ 2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤k ∧
+      loss≤max 0 (2*m-θ)+2*i ∧
+      (V=0 ∨ e-i-m≤ord x V) ∧ (0<m→V≠0 ∧ ord x V=e-i-m) ∧
+      (cY=0 ∨ 3*(e-i)≤ord x cY) ∧
+      (z=0 ∨ z=1) ∧ (y₁=0 ∨ y₁=1) ∧ o=2*ord x (ext B.next)+z ∧
+      ((m+1)/2>θ-m → θ-m-i-a=2*ρ) ∧
+      min ((m+1)/2) (θ-m)-i≤a+2*ρ ∧
+      g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ord x (ext A.P) ∧
+      (-piLimit≤ord x (ext R^4+ext (planeMap Ndom)*ext T^4)) ∧
+      (-(piLimit+1)≤4*ord x (ext T)) ∧
+      (e=1 → y₁=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) := by
+  obtain ⟨y,e,m,site,me,aReg,bh,ol,factor,qOrd,m0,mθ,rest⟩ :=
+    native_alpha_terminal_plane_orders_credit A B p0 bn qn r p2 q2 r2 Rn Tn data norm width cap primitive x
+  have c0 : 0 ≤ alphaThreeCredit D x := by unfold alphaThreeCredit; split <;> decide
+  exact ⟨y,e,m,site,me,aReg,bh,ol,factor,qOrd,m0,by linarith only [mθ,c0],rest⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

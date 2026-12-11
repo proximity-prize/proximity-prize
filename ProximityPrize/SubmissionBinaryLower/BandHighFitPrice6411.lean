@@ -88,17 +88,17 @@ private theorem budget (q : ℕ) (hq : q=1 ∨ q=2) :
 
 
 def witness (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,7,17131215258,20,14114,419259,72312226,17600481786,0,0⟩ else ⟨true,7,7786916027,44,14117,419256,72312728,17600481786,0,0⟩
+  if q=1 then ⟨true,8,13704972207,25,12520,420772,76127279,15923222480,0,0⟩ else ⟨true,8,7786916027,44,12522,420770,76127279,15923222480,0,0⟩
 
 theorem priced (q : ℕ) (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 350 J W 736400 q (T q) (1000000000000000*q) (witness q)=true := by
+    Binary6407NativeCaps.allowance 350 J W 793100 q (T q) (2000000000000000*q) (witness q)=true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (pd : ∀ z∈S,(P z).natDegree≤wY) (pa : ∀ z∈S,threshold≤(Az z).card)
     (fits : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) :
-    SliceTicket u₀ u₁ q S P Az (1000000000000000*q) := by
+    SliceTicket u₀ u₁ q S P Az (2000000000000000*q) := by
   classical
   have qpos : 1≤q := by omega
   have qw : q*J≤T q := by unfold T J; omega
@@ -129,7 +129,7 @@ theorem ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree G wY:ℤ)-
         (∑ i∈Az z,(lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        (2*(350:ℤ))*((Az z).card-(A:ℤ))≤736400 := by
+        (2*(350:ℤ))*((Az z).card-(A:ℤ))≤793100 := by
     have load := Finset.sum_le_sum (s:=Az z) (f:=fun _ : I => (m:ℤ))
       (g:=fun i => (lineOrd G (BinaryIRSProfile.domain i) (y i):ℤ))
       (fun i _ => Int.ofNat_le.mpr (lower i))
@@ -140,18 +140,18 @@ theorem ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     change (Az z).card*(3610:ℤ)≤_ at load
     change (weightedSupportDegree G wY:ℤ)-
       (∑ i∈Az z,(lineOrd G (BinaryIRSProfile.domain i) (y i):ℤ))+
-      700*((Az z).card-1481948)≤736400
+      700*((Az z).card-1481867)≤793100
     omega
-  exact SliceTicket.lineOrder G 350 J (T q) W 736400 (witness q) (priced q hq)
+  exact SliceTicket.lineOrder G 350 J (T q) W 793100 (witness q) (priced q hq)
     Gn Gd Gz Gweight roots deficit
 
 theorem payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (pd : ∀ z∈S,(P z).natDegree≤wY) (pa : ∀ z∈S,threshold≤(Az z).card)
     (fits : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) :
-    FamilyPayment u₀ u₁ q S P Az (1000000000000000*q) := by
+    FamilyPayment u₀ u₁ q S P Az (2000000000000000*q) := by
   classical
-  let b := 1000000000000000*q
+  let b := 2000000000000000*q
   have t : SliceTicket u₀ u₁ q S P Az b := ticket hq S P Az pd pa fits
   refine ⟨∅,1,fun _ => S,fun _ => b,fun _ => Finset.Subset.rfl,?_,fun _ => t,?_⟩
   · intro z hz; exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)

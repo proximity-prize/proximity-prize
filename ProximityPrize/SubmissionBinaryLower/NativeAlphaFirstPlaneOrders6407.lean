@@ -99,7 +99,7 @@ theorem alpha_plane_off_high (x : F) {p q r V M k U : E}
       (ord x q<m → V≠0 ∧ ord x V= -m ∧ (p=0 ∨ (m+1)/2≤ord x p)) := by
   obtain ⟨m,m0,mt,kC,uC,_,pC,vC⟩ :=
     alpha_plane_off_high_full x qn Mn kn Un det quot e me p0 q0 r0 pV qV rV
-  refine ⟨m,m0,mt,kC,uC,?_⟩
+  refine ⟨m,m0,by omega,kC,uC,?_⟩
   intro deep
   obtain ⟨vn,vo⟩ := vC (lt_of_le_of_lt q0 deep)
   exact ⟨vn,vo,pC⟩
@@ -114,7 +114,7 @@ theorem alpha_plane_high_full (x : F) {p q r V M k U : E}
     (mixed : V≠0 → ord x V≤0 →
       (p=0 ∨ 3+4*c≤2*ord x p+ord x V) ∧
       (1+4*c≤2*ord x q+ord x V) ∧ (r=0 ∨ 5+4*c≤2*ord x r+ord x V)) :
-    ∃ m : ℤ, 0≤m ∧ m≤2*ord x q ∧ 2*((m+1)/2)+4*c≤ord x k ∧
+    ∃ m : ℤ, 0≤m ∧ m+4*c≤2*ord x q ∧ 2*((m+1)/2)+4*c≤ord x k ∧
       -ord x U≤max 0 (2*m-ord x q) ∧
       (V=0 ∨ 1-m≤ord x V) ∧ (p=0 ∨ (m+1)/2+1≤ord x p) ∧
       (0 < m → V≠0 ∧ ord x V=1-m) := by
@@ -167,7 +167,7 @@ theorem alpha_plane_high (x : F) {p q r V M k U : E}
       (ord x q<m → V≠0 ∧ ord x V=1-m ∧ (p=0 ∨ (m+1)/2+1≤ord x p)) := by
   obtain ⟨m,m0,mt,kC,uC,_,pC,vC⟩ :=
     alpha_plane_high_full x qn Mn kn Un det quot me c c0 p0 q0 r0 mixed
-  refine ⟨m,m0,mt,kC,uC,?_⟩
+  refine ⟨m,m0,by omega,kC,uC,?_⟩
   intro deep
   have qn : 0≤ord x q := by omega
   obtain ⟨vn,vo⟩ := vC (lt_of_le_of_lt qn deep)

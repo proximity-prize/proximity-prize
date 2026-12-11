@@ -1,31 +1,61 @@
-import ProximityPrize.SubmissionBinaryLower.ZeroMiddleHybridAffine6407
+import ProximityPrize.SubmissionBinaryLower.ZeroMiddleHybridDebt6407
+import ProximityPrize.SubmissionBinaryLower.H16TotalNativeFailure6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceLowRepresentative6407
 import ProximityPrize.SubmissionBinaryLower.ExteriorShapes6412
 import ProximityPrize.SubmissionBinaryLower.ExteriorRemainder6411
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6407GradedShear B6401ContactKerD B6402LocalMoments B6402ExceptionalSystem
+open B6402HardFactor B6407NativeLabelAssembly B6407NativePlace
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 4500000
 
-abbrev plan6412 : Plan := ⟨7470,3950,1470,17930,0,1000000000,0,0,0⟩
+structure Profile where
+  wf : ℤ
+  tau : ℤ
+  n0 : ℤ
+  n1 : ℤ
+  n3 : ℤ
+  e2 : ℤ
+  e1 : ℤ
+
+def Profile.counts (a : Profile) : Fin 6→ℤ :=
+  ![a.n0,a.n1-a.e1,a.e1,2097152-a.n0-a.n1-a.n3-a.e2,a.e2,a.n3]
+
+noncomputable def nativeProfile {u₀ u₁ : BinaryIRSProfile.Index→BinaryIRSProfile.Field} {q : ℕ} {f : Model u₀ u₁ q}
+    {z : BinaryIRSProfile.Field} {P : BinaryIRSProfile.Field[X]} {Az : Finset BinaryIRSProfile.Index}
+    (d : NativeAt f z P Az) (tau : ℕ) : Profile :=
+  ⟨d.D.W_F,tau,d.D.n0,d.D.n1,d.D.n3,B6407H16Total.nativeExceptional d.D,(nativeFiniteOneSites d.D).card⟩
+
+def momentFormula (M : Fin 8→ℕ) (W T q h tau a : ℤ) : ℤ :=
+  (W+a)*((T+1)*M 0-q*M 1-h*M 2)-(T+1)*M 3+q*M 4+h*M 5-
+    tau*((T+1)*M 2-q*M 6-h*M 7)
+
+def cornerHeight (q : ℕ) (c : Fin 3) : ℕ := ![5*q,40*q,40*q] c
+def cornerSpectral (q : ℕ) (c : Fin 3) : ℕ := ![0,0,35*q] c
+
+abbrev plan6412 : Plan := ⟨7470,3950,1470,17900,0,700000000,0,0,200⟩
 abbrev selectedPlan12 (_ : Bool) : Plan := plan6412
 def planWidth12 (tag : Bool) (n : Fin 6→ℤ) : ℤ :=
   let p := selectedPlan12 tag
-  2*(p.base*1481948+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
+  2*(p.base*1481867+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
 
-def sourceMoments12 (_ : Bool) : Fin 8→ℕ := ![70836416,774932685165,10275547775,812574900462674150,10976107679553340123425,214472721624343917275,204537350274775,20296778669025]
+def sourceMoments12 (_ : Bool) : Fin 8→ℕ := ![70717901,772575392175,10275547775,810103102199722400,10926781364502203140800,214149481149098798525,204229083841525,20296778669025]
 
-def cofactorMoments12 (_ : Bool) : Fin 8→ℕ := ![70802687,774386691619,10267746525,812002385382184887,10965884627829264619519,214261443551847338625,204335859581875,20276235374725]
-def primaryCoeff12 (_ : Bool) (c : Fin 6) : ℤ×ℤ×ℤ := ![(20105275,105673892900,-154287541900),(59700000,105634298175,-438611947175),(59700000,105634298175,-438611947175),(136505756,172316014354,-1169504039848),(99286826,105594711349,-722841580248),(187696213,172264823897,-1609988167967)] c
-def regularUnits12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,12362700,0,0]
+def cofactorMoments12 (_ : Bool) : Fin 8→ℕ := ![70684202,772030528519,10267746525,809531771893521402,10916593118700852134794,213938448482473782375,204027827186125,20276235374725]
+def primaryCoeff12 (_ : Bool) (c : Fin 6) : ℤ×ℤ×ℤ := ![(20105275,105673892900,-154287541900),(59700000,105634298175,-438611947175),(59700000,105634298175,-438611947175),(136505756,172316014354,-1169504039848),(104096626,113669266649,-776268504248),(187696213,172264823897,-1609988167967)] c
+def regularUnits12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,12318600,0,0]
+def tailColumns12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,0,849900,0]
+def tailSpectral12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,0,19090554900,0]
 def debtFormula12 (tag : Bool) (q H : ℕ) (n : Fin 6→ℤ) : ℤ :=
   let p := selectedPlan12 tag
   let T : ℤ := q*p.seed
   ∑ c,(n c*((primaryCoeff12 tag c).1*(T+1)+(primaryCoeff12 tag c).2.1*H+(primaryCoeff12 tag c).2.2*q+
-    regularUnits12 tag c*(T+(p.s:ℤ)*H+1)+tailColumns tag c*(T+1)+tailSpectral tag c*H))
+    regularUnits12 tag c*(T+(p.s:ℤ)*H+1)+tailColumns12 tag c*(T+1)+tailSpectral12 tag c*H))
 
 def rawMargin12 (tag : Bool) (q H h : ℕ) (a : Profile) : ℤ :=
   let p := selectedPlan12 tag
@@ -34,7 +64,7 @@ def rawMargin12 (tag : Bool) (q H h : ℕ) (a : Profile) : ℤ :=
   momentFormula (sourceMoments12 tag) W T q h a.tau 1-
     momentFormula (cofactorMoments12 tag) (W-a.wf) (T-H) q h a.tau 2-2*debtFormula12 tag q H a.counts
 
-def exteriorUnits6412 (tag : Bool) : ℕ := 16294400
+def exteriorUnits6412 (_ : Bool) : ℕ := 16279040
 
 theorem exteriorUnits_eq6412 (tag : Bool) :
     (∑ i : Fin 512, ((selectedPlan12 tag).J+3*(selectedPlan12 tag).s+8*i.val+1)) = exteriorUnits6412 tag := by

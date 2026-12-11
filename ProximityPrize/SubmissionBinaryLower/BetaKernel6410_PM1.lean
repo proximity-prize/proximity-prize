@@ -32,10 +32,10 @@ theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
     {s : KerD45Syzygy d.D} (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (level : F.j = 2)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 34547)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 95643)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 37301)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 103515)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
-    (unpaid : ¬B6412ThirdMarked.Long.AffinePassFor f denDegree true) : False := by
+    (unpaid : ¬B6413ThirdMarkedB.Long.AffinePassFor f denDegree true) : False := by
   have e : F.modeledOrder = positiveModeOrder 1 := by
     unfold NativeRootLevel.modeledOrder; rw [level]; decide
   let B := PositiveLedger.native data G (fun i => (low.orderCap i).trans (by decide)) F 1 e
@@ -43,11 +43,11 @@ theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
   have gate := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle s G.middle gate
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 34547 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 37301 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 95643 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 103515 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom s p0 G.middle
   let kd := mkKerD45KData s p0 m21
@@ -62,7 +62,7 @@ theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
   have cE : x 676 = (J0Ledger.exceptionalCount d.D : ℚ) := by dsimp only [x]; rw [PositivePoint1.actual_base B hm kd 676 (by decide)]; rfl
   have cn1 : x 679 = (d.D.n1 : ℚ) := by dsimp only [x]; rw [PositivePoint1.actual_base B hm kd 679 (by decide)]; rfl
   have ctau : x 682 = (J0Ledger.taxDegree d.D : ℚ) := by dsimp only [x]; rw [PositivePoint1.actual_base B hm kd 682 (by decide)]; rfl
-  have hfail := longPass_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaid)
+  have hfail := longPassB_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaid)
   have hsat : BetaKernel6410.Satisfies BetaKernel6410.PM1.rows x := by
     intro i hi
     have hsz10 := BetaKernel6410RowMatch.pm1_size10
@@ -86,7 +86,7 @@ theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
       have hlt_tot : i < 703 := by omega
       interval_cases i
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM1.rows BetaKernel6410RowMatch.pm1_extras BetaKernel6410RowMatch.pm1_extras_ok 658 hi 2 (by decide) _ rfl
-          (row_bm hq hx c1 (cn0.trans (Int.cast_natCast _).symm) (cn3.trans (Int.cast_natCast _).symm)
+          (row_bm_B hq hx c1 (cn0.trans (Int.cast_natCast _).symm) (cn3.trans (Int.cast_natCast _).symm)
             (cE.trans (Int.cast_natCast _).symm) (cn1.trans (Int.cast_natCast _).symm)
             (ctau.trans (Int.cast_natCast _).symm) (j0Weight_nonneg d.D) (Int.natCast_nonneg _)
             (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
