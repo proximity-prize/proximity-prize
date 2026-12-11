@@ -1,12 +1,15 @@
-import ProximityPrize.SubmissionLower.Closing6973Middle
-import ProximityPrize.SubmissionLower.M6973MiddleWindow
+import ProximityPrize.SubmissionLower.Band74U_Unified
+import ProximityPrize.SubmissionLower.ZararLow74Compact
 
-set_option Elab.async false
+namespace ProximityPrize.Benchmark
+open Koala6974.Closing
 
-theorem ProximityPrize.Benchmark.candidate :
-    ProximityPrize.Benchmark.ProtocolClaim 6973 423 1345 :=
-  Koala6973.Closing.protocol_of_middle (by
-    intro u D M Γ F lo hi
-    exact Koala6973.MiddleWindow.MiddleWindow2622 u D M Γ F lo hi)
+theorem candidate : ProtocolClaim 6974 251 798 := by
+  apply protocol_of_positive_cover
+  apply bandCover_split 1 2291 2645
+  · apply bandCover_of_window 1 2290
+    intro u del M Γ F hmin hmax
+    exact (Zarar6974.Low.below_2350 M Γ F hmin (le_trans hmax (by decide))).trans (by decide)
+  · exact bandCover_of_window 2291 2645 band74U_window
 
-#print axioms ProximityPrize.Benchmark.candidate
+end ProximityPrize.Benchmark

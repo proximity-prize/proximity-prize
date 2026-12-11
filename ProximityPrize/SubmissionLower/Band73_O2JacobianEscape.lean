@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Order2BankExists
 import ProximityPrize.SubmissionLower.R6966ProofGenericPhysicalCentre
-import ProximityPrize.SubmissionLower.R6966ProofNearTerminalGeometry_73
+import ProximityPrize.SubmissionLower.R6966ProofNearTerminalGeometry_74
 
 set_option Elab.async false
 set_option maxHeartbeats 1400000
