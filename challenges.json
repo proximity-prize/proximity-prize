@@ -2,7 +2,7 @@
   "challenges": [
     {
       "slug": "proximity-prize-reduction-lower",
-      "version": "irs-reduction-threshold-v30",
+      "version": "irs-reduction-threshold-v31",
       "submission_root": "ProximityPrize/SubmissionLower"
     },
     {
