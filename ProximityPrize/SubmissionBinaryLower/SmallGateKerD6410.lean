@@ -29,7 +29,7 @@ set_option maxHeartbeats 3000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-def weight (m b n₃ : ℕ) : ℕ := 2*(m*1482108+b*n₃)-1
+def weight (m b n₃ : ℕ) : ℕ := 2*(m*1482028+b*n₃)-1
 
 noncomputable def depth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (m b : ℕ) (i : I) : ℕ :=
   m+if i∈three f then b else 0
@@ -117,7 +117,7 @@ theorem labels_of_surplus {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : 
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1482108≤(Az z).card)
+    (many : ∀ z∈S,1482028≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
@@ -133,7 +133,7 @@ theorem labels_of_surplus {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : 
     (R:=Fin 0) (w:=wY) (W:=W) (WF:=f.WF) (s:=s) (q:=q) (T:=T) (H:=H) (J:=J)
     (by decide) hs height BinaryIRSProfile.domain (linePow u₀ u₁ q)
     (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k (depth f m b) (fun _ => 0)
-    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) m 0 b 1482108 hm (by decide)
+    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) m 0 b 1482028 hm (by decide)
     (fun _ h => (Finset.notMem_empty _ h).elim)
     (fun i => by simp [depth]) (fun i => by simp) (by simp [W,weight])
     f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.lifted
@@ -148,7 +148,7 @@ theorem labels_of_surplus {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : 
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        (2*m:ℤ)*((Az z).card-1482108)≤(s*Gmax:ℕ) := by
+        (2*m:ℤ)*((Az z).card-1482028)≤(s*Gmax:ℕ) := by
     have site (i : I) :
         (2*m:ℤ)+(if i∈three f then (2*b:ℤ) else 0)+(s:ℤ)*B6402ResidualGap.charge (f.k i)≤
           lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) := by
@@ -187,14 +187,14 @@ theorem labels_of_surplus {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : 
     have gg := gap z hz
     rw [←cg] at gg
     set t3 : ℕ := (three f).card
-    have pos : 1≤2*(m*1482108+b*t3) := by
-      have h1 : 1 ≤ m * 1482108 := Nat.mul_pos hm (by decide)
-      have h2 : 1 ≤ m * 1482108 + b * t3 := h1.trans (Nat.le_add_right _ _)
+    have pos : 1≤2*(m*1482028+b*t3) := by
+      have h1 : 1 ≤ m * 1482028 := Nat.mul_pos hm (by decide)
+      have h2 : 1 ≤ m * 1482028 + b * t3 := h1.trans (Nat.le_add_right _ _)
       exact h2.trans (Nat.le_mul_of_pos_left _ (by decide))
     have intW := Int.ofNat_le.mpr wt'
     have hfl : wY - 1 ≤ f.WF := f.lower
-    have hWeq : (W : ℤ) = 2 * ((m : ℤ) * 1482108 + (b : ℤ) * t3) - 1 := by
-      change ((2 * (m * 1482108 + b * t3) - 1 : ℕ) : ℤ) = _
+    have hWeq : (W : ℤ) = 2 * ((m : ℤ) * 1482028 + (b : ℤ) * t3) - 1 := by
+      change ((2 * (m * 1482028 + b * t3) - 1 : ℕ) : ℤ) = _
       rw [Nat.cast_sub pos]
       push_cast
       ring
@@ -215,7 +215,7 @@ theorem payment_of_surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1482108≤(Az z).card)
+    (many : ∀ z∈S,1482028≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (forced : ∀ z∈S,three f⊆Az z)
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤(Gmax:ℤ)) :
@@ -230,7 +230,7 @@ theorem payment_of_surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (R:=Fin 0) (w:=wY) (W:=W) (WF:=f.WF) (s:=s) (q:=q) (T:=T) (H:=H) (J:=J)
     (by decide) hs height BinaryIRSProfile.domain (linePow u₀ u₁ q)
     (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k (depth f m b) (fun _ => 0)
-    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) m 0 b 1482108 hm (by decide)
+    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) m 0 b 1482028 hm (by decide)
     (fun _ h => (Finset.notMem_empty _ h).elim)
     (fun i => by simp [depth]) (fun i => by simp) (by simp [W,weight])
     f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.lifted
@@ -245,7 +245,7 @@ theorem payment_of_surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        (2*m:ℤ)*((Az z).card-1482108)≤(s*Gmax:ℕ) := by
+        (2*m:ℤ)*((Az z).card-1482028)≤(s*Gmax:ℕ) := by
     have site (i : I) :
         (2*m:ℤ)+(if i∈three f then (2*b:ℤ) else 0)+(s:ℤ)*B6402ResidualGap.charge (f.k i)≤
           lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) := by
@@ -284,14 +284,14 @@ theorem payment_of_surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     have gg := gap z hz
     rw [←cg] at gg
     set t3 : ℕ := (three f).card
-    have pos : 1≤2*(m*1482108+b*t3) := by
-      have h1 : 1 ≤ m * 1482108 := Nat.mul_pos hm (by decide)
-      have h2 : 1 ≤ m * 1482108 + b * t3 := h1.trans (Nat.le_add_right _ _)
+    have pos : 1≤2*(m*1482028+b*t3) := by
+      have h1 : 1 ≤ m * 1482028 := Nat.mul_pos hm (by decide)
+      have h2 : 1 ≤ m * 1482028 + b * t3 := h1.trans (Nat.le_add_right _ _)
       exact h2.trans (Nat.le_mul_of_pos_left _ (by decide))
     have intW := Int.ofNat_le.mpr wt'
     have hfl : wY - 1 ≤ f.WF := f.lower
-    have hWeq : (W : ℤ) = 2 * ((m : ℤ) * 1482108 + (b : ℤ) * t3) - 1 := by
-      change ((2 * (m * 1482108 + b * t3) - 1 : ℕ) : ℤ) = _
+    have hWeq : (W : ℤ) = 2 * ((m : ℤ) * 1482028 + (b : ℤ) * t3) - 1 := by
+      change ((2 * (m * 1482028 + b * t3) - 1 : ℕ) : ℤ) = _
       rw [Nat.cast_sub pos]
       push_cast
       ring
@@ -541,7 +541,7 @@ private def cofactorPart (q H : ℕ) (W WF : ℤ) : ℤ :=
 
 /-- A lower bound on twice the exact quotient dimension surplus. -/
 def margin (q H : ℕ) (WF n₀ n₁ n₃ : ℤ) : ℤ :=
-  let W := 5928431999+1400*n₃
+  let W := 5928111999+1400*n₃
   sourcePart q W-cofactorPart q H W WF-
     2*groupedCost 2000 360 700 q (200000000*q) H n₀ n₁ n₃
 
@@ -574,9 +574,9 @@ private theorem small_gate_arith (q H wf c3 : ℕ) (hq : q = 1 ∨ q = 2)
     H ≤ T ∧ q * (360 + 2 * (2000 + 700)) ≤ T - H + 1 ∧ wf ≤ W ∧
       wY * 5653 ≤ W ∧ wY * (5653 - 5) ≤ W - wf ∧
       q * 5653 ≤ T + 1 ∧ q * (5653 - 5) ≤ T - H + 1 ∧
-      (W : ℤ) = 5928431999 + 1400 * (c3 : ℤ) := by
+      (W : ℤ) = 5928111999 + 1400 * (c3 : ℤ) := by
   dsimp only [weight, wY]
-  have hpos : 1 ≤ 2 * (2000 * 1482108 + 700 * c3) := by omega
+  have hpos : 1 ≤ 2 * (2000 * 1482028 + 700 * c3) := by omega
   rcases hq with rfl | rfl <;> refine ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, ?_⟩ <;>
     (rw [Nat.cast_sub hpos]; push_cast; ring)
 
@@ -594,7 +594,7 @@ private theorem surplus_of_margin {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=
   obtain ⟨ht, loc, hw, sw, cw, st, ct, wc0⟩ := small_gate_arith q H f.WF (three f).card hq hH wcap
   have hw' : f.WF ≤ W := hw
   have ht' : H ≤ T := ht
-  have wc : (W:ℤ)=5928431999+1400*(count f.k 3:ℤ) := by
+  have wc : (W:ℤ)=5928111999+1400*(count f.k 3:ℤ) := by
     rw [← h3]
     exact wc0
   have se := dimension_eq_moments 1048575 W 360 q T 5653 1 (by decide) (by decide) sw st
@@ -627,52 +627,52 @@ attribute [local irreducible] rankKerD localMoment
 private theorem encoded (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool) (WF n₀ n₁ n₃ : ℤ) :
     margin q ((if upper then 106 else 5)*q) WF n₀ n₁ n₃=
       if q=1 then
-        if upper=false then -2170154393235114332962+393269264792040*WF+1098404885274316*n₀+549058645514596*n₁-382455390567296*n₃
-        else -2170140375060568283938+393269066188165*WF+1098404330574034*n₀+549058368237074*n₁-382406593085512*n₃
+        if upper=false then -2170608276039819932962+393269264792040*WF+1098404885274316*n₀+549058645514596*n₁-382455390567296*n₃
+        else -2170594321418513883938+393269066188165*WF+1098404330574034*n₀+549058368237074*n₁-382406593085512*n₃
       else
-        if upper=false then -4340308775619376989530+786538527617705*WF+2196809765056550*n₀+1098117288283870*n₁-764910779222308*n₃
-        else -4340280739270284891482+786538130409955*WF+2196808655655986*n₀+1098116733728826*n₁-764813184258740*n₃
+        if upper=false then -4341216541226518749530+786538527617705*WF+2196809765056550*n₀+1098117288283870*n₁-764910779222308*n₃
+        else -4341188631983906651482+786538130409955*WF+2196808655655986*n₀+1098116733728826*n₁-764813184258740*n₃
     := by
   rcases hq with rfl|rfl <;> cases upper <;>
     norm_num [margin,sourcePart,cofactorPart,groupedCost,localCost,
       local_1998_359.1, local_1998_359.2, local_1999_359.1, local_1999_359.2, local_2000_359.1, local_2000_359.2, local_2000_360.1, local_2000_360.2, local_2697_359.1, local_2697_359.2, local_2700_360.1, local_2700_360.2] <;> ring
 
 private def witness (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,46,3025770906,160,2387,431146,468067180,3085106383,0,0⟩
-  else ⟨true,46,1613744483,300,2405,431128,468086635,3227546678,0,0⟩
+  if q=1 then ⟨true,50,2421120041,200,2206,431247,510557884,2725490197,0,0⟩
+  else ⟨true,50,1614080028,300,2218,431235,510572033,3228217780,0,0⟩
 
 theorem price (q : ℕ) (hq : q=1 ∨ q=2) :
-    B6410CapSound.allowance 2000 7093 7564513959 7549560 q (200038160*q) (350000000000000000*q) (witness q)=true := by
+    B6410CapSound.allowance 2000 7093 7566041959 8279640 q (200038160*q) (350000000000000000*q) (witness q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem pay {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3) (hH : mixed q f.F≤106*q)
-    (wcap : f.WF≤5540540) (ncap : (three f).card≤13553)
+    (wcap : f.WF≤5540540) (ncap : (three f).card≤14873)
     (positive : 0<margin q (mixed q f.F) f.WF (count f.k 0) (count f.k 1) (count f.k 3))
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1482108≤(Az z).card)
+    (many : ∀ z∈S,1482028≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤20971) :
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤22999) :
     S.card≤350000000000000000*q := by
-  have wt : weight 2000 700 (three f).card+360*(f.WF-(wY-1))≤7564513959 := by
+  have wt : weight 2000 700 (three f).card+360*(f.WF-(wY-1))≤7566041959 := by
     unfold weight
     norm_num [wY]
     omega
   have ht : 200000000*q+360*mixed q f.F≤200038160*q := by omega
-  exact labels_of_surplus hq f 2000 360 700 5653 (200000000*q) 7564513959 (200038160*q) 20971 (350000000000000000*q) (witness q)
+  exact labels_of_surplus hq f 2000 360 700 5653 (200000000*q) 7566041959 (200038160*q) 22999 (350000000000000000*q) (witness q)
     (by decide) (by decide) (hH.trans (Nat.mul_le_mul_right q (by decide))) kcap
     (surplus_of_margin hq f kcap hH wcap positive) wt ht (price q hq) S P Az deg van many agree bad forced gap
 
 private theorem geometry_of_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (WF n₀ n₁ n₃ : ℕ) (lo : 5242874≤WF) (hi : WF≤5540540)
-    (shell : WF≤5518542+2*n₃) (ncap : n₃≤13553)
+    (shell : WF≤5520570+2*n₃) (ncap : n₃≤14873)
     (lead : n₃≤WF-5242874)
     (failed : margin q ((if upper then 106 else 5)*q) WF n₀ n₁ n₃≤0) :
-    WF-5242874+2*(n₀+n₁)<433533 ∧
+    WF-5242874+2*(n₀+n₁)<433453 ∧
     WF-5242874+(n₀+n₁)<524288 ∧
     3*(WF-5242874)+4*(n₀+n₁)<1048576 ∧
     7*(WF-5242874)+8*(n₀+n₁)<2097163 ∧
@@ -682,14 +682,14 @@ private theorem geometry_of_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
   have width : (WF:ℤ)=t+5242874 := by unfold t; omega
   have t0 : (0:ℤ)≤(t:ℤ) := by positivity
   have tHi : (t:ℤ)≤297666 := by unfold t; omega
-  have n3Hi : (n₃:ℤ)≤13553 := by exact_mod_cast ncap
+  have n3Hi : (n₃:ℤ)≤14873 := by exact_mod_cast ncap
   have n3Lo : (0:ℤ)≤n₃ := by positivity
   have lead' : (n₃:ℤ)≤t := by exact_mod_cast lead
-  have shell' : (t:ℤ)≤275668+2*n₃ := by unfold t; omega
+  have shell' : (t:ℤ)≤277696+2*n₃ := by unfold t; omega
   have n0 : (0:ℤ)≤n₀ := by positivity
   have n1 : (0:ℤ)≤n₁ := by positivity
   have rates :
-      (t:ℤ)+2*((n₀:ℤ)+n₁)<433533 ∧
+      (t:ℤ)+2*((n₀:ℤ)+n₁)<433453 ∧
       (t:ℤ)+((n₀:ℤ)+n₁)<524288 ∧
       3*(t:ℤ)+4*((n₀:ℤ)+n₁)<1048576 ∧
       7*(t:ℤ)+8*((n₀:ℤ)+n₁)<2097163 ∧
@@ -714,20 +714,20 @@ ramification and derivative bounds for the low-gap shell. -/
 theorem labels_or_geometry {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3)
     (hlo : 5*q≤mixed q f.F) (hhi : mixed q f.F≤106*q)
-    (ncap : (three f).card≤13553) (lo : 5242874≤f.WF) (hi : f.WF≤5540540)
-    (shell : f.WF≤5518542+2*(three f).card)
+    (ncap : (three f).card≤14873) (lo : 5242874≤f.WF) (hi : f.WF≤5540540)
+    (shell : f.WF≤5520570+2*(three f).card)
     (lead : (three f).card≤f.WF-5242874)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1482108≤(Az z).card)
+    (many : ∀ z∈S,1482028≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤20971) :
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤22999) :
     S.card≤350000000000000000*q ∨
       (B6407SmallGateOrdinary.Geometry f ∧ B6407SmallGateOrdinary.DerivativeGate f ∧
-        f.WF-5242874+2*(count f.k 0+count f.k 1)<433533) := by
+        f.WF-5242874+2*(count f.k 0+count f.k 1)<433453) := by
   let n₀ := count f.k 0
   let n₁ := count f.k 1
   let n₂ := count f.k 2
@@ -738,7 +738,7 @@ theorem labels_or_geometry {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have geometric (upper : Bool)
       (fail : margin q ((if upper then 106 else 5)*q) f.WF n₀ n₁ n₃≤0) :
       B6407SmallGateOrdinary.Geometry f ∧ B6407SmallGateOrdinary.DerivativeGate f ∧
-        f.WF-5242874+2*(n₀+n₁)<433533 := by
+        f.WF-5242874+2*(n₀+n₁)<433453 := by
     obtain ⟨plane,height,deriv,fourth,ram⟩ := geometry_of_endpoint q hq upper f.WF n₀ n₁ n₃
       lo hi (h3 ▸ shell) (h3 ▸ ncap) (h3 ▸ lead) fail
     have part := B6407GateOrdinary.sum_by_k (Finset.univ : Finset I) f.k kcap (fun _ => 1)
@@ -768,12 +768,12 @@ theorem strong_gates_or_payment_6410 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
     (f : Model u₀ u₁ q) (window : B6407NativeLabelAssembly.ResidualWindow f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (B6407NativeLabelAssembly.NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S, G_val f.WF f.k (Az z) < 20972)
+    (gap : ∀ z∈S, G_val f.WF f.k (Az z) < 23000)
     (z₀ : K) (rep : B6407NativeLabelAssembly.NativeAt f z₀ (P z₀) (Az z₀))
     (low : B6407NativeLabelAssembly.LowRepresentative rep) :
     B6407NativeLabelAssembly.FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q - 500000000*q) ∨
       (B6407SmallGateOrdinary.Geometry f ∧ B6407SmallGateOrdinary.DerivativeGate f ∧
-        f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) < 433533) := by
+        f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) < 433453) := by
   have kcap : ∀ i, f.k i ≤ 3 := fun i => rep.orders ▸ low.orderCap i
   have hlo : 5 * q ≤ mixed q f.F := B6402MixedDegree.quartic_lower q f.F f.quartic
   have hhi : mixed q f.F ≤ 106 * q := by
@@ -782,8 +782,8 @@ theorem strong_gates_or_payment_6410 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
   have h3eq : (three f).card = rep.D.n3 := by
     change count f.k 3 = rep.D.n3
     exact (B6407GateOrdinary.same_counts rep kcap).2.2.2.symm
-  have ncap : (three f).card ≤ 13553 := by rw [h3eq]; exact low.n3Cap
-  have shell : f.WF ≤ 5518542 + 2 * (three f).card := by
+  have ncap : (three f).card ≤ 14873 := by rw [h3eq]; exact low.n3Cap
+  have shell : f.WF ≤ 5520570 + 2 * (three f).card := by
     rw [h3eq, ← rep.weight]
     exact low.weightHi
   have lead : (three f).card ≤ f.WF - 5242874 := by
@@ -821,7 +821,7 @@ theorem strong_gates_or_payment_6410 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
   have geometric (upper : Bool)
       (fail : margin q ((if upper then 106 else 5)*q) f.WF n₀ n₁ n₃ ≤ 0) :
       B6407SmallGateOrdinary.Geometry f ∧ B6407SmallGateOrdinary.DerivativeGate f ∧
-        f.WF - 5242874 + 2*(n₀+n₁) < 433533 := by
+        f.WF - 5242874 + 2*(n₀+n₁) < 433453 := by
     obtain ⟨plane,height,deriv,fourth,ram⟩ := geometry_of_endpoint q hq upper f.WF n₀ n₁ n₃
       window.lower window.weightCap (h3 ▸ shell) (h3 ▸ ncap) (h3 ▸ lead) fail
     have part := B6407GateOrdinary.sum_by_k (Finset.univ : Finset I) f.k kcap (fun _ => 1)
@@ -839,11 +839,11 @@ theorem strong_gates_or_payment_6410 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
     · left
       have pos := margin_affine q _ hlo hhi (by omega) _ _ _ _ a b
       have hw := window.weightCap
-      have wt : weight 2000 700 (three f).card + 360 * (f.WF - (wY - 1)) ≤ 7564513959 := by
+      have wt : weight 2000 700 (three f).card + 360 * (f.WF - (wY - 1)) ≤ 7566041959 := by
         unfold weight; norm_num [wY]; omega
       have ht : 200000000*q + 360*mixed q f.F ≤ 200038160*q := by omega
-      have paySmall := payment_of_surplus f 2000 360 700 5653 (200000000*q) 7564513959 (200038160*q)
-        20971 (350000000000000000*q) (witness q) (by decide) (by decide)
+      have paySmall := payment_of_surplus f 2000 360 700 5653 (200000000*q) 7566041959 (200038160*q)
+        22999 (350000000000000000*q) (witness q) (by decide) (by decide)
         (hhi.trans (Nat.mul_le_mul_right q (by decide))) kcap
         (surplus_of_margin hq f kcap hhi window.weightCap pos) wt ht (price q hq) S P Az
         (fun z hz => by obtain ⟨d⟩ := native z hz; exact d.message ▸ d.D.hPdeg)

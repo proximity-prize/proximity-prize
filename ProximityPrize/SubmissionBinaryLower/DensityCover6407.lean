@@ -124,7 +124,7 @@ theorem funded_leaf (t : Ticket) (q : ℕ) (valid : soundTicketFor (maxGap t.pla
       rcases h with rfl | rfl <;> rw [row_lhs] <;> norm_num <;> linarith
   exact ⟨t,valid,low,high,sound _ _ _ true lc x nn supplied,sound _ _ _ true uc x nn supplied⟩
 
-def Funded1 (q : ℕ) (x : Fin 23 → ℚ) := ∃ t : Ticket, soundTicketBand 20972 26999 (band1Budget q) t q=true ∧
+def Funded1 (q : ℕ) (x : Fin 23 → ℚ) := ∃ t : Ticket, soundTicketBand 23000 28999 (band1Budget q) t q=true ∧
   t.plan.lo≤x 22 ∧ x 22≤t.plan.hi ∧ holds t.plan t.d (5*q) x ∧ holds t.plan t.d ((1902:ℚ)+q) x
 
 def Covers1a (q : ℕ) (l u : ℚ) : Prop := ∀ (x : Fin 23 → ℚ), (∀ i,0≤x i) →
@@ -137,7 +137,7 @@ theorem join1a {q : ℕ} {l pivot u : ℚ} (left : Covers1a q l pivot) (right : 
   · exact left x nn rows low middle
   · exact right x nn rows middle high
 
-theorem funded_leaf1a (t : Ticket) (q : ℕ) (valid : soundTicketBand 20972 26999 (band1Budget q) t q=true)
+theorem funded_leaf1a (t : Ticket) (q : ℕ) (valid : soundTicketBand 23000 28999 (band1Budget q) t q=true)
     (lw uw : Weights)
     (lc : certifies 23 (slab t.plan.lo t.plan.hi) lw (target t.plan t.d (5*q)) true=true)
     (uc : certifies 23 (slab t.plan.lo t.plan.hi) uw (target t.plan t.d ((1902:ℚ)+q)) true=true) :
@@ -162,7 +162,7 @@ theorem join1b {q : ℕ} {l pivot u : ℚ} (left : Covers1b q l pivot) (right : 
   · exact left x nn rows dense low middle
   · exact right x nn rows dense middle high
 
-theorem funded_leaf1b (t : Ticket) (q : ℕ) (valid : soundTicketBand 20972 26999 (band1Budget q) t q=true)
+theorem funded_leaf1b (t : Ticket) (q : ℕ) (valid : soundTicketBand 23000 28999 (band1Budget q) t q=true)
     (lw uw : Weights)
     (lc : certifies 23 (slab1b t.plan.lo t.plan.hi) lw (target t.plan t.d (5*q)) true=true)
     (uc : certifies 23 (slab1b t.plan.lo t.plan.hi) uw (target t.plan t.d ((1902:ℚ)+q)) true=true) :
@@ -177,7 +177,7 @@ theorem funded_leaf1b (t : Ticket) (q : ℕ) (valid : soundTicketBand 20972 2699
       rcases h with rfl | rfl | rfl <;> rw [row_lhs] <;> norm_num <;> linarith
   exact ⟨t,valid,low,high,sound _ _ _ true lc x nn supplied,sound _ _ _ true uc x nn supplied⟩
 
-def Funded2 (q : ℕ) (x : Fin 23 → ℚ) := ∃ t : Ticket, soundTicketBand 27000 (maxGap t.plan) (band2Budget q) t q=true ∧
+def Funded2 (q : ℕ) (x : Fin 23 → ℚ) := ∃ t : Ticket, soundTicketBand 29000 (maxGap t.plan) (band2Budget q) t q=true ∧
   t.plan.lo≤x 22 ∧ x 22≤t.plan.hi ∧ holds t.plan t.d (5*q) x ∧ holds t.plan t.d ((1902:ℚ)+q) x
 
 def Covers2 (q : ℕ) (l u : ℚ) : Prop := ∀ (x : Fin 23 → ℚ), (∀ i,0≤x i) →
@@ -190,7 +190,7 @@ theorem join2 {q : ℕ} {l pivot u : ℚ} (left : Covers2 q l pivot) (right : Co
   · exact left x nn rows low middle
   · exact right x nn rows middle high
 
-theorem funded_leaf2 (t : Ticket) (q : ℕ) (valid : soundTicketBand 27000 (maxGap t.plan) (band2Budget q) t q=true)
+theorem funded_leaf2 (t : Ticket) (q : ℕ) (valid : soundTicketBand 29000 (maxGap t.plan) (band2Budget q) t q=true)
     (lw uw : Weights)
     (lc : certifies 23 (slab2 t.plan.lo t.plan.hi) lw (target t.plan t.d (5*q)) true=true)
     (uc : certifies 23 (slab2 t.plan.lo t.plan.hi) uw (target t.plan t.d ((1902:ℚ)+q)) true=true) :
@@ -304,13 +304,13 @@ def Mild (k : I → ℕ) (U : Finset I) (WF : ℕ) : Prop :=
 def source : Array Row := #[
   ⟨[(0,1),(1,1),(2,1),(3,1)],1⟩,
   ⟨[(22,1)],28/5⟩,
-  ⟨[(5,1),(6,-1),(7,-3),(8,-5),(22,1048575/2097152)],1069545/2097152⟩,
+  ⟨[(5,1),(6,-1),(7,-3),(8,-5),(22,1048575/2097152)],1071573/2097152⟩,
   ⟨[(6,1),(7,2),(8,4),(2,1),(3,2),(22,-2097150/2097152)],-6291448/2097152⟩]
 
 private theorem row_sound (s a : ℕ → ℕ) (W : ℕ)
     (mass : (2097152:ℚ)=(s 0:ℚ)+s 1+s 2+s 3)
     (bound : (W:ℚ)/1048575≤28/5)
-    (gap : (W:ℚ)-1048574-(-(a 0:ℚ)+a 1+3*a 2+5*a 3)≤20971)
+    (gap : (W:ℚ)-1048574-(-(a 0:ℚ)+a 1+3*a 2+5*a 3)≤22999)
     (small : (a 1:ℚ)+2*a 2+4*a 3+s 2+2*s 3≤2*(W:ℚ)-6291448) :
     ∀ r∈source.toList,lhs r (profileOf s a W)≤r.bound := by
   intro r hr
@@ -321,7 +321,7 @@ private theorem row_sound (s a : ℕ → ℕ) (W : ℕ)
 
 theorem valid_rows (k : I → ℕ) (U : Finset I) (W : ℕ)
     (bound : (W:ℚ)/wY≤28/5) (mild : Mild k U W)
-    (gap : (W:ℤ)-(wY-1:ℕ)-∑ i∈U,charge (k i)≤20971) :
+    (gap : (W:ℤ)-(wY-1:ℕ)-∑ i∈U,charge (k i)≤22999) :
     ∀ r∈source.toList,lhs r (profile k U W)≤r.bound := by
   have mass : (N:ℤ)=(count k 0:ℤ)+count k 1+count k 2+count k 3 := by
     have e := weighted_partition k Finset.univ (fun _ => 1)
@@ -342,7 +342,7 @@ theorem valid_rows (k : I → ℕ) (U : Finset I) (W : ℕ)
     exact_mod_cast mild
 
 structure Suitable (q : ℕ) (t : Ticket) : Prop where
-  sound : soundTicketFor 20971 t q=true
+  sound : soundTicketFor 22999 t q=true
   uniform : t.d=0
   degree : t.B≤1314
   fieldRoom : t.plan.cap<2^192

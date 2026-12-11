@@ -2,13 +2,14 @@ import ProximityPrize.SubmissionBinaryLower.Binary6407PrefixProfileCoordinates1
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4KPart23
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4NonK
+import ProximityPrize.SubmissionBinaryLower.ZeroMiddleB2Wronskian6411
 set_option Elab.async false
 open Lean Elab Command
 namespace ProximityPrize.SubmissionBinaryLower
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
-open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK
+open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK B6411ZeroMiddleWronskian
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
 set_option Elab.async false
@@ -127,6 +128,42 @@ private theorem step0B_bound2_zm6410
       · rw [if_pos hc1, if_pos ⟨Or.inr rfl, hc1⟩]; omega
       · rw [if_neg hc1]; omega
 
+/-- Sharpened `64.11` Wronskian elimination & odd-root decomposition witness for `ZeroMiddleFinalFive`. -/
+structure ZeroMiddleWronskian6411Data (D : KerD45Data) (S : KerD45Syzygy D)
+    (e1 e2 erem s2e : ℕ) where
+  SbDeg : ℕ
+  HbDeg : ℕ
+  WDeg : ℕ
+  e2_exc : ℕ
+  tax_ext : ℕ
+  tax_e2 : ℕ
+  M20_eq : D.n2 + 3 * D.n3 + 2 * D.nt + e1 + e2 + erem = S.M20.natDegree
+  D1_le : S.D1.natDegree ≤ S.p.natDegree
+  Res_col1a : 8 * (S.M20.natDegree : ℤ) + (S.H1.natDegree : ℤ) - ((D.gj 2).natDegree : ℤ) ≤
+      8 * (D.W_F : ℤ) - 20 * (wY : ℤ) + 4
+  pM20_g2 : 2 * (S.p.natDegree : ℤ) + 2 * (S.M20.natDegree : ℤ) - ((D.gj 2).natDegree : ℤ) ≤
+      (D.W_F : ℤ) - (wY : ℤ)
+  e2exc_e2 : e2_exc ≤ e2
+  e2exc_ex : e2_exc ≤ (Finset.univ.filter fun i : Idx => D.k i = 2 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0).card + D.n3
+  h16_new : ((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) -
+      (D.n3 : ℤ) - 4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1 : ℤ) - 3 * (e2 : ℤ) - 5 * (e2_exc : ℤ) -
+      3 * (erem : ℤ) + (S.D1.natDegree : ℤ) + 3 * (s2e : ℤ) ≤ 0
+  tax_new : (∑ a ∈ ((D.gj 2).map (algebraMap Fld (AlgebraicClosure Fld))).roots.toFinset,
+      ((D.gj 2).map (algebraMap Fld (AlgebraicClosure Fld))).rootMultiplicity a % 2) ≤
+      s2e + D.n0 + e1 + D.n3 + D.nt + erem + S.D1.natDegree + tax_ext + tax_e2
+  taxe2_e2 : tax_e2 ≤ e2
+  taxe2_ex : tax_e2 ≤ (Finset.univ.filter fun i : Idx => D.k i = 2 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0).card
+  SbHb_eq : 2 * SbDeg + HbDeg + D.n1 + 3 * D.n2 + 3 * D.n3 =
+      (D.gj 2).natDegree + S.H1.natDegree + D.n0 + 2 * e1 + 4 * e2
+  SbW_eq : 2 * SbDeg + WDeg = 10 * S.p.natDegree + 2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1 + 6 * e2 + 2 * erem
+  wronskian_cases : HbDeg + 16 < N →
+    (160 * tax_ext + 64 * tax_e2 ≤ 32 * SbDeg + WDeg) ∨
+    (N ≤ WDeg ∧ 8 * S.p.natDegree ≤ 2 * SbDeg + 2 * HbDeg) ∨
+    (N ≤ WDeg ∧ 6 * S.p.natDegree ≤ 2 * SbDeg + 2 * HbDeg) ∨
+    (N ≤ WDeg ∧ 16 * tax_ext + 8 * tax_e2 + 8 * S.p.natDegree ≤ 8 * SbDeg + 2 * HbDeg) ∨
+    (N ≤ WDeg ∧ 32 * tax_ext + 24 * S.p.natDegree ≤ 24 * SbDeg + 6 * HbDeg + 4 * (2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1 + 6 * e2 + 2 * erem)) ∨
+    (N ≤ WDeg ∧ 192 * tax_ext + 128 * tax_e2 + 4 * S.p.natDegree ≤ 52 * SbDeg + 2 * HbDeg + 6 * (2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1 + 6 * e2 + 2 * erem))
+
 theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P0 = 0) (hM21 : S.M21 = 0)
     (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen : ℕ)
     (hcLoD : 0 < cLoDen) (hcHiD : 0 < cHiDen) (hloGD : 0 < loGDen) (hhiGD : 0 < hiGDen)
@@ -165,7 +202,8 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
             (S.D1.natDegree : ℤ) + 3 * (S2E : ℤ) ≤ 0) ∧
           ((((D.gj 2).map (algebraMap Fld (AlgebraicClosure Fld))).roots.toFinset.filter fun a =>
             ((D.gj 2).map (algebraMap Fld (AlgebraicClosure Fld))).rootMultiplicity a = 1).card ≤
-            S2E + D.n0 + e1 + D.n3 + D.nt + erem + S.D1.natDegree))) := by
+            S2E + D.n0 + e1 + D.n3 + D.nt + erem + S.D1.natDegree) ∧
+          Nonempty (ZeroMiddleWronskian6411Data D S e1 e2 erem S2E))) := by
   classical
   -- Step 1: M10 = 0, M20 ≠ 0, Cj 1 = Bj 1 = Pj 1 = gj 1 = 0!
   have hM10 : S.M10 = 0 := by
@@ -640,7 +678,8 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
         4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1_cnt : ℤ) - 8 * (e2_cnt : ℤ) - 3 * (erem_cnt : ℤ) +
         (S.D1.natDegree : ℤ) + 3 * (s2e_cnt : ℤ) ≤ 0) ∧
       ((((D.gj 2).map ι).roots.toFinset.filter fun a => ((D.gj 2).map ι).rootMultiplicity a = 1).card ≤
-        s2e_cnt + D.n0 + e1_cnt + D.n3 + D.nt + erem_cnt + S.D1.natDegree)) := by
+        s2e_cnt + D.n0 + e1_cnt + D.n3 + D.nt + erem_cnt + S.D1.natDegree) ∧
+      Nonempty (ZeroMiddleWronskian6411Data D S e1_cnt e2_cnt erem_cnt s2e_cnt)) := by
     intro hz0
     have hzE : zRaw (ι c0) (ι c1) (R_F.map ι) (Q_raw.map ι) = 0 := by
       have hmap : zRaw (ι c0) (ι c1) (R_F.map ι) (Q_raw.map ι) = (zRaw c0 c1 R_F Q_raw).map ι := by
@@ -673,6 +712,11 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
     let rF_l : E → ℕ := fun a => (R_F.map ι).rootMultiplicity a
     let c_l : E → ℕ := fun a => ((D.gj 2).map ι).rootMultiplicity a
     let s2e_l : E → ℕ := fun a => if (nu_l a = 0 ∨ e2_l a = 1) ∧ c_l a = 1 then 1 else 0
+    let e2_exc_l : E → ℕ := fun a => if e2_l a = 1 ∧ 1 ≤ c_l a then 1 else 0
+    let iExt_l : E → ℕ := fun a => if nu_l a = 0 ∧ c_l a % 2 = 1 ∧ 3 ≤ c_l a ∧ erem_l a = 0 then 1 else 0
+    let iE2_l : E → ℕ := fun a => if e2_l a = 1 ∧ L_l a = 0 ∧ c_l a % 2 = 1 ∧ 3 ≤ c_l a then 1 else 0
+    let sl_l : E → ℕ := fun a => 2 * n0_l a + 2 * L_l a + 4 * e1_l a + 6 * e2_l a + 2 * erem_l a
+    let W_hb : Fld[X] := C c0 * H_b + Ndom * H_b.derivative
     -- Verify all hypotheses of step0B_bound1 & step0B_bound2 & k1U_row at EVERY a ∈ S_fin!
     have hpt_all : ∀ a ∈ S_fin,
         (2 * ((c_l a : ℤ) - (rF_l a : ℤ)) ≤
@@ -683,7 +727,14 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
         (((c_l a : ℤ) - (rF_l a : ℤ) + 3 * (s2e_l a : ℤ)) ≤
           (n0_l a : ℤ) - (m1_l a : ℤ) + 4 * (e1_l a : ℤ) + 5 * (e2_l a : ℤ) + 3 * (erem_l a : ℤ) + 2 * (L_l a : ℤ) - (d2_l a : ℤ)) ∧
         ((if c_l a = 1 then (1 : ℕ) else 0) ≤
-          s2e_l a + n0_l a + e1_l a + L_l a / 2 + erem_l a + d2_l a) := by
+          s2e_l a + n0_l a + e1_l a + L_l a / 2 + erem_l a + d2_l a) ∧
+        (((c_l a : ℤ) - (rF_l a : ℤ) + 3 * (s2e_l a : ℤ)) ≤
+          (n0_l a : ℤ) - (m1_l a : ℤ) + 4 * (e1_l a : ℤ) + 5 * (e2_exc_l a : ℤ) + 3 * (erem_l a : ℤ) + 2 * (L_l a : ℤ) - (d2_l a : ℤ)) ∧
+        (c_l a % 2 ≤ s2e_l a + n0_l a + e1_l a + L_l a / 2 + erem_l a + d2_l a + iExt_l a + iE2_l a) ∧
+        (iExt_l a = 1 → 3 ≤ g_l a ∧ 1 ≤ a1_l a + d2_l a) ∧
+        (iE2_l a = 1 → 2 ≤ g_l a) ∧
+        (2 * g_l a + (W_hb.map ι).rootMultiplicity a = 10 * (a1_l a + d2_l a) + sl_l a) ∧
+        (iExt_l a + iE2_l a ≤ 1) := by
       intro a _
       have hd2_le : d2_l a ≤ 1 := by
         dsimp [d2_l]
@@ -767,18 +818,14 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
           hSmis_rm, rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 2 hSbE) hHbE),
           sq, rootMultiplicity_mul (mul_ne_zero hSbE hSbE)] at hEq
         dsimp [rF_l, g_l, b_l] at hEq ⊢; omega
-      have hS_bound : g_l a ≤ (n0_l a + e1_l a + e2_l a) +
-          (L_l a + e1_l a + 2 * e2_l a + erem_l a) + 5 * (a1_l a + d2_l a) := by
-        -- From hHb_wr: S2U^2 * S_b^2 ∣ Smis^2 * p(X^2)^5 * M20(X^2)!
-        have hdvd : (S2U.map ι) ^ 2 * (S_b.map ι) ^ 2 ∣
-            (Smis.map ι) ^ 2 * ((S.p.comp (X ^ 2)).map ι) ^ 5 * ((S.M20.comp (X ^ 2)).map ι) :=
-          ⟨(C c0 * H_b + Ndom * H_b.derivative).map ι, by
-            have := congrArg (Polynomial.map ι) hHb_wr
-            simp only [Polynomial.map_mul, Polynomial.map_pow] at this; exact this.symm⟩
+      have hbal_a : 2 * g_l a + (W_hb.map ι).rootMultiplicity a = 10 * (a1_l a + d2_l a) + sl_l a := by
+        have hEqW : ((S2U.map ι) ^ 2 * (S_b.map ι) ^ 2 * W_hb.map ι).rootMultiplicity a =
+            ((Smis.map ι) ^ 2 * ((S.p.comp (X ^ 2)).map ι) ^ 5 * ((S.M20.comp (X ^ 2)).map ι)).rootMultiplicity a := by
+          have := congrArg (fun f : Fld[X] => (f.map ι).rootMultiplicity a) hHb_wr
+          simpa only [W_hb, Polynomial.map_mul, Polynomial.map_pow] using this
         have hRHS_ne : (Smis.map ι) ^ 2 * ((S.p.comp (X ^ 2)).map ι) ^ 5 * ((S.M20.comp (X ^ 2)).map ι) ≠ 0 := by
           have := (Polynomial.map_ne_zero_iff ι.injective).mpr hHb_rhs_ne
           simpa [Polynomial.map_mul, Polynomial.map_pow] using this
-        have hle := Polynomial.rootMultiplicity_le_rootMultiplicity_of_dvd hRHS_ne hdvd a
         have hSmisE : Smis.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr hSmis_ne
         have hpE : (S.p.comp (X ^ 2)).map ι ≠ 0 :=
           (Polynomial.map_ne_zero_iff ι.injective).mpr (mt (comp_X_sq_eq_zero_iff _).mp S.hp)
@@ -786,8 +833,11 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
           (Polynomial.map_ne_zero_iff ι.injective).mpr (mt (comp_X_sq_eq_zero_iff _).mp hM20_ne)
         have hS2UE : S2U.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr (hlin_ne _)
         have hSbE : S_b.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr hSb_ne
-        have hLHS_rm : ((S2U.map ι) ^ 2 * (S_b.map ι) ^ 2).rootMultiplicity a = 2 * k2hit_l a + 2 * g_l a := by
-          rw [rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 2 hS2UE) (pow_ne_zero 2 hSbE)),
+        have hWE : W_hb.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr hHb_op_ne
+        have hLHS_rm : ((S2U.map ι) ^ 2 * (S_b.map ι) ^ 2 * W_hb.map ι).rootMultiplicity a =
+            2 * k2hit_l a + 2 * g_l a + (W_hb.map ι).rootMultiplicity a := by
+          rw [rootMultiplicity_mul (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hS2UE) (pow_ne_zero 2 hSbE)) hWE),
+            rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 2 hS2UE) (pow_ne_zero 2 hSbE)),
             sq, sq, rootMultiplicity_mul (mul_ne_zero hS2UE hS2UE), rootMultiplicity_mul (mul_ne_zero hSbE hSbE)]
           dsimp [k2hit_l, g_l]; ring
         have hp_rm : ((S.p.comp (X ^ 2)).map ι).rootMultiplicity a = 2 * (a1_l a + d2_l a) := by
@@ -816,9 +866,9 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
           rw [rootMultiplicity_mul hRHS_ne, rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 2 hSmisE) (pow_ne_zero 5 hpE)),
             sq, rootMultiplicity_mul (mul_ne_zero hSmisE hSmisE), hSmis_rm, hM20_rm,
             rootMultiplicity_pow_eq ((S.p.comp (X ^ 2)).map ι) hpE 5 a, hp_rm]; ring
-        rw [hLHS_rm, hRHS_rm] at hle
-        -- Compare (S.M20.map ι).rootMultiplicity (a^2) - k2hit_l a with L_l a + e1_l a + 2 * e2_l a + erem_l a!
-        have hM20_eq : (S.M20.map ι).rootMultiplicity (a ^ 2) ≤ k2hit_l a + L_l a + e1_l a + 2 * e2_l a + erem_l a := by
+        rw [hLHS_rm, hRHS_rm] at hEqW
+        -- Exact pointwise identity for (S.M20.map ι).rootMultiplicity (a^2)!
+        have hM20_eq : (S.M20.map ι).rootMultiplicity (a ^ 2) = k2hit_l a + L_l a + e1_l a + 2 * e2_l a + erem_l a := by
           by_cases hdom : ∃ i : Idx, a = ι (BinaryIRSProfile.domain i)
           · have hi := Classical.choose_spec hdom
             set i := Classical.choose hdom
@@ -857,8 +907,17 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
               split_ifs at hbase_le ⊢ <;> omega
           · have herem_def : erem_l a = (S.M20.map ι).rootMultiplicity (a ^ 2) := by
               dsimp [erem_l]; rw [dif_neg hdom, Nat.sub_zero]
+            have hL0 : L_l a = 0 := by dsimp [L_l]; rw [dif_neg hdom]
+            have hzero : ∀ s : Finset Idx, ((linProd s).map ι).rootMultiplicity a = 0 := fun s => by
+              rw [hlin_rm, if_neg (fun ⟨i, _, hi⟩ => hdom ⟨i, hi⟩)]
+            have hk0 : k2hit_l a = 0 := hzero I2U
+            have he10 : e1_l a = 0 := hzero I1noU
+            have he20 : e2_l a = 0 := hzero I2noU
             omega
-        omega
+        dsimp [sl_l]; omega
+      have hS_bound : g_l a ≤ (n0_l a + e1_l a + e2_l a) +
+          (L_l a + e1_l a + 2 * e2_l a + erem_l a) + 5 * (a1_l a + d2_l a) := by
+        dsimp [sl_l] at hbal_a; omega
       -- ODE mod-4 condition at a!
       have hode_raw := ode_mod4_of_zRaw_zero hc0E hRF_E hQ_E hzE a
       have hQ_rm : (Q_raw.map ι).rootMultiplicity a = 3 * (n0_l a + e1_l a + e2_l a) + 2 * m1_l a + c_l a := by
@@ -1478,7 +1537,17 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
         dsimp only [s2e_l, s2e_pred]
         by_cases h : (nu_l a = 0 ∨ e2_l a = 1) ∧ c_l a = 1 <;> by_cases hc : c_l a = 1 <;>
           simp only [h, hc, ↓reduceIte] at h2 ⊢ <;> exact h2
-      exact ⟨hb1, hb2, hrow211, hb2_zm1, hb2_zm2⟩
+      have hb2_6411 := step0B_bound2_zm6411 (n0_l a) (m1_l a) (e1_l a) (e2_l a) (erem_l a) (d2_l a) (L_l a)
+        (nu_l a) (a1_l a) (g_l a) (b_l a) (rF_l a) (c_l a) hL_ev
+        (by rcases hpt_cases with h | h | h | h | h | h <;> omega)
+        (by rcases hpt_cases with h | h | h | h | h | h <;> omega)
+        (by rcases hpt_cases with h | h | h | h | h | h <;> omega)
+        (by rcases hpt_cases with h | h | h | h | h | h <;> omega)
+        hd2_le (by rcases hpt_cases with h | h | h | h | h | h <;> omega) hb_le
+        hpt_cases hS_bound htot hrF_k2hit hrF_k2mis hirr_a1 hk1_c0 (by simpa [rF_l] using hode_raw) htri hext_simple
+      have hdisj_ie : iExt_l a + iE2_l a ≤ 1 := by
+        dsimp only [iExt_l, iE2_l, nu_l]; split_ifs <;> omega
+      exact ⟨hb1, hb2, hrow211, hb2_zm1, hb2_zm2, hb2_6411.1, hb2_6411.2.1, hb2_6411.2.2.1, hb2_6411.2.2.2, hbal_a, hdisj_ie⟩
     -- Sum hpt_all over a ∈ S_fin!
     have hsum_dom : ∀ (s : Finset Idx), ∑ a ∈ S_fin, ((linProd s).map ι).rootMultiplicity a = s.card := fun s => by
       have hsub : ((linProd s).map ι).roots.toFinset ⊆ S_fin := fun a ha => by
@@ -1574,7 +1643,7 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
     have h2 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.1
     have h3 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.1
     have h4 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.2.1
-    have h5 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.2.2
+    have h5 := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.2.2.1
     simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Nat.cast_sum] at h1 h2 h3 h4
     simp only [Finset.sum_add_distrib] at h5
     rw [hsum_c, hsum_rF, hsum_dom I0, hsum_dom I1noU, hsum_dom I2noU, hsum_erem, hsum_L] at h1 h2
@@ -1588,7 +1657,295 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
       change (S_fin.filter fun a => c_l a = 1).card ≤
         s2e_cnt + D.n0 + e1_cnt + (D.n3 + D.nt) + erem_cnt + S.D1.natDegree at h5
       omega
-    refine ⟨by omega, by omega, by omega, by omega, h5'⟩
+    -- Assemble ZeroMiddleWronskian6411Data!
+    have hWronskianData : Nonempty (ZeroMiddleWronskian6411Data D S e1_cnt e2_cnt erem_cnt s2e_cnt) := by
+      let e2_exc_cnt : ℕ := ∑ a ∈ S_fin, e2_exc_l a
+      let tax_ext_cnt : ℕ := ∑ a ∈ S_fin, iExt_l a
+      let tax_e2_cnt : ℕ := ∑ a ∈ S_fin, iE2_l a
+      have hsum_Sb : ∑ a ∈ S_fin, g_l a = S_b.natDegree :=
+        sum_rootMultiplicity_map_eq_natDegree S_b hSb_ne S_fin hS_Sb
+      have hsum_mp : (∑ a ∈ S_fin, a1_l a) + (∑ a ∈ S_fin, d2_l a) = S.p.natDegree := by
+        rw [← Finset.sum_add_distrib]
+        have h2p : 2 * ∑ a ∈ S_fin, (a1_l a + d2_l a) = 2 * S.p.natDegree := by
+          have hp_comp : S.p.comp (X ^ 2) = S.D1 ^ 2 * p1.comp (X ^ 2) := by
+            rw [hp_fac, mul_comp, S.D1_sq]
+          have hpt_p : ∀ a ∈ S_fin, 2 * (a1_l a + d2_l a) = ((S.p.comp (X ^ 2)).map ι).rootMultiplicity a := fun a _ => by
+            have hD1E := (Polynomial.map_ne_zero_iff ι.injective).mpr S.D1_ne_zero
+            have hp1cE := (Polynomial.map_ne_zero_iff ι.injective).mpr (mt (comp_X_sq_eq_zero_iff _).mp hp1_ne)
+            rw [hp_comp, Polynomial.map_mul, Polynomial.map_pow,
+              rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 2 hD1E) hp1cE),
+              rootMultiplicity_pow_eq (S.D1.map ι) hD1E 2 a,
+              rootMultiplicity_comp_X_sq_map_nonK p1 hp1_ne a]
+            dsimp [a1_l, d2_l]; ring
+          rw [Finset.mul_sum, Finset.sum_congr rfl hpt_p,
+            sum_rootMultiplicity_map_eq_natDegree (S.p.comp (X ^ 2)) (mt (comp_X_sq_eq_zero_iff _).mp S.hp) S_fin hS_p,
+            natDegree_comp_X_sq]
+        omega
+      have hsum_sl : ∑ a ∈ S_fin, sl_l a = 2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1_cnt + 6 * e2_cnt + 2 * erem_cnt := by
+        dsimp only [sl_l]
+        simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
+        rw [hsum_dom I0, hI0_card, hsum_L, hsum_dom I1noU, hsum_dom I2noU, hsum_erem]
+        change 2 * D.n0 + 2 * (2 * D.n3 + 2 * D.nt) + 4 * e1_cnt + 6 * e2_cnt + 2 * erem_cnt = _
+        ring
+      have hM20_eq' : D.n2 + 3 * D.n3 + 2 * D.nt + e1_cnt + e2_cnt + erem_cnt = S.M20.natDegree := by
+        dsimp [erem_cnt]; omega
+      have hD1_le' : S.D1.natDegree ≤ S.p.natDegree := by rw [S.D1_natDegree]; exact S.D2_natDegree_le_p
+      have hRes_col1a' : 8 * (S.M20.natDegree : ℤ) + (S.H1.natDegree : ℤ) - ((D.gj 2).natDegree : ℤ) ≤
+          8 * (D.W_F : ℤ) - 20 * (wY : ℤ) + 4 := by
+        have h1 := D.natDegree_ResY_le_col1
+        have h5 := D.hWF_lo; have hw := D.hwY_pos
+        omega
+      have hpM20_g2' : 2 * (S.p.natDegree : ℤ) + 2 * (S.M20.natDegree : ℤ) - ((D.gj 2).natDegree : ℤ) ≤
+          (D.W_F : ℤ) - (wY : ℤ) := by
+        have hB := S.two_mul_natDegree_p_mul_M20_le_with_g2
+        rw [natDegree_mul S.hp hM20_ne] at hB
+        have h5 := D.hWF_lo; have hw := D.hwY_pos
+        omega
+      have he2exc_e2 : e2_exc_cnt ≤ e2_cnt := by
+        calc e2_exc_cnt = ∑ a ∈ S_fin, e2_exc_l a := rfl
+          _ ≤ ∑ a ∈ S_fin, e2_l a := Finset.sum_le_sum fun a _ => by dsimp only [e2_exc_l]; split_ifs <;> omega
+          _ = e2_cnt := hsum_dom I2noU
+      have he2exc_ex : e2_exc_cnt ≤
+          (Finset.univ.filter fun i : Idx => D.k i = 2 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0).card + D.n3 := by
+        have hcard_eq : e2_exc_cnt = (S_fin.filter fun a => e2_l a = 1 ∧ 1 ≤ c_l a).card := by
+          dsimp only [e2_exc_cnt, e2_exc_l]
+          rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_one]
+        let A2 : Finset Idx := Finset.univ.filter fun i : Idx => D.k i = 2 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0
+        let A3 : Finset Idx := Finset.univ.filter fun i : Idx => 3 ≤ D.k i
+        have hsub : (S_fin.filter fun a => e2_l a = 1 ∧ 1 ≤ c_l a) ⊆
+            (A2 ∪ A3).image (fun i : Idx => ι (BinaryIRSProfile.domain i)) := by
+          intro a ha
+          have ⟨he2, hc1⟩ := (Finset.mem_filter.mp ha).2
+          dsimp only [e2_l] at he2; rw [hlin_rm] at he2; split_ifs at he2 with h
+          rcases h with ⟨i, hi, rfl⟩
+          have hk2 : 2 ≤ D.k i := (Finset.mem_filter.mp hi).2.1
+          apply Finset.mem_image.mpr
+          refine ⟨i, Finset.mem_union.mpr ?_, rfl⟩
+          by_cases hk3 : 3 ≤ D.k i
+          · exact Or.inr (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hk3⟩)
+          · left
+            have hg2_ev : (D.gj 2).eval (BinaryIRSProfile.domain i) = 0 := by
+              dsimp only [c_l] at hc1; rw [rootMultiplicity_map_eq] at hc1
+              have hdvd : (X - C (BinaryIRSProfile.domain i)) ^ 1 ∣ D.gj 2 :=
+                (pow_dvd_pow _ hc1).trans (pow_rootMultiplicity_dvd _ _)
+              rw [pow_one] at hdvd; exact dvd_iff_isRoot.mp hdvd
+            exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega, hg2_ev⟩
+        have hA3 : A3.card = D.n3 := by
+          unfold A3 KerD45Data.n3; congr 1
+        rw [hcard_eq, ← hA3]
+        exact (Finset.card_le_card hsub).trans (Finset.card_image_le.trans (Finset.card_union_le A2 A3))
+      have htaxe2_e2 : tax_e2_cnt ≤ e2_cnt := by
+        calc tax_e2_cnt = ∑ a ∈ S_fin, iE2_l a := rfl
+          _ ≤ ∑ a ∈ S_fin, e2_l a := Finset.sum_le_sum fun a _ => by dsimp only [iE2_l]; split_ifs <;> omega
+          _ = e2_cnt := hsum_dom I2noU
+      have htaxe2_ex : tax_e2_cnt ≤
+          (Finset.univ.filter fun i : Idx => D.k i = 2 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0).card := by
+        have hcard_eq : tax_e2_cnt = (S_fin.filter fun a => e2_l a = 1 ∧ L_l a = 0 ∧ c_l a % 2 = 1 ∧ 3 ≤ c_l a).card := by
+          dsimp only [tax_e2_cnt, iE2_l]
+          rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_one]
+        let A2 : Finset Idx := Finset.univ.filter fun i : Idx => D.k i = 2 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0
+        have hsub : (S_fin.filter fun a => e2_l a = 1 ∧ L_l a = 0 ∧ c_l a % 2 = 1 ∧ 3 ≤ c_l a) ⊆
+            A2.image (fun i : Idx => ι (BinaryIRSProfile.domain i)) := by
+          intro a ha
+          have ⟨he2, hL0, _, hc3⟩ := (Finset.mem_filter.mp ha).2
+          dsimp only [e2_l] at he2; rw [hlin_rm] at he2; split_ifs at he2 with h
+          rcases h with ⟨i, hi, rfl⟩
+          have hk2 : 2 ≤ D.k i := (Finset.mem_filter.mp hi).2.1
+          have hk_lt3 : ¬ (3 ≤ D.k i) := by
+            dsimp only [L_l] at hL0; rw [dif_pos ⟨i, rfl⟩] at hL0
+            have hch : Classical.choose (⟨i, rfl⟩ : ∃ j : Idx, ι (BinaryIRSProfile.domain i) = ι (BinaryIRSProfile.domain j)) = i :=
+              BinaryIRSProfile.domain.injective (ι.injective (Classical.choose_spec (⟨i, rfl⟩ : ∃ j : Idx, ι (BinaryIRSProfile.domain i) = ι (BinaryIRSProfile.domain j))).symm)
+            rw [hch] at hL0; split_ifs at hL0 with h3 <;> omega
+          have hg2_ev : (D.gj 2).eval (BinaryIRSProfile.domain i) = 0 := by
+            dsimp only [c_l] at hc3; rw [rootMultiplicity_map_eq] at hc3
+            have hdvd : (X - C (BinaryIRSProfile.domain i)) ^ 1 ∣ D.gj 2 :=
+              (pow_dvd_pow _ (by omega : 1 ≤ (D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))).trans
+                (pow_rootMultiplicity_dvd _ _)
+            rw [pow_one] at hdvd; exact dvd_iff_isRoot.mp hdvd
+          exact Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega, hg2_ev⟩, rfl⟩
+        rw [hcard_eq]
+        exact (Finset.card_le_card hsub).trans Finset.card_image_le
+      have hh16_new : ((D.gj 2).natDegree : ℤ) - (S.H1.natDegree : ℤ) + 2 * (D.n1 : ℤ) + 3 * (D.n2 : ℤ) -
+          (D.n3 : ℤ) - 4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1_cnt : ℤ) - 3 * (e2_cnt : ℤ) - 5 * (e2_exc_cnt : ℤ) -
+          3 * (erem_cnt : ℤ) + (S.D1.natDegree : ℤ) + 3 * (s2e_cnt : ℤ) ≤ 0 := by
+        have hs := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.2.2.2.1
+        simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Nat.cast_sum] at hs
+        rw [hsum_c, hsum_rF, hsum_s2e, hsum_dom I0, hsum_dom I1U, hsum_dom I1noU, hsum_erem, hsum_L, hsum_D1, hI0_card] at hs
+        change ((D.gj 2).natDegree : ℤ) - (R_F.natDegree : ℤ) + 3 * (s2e_cnt : ℤ) ≤
+          (D.n0 : ℤ) - (I1U.card : ℤ) + 4 * (e1_cnt : ℤ) + 5 * (e2_exc_cnt : ℤ) +
+          3 * (erem_cnt : ℤ) + 2 * ((2 * D.n3 + 2 * D.nt : ℕ) : ℤ) - (S.D1.natDegree : ℤ) at hs
+        omega
+      have htax_new : (∑ a ∈ ((D.gj 2).map ι).roots.toFinset, ((D.gj 2).map ι).rootMultiplicity a % 2) ≤
+          s2e_cnt + D.n0 + e1_cnt + D.n3 + D.nt + erem_cnt + S.D1.natDegree + tax_ext_cnt + tax_e2_cnt := by
+        have hsub_sum : (∑ a ∈ ((D.gj 2).map ι).roots.toFinset, ((D.gj 2).map ι).rootMultiplicity a % 2) ≤
+            ∑ a ∈ S_fin, c_l a % 2 := Finset.sum_le_sum_of_subset hS_g2
+        have hs := Finset.sum_le_sum fun a ha => (hpt_all a ha).2.2.2.2.2.2.1
+        simp only [Finset.sum_add_distrib] at hs
+        rw [hsum_s2e, hsum_dom I0, hI0_card, hsum_dom I1noU, hsum_L_div2, hsum_erem, hsum_D1] at hs
+        change (∑ a ∈ S_fin, c_l a % 2) ≤
+          s2e_cnt + D.n0 + e1_cnt + (D.n3 + D.nt) + erem_cnt + S.D1.natDegree + tax_ext_cnt + tax_e2_cnt at hs
+        omega
+      have hSbHb_eq : 2 * S_b.natDegree + H_b.natDegree + D.n1 + 3 * D.n2 + 3 * D.n3 =
+          (D.gj 2).natDegree + S.H1.natDegree + D.n0 + 2 * e1_cnt + 4 * e2_cnt := by
+        have h2 := congrArg Polynomial.natDegree hGbRF_eq
+        rw [natDegree_mul hGb_ne hRF_ne, natDegree_mul D.g2_ne_zero hSmis_ne, hSmis_deg,
+          natDegree_mul (pow_ne_zero 2 hSb_ne) hHb_ne, natDegree_pow] at h2
+        omega
+      have hSbW_eq : 2 * S_b.natDegree + W_hb.natDegree =
+          10 * S.p.natDegree + 2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1_cnt + 6 * e2_cnt + 2 * erem_cnt := by
+        have hNsum := D.n_sum_eq_N
+        change W_hb.natDegree + (D.gj 2).natDegree + S.H1.natDegree =
+          H_b.natDegree + N + 10 * S.p.natDegree + 2 * S.M20.natDegree at hHb_deg_id
+        omega
+      have hwr_cases : H_b.natDegree + 16 < N →
+          (160 * tax_ext_cnt + 64 * tax_e2_cnt ≤ 32 * S_b.natDegree + W_hb.natDegree) ∨
+          (N ≤ W_hb.natDegree ∧ 8 * S.p.natDegree ≤ 2 * S_b.natDegree + 2 * H_b.natDegree) ∨
+          (N ≤ W_hb.natDegree ∧ 6 * S.p.natDegree ≤ 2 * S_b.natDegree + 2 * H_b.natDegree) ∨
+          (N ≤ W_hb.natDegree ∧ 16 * tax_ext_cnt + 8 * tax_e2_cnt + 8 * S.p.natDegree ≤ 8 * S_b.natDegree + 2 * H_b.natDegree) ∨
+          (N ≤ W_hb.natDegree ∧ 32 * tax_ext_cnt + 24 * S.p.natDegree ≤ 24 * S_b.natDegree + 6 * H_b.natDegree + 4 * (2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1_cnt + 6 * e2_cnt + 2 * erem_cnt)) ∨
+          (N ≤ W_hb.natDegree ∧ 192 * tax_ext_cnt + 128 * tax_e2_cnt + 4 * S.p.natDegree ≤ 52 * S_b.natDegree + 2 * H_b.natDegree + 6 * (2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1_cnt + 6 * e2_cnt + 2 * erem_cnt)) := by
+        intro hHb_lt16
+        have hHb_dd : H_b.derivative.derivative = 0 := by
+          apply Polynomial.ext; intro n
+          rw [coeff_derivative, coeff_derivative, coeff_zero]
+          have h2 : ((n + 1 : ℕ) : Fld) * (((n + 1 : ℕ) : Fld) + 1) = 0 := by
+            have hev : 2 ∣ (n + 1) * (n + 2) := Nat.even_mul_succ_self (n + 1) |>.two_dvd
+            obtain ⟨m, hm⟩ := hev
+            have hcast : ((n + 1 : ℕ) : Fld) * (((n + 1 : ℕ) : Fld) + 1) = (((n + 1) * (n + 2) : ℕ) : Fld) := by
+              push_cast; ring
+            rw [hcast, hm]; push_cast; rw [CharTwo.two_eq_zero, zero_mul]
+          calc H_b.coeff (n + 1 + 1) * (((n + 1 : ℕ) : Fld) + 1) * ((n : Fld) + 1)
+              = H_b.coeff (n + 1 + 1) * (((n + 1 : ℕ) : Fld) * (((n + 1 : ℕ) : Fld) + 1)) := by push_cast; ring
+            _ = 0 := by rw [h2, mul_zero]
+        have hW_der : W_hb.derivative = 0 := by
+          dsimp only [W_hb]
+          rw [derivative_add, derivative_C_mul, derivative_mul, hd1, hHb_dd, mul_zero, add_zero]
+          exact CharTwo.add_self_eq_zero _
+        rcases char2_pow64_or_exact_r W_hb hW_der with ⟨R, hW64⟩ | ⟨r, hr1, hr5, R, hWr, hR_der⟩
+        · left
+          have hR_ne : R ≠ 0 := by intro h0; rw [h0, zero_pow (by norm_num)] at hW64; exact hHb_op_ne hW64
+          have hRE : R.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr hR_ne
+          have hpt64 : ∀ a ∈ S_fin,
+              160 * iExt_l a + 64 * iE2_l a ≤ 32 * g_l a + (W_hb.map ι).rootMultiplicity a := fun a ha => by
+            have hWrm : (W_hb.map ι).rootMultiplicity a = 64 * (R.map ι).rootMultiplicity a := by
+              rw [hW64, Polynomial.map_pow, rootMultiplicity_pow_eq (R.map ι) hRE 64 a]
+            have hbal' := (hpt_all a ha).2.2.2.2.2.2.2.2.2.1
+            rw [hWrm] at hbal' ⊢
+            exact pt_r64 (a1_l a + d2_l a) (g_l a) ((R.map ι).rootMultiplicity a) (sl_l a) (iExt_l a) (iE2_l a)
+              hbal' (hpt_all a ha).2.2.2.2.2.2.2.2.2.2 (hpt_all a ha).2.2.2.2.2.2.2.1 (hpt_all a ha).2.2.2.2.2.2.2.2.1
+          have hsum64 := Finset.sum_le_sum hpt64
+          simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum64
+          have hW_le : ∑ a ∈ S_fin, (W_hb.map ι).rootMultiplicity a ≤ W_hb.natDegree := by
+            calc ∑ a ∈ S_fin, (W_hb.map ι).rootMultiplicity a
+                ≤ ∑ a ∈ S_fin ∪ (W_hb.map ι).roots.toFinset, (W_hb.map ι).rootMultiplicity a :=
+                    Finset.sum_le_sum_of_subset Finset.subset_union_left
+              _ = W_hb.natDegree := sum_rootMultiplicity_map_eq_natDegree W_hb hHb_op_ne _ Finset.subset_union_right
+          rw [hsum_Sb] at hsum64
+          change 160 * tax_ext_cnt + 64 * tax_e2_cnt ≤ 32 * S_b.natDegree + ∑ a ∈ S_fin, (W_hb.map ι).rootMultiplicity a at hsum64
+          omega
+        · have hR_ne : R ≠ 0 := by intro h0; rw [h0, derivative_zero] at hR_der; exact hR_der rfl
+          have hRE : R.map ι ≠ 0 := (Polynomial.map_ne_zero_iff ι.injective).mpr hR_ne
+          have hHb'_ne : H_b.derivative ≠ 0 := by
+            intro h0
+            obtain ⟨qH, hqH⟩ := exists_sqrt_of_deriv_eq_zero H_b h0
+            have hqH_u : IsUnit qH := hHb_sf qH (by rw [← sq, hqH])
+            have hHb0 : H_b.natDegree = 0 := by rw [← hqH, natDegree_pow, natDegree_eq_zero_of_isUnit hqH_u, mul_zero]
+            have hW0 : W_hb.natDegree = 0 := by
+              dsimp only [W_hb]; rw [h0, mul_zero, add_zero]
+              have := natDegree_C_mul_le c0 H_b; omega
+            have hR0 : R.natDegree = 0 := by
+              have hd := congrArg Polynomial.natDegree hWr
+              rw [natDegree_pow, hW0] at hd
+              exact (mul_eq_zero.mp hd.symm).resolve_left (by positivity)
+            rw [Polynomial.eq_C_of_natDegree_eq_zero hR0, derivative_C] at hR_der
+            exact hR_der rfl
+          have hW_ge_N : N ≤ W_hb.natDegree := by
+            have hterm2 : (Ndom * H_b.derivative).natDegree = N + H_b.derivative.natDegree := by
+              rw [natDegree_mul hNdom_ne hHb'_ne, hNdom_deg]
+            have hterm1 : (C c0 * H_b).natDegree < (Ndom * H_b.derivative).natDegree := by
+              have := natDegree_C_mul_le c0 H_b; omega
+            have heq : W_hb.natDegree = (Ndom * H_b.derivative).natDegree :=
+              natDegree_add_eq_right_of_natDegree_lt hterm1
+            omega
+          have hHb_r : H_b.natDegree + 2 ^ (r - 1) < N := by
+            have : 2 ^ (r - 1) ≤ 2 ^ 4 := Nat.pow_le_pow_right (by norm_num) (by omega)
+            omega
+          obtain ⟨E_wr, hE_ne, hE_deg, hE_rm⟩ :=
+            Hb_wronskian_elim r hr1 hr5 c0 hc0 hd1 H_b R hHb_sf hHb_r hWr hR_der
+          have hE_sum_le : ∑ a ∈ S_fin, (E_wr.map ι).rootMultiplicity a ≤ E_wr.natDegree := by
+            calc ∑ a ∈ S_fin, (E_wr.map ι).rootMultiplicity a
+                ≤ ∑ a ∈ S_fin ∪ (E_wr.map ι).roots.toFinset, (E_wr.map ι).rootMultiplicity a :=
+                    Finset.sum_le_sum_of_subset Finset.subset_union_left
+              _ = E_wr.natDegree := sum_rootMultiplicity_map_eq_natDegree E_wr hE_ne _ Finset.subset_union_right
+          interval_cases r
+          · right; left; refine ⟨hW_ge_N, ?_⟩
+            have hpt1 : ∀ a ∈ S_fin,
+                8 * (a1_l a + d2_l a) ≤ 2 * g_l a + 2 * (E_wr.map ι).rootMultiplicity a := fun a ha => by
+              have hWrm : (W_hb.map ι).rootMultiplicity a = 2 * (R.map ι).rootMultiplicity a := by
+                rw [hWr, pow_one, Polynomial.map_pow, rootMultiplicity_pow_eq (R.map ι) hRE 2 a]
+              have hbal' := (hpt_all a ha).2.2.2.2.2.2.2.2.2.1; rw [hWrm] at hbal'
+              have h1 := pt_r1 (a1_l a + d2_l a) (g_l a) ((R.map ι).rootMultiplicity a) (sl_l a) hbal'
+              have h2 : 2 * ((R.map ι).rootMultiplicity a / 2) ≤ (E_wr.map ι).rootMultiplicity a := hE_rm a; omega
+            have hs := Finset.sum_le_sum hpt1
+            simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hs
+            rw [hsum_mp, hsum_Sb] at hs; simp only [pow_one] at hE_deg; omega
+          · right; right; left; refine ⟨hW_ge_N, ?_⟩
+            have hpt2 : ∀ a ∈ S_fin,
+                6 * (a1_l a + d2_l a) ≤ 2 * g_l a + 4 * (E_wr.map ι).rootMultiplicity a := fun a ha => by
+              have hWrm : (W_hb.map ι).rootMultiplicity a = 4 * (R.map ι).rootMultiplicity a := by
+                norm_num at hWr; rw [hWr, Polynomial.map_pow, rootMultiplicity_pow_eq (R.map ι) hRE 4 a]
+              have hbal' := (hpt_all a ha).2.2.2.2.2.2.2.2.2.1; rw [hWrm] at hbal'
+              have h1 := pt_r2 (a1_l a + d2_l a) (g_l a) ((R.map ι).rootMultiplicity a) (sl_l a) hbal'
+              have h2 : 2 * ((R.map ι).rootMultiplicity a / 2) ≤ (E_wr.map ι).rootMultiplicity a := hE_rm a; omega
+            have hs := Finset.sum_le_sum hpt2
+            simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hs
+            rw [hsum_mp, hsum_Sb] at hs; norm_num at hE_deg; omega
+          · right; right; right; left; refine ⟨hW_ge_N, ?_⟩
+            have hpt3 : ∀ a ∈ S_fin,
+                16 * iExt_l a + 8 * iE2_l a + 8 * (a1_l a + d2_l a) ≤ 8 * g_l a + 8 * (E_wr.map ι).rootMultiplicity a := fun a ha => by
+              have hWrm : (W_hb.map ι).rootMultiplicity a = 8 * (R.map ι).rootMultiplicity a := by
+                norm_num at hWr; rw [hWr, Polynomial.map_pow, rootMultiplicity_pow_eq (R.map ι) hRE 8 a]
+              have hbal' := (hpt_all a ha).2.2.2.2.2.2.2.2.2.1; rw [hWrm] at hbal'
+              have h1 := pt_r3 (a1_l a + d2_l a) (g_l a) ((R.map ι).rootMultiplicity a) (sl_l a) (iExt_l a) (iE2_l a)
+                hbal' (hpt_all a ha).2.2.2.2.2.2.2.2.2.2 (hpt_all a ha).2.2.2.2.2.2.2.1 (hpt_all a ha).2.2.2.2.2.2.2.2.1
+              have h2 : 2 * ((R.map ι).rootMultiplicity a / 2) ≤ (E_wr.map ι).rootMultiplicity a := hE_rm a; omega
+            have hs := Finset.sum_le_sum hpt3
+            simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hs
+            rw [hsum_mp, hsum_Sb] at hs; norm_num at hE_deg
+            change 16 * tax_ext_cnt + 8 * tax_e2_cnt + 8 * S.p.natDegree ≤ 8 * S_b.natDegree + 8 * ∑ a ∈ S_fin, (E_wr.map ι).rootMultiplicity a at hs
+            omega
+          · right; right; right; right; left; refine ⟨hW_ge_N, ?_⟩
+            have hpt4 : ∀ a ∈ S_fin,
+                32 * iExt_l a + 24 * (a1_l a + d2_l a) ≤ 24 * g_l a + 48 * (E_wr.map ι).rootMultiplicity a + 4 * sl_l a := fun a ha => by
+              have hWrm : (W_hb.map ι).rootMultiplicity a = 16 * (R.map ι).rootMultiplicity a := by
+                norm_num at hWr; rw [hWr, Polynomial.map_pow, rootMultiplicity_pow_eq (R.map ι) hRE 16 a]
+              have hbal' := (hpt_all a ha).2.2.2.2.2.2.2.2.2.1; rw [hWrm] at hbal'
+              have h1 := pt_r4 (a1_l a + d2_l a) (g_l a) ((R.map ι).rootMultiplicity a) (sl_l a) (iExt_l a)
+                hbal' (by dsimp only [iExt_l]; split_ifs <;> omega) (hpt_all a ha).2.2.2.2.2.2.2.1
+              have h2 : 2 * ((R.map ι).rootMultiplicity a / 2) ≤ (E_wr.map ι).rootMultiplicity a := hE_rm a; omega
+            have hs := Finset.sum_le_sum hpt4
+            simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hs
+            rw [hsum_mp, hsum_Sb, hsum_sl] at hs; norm_num at hE_deg
+            change 32 * tax_ext_cnt + 24 * S.p.natDegree ≤ 24 * S_b.natDegree + 48 * (∑ a ∈ S_fin, (E_wr.map ι).rootMultiplicity a) + 4 * (2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1_cnt + 6 * e2_cnt + 2 * erem_cnt) at hs
+            omega
+          · right; right; right; right; right; refine ⟨hW_ge_N, ?_⟩
+            have hpt5 : ∀ a ∈ S_fin,
+                192 * iExt_l a + 128 * iE2_l a + 4 * (a1_l a + d2_l a) ≤ 52 * g_l a + 32 * (E_wr.map ι).rootMultiplicity a + 6 * sl_l a := fun a ha => by
+              have hWrm : (W_hb.map ι).rootMultiplicity a = 32 * (R.map ι).rootMultiplicity a := by
+                norm_num at hWr; rw [hWr, Polynomial.map_pow, rootMultiplicity_pow_eq (R.map ι) hRE 32 a]
+              have hbal' := (hpt_all a ha).2.2.2.2.2.2.2.2.2.1; rw [hWrm] at hbal'
+              have h1 := pt_r5 (a1_l a + d2_l a) (g_l a) ((R.map ι).rootMultiplicity a) (sl_l a) (iExt_l a) (iE2_l a)
+                hbal' (hpt_all a ha).2.2.2.2.2.2.2.2.2.2 (hpt_all a ha).2.2.2.2.2.2.2.1 (hpt_all a ha).2.2.2.2.2.2.2.2.1
+              have h2 : 2 * ((R.map ι).rootMultiplicity a / 2) ≤ (E_wr.map ι).rootMultiplicity a := hE_rm a; omega
+            have hs := Finset.sum_le_sum hpt5
+            simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hs
+            rw [hsum_mp, hsum_Sb, hsum_sl] at hs; norm_num at hE_deg
+            change 192 * tax_ext_cnt + 128 * tax_e2_cnt + 4 * S.p.natDegree ≤ 52 * S_b.natDegree + 32 * (∑ a ∈ S_fin, (E_wr.map ι).rootMultiplicity a) + 6 * (2 * D.n0 + 4 * D.n3 + 4 * D.nt + 4 * e1_cnt + 6 * e2_cnt + 2 * erem_cnt) at hs
+            omega
+      exact ⟨⟨S_b.natDegree, H_b.natDegree, W_hb.natDegree, e2_exc_cnt, tax_ext_cnt, tax_e2_cnt,
+        hM20_eq', hD1_le', hRes_col1a', hpM20_g2', he2exc_e2, he2exc_ex, hh16_new, htax_new,
+        htaxe2_e2, htaxe2_ex, hSbHb_eq, hSbW_eq, hwr_cases⟩⟩
+    refine ⟨by omega, by omega, by omega, by omega, h5', hWronskianData⟩
   -- Step 6: Master `ODE_fail` bound (proves row 214/222 when `zRaw c0 c1 R_F Q_raw ≠ 0`)!
   have hODE_fail_bound : zRaw c0 c1 R_F Q_raw ≠ 0 →
       8 * S.p.natDegree + 3 * D.n2 + 3 * D.n3 ≤
@@ -2378,7 +2735,8 @@ theorem table4_b1c1_sat_degrees {D : KerD45Data} (S : KerD45Syzygy D) (hP0 : S.P
         4 * (D.nt : ℤ) - (D.n0 : ℤ) - 6 * (e1_cnt : ℤ) - 8 * (e2_cnt : ℤ) - 3 * (erem_cnt : ℤ) +
         (S.D1.natDegree : ℤ) + 3 * (s2e_cnt : ℤ) ≤ 0) ∧
       ((((D.gj 2).map ι).roots.toFinset.filter fun a => ((D.gj 2).map ι).rootMultiplicity a = 1).card ≤
-        s2e_cnt + D.n0 + e1_cnt + D.n3 + D.nt + erem_cnt + S.D1.natDegree)) := by
+        s2e_cnt + D.n0 + e1_cnt + D.n3 + D.nt + erem_cnt + S.D1.natDegree) ∧
+      Nonempty (ZeroMiddleWronskian6411Data D S e1_cnt e2_cnt erem_cnt s2e_cnt)) := by
     rintro (hb0 | hb2 | hb4)
     · have hflags : thr_B1 = true ∧ hb_const = true ∧ d2_holds = true := by
         cases h1 : thr_B1 <;> cases h2 : hb_const <;> cases h3 : d2_holds <;> cases h4 : ode_holds <;>

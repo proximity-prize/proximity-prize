@@ -62,6 +62,12 @@ theorem native_terminal_higher_excluded
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
     (native_terminal_loss_E_6410 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
+    (native_terminal_loss_F1_6411 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
+    (native_terminal_loss_F3_6411 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
+    (native_terminal_loss_F4_6411 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

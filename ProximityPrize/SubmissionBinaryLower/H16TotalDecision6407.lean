@@ -29,13 +29,13 @@ theorem either_payment_or_failed_with_reserve {u₀ u₁ : I→K} {q : ℕ} (hq 
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<23000)
     (z : K) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d) :
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-2000000000*q) ∨ Failed f := by
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   have hi : f.WF≤5540540 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card≤13553 := by
-    change count f.k 3≤13553
+  have n3 : (three f).card≤14873 := by
+    change count f.k 3≤14873
     rw [←(same_counts d cap).2.2.2]
     exact low.n3Cap
   exact pay_or_fail (pay:=FamilyPayment u₀ u₁ q S P Az

@@ -172,15 +172,15 @@ def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q : ℕ) : ℕ :=
   let W := interpolationWeight m
   let V := varsKerDExact wY W s -
     varsKerDExact wY (W - ceilDivNat (cHiNum * wY) cHiDen) (s - d)
-  max (194 + q * (W / wY))
-    ⌈(((rankKerD m (s - d) : ℚ) * 194 + (q : ℚ) * (W / wY : ℕ) * V / (N : ℚ)) /
+  max (196 + q * (W / wY))
+    ⌈(((rankKerD m (s - d) : ℚ) * 196 + (q : ℚ) * (W / wY : ℕ) * V / (N : ℚ)) /
         ((m : ℚ) * m * ((δNum : ℚ) / δDen))) + 1⌉₊
 
 def priceLimit (d : ℕ) : ℕ :=
   if d = 1 then 1199999999999980000 else 1499990000000000000
 
 def checkPrice (d m s cHiNum cHiDen δNum δDen q : ℕ) : Bool :=
-  let height := d * auxiliaryHeight d m s cHiNum cHiDen δNum δDen q + s * 194
+  let height := d * auxiliaryHeight d m s cHiNum cHiDen δNum δDen q + s * 196
   decide (max (height : ℚ)
     (B6410ArkLib.arklibBoundPowQ q (resultantDegree d m s cHiNum cHiDen) height)
       ≤ (priceLimit d : ℚ))
@@ -3070,7 +3070,7 @@ theorem card_le_of_quotient_surplus
     (hcard : ∀ z ∈ S, A ≤ (Az z).card)
     (hmatch : ∀ z ∈ S, ∀ i, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z ^ q₀ * u₁ i)
     (hbad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z))
-    (hDZ : D_ZF ≤ 194) :
+    (hDZ : D_ZF ≤ 196) :
     (S.card : ℚ) ≤ (priceLimit d : ℚ) := by
   let Fpoly : ContactPoly (Polynomial Fld) := ∑ e : KerDIdx wY W_F d, cC (f_coord e) * kerDBasisPoly e.1
   have hFne : Fpoly ≠ 0 := by
@@ -3122,7 +3122,7 @@ theorem card_le_of_quotient_surplus
       rw [(hmatch z hz i).mp hi]
       simp [linePow]; ring
     exact triEval_resultant_eq_zero Fpoly G d s (le_of_eq hFdeg) hGdeg (by omega) z (P z) (hFvan z hz) hGz
-  have hDZQ : (D_ZF : ℚ) ≤ 194 := by exact_mod_cast hDZ
+  have hDZQ : (D_ZF : ℚ) ≤ 196 := by exact_mod_cast hDZ
   have ht : (D_Z' : ℚ) ≤ (auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀ : ℚ) := by
     refine hDZ'_le.trans ?_
     unfold auxiliaryHeight interpolationWeight
@@ -3136,7 +3136,7 @@ theorem card_le_of_quotient_surplus
       exact add_le_add (mul_le_mul_of_nonneg_left hDZQ (Nat.cast_nonneg _)) le_rfl
   have htN : D_Z' ≤ auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀ := by exact_mod_cast ht
   have hHZ : ∀ j a, ((Φ.coeff j).coeff a).natDegree ≤
-      d * auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀ + s * 194 := by
+      d * auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀ + s * 196 := by
     intro j a
     exact (hH j a).trans (Nat.add_le_add (Nat.mul_le_mul_left d htN) (Nat.mul_le_mul_left s hDZ))
   have hq : 1 ≤ q₀ := by rcases hq₀ with rfl | rfl <;> decide

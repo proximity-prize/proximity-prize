@@ -36,7 +36,7 @@ def RemainingLabels : Prop :=
       (∀ z∈S,A≤(Az z).card) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<23000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<density f.k (Az z)) →
       S.card≤q*6000000000000000000
 
@@ -180,7 +180,7 @@ private theorem even_order {g : K[X]} (d : g.derivative=0) (ne : g≠0) (x : K) 
 private theorem gap_of_sum (k : I→ℕ) (T : Finset I) (W : ℕ) (cap : ∀ i,k i≤3)
     (lo : 5242874≤W) (hi : W<5872020) (many : A≤T.card)
     (orders : (∑ i∈T,2*k i)≤2*W-6*wY+2) :
-    20972≤G_val W k T := by
+    23000≤G_val W k T := by
   have e : (∑ i∈T,(2*k i:ℤ))=(∑ i∈T,charge (k i))+(T.card:ℤ) := by
     have c : (∑ _i∈T,(1:ℤ))=(T.card:ℤ) := by simp
     rw [←c,←Finset.sum_add_distrib]
@@ -204,7 +204,7 @@ private theorem gap_of_sum (k : I→ℕ) (T : Finset I) (W : ℕ) (cap : ∀ i,k
     omega
   rw [←hcg]
   have w : wY=1048575 := rfl
-  change 1482108≤T.card at many
+  change 1482028≤T.card at many
   have base : 6*wY≤2*W := by omega
   have load := Int.ofNat_le.mpr orders
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_sum,Nat.cast_sub base] at load
@@ -217,7 +217,7 @@ theorem vanish {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (lo : 5242874≤f.WF) (hi : f.WF<5872020) (hs : SpatialStationary f)
     (z : K) (P : K[X]) (T : Finset I) (deg : P.natDegree≤wY) (many : A≤T.card)
     (fit : ∀ i∈T,P.eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (gap : G_val f.WF f.k T<20972) :
+    (gap : G_val f.WF f.k T<23000) :
     triEval (testPoly (f.F.coeff 1)) z P=0 := by
   classical
   by_contra ne

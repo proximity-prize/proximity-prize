@@ -66,6 +66,8 @@ structure Witness (D : KerD45Data) (S : KerD45Syzygy D) where
     ((((D.gj 2).map (algebraMap K (AlgebraicClosure K))).roots.toFinset.filter fun a =>
       ((D.gj 2).map (algebraMap K (AlgebraicClosure K))).rootMultiplicity a = 1).card ≤
       s2e + D.n0 + e1 + D.n3 + D.nt + erem + S.D1.natDegree)
+  wronskian6411 : (bCase.val = 0 ∨ bCase.val = 2 ∨ bCase.val = 4) →
+    Nonempty (B6407Table4NonK.ZeroMiddleWronskian6411Data D S e1 e2 erem s2e)
 
 theorem realize {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0 = 0)
     (m21 : S.M21 = 0) (window : Window D) : Nonempty (Witness D S) := by
@@ -77,7 +79,7 @@ theorem realize {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0 = 0)
   exact ⟨⟨a,b,⟨c,hc⟩,x,e1,e2,erem,s2e,nn,x0,x1,x2,x3,x4,x5,x6,x7,x8,
     x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,xw,
     fun r hr => (ub r hr).2, fun r hr => (eq r hr).2, he1b,
-    fun hb => (hh16 hb).1, fun hb => (hh16 hb).2⟩⟩
+    fun hb => (hh16 hb).1, fun hb => (hh16 hb).2.1, fun hb => (hh16 hb).2.2⟩⟩
 
 theorem native_three_tax {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
@@ -148,7 +150,7 @@ theorem tax_le_s2e {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S)
 theorem native_charge {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d) :
-    exceptional d.D + 3*d.D.n3 ≤ 40659 := by
+    exceptional d.D + 3*d.D.n3 ≤ 44620 := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   have n3 := (B6407GateOrdinary.same_counts d cap).2.2.2
   have ex := congrArg Finset.card (native_representative_marker_sites d).2
@@ -161,5 +163,27 @@ theorem native_charge {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
   omega
 
 
+
+
+theorem exceptional_eq_g2_zero {D : KerD45Data} (mid : D.gj 1 = 0) :
+    (Finset.univ.filter fun i : I => D.k i = 2 ∧ (D.gj 2).eval (BinaryIRSProfile.domain i) = 0).card =
+      exceptional D := by
+  unfold exceptional B6407H16Total.nativeExceptional
+  apply congrArg Finset.card; ext i
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨hk, hg2⟩
+    refine ⟨hk, (slope_fibre_zero_iff_of_positive (D := D) i (by omega) (by omega)).mpr ⟨hg2, ?_⟩⟩
+    rw [mid, eval_zero]
+  · rintro ⟨hk, hf1⟩
+    exact ⟨hk, ((slope_fibre_zero_iff_of_positive (D := D) i (by omega) (by omega)).mp hf1).1⟩
+
+theorem tax_eq_odd_sum (D : KerD45Data) :
+    tax D = ∑ a ∈ ((D.gj 2).map (algebraMap K (AlgebraicClosure K))).roots.toFinset,
+      ((D.gj 2).map (algebraMap K (AlgebraicClosure K))).rootMultiplicity a % 2 := by
+  classical
+  let ι : K →+* AlgebraicClosure K := algebraMap K (AlgebraicClosure K)
+  exact (reduced_leading_degree_eq_odd_sum ι (D.gj 2) D.g2_ne_zero
+    ((D.gj 2).map ι).roots.toFinset (Finset.Subset.refl _))
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle

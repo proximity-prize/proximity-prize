@@ -27,7 +27,7 @@ def OutsideStrictLabels : Prop :=
       (∀ z∈S,A≤(Az z).card) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<23000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<density f.k (Az z)) →
       S.card≤q*6000000000000000000
 
@@ -38,7 +38,7 @@ def OutsideStrictScalar : Prop :=
     ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤wY) →
       (∀ P∈S,A≤(B6407HardScalarResidual.fits u P).card) →
       (∀ P∈S,evalContact F₀ P=0) →
-      (∀ P∈S,G_val f.WF f.k (B6407HardScalarResidual.fits u P)<20972) →
+      (∀ P∈S,G_val f.WF f.k (B6407HardScalarResidual.fits u P)<23000) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<density f.k (B6407HardScalarResidual.fits u P)) →
       S.card≤91680
 
