@@ -23,7 +23,7 @@ private theorem clean_card_of_ticket (u₀ u₁ : Idx → Fld) {W : ℕ}
     (f : KerDIdx wY W 3 → Polynomial Fld)
     (F : ContactPoly (Polynomial Fld)) (hF : F = ∑ e, cC (f e) * kerDBasisPoly e.1)
     (hirr : Irreducible F) (hD : F.natDegree = 3)
-    (hW : wdeg wY F = W) (hZ : wYZ 1 F ≤ 194)
+    (hW : wdeg wY F = W) (hZ : wYZ 1 F ≤ 196)
     (k : Idx → ℕ)
     (hk : ∀ i : Idx, let L := ∑ e, locC (f e) *
         kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ 1 i) e.1
@@ -57,7 +57,7 @@ private theorem clean_card_of_ticket (u₀ u₁ : Idx → Fld) {W : ℕ}
   rw [← hN] at hsur
   obtain ⟨G,hGne,_,hGdeg,hGW,_,hGZ,hndvd,hGvan,_⟩ :=
     B6401QuotBridge.exists_quotient_contact_interpolant_wtd_any
-      (dy := 1) (d := 3) (D_ZF := 194) (W_F := W)
+      (dy := 1) (d := 3) (D_ZF := 196) (W_F := W)
       (m := t.m) (W := t.weight) (s := t.s) (D_Z' := t.height)
       BinaryIRSProfile.domain (linePow u₀ u₁ 1) (by decide) hdeg hH
       (by simpa using hwidth) (linePow_natDegree_le u₀ u₁ 1)
@@ -75,11 +75,11 @@ private theorem clean_card_of_ticket (u₀ u₁ : Idx → Fld) {W : ℕ}
     apply Nat.div_le_div_right
     exact hΦW.trans (Nat.add_le_add_left (Nat.mul_le_mul_left t.s (Nat.sub_le_sub_right hhi _)) _)
   have hHZ : ∀ j a, ((Φ.coeff j).coeff a).natDegree ≤ t.resultantHeight :=
-    degZ_resultant_le F G 3 t.s 194 t.height (natDegree_Z_le_of_wYZ hZ) hGZ
+    degZ_resultant_le F G 3 t.s 196 t.height (natDegree_Z_le_of_wYZ hZ) hGZ
   have hΦvan : ∀ z ∈ S, triEval Φ z (P z) = 0 := by
     intro z hz
     have onG : evalContact (evalZContact G z) (P z) = 0 := by
-      apply hGvan A (by unfold Ticket.weight A; have hpos : 1 ≤ 2 * 1482108 * t.m := Nat.le_trans (by decide) (Nat.mul_le_mul_left (2 * 1482108) hm); omega) z (P z) (hP z hz) (Az z) (hfit z hz)
+      apply hGvan A (by unfold Ticket.weight A; have hpos : 1 ≤ 2 * 1482028 * t.m := Nat.le_trans (by decide) (Nat.mul_le_mul_left (2 * 1482028) hm); omega) z (P z) (hP z hz) (Az z) (hfit z hz)
       · intro i hi; rw [eval_linePow, pow_one]; exact hmatch z hz i hi
       · exact hF ▸ hvan z hz
     exact triEval_resultant_eq_zero F G 3 t.s hD.le hGdeg (by omega) z (P z) (hvan z hz) onG
@@ -91,7 +91,7 @@ interpolation budget. No resultant of two slope coefficients is needed. -/
 theorem cubic
     (u₀ u₁ : Idx → Fld) (F : ContactPoly (Polynomial Fld))
     (hirr : Irreducible F) (hD : contactDeriv F = 0)
-    (hdeg : F.natDegree = 3) (hW : wdeg wY F ≤ 20749511) (hZ : wYZ 1 F ≤ 194)
+    (hdeg : F.natDegree = 3) (hW : wdeg wY F ≤ 20748391) (hZ : wYZ 1 F ≤ 196)
     (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx)
     (hP : ∀ z ∈ S, (P z).natDegree ≤ wY ∧ A ≤ (Az z).card ∧ BadOn6410 u₀ u₁ (Az z))
     (hmatch : ∀ z ∈ S, ∀ i, i ∈ Az z ↔
@@ -125,11 +125,11 @@ theorem cubic
     rw [hdb] at hY
     omega
   have hb8 : b ≤ 8 := by
-    change W ≤ 20749511 at hW
+    change W ≤ 20748391 at hW
     rw [hw] at hlo
     omega
   have hdeg3 : f3.natDegree ≤ 16 := by omega
-  have hheight : ∀ j i, ((f3.coeff j).coeff i).natDegree ≤ 194 :=
+  have hheight : ∀ j i, ((f3.coeff j).coeff i).natDegree ≤ 196 :=
     natDegree_Z_le_of_wYZ hZ 3
   classical
   let S_f3 := S.filter fun z => triEval f3 z (P z) = 0
@@ -139,14 +139,14 @@ theorem cubic
     (evalZBiPoly f3 z ≠ 0 ∧ (evalZBiPoly f3 z).natDegree = f3.natDegree)
   have liftMatch : ∀ z ∈ S, ∀ i ∈ Az z, (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z*u₁ i :=
     fun z hz i hi => (hmatch z hz i).mp hi
-  have hs3 : (S_f3.card : ℚ) ≤ 999999999806 := by
-    refine (card_le_of_biPoly_pow u₀ u₁ 1 le_rfl f3 16 194 hf3 hdeg3 hheight S_f3 P Az
+  have hs3 : (S_f3.card : ℚ) ≤ 999999999804 := by
+    refine (card_le_of_biPoly_pow u₀ u₁ 1 le_rfl f3 16 196 hf3 hdeg3 hheight S_f3 P Az
       (fun z hz => (hP z (Finset.mem_filter.mp hz).1).1) (fun z hz => (Finset.mem_filter.mp hz).2)
       (fun z hz => (hP z (Finset.mem_filter.mp hz).1).2.1)
       (fun z hz i hi => by simpa only [pow_one] using liftMatch z (Finset.mem_filter.mp hz).1 i hi)
       (fun z hz => (hP z (Finset.mem_filter.mp hz).1).2.2)).trans ?_
     unfold arklibBoundPowQ; norm_num [N, wY, A]
-  have hsd3 : S_d3.card ≤ 194 := card_evalZBiPoly_good_deg_le f3 hf3 hheight S
+  have hsd3 : S_d3.card ≤ 196 := card_evalZBiPoly_good_deg_le f3 hf3 hheight S
   have hclean : (clean.card : ℚ) ≤ quotCap := by
     by_cases hnon : clean.Nonempty
     · obtain ⟨z₀,hz₀⟩ := hnon
@@ -205,7 +205,7 @@ theorem cubic
   have hsplit : S.card ≤ clean.card + (S_f3.card + S_d3.card) :=
     (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
       (Nat.add_le_add_left (Finset.card_union_le _ _) _))
-  have hs3n : S_f3.card ≤ 999999999806 := by exact_mod_cast hs3
+  have hs3n : S_f3.card ≤ 999999999804 := by exact_mod_cast hs3
   have hcleann : clean.card ≤ quotCap := by exact_mod_cast hclean
   unfold quotCap at hcleann
   omega

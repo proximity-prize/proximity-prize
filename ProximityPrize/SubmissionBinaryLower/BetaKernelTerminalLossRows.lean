@@ -12,7 +12,7 @@ local notation "z" => Form.zero
 def r0 : Row := ⟨(n 0 z (n 0 (n (-1) z z) z)), .le⟩
 def r1 : Row := ⟨(n 0 (n 0 z (n (-1) z z)) z), .le⟩
 def r2 : Row := ⟨(n 0 z (n 0 z (n (-1) z z))), .le⟩
-def r3 : Row := ⟨(n (-40659) (n 0 (n 0 (n 1 z z) z) z) (n 0 z (n 3 z z))), .le⟩
+def r3 : Row := ⟨(n (-44420) (n 0 (n 0 (n 1 z z) z) z) (n 0 z (n 3 z z))), .le⟩
 def r4 : Row := ⟨(n (-5242874) (n (-1) z z) (n 1 z z)), .eq⟩
 def r5 : Row := ⟨(n 0 (n 0 (n 1 z z) (n (-1) z z)) (n 0 (n (-1) z z) z)), .eq⟩
 def r6 : Row := ⟨(n (-433533) (n 1 (n 2 z z) z) z), .lt⟩
@@ -65,7 +65,7 @@ private def b0w : Weights := [(1,1060),(2,104540),(3,6240),(5,-21360),(6,10680),
 private def b0wq : List (ℤ × Form) := [(1060,TerminalLossRowTable.r1.form),(104540,TerminalLossRowTable.r2.form),(6240,TerminalLossRowTable.r3.form),(-21360,TerminalLossRowTable.r5.form),(10680,TerminalLossRowTable.r6.form),(820,TerminalLossRowTable.r7.form),(850,TerminalLossRowTable.r8.form),(1420,TerminalLossRowTable.r9.form),(820,TerminalLossRowTable.r11.form),(-3320,TerminalLossRowTable.r12.form),(1640,TerminalLossRowTable.r13.form),(1420,TerminalLossRowTable.r14.form),(1680,TerminalLossRowTable.r15.form),(570,TerminalLossRowTable.r16.form),(30,TerminalLossRowTable.r17.form),(39,TerminalLossRowTable.r18.form),(1640,TerminalLossRowTable.r19.form),(100,TerminalLossRowTable.r26.form)]
 private theorem b0w_scan : scanOk active0 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active0 b0w b0wq 6238669081 x hx h (by decide)
+  checked_lin2 rows active0 b0w b0wq 6215200441 x hx h (by decide)
     (scan_valid_pairs rows active0 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active0 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -76,7 +76,7 @@ private def b0w : Weights := [(1,1060),(2,104540),(3,6240),(5,-21360),(6,10680),
 private def b0wq : List (ℤ × Form) := [(1060,TerminalLossRowTable.r1.form),(104540,TerminalLossRowTable.r2.form),(6240,TerminalLossRowTable.r3.form),(-21360,TerminalLossRowTable.r5.form),(10680,TerminalLossRowTable.r6.form),(820,TerminalLossRowTable.r7.form),(850,TerminalLossRowTable.r8.form),(3060,TerminalLossRowTable.r9.form),(-3320,TerminalLossRowTable.r12.form),(1640,TerminalLossRowTable.r13.form),(1420,TerminalLossRowTable.r14.form),(1680,TerminalLossRowTable.r15.form),(570,TerminalLossRowTable.r16.form),(30,TerminalLossRowTable.r17.form),(39,TerminalLossRowTable.r18.form),(820,TerminalLossRowTable.r20.form),(100,TerminalLossRowTable.r26.form)]
 private theorem b0w_scan : scanOk active1 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active1 b0w b0wq 6238669081 x hx h (by decide)
+  checked_lin2 rows active1 b0w b0wq 6215200441 x hx h (by decide)
     (scan_valid_pairs rows active1 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active1 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -87,7 +87,7 @@ private def b0w : Weights := [(1,8374),(2,835304),(3,49920),(4,312),(5,-169368),
 private def b0wq : List (ℤ × Form) := [(8374,TerminalLossRowTable.r1.form),(835304,TerminalLossRowTable.r2.form),(49920,TerminalLossRowTable.r3.form),(312,TerminalLossRowTable.r4.form),(-169368,TerminalLossRowTable.r5.form),(84684,TerminalLossRowTable.r6.form),(6478,TerminalLossRowTable.r7.form),(6715,TerminalLossRowTable.r8.form),(11218,TerminalLossRowTable.r9.form),(6478,TerminalLossRowTable.r11.form),(-26228,TerminalLossRowTable.r12.form),(12956,TerminalLossRowTable.r13.form),(11218,TerminalLossRowTable.r14.form),(13272,TerminalLossRowTable.r15.form),(4503,TerminalLossRowTable.r16.form),(237,TerminalLossRowTable.r17.form),(12956,TerminalLossRowTable.r19.form),(312,TerminalLossRowTable.r21.form),(790,TerminalLossRowTable.r26.form)]
 private theorem b0w_scan : scanOk active2 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active2 b0w b0wq 49945597084 x hx h (by decide)
+  checked_lin2 rows active2 b0w b0wq 49757847964 x hx h (by decide)
     (scan_valid_pairs rows active2 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active2 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -98,7 +98,7 @@ private def b0w : Weights := [(1,8374),(2,835304),(3,49920),(4,312),(5,-169368),
 private def b0wq : List (ℤ × Form) := [(8374,TerminalLossRowTable.r1.form),(835304,TerminalLossRowTable.r2.form),(49920,TerminalLossRowTable.r3.form),(312,TerminalLossRowTable.r4.form),(-169368,TerminalLossRowTable.r5.form),(84684,TerminalLossRowTable.r6.form),(6478,TerminalLossRowTable.r7.form),(6715,TerminalLossRowTable.r8.form),(24174,TerminalLossRowTable.r9.form),(-26228,TerminalLossRowTable.r12.form),(12956,TerminalLossRowTable.r13.form),(11218,TerminalLossRowTable.r14.form),(13272,TerminalLossRowTable.r15.form),(4503,TerminalLossRowTable.r16.form),(237,TerminalLossRowTable.r17.form),(6478,TerminalLossRowTable.r20.form),(312,TerminalLossRowTable.r21.form),(790,TerminalLossRowTable.r26.form)]
 private theorem b0w_scan : scanOk active3 rows.toList 0 b0w b0wq = true := by decide +kernel
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1) (h : SatisfiesCase x) : False :=
-  checked_lin2 rows active3 b0w b0wq 49945597084 x hx h (by decide)
+  checked_lin2 rows active3 b0w b0wq 49757847964 x hx h (by decide)
     (scan_valid_pairs rows active3 b0w b0wq b0w_scan).1
     (scan_valid_pairs rows active3 b0w b0wq b0w_scan).2
     (by decide +kernel)
@@ -224,7 +224,7 @@ theorem predicate2 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate2 x) :
   norm_num [r2,Row.Holds,Form.eval,hx]
   unfold Predicate2 at h
   linarith only [h]
-def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (40659 : ℚ))
+def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (44420 : ℚ))
 theorem predicate3 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate3 x) :
     BetaKernel.terminalLoss.Holds x 3 := by
   change r3.Holds x

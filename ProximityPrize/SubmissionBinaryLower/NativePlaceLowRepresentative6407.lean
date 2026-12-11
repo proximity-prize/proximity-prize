@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.NativePlaceOddClassify6407
 import ProximityPrize.SubmissionBinaryLower.OrdinaryFamilyTickets6407
 import ProximityPrize.SubmissionBinaryLower.GateOrdinarySmallLabels6407
@@ -22,7 +23,7 @@ local notation "E" => FractionRing K[X]
 
 theorem native_representative_beta_gates {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
-    (low : LowRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f) :
+    (low : GeometricRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f) :
     7*native.D.W_F+2097152+8<8*(native.D.n2+native.D.n3)+23*wY ∧
       native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<433774 := by
   have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i

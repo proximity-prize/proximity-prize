@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaNonzeroCrossRows
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaZeroCrossRows
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaDiscriminantPhysical
@@ -24,11 +25,11 @@ attribute [local irreducible] Ndom
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 
-theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
+theorem native_nonzero_second_companion_window {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
-    (low : LowRepresentative n) (window : ResidualWindow f)
+    (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -40,7 +41,9 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Φn : A.secondPhi B≠0)
     (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
-      (B6407H16Total.nativeExceptional n.D)) : False := by
+      (B6407H16Total.nativeExceptional n.D)) :
+    A.P=0 ∧ 271390≤(n.D.W_F:ℤ)-5242874+2*n.D.n0+n.D.n1-n.D.n3 ∧
+      n.D.n0+n.D.n1≤8000 ∧ n.D.W_F≤5517600 := by
   let D := n.D
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
@@ -94,8 +97,8 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<433533 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<433533 at width6410
+  have widthI : t+2*l<433453 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<433453 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -148,7 +151,7 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
     · right
       change (e:ℚ)≤2*(φ:ℚ)+2*(ε:ℚ)+(-2)
       exact_mod_cast h
-  have polar : alphaZeroCross.PolarUpper x := by
+  have polar : B6411ZeroCross.PolarUpper x := by
     let b := planeMap (C (Ndom.coeff 1))*(planeMap (D.gj 2))^2*R^4
     have cn' := nz _ (C_ne_zero.mpr locator_structure.2.1)
     have an := nz _ D.g2_ne_zero
@@ -216,7 +219,7 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
   have base2 : alphaNonzeroCross.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
   have base3 : alphaNonzeroCross.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
   have base4 : alphaNonzeroCross.Predicate4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤40659
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤44420
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
   have base5 : alphaNonzeroCross.Predicate5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874
@@ -225,7 +228,7 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
     ring
   have base6 : alphaNonzeroCross.Predicate6 x := by change (l:ℚ)=(D.n0:ℚ)+D.n1; simp [l]
   have base7 : alphaNonzeroCross.Predicate7 x := by
-    change (t:ℚ)+2*(l:ℚ)<433533
+    change (t:ℚ)+2*(l:ℚ)<433453
     exact_mod_cast widthI
   have base8 : alphaNonzeroCross.Predicate8 x := by change (a:ℚ)≤(t:ℚ); exact_mod_cast aCap
   have base9 : alphaNonzeroCross.Predicate9 x := by change (h:ℚ)+2≤(t:ℚ); exact_mod_cast hCap
@@ -250,8 +253,9 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
   have base15 : alphaNonzeroCross.Predicate15 x := by
     change 4*(dz:ℚ)+2*(d₂:ℚ)≤(d₁:ℚ)
     exact_mod_cast degreeBudget
-  have fail₀ : flatWronskian.PriceFailure x :=
-    flatWronskian.price_failure (w:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (e:=B6407H16Total.nativeExceptional D)
+  let y (i : ℕ) := if i=1 then x 2 else x i
+  have fail₀ : B6411ZeroCross.PriceFailure x :=
+    nonzeroSquare.total_failure (x:=y) (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (exc:=B6407H16Total.nativeExceptional D)
       (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
@@ -260,10 +264,10 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
           exact (Int.cast_natCast _).symm) unpaid
   by_cases Pzero : A.P=0
   · have foEq := (A.second_phi_cross_zero B Pzero Φn).2.2.2
-    have P16 : alphaZeroCross.Predicate16 x := by
+    have P16 : B6411ZeroCross.Predicate16 x := by
       change (fo:ℚ)=(d₂:ℚ)+2*(dy:ℚ)
       exact_mod_cast foEq
-    have P17 : alphaZeroCross.Predicate17 x := by
+    have P17 : B6411ZeroCross.Predicate17 x := by
       change 524288+(d₁:ℚ)+(dy:ℚ)-(e:ℚ)/2≤(pole:ℚ)
       have h := A.second_phi_cross_zero_infinity B Pzero Φn bn qn r p2 q2 r2 width norm
       change -2*spatialDegree (A.secondPhi B)=2*(524288+d₁+dy)-e at h
@@ -271,7 +275,7 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
       have w := Int.cast_le (R:=ℚ).mpr poleLower
       push_cast at z w
       linarith only [z,w]
-    have P18 : alphaZeroCross.Predicate18 x := by
+    have P18 : B6411ZeroCross.Predicate18 x := by
       have h := finite.2 Pzero
       have intH : 3*((1048576+φ)-e)+18*pole≤18*k+4*a+6*d₂+60*l-72*(D.n3:ℤ) := by
         rw [loss]
@@ -281,9 +285,9 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
       change 3*((1048576+(φ:ℚ))-(e:ℚ))+18*(pole:ℚ)≤
         18*(k:ℚ)+4*(a:ℚ)+6*(d₂:ℚ)+60*(l:ℚ)+(-72)*(D.n3:ℚ)
       linarith only [qH]
-    have source : alphaZeroCross.NativeRows x := ⟨base0,base1,base2,base3,base4,base5,base6,base7,
+    have source : B6411ZeroCross.NativeRows x := ⟨base0,base1,base2,base3,base4,base5,base6,base7,
       base8,base9,base10,base11,base12,base13,base14,base15,P16,P17,P18⟩
-    have plane : alphaZeroCross.SecondPlaneUpper x := by
+    have plane : B6411ZeroCross.SecondPlaneUpper x := by
       have lim := A.second_plane_degree_cap bn qn Rn p2 q2 width
       rcases lim with lim|lim
       · left
@@ -298,7 +302,15 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
         have b := Int.cast_le (R:=ℚ).mpr h
         push_cast at b
         linarith only [b]
-    exact alphaZeroCross.exclude_rows x rfl source fail₀ companion fourth polar plane
+    obtain ⟨h₁,h₂,h₃⟩ := B6411ZeroCross.bounds x source fail₀ companion fourth polar plane
+    change (271390:ℚ)≤(t:ℚ)+2*D.n0+D.n1-D.n3 at h₁
+    change (D.n0:ℚ)+D.n1≤8000 at h₂
+    change (D.W_F:ℚ)≤5517600 at h₃
+    refine ⟨Pzero,?_,?_,?_⟩
+    · change 271390≤t+2*(D.n0:ℤ)+D.n1-D.n3
+      exact_mod_cast h₁
+    · exact_mod_cast h₂
+    · exact_mod_cast h₃
   · have P16 : alphaNonzeroCross.Predicate16 x := by
       change (ρ:ℚ)≥524288-(k:ℚ)-(a:ℚ)/2-3*(l:ℚ)
       have z := Int.cast_le (R:=ℚ).mpr Rlo'
@@ -336,6 +348,6 @@ theorem native_nonzero_second_companion_excluded {u₀ u₁ : I→K} {seed : ℕ
         have b := Int.cast_le (R:=ℚ).mpr z
         push_cast at b
         linarith only [b]
-    exact alphaNonzeroCross.exclude_rows x rfl source fail₀ companion fourth plane
+    exact (alphaNonzeroCross.exclude_rows x rfl source fail₀ companion fourth plane).elim
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

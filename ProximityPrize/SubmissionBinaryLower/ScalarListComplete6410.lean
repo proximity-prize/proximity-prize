@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BandExhaustive6411
 import ProximityPrize.SubmissionBinaryLower.ScalarListHelpers6410
 import ProximityPrize.SubmissionBinaryLower.ScalarComplete6410
 import ProximityPrize.SubmissionBinaryLower.LargeGapScalar6410
@@ -45,14 +46,14 @@ private theorem hard_quartic_scalar_model {u : I → K} {F₀ : ContactPoly K}
     (shell : ∀ P ∈ S, LowFits6410 u P) :
     S.card ≤ 6_000_000_000_000 := by
   classical
-  by_cases bigCharge : 81320 ≤ B6410GroupedAlphabet.twiceCharge f
+  by_cases bigCharge : 88842 ≤ B6410GroupedAlphabet.twiceCharge f
   · exact (grouped_alphabet_scalar_6410 f lift bigCharge S deg many roots).trans (by decide)
-  have hch_le : B6407LabelAlphabet.charge f ≤ 40659 := by
+  have hch_le : B6407LabelAlphabet.charge f ≤ 44420 := by
     unfold B6407LabelAlphabet.charge
     unfold B6410GroupedAlphabet.twiceCharge at bigCharge
     omega
-  have hncap_filter : (Finset.univ.filter fun i => f.k i = 3).card ≤ 13553 := by
-    change (B6407LabelAlphabet.forced f).card ≤ 13553
+  have hncap_filter : (Finset.univ.filter fun i => f.k i = 3).card ≤ 14806 := by
+    change (B6407LabelAlphabet.forced f).card ≤ 14806
     unfold B6410GroupedAlphabet.twiceCharge at bigCharge
     omega
   have hi : f.WF < 5872020 := by
@@ -79,7 +80,7 @@ private theorem hard_quartic_scalar_model {u : I → K} {F₀ : ContactPoly K}
       (fun P hP => hforced_all P (Finset.mem_filter.mp hP).1)
       (fun P hP => (Finset.mem_filter.mp hP).2)
   have hb1 : Sb1.card ≤ 200_000_000_000 := by
-    by_cases hw1 : f.WF ≤ 5465081
+    by_cases hw1 : f.WF ≤ 5454042
     · exact B6410LargeGapScalar.band1Lower_scalar f lift hseed192 lo hw1 hncap_filter Sb1 (fits u)
         (fun P hP => deg P (Finset.mem_filter.mp hP).1)
         (fun P hP => roots P (Finset.mem_filter.mp hP).1)
@@ -87,18 +88,13 @@ private theorem hard_quartic_scalar_model {u : I → K} {F₀ : ContactPoly K}
         (fun P _ i hi => (Finset.mem_filter.mp hi).2)
         (fun P hP => hforced_all P (Finset.mem_filter.mp hP).1)
         (fun P hP => (Finset.mem_filter.mp hP).2.1)
-    · by_cases hw2 : f.WF ≤ 5515870
-      · exact (B6410Band1Mid.scalar f lift hht106 (by omega) hw2 hch_le Sb1
-          (fun P hP => deg P (Finset.mem_filter.mp hP).1)
-          (fun P hP => roots P (Finset.mem_filter.mp hP).1)
-          (fun P hP => by rw [← fits_eq u P]; exact many P (Finset.mem_filter.mp hP).1)
-          (fun P hP => by rw [← fits_eq u P]; exact (Finset.mem_filter.mp hP).2)).trans (by decide)
-      · exact (B6410Band1b.scalar f lift hht106 (by omega) hi hch_le Sb1
-          (fun P hP => deg P (Finset.mem_filter.mp hP).1)
-          (fun P hP => roots P (Finset.mem_filter.mp hP).1)
-          (fun P hP => by rw [← fits_eq u P]; exact many P (Finset.mem_filter.mp hP).1)
-          (fun P hP => by rw [← fits_eq u P]; exact hforced_sub P (Finset.mem_filter.mp hP).1)
-          (fun P hP => by rw [← fits_eq u P]; exact (Finset.mem_filter.mp hP).2)).trans (by decide)
+    · exact B6411FullBandNative.scalar f lift (by omega) hi (by omega)
+        ((scalar_mixed_le_five f lift).trans_lt (by decide)) hch_le Sb1
+        (fun P hP => deg P (Finset.mem_filter.mp hP).1)
+        (fun P hP => roots P (Finset.mem_filter.mp hP).1)
+        (fun P hP => many P (Finset.mem_filter.mp hP).1)
+        (fun P hP => hforced_sub P (Finset.mem_filter.mp hP).1)
+        (fun P hP => (Finset.mem_filter.mp hP).2)
   have hlo_card : Slo.card ≤ 5_000_000_000_000 :=
     B6407Density.scalar_reductionOn_at (cap := 5_000_000_000_000) (by decide) strict_scalar_6410
       u F₀ f lift lo hiRat res Slo
@@ -120,7 +116,7 @@ private theorem hard_quartic_scalar_model {u : I → K} {F₀ : ContactPoly K}
 
 private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 1) (hW : wdeg wY F₀ ≤ 20749511)
+    (hdeg : F₀.natDegree = 1) (hW : wdeg wY F₀ ≤ 20748391)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0)
     (shell : ∀ P ∈ T, LowFits6410 u P) :
@@ -129,7 +125,7 @@ private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
   let W_F := wdeg wY F₀
   have hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ B6410CertsT1T2.cMax := by
     rw [div_le_iff₀ (by decide : (0 : ℚ) < wY)]
-    have h : (W_F : ℚ) ≤ 20749511 := by exact_mod_cast hW
+    have h : (W_F : ℚ) ≤ 20748391 := by exact_mod_cast hW
     norm_num [wY, B6410CertsT1T2.cMax]; linarith
   obtain ⟨f_coord, hF0_eq, _⟩ :=
     (mem_kerD_iff_exists_unique_coords (wY := wY) (W := W_F) (s := 1) (by norm_num [wY]) F₀).mp ⟨hD, le_of_eq hdeg, le_rfl⟩
@@ -218,7 +214,7 @@ private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
         intro e _
         have grade := B6402Moments.global_grade_le wY W_F 1 (by decide) e
         unfold B6402SeedCoordinates.grade at grade
-        have room : W_F / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20749511 / (wY - 1) ≤ 194)
+        have room : W_F / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20748391 / (wY - 1) ≤ 194)
         simp only [fc, Polynomial.natDegree_C, zero_add, one_mul]
         clear * - grade room; omega
       exact h2.trans (by decide)
@@ -261,7 +257,7 @@ private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
 
 private theorem card_roots_contactDeriv_ne_zero {F₀ : ContactPoly K}
     (hirr : Irreducible F₀) (hd1 : 1 ≤ F₀.natDegree) (hd3 : F₀.natDegree ≤ 3)
-    (hW : wdeg wY F₀ ≤ 20749511) (hDne : contactDeriv F₀ ≠ 0)
+    (hW : wdeg wY F₀ ≤ 20748391) (hDne : contactDeriv F₀ ≠ 0)
     (T : Finset (K[X])) (hT : ∀ P ∈ T, evalContact F₀ P = 0) :
     T.card ≤ 140 := by
   classical
@@ -323,9 +319,9 @@ private theorem card_roots_contactDeriv_ne_zero {F₀ : ContactPoly K}
         unfold evalContact ψ; rw [← Polynomial.map_map, Polynomial.eval_map_apply]
       simpa [hDP] using hcomm
   have hRel_deg : R_el.natDegree ≤ 140 := by
-    have hW_D : wdeg wY (contactDeriv F₀) ≤ 20749511 := by
+    have hW_D : wdeg wY (contactDeriv F₀) ≤ 20748391 := by
       have h1 := wdeg_contactDeriv_add_one_le wY hwY1 F₀ hDne; omega
-    have hdeg_coeff : ∀ (Q : ContactPoly K), wdeg wY Q ≤ 20749511 → ∀ k, (Q.coeff k).natDegree ≤ 19 := by
+    have hdeg_coeff : ∀ (Q : ContactPoly K), wdeg wY Q ≤ 20748391 → ∀ k, (Q.coeff k).natDegree ≤ 19 := by
       intro Q hWQ k
       by_cases hk : Q.coeff k = 0
       · simp [hk]
@@ -399,7 +395,7 @@ private theorem low_scalar_list_6410 (u : I → K) (T : Finset (K[X]))
       simpa only [Polynomial.coeff_C_zero, i, Polynomial.coeff_natDegree] using
         Polynomial.leadingCoeff_ne_zero.mpr hlead
     have hle := (wdeg_le_iff wY B6410ScalarComplete.weight (Polynomial.C G0)).mp hwG 0 G0.natDegree i hmon
-    change i + G0.natDegree * 1048575 + 0 * (1048575 - 1) ≤ 20749511 at hle; omega
+    change i + G0.natDegree * 1048575 + 0 * (1048575 - 1) ≤ 20748391 at hle; omega
   have hdegrees : ∑ F ∈ facs1.toFinset, F.natDegree ≤ 3 := by
     have hsum : ∀ m : Multiset (ContactPoly K), (∀ F ∈ m, Irreducible F) →
         (∑ F ∈ m.toFinset, F.natDegree) ≤ m.prod.natDegree := by
@@ -462,9 +458,9 @@ private theorem low_scalar_list_6410 (u : I → K) (T : Finset (K[X]))
     have hQ'_ne : Q' ≠ 0 := fun h0 => hQ0_ne (by rw [hQ', h0, mul_zero])
     have hd3 : F0.natDegree ≤ 3 := by
       have h := Polynomial.natDegree_mul hirr.ne_zero hQ'_ne; rw [← hQ'] at h; omega
-    have hWF : wdeg wY F0 ≤ 20749511 := by
+    have hWF : wdeg wY F0 ≤ 20748391 := by
       have h := wdeg_mul wY hirr.ne_zero hQ'_ne; rw [← hQ'] at h
-      change wdeg wY Q0 ≤ 20749511 at hQ0_wdeg; omega
+      change wdeg wY Q0 ≤ 20748391 at hQ0_wdeg; omega
     let U := T.filter fun P => evalContact F0 P = 0
     have hU : ∀ P ∈ U, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F0 P = 0 := fun P hP =>
       ⟨(hT P (Finset.mem_filter.mp hP).1).1, (hT P (Finset.mem_filter.mp hP).1).2, (Finset.mem_filter.mp hP).2⟩

@@ -181,28 +181,26 @@ local notation "I" => BinaryIRSProfile.Index
 abbrev plan13 : Plan := ⟨10000,4400,1700,24564,0,1500000000,0,0,0⟩
 abbrev plan16 : Plan := ⟨7000,3080,1190,17195,0,850000000,0,0,0⟩
 
-abbrev priceWeight13 : ℕ := 44413723399
+abbrev priceWeight13 : ℕ := 44416655599
 abbrev priceGap13 : ℕ := 50600000
 abbrev priceSeed13 (q : ℕ) := 1500176000*q
 abbrev priceBudget13 (q : ℕ) := 4500000000000000000*q
 
 def priceWitness13 (q : ℕ) : CapWitness :=
-  {useP64:=true,h0:=293,q_aux:=9474932736,slack:=300,P0:=415,M0:=433118,
-   Cd:=2967341981,Ch:=9475102161*q,c1Bkt:=0,c0Bkt:=0}
+  ⟨true,293,9199561069,309,416,433037,2967891984,9199730505*q,0,0⟩
 
 theorem priced_check13 (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance 8300 (plan13.J+4*plan13.s) priceWeight13 priceGap13 q (priceSeed13 q)
       (priceBudget13 q) (priceWitness13 q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
-abbrev priceWeight16 : ℕ := 31089606379
+abbrev priceWeight16 : ℕ := 31091658919
 abbrev priceGap16 : ℕ := 64590680
 abbrev priceSeed16 (q : ℕ) := 850123200*q
 abbrev priceBudget16 (q : ℕ) := 3300000000000000000*q
 
 def priceWitness16 (q : ℕ) : CapWitness :=
-  {useP64:=true,h0:=359,q_aux:=6632424954,slack:=300,P0:=346,M0:=433187,
-   Cd:=3779652573,Ch:=6632543551*q,c1Bkt:=0,c0Bkt:=0}
+  ⟨true,373,7927735872,251,328,433125,3780188666,7927854477*q,0,0⟩
 
 theorem priced_check16 (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance 5810 (plan16.J+4*plan16.s) priceWeight16 priceGap16 q (priceSeed16 q)
@@ -259,7 +257,7 @@ theorem plan13_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(8300:ℤ)*((Az z).card-1482108)≤priceGap13 := by
+        2*(8300:ℤ)*((Az z).card-1482028)≤priceGap13 := by
     obtain ⟨b⟩ := native z hz
     exact cleaned_deficit_zm plan13 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 11500 _ _ _
       wt wf (gap z hz) (B6407BetaMarked.charge_identity b cap)
@@ -316,7 +314,7 @@ theorem plan16_payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(5810:ℤ)*((Az z).card-1482108)≤priceGap16 := by
+        2*(5810:ℤ)*((Az z).card-1482028)≤priceGap16 := by
     obtain ⟨b⟩ := native z hz
     have hg : G_val f.WF f.k (Az z)≤(20971:ℤ) := by have := gap z hz; omega
     exact cleaned_deficit_zm plan16 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 20971 _ _ _

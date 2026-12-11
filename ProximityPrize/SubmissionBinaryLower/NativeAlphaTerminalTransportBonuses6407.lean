@@ -119,4 +119,18 @@ theorem terminalLossEBonus6410_sum (D : KerD45Data) (cap : ∀ i,D.k i≤3) (s :
   simp only [Finset.sum_add_distrib,←Finset.mul_sum]
   rw [sum_three_credit D cap s ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,one_card,zero_card]
 
+noncomputable def terminalLossFBonus6411 (D : KerD45Data) (x : L) : ℤ :=
+  -13*alphaThreeCredit D x+14*terminalSiteCredit (fun i => D.k i=1) x+
+    16*terminalSiteCredit (fun i => D.k i=0) x
+
+theorem terminalLossFBonus6411_sum (D : KerD45Data) (cap : ∀ i,D.k i≤3) (s : Finset L)
+    (ht : alphaThreeSites D⊆s)
+    (ho : terminalMarkedSites (fun i => D.k i=1)⊆s)
+    (hz : terminalMarkedSites (fun i => D.k i=0)⊆s) :
+    (∑ x∈s,terminalLossFBonus6411 D x)=
+      -13*(D.n3:ℤ)+14*(D.n1:ℤ)+16*(D.n0:ℤ) := by
+  unfold terminalLossFBonus6411
+  simp only [Finset.sum_add_distrib,←Finset.mul_sum]
+  rw [sum_three_credit D cap s ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,one_card,zero_card]
+
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

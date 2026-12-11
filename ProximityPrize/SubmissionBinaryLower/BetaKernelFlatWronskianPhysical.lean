@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.BetaKernelFlatWronskianRows
 import ProximityPrize.SubmissionBinaryLower.BetaKernelNonzeroSquarePhysical
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6407
@@ -37,9 +38,9 @@ theorem price_failure {x : ℕ→ℚ} {w n₀ n₁ n₃ e : ℤ}
 total-degree price. -/
 theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
-    (low : LowRepresentative n) (window : ResidualWindow f)
+    (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -81,8 +82,8 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<433533 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<433533 at width6410
+  have widthI : t+2*l<433453 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<433453 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -107,20 +108,29 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
   have ⟨phi0,_⟩ := native_flat_wronskian_pole_budget_tight s bn p q r qn p2 q2 r2 On qFlat productFlat R T norm low.orderCap
   have comb : 2097152+φ+2*(D.n3:ℤ)≤2*e+2*k+8*l :=
     native_flat_wronskian_combined_budget s p0 bn p q r qn p2 q2 r2 On qFlat productFlat R T Tn norm low.orderCap width
-  have ⟨Rn,Rlo⟩ := native_R_degree_lower s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
+  have ⟨Rn,Rlo⟩ := native_R_degree_lower_no_a s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
   have poleComp := native_polar_degree_comparison s p q r p2 q2 r2 R T Rn norm
+  have productNonzero : (D.gj 2*D.gj 1).derivative≠0 := q2 ▸ pow_ne_zero 2 qn
+  have degreeNonzero : (D.gj 2*D.gj 1).natDegree≠0 :=
+    fun z => productNonzero (derivative_of_natDegree_zero z)
+  have derivativeLt := natDegree_derivative_lt degreeNonzero
+  rw [←q2,natDegree_pow,natDegree_mul D.g2_ne_zero bn] at derivativeLt
+  have hCap := D.natDegree_gj_le 1
+  change (D.gj 1).natDegree≤D.W_F+1-3145725 at hCap
+  have qD : (q.natDegree:ℤ)=1048576+φ := qdeg
+  have aL : 2*φ-t+3≤((D.gj 2).natDegree:ℤ) := by unfold t; omega
   have polarity : PolarLower x := by
     have h := le_max_iff.mp poleComp
     change 2*((D.gj 2).natDegree:ℤ)+4*spatialDegree R≤k ∨
       2*((D.gj 2).natDegree:ℤ)+4*spatialDegree R≤e at h
-    change 2097152≤4*spatialDegree R+4*k+2*((D.gj 2).natDegree:ℤ)+12*l at Rlo
+    change 524288≤spatialDegree R+k+3*l at Rlo
     rcases h with h|h
     · left
-      change (2097152:ℚ)-4*k-12*l≤k
-      exact_mod_cast (show (2097152:ℤ)-4*k-12*l≤k by omega)
+      change (2097158:ℚ)-2*(t:ℚ)+4*(φ:ℚ)-4*(k:ℚ)-12*(l:ℚ)≤(k:ℚ)
+      exact_mod_cast (show (2097158:ℤ)-2*t+4*φ-4*k-12*l≤k by omega)
     · right
-      change (2097152:ℚ)-4*k-12*l≤e
-      exact_mod_cast (show (2097152:ℤ)-4*k-12*l≤e by omega)
+      change (2097158:ℚ)-2*(t:ℚ)+4*(φ:ℚ)-4*(k:ℚ)-12*(l:ℚ)≤(e:ℚ)
+      exact_mod_cast (show (2097158:ℤ)-2*t+4*φ-4*k-12*l≤e by omega)
   have rcap : (r.natDegree:ℤ)≤t+3*wY-1 := by
     have t0 : 0≤t := by unfold t; omega
     by_cases hz : r=0
@@ -151,7 +161,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤40659
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤44420
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -159,7 +169,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       ring
     · change (l:ℚ)=(D.n0:ℚ)+D.n1
       simp [l]
-    · change (t:ℚ)+2*(l:ℚ)<433533
+    · change (t:ℚ)+2*(l:ℚ)<433453
       exact_mod_cast widthI
     · change (0:ℚ)≤(ε:ℚ)
       exact_mod_cast (le_max_left (0:ℤ) (spatialDegree (planeValue s)-wY))
@@ -184,4 +194,5 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
   exact exclude_rows x rfl nr tot companion polarity
 
 
+#print axioms native_flat_wronskian_excluded
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.flatWronskian
