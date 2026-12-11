@@ -1675,7 +1675,7 @@ open Final50Price (ActiveFits)
 open Final50GeoCover (activeDegree activeFits_iff)
 open K1_13_1 (coeff_flatten anchorLead_term index_bounds)
 open scoped BigOperators Polynomial Classical
-abbrev anchorCutoff : ℕ := 107*agreement-1+60+2331
+abbrev anchorCutoff : ℕ := 107*agreement-1+60
 def fullCap (top : ℕ) : Shape := ⟨143, 60, top⟩
 def Fits (top : ℕ) {n : ℕ} (a : Fin n → Shape) : Prop :=
   (∀ i, K1_13_8.Valid (a i)) ∧ (∑ i, (a i).b) ≤ 143 ∧ (∑ i, (a i).j) ≤ 60 ∧

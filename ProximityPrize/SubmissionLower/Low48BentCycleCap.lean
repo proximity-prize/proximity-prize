@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Rescue739Pure03
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.Low48BentCycle
 import ProximityPrize.SubmissionLower.Low48BentSupport
@@ -21,7 +22,7 @@ open scoped BigOperators Polynomial
 
 
 
-abbrev BentCap := Shape × ℕ
+
 
 
 

@@ -1,0 +1,15 @@
+import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Defs
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 50000
+
+namespace Koala6978.Jet4.Subcase2bPers24Mrl_1
+
+open Koala6978.Jet4.Subcase2bPers24Defs
+
+theorem minRatioL_b1_0 : (List.range 8).all (fun i => checkMinRatioOne 1 (0 + i)) = true := by decide +kernel
+theorem minRatioL_b1_8 : (List.range 8).all (fun i => checkMinRatioOne 1 (8 + i)) = true := by decide +kernel
+
+end Koala6978.Jet4.Subcase2bPers24Mrl_1
