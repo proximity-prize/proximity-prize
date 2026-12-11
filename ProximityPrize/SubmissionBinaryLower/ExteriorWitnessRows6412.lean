@@ -108,8 +108,8 @@ theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (geom : B6407SmallGateOrdinary.Geometry f) (middle : d.D.gj 1=0)
     (s : KerD45Syzygy d.D) (w : Witness d.D s) (rem : Remaining w)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤37301)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤103515)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤40013)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤111301)
     (r : ℕ) (supply : tax d.D≤r+d.D.n0+finiteOnes d.D+exceptional d.D+d.D.n3+
       (d.D.W_F-wY+1-B6407P0Profile.fitLoad d.D)) :
     ExteriorProfileRows6412 (nativeProfile d (tax d.D)) r w.point w.s2e := by
@@ -117,11 +117,11 @@ theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u
   have g := actual_gap low
   obtain ⟨_,t₂⟩ := tax_bounds d low geom middle
   have finLe := finiteOnes_le d.D
-  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤37301 := by
-    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤37301 := by exact_mod_cast tangent
+  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤40013 := by
+    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤40013 := by exact_mod_cast tangent
     push_cast [Nat.cast_sub finLe] at t
     exact_mod_cast t
-  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤103515 := by exact_mod_cast alphabet
+  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤111301 := by exact_mod_cast alphabet
   simp only [ExteriorProfileRows6412,nativeProfile,Int.cast_natCast]
   change ExteriorShapes6412.NativeRows w.point d.D.W_F (tax d.D) d.D.n0 d.D.n1 d.D.n3
       (exceptional d.D) (finiteOnes d.D) ((d.D.W_F:ℚ)-5242874) w.s2e r

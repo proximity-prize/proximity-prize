@@ -28,12 +28,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
 theorem load_of_extended_gap (D : KerD45Data) (upper : D.W_F<5872020)
-    (gap : B6401FactorBound.G_val D.W_F D.k D.Az≤28999) :
+    (gap : B6401FactorBound.G_val D.W_F D.k D.Az≤30999) :
     2*D.W_F-6*wY+2<∑ i∈D.Az,2*D.k i := by
   have g := B6401FactorBound.sum_2k_sub_1_le_G_val D.W_F D.k D.Az
   have h := D.hWF_lo
   have many := D.hAz_card
-  change 1481867≤D.Az.card at many
+  change 1481787≤D.Az.card at many
   rw [Finset.sum_sub_distrib,Finset.sum_const] at g
   simp only [nsmul_eq_mul,Nat.cast_id,mul_one] at g
   have cast : ((∑ i∈D.Az,2*D.k i : ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ) := by
@@ -139,7 +139,7 @@ theorem escape_equation_of_large {u₀ u₁ : I → K} {q : ℕ}
     (S : Finset K) (hSbig : 5706 < S.card) (P : K → K[X]) (Az : K → Finset I)
     (d : ∀ z ∈ S, NativeAt f z (P z) (Az z))
     (detLoad : 3 * f.WF - 8 * wY + 1 < 2 * (∑ i : I, KerD45Data.detOrd (f.k i)))
-    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) ≤ 28999) :
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) ≤ 30999) :
     ∃ (Q : BiPoly (Polynomial K)) (E₀ : Finset K),
       Q ≠ 0 ∧ Q.natDegree ≤ 1 ∧ (∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 3804) ∧
       E₀.card ≤ 3804 ∧

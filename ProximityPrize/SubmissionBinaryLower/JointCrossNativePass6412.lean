@@ -37,7 +37,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P800
       rw [e4, e5, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : 207953757-666*n₀-666*n₁-666*e-933*tau ≤ 0 := by omega
+      have hint : 249416757-666*n₀-666*n₁-666*e-933*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -45,7 +45,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P801
       rw [e2, e4, e5, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : 213196632-(t+5242874)-666*n₀-666*n₁-666*e-932*tau ≤ 0 := by omega
+      have hint : 254659632-(t+5242874)-666*n₀-666*n₁-666*e-932*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -53,7 +53,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P802
       rw [e2, e4, e5, e6, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : -3394449315969246561638+616705215822954*(t+5242874)+1572986330165088*n₀+786363799274460*n₁-714204015924028*n₃+25558122072*e-33171805736722*tau ≤ 0 := by omega
+      have hint : -3303020819474777445748+599984662945824*(t+5242874)+1537426294595548*n₀+768586817556880*n₁-700042443410808*n₃+25203130752*e-32421856839472*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -61,7 +61,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P803
       rw [e2, e4, e5, e6, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : -3394417977969998090041+616704398601351*(t+5242874)+1573013633251274*n₀+786392144725490*n₁-713996998757714*n₃+54945561216*e-33185455253250*tau ≤ 0 := by omega
+      have hint : -3302987329344581737791+599983849491521*(t+5242874)+1537453596336414*n₀+768615161662590*n₁-699837936611614*n₃+54589224576*e-32435506356000*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -69,7 +69,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P804
       rw [e2, e4, e5, e6, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : -3394384204964230174707+616690749084823*(t+5242874)+1573042910441444*n₀+786421421915660*n₁-713996998757714*n₃+84222751386*e-33158112260449*tau ≤ 0 := by omega
+      have hint : -3302955379041720757457+599970199974993*(t+5242874)+1537482873526584*n₀+768644438852760*n₁-699837936611614*n₃+83866414746*e-32408163363199*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -79,7 +79,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P800
       rw [e4, e5, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : 207953757-666*n₀-666*n₁-666*e-933*tau ≤ 0 := by omega
+      have hint : 249416757-666*n₀-666*n₁-666*e-933*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -87,7 +87,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P801
       rw [e2, e4, e5, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : 213196632-(t+5242874)-666*n₀-666*n₁-666*e-932*tau ≤ 0 := by omega
+      have hint : 254659632-(t+5242874)-666*n₀-666*n₁-666*e-932*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -95,7 +95,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P805
       rw [e2, e4, e5, e6, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : -6788898587404161285201+1233410423554605*(t+5242874)+3145972639693018*n₀+1572727588232206*n₁-1428408022477462*n₃+51116244144*e-66343611038199*tau ≤ 0 := by omega
+      have hint : -6606041594612443482421+1199969317837645*(t+5242874)+3074852568553938*n₀+1537173624797046*n₁-1400084877424382*n₃+50406261504*e-64843713243699*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -103,7 +103,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P806
       rw [e2, e4, e5, e6, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : -6788835911405664342007+1233408789111399*(t+5242874)+3146027245865390*n₀+1572784279134266*n₁-1427993988144834*n₃+109891122432*e-66370910071255*tau ≤ 0 := by omega
+      have hint : -6605974614352052066507+1199967690929039*(t+5242874)+3074907172035670*n₀+1537230313008466*n₁-1399675863825994*n₃+109178449152*e-64871012276755*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ
@@ -111,7 +111,7 @@ theorem nativePass (q : ℕ) (hq : q=1 ∨ q=2) (x : ℕ→ℚ) (t n₀ n₁ n�
       unfold P807
       rw [e2, e4, e5, e6, e7, e23]
       norm_num [B6411FullBandShear.affineWeight,B6411FullBandShear.encodedCorner] at f
-      have hint : -6788768365394128511339+1233381490078343*(t+5242874)+3146085800245730*n₀+1572842833514606*n₁-1427993988144834*n₃+168445502772*e-66316224085653*tau ≤ 0 := by omega
+      have hint : -6605910713746330105839+1199940391895983*(t+5242874)+3074965726416010*n₀+1537288867388806*n₁-1399675863825994*n₃+167732829492*e-64816326291153*tau ≤ 0 := by omega
       have hQ := Int.cast_le (R:=ℚ).mpr hint
       push_cast at hQ ⊢
       exact hQ

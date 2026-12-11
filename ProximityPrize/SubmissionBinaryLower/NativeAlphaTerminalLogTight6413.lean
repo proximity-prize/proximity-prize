@@ -1819,19 +1819,19 @@ theorem terminal_log_site_tight {F : Type*} [Field F] [CharP F 2] [PerfectRing F
 
 /-- Global summed tight logarithmic budget for `2*G - 8*D + C - 3*Y`. -/
 theorem terminal_power_of_log_budget_tight {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2] [IsAlgClosed F]
-    (U : FractionRing F[X]) (j : ℕ) (hi : 5 ≤ j) (G_p D_p C_p Y_p : FractionRing F[X])
+    (U : FractionRing F[X]) (j : ℕ) (hi : 5 ≤ j) (G D Cost Yv : FractionRing F[X])
     (bonus denOrder sigma : F → ℤ)
-    (gn : ∀ x, 0 ≤ ord x G_p)
-    (gdiv : ∀ x, ((2 ^ j : ℕ) : ℤ) ∣ ord x G_p)
+    (gn : ∀ x, 0 ≤ ord x G)
+    (gdiv : ∀ x, ((2 ^ j : ℕ) : ℤ) ∣ ord x G)
     (ddiv : ∀ x, ((2 ^ j : ℕ) : ℤ) ∣ denOrder x)
     (order : ∀ x, 4 * ord x U = denOrder x + sigma x)
-    (near : ∀ x, let target := 2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - 3 * ord x Y_p;
-      0 < ord x G_p → 0 < target → target ≤ 8 * ord x (U + 1))
-    (away : ∀ x, ord x G_p = 0 → bonus x - 8 * ord x D_p + ord x C_p - 3 * ord x Y_p + 2 * |sigma x| ≤ 0)
+    (near : ∀ x, let target := 2 * ord x G + bonus x - 8 * ord x D + ord x Cost - 3 * ord x Yv;
+      0 < ord x G → 0 < target → target ≤ 8 * ord x (U + 1))
+    (away : ∀ x, ord x G = 0 → bonus x - 8 * ord x D + ord x Cost - 3 * ord x Yv + 2 * |sigma x| ≤ 0)
     (markers : Finset F) (bonus_zero : ∀ x ∉ markers, bonus x = 0)
     (lower : ℤ)
     (total : lower ≤ ∑ x ∈ markers, bonus x)
-    (positive : 0 < 7 * spatialDegree G_p - 32 * spatialDegree D_p + 4 * spatialDegree C_p - 12 * spatialDegree Y_p + 4 * lower) :
+    (positive : 0 < 7 * spatialDegree G - 32 * spatialDegree D + 4 * spatialDegree Cost - 12 * spatialDegree Yv + 4 * lower) :
     ∃ V : FractionRing F[X], U = V ^ (2 ^ (j - 4)) := by
   rcases terminal_power_or_derivative U (j - 4) with h | ⟨i, ih, v, dv, eq⟩
   · exact h
@@ -1840,13 +1840,13 @@ theorem terminal_power_of_log_budget_tight {F : Type*} [Field F] [CharP F 2] [Pe
   let I : ℤ := (2 ^ i : ℕ)
   let H : ℤ := (2 ^ j : ℕ)
   let log := rationalDerivative v / v
-  let sites := (terminalSupport G_p ∪ terminalSupport D_p) ∪
-    ((terminalSupport C_p ∪ terminalSupport Y_p) ∪ (terminalSupport log ∪ markers))
-  have gs : terminalSupport G_p ⊆ sites := Finset.subset_union_left.trans Finset.subset_union_left
-  have ds : terminalSupport D_p ⊆ sites := Finset.subset_union_right.trans Finset.subset_union_left
-  have cs : terminalSupport C_p ⊆ sites :=
+  let sites := (terminalSupport G ∪ terminalSupport D) ∪
+    ((terminalSupport Cost ∪ terminalSupport Yv) ∪ (terminalSupport log ∪ markers))
+  have gs : terminalSupport G ⊆ sites := Finset.subset_union_left.trans Finset.subset_union_left
+  have ds : terminalSupport D ⊆ sites := Finset.subset_union_right.trans Finset.subset_union_left
+  have cs : terminalSupport Cost ⊆ sites :=
     Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_right)
-  have ys : terminalSupport Y_p ⊆ sites :=
+  have ys : terminalSupport Yv ⊆ sites :=
     Finset.subset_union_right.trans (Finset.subset_union_left.trans Finset.subset_union_right)
   have ls : terminalSupport log ⊆ sites :=
     Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_right)
@@ -1863,19 +1863,19 @@ theorem terminal_power_of_log_budget_tight {F : Type*} [Field F] [CharP F 2] [Pe
     rw [eq₁]
     unfold H
     exact_mod_cast pow_dvd_pow 2 (show i + 3 ≤ j by omega)
-  have haway (x : F) (zero : ord x G_p = 0) :
-      2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - 3 * ord x Y_p + 2 * |sigma x| ≤ 0 := by
+  have haway (x : F) (zero : ord x G = 0) :
+      2 * ord x G + bonus x - 8 * ord x D + ord x Cost - 3 * ord x Yv + 2 * |sigma x| ≤ 0 := by
     rw [zero, mul_zero, zero_add]
     exact away x zero
   have localProof (x : F) (_ : x ∈ sites) :
-      2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - 3 * ord x Y_p -
-        (if 0 < ord x G_p then 8 * I else 0) ≤ 8 * I * ord x log :=
+      2 * ord x G + bonus x - 8 * ord x D + ord x Cost - 3 * ord x Yv -
+        (if 0 < ord x G then 8 * I else 0) ≤ 8 * I * ord x log :=
     terminal_log_site_tight x vn dv i eq _ _ _ _ (gn x) (hdvd.trans (ddiv x))
       (order x) (near x) (haway x)
-  have allowance (x : F) (_ : x ∈ sites) : 4 * (if 0 < ord x G_p then 8 * I else 0) ≤ ord x G_p := by
-    by_cases gp : 0 < ord x G_p
+  have allowance (x : F) (_ : x ∈ sites) : 4 * (if 0 < ord x G then 8 * I else 0) ≤ ord x G := by
+    by_cases gp : 0 < ord x G
     · rw [ite_eq_left gp]
-      have dv : H ∣ ord x G_p := gdiv x
+      have dv : H ∣ ord x G := gdiv x
       have h := Int.le_of_dvd gp dv
       linarith only [h, h32]
     · rw [ite_eq_right gp, mul_zero]

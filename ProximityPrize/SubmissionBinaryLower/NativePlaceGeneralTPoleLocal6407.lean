@@ -497,6 +497,63 @@ theorem general_T_pole_high_no_a (x : F) {a b c V H M R T k : E}
   · rw [max_eq_left (by omega)]
     omega
 
+theorem general_T_pole_high_no_a_three (x : F) {a b c V H M R T k : E}
+    (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
+    (unit : ord x (rationalDerivative M)=0)
+    (normal : H/a=M^3*R^4+M^4*T^4) (Hform : H=a*V^4+b*V^2+c)
+    (a1 : 1≤ord x a) (b3 : 3≤ord x b) (c5 : c=0 ∨ 5≤ord x c)
+    (me : ord x M=1) (k4 : 4≤ord x k)
+    (km : V≠0 → ord x V≤0 → 5-ord x V≤ord x k)
+    (ka : (ord x a+3)/2+2≤ord x k) :
+    max 0 (-ord x T)≤ord x k-4 := by
+  obtain ⟨Hn,cap⟩ := general_quartic_T_upper_order x an Mn Tn Md unit normal
+  rw [me] at cap
+  have bn : b≠0 := fun z => by rw [z,general_ord_zero] at b3; omega
+  by_cases tp : ord x T<0
+  · rw [max_eq_right (by omega)]
+    by_cases fit : V=0 ∨ 1≤ord x V
+    · have aV : a*V^4=0 ∨ 5≤ord x (a*V^4) := by
+        by_cases z : V=0
+        · exact Or.inl (by rw [z,zero_pow (by decide : (4:ℕ)≠0),mul_zero])
+        rw [ord_mul x an (pow_ne_zero _ z),ord_pow x z]
+        exact Or.inr (by have v := fit.resolve_left z; omega)
+      have bV : b*V^2=0 ∨ 5≤ord x (b*V^2) := by
+        by_cases z : V=0
+        · exact Or.inl (by rw [z,zero_pow (by decide : (2:ℕ)≠0),mul_zero])
+        rw [ord_mul x bn (pow_ne_zero _ z),ord_pow x z]
+        exact Or.inr (by have v := fit.resolve_left z; omega)
+      have o := sum_three_lower x (Hform ▸ Hn) aV bV c5
+      rw [←Hform] at o
+      omega
+    · have Vn : V≠0 := fun z => fit (Or.inl z)
+      have v0 : ord x V≤0 := by by_contra! h; exact fit (Or.inr (by omega))
+      let s := min (ord x a+4*ord x V) (3+2*ord x V)
+      have aV : a*V^4=0 ∨ s≤ord x (a*V^4) := by
+        rw [ord_mul x an (pow_ne_zero _ Vn),ord_pow x Vn]
+        have hs : s≤ord x a+4*ord x V := min_le_left _ _
+        exact Or.inr (by omega)
+      have bV : b*V^2=0 ∨ s≤ord x (b*V^2) := by
+        rw [ord_mul x bn (pow_ne_zero _ Vn),ord_pow x Vn]
+        have hs : s≤3+2*ord x V := min_le_right _ _
+        exact Or.inr (by omega)
+      have cB : c=0 ∨ s≤ord x c :=
+        c5.imp_right (fun hc => by
+          have hs : s≤3+2*ord x V := min_le_right _ _
+          omega)
+      have loc : s≤ord x H := by
+        rw [Hform]
+        exact sum_three_lower x (Hform ▸ Hn) aV bV cB
+      have ks := km Vn v0
+      rcases le_total (ord x a+4*ord x V) (3+2*ord x V) with low|low
+      · have hs : s=ord x a+4*ord x V := min_eq_left low
+        rw [hs] at loc
+        omega
+      · have hs : s=3+2*ord x V := min_eq_right low
+        rw [hs] at loc
+        omega
+  · rw [max_eq_left (by omega)]
+    omega
+
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 

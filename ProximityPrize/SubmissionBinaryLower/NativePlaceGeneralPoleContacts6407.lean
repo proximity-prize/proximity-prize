@@ -597,6 +597,126 @@ theorem native_high_shifted_three_wronskians {D : KerD45Data} (S : KerD45Syzygy 
     exact cost
   exact ⟨pCost,qCost,rCost⟩
 
+theorem native_high_shifted_r_order_four_three {D : KerD45Data} (i : I) (hk3 : D.k i=3)
+    (bn : D.gj 1≠0) (p q r : K[X]) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
+    let x := BinaryIRSProfile.domain i
+    let r_y := r+q*(C (D.y i))^2
+    r_y=0 ∨ 4≤r_y.rootMultiplicity x := by
+  let x := BinaryIRSProfile.domain i
+  let y := C (D.y i)
+  let r_y := r+q*y^2
+  let c := D.f1.eval y
+  have eq : r_y^2=(D.gj 1*c).derivative := (native_shifted_wronskians p q r y p2 q2 r2).2
+  by_cases rn : r_y=0
+  · exact Or.inl rn
+  have dn : (D.gj 1*c).derivative≠0 := fun e => pow_ne_zero _ rn (eq.trans e)
+  have cn : c≠0 := fun z => dn (by rw [z,mul_zero,derivative_zero])
+  have br : 3≤(D.gj 1).rootMultiplicity x := by
+    have h := (le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact i)
+    change 2*D.k i-3≤(D.gj 1).rootMultiplicity x at h
+    omega
+  have cmin : 5≤c.rootMultiplicity x := by
+    have h := (le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
+    change 2*D.k i-1≤c.rootMultiplicity x at h
+    omega
+  have d := rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x dn
+  rw [rootMultiplicity_mul (mul_ne_zero bn cn),←eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
+  exact Or.inr (by change 4≤r_y.rootMultiplicity x; omega)
+
+theorem native_high_shifted_three_wronskians_three {D : KerD45Data} (S : KerD45Syzygy D)
+    (i : I) (hk3 : D.k i=3) (bn : D.gj 1≠0)
+    (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (Vn : planeValue S+planeMap (C (D.y i))≠0) :
+    let x := BinaryIRSProfile.domain i
+    let V := planeValue S+planeMap (C (D.y i))
+    let P := planeMap (p+q*C (D.y i))
+    let Q := planeMap q
+    let R := planeMap (r+q*(C (D.y i))^2)
+    (P=0 ∨ 7≤2*ord x P+ord x V) ∧
+    (5≤2*ord x Q+ord x V) ∧
+    (R=0 ∨ 9≤2*ord x R+ord x V) := by
+  let x := BinaryIRSProfile.domain i
+  let y := C (D.y i)
+  let δ := S.p.comp (X^2)
+  let U := S.R+δ*y
+  let V := planeValue S+planeMap y
+  let P := p+q*y
+  let R := r+q*y^2
+  let c := D.f1.eval y
+  have dn : δ≠0 := fun z => S.hp ((comp_X_sq_eq_zero_iff _).mp z)
+  have v : V=planeMap U/planeMap δ := by
+    unfold V U
+    change planeMap S.R/planeMap δ+planeMap y=_
+    rw [map_add,map_mul,add_div]
+    field_simp [nz _ dn]
+  have un : U≠0 := fun z => Vn (by change V=0; rw [v,z,map_zero,zero_div])
+  have jets : (X-C x)^8∣y-C (D.y i) := by
+    unfold y
+    rw [sub_self]
+    exact dvd_zero _
+  obtain ⟨dc,db,da⟩ := native_derivative_contacts_of_flat_lift S i (by omega) y derivative_C jets
+  obtain ⟨ps,rs⟩ := native_shifted_wronskians p q r y p2 q2 r2
+  have a_rm : 1≤(D.gj 2).rootMultiplicity x := by
+    have h := (le_rootMultiplicity_iff D.g2_ne_zero).mpr (D.pow_dvd_g2_of_k i)
+    change 2*D.k i-5≤(D.gj 2).rootMultiplicity x at h
+    omega
+  have b_rm : 3≤(D.gj 1).rootMultiplicity x := by
+    have h := (le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact i)
+    change 2*D.k i-3≤(D.gj 1).rootMultiplicity x at h
+    omega
+  have cn (a u : K[X]) (un : u≠0) (u2 : u^2=(a*c).derivative) : c≠0 :=
+    fun z => pow_ne_zero _ un (by rw [u2,z,mul_zero,derivative_zero])
+  have cmin (cn : c≠0) : 5≤c.rootMultiplicity x := by
+    have h := (le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
+    change 2*D.k i-1≤c.rootMultiplicity x at h
+    omega
+  have pCost : planeMap P=0 ∨ 7≤2*ord x (planeMap P)+ord x V := by
+    by_cases pn : P=0
+    · exact Or.inl (by rw [pn,map_zero])
+    have m := mixed_wronskian_contact x (D.gj 2) c U δ P (2*D.k i-4) (2*D.k i)
+      un dn pn ps da dc
+    rw [←v] at m
+    have h := cmin (cn (D.gj 2) P pn ps)
+    right
+    rw [ord_algebraMap]
+    apply le_trans _ m
+    apply le_min <;> omega
+  have rCost : planeMap R=0 ∨ 9≤2*ord x (planeMap R)+ord x V := by
+    by_cases rn : R=0
+    · exact Or.inl (by rw [rn,map_zero])
+    have m := mixed_wronskian_contact x (D.gj 1) c U δ R (2*D.k i-2) (2*D.k i)
+      un dn rn rs db dc
+    rw [←v] at m
+    have h := cmin (cn (D.gj 1) R rn rs)
+    right
+    rw [ord_algebraMap]
+    apply le_trans _ m
+    apply le_min <;> omega
+  have qCost : 5≤2*ord x (planeMap q)+ord x V := by
+    let a := planeMap (D.gj 2)
+    let b := planeMap (D.gj 1)
+    let aD := rationalDerivative (a*V)
+    let bD := rationalDerivative (b*V)
+    have eq : (planeMap q)^2*V=a*bD+b*aD := native_square_plane_q_product S q q2 (D.y i)
+    have en : (planeMap q)^2*V≠0 := mul_ne_zero (pow_ne_zero _ (nz _ qn)) Vn
+    obtain ⟨ac,bc⟩ := native_high_shifted_contacts S i (by omega)
+    have aa : 1≤ord x a := by change 1≤ord x (planeMap (D.gj 2)); rw [ord_algebraMap]; omega
+    have bb : 3≤ord x b := by change 3≤ord x (planeMap (D.gj 1)); rw [ord_algebraMap]; omega
+    have abnd : aD=0 ∨ 2≤ord x aD := by
+      have r : (2:ℤ)≤↑(2*D.k i-4:ℕ) := by omega
+      exact ac.imp_right (r.trans ·)
+    have bbnd : bD=0 ∨ 4≤ord x bD := by
+      have r : (4:ℤ)≤↑(2*D.k i-2:ℕ) := by omega
+      exact bc.imp_right (r.trans ·)
+    have cost := general_ord_add_lower x (eq ▸ en)
+      (bound_on_product x a bD (nz _ D.g2_ne_zero) 1 4 aa bbnd)
+      (bound_on_product x b aD (nz _ bn) 3 2 bb abnd)
+    rw [←eq,ord_mul x (pow_ne_zero _ (nz _ qn)) Vn,ord_pow x (nz _ qn)] at cost
+    exact cost
+  exact ⟨pCost,qCost,rCost⟩
+
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 

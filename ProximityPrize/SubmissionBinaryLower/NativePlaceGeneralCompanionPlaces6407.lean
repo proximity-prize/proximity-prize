@@ -680,5 +680,231 @@ theorem native_general_companion_place_low_neg_J {D : KerD45Data} (S : KerD45Syz
     omega
   exact general_companion_pole_off_high_neg_J x qN mN uN line quot me P0 Q0 B0 kBound jneg
 
+noncomputable def threePolarNodes (D : KerD45Data) : Finset L :=
+  ((Finset.univ : Finset I).filter fun i => D.k i=3).map
+    ⟨fun i => jK (BinaryIRSProfile.domain i),fun _ _ h =>
+      BinaryIRSProfile.domain.injective ((jK).injective h)⟩
+
+noncomputable def threeSiteIndicator (D : KerD45Data) (x : L) : ℤ :=
+  if x∈threePolarNodes D then 1 else 0
+
+theorem threePolarNodes_card (D : KerD45Data) (cap : ∀ i, D.k i ≤ 3) : (threePolarNodes D).card=D.n3 := by
+  unfold threePolarNodes KerD45Data.n3
+  rw [Finset.card_map]
+  exact congrArg Finset.card (by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    have h := cap i
+    omega)
+
+theorem sum_threeSiteIndicator_eq (D : KerD45Data) (cap : ∀ i, D.k i ≤ 3)
+    (S : Finset L) (h : threePolarNodes D⊆S) :
+    (∑ x∈S,threeSiteIndicator D x)=(D.n3:ℤ) := by
+  unfold threeSiteIndicator
+  rw [←Finset.sum_filter]
+  simp only [Finset.sum_const,nsmul_eq_mul,mul_one]
+  have eq : S.filter (·∈threePolarNodes D)=threePolarNodes D := by
+    ext x
+    simp only [Finset.mem_filter,and_iff_right_iff_imp]
+    exact fun hx => h hx
+  rw [eq,threePolarNodes_card D cap]
+
+theorem native_general_T_place_no_a_three {D : KerD45Data} (S : KerD45Syzygy D)
+    (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (R T : E) (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (cap : ∀ i,D.k i≤3) (x : L) :
+    let k := ext (nativeDeterminantValue p q r)
+    let low := squarePolarAllowance D x
+    max 0 (-ord x (ext T))+4*threeSiteIndicator D x≤ord x k+3*low := by
+  by_cases h3 : x∈threePolarNodes D
+  · obtain ⟨i,hi3,ix'⟩ := Finset.mem_map.mp h3
+    have hk3 : D.k i=3 := (Finset.mem_filter.mp hi3).2
+    have ix : x=jK (BinaryIRSProfile.domain i) := ix'.symm
+    have ind1 : threeSiteIndicator D x=1 := by unfold threeSiteIndicator; simp [h3]
+    have lo : squarePolarAllowance D x=0 := by
+      unfold squarePolarAllowance
+      have hnot : x∉squarePolarLowNodes D := by
+        intro hx
+        obtain ⟨j,h,e⟩ := Finset.mem_map.mp hx
+        change jK (BinaryIRSProfile.domain j)=x at e
+        have ij := BinaryIRSProfile.domain.injective ((jK).injective (e.trans ix))
+        have bad := (Finset.mem_filter.mp h).2
+        rw [ij] at bad
+        omega
+      simp [hnot]
+    let a := ext (planeMap (D.gj 2))
+    let b := ext (planeMap (D.gj 1))
+    let c := ext (planeMap (D.gj 0))
+    let v := ext (planeValue S)
+    let P := ext (planeMap p)
+    let Q := ext (planeMap q)
+    let B := ext (planeMap r)
+    let M := ext (planeMap Ndom)
+    let H := ext ((D.f1.map planeMap).eval (planeValue S))
+    let k := ext (nativeDeterminantValue p q r)
+    let R₀ := ext R
+    let T₀ := ext T
+    have aN : a≠0 := (_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
+    have qN : Q≠0 := (_root_.map_ne_zero ext).mpr (nz _ qn)
+    have mN : M≠0 := (_root_.map_ne_zero ext).mpr Mn
+    have kN : k≠0 := (_root_.map_ne_zero ext).mpr (native_determinant_nonzero S p q r p2 q2 r2)
+    have tN : T₀≠0 := (_root_.map_ne_zero ext).mpr Tn
+    have Lder : rationalDerivative M=ext (planeMap (C (Ndom.coeff 1))) := by
+      dsimp only [M]
+      rw [rationalDerivative_extend,rationalDerivative_algebraMap,locator_structure.1]
+    have md : rationalDerivative M≠0 := Lder.symm ▸
+      (_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr locator_structure.2.1))
+    have unit : ord x (rationalDerivative M)=0 := by rw [Lder,extended_constant_order]
+    have eq : H/a=M^3*R₀^4+M^4*T₀^4 := by
+      simpa only [H,a,M,R₀,T₀,map_div₀,map_add,map_mul,map_pow] using congrArg ext norm
+    have form : H=a*v^4+b*v^2+c := by
+      have e := (mapped_native_contact_forms S).1
+      have Q' : (D.f1.map planeMap).eval (planeValue S)=
+          planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2+
+          planeMap (D.gj 0) := by
+        rw [e]
+        simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C]
+      simpa only [H,a,b,c,v,map_add,map_mul,map_pow] using congrArg ext Q'
+    have det : M^2*k=P^2+Q*B := by
+      have h : (planeMap Ndom)^2*nativeDeterminantValue p q r=(planeMap p)^2+planeMap q*planeMap r := by
+        unfold nativeDeterminantValue
+        rw [mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
+      simpa only [M,k,P,Q,B,map_mul,map_pow,map_add] using congrArg ext h
+    have me : ord x M=1 := square_polar_order_locator x ⟨i,ix⟩
+    let y := D.y i
+    let Y₀ := ext (planeMap (C y))
+    let V := ext (planeValue S+planeMap (C y))
+    let P₀ := ext (planeMap (p+q*C y))
+    let B₀ := ext (planeMap (r+q*(C y)^2))
+    let cy := D.f1.eval (C y)
+    let C₀ := ext (planeMap cy)
+    have Ve : V=v+Y₀ := by simp only [V,v,Y₀,map_add]
+    have Pe : P₀=P+Q*Y₀ := by simp only [P₀,P,Q,Y₀,map_add,map_mul]
+    have Be : B₀=B+Q*Y₀^2 := by simp only [B₀,B,Q,Y₀,map_add,map_mul,map_pow]
+    obtain ⟨_,e₂,_⟩ := translated_sums Q P B v Y₀
+    have det' : M^2*k=P₀^2+Q*B₀ := by rw [Pe,Be,e₂]; exact det
+    have Cform : C₀=a*Y₀^4+b*Y₀^2+c := by
+      dsimp only [C₀,cy]
+      rw [native_quartic_at_scalar]
+      simp only [a,b,c,Y₀,map_add,map_mul,map_pow]
+    have Hform : H=a*V^4+b*V^2+C₀ := by
+      rw [Ve,Cform,quartic_translate_unchanged]
+      exact form
+    have a1 : 1≤ord x a := by
+      dsimp only [a]
+      rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+      have h := (le_rootMultiplicity_iff D.g2_ne_zero).mpr (D.pow_dvd_g2_of_k i)
+      omega
+    have b3 : 3≤ord x b := by
+      dsimp only [b]
+      rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+      have h := (le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact i)
+      omega
+    have c5 : C₀=0 ∨ 5≤ord x C₀ := by
+      by_cases z : cy=0
+      · exact Or.inl (by dsimp only [C₀]; rw [z,map_zero,map_zero])
+      have t : 2*D.k i-1≤cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
+        (le_rootMultiplicity_iff z).mpr (native_shifted_slope_contact i)
+      right
+      dsimp only [C₀]
+      rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+      omega
+    have B4 : B₀=0 ∨ 4≤ord x B₀ := by
+      rw [ix]
+      apply extended_order_at_least (BinaryIRSProfile.domain i) (planeMap (r+q*(C y)^2)) 4
+      have gr := native_high_shifted_r_order_four_three i hk3 bn p q r p2 q2 r2
+      exact gr.imp (by intro z; rw [z,map_zero])
+        (by intro h; rw [ord_algebraMap]; exact_mod_cast h)
+    have qHigh : (ord x a+3)/2≤ord x Q := by
+      rcases char2_sq_deriv_order x q (D.gj 2) (D.gj 1) q2 with h|h
+      · exact (qN h).elim
+      · change (ord x a+ord x b)/2≤ord x Q at h; omega
+    have pHigh : P₀=0 ∨ (ord x a+5)/2≤ord x P₀ := by
+      have hsq := char2_shifted_P0_sq (D.gj 2) (D.gj 1) (D.gj 0) p q y p2 q2
+      rw [←native_quartic_at_scalar D y] at hsq
+      change (p+q*C y)^2=(D.gj 2*cy).derivative at hsq
+      rcases c5 with hc0|hc5
+      · have hcy0 : cy=0 := by
+          by_contra hne
+          exact ((_root_.map_ne_zero ext).mpr (nz _ hne)) hc0
+        rw [hcy0,mul_zero,derivative_zero] at hsq
+        have hp0 : p+q*C y=0 := by
+          by_contra hne
+          exact pow_ne_zero 2 hne hsq
+        exact Or.inl (by dsimp only [P₀]; rw [hp0,map_zero,map_zero])
+      · rcases char2_sq_deriv_order x (p+q*C y) (D.gj 2) cy hsq with h|h
+        · exact Or.inl h
+        · right; change (ord x a+ord x C₀)/2≤ord x P₀ at h; omega
+    have ka : (ord x a+3)/2+2≤ord x k := by
+      have hP2 : P₀^2=0 ∨ (ord x a+3)/2+4≤ord x (P₀^2) := by
+        rcases pHigh with h|h
+        · exact Or.inl (by rw [h,zero_pow (by decide)])
+        · by_cases pz : P₀=0
+          · exact Or.inl (by rw [pz,zero_pow (by decide)])
+          · right; rw [ord_pow x pz]; omega
+      have hQB : Q*B₀=0 ∨ (ord x a+3)/2+4≤ord x (Q*B₀) := by
+        rcases B4 with h|h
+        · exact Or.inl (by rw [h,mul_zero])
+        · by_cases bz : B₀=0
+          · exact Or.inl (by rw [bz,mul_zero])
+          · right; rw [ord_mul x qN bz]; omega
+      have hmk := general_ord_add_lower x (det' ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
+      rw [min_self,←det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
+      omega
+    have k4 : 4≤ord x k := by omega
+    have km : V≠0 → ord x V≤0 → 5-ord x V≤ord x k := by
+      intro Vn _
+      let x₀ := BinaryIRSProfile.domain i
+      let V0 := planeValue S+planeMap (C y)
+      have V0n : V0≠0 := fun z => Vn (by dsimp only [V]; rw [show planeValue S+planeMap (C y)=V0 from rfl,z,map_zero])
+      obtain ⟨ap,mq,br⟩ := native_high_shifted_three_wronskians_three S i hk3 bn p q r qn p2 q2 r2 V0n
+      have localOrd (u : E) (un : u≠0) : ord x (ext u)=ord x₀ u := by
+        rw [ix,ord_extend jK x₀ u un]
+      have hP7 : P₀=0 ∨ 7≤2*ord x P₀+ord x V := by
+        rcases ap with z|l
+        · exact Or.inl (by dsimp only [P₀]; rw [z,map_zero])
+        by_cases z : planeMap (p+q*C y)=0
+        · exact Or.inl (by dsimp only [P₀]; rw [z,map_zero])
+        exact Or.inr (by dsimp only [P₀,V]; rw [localOrd _ z,localOrd V0 V0n]; exact l)
+      have hQ5 : 5≤2*ord x Q+ord x V := by
+        dsimp only [Q,V]
+        rw [localOrd _ (nz _ qn),localOrd V0 V0n]
+        exact mq
+      have hB9 : B₀=0 ∨ 9≤2*ord x B₀+ord x V := by
+        rcases br with z|l
+        · exact Or.inl (by dsimp only [B₀]; rw [z,map_zero])
+        by_cases z : planeMap (r+q*(C y)^2)=0
+        · exact Or.inl (by dsimp only [B₀]; rw [z,map_zero])
+        exact Or.inr (by dsimp only [B₀,V]; rw [localOrd _ z,localOrd V0 V0n]; exact l)
+      have hP2 : P₀^2=0 ∨ 7-ord x V≤ord x (P₀^2) := by
+        rcases hP7 with h|h
+        · exact Or.inl (by rw [h,zero_pow (by decide)])
+        · by_cases pz : P₀=0
+          · exact Or.inl (by rw [pz,zero_pow (by decide)])
+          · right; rw [ord_pow x pz]; omega
+      have hQB : Q*B₀=0 ∨ 7-ord x V≤ord x (Q*B₀) := by
+        rcases hB9 with h|h
+        · exact Or.inl (by rw [h,mul_zero])
+        · by_cases bz : B₀=0
+          · exact Or.inl (by rw [bz,mul_zero])
+          · right; rw [ord_mul x qN bz]; omega
+      have hmk := general_ord_add_lower x (det' ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
+      rw [min_self,←det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
+      omega
+    have res := general_T_pole_high_no_a_three (a:=a) (b:=b) (c:=C₀) (V:=V) (H:=H) (M:=M)
+      (R:=R₀) (T:=T₀) (k:=k) x aN mN tN md unit eq Hform a1 b3 c5 me k4 km ka
+    dsimp only [k, T₀] at res
+    dsimp only
+    rw [ind1,lo]
+    omega
+  · have ind0 : threeSiteIndicator D x=0 := by unfold threeSiteIndicator; simp [h3]
+    have h := native_general_T_place_no_a S p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
+    dsimp only at h ⊢
+    rw [ind0]
+    omega
+
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

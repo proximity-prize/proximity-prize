@@ -12,16 +12,16 @@ abbrev base : ℕ := 2048
 abbrev slopeCap : ℕ := 896
 abbrev regularDepth : ℕ := 320
 abbrev finiteDepth : ℕ := 0
-abbrev ordinateCap : ℕ := 6000
-abbrev priceDegree : ℕ := 9620
-abbrev priceWeight : ℕ := 10086277119
-abbrev priceGap : ℕ := 21873279
+abbrev ordinateCap : ℕ := 5990
+abbrev priceDegree : ℕ := 9624
+abbrev priceWeight : ℕ := 10086546943
+abbrev priceGap : ℕ := 22641279
 abbrev auxSeed (q : ℕ) := 72000000*q
 abbrev priceSeed (q : ℕ) := 72035840*q
-abbrev priceBudget (q : ℕ) := 94000000000000000*q
+abbrev priceBudget (q : ℕ) := 98000000000000000*q
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true,128,1344833673,480,921,432371,1300434090,1344872149*q,0,0⟩
+  ⟨true,128,1613842351,400,910,432302,1345344649,1613880828*q,0,0⟩
 
 theorem priced_check (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance base priceDegree priceWeight priceGap q (priceSeed q)
@@ -35,15 +35,15 @@ theorem height_budget (q H : ℕ) (height : H≤40*q) :
 
 
 def sourceWeight (nReg nThree nFinite wf : ℕ) : ℕ :=
-  5632*1481867+640*(nReg+nThree)+512*(1048574+20972)-512*wf-1
+  5632*1481787+640*(nReg+nThree)+512*(1048574+20972)-512*wf-1
 
-theorem weight_int6412 (nReg nThree nFinite wf : ℕ) (hi : wf≤5521685) :
-    (sourceWeight nReg nThree nFinite wf:ℤ)=5632*1481867+640*((nReg:ℤ)+nThree)+512*(1048574+20972)-512*wf-1 := by
+theorem weight_int6412 (nReg nThree nFinite wf : ℕ) (hi : wf≤5523868) :
+    (sourceWeight nReg nThree nFinite wf:ℤ)=5632*1481787+640*((nReg:ℤ)+nThree)+512*(1048574+20972)-512*wf-1 := by
   unfold sourceWeight
   omega
 
 theorem cleaned_weight {W WF nReg nThree nFinite : ℕ}
-    (lo : 1048574≤WF) (wf : WF≤5521685) (three : nThree≤17252)
+    (lo : 1048574≤WF) (wf : WF≤5523868) (three : nThree≤18550)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite WF+slopeCap*(WF-1048574)) :
     W≤priceWeight := by
   have e:=weight_int6412 nReg nThree nFinite WF wf
@@ -54,10 +54,10 @@ theorem cleaned_weight {W WF nReg nThree nFinite : ℕ}
 theorem cleaned_deficit (W WF nReg nThree nFinite fits fitFinite : ℕ)
     (G lineSum charge : ℤ)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite WF+slopeCap*(WF-1048574))
-    (lo : 1048574≤WF) (hi : WF≤5521685) (many : 1481867≤fits)
-    (gap : G<29000) (rootGap : G=(WF:ℤ)-1048574-charge)
+    (lo : 1048574≤WF) (hi : WF≤5523868) (many : 1481787≤fits)
+    (gap : G<31000) (rootGap : G=(WF:ℤ)-1048574-charge)
     (order : (5632:ℤ)*fits+2*regularDepth*nThree+2*finiteDepth*fitFinite+384*charge≤lineSum) :
-    (W:ℤ)-lineSum+2*base*(fits-1481867)≤priceGap := by
+    (W:ℤ)-lineSum+2*base*(fits-1481787)≤priceGap := by
   have e:=weight_int6412 nReg nThree nFinite WF hi
   zify [lo] at raw
   norm_num [base,regularDepth,finiteDepth,slopeCap,priceGap] at raw order ⊢
@@ -97,8 +97,8 @@ theorem all_three_fits {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 
 
 theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u₁ q}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (many : 1481867≤Az.card)
-    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5521685) (gap : 20972≤G_val f.WF f.k Az) :
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (many : 1481787≤Az.card)
+    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5523868) (gap : 20972≤G_val f.WF f.k Az) :
     W f marks<∑ i,if i∈Az then 2*primary f i marks else 2*missed f i marks := by
   classical
   have forced := all_three_fits d

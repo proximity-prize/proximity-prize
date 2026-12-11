@@ -23,50 +23,50 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxRecDepth 6000
 
-private theorem local_3000_520 : rankKerD 13606 3164 = 523018964959 ∧ localMoment 13606 3164 = 5318041653443825 :=
+private theorem local_3000_520 : rankKerD 13606 3402 = 557731965988 ∧ localMoment 13606 3402 = 5719104567826018 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_3000_519 : rankKerD 13606 3163 = 522871873635 ∧ localMoment 13606 3163 = 5316357145162737 :=
+private theorem local_3000_519 : rankKerD 13606 3401 = 557587331657 ∧ localMoment 13606 3401 = 5717418773933666 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_2999_519 : rankKerD 13605 3163 = 522790792339 ∧ localMoment 13605 3163 = 5315185951529861 :=
+private theorem local_2999_519 : rankKerD 13605 3401 = 557500555140 ∧ localMoment 13605 3401 = 5716159467335675 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_2998_519 : rankKerD 13604 3163 = 522709717370 ∧ localMoment 13604 3163 = 5314014930054655 :=
+private theorem local_2998_519 : rankKerD 13604 3401 = 557413785426 ∧ localMoment 13604 3401 = 5714900345847314 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_4050_520 : rankKerD 18206 3164 = 963078924059 ∧ localMoment 18206 3164 = 12735115843546425 :=
+private theorem local_4050_520 : rankKerD 18206 3402 = 1029026021688 ∧ localMoment 18206 3402 = 13694013977146818 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_4047_519 : rankKerD 18203 3163 = 962469509828 ∧ localMoment 18203 3163 = 12724797099424465 :=
+private theorem local_4047_519 : rankKerD 18203 3401 = 1028396506215 ∧ localMoment 18203 3401 = 13683220699319177 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_3080_520 : rankKerD 13842 3164 = 542336822957 ∧ localMoment 13842 3164 = 5599374890098053 :=
+private theorem local_3080_520 : rankKerD 13842 3402 = 578407151790 ∧ localMoment 13842 3402 = 6021596790958386 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_3078_519 : rankKerD 13840 3163 = 542018857764 ∧ localMoment 13840 3163 = 5595177300235131 :=
+private theorem local_3078_519 : rankKerD 13840 3401 = 578080085120 ∧ localMoment 13840 3401 = 6017215536102050 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 def exactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
-  let T := 988000000*q
-  ((W+1)*(((T:ℤ)+1)*119311935-q*2436565460980) -
-    (((T:ℤ)+1)*2554921442166236080-q*67048694876193676792615)) -
-  ((W-WF+2)*(((T:ℤ)-H+1)*119259996-q*2435177484258) -
-    (((T:ℤ)-H+1)*2553466044614246718-q*67001922208243295546005)) -
+  let T := 860000000*q
+  ((W+1)*(((T:ℤ)+1)*127985888-q*2623077304346) -
+    (((T:ℤ)+1)*2750493070015167021-q*72259917144892399957368)) -
+  ((W-WF+2)*(((T:ℤ)-H+1)*127932966-q*2621641617630) -
+    (((T:ℤ)-H+1)*2748987644968017495-q*72211128055009921084275)) -
   2*(groupedLocalCost q T H n₀ n₁ n₃ nᵣ+
-    nᵣ*(feeRows 13842 3164 236 39284)*(T+3164*H+1))
+    nᵣ*(feeRows 13842 3402 236 39315)*(T+3402*H+1))
 
 /-- The solver's integer margin at the endpoints of the native height range (P64 64.10). -/
 def encodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ :=
   if q=1 then
     if upper then
-      -650149110864244934931978+117826428348216162*WF+320416875789397122*n₀+160202594307735034*n₁-121000847754344264*n₃+814632428936*nₑ
+      -607171372795581921014651+110019715685420940*WF+298495347030018106*n₀+149242274626282658*n₁-116751398359341496*n₃+903010899320*nₑ
     else
-      -650154496302212591009808+117826440393475758*WF+320416430948012376*n₀+160202133087928496*n₁-121023310261501224*n₃+337035478660*nₑ
+      -607177447784277437755678+110019728606650506*WF+298494829985554996*n₀+149241740052963114*n₁-116775687262551090*n₃+350910097548*nₑ
   else if upper then
-      -1300298221070431370436498+235652856577172328*WF+640833751254481714*n₀+320405188453320130*n₁-242001695386194044*n₃+1629264857872*nₑ
+      -1214342744885134072508130+220039431242908914*WF+596990693712943750*n₀+298484549079025888*n₁-233502796582895570*n₃+1806021798640*nₑ
     else
-      -1300308991946366682592158+235652880667691520*WF+640832861571712222*n₀+320404266013707054*n₁-242046620400507964*n₃+674070957320*nₑ
+      -1214354894862525105990184+220039457085368046*WF+596989659624017530*n₀+298483479932386800*n₁-233551374389314758*n₃+701820195096*nₑ
 
 attribute [local irreducible] rankKerD localMoment
 
 theorem exact_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀+n₁+n₃+nᵣ+nₑ=2097152)
-    (weight : W=2*(13606*1481867+236*(nᵣ:ℤ)+4600*(n₃:ℤ))-1) :
+    (weight : W=2*(13606*1481787+236*(nᵣ:ℤ)+4600*(n₃:ℤ))-1) :
     exactMargin q W WF ((if upper then 106 else 5)*q) n₀ n₁ n₃ nᵣ=
       encodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [weight]
@@ -101,11 +101,11 @@ theorem endpoint_positive (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ)
     have a1 := mul_nonneg lop p'.le
     omega
 
-private theorem source_linear_eq (W q T : ℕ) (h : 1048575*39284≤W) (r : q*39284≤T+1) :
-    (linearDimension 1048575 W 3164 q T 39284 1 : ℤ) =
-      ((W:ℤ)+1)*(((T:ℤ)+1)*119311935-q*2436565460980)-
-        (((T:ℤ)+1)*2554921442166236080-q*67048694876193676792615) := by
-  have ss := dimension_eq_moments 1048575 W 3164 q T 39284 1 (by decide) (by decide) h r
+private theorem source_linear_eq (W q T : ℕ) (h : 1048575*39315≤W) (r : q*39315≤T+1) :
+    (linearDimension 1048575 W 3402 q T 39315 1 : ℤ) =
+      ((W:ℤ)+1)*(((T:ℤ)+1)*127985888-q*2623077304346)-
+        (((T:ℤ)+1)*2750493070015167021-q*72259917144892399957368) := by
+  have ss := dimension_eq_moments 1048575 W 3402 q T 39315 1 (by decide) (by decide) h r
   dsimp only at ss
   rw [source_moments] at ss
   dsimp only at ss
@@ -113,11 +113,11 @@ private theorem source_linear_eq (W q T : ℕ) (h : 1048575*39284≤W) (r : q*39
   linear_combination ss
 
 private theorem cofactor_linear_eq (W WF q T H : ℕ) (hW : WF≤W) (hT : H≤T)
-    (h : 1048575*39279≤W-WF) (r : q*39279≤T-H+1) :
-    (linearDimension 1048575 (W-WF) 3163 q (T-H) 39279 2 : ℤ) =
-      ((W:ℤ)-WF+2)*(((T:ℤ)-H+1)*119259996-q*2435177484258)-
-        (((T:ℤ)-H+1)*2553466044614246718-q*67001922208243295546005) := by
-  have cs := dimension_eq_moments 1048575 (W-WF) 3163 q (T-H) 39279 2 (by decide) (by decide) h r
+    (h : 1048575*39310≤W-WF) (r : q*39310≤T-H+1) :
+    (linearDimension 1048575 (W-WF) 3401 q (T-H) 39310 2 : ℤ) =
+      ((W:ℤ)-WF+2)*(((T:ℤ)-H+1)*127932966-q*2621641617630)-
+        (((T:ℤ)-H+1)*2748987644968017495-q*72211128055009921084275) := by
+  have cs := dimension_eq_moments 1048575 (W-WF) 3401 q (T-H) 39310 2 (by decide) (by decide) h r
   dsimp only at cs
   rw [cofactor_moments] at cs
   dsimp only at cs
@@ -125,34 +125,34 @@ private theorem cofactor_linear_eq (W WF q T H : ℕ) (hW : WF≤W) (hT : H≤T)
   linear_combination cs
 
 private theorem endpoint_cofactor_room (q H : ℕ) (hq : q=1 ∨ q=2)
-    (hi : H≤106*q) : q*39279≤988000000*q-H+1 := by
+    (hi : H≤106*q) : q*39310≤860000000*q-H+1 := by
   rcases hq with rfl|rfl <;> omega
 
 theorem surplus_of_exact_margin {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
     (kcap : ∀ i,f.k i≤3)
-    (sourceRoom : wY*39284≤weight f) (cofactorRoom : wY*39279≤weight f-f.WF)
+    (sourceRoom : wY*39315≤weight f) (cofactorRoom : wY*39310≤weight f-f.WF)
     (pos : 0<exactMargin q (weight f) f.WF (mixed q f.F) (count f.k 0)
       (count f.k 1) (count f.k 3) (regular f).card) : Surplus f := by
   classical
-  let T := 988000000*q
+  let T := 860000000*q
   let H := mixed q f.F
   let W := weight f
   have hT : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
   have hW : f.WF≤W := by
-    have c : 1≤W-f.WF := (by decide : 1≤wY*39279).trans cofactorRoom
+    have c : 1≤W-f.WF := (by decide : 1≤wY*39310).trans cofactorRoom
     omega
-  have rt : q*39284≤T+1 := by rcases hq with rfl|rfl <;> decide
-  have rc : q*39279≤T-H+1 := endpoint_cofactor_room q H hq height
+  have rt : q*39315≤T+1 := by rcases hq with rfl|rfl <;> decide
+  have rc : q*39310≤T-H+1 := endpoint_cofactor_room q H hq height
   apply surplus_of_linear_budget hq f height sourceRoom cofactorRoom
   dsimp only
   rw [local_cost_grouped f _ _ kcap]
   have se := source_linear_eq W q T sourceRoom rt
   have ce := cofactor_linear_eq W f.WF q T H hW hT cofactorRoom rc
-  change (linearDimension 1048575 (W-f.WF) 3163 q (T-H) 39279 2:ℤ)+
+  change (linearDimension 1048575 (W-f.WF) 3401 q (T-H) 39310 2:ℤ)+
     2*(groupedLocalCost q T H (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card+
-      (regular f).card*(feeRows 13842 3164 236 39284)*(T+3164*H+1)) <
-    (linearDimension 1048575 W 3164 q T 39284 1:ℤ)
+      (regular f).card*(feeRows 13842 3402 236 39315)*(T+3402*H+1)) <
+    (linearDimension 1048575 W 3402 q T 39315 1:ℤ)
   rw [se,ce]
   unfold exactMargin at pos
   dsimp only [T,H,W] at pos ⊢
@@ -188,7 +188,7 @@ noncomputable def exceptionalCount {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀
 
 /-- The exact finite inequalities that pay the P64 total-degree ticket. -/
 def Pass {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
-  wY*39284≤weight f ∧ wY*39279≤weight f-f.WF ∧
+  wY*39315≤weight f ∧ wY*39310≤weight f-f.WF ∧
     ∀ qp : ℕ, qp=1 ∨ qp=2 → ∀ upper : Bool,
       0<encodedMargin qp upper f.WF (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f)
 
@@ -209,14 +209,14 @@ theorem mixed_lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : 5*q�
   omega
 
 private theorem weight_int_aux (reg n3 : ℕ) :
-    ((2*(13606*1481867+236*reg+4600*n3)-1:ℕ):ℤ)=
-      2*(13606*1481867+236*(reg:ℤ)+4600*(n3:ℤ))-1 := by
-  have ap : 1≤2*(13606*1481867+236*reg+4600*n3) := by omega
+    ((2*(13606*1481787+236*reg+4600*n3)-1:ℕ):ℤ)=
+      2*(13606*1481787+236*(reg:ℤ)+4600*(n3:ℤ))-1 := by
+  have ap : 1≤2*(13606*1481787+236*reg+4600*n3) := by omega
   rw [Nat.cast_sub ap]
   push_cast <;> rfl
 
 theorem weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (weight f:ℤ)=2*(13606*1481867+236*((regular f).card:ℤ)+4600*(count f.k 3:ℤ))-1 :=
+    (weight f:ℤ)=2*(13606*1481787+236*((regular f).card:ℤ)+4600*(count f.k 3:ℤ))-1 :=
   weight_int_aux (regular f).card (three f).card
 
 private theorem exceptional_part {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -241,7 +241,7 @@ attribute [local irreducible] exactMargin encodedMargin Surplus
 
 theorem endpoint_bridge (q W WF H n0 n1 n3 nr ne : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5*q≤H) (hi : H≤106*q) (part : n0+n1+n3+nr+ne=2097152)
-    (weight : (W:ℤ)=2*(13606*1481867+236*(nr:ℤ)+4600*(n3:ℤ))-1)
+    (weight : (W:ℤ)=2*(13606*1481787+236*(nr:ℤ)+4600*(n3:ℤ))-1)
     (positive : ∀ upper : Bool,0<encodedMargin q upper WF n0 n1 n3 ne) :
     0<exactMargin q W WF H n0 n1 n3 nr := by
   have atEnd (upper : Bool) :

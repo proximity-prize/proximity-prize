@@ -6,6 +6,7 @@ import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaDiscriminantRowsJoint
 import ProximityPrize.SubmissionBinaryLower.BetaKernelNonzeroSquarePhysical
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstFinite6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDegrees6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPlane6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.alphaDiscriminantJoint6412
@@ -35,7 +36,7 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416044)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 418946)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -45,7 +46,7 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (A : NativeAlphaData s p q R T) (cn : A.discriminant≠0)
     (unpaid : ¬B6412JointH16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
-      (B6407H16Total.nativeExceptional n.D)) : False := by
+      (B6407H16Total.nativeExceptional n.D)) (middleLo : 5430001 ≤ f.WF) : False := by
   let D := n.D
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
@@ -93,8 +94,8 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<416044 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<416044 at width6410
+  have widthI : t+2*l<418946 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<418946 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -132,8 +133,8 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
     change (D.gj 1).natDegree≤D.W_F+1-3145725 at e
     unfold h t
     omega
-  have ⟨Rn,Rlo⟩ := native_R_degree_lower_no_a s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
-  have Rlo' : 524288≤ρ+k+3*l := Rlo
+  have ⟨Rn,Rlo⟩ := native_R_degree_lower_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
+  have Rlo' : 524288+4*(D.n3:ℤ)≤ρ+k+3*l := Rlo
   have fin : 5*(1048576+φ)≤5*e+5*k+4*dp+2*dc+d₁+23*l-21*(D.n3:ℤ) :=
     native_first_discriminant_pole_degree A p0 bn qn r p2 q2 r2 cn low.orderCap n.primitiveFibre width On
   have Pcap : 2*dp≤a+h-d₁-1 := by
@@ -156,20 +157,20 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
     · right
       change (e:ℚ)≤2*(φ:ℚ)+2*(ε:ℚ)+(-2)
       exact_mod_cast h
+  let bPol := planeMap (C (Ndom.coeff 1))*(planeMap (D.gj 2))^2*R^4
+  have cnPol := nz _ (C_ne_zero.mpr locator_structure.2.1)
+  have anPol := nz _ D.g2_ne_zero
+  have relPol : E₀=Kd+bPol := native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm
+  have bdegPol : spatialDegree bPol=2*a+4*ρ := by
+    unfold bPol
+    rw [spatialDegree_mul (mul_ne_zero cnPol (pow_ne_zero _ anPol)) (pow_ne_zero _ Rn),
+      spatialDegree_mul cnPol (pow_ne_zero _ anPol),spatialDegree_pow anPol,spatialDegree_pow Rn,
+      spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C]
+    push_cast
+    simp only [a,ρ,zero_add]
   have polar : PolarUpper x := by
-    let b := planeMap (C (Ndom.coeff 1))*(planeMap (D.gj 2))^2*R^4
-    have cn' := nz _ (C_ne_zero.mpr locator_structure.2.1)
-    have an := nz _ D.g2_ne_zero
-    have rel : E₀=Kd+b := native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm
-    have bdeg : spatialDegree b=2*a+4*ρ := by
-      unfold b
-      rw [spatialDegree_mul (mul_ne_zero cn' (pow_ne_zero _ an)) (pow_ne_zero _ Rn),
-        spatialDegree_mul cn' (pow_ne_zero _ an),spatialDegree_pow an,spatialDegree_pow Rn,
-        spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C]
-      push_cast
-      simp only [a,ρ,zero_add]
-    have hd := spatialDegree_add_le (rel ▸ EN)
-    rw [←rel,bdeg] at hd
+    have hd := spatialDegree_add_le (relPol ▸ EN)
+    rw [←relPol,bdegPol] at hd
     have h := le_max_iff.mp hd
     rcases h with h|h
     · left
@@ -178,6 +179,40 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
     · right
       change (e:ℚ)≤2*(a:ℚ)+4*(ρ:ℚ)
       exact_mod_cast h
+  have polarK : PolarKUpper x := by
+    have relK : Kd=E₀+bPol := by
+      rw [relPol,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+    have hd := spatialDegree_add_le (relK ▸ kN)
+    rw [←relK,bdegPol] at hd
+    have h := le_max_iff.mp hd
+    rcases h with h|h
+    · left
+      change (k:ℚ)≤(e:ℚ)
+      exact_mod_cast h
+    · right
+      change (k:ℚ)≤2*(a:ℚ)+4*(ρ:ℚ)
+      exact_mod_cast h
+  have secondPlane : SecondPlaneUpper x := by
+    have lim := A.second_plane_degree_cap bn qn Rn p2 q2 width
+    rcases lim with lim|lim
+    · left
+      change (2:ℚ)*((a:ℚ)+(ρ:ℚ)+(fo:ℚ)-(d₁:ℚ)-(dy:ℚ))≤(t:ℚ)-(2:ℚ)
+      have h : 2*(a+ρ+fo-d₁-dy)≤t-2 := lim
+      have hb := Int.cast_le (R:=ℚ).mpr h
+      push_cast at hb
+      linarith only [hb]
+    · right
+      change (4:ℚ)*((a:ℚ)+(ρ:ℚ)+(fo:ℚ)-(d₁:ℚ)-(dy:ℚ))≤(2:ℚ)*((a:ℚ)+(t:ℚ)-(φ:ℚ))-(ε:ℚ)-(7:ℚ)
+      have h : 4*(a+ρ+fo-d₁-dy)≤2*(a+t-φ)-ε-7 := lim
+      have hb := Int.cast_le (R:=ℚ).mpr h
+      push_cast at hb
+      linarith only [hb]
+  have hdy : Predicate31 x := by
+    change (0:ℚ)≤(dy:ℚ)
+    unfold dy; positivity
+  have haux : Predicate32 x := by
+    change (5430001:ℚ)≤(D.W_F:ℚ)
+    exact_mod_cast (show 5430001≤D.W_F from n.weight.symm ▸ middleLo)
   have plane : FirstPlaneUpper x := by
     have hb := A.first_plane_degree_cap bn qn (A.P_ne_of_discriminant_ne cn) Rn p2 q2 width On
     rcases hb with hb|hb
@@ -203,7 +238,7 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤51757
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤55650
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -211,7 +246,7 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       ring
     · change (l:ℚ)=(D.n0:ℚ)+D.n1
       simp [l]
-    · change (t:ℚ)+2*(l:ℚ)<416044
+    · change (t:ℚ)+2*(l:ℚ)<418946
       exact_mod_cast widthI
     · change (a:ℚ)≤(t:ℚ)
       exact_mod_cast aCap
@@ -231,7 +266,7 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       exact_mod_cast Fcap
     · change 4*(dc:ℚ)≤(d₁:ℚ)+2*(fo:ℚ)
       exact_mod_cast Ccap
-    · change (ρ:ℚ)≥524288-(k:ℚ)-3*(l:ℚ)
+    · change (524288:ℚ)+4*(D.n3:ℚ)≤(ρ:ℚ)+(k:ℚ)+3*(l:ℚ)
       have z := Int.cast_le (R:=ℚ).mpr Rlo'
       push_cast at z
       linarith only [z]
@@ -248,6 +283,6 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
           exact (Int.cast_natCast _).symm) unpaid
-  exact exclude_rows x rfl nrows fail companion polar plane
+  exact exclude_rows x rfl nrows fail companion polar plane polarK secondPlane hdy haux
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.alphaDiscriminantJoint6412

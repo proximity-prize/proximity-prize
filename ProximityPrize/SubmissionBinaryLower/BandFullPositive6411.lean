@@ -27,7 +27,7 @@ set_option maxRecDepth 6500
 
 theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (lo : 5440001≤f.WF) (hi : f.WF≤5521685)
+    (lo : 5430001≤f.WF) (hi : f.WF≤5523868)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
@@ -35,18 +35,18 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤28999)
+    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤30999)
     {z : K} (hz : z∈S) (d : NativeAt f z (P z) (Az z))
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
     (s : KerD45Syzygy d.D) (pn : s.P0≠0)
     (gate : DerivativeGate f)
-    (plane6410 : f.WF-5242874+2*(count f.k 0+count f.k 1)<344000)
+    (plane6410 : f.WF-5242874+2*(count f.k 0+count f.k 1)<370000)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D))
     (jointUnpaid : ¬B6412JointH16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) :
     FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) := by
   classical
-  have plane416 : f.WF-5242874+2*(count f.k 0+count f.k 1)<416044 := Nat.lt_trans plane6410 (by decide)
+  have plane416 : f.WF-5242874+2*(count f.k 0+count f.k 1)<418946 := Nat.lt_trans plane6410 (by decide)
   let low : GeometricRepresentative d := ⟨by
     rw [d.weight,d.orders,d.fitSet]; have := (gap z hz).1; omega,
     d.weight.symm ▸ window.weightCap, by
@@ -85,7 +85,7 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   obtain ⟨A,Ysf,first⟩ := native_alpha_discriminant_split s p Q p2 q2 On flat qd R T normal
   rcases first with ⟨Cn,_⟩ | ⟨B,Czero,shape⟩
   · exact (BetaKernel.Table.alphaDiscriminantJoint6412.native_first_discriminant_excluded d low window geom gate plane416 s pn
-      p Q r qn p2 q2 r2 On R T Tn normal A Cn jointUnpaid).elim
+      p Q r qn p2 q2 r2 On R T Tn normal A Cn jointUnpaid lo).elim
   · by_cases phi : A.secondPhi B=0
     · obtain ⟨j,J,e,jHi,Jn,en,cop,gd,ed,diff⟩ := A.second_exact_level B bn width
       by_cases small : j≤2

@@ -37,7 +37,7 @@ noncomputable def W {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (marks
   sourceWeight (regular f).card (three f).card (finiteOnes f marks).card
 
 private theorem abstract_load {J : Type} [Fintype J] [DecidableEq J]
-    (R F B A : Finset J) (all : B⊆A) (many : 1481867≤A.card) :
+    (R F B A : Finset J) (all : B⊆A) (many : 1481787≤A.card) :
     sourceWeight R.card B.card F.card <
       ∑ i,if i∈A then 2*(6850+(if i∈R then 1750 else 0)+(if i∈B then 1750 else 0)+(if i∈F then 92 else 0))
         else 2*((if i∈R then 1750 else 0)+(if i∈F then 92 else 0)) := by

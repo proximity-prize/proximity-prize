@@ -19,7 +19,7 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
     (stable : (B6407ScaledShearPullback.denominator (n.D.gj 2)).natDegree=den.natDegree)
     (low : LowRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416044)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 418946)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -58,8 +58,8 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
     omega
   have fp := cross_zero_affine_pass6412 n low window geometry derivativeGate plane6410 s p0
     p q r qn p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid cross den.natDegree tx hq
-  have n3 : (B6407MixedTotal.three f).card≤17252 := by
-    change B6407GateOrdinary.count f.k 3≤17252
+  have n3 : (B6407MixedTotal.three f).card≤18550 := by
+    change B6407GateOrdinary.count f.k 3≤18550
     exact c3 ▸ low.n3Cap
   have hfi : (B6407BetaMarked.finiteOnes f false).card=0 := by simp [B6407BetaMarked.finiteOnes]
   rw [n.weight,c0,c1,c3,←B6407H16Total.exceptional_eq_native n] at fp

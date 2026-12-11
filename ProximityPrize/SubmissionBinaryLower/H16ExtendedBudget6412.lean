@@ -20,8 +20,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def localCost (q T H m k : ℕ) : ℤ :=
-  (rankKerD m 3410 : ℤ)*(T+1) - q*(localMoment m 3410) -
-    ((rankKerD (m-k) 3409 : ℤ)*((T:ℤ)-H+1) - q*(localMoment (m-k) 3409))
+  (rankKerD m 3666 : ℤ)*(T+1) - q*(localMoment m 3666) -
+    ((rankKerD (m-k) 3665 : ℤ)*((T:ℤ)-H+1) - q*(localMoment (m-k) 3665))
 
 private theorem sum_int_sub {J : Type} [Fintype J] (f g : J→ℕ) :
     (∑ i : J,((f i:ℤ)-(g i:ℤ))) = (((∑ i : J,f i):ℕ):ℤ)-(((∑ i : J,g i):ℕ):ℤ) := by
@@ -33,54 +33,54 @@ private theorem cardinal_surplus (P A R C V lc lv : ℕ)
 
 theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (sourceRoom : wY*42340≤weight f) (cofactorRoom : wY*42335≤weight f-f.WF)
-    (budget : let T := 1170622770*q
+    (sourceRoom : wY*42330≤weight f) (cofactorRoom : wY*42325≤weight f-f.WF)
+    (budget : let T := 1100000000*q
               let H := mixed q f.F
-      (linearDimension wY (weight f-f.WF) 3409 q (T-H) 42335 2 : ℤ)+
+      (linearDimension wY (weight f-f.WF) 3665 q (T-H) 42325 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
-            (regular f).card*(B6407TotalDegree.feeRows 14919 3410 255 42340)*(T+3410*H+1)) <
-        (linearDimension wY (weight f) 3410 q T 42340 1 : ℤ)) :
+            (regular f).card*(B6407TotalDegree.feeRows 14919 3666 255 42330)*(T+3666*H+1)) <
+        (linearDimension wY (weight f) 3666 q T 42330 1 : ℤ)) :
     Surplus f := by
   classical
   let H := mixed q f.F
-  let T := 1170622770*q
+  let T := 1100000000*q
   have hT : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
   have depth (i : I) : primaryDepth f i≤20173 := by
     unfold primaryDepth
     split_ifs <;> decide
-  have room1 (i : I) : q*(3410+2*primaryDepth f i)≤T+1 := by
-    have b := Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_left 2 (depth i)) 3410)
+  have room1 (i : I) : q*(3666+2*primaryDepth f i)≤T+1 := by
+    have b := Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_left 2 (depth i)) 3666)
     rcases hq with rfl|rfl <;> dsimp [T] at * <;> omega
-  have room2 (i : I) : q*(3409+2*(primaryDepth f i-f.k i))≤T-H+1 := by
+  have room2 (i : I) : q*(3665+2*(primaryDepth f i-f.k i))≤T-H+1 := by
     have h := (Nat.sub_le (primaryDepth f i) (f.k i)).trans (depth i)
-    have b := Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_left 2 h) 3409)
+    have b := Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_left 2 h) 3665)
     rcases hq with rfl|rfl <;> dsimp [T,H] at * <;> omega
   have local_eq (i : I) : localCost q T H (primaryDepth f i) (f.k i) =
-      (Fintype.card (Seeds (primaryDepth f i) 3410 q T) : ℤ) -
-        Fintype.card (Seeds (primaryDepth f i-f.k i) 3409 q (T-H)) := by
-    have a := seeds_exact (primaryDepth f i) 3410 q T (room1 i)
-    have b := seeds_exact (primaryDepth f i-f.k i) 3409 q (T-H) (room2 i)
+      (Fintype.card (Seeds (primaryDepth f i) 3666 q T) : ℤ) -
+        Fintype.card (Seeds (primaryDepth f i-f.k i) 3665 q (T-H)) := by
+    have a := seeds_exact (primaryDepth f i) 3666 q T (room1 i)
+    have b := seeds_exact (primaryDepth f i-f.k i) 3665 q (T-H) (room2 i)
     unfold localCost
     zify [hT] at a b
     omega
-  have low := (linearDimension_bounds wY (weight f) 3410 q T 42340 (by decide) sourceRoom).1
-  have high := (linearDimension_bounds wY (weight f-f.WF) 3409 q (T-H) 42335 (by decide) cofactorRoom).2
+  have low := (linearDimension_bounds wY (weight f) 3666 q T 42330 (by decide) sourceRoom).1
+  have high := (linearDimension_bounds wY (weight f-f.WF) 3665 q (T-H) 42325 (by decide) cofactorRoom).2
   dsimp only at budget
-  change (linearDimension wY (weight f-f.WF) 3409 q (T-H) 42335 2 : ℤ)+
+  change (linearDimension wY (weight f-f.WF) 3665 q (T-H) 42325 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
-            (regular f).card*(B6407TotalDegree.feeRows 14919 3410 255 42340)*(T+3410*H+1)) <
-        (linearDimension wY (weight f) 3410 q T 42340 1 : ℤ) at budget
+            (regular f).card*(B6407TotalDegree.feeRows 14919 3666 255 42330)*(T+3666*H+1)) <
+        (linearDimension wY (weight f) 3666 q T 42330 1 : ℤ) at budget
   simp only [local_eq] at budget
   rw [sum_int_sub] at budget
   unfold Surplus
-  change (∑ i,Fintype.card (Seeds (primaryDepth f i) 3410 q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 14919 3410 255 42340 (T+3410*H))+
-    Fintype.card (TotalSlots wY (weight f-f.WF) 3409 q (T-H) 42335) <
-    Fintype.card (TotalSlots wY (weight f) 3410 q T 42340)+
-    ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 3409 q (T-H))
-  rw [B6402RegularSystem.card_tests 14919 3410 255 42340 _ (by decide) (by decide)]
+  change (∑ i,Fintype.card (Seeds (primaryDepth f i) 3666 q T))+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 14919 3666 255 42330 (T+3666*H))+
+    Fintype.card (TotalSlots wY (weight f-f.WF) 3665 q (T-H) 42325) <
+    Fintype.card (TotalSlots wY (weight f) 3666 q T 42330)+
+    ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 3665 q (T-H))
+  rw [B6402RegularSystem.card_tests 14919 3666 255 42330 _ (by decide) (by decide)]
   apply cardinal_surplus _ _ _ _ _ _ _ low high
-  change _+2*(_- _+(((regular f).card*(feeRows 14919 3410 255 42340*(T+3410*H+1)):ℕ):ℤ)) < _
+  change _+2*(_- _+(((regular f).card*(feeRows 14919 3666 255 42330*(T+3666*H+1)):ℕ):ℤ)) < _
   push_cast
   rw [←mul_assoc ((regular f).card:ℤ)]
   push_cast at budget

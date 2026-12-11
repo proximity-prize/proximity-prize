@@ -94,7 +94,7 @@ private theorem stationary_of_cLiftZ {u : I → K} {F₀ : ContactPoly K}
 
 theorem grouped_alphabet_scalar_6410 {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀)
-    (big : 103516 ≤ B6410GroupedAlphabet.twiceCharge f)
+    (big : 111302 ≤ B6410GroupedAlphabet.twiceCharge f)
     (S : Finset (K[X])) (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
     (roots : ∀ P ∈ S, evalContact F₀ P = 0) :
@@ -459,9 +459,9 @@ theorem strict_scalar_6410 :
   by_cases spatial : B6407SpatialStationary.SpatialStationary f
   · rw [B6407SpatialStationary.spatial_scalar_empty u F₀ f lift lo hiRat res spatial S deg many roots gap,
       Finset.card_empty]; omega
-  by_cases bigCharge : 103516 ≤ B6410GroupedAlphabet.twiceCharge f
+  by_cases bigCharge : 111302 ≤ B6410GroupedAlphabet.twiceCharge f
   · exact (grouped_alphabet_scalar_6410 f lift bigCharge S deg many roots).trans (by decide)
-  have hcharge_lt : B6407LabelAlphabet.charge f < 51758 := by
+  have hcharge_lt : B6407LabelAlphabet.charge f < 55651 := by
     unfold B6407LabelAlphabet.charge
     unfold B6410GroupedAlphabet.twiceCharge at bigCharge
     omega
@@ -474,7 +474,7 @@ theorem strict_scalar_6410 :
   by_cases hhighW : 5540541 ≤ f.WF
   · have kcap (i : I) : f.k i ≤ 3 :=
       BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-    have hncap : (three f).card ≤ 17252 := by
+    have hncap : (three f).card ≤ 18550 := by
       have h3 : (three f).card = (B6407LabelAlphabet.forced f).card := by unfold three B6407LabelAlphabet.forced; congr 1
       unfold B6410GroupedAlphabet.twiceCharge at bigCharge; omega
     have hforced (P : K[X]) (hP : P ∈ S) : three f ⊆ fits u P := by

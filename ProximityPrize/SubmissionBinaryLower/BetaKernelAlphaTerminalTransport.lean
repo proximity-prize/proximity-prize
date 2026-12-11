@@ -33,14 +33,14 @@ theorem TerminalComparisonRows.exclude_transport_log {x : ℕ→ℚ}
     (rowTight : terminalTransportLog.Predicate18Tight x) : False := by
   rcases z.scope with ⟨w,hi,hc,np,_⟩|⟨gate,fit,hi,lo,jp⟩
   · exact terminalTransportLog6412.exclude_rows x z.intercept ⟨z.base0,z.base1,z.base2,z.base3,z.base4,z.base5,z.base6,z.base7,z.base8,z.base9,z.base10,z.base11,z.base12,z.base13,z.base14,z.base15,z.base16,z.base17,row⟩
-      rowTight (by unfold terminalTransportLog6412.P100; linarith)
+      rowTight z.dyNonneg z.rlo3 (by unfold terminalTransportLog6412.P100; linarith)
       (by unfold terminalTransportLog6412.P101; linarith)
-      (by unfold terminalTransportLog6412.P106; linarith) np z.second
+      (by unfold terminalTransportLog6412.P106; linarith) np z.second z.shifted
   · exact terminalTransportLogJoint6412.exclude_rows x z.intercept ⟨z.base0,z.base1,z.base2,z.base3,z.base4,z.base5,z.base6,z.base7,z.base8,z.base9,z.base10,z.base11,z.base12,z.base13,z.base14,z.base15,z.base16,z.base17,row⟩
-      rowTight (by unfold terminalTransportLogJoint6412.P102; linarith)
+      rowTight z.dyNonneg z.rlo3 (by unfold terminalTransportLogJoint6412.P102; linarith)
       (by unfold terminalTransportLogJoint6412.P105; linarith)
       (by unfold terminalTransportLogJoint6412.P107; linarith)
-      (by unfold terminalTransportLogJoint6412.P109; linarith) jp z.second
+      (by unfold terminalTransportLogJoint6412.P109; linarith) jp z.second z.shifted
 
 theorem TerminalComparisonRows.exclude_transport_loss {x : ℕ→ℚ} (z : TerminalComparisonRows x)
     (rd : terminalTransportLoss.Predicate17 x) (re : terminalTransportLoss.Predicate26 x)

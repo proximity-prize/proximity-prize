@@ -425,10 +425,10 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
     {s : KerD45Syzygy d.D} (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (level : F.j = 1)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 37301)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 103515)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 40013)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 111301)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
-    (unpaid : ¬B6413ThirdMarkedB.Long.AffinePassFor f denDegree true) : False := by
+    (unpaid : ¬B6414ThirdMarkedA.Long.AffinePassFor f denDegree true) : False := by
   have e : F.modeledOrder = positiveModeOrder 0 := by
     unfold NativeRootLevel.modeledOrder; rw [level]; decide
   let B := PositiveLedger.native data G (fun i => (low.orderCap i).trans (by decide)) F 0 e
@@ -436,11 +436,11 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
   have gate := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle s G.middle gate
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 37301 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 40013 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 103515 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 111301 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom s p0 G.middle
   let kd := mkKerD45KData s p0 m21
@@ -455,7 +455,7 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
   have cE : x 668 = (J0Ledger.exceptionalCount d.D : ℚ) := by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 668 (by decide)]; rfl
   have cn1 : x 671 = (d.D.n1 : ℚ) := by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 671 (by decide)]; rfl
   have ctau : x 674 = (J0Ledger.taxDegree d.D : ℚ) := by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 674 (by decide)]; rfl
-  have hfail := longPassB_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaid)
+  have hfail := longPassA_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaid)
   have hsat : BetaKernel6410.Satisfies BetaKernel6410.PM0.rows x := by
     intro i hi
     have hsz10 := BetaKernel6410RowMatch.pm0_size10
@@ -479,7 +479,7 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
       have hlt_tot : i < 719 := by omega
       interval_cases i
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 647 hi 2 (by decide) _ rfl
-          (row_bm_B hq hx c1 (cn0.trans (Int.cast_natCast _).symm) (cn3.trans (Int.cast_natCast _).symm)
+          (row_bm_A hq hx c1 (cn0.trans (Int.cast_natCast _).symm) (cn3.trans (Int.cast_natCast _).symm)
             (cE.trans (Int.cast_natCast _).symm) (cn1.trans (Int.cast_natCast _).symm)
             (ctau.trans (Int.cast_natCast _).symm) (j0Weight_nonneg d.D) (Int.natCast_nonneg _)
             (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
