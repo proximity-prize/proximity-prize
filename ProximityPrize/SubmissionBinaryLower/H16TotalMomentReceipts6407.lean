@@ -238,488 +238,339 @@ section Merged_H16TotalMomentReceipts6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407H16Moments
+
 open B6407TotalDegree
 open scoped BigOperators
 set_option autoImplicit false
-set_option maxRecDepth 6000
 set_option maxHeartbeats 2500000
+set_option maxRecDepth 6000
 
-private theorem moments_add (w s a b : ℕ) :
-    moments w s (a+b)=moments w s a+∑ d∈Finset.range b,momentsAt w s (a+d) := by
+private theorem sum_pow_identities (k : ℕ) :
+    (2 * ∑ j ∈ Finset.range k, j + k = k ^ 2) ∧
+    (6 * ∑ j ∈ Finset.range k, j ^ 2 + 3 * k ^ 2 = 2 * k ^ 3 + k) ∧
+    (4 * ∑ j ∈ Finset.range k, j ^ 3 + 2 * k ^ 3 = k ^ 4 + k ^ 2) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rcases ih with ⟨h1, h2, h3⟩
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ]
+    refine ⟨by linarith only [h1], by nlinarith only [h2], by nlinarith only [h3]⟩
+
+private theorem tuple_sum_eq (n : ℕ) (f : ℕ → ℕ × ℕ × ℕ × ℕ) :
+    (∑ d ∈ Finset.range n, f d) =
+      (∑ d ∈ Finset.range n, (f d).1,
+       ∑ d ∈ Finset.range n, (f d).2.1,
+       ∑ d ∈ Finset.range n, (f d).2.2.1,
+       ∑ d ∈ Finset.range n, (f d).2.2.2) := by
+  induction n with
+  | zero => simp; rfl
+  | succ n ih =>
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
+        Finset.sum_range_succ, Finset.sum_range_succ, ih]
+    rfl
+
+private theorem head_moments_eq (w s c0 c1 c2 c3 : ℕ) (hw : 1 ≤ w)
+    (h0 : 2 * c0 = s * (s + 1))
+    (h1 : 3 * c1 + s = s ^ 3)
+    (h2 : 6 * c2 + (2 * w - 1) * s = (2 * w - 1) * s ^ 3)
+    (h3 : 24 * c3 + (2 * w - 1) * (2 * s ^ 3 + 3 * s ^ 2) = (2 * w - 1) * (3 * s ^ 4 + 2 * s)) :
+    moments w s s = (c0, c1, c2, c3) := by
   unfold moments
-  rw [Finset.sum_range_add]
+  rw [tuple_sum_eq]
+  have heq : ∀ d ∈ Finset.range s,
+      (gradeCount s d = d + 1) ∧
+      (2 * gradeCharge w s d = (2 * w - 1) * (d ^ 2 + d)) := by
+    intro d hd
+    have hds : d < s := Finset.mem_range.mp hd
+    have hdt : diagonalTop s d = d := by
+      unfold diagonalTop
+      rw [min_eq_right hds.le, if_neg (by omega), Nat.sub_zero]
+    have hgc : gradeCount s d = d + 1 := by unfold gradeCount; rw [hdt]
+    refine ⟨hgc, ?_⟩
+    unfold gradeCharge
+    rw [hdt, hgc]
+    have hdiv : 2 ∣ d * (d + 1) := (Nat.even_mul_succ_self d).two_dvd
+    have hmul : 2 * (d * (d + 1) / 2) = d * (d + 1) := Nat.mul_div_cancel' hdiv
+    have hle : d * (d + 1) / 2 ≤ w * d * (d + 1) := by
+      have hwd : d ≤ w * d := by simpa using Nat.mul_le_mul_right d hw
+      have : d * (d + 1) ≤ w * d * (d + 1) := Nat.mul_le_mul_right (d + 1) hwd
+      omega
+    have hw2 : 1 ≤ 2 * w := by omega
+    zify [hle, hw2] at hmul ⊢
+    linarith only [hmul]
+  obtain ⟨s1, s2, s3⟩ := sum_pow_identities s
+  have hc0 : ∑ d ∈ Finset.range s, (momentsAt w s d).1 = c0 := by
+    have h : ∑ d ∈ Finset.range s, (momentsAt w s d).1 = ∑ d ∈ Finset.range s, (d + 1) :=
+      Finset.sum_congr rfl (fun d hd => (heq d hd).1)
+    rw [h, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one]
+    nlinarith only [s1, h0]
+  have hc1 : ∑ d ∈ Finset.range s, (momentsAt w s d).2.1 = c1 := by
+    have h : ∑ d ∈ Finset.range s, (momentsAt w s d).2.1 = ∑ d ∈ Finset.range s, (d ^ 2 + d) :=
+      Finset.sum_congr rfl (fun d hd => by change d * gradeCount s d = _; rw [(heq d hd).1]; ring)
+    rw [h, Finset.sum_add_distrib]
+    nlinarith only [s1, s2, h1]
+  have hc2 : ∑ d ∈ Finset.range s, (momentsAt w s d).2.2.1 = c2 := by
+    have h : 2 * ∑ d ∈ Finset.range s, (momentsAt w s d).2.2.1 =
+        (2 * w - 1) * (∑ d ∈ Finset.range s, d ^ 2 + ∑ d ∈ Finset.range s, d) := by
+      rw [← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun d hd => (heq d hd).2)
+    have hsum : 3 * (∑ d ∈ Finset.range s, d ^ 2 + ∑ d ∈ Finset.range s, d) + s = s ^ 3 := by nlinarith only [s1, s2]
+    have hmul := congrArg ((2 * w - 1) * ·) hsum
+    linarith only [h, hmul, h2]
+  have hc3 : ∑ d ∈ Finset.range s, (momentsAt w s d).2.2.2 = c3 := by
+    have h : 2 * ∑ d ∈ Finset.range s, (momentsAt w s d).2.2.2 =
+        (2 * w - 1) * (∑ d ∈ Finset.range s, d ^ 3 + ∑ d ∈ Finset.range s, d ^ 2) := by
+      rw [← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun d hd => by
+        change 2 * (d * gradeCharge w s d) = _
+        have hg := (heq d hd).2
+        calc 2 * (d * gradeCharge w s d) = d * (2 * gradeCharge w s d) := by ring
+          _ = d * ((2 * w - 1) * (d ^ 2 + d)) := by rw [hg]
+          _ = (2 * w - 1) * (d ^ 3 + d ^ 2) := by ring)
+    have hsum : 12 * (∑ d ∈ Finset.range s, d ^ 3 + ∑ d ∈ Finset.range s, d ^ 2) + (2 * s ^ 3 + 3 * s ^ 2) =
+        3 * s ^ 4 + 2 * s := by nlinarith only [s2, s3]
+    have hmul := congrArg ((2 * w - 1) * ·) hsum
+    linarith only [h, hmul, h3]
+  exact Prod.ext hc0 (Prod.ext hc1 (Prod.ext hc2 hc3))
+
+private theorem tail_even_eq (w s k c0 c1 c2 c3 : ℕ) (hw : 1 ≤ w)
+    (h0 : c0 = k * (s + 1))
+    (h1 : c1 + k * (s + 1) = (k * s + k ^ 2) * (s + 1))
+    (h2 : c2 + k * (s * (s + 1) / 2) + w * (s + 1) * k = w * (s + 1) * (k * s + k ^ 2))
+    (h3 : 3 * c3 + 3 * ((k * s + k ^ 2 - k) * (s * (s + 1) / 2)) +
+        w * (s + 1) * (6 * s * k + 6 * k ^ 2) =
+        w * (s + 1) * (3 * k * s ^ 2 + 6 * s * k ^ 2 + 4 * k ^ 3 + 2 * k)) :
+    (∑ j ∈ Finset.range k, momentsAt w s (s + 2 * j)) = (c0, c1, c2, c3) := by
+  rw [tuple_sum_eq]
+  have heq : ∀ j : ℕ,
+      gradeCount s (s + 2 * j) = s + 1 ∧
+      gradeCharge w s (s + 2 * j) + s * (s + 1) / 2 = w * (s + 1) * (s + 2 * j) := by
+    intro j
+    have hdt : diagonalTop s (s + 2 * j) = s := by
+      unfold diagonalTop
+      rw [min_eq_left (by omega), if_neg (by omega), Nat.sub_zero]
+    have hgc : gradeCount s (s + 2 * j) = s + 1 := by unfold gradeCount; rw [hdt]
+    have hle : s * (s + 1) / 2 ≤ w * (s + 2 * j) * (s + 1) := by
+      have : s * (s + 1) / 2 ≤ s * (s + 1) := Nat.div_le_self _ _
+      have hsj : s ≤ w * (s + 2 * j) := le_trans (by omega : s ≤ 1 * (s + 2 * j)) (Nat.mul_le_mul_right _ hw)
+      have : s * (s + 1) ≤ w * (s + 2 * j) * (s + 1) := Nat.mul_le_mul_right (s + 1) hsj
+      omega
+    refine ⟨hgc, ?_⟩
+    unfold gradeCharge
+    rw [hdt, hgc, Nat.sub_add_cancel hle]
+    ring
+  obtain ⟨s1, s2, _⟩ := sum_pow_identities k
+  have hSd : (∑ j ∈ Finset.range k, (s + 2 * j)) + k = k * s + k ^ 2 := by
+    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, smul_eq_mul, ← Finset.mul_sum]
+    linarith only [s1]
+  have hSd_eq : ∑ j ∈ Finset.range k, (s + 2 * j) = k * s + k ^ 2 - k := by omega
+  have hSd2 : 3 * (∑ j ∈ Finset.range k, (s + 2 * j) ^ 2) + (6 * s * k + 6 * k ^ 2) =
+      3 * k * s ^ 2 + 6 * s * k ^ 2 + 4 * k ^ 3 + 2 * k := by
+    have h : ∑ j ∈ Finset.range k, (s + 2 * j) ^ 2 =
+        ∑ j ∈ Finset.range k, (s ^ 2 + 4 * s * j + 4 * j ^ 2) :=
+      Finset.sum_congr rfl (fun j _ => by ring)
+    rw [h, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range,
+        smul_eq_mul, ← Finset.mul_sum, ← Finset.mul_sum]
+    nlinarith only [s1, s2]
+  have hc0 : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j)).1 = c0 := by
+    change ∑ j ∈ Finset.range k, gradeCount s (s + 2 * j) = c0
+    rw [Finset.sum_congr rfl (fun j _ => (heq j).1), Finset.sum_const, Finset.card_range, smul_eq_mul, h0]
+  have hc1 : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j)).2.1 = c1 := by
+    have h : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j)).2.1 =
+        (∑ j ∈ Finset.range k, (s + 2 * j)) * (s + 1) := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl (fun j _ => by change (s + 2 * j) * gradeCount s _ = _; rw [(heq j).1])
+    rw [h]
+    have hm := congrArg (· * (s + 1)) hSd
+    linarith only [hm, h1]
+  have hc2 : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j)).2.2.1 = c2 := by
+    have hadd : (∑ j ∈ Finset.range k, gradeCharge w s (s + 2 * j)) + k * (s * (s + 1) / 2) =
+        w * (s + 1) * (∑ j ∈ Finset.range k, (s + 2 * j)) := by
+      have hk : k * (s * (s + 1) / 2) = ∑ _j ∈ Finset.range k, (s * (s + 1) / 2) := by
+        rw [Finset.sum_const, Finset.card_range, smul_eq_mul]
+      rw [hk, ← Finset.sum_add_distrib, Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun j _ => (heq j).2)
+    have hm := congrArg ((w * (s + 1)) * ·) hSd
+    change ∑ j ∈ Finset.range k, gradeCharge w s (s + 2 * j) = c2
+    linarith only [hadd, hm, h2]
+  have hc3 : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j)).2.2.2 = c3 := by
+    have hadd : (∑ j ∈ Finset.range k, (s + 2 * j) * gradeCharge w s (s + 2 * j)) +
+        (∑ j ∈ Finset.range k, (s + 2 * j)) * (s * (s + 1) / 2) =
+        w * (s + 1) * (∑ j ∈ Finset.range k, (s + 2 * j) ^ 2) := by
+      rw [Finset.sum_mul, ← Finset.sum_add_distrib, Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun j _ => by
+        rw [← mul_add, (heq j).2]; ring)
+    rw [hSd_eq] at hadd
+    have hm := congrArg ((w * (s + 1)) * ·) hSd2
+    change ∑ j ∈ Finset.range k, (s + 2 * j) * gradeCharge w s (s + 2 * j) = c3
+    linarith only [hadd, hm, h3]
+  exact Prod.ext hc0 (Prod.ext hc1 (Prod.ext hc2 hc3))
+
+private theorem tail_odd_eq (w s k c0 c1 c2 c3 : ℕ) (hw : 1 ≤ w) (hs : 1 ≤ s)
+    (h0 : c0 = k * s)
+    (h1 : c1 = (k * s + k ^ 2) * s)
+    (h2 : c2 + k * ((s - 1) * s / 2) = w * s * (k * s + k ^ 2))
+    (h3 : 3 * c3 + 3 * ((k * s + k ^ 2) * ((s - 1) * s / 2)) +
+        w * s * (6 * (s + 1) * k + 6 * k ^ 2) =
+        w * s * (3 * k * (s + 1) ^ 2 + 6 * (s + 1) * k ^ 2 + 4 * k ^ 3 + 2 * k)) :
+    (∑ j ∈ Finset.range k, momentsAt w s (s + 2 * j + 1)) = (c0, c1, c2, c3) := by
+  rw [tuple_sum_eq]
+  have heq : ∀ j : ℕ,
+      gradeCount s (s + 2 * j + 1) = s ∧
+      gradeCharge w s (s + 2 * j + 1) + (s - 1) * s / 2 = w * s * (s + 2 * j + 1) := by
+    intro j
+    have hdt : diagonalTop s (s + 2 * j + 1) = s - 1 := by
+      unfold diagonalTop
+      rw [min_eq_left (by omega), if_pos (by omega)]
+    have hgc : gradeCount s (s + 2 * j + 1) = s := by unfold gradeCount; rw [hdt]; omega
+    have hle : (s - 1) * s / 2 ≤ w * (s + 2 * j + 1) * s := by
+      have : (s - 1) * s / 2 ≤ (s - 1) * s := Nat.div_le_self _ _
+      have h1 : s - 1 ≤ w * (s + 2 * j + 1) := le_trans (by omega : s - 1 ≤ 1 * (s + 2 * j + 1)) (Nat.mul_le_mul_right _ hw)
+      have : (s - 1) * s ≤ w * (s + 2 * j + 1) * s := Nat.mul_le_mul_right s h1
+      omega
+    refine ⟨hgc, ?_⟩
+    unfold gradeCharge
+    rw [hdt, hgc, Nat.sub_add_cancel hle]
+    ring
+  obtain ⟨s1, s2, _⟩ := sum_pow_identities k
+  have hSd : ∑ j ∈ Finset.range k, (s + 2 * j + 1) = k * s + k ^ 2 := by
+    have h : ∑ j ∈ Finset.range k, (s + 2 * j + 1) = ∑ j ∈ Finset.range k, ((s + 1) + 2 * j) :=
+      Finset.sum_congr rfl (fun j _ => by ring)
+    rw [h, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, smul_eq_mul, ← Finset.mul_sum]
+    nlinarith
+  have hSd2 : 3 * (∑ j ∈ Finset.range k, (s + 2 * j + 1) ^ 2) + (6 * (s + 1) * k + 6 * k ^ 2) =
+      3 * k * (s + 1) ^ 2 + 6 * (s + 1) * k ^ 2 + 4 * k ^ 3 + 2 * k := by
+    have h : ∑ j ∈ Finset.range k, (s + 2 * j + 1) ^ 2 =
+        ∑ j ∈ Finset.range k, ((s + 1) ^ 2 + 4 * (s + 1) * j + 4 * j ^ 2) :=
+      Finset.sum_congr rfl (fun j _ => by ring)
+    rw [h, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range,
+        smul_eq_mul, ← Finset.mul_sum, ← Finset.mul_sum]
+    nlinarith only [s1, s2]
+  have hc0 : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j + 1)).1 = c0 := by
+    change ∑ j ∈ Finset.range k, gradeCount s (s + 2 * j + 1) = c0
+    rw [Finset.sum_congr rfl (fun j _ => (heq j).1), Finset.sum_const, Finset.card_range, smul_eq_mul, h0]
+  have hc1 : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j + 1)).2.1 = c1 := by
+    have h : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j + 1)).2.1 =
+        (∑ j ∈ Finset.range k, (s + 2 * j + 1)) * s := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl (fun j _ => by change (s + 2 * j + 1) * gradeCount s _ = _; rw [(heq j).1])
+    rw [h, hSd, h1]
+  have hc2 : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j + 1)).2.2.1 = c2 := by
+    have hadd : (∑ j ∈ Finset.range k, gradeCharge w s (s + 2 * j + 1)) + k * ((s - 1) * s / 2) =
+        w * s * (∑ j ∈ Finset.range k, (s + 2 * j + 1)) := by
+      have hk : k * ((s - 1) * s / 2) = ∑ _j ∈ Finset.range k, ((s - 1) * s / 2) := by
+        rw [Finset.sum_const, Finset.card_range, smul_eq_mul]
+      rw [hk, ← Finset.sum_add_distrib, Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun j _ => (heq j).2)
+    rw [hSd] at hadd
+    change ∑ j ∈ Finset.range k, gradeCharge w s (s + 2 * j + 1) = c2
+    linarith only [hadd, h2]
+  have hc3 : ∑ j ∈ Finset.range k, (momentsAt w s (s + 2 * j + 1)).2.2.2 = c3 := by
+    have hadd : (∑ j ∈ Finset.range k, (s + 2 * j + 1) * gradeCharge w s (s + 2 * j + 1)) +
+        (∑ j ∈ Finset.range k, (s + 2 * j + 1)) * ((s - 1) * s / 2) =
+        w * s * (∑ j ∈ Finset.range k, (s + 2 * j + 1) ^ 2) := by
+      rw [Finset.sum_mul, ← Finset.sum_add_distrib, Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun j _ => by
+        rw [← mul_add, (heq j).2]; ring)
+    rw [hSd] at hadd
+    have hm := congrArg ((w * s) * ·) hSd2
+    change ∑ j ∈ Finset.range k, (s + 2 * j + 1) * gradeCharge w s (s + 2 * j + 1) = c3
+    linarith only [hadd, hm, h3]
+  exact Prod.ext hc0 (Prod.ext hc1 (Prod.ext hc2 hc3))
+
+private theorem sum_range_two_mul (k : ℕ) (f : ℕ → ℕ × ℕ × ℕ × ℕ) :
+    (∑ d ∈ Finset.range (2 * k), f d) =
+      (∑ j ∈ Finset.range k, f (2 * j)) + (∑ j ∈ Finset.range k, f (2 * j + 1)) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [show 2 * (k + 1) = 2 * k + 1 + 1 by omega, Finset.sum_range_succ, Finset.sum_range_succ, ih,
+        Finset.sum_range_succ, Finset.sum_range_succ]
+    abel
+
+private theorem moments_split_odd (w s k : ℕ) :
+    moments w s (s + 2 * k + 1) =
+      moments w s s + (∑ j ∈ Finset.range (k + 1), momentsAt w s (s + 2 * j)) +
+        (∑ j ∈ Finset.range k, momentsAt w s (s + 2 * j + 1)) := by
+  have he : moments w s (s + 2 * k) =
+      moments w s s + (∑ j ∈ Finset.range k, momentsAt w s (s + 2 * j)) +
+        (∑ j ∈ Finset.range k, momentsAt w s (s + 2 * j + 1)) := by
+    unfold moments
+    rw [Finset.sum_range_add, sum_range_two_mul]
+    have h1 : (∑ j ∈ Finset.range k, momentsAt w s (s + (2 * j + 1))) =
+        ∑ j ∈ Finset.range k, momentsAt w s (s + 2 * j + 1) :=
+      Finset.sum_congr rfl (fun j _ => by rw [Nat.add_assoc])
+    rw [h1, add_assoc]
+  rw [show s + 2 * k + 1 = (s + 2 * k) + 1 by omega]
+  unfold moments
+  rw [Finset.sum_range_succ]
+  unfold moments at he
+  rw [he, Finset.sum_range_succ]
+  abel
+
+private theorem moments_eval_odd (w s k : ℕ) (hw : 1 ≤ w) (hs : 1 ≤ s)
+    (a0 a1 a2 a3 b0 b1 b2 b3 c0 c1 c2 c3 : ℕ)
+    (ha0 : 2 * a0 = s * (s + 1)) (ha1 : 3 * a1 + s = s ^ 3)
+    (ha2 : 6 * a2 + (2 * w - 1) * s = (2 * w - 1) * s ^ 3)
+    (ha3 : 24 * a3 + (2 * w - 1) * (2 * s ^ 3 + 3 * s ^ 2) = (2 * w - 1) * (3 * s ^ 4 + 2 * s))
+    (hb0 : b0 = (k + 1) * (s + 1))
+    (hb1 : b1 + (k + 1) * (s + 1) = ((k + 1) * s + (k + 1) ^ 2) * (s + 1))
+    (hb2 : b2 + (k + 1) * (s * (s + 1) / 2) + w * (s + 1) * (k + 1) =
+        w * (s + 1) * ((k + 1) * s + (k + 1) ^ 2))
+    (hb3 : 3 * b3 + 3 * (((k + 1) * s + (k + 1) ^ 2 - (k + 1)) * (s * (s + 1) / 2)) +
+        w * (s + 1) * (6 * s * (k + 1) + 6 * (k + 1) ^ 2) =
+        w * (s + 1) * (3 * (k + 1) * s ^ 2 + 6 * s * (k + 1) ^ 2 + 4 * (k + 1) ^ 3 + 2 * (k + 1)))
+    (hc0 : c0 = k * s) (hc1 : c1 = (k * s + k ^ 2) * s)
+    (hc2 : c2 + k * ((s - 1) * s / 2) = w * s * (k * s + k ^ 2))
+    (hc3 : 3 * c3 + 3 * ((k * s + k ^ 2) * ((s - 1) * s / 2)) +
+        w * s * (6 * (s + 1) * k + 6 * k ^ 2) =
+        w * s * (3 * k * (s + 1) ^ 2 + 6 * (s + 1) * k ^ 2 + 4 * k ^ 3 + 2 * k)) :
+    moments w s (s + 2 * k + 1) = (a0, a1, a2, a3) + (b0, b1, b2, b3) + (c0, c1, c2, c3) := by
+  rw [moments_split_odd,
+      head_moments_eq w s a0 a1 a2 a3 hw ha0 ha1 ha2 ha3,
+      tail_even_eq w s (k + 1) b0 b1 b2 b3 hw hb0 hb1 hb2 hb3,
+      tail_odd_eq w s k c0 c1 c2 c3 hw hs hc0 hc1 hc2 hc3]
+
+theorem source_moments : moments 1048575 2400 34551 = (80059676, 1430480343300, 1499965831076916700, 34602429488986674614800) := by
+  have h := moments_eval_odd 1048575 2400 16075 (by decide) (by decide)
+    2881200 4607999200 4831830457140400 8694878907624149800
+    38598476 713106844100 747745962733986300 17301224881529692215000
+    38580000 712765500000 747388037885790000 17292509728549358250000
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  exact h.trans (by decide +kernel)
+
+theorem cofactor_moments : moments 1048575 2399 34546 = (80015527, 1429471862744, 1498908363669444527, 34573003061981781479744) := by
+  have h := moments_eval_odd 1048575 2399 16073 (by decide) (by decide)
+    2878800 4602241600 4825793184599200 8680395490797811000
+    38577600 712605427200 747220189552408800 17286516812047744353600
+    38559127 712264193944 746862380932436527 17277805854443239315144
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  exact h.trans (by decide +kernel)
+
+theorem source_moments_mid : moments 1048575 2450 40251 = (95633826, 1982581384700, 2078885159560529600, 55849888871527897554275) := by
+  have h := moments_eval_odd 1048575 2450 18900 (by decide) (by decide)
+    3002475 4902040850 5140155033268325 9442464796113913025
+    46326351 989067593850 1037111495471483775 27926964626374439141250
+    46305000 988611750000 1036633509055777500 27913481780357344500000
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  exact h.trans (by decide +kernel)
+
+theorem cofactor_moments_mid : moments 1048575 2449 40246 = (95583777, 1981281394744, 2077522022700005677, 55806298042339638668369) := by
+  have h := moments_eval_odd 1048575 2449 18898 (by decide) (by decide)
+    3000025 4896040800 5133863533839600 9427056914012965500
+    46302550 988420534850 1036433005632866275 27905174106199969122425
+    46281202 987964819094 1035955153533299802 27891696879225656580444
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  exact h.trans (by decide +kernel)
 
-private theorem chunk_520_0 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (0+d)) = (32896, 5592320, 5863964147840, 1122949134311360) := by decide +kernel
-
-private theorem chunk_520_256 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (256+d)) = (98432, 39146752, 41048285905024, 16867898760961984) := by decide +kernel
-
-private theorem chunk_520_512 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (512+d)) = (133216, 85195580, 89333920703856, 57894210821533086) := by decide +kernel
-
-private theorem chunk_520_768 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (768+d)) = (133248, 119323520, 125119625372800, 112807613124033280) := by decide +kernel
-
-private theorem chunk_520_1024 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (1024+d)) = (133248, 153435008, 160888078902400, 186025594278951680) := by decide +kernel
-
-private theorem chunk_520_1280 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (1280+d)) = (133248, 187546496, 196656532432000, 277557023641025280) := by decide +kernel
-
-private theorem chunk_520_1536 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (1536+d)) = (133248, 221657984, 232424985961600, 387401901210254080) := by decide +kernel
-
-private theorem chunk_520_1792 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (1792+d)) = (133248, 255769472, 268193439491200, 515560226986638080) := by decide +kernel
-
-private theorem chunk_520_2048 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (2048+d)) = (133248, 289880960, 303961893020800, 662032000970177280) := by decide +kernel
-
-private theorem chunk_520_2304 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (2304+d)) = (133248, 323992448, 339730346550400, 826817223160871680) := by decide +kernel
-
-private theorem chunk_520_2560 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (2560+d)) = (133248, 358103936, 375498800080000, 1009915893558721280) := by decide +kernel
-
-private theorem chunk_520_2816 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (2816+d)) = (133248, 392215424, 411267253609600, 1211328012163726080) := by decide +kernel
-
-private theorem chunk_520_3072 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (3072+d)) = (133248, 426326912, 447035707139200, 1431053578975886080) := by decide +kernel
-
-private theorem chunk_520_3328 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (3328+d)) = (133248, 460438400, 482804160668800, 1669092593995201280) := by decide +kernel
-
-private theorem chunk_520_3584 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (3584+d)) = (133248, 494549888, 518572614198400, 1925445057221671680) := by decide +kernel
-
-private theorem chunk_520_3840 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (3840+d)) = (133248, 528661376, 554341067728000, 2200110968655297280) := by decide +kernel
-
-private theorem chunk_520_4096 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (4096+d)) = (133248, 562772864, 590109521257600, 2493090328296078080) := by decide +kernel
-
-private theorem chunk_520_4352 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (4352+d)) = (133248, 596884352, 625877974787200, 2804383136144014080) := by decide +kernel
-
-private theorem chunk_520_4608 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (4608+d)) = (133248, 630995840, 661646428316800, 3133989392199105280) := by decide +kernel
-
-private theorem chunk_520_4864 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (4864+d)) = (133248, 665107328, 697414881846400, 3481909096461351680) := by decide +kernel
-
-private theorem chunk_520_5120 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (5120+d)) = (133248, 699218816, 733183335376000, 3848142248930753280) := by decide +kernel
-
-private theorem chunk_520_5376 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (5376+d)) = (133248, 733330304, 768951788905600, 4232688849607310080) := by decide +kernel
-
-private theorem chunk_520_5632 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (5632+d)) = (133248, 767441792, 804720242435200, 4635548898491022080) := by decide +kernel
-
-private theorem chunk_520_5888 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (5888+d)) = (133248, 801553280, 840488695964800, 5056722395581889280) := by decide +kernel
-
-private theorem chunk_520_6144 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (6144+d)) = (133248, 835664768, 876257149494400, 5496209340879911680) := by decide +kernel
-
-private theorem chunk_520_6400 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (6400+d)) = (133248, 869776256, 912025603024000, 5954009734385089280) := by decide +kernel
-
-private theorem chunk_520_6656 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (6656+d)) = (133248, 903887744, 947794056553600, 6430123576097422080) := by decide +kernel
-
-private theorem chunk_520_6912 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (6912+d)) = (133248, 937999232, 983562510083200, 6924550866016910080) := by decide +kernel
-
-private theorem chunk_520_7168 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (7168+d)) = (133248, 972110720, 1019330963612800, 7437291604143553280) := by decide +kernel
-
-private theorem chunk_520_7424 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (7424+d)) = (133248, 1006222208, 1055099417142400, 7968345790477351680) := by decide +kernel
-
-private theorem chunk_520_7680 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (7680+d)) = (133248, 1040333696, 1090867870672000, 8517713425018305280) := by decide +kernel
-
-private theorem chunk_520_7936 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (7936+d)) = (133248, 1074445184, 1126636324201600, 9085394507766414080) := by decide +kernel
-
-private theorem chunk_520_8192 : (∑ d ∈ Finset.range 256,momentsAt 1048575 520 (8192+d)) = (133248, 1108556672, 1162404777731200, 9671389038721678080) := by decide +kernel
-
-private theorem chunk_520_8448 : (∑ d ∈ Finset.range 153,momentsAt 1048575 520 (8448+d)) = (79637, 678825788, 711799729966240, 6067543791414081160) := by decide +kernel
-
-private theorem prefix_520_256 : moments 1048575 520 256 = (32896, 5592320, 5863964147840, 1122949134311360) := by
-  simpa only [moments,zero_add] using chunk_520_0
-
-private theorem prefix_520_512 : moments 1048575 520 512 = (131328, 44739072, 46912250052864, 17990847895273344) := by
-  calc
-    _ = moments 1048575 520 256 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (256+d) := moments_add _ _ 256 256
-    _ = _ := by rw [prefix_520_256,chunk_520_256]; rfl
-
-private theorem prefix_520_768 : moments 1048575 520 768 = (264544, 129934652, 136246170756720, 75885058716806430) := by
-  calc
-    _ = moments 1048575 520 512 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (512+d) := moments_add _ _ 512 256
-    _ = _ := by rw [prefix_520_512,chunk_520_512]; rfl
-
-private theorem prefix_520_1024 : moments 1048575 520 1024 = (397792, 249258172, 261365796129520, 188692671840839710) := by
-  calc
-    _ = moments 1048575 520 768 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (768+d) := moments_add _ _ 768 256
-    _ = _ := by rw [prefix_520_768,chunk_520_768]; rfl
-
-private theorem prefix_520_1280 : moments 1048575 520 1280 = (531040, 402693180, 422253875031920, 374718266119791390) := by
-  calc
-    _ = moments 1048575 520 1024 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (1024+d) := moments_add _ _ 1024 256
-    _ = _ := by rw [prefix_520_1024,chunk_520_1024]; rfl
-
-private theorem prefix_520_1536 : moments 1048575 520 1536 = (664288, 590239676, 618910407463920, 652275289760816670) := by
-  calc
-    _ = moments 1048575 520 1280 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (1280+d) := moments_add _ _ 1280 256
-    _ = _ := by rw [prefix_520_1280,chunk_520_1280]; rfl
-
-private theorem prefix_520_1792 : moments 1048575 520 1792 = (797536, 811897660, 851335393425520, 1039677190971070750) := by
-  calc
-    _ = moments 1048575 520 1536 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (1536+d) := moments_add _ _ 1536 256
-    _ = _ := by rw [prefix_520_1536,chunk_520_1536]; rfl
-
-private theorem prefix_520_2048 : moments 1048575 520 2048 = (930784, 1067667132, 1119528832916720, 1555237417957708830) := by
-  calc
-    _ = moments 1048575 520 1792 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (1792+d) := moments_add _ _ 1792 256
-    _ = _ := by rw [prefix_520_1792,chunk_520_1792]; rfl
-
-private theorem prefix_520_2304 : moments 1048575 520 2304 = (1064032, 1357548092, 1423490725937520, 2217269418927886110) := by
-  calc
-    _ = moments 1048575 520 2048 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (2048+d) := moments_add _ _ 2048 256
-    _ = _ := by rw [prefix_520_2048,chunk_520_2048]; rfl
-
-private theorem prefix_520_2560 : moments 1048575 520 2560 = (1197280, 1681540540, 1763221072487920, 3044086642088757790) := by
-  calc
-    _ = moments 1048575 520 2304 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (2304+d) := moments_add _ _ 2304 256
-    _ = _ := by rw [prefix_520_2304,chunk_520_2304]; rfl
-
-private theorem prefix_520_2816 : moments 1048575 520 2816 = (1330528, 2039644476, 2138719872567920, 4054002535647479070) := by
-  calc
-    _ = moments 1048575 520 2560 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (2560+d) := moments_add _ _ 2560 256
-    _ = _ := by rw [prefix_520_2560,chunk_520_2560]; rfl
-
-private theorem prefix_520_3072 : moments 1048575 520 3072 = (1463776, 2431859900, 2549987126177520, 5265330547811205150) := by
-  calc
-    _ = moments 1048575 520 2816 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (2816+d) := moments_add _ _ 2816 256
-    _ = _ := by rw [prefix_520_2816,chunk_520_2816]; rfl
-
-private theorem prefix_520_3328 : moments 1048575 520 3328 = (1597024, 2858186812, 2997022833316720, 6696384126787091230) := by
-  calc
-    _ = moments 1048575 520 3072 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (3072+d) := moments_add _ _ 3072 256
-    _ = _ := by rw [prefix_520_3072,chunk_520_3072]; rfl
-
-private theorem prefix_520_3584 : moments 1048575 520 3584 = (1730272, 3318625212, 3479826993985520, 8365476720782292510) := by
-  calc
-    _ = moments 1048575 520 3328 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (3328+d) := moments_add _ _ 3328 256
-    _ = _ := by rw [prefix_520_3328,chunk_520_3328]; rfl
-
-private theorem prefix_520_3840 : moments 1048575 520 3840 = (1863520, 3813175100, 3998399608183920, 10290921778003964190) := by
-  calc
-    _ = moments 1048575 520 3584 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (3584+d) := moments_add _ _ 3584 256
-    _ = _ := by rw [prefix_520_3584,chunk_520_3584]; rfl
-
-private theorem prefix_520_4096 : moments 1048575 520 4096 = (1996768, 4341836476, 4552740675911920, 12491032746659261470) := by
-  calc
-    _ = moments 1048575 520 3840 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (3840+d) := moments_add _ _ 3840 256
-    _ = _ := by rw [prefix_520_3840,chunk_520_3840]; rfl
-
-private theorem prefix_520_4352 : moments 1048575 520 4352 = (2130016, 4904609340, 5142850197169520, 14984123074955339550) := by
-  calc
-    _ = moments 1048575 520 4096 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (4096+d) := moments_add _ _ 4096 256
-    _ = _ := by rw [prefix_520_4096,chunk_520_4096]; rfl
-
-private theorem prefix_520_4608 : moments 1048575 520 4608 = (2263264, 5501493692, 5768728171956720, 17788506211099353630) := by
-  calc
-    _ = moments 1048575 520 4352 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (4352+d) := moments_add _ _ 4352 256
-    _ = _ := by rw [prefix_520_4352,chunk_520_4352]; rfl
-
-private theorem prefix_520_4864 : moments 1048575 520 4864 = (2396512, 6132489532, 6430374600273520, 20922495603298458910) := by
-  calc
-    _ = moments 1048575 520 4608 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (4608+d) := moments_add _ _ 4608 256
-    _ = _ := by rw [prefix_520_4608,chunk_520_4608]; rfl
-
-private theorem prefix_520_5120 : moments 1048575 520 5120 = (2529760, 6797596860, 7127789482119920, 24404404699759810590) := by
-  calc
-    _ = moments 1048575 520 4864 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (4864+d) := moments_add _ _ 4864 256
-    _ = _ := by rw [prefix_520_4864,chunk_520_4864]; rfl
-
-private theorem prefix_520_5376 : moments 1048575 520 5376 = (2663008, 7496815676, 7860972817495920, 28252546948690563870) := by
-  calc
-    _ = moments 1048575 520 5120 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (5120+d) := moments_add _ _ 5120 256
-    _ = _ := by rw [prefix_520_5120,chunk_520_5120]; rfl
-
-private theorem prefix_520_5632 : moments 1048575 520 5632 = (2796256, 8230145980, 8629924606401520, 32485235798297873950) := by
-  calc
-    _ = moments 1048575 520 5376 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (5376+d) := moments_add _ _ 5376 256
-    _ = _ := by rw [prefix_520_5376,chunk_520_5376]; rfl
-
-private theorem prefix_520_5888 : moments 1048575 520 5888 = (2929504, 8997587772, 9434644848836720, 37120784696788896030) := by
-  calc
-    _ = moments 1048575 520 5632 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (5632+d) := moments_add _ _ 5632 256
-    _ = _ := by rw [prefix_520_5632,chunk_520_5632]; rfl
-
-private theorem prefix_520_6144 : moments 1048575 520 6144 = (3062752, 9799141052, 10275133544801520, 42177507092370785310) := by
-  calc
-    _ = moments 1048575 520 5888 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (5888+d) := moments_add _ _ 5888 256
-    _ = _ := by rw [prefix_520_5888,chunk_520_5888]; rfl
-
-private theorem prefix_520_6400 : moments 1048575 520 6400 = (3196000, 10634805820, 11151390694295920, 47673716433250696990) := by
-  calc
-    _ = moments 1048575 520 6144 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (6144+d) := moments_add _ _ 6144 256
-    _ = _ := by rw [prefix_520_6144,chunk_520_6144]; rfl
-
-private theorem prefix_520_6656 : moments 1048575 520 6656 = (3329248, 11504582076, 12063416297319920, 53627726167635786270) := by
-  calc
-    _ = moments 1048575 520 6400 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (6400+d) := moments_add _ _ 6400 256
-    _ = _ := by rw [prefix_520_6400,chunk_520_6400]; rfl
-
-private theorem prefix_520_6912 : moments 1048575 520 6912 = (3462496, 12408469820, 13011210353873520, 60057849743733208350) := by
-  calc
-    _ = moments 1048575 520 6656 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (6656+d) := moments_add _ _ 6656 256
-    _ = _ := by rw [prefix_520_6656,chunk_520_6656]; rfl
-
-private theorem prefix_520_7168 : moments 1048575 520 7168 = (3595744, 13346469052, 13994772863956720, 66982400609750118430) := by
-  calc
-    _ = moments 1048575 520 6912 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (6912+d) := moments_add _ _ 6912 256
-    _ = _ := by rw [prefix_520_6912,chunk_520_6912]; rfl
-
-private theorem prefix_520_7424 : moments 1048575 520 7424 = (3728992, 14318579772, 15014103827569520, 74419692213893671710) := by
-  calc
-    _ = moments 1048575 520 7168 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (7168+d) := moments_add _ _ 7168 256
-    _ = _ := by rw [prefix_520_7168,chunk_520_7168]; rfl
-
-private theorem prefix_520_7680 : moments 1048575 520 7680 = (3862240, 15324801980, 16069203244711920, 82388038004371023390) := by
-  calc
-    _ = moments 1048575 520 7424 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (7424+d) := moments_add _ _ 7424 256
-    _ = _ := by rw [prefix_520_7424,chunk_520_7424]; rfl
-
-private theorem prefix_520_7936 : moments 1048575 520 7936 = (3995488, 16365135676, 17160071115383920, 90905751429389328670) := by
-  calc
-    _ = moments 1048575 520 7680 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (7680+d) := moments_add _ _ 7680 256
-    _ = _ := by rw [prefix_520_7680,chunk_520_7680]; rfl
-
-private theorem prefix_520_8192 : moments 1048575 520 8192 = (4128736, 17439580860, 18286707439585520, 99991145937155742750) := by
-  calc
-    _ = moments 1048575 520 7936 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (7936+d) := moments_add _ _ 7936 256
-    _ = _ := by rw [prefix_520_7936,chunk_520_7936]; rfl
-
-private theorem prefix_520_8448 : moments 1048575 520 8448 = (4261984, 18548137532, 19449112217316720, 109662534975877420830) := by
-  calc
-    _ = moments 1048575 520 8192 + ∑ d ∈ Finset.range 256,momentsAt 1048575 520 (8192+d) := moments_add _ _ 8192 256
-    _ = _ := by rw [prefix_520_8192,chunk_520_8192]; rfl
-
-theorem source_moments : moments 1048575 520 8601 = (4341621, 19226963320, 20160911947282960, 115730078767291501990) := by
-  calc
-    _ = moments 1048575 520 8448 + ∑ d ∈ Finset.range 153,momentsAt 1048575 520 (8448+d) := moments_add _ _ 8448 153
-    _ = _ := by rw [prefix_520_8448,chunk_520_8448]; rfl
-
-private theorem chunk_519_0 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (0+d)) = (32896, 5592320, 5863964147840, 1122949134311360) := by decide +kernel
-
-private theorem chunk_519_256 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (256+d)) = (98432, 39146752, 41048285905024, 16867898760961984) := by decide +kernel
-
-private theorem chunk_519_512 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (512+d)) = (132968, 85036116, 89166710868892, 57785362158826234) := by decide +kernel
-
-private theorem chunk_519_768 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (768+d)) = (132992, 119094400, 124879376001792, 112591124012353920) := by decide +kernel
-
-private theorem chunk_519_1024 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (1024+d)) = (132992, 153140352, 160579110120192, 185668505286003072) := by decide +kernel
-
-private theorem chunk_519_1280 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (1280+d)) = (132992, 187186304, 196278844238592, 277024150428273024) := by decide +kernel
-
-private theorem chunk_519_1536 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (1536+d)) = (132992, 221232256, 231978578356992, 386658059439163776) := by decide +kernel
-
-private theorem chunk_519_1792 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (1792+d)) = (132992, 255278208, 267678312475392, 514570232318675328) := by decide +kernel
-
-private theorem chunk_519_2048 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (2048+d)) = (132992, 289324160, 303378046593792, 660760669066807680) := by decide +kernel
-
-private theorem chunk_519_2304 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (2304+d)) = (132992, 323370112, 339077780712192, 825229369683560832) := by decide +kernel
-
-private theorem chunk_519_2560 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (2560+d)) = (132992, 357416064, 374777514830592, 1007976334168934784) := by decide +kernel
-
-private theorem chunk_519_2816 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (2816+d)) = (132992, 391462016, 410477248948992, 1209001562522929536) := by decide +kernel
-
-private theorem chunk_519_3072 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (3072+d)) = (132992, 425507968, 446176983067392, 1428305054745545088) := by decide +kernel
-
-private theorem chunk_519_3328 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (3328+d)) = (132992, 459553920, 481876717185792, 1665886810836781440) := by decide +kernel
-
-private theorem chunk_519_3584 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (3584+d)) = (132992, 493599872, 517576451304192, 1921746830796638592) := by decide +kernel
-
-private theorem chunk_519_3840 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (3840+d)) = (132992, 527645824, 553276185422592, 2195885114625116544) := by decide +kernel
-
-private theorem chunk_519_4096 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (4096+d)) = (132992, 561691776, 588975919540992, 2488301662322215296) := by decide +kernel
-
-private theorem chunk_519_4352 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (4352+d)) = (132992, 595737728, 624675653659392, 2798996473887934848) := by decide +kernel
-
-private theorem chunk_519_4608 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (4608+d)) = (132992, 629783680, 660375387777792, 3127969549322275200) := by decide +kernel
-
-private theorem chunk_519_4864 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (4864+d)) = (132992, 663829632, 696075121896192, 3475220888625236352) := by decide +kernel
-
-private theorem chunk_519_5120 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (5120+d)) = (132992, 697875584, 731774856014592, 3840750491796818304) := by decide +kernel
-
-private theorem chunk_519_5376 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (5376+d)) = (132992, 731921536, 767474590132992, 4224558358837021056) := by decide +kernel
-
-private theorem chunk_519_5632 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (5632+d)) = (132992, 765967488, 803174324251392, 4626644489745844608) := by decide +kernel
-
-private theorem chunk_519_5888 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (5888+d)) = (132992, 800013440, 838874058369792, 5047008884523288960) := by decide +kernel
-
-private theorem chunk_519_6144 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (6144+d)) = (132992, 834059392, 874573792488192, 5485651543169354112) := by decide +kernel
-
-private theorem chunk_519_6400 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (6400+d)) = (132992, 868105344, 910273526606592, 5942572465684040064) := by decide +kernel
-
-private theorem chunk_519_6656 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (6656+d)) = (132992, 902151296, 945973260724992, 6417771652067346816) := by decide +kernel
-
-private theorem chunk_519_6912 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (6912+d)) = (132992, 936197248, 981672994843392, 6911249102319274368) := by decide +kernel
-
-private theorem chunk_519_7168 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (7168+d)) = (132992, 970243200, 1017372728961792, 7423004816439822720) := by decide +kernel
-
-private theorem chunk_519_7424 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (7424+d)) = (132992, 1004289152, 1053072463080192, 7953038794428991872) := by decide +kernel
-
-private theorem chunk_519_7680 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (7680+d)) = (132992, 1038335104, 1088772197198592, 8501351036286781824) := by decide +kernel
-
-private theorem chunk_519_7936 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (7936+d)) = (132992, 1072381056, 1124471931316992, 9067941542013192576) := by decide +kernel
-
-private theorem chunk_519_8192 : (∑ d ∈ Finset.range 256,momentsAt 1048575 519 (8192+d)) = (132992, 1106427008, 1160171665435392, 9652810311608224128) := by decide +kernel
-
-private theorem chunk_519_8448 : (∑ d ∈ Finset.range 148,momentsAt 1048575 519 (8448+d)) = (76886, 655184086, 687009633044736, 5854500071602708146) := by decide +kernel
-
-private theorem prefix_519_256 : moments 1048575 519 256 = (32896, 5592320, 5863964147840, 1122949134311360) := by
-  simpa only [moments,zero_add] using chunk_519_0
-
-private theorem prefix_519_512 : moments 1048575 519 512 = (131328, 44739072, 46912250052864, 17990847895273344) := by
-  calc
-    _ = moments 1048575 519 256 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (256+d) := moments_add _ _ 256 256
-    _ = _ := by rw [prefix_519_256,chunk_519_256]; rfl
-
-private theorem prefix_519_768 : moments 1048575 519 768 = (264296, 129775188, 136078960921756, 75776210054099578) := by
-  calc
-    _ = moments 1048575 519 512 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (512+d) := moments_add _ _ 512 256
-    _ = _ := by rw [prefix_519_512,chunk_519_512]; rfl
-
-private theorem prefix_519_1024 : moments 1048575 519 1024 = (397288, 248869588, 260958336923548, 188367334066453498) := by
-  calc
-    _ = moments 1048575 519 768 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (768+d) := moments_add _ _ 768 256
-    _ = _ := by rw [prefix_519_768,chunk_519_768]; rfl
-
-private theorem prefix_519_1280 : moments 1048575 519 1280 = (530280, 402009940, 421537447043740, 374035839352456570) := by
-  calc
-    _ = moments 1048575 519 1024 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (1024+d) := moments_add _ _ 1024 256
-    _ = _ := by rw [prefix_519_1024,chunk_519_1024]; rfl
-
-private theorem prefix_519_1536 : moments 1048575 519 1536 = (663272, 589196244, 617816291282332, 651059989780729594) := by
-  calc
-    _ = moments 1048575 519 1280 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (1280+d) := moments_add _ _ 1280 256
-    _ = _ := by rw [prefix_519_1280,chunk_519_1280]; rfl
-
-private theorem prefix_519_1792 : moments 1048575 519 1792 = (796264, 810428500, 849794869639324, 1037718049219893370) := by
-  calc
-    _ = moments 1048575 519 1536 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (1536+d) := moments_add _ _ 1536 256
-    _ = _ := by rw [prefix_519_1536,chunk_519_1536]; rfl
-
-private theorem prefix_519_2048 : moments 1048575 519 2048 = (929256, 1065706708, 1117473182114716, 1552288281538568698) := by
-  calc
-    _ = moments 1048575 519 1792 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (1792+d) := moments_add _ _ 1792 256
-    _ = _ := by rw [prefix_519_1792,chunk_519_1792]; rfl
-
-private theorem prefix_519_2304 : moments 1048575 519 2304 = (1062248, 1355030868, 1420851228708508, 2213048950605376378) := by
-  calc
-    _ = moments 1048575 519 2048 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (2048+d) := moments_add _ _ 2048 256
-    _ = _ := by rw [prefix_519_2048,chunk_519_2048]; rfl
-
-private theorem prefix_519_2560 : moments 1048575 519 2560 = (1195240, 1678400980, 1759929009420700, 3038278320288937210) := by
-  calc
-    _ = moments 1048575 519 2304 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (2304+d) := moments_add _ _ 2304 256
-    _ = _ := by rw [prefix_519_2304,chunk_519_2304]; rfl
-
-private theorem prefix_519_2816 : moments 1048575 519 2816 = (1328232, 2035817044, 2134706524251292, 4046254654457871994) := by
-  calc
-    _ = moments 1048575 519 2560 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (2560+d) := moments_add _ _ 2560 256
-    _ = _ := by rw [prefix_519_2560,chunk_519_2560]; rfl
-
-private theorem prefix_519_3072 : moments 1048575 519 3072 = (1461224, 2427279060, 2545183773200284, 5255256216980801530) := by
-  calc
-    _ = moments 1048575 519 2816 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (2816+d) := moments_add _ _ 2816 256
-    _ = _ := by rw [prefix_519_2816,chunk_519_2816]; rfl
-
-private theorem prefix_519_3328 : moments 1048575 519 3328 = (1594216, 2852787028, 2991360756267676, 6683561271726346618) := by
-  calc
-    _ = moments 1048575 519 3072 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (3072+d) := moments_add _ _ 3072 256
-    _ = _ := by rw [prefix_519_3072,chunk_519_3072]; rfl
-
-private theorem prefix_519_3584 : moments 1048575 519 3584 = (1727208, 3312340948, 3473237473453468, 8349448082563128058) := by
-  calc
-    _ = moments 1048575 519 3328 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (3328+d) := moments_add _ _ 3328 256
-    _ = _ := by rw [prefix_519_3328,chunk_519_3328]; rfl
-
-private theorem prefix_519_3840 : moments 1048575 519 3840 = (1860200, 3805940820, 3990813924757660, 10271194913359766650) := by
-  calc
-    _ = moments 1048575 519 3584 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (3584+d) := moments_add _ _ 3584 256
-    _ = _ := by rw [prefix_519_3584,chunk_519_3584]; rfl
-
-private theorem prefix_519_4096 : moments 1048575 519 4096 = (1993192, 4333586644, 4544090110180252, 12467080027984883194) := by
-  calc
-    _ = moments 1048575 519 3840 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (3840+d) := moments_add _ _ 3840 256
-    _ = _ := by rw [prefix_519_3840,chunk_519_3840]; rfl
-
-private theorem prefix_519_4352 : moments 1048575 519 4352 = (2126184, 4895278420, 5133066029721244, 14955381690307098490) := by
-  calc
-    _ = moments 1048575 519 4096 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (4096+d) := moments_add _ _ 4096 256
-    _ = _ := by rw [prefix_519_4096,chunk_519_4096]; rfl
-
-private theorem prefix_519_4608 : moments 1048575 519 4608 = (2259176, 5491016148, 5757741683380636, 17754378164195033338) := by
-  calc
-    _ = moments 1048575 519 4352 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (4352+d) := moments_add _ _ 4352 256
-    _ = _ := by rw [prefix_519_4352,chunk_519_4352]; rfl
-
-private theorem prefix_519_4864 : moments 1048575 519 4864 = (2392168, 6120799828, 6418117071158428, 20882347713517308538) := by
-  calc
-    _ = moments 1048575 519 4608 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (4608+d) := moments_add _ _ 4608 256
-    _ = _ := by rw [prefix_519_4608,chunk_519_4608]; rfl
-
-private theorem prefix_519_5120 : moments 1048575 519 5120 = (2525160, 6784629460, 7114192193054620, 24357568602142544890) := by
-  calc
-    _ = moments 1048575 519 4864 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (4864+d) := moments_add _ _ 4864 256
-    _ = _ := by rw [prefix_519_4864,chunk_519_4864]; rfl
-
-private theorem prefix_519_5376 : moments 1048575 519 5376 = (2658152, 7482505044, 7845967049069212, 28198319093939363194) := by
-  calc
-    _ = moments 1048575 519 5120 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (5120+d) := moments_add _ _ 5120 256
-    _ = _ := by rw [prefix_519_5120,chunk_519_5120]; rfl
-
-private theorem prefix_519_5632 : moments 1048575 519 5632 = (2791144, 8214426580, 8613441639202204, 32422877452776384250) := by
-  calc
-    _ = moments 1048575 519 5376 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (5376+d) := moments_add _ _ 5376 256
-    _ = _ := by rw [prefix_519_5376,chunk_519_5376]; rfl
-
-private theorem prefix_519_5888 : moments 1048575 519 5888 = (2924136, 8980394068, 9416615963453596, 37049521942522228858) := by
-  calc
-    _ = moments 1048575 519 5632 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (5632+d) := moments_add _ _ 5632 256
-    _ = _ := by rw [prefix_519_5632,chunk_519_5632]; rfl
-
-private theorem prefix_519_6144 : moments 1048575 519 6144 = (3057128, 9780407508, 10255490021823388, 42096530827045517818) := by
-  calc
-    _ = moments 1048575 519 5888 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (5888+d) := moments_add _ _ 5888 256
-    _ = _ := by rw [prefix_519_5888,chunk_519_5888]; rfl
-
-private theorem prefix_519_6400 : moments 1048575 519 6400 = (3190120, 10614466900, 11130063814311580, 47582182370214871930) := by
-  calc
-    _ = moments 1048575 519 6144 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (6144+d) := moments_add _ _ 6144 256
-    _ = _ := by rw [prefix_519_6144,chunk_519_6144]; rfl
-
-private theorem prefix_519_6656 : moments 1048575 519 6656 = (3323112, 11482572244, 12040337340918172, 53524754835898911994) := by
-  calc
-    _ = moments 1048575 519 6400 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (6400+d) := moments_add _ _ 6400 256
-    _ = _ := by rw [prefix_519_6400,chunk_519_6400]; rfl
-
-private theorem prefix_519_6912 : moments 1048575 519 6912 = (3456104, 12384723540, 12986310601643164, 59942526487966258810) := by
-  calc
-    _ = moments 1048575 519 6656 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (6656+d) := moments_add _ _ 6656 256
-    _ = _ := by rw [prefix_519_6656,chunk_519_6656]; rfl
-
-private theorem prefix_519_7168 : moments 1048575 519 7168 = (3589096, 13320920788, 13967983596486556, 66853775590285533178) := by
-  calc
-    _ = moments 1048575 519 6912 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (6912+d) := moments_add _ _ 6912 256
-    _ = _ := by rw [prefix_519_6912,chunk_519_6912]; rfl
-
-private theorem prefix_519_7424 : moments 1048575 519 7424 = (3722088, 14291163988, 14985356325448348, 74276780406725355898) := by
-  calc
-    _ = moments 1048575 519 7168 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (7168+d) := moments_add _ _ 7168 256
-    _ = _ := by rw [prefix_519_7168,chunk_519_7168]; rfl
-
-private theorem prefix_519_7680 : moments 1048575 519 7680 = (3855080, 15295453140, 16038428788528540, 82229819201154347770) := by
-  calc
-    _ = moments 1048575 519 7424 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (7424+d) := moments_add _ _ 7424 256
-    _ = _ := by rw [prefix_519_7424,chunk_519_7424]; rfl
-
-private theorem prefix_519_7936 : moments 1048575 519 7936 = (3988072, 16333788244, 17127200985727132, 90731170237441129594) := by
-  calc
-    _ = moments 1048575 519 7680 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (7680+d) := moments_add _ _ 7680 256
-    _ = _ := by rw [prefix_519_7680,chunk_519_7680]; rfl
-
-private theorem prefix_519_8192 : moments 1048575 519 8192 = (4121064, 17406169300, 18251672917044124, 99799111779454322170) := by
-  calc
-    _ = moments 1048575 519 7936 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (7936+d) := moments_add _ _ 7936 256
-    _ = _ := by rw [prefix_519_7936,chunk_519_7936]; rfl
-
-private theorem prefix_519_8448 : moments 1048575 519 8448 = (4254056, 18512596308, 19411844582479516, 109451922091062546298) := by
-  calc
-    _ = moments 1048575 519 8192 + ∑ d ∈ Finset.range 256,momentsAt 1048575 519 (8192+d) := moments_add _ _ 8192 256
-    _ = _ := by rw [prefix_519_8192,chunk_519_8192]; rfl
-
-theorem cofactor_moments : moments 1048575 519 8596 = (4330942, 19167780394, 20098854215524252, 115306422162665254444) := by
-  calc
-    _ = moments 1048575 519 8448 + ∑ d ∈ Finset.range 148,momentsAt 1048575 519 (8448+d) := moments_add _ _ 8448 148
-    _ = _ := by rw [prefix_519_8448,chunk_519_8448]; rfl
 
 end ProximityPrize.SubmissionBinaryLower.B6407H16Moments
 

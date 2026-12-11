@@ -28,7 +28,7 @@ def RemainingLabels : Prop :=
       (∀ z∈S,A≤(Az z).card) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<23000) →
       S.card≤q*6000000000000000000
 
 end ProximityPrize.SubmissionBinaryLower.B6407HardFactorResidual

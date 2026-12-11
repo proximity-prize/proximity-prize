@@ -32,8 +32,8 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
     {s : KerD45Syzygy d.D} (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (level : F.j = 1)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 29111)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 81319)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 31829)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 89241)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
     (unpaid : ¬B6410BetaMarked.Long.AffinePassFor f denDegree true) : False := by
   have e : F.modeledOrder = positiveModeOrder 0 := by
@@ -43,11 +43,11 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
   have gate := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle s G.middle gate
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 29111 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 31829 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 81319 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 89241 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom s p0 G.middle
   let kd := mkKerD45KData s p0 m21
@@ -83,7 +83,7 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
             BetaKernel6410RowMatch.match_pm0 i (Nat.zero_le i) (by omega) hi (by omega) hns
             (by rw [show 0 + (i - 0) = i by omega]; exact h_old)
     · have hge : 647 ≤ i := by omega
-      have hlt_tot : i < 661 := by omega
+      have hlt_tot : i < 667 := by omega
       interval_cases i
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 647 hi 2 (by decide) _ rfl
           (row_bm hq hx c1 (cn0.trans (Int.cast_natCast _).symm) (cn3.trans (Int.cast_natCast _).symm)
@@ -117,6 +117,18 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
           (row_nonneg_int (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 372 (by decide)]; rfl) (B.original_geometry .remainder 1 2).2.2.1)
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 660 hi 15 (by decide) _ rfl
           (row_nonneg_int (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 603 (by decide)]; rfl) (B.original_geometry .remainder 2 5).2.1)
+      · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 661 hi 16 (by decide) _ rfl
+          (row_B_eq_a4m (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 252 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 254 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 255 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 256 (by decide)]; rfl) (by dsimp only [PositivePoint0.nativeInput]; have h := (B.original_geometry .highPole 0 5).2.2.2.2.2.2.2.1; dsimp only [NodeRootTotals.geometry] at h; have hns : nodeShift 0 = 0 := (by decide); rw [hns] at h; linarith only [h.2]))
+      · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 662 hi 17 (by decide) _ rfl
+          (row_B_eq_a4m (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 276 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 278 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 279 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 280 (by decide)]; rfl) (by dsimp only [PositivePoint0.nativeInput]; have h := (B.original_geometry .largeOrder 0 6).2.2.2.2.2.2.2.1; dsimp only [NodeRootTotals.geometry] at h; have hns : nodeShift 0 = 0 := (by decide); rw [hns] at h; linarith only [h.2]))
+      · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 663 hi 18 (by decide) _ rfl
+          (row_nonneg_int (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 617 (by decide)]; rfl) (B.original_geometry .largeOrder 2 5).2.2.2.1)
+      · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 664 hi 19 (by decide) _ rfl
+          (row_nonneg_int (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 635 (by decide)]; rfl) (B.original_geometry .largeOrder 2 6).2.2.2.1)
+      · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 665 hi 20 (by decide) _ rfl
+          (row_B_eq_a4m (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 246 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 248 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 249 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 250 (by decide)]; rfl) (by dsimp only [PositivePoint0.nativeInput]; have h := (B.original_geometry .remainder 0 5).2.2.2.2.2.2.2.1; dsimp only [NodeRootTotals.geometry] at h; have hns : nodeShift 0 = 0 := (by decide); rw [hns] at h; linarith only [h.2]))
+      · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 666 hi 21 (by decide) _ rfl
+          (row_B_eq_a4m (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 264 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 266 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 267 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 268 (by decide)]; rfl) (by dsimp only [PositivePoint0.nativeInput]; have h := (B.original_geometry .remainder 0 6).2.2.2.2.2.2.2.1; dsimp only [NodeRootTotals.geometry] at h; have hns : nodeShift 0 = 0 := (by decide); rw [hns] at h; linarith only [h.2]))
   exact BetaKernel6410.PM0.infeasible x hx hsat
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models

@@ -153,9 +153,9 @@ theorem not_irred_kerD2_coeff1_zero {F0 : ContactPoly K}
   rcases hirr.isUnit_or_isUnit (by rw [← hH0_sq, sq] : F0 = H0 * H0) with hu | hu <;>
     exact absurd (Polynomial.natDegree_eq_zero_of_isUnit hu) (by omega)
 
-private theorem scalar_wYZ1_le_194 {W s : ℕ} (hW : W ≤ 20749511)
+private theorem scalar_wYZ1_le_196 {W s : ℕ} (hW : W ≤ 20748391)
     (F₀ : ContactPoly K) (hD : contactDeriv F₀ = 0) (hdeg : F₀.natDegree ≤ s) (hw : wdeg wY F₀ ≤ W) :
-    wYZ 1 (cLiftZ F₀) ≤ 194 := by
+    wYZ 1 (cLiftZ F₀) ≤ 196 := by
   obtain ⟨f_coord, hF0_eq, _⟩ :=
     (mem_kerD_iff_exists_unique_coords (wY := wY) (W := W) (s := s) (by decide) F₀).mp ⟨hD, hdeg, hw⟩
   let fc : KerDIdx wY W s → K[X] := fun e => Polynomial.C (f_coord e)
@@ -166,14 +166,14 @@ private theorem scalar_wYZ1_le_194 {W s : ℕ} (hW : W ≤ 20749511)
   intro e _
   have grade := B6402Moments.global_grade_le wY W s (by decide) e
   unfold B6402SeedCoordinates.grade at grade
-  have room : W / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20749511 / (wY - 1) ≤ 194)
+  have room : W / (wY - 1) ≤ 196 := (Nat.div_le_div_right hW).trans (by decide : 20748391 / (wY - 1) ≤ 196)
   simp only [fc, Polynomial.natDegree_C, zero_add, one_mul]
   clear * - grade room
   omega
 
 theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 3) (hW : wdeg wY F₀ ≤ 20749511)
+    (hdeg : F₀.natDegree = 3) (hW : wdeg wY F₀ ≤ 20748391)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0) :
     T.card ≤ 5_000_000_016 := by
@@ -196,7 +196,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
   have hlo : (3 + 2 * b) * wY - 3 ≤ W := by
     dsimp only [f3] at hY hdb
     rw [hw] at hweight hY ⊢; rw [hdb] at hY; omega
-  have hb8 : b ≤ 8 := by change W ≤ 20749511 at hW; rw [hw] at hlo; omega
+  have hb8 : b ≤ 8 := by change W ≤ 20748391 at hW; rw [hw] at hlo; omega
   have hdeg3 : f3.natDegree ≤ 16 := by omega
   let Tf3 := T.filter fun P => f3.eval P = 0
   let clean := T.filter fun P => f3.eval P ≠ 0
@@ -215,7 +215,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
       have hirrF : Irreducible F := B6402ScalarLift.irreducible F₀ hirr
       have hDF : F.natDegree = 3 := (cLiftZ_natDegree F₀).trans hdeg
       have hWF : wdeg wY F = W := cLiftZ_wdeg
-      have hZ : wYZ 1 F ≤ 194 := scalar_wYZ1_le_194 hW F₀ hD hdeg.le le_rfl
+      have hZ : wYZ 1 F ≤ 196 := scalar_wYZ1_le_196 hW F₀ hD hdeg.le le_rfl
       let L (i : I) := ∑ e, locC (fc e) *
         kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u (fun _ => 0) 1 i) e.1
       have hL (i : I) : L i ≠ 0 := B6401PointSurplus.localShift_ne_zero _ _ fc (hF ▸ hirrF.ne_zero)
@@ -262,7 +262,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
       rw [← hN] at hsur
       obtain ⟨G, hGne, _, hGdeg, hGW, _, hGZ, hndvd, hGvan, _⟩ :=
         B6401QuotBridge.exists_quotient_contact_interpolant_wtd_any
-          (dy := 1) (d := 3) (D_ZF := 194) (W_F := W)
+          (dy := 1) (d := 3) (D_ZF := 196) (W_F := W)
           (m := t.m) (W := t.weight) (s := t.s) (D_Z' := t.height)
           BinaryIRSProfile.domain (linePow u (fun _ => 0) 1) (by decide) hdeg_t hH_t
           (by simpa using hwidth_t) (B6407HybridP64.linePow_natDegree_le u (fun _ => 0) 1)
@@ -278,7 +278,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
         apply Nat.div_le_div_right
         exact hΦW.trans (Nat.add_le_add_left (Nat.mul_le_mul_left t.s (Nat.sub_le_sub_right hcu _)) _)
       have hHZ : ∀ j a, ((Φ.coeff j).coeff a).natDegree ≤ t.resultantHeight :=
-        degZ_resultant_le F G 3 t.s 194 t.height (natDegree_Z_le_of_wYZ hZ) hGZ
+        degZ_resultant_le F G 3 t.s 196 t.height (natDegree_Z_le_of_wYZ hZ) hGZ
       have hH_le : t.resultantHeight ≤ B6410CubicCase.quotCap := by
         exact_mod_cast (le_max_left (t.resultantHeight : ℚ) _).trans hcap_t
       have hdeg_le : t.degree c.upper ≤ 5_000_000_000 := by
@@ -303,7 +303,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
         have onG : evalContact (evalZContact G z) P = 0 := by
           apply hGvan A
             (by unfold B6410CubicCase.Ticket.weight B6410CubicCase.A A
-                have hpos : 1 ≤ 2 * 1482108 * t.m := Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm_pos)
+                have hpos : 1 ≤ 2 * 1482028 * t.m := Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm_pos)
                 omega)
             z P (hT P hPT).1 (fits u P) (hT P hPT).2.1
           · intro i hi; rw [eval_linePow]; simpa using (Finset.mem_filter.mp hi).2
@@ -324,7 +324,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
 private theorem scalar_of_tilted_cover {d2 dg d1 ds mode : ℕ} {l uq : ℚ}
     (cover : B6410TiltedT3.Covers d2 dg d1 ds mode l uq)
     {u : I → K} {F₀ : ContactPoly K} (model : B6407WeightedQuadratic.Model u (fun _ => 0))
-    (lift : model.F = cLiftZ F₀) (seed : mixed 1 model.F ≤ 196)
+    (lift : model.F = cLiftZ F₀) (seed : mixed 1 model.F ≤ 198)
     (r : I → ℕ) (fz : Finset I) (g : ℚ)
     (lo : l ≤ (model.WF : ℚ) / wY) (hi : (model.WF : ℚ) / wY ≤ uq)
     (gl : (dg : ℚ) ≤ g) (gu : g ≤ B6410TiltedT3.top d2 dg d1 ((model.WF : ℚ) / wY))
@@ -405,7 +405,7 @@ theorem htw_lift_const {W_F d : ℕ} (u : I → K) (fc : KerDIdx wY W_F d → K)
 
 theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 2) (hW : wdeg wY F₀ ≤ 20749511)
+    (hdeg : F₀.natDegree = 2) (hW : wdeg wY F₀ ≤ 20748391)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0) :
     T.card ≤ 1_500_000_000_050 := by
@@ -413,7 +413,7 @@ theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
   let W_F := wdeg wY F₀
   have hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ B6410CertsT1T2.cMax := by
     rw [div_le_iff₀ (by decide : (0 : ℚ) < wY)]
-    have h : (W_F : ℚ) ≤ 20749511 := by exact_mod_cast hW
+    have h : (W_F : ℚ) ≤ 20748391 := by exact_mod_cast hW
     norm_num [wY, B6410CertsT1T2.cMax]; linarith
   by_cases hf1 : F₀.coeff 1 = 0
   · exact False.elim (not_irred_kerD2_coeff1_zero hirr hD hdeg hf1)
@@ -502,8 +502,8 @@ theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
             rw [← B6402SeedCoordinates.coord_sum (by decide : 0 < wY) c i, ← hc, eq,
               B6402SeedCoordinates.coord_sum (by decide : 0 < wY)]
           have sd : F.natDegree = 2 := hdeg_lift.trans hdeg
-          have inputSeed : wYZ 1 F ≤ 194 := scalar_wYZ1_le_194 hW F₀ hD hdeg.le le_rfl
-          have seed : mixed 1 F ≤ 196 := by
+          have inputSeed : wYZ 1 F ≤ 196 := scalar_wYZ1_le_196 hW F₀ hD hdeg.le le_rfl
+          have seed : mixed 1 F ≤ 198 := by
             apply (B6402MixedDegree.at_most_input 1 F).trans
             rw [sd, one_mul]; omega
           have line (i : I) : linePow u (fun _ => 0) 1 i = Polynomial.C (u i) := by simp [linePow]

@@ -32,14 +32,14 @@ theorem j0_native_tax {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     (low : LowRepresentative d) (geom : B6407SmallGateOrdinary.Geometry f)
     (S : KerD45Syzygy d.D) (hP0 : S.P0=0) (middle : d.D.gj 1≠0) :
     let D := d.D
-    27*(J0Ledger.taxDegree D:ℤ) ≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-
+    27*(J0Ledger.taxDegree D:ℤ) ≤ -3964362+25*j0Weight D+42*D.n0+16*D.n1-
       16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D := by
   have budget := low_representative_odd_degree_bound d low geom S hP0 middle
   dsimp only at budget ⊢
-  have maxSlack : (min 20971
+  have maxSlack : (min 22999
       (B6401FactorBound.G_val d.D.W_F d.D.k d.D.Az-
-        ((d.D.Az.filter fun i => d.D.k i=0).card:ℤ)).toNat:ℤ)≤20971 := by
-    exact_mod_cast min_le_left 20971 _
+        ((d.D.Az.filter fun i => d.D.k i=0).card:ℤ)).toNat:ℤ)≤22999 := by
+    exact_mod_cast min_le_left 22999 _
   have ex : (nativeExceptionalTwoSites d.D).card=J0Ledger.exceptionalCount d.D := by
     rw [nativeExceptionalTwoSites_fibre]
     rfl

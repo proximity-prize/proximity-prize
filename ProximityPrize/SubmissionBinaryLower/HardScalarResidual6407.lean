@@ -27,7 +27,7 @@ def RemainingScalar : Prop :=
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 →
     ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤wY) →
       (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,evalContact F₀ P=0) →
-      (∀ P∈S,G_val f.WF f.k (fits u P)<20972) → S.card≤91680
+      (∀ P∈S,G_val f.WF f.k (fits u P)<23000) → S.card≤91680
 
 def RemainingScalarOnAt (cap : ℕ) (accept : (I → K) → K[X] → Prop) : Prop :=
   ∀ (u : I → K) (F₀ : ContactPoly K) (f : Model u (fun _=>0) 1),
@@ -35,7 +35,7 @@ def RemainingScalarOnAt (cap : ℕ) (accept : (I → K) → K[X] → Prop) : Pro
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 →
     ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤wY) →
       (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,evalContact F₀ P=0) →
-      (∀ P∈S,G_val f.WF f.k (fits u P)<20972) → (∀ P∈S,accept u P) → S.card≤cap
+      (∀ P∈S,G_val f.WF f.k (fits u P)<23000) → (∀ P∈S,accept u P) → S.card≤cap
 
 abbrev RemainingScalarOn (accept : (I → K) → K[X] → Prop) : Prop :=
   RemainingScalarOnAt 91680 accept

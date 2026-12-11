@@ -98,7 +98,7 @@ private noncomputable def fourthSupport (A : NativeAlphaData s p q R T)
     ((terminalSupport (ext (terminalCost s p q r))∪terminalSupport (ext (planeMap (A.secondG B))))∪alphaThreeSites D)
 
 private noncomputable def fourthBlock (data : A.TerminalData B r) (z : L) : ℕ :=
-  if 0<terminalExcess A B z then (terminalContactOrder data z).toNat/4 else 0
+  if 0<terminalExcess A B z then (terminalContactOrder data z).toNat/4 else (terminalInactiveOrder data z).toNat/4
 
 private theorem fourth_S_cast (n3 n1 n0 : ℕ) (deg : ℤ)
     (h : 4*(n3:ℤ)-2*(n1:ℤ)-3*(n0:ℤ)≤deg) :
@@ -114,9 +114,9 @@ private theorem native_fourth_combined_cap (data : A.TerminalData B r)
     (cap : ∀ i,D.k i≤3) (localRows : TerminalFourthPlaceRows data) :
     let sites := fourthSupport A B r ∪ orderOneSites D
     let mass : ℤ := ((∑ z∈sites, 4*fourthBlock data z : ℕ) : ℤ)
-    4*((ratModel (ext (A.terminalV B))).denom.natDegree:ℚ)-(mass:ℚ)≤
-      7*(spatialDegree (A.terminalD B):ℚ)-(spatialDegree (planeMap (A.secondG B)):ℚ)-
-      2*(spatialDegree (terminalCost s p q r):ℚ)+12*((D.n0+D.n1:ℕ):ℚ)-2*(D.n1:ℚ)-10*(D.n3:ℚ) := by
+    8*((ratModel (ext (A.terminalV B))).denom.natDegree:ℚ)-2*(mass:ℚ)≤
+      12*(spatialDegree (A.terminalD B):ℚ)-2*(spatialDegree (planeMap (A.secondG B)):ℚ)-
+      3*(spatialDegree (terminalCost s p q r):ℚ)+19*((D.n0+D.n1:ℕ):ℚ)-4*(D.n1:ℚ)-23*(D.n3:ℚ) := by
   let v := ext (A.terminalV B)
   let u := ext (A.terminalD B)
   let c := ext (terminalCost s p q r)
@@ -138,8 +138,8 @@ private theorem native_fourth_combined_cap (data : A.TerminalData B r)
   have one := sum_one_credit D sites so
   have tri := sum_three_credit D cap sites st
   have row (z : L) (_ : z∈sites) :
-      4*max 0 (-ord z v)-((4*fourthBlock data z:ℕ):ℤ)≤
-        7*ord z u-ord z g-2*ord z c+12*squarePolarAllowance D z-2*orderOneCredit D z-10*alphaThreeCredit D z :=
+      8*max 0 (-ord z v)-((8*fourthBlock data z:ℕ):ℤ)≤
+        12*ord z u-2*ord z g-3*ord z c+19*squarePolarAllowance D z-4*orderOneCredit D z-23*alphaThreeCredit D z :=
     localRows.combined z
   have hsum := Finset.sum_le_sum row
   simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,←Nat.cast_sum,
@@ -150,10 +150,14 @@ private theorem native_fourth_combined_cap (data : A.TerminalData B r)
   rw [show u=ext (A.terminalD B) by rfl,spatialDegree_extend _ _ data.den_ne,
     show g=ext (planeMap (A.secondG B)) by rfl,spatialDegree_extend _ _ (nz _ data.secondG_ne),
     show c=ext (terminalCost s p q r) by rfl,spatialDegree_extend _ _ cn] at hsum
-  have hint : 4*((ratModel v).denom.natDegree:ℤ)-((∑ z∈sites,4*fourthBlock data z:ℕ):ℤ)≤
-      7*spatialDegree (A.terminalD B)-spatialDegree (planeMap (A.secondG B))-
-      2*spatialDegree (terminalCost s p q r)+12*l-2*(D.n1:ℤ)-10*(D.n3:ℤ) := by
-    rw [←Finset.mul_sum]
+  have hint : 8*((ratModel v).denom.natDegree:ℤ)-2*((∑ z∈sites,4*fourthBlock data z:ℕ):ℤ)≤
+      12*spatialDegree (A.terminalD B)-2*spatialDegree (planeMap (A.secondG B))-
+      3*spatialDegree (terminalCost s p q r)+19*l-4*(D.n1:ℤ)-23*(D.n3:ℤ) := by
+    have hmul : (∑ z∈sites, 8*fourthBlock data z) = 2 * ∑ z∈sites, 4*fourthBlock data z := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun z _ => by ring)
+    rw [hmul] at hsum
+    push_cast at hsum
     dsimp only [l]
     linarith only [hsum,low]
   have hq := Int.cast_le (R:=ℚ).mpr hint
@@ -228,9 +232,9 @@ theorem native_terminal_easy_fourth (data : A.TerminalData B r)
   have hclr := native_fourth_cleared_cap data
   have budget : spatialDegree w≤mass := by
     apply rows.easy_fourth_degree_budget box ((ratModel v).denom.natDegree:ℤ) (spatialDegree w) mass b₁ b₂
-    · change 4*(((ratModel v).denom.natDegree:ℤ):ℚ)-(mass:ℚ)≤
-        7*(spatialDegree (A.terminalD B):ℚ)-(spatialDegree (planeMap (A.secondG B)):ℚ)-
-        2*(spatialDegree (terminalCost s p q r):ℚ)+12*(((D.n0+D.n1:ℕ):ℤ):ℚ)-2*(D.n1:ℚ)-10*(D.n3:ℚ)
+    · change 8*(((ratModel v).denom.natDegree:ℤ):ℚ)-2*(mass:ℚ)≤
+        12*(spatialDegree (A.terminalD B):ℚ)-2*(spatialDegree (planeMap (A.secondG B)):ℚ)-
+        3*(spatialDegree (terminalCost s p q r):ℚ)+19*(((D.n0+D.n1:ℕ):ℤ):ℚ)-4*(D.n1:ℚ)-23*(D.n3:ℚ)
       dsimp only [v, mass, block, sites]
       simpa only [Int.cast_natCast] using hcomb
     · change (spatialDegree w:ℚ)≤(spatialDegree (A.terminalV B):ℚ)+
@@ -252,8 +256,22 @@ theorem native_terminal_easy_fourth (data : A.TerminalData B r)
     · dsimp only
       rw [ite_eq_right e,zero_pow (by decide : (4:ℕ)≠0),sub_zero]
       change w=0 ∨ ((4*fourthBlock data z:ℕ):ℤ)≤ord z w
-      rw [fourthBlock,ite_eq_right e,Nat.mul_zero,Nat.cast_zero]
-      exact Or.inr (wReg z)
+      rw [fourthBlock,ite_eq_right e]
+      have hordW : ord z w = terminalInactiveOrder data z := by
+        have vn : ext (A.terminalV B) ≠ 0 := lift _ data.terminalV_ne
+        have sn : ext data.S ≠ 0 := lift _ data.S_ne
+        have yn : ext (A.terminalY B) ≠ 0 := lift _ (A.terminalY_ne B)
+        change ord z (ext (A.terminalV B)*ext data.S*ext (A.terminalY B)*(ι clear)^4) = _
+        rw [ord_mul z (mul_ne_zero (mul_ne_zero vn sn) yn) (pow_ne_zero 4 cin),
+            ord_mul z (mul_ne_zero vn sn) yn, ord_mul z vn sn, ord_pow z cin,
+            terminalFourthDenominator_ord]
+        unfold terminalInactiveOrder; ring
+      have b := Nat.div_mul_le_self (terminalInactiveOrder data z).toNat 4
+      have c : ((4*((terminalInactiveOrder data z).toNat/4):ℕ):ℤ)≤(((terminalInactiveOrder data z).toNat:ℕ):ℤ) := by
+        exact_mod_cast (by simpa only [mul_comm] using b)
+      have hw0 := wReg z
+      rw [hordW] at hw0 ⊢
+      exact Or.inr (c.trans (by omega))
   obtain ⟨C₄,eq⟩ := terminal_fourth_of_clearing (F:=L) (v*f*y) w approx clear clearN rfl wReg qReg
     sites (fun z => 0<terminalExcess A B z) block agree budget
   exact ⟨C₄,eq.symm⟩

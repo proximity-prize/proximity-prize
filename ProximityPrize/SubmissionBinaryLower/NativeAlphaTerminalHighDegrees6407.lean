@@ -132,7 +132,7 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
     (b degree mass : ℤ)
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
-    (combinedCap : 4*(b:ℚ)-(mass:ℚ)≤7*(d:ℚ)-(g:ℚ)-2*(cost:ℚ)+12*x 3-2*x 5-10*x 6)
+    (combinedCap : 8*(b:ℚ)-2*(mass:ℚ)≤12*(d:ℚ)-2*(g:ℚ)-3*(cost:ℚ)+19*x 3-4*x 5-23*x 6)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3) :
     degree≤mass := by
   by_contra! bad

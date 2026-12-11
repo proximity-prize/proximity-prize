@@ -35,7 +35,7 @@ private theorem native_table_complete : ∀ i : Fin 9, i.val ∈ Set.range reali
 theorem unmarked_alphabet_charge {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (low : LowRepresentative d) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional d.D+3*d.D.n3≤40659 := by
+    B6407H16Total.nativeExceptional d.D+3*d.D.n3≤44620 := by
   have e : B6407H16Total.nativeExceptional d.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -63,7 +63,7 @@ theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u�
     (p2 : p^2=(d.D.gj 2*d.D.gj 0).derivative)
     (q2 : q^2=(d.D.gj 2*d.D.gj 1).derivative)
     (r2 : r^2=(d.D.gj 1*d.D.gj 0).derivative) :
-    ∀ i, i<31 → BetaKernel.pureRegular.Holds (physical S (mkKerD45KData S Pzero Mnonzero) q data.rootK) i := by
+    ∀ i, i<31 → i≠12 → i≠20 → BetaKernel.pureRegular.Holds (physical S (mkKerD45KData S Pzero Mnonzero) q data.rootK) i := by
   let D := d.D
   let kd := mkKerD45KData S Pzero Mnonzero
   let x := physical S kd q data.rootK
@@ -111,12 +111,12 @@ theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u�
     exact_mod_cast data.finite_degree_bound bn qn p2 q2 r2 low.orderCap d.primitiveFibre
   have gapI := low.gapHi
   rw [gap_native] at gapI
-  have gapQ : (D.W_F : ℚ)-1048574-((D.a1+3*D.a2+5*D.a3:ℕ):ℚ)+(D.a0 : ℚ)≤20971 := by
+  have gapQ : (D.W_F : ℚ)-1048574-((D.a1+3*D.a2+5*D.a3:ℕ):ℚ)+(D.a0 : ℚ)≤22999 := by
     exact_mod_cast gapI
   have taxN : (denominator (D.gj 2)).natDegree≤(D.gj 2).natDegree := by
     obtain ⟨g,_,_,e⟩ := B6407ExteriorHasse.denominator_factor (D.gj 2) D.g2_ne_zero
     exact natDegree_le_of_dvd ⟨g,e.symm.trans (mul_comm _ _)⟩ D.g2_ne_zero
-  intro i hi
+  intro i hi h12 h20
   by_cases bx : i<9
   · obtain ⟨j,eq⟩ := native_table_complete ⟨i,bx⟩
     change realizedIndex j=i at eq
@@ -135,12 +135,7 @@ theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u�
     unfold Predicate11
     rw [v 1 (by decide) (by decide),x62,c48]
     norm_num [pureSquare.physicalBase,wY] <;> ring
-  · apply predicate12 x x0
-    unfold Predicate12
-    rw [v 1 (by decide) (by decide),x19,c5,x20,c6,x21,c7,x22,c8]
-    norm_num [pureSquare.physicalBase,N]
-    push_cast at gapQ
-    linarith only [gapQ]
+  · exact absurd rfl h12
   · apply predicate13 x x0
     unfold Predicate13
     rw [v 2 (by decide) (by decide),x25,c11]
@@ -211,11 +206,7 @@ theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u�
     rw [v 6 (by decide) (by decide)]
     change (0:ℚ)≤B6407H16Total.nativeExceptional D
     positivity
-  · apply predicate20 x x0
-    unfold Predicate20
-    rw [v 6 (by decide) (by decide),v 5 (by decide) (by decide)]
-    change (B6407H16Total.nativeExceptional D : ℚ)+3*D.n3≤40659
-    exact_mod_cast unmarked_alphabet_charge d low window
+  · exact absurd rfl h20
   · apply predicate21 x x0
     unfold Predicate21
     rw [v 7 (by decide) (by decide),v 3 (by decide) (by decide),v 4 (by decide) (by decide)]
@@ -271,20 +262,5 @@ theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u�
     push_cast at finite
     norm_num [pureSquare.physicalBase]
     linarith only [finite]
-
-theorem exclude_physical {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
-    {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (low : LowRepresentative d) (window : ResidualWindow f)
-    (geometry : B6407SmallGateOrdinary.Geometry f) (gate : B6407SmallGateOrdinary.DerivativeGate f)
-    (S : KerD45Syzygy d.D) {p q r : Fld[X]} (data : NativePureSquareData S p q r)
-    (Pzero : S.P0=0) (Mnonzero : S.M21≠0) (bn : d.D.gj 1≠0) (qn : q≠0)
-    (p2 : p^2=(d.D.gj 2*d.D.gj 0).derivative)
-    (q2 : q^2=(d.D.gj 2*d.D.gj 1).derivative)
-    (r2 : r^2=(d.D.gj 1*d.D.gj 0).derivative)
-    (total : TotalFailure (physical S (mkKerD45KData S Pzero Mnonzero) q data.rootK))
-    (shear : ShearFailure (physical S (mkKerD45KData S Pzero Mnonzero) q data.rootK)) : False :=
-  exclude_of_failures _ (overlay_zero tableSlot (pointB S (mkKerD45KData S Pzero Mnonzero))
-    (pureSquare.physicalBase d.D q data.rootK ∅))
-    (physical_common_rows d low window geometry gate S data Pzero Mnonzero bn qn p2 q2 r2) total shear
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.pureRegular

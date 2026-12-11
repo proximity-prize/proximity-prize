@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.FlatWronskian6411Lemma
 import ProximityPrize.SubmissionBinaryLower.BetaKernelFlatWronskianRows
 import ProximityPrize.SubmissionBinaryLower.BetaKernelNonzeroSquarePhysical
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6407
@@ -39,7 +40,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : LowRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -81,8 +82,8 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<433533 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<433533 at width6410
+  have widthI : t+2*l<433453 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<433453 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -107,20 +108,58 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
   have ⟨phi0,_⟩ := native_flat_wronskian_pole_budget_tight s bn p q r qn p2 q2 r2 On qFlat productFlat R T norm low.orderCap
   have comb : 2097152+φ+2*(D.n3:ℤ)≤2*e+2*k+8*l :=
     native_flat_wronskian_combined_budget s p0 bn p q r qn p2 q2 r2 On qFlat productFlat R T Tn norm low.orderCap width
-  have ⟨Rn,Rlo⟩ := native_R_degree_lower s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
+  have ⟨Rn,RloNoA⟩ := native_R_degree_lower_no_a s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
   have poleComp := native_polar_degree_comparison s p q r p2 q2 r2 R T Rn norm
   have polarity : PolarLower x := by
     have h := le_max_iff.mp poleComp
     change 2*((D.gj 2).natDegree:ℤ)+4*spatialDegree R≤k ∨
       2*((D.gj 2).natDegree:ℤ)+4*spatialDegree R≤e at h
-    change 2097152≤4*spatialDegree R+4*k+2*((D.gj 2).natDegree:ℤ)+12*l at Rlo
-    rcases h with h|h
+    have hq_up : 2*(q.natDegree:ℤ) ≤ ((D.gj 2).natDegree:ℤ)+((D.gj 1).natDegree:ℤ)-1 := by
+      have hq2 := congrArg Polynomial.natDegree q2
+      rw [Polynomial.natDegree_pow] at hq2
+      have hmul : (D.gj 2*D.gj 1).natDegree ≤ (D.gj 2).natDegree+(D.gj 1).natDegree := Polynomial.natDegree_mul_le
+      have hder : (D.gj 2*D.gj 1).derivative.natDegree ≤ (D.gj 2*D.gj 1).natDegree - 1 := Polynomial.natDegree_derivative_le _
+      have hpos : 1 ≤ (D.gj 2*D.gj 1).natDegree := by
+        by_contra! h0
+        have hd0 : (D.gj 2 * D.gj 1).natDegree = 0 := by clear * - h0; omega
+        have hzero : (D.gj 2*D.gj 1).derivative = 0 := by
+          rw [Polynomial.eq_C_of_natDegree_eq_zero hd0, Polynomial.derivative_C]
+        rw [hzero] at q2
+        exact qn (sq_eq_zero_iff.mp q2)
+      have hq_nat : 2 * q.natDegree ≤ (D.gj 2).natDegree + (D.gj 1).natDegree - 1 := by
+        clear * - hq2 hmul hder hpos; omega
+      have hpos2 : 1 ≤ (D.gj 2).natDegree + (D.gj 1).natDegree := by clear * - hmul hpos; omega
+      have hqZ : ((2 * q.natDegree : ℕ) : ℤ) ≤ (((D.gj 2).natDegree + (D.gj 1).natDegree - 1 : ℕ) : ℤ) := by
+        exact_mod_cast hq_nat
+      push_cast [Nat.cast_sub hpos2] at hqZ
+      exact hqZ
+    have hd1_up : ((D.gj 1).natDegree:ℤ) ≤ (D.W_F:ℤ)-3*(wY:ℤ) := by
+      have h1 := D.natDegree_gj_le 1
+      have hwf := D.hWF_lo
+      change (D.gj 1).natDegree ≤ D.W_F + 1 - 3 * 1048575 - 1 at h1
+      change 5 * 1048575 ≤ D.W_F + 1 at hwf
+      have hnat : (D.gj 1).natDegree + 3 * 1048575 ≤ D.W_F := by clear * - h1 hwf; omega
+      have hZ : (((D.gj 1).natDegree + 3 * 1048575 : ℕ) : ℤ) ≤ (D.W_F : ℤ) := by exact_mod_cast hnat
+      push_cast at hZ
+      change ((D.gj 1).natDegree : ℤ) ≤ (D.W_F : ℤ) - 3 * (1048575 : ℤ)
+      linarith only [hZ]
+    have hdisj := B6411FlatWronskian.flat_wronskian_sharpened_disj t l k e φ
+      ((D.gj 2).natDegree:ℤ) ((D.gj 1).natDegree:ℤ) (q.natDegree:ℤ) (spatialDegree R) (D.W_F:ℤ) (wY:ℤ)
+      w rfl (by change (q.natDegree:ℤ)=1048576+φ; exact qdeg) hq_up hd1_up
+      (by change 524288≤spatialDegree R+k+3*l; exact RloNoA) h
+    rcases hdisj with h1|h2
     · left
-      change (2097152:ℚ)-4*k-12*l≤k
-      exact_mod_cast (show (2097152:ℤ)-4*k-12*l≤k by omega)
+      unfold Predicate15
+      have hq1 := Int.cast_le (R:=ℚ).mpr h1
+      push_cast at hq1
+      change (((2097158:ℚ)+((-(2:ℚ))*(t:ℚ))+((-(12:ℚ))*(l:ℚ))+((-(5:ℚ))*(k:ℚ))+((4:ℚ)*(φ:ℚ)))≤(0:ℚ))
+      linarith only [hq1]
     · right
-      change (2097152:ℚ)-4*k-12*l≤e
-      exact_mod_cast (show (2097152:ℤ)-4*k-12*l≤e by omega)
+      unfold Predicate16
+      have hq2 := Int.cast_le (R:=ℚ).mpr h2
+      push_cast at hq2
+      change (((2097158:ℚ)+((-(2:ℚ))*(t:ℚ))+((-(12:ℚ))*(l:ℚ))+((-(4:ℚ))*(k:ℚ))+((-(1:ℚ))*(e:ℚ))+((4:ℚ)*(φ:ℚ)))≤(0:ℚ))
+      linarith only [hq2]
   have rcap : (r.natDegree:ℤ)≤t+3*wY-1 := by
     have t0 : 0≤t := by unfold t; omega
     by_cases hz : r=0
@@ -151,16 +190,21 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤40659
-      exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
+    · unfold Predicate3
+      have hchQ : (B6407H16Total.nativeExceptional D : ℚ) + 3 * (D.n3 : ℚ) ≤ 44620 := by
+        exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
+      change (((-(44620 : ℚ)) + ((3 : ℚ) * (D.n3 : ℚ)) + ((1 : ℚ) * (B6407H16Total.nativeExceptional D : ℚ))) ≤ (0 : ℚ))
+      linarith only [hchQ]
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
       push_cast
       ring
     · change (l:ℚ)=(D.n0:ℚ)+D.n1
       simp [l]
-    · change (t:ℚ)+2*(l:ℚ)<433533
-      exact_mod_cast widthI
+    · unfold Predicate6
+      have hwiQ : (t : ℚ) + 2 * (l : ℚ) < 433453 := by exact_mod_cast widthI
+      change (((-(433453 : ℚ)) + ((1 : ℚ) * (t : ℚ)) + ((2 : ℚ) * (l : ℚ))) < (0 : ℚ))
+      linarith only [hwiQ]
     · change (0:ℚ)≤(ε:ℚ)
       exact_mod_cast (le_max_left (0:ℤ) (spatialDegree (planeValue s)-wY))
     · change (0:ℚ)≤(φ:ℚ)

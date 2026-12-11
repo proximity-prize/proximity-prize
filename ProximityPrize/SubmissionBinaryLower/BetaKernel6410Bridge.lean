@@ -128,11 +128,11 @@ private theorem card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
 theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5540540) (n3 : (three f).card ≤ 13553)
-    (nFinite : (finiteOnes f marks).card ≤ 81319)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5540540) (n3 : (three f).card ≤ 14873)
+    (nFinite : (finiteOnes f marks).card ≤ 89241)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 20972)
+    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 23000)
     (surplus : NativeSurplus f den marks) :
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
@@ -144,7 +144,7 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
     slopeCap ordinateCap (auxSeed q) H (by decide) hT (by decide) le_rfl wf surplus
   have qw : weightedSupportDegree Q wY ≤ priceWeight := cleaned_weight hi n3 nFinite weight
   have zc (j a : ℕ) : ((Q.coeff j).coeff a).natDegree ≤ priceSeed q :=
-    (zcap j a).trans (height_budget q H ht)
+    (zcap j a).trans (height_budget q H (ht.trans (by omega)))
   have van (z : K) (hz : z∈S) (he : z∉E) : BCHKSSubstitutionVanish.triEval Q z (P z)=0 := by
     obtain ⟨d⟩ := native z hz
     have pd : (P z).natDegree ≤ wY := d.message ▸ d.D.hPdeg
@@ -154,7 +154,7 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
       exact d.D.hFvan
     have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
       rw [B6407HybridP64.eval_linePow,←d.fitSet,d.fullFits,d.message,d.received]
-    have many : 1482108 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
+    have many : 1482028 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
     exact root z he (P z) (Az z) pd onF fit (fit_load (marks:=marks) d many)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
@@ -184,17 +184,17 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
 theorem payment_or_affine_failure {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5540540) (n3 : (three f).card ≤ 13553)
-    (nFinite : (finiteOnes f marks).card ≤ 81319)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5540540) (n3 : (three f).card ≤ 14873)
+    (nFinite : (finiteOnes f marks).card ≤ 89241)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 20972) :
+    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 23000) :
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
       ¬AffinePassFor f den.natDegree marks := by
   by_cases pass : AffinePassFor f den.natDegree marks
   · have ht : mixed q f.F ≤ 106*q := by have := window.height; omega
     exact Or.inl (payment_of_native_surplus hq f window den red cap hi n3 nFinite S P Az native gap
-      (surplus_of_affine hq f window.lower ht cap den red pass))
+      (surplus_of_affine hq f window.lower (ht.trans (by omega)) cap den red pass))
   · exact Or.inr pass
 
 end ProximityPrize.SubmissionBinaryLower.B6410BetaMarked.Long
@@ -218,7 +218,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 private theorem match_base :
-    allMatch BetaKernel.pureRegular.rows baseRows [20] id = true := by
+    allMatch BetaKernel.pureRegular.rows baseRows [12, 20] id = true := by
   decide +kernel
 
 private theorem totalFail_of_encoded {x : ℕ→ℚ} (hx : x 0 = 1) {WF n₀ n₁ n₃ E : ℤ}
@@ -232,10 +232,10 @@ private theorem totalFail_of_encoded {x : ℕ→ℚ} (hx : x 0 = 1) {WF n₀ n�
   simp only [Row.Holds, totRow0, totRow1, totRow2, totRow3, totRow4, totRow5,
     eval, List.map, List.sum, hx, a, b, c, d, e] at h0 h1 h2 h3 h4 h5
   refine ⟨?_,?_,?_⟩
-  · have hq1 : (0:ℚ) ≤ ((210447319 - 160 * (n₀ + n₁ + E) + 1940 * n₃ : ℤ) : ℚ) := by
+  · have hq1 : (0:ℚ) ≤ ((179266549 - 400 * (n₀ + n₁ + E) + 8000 * n₃ : ℤ) : ℚ) := by
       push_cast; norm_num at h0; linarith only [h0]
     exact_mod_cast hq1
-  · have hq2 : (0:ℚ) ≤ ((215690194 - WF - 160 * (n₀ + n₁ + E) + 1940 * n₃ : ℤ) : ℚ) := by
+  · have hq2 : (0:ℚ) ≤ ((184509424 - WF - 400 * (n₀ + n₁ + E) + 8000 * n₃ : ℤ) : ℚ) := by
       push_cast; norm_num at h1; linarith only [h1]
     exact_mod_cast hq2
   · intro q hq upper
@@ -250,23 +250,40 @@ private theorem shearFail_of_long (q : ℕ) (hq : q = 1 ∨ q = 2) {x : ℕ → 
     (ht : x 8 = t) (hn0 : x 3 = n₀) (hn1 : x 4 = n₁) (hn3 : x 5 = n₃)
     (hE : x 6 = E) (htau : x 2 = tau)
     (ht0 : 0 ≤ t) (hn00 : 0 ≤ n₀) (hn10 : 0 ≤ n₁) (hn30 : 0 ≤ n₃) (hE0 : 0 ≤ E) (htau0 : 0 ≤ tau)
-    (hch : E + 3 * n₃ ≤ 40659) (hder : 3 * t + 4 * (n₀ + n₁) ≤ 1048575)
-    (hwcap : t ≤ 275668 + 2 * n₃) (htau_le : tau ≤ t)
+    (hch : E + 3 * n₃ ≤ 44620) (hder : 3 * t + 4 * (n₀ + n₁) ≤ 1048575)
+    (hwcap : t ≤ 277696 + 2 * n₃) (htau_le : tau ≤ t)
     (hfail : ¬B6410BetaMarked.Long.AffinePass q t n₀ n₁ n₃ E 0 tau) :
     ShearFail6410 x := by
-  have hi := B6410BetaMarked.Long.conservative_of_failure_pure q hq
-    ht0 hn00 hn10 hn30 hE0 htau0 hch hder hwcap htau_le hfail
-  have hq' : ((-250505236818 + 1000000 * t + 2028124 * n₀ + 1013993 * n₁ - 1058692 * n₃ + 49 * E - 144290 * tau : ℤ) : ℚ) ≤ 0 := by
-    exact_mod_cast hi
-  push_cast at hq'
-  simp only [ShearFail6410, Row.Holds, shearRow, eval, List.map, List.sum, hx, ht, hn0, hn1, hn3, hE, htau]
-  norm_num
-  linarith only [hq']
+  rcases B6410BetaMarked.Long.conservative_of_failure_pure q hq
+    ht0 hn00 hn10 hn30 hE0 htau0 hch hder hwcap htau_le hfail with hS | hC | hi
+  · right; left
+    unfold B6410BetaMarked.Long.affineWeight at hS
+    have hqS : ((2188624500 - 5000 * n₀ - 5000 * n₁ - 5000 * E - 6200 * tau : ℤ) : ℚ) ≤ 0 := by
+      exact_mod_cast (by omega : 2188624500 - 5000 * n₀ - 5000 * n₁ - 5000 * E - 6200 * tau ≤ 0)
+    push_cast at hqS
+    simp only [Row.Holds, shearRoomS, eval, List.map, List.sum, hx, hn0, hn1, hE, htau]
+    norm_num
+    linarith only [hqS]
+  · right; right
+    unfold B6410BetaMarked.Long.affineWeight at hC
+    have hqC : ((2188624501 - t - 5000 * n₀ - 5000 * n₁ - 5000 * E - 6199 * tau : ℤ) : ℚ) ≤ 0 := by
+      exact_mod_cast (by omega : 2188624501 - t - 5000 * n₀ - 5000 * n₁ - 5000 * E - 6199 * tau ≤ 0)
+    push_cast at hqC
+    simp only [Row.Holds, shearRoomC, eval, List.map, List.sum, hx, ht, hn0, hn1, hE, htau]
+    norm_num
+    linarith only [hqC]
+  · left
+    have hq' : ((-250639921530 + 1000000 * t + 2028101 * n₀ + 1013974 * n₁ - 1058704 * n₃ + 33 * E - 144269 * tau : ℤ) : ℚ) ≤ 0 := by
+      exact_mod_cast hi
+    push_cast at hq'
+    simp only [Row.Holds, shearRow, eval, List.map, List.sum, hx, ht, hn0, hn1, hn3, hE, htau]
+    norm_num
+    linarith only [hq']
 
 private theorem unmarked_alphabet_charge_6410 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (low : LowRepresentative d) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional d.D + 3 * d.D.n3 ≤ 40659 := by
+    B6407H16Total.nativeExceptional d.D + 3 * d.D.n3 ≤ 44620 := by
   have e : B6407H16Total.nativeExceptional d.D = (B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -294,7 +311,7 @@ theorem pure_regular_payment_6410 {u₀ u₁ : I→K} {seed : ℕ} (hq : seed=1 
     (gates : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 20972)
+    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 23000)
     {z : K} (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree = den.natDegree)
@@ -304,11 +321,11 @@ theorem pure_regular_payment_6410 {u₀ u₁ : I→K} {seed : ℕ} (hq : seed=1 
     FamilyPayment u₀ u₁ seed S P Az (5000000000000000000*seed-500000000*seed-escapeReserve seed-denominatorReserve seed) := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   have hi : f.WF ≤ 5540540 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card ≤ 13553 := by
-    change count f.k 3 ≤ 13553
+  have n3 : (three f).card ≤ 14873 := by
+    change count f.k 3 ≤ 14873
     rw [← (same_counts d cap).2.2.2]
     exact low.n3Cap
-  have nF : (B6407BetaMarked.finiteOnes f false).card ≤ 81319 := by
+  have nF : (B6407BetaMarked.finiteOnes f false).card ≤ 89241 := by
     simp [B6407BetaMarked.finiteOnes]
   rcases B6410BetaMarked.Long.payment_or_affine_failure (marks:=false) hq f window den red
       cap hi n3 nF S P Az native gap with paid | shearUnpaid
@@ -341,22 +358,40 @@ theorem pure_regular_payment_6410 {u₀ u₁ : I→K} {seed : ℕ} (hq : seed=1 
         simp [B6407BetaMarked.finiteOnes]
       rw [hcard0]
       exact hp
-    have hcharge : B6407H16Total.nativeExceptional d.D + 3 * d.D.n3 ≤ 40659 :=
+    have hcharge : B6407H16Total.nativeExceptional d.D + 3 * d.D.n3 ≤ 44620 :=
       unmarked_alphabet_charge_6410 d low window
     have hcommon := physical_common_rows d low window gates derivativeGate s data p0 m21 bn qn p2 q2 r2
     have hbase : Satisfies baseRows x := by
       intro i hi
       by_cases h20 : i = 20
       · subst h20
-        have hq20 : (B6407H16Total.nativeExceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 40659 := by
+        have hq20 : (B6407H16Total.nativeExceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 44620 := by
           exact_mod_cast hcharge
-        change ((([(0, (-40659 : ℤ)), (5, 3), (6, 1)] : LinearForm).map fun (i, c) => (c : ℚ) * x i).sum) ≤ 0
+        change ((([(0, (-44620 : ℤ)), (5, 3), (6, 1)] : LinearForm).map fun (i, c) => (c : ℚ) * x i).sum) ≤ 0
         simp only [List.map, List.sum_cons, List.sum_nil, hx, e, exc]
         push_cast
         linarith only [hq20]
-      · have hns : ([20] : List ℕ).contains i = false := by
-          simp [h20]
-        exact BetaKernel6410Bridge.holds_of_allMatch BetaKernel.pureRegular.rows baseRows [20] id match_base i hi hns (hcommon i hi)
+      · by_cases h12 : i = 12
+        · subst h12
+          have gapI := low.gapHi
+          rw [gap_native] at gapI
+          have gapQ : (d.D.W_F : ℚ) - 1048574 - ((d.D.a1 + 3 * d.D.a2 + 5 * d.D.a3 : ℕ) : ℚ) + (d.D.a0 : ℚ) ≤ 22999 := by
+            exact_mod_cast gapI
+          have zc (k : Fin 49) : x (tableSlot k) = pointB s kd k := withTableB_coord s kd _ k
+          have hc := coordinatesB s kd
+          dsimp only at hc
+          rcases hc with ⟨_,_,_,_,_,c5,c6,c7,c8,_,_,_,_,_,_,_,_,_,_,_,_,_⟩
+          have x19 : x 19 = (d.D.a0 : ℚ) / (N : ℚ) := (zc 5).trans c5
+          have x20 : x 20 = (d.D.a1 : ℚ) / (N : ℚ) := (zc 6).trans c6
+          have x21 : x 21 = (d.D.a2 : ℚ) / (N : ℚ) := (zc 7).trans c7
+          have x22 : x 22 = (d.D.a3 : ℚ) / (N : ℚ) := (zc 8).trans c8
+          change ((([(0, (-1071573 : ℤ)), (1, 1), (19, 2097152), (20, -2097152), (21, -6291456), (22, -10485760)] : LinearForm).map fun (i, c) => (c : ℚ) * x i).sum) ≤ 0
+          simp only [List.map, List.sum_cons, List.sum_nil, hx, a, x19, x20, x21, x22, show N = 2097152 from rfl]
+          push_cast at gapQ ⊢
+          linarith only [gapQ]
+        · have hns : ([12, 20] : List ℕ).contains i = false := by
+            simp [h12, h20]
+          exact BetaKernel6410Bridge.holds_of_allMatch BetaKernel.pureRegular.rows baseRows [12, 20] id match_base i hi hns (hcommon i hi h12 h20)
     have htau_le : (den.natDegree : ℤ) ≤ (f.WF : ℤ) - 5242874 := by
       have h16 : ((([(0, (5242874 : ℤ)), (1, -1), (2, 1)] : LinearForm).map fun (i, c) => (c : ℚ) * x i).sum) ≤ 0 :=
         hbase 16 (by decide)
@@ -364,14 +399,14 @@ theorem pure_regular_payment_6410 {u₀ u₁ : I→K} {seed : ℕ} (hq : seed=1 
       have hq16 : ((den.natDegree : ℤ) : ℚ) ≤ (((f.WF : ℤ) - 5242874 : ℤ) : ℚ) := by
         push_cast at h16 ⊢; linarith only [h16]
       exact_mod_cast hq16
-    have hch : (B6407H16Total.exceptionalCount f : ℤ) + 3 * (count f.k 3 : ℤ) ≤ 40659 := by
+    have hch : (B6407H16Total.exceptionalCount f : ℤ) + 3 * (count f.k 3 : ℤ) ≤ 44620 := by
       rw [excEq, ← n₃]
       exact_mod_cast hcharge
     have hder : 3 * ((f.WF : ℤ) - 5242874) + 4 * ((count f.k 0 : ℤ) + (count f.k 1 : ℤ)) ≤ 1048575 := by
       have hdg : 3 * (f.WF - 5242874) + 4 * (count f.k 0 + count f.k 1) < 1048576 := derivativeGate
       have hwlo := window.lower
       omega
-    have hwcap : (f.WF : ℤ) - 5242874 ≤ 275668 + 2 * (count f.k 3 : ℤ) := by
+    have hwcap : (f.WF : ℤ) - 5242874 ≤ 277696 + 2 * (count f.k 3 : ℤ) := by
       have hwh := low.weightHi
       rw [d.weight, n₃] at hwh
       omega
@@ -385,10 +420,10 @@ theorem pure_regular_payment_or_flat_beta_6410 {u₀ u₁ : I→K} {q : ℕ} (hq
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f)
     (gate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533)
+    (plane6410 : f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 20972)
+    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 23000)
     {z : K} (n : NativeAt f z (P z) (Az z)) (low : LowRepresentative n)
     (s : KerD45Syzygy n.D) (zero : s.P0 = 0) (middle : n.D.gj 1 ≠ 0)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)

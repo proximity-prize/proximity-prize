@@ -14,17 +14,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 theorem band2_labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (seed : mixed q f.F≤194*q)
+    (f : Model u₀ u₁ q) (seed : mixed q f.F≤196*q)
     (low : 5242874≤f.WF) (high : f.WF≤5872020)
-    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤13553)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤14873)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1482108≤(Az z).card)
+    (many : ∀ z∈S,1482028≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,∀ i,f.k i=3 → i∈Az z)
-    (gap : ∀ z∈S,27000≤B6401FactorBound.G_val f.WF f.k (Az z)) :
+    (gap : ∀ z∈S,29000≤B6401FactorBound.G_val f.WF f.k (Az z)) :
     S.card≤199999000000000000*q := by
   by_cases w48 : f.WF≤5519353
   ·
