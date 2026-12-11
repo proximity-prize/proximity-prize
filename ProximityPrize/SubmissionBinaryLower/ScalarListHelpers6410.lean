@@ -37,7 +37,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-/-! ### Part 5: Scalar helpers, Grouped Alphabet (`≤ 12769`), Escape & `strict_scalar_6410` -/
+/-! ### Part 5: Scalar helpers, Grouped Alphabet (`≤ 11354`), Escape & `strict_scalar_6410` -/
 
 theorem scalar_mixed_le_five {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) :
@@ -92,11 +92,11 @@ private theorem stationary_of_cLiftZ {u : I → K} {F₀ : ContactPoly K}
 
 theorem grouped_alphabet_scalar_6410 {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀)
-    (big : 81320 ≤ B6410GroupedAlphabet.twiceCharge f)
+    (big : 90002 ≤ B6410GroupedAlphabet.twiceCharge f)
     (S : Finset (K[X])) (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
     (roots : ∀ P ∈ S, evalContact F₀ P = 0) :
-    S.card ≤ 12769 := by
+    S.card ≤ 11354 := by
   classical
   have Hcap : mixed 1 f.F ≤ 106 * 1 := (scalar_mixed_le_five f lift).trans (by decide)
   obtain ⟨E, F, B, half, sE, sF, sB, cF, charge⟩ :=
@@ -145,27 +145,27 @@ theorem grouped_alphabet_scalar_6410 {u : I → K} {F₀ : ContactPoly K}
       (by decide : 1048575 * B6410GroupedAlphabet.dG ≤ B6410GroupedAlphabet.WG) seedRoom width heightRoom fee
   let sites := tails ∪ B
   let Ebad := sites.biUnion fun i => (leading f i).roots.toFinset
-  have hEbad : Ebad.card ≤ 81320 * (106 * 1) := by
+  have hEbad : Ebad.card ≤ 90002 * (106 * 1) := by
     calc Ebad.card
         ≤ ∑ i ∈ sites, (leading f i).roots.toFinset.card := Finset.card_biUnion_le
       _ ≤ ∑ _i ∈ sites, (106 * 1) := by
           apply Finset.sum_le_sum; intro i hi
           exact (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans (leading_seed_cap f Hcap i))
       _ = sites.card * (106 * 1) := by simp
-      _ ≤ 81320 * (106 * 1) := Nat.mul_le_mul_right _
+      _ ≤ 90002 * (106 * 1) := Nat.mul_le_mul_right _
           ((Finset.card_union_le tails B).trans ((Nat.add_le_add_right (Finset.card_union_le E F) _).trans
             (by rcases charge with h | ⟨he, hh, hb⟩ <;> omega)))
   have hroom : Ebad.card + B6410GroupedAlphabet.seedG 1 < Fintype.card K := by
     rw [BF64.card_ext3]
     exact (Nat.add_le_add_right hEbad _).trans_lt (by norm_num)
-  have tailLoad : 1250 * 40660 ≤ (∑ i ∈ tails, B6410GroupedAlphabet.tailDepth E i) + 3750 * B.card := by
-    change 1250 * 40660 ≤ (∑ i ∈ E ∪ F, B6410GroupedAlphabet.tailDepth E i) + 3750 * B.card
+  have tailLoad : 1100 * 45001 ≤ (∑ i ∈ tails, B6410GroupedAlphabet.tailDepth E i) + 3300 * B.card := by
+    change 1100 * 45001 ≤ (∑ i ∈ E ∪ F, B6410GroupedAlphabet.tailDepth E i) + 3300 * B.card
     rw [Finset.sum_union ef]
-    have ee : (∑ i ∈ E, B6410GroupedAlphabet.tailDepth E i) = 1250 * E.card := by
-      rw [show 1250 * E.card = ∑ _i ∈ E, 1250 by simp [nsmul_eq_mul, Nat.mul_comm]]
+    have ee : (∑ i ∈ E, B6410GroupedAlphabet.tailDepth E i) = 1100 * E.card := by
+      rw [show 1100 * E.card = ∑ _i ∈ E, 1100 by simp [nsmul_eq_mul, Nat.mul_comm]]
       exact Finset.sum_congr rfl fun i h => by simp [B6410GroupedAlphabet.tailDepth, h]
-    have ff : (∑ i ∈ F, B6410GroupedAlphabet.tailDepth E i) = 625 * F.card := by
-      rw [show 625 * F.card = ∑ _i ∈ F, 625 by simp [nsmul_eq_mul, Nat.mul_comm]]
+    have ff : (∑ i ∈ F, B6410GroupedAlphabet.tailDepth E i) = 550 * F.card := by
+      rw [show 550 * F.card = ∑ _i ∈ F, 550 by simp [nsmul_eq_mul, Nat.mul_comm]]
       apply Finset.sum_congr rfl; intro i hi
       have n : i ∉ E := fun h => Finset.disjoint_left.mp ef h hi
       simp [B6410GroupedAlphabet.tailDepth, n]
@@ -194,12 +194,12 @@ theorem grouped_alphabet_scalar_6410 {u : I → K} {F₀ : ContactPoly K}
       · exact False.elim (no (Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using matchFit⟩))
       · exact bad
     have load : B6410GroupedAlphabet.WG < B6410GroupedAlphabet.mG * (fits u P).card +
-        (∑ i ∈ tails, B6410GroupedAlphabet.tailDepth E i) + 3750 * B.card := by
+        (∑ i ∈ tails, B6410GroupedAlphabet.tailDepth E i) + 3300 * B.card := by
       rw [add_assoc]
-      exact (by decide : B6410GroupedAlphabet.WG < B6410GroupedAlphabet.mG * A + 1250 * 40660).trans_le
+      exact (by decide : B6410GroupedAlphabet.WG < B6410GroupedAlphabet.mG * A + 1100 * 45001).trans_le
         (Nat.add_le_add (Nat.mul_le_mul_left B6410GroupedAlphabet.mG (many P hP)) tailLoad)
     exact B6407GroupedTail.capture BinaryIRSProfile.domain (linePow u (fun _ => 0) 1) G z P
-      B6410GroupedAlphabet.mG 3750 B6410GroupedAlphabet.WG (fits u P) tails B bfit Tfun
+      B6410GroupedAlphabet.mG 3300 B6410GroupedAlphabet.WG (fits u P) tails B bfit Tfun
       (B6410GroupedAlphabet.tailDepth E) on Gord Gjet miss (Gspace z P (deg P hP)) load
   exact (B6402ScalarEquation.count G Gn (B6410GroupedAlphabet.seedG 1) Gz Ebad hroom S hvan).trans Gd
 
@@ -299,7 +299,7 @@ private theorem escape_equation_of_large {u₀ u₁ : I → K} {q : ℕ}
     (S : Finset K) (hSbig : 5706 < S.card) (P : K → K[X]) (Az : K → Finset I)
     (d : ∀ z ∈ S, NativeAt f z (P z) (Az z))
     (detLoad : 3 * f.WF - 8 * wY + 1 < 2 * (∑ i : I, KerD45Data.detOrd (f.k i)))
-    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 20972) :
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 22000) :
     ∃ (Q : BiPoly (Polynomial K)) (E₀ : Finset K),
       Q ≠ 0 ∧ Q.natDegree ≤ 1 ∧ (∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 3804) ∧
       E₀.card ≤ 3804 ∧
@@ -562,9 +562,9 @@ theorem strict_scalar_6410 :
   by_cases spatial : B6407SpatialStationary.SpatialStationary f
   · rw [B6407SpatialStationary.spatial_scalar_empty u F₀ f lift lo hiRat res spatial S deg many roots gap,
       Finset.card_empty]; omega
-  by_cases bigCharge : 81320 ≤ B6410GroupedAlphabet.twiceCharge f
+  by_cases bigCharge : 90002 ≤ B6410GroupedAlphabet.twiceCharge f
   · exact (grouped_alphabet_scalar_6410 f lift bigCharge S deg many roots).trans (by decide)
-  have hcharge_lt : B6407LabelAlphabet.charge f < 40660 := by
+  have hcharge_lt : B6407LabelAlphabet.charge f < 45001 := by
     unfold B6407LabelAlphabet.charge
     unfold B6410GroupedAlphabet.twiceCharge at bigCharge
     omega
@@ -577,7 +577,7 @@ theorem strict_scalar_6410 :
   by_cases hhighW : 5540541 ≤ f.WF
   · have kcap (i : I) : f.k i ≤ 3 :=
       BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-    have hncap : (three f).card ≤ 13553 := by
+    have hncap : (three f).card ≤ 15000 := by
       have h3 : (three f).card = (B6407LabelAlphabet.forced f).card := by unfold three B6407LabelAlphabet.forced; congr 1
       unfold B6410GroupedAlphabet.twiceCharge at bigCharge; omega
     have hforced (P : K[X]) (hP : P ∈ S) : three f ⊆ fits u P := by
@@ -609,7 +609,7 @@ theorem strict_scalar_6410 :
   have hpa (z : K) (hz : z ∈ Sz) : A ≤ (Az z).card := many _ (hmemS z hz)
   have hagree (z : K) (_ : z ∈ Sz) (i : I) :
       i ∈ Az z ↔ (P_map z).eval (BinaryIRSProfile.domain i) = u i + z ^ 1 * 0 := by simp [Az, fits]
-  have hgapz (z : K) (hz : z ∈ Sz) : G_val f.WF f.k (Az z) < 20972 := gap _ (hmemS z hz)
+  have hgapz (z : K) (hz : z ∈ Sz) : G_val f.WF f.k (Az z) < 22000 := gap _ (hmemS z hz)
   have hdensez (z : K) (hz : z ∈ Sz) : 2 * (f.WF : ℤ) - 6 * wY + 2 < B6407Density.density f.k (Az z) :=
     dense _ (hmemS z hz)
   have hlowfit (z : K) (hz : z ∈ Sz) : (Az z).card < 1483000 :=

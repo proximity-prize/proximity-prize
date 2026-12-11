@@ -124,77 +124,129 @@ theorem native_terminal_fourth_place_rows
     obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
     obtain ⟨m,pr⟩ := localData x atSite
     exact terminal_point_active pr h
-  refine ⟨hden,hact,?_⟩
+  have hcomb_all : ∀ x : L,
+      4*max 0 (-ord x (ext (A.terminalV B)))-
+        ((4*(if 0<terminalExcess A B x then (terminalContactOrder data x).toNat/4 else 0):ℕ):ℤ)≤
+      7*ord x (ext (A.terminalD B))-ord x (ext (planeMap (A.secondG B)))-
+        2*ord x (ext (terminalCost s p q r))+12*squarePolarAllowance D x-
+        2*orderOneCredit D x-10*alphaThreeCredit D x := by
+    intro x
+    by_cases en : 0<terminalExcess A B x
+    · rw [if_pos en]
+      obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
+      obtain ⟨m,pr⟩ := localData x atSite
+      let n := data.pointNumbers x m
+      have i := atSite.site_values.2.1
+      have er := data.fourth_error_orders x
+      have eo : terminalContactOrder data x =
+          4 * n.poleV + 4 * kind.lowAllowance +
+            min (n.secondDenominator + n.leading + 2 * (n.secondNumerator - 3 * n.terminalDenominator) +
+                 2 * n.resultantDirection - n.terminalVOrder)
+                (n.secondNumerator - n.terminalDenominator + n.resultantDirection + n.finalSource +
+                 n.firstDenominator + n.secondCoefficient + n.terminalVOrder) := by
+        unfold terminalContactOrder
+        rw [er.1,er.2,i]
+        rfl
+      have hposG : 0 < n.secondNumerator := terminal_point_active pr en
+      have hcomb := pr.combined_easy_fourth_active (root4 x m) en hposG
+      dsimp only at hcomb
+      rw [←eo] at hcomb
+      have hbonus : kind.easyFourthBonus =
+          12*squarePolarAllowance D x-2*orderOneCredit D x-10*alphaThreeCredit D x := by
+        have hv := atSite.site_values
+        rw [hv.2.1, hv.2.2]
+        cases atSite with
+        | exterior away =>
+          have h1 : orderOneCredit D x = 0 := by
+            unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨j,_,hx⟩ := Finset.mem_map.mp h; exact away ⟨j,hx.symm⟩
+          rw [h1]; decide
+        | high j jj eq _ =>
+          have h1 : orderOneCredit D x = 0 := by
+            unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨i,hi,hx⟩ := Finset.mem_map.mp h
+            have ij := BinaryIRSProfile.domain.injective ((algebraMap K L).injective (hx.trans jj))
+            have hki := (Finset.mem_filter.mp hi).2; rw [ij, eq] at hki; omega
+          rw [h1]; decide
+        | exception j jj ex =>
+          have h1 : orderOneCredit D x = 0 := by
+            unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨i,hi,hx⟩ := Finset.mem_map.mp h
+            have ij := BinaryIRSProfile.domain.injective ((algebraMap K L).injective (hx.trans jj))
+            have hki := (Finset.mem_filter.mp hi).2; have hkj := ex.1; rw [ij] at hki; omega
+          rw [h1]; decide
+        | three j jj eq =>
+          have h1 : orderOneCredit D x = 0 := by
+            unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨i,hi,hx⟩ := Finset.mem_map.mp h
+            have ij := BinaryIRSProfile.domain.injective ((algebraMap K L).injective (hx.trans jj))
+            have hki := (Finset.mem_filter.mp hi).2; rw [ij, eq] at hki; omega
+          rw [h1]; decide
+        | one j jj eq =>
+          have h1 : orderOneCredit D x = 1 := by
+            unfold orderOneCredit; rw [if_pos]
+            exact Finset.mem_map.mpr ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, eq⟩, jj.symm⟩
+          rw [h1]; decide
+        | zero j jj eq =>
+          have h1 : orderOneCredit D x = 0 := by
+            unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨i,hi,hx⟩ := Finset.mem_map.mp h
+            have ij := BinaryIRSProfile.domain.injective ((algebraMap K L).injective (hx.trans jj))
+            have hki := (Finset.mem_filter.mp hi).2; rw [ij, eq] at hki; omega
+          rw [h1]; decide
+      rw [hbonus] at hcomb
+      rw [cost x]
+      unfold TerminalPointNumbers.poleV TerminalPointNumbers.signedCost at hcomb
+      dsimp only [n, NativeAlphaData.TerminalData.pointNumbers] at hcomb
+      linarith only [hcomb]
+    · rw [if_neg en]
+      have hd := hden x
+      unfold terminalExcess at en
+      push_neg at en
+      simp only [Nat.mul_zero, Nat.cast_zero, sub_zero]
+      linarith only [hd, en]
+  refine ⟨hden,hact,hcomb_all,?_⟩
   intro x
-  by_cases en : 0<terminalExcess A B x
-  · rw [if_pos en]
-    obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
+  obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
+  have hY0 : 0 ≤ ord x (ext (A.terminalY B)) := by
+    unfold NativeAlphaData.terminalY
+    rw [extended_polynomial_order]
+    positivity
+  cases kind with
+  | exterior | high | exception | one | zero =>
+    have hthr : alphaThreeCredit D x = 0 := atSite.site_values.2.2
+    have hc := hcomb_all x
+    rw [hthr] at hc ⊢
+    linarith only [hc, hY0]
+  | three =>
     obtain ⟨m,pr⟩ := localData x atSite
-    let n := data.pointNumbers x m
-    have i := atSite.site_values.2.1
-    have er := data.fourth_error_orders x
-    have eo : terminalContactOrder data x =
-        4 * n.poleV + 4 * kind.lowAllowance +
-          min (n.secondDenominator + n.leading + 2 * (n.secondNumerator - 3 * n.terminalDenominator) +
-               2 * n.resultantDirection - n.terminalVOrder)
-              (n.secondNumerator - n.terminalDenominator + n.resultantDirection + n.finalSource +
-               n.firstDenominator + n.secondCoefficient + n.terminalVOrder) := by
-      unfold terminalContactOrder
-      rw [er.1,er.2,i]
-      rfl
-    have hposG : 0 < n.secondNumerator := terminal_point_active pr en
-    have hcomb := pr.combined_easy_fourth_active (root4 x m) en hposG
-    dsimp only at hcomb
-    rw [←eo] at hcomb
-    have hbonus : kind.easyFourthBonus =
-        12*squarePolarAllowance D x-2*orderOneCredit D x-10*alphaThreeCredit D x := by
-      have hv := atSite.site_values
-      rw [hv.2.1, hv.2.2]
-      cases atSite with
-      | exterior away =>
-        have h1 : orderOneCredit D x = 0 := by
-          unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨j,_,hx⟩ := Finset.mem_map.mp h; exact away ⟨j,hx.symm⟩
-        rw [h1]; decide
-      | high j jj eq _ =>
-        have h1 : orderOneCredit D x = 0 := by
-          unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨i,hi,hx⟩ := Finset.mem_map.mp h
-          have ij := BinaryIRSProfile.domain.injective ((algebraMap K L).injective (hx.trans jj))
-          have hki := (Finset.mem_filter.mp hi).2; rw [ij, eq] at hki; omega
-        rw [h1]; decide
-      | exception j jj ex =>
-        have h1 : orderOneCredit D x = 0 := by
-          unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨i,hi,hx⟩ := Finset.mem_map.mp h
-          have ij := BinaryIRSProfile.domain.injective ((algebraMap K L).injective (hx.trans jj))
-          have hki := (Finset.mem_filter.mp hi).2; have hkj := ex.1; rw [ij] at hki; omega
-        rw [h1]; decide
-      | three j jj eq =>
-        have h1 : orderOneCredit D x = 0 := by
-          unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨i,hi,hx⟩ := Finset.mem_map.mp h
-          have ij := BinaryIRSProfile.domain.injective ((algebraMap K L).injective (hx.trans jj))
-          have hki := (Finset.mem_filter.mp hi).2; rw [ij, eq] at hki; omega
-        rw [h1]; decide
-      | one j jj eq =>
-        have h1 : orderOneCredit D x = 1 := by
-          unfold orderOneCredit; rw [if_pos]
-          exact Finset.mem_map.mpr ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, eq⟩, jj.symm⟩
-        rw [h1]; decide
-      | zero j jj eq =>
-        have h1 : orderOneCredit D x = 0 := by
-          unfold orderOneCredit; rw [if_neg]; intro h; obtain ⟨i,hi,hx⟩ := Finset.mem_map.mp h
-          have ij := BinaryIRSProfile.domain.injective ((algebraMap K L).injective (hx.trans jj))
-          have hki := (Finset.mem_filter.mp hi).2; rw [ij, eq] at hki; omega
-        rw [h1]; decide
-    rw [hbonus] at hcomb
-    rw [cost x]
-    unfold TerminalPointNumbers.poleV TerminalPointNumbers.signedCost at hcomb
-    dsimp only [n, NativeAlphaData.TerminalData.pointNumbers] at hcomb
-    linarith only [hcomb]
-  · rw [if_neg en]
-    have hd := hden x
-    unfold terminalExcess at en
-    push_neg at en
-    simp only [Nat.mul_zero, Nat.cast_zero, sub_zero]
-    linarith only [hd, en]
+    have hthr : alphaThreeCredit D x = 1 := atSite.site_values.2.2
+    have hy1 := pr.originY1 rfl
+    change ord x (ext (A.terminalY B)) =
+      if 0 < ord x (ext (planeMap (A.secondG B))) then 1 else 0 at hy1
+    by_cases hG : 0 < ord x (ext (planeMap (A.secondG B)))
+    · rw [if_pos hG] at hy1
+      have hc := hcomb_all x
+      rw [hthr] at hc ⊢
+      linarith only [hc, hy1]
+    · rw [if_neg hG] at hy1
+      have hGn : 0 ≤ ord x (ext (planeMap (A.secondG B))) := pr.second_numerator_nonneg
+      have hG0 : ord x (ext (planeMap (A.secondG B))) = 0 := by omega
+      have hlead := pr.three_leading rfl
+      have hmid := pr.three_middle rfl
+      have hff := pr.first_factor
+      have hfs := pr.first_source_simple
+      have hsf := pr.second_factor
+      have hwp := pr.cross_polynomial_nonneg
+      have hDeq := pr.D_eq
+      have hzz0 : (data.pointNumbers x m).finalSource = 0 := hy1
+      change ord x (ext (A.terminalD B)) =
+        (data.pointNumbers x m).secondCoefficient + (data.pointNumbers x m).crossPolynomial at hDeq
+      have hD1 : 1 ≤ ord x (ext (A.terminalD B)) := by
+        rcases hfs with hfs | hfs <;> omega
+      have hen : ¬ 0 < terminalExcess A B x := by
+        unfold terminalExcess
+        omega
+      rw [if_neg hen]
+      simp only [Nat.mul_zero, Nat.cast_zero, sub_zero]
+      have hd := hden x
+      rw [hthr] at hd ⊢
+      linarith only [hd, hG0, hD1, hy1]
 
 theorem native_terminal_log_place_rows
     (data : A.TerminalData B r) (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)

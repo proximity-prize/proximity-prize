@@ -34,7 +34,7 @@ structure ResidualWindow {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
   outside : B6407UniformProtocol.Outside f
   stationary : B6407StationaryQuartic.Stationary f
   spatial : ¬B6407SpatialStationary.SpatialStationary f
-  charge : B6407LabelAlphabet.charge f<40660
+  charge : B6407LabelAlphabet.charge f<45001
 
 theorem gap_native (D : KerD45Data) :
     G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ) := by
@@ -43,8 +43,8 @@ theorem gap_native (D : KerD45Data) :
   rfl
 
 private theorem weight_from_shell (D : KerD45Data) (few : D.Az.card≤1482999)
-    (gap : G_val D.W_F D.k D.Az<20972) :
-    D.W_F≤5518542+2*D.n3 := by
+    (gap : G_val D.W_F D.k D.Az<22000) :
+    D.W_F≤5519570+2*D.n3 := by
   have a := D.a_sum_eq_card
   have b := D.a_le_n.2.2.2
   rw [gap_native] at gap
@@ -68,21 +68,21 @@ structure LowRepresentative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) : Prop where
   shell : d.D.Az.card≤1482999
   gapLo : 0≤G_val d.D.W_F d.D.k d.D.Az
-  gapHi : G_val d.D.W_F d.D.k d.D.Az≤20971
+  gapHi : G_val d.D.W_F d.D.k d.D.Az≤21999
   density : 2*(d.D.W_F:ℤ)-6*wY+2<B6407Density.density d.D.k d.D.Az
   orderCap : ∀ i,d.D.k i≤3
   affine : 11009985≤2*d.D.W_F+3*(N-d.D.n2)
-  weightHi : d.D.W_F≤5518542+2*d.D.n3
-  n3Cap : d.D.n3≤13553
+  weightHi : d.D.W_F≤5519570+2*d.D.n3
+  n3Cap : d.D.n3≤15000
   degreeHi : d.D.W_F≤5540540
 
 theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (window : ResidualWindow f) (d : NativeAt f z P Az)
-    (low : Az.card<1483000) (gap : G_val f.WF f.k Az<20972)
+    (low : Az.card<1483000) (gap : G_val f.WF f.k Az<22000)
     (dense : 2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k Az) :
     LowRepresentative d := by
   have low' : d.D.Az.card≤1482999 := by rw [d.fitSet]; omega
-  have gp : G_val d.D.W_F d.D.k d.D.Az<20972 := by rw [d.weight,d.orders,d.fitSet]; exact gap
+  have gp : G_val d.D.W_F d.D.k d.D.Az<22000 := by rw [d.weight,d.orders,d.fitSet]; exact gap
   have dense' : 2*(d.D.W_F:ℤ)-6*wY+2<B6407Density.density d.D.k d.D.Az := by
     rw [d.weight,d.orders,d.fitSet]
     exact dense
@@ -96,7 +96,7 @@ theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
     have cap := kcap i
     omega
-  have n3cap : d.D.n3≤13553 := by
+  have n3cap : d.D.n3≤15000 := by
     have a := window.charge
     unfold B6407LabelAlphabet.charge at a
     omega
@@ -132,7 +132,7 @@ def NativeRepresentativePricing : Prop :=
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<22000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
         FamilyPayment u₀ u₁ q S P Az (available f-500000000*q)

@@ -67,18 +67,18 @@ theorem longPass_to_native {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ 
 
 theorem row_al {x : ℕ → ℚ} {k0 k1 k2 : ℕ} {n3 f1 ex : ℕ}
     (h0 : x 0 = 1) (hn3 : x k0 = n3) (hf1 : x k1 = f1) (hex : x k2 = ex)
-    (hal : f1 + 2 * ex + 6 * n3 ≤ 81319) :
-    (BetaKernel6410.Row.mk [(0, -81319), (k0, 6), (k1, 1), (k2, 2)] false).Holds x := by
-  have hq : (f1 : ℚ) + 2 * ex + 6 * n3 ≤ 81319 := by exact_mod_cast hal
+    (hal : f1 + 2 * ex + 6 * n3 ≤ 90001) :
+    (BetaKernel6410.Row.mk [(0, -90001), (k0, 6), (k1, 1), (k2, 2)] false).Holds x := by
+  have hq : (f1 : ℚ) + 2 * ex + 6 * n3 ≤ 90001 := by exact_mod_cast hal
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, hn3, hf1, hex]
   norm_num; linarith only [hq]
 
 theorem row_tan10 {x : ℕ → ℚ} {k0 k1 : ℕ} {n0 n1 f1 : ℤ}
     (h0 : x 0 = 1) (h10 : x 10 = (n0 : ℚ) + n1) (hn0 : x k0 = n0) (hf1 : x k1 = f1)
-    (hta : 6 * n0 + 3 * (n1 - f1) ≤ 29111) :
-    (BetaKernel6410.Row.mk [(0, -29111), (10, 3), (k0, 3), (k1, -3)] false).Holds x := by
-  have hq : 6 * (n0 : ℚ) + 3 * ((n1 : ℚ) - f1) ≤ 29111 := by exact_mod_cast hta
+    (hta : 6 * n0 + 3 * (n1 - f1) ≤ 31865) :
+    (BetaKernel6410.Row.mk [(0, -31865), (10, 3), (k0, 3), (k1, -3)] false).Holds x := by
+  have hq : 6 * (n0 : ℚ) + 3 * ((n1 : ℚ) - f1) ≤ 31865 := by exact_mod_cast hta
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, h10, hn0, hf1]
   norm_num; linarith only [hq]
@@ -86,9 +86,9 @@ theorem row_tan10 {x : ℕ → ℚ} {k0 k1 : ℕ} {n0 n1 f1 : ℤ}
 theorem row_card {x : ℕ → ℚ} {k0 k1 k2 k3 : ℕ} {a0 a1 a2 a3 : ℕ}
     (h0 : x 0 = 1) (ha0 : x k0 = (a0 : ℚ) / 2097152) (ha1 : x k1 = (a1 : ℚ) / 2097152)
     (ha2 : x k2 = (a2 : ℚ) / 2097152) (ha3 : x k3 = (a3 : ℚ) / 2097152)
-    (hcard : 1482108 ≤ a0 + a1 + a2 + a3) :
-    (BetaKernel6410.Row.mk [(0, 370527), (k0, -524288), (k1, -524288), (k2, -524288), (k3, -524288)] false).Holds x := by
-  have hq : (1482108 : ℚ) ≤ a0 + a1 + a2 + a3 := by exact_mod_cast hcard
+    (hcard : 1482028 ≤ a0 + a1 + a2 + a3) :
+    (BetaKernel6410.Row.mk [(0, 370507), (k0, -524288), (k1, -524288), (k2, -524288), (k3, -524288)] false).Holds x := by
+  have hq : (1482028 : ℚ) ≤ a0 + a1 + a2 + a3 := by exact_mod_cast hcard
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, ha0, ha1, ha2, ha3]
   norm_num; linarith only [hq]
@@ -100,17 +100,17 @@ theorem row_bm {x : ℕ → ℚ} {kn0 kn3 kE kn1 ktau : ℕ}
     (hE : x kE = E) (hn1 : x kn1 = n1) (htau : x ktau = tau)
     (ht0 : 0 ≤ t) (hn00 : 0 ≤ n0) (hn10 : 0 ≤ n1) (hn30 : 0 ≤ n3)
     (hE0 : 0 ≤ E) (hf0 : 0 ≤ f) (htau0 : 0 ≤ tau)
-    (htan : 6 * n0 + 3 * (n1 - f) ≤ 29111)
-    (halp : f + 2 * E + 6 * n3 ≤ 81319)
+    (htan : 6 * n0 + 3 * (n1 - f) ≤ 31865)
+    (halp : f + 2 * E + 6 * n3 ≤ 90001)
     (hder : 3 * t + 4 * (n0 + n1) ≤ 1048575)
-    (htax : 27 * tau ≤ -3984642 + 25 * t + 42 * n0 + 16 * n1 - 16 * n3 + 16 * E + 16 * f)
+    (htax : 27 * tau ≤ -3974362 + 25 * t + 42 * n0 + 16 * n1 - 16 * n3 + 16 * E + 16 * f)
     (hfail : ¬B6410BetaMarked.Long.AffinePass seed t n0 n1 n3 E f tau) :
-    (BetaKernel6410.Row.mk [(0, -250505236818), (1, 1000000), (kn0, 2028124),
-      (kn3, -1058692), (kE, 49), (kn1, 1013993), (ktau, -144290)] false).Holds x := by
+    (BetaKernel6410.Row.mk [(0, -249874870576), (1, 1000000), (kn0, 2045883),
+      (kn3, -1078414), (kE, 5), (kn1, 1022724), (ktau, -148552)] false).Holds x := by
   have hi := B6410BetaMarked.Long.conservative_of_failure_polytope seed hq
     ht0 hn00 hn10 hn30 hE0 hf0 htau0 htan halp hder htax hfail
-  have hr : ((-250505236818 + 1000000 * t + 2028124 * n0 + 1013993 * n1 - 1058692 * n3 +
-      49 * E - 144290 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
+  have hr : ((-249874870576 + 1000000 * t + 2045883 * n0 + 1022724 * n1 - 1078414 * n3 +
+      5 * E - 148552 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
   push_cast at hr
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, ht, hn0, hn3, hE, hn1, htau]
@@ -183,6 +183,19 @@ theorem row_B_eq_a4m {x : ℕ → ℚ} {kn ka kmid km : ℕ} {n a mid m : ℤ}
   have hq : (n : ℚ) + mid - 2 * m = a - 4 * m := by exact_mod_cast heq
   simp only [BetaKernel6410.Row.Holds, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, hn, ha, hmid, hm]
+  norm_num; linarith only [hq]
+
+
+theorem row_tax {x : ℕ → ℚ} {t n0 n1 n3 E f tau : ℤ}
+    (h0 : x 0 = 1) (ht : x 1 = t) (hn0 : x 489 = n0) (hn3 : x 490 = n3)
+    (hf : x 491 = f) (hE : x 492 = E) (hn1 : x 495 = n1) (htau : x 498 = tau)
+    (htax : 27 * tau ≤ -3974362 + 25 * t + 42 * n0 + 16 * n1 - 16 * n3 + 16 * E + 16 * f) :
+    (BetaKernel6410.Row.mk [(0, 3974362), (1, -25), (489, -42), (490, 16),
+      (491, -16), (492, -16), (495, -16), (498, 27)] false).Holds x := by
+  have hq : 27 * (tau : ℚ) ≤ -3974362 + 25 * t + 42 * n0 + 16 * n1 - 16 * n3 + 16 * E + 16 * f := by
+    exact_mod_cast htax
+  simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
+    List.map, List.sum_cons, List.sum_nil, h0, ht, hn0, hn3, hf, hE, hn1, htau]
   norm_num; linarith only [hq]
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models

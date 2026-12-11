@@ -31,14 +31,14 @@ noncomputable def charge {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
 def RemainingLabels : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     5242874≤f.WF → f.WF≤5540540 → wYZ q f.F≤1902 → mixed q f.F<40*q →
-    B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f → ¬ B6407SpatialStationary.SpatialStationary f → charge f<40660 →
+    B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f → ¬ B6407SpatialStationary.SpatialStationary f → charge f<45001 →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
       (∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) →
       (∀ z∈S,A≤(Az z).card) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
-      (∀ z∈S,B6401FactorBound.G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,B6401FactorBound.G_val f.WF f.k (Az z)<22000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       S.card≤q*6000000000000000000
 

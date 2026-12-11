@@ -30,15 +30,15 @@ theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ}
     (geom : B6407SmallGateOrdinary.Geometry f) (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     (seeds : Finset Fld) (P : Fld → Fld[X]) (Az : Fld → Finset I)
     (native : ∀ z ∈ seeds, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z ∈ seeds, G_val f.WF f.k (Az z) < 20972)
+    (gap : ∀ z ∈ seeds, G_val f.WF f.k (Az z) < 22000)
     {z : Fld} (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (hpos : 1 ≤ F.j)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : J0Ledger.taxDegree d.D = den.natDegree)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 29111)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 81319)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 31865)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 90001)
     (unpaidLong : ¬B6410BetaMarked.Long.AffinePassFor f den.natDegree true) :
     FamilyPayment u₀ u₁ seed seeds P Az
       (5000000000000000000 * seed - 500000000 * seed - escapeReserve seed - denominatorReserve seed) := by

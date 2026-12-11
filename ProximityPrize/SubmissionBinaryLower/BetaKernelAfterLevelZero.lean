@@ -29,10 +29,10 @@ local notation "I" => BinaryIRSProfile.Index
 def CorrectedCoverageAfterLevelZero : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<22000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
         ∀ s : KerD45Syzygy d.D, ∀ R T : FractionRing K[X],
@@ -45,7 +45,6 @@ def CorrectedCoverageAfterLevelZero : Prop :=
           (∀ z∈S,∀ d : NativeAt f z (P z) (Az z),
             (denominator (d.D.gj 2)).natDegree=den.natDegree) →
           LowerJetsStable f z → MiddleStable f z →
-          (¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) →
           (¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) →
           (s.P0≠0 → rationalDerivative (nativeBetaCoefficient d.D)≠0 → T≠0 →
             (∀ Q : K[X], Q^2=(d.D.gj 2*d.D.gj 1).derivative → nativeDifferentiatedProduct d.D Q=0) →
@@ -56,17 +55,17 @@ def CorrectedCoverageAfterLevelZero : Prop :=
             ∀ p Q r : K[X], Q≠0 → p^2=(d.D.gj 2*d.D.gj 0).derivative →
             Q^2=(d.D.gj 2*d.D.gj 1).derivative → r^2=(d.D.gj 1*d.D.gj 0).derivative →
             ∀ data : NativeFlatBetaData s p Q r, (data.d*data.e).derivative=0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤29111 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤81319 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤31865 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤90001 →
             ¬B6410BetaMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
 
 theorem coverage_after_level_zero (core : CorrectedCoverageAfterLevelZero) :
     CorrectedCoverageAfterFieldSplit := by
-  intro u₀ u₁ q hq f window gates derivativeGate plane6410 S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle unpaid unpaid6410
+  intro u₀ u₁ q hq f window gates derivativeGate plane6410 S P Az native gap density z hz d low s R T normal wronskians den red stable clean middle unpaid6410
   have h := core hq f window gates derivativeGate plane6410 S P Az native gap density z hz d low s
-    R T normal wronskians den red stable clean middle unpaid unpaid6410
+    R T normal wronskians den red stable clean middle unpaid6410
   refine ⟨?_,?_⟩
   · intro pn nonsquare
     let D := d.D
@@ -101,7 +100,7 @@ theorem coverage_after_level_zero (core : CorrectedCoverageAfterLevelZero) :
     have notFlat (Q' : K[X]) (sq : Q'^2=(D.gj 2*D.gj 1).derivative) : Q'.derivative≠0 := by
       intro qd
       exact BetaKernel.Table.flatWronskian.native_flat_wronskian_excluded d low window gates derivativeGate plane6410 s pn
-        p Q' r (Qnonzero Q' sq) p2 sq r2 O_ne qd (flat Q' sq) R T Tn normal unpaid
+        p Q' r (Qnonzero Q' sq) p2 sq r2 O_ne qd (flat Q' sq) R T Tn normal unpaid6410
     exact h.1 pn nonsquare Tn flat notFlat
   · intro p0 bn p Q r qn p2 q2 r2 data tangent alphabet affineFail
     by_cases diff : (data.d*data.e).derivative=0

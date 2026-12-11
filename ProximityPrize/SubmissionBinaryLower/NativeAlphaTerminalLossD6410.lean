@@ -9,7 +9,7 @@ set_option maxRecDepth 6000
 set_option linter.unusedVariables false
 
 def TerminalSiteKind.lossDBonus6410 : TerminalSiteKind → ℤ
-  | .three => -126
+  | .three => -176
   | .one => 141
   | .zero => 152
   | _ => 0
@@ -1185,8 +1185,8 @@ private theorem lossD6410_three_int
     (hratio : 4 * az = zd + 4 * x + 3 * Vv - sc - zz)
     (hg1c : (g1 = 0 ∧ zz = 0) ∨ (g1 = H ∧ zd = 0 ∧ zz = 1) ∨ (2 * H ≤ g1 ∧ zd = 0 ∧ zz = 1))
     (hrg : 16 * az ≤ 5 * H ∨ 6 * H ≤ 16 * az) :
-    28 * (loss - k) ≤ 48 * x + 7 * chg + 4 * zz + (-126) := by
-  suffices hgoal : 28 * (loss - k) - (48 * x + 7 * chg + 4 * zz) ≤ -126 by linarith only [hgoal]
+    28 * (loss - k) ≤ 48 * x + 7 * chg + 4 * zz + (-176) := by
+  suffices hgoal : 28 * (loss - k) - (48 * x + 7 * chg + 4 * zz) ≤ -176 by linarith only [hgoal]
   have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
   have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
   have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
@@ -1198,15 +1198,31 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hcr1, hff, hg, hh, hloss, hpeq, hres, hsc2, hsf, hyy1, hzd, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hchg, hcr1, hdeq, hff, hg, hh, hloss, hpeq, hratio, hrg, hsc2, hsf, hyy1, hzd, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, he2_lo, hloss, hpeq, hres, hsc2, hsf, hwp, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              have hloss1 : loss ≤ -1 := by clear * - hloss hsf hzz hsc2; omega
+              rcases (show az ≤ 0 ∨ 1 ≤ az by omega) with haz | haz
+              · rcases (show kr ≤ 1 ∨ kr = 2 ∨ 3 ≤ kr by omega) with hkr | hkr | hkr <;>
+                  linarith only [hDeq, hH, hSeq, hVeq, ha, hchg, hcr1, hdeq, he2_lo, hff, hg, hg1, hh, hloss, hloss1, hpeq, hratio, hres, hrg, hsc2, hsf, hwp, hyy1, hzd0, hzz, haz, hkr]
+              · linarith only [hDeq, hH, hSeq, hVeq, ha, hchg, hcr1, hdeq, he2_lo, hff, hg, hg1, hh, hloss, hloss1, hpeq, hratio, hres, hrg, hsc2, hsf, hwp, hyy1, hzd0, hzz, haz]
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, hchg, hdeq, he2_lo, hloss, hpeq, hratio, hrg, hsc2, hsf, hwp, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, hSeq, ha, hchgLo, he2_lo, hg1, hloss, hpeq, hres, hsc2, hsf, hwp, hzz]
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hff, hh, hloss, hpeq, hres, hsc2, hsf, hwp, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, hSeq, ha, hchg, hcr1, hcr2, hdl, hff, hg1, hloss, hpb1, hpeq, hpl, hres, hsf, hwr, hyd, hyy1, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1214,7 +1230,11 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hff, hh, hloss, hpeq, hres, hsc2, hsf, hwp, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hchg, hcr2, hdeq, hff, hg, hh, hloss, hpeq, hratio, hrg, hsc2, hsf, hwp, hyy1, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, hSeq, ha, hchg, hcr1, hcr2, hdl, hff, hg1, hloss, hpb1, hpeq, hpl, hres, hsf, hwr, hyd, hyy1, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1225,13 +1245,21 @@ private theorem lossD6410_three_int
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hSeq, ha, hchg, hcr1, hep0, hg1, hh, hloss, hm, hpb1, hpeq, hpl, hres, hsf, hwr, hzd, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hcr1, hep0, hh, hloss, hm, hpb1, hpeq, hres, hsc2, hsf, hwr, hzd, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, hchg, hcr1, hdeq, hep0, hh, hloss, hm, hpb1, hpeq, hratio, hrg, hsc2, hsf, hwr, hzd, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, hSeq, ha, hchgLo, hcr1, hep0, hg1, hh, hloss, hm, hpb1, hpeq, hres, hsc2, hsf, hwr, hzd, hzz]
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hcf, hchg, hep0, hff, hg1, hh, hloss, hm, hmp, hpb2, hpeq, hres, hsf, hwp, hwr, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, hSeq, ha, hchg, hcr1, hff, hg1, hh, hloss, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1257,7 +1285,11 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hff, hh, hloss, hpeq, hres, hsc2, hsf, hwp, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, hSeq, ha, hchg, hcr1, hff, hg1, hh, hloss, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1275,7 +1307,11 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hcr1, hff, hg, hg1, hh, hloss, hp, hpeq, hres, hsc1, hsf, hwr, hyy1, hzd, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hchg, hcr1, hdeq, hff, hg, hg1, hh, hloss, hp, hpeq, hratio, hrg, hsc1, hsf, hwr, hyy1, hzd, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, hSeq, ha, hchg, hcr1, hg1, hloss, hm, hp, hpeq, hres, hsc2, hsf, hwr, hzd, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1283,7 +1319,11 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hff, hg, hg1, hh, hloss, hp, hpeq, hres, hsc1, hsf, hwp, hwr, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, ha, hchg, hcr1, hcr2, hdl, hep1, hff, hg1, hloss, hp, hpb1, hpeq, hsc1, hsf, hwr, hyd, hyy1, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1291,7 +1331,11 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hff, hg, hg1, hh, hloss, hp, hpeq, hres, hsc1, hsf, hwp, hwr, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hchg, hcr2, hdeq, hff, hg, hg1, hh, hloss, hp, hpeq, hratio, hrg, hsc1, hsf, hwp, hwr, hyy1, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, ha, hchg, hcr1, hcr2, hdl, hep1, hff, hg1, hloss, hp, hpb1, hpeq, hsc1, hsf, hwr, hyd, hyy1, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1353,16 +1397,27 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hcr1, hep0, hff, hg, hg1, hh, hloss, hpeq, hpl, hres, hsc1, hsf, hwr, hyy1, hzd, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hchg, hcr1, hdeq, hep0, hff, hg, hg1, hh, hloss, hpeq, hpl, hratio, hrg, hsc1, hsf, hwr, hyy1, hzd, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            have h_rd : (3 : ℤ) * (28 * (loss - k) - (48 * x + 7 * chg + 4 * zz)) ≤ (3 : ℤ) * (-126) + 2 := by linarith only [hDeq, hSeq, ha, hchg, hcr1, he2_lo, hep0, hloss, hp, hpeq, hres, hsc2, hsf, hwp, hwr, hzd, hzz]
-            clear * - h_rd; omega
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, hchg, hcr1, hdeq, he2_lo, hep0, hloss, hp, hpeq, hratio, hrg, hsc2, hsf, hwp, hwr, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, hSeq, ha, hchgLo, hcr1, he2_lo, hep0, hg1, hloss, hp, hpeq, hres, hsc2, hsf, hwp, hwr, hzd, hzz]
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hep0, hff, hg, hg1, hh, hloss, hpeq, hpl, hres, hsc1, hsf, hwp, hwr, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, ha, hchg, hcr1, hcr2, hdl, hep0, hff, hg1, hloss, hpb1, hpeq, hpl, hsc1, hsf, hwr, hyd, hyy1, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1370,7 +1425,11 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hchg, hep0, hff, hg, hg1, hh, hloss, hpeq, hpl, hres, hsc1, hsf, hwp, hwr, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hchg, hcr2, hdeq, hep0, hff, hg, hg1, hh, hloss, hpeq, hpl, hratio, hrg, hsc1, hsf, hwp, hwr, hyy1, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, ha, hchg, hcr1, hcr2, hdl, hep0, hff, hg1, hloss, hpb1, hpeq, hpl, hsc1, hsf, hwr, hyd, hyy1, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1413,7 +1472,8 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hcf, hchg, hep0, hff, hg1, hh, hloss, hmp, hpb2, hpb_pos, hpeq, hres, hsc1, hsf, hwp, hwr, hyy1, hzz]
+            have hsc5 : 5 ≤ sc := by clear * - ha hzz hres; omega
+            linarith only [hDeq, hSeq, ha, hcf, hchg, hep0, hff, hg1, hh, hloss, hmp, hpb2, hpb_pos, hpeq, hsc5, hsc1, hsf, hwp, hwr, hyy1, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, ha, hchg, hcr1, hcr2, hdl, hep0, hff, hg1, hh, hloss, hpeq, hpl, hsc1, hsf, hwr, hyd, hyy1, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1431,7 +1491,11 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hcf, hchg, hcr1, hff, hg, hg1, hh, hloss, hmp, hpb2, hpeq, hres, hsf, hyy1, hzd, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hcf, hchg, hcr1, hdeq, hff, hg, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hratio, hrg, hsf, hwr, hyy1, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             rcases hrg with hrg | hrg
             ·
@@ -1439,11 +1503,37 @@ private theorem lossD6410_three_int
             ·
               linarith only [hDeq, hH, hSeq, hVeq, ha, hcf, hchg, hcr1, hdeq, hg1, hloss, hmp, hp, hpb2, hpeq, hratio, hrg, hsc2, hsf, hwr, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hH, hSeq, ha, hcf, hchgLo, hcr1, hg1, hloss, hmp, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hzd0, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hchgLo, hcr1, hdeq, hg1, hloss, hp, hpeq, hratio, hres, hrg, hsc2, hsf, hwr, hzd, hzz]
+            ·
+              have h3x : g1 ≤ 3 * x := by
+                linarith only [hDeq, ha, hcf, hcr1, hloss, hmp, hp, hpb2, hpeq, hsc2, hsf, hwr, hzd0, hzz]
+              rcases (show H = 16 ∨ H = 17 ∨ H = 18 ∨ H = 19 ∨ 20 ≤ H by omega) with
+                hHv | hHv | hHv | hHv | hHv
+              · have hxlo : 11 ≤ x := by clear * - h3x hg1 hHv; omega
+                have hazlo : 6 ≤ az := by clear * - hrg hHv; omega
+                rcases (show az ≤ 11 ∨ 12 ≤ az by omega) with haz | haz <;>
+                  linarith only [hDeq, hH, hSeq, hVeq, ha, hcf, hchg, hchgLo, hcr1, hdeq, hdl, hep0, hg, hg1, hloss, hmcap, hmp, hp, hpb2, hpeq, hratio, hres, hrg, hsc2, hsf, hwr, hzd0, hzz, hHv, hxlo, hazlo, haz]
+              · have hxlo : 12 ≤ x := by clear * - h3x hg1 hHv; omega
+                have hazlo : 7 ≤ az := by clear * - hrg hHv; omega
+                linarith only [hDeq, hH, hSeq, hVeq, ha, hcf, hchg, hchgLo, hcr1, hdeq, hdl, hep0, hg, hg1, hloss, hmcap, hmp, hp, hpb2, hpeq, hratio, hres, hrg, hsc2, hsf, hwr, hzd0, hzz, hHv, hxlo, hazlo]
+              · have hxlo : 12 ≤ x := by clear * - h3x hg1 hHv; omega
+                have hazlo : 7 ≤ az := by clear * - hrg hHv; omega
+                rcases (show az ≤ 12 ∨ 13 ≤ az by omega) with haz | haz <;>
+                  linarith only [hDeq, hH, hSeq, hVeq, ha, hcf, hchg, hchgLo, hcr1, hdeq, hdl, hep0, hg, hg1, hloss, hmcap, hmp, hp, hpb2, hpeq, hratio, hres, hrg, hsc2, hsf, hwr, hzd0, hzz, hHv, hxlo, hazlo, haz]
+              · have hxlo : 13 ≤ x := by clear * - h3x hg1 hHv; omega
+                have hazlo : 8 ≤ az := by clear * - hrg hHv; omega
+                linarith only [hDeq, hH, hSeq, hVeq, ha, hcf, hchg, hchgLo, hcr1, hdeq, hdl, hep0, hg, hg1, hloss, hmcap, hmp, hp, hpb2, hpeq, hratio, hres, hrg, hsc2, hsf, hwr, hzd0, hzz, hHv, hxlo, hazlo]
+              · linarith only [hDeq, hH, hSeq, hVeq, ha, hcf, hchg, hchgLo, hcr1, hdeq, hdl, hep0, hg, hg1, hloss, hmcap, hmp, hp, hpb2, hpeq, hratio, hres, hrg, hsc2, hsf, hwr, hzd0, hzz, hHv]
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hcf, hchg, hff, hg, hg1, hh, hloss, hmp, hpb2, hpeq, hres, hsf, hwp, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, ha, hchg, hcr1, hcr2, hdl, he2_lo, hep0, hg1, hloss, hp, hpeq, hsf, hwr, hyd, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
@@ -1451,7 +1541,11 @@ private theorem lossD6410_three_int
         ·
           rcases hg1c with ⟨hg1, hzz⟩ | ⟨hg1, hzd0, hzz⟩ | ⟨hg1, hzd0, hzz⟩
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
-            linarith only [hDeq, hSeq, ha, hcf, hchg, hff, hg, hg1, hh, hloss, hmp, hpb2, hpeq, hres, hsf, hwp, hyy1, hzz]
+            rcases hrg with hrg | hrg
+            ·
+              rcases hyy with hyy | hyy <;> rcases hep with hep | hep <;> omega
+            ·
+              linarith only [hDeq, hH, hSeq, hVeq, ha, hcf, hchg, hcr2, hdeq, hff, hg, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hratio, hrg, hsf, hwr, hyy1, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega
             linarith only [hDeq, hH, ha, hchg, hcr1, hcr2, hdl, he2_lo, hep0, hg1, hloss, hp, hpeq, hsf, hwr, hyd, hzd0, hzz]
           · have he2_lo : 0 ≤ e2 := by clear * - ho hsf hzz; omega

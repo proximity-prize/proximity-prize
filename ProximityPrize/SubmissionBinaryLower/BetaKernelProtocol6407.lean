@@ -12,7 +12,7 @@ set_option maxRecDepth 6700
 
 theorem native_positive_beta_coverage : CorrectedCoverageAfterAlphaTerminal := by
   intro u₀ u₁ q hq f window gates gate plane6410 S P Az native gap density z hz d low s R T normal
-    wronskians den red stable clean middle unpaid unpaid6410
+    wronskians den red stable clean middle unpaid6410
   intro p0 bn p Q r qn p2 q2 r2 data diff tangent alphabet unpaidLong
   obtain ⟨F⟩ := native_root_level_exists data
   have pos := F.positive_of_flat diff

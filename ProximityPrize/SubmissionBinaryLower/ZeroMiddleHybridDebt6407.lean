@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.H16TotalEligibility6407
+import ProximityPrize.SubmissionBinaryLower.H16TotalNativeFailure6407
 import ProximityPrize.SubmissionBinaryLower.ZeroMiddleHybridTickets6407
 import ProximityPrize.SubmissionBinaryLower.TotalDegreeBudgetBridge6407
 set_option Elab.async false

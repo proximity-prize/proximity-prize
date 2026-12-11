@@ -26,10 +26,10 @@ seeds with stable native reduced denominator degree. -/
 def JetStabilizedPricing : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<22000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
         ∀ s : KerD45Syzygy d.D, ∀ R T : FractionRing K[X],
@@ -71,7 +71,7 @@ def NativeRepresentativePricing6410 : Prop :=
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<22000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
         FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q)
@@ -80,14 +80,14 @@ def RemainingLabels6410 : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     5242874≤f.WF → f.WF≤5540540 → wYZ q f.F≤1902 → B6402MixedDegree.mixed q f.F<40*q →
     B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f →
-    ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<40660 →
+    ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<45001 →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
       (∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) →
       (∀ z∈S,A≤(Az z).card) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<22000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       S.card≤5000000000000000000*q
 

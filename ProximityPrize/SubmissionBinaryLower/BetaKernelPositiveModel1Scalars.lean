@@ -20,9 +20,9 @@ private theorem semanticScalar109 (x : ℕ → ℚ) (one : x 0=1) (h : ((((2 : �
 theorem nativeScalar109 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 109 := by
   let kd := mkKerD45KData S p0 m21
@@ -56,9 +56,9 @@ private theorem semanticScalar121 (x : ℕ → ℚ) (one : x 0=1) (h : (((x 3) +
 theorem nativeScalar121 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 121 := by
   let kd := mkKerD45KData S p0 m21
@@ -89,9 +89,9 @@ private theorem semanticScalar221 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 13) �
 theorem nativeScalar221 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 221 := by
   let kd := mkKerD45KData S p0 m21
@@ -127,9 +127,9 @@ private theorem semanticScalar233 (x : ℕ → ℚ) (one : x 0=1) (h : ((((2 : �
 theorem nativeScalar233 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 233 := by
   let kd := mkKerD45KData S p0 m21
@@ -160,9 +160,9 @@ private theorem semanticScalar235 (x : ℕ → ℚ) (one : x 0=1) (h : (((104857
 theorem nativeScalar235 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 235 := by
   let kd := mkKerD45KData S p0 m21
@@ -193,9 +193,9 @@ private theorem semanticScalar236 (x : ℕ → ℚ) (one : x 0=1) (h : (((x 2) +
 theorem nativeScalar236 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 236 := by
   let kd := mkKerD45KData S p0 m21
@@ -225,9 +225,9 @@ private theorem semanticScalar258 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 2) = 
 theorem nativeScalar258 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 258 := by
   let kd := mkKerD45KData S p0 m21
@@ -251,9 +251,9 @@ private theorem semanticScalar260 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 3) = 
 theorem nativeScalar260 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 260 := by
   let kd := mkKerD45KData S p0 m21
@@ -277,9 +277,9 @@ private theorem semanticScalar261 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 679) 
 theorem nativeScalar261 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 261 := by
   let kd := mkKerD45KData S p0 m21
@@ -305,9 +305,9 @@ private theorem semanticScalar297 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 677) 
 theorem nativeScalar297 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 297 := by
   let kd := mkKerD45KData S p0 m21
@@ -331,9 +331,9 @@ private theorem semanticScalar298 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 677) 
 theorem nativeScalar298 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 298 := by
   let kd := mkKerD45KData S p0 m21
@@ -357,9 +357,9 @@ private theorem semanticScalar299 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 672) 
 theorem nativeScalar299 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 299 := by
   let kd := mkKerD45KData S p0 m21
@@ -379,9 +379,9 @@ private theorem semanticScalar300 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 493) 
 theorem nativeScalar300 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 300 := by
   let kd := mkKerD45KData S p0 m21
@@ -401,9 +401,9 @@ private theorem semanticScalar447 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 8) �
 theorem nativeScalar447 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 447 := by
   let kd := mkKerD45KData S p0 m21
@@ -424,9 +424,9 @@ private theorem semanticScalar448 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 9) �
 theorem nativeScalar448 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 448 := by
   let kd := mkKerD45KData S p0 m21
@@ -446,9 +446,9 @@ private theorem semanticScalar476 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 4) �
 theorem nativeScalar476 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 476 := by
   let kd := mkKerD45KData S p0 m21
@@ -468,9 +468,9 @@ private theorem semanticScalar477 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 7) �
 theorem nativeScalar477 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 477 := by
   let kd := mkKerD45KData S p0 m21
@@ -490,9 +490,9 @@ private theorem semanticScalar580 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 676) 
 theorem nativeScalar580 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 580 := by
   let kd := mkKerD45KData S p0 m21
@@ -512,9 +512,9 @@ private theorem semanticScalar581 (x : ℕ → ℚ) (one : x 0=1) (h : ((x 673) 
 theorem nativeScalar581 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     {data : NativeFlatBetaData S p q r} (B : PositiveLedger data) (hm : B.mode=1)
     (p0 : S.P0=0) (m21 : S.M21≠0)
-    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤29111)
-    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤81319)
-    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3984642+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
+    (tangent : 6*(D.n0:ℤ)+3*((D.n1:ℤ)-J0Ledger.finiteOneCount D)≤31865)
+    (alphabet : (J0Ledger.finiteOneCount D:ℤ)+2*J0Ledger.exceptionalCount D+6*D.n3≤90001)
+    (taxCap : 27*(J0Ledger.taxDegree D:ℤ)≤ -3974362+25*j0Weight D+42*D.n0+16*D.n1-16*D.n3+16*J0Ledger.exceptionalCount D+16*J0Ledger.finiteOneCount D)
     (affineFail : True) :
     positiveBeta1.Holds (actual B hm (mkKerD45KData S p0 m21)) 581 := by
   let kd := mkKerD45KData S p0 m21

@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionBinaryLower.H16TotalDecision6407
 import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
 import ProximityPrize.SubmissionBinaryLower.H16TotalNativeFailure6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelTableEndpoints

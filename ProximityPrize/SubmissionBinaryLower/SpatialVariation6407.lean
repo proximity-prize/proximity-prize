@@ -54,7 +54,7 @@ theorem spatial_labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Mod
     (hs : SpatialStationary f) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972) :
+    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) (gap : ∀ z∈S,G_val f.WF f.k (Az z)<22000) :
     S.card≤q*6000000000000000000 := by
   obtain ⟨ne,ord,H⟩ := caps f seed
   have qpos : 1≤q := by clear * - hq; omega
@@ -97,7 +97,7 @@ theorem spatial_scalar_empty (u : I→K) (F₀ : ContactPoly K) (f : Model u (fu
     (S : Finset (K[X])) (deg : ∀ P∈S,P.natDegree≤wY)
     (many : ∀ P∈S,A≤(B6407HardScalarResidual.fits u P).card)
     (van : ∀ P∈S,evalContact F₀ P=0)
-    (gap : ∀ P∈S,G_val f.WF f.k (B6407HardScalarResidual.fits u P)<20972) : S=∅ := by
+    (gap : ∀ P∈S,G_val f.WF f.k (B6407HardScalarResidual.fits u P)<22000) : S=∅ := by
   classical
   apply Finset.eq_empty_iff_forall_notMem.mpr
   intro P hP
@@ -169,7 +169,7 @@ def RemainingLabels : Prop :=
       (∀ z∈S,A≤(Az z).card) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
       (∀ z∈S,BadOn6407 u₀ u₁ (Az z)) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<22000) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<density f.k (Az z)) →
       S.card≤q*6000000000000000000
 
@@ -180,7 +180,7 @@ def RemainingScalar : Prop :=
     ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤wY) →
       (∀ P∈S,A≤(B6407HardScalarResidual.fits u P).card) →
       (∀ P∈S,evalContact F₀ P=0) →
-      (∀ P∈S,G_val f.WF f.k (B6407HardScalarResidual.fits u P)<20972) →
+      (∀ P∈S,G_val f.WF f.k (B6407HardScalarResidual.fits u P)<22000) →
       (∀ P∈S,2*(f.WF:ℤ)-6*wY+2<density f.k (B6407HardScalarResidual.fits u P)) →
       S.card≤91680
 

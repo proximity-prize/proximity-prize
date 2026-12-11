@@ -133,6 +133,7 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     (b degree mass : ℤ)
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
     (combinedCap : 4*(b:ℚ)-(mass:ℚ)≤7*(d:ℚ)-(g:ℚ)-2*(cost:ℚ)+12*x 3-2*x 5-10*x 6)
+    (combinedCapZZ : 4*(b:ℚ)-(mass:ℚ)≤7*(d:ℚ)-(g:ℚ)-2*(cost:ℚ)+3*(y:ℚ)+12*x 3-2*x 5-13*x 6)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3) :
     degree≤mass := by
   by_contra! bad
@@ -144,10 +145,14 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     unfold terminalEasyFourth.Predicate18
     linarith only [badQ,combinedCap,cleared,links.degree_G,links.degree_D,links.degree_K,links.degree_cost,
       links.degree_V,links.degree_S,links.degree_Y]
+  have dRowZZ : terminalEasyFourth.Predicate26 x := by
+    unfold terminalEasyFourth.Predicate26
+    linarith only [badQ,combinedCapZZ,cleared,links.degree_G,links.degree_D,links.degree_K,links.degree_cost,
+      links.degree_V,links.degree_S,links.degree_Y]
   exact terminalEasyFourth.exclude_rows x rows.intercept
     ⟨rows.base0,rows.base2,rows.base3,rows.base4,rows.base5,rows.base6,rows.base7,
       rows.base8,rows.base9,rows.base10,rows.base12,rows.base13,rows.base14,
-      rows.base15,rows.base16,rows.base17,oddCap,sRow,dRow,rows.base1⟩ rows.price rows.first
+      rows.base15,rows.base16,rows.base17,oddCap,sRow,dRow,dRowZZ,rows.base1⟩ rows.price rows.first
 
 
 

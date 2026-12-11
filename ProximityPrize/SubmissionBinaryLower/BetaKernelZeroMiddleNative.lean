@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleCases
-import ProximityPrize.SubmissionBinaryLower.H16TotalDecision6407
+import ProximityPrize.SubmissionBinaryLower.H16Total6410
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle
@@ -14,46 +14,36 @@ local notation "I" => BinaryIRSProfile.Index
 set_option maxRecDepth 6500
 set_option maxHeartbeats 1500000
 
-private theorem rat_pos {n : ℤ} (h : 0 < (n : ℚ)) : 0 < n := by exact_mod_cast h
-
-theorem encoded_rooms_pos {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (window : ResidualWindow f) (low : LowRepresentative d) :
-    0 ≤ (210447319 : ℤ) - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 ∧
-    0 ≤ (215690194 : ℤ) - d.D.W_F - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 := by
-  have hsum := d.D.n_sum_eq_N
-  have hacard : 1482108 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
-    rw [d.D.a_sum_eq_card]; exact d.D.hAz_card
-  have hshl : d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 ≤ 1482999 := by
-    rw [d.D.a_sum_eq_card]; exact low.shell
-  have hle := d.D.a_le_n
-  have hgap := low.gapHi
-  rw [gap_native] at hgap
-  have hwlo : 5242874 ≤ d.D.W_F := by have := d.D.hWF_lo; change 5242875 ≤ d.D.W_F + 1 at this; omega
-  have hwhi : d.D.W_F ≤ 5540540 := low.degreeHi
-  have hn3 : d.D.n3 ≤ 13553 := low.n3Cap
-  have hchg : exceptional d.D + 3 * d.D.n3 ≤ 40659 := native_charge d window low
-  change d.D.n0 + d.D.n1 + d.D.n2 + d.D.n3 = 2097152 at hsum
-  omega
-
 theorem failure_of_encoded {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (window : ResidualWindow f) (low : LowRepresentative d)
-    (no : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) :
+    (no : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) :
     PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D) := by
-  obtain ⟨hr1, hr2⟩ := encoded_rooms_pos d window low
-  by_contra bad
-  apply no
-  unfold PriceFailure at bad
-  push_neg at bad
-  obtain ⟨h₁, h₂, h₃, h₄⟩ := bad
-  refine ⟨hr1, hr2, ?_⟩
-  intro qp hq upper
-  apply rat_pos
-  rcases hq with rfl | rfl <;> cases upper <;>
-    simp only [B6407H16Total.encodedMargin, ↓reduceIte, OfNat.ofNat_ne_one, Bool.false_eq_true] <;>
-    push_cast <;>
-    linarith only [h₁, h₂, h₃, h₄]
+  have h := B6410H16Total.conservative_of_not_encodedPass
+    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+    (Int.natCast_nonneg _) (Int.natCast_nonneg _) no
+  unfold PriceFailure
+  obtain ⟨hmain, h2520, h2150, h1750⟩ := h
+  have h2520' : ((-5516007071693 : ℚ) + 1000000 * d.D.W_F + 2732539 * d.D.n0 + 1366210 * d.D.n1 - 982379 * d.D.n3 + exceptional d.D ≤ 0) := by
+    unfold B6410H16Total.row_u2520 at h2520
+    have hq : ((-5516007071693 + 1000000 * (d.D.W_F : ℤ) + 2732539 * d.D.n0 + 1366210 * d.D.n1 - 982379 * d.D.n3 + 1 * exceptional d.D : ℤ) : ℚ) ≤ 0 := by exact_mod_cast h2520
+    push_cast at hq; linarith only [hq]
+  have h2150' : ((-5516401470995 : ℚ) + 1000000 * d.D.W_F + 2739543 * d.D.n0 + 1369712 * d.D.n1 - 879121 * d.D.n3 + exceptional d.D ≤ 0) := by
+    unfold B6410H16Total.row_u2150 at h2150
+    have hq : ((-5516401470995 + 1000000 * (d.D.W_F : ℤ) + 2739543 * d.D.n0 + 1369712 * d.D.n1 - 879121 * d.D.n3 + 1 * exceptional d.D : ℤ) : ℚ) ≤ 0 := by exact_mod_cast h2150
+    push_cast at hq; linarith only [hq]
+  have h1750' : ((-5517723157763 : ℚ) + 1000000 * d.D.W_F + 2747029 * d.D.n0 + 1373455 * d.D.n1 - 717267 * d.D.n3 + exceptional d.D ≤ 0) := by
+    unfold B6410H16Total.row_u1750 at h1750
+    have hq : ((-5517723157763 + 1000000 * (d.D.W_F : ℤ) + 2747029 * d.D.n0 + 1373455 * d.D.n1 - 717267 * d.D.n3 + 1 * exceptional d.D : ℤ) : ℚ) ≤ 0 := by exact_mod_cast h1750
+    push_cast at hq; linarith only [hq]
+  rcases hmain with hw | hc
+  · refine ⟨Or.inl ?_, h2520', h2150', h1750'⟩
+    unfold B6410H16Total.row_Wfl at hw
+    have hq : ((-5487588728946 + 1000000 * (d.D.W_F : ℤ) - 72015 * d.D.n0 - 72015 * d.D.n1 - 1572315 * d.D.n3 - 72015 * exceptional d.D : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hw
+    push_cast at hq; linarith only [hq]
+  · refine ⟨Or.inr ?_, h2520', h2150', h1750'⟩
+    unfold B6410H16Total.row_cor at hc
+    have hq : ((-5516487024718 + 1000000 * (d.D.W_F : ℤ) + 1359185 * d.D.n0 + 1037101 * d.D.n1 - 1782624 * d.D.n3 + 0 * exceptional d.D : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hc
+    push_cast at hq; linarith only [hq]
 
 /-- When the scored D2 ticket fails, the native witness lands in one of
 the five listed branch patterns. -/
@@ -61,16 +51,16 @@ theorem native_remaining {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (p0 : s.P0 = 0) (m21 : s.M21 = 0)
-    (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) :
+    (unpaid : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) :
     ∃ w : Witness d.D s, Remaining w := by
   obtain ⟨w⟩ := realize s p0 m21 (nativeWindow low)
-  exact ⟨w, remaining_of_failure d window low w (failure_of_encoded d window low unpaid)⟩
+  exact ⟨w, remaining_of_failure d window low w (failure_of_encoded d unpaid)⟩
 
 theorem remaining_of_middle_zero {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (middle : d.D.gj 1 = 0)
-    (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) :
+    (unpaid : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) :
     ∃ w : Witness d.D s, Remaining w := by
   let delta := s.p.comp ((Polynomial.X : K[X]) ^ 2)
   have hd : delta ≠ 0 := fun h => s.hp ((comp_X_sq_eq_zero_iff _).mp h)

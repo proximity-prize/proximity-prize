@@ -32,16 +32,16 @@ theorem native_level_zero_scored_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq :
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (G : PlaceInputs d.D p q r) (p0 : S.P0 = 0)
     (diff : (data.d * data.e).derivative ≠ 0)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 29111)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 81319)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 31865)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 90001)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
     (unpaid : ¬B6410BetaMarked.Long.AffinePassFor f denDegree true) : False := by
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 29111 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 31865 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 81319 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 90001 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom S p0 G.middle
   have g := (native_representative_beta_gates d low geom).2
@@ -69,13 +69,19 @@ theorem native_level_zero_scored_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq :
       · subst h91
         exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.J0.rows BetaKernel6410RowMatch.j0_extras BetaKernel6410RowMatch.j0_extras_ok 91 hi 0 (by decide) _ rfl
           (row_al hx c490 c491 c492 alphabet)
-      · have hns : ([91] : List ℕ).contains i = false := by simp [h91]
-        exact BetaKernel6410RowMatch.holds_of_matchSlice j0Physical.rows BetaKernel6410.J0.rows 0 0 435 [91]
-          BetaKernel6410RowMatch.match_j0 i (Nat.zero_le i) (by omega) hi (by omega) hns
-          (by rw [show 0 + (i - 0) = i by omega]; exact native_j0_old_holds d low geom deriv B p0 m21 diff ta al i hlt h91)
+      · by_cases h434 : i = 434
+        · subst h434
+          exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.J0.rows BetaKernel6410RowMatch.j0_extras BetaKernel6410RowMatch.j0_extras_ok 434 hi 1 (by decide) _ rfl
+            (row_tax hx c1 (c489.trans (Int.cast_natCast _).symm) (c490.trans (Int.cast_natCast _).symm)
+              (c491.trans (Int.cast_natCast _).symm) (c492.trans (Int.cast_natCast _).symm)
+              (c495.trans (Int.cast_natCast _).symm) (c498.trans (Int.cast_natCast _).symm) tax)
+        · have hns : ([91, 434] : List ℕ).contains i = false := by simp [h91, h434]
+          exact BetaKernel6410RowMatch.holds_of_matchSlice j0Physical.rows BetaKernel6410.J0.rows 0 0 435 [91, 434]
+            BetaKernel6410RowMatch.match_j0 i (Nat.zero_le i) (by omega) hi (by omega) hns
+            (by rw [show 0 + (i - 0) = i by omega]; exact native_j0_old_holds d low geom deriv B p0 m21 diff ta al i hlt h91 h434)
     · have h435 : i = 435 := by omega
       subst h435
-      exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.J0.rows BetaKernel6410RowMatch.j0_extras BetaKernel6410RowMatch.j0_extras_ok 435 hi 1 (by decide) _ rfl
+      exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.J0.rows BetaKernel6410RowMatch.j0_extras BetaKernel6410RowMatch.j0_extras_ok 435 hi 2 (by decide) _ rfl
         (row_bm hq hx c1 (c489.trans (Int.cast_natCast _).symm) (c490.trans (Int.cast_natCast _).symm)
           (c492.trans (Int.cast_natCast _).symm) (c495.trans (Int.cast_natCast _).symm)
           (c498.trans (Int.cast_natCast _).symm) (j0Weight_nonneg d.D) (Int.natCast_nonneg _)

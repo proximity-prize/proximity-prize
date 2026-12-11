@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.BetaKernelNonzeroBoundRows
 import ProximityPrize.SubmissionBinaryLower.NativePlaceNonzeroSquareSize6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceLowRepresentative6407
 import ProximityPrize.SubmissionBinaryLower.H16TotalNativeFailure6407
+import ProximityPrize.SubmissionBinaryLower.H16Total6410
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.nonzeroSquare
@@ -45,45 +46,26 @@ noncomputable def physicalBase {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[
   | 17 => S.Q2.natDegree
   | _ => 0
 
-private theorem rat_nonneg {a : ℤ} (h : (0:ℚ)≤a) : 0≤a := by exact_mod_cast h
-private theorem rat_pos {a : ℤ} (h : (0:ℚ)<a) : 0<a := by exact_mod_cast h
-
-theorem total_failure {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℤ}
+theorem total_failure {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℕ}
     (w : x 1=wf) (a : x 4=n₀) (b : x 5=n₁) (c : x 6=n₃) (e : x 7=exc)
-    (unpaid : ¬B6407H16Total.EncodedPass wf n₀ n₁ n₃ exc) : PriceFailure x := by
-  by_contra h
-  apply unpaid
-  unfold PriceFailure at h
-  push_neg at h
-  obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆⟩ := h
-  unfold Predicate33 at h₁
-  unfold Predicate38 at h₂
-  unfold Predicate39 at h₃
-  unfold Predicate40 at h₄
-  unfold Predicate41 at h₅
-  unfold Predicate42 at h₆
-  rw [a,b,c,e] at h₁
-  rw [w,a,b,c,e] at h₂ h₃ h₄ h₅ h₆
-  refine ⟨?_,?_,?_⟩
-  · apply rat_nonneg
-    push_cast
-    linarith only [le_of_not_gt h₁]
-  · apply rat_nonneg
-    push_cast
-    linarith only [le_of_not_gt h₂]
-  · intro q hq u
-    apply rat_pos
-    rcases hq with rfl|rfl <;> cases u <;>
-      norm_num [B6407H16Total.encodedMargin] <;> push_cast
-    · linarith only [lt_of_not_ge h₃]
-    · linarith only [lt_of_not_ge h₄]
-    · linarith only [lt_of_not_ge h₅]
-    · linarith only [lt_of_not_ge h₆]
+    (unpaid : ¬B6410H16Total.EncodedPass wf n₀ n₁ n₃ exc) : PriceFailure x := by
+  obtain ⟨h12,h2520,h2150,h1750⟩ := B6410H16Total.conservative_of_not_encodedPass
+    (Int.natCast_nonneg wf) (Int.natCast_nonneg n₀) (Int.natCast_nonneg n₁)
+    (Int.natCast_nonneg n₃) (Int.natCast_nonneg exc) unpaid
+  unfold PriceFailure Predicate33 Predicate38 Predicate39 Predicate40 Predicate41
+  rw [w,a,b,c,e]
+  refine ⟨?_,?_,?_,?_⟩
+  · rcases h12 with hW | hC
+    · left; unfold B6410H16Total.row_Wfl at hW; have hq := Int.cast_le (R:=ℚ).mpr hW; push_cast at hq; linarith only [hq]
+    · right; unfold B6410H16Total.row_cor at hC; have hq := Int.cast_le (R:=ℚ).mpr hC; push_cast at hq; linarith only [hq]
+  · unfold B6410H16Total.row_u2520 at h2520; have hq := Int.cast_le (R:=ℚ).mpr h2520; push_cast at hq; linarith only [hq]
+  · unfold B6410H16Total.row_u2150 at h2150; have hq := Int.cast_le (R:=ℚ).mpr h2150; push_cast at hq; linarith only [hq]
+  · unfold B6410H16Total.row_u1750 at h1750; have hq := Int.cast_le (R:=ℚ).mpr h1750; push_cast at hq; linarith only [hq]
 
 theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : LowRepresentative n) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤40659 := by
+    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤45000 := by
   have e : B6407H16Total.nativeExceptional n.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -103,8 +85,8 @@ theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ 
 theorem native_plane6410 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : LowRepresentative native)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533) :
-    native.D.W_F + 1 - 5 * wY + 2 * (native.D.n0 + native.D.n1) < 433533 := by
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453) :
+    native.D.W_F + 1 - 5 * wY + 2 * (native.D.n0 + native.D.n1) < 433453 := by
   have cap (i : I) : f.k i ≤ 3 := native.orders ▸ low.orderCap i
   have hs := B6407GateOrdinary.same_counts native cap
   rw [native.weight, hs.1, hs.2.1]
@@ -116,10 +98,10 @@ the single total-degree price. -/
 theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az) (low : LowRepresentative n)
     (window : ResidualWindow f) (geometry : B6407SmallGateOrdinary.Geometry f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453)
     (S : KerD45Syzygy n.D) (p0 : S.P0≠0)
     (square : rationalDerivative (nativeBetaCoefficient n.D)=0)
-    (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
+    (unpaid : ¬B6410H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) : False := by
   let D := n.D
   have bn : D.gj 1≠0 := fun z => p0 (native_P0_zero_of_middle_zero S z)
@@ -209,8 +191,7 @@ theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       Nat.cast_sub (by omega : 2*S.n3U≤8*D.n3)] at h
     have nt : (0:ℚ)≤D.nt := by positivity
     linarith only [h,nt]
-  have tot : PriceFailure x := total_failure (by exact_mod_cast x1) (by exact_mod_cast x4)
-    (by exact_mod_cast x5) (by exact_mod_cast x6) (by exact_mod_cast x7) unpaid
+  have tot : PriceFailure x := total_failure x1 x4 x5 x6 x7 unpaid
   have pole : PoleBound x := by
     obtain ⟨_,_,advanced,flat⟩ := native_square_polar_mass d bn qn p2 q2 r2 low.orderCap
     by_cases dq : q.derivative=0
@@ -278,10 +259,10 @@ theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       rw [x2,x3]
       have wf : 5242874≤D.W_F := by have h := D.hWF_lo; change 5242875≤D.W_F+1 at h; omega
       have g := native_plane6410 n low plane6410
-      change D.W_F+1-5242875+2*(D.n0+D.n1)<433533 at g
+      change D.W_F+1-5242875+2*(D.n0+D.n1)<433453 at g
       have ins : D.W_F+1-5242875=D.W_F-5242874 := by omega
       rw [ins] at g
-      have gQ : (↑(D.W_F-5242874:ℕ):ℚ)+2*((D.n0:ℚ)+D.n1)<433533 := by exact_mod_cast g
+      have gQ : (↑(D.W_F-5242874:ℕ):ℚ)+2*((D.n0:ℚ)+D.n1)<433453 := by exact_mod_cast g
       rw [Nat.cast_sub wf,Nat.cast_ofNat] at gQ
       linarith only [gQ]
     · unfold Predicate20

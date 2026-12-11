@@ -176,7 +176,7 @@ theorem predicate17 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate17 x) :
   unfold Predicate17 at h
   linarith only [h]
 
-def Predicate18 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (40659 : ℚ))
+def Predicate18 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (45000 : ℚ))
 theorem predicate18 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate18 x) :
     BetaKernel.nonzeroSquare.Holds x 18 := by
   change r18.Holds x
@@ -184,7 +184,7 @@ theorem predicate18 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate18 x) :
   unfold Predicate18 at h
   linarith only [h]
 
-def Predicate19 (x : ℕ → ℚ) : Prop := (((x 2) + ((2 : ℚ) * (x 3))) < (433533 : ℚ))
+def Predicate19 (x : ℕ → ℚ) : Prop := (((x 2) + ((2 : ℚ) * (x 3))) < (433453 : ℚ))
 theorem predicate19 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate19 x) :
     BetaKernel.nonzeroSquare.Holds x 19 := by
   change r19.Holds x
@@ -296,7 +296,7 @@ theorem predicate32 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate32 x) :
   unfold Predicate32 at h
   linarith only [h]
 
-def Predicate33 (x : ℕ → ℚ) : Prop := (((210447319 : ℚ) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate33 (x : ℕ → ℚ) : Prop := (((((((-(5487588728946 : ℚ)) + ((1000000 : ℚ) * (x 1))) + ((-(72015 : ℚ)) * (x 4))) + ((-(72015 : ℚ)) * (x 5))) + ((-(1572315 : ℚ)) * (x 6))) + ((-(72015 : ℚ)) * (x 7))) ≤ (0 : ℚ))
 theorem predicate33 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate33 x) :
     BetaKernel.nonzeroSquare.Holds x 33 := by
   change r33.Holds x
@@ -336,7 +336,7 @@ theorem predicate37 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate37 x) :
   unfold Predicate37 at h
   linarith only [h]
 
-def Predicate38 (x : ℕ → ℚ) : Prop := (((215690194 : ℚ) + ((-(1 : ℚ)) * (x 1)) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate38 (x : ℕ → ℚ) : Prop := ((((((-(5516487024718 : ℚ)) + ((1000000 : ℚ) * (x 1))) + ((1359185 : ℚ) * (x 4))) + ((1037101 : ℚ) * (x 5))) + ((-(1782624 : ℚ)) * (x 6))) ≤ (0 : ℚ))
 theorem predicate38 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate38 x) :
     BetaKernel.nonzeroSquare.Holds x 38 := by
   change r38.Holds x
@@ -344,7 +344,7 @@ theorem predicate38 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate38 x) :
   unfold Predicate38 at h
   linarith only [h]
 
-def Predicate39 (x : ℕ → ℚ) : Prop := (((-(23888263069523649583652 : ℚ)) + ((4330922814895838 : ℚ) * (x 1)) + ((11926129281111996 : ℚ) * (x 4)) + ((5962028001004356 : ℚ) * (x 5)) + ((-(3794857713416986 : ℚ)) * (x 6)) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate39 (x : ℕ → ℚ) : Prop := (((((((-(5516007071693 : ℚ)) + ((1000000 : ℚ) * (x 1))) + ((2732539 : ℚ) * (x 4))) + ((1366210 : ℚ) * (x 5))) + ((-(982379 : ℚ)) * (x 6))) + ((1 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate39 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate39 x) :
     BetaKernel.nonzeroSquare.Holds x 39 := by
   change r39.Holds x
@@ -352,7 +352,7 @@ theorem predicate39 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate39 x) :
   unfold Predicate39 at h
   linarith only [h]
 
-def Predicate40 (x : ℕ → ℚ) : Prop := (((-(23888229571294894695738 : ℚ)) + ((4330922377470696 : ℚ) * (x 1)) + ((11926132470788754 : ℚ) * (x 4)) + ((5962031793057234 : ℚ) * (x 5)) + ((-(3794681763687052 : ℚ)) * (x 6)) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate40 (x : ℕ → ℚ) : Prop := (((((((-(5516401470995 : ℚ)) + ((1000000 : ℚ) * (x 1))) + ((2739543 : ℚ) * (x 4))) + ((1369712 : ℚ) * (x 5))) + ((-(879121 : ℚ)) * (x 6))) + ((1 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate40 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate40 x) :
     BetaKernel.nonzeroSquare.Holds x 40 := by
   change r40.Holds x
@@ -360,7 +360,7 @@ theorem predicate40 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate40 x) :
   unfold Predicate40 at h
   linarith only [h]
 
-def Predicate41 (x : ℕ → ℚ) : Prop := (((-(47776526115158992525270 : ℚ)) + ((8661845625460734 : ℚ) * (x 1)) + ((23852258550297830 : ℚ) * (x 4)) + ((11924055996046670 : ℚ) * (x 5)) + ((-(7589715423039108 : ℚ)) * (x 6)) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate41 (x : ℕ → ℚ) : Prop := (((((((-(5517723157763 : ℚ)) + ((1000000 : ℚ) * (x 1))) + ((2747029 : ℚ) * (x 4))) + ((1373455 : ℚ) * (x 5))) + ((-(717267 : ℚ)) * (x 6))) + ((1 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate41 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate41 x) :
     BetaKernel.nonzeroSquare.Holds x 41 := by
   change r41.Holds x
@@ -368,7 +368,7 @@ theorem predicate41 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate41 x) :
   unfold Predicate41 at h
   linarith only [h]
 
-def Predicate42 (x : ℕ → ℚ) : Prop := (((-(47776459118701482749442 : ℚ)) + ((8661844750610450 : ℚ) * (x 1)) + ((23852264929651346 : ℚ) * (x 4)) + ((11924063580152426 : ℚ) * (x 5)) + ((-(7589363523579240 : ℚ)) * (x 6)) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate42 (x : ℕ → ℚ) : Prop := (((((((-(5517723157763 : ℚ)) + ((1000000 : ℚ) * (x 1))) + ((2747029 : ℚ) * (x 4))) + ((1373455 : ℚ) * (x 5))) + ((-(717267 : ℚ)) * (x 6))) + ((1 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate42 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate42 x) :
     BetaKernel.nonzeroSquare.Holds x 42 := by
   change r42.Holds x
@@ -553,324 +553,139 @@ theorem common_rows {D : KerD45Data} (S : KerD45Syzygy D) (x : ℕ → ℚ)
   · exact predicate30 _ hx (rows.row30)
   · exact predicate31 _ hx (rows.row31)
   · exact predicate32 _ hx (rows.row32)
-def PriceFailure (x : ℕ → ℚ) : Prop := Predicate33 x ∨ Predicate38 x ∨ Predicate39 x ∨ Predicate40 x ∨ Predicate41 x ∨ Predicate42 x
+def PriceFailure (x : ℕ → ℚ) : Prop := (Predicate33 x ∨ Predicate38 x) ∧ Predicate39 x ∧ Predicate40 x ∧ Predicate41 x
 def PoleBound (x : ℕ → ℚ) : Prop := Predicate34 x ∨ Predicate37 x
 def MinorUpper (x : ℕ → ℚ) : Prop := Predicate35 x ∨ Predicate36 x
 
 private theorem exclude_case0 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate33 x) (h : Predicate34 x) (u : Predicate35 x) : False := by
+    (p : Predicate33 x) (pu0 : Predicate39 x) (pu1 : Predicate40 x) (pu2 : Predicate41 x) (h : Predicate34 x) (u : Predicate35 x) : False := by
   apply BetaKernel.nonzeroSquare.case0.infeasible x hx
   intro i active
-  simp [BetaKernel.nonzeroSquare.active0,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
+  simp [BetaKernel.nonzeroSquare.active0] at active
+  rcases active with c | rfl | rfl | rfl | rfl | rfl | rfl
   · exact rows i c
   · exact predicate33 x hx p
   · exact predicate34 x hx h
   · exact predicate35 x hx u
+  · exact predicate39 x hx pu0
+  · exact predicate40 x hx pu1
+  · exact predicate41 x hx pu2
 
 private theorem exclude_case1 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate33 x) (h : Predicate34 x) (u : Predicate36 x) : False := by
+    (p : Predicate33 x) (pu0 : Predicate39 x) (pu1 : Predicate40 x) (pu2 : Predicate41 x) (h : Predicate34 x) (u : Predicate36 x) : False := by
   apply BetaKernel.nonzeroSquare.case1.infeasible x hx
   intro i active
-  simp [BetaKernel.nonzeroSquare.active1,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
+  simp [BetaKernel.nonzeroSquare.active1] at active
+  rcases active with c | rfl | rfl | rfl | rfl | rfl | rfl
   · exact rows i c
   · exact predicate33 x hx p
   · exact predicate34 x hx h
   · exact predicate36 x hx u
+  · exact predicate39 x hx pu0
+  · exact predicate40 x hx pu1
+  · exact predicate41 x hx pu2
 
 private theorem exclude_case2 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate33 x) (h : Predicate37 x) (u : Predicate35 x) : False := by
+    (p : Predicate33 x) (pu0 : Predicate39 x) (pu1 : Predicate40 x) (pu2 : Predicate41 x) (h : Predicate37 x) (u : Predicate35 x) : False := by
   apply BetaKernel.nonzeroSquare.case2.infeasible x hx
   intro i active
-  simp [BetaKernel.nonzeroSquare.active2,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
+  simp [BetaKernel.nonzeroSquare.active2] at active
+  rcases active with c | rfl | rfl | rfl | rfl | rfl | rfl
   · exact rows i c
   · exact predicate33 x hx p
   · exact predicate35 x hx u
   · exact predicate37 x hx h
+  · exact predicate39 x hx pu0
+  · exact predicate40 x hx pu1
+  · exact predicate41 x hx pu2
 
 private theorem exclude_case3 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate33 x) (h : Predicate37 x) (u : Predicate36 x) : False := by
+    (p : Predicate33 x) (pu0 : Predicate39 x) (pu1 : Predicate40 x) (pu2 : Predicate41 x) (h : Predicate37 x) (u : Predicate36 x) : False := by
   apply BetaKernel.nonzeroSquare.case3.infeasible x hx
   intro i active
-  simp [BetaKernel.nonzeroSquare.active3,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
+  simp [BetaKernel.nonzeroSquare.active3] at active
+  rcases active with c | rfl | rfl | rfl | rfl | rfl | rfl
   · exact rows i c
   · exact predicate33 x hx p
   · exact predicate36 x hx u
   · exact predicate37 x hx h
+  · exact predicate39 x hx pu0
+  · exact predicate40 x hx pu1
+  · exact predicate41 x hx pu2
 
 private theorem exclude_case4 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate38 x) (h : Predicate34 x) (u : Predicate35 x) : False := by
+    (p : Predicate38 x) (pu0 : Predicate39 x) (pu1 : Predicate40 x) (pu2 : Predicate41 x) (h : Predicate34 x) (u : Predicate35 x) : False := by
   apply BetaKernel.nonzeroSquare.case4.infeasible x hx
   intro i active
-  simp [BetaKernel.nonzeroSquare.active4,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
+  simp [BetaKernel.nonzeroSquare.active4] at active
+  rcases active with c | rfl | rfl | rfl | rfl | rfl | rfl
   · exact rows i c
   · exact predicate34 x hx h
   · exact predicate35 x hx u
   · exact predicate38 x hx p
+  · exact predicate39 x hx pu0
+  · exact predicate40 x hx pu1
+  · exact predicate41 x hx pu2
 
 private theorem exclude_case5 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate38 x) (h : Predicate34 x) (u : Predicate36 x) : False := by
+    (p : Predicate38 x) (pu0 : Predicate39 x) (pu1 : Predicate40 x) (pu2 : Predicate41 x) (h : Predicate34 x) (u : Predicate36 x) : False := by
   apply BetaKernel.nonzeroSquare.case5.infeasible x hx
   intro i active
-  simp [BetaKernel.nonzeroSquare.active5,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
+  simp [BetaKernel.nonzeroSquare.active5] at active
+  rcases active with c | rfl | rfl | rfl | rfl | rfl | rfl
   · exact rows i c
   · exact predicate34 x hx h
   · exact predicate36 x hx u
   · exact predicate38 x hx p
+  · exact predicate39 x hx pu0
+  · exact predicate40 x hx pu1
+  · exact predicate41 x hx pu2
 
 private theorem exclude_case6 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate38 x) (h : Predicate37 x) (u : Predicate35 x) : False := by
+    (p : Predicate38 x) (pu0 : Predicate39 x) (pu1 : Predicate40 x) (pu2 : Predicate41 x) (h : Predicate37 x) (u : Predicate35 x) : False := by
   apply BetaKernel.nonzeroSquare.case6.infeasible x hx
   intro i active
-  simp [BetaKernel.nonzeroSquare.active6,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
+  simp [BetaKernel.nonzeroSquare.active6] at active
+  rcases active with c | rfl | rfl | rfl | rfl | rfl | rfl
   · exact rows i c
   · exact predicate35 x hx u
   · exact predicate37 x hx h
   · exact predicate38 x hx p
+  · exact predicate39 x hx pu0
+  · exact predicate40 x hx pu1
+  · exact predicate41 x hx pu2
 
 private theorem exclude_case7 (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate38 x) (h : Predicate37 x) (u : Predicate36 x) : False := by
+    (p : Predicate38 x) (pu0 : Predicate39 x) (pu1 : Predicate40 x) (pu2 : Predicate41 x) (h : Predicate37 x) (u : Predicate36 x) : False := by
   apply BetaKernel.nonzeroSquare.case7.infeasible x hx
   intro i active
-  simp [BetaKernel.nonzeroSquare.active7,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
+  simp [BetaKernel.nonzeroSquare.active7] at active
+  rcases active with c | rfl | rfl | rfl | rfl | rfl | rfl
   · exact rows i c
   · exact predicate36 x hx u
   · exact predicate37 x hx h
   · exact predicate38 x hx p
-
-private theorem exclude_case8 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate39 x) (h : Predicate34 x) (u : Predicate35 x) : False := by
-  apply BetaKernel.nonzeroSquare.case8.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active8,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate34 x hx h
-  · exact predicate35 x hx u
-  · exact predicate39 x hx p
-
-private theorem exclude_case9 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate39 x) (h : Predicate34 x) (u : Predicate36 x) : False := by
-  apply BetaKernel.nonzeroSquare.case9.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active9,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate34 x hx h
-  · exact predicate36 x hx u
-  · exact predicate39 x hx p
-
-private theorem exclude_case10 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate39 x) (h : Predicate37 x) (u : Predicate35 x) : False := by
-  apply BetaKernel.nonzeroSquare.case10.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active10,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate35 x hx u
-  · exact predicate37 x hx h
-  · exact predicate39 x hx p
-
-private theorem exclude_case11 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate39 x) (h : Predicate37 x) (u : Predicate36 x) : False := by
-  apply BetaKernel.nonzeroSquare.case11.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active11,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate36 x hx u
-  · exact predicate37 x hx h
-  · exact predicate39 x hx p
-
-private theorem exclude_case12 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate40 x) (h : Predicate34 x) (u : Predicate35 x) : False := by
-  apply BetaKernel.nonzeroSquare.case12.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active12,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate34 x hx h
-  · exact predicate35 x hx u
-  · exact predicate40 x hx p
-
-private theorem exclude_case13 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate40 x) (h : Predicate34 x) (u : Predicate36 x) : False := by
-  apply BetaKernel.nonzeroSquare.case13.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active13,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate34 x hx h
-  · exact predicate36 x hx u
-  · exact predicate40 x hx p
-
-private theorem exclude_case14 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate40 x) (h : Predicate37 x) (u : Predicate35 x) : False := by
-  apply BetaKernel.nonzeroSquare.case14.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active14,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate35 x hx u
-  · exact predicate37 x hx h
-  · exact predicate40 x hx p
-
-private theorem exclude_case15 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate40 x) (h : Predicate37 x) (u : Predicate36 x) : False := by
-  apply BetaKernel.nonzeroSquare.case15.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active15,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate36 x hx u
-  · exact predicate37 x hx h
-  · exact predicate40 x hx p
-
-private theorem exclude_case16 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate41 x) (h : Predicate34 x) (u : Predicate35 x) : False := by
-  apply BetaKernel.nonzeroSquare.case16.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active16,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate34 x hx h
-  · exact predicate35 x hx u
-  · exact predicate41 x hx p
-
-private theorem exclude_case17 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate41 x) (h : Predicate34 x) (u : Predicate36 x) : False := by
-  apply BetaKernel.nonzeroSquare.case17.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active17,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate34 x hx h
-  · exact predicate36 x hx u
-  · exact predicate41 x hx p
-
-private theorem exclude_case18 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate41 x) (h : Predicate37 x) (u : Predicate35 x) : False := by
-  apply BetaKernel.nonzeroSquare.case18.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active18,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate35 x hx u
-  · exact predicate37 x hx h
-  · exact predicate41 x hx p
-
-private theorem exclude_case19 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate41 x) (h : Predicate37 x) (u : Predicate36 x) : False := by
-  apply BetaKernel.nonzeroSquare.case19.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active19,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate36 x hx u
-  · exact predicate37 x hx h
-  · exact predicate41 x hx p
-
-private theorem exclude_case20 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate42 x) (h : Predicate34 x) (u : Predicate35 x) : False := by
-  apply BetaKernel.nonzeroSquare.case20.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active20,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate34 x hx h
-  · exact predicate35 x hx u
-  · exact predicate42 x hx p
-
-private theorem exclude_case21 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate42 x) (h : Predicate34 x) (u : Predicate36 x) : False := by
-  apply BetaKernel.nonzeroSquare.case21.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active21,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate34 x hx h
-  · exact predicate36 x hx u
-  · exact predicate42 x hx p
-
-private theorem exclude_case22 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate42 x) (h : Predicate37 x) (u : Predicate35 x) : False := by
-  apply BetaKernel.nonzeroSquare.case22.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active22,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate35 x hx u
-  · exact predicate37 x hx h
-  · exact predicate42 x hx p
-
-private theorem exclude_case23 (x : ℕ → ℚ) (hx : x 0=1)
-    (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
-    (p : Predicate42 x) (h : Predicate37 x) (u : Predicate36 x) : False := by
-  apply BetaKernel.nonzeroSquare.case23.infeasible x hx
-  intro i active
-  simp [BetaKernel.nonzeroSquare.active23,List.contains_cons] at active
-  rcases active with c | rfl | rfl | rfl
-  · exact rows i c
-  · exact predicate36 x hx u
-  · exact predicate37 x hx h
-  · exact predicate42 x hx p
-
+  · exact predicate39 x hx pu0
+  · exact predicate40 x hx pu1
+  · exact predicate41 x hx pu2
 theorem exclude_rows (x : ℕ → ℚ) (hx : x 0=1)
     (rows : ∀ i, i<33 → BetaKernel.nonzeroSquare.Holds x i)
     (price : PriceFailure x) (pole : PoleBound x) (upper : MinorUpper x) : False := by
-  rcases price with p|p|p|p|p|p <;> rcases pole with h|h <;> rcases upper with u|u
-  · exact exclude_case0 x hx rows p h u
-  · exact exclude_case1 x hx rows p h u
-  · exact exclude_case2 x hx rows p h u
-  · exact exclude_case3 x hx rows p h u
-  · exact exclude_case4 x hx rows p h u
-  · exact exclude_case5 x hx rows p h u
-  · exact exclude_case6 x hx rows p h u
-  · exact exclude_case7 x hx rows p h u
-  · exact exclude_case8 x hx rows p h u
-  · exact exclude_case9 x hx rows p h u
-  · exact exclude_case10 x hx rows p h u
-  · exact exclude_case11 x hx rows p h u
-  · exact exclude_case12 x hx rows p h u
-  · exact exclude_case13 x hx rows p h u
-  · exact exclude_case14 x hx rows p h u
-  · exact exclude_case15 x hx rows p h u
-  · exact exclude_case16 x hx rows p h u
-  · exact exclude_case17 x hx rows p h u
-  · exact exclude_case18 x hx rows p h u
-  · exact exclude_case19 x hx rows p h u
-  · exact exclude_case20 x hx rows p h u
-  · exact exclude_case21 x hx rows p h u
-  · exact exclude_case22 x hx rows p h u
-  · exact exclude_case23 x hx rows p h u
+  rcases price with ⟨p|p, pu0, pu1, pu2⟩ <;> rcases pole with h|h <;> rcases upper with u|u
+  · exact exclude_case0 x hx rows p pu0 pu1 pu2 h u
+  · exact exclude_case1 x hx rows p pu0 pu1 pu2 h u
+  · exact exclude_case2 x hx rows p pu0 pu1 pu2 h u
+  · exact exclude_case3 x hx rows p pu0 pu1 pu2 h u
+  · exact exclude_case4 x hx rows p pu0 pu1 pu2 h u
+  · exact exclude_case5 x hx rows p pu0 pu1 pu2 h u
+  · exact exclude_case6 x hx rows p pu0 pu1 pu2 h u
+  · exact exclude_case7 x hx rows p pu0 pu1 pu2 h u
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.nonzeroSquare

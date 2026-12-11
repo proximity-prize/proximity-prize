@@ -35,8 +35,8 @@ theorem TerminalComparisonRows.transport_loss_degree_contradiction {x : ℕ→�
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
     (rDeg detDeg bonusD bonusE : ℤ)
     (rEq : (rDeg:ℚ)=x 14) (detEq : (detDeg:ℚ)=x 10)
-    (creditD : (bonusD:ℚ)≤-126*x 6+141*x 5+152*x 4)
-    (creditE : (bonusE:ℚ)≤-13*x 6+28*x 5+30*x 4)
+    (creditD : (bonusD:ℚ)≤-176*x 6+141*x 5+152*x 4)
+    (creditE : (bonusE:ℚ)≤-20*x 6+28*x 5+30*x 4)
     (lossD : 56*cost≤96*d+15*y+2*bonusD)
     (lossE : 22*(g-rDeg)≤6*detDeg+60*d+15*y+2*bonusE) : False := by
   refine rows.exclude_transport_loss ?_ ?_
@@ -143,8 +143,8 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
   have thh : th⊆sites := (Finset.subset_union_left.trans Finset.subset_union_right).trans Finset.subset_union_right
   have oh : o⊆sites := ((Finset.subset_union_left.trans Finset.subset_union_right).trans Finset.subset_union_right).trans Finset.subset_union_right
   have zh : z⊆sites := ((Finset.subset_union_right.trans Finset.subset_union_right).trans Finset.subset_union_right).trans Finset.subset_union_right
-  let bD : ℤ := -126*(D.n3:ℤ)+141*D.n1+152*D.n0
-  let bE : ℤ := -13*(D.n3:ℤ)+28*D.n1+30*D.n0
+  let bD : ℤ := -176*(D.n3:ℤ)+141*D.n1+152*D.n0
+  let bE : ℤ := -20*(D.n3:ℤ)+28*D.n1+30*D.n0
   have sumD : (∑ x∈sites,terminalLossDBonus6410 D x)≤bD :=
     (terminalLossDBonus6410_sum D cap sites thh oh zh).le
   have sumE : (∑ x∈sites,terminalLossEBonus6410 D x)≤bE :=
@@ -176,11 +176,11 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
   apply rows.transport_loss_degree_contradiction links (spatialDegree R) (spatialDegree (nativeDeterminantValue p q r)) bD bE
   · rfl
   · rfl
-  · change (bD:ℚ)≤-126*(D.n3:ℚ)+141*D.n1+152*D.n0
+  · change (bD:ℚ)≤-176*(D.n3:ℚ)+141*D.n1+152*D.n0
     unfold bD
     push_cast
     exact le_rfl
-  · change (bE:ℚ)≤-13*(D.n3:ℚ)+28*D.n1+30*D.n0
+  · change (bE:ℚ)≤-20*(D.n3:ℚ)+28*D.n1+30*D.n0
     unfold bE
     push_cast
     exact le_rfl

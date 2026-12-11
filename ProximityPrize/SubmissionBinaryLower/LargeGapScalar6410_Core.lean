@@ -64,8 +64,8 @@ private theorem arklibBoundPowQ_one_ge {deg height : ℕ} (hdeg : 1 ≤ deg) :
 private theorem endpoint_budget_s {p : Plan} {H : ℕ} {d : Dual}
     (valid : Endpoint p 1 H d) (k : I → ℕ) (small : ∀ i, k i ≤ 3)
     (S : Finset I) (forced : ∀ i, k i = 3 → i ∈ S)
-    (ncap : (Finset.univ.filter fun i => k i = 3).card ≤ 13553)
-    (many : 1482108 ≤ S.card)
+    (ncap : (Finset.univ.filter fun i => k i = 3).card ≤ 15000)
+    (many : 1482028 ≤ S.card)
     (chargeCap : (∑ i ∈ S, charge (k i)) ≤ (p.upper : ℤ) - 1048574 - p.gap) :
     (∑ i, cost p 1 H (k i)) < capacity p 1 H := by
   let c := d.ceiling
@@ -93,10 +93,10 @@ private theorem endpoint_budget_s {p : Plan} {H : ℕ} {d : Dual}
   have sum := Finset.sum_le_sum (s := Finset.univ) (fun i (_ : i ∈ (Finset.univ : Finset I)) => one i)
   rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_add_distrib, fitSum, thirdSum] at sum
   simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, BinaryIRSProfile.card_index] at sum
-  have fs : (1482108 : ℤ) ≤ S.card := by exact_mod_cast many
-  have nc : ((Finset.univ.filter fun i => k i = 3).card : ℤ) ≤ 13553 := by exact_mod_cast ncap
+  have fs : (1482028 : ℤ) ≤ S.card := by exact_mod_cast many
+  have nc : ((Finset.univ.filter fun i => k i = 3).card : ℤ) ≤ 15000 := by exact_mod_cast ncap
   have e := valid.2.2
-  change (2097152 : ℤ) * c - 1482108 * s + l * ((p.upper : ℤ) - 1048574 - p.gap) + 13553 * a <
+  change (2097152 : ℤ) * c - 1482028 * s + l * ((p.upper : ℤ) - 1048574 - p.gap) + 15000 * a <
     12 * capacity p 1 H at e
   change 12 * (∑ i, cost p 1 H (k i)) ≤ (2097152 : ℤ) * c + ((S.card : ℤ) * (-s) +
     l * (∑ i ∈ S, charge (k i))) + ((Finset.univ.filter fun i => k i = 3).card : ℤ) * a at sum
@@ -104,36 +104,36 @@ private theorem endpoint_budget_s {p : Plan} {H : ℕ} {d : Dual}
     mul_le_mul_of_nonneg_left chargeCap (show 0 ≤ l by positivity),
     mul_le_mul_of_nonneg_right nc (show 0 ≤ a by positivity)]
 
-private theorem height_budget_s {p : Plan} {H : ℕ} (height : H ≤ 194 * 1)
+private theorem height_budget_s {p : Plan} {H : ℕ} (height : H ≤ 196 * 1)
     (k : I → ℕ)
     (lo : (∑ i, cost p 1 0 (k i)) < capacity p 1 0)
-    (hi : (∑ i, cost p 1 (194 * 1) (k i)) < capacity p 1 (194 * 1)) :
+    (hi : (∑ i, cost p 1 (196 * 1) (k i)) < capacity p 1 (196 * 1)) :
     (∑ i, cost p 1 H (k i)) < capacity p 1 H := by
-  have capEq : (194 : ℤ) * capacity p 1 H = (194 - (H : ℤ)) * capacity p 1 0 +
-      (H : ℤ) * capacity p 1 (194 * 1) := by unfold capacity; push_cast; ring
-  have costEq (i : I) : (194 : ℤ) * cost p 1 H (k i) =
-      (194 - (H : ℤ)) * cost p 1 0 (k i) + (H : ℤ) * cost p 1 (194 * 1) (k i) := by
+  have capEq : (196 : ℤ) * capacity p 1 H = (196 - (H : ℤ)) * capacity p 1 0 +
+      (H : ℤ) * capacity p 1 (196 * 1) := by unfold capacity; push_cast; ring
+  have costEq (i : I) : (196 : ℤ) * cost p 1 H (k i) =
+      (196 - (H : ℤ)) * cost p 1 0 (k i) + (H : ℤ) * cost p 1 (196 * 1) (k i) := by
     unfold cost; dsimp only; push_cast; ring
   have sumEq := Finset.sum_congr (s₁ := (Finset.univ : Finset I)) rfl (fun i _ => costEq i)
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum] at sumEq
   by_contra! h
-  have impossible := mul_le_mul_of_nonneg_left h (by positivity : (0 : ℤ) ≤ 194)
+  have impossible := mul_le_mul_of_nonneg_left h (by positivity : (0 : ℤ) ≤ 196)
   rw [sumEq, capEq] at impossible
-  have a : 0 ≤ 194 - (H : ℤ) := by omega
+  have a : 0 ≤ 196 - (H : ℤ) := by omega
   have b : 0 ≤ (H : ℤ) := by positivity
-  rcases (show 0 < 194 - (H : ℤ) ∨ 0 < (H : ℤ) by omega) with z | z
+  rcases (show 0 < 196 - (H : ℤ) ∨ 0 < (H : ℤ) by omega) with z | z
   · exact not_lt_of_ge impossible (add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left lo z) (mul_le_mul_of_nonneg_left hi.le b))
   · exact not_lt_of_ge impossible (add_lt_add_of_le_of_lt (mul_le_mul_of_nonneg_left lo.le a) (mul_lt_mul_of_pos_left hi z))
 
 theorem scalar_of_ticket {u : I → K} {F₀ : ContactPoly K}
     (p : Plan) (l h : Dual) (checked : Ticket p 1 199999000000000000 l h)
-    (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) (seed : wYZ 1 f.F ≤ 192)
+    (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) (seed : wYZ 1 f.F ≤ 194)
     (low : p.lower ≤ f.WF) (high : f.WF ≤ p.upper)
-    (ncap : (Finset.univ.filter fun i => f.k i = 3).card ≤ 13553)
+    (ncap : (Finset.univ.filter fun i => f.k i = 3).card ≤ 15000)
     (S : Finset (K[X])) (Az : K[X] → Finset I)
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (onF : ∀ P ∈ S, evalContact F₀ P = 0)
-    (many : ∀ P ∈ S, 1482108 ≤ (Az P).card)
+    (many : ∀ P ∈ S, 1482028 ≤ (Az P).card)
     (agree : ∀ P ∈ S, ∀ i ∈ Az P, P.eval (BinaryIRSProfile.domain i) = u i)
     (forced : ∀ P ∈ S, ∀ i, f.k i = 3 → i ∈ Az P)
     (gap : ∀ P ∈ S, (p.gap : ℤ) ≤ G_val f.WF f.k (Az P)) :
@@ -143,7 +143,7 @@ theorem scalar_of_ticket {u : I → K} {F₀ : ContactPoly K}
   · obtain ⟨P₀, hP₀⟩ := empty
     let H := mixed 1 f.F
     let T := p.time * 1
-    have hh : H ≤ 194 * 1 := height_of_seed (Or.inl rfl) f.F f.slope seed
+    have hh : H ≤ 196 * 1 := height_of_seed (Or.inl rfl) f.F f.slope seed
     have ht : H ≤ T := hh.trans time
     have kcap i : f.k i ≤ 3 :=
       BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
@@ -182,7 +182,7 @@ theorem scalar_of_ticket {u : I → K} {F₀ : ContactPoly K}
         sourceSize wY (p.weight - f.WF) (p.s - 1) 1 (T - H) :=
       mid.trans_le (sub_le_sub_left cf _)
     let offset : ℤ := (f.WF : ℤ) - (wY - 1 : ℕ)
-    have load' : (p.weight : ℤ) < (2 * (p.m : ℤ) + 3 * p.tilt) * 1482108 - p.tilt * (offset - p.gap) := by
+    have load' : (p.weight : ℤ) < (2 * (p.m : ℤ) + 3 * p.tilt) * 1482028 - p.tilt * (offset - p.gap) := by
       have e : offset - p.gap ≤ (p.upper : ℤ) - 1048574 - p.gap := by unfold offset; norm_num [wY]; omega
       exact load.trans_le (sub_le_sub_left (mul_le_mul_of_nonneg_left e (by positivity)) _)
     let Gmax : ℤ := offset + 2097152

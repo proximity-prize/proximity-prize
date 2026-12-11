@@ -35,7 +35,7 @@ def soundTicketBand (gapLo gapHi budget : ℕ) (t : Ticket) (q : ℕ) : Bool :=
   Binary6407NativeCaps.allowance (p.m-t.d) t.B t.WP t.D q p.cap budget t.witness
 
 def soundTicketFor (gapHi : ℕ) (t : Ticket) (q : ℕ) : Bool :=
-  soundTicketBand 20972 gapHi (slotBudget q) t q
+  soundTicketBand 22000 gapHi (slotBudget q) t q
 
 def soundTicket := soundTicketFor 62914
 
@@ -131,10 +131,10 @@ theorem labels_of_ticket_for (gapHi : ℕ) {u₀ u₁ : I → K} {q : ℕ} (hq :
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (lower : ∀ z∈S,20972≤(f.WF:ℤ)-(wY-1:ℕ)-∑ i∈Az z,charge (f.k i))
+    (lower : ∀ z∈S,22000≤(f.WF:ℤ)-(wY-1:ℕ)-∑ i∈Az z,charge (f.k i))
     (upper : ∀ z∈S,(f.WF:ℤ)-(wY-1:ℕ)-(∑ i∈Az z,charge (f.k i))≤gapHi) :
     S.card≤slotBudget q :=
-  labels_of_ticket_band 20972 gapHi (slotBudget q) hq f x counts cval H height lowH highH t ticket
+  labels_of_ticket_band 22000 gapHi (slotBudget q) hq f x counts cval H height lowH highH t ticket
     low high L U S P Az deg atleast agree onF bad lower upper
 
 theorem labels_of_ticket {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2) (f : B6402HardFactor.Model u₀ u₁ q)
@@ -148,7 +148,7 @@ theorem labels_of_ticket {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2) (f :
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (lower : ∀ z∈S,20972≤(f.WF:ℤ)-(wY-1:ℕ)-∑ i∈Az z,charge (f.k i))
+    (lower : ∀ z∈S,22000≤(f.WF:ℤ)-(wY-1:ℕ)-∑ i∈Az z,charge (f.k i))
     (upper : ∀ z∈S,(f.WF:ℤ)-(wY-1:ℕ)-(∑ i∈Az z,charge (f.k i))≤62914) :
     S.card≤slotBudget q :=
   labels_of_ticket_for 62914 hq f x counts cval H height lowH highH t ticket low high L U S P Az

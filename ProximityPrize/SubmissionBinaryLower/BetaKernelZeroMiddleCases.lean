@@ -10,16 +10,17 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 4000000
 
 def PriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
-  ((-23888263069523649583652 : ℚ) + 4330922814895838 * wf + 11926129281111996 * n0 + 5962028001004356 * n1 - 3794857713416986 * n3 + 4708424560 * E ≤ 0) ∨
-  ((-23888229571294894695738 : ℚ) + 4330922377470696 * wf + 11926132470788754 * n0 + 5962031793057234 * n1 - 3794681763687052 * n3 + 9102643680 * E ≤ 0) ∨
-  ((-47776526115158992525270 : ℚ) + 8661845625460734 * wf + 23852258550297830 * n0 + 11924055996046670 * n1 - 7589715423039108 * n3 + 9416849120 * E ≤ 0) ∨
-  ((-47776459118701482749442 : ℚ) + 8661844750610450 * wf + 23852264929651346 * n0 + 11924063580152426 * n1 - 7589363523579240 * n3 + 18205287360 * E ≤ 0)
+  (((-5487588728946 : ℚ) + 1000000 * wf - 72015 * n0 - 72015 * n1 - 1572315 * n3 - 72015 * E ≤ 0) ∨
+   ((-5516487024718 : ℚ) + 1000000 * wf + 1359185 * n0 + 1037101 * n1 - 1782624 * n3 ≤ 0)) ∧
+  ((-5516007071693 : ℚ) + 1000000 * wf + 2732539 * n0 + 1366210 * n1 - 982379 * n3 + E ≤ 0) ∧
+  ((-5516401470995 : ℚ) + 1000000 * wf + 2739543 * n0 + 1369712 * n1 - 879121 * n3 + E ≤ 0) ∧
+  ((-5517723157763 : ℚ) + 1000000 * wf + 2747029 * n0 + 1373455 * n1 - 717267 * n3 + E ≤ 0)
 
 private lemma phys_whi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (1048575 : ℚ) * w.point 20 - 4194304 * w.point 3 ≤ 5518542 := by
-  have h1 : (d.D.W_F : ℚ) ≤ 5518542 + 2 * (d.D.n3 : ℚ) := by exact_mod_cast low.weightHi
+    (1048575 : ℚ) * w.point 20 - 4194304 * w.point 3 ≤ 5519570 := by
+  have h1 : (d.D.W_F : ℚ) ≤ 5519570 + 2 * (d.D.n3 : ℚ) := by exact_mod_cast low.weightHi
   have hw := w.weight; have hn := w.n3
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn
   linarith only [h1, hw, hn]
@@ -37,12 +38,12 @@ private lemma phys_gap {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
     (1048575 : ℚ) * w.point 20 + 2097152 * w.point 5 - 2097152 * w.point 6 -
-      6291456 * w.point 7 - 10485760 * w.point 8 ≤ 1069545 := by
+      6291456 * w.point 7 - 10485760 * w.point 8 ≤ 1070573 := by
   have h := low.gapHi
   rw [gap_native] at h
   push_cast at h
-  have hh : (d.D.W_F : ℚ) - 1048574 - d.D.a1 - 3 * d.D.a2 - 5 * d.D.a3 + d.D.a0 ≤ 20971 := by
-    exact_mod_cast (show (d.D.W_F : ℤ) - 1048574 - d.D.a1 - 3 * d.D.a2 - 5 * d.D.a3 + d.D.a0 ≤ 20971 by linarith only [h])
+  have hh : (d.D.W_F : ℚ) - 1048574 - d.D.a1 - 3 * d.D.a2 - 5 * d.D.a3 + d.D.a0 ≤ 21999 := by
+    exact_mod_cast (show (d.D.W_F : ℤ) - 1048574 - d.D.a1 - 3 * d.D.a2 - 5 * d.D.a3 + d.D.a0 ≤ 21999 by linarith only [h])
   have hw := w.weight; have ha0 := w.a0; have ha1 := w.a1; have ha2 := w.a2; have ha3 := w.a3
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw ha0 ha1 ha2 ha3
   linarith only [hh, hw, ha0, ha1, ha2, ha3]
@@ -62,8 +63,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 40659 := by
-  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 40659 := by exact_mod_cast native_charge d window low
+    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 45000 := by
+  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 45000 := by exact_mod_cast native_charge d window low
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -71,28 +72,28 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
 private lemma phys_n3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (2097152 : ℚ) * w.point 3 ≤ 13553 := by
-  have h : (d.D.n3 : ℚ) ≤ 13553 := by exact_mod_cast low.n3Cap
+    (2097152 : ℚ) * w.point 3 ≤ 15000 := by
+  have h : (d.D.n3 : ℚ) ≤ 15000 := by exact_mod_cast low.n3Cap
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
 
-private def p_0_0 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_0_0 : checkPick (rows false false 0) p_0_0 (2, 0) = true := by decide +kernel
+private def p_0_0 : SparseRow := ⟨[(1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (17, -8388608)], 120, 8388608⟩
+private theorem c_0_0 : checkPick (rows false false 0) p_0_0 (0, 13) = true := by decide +kernel
 private theorem r_0_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_0_0
   norm_num [p_0_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_0_1 : SparseRow := ⟨[(1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (17, -8388608)], 120, 8388608⟩
-private theorem c_0_1 : checkPick (rows false false 0) p_0_1 (0, 13) = true := by decide +kernel
+private def p_0_1 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
+private theorem c_0_1 : checkPick (rows false false 0) p_0_1 (0, 21) = true := by decide +kernel
 private theorem r_0_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_0_1
   norm_num [p_0_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -107,54 +108,94 @@ private theorem r_0_2 (x : Fin 21 → ℚ)
   norm_num [p_0_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_0_3 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
-private theorem c_0_3 : checkPick (rows false false 0) p_0_3 (0, 29) = true := by decide +kernel
+private def p_0_3 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
+private theorem c_0_3 : checkPick (rows false false 0) p_0_3 (0, 28) = true := by decide +kernel
 private theorem r_0_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_0_3
   norm_num [p_0_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_0_4 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
-private theorem c_0_4 : checkPick (rows false false 0) p_0_4 (0, 32) = true := by decide +kernel
+private def p_0_4 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
+private theorem c_0_4 : checkPick (rows false false 0) p_0_4 (0, 29) = true := by decide +kernel
 private theorem r_0_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_0_4
   norm_num [p_0_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_0_5 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (10, 8388608), (20, 4194304), (9, 33554432)], 29360248, 8388608⟩
-private theorem c_0_5 : checkPick (rows false false 0) p_0_5 (0, 33) = true := by decide +kernel
+private def p_0_5 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_0_5 : checkPick (rows false false 0) p_0_5 (0, 3) = true := by decide +kernel
 private theorem r_0_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) + (524288 : ℚ) * x (20 : Fin 21) ≤ (3670031 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_0_5
   norm_num [p_0_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_0_6 : SparseRow := ⟨[(1, 25165824), (2, 25165824), (3, 25165824), (14, -25165824), (15, -25165824), (16, -16777216), (18, -16777216), (17, -8388608)], 120, 8388608⟩
-private theorem c_0_6 : checkPick (rows false false 0) p_0_6 (0, 34) = true := by decide +kernel
+private def p_0_6 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
+private theorem c_0_6 : checkPick (rows false false 0) p_0_6 (0, 32) = true := by decide +kernel
 private theorem r_0_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-3145728 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) + (-2097152 : ℚ) * x (18 : Fin 21) ≤ (15 : ℚ) := by
+    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_0_6
   norm_num [p_0_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_0_7 : SparseRow := ⟨[(10, 8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, -8388608), (4, -33554432), (0, -8388608), (14, -41943040), (15, -67108864), (16, -25165824)], 120, 8388608⟩
-private theorem c_0_7 : checkPick (rows false false 0) p_0_7 (0, 36) = true := by decide +kernel
+private def p_0_7 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (10, 8388608), (20, 4194304), (9, 33554432)], 29360248, 8388608⟩
+private theorem c_0_7 : checkPick (rows false false 0) p_0_7 (0, 33) = true := by decide +kernel
 private theorem r_0_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (-1048576 : ℚ) * x (3 : Fin 21) + (-4194304 : ℚ) * x (4 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-8388608 : ℚ) * x (15 : Fin 21) + (-3145728 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) + (524288 : ℚ) * x (20 : Fin 21) ≤ (3670031 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_0_7
   norm_num [p_0_7, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_0_8 : SparseRow := ⟨[(1, 25165824), (2, 25165824), (3, 25165824), (14, -25165824), (15, -25165824), (16, -16777216), (18, -16777216), (17, -8388608)], 120, 8388608⟩
+private theorem c_0_8 : checkPick (rows false false 0) p_0_8 (0, 34) = true := by decide +kernel
+private theorem r_0_8 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
+    (3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-3145728 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) + (-2097152 : ℚ) * x (18 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_0_8
+  norm_num [p_0_8, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_0_9 : SparseRow := ⟨[(10, 8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, -8388608), (4, -33554432), (0, -8388608), (14, -41943040), (15, -67108864), (16, -25165824)], 120, 8388608⟩
+private theorem c_0_9 : checkPick (rows false false 0) p_0_9 (0, 36) = true := by decide +kernel
+private theorem r_0_9 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
+    (-1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (-1048576 : ℚ) * x (3 : Fin 21) + (-4194304 : ℚ) * x (4 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-8388608 : ℚ) * x (15 : Fin 21) + (-3145728 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_0_9
+  norm_num [p_0_9, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_0_10 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_0_10 : checkPick (rows false false 0) p_0_10 (0, 4) = true := by decide +kernel
+private theorem r_0_10 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_0_10
+  norm_num [p_0_10, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_0_11 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_0_11 : checkPick (rows false false 0) p_0_11 (2, 0) = true := by decide +kernel
+private theorem r_0_11 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 0).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 0).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_0_11
+  norm_num [p_0_11, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch0 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -163,24 +204,24 @@ private theorem branch0 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = false) (hb : w.r4g4 = false) (hc : w.bCase = 0) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_0_1 w.point ub eq, r_0_2 w.point ub eq, r_0_3 w.point ub eq, r_0_4 w.point ub eq, r_0_5 w.point ub eq, r_0_6 w.point ub eq, r_0_7 w.point ub eq, r_0_0 w.point ub eq, phys_whi low w, w.nonnegative 3, w.nonnegative 4, w.nonnegative 9, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 3, w.nonnegative 4, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, phys_whi low w, phys_gap low w, r_0_5 w.point ub eq, r_0_10 w.point ub eq, r_0_0 w.point ub eq, r_0_1 w.point ub eq, r_0_2 w.point ub eq, r_0_3 w.point ub eq, r_0_4 w.point ub eq, r_0_6 w.point ub eq, r_0_7 w.point ub eq, r_0_8 w.point ub eq, r_0_9 w.point ub eq, r_0_11 w.point ub eq]
 
-private def p_1_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_1_0 : checkPick (rows false false 1) p_1_0 (1, 1) = true := by decide +kernel
+private def p_1_0 : SparseRow := ⟨[(0, -8388608), (5, 8388608)], 0, 8388608⟩
+private theorem c_1_0 : checkPick (rows false false 1) p_1_0 (0, 0) = true := by decide +kernel
 private theorem r_1_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (1 : ℚ) * x (5 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_0
   norm_num [p_1_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_1_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_1_1 : checkPick (rows false false 1) p_1_1 (2, 0) = true := by decide +kernel
+private def p_1_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_1_1 : checkPick (rows false false 1) p_1_1 (0, 17) = true := by decide +kernel
 private theorem r_1_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_1
   norm_num [p_1_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -195,74 +236,94 @@ private theorem r_1_2 (x : Fin 21 → ℚ)
   norm_num [p_1_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_1_3 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
-private theorem c_1_3 : checkPick (rows false false 1) p_1_3 (0, 3) = true := by decide +kernel
+private def p_1_3 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
+private theorem c_1_3 : checkPick (rows false false 1) p_1_3 (0, 21) = true := by decide +kernel
 private theorem r_1_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
+    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_3
   norm_num [p_1_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_1_4 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_1_4 : checkPick (rows false false 1) p_1_4 (0, 17) = true := by decide +kernel
+private def p_1_4 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
+private theorem c_1_4 : checkPick (rows false false 1) p_1_4 (0, 28) = true := by decide +kernel
 private theorem r_1_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_4
   norm_num [p_1_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_1_5 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
-private theorem c_1_5 : checkPick (rows false false 1) p_1_5 (0, 21) = true := by decide +kernel
+private def p_1_5 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
+private theorem c_1_5 : checkPick (rows false false 1) p_1_5 (0, 29) = true := by decide +kernel
 private theorem r_1_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
+    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_5
   norm_num [p_1_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_1_6 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
-private theorem c_1_6 : checkPick (rows false false 1) p_1_6 (0, 28) = true := by decide +kernel
+private def p_1_6 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_1_6 : checkPick (rows false false 1) p_1_6 (0, 3) = true := by decide +kernel
 private theorem r_1_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_6
   norm_num [p_1_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_1_7 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
-private theorem c_1_7 : checkPick (rows false false 1) p_1_7 (0, 29) = true := by decide +kernel
+private def p_1_7 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
+private theorem c_1_7 : checkPick (rows false false 1) p_1_7 (0, 30) = true := by decide +kernel
 private theorem r_1_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_7
   norm_num [p_1_7, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_1_8 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
-private theorem c_1_8 : checkPick (rows false false 1) p_1_8 (0, 30) = true := by decide +kernel
+private def p_1_8 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
+private theorem c_1_8 : checkPick (rows false false 1) p_1_8 (0, 32) = true := by decide +kernel
 private theorem r_1_8 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
+    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_8
   norm_num [p_1_8, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_1_9 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
-private theorem c_1_9 : checkPick (rows false false 1) p_1_9 (0, 32) = true := by decide +kernel
+private def p_1_9 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_1_9 : checkPick (rows false false 1) p_1_9 (0, 4) = true := by decide +kernel
 private theorem r_1_9 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_1_9
   norm_num [p_1_9, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_1_10 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_1_10 : checkPick (rows false false 1) p_1_10 (1, 1) = true := by decide +kernel
+private theorem r_1_10 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_1_10
+  norm_num [p_1_10, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_1_11 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_1_11 : checkPick (rows false false 1) p_1_11 (2, 0) = true := by decide +kernel
+private theorem r_1_11 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 1).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 1).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_1_11
+  norm_num [p_1_11, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch1 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -271,96 +332,189 @@ private theorem branch1 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = false) (hb : w.r4g4 = false) (hc : w.bCase = 1) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_1_2 w.point ub eq, r_1_3 w.point ub eq, r_1_4 w.point ub eq, r_1_5 w.point ub eq, r_1_6 w.point ub eq, r_1_7 w.point ub eq, r_1_8 w.point ub eq, r_1_9 w.point ub eq, r_1_1 w.point ub eq, r_1_0 w.point ub eq, phys_dhi low w, phys_gap low w, w.nonnegative 0, w.nonnegative 4, w.nonnegative 5, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15]
+  linarith only [w.nonnegative 4, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, phys_whi low w, phys_dhi low w, phys_gap low w, r_1_0 w.point ub eq, r_1_2 w.point ub eq, r_1_6 w.point ub eq, r_1_9 w.point ub eq, r_1_1 w.point ub eq, r_1_3 w.point ub eq, r_1_4 w.point ub eq, r_1_5 w.point ub eq, r_1_7 w.point ub eq, r_1_8 w.point ub eq, r_1_11 w.point ub eq, r_1_10 w.point ub eq]
 
-private def p_4_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_4_0 : checkPick (rows false false 4) p_4_0 (1, 1) = true := by decide +kernel
+private def p_3_0 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
+private theorem c_3_0 : checkPick (rows false false 3) p_3_0 (0, 14) = true := by decide +kernel
+private theorem r_3_0 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
+    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_3_0
+  norm_num [p_3_0, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_3_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_3_1 : checkPick (rows false false 3) p_3_1 (0, 17) = true := by decide +kernel
+private theorem r_3_1 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_3_1
+  norm_num [p_3_1, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_3_2 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)], 120, 8388608⟩
+private theorem c_3_2 : checkPick (rows false false 3) p_3_2 (0, 24) = true := by decide +kernel
+private theorem r_3_2 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
+    (1048576 : ℚ) * x (1 : Fin 21) + (6291456 : ℚ) * x (2 : Fin 21) + (12582912 : ℚ) * x (3 : Fin 21) + (6291456 : ℚ) * x (4 : Fin 21) + (-3145728 : ℚ) * x (11 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_3_2
+  norm_num [p_3_2, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_3_3 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
+private theorem c_3_3 : checkPick (rows false false 3) p_3_3 (0, 29) = true := by decide +kernel
+private theorem r_3_3 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
+    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_3_3
+  norm_num [p_3_3, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_3_4 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
+private theorem c_3_4 : checkPick (rows false false 3) p_3_4 (0, 31) = true := by decide +kernel
+private theorem r_3_4 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
+    (-8388608 : ℚ) * x (0 : Fin 21) + (-3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-11534336 : ℚ) * x (15 : Fin 21) + (-8388608 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_3_4
+  norm_num [p_3_4, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_3_5 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_3_5 : checkPick (rows false false 3) p_3_5 (1, 1) = true := by decide +kernel
+private theorem r_3_5 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_3_5
+  norm_num [p_3_5, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_3_6 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_3_6 : checkPick (rows false false 3) p_3_6 (2, 0) = true := by decide +kernel
+private theorem r_3_6 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_3_6
+  norm_num [p_3_6, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private theorem branch3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
+    (window : ResidualWindow f) (low : LowRepresentative d)
+    {s : KerD45Syzygy d.D} (w : Witness d.D s)
+    (ha : w.rGt = false) (hb : w.r4g4 = false) (hc : w.bCase = 3)
+    (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : False := by
+  have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
+  have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
+  simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
+  rcases fail with ⟨hfail | hfail, hu2520, hu2150, hu1750⟩
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16, phys_chg d window low w, r_3_0 w.point ub eq, r_3_1 w.point ub eq, r_3_2 w.point ub eq, r_3_3 w.point ub eq, r_3_4 w.point ub eq, r_3_6 w.point ub eq, r_3_5 w.point ub eq, hu2520, hfail]
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16, (Nat.cast_nonneg (exceptional d.D) : (0 : ℚ) ≤ exceptional d.D), r_3_0 w.point ub eq, r_3_1 w.point ub eq, r_3_2 w.point ub eq, r_3_3 w.point ub eq, r_3_4 w.point ub eq, r_3_6 w.point ub eq, r_3_5 w.point ub eq, hu2520, hfail]
+
+private def p_4_0 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_4_0 : checkPick (rows false false 4) p_4_0 (0, 17) = true := by decide +kernel
 private theorem r_4_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_0
   norm_num [p_4_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_4_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_4_1 : checkPick (rows false false 4) p_4_1 (2, 0) = true := by decide +kernel
+private def p_4_1 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
+private theorem c_4_1 : checkPick (rows false false 4) p_4_1 (0, 21) = true := by decide +kernel
 private theorem r_4_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_1
   norm_num [p_4_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_4_2 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
-private theorem c_4_2 : checkPick (rows false false 4) p_4_2 (0, 3) = true := by decide +kernel
+private def p_4_2 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
+private theorem c_4_2 : checkPick (rows false false 4) p_4_2 (0, 28) = true := by decide +kernel
 private theorem r_4_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_2
   norm_num [p_4_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_4_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_4_3 : checkPick (rows false false 4) p_4_3 (0, 17) = true := by decide +kernel
+private def p_4_3 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
+private theorem c_4_3 : checkPick (rows false false 4) p_4_3 (0, 29) = true := by decide +kernel
 private theorem r_4_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_3
   norm_num [p_4_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_4_4 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
-private theorem c_4_4 : checkPick (rows false false 4) p_4_4 (0, 21) = true := by decide +kernel
+private def p_4_4 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_4_4 : checkPick (rows false false 4) p_4_4 (0, 3) = true := by decide +kernel
 private theorem r_4_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_4
   norm_num [p_4_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_4_5 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
-private theorem c_4_5 : checkPick (rows false false 4) p_4_5 (0, 28) = true := by decide +kernel
+private def p_4_5 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
+private theorem c_4_5 : checkPick (rows false false 4) p_4_5 (0, 30) = true := by decide +kernel
 private theorem r_4_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_5
   norm_num [p_4_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_4_6 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
-private theorem c_4_6 : checkPick (rows false false 4) p_4_6 (0, 29) = true := by decide +kernel
+private def p_4_6 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
+private theorem c_4_6 : checkPick (rows false false 4) p_4_6 (0, 31) = true := by decide +kernel
 private theorem r_4_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
+    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_6
   norm_num [p_4_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_4_7 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
-private theorem c_4_7 : checkPick (rows false false 4) p_4_7 (0, 30) = true := by decide +kernel
+private def p_4_7 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_4_7 : checkPick (rows false false 4) p_4_7 (0, 4) = true := by decide +kernel
 private theorem r_4_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_7
   norm_num [p_4_7, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_4_8 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
-private theorem c_4_8 : checkPick (rows false false 4) p_4_8 (0, 31) = true := by decide +kernel
+private def p_4_8 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_4_8 : checkPick (rows false false 4) p_4_8 (1, 1) = true := by decide +kernel
 private theorem r_4_8 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
-    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_4_8
   norm_num [p_4_8, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_4_9 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_4_9 : checkPick (rows false false 4) p_4_9 (2, 0) = true := by decide +kernel
+private theorem r_4_9 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 4).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 4).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_4_9
+  norm_num [p_4_9, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch4 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -369,96 +523,106 @@ private theorem branch4 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = false) (hb : w.r4g4 = false) (hc : w.bCase = 4) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_4_2 w.point ub eq, r_4_3 w.point ub eq, r_4_4 w.point ub eq, r_4_5 w.point ub eq, r_4_6 w.point ub eq, r_4_7 w.point ub eq, r_4_8 w.point ub eq, r_4_1 w.point ub eq, r_4_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_gap low w, w.nonnegative 4, w.nonnegative 5, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 4, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_whi low w, phys_dhi low w, phys_gap low w, r_4_4 w.point ub eq, r_4_7 w.point ub eq, r_4_0 w.point ub eq, r_4_1 w.point ub eq, r_4_2 w.point ub eq, r_4_3 w.point ub eq, r_4_5 w.point ub eq, r_4_6 w.point ub eq, r_4_9 w.point ub eq, r_4_8 w.point ub eq]
 
-private def p_5_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_5_0 : checkPick (rows false false 5) p_5_0 (1, 1) = true := by decide +kernel
+private def p_5_0 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_5_0 : checkPick (rows false false 5) p_5_0 (0, 17) = true := by decide +kernel
 private theorem r_5_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_0
   norm_num [p_5_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_5_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_5_1 : checkPick (rows false false 5) p_5_1 (2, 0) = true := by decide +kernel
+private def p_5_1 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
+private theorem c_5_1 : checkPick (rows false false 5) p_5_1 (0, 21) = true := by decide +kernel
 private theorem r_5_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_1
   norm_num [p_5_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_5_2 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
-private theorem c_5_2 : checkPick (rows false false 5) p_5_2 (0, 3) = true := by decide +kernel
+private def p_5_2 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
+private theorem c_5_2 : checkPick (rows false false 5) p_5_2 (0, 28) = true := by decide +kernel
 private theorem r_5_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_2
   norm_num [p_5_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_5_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_5_3 : checkPick (rows false false 5) p_5_3 (0, 17) = true := by decide +kernel
+private def p_5_3 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
+private theorem c_5_3 : checkPick (rows false false 5) p_5_3 (0, 29) = true := by decide +kernel
 private theorem r_5_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_3
   norm_num [p_5_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_5_4 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
-private theorem c_5_4 : checkPick (rows false false 5) p_5_4 (0, 21) = true := by decide +kernel
+private def p_5_4 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_5_4 : checkPick (rows false false 5) p_5_4 (0, 3) = true := by decide +kernel
 private theorem r_5_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_4
   norm_num [p_5_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_5_5 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
-private theorem c_5_5 : checkPick (rows false false 5) p_5_5 (0, 28) = true := by decide +kernel
+private def p_5_5 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
+private theorem c_5_5 : checkPick (rows false false 5) p_5_5 (0, 30) = true := by decide +kernel
 private theorem r_5_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_5
   norm_num [p_5_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_5_6 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
-private theorem c_5_6 : checkPick (rows false false 5) p_5_6 (0, 29) = true := by decide +kernel
+private def p_5_6 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
+private theorem c_5_6 : checkPick (rows false false 5) p_5_6 (0, 31) = true := by decide +kernel
 private theorem r_5_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
+    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_6
   norm_num [p_5_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_5_7 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
-private theorem c_5_7 : checkPick (rows false false 5) p_5_7 (0, 30) = true := by decide +kernel
+private def p_5_7 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_5_7 : checkPick (rows false false 5) p_5_7 (0, 4) = true := by decide +kernel
 private theorem r_5_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_7
   norm_num [p_5_7, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_5_8 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
-private theorem c_5_8 : checkPick (rows false false 5) p_5_8 (0, 31) = true := by decide +kernel
+private def p_5_8 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_5_8 : checkPick (rows false false 5) p_5_8 (1, 1) = true := by decide +kernel
 private theorem r_5_8 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
-    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_5_8
   norm_num [p_5_8, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_5_9 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_5_9 : checkPick (rows false false 5) p_5_9 (2, 0) = true := by decide +kernel
+private theorem r_5_9 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false false 5).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false false 5).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_5_9
+  norm_num [p_5_9, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch5 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -467,106 +631,86 @@ private theorem branch5 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = false) (hb : w.r4g4 = false) (hc : w.bCase = 5) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_5_2 w.point ub eq, r_5_3 w.point ub eq, r_5_4 w.point ub eq, r_5_5 w.point ub eq, r_5_6 w.point ub eq, r_5_7 w.point ub eq, r_5_8 w.point ub eq, r_5_1 w.point ub eq, r_5_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_gap low w, w.nonnegative 4, w.nonnegative 5, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 4, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_whi low w, phys_dhi low w, phys_gap low w, r_5_4 w.point ub eq, r_5_7 w.point ub eq, r_5_0 w.point ub eq, r_5_1 w.point ub eq, r_5_2 w.point ub eq, r_5_3 w.point ub eq, r_5_5 w.point ub eq, r_5_6 w.point ub eq, r_5_9 w.point ub eq, r_5_8 w.point ub eq]
 
-private def p_6_0 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_6_0 : checkPick (rows false true 0) p_6_0 (2, 0) = true := by decide +kernel
+private def p_6_0 : SparseRow := ⟨[(1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (17, -8388608)], 120, 8388608⟩
+private theorem c_6_0 : checkPick (rows false true 0) p_6_0 (0, 13) = true := by decide +kernel
 private theorem r_6_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_6_0
   norm_num [p_6_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_6_1 : SparseRow := ⟨[(1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (17, -8388608)], 120, 8388608⟩
-private theorem c_6_1 : checkPick (rows false true 0) p_6_1 (0, 13) = true := by decide +kernel
+private def p_6_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_6_1 : checkPick (rows false true 0) p_6_1 (0, 17) = true := by decide +kernel
 private theorem r_6_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_6_1
   norm_num [p_6_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_6_2 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_6_2 : checkPick (rows false true 0) p_6_2 (0, 17) = true := by decide +kernel
+private def p_6_2 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
+private theorem c_6_2 : checkPick (rows false true 0) p_6_2 (0, 27) = true := by decide +kernel
 private theorem r_6_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_6_2
   norm_num [p_6_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_6_3 : SparseRow := ⟨[(18, 16777216), (17, -8388608), (1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (16, -8388608)], 120, 8388608⟩
-private theorem c_6_3 : checkPick (rows false true 0) p_6_3 (0, 26) = true := by decide +kernel
+private def p_6_3 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
+private theorem c_6_3 : checkPick (rows false true 0) p_6_3 (0, 29) = true := by decide +kernel
 private theorem r_6_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) + (2097152 : ℚ) * x (18 : Fin 21) ≤ (15 : ℚ) := by
+    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_6_3
   norm_num [p_6_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_6_4 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
-private theorem c_6_4 : checkPick (rows false true 0) p_6_4 (0, 27) = true := by decide +kernel
+private def p_6_4 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
+private theorem c_6_4 : checkPick (rows false true 0) p_6_4 (0, 32) = true := by decide +kernel
 private theorem r_6_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
+    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_6_4
   norm_num [p_6_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_6_5 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
-private theorem c_6_5 : checkPick (rows false true 0) p_6_5 (0, 29) = true := by decide +kernel
+private def p_6_5 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (10, 8388608), (20, 4194304), (9, 33554432)], 29360248, 8388608⟩
+private theorem c_6_5 : checkPick (rows false true 0) p_6_5 (0, 33) = true := by decide +kernel
 private theorem r_6_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) + (524288 : ℚ) * x (20 : Fin 21) ≤ (3670031 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_6_5
   norm_num [p_6_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_6_6 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
-private theorem c_6_6 : checkPick (rows false true 0) p_6_6 (0, 32) = true := by decide +kernel
+private def p_6_6 : SparseRow := ⟨[(10, 8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, -8388608), (4, -33554432), (0, -8388608), (14, -41943040), (15, -67108864), (16, -25165824)], 120, 8388608⟩
+private theorem c_6_6 : checkPick (rows false true 0) p_6_6 (0, 36) = true := by decide +kernel
 private theorem r_6_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (-1048576 : ℚ) * x (3 : Fin 21) + (-4194304 : ℚ) * x (4 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-8388608 : ℚ) * x (15 : Fin 21) + (-3145728 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_6_6
   norm_num [p_6_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_6_7 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (10, 8388608), (20, 4194304), (9, 33554432)], 29360248, 8388608⟩
-private theorem c_6_7 : checkPick (rows false true 0) p_6_7 (0, 33) = true := by decide +kernel
+private def p_6_7 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_6_7 : checkPick (rows false true 0) p_6_7 (2, 0) = true := by decide +kernel
 private theorem r_6_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) + (524288 : ℚ) * x (20 : Fin 21) ≤ (3670031 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_6_7
   norm_num [p_6_7, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_6_8 : SparseRow := ⟨[(1, 25165824), (2, 25165824), (3, 25165824), (14, -25165824), (15, -25165824), (16, -16777216), (18, -16777216), (17, -8388608)], 120, 8388608⟩
-private theorem c_6_8 : checkPick (rows false true 0) p_6_8 (0, 34) = true := by decide +kernel
-private theorem r_6_8 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-3145728 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) + (-2097152 : ℚ) * x (18 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_6_8
-  norm_num [p_6_8, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_6_9 : SparseRow := ⟨[(10, 8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, -8388608), (4, -33554432), (0, -8388608), (14, -41943040), (15, -67108864), (16, -25165824)], 120, 8388608⟩
-private theorem c_6_9 : checkPick (rows false true 0) p_6_9 (0, 36) = true := by decide +kernel
-private theorem r_6_9 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 0).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 0).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (-1048576 : ℚ) * x (3 : Fin 21) + (-4194304 : ℚ) * x (4 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-8388608 : ℚ) * x (15 : Fin 21) + (-3145728 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_6_9
-  norm_num [p_6_9, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch6 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -575,24 +719,24 @@ private theorem branch6 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = false) (hb : w.r4g4 = true) (hc : w.bCase = 0) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_6_1 w.point ub eq, r_6_2 w.point ub eq, r_6_3 w.point ub eq, r_6_4 w.point ub eq, r_6_5 w.point ub eq, r_6_6 w.point ub eq, r_6_7 w.point ub eq, r_6_8 w.point ub eq, r_6_9 w.point ub eq, r_6_0 w.point ub eq, phys_whi low w, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15]
+  linarith only [w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, phys_whi low w, r_6_0 w.point ub eq, r_6_1 w.point ub eq, r_6_2 w.point ub eq, r_6_3 w.point ub eq, r_6_4 w.point ub eq, r_6_5 w.point ub eq, r_6_6 w.point ub eq, r_6_7 w.point ub eq]
 
-private def p_7_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_7_0 : checkPick (rows false true 1) p_7_0 (1, 1) = true := by decide +kernel
+private def p_7_0 : SparseRow := ⟨[(0, -8388608), (5, 8388608)], 0, 8388608⟩
+private theorem c_7_0 : checkPick (rows false true 1) p_7_0 (0, 0) = true := by decide +kernel
 private theorem r_7_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (1 : ℚ) * x (5 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_0
   norm_num [p_7_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_7_1 : checkPick (rows false true 1) p_7_1 (2, 0) = true := by decide +kernel
+private def p_7_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_7_1 : checkPick (rows false true 1) p_7_1 (0, 17) = true := by decide +kernel
 private theorem r_7_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_1
   norm_num [p_7_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -607,84 +751,104 @@ private theorem r_7_2 (x : Fin 21 → ℚ)
   norm_num [p_7_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_3 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
-private theorem c_7_3 : checkPick (rows false true 1) p_7_3 (0, 3) = true := by decide +kernel
+private def p_7_3 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
+private theorem c_7_3 : checkPick (rows false true 1) p_7_3 (0, 21) = true := by decide +kernel
 private theorem r_7_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
+    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_3
   norm_num [p_7_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_4 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_7_4 : checkPick (rows false true 1) p_7_4 (0, 17) = true := by decide +kernel
+private def p_7_4 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
+private theorem c_7_4 : checkPick (rows false true 1) p_7_4 (0, 27) = true := by decide +kernel
 private theorem r_7_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_4
   norm_num [p_7_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_5 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
-private theorem c_7_5 : checkPick (rows false true 1) p_7_5 (0, 21) = true := by decide +kernel
+private def p_7_5 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
+private theorem c_7_5 : checkPick (rows false true 1) p_7_5 (0, 28) = true := by decide +kernel
 private theorem r_7_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_5
   norm_num [p_7_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_6 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
-private theorem c_7_6 : checkPick (rows false true 1) p_7_6 (0, 27) = true := by decide +kernel
+private def p_7_6 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
+private theorem c_7_6 : checkPick (rows false true 1) p_7_6 (0, 29) = true := by decide +kernel
 private theorem r_7_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
+    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_6
   norm_num [p_7_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_7 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
-private theorem c_7_7 : checkPick (rows false true 1) p_7_7 (0, 28) = true := by decide +kernel
+private def p_7_7 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_7_7 : checkPick (rows false true 1) p_7_7 (0, 3) = true := by decide +kernel
 private theorem r_7_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_7
   norm_num [p_7_7, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_8 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
-private theorem c_7_8 : checkPick (rows false true 1) p_7_8 (0, 29) = true := by decide +kernel
+private def p_7_8 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
+private theorem c_7_8 : checkPick (rows false true 1) p_7_8 (0, 30) = true := by decide +kernel
 private theorem r_7_8 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_8
   norm_num [p_7_8, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_9 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
-private theorem c_7_9 : checkPick (rows false true 1) p_7_9 (0, 30) = true := by decide +kernel
+private def p_7_9 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
+private theorem c_7_9 : checkPick (rows false true 1) p_7_9 (0, 32) = true := by decide +kernel
 private theorem r_7_9 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
+    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_9
   norm_num [p_7_9, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_7_10 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
-private theorem c_7_10 : checkPick (rows false true 1) p_7_10 (0, 32) = true := by decide +kernel
+private def p_7_10 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_7_10 : checkPick (rows false true 1) p_7_10 (0, 4) = true := by decide +kernel
 private theorem r_7_10 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_7_10
   norm_num [p_7_10, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_7_11 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_7_11 : checkPick (rows false true 1) p_7_11 (1, 1) = true := by decide +kernel
+private theorem r_7_11 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_7_11
+  norm_num [p_7_11, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_7_12 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_7_12 : checkPick (rows false true 1) p_7_12 (2, 0) = true := by decide +kernel
+private theorem r_7_12 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 1).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 1).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_7_12
+  norm_num [p_7_12, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch7 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -693,106 +857,209 @@ private theorem branch7 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ 
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = false) (hb : w.r4g4 = true) (hc : w.bCase = 1) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_7_2 w.point ub eq, r_7_3 w.point ub eq, r_7_4 w.point ub eq, r_7_5 w.point ub eq, r_7_6 w.point ub eq, r_7_7 w.point ub eq, r_7_8 w.point ub eq, r_7_9 w.point ub eq, r_7_10 w.point ub eq, r_7_1 w.point ub eq, r_7_0 w.point ub eq, phys_dhi low w, phys_gap low w, w.nonnegative 0, w.nonnegative 4, w.nonnegative 5, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15]
+  linarith only [w.nonnegative 4, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, phys_whi low w, phys_dhi low w, phys_gap low w, r_7_0 w.point ub eq, r_7_2 w.point ub eq, r_7_7 w.point ub eq, r_7_10 w.point ub eq, r_7_1 w.point ub eq, r_7_3 w.point ub eq, r_7_4 w.point ub eq, r_7_5 w.point ub eq, r_7_6 w.point ub eq, r_7_8 w.point ub eq, r_7_9 w.point ub eq, r_7_12 w.point ub eq, r_7_11 w.point ub eq]
 
-private def p_10_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_10_0 : checkPick (rows false true 4) p_10_0 (1, 1) = true := by decide +kernel
+private def p_9_0 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
+private theorem c_9_0 : checkPick (rows false true 3) p_9_0 (0, 14) = true := by decide +kernel
+private theorem r_9_0 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
+    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_9_0
+  norm_num [p_9_0, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_9_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_9_1 : checkPick (rows false true 3) p_9_1 (0, 17) = true := by decide +kernel
+private theorem r_9_1 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_9_1
+  norm_num [p_9_1, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_9_2 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)], 120, 8388608⟩
+private theorem c_9_2 : checkPick (rows false true 3) p_9_2 (0, 24) = true := by decide +kernel
+private theorem r_9_2 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
+    (1048576 : ℚ) * x (1 : Fin 21) + (6291456 : ℚ) * x (2 : Fin 21) + (12582912 : ℚ) * x (3 : Fin 21) + (6291456 : ℚ) * x (4 : Fin 21) + (-3145728 : ℚ) * x (11 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_9_2
+  norm_num [p_9_2, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_9_3 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
+private theorem c_9_3 : checkPick (rows false true 3) p_9_3 (0, 27) = true := by decide +kernel
+private theorem r_9_3 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_9_3
+  norm_num [p_9_3, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_9_4 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
+private theorem c_9_4 : checkPick (rows false true 3) p_9_4 (0, 29) = true := by decide +kernel
+private theorem r_9_4 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
+    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_9_4
+  norm_num [p_9_4, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_9_5 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
+private theorem c_9_5 : checkPick (rows false true 3) p_9_5 (0, 31) = true := by decide +kernel
+private theorem r_9_5 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
+    (-8388608 : ℚ) * x (0 : Fin 21) + (-3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-11534336 : ℚ) * x (15 : Fin 21) + (-8388608 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_9_5
+  norm_num [p_9_5, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_9_6 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_9_6 : checkPick (rows false true 3) p_9_6 (1, 1) = true := by decide +kernel
+private theorem r_9_6 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_9_6
+  norm_num [p_9_6, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_9_7 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_9_7 : checkPick (rows false true 3) p_9_7 (2, 0) = true := by decide +kernel
+private theorem r_9_7 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_9_7
+  norm_num [p_9_7, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private theorem branch9 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
+    (window : ResidualWindow f) (low : LowRepresentative d)
+    {s : KerD45Syzygy d.D} (w : Witness d.D s)
+    (ha : w.rGt = false) (hb : w.r4g4 = true) (hc : w.bCase = 3)
+    (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : False := by
+  have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
+  have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
+  simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
+  rcases fail with ⟨hfail | hfail, hu2520, hu2150, hu1750⟩
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16, phys_chg d window low w, r_9_0 w.point ub eq, r_9_1 w.point ub eq, r_9_2 w.point ub eq, r_9_3 w.point ub eq, r_9_4 w.point ub eq, r_9_5 w.point ub eq, r_9_7 w.point ub eq, r_9_6 w.point ub eq, hu2520, hfail]
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16, (Nat.cast_nonneg (exceptional d.D) : (0 : ℚ) ≤ exceptional d.D), r_9_0 w.point ub eq, r_9_1 w.point ub eq, r_9_2 w.point ub eq, r_9_3 w.point ub eq, r_9_4 w.point ub eq, r_9_5 w.point ub eq, r_9_7 w.point ub eq, r_9_6 w.point ub eq, hu2520, hfail]
+
+private def p_10_0 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_10_0 : checkPick (rows false true 4) p_10_0 (0, 17) = true := by decide +kernel
 private theorem r_10_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_0
   norm_num [p_10_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_10_1 : checkPick (rows false true 4) p_10_1 (2, 0) = true := by decide +kernel
+private def p_10_1 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
+private theorem c_10_1 : checkPick (rows false true 4) p_10_1 (0, 21) = true := by decide +kernel
 private theorem r_10_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_1
   norm_num [p_10_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_2 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
-private theorem c_10_2 : checkPick (rows false true 4) p_10_2 (0, 3) = true := by decide +kernel
+private def p_10_2 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
+private theorem c_10_2 : checkPick (rows false true 4) p_10_2 (0, 27) = true := by decide +kernel
 private theorem r_10_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_2
   norm_num [p_10_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_10_3 : checkPick (rows false true 4) p_10_3 (0, 17) = true := by decide +kernel
+private def p_10_3 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
+private theorem c_10_3 : checkPick (rows false true 4) p_10_3 (0, 28) = true := by decide +kernel
 private theorem r_10_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_3
   norm_num [p_10_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_4 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
-private theorem c_10_4 : checkPick (rows false true 4) p_10_4 (0, 21) = true := by decide +kernel
+private def p_10_4 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
+private theorem c_10_4 : checkPick (rows false true 4) p_10_4 (0, 29) = true := by decide +kernel
 private theorem r_10_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
+    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_4
   norm_num [p_10_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_5 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
-private theorem c_10_5 : checkPick (rows false true 4) p_10_5 (0, 27) = true := by decide +kernel
+private def p_10_5 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_10_5 : checkPick (rows false true 4) p_10_5 (0, 3) = true := by decide +kernel
 private theorem r_10_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_5
   norm_num [p_10_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_6 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
-private theorem c_10_6 : checkPick (rows false true 4) p_10_6 (0, 28) = true := by decide +kernel
+private def p_10_6 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
+private theorem c_10_6 : checkPick (rows false true 4) p_10_6 (0, 30) = true := by decide +kernel
 private theorem r_10_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_6
   norm_num [p_10_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_7 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
-private theorem c_10_7 : checkPick (rows false true 4) p_10_7 (0, 29) = true := by decide +kernel
+private def p_10_7 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
+private theorem c_10_7 : checkPick (rows false true 4) p_10_7 (0, 31) = true := by decide +kernel
 private theorem r_10_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_7
   norm_num [p_10_7, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_8 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
-private theorem c_10_8 : checkPick (rows false true 4) p_10_8 (0, 30) = true := by decide +kernel
+private def p_10_8 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_10_8 : checkPick (rows false true 4) p_10_8 (0, 4) = true := by decide +kernel
 private theorem r_10_8 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_8
   norm_num [p_10_8, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_10_9 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
-private theorem c_10_9 : checkPick (rows false true 4) p_10_9 (0, 31) = true := by decide +kernel
+private def p_10_9 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_10_9 : checkPick (rows false true 4) p_10_9 (1, 1) = true := by decide +kernel
 private theorem r_10_9 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
-    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_10_9
   norm_num [p_10_9, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_10_10 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_10_10 : checkPick (rows false true 4) p_10_10 (2, 0) = true := by decide +kernel
+private theorem r_10_10 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 4).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 4).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_10_10
+  norm_num [p_10_10, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch10 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -801,106 +1068,116 @@ private theorem branch10 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = false) (hb : w.r4g4 = true) (hc : w.bCase = 4) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_10_2 w.point ub eq, r_10_3 w.point ub eq, r_10_4 w.point ub eq, r_10_5 w.point ub eq, r_10_6 w.point ub eq, r_10_7 w.point ub eq, r_10_8 w.point ub eq, r_10_9 w.point ub eq, r_10_1 w.point ub eq, r_10_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_gap low w, w.nonnegative 4, w.nonnegative 5, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 4, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_whi low w, phys_dhi low w, phys_gap low w, r_10_5 w.point ub eq, r_10_8 w.point ub eq, r_10_0 w.point ub eq, r_10_1 w.point ub eq, r_10_2 w.point ub eq, r_10_3 w.point ub eq, r_10_4 w.point ub eq, r_10_6 w.point ub eq, r_10_7 w.point ub eq, r_10_10 w.point ub eq, r_10_9 w.point ub eq]
 
-private def p_11_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_11_0 : checkPick (rows false true 5) p_11_0 (1, 1) = true := by decide +kernel
+private def p_11_0 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_11_0 : checkPick (rows false true 5) p_11_0 (0, 17) = true := by decide +kernel
 private theorem r_11_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_0
   norm_num [p_11_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_11_1 : checkPick (rows false true 5) p_11_1 (2, 0) = true := by decide +kernel
+private def p_11_1 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
+private theorem c_11_1 : checkPick (rows false true 5) p_11_1 (0, 21) = true := by decide +kernel
 private theorem r_11_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_1
   norm_num [p_11_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_2 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
-private theorem c_11_2 : checkPick (rows false true 5) p_11_2 (0, 3) = true := by decide +kernel
+private def p_11_2 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
+private theorem c_11_2 : checkPick (rows false true 5) p_11_2 (0, 27) = true := by decide +kernel
 private theorem r_11_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_2
   norm_num [p_11_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_11_3 : checkPick (rows false true 5) p_11_3 (0, 17) = true := by decide +kernel
+private def p_11_3 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
+private theorem c_11_3 : checkPick (rows false true 5) p_11_3 (0, 28) = true := by decide +kernel
 private theorem r_11_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_3
   norm_num [p_11_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_4 : SparseRow := ⟨[(6, 8388608), (7, 8388608), (14, -8388608), (15, -8388608), (16, -8388608), (13, -8388608)], 120, 8388608⟩
-private theorem c_11_4 : checkPick (rows false true 5) p_11_4 (0, 21) = true := by decide +kernel
+private def p_11_4 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
+private theorem c_11_4 : checkPick (rows false true 5) p_11_4 (0, 29) = true := by decide +kernel
 private theorem r_11_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (6 : Fin 21) + (1048576 : ℚ) * x (7 : Fin 21) + (-1048576 : ℚ) * x (13 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-1048576 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) ≤ (15 : ℚ) := by
+    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_4
   norm_num [p_11_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_5 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
-private theorem c_11_5 : checkPick (rows false true 5) p_11_5 (0, 27) = true := by decide +kernel
+private def p_11_5 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_11_5 : checkPick (rows false true 5) p_11_5 (0, 3) = true := by decide +kernel
 private theorem r_11_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_5
   norm_num [p_11_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_6 : SparseRow := ⟨[(9, -8388608), (13, 8388608)], 4194424, 8388608⟩
-private theorem c_11_6 : checkPick (rows false true 5) p_11_6 (0, 28) = true := by decide +kernel
+private def p_11_6 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
+private theorem c_11_6 : checkPick (rows false true 5) p_11_6 (0, 30) = true := by decide +kernel
 private theorem r_11_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (13 : Fin 21) ≤ (524303 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_6
   norm_num [p_11_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_7 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
-private theorem c_11_7 : checkPick (rows false true 5) p_11_7 (0, 29) = true := by decide +kernel
+private def p_11_7 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
+private theorem c_11_7 : checkPick (rows false true 5) p_11_7 (0, 31) = true := by decide +kernel
 private theorem r_11_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_7
   norm_num [p_11_7, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_8 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (9, 41943040), (11, 16777216)], 25165944, 8388608⟩
-private theorem c_11_8 : checkPick (rows false true 5) p_11_8 (0, 30) = true := by decide +kernel
+private def p_11_8 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_11_8 : checkPick (rows false true 5) p_11_8 (0, 4) = true := by decide +kernel
 private theorem r_11_8 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (2097152 : ℚ) * x (11 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) ≤ (3145743 : ℚ) := by
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_8
   norm_num [p_11_8, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_11_9 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
-private theorem c_11_9 : checkPick (rows false true 5) p_11_9 (0, 31) = true := by decide +kernel
+private def p_11_9 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_11_9 : checkPick (rows false true 5) p_11_9 (1, 1) = true := by decide +kernel
 private theorem r_11_9 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
-    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_11_9
   norm_num [p_11_9, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_11_10 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_11_10 : checkPick (rows false true 5) p_11_10 (2, 0) = true := by decide +kernel
+private theorem r_11_10 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows false true 5).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows false true 5).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_11_10
+  norm_num [p_11_10, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch11 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -909,84 +1186,84 @@ private theorem branch11 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = false) (hb : w.r4g4 = true) (hc : w.bCase = 5) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_11_2 w.point ub eq, r_11_3 w.point ub eq, r_11_4 w.point ub eq, r_11_5 w.point ub eq, r_11_6 w.point ub eq, r_11_7 w.point ub eq, r_11_8 w.point ub eq, r_11_9 w.point ub eq, r_11_1 w.point ub eq, r_11_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_gap low w, w.nonnegative 4, w.nonnegative 5, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 4, w.nonnegative 6, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_whi low w, phys_dhi low w, phys_gap low w, r_11_5 w.point ub eq, r_11_8 w.point ub eq, r_11_0 w.point ub eq, r_11_1 w.point ub eq, r_11_2 w.point ub eq, r_11_3 w.point ub eq, r_11_4 w.point ub eq, r_11_6 w.point ub eq, r_11_7 w.point ub eq, r_11_10 w.point ub eq, r_11_9 w.point ub eq]
 
-private def p_12_0 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_12_0 : checkPick (rows true false 0) p_12_0 (2, 0) = true := by decide +kernel
+private def p_12_0 : SparseRow := ⟨[(1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (17, -8388608)], 120, 8388608⟩
+private theorem c_12_0 : checkPick (rows true false 0) p_12_0 (0, 13) = true := by decide +kernel
 private theorem r_12_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 0).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_12_0
   norm_num [p_12_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_12_1 : SparseRow := ⟨[(1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (17, -8388608)], 120, 8388608⟩
-private theorem c_12_1 : checkPick (rows true false 0) p_12_1 (0, 13) = true := by decide +kernel
+private def p_12_1 : SparseRow := ⟨[(18, 16777216), (17, -8388608), (1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (16, -8388608)], 120, 8388608⟩
+private theorem c_12_1 : checkPick (rows true false 0) p_12_1 (0, 26) = true := by decide +kernel
 private theorem r_12_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) + (2097152 : ℚ) * x (18 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_12_1
   norm_num [p_12_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_12_2 : SparseRow := ⟨[(18, 16777216), (17, -8388608), (1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (16, -8388608)], 120, 8388608⟩
-private theorem c_12_2 : checkPick (rows true false 0) p_12_2 (0, 26) = true := by decide +kernel
+private def p_12_2 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
+private theorem c_12_2 : checkPick (rows true false 0) p_12_2 (0, 28) = true := by decide +kernel
 private theorem r_12_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) + (2097152 : ℚ) * x (18 : Fin 21) ≤ (15 : ℚ) := by
+    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_12_2
   norm_num [p_12_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_12_3 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
-private theorem c_12_3 : checkPick (rows true false 0) p_12_3 (0, 28) = true := by decide +kernel
+private def p_12_3 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
+private theorem c_12_3 : checkPick (rows true false 0) p_12_3 (0, 31) = true := by decide +kernel
 private theorem r_12_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 0).2.toList, RowSatEq x r) :
-    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
+    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_12_3
   norm_num [p_12_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_12_4 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
-private theorem c_12_4 : checkPick (rows true false 0) p_12_4 (0, 31) = true := by decide +kernel
+private def p_12_4 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (10, 8388608), (20, 4194304), (9, 33554432)], 29360248, 8388608⟩
+private theorem c_12_4 : checkPick (rows true false 0) p_12_4 (0, 32) = true := by decide +kernel
 private theorem r_12_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 0).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) + (524288 : ℚ) * x (20 : Fin 21) ≤ (3670031 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_12_4
   norm_num [p_12_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_12_5 : SparseRow := ⟨[(0, 50331648), (1, 33554432), (14, 16777216), (15, 50331648), (10, 8388608), (20, 4194304), (9, 33554432)], 29360248, 8388608⟩
-private theorem c_12_5 : checkPick (rows true false 0) p_12_5 (0, 32) = true := by decide +kernel
+private def p_12_5 : SparseRow := ⟨[(1, 25165824), (2, 25165824), (3, 25165824), (14, -25165824), (15, -25165824), (16, -16777216), (18, -16777216), (17, -8388608)], 120, 8388608⟩
+private theorem c_12_5 : checkPick (rows true false 0) p_12_5 (0, 33) = true := by decide +kernel
 private theorem r_12_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 0).2.toList, RowSatEq x r) :
-    (6291456 : ℚ) * x (0 : Fin 21) + (4194304 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (6291456 : ℚ) * x (15 : Fin 21) + (524288 : ℚ) * x (20 : Fin 21) ≤ (3670031 : ℚ) := by
+    (3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-3145728 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) + (-2097152 : ℚ) * x (18 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_12_5
   norm_num [p_12_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_12_6 : SparseRow := ⟨[(1, 25165824), (2, 25165824), (3, 25165824), (14, -25165824), (15, -25165824), (16, -16777216), (18, -16777216), (17, -8388608)], 120, 8388608⟩
-private theorem c_12_6 : checkPick (rows true false 0) p_12_6 (0, 33) = true := by decide +kernel
+private def p_12_6 : SparseRow := ⟨[(10, 8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, -8388608), (4, -33554432), (0, -8388608), (14, -41943040), (15, -67108864), (16, -25165824)], 120, 8388608⟩
+private theorem c_12_6 : checkPick (rows true false 0) p_12_6 (0, 35) = true := by decide +kernel
 private theorem r_12_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 0).2.toList, RowSatEq x r) :
-    (3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (-3145728 : ℚ) * x (14 : Fin 21) + (-3145728 : ℚ) * x (15 : Fin 21) + (-2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) + (-2097152 : ℚ) * x (18 : Fin 21) ≤ (15 : ℚ) := by
+    (-1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (-1048576 : ℚ) * x (3 : Fin 21) + (-4194304 : ℚ) * x (4 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-8388608 : ℚ) * x (15 : Fin 21) + (-3145728 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_12_6
   norm_num [p_12_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_12_7 : SparseRow := ⟨[(10, 8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, -8388608), (4, -33554432), (0, -8388608), (14, -41943040), (15, -67108864), (16, -25165824)], 120, 8388608⟩
-private theorem c_12_7 : checkPick (rows true false 0) p_12_7 (0, 35) = true := by decide +kernel
+private def p_12_7 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_12_7 : checkPick (rows true false 0) p_12_7 (2, 0) = true := by decide +kernel
 private theorem r_12_7 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 0).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 0).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (-1048576 : ℚ) * x (3 : Fin 21) + (-4194304 : ℚ) * x (4 : Fin 21) + (1048576 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-8388608 : ℚ) * x (15 : Fin 21) + (-3145728 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_12_7
   norm_num [p_12_7, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -997,14 +1274,14 @@ private theorem branch12 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = true) (hb : w.r4g4 = false) (hc : w.bCase = 0) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_12_1 w.point ub eq, r_12_2 w.point ub eq, r_12_3 w.point ub eq, r_12_4 w.point ub eq, r_12_5 w.point ub eq, r_12_6 w.point ub eq, r_12_7 w.point ub eq, r_12_0 w.point ub eq, phys_whi low w, w.nonnegative 3, w.nonnegative 4, w.nonnegative 9, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 1, w.nonnegative 4, w.nonnegative 10, w.nonnegative 14, w.nonnegative 15, phys_whi low w, r_12_0 w.point ub eq, r_12_1 w.point ub eq, r_12_2 w.point ub eq, r_12_3 w.point ub eq, r_12_4 w.point ub eq, r_12_5 w.point ub eq, r_12_6 w.point ub eq, r_12_7 w.point ub eq]
 
-private def p_13_0 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_13_0 : checkPick (rows true false 1) p_13_0 (2, 0) = true := by decide +kernel
+private def p_13_0 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_13_0 : checkPick (rows true false 1) p_13_0 (0, 17) = true := by decide +kernel
 private theorem r_13_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 1).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_13_0
   norm_num [p_13_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1019,42 +1296,42 @@ private theorem r_13_1 (x : Fin 21 → ℚ)
   norm_num [p_13_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_13_2 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
-private theorem c_13_2 : checkPick (rows true false 1) p_13_2 (0, 3) = true := by decide +kernel
+private def p_13_2 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
+private theorem c_13_2 : checkPick (rows true false 1) p_13_2 (0, 28) = true := by decide +kernel
 private theorem r_13_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 1).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
+    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_13_2
   norm_num [p_13_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_13_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_13_3 : checkPick (rows true false 1) p_13_3 (0, 17) = true := by decide +kernel
+private def p_13_3 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_13_3 : checkPick (rows true false 1) p_13_3 (0, 3) = true := by decide +kernel
 private theorem r_13_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_13_3
   norm_num [p_13_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_13_4 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
-private theorem c_13_4 : checkPick (rows true false 1) p_13_4 (0, 28) = true := by decide +kernel
+private def p_13_4 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
+private theorem c_13_4 : checkPick (rows true false 1) p_13_4 (0, 31) = true := by decide +kernel
 private theorem r_13_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 1).2.toList, RowSatEq x r) :
-    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
+    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_13_4
   norm_num [p_13_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_13_5 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
-private theorem c_13_5 : checkPick (rows true false 1) p_13_5 (0, 31) = true := by decide +kernel
+private def p_13_5 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_13_5 : checkPick (rows true false 1) p_13_5 (2, 0) = true := by decide +kernel
 private theorem r_13_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_13_5
   norm_num [p_13_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1065,34 +1342,117 @@ private theorem branch13 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = true) (hb : w.r4g4 = false) (hc : w.bCase = 1) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_13_1 w.point ub eq, r_13_2 w.point ub eq, r_13_3 w.point ub eq, r_13_4 w.point ub eq, r_13_5 w.point ub eq, r_13_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_gap low w, phys_shl low w, w.nonnegative 4, w.nonnegative 5, w.nonnegative 9, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 4, w.nonnegative 5, w.nonnegative 9, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_whi low w, phys_dhi low w, phys_gap low w, phys_shl low w, r_13_1 w.point ub eq, r_13_3 w.point ub eq, r_13_0 w.point ub eq, r_13_2 w.point ub eq, r_13_4 w.point ub eq, r_13_5 w.point ub eq]
 
-private def p_16_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_16_0 : checkPick (rows true false 4) p_16_0 (1, 1) = true := by decide +kernel
+private def p_15_0 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
+private theorem c_15_0 : checkPick (rows true false 3) p_15_0 (0, 14) = true := by decide +kernel
+private theorem r_15_0 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
+    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_15_0
+  norm_num [p_15_0, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_15_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_15_1 : checkPick (rows true false 3) p_15_1 (0, 17) = true := by decide +kernel
+private theorem r_15_1 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_15_1
+  norm_num [p_15_1, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_15_2 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)], 120, 8388608⟩
+private theorem c_15_2 : checkPick (rows true false 3) p_15_2 (0, 24) = true := by decide +kernel
+private theorem r_15_2 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
+    (1048576 : ℚ) * x (1 : Fin 21) + (6291456 : ℚ) * x (2 : Fin 21) + (12582912 : ℚ) * x (3 : Fin 21) + (6291456 : ℚ) * x (4 : Fin 21) + (-3145728 : ℚ) * x (11 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_15_2
+  norm_num [p_15_2, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_15_3 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
+private theorem c_15_3 : checkPick (rows true false 3) p_15_3 (0, 28) = true := by decide +kernel
+private theorem r_15_3 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
+    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_15_3
+  norm_num [p_15_3, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_15_4 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
+private theorem c_15_4 : checkPick (rows true false 3) p_15_4 (0, 30) = true := by decide +kernel
+private theorem r_15_4 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
+    (-8388608 : ℚ) * x (0 : Fin 21) + (-3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-11534336 : ℚ) * x (15 : Fin 21) + (-8388608 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_15_4
+  norm_num [p_15_4, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_15_5 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_15_5 : checkPick (rows true false 3) p_15_5 (1, 1) = true := by decide +kernel
+private theorem r_15_5 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_15_5
+  norm_num [p_15_5, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_15_6 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_15_6 : checkPick (rows true false 3) p_15_6 (2, 0) = true := by decide +kernel
+private theorem r_15_6 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_15_6
+  norm_num [p_15_6, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private theorem branch15 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
+    (window : ResidualWindow f) (low : LowRepresentative d)
+    {s : KerD45Syzygy d.D} (w : Witness d.D s)
+    (ha : w.rGt = true) (hb : w.r4g4 = false) (hc : w.bCase = 3)
+    (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : False := by
+  have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
+  have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
+  simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
+  rcases fail with ⟨hfail | hfail, hu2520, hu2150, hu1750⟩
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16, phys_chg d window low w, r_15_0 w.point ub eq, r_15_1 w.point ub eq, r_15_2 w.point ub eq, r_15_3 w.point ub eq, r_15_4 w.point ub eq, r_15_6 w.point ub eq, r_15_5 w.point ub eq, hu2520, hfail]
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16, (Nat.cast_nonneg (exceptional d.D) : (0 : ℚ) ≤ exceptional d.D), r_15_0 w.point ub eq, r_15_1 w.point ub eq, r_15_2 w.point ub eq, r_15_3 w.point ub eq, r_15_4 w.point ub eq, r_15_6 w.point ub eq, r_15_5 w.point ub eq, hu2520, hfail]
+
+private def p_16_0 : SparseRow := ⟨[(1, -8388608), (6, 8388608)], 0, 8388608⟩
+private theorem c_16_0 : checkPick (rows true false 4) p_16_0 (0, 1) = true := by decide +kernel
 private theorem r_16_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (-1 : ℚ) * x (1 : Fin 21) + (1 : ℚ) * x (6 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_16_0
   norm_num [p_16_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_16_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_16_1 : checkPick (rows true false 4) p_16_1 (2, 0) = true := by decide +kernel
+private def p_16_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_16_1 : checkPick (rows true false 4) p_16_1 (0, 17) = true := by decide +kernel
 private theorem r_16_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_16_1
   norm_num [p_16_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_16_2 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_16_2 : checkPick (rows true false 4) p_16_2 (0, 17) = true := by decide +kernel
+private def p_16_2 : SparseRow := ⟨[(2, -8388608), (7, 8388608)], 0, 8388608⟩
+private theorem c_16_2 : checkPick (rows true false 4) p_16_2 (0, 2) = true := by decide +kernel
 private theorem r_16_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-1 : ℚ) * x (2 : Fin 21) + (1 : ℚ) * x (7 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_16_2
   norm_num [p_16_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1117,14 +1477,54 @@ private theorem r_16_4 (x : Fin 21 → ℚ)
   norm_num [p_16_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_16_5 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
-private theorem c_16_5 : checkPick (rows true false 4) p_16_5 (0, 30) = true := by decide +kernel
+private def p_16_5 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_16_5 : checkPick (rows true false 4) p_16_5 (0, 3) = true := by decide +kernel
 private theorem r_16_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
-    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_16_5
   norm_num [p_16_5, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_16_6 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
+private theorem c_16_6 : checkPick (rows true false 4) p_16_6 (0, 30) = true := by decide +kernel
+private theorem r_16_6 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
+    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_16_6
+  norm_num [p_16_6, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_16_7 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_16_7 : checkPick (rows true false 4) p_16_7 (0, 4) = true := by decide +kernel
+private theorem r_16_7 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_16_7
+  norm_num [p_16_7, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_16_8 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_16_8 : checkPick (rows true false 4) p_16_8 (1, 1) = true := by decide +kernel
+private theorem r_16_8 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_16_8
+  norm_num [p_16_8, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_16_9 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_16_9 : checkPick (rows true false 4) p_16_9 (2, 0) = true := by decide +kernel
+private theorem r_16_9 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 4).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 4).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_16_9
+  norm_num [p_16_9, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch16 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -1133,34 +1533,34 @@ private theorem branch16 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = true) (hb : w.r4g4 = false) (hc : w.bCase = 4) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_16_2 w.point ub eq, r_16_3 w.point ub eq, r_16_4 w.point ub eq, r_16_5 w.point ub eq, r_16_1 w.point ub eq, r_16_0 w.point ub eq, phys_whi low w, phys_dhi low w, w.nonnegative 4, w.nonnegative 9, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_whi low w, phys_dhi low w, phys_gap low w, r_16_0 w.point ub eq, r_16_2 w.point ub eq, r_16_5 w.point ub eq, r_16_7 w.point ub eq, r_16_1 w.point ub eq, r_16_3 w.point ub eq, r_16_4 w.point ub eq, r_16_6 w.point ub eq, r_16_9 w.point ub eq, r_16_8 w.point ub eq]
 
-private def p_17_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_17_0 : checkPick (rows true false 5) p_17_0 (1, 1) = true := by decide +kernel
+private def p_17_0 : SparseRow := ⟨[(1, -8388608), (6, 8388608)], 0, 8388608⟩
+private theorem c_17_0 : checkPick (rows true false 5) p_17_0 (0, 1) = true := by decide +kernel
 private theorem r_17_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (-1 : ℚ) * x (1 : Fin 21) + (1 : ℚ) * x (6 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_17_0
   norm_num [p_17_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_17_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_17_1 : checkPick (rows true false 5) p_17_1 (2, 0) = true := by decide +kernel
+private def p_17_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_17_1 : checkPick (rows true false 5) p_17_1 (0, 17) = true := by decide +kernel
 private theorem r_17_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_17_1
   norm_num [p_17_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_17_2 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_17_2 : checkPick (rows true false 5) p_17_2 (0, 17) = true := by decide +kernel
+private def p_17_2 : SparseRow := ⟨[(2, -8388608), (7, 8388608)], 0, 8388608⟩
+private theorem c_17_2 : checkPick (rows true false 5) p_17_2 (0, 2) = true := by decide +kernel
 private theorem r_17_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-1 : ℚ) * x (2 : Fin 21) + (1 : ℚ) * x (7 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_17_2
   norm_num [p_17_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1185,14 +1585,54 @@ private theorem r_17_4 (x : Fin 21 → ℚ)
   norm_num [p_17_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_17_5 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
-private theorem c_17_5 : checkPick (rows true false 5) p_17_5 (0, 30) = true := by decide +kernel
+private def p_17_5 : SparseRow := ⟨[(3, -8388608), (8, 8388608)], 0, 8388608⟩
+private theorem c_17_5 : checkPick (rows true false 5) p_17_5 (0, 3) = true := by decide +kernel
 private theorem r_17_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
-    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (3 : Fin 21) + (1 : ℚ) * x (8 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_17_5
   norm_num [p_17_5, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_17_6 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
+private theorem c_17_6 : checkPick (rows true false 5) p_17_6 (0, 30) = true := by decide +kernel
+private theorem r_17_6 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
+    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_17_6
+  norm_num [p_17_6, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_17_7 : SparseRow := ⟨[(5, -8388608), (6, -8388608), (7, -8388608), (8, -8388608)], -5928112, 8388608⟩
+private theorem c_17_7 : checkPick (rows true false 5) p_17_7 (0, 4) = true := by decide +kernel
+private theorem r_17_7 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
+    (-524288 : ℚ) * x (5 : Fin 21) + (-524288 : ℚ) * x (6 : Fin 21) + (-524288 : ℚ) * x (7 : Fin 21) + (-524288 : ℚ) * x (8 : Fin 21) ≤ (-370507 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_17_7
+  norm_num [p_17_7, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_17_8 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_17_8 : checkPick (rows true false 5) p_17_8 (1, 1) = true := by decide +kernel
+private theorem r_17_8 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_17_8
+  norm_num [p_17_8, RowSatLe, evalRow, BASE_DEN, N] at sat
+  linarith only [sat]
+
+private def p_17_9 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_17_9 : checkPick (rows true false 5) p_17_9 (2, 0) = true := by decide +kernel
+private theorem r_17_9 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true false 5).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true false 5).2.toList, RowSatEq x r) :
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+  have sat := checkPick_sound x _ ub eq _ _ c_17_9
+  norm_num [p_17_9, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
 private theorem branch17 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -1201,329 +1641,64 @@ private theorem branch17 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = true) (hb : w.r4g4 = false) (hc : w.bCase = 5) : False := by
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  linarith only [r_17_2 w.point ub eq, r_17_3 w.point ub eq, r_17_4 w.point ub eq, r_17_5 w.point ub eq, r_17_1 w.point ub eq, r_17_0 w.point ub eq, phys_whi low w, phys_dhi low w, w.nonnegative 4, w.nonnegative 9, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  linarith only [w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_whi low w, phys_dhi low w, phys_gap low w, r_17_0 w.point ub eq, r_17_2 w.point ub eq, r_17_5 w.point ub eq, r_17_7 w.point ub eq, r_17_1 w.point ub eq, r_17_3 w.point ub eq, r_17_4 w.point ub eq, r_17_6 w.point ub eq, r_17_9 w.point ub eq, r_17_8 w.point ub eq]
 
-private def p_3_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_3_0 : checkPick (rows false false 3) p_3_0 (1, 1) = true := by decide +kernel
-private theorem r_3_0 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_3_0
-  norm_num [p_3_0, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_3_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_3_1 : checkPick (rows false false 3) p_3_1 (2, 0) = true := by decide +kernel
-private theorem r_3_1 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_3_1
-  norm_num [p_3_1, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_3_2 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
-private theorem c_3_2 : checkPick (rows false false 3) p_3_2 (0, 14) = true := by decide +kernel
-private theorem r_3_2 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_3_2
-  norm_num [p_3_2, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_3_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_3_3 : checkPick (rows false false 3) p_3_3 (0, 17) = true := by decide +kernel
-private theorem r_3_3 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_3_3
-  norm_num [p_3_3, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_3_4 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)], 120, 8388608⟩
-private theorem c_3_4 : checkPick (rows false false 3) p_3_4 (0, 24) = true := by decide +kernel
-private theorem r_3_4 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (6291456 : ℚ) * x (2 : Fin 21) + (12582912 : ℚ) * x (3 : Fin 21) + (6291456 : ℚ) * x (4 : Fin 21) + (-3145728 : ℚ) * x (11 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_3_4
-  norm_num [p_3_4, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_3_5 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
-private theorem c_3_5 : checkPick (rows false false 3) p_3_5 (0, 29) = true := by decide +kernel
-private theorem r_3_5 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
-    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_3_5
-  norm_num [p_3_5, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_3_6 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
-private theorem c_3_6 : checkPick (rows false false 3) p_3_6 (0, 31) = true := by decide +kernel
-private theorem r_3_6 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false false 3).2.toList, RowSatEq x r) :
-    (-8388608 : ℚ) * x (0 : Fin 21) + (-3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-11534336 : ℚ) * x (15 : Fin 21) + (-8388608 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_3_6
-  norm_num [p_3_6, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private theorem branch3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (window : ResidualWindow f) (low : LowRepresentative d)
-    {s : KerD45Syzygy d.D} (w : Witness d.D s)
-    (ha : w.rGt = false) (hb : w.r4g4 = false) (hc : w.bCase = 3)
-    (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : False := by
-  have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
-  simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
-  rcases fail with hfail | hfail | hfail | hfail
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_3_2 w.point ub eq, r_3_3 w.point ub eq, r_3_4 w.point ub eq, r_3_5 w.point ub eq, r_3_6 w.point ub eq, r_3_1 w.point ub eq, r_3_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_3_2 w.point ub eq, r_3_3 w.point ub eq, r_3_4 w.point ub eq, r_3_5 w.point ub eq, r_3_6 w.point ub eq, r_3_1 w.point ub eq, r_3_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_3_2 w.point ub eq, r_3_3 w.point ub eq, r_3_4 w.point ub eq, r_3_5 w.point ub eq, r_3_6 w.point ub eq, r_3_1 w.point ub eq, r_3_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_3_2 w.point ub eq, r_3_3 w.point ub eq, r_3_4 w.point ub eq, r_3_5 w.point ub eq, r_3_6 w.point ub eq, r_3_1 w.point ub eq, r_3_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-
-private def p_9_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_9_0 : checkPick (rows false true 3) p_9_0 (1, 1) = true := by decide +kernel
-private theorem r_9_0 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_9_0
-  norm_num [p_9_0, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_9_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_9_1 : checkPick (rows false true 3) p_9_1 (2, 0) = true := by decide +kernel
-private theorem r_9_1 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_9_1
-  norm_num [p_9_1, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_9_2 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
-private theorem c_9_2 : checkPick (rows false true 3) p_9_2 (0, 14) = true := by decide +kernel
-private theorem r_9_2 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_9_2
-  norm_num [p_9_2, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_9_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_9_3 : checkPick (rows false true 3) p_9_3 (0, 17) = true := by decide +kernel
-private theorem r_9_3 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_9_3
-  norm_num [p_9_3, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_9_4 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)], 120, 8388608⟩
-private theorem c_9_4 : checkPick (rows false true 3) p_9_4 (0, 24) = true := by decide +kernel
-private theorem r_9_4 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (6291456 : ℚ) * x (2 : Fin 21) + (12582912 : ℚ) * x (3 : Fin 21) + (6291456 : ℚ) * x (4 : Fin 21) + (-3145728 : ℚ) * x (11 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_9_4
-  norm_num [p_9_4, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_9_5 : SparseRow := ⟨[(9, -8388608), (12, 8388608)], 4194424, 8388608⟩
-private theorem c_9_5 : checkPick (rows false true 3) p_9_5 (0, 27) = true := by decide +kernel
-private theorem r_9_5 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (12 : Fin 21) ≤ (524303 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_9_5
-  norm_num [p_9_5, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_9_6 : SparseRow := ⟨[(17, 8388608), (10, -8388608), (12, -33554432)], 120, 8388608⟩
-private theorem c_9_6 : checkPick (rows false true 3) p_9_6 (0, 29) = true := by decide +kernel
-private theorem r_9_6 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (-4194304 : ℚ) * x (12 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_9_6
-  norm_num [p_9_6, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_9_7 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
-private theorem c_9_7 : checkPick (rows false true 3) p_9_7 (0, 31) = true := by decide +kernel
-private theorem r_9_7 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows false true 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows false true 3).2.toList, RowSatEq x r) :
-    (-8388608 : ℚ) * x (0 : Fin 21) + (-3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-11534336 : ℚ) * x (15 : Fin 21) + (-8388608 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_9_7
-  norm_num [p_9_7, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private theorem branch9 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (window : ResidualWindow f) (low : LowRepresentative d)
-    {s : KerD45Syzygy d.D} (w : Witness d.D s)
-    (ha : w.rGt = false) (hb : w.r4g4 = true) (hc : w.bCase = 3)
-    (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : False := by
-  have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
-  simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
-  rcases fail with hfail | hfail | hfail | hfail
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_9_2 w.point ub eq, r_9_3 w.point ub eq, r_9_4 w.point ub eq, r_9_5 w.point ub eq, r_9_6 w.point ub eq, r_9_7 w.point ub eq, r_9_1 w.point ub eq, r_9_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_9_2 w.point ub eq, r_9_3 w.point ub eq, r_9_4 w.point ub eq, r_9_5 w.point ub eq, r_9_6 w.point ub eq, r_9_7 w.point ub eq, r_9_1 w.point ub eq, r_9_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_9_2 w.point ub eq, r_9_3 w.point ub eq, r_9_4 w.point ub eq, r_9_5 w.point ub eq, r_9_6 w.point ub eq, r_9_7 w.point ub eq, r_9_1 w.point ub eq, r_9_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_9_2 w.point ub eq, r_9_3 w.point ub eq, r_9_4 w.point ub eq, r_9_5 w.point ub eq, r_9_6 w.point ub eq, r_9_7 w.point ub eq, r_9_1 w.point ub eq, r_9_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-
-private def p_15_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_15_0 : checkPick (rows true false 3) p_15_0 (1, 1) = true := by decide +kernel
-private theorem r_15_0 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_15_0
-  norm_num [p_15_0, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_15_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_15_1 : checkPick (rows true false 3) p_15_1 (2, 0) = true := by decide +kernel
-private theorem r_15_1 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_15_1
-  norm_num [p_15_1, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_15_2 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
-private theorem c_15_2 : checkPick (rows true false 3) p_15_2 (0, 14) = true := by decide +kernel
-private theorem r_15_2 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_15_2
-  norm_num [p_15_2, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_15_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_15_3 : checkPick (rows true false 3) p_15_3 (0, 17) = true := by decide +kernel
-private theorem r_15_3 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_15_3
-  norm_num [p_15_3, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_15_4 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)], 120, 8388608⟩
-private theorem c_15_4 : checkPick (rows true false 3) p_15_4 (0, 24) = true := by decide +kernel
-private theorem r_15_4 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (6291456 : ℚ) * x (2 : Fin 21) + (12582912 : ℚ) * x (3 : Fin 21) + (6291456 : ℚ) * x (4 : Fin 21) + (-3145728 : ℚ) * x (11 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_15_4
-  norm_num [p_15_4, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_15_5 : SparseRow := ⟨[(17, 8388608), (9, -33554432), (20, -4194304)], -4194184, 8388608⟩
-private theorem c_15_5 : checkPick (rows true false 3) p_15_5 (0, 28) = true := by decide +kernel
-private theorem r_15_5 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
-    (-4194304 : ℚ) * x (9 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-524273 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_15_5
-  norm_num [p_15_5, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private def p_15_6 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
-private theorem c_15_6 : checkPick (rows true false 3) p_15_6 (0, 30) = true := by decide +kernel
-private theorem r_15_6 (x : Fin 21 → ℚ)
-    (ub : ∀ r ∈ (rows true false 3).1.toList, RowSatLe x r)
-    (eq : ∀ r ∈ (rows true false 3).2.toList, RowSatEq x r) :
-    (-8388608 : ℚ) * x (0 : Fin 21) + (-3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-11534336 : ℚ) * x (15 : Fin 21) + (-8388608 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
-  have sat := checkPick_sound x _ ub eq _ _ c_15_6
-  norm_num [p_15_6, RowSatLe, evalRow, BASE_DEN, N] at sat
-  linarith only [sat]
-
-private theorem branch15 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (window : ResidualWindow f) (low : LowRepresentative d)
-    {s : KerD45Syzygy d.D} (w : Witness d.D s)
-    (ha : w.rGt = true) (hb : w.r4g4 = false) (hc : w.bCase = 3)
-    (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : False := by
-  have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
-  have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
-  simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
-  rcases fail with hfail | hfail | hfail | hfail
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_15_2 w.point ub eq, r_15_3 w.point ub eq, r_15_4 w.point ub eq, r_15_5 w.point ub eq, r_15_6 w.point ub eq, r_15_1 w.point ub eq, r_15_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_15_2 w.point ub eq, r_15_3 w.point ub eq, r_15_4 w.point ub eq, r_15_5 w.point ub eq, r_15_6 w.point ub eq, r_15_1 w.point ub eq, r_15_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_15_2 w.point ub eq, r_15_3 w.point ub eq, r_15_4 w.point ub eq, r_15_5 w.point ub eq, r_15_6 w.point ub eq, r_15_1 w.point ub eq, r_15_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_15_2 w.point ub eq, r_15_3 w.point ub eq, r_15_4 w.point ub eq, r_15_5 w.point ub eq, r_15_6 w.point ub eq, r_15_1 w.point ub eq, r_15_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-
-private def p_19_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_19_0 : checkPick (rows true true 1) p_19_0 (1, 1) = true := by decide +kernel
+private def p_19_0 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
+private theorem c_19_0 : checkPick (rows true true 1) p_19_0 (0, 14) = true := by decide +kernel
 private theorem r_19_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 1).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_19_0
   norm_num [p_19_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_19_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_19_1 : checkPick (rows true true 1) p_19_1 (2, 0) = true := by decide +kernel
+private def p_19_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_19_1 : checkPick (rows true true 1) p_19_1 (0, 17) = true := by decide +kernel
 private theorem r_19_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 1).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_19_1
   norm_num [p_19_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_19_2 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
-private theorem c_19_2 : checkPick (rows true true 1) p_19_2 (0, 14) = true := by decide +kernel
+private def p_19_2 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
+private theorem c_19_2 : checkPick (rows true true 1) p_19_2 (0, 31) = true := by decide +kernel
 private theorem r_19_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 1).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
+    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_19_2
   norm_num [p_19_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_19_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_19_3 : checkPick (rows true true 1) p_19_3 (0, 17) = true := by decide +kernel
+private def p_19_3 : SparseRow := ⟨[(0, -50331648), (1, -33554432), (14, -16777216), (15, -50331648), (10, -8388608), (20, -4194304), (9, -33554432)], -29360008, 8388608⟩
+private theorem c_19_3 : checkPick (rows true true 1) p_19_3 (0, 32) = true := by decide +kernel
 private theorem r_19_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-6291456 : ℚ) * x (0 : Fin 21) + (-4194304 : ℚ) * x (1 : Fin 21) + (-4194304 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-6291456 : ℚ) * x (15 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-3670001 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_19_3
   norm_num [p_19_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_19_4 : SparseRow := ⟨[(10, -8388608), (17, -8388608), (1, 8388608), (2, 25165824), (3, 58720256), (4, 33554432), (0, 8388608), (9, 41943040), (14, 16777216), (15, 16777216), (16, 16777216)], 120, 8388608⟩
-private theorem c_19_4 : checkPick (rows true true 1) p_19_4 (0, 31) = true := by decide +kernel
+private def p_19_4 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_19_4 : checkPick (rows true true 1) p_19_4 (1, 1) = true := by decide +kernel
 private theorem r_19_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 1).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (0 : Fin 21) + (1048576 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (7340032 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (4 : Fin 21) + (5242880 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (2097152 : ℚ) * x (14 : Fin 21) + (2097152 : ℚ) * x (15 : Fin 21) + (2097152 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_19_4
   norm_num [p_19_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_19_5 : SparseRow := ⟨[(0, -50331648), (1, -33554432), (14, -16777216), (15, -50331648), (10, -8388608), (20, -4194304), (9, -33554432)], -29360008, 8388608⟩
-private theorem c_19_5 : checkPick (rows true true 1) p_19_5 (0, 32) = true := by decide +kernel
+private def p_19_5 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_19_5 : checkPick (rows true true 1) p_19_5 (2, 0) = true := by decide +kernel
 private theorem r_19_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 1).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 1).2.toList, RowSatEq x r) :
-    (-6291456 : ℚ) * x (0 : Fin 21) + (-4194304 : ℚ) * x (1 : Fin 21) + (-4194304 : ℚ) * x (9 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-6291456 : ℚ) * x (15 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-3670001 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_19_5
   norm_num [p_19_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1537,78 +1712,76 @@ private theorem branch19 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
   have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
-  rcases fail with hfail | hfail | hfail | hfail
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_19_2 w.point ub eq, r_19_3 w.point ub eq, r_19_4 w.point ub eq, r_19_5 w.point ub eq, r_19_1 w.point ub eq, r_19_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_19_2 w.point ub eq, r_19_3 w.point ub eq, r_19_4 w.point ub eq, r_19_5 w.point ub eq, r_19_1 w.point ub eq, r_19_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_19_2 w.point ub eq, r_19_3 w.point ub eq, r_19_4 w.point ub eq, r_19_5 w.point ub eq, r_19_1 w.point ub eq, r_19_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_19_2 w.point ub eq, r_19_3 w.point ub eq, r_19_4 w.point ub eq, r_19_5 w.point ub eq, r_19_1 w.point ub eq, r_19_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  rcases fail with ⟨hfail | hfail, hu2520, hu2150, hu1750⟩
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_chg d window low w, r_19_0 w.point ub eq, r_19_1 w.point ub eq, r_19_2 w.point ub eq, r_19_3 w.point ub eq, r_19_5 w.point ub eq, r_19_4 w.point ub eq, hu2520, hfail]
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, (Nat.cast_nonneg (exceptional d.D) : (0 : ℚ) ≤ exceptional d.D), r_19_0 w.point ub eq, r_19_1 w.point ub eq, r_19_2 w.point ub eq, r_19_3 w.point ub eq, r_19_5 w.point ub eq, r_19_4 w.point ub eq, hu2520, hfail]
 
-private def p_21_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_21_0 : checkPick (rows true true 3) p_21_0 (1, 1) = true := by decide +kernel
+private def p_21_0 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
+private theorem c_21_0 : checkPick (rows true true 3) p_21_0 (0, 14) = true := by decide +kernel
 private theorem r_21_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_21_0
   norm_num [p_21_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_21_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_21_1 : checkPick (rows true true 3) p_21_1 (2, 0) = true := by decide +kernel
+private def p_21_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_21_1 : checkPick (rows true true 3) p_21_1 (0, 17) = true := by decide +kernel
 private theorem r_21_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_21_1
   norm_num [p_21_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_21_2 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
-private theorem c_21_2 : checkPick (rows true true 3) p_21_2 (0, 14) = true := by decide +kernel
+private def p_21_2 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)], 120, 8388608⟩
+private theorem c_21_2 : checkPick (rows true true 3) p_21_2 (0, 24) = true := by decide +kernel
 private theorem r_21_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
+    (1048576 : ℚ) * x (1 : Fin 21) + (6291456 : ℚ) * x (2 : Fin 21) + (12582912 : ℚ) * x (3 : Fin 21) + (6291456 : ℚ) * x (4 : Fin 21) + (-3145728 : ℚ) * x (11 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_21_2
   norm_num [p_21_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_21_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_21_3 : checkPick (rows true true 3) p_21_3 (0, 17) = true := by decide +kernel
+private def p_21_3 : SparseRow := ⟨[(0, -50331648), (1, -33554432), (14, -16777216), (15, -50331648), (9, -41943040), (11, -16777216)], -25165704, 8388608⟩
+private theorem c_21_3 : checkPick (rows true true 3) p_21_3 (0, 29) = true := by decide +kernel
 private theorem r_21_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (-6291456 : ℚ) * x (0 : Fin 21) + (-4194304 : ℚ) * x (1 : Fin 21) + (-5242880 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (11 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-6291456 : ℚ) * x (15 : Fin 21) ≤ (-3145713 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_21_3
   norm_num [p_21_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_21_4 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)], 120, 8388608⟩
-private theorem c_21_4 : checkPick (rows true true 3) p_21_4 (0, 24) = true := by decide +kernel
+private def p_21_4 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
+private theorem c_21_4 : checkPick (rows true true 3) p_21_4 (0, 30) = true := by decide +kernel
 private theorem r_21_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (1 : Fin 21) + (6291456 : ℚ) * x (2 : Fin 21) + (12582912 : ℚ) * x (3 : Fin 21) + (6291456 : ℚ) * x (4 : Fin 21) + (-3145728 : ℚ) * x (11 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-8388608 : ℚ) * x (0 : Fin 21) + (-3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-11534336 : ℚ) * x (15 : Fin 21) + (-8388608 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_21_4
   norm_num [p_21_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_21_5 : SparseRow := ⟨[(0, -50331648), (1, -33554432), (14, -16777216), (15, -50331648), (9, -41943040), (11, -16777216)], -25165704, 8388608⟩
-private theorem c_21_5 : checkPick (rows true true 3) p_21_5 (0, 29) = true := by decide +kernel
+private def p_21_5 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_21_5 : checkPick (rows true true 3) p_21_5 (1, 1) = true := by decide +kernel
 private theorem r_21_5 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
-    (-6291456 : ℚ) * x (0 : Fin 21) + (-4194304 : ℚ) * x (1 : Fin 21) + (-5242880 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (11 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-6291456 : ℚ) * x (15 : Fin 21) ≤ (-3145713 : ℚ) := by
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_21_5
   norm_num [p_21_5, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_21_6 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
-private theorem c_21_6 : checkPick (rows true true 3) p_21_6 (0, 30) = true := by decide +kernel
+private def p_21_6 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_21_6 : checkPick (rows true true 3) p_21_6 (2, 0) = true := by decide +kernel
 private theorem r_21_6 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
-    (-8388608 : ℚ) * x (0 : Fin 21) + (-3145728 : ℚ) * x (1 : Fin 21) + (3145728 : ℚ) * x (2 : Fin 21) + (3145728 : ℚ) * x (3 : Fin 21) + (4194304 : ℚ) * x (9 : Fin 21) + (-2097152 : ℚ) * x (10 : Fin 21) + (-5242880 : ℚ) * x (14 : Fin 21) + (-11534336 : ℚ) * x (15 : Fin 21) + (-8388608 : ℚ) * x (16 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_21_6
   norm_num [p_21_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1622,58 +1795,56 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
   have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
-  rcases fail with hfail | hfail | hfail | hfail
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16]
+  rcases fail with ⟨hfail | hfail, hu2520, hu2150, hu1750⟩
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16, phys_chg d window low w, r_21_0 w.point ub eq, r_21_1 w.point ub eq, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_6 w.point ub eq, r_21_5 w.point ub eq, hu2520, hfail]
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 16, (Nat.cast_nonneg (exceptional d.D) : (0 : ℚ) ≤ exceptional d.D), r_21_0 w.point ub eq, r_21_1 w.point ub eq, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_6 w.point ub eq, r_21_5 w.point ub eq, hu2520, hfail]
 
-private def p_22_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_22_0 : checkPick (rows true true 4) p_22_0 (1, 1) = true := by decide +kernel
+private def p_22_0 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
+private theorem c_22_0 : checkPick (rows true true 4) p_22_0 (0, 14) = true := by decide +kernel
 private theorem r_22_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 4).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_22_0
   norm_num [p_22_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_22_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_22_1 : checkPick (rows true true 4) p_22_1 (2, 0) = true := by decide +kernel
+private def p_22_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_22_1 : checkPick (rows true true 4) p_22_1 (0, 17) = true := by decide +kernel
 private theorem r_22_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 4).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_22_1
   norm_num [p_22_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_22_2 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
-private theorem c_22_2 : checkPick (rows true true 4) p_22_2 (0, 14) = true := by decide +kernel
+private def p_22_2 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
+private theorem c_22_2 : checkPick (rows true true 4) p_22_2 (0, 30) = true := by decide +kernel
 private theorem r_22_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 4).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
+    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_22_2
   norm_num [p_22_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_22_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_22_3 : checkPick (rows true true 4) p_22_3 (0, 17) = true := by decide +kernel
+private def p_22_3 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_22_3 : checkPick (rows true true 4) p_22_3 (1, 1) = true := by decide +kernel
 private theorem r_22_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 4).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_22_3
   norm_num [p_22_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_22_4 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
-private theorem c_22_4 : checkPick (rows true true 4) p_22_4 (0, 30) = true := by decide +kernel
+private def p_22_4 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_22_4 : checkPick (rows true true 4) p_22_4 (2, 0) = true := by decide +kernel
 private theorem r_22_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 4).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 4).2.toList, RowSatEq x r) :
-    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_22_4
   norm_num [p_22_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1687,58 +1858,56 @@ private theorem branch22 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
   have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
-  rcases fail with hfail | hfail | hfail | hfail
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_22_2 w.point ub eq, r_22_3 w.point ub eq, r_22_4 w.point ub eq, r_22_1 w.point ub eq, r_22_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_22_2 w.point ub eq, r_22_3 w.point ub eq, r_22_4 w.point ub eq, r_22_1 w.point ub eq, r_22_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_22_2 w.point ub eq, r_22_3 w.point ub eq, r_22_4 w.point ub eq, r_22_1 w.point ub eq, r_22_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_22_2 w.point ub eq, r_22_3 w.point ub eq, r_22_4 w.point ub eq, r_22_1 w.point ub eq, r_22_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  rcases fail with ⟨hfail | hfail, hu2520, hu2150, hu1750⟩
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_chg d window low w, r_22_0 w.point ub eq, r_22_1 w.point ub eq, r_22_2 w.point ub eq, r_22_4 w.point ub eq, r_22_3 w.point ub eq, hu2520, hfail]
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, (Nat.cast_nonneg (exceptional d.D) : (0 : ℚ) ≤ exceptional d.D), phys_dhi low w, r_22_0 w.point ub eq, r_22_1 w.point ub eq, r_22_2 w.point ub eq, r_22_4 w.point ub eq, r_22_3 w.point ub eq, hu1750, hfail]
 
-private def p_23_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
-private theorem c_23_0 : checkPick (rows true true 5) p_23_0 (1, 1) = true := by decide +kernel
+private def p_23_0 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
+private theorem c_23_0 : checkPick (rows true true 5) p_23_0 (0, 14) = true := by decide +kernel
 private theorem r_23_0 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 5).2.toList, RowSatEq x r) :
-    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
+    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_23_0
   norm_num [p_23_0, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_23_1 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
-private theorem c_23_1 : checkPick (rows true true 5) p_23_1 (2, 0) = true := by decide +kernel
+private def p_23_1 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem c_23_1 : checkPick (rows true true 5) p_23_1 (0, 17) = true := by decide +kernel
 private theorem r_23_1 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 5).2.toList, RowSatEq x r) :
-    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
+    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_23_1
   norm_num [p_23_1, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_23_2 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
-private theorem c_23_2 : checkPick (rows true true 5) p_23_2 (0, 14) = true := by decide +kernel
+private def p_23_2 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
+private theorem c_23_2 : checkPick (rows true true 5) p_23_2 (0, 30) = true := by decide +kernel
 private theorem r_23_2 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 5).2.toList, RowSatEq x r) :
-    (-1048576 : ℚ) * x (10 : Fin 21) + (8388608 : ℚ) * x (11 : Fin 21) + (1048576 : ℚ) * x (17 : Fin 21) + (-4194304 : ℚ) * x (20 : Fin 21) ≤ (-10485745 : ℚ) := by
+    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_23_2
   norm_num [p_23_2, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_23_3 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
-private theorem c_23_3 : checkPick (rows true true 5) p_23_3 (0, 17) = true := by decide +kernel
+private def p_23_3 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem c_23_3 : checkPick (rows true true 5) p_23_3 (1, 1) = true := by decide +kernel
 private theorem r_23_3 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 5).2.toList, RowSatEq x r) :
-    (1048576 : ℚ) * x (10 : Fin 21) + (-524288 : ℚ) * x (20 : Fin 21) ≤ (-2621425 : ℚ) := by
+    (1 : ℚ) * x (2 : Fin 21) + (3 : ℚ) * x (3 : Fin 21) + (2 : ℚ) * x (4 : Fin 21) + (-1 : ℚ) * x (11 : Fin 21) + (1 : ℚ) * x (14 : Fin 21) + (1 : ℚ) * x (15 : Fin 21) + (1 : ℚ) * x (16 : Fin 21) ≤ (0 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_23_3
   norm_num [p_23_3, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def p_23_4 : SparseRow := ⟨[(17, -8388608), (10, -8388608), (1, 16777216), (2, 33554432), (3, 33554432), (14, -16777216), (15, -33554432)], 120, 8388608⟩
-private theorem c_23_4 : checkPick (rows true true 5) p_23_4 (0, 30) = true := by decide +kernel
+private def p_23_4 : SparseRow := ⟨[(0, -8388608), (1, -8388608), (2, -8388608), (3, -8388608)], -8388608, 8388608⟩
+private theorem c_23_4 : checkPick (rows true true 5) p_23_4 (2, 0) = true := by decide +kernel
 private theorem r_23_4 (x : Fin 21 → ℚ)
     (ub : ∀ r ∈ (rows true true 5).1.toList, RowSatLe x r)
     (eq : ∀ r ∈ (rows true true 5).2.toList, RowSatEq x r) :
-    (2097152 : ℚ) * x (1 : Fin 21) + (4194304 : ℚ) * x (2 : Fin 21) + (4194304 : ℚ) * x (3 : Fin 21) + (-1048576 : ℚ) * x (10 : Fin 21) + (-2097152 : ℚ) * x (14 : Fin 21) + (-4194304 : ℚ) * x (15 : Fin 21) + (-1048576 : ℚ) * x (17 : Fin 21) ≤ (15 : ℚ) := by
+    (-1 : ℚ) * x (0 : Fin 21) + (-1 : ℚ) * x (1 : Fin 21) + (-1 : ℚ) * x (2 : Fin 21) + (-1 : ℚ) * x (3 : Fin 21) ≤ (-1 : ℚ) := by
   have sat := checkPick_sound x _ ub eq _ _ c_23_4
   norm_num [p_23_4, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
@@ -1752,11 +1921,9 @@ private theorem branch23 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   have ub := w.upper; have eq := w.equal; rw [ha, hb, hc] at ub eq
   have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
-  rcases fail with hfail | hfail | hfail | hfail
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_23_2 w.point ub eq, r_23_3 w.point ub eq, r_23_4 w.point ub eq, r_23_1 w.point ub eq, r_23_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_23_2 w.point ub eq, r_23_3 w.point ub eq, r_23_4 w.point ub eq, r_23_1 w.point ub eq, r_23_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_23_2 w.point ub eq, r_23_3 w.point ub eq, r_23_4 w.point ub eq, r_23_1 w.point ub eq, r_23_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · linarith only [hfail, hw, hn0, hn1, hn3, r_23_2 w.point ub eq, r_23_3 w.point ub eq, r_23_4 w.point ub eq, r_23_1 w.point ub eq, r_23_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  rcases fail with ⟨hfail | hfail, hu2520, hu2150, hu1750⟩
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, phys_chg d window low w, r_23_0 w.point ub eq, r_23_1 w.point ub eq, r_23_2 w.point ub eq, r_23_4 w.point ub eq, r_23_3 w.point ub eq, hu2520, hfail]
+  · linarith only [hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16, (Nat.cast_nonneg (exceptional d.D) : (0 : ℚ) ≤ exceptional d.D), phys_dhi low w, r_23_0 w.point ub eq, r_23_1 w.point ub eq, r_23_2 w.point ub eq, r_23_4 w.point ub eq, r_23_3 w.point ub eq, hu1750, hfail]
 
 def Remaining {D : KerD45Data} {s : KerD45Syzygy D} (w : Witness D s) : Prop :=
   (w.rGt = false ∧ w.r4g4 = false ∧ w.bCase = 2) ∨

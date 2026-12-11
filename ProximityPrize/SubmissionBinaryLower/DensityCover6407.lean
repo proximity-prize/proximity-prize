@@ -304,13 +304,13 @@ def Mild (k : I → ℕ) (U : Finset I) (WF : ℕ) : Prop :=
 def source : Array Row := #[
   ⟨[(0,1),(1,1),(2,1),(3,1)],1⟩,
   ⟨[(22,1)],28/5⟩,
-  ⟨[(5,1),(6,-1),(7,-3),(8,-5),(22,1048575/2097152)],1069545/2097152⟩,
+  ⟨[(5,1),(6,-1),(7,-3),(8,-5),(22,1048575/2097152)],1070573/2097152⟩,
   ⟨[(6,1),(7,2),(8,4),(2,1),(3,2),(22,-2097150/2097152)],-6291448/2097152⟩]
 
 private theorem row_sound (s a : ℕ → ℕ) (W : ℕ)
     (mass : (2097152:ℚ)=(s 0:ℚ)+s 1+s 2+s 3)
     (bound : (W:ℚ)/1048575≤28/5)
-    (gap : (W:ℚ)-1048574-(-(a 0:ℚ)+a 1+3*a 2+5*a 3)≤20971)
+    (gap : (W:ℚ)-1048574-(-(a 0:ℚ)+a 1+3*a 2+5*a 3)≤21999)
     (small : (a 1:ℚ)+2*a 2+4*a 3+s 2+2*s 3≤2*(W:ℚ)-6291448) :
     ∀ r∈source.toList,lhs r (profileOf s a W)≤r.bound := by
   intro r hr
@@ -321,7 +321,7 @@ private theorem row_sound (s a : ℕ → ℕ) (W : ℕ)
 
 theorem valid_rows (k : I → ℕ) (U : Finset I) (W : ℕ)
     (bound : (W:ℚ)/wY≤28/5) (mild : Mild k U W)
-    (gap : (W:ℤ)-(wY-1:ℕ)-∑ i∈U,charge (k i)≤20971) :
+    (gap : (W:ℤ)-(wY-1:ℕ)-∑ i∈U,charge (k i)≤21999) :
     ∀ r∈source.toList,lhs r (profile k U W)≤r.bound := by
   have mass : (N:ℤ)=(count k 0:ℤ)+count k 1+count k 2+count k 3 := by
     have e := weighted_partition k Finset.univ (fun _ => 1)
@@ -342,7 +342,7 @@ theorem valid_rows (k : I → ℕ) (U : Finset I) (W : ℕ)
     exact_mod_cast mild
 
 structure Suitable (q : ℕ) (t : Ticket) : Prop where
-  sound : soundTicketFor 20971 t q=true
+  sound : soundTicketFor 21999 t q=true
   uniform : t.d=0
   degree : t.B≤1314
   fieldRoom : t.plan.cap<2^192

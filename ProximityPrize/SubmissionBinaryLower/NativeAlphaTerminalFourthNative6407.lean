@@ -95,7 +95,8 @@ private theorem terminal_cleared_degree_Q (w v s y : ℤ) (b l : ℕ)
 private noncomputable def fourthSupport (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (r : K[X]) : Finset L :=
   (terminalSupport (ext (A.terminalV B))∪terminalSupport (ext (A.terminalD B)))∪
-    ((terminalSupport (ext (terminalCost s p q r))∪terminalSupport (ext (planeMap (A.secondG B))))∪alphaThreeSites D)
+    ((terminalSupport (ext (terminalCost s p q r))∪terminalSupport (ext (planeMap (A.secondG B))))∪
+      (alphaThreeSites D∪terminalSupport (ext (A.terminalY B))))
 
 private noncomputable def fourthBlock (data : A.TerminalData B r) (z : L) : ℕ :=
   if 0<terminalExcess A B z then (terminalContactOrder data z).toNat/4 else 0
@@ -131,7 +132,7 @@ private theorem native_fourth_combined_cap (data : A.TerminalData B r)
   have sg : terminalSupport g⊆sites :=
     (Finset.subset_union_right.trans (Finset.subset_union_left.trans Finset.subset_union_right)).trans Finset.subset_union_left
   have st : alphaThreeSites D⊆sites :=
-    (Finset.subset_union_right.trans Finset.subset_union_right).trans Finset.subset_union_left
+    (Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_right)).trans Finset.subset_union_left
   have so : orderOneSites D⊆sites := Finset.subset_union_right
   let l : ℤ := (D.n0+D.n1:ℕ)
   have low := sum_allowance_le D sites
@@ -153,6 +154,64 @@ private theorem native_fourth_combined_cap (data : A.TerminalData B r)
   have hint : 4*((ratModel v).denom.natDegree:ℤ)-((∑ z∈sites,4*fourthBlock data z:ℕ):ℤ)≤
       7*spatialDegree (A.terminalD B)-spatialDegree (planeMap (A.secondG B))-
       2*spatialDegree (terminalCost s p q r)+12*l-2*(D.n1:ℤ)-10*(D.n3:ℤ) := by
+    rw [←Finset.mul_sum]
+    dsimp only [l]
+    linarith only [hsum,low]
+  have hq := Int.cast_le (R:=ℚ).mpr hint
+  dsimp only [l] at hq
+  simpa only [Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast] using hq
+
+private theorem native_fourth_combined_cap_zz (data : A.TerminalData B r)
+    (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (cap : ∀ i,D.k i≤3) (localRows : TerminalFourthPlaceRows data) :
+    let sites := fourthSupport A B r ∪ orderOneSites D
+    let mass : ℤ := ((∑ z∈sites, 4*fourthBlock data z : ℕ) : ℤ)
+    4*((ratModel (ext (A.terminalV B))).denom.natDegree:ℚ)-(mass:ℚ)≤
+      7*(spatialDegree (A.terminalD B):ℚ)-(spatialDegree (planeMap (A.secondG B)):ℚ)-
+      2*(spatialDegree (terminalCost s p q r):ℚ)+3*(spatialDegree (A.terminalY B):ℚ)+
+      12*((D.n0+D.n1:ℕ):ℚ)-2*(D.n1:ℚ)-13*(D.n3:ℚ) := by
+  let v := ext (A.terminalV B)
+  let u := ext (A.terminalD B)
+  let c := ext (terminalCost s p q r)
+  let g := ext (planeMap (A.secondG B))
+  let y := ext (A.terminalY B)
+  let sites := fourthSupport A B r ∪ orderOneSites D
+  have sv : terminalSupport v⊆sites :=
+    (Finset.subset_union_left.trans Finset.subset_union_left).trans Finset.subset_union_left
+  have su : terminalSupport u⊆sites :=
+    (Finset.subset_union_right.trans Finset.subset_union_left).trans Finset.subset_union_left
+  have sc : terminalSupport c⊆sites :=
+    (Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_right)).trans Finset.subset_union_left
+  have sg : terminalSupport g⊆sites :=
+    (Finset.subset_union_right.trans (Finset.subset_union_left.trans Finset.subset_union_right)).trans Finset.subset_union_left
+  have st : alphaThreeSites D⊆sites :=
+    (Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_right)).trans Finset.subset_union_left
+  have sy : terminalSupport y⊆sites :=
+    (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_right)).trans Finset.subset_union_left
+  have so : orderOneSites D⊆sites := Finset.subset_union_right
+  let l : ℤ := (D.n0+D.n1:ℕ)
+  have low := sum_allowance_le D sites
+  have one := sum_one_credit D sites so
+  have tri := sum_three_credit D cap sites st
+  have row (z : L) (_ : z∈sites) :
+      4*max 0 (-ord z v)-((4*fourthBlock data z:ℕ):ℤ)≤
+        7*ord z u-ord z g-2*ord z c+3*ord z y+12*squarePolarAllowance D z-2*orderOneCredit D z-13*alphaThreeCredit D z :=
+    localRows.combined_zz z
+  have hsum := Finset.sum_le_sum row
+  simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,←Nat.cast_sum,
+    terminal_pole_mass v sites sv,terminal_sum_degree u sites su,terminal_sum_degree g sites sg,
+    terminal_sum_degree c sites sc,terminal_sum_degree y sites sy,tri,one] at hsum
+  have un := native_shifted_quotient_nonzero s p0 q r q2 r2
+  have cn : terminalCost s p q r≠0 := inv_ne_zero (mul_ne_zero un data.det_ne)
+  rw [show u=ext (A.terminalD B) by rfl,spatialDegree_extend _ _ data.den_ne,
+    show g=ext (planeMap (A.secondG B)) by rfl,spatialDegree_extend _ _ (nz _ data.secondG_ne),
+    show c=ext (terminalCost s p q r) by rfl,spatialDegree_extend _ _ cn,
+    show y=ext (A.terminalY B) by rfl,spatialDegree_extend _ _ (A.terminalY_ne B)] at hsum
+  have hint : 4*((ratModel v).denom.natDegree:ℤ)-((∑ z∈sites,4*fourthBlock data z:ℕ):ℤ)≤
+      7*spatialDegree (A.terminalD B)-spatialDegree (planeMap (A.secondG B))-
+      2*spatialDegree (terminalCost s p q r)+3*spatialDegree (A.terminalY B)+
+      12*l-2*(D.n1:ℤ)-13*(D.n3:ℤ) := by
     rw [←Finset.mul_sum]
     dsimp only [l]
     linarith only [hsum,low]
@@ -225,6 +284,7 @@ theorem native_terminal_easy_fourth (data : A.TerminalData B r)
     change 4*(D.n3:ℚ)-2*(D.n1:ℚ)-3*(D.n0:ℚ)≤_
     exact fourth_S_cast D.n3 D.n1 D.n0 _ raw
   have hcomb := native_fourth_combined_cap data p0 bn qn q2 r2 cap localRows
+  have hcombZZ := native_fourth_combined_cap_zz data p0 bn qn q2 r2 cap localRows
   have hclr := native_fourth_cleared_cap data
   have budget : spatialDegree w≤mass := by
     apply rows.easy_fourth_degree_budget box ((ratModel v).denom.natDegree:ℤ) (spatialDegree w) mass b₁ b₂
@@ -233,6 +293,12 @@ theorem native_terminal_easy_fourth (data : A.TerminalData B r)
         2*(spatialDegree (terminalCost s p q r):ℚ)+12*(((D.n0+D.n1:ℕ):ℤ):ℚ)-2*(D.n1:ℚ)-10*(D.n3:ℚ)
       dsimp only [v, mass, block, sites]
       simpa only [Int.cast_natCast] using hcomb
+    · change 4*(((ratModel v).denom.natDegree:ℤ):ℚ)-(mass:ℚ)≤
+        7*(spatialDegree (A.terminalD B):ℚ)-(spatialDegree (planeMap (A.secondG B)):ℚ)-
+        2*(spatialDegree (terminalCost s p q r):ℚ)+3*(spatialDegree (A.terminalY B):ℚ)+
+        12*(((D.n0+D.n1:ℕ):ℤ):ℚ)-2*(D.n1:ℚ)-13*(D.n3:ℚ)
+      dsimp only [v, mass, block, sites]
+      simpa only [Int.cast_natCast] using hcombZZ
     · change (spatialDegree w:ℚ)≤(spatialDegree (A.terminalV B):ℚ)+
         4*(((ratModel v).denom.natDegree:ℤ):ℚ)+(spatialDegree data.S:ℚ)+
         (spatialDegree (A.terminalY B):ℚ)+4*(((D.n0+D.n1:ℕ):ℤ):ℚ)

@@ -32,8 +32,8 @@ theorem native_pm3_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
     {s : KerD45Syzygy d.D} (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (level : 4 ≤ F.j)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 29111)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 81319)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 31865)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 90001)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
     (unpaid : ¬B6410BetaMarked.Long.AffinePassFor f denDegree true) : False := by
   have e : F.modeledOrder = positiveModeOrder 3 := by
@@ -43,11 +43,11 @@ theorem native_pm3_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
   have gate := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle s G.middle gate
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 29111 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 31865 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 81319 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 90001 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom s p0 G.middle
   have force := B6407GateOrdinary.forced_a3 d (fun i => d.orders ▸ low.orderCap i)
@@ -79,7 +79,7 @@ theorem native_pm3_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
     have h := PositivePoint3.actual_table B hm kd 8
     have hpb := (coordinatesB s kd).2.2.2.2.2.2.2.2.1
     change x 871 = pointB s kd 8 at h; rw [h, hpb]; rfl
-  have hcard : 1482108 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
+  have hcard : 1482028 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
     have h := d.D.hAz_card; rwa [← d.D.a_sum_eq_card] at h
   have hfail := longPass_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaid)
   have hsat : BetaKernel6410.Satisfies BetaKernel6410.PM3.rows x := by

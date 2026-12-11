@@ -30,7 +30,7 @@ noncomputable def regularOnes {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
   Finset.univ.filter (fun i => f.k i=1 ∧ ¬exceptional f i)
 
 def TangentCeiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
-  6*(zeroSites f).card+3*(regularOnes f).card≤29111
+  6*(zeroSites f).card+3*(regularOnes f).card≤31865
 
 private theorem complement_card {ι : Type*} [Fintype ι] [DecidableEq ι] (s : Finset ι) :
     Fintype.card {i : ι // i∉s}+s.card=Fintype.card ι := by
@@ -117,9 +117,9 @@ private theorem fee {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (hq : 
     (by decide : (0:ℕ)≠1) ((zj i hz).symm.trans (oj i ho)))
   have total : (zeros∪ones).card≤2097152 := (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
   have n : zeros.card+ones.card≤2097152 := by rw [←Finset.card_union_of_disjoint dj]; exact total
-  have m : 29112≤6*zeros.card+3*ones.card := by
+  have m : 31866≤6*zeros.card+3*ones.card := by
     unfold TangentCeiling at many
-    change ¬6*zeros.card+3*ones.card≤29111 at many
+    change ¬6*zeros.card+3*ones.card≤31865 at many
     omega
   have hsur := mixed_price_surplus q zeros.card ones.card hq n m
   rw [cols_eq_card q] at hsur
@@ -194,7 +194,7 @@ theorem payment_or_ceiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
 theorem native_ceiling {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (small : TangentCeiling f) :
-    6*d.D.n0+3*(d.D.n1-(B6407NativePlace.nativeFiniteOneSites d.D).card)≤29111 := by
+    6*d.D.n0+3*(d.D.n1-(B6407NativePlace.nativeFiniteOneSites d.D).card)≤31865 := by
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   obtain ⟨n0,n1,_,_⟩ := B6407GateOrdinary.same_counts d cap
   rw [n0,n1,(B6407NativePlace.native_representative_marker_sites d).1]

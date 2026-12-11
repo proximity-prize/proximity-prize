@@ -42,5 +42,11 @@ structure TerminalFourthPlaceRows (data : A.TerminalData B r) : Prop where
     7*ord z (ext (A.terminalD B))-ord z (ext (planeMap (A.secondG B)))-
       2*ord z (ext (terminalCost s p q r))+12*squarePolarAllowance D z-
       2*orderOneCredit D z-10*alphaThreeCredit D z
+  combined_zz : ∀ z : L,
+    4*max 0 (-ord z (ext (A.terminalV B)))-
+      ((4*(if 0<terminalExcess A B z then (terminalContactOrder data z).toNat/4 else 0):ℕ):ℤ)≤
+    7*ord z (ext (A.terminalD B))-ord z (ext (planeMap (A.secondG B)))-
+      2*ord z (ext (terminalCost s p q r))+3*ord z (ext (A.terminalY B))+
+      12*squarePolarAllowance D z-2*orderOneCredit D z-13*alphaThreeCredit D z
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

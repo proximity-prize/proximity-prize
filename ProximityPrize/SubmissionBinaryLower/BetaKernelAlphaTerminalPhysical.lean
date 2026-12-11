@@ -79,50 +79,16 @@ structure TerminalComparisonRows (x : ℕ→ℚ) : Prop where
   second : terminalLog.SecondPlaneUpper x
   fourth : terminalSmall.FourthUpper x
 
-private theorem rat_nonneg_t {a : ℤ} (h : (0:ℚ)≤a) : 0≤a := by exact_mod_cast h
-private theorem rat_pos_t {a : ℤ} (h : (0:ℚ)<a) : 0<a := by exact_mod_cast h
-
-theorem price_failure_6410 {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℤ}
+theorem price_failure_6410 {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℕ}
     (w : x 2=wf) (a : x 4=n₀) (b : x 5=n₁) (c : x 6=n₃) (e : x 7=exc)
-    (unpaid : ¬B6410H16Total.EncodedPass wf n₀ n₁ n₃ exc) : terminalSmall.PriceFailure x := by
-  by_contra h
-  apply unpaid
-  unfold terminalSmall.PriceFailure at h
-  push_neg at h
-  obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆⟩ := h
-  unfold terminalSmall.Predicate19 at h₁
-  unfold terminalSmall.Predicate25 at h₂
-  unfold terminalSmall.Predicate26 at h₃
-  unfold terminalSmall.Predicate27 at h₄
-  unfold terminalSmall.Predicate28 at h₅
-  unfold terminalSmall.Predicate29 at h₆
-  rw [a,b,c,e] at h₁
-  rw [w,a,b,c,e] at h₂ h₃ h₄ h₅ h₆
-  refine ⟨?_,?_,?_⟩
-  · apply rat_nonneg_t
-    push_cast
-    linarith only [le_of_not_gt h₁]
-  · apply rat_nonneg_t
-    push_cast
-    linarith only [le_of_not_gt h₂]
-  · intro q hq u
-    apply rat_pos_t
-    rcases hq with rfl|rfl <;> cases u <;>
-      norm_num [B6410H16Total.encodedMargin, B6407H16Total.encodedMargin] <;> push_cast
-    · linarith only [lt_of_not_ge h₃]
-    · linarith only [lt_of_not_ge h₄]
-    · linarith only [lt_of_not_ge h₅]
-    · linarith only [lt_of_not_ge h₆]
-
-
-
-
+    (unpaid : ¬B6410H16Total.EncodedPass wf n₀ n₁ n₃ exc) : terminalSmall.PriceFailure x :=
+  flatWronskian.price_failure w a b c e unpaid
 
 theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
     (low : LowRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433533)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 433453)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -133,8 +99,6 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
     (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (data : A.TerminalData B r)
-    (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
-      (B6407H16Total.nativeExceptional n.D))
     (unpaid6410 : ¬B6410H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) : TerminalComparisonRows (terminalCoordinates A B r) := by
   let D := n.D
@@ -163,8 +127,8 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<433533 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<433533 at width6410
+  have widthI : t+2*l<433453 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<433453 at width6410
     unfold t l
     omega
   have qdeg := native_nonsquare_q_degree bn q qn q2 width On
@@ -200,7 +164,7 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
   have base2 : terminalSmall.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
   have base3 : terminalSmall.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
   have base4 : terminalSmall.Predicate4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤40659
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤45000
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
   have base5 : terminalSmall.Predicate5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874
@@ -209,7 +173,7 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
     ring
   have base6 : terminalSmall.Predicate6 x := by change (l:ℚ)=(D.n0:ℚ)+D.n1; simp [l]
   have base7 : terminalSmall.Predicate7 x := by
-    change (t:ℚ)+2*(l:ℚ)<433533
+    change (t:ℚ)+2*(l:ℚ)<433453
     exact_mod_cast widthI
   have base9 : terminalSmall.Predicate9 x := by change (a:ℚ)≤(t:ℚ); exact_mod_cast aCap
   have base10 : terminalSmall.Predicate10 x := by change (h:ℚ)+2≤(t:ℚ); exact_mod_cast hCap
@@ -274,12 +238,7 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
     linarith only [b',sdeg]
   have fail₀ : flatWronskian.PriceFailure x :=
     flatWronskian.price_failure (w:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (e:=B6407H16Total.nativeExceptional D)
-      (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
-          exact (Int.cast_natCast _).symm) unpaid
+      rfl rfl rfl rfl rfl unpaid6410
   have plane : terminalSmall.FirstPlaneUpper x := by
     have lim := A.first_plane_degree_cap bn qn Pn Rn p2 q2 width On
     rcases lim with lim|lim
@@ -339,12 +298,7 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
       exact_mod_cast h₂
   have fail6410 : terminalSmall.PriceFailure x :=
     price_failure_6410 (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (exc:=B6407H16Total.nativeExceptional D)
-      (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
-          exact (Int.cast_natCast _).symm) unpaid6410
+      rfl rfl rfl rfl rfl unpaid6410
   have dyNonneg : terminalSmall.Predicate31 x := by
     change (0:ℚ)≤(dy:ℚ)
     exact_mod_cast (show (0:ℤ)≤dy by unfold dy; positivity)

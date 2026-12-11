@@ -17,16 +17,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 theorem band1Lower_scalar {u : I → K} {F₀ : ContactPoly K}
-    (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) (seed : wYZ 1 f.F ≤ 192)
+    (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) (seed : wYZ 1 f.F ≤ 194)
     (low : 5242874 ≤ f.WF) (high : f.WF ≤ 5465081)
-    (ncap : (Finset.univ.filter fun i => f.k i = 3).card ≤ 13553)
+    (ncap : (Finset.univ.filter fun i => f.k i = 3).card ≤ 15000)
     (S : Finset (K[X])) (Az : K[X] → Finset I)
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (onF : ∀ P ∈ S, evalContact F₀ P = 0)
-    (many : ∀ P ∈ S, 1482108 ≤ (Az P).card)
+    (many : ∀ P ∈ S, 1482028 ≤ (Az P).card)
     (agree : ∀ P ∈ S, ∀ i ∈ Az P, P.eval (BinaryIRSProfile.domain i) = u i)
     (forced : ∀ P ∈ S, ∀ i, f.k i = 3 → i ∈ Az P)
-    (gap : ∀ P ∈ S, 20972 ≤ G_val f.WF f.k (Az P)) :
+    (gap : ∀ P ∈ S, 22000 ≤ G_val f.WF f.k (Az P)) :
     S.card ≤ 200_000_000_000 := by
   by_cases w38 : f.WF≤5441529
   ·
