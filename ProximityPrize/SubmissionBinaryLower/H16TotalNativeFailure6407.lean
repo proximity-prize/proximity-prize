@@ -39,16 +39,16 @@ theorem exceptional_eq_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁
   omega
 
 def EncodedPass (WF n₀ n₁ n₃ nₑ : ℤ) : Prop :=
-  0≤209967319-160*(n₀+n₁+nₑ)+1940*n₃ ∧
-  0≤215210194-WF-160*(n₀+n₁+nₑ)+1940*n₃ ∧
+  0≤209487319-160*(n₀+n₁+nₑ)+1940*n₃ ∧
+  0≤214730194-WF-160*(n₀+n₁+nₑ)+1940*n₃ ∧
   (∀ qp : ℕ,qp=1 ∨ qp=2 → ∀ upper : Bool,0<encodedMargin qp upper WF n₀ n₁ n₃ nₑ)
 
 private theorem encoded_room (WF n₀ n₁ n₃ nr ne : ℕ)
     (part : n₀+n₁+n₃+nr+ne=2097152) :
-    let W := 2*(3000*1482028+80*nr+1050*n₃)-1
+    let W := 2*(3000*1481948+80*nr+1050*n₃)-1
     (wY*8600≤W ∧ wY*8595≤W-WF) ↔
-      (0≤209967319-160*((n₀:ℤ)+n₁+ne)+1940*n₃ ∧
-       0≤215210194-(WF:ℤ)-160*((n₀:ℤ)+n₁+ne)+1940*n₃) := by
+      (0≤209487319-160*((n₀:ℤ)+n₁+ne)+1940*n₃ ∧
+       0≤214730194-(WF:ℤ)-160*((n₀:ℤ)+n₁+ne)+1940*n₃) := by
   dsimp only
   change (1048575*8600≤_ ∧ 1048575*8595≤_) ↔ _
   omega
@@ -59,6 +59,31 @@ theorem failed_at_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     ¬EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (nativeExceptional d.D) := by
   classical
   have kcap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
+  obtain ⟨a,b,c,e⟩ := same_counts d kcap
+  have regs : (regular f).card≤count f.k 2 := by
+    unfold regular count
+    apply Finset.card_le_card
+    intro i hi
+    obtain ⟨hu,hok⟩ := Finset.mem_filter.mp hi
+    exact Finset.mem_filter.mpr ⟨hu,hok.1⟩
+  have part : count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152 := by
+    have p := d.D.n_sum_eq_N
+    rw [a,b,c,e] at p
+    change count f.k 0+count f.k 1+count f.k 2+count f.k 3=2097152 at p
+    unfold exceptionalCount
+    omega
+  rw [d.weight,a,b,e,←exceptional_eq_native d]
+  intro h
+  apply failed
+  have room := (encoded_room f.WF (count f.k 0) (count f.k 1) (count f.k 3)
+    (regular f).card (exceptionalCount f) part).mpr ⟨h.1,h.2.1⟩
+  exact ⟨room.1,room.2,h.2.2⟩
+
+theorem failed_at_native_wide6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
+    (kcap : ∀ i,f.k i≤3) (failed : Failed f) :
+    ¬EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (nativeExceptional d.D) := by
+  classical
   obtain ⟨a,b,c,e⟩ := same_counts d kcap
   have regs : (regular f).card≤count f.k 2 := by
     unfold regular count

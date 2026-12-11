@@ -44,20 +44,20 @@ def exactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
 def encodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ :=
   if q=1 then
     if upper then
-      -23893355683250545095738+4330922377470696*WF+11926132470788754*n₀+5962031793057234*n₁-3794681763687052*n₃+9102643680*nₑ
+      -23898481795206195495738+4330922377470696*WF+11926132470788754*n₀+5962031793057234*n₁-3794681763687052*n₃+9102643680*nₑ
     else
-      -23893388971515231823652+4330922814895838*WF+11926129281111996*n₀+5962028001004356*n₁-3794857713416986*n₃+4708424560*nₑ
+      -23898514873506814063652+4330922814895838*WF+11926129281111996*n₀+5962028001004356*n₁-3794857713416986*n₃+4708424560*nₑ
   else if upper then
-      -47786711342607657629442+8661844750610450*WF+23852264929651346*n₀+11924063580152426*n₁-7589363523579240*n₃+18205287360*nₑ
+      -47796963566513832509442+8661844750610450*WF+23852264929651346*n₀+11924063580152426*n₁-7589363523579240*n₃+18205287360*nₑ
     else
-      -47786777919137031085270+8661845625460734*WF+23852258550297830*n₀+11924055996046670*n₁-7589715423039108*n₃+9416849120*nₑ
+      -47797029723115069645270+8661845625460734*WF+23852258550297830*n₀+11924055996046670*n₁-7589715423039108*n₃+9416849120*nₑ
 
 attribute [local irreducible] rankKerD localMoment
 
 theorem exact_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀+n₁+n₃+nᵣ+nₑ=2097152)
-    (weight : W=2*(3000*1482028+80*(nᵣ:ℤ)+1050*(n₃:ℤ))-1) :
+    (weight : W=2*(3000*1481948+80*(nᵣ:ℤ)+1050*(n₃:ℤ))-1) :
     exactMargin q W WF ((if upper then 106 else 5)*q) n₀ n₁ n₃ nᵣ=
       encodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [weight]
@@ -200,14 +200,14 @@ theorem mixed_lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : 5*q�
   omega
 
 private theorem weight_int_aux (reg n3 : ℕ) :
-    ((2*(3000*1482028+80*reg+1050*n3)-1:ℕ):ℤ)=
-      2*(3000*1482028+80*(reg:ℤ)+1050*(n3:ℤ))-1 := by
-  have ap : 1≤2*(3000*1482028+80*reg+1050*n3) := by omega
+    ((2*(3000*1481948+80*reg+1050*n3)-1:ℕ):ℤ)=
+      2*(3000*1481948+80*(reg:ℤ)+1050*(n3:ℤ))-1 := by
+  have ap : 1≤2*(3000*1481948+80*reg+1050*n3) := by omega
   rw [Nat.cast_sub ap]
   push_cast <;> rfl
 
 theorem weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (weight f:ℤ)=2*(3000*1482028+80*((regular f).card:ℤ)+1050*(count f.k 3:ℤ))-1 :=
+    (weight f:ℤ)=2*(3000*1481948+80*((regular f).card:ℤ)+1050*(count f.k 3:ℤ))-1 :=
   weight_int_aux (regular f).card (three f).card
 
 private theorem exceptional_part {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -232,7 +232,7 @@ attribute [local irreducible] exactMargin encodedMargin Surplus
 
 theorem endpoint_bridge (q W WF H n0 n1 n3 nr ne : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5*q≤H) (hi : H≤106*q) (part : n0+n1+n3+nr+ne=2097152)
-    (weight : (W:ℤ)=2*(3000*1482028+80*(nr:ℤ)+1050*(n3:ℤ))-1)
+    (weight : (W:ℤ)=2*(3000*1481948+80*(nr:ℤ)+1050*(n3:ℤ))-1)
     (positive : ∀ upper : Bool,0<encodedMargin q upper WF n0 n1 n3 ne) :
     0<exactMargin q W WF H n0 n1 n3 nr := by
   have atEnd (upper : Bool) :
@@ -250,6 +250,17 @@ theorem surplus_of_passes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   obtain ⟨src,cof,positive⟩ := passed
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   have h106 : mixed q f.F ≤ 106 * q := window.height.le.trans (by omega)
+  have pos := endpoint_bridge q (weight f) f.WF (mixed q f.F)
+    (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card (exceptionalCount f) hq
+    (mixed_lower f) h106 (exceptional_part d cap) (weight_int f) (positive q hq)
+  exact surplus_of_exact_margin hq f h106 cap src cof pos
+
+theorem surplus_of_passes_general {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
+    (f : Model u₀ u₁ q) (h106 : mixed q f.F ≤ 106*q)
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
+    (cap : ∀ i, f.k i≤3) (ok : ¬Failed f) : Surplus f := by
+  have passed : Pass f := Classical.not_not.mp ok
+  obtain ⟨src,cof,positive⟩ := passed
   have pos := endpoint_bridge q (weight f) f.WF (mixed q f.F)
     (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card (exceptionalCount f) hq
     (mixed_lower f) h106 (exceptional_part d cap) (weight_int f) (positive q hq)

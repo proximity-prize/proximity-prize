@@ -25,14 +25,13 @@ noncomputable def twiceCharge {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
   2*(B6407LabelAlphabet.exceptions f).card + (B6407BetaMarked.finiteOnes f).card +
     6*(B6407LabelAlphabet.forced f).card
 
-abbrev ticketPrice (q : ℕ) : ℕ := 1044999000000000000*q
+abbrev ticketPrice (q : ℕ) : ℕ := 4900000000000000000*q
 
 private def witnessGT (q : ℕ) : B6407IntFarkas.CapWitness :=
-  ⟨true,359,5898701374,200,334,433119,4502780079,5898771692*q,0,0⟩
+  ⟨true,846,8931840274,240,161,433212,8778096605,8931968045*q,0,0⟩
 
 private theorem priced (q : ℕ) (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 6193 B6410GroupedAlphabet.dG B6410GroupedAlphabet.WG 77026013 q
-      (B6410GroupedAlphabet.seedG q) (ticketPrice q) (witnessGT q)=true := by
+    Binary6407NativeCaps.allowance 11250 B6410GroupedAlphabet.dG B6410GroupedAlphabet.WG 150639299 q (B6410GroupedAlphabet.seedG q) (ticketPrice q) (witnessGT q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem native_vanish {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -45,7 +44,7 @@ private theorem native_vanish {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁
   exact root
 
 theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (height : mixed q f.F<106*q) (big : 88842≤twiceCharge f)
+    (f : Model u₀ u₁ q) (height : mixed q f.F<106*q) (big : 95644≤twiceCharge f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) :
     FamilyPayment u₀ u₁ q S P Az
@@ -88,7 +87,7 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     · have ff : i∈F := (Finset.mem_union.mp hi).resolve_left e
       simpa [B6410GroupedAlphabet.degreeCap,e,(one i ff).1] using tdegree ⟨i,hi⟩
   have seedRoom : q*B6410GroupedAlphabet.dG≤B6410GroupedAlphabet.seedG q :=
-    Nat.mul_le_mul_left q (by decide : B6410GroupedAlphabet.dG≤232033485) |>.trans_eq (Nat.mul_comm q 232033485)
+    Nat.mul_le_mul_left q (by decide : B6410GroupedAlphabet.dG≤550000000) |>.trans_eq (Nat.mul_comm q 550000000)
   have width (i : I) (_ : i∈tails) : B6410GroupedAlphabet.degreeCap E i*B6410GroupedAlphabet.tailDepth E i≤B6410GroupedAlphabet.dG := by
     unfold B6410GroupedAlphabet.degreeCap B6410GroupedAlphabet.tailDepth
     split_ifs <;> decide
@@ -104,12 +103,12 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   let sites := tails∪B
   let Sbad := sites.biUnion fun i => S.filter fun z => (leading f i).eval z=0
   let good := S\Sbad
-  have Sbad_count : Sbad.card≤88842*(106*q) := by
+  have Sbad_count : Sbad.card≤95644*(106*q) := by
     have site (i : I) (hi : i∈sites) : exceptional f i :=
       (Finset.mem_union.mp hi).elim (tex i) (bex i)
     have bound := seed_union_bound f Hcap sites site S
     have c := (Finset.card_union_le tails B).trans (Nat.add_le_add_right (Finset.card_union_le E F) _)
-    have d : sites.card≤88842 := c.trans (by rcases charge with hch | ⟨he, hh, hb⟩ <;> omega)
+    have d : sites.card≤95644 := c.trans (by rcases charge with hch | ⟨he, hh, hb⟩ <;> omega)
     exact bound.trans (Nat.mul_le_mul_right _ d)
   let data (z : K) (hz : z∈S) := Classical.choice (native z hz)
   have back {z : K} (h : z∈good) : z∈S := (Finset.mem_sdiff.mp h).1
@@ -128,14 +127,14 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     rw [rep.fitSet,rep.message,rep.received] at a
     rw [eval_linePow]
     exact a
-  have tailLoad : 1734*44421≤(∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+5202*B.card := by
-    change 1734*44421≤(∑ i∈E∪F,B6410GroupedAlphabet.tailDepth E i)+5202*B.card
+  have tailLoad : 3150*47822≤(∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+9450*B.card := by
+    change 3150*47822≤(∑ i∈E∪F,B6410GroupedAlphabet.tailDepth E i)+9450*B.card
     rw [Finset.sum_union ef]
-    have ee : (∑ i∈E,B6410GroupedAlphabet.tailDepth E i)=1734*E.card := by
-      rw [show 1734*E.card=∑ _i∈E,1734 by simp [Nat.mul_comm]]
+    have ee : (∑ i∈E,B6410GroupedAlphabet.tailDepth E i)=3150*E.card := by
+      rw [show 3150*E.card=∑ _i∈E,3150 by simp [Nat.mul_comm]]
       exact Finset.sum_congr rfl fun i h => by simp [B6410GroupedAlphabet.tailDepth,h]
-    have ff : (∑ i∈F,B6410GroupedAlphabet.tailDepth E i)=867*F.card := by
-      rw [show 867*F.card=∑ _i∈F,867 by simp [Nat.mul_comm]]
+    have ff : (∑ i∈F,B6410GroupedAlphabet.tailDepth E i)=1575*F.card := by
+      rw [show 1575*F.card=∑ _i∈F,1575 by simp [Nat.mul_comm]]
       apply Finset.sum_congr rfl
       intro i hi
       have n : i∉E := fun h => Finset.disjoint_left.mp ef h hi
@@ -156,26 +155,26 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       rcases (twitness ⟨i,hi⟩ z (safe z hz i (Finset.mem_union_left _ hi))).2 (P z) (van z (back hz)) with fit|bad
       · exact False.elim (no ((agree z (back hz) i).mpr (by rw [eval_linePow]; exact fit)))
       · exact bad
-    have load : B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*(Az z).card+(∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+5202*B.card := by
+    have load : B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*(Az z).card+(∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+9450*B.card := by
       have n : A≤(Az z).card := (data z (back hz)).fitSet ▸ (data z (back hz)).D.hAz_card
-      have h1 : B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*A+1734*44421 := by decide
+      have h1 : B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*A+3150*47822 := by decide
       have h2 := Nat.mul_le_mul_left B6410GroupedAlphabet.mG n
       omega
     exact capture BinaryIRSProfile.domain (linePow u₀ u₁ q) G z (P z)
-      B6410GroupedAlphabet.mG 5202 B6410GroupedAlphabet.WG (Az z) tails B bfit Tfun (B6410GroupedAlphabet.tailDepth E)
+      B6410GroupedAlphabet.mG 9450 B6410GroupedAlphabet.WG (Az z) tails B bfit Tfun (B6410GroupedAlphabet.tailDepth E)
       (fun i hi => (agree z (back hz) i).mp hi) Gord Gjet miss (Gspace z (P z) (deg z (back hz))) load
   have deficit (z : K) (hz : z∈good) :
       (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)-
         (∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(6193:ℤ)*((Az z).card-1482028)≤77026013 := by
-    have lo_each (i : I) (_ : i∈Az z) : (12386:ℤ)≤(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
+        2*(11250:ℤ)*((Az z).card-1481948)≤150639299 := by
+    have lo_each (i : I) (_ : i∈Az z) : (22500:ℤ)≤(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
       have h1 : B6410GroupedAlphabet.mG≤B6410GroupedAlphabet.primary E F B i := by unfold B6410GroupedAlphabet.primary; omega
       have h2 := (P64LineOrder.ordGE_iff Gn (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (B6410GroupedAlphabet.primary E F B i)).mp (Gord i)
       exact_mod_cast h1.trans h2
-    have hsum : (Az z).card*(12386:ℤ)≤∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
-      calc (Az z).card*(12386:ℤ)=∑ _i∈Az z,(12386:ℤ) := by simp
+    have hsum : (Az z).card*(22500:ℤ)≤∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
+      calc (Az z).card*(22500:ℤ)=∑ _i∈Az z,(22500:ℤ) := by simp
         _ ≤ _ := Finset.sum_le_sum lo_each
-    have hwt : (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)≤(18433424821:ℤ) := by exact_mod_cast Gwt
+    have hwt : (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)≤(33494469299:ℤ) := by exact_mod_cast Gwt
     linarith only [hsum,hwt]
   refine ⟨Sbad,1,fun _=>good,fun _=>ticketPrice q,fun _=>Finset.sdiff_subset,?_,?_,?_⟩
   · intro z hz
@@ -184,10 +183,10 @@ theorem payment_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
         ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,bad⟩⟩)
   · intro _
-    exact SliceTicket.lineOrder G 6193 B6410GroupedAlphabet.dG (B6410GroupedAlphabet.seedG q)
-      B6410GroupedAlphabet.WG 77026013 (witnessGT q) (priced q hq) Gn Gd Gz Gwt roots deficit
+    exact SliceTicket.lineOrder G 11250 B6410GroupedAlphabet.dG (B6410GroupedAlphabet.seedG q)
+      B6410GroupedAlphabet.WG 150639299 (witnessGT q) (priced q hq) Gn Gd Gz Gwt roots deficit
   · simp only [Fin.sum_univ_one]
-    have budget : 88842*(106*q)+ticketPrice q≤5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q := by
+    have budget : 95644*(106*q)+ticketPrice q≤5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q := by
       unfold escapeReserve denominatorReserve ticketPrice
       rcases hq with rfl|rfl <;> decide
     exact (Nat.add_le_add_right Sbad_count _).trans budget
@@ -197,8 +196,8 @@ theorem payment_or_small {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) :
     FamilyPayment u₀ u₁ q S P Az
-      (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨ twiceCharge f≤88841 := by
-  by_cases big : 88842≤twiceCharge f
+      (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨ twiceCharge f≤95643 := by
+  by_cases big : 95644≤twiceCharge f
   · exact Or.inl (payment_of_large_charge hq f height big S P Az native)
   · exact Or.inr (by omega)
 

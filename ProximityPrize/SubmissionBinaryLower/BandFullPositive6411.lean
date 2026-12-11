@@ -1,11 +1,13 @@
-import ProximityPrize.SubmissionBinaryLower.BandFullAlphaCross6411
+import ProximityPrize.SubmissionBinaryLower.Band1Mid6410
+import ProximityPrize.SubmissionBinaryLower.Band1bComplement6410
+import ProximityPrize.SubmissionBinaryLower.JointCrossPayment6412
 import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralTzero6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelFlatWronskianPhysical
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaSmallPowerPhysical
-import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaDiscriminantPhysical
-import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaCompanionPhysical
+import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaDiscriminantPhysicalJoint6412
+import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaCompanionCrossJoint6412
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaTerminalPhysical
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalExcluded6407
 set_option Elab.async false
@@ -25,7 +27,7 @@ set_option maxRecDepth 6500
 
 theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (lo : 5454043≤f.WF) (hi : f.WF≤5517295)
+    (lo : 5454043≤f.WF) (hi : f.WF≤5519477)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
@@ -39,15 +41,17 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
     (s : KerD45Syzygy d.D) (pn : s.P0≠0)
     (gate : DerivativeGate f)
-    (plane6410 : f.WF-5242874+2*(count f.k 0+count f.k 1)<433453)
-    (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) :
-    FamilyPayment u₀ u₁ q S P Az (114000000000000000*q) := by
+    (plane6410 : f.WF-5242874+2*(count f.k 0+count f.k 1)<433373)
+    (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D))
+    (jointUnpaid : ¬B6412JointH16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) :
+    FamilyPayment u₀ u₁ q S P Az (115000000000000000*q) := by
   classical
   let low : GeometricRepresentative d := ⟨by
     rw [d.weight,d.orders,d.fitSet]; have := (gap z hz).1; omega,
     d.weight.symm ▸ window.weightCap, by
     intro i; rw [d.orders]
     exact BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)⟩
+  have scope6412 := BetaKernel.Table.residue_scope_of_band6412 d (fun i=>d.orders ▸ low.orderCap i) lo hi (gap z hz).1 jointUnpaid
   by_cases square : rationalDerivative (nativeBetaCoefficient d.D)=0
   · exact (BetaKernel.Table.nonzeroSquare.native_nonzero_square_excluded d low window geom plane6410 s pn square unpaid).elim
   let D := d.D
@@ -76,11 +80,11 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have qd : Q.derivative≠0 := by
     intro qd
     exact BetaKernel.Table.flatWronskian.native_flat_wronskian_excluded d low window geom gate plane6410 s pn
-      p Q r qn p2 q2 r2 On qd flat R T Tn normal unpaid
+      p Q r qn p2 q2 r2 On qd flat R T Tn normal unpaid scope6412
   obtain ⟨A,Ysf,first⟩ := native_alpha_discriminant_split s p Q p2 q2 On flat qd R T normal
   rcases first with ⟨Cn,_⟩ | ⟨B,Czero,shape⟩
-  · exact (BetaKernel.Table.alphaDiscriminant.native_first_discriminant_excluded d low window geom gate plane6410 s pn
-      p Q r qn p2 q2 r2 On R T Tn normal A Cn unpaid).elim
+  · exact (BetaKernel.Table.alphaDiscriminantJoint6412.native_first_discriminant_excluded d low window geom gate plane6410 s pn
+      p Q r qn p2 q2 r2 On R T Tn normal A Cn jointUnpaid).elim
   · by_cases phi : A.secondPhi B=0
     · obtain ⟨j,J,e,jHi,Jn,en,cop,gd,ed,diff⟩ := A.second_exact_level B bn width
       by_cases small : j≤2
@@ -88,12 +92,13 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
           s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi j small J e Jn en diff gd ed unpaid).elim
       · obtain ⟨data⟩ := A.native_terminal_data B pn bn r p2 q2 r2 Tn phi normal width
         have rows := BetaKernel.Table.native_terminal_comparison_rows d low window geom plane6410 s pn p Q r qn
-          p2 q2 r2 On R T Tn normal A B data unpaid unpaid
+          p2 q2 r2 On R T Tn normal A B data unpaid gate scope6412
         exact (BetaKernel.Table.native_terminal_higher_excluded data pn bn qn p2 q2 r2 Tn normal
           width low.orderCap d.primitiveFibre rows j (by omega) J e Jn en gd ed diff).elim
-    · obtain ⟨cross,_,_,_⟩ := BetaKernel.Table.native_nonzero_second_companion_window d low window geom gate plane6410 s pn
-        p Q r qn p2 q2 r2 On R T Tn normal A B phi unpaid
-      exact payment_of_cross_zero hq f window lo hi geom failMid failUpper S P Az native gap hz d den red stable A B bn cross
+    · exact BetaKernel.Table.joint_companion_direct_payment6412 hq S P Az native lo hi
+        (fun z hz => by have hg := (gap z hz).2; omega) hz d den red stable low window geom gate plane6410
+        s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi unpaid jointUnpaid
+
 
 #print axioms payment_of_p0_nonzero
 end ProximityPrize.SubmissionBinaryLower.B6411FullBandNative

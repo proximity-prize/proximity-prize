@@ -13,7 +13,7 @@ open B6407NativePlace B6407NativeLabelAssembly B6407GradedShear B6407ScaledShear
 open B6401FactorBound (G_val)
 open B6407MixedTotal (three)
 open B6407GateOrdinary (count same_counts)
-open BetaKernel BetaKernel6410 BetaKernel6410Bridge BetaKernel.NativeTypes BetaKernel.Table
+open BetaKernel BetaKernel6410 BetaKernel.NativeTypes BetaKernel.Table
 open scoped Classical
 
 set_option autoImplicit false
@@ -37,9 +37,9 @@ theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ}
     (F : NativeRootLevel data) (hpos : 1 ≤ F.j)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : J0Ledger.taxDegree d.D = den.natDegree)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 31829)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 88841)
-    (unpaidLong : ¬B6410BetaMarked.Long.AffinePassFor f den.natDegree true) :
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 34547)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 95643)
+    (unpaidLong : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true) :
     FamilyPayment u₀ u₁ seed seeds P Az
       (5000000000000000000 * seed - 500000000 * seed - escapeReserve seed - denominatorReserve seed) := by
   by_cases j1 : F.j = 1

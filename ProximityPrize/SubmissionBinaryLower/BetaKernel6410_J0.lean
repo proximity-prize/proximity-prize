@@ -12,7 +12,7 @@ open B6407NativePlace B6407NativeLabelAssembly B6407GradedShear B6407ScaledShear
 open B6401FactorBound (G_val)
 open B6407MixedTotal (three)
 open B6407GateOrdinary (count same_counts)
-open BetaKernel BetaKernel6410 BetaKernel6410Bridge BetaKernel.NativeTypes BetaKernel.Table
+open BetaKernel BetaKernel6410 BetaKernel.NativeTypes BetaKernel.Table
 open scoped Classical
 
 set_option autoImplicit false
@@ -32,16 +32,16 @@ theorem native_level_zero_scored_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq :
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (G : PlaceInputs d.D p q r) (p0 : S.P0 = 0)
     (diff : (data.d * data.e).derivative ≠ 0)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 31829)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 88841)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 34547)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 95643)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
-    (unpaid : ¬B6410BetaMarked.Long.AffinePassFor f denDegree true) : False := by
+    (unpaid : ¬B6412ThirdMarked.Long.AffinePassFor f denDegree true) : False := by
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 31829 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 34547 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 88841 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 95643 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom S p0 G.middle
   have g := (native_representative_beta_gates d low geom).2
@@ -80,7 +80,7 @@ theorem native_level_zero_scored_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq :
           (c492.trans (Int.cast_natCast _).symm) (c495.trans (Int.cast_natCast _).symm)
           (c498.trans (Int.cast_natCast _).symm) (j0Weight_nonneg d.D) (Int.natCast_nonneg _)
           (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-          (Int.natCast_nonneg _) (Int.natCast_nonneg _) ta al (deriv_int d low deriv) tax hfail)
+          (Int.natCast_nonneg _) (Int.natCast_nonneg _) ta al (deriv_int d low deriv) tax (Int.ofNat_le.mpr (finiteOne_le_n1 d.D)) hfail)
   exact BetaKernel6410.J0.infeasible x hx hsat
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models

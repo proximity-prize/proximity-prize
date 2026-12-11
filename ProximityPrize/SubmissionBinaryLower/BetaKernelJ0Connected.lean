@@ -91,8 +91,8 @@ theorem j0_row_block0 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 0 ≤ i) (hi : i < 40) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -339,8 +339,8 @@ theorem j0_row_block1 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 40 ≤ i) (hi : i < 80) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -605,8 +605,8 @@ theorem j0_row_block2 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 80 ≤ i) (hi : i < 120) (hne91 : i ≠ 91) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -872,8 +872,8 @@ theorem j0_row_block3 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 120 ≤ i) (hi : i < 160) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -1145,8 +1145,8 @@ theorem j0_row_block4 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 160 ≤ i) (hi : i < 200) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -1398,8 +1398,8 @@ theorem j0_row_block5 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 200 ≤ i) (hi : i < 240) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -1632,8 +1632,8 @@ theorem j0_row_block6 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 240 ≤ i) (hi : i < 280) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -2021,8 +2021,8 @@ theorem j0_row_block7 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 280 ≤ i) (hi : i < 320) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -2358,8 +2358,8 @@ theorem j0_row_block8 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 320 ≤ i) (hi : i < 360) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -2611,8 +2611,8 @@ theorem j0_row_block9 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor.
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 360 ≤ i) (hi : i < 400) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -2948,8 +2948,8 @@ theorem j0_row_block10 {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardFactor
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (unpaid : True) (i : ℕ) (lo : 400 ≤ i) (hi : i < 435) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   let kd := mkKerD45KData S p0 m21
@@ -3106,8 +3106,8 @@ theorem native_j0_old_holds {u₀ u₁ : I → Fld} {seed : ℕ} {f : B6402HardF
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0Ledger data) (p0 : S.P0=0) (m21 : S.M21≠0)
     (diff : (data.d*data.e).derivative≠0)
-    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤31829)
-    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤88841)
+    (tangent : 6*(d.D.n0:ℤ)+3*((d.D.n1:ℤ)-J0Ledger.finiteOneCount d.D)≤34547)
+    (alphabet : (J0Ledger.finiteOneCount d.D:ℤ)+2*J0Ledger.exceptionalCount d.D+6*d.D.n3≤95643)
     (i : ℕ) (hi : i < 435) (hne91 : i ≠ 91) :
     j0Physical.Holds (B.assignment (mkKerD45KData S p0 m21)) i := by
   by_cases hi0 : i < 40

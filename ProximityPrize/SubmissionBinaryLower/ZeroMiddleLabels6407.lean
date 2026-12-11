@@ -258,7 +258,7 @@ noncomputable def retained_data {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u�
 theorem content_degree_of_witness (D : KerD45Data) (uniform : ∀ i,D.k i=2)
     (e : K[X]) (en : e≠0) (dv : e∣D.f1.eval D.P)
     (regular : ∀ i,e.eval (BinaryIRSProfile.domain i)≠0) :
-    e.natDegree+3*1482028≤D.W_F-wY+1 := by
+    e.natDegree+3*1481948≤D.W_F-wY+1 := by
   let ell (i : I) := (X-C (BinaryIRSProfile.domain i))^3
   have cp (i : I) : IsCoprime e (ell i) := by
     have c : IsCoprime (X-C (BinaryIRSProfile.domain i)) e :=
@@ -282,7 +282,7 @@ theorem content_degree_of_witness (D : KerD45Data) (uniform : ∀ i,D.k i=2)
   simp only [ell,natDegree_pow,natDegree_X_sub_C,mul_one,Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at d
   have w := D.natDegree_f1_eval_P_le
   have m := D.hAz_card
-  change 1482028≤D.Az.card at m
+  change 1481948≤D.Az.card at m
   omega
 
 attribute [local irreducible] retained_data
@@ -297,7 +297,7 @@ theorem retained_content_bound {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u�
     (res : resultant (evalZBiPoly (f.F.coeff 0) z) (evalZBiPoly (f.F.coeff 1) z) 5 4≠0)
     (e : K[X][X]) (ea : e∣(f.F.coeff 1).coeff 4) (ec : e∣(f.F.coeff 1).coeff 0)
     (lead : e.leadingCoeff.eval z≠0) :
-    5504993≤f.WF ∧ e.natDegree+3*1482028≤f.WF-wY+1 := by
+    5504993≤f.WF ∧ e.natDegree+3*1481948≤f.WF-wY+1 := by
   let j := evalRingHom z
   let a := ((f.F.coeff 1).coeff 4).map j
   let c := ((f.F.coeff 1).coeff 0).map j
@@ -384,7 +384,7 @@ theorem few_or_reduced {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Mod
     (fit : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) :
     S.card≤500000000 ∨
       (5504993≤f.WF ∧ ∃ d : K[X][X],IsReduced ((f.F.coeff 1).coeff 4) d ∧
-        3*d.natDegree≤f.WF-(5*wY-1)+2*(f.WF-wY+1-3*1482028)) := by
+        3*d.natDegree≤f.WF-(5*wY-1)+2*(f.WF-wY+1-3*1481948)) := by
   classical
   obtain ⟨d,e,red,en,ea,ec,db⟩ := native_reduced_bound f hi mid uniform regular
   let a := (f.F.coeff 1).coeff 4

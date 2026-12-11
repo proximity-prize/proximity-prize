@@ -12,7 +12,7 @@ open B6407NativePlace B6407NativeLabelAssembly B6407GradedShear B6407ScaledShear
 open B6401FactorBound (G_val)
 open B6407MixedTotal (three)
 open B6407GateOrdinary (count same_counts)
-open BetaKernel BetaKernel6410 BetaKernel6410Bridge BetaKernel.NativeTypes BetaKernel.Table
+open BetaKernel BetaKernel6410 BetaKernel.NativeTypes BetaKernel.Table
 open scoped Classical
 
 set_option autoImplicit false
@@ -32,10 +32,10 @@ theorem native_pm2_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
     {s : KerD45Syzygy d.D} (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (level : F.j = 3)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 31829)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 88841)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 34547)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 95643)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
-    (unpaid : ¬B6410BetaMarked.Long.AffinePassFor f denDegree true) : False := by
+    (unpaid : ¬B6412ThirdMarked.Long.AffinePassFor f denDegree true) : False := by
   have e : F.modeledOrder = positiveModeOrder 2 := by
     unfold NativeRootLevel.modeledOrder; rw [level]; decide
   let B := PositiveLedger.native data G (fun i => (low.orderCap i).trans (by decide)) F 2 e
@@ -43,11 +43,11 @@ theorem native_pm2_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
   have gate := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle s G.middle gate
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 31829 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 34547 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 88841 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 95643 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom s p0 G.middle
   have force := B6407GateOrdinary.forced_a3 d (fun i => d.orders ▸ low.orderCap i)
@@ -77,7 +77,7 @@ theorem native_pm2_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
     have h := PositivePoint2.actual_table B hm kd 8
     have hpb := (coordinatesB s kd).2.2.2.2.2.2.2.2.1
     change x 735 = pointB s kd 8 at h; rw [h, hpb]; rfl
-  have hcard : 1482028 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
+  have hcard : 1481948 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
     have h := d.D.hAz_card; rwa [← d.D.a_sum_eq_card] at h
   have hfail := longPass_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaid)
   have hsat : BetaKernel6410.Satisfies BetaKernel6410.PM2.rows x := by
@@ -107,7 +107,7 @@ theorem native_pm2_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
             (cE.trans (Int.cast_natCast _).symm) (cn1.trans (Int.cast_natCast _).symm)
             (ctau.trans (Int.cast_natCast _).symm) (j0Weight_nonneg d.D) (Int.natCast_nonneg _)
             (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-            (Int.natCast_nonneg _) (Int.natCast_nonneg _) ta al (deriv_int d low deriv) tax hfail)
+            (Int.natCast_nonneg _) (Int.natCast_nonneg _) ta al (deriv_int d low deriv) tax (Int.ofNat_le.mpr (finiteOne_le_n1 d.D)) hfail)
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM2.rows BetaKernel6410RowMatch.pm2_extras BetaKernel6410RowMatch.pm2_extras_ok 699 hi 3 (by decide) _ rfl
           (row_nonneg_nat (by dsimp only [x]; rw [PositivePoint2.actual_base B hm kd 690 (by decide)]; rfl))
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM2.rows BetaKernel6410RowMatch.pm2_extras BetaKernel6410RowMatch.pm2_extras_ok 700 hi 4 (by decide) _ rfl

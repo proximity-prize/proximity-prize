@@ -6,26 +6,26 @@ namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.flatWronskian
 def Predicate0 (x : ℕ → ℚ) : Prop := ((x 4) ≥ (0 : ℚ))
 def Predicate1 (x : ℕ → ℚ) : Prop := ((x 6) ≥ (0 : ℚ))
 def Predicate2 (x : ℕ → ℚ) : Prop := ((x 7) ≥ (0 : ℚ))
-def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (44420 : ℚ))
+def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (47821 : ℚ))
 def Predicate4 (x : ℕ → ℚ) : Prop := ((x 2) = ((x 1) + (5242874 : ℚ)))
 def Predicate5 (x : ℕ → ℚ) : Prop := ((x 3) = ((x 4) + (x 5)))
-def Predicate6 (x : ℕ → ℚ) : Prop := (((x 1) + ((2 : ℚ) * (x 3))) < (433453 : ℚ))
+def Predicate6 (x : ℕ → ℚ) : Prop := (((x 1) + ((2 : ℚ) * (x 3))) < (433373 : ℚ))
 def Predicate7 (x : ℕ → ℚ) : Prop := ((x 10) ≥ (0 : ℚ))
 def Predicate8 (x : ℕ → ℚ) : Prop := ((x 11) ≥ (0 : ℚ))
 def Predicate9 (x : ℕ → ℚ) : Prop := ((((2 : ℚ) * (x 11)) + (x 10) + (3 : ℚ)) ≤ ((2 : ℚ) * (x 1)))
 def Predicate10 (x : ℕ → ℚ) : Prop := (((x 8) + (x 10) + (5 : ℚ)) ≤ ((2 : ℚ) * (x 1)))
 def Predicate11 (x : ℕ → ℚ) : Prop := ((0 : ℚ) ≤ (x 5))
 def Predicate12 (x : ℕ → ℚ) : Prop := (((2097152 : ℚ) + (x 11) + ((2 : ℚ) * (x 6))) ≤ (((2 : ℚ) * (x 9)) + ((2 : ℚ) * (x 8)) + ((8 : ℚ) * (x 3))))
-def Predicate13 (x : ℕ → ℚ) : Prop := (((209967319 : ℚ) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate13 (x : ℕ → ℚ) : Prop := (((209487319 : ℚ) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 def Predicate14 (x : ℕ → ℚ) : Prop := ((x 9) ≤ ((x 11) + (x 1) + (-4 : ℚ)))
 def Predicate15 (x : ℕ→ℚ) : Prop := 2097158-2*x 1+4*x 11-4*x 8-12*x 3≤x 8
 def Predicate16 (x : ℕ→ℚ) : Prop := 2097158-2*x 1+4*x 11-4*x 8-12*x 3≤x 9
 def Predicate17 (x : ℕ → ℚ) : Prop := ((x 9) ≤ (((2 : ℚ) * (x 11)) + ((2 : ℚ) * (x 10)) + (-2 : ℚ)))
-def Predicate18 (x : ℕ → ℚ) : Prop := (((215210194 : ℚ) + ((-(1 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
-def Predicate19 (x : ℕ → ℚ) : Prop := (((-(23893388971515231823652 : ℚ)) + ((4330922814895838 : ℚ) * (x 2)) + ((11926129281111996 : ℚ) * (x 4)) + ((5962028001004356 : ℚ) * (x 5)) + ((-(3794857713416986 : ℚ)) * (x 6)) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
-def Predicate20 (x : ℕ → ℚ) : Prop := (((-(23893355683250545095738 : ℚ)) + ((4330922377470696 : ℚ) * (x 2)) + ((11926132470788754 : ℚ) * (x 4)) + ((5962031793057234 : ℚ) * (x 5)) + ((-(3794681763687052 : ℚ)) * (x 6)) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
-def Predicate21 (x : ℕ → ℚ) : Prop := (((-(47786777919137031085270 : ℚ)) + ((8661845625460734 : ℚ) * (x 2)) + ((23852258550297830 : ℚ) * (x 4)) + ((11924055996046670 : ℚ) * (x 5)) + ((-(7589715423039108 : ℚ)) * (x 6)) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
-def Predicate22 (x : ℕ → ℚ) : Prop := (((-(47786711342607657629442 : ℚ)) + ((8661844750610450 : ℚ) * (x 2)) + ((23852264929651346 : ℚ) * (x 4)) + ((11924063580152426 : ℚ) * (x 5)) + ((-(7589363523579240 : ℚ)) * (x 6)) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate18 (x : ℕ → ℚ) : Prop := (((214730194 : ℚ) + ((-(1 : ℚ)) * (x 2)) + ((-(160 : ℚ)) * (x 4)) + ((-(160 : ℚ)) * (x 5)) + ((1940 : ℚ) * (x 6)) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate19 (x : ℕ → ℚ) : Prop := (((-(23898514873506814063652 : ℚ)) + ((4330922814895838 : ℚ) * (x 2)) + ((11926129281111996 : ℚ) * (x 4)) + ((5962028001004356 : ℚ) * (x 5)) + ((-(3794857713416986 : ℚ)) * (x 6)) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate20 (x : ℕ → ℚ) : Prop := (((-(23898481795206195495738 : ℚ)) + ((4330922377470696 : ℚ) * (x 2)) + ((11926132470788754 : ℚ) * (x 4)) + ((5962031793057234 : ℚ) * (x 5)) + ((-(3794681763687052 : ℚ)) * (x 6)) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate21 (x : ℕ → ℚ) : Prop := (((-(47797029723115069645270 : ℚ)) + ((8661845625460734 : ℚ) * (x 2)) + ((23852258550297830 : ℚ) * (x 4)) + ((11924055996046670 : ℚ) * (x 5)) + ((-(7589715423039108 : ℚ)) * (x 6)) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate22 (x : ℕ → ℚ) : Prop := (((-(47796963566513832509442 : ℚ)) + ((8661844750610450 : ℚ) * (x 2)) + ((23852264929651346 : ℚ) * (x 4)) + ((11924063580152426 : ℚ) * (x 5)) + ((-(7589363523579240 : ℚ)) * (x 6)) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
 structure NativeRows (x : ℕ → ℚ) : Prop where
   row0 : Predicate0 x
   row1 : Predicate1 x
@@ -44,221 +44,5 @@ def PriceFailure (x : ℕ → ℚ) : Prop := Predicate13 x ∨ Predicate18 x ∨
 def CompanionUpper (x : ℕ → ℚ) : Prop := Predicate14 x ∨ Predicate17 x
 def PolarLower (x : ℕ → ℚ) : Prop := Predicate15 x ∨ Predicate16 x
 
-private theorem cancel0 (x : ℕ→ℚ) (r1 : Predicate1 x) (r3 : Predicate3 x) (r5 : Predicate5 x) (r6 : Predicate6 x) (r7 : Predicate7 x) (r8 : Predicate8 x) (r9 : Predicate9 x) (r13 : Predicate13 x) : False := by
-  unfold Predicate1 at r1
-  unfold Predicate3 at r3
-  unfold Predicate5 at r5
-  unfold Predicate6 at r6
-  unfold Predicate7 at r7
-  unfold Predicate8 at r8
-  unfold Predicate9 at r9
-  unfold Predicate13 at r13
-  linarith only [r1,r3,r5,r6,r7,r8,r9,r13]
-private theorem cancel1 (x : ℕ→ℚ) (r1 : Predicate1 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r6 : Predicate6 x) (r7 : Predicate7 x) (r8 : Predicate8 x) (r9 : Predicate9 x) (r18 : Predicate18 x) : False := by
-  unfold Predicate1 at r1
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate6 at r6
-  unfold Predicate7 at r7
-  unfold Predicate8 at r8
-  unfold Predicate9 at r9
-  unfold Predicate18 at r18
-  linarith only [r1,r3,r4,r5,r6,r7,r8,r9,r18]
-private theorem cancel2 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r7 : Predicate7 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r14 : Predicate14 x) (r19 : Predicate19 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate7 at r7
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate14 at r14
-  unfold Predicate19 at r19
-  linarith only [r0,r2,r3,r4,r5,r7,r9,r10,r11,r12,r14,r19]
-private theorem cancel3 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r15 : Predicate15 x) (r17 : Predicate17 x) (r19 : Predicate19 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate15 at r15
-  unfold Predicate17 at r17
-  unfold Predicate19 at r19
-  linarith only [r0,r2,r3,r4,r5,r9,r10,r11,r12,r15,r17,r19]
-private theorem cancel4 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r16 : Predicate16 x) (r17 : Predicate17 x) (r19 : Predicate19 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate16 at r16
-  unfold Predicate17 at r17
-  unfold Predicate19 at r19
-  linarith only [r0,r2,r3,r4,r5,r9,r10,r11,r12,r16,r17,r19]
-private theorem cancel5 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r7 : Predicate7 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r14 : Predicate14 x) (r20 : Predicate20 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate7 at r7
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate14 at r14
-  unfold Predicate20 at r20
-  linarith only [r0,r2,r3,r4,r5,r7,r9,r10,r11,r12,r14,r20]
-private theorem cancel6 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r15 : Predicate15 x) (r17 : Predicate17 x) (r20 : Predicate20 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate15 at r15
-  unfold Predicate17 at r17
-  unfold Predicate20 at r20
-  linarith only [r0,r2,r3,r4,r5,r9,r10,r11,r12,r15,r17,r20]
-private theorem cancel7 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r16 : Predicate16 x) (r17 : Predicate17 x) (r20 : Predicate20 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate16 at r16
-  unfold Predicate17 at r17
-  unfold Predicate20 at r20
-  linarith only [r0,r2,r3,r4,r5,r9,r10,r11,r12,r16,r17,r20]
-private theorem cancel8 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r7 : Predicate7 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r14 : Predicate14 x) (r21 : Predicate21 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate7 at r7
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate14 at r14
-  unfold Predicate21 at r21
-  linarith only [r0,r2,r3,r4,r5,r7,r9,r10,r11,r12,r14,r21]
-private theorem cancel9 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r15 : Predicate15 x) (r17 : Predicate17 x) (r21 : Predicate21 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate15 at r15
-  unfold Predicate17 at r17
-  unfold Predicate21 at r21
-  linarith only [r0,r2,r3,r4,r5,r9,r10,r11,r12,r15,r17,r21]
-private theorem cancel10 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r16 : Predicate16 x) (r17 : Predicate17 x) (r21 : Predicate21 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate16 at r16
-  unfold Predicate17 at r17
-  unfold Predicate21 at r21
-  linarith only [r0,r2,r3,r4,r5,r9,r10,r11,r12,r16,r17,r21]
-private theorem cancel11 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r7 : Predicate7 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r14 : Predicate14 x) (r22 : Predicate22 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate7 at r7
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate14 at r14
-  unfold Predicate22 at r22
-  linarith only [r0,r2,r3,r4,r5,r7,r9,r10,r11,r12,r14,r22]
-private theorem cancel12 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r15 : Predicate15 x) (r17 : Predicate17 x) (r22 : Predicate22 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate15 at r15
-  unfold Predicate17 at r17
-  unfold Predicate22 at r22
-  linarith only [r0,r2,r3,r4,r5,r9,r10,r11,r12,r15,r17,r22]
-private theorem cancel13 (x : ℕ→ℚ) (r0 : Predicate0 x) (r2 : Predicate2 x) (r3 : Predicate3 x) (r4 : Predicate4 x) (r5 : Predicate5 x) (r9 : Predicate9 x) (r10 : Predicate10 x) (r11 : Predicate11 x) (r12 : Predicate12 x) (r16 : Predicate16 x) (r17 : Predicate17 x) (r22 : Predicate22 x) : False := by
-  unfold Predicate0 at r0
-  unfold Predicate2 at r2
-  unfold Predicate3 at r3
-  unfold Predicate4 at r4
-  unfold Predicate5 at r5
-  unfold Predicate9 at r9
-  unfold Predicate10 at r10
-  unfold Predicate11 at r11
-  unfold Predicate12 at r12
-  unfold Predicate16 at r16
-  unfold Predicate17 at r17
-  unfold Predicate22 at r22
-  linarith only [r0,r2,r3,r4,r5,r9,r10,r11,r12,r16,r17,r22]
-theorem exclude_rows (x : ℕ→ℚ) (_hx : x 0=1) (base : NativeRows x) (p : PriceFailure x) (c : CompanionUpper x) (s : PolarLower x) : False := by
-  obtain ⟨r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12⟩ := base
-  rcases p with r13|r18|r19|r20|r21|r22 <;> rcases c with r14|r17 <;> rcases s with r15|r16
-  · exact cancel0 x r1 r3 r5 r6 r7 r8 r9 r13
-  · exact cancel0 x r1 r3 r5 r6 r7 r8 r9 r13
-  · exact cancel0 x r1 r3 r5 r6 r7 r8 r9 r13
-  · exact cancel0 x r1 r3 r5 r6 r7 r8 r9 r13
-  · exact cancel1 x r1 r3 r4 r5 r6 r7 r8 r9 r18
-  · exact cancel1 x r1 r3 r4 r5 r6 r7 r8 r9 r18
-  · exact cancel1 x r1 r3 r4 r5 r6 r7 r8 r9 r18
-  · exact cancel1 x r1 r3 r4 r5 r6 r7 r8 r9 r18
-  · exact cancel2 x r0 r2 r3 r4 r5 r7 r9 r10 r11 r12 r14 r19
-  · exact cancel2 x r0 r2 r3 r4 r5 r7 r9 r10 r11 r12 r14 r19
-  · exact cancel3 x r0 r2 r3 r4 r5 r9 r10 r11 r12 r15 r17 r19
-  · exact cancel4 x r0 r2 r3 r4 r5 r9 r10 r11 r12 r16 r17 r19
-  · exact cancel5 x r0 r2 r3 r4 r5 r7 r9 r10 r11 r12 r14 r20
-  · exact cancel5 x r0 r2 r3 r4 r5 r7 r9 r10 r11 r12 r14 r20
-  · exact cancel6 x r0 r2 r3 r4 r5 r9 r10 r11 r12 r15 r17 r20
-  · exact cancel7 x r0 r2 r3 r4 r5 r9 r10 r11 r12 r16 r17 r20
-  · exact cancel8 x r0 r2 r3 r4 r5 r7 r9 r10 r11 r12 r14 r21
-  · exact cancel8 x r0 r2 r3 r4 r5 r7 r9 r10 r11 r12 r14 r21
-  · exact cancel9 x r0 r2 r3 r4 r5 r9 r10 r11 r12 r15 r17 r21
-  · exact cancel10 x r0 r2 r3 r4 r5 r9 r10 r11 r12 r16 r17 r21
-  · exact cancel11 x r0 r2 r3 r4 r5 r7 r9 r10 r11 r12 r14 r22
-  · exact cancel11 x r0 r2 r3 r4 r5 r7 r9 r10 r11 r12 r14 r22
-  · exact cancel12 x r0 r2 r3 r4 r5 r9 r10 r11 r12 r15 r17 r22
-  · exact cancel13 x r0 r2 r3 r4 r5 r9 r10 r11 r12 r16 r17 r22
-#print axioms exclude_rows
+
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.flatWronskian

@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.BandFullPayment6411
+import ProximityPrize.SubmissionBinaryLower.BandTiltPayment6412
+import ProximityPrize.SubmissionBinaryLower.BandTiltBridge6412
 import ProximityPrize.SubmissionBinaryLower.BandCollarOpening6411
 import ProximityPrize.SubmissionBinaryLower.Band1Mid6410
 import ProximityPrize.SubmissionBinaryLower.Band1bComplement6410
@@ -6,6 +7,7 @@ import ProximityPrize.SubmissionBinaryLower.Band1bComplement6410
 namespace ProximityPrize.SubmissionBinaryLower.B6411FullBandNative
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
+open B6402MixedDegree (mixed)
 open B6402HardFactor B6407Table4Common B6407NativeLabelAssembly B6407NativePlace
 open B6407GradedShear B6407ScaledShearPullback B6407ExteriorNative
 open B6407MixedTotal (regular three)
@@ -56,8 +58,8 @@ theorem upper_failure (q : ℕ) (hq : q=1 ∨ q=2) (wf n₀ n₁ n₃ e : ℤ)
   · exact Or.inr (Or.inr (Or.inr h))
 
 theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (lo : 5454043≤f.WF) (hi : f.WF≤5517295)
+    (f : Model u₀ u₁ q) (window : ResidualWindow f) (height : mixed q f.F≤40*q)
+    (lo : 5454043≤f.WF) (hi : f.WF≤5519477)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
@@ -70,7 +72,7 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
     (s : KerD45Syzygy d.D) (p0 : s.P0=0) :
-    FamilyPayment u₀ u₁ q S P Az (114000000000000000*q) := by
+    FamilyPayment u₀ u₁ q S P Az (115000000000000000*q) := by
   have cap (i : I) : f.k i≤3 :=
     BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
   obtain ⟨c0,c1,c2,c3⟩ := same_counts d cap
@@ -89,8 +91,8 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have budget := window.charge
   unfold B6407LabelAlphabet.charge at budget
   rw [nforced] at budget
-  have cap3 : (three f).card≤14806 := by rw [n3eq]; omega
-  have charge : (B6407H16Total.exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤44420 := by omega
+  have cap3 : (three f).card≤15940 := by rw [n3eq]; omega
+  have charge : (B6407H16Total.exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤47821 := by omega
   have a := d.D.a_sum_eq_card
   have n := d.D.hAz_card
   have paid3 := B6407GateOrdinary.forced_a3 d cap
@@ -98,13 +100,18 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   rw [d.weight,d.orders,d.fitSet] at g
   obtain ⟨a0,a1,_,_⟩ := d.D.a_le_n
   rw [c0] at a0; rw [c1] at a1; rw [c3] at paid3
-  push_cast at g; change 1482028≤d.D.Az.card at n
-  have fit : 3*1482028+1048574+G_val f.WF f.k (Az z)-(f.WF:ℤ)≤4*(count f.k 0:ℤ)+2*(count f.k 1:ℤ)-2*(count f.k 3:ℤ) := by omega
-  rw [←e] at failMid failUpper
-  exact B6411FullBandShear.payment_of_pure_tax hq f window den red cap cap3 S P Az native
-    (fun u h => by have := (gap u h).2; omega) rfl rfl rfl rfl rfl rfl
-    (by exact_mod_cast lo) (by exact_mod_cast hi) (gap z hz).1 (gap z hz).2 charge fit
-    (mid_failure q hq _ _ _ _ _ failMid) (upper_failure q hq _ _ _ _ _ failUpper) tax
+  push_cast at g; change 1481948≤d.D.Az.card at n
+  have fit : 3*1481948+1048574+G_val f.WF f.k (Az z)-(f.WF:ℤ)≤4*(count f.k 0:ℤ)+2*(count f.k 1:ℤ)-2*(count f.k 3:ℤ) := by omega
+  rw [←e] at failUpper
+  have ep := B6412PureTiltBounds.pass_of_tax hq (by exact_mod_cast lo) (by exact_mod_cast hi)
+    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (gap z hz).2 charge fit tax
+    (upper_failure q hq _ _ _ _ _ failUpper)
+  have fp := B6412TiltCapture.affine_of_encoded hq _ _ _ _ _ _ ep
+  have hfi : (B6407BetaMarked.finiteOnes f false).card=0 := by simp [B6407BetaMarked.finiteOnes]
+  apply B6412TiltCapture.payment_of_native_surplus (marks:=false) hq f window height den red cap hi cap3
+    S P Az native (fun u h => ⟨(gap u h).1, by have := (gap u h).2; omega⟩)
+  apply B6412TiltCapture.surplus_of_affine hq f window.lower hi height cap den red
+  simpa only [B6412TiltCapture.AffinePassFor,hfi,Nat.cast_zero] using fp
 
 #print axioms payment_of_p0_zero
 end ProximityPrize.SubmissionBinaryLower.B6411FullBandNative

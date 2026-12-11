@@ -83,14 +83,14 @@ abbrev regularDepth : ℕ := 1692
 abbrev finiteDepth : ℕ := 0
 abbrev ordinateCap : ℕ := 14352
 abbrev priceDegree : ℕ := 31056
-abbrev priceWeight : ℕ := 32763329167
+abbrev priceWeight : ℕ := 32766413343
 abbrev priceGap : ℕ := 87574895
 abbrev auxSeed (q : ℕ) := 595693598*q
 abbrev priceSeed (q : ℕ) := 596136254*q
-abbrev priceBudget (q : ℕ) := 3049999000000000000*q
+abbrev priceBudget (q : ℕ) := 3051000000000000000*q
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true,407,11649166723,180,295,433158,5115248927,11649291705*q,0,0⟩
+  if q=1 then ⟨true,415,7625641225,275,301,433072,5116259654,7625766219,0,0⟩ else ⟨true,415,7625641225,275,301,433072,5116259654,15251532438,0,0⟩
 
 theorem priced_check (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance base priceDegree priceWeight priceGap q (priceSeed q)
@@ -104,17 +104,17 @@ theorem height_budget (q H : ℕ) (height : H≤106*q) :
 
 /-- Spatial weight of the capturing resultant after dividing the regular locator. -/
 def sourceWeight (nReg nThree nFinite : ℕ) : ℕ :=
-  2*(base*1482028+regularDepth*(nReg+nThree)+finiteDepth*nFinite)-1
+  2*(base*1481948+regularDepth*(nReg+nThree)+finiteDepth*nFinite)-1
 
 theorem cleaned_weight {W WF nReg nThree nFinite : ℕ}
-    (wf : WF≤5540540) (three : nThree≤14806) (finite : nFinite≤88841)
+    (wf : WF≤5540540) (three : nThree≤15940) (finite : nFinite≤95643)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)) :
     W≤priceWeight := by
   have raw' := raw.trans (Nat.add_le_add_left
     (Nat.mul_le_mul_left slopeCap (Nat.sub_le_sub_right wf 1048574))
     (sourceWeight nReg nThree nFinite))
-  have pos : 1≤2*(base*1482028+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
-    exact (by decide : 1≤2*(base*1482028)).trans
+  have pos : 1≤2*(base*1481948+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
+    exact (by decide : 1≤2*(base*1481948)).trans
       (Nat.mul_le_mul_left _ ((Nat.le_add_right ..).trans (Nat.le_add_right ..)))
   unfold sourceWeight at raw'
   zify [pos] at raw' three finite ⊢
@@ -126,11 +126,11 @@ removing the regular locator. With `finiteDepth = 0`, finite-one misses add zero
 theorem cleaned_deficit (W WF nReg nThree nFinite fits fitFinite : ℕ)
     (G lineSum charge : ℤ)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574))
-    (wf : 1048574≤WF) (finite : nFinite≤88841)
+    (wf : 1048574≤WF) (finite : nFinite≤95643)
     (gap : G<20972) (rootGap : G=(WF:ℤ)-1048574-charge)
     (order : (2*base:ℤ)*fits+2*regularDepth*nThree+2*finiteDepth*fitFinite+slopeCap*charge≤lineSum) :
-    (W:ℤ)-lineSum+2*base*(fits-1482028)≤priceGap := by
-  have sp : 1≤2*(base*1482028+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
+    (W:ℤ)-lineSum+2*base*(fits-1481948)≤priceGap := by
+  have sp : 1≤2*(base*1481948+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
     simp only [base,regularDepth,finiteDepth]
     omega
   unfold sourceWeight at raw
@@ -165,7 +165,7 @@ noncomputable def W {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (marks
   sourceWeight (regular f).card (three f).card (finiteOnes f marks).card
 
 private theorem abstract_load {J : Type} [Fintype J] [DecidableEq J]
-    (R F B A : Finset J) (all : B⊆A) (many : 1482028≤A.card) :
+    (R F B A : Finset J) (all : B⊆A) (many : 1481948≤A.card) :
     sourceWeight R.card B.card F.card <
       ∑ i,if i∈A then 2*(4708+(if i∈R then 1692 else 0)+(if i∈B then 1692 else 0)+(if i∈F then 0 else 0))
         else 2*((if i∈R then 1692 else 0)+(if i∈F then 0 else 0)) := by
@@ -192,7 +192,7 @@ theorem all_three_fits {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
   exact d.forcedFits i (d.orders ▸ (Finset.mem_filter.mp hi).2)
 
 theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u₁ q}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (many : 1482028≤Az.card) :
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (many : 1481948≤Az.card) :
     W f marks<∑ i,if i∈Az then 2*primary f i marks else 2*missed f i marks :=
   abstract_load (regular f) (finiteOnes f marks) (three f) Az (all_three_fits d)
     many
@@ -505,7 +505,7 @@ set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 2800000
 
-def affineWeight (n₀ n₁ E f : ℤ) : ℤ := 21051538015-3384*(n₀+n₁+E)+0*f
+def affineWeight (n₀ n₁ E f : ℤ) : ℤ := 21050784735-3384*(n₀+n₁+E)+0*f
 
 def sourcePart (q h : ℕ) (W tau : ℤ) : ℤ :=
   let T : ℤ := 595693598*q
@@ -600,8 +600,8 @@ def AffinePassFor {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (tau : �
 
 private theorem weight_affine (r n₀ n₁ n₃ E f : ℕ) (part : n₀+n₁+n₃+r+E=2097152) :
     (sourceWeight r n₃ f:ℤ)=affineWeight n₀ n₁ E f := by
-  have nz : 1≤2*(base*1482028+regularDepth*(r+n₃)+finiteDepth*f) :=
-    (by decide : 1≤2*(base*1482028)).trans
+  have nz : 1≤2*(base*1481948+regularDepth*(r+n₃)+finiteDepth*f) :=
+    (by decide : 1≤2*(base*1481948)).trans
       (Nat.mul_le_mul_left _ ((Nat.le_add_right ..).trans (Nat.le_add_right ..)))
   unfold sourceWeight affineWeight
   push_cast [Nat.cast_sub nz]
@@ -755,14 +755,14 @@ private theorem localRows9500_6200 :
 def encodedCorner (q : ℕ) (corner : Fin 3) (t n₀ n₁ n₃ E f tau : ℤ) : ℤ :=
   if q=1 then
     ![
-      -4459844268769090033302+17844990016731925*t+36450435480112046*n₀+18222927933918450*n₁-19155506866490946*n₃+394946312034*E+0*f-2597002952088552*tau,
-      -4463617079210314220859+17844986991062300*t+36451920024602851*n₀+18224415568919163*n₁-19150207104708208*n₃+1885670979204*E+0*f-2597615677120224*tau,
-      -4465617187043534817735+17844374266030628*t+36453410115346147*n₀+18225905659662459*n₁-19150207104708208*n₃+3375761722500*E+0*f-2596389786722736*tau] corner
+      -4466811779893374481622+17844990016731925*t+36450435480112046*n₀+18222927933918450*n₁-19155506866490946*n₃+394946312034*E+0*f-2597002952088552*tau,
+      -4470586869511013789179+17844986991062300*t+36451920024602851*n₀+18224415568919163*n₁-19150207104708208*n₃+1885670979204*E+0*f-2597615677120224*tau,
+      -4472586645649330393735+17844374266030628*t+36453410115346147*n₀+18225905659662459*n₁-19150207104708208*n₃+3375761722500*E+0*f-2596389786722736*tau] corner
   else
     ![
-      -8919688530052952626217+35689980003506725*t+72900870899034227*n₀+36445855837246143*n₁-38311013700824234*n₃+789892624068*E+0*f-5194005899817360*tau,
-      -8927234150935401001331+35689973952167475*t+72903839988015837*n₀+36448831107247569*n₁-38300414177258758*n₃+3771341958408*E+0*f-5195231349880704*tau,
-      -8931234366601842195083+35688748502104131*t+72906820169502429*n₀+36451811288734161*n₁-38300414177258758*n₃+6751523445000*E+0*f-5192779569085728*tau] corner
+      -8933623552289824967657+35689980003506725*t+72900870899034227*n₀+36445855837246143*n₁-38311013700824234*n₃+789892624068*E+0*f-5194005899817360*tau,
+      -8941173731525103582771+35689973952167475*t+72903839988015837*n₀+36448831107247569*n₁-38300414177258758*n₃+3771341958408*E+0*f-5195231349880704*tau,
+      -8945173283801736791883+35688748502104131*t+72906820169502429*n₀+36451811288734161*n₁-38300414177258758*n₃+6751523445000*E+0*f-5192779569085728*tau] corner
 
 def cornerScale (q : ℕ) (corner : Fin 3) : ℤ :=
   if q=1 then ![2,2,2] corner else ![2,2,2] corner
@@ -813,10 +813,10 @@ theorem conservative_of_encodedCorner (q : ℕ) (hq : q=1 ∨ q=2) (corner : Fin
     {t n₀ n₁ n₃ E f tau : ℤ}
     (hn0 : 0≤n₀) (hn1 : 0≤n₁) (hn3 : 0≤n₃) (hE : 0≤E) (htau : 0≤tau)
     (hfail : encodedCorner q corner t n₀ n₁ n₃ E f tau≤0) :
-    -250253504017+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau≤0 := by
+    -250644072971+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau≤0 := by
   have step : ∀ {c : ℤ}, 0 < c →
-      c * (-250253504017+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau) ≤ 0 →
-      -250253504017+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau ≤ 0 := fun hc h =>
+      c * (-250644072971+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau) ≤ 0 →
+      -250644072971+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau ≤ 0 := fun hc h =>
     le_of_not_gt fun hpos => not_lt_of_ge h (mul_pos hc hpos)
   rcases hq with rfl|rfl <;> fin_cases corner <;>
     (norm_num [encodedCorner] at hfail; first
@@ -833,11 +833,11 @@ theorem conservative_of_failure_polytope (q : ℕ) (hq : q=1 ∨ q=2)
     {t n₀ n₁ n₃ E f tau : ℤ}
     (ht : 0≤t) (hn0 : 0≤n₀) (hn1 : 0≤n₁) (hn3 : 0≤n₃) (hE : 0≤E) (hf : 0≤f) (htau : 0≤tau)
     (htan : 6*n₀+3*(n₁-f)≤31829)
-    (halp : f+2*E+6*n₃≤88841)
+    (halp : f+2*E+6*n₃≤95643)
     (hder : 3*t+4*(n₀+n₁)≤1048575)
     (htax : 27*tau≤ -3984642+25*t+42*n₀+16*n₁-16*n₃+16*E+16*f)
     (hfail : ¬AffinePass q t n₀ n₁ n₃ E f tau) :
-    -250253504017+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau≤0 := by
+    -250644072971+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau≤0 := by
   rw [affine_failure q hq] at hfail
   rcases hfail with hS | hC | h0 | h1 | h2
   · unfold affineWeight at hS; omega
@@ -846,18 +846,18 @@ theorem conservative_of_failure_polytope (q : ℕ) (hq : q=1 ∨ q=2)
   · exact conservative_of_encodedCorner q hq 1 hn0 hn1 hn3 hE htau h1
   · exact conservative_of_encodedCorner q hq 2 hn0 hn1 hn3 hE htau h2
 
-/-- In the PureRegular polytope (`tau ≤ t`, `E + 3*n₃ ≤ 44420`, `3*t + 4*(n₀+n₁) ≤ 1048575`,
+/-- In the PureRegular polytope (`tau ≤ t`, `E + 3*n₃ ≤ 47821`, `3*t + 4*(n₀+n₁) ≤ 1048575`,
 `t ≤ 275668 + 2*n₃`), both spatial rooms hold automatically, so any `¬AffinePass`
 directly yields the single conservative integer failure row. -/
 theorem conservative_of_failure_pure (q : ℕ) (hq : q=1 ∨ q=2)
     {t n₀ n₁ n₃ E f tau : ℤ}
     (ht : 0≤t) (hn0 : 0≤n₀) (hn1 : 0≤n₁) (hn3 : 0≤n₃) (hE : 0≤E) (htau : 0≤tau)
-    (hch : E+3*n₃≤44420)
+    (hch : E+3*n₃≤47821)
     (hder : 3*t+4*(n₀+n₁)≤1048575)
     (hwcap : t≤275668+2*n₃)
     (htau_le : tau≤t)
     (hfail : ¬AffinePass q t n₀ n₁ n₃ E f tau) :
-    -250253504017+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau≤0 := by
+    -250644072971+1000000*t+2042614*n₀+1021178*n₁-1073439*n₃+22*E-145566*tau≤0 := by
   rw [affine_failure q hq] at hfail
   rcases hfail with hS | hC | h0 | h1 | h2
   · unfold affineWeight at hS; omega

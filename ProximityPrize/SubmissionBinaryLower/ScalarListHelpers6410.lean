@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.ReceiverScalarAlphabet6411
+import ProximityPrize.SubmissionBinaryLower.ScalarAlpha6412
 import ProximityPrize.SubmissionBinaryLower.BetaKernelProtocol6407
 import ProximityPrize.SubmissionBinaryLower.ScalarListCore6410
 import ProximityPrize.SubmissionBinaryLower.ScalarListDeg23_6410
@@ -94,11 +94,11 @@ private theorem stationary_of_cLiftZ {u : I → K} {F₀ : ContactPoly K}
 
 theorem grouped_alphabet_scalar_6410 {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀)
-    (big : 88842 ≤ B6410GroupedAlphabet.twiceCharge f)
+    (big : 95644 ≤ B6410GroupedAlphabet.twiceCharge f)
     (S : Finset (K[X])) (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
     (roots : ∀ P ∈ S, evalContact F₀ P = 0) :
-    S.card ≤ 17579 := B6411ScalarAlphabet.grouped_alphabet_scalar_6411 f lift big S deg many roots
+    S.card ≤ 31942 := B6412ScalarAlphabet.grouped_alphabet_scalar_6412 f lift big S deg many roots
 
 private lemma syzygy_prop_of_minor_ne_zero' {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
     {P1 C1 B1 P2 C2 B2 p1 c1 b1 p2 c2 b2 : R}
@@ -459,9 +459,9 @@ theorem strict_scalar_6410 :
   by_cases spatial : B6407SpatialStationary.SpatialStationary f
   · rw [B6407SpatialStationary.spatial_scalar_empty u F₀ f lift lo hiRat res spatial S deg many roots gap,
       Finset.card_empty]; omega
-  by_cases bigCharge : 88842 ≤ B6410GroupedAlphabet.twiceCharge f
+  by_cases bigCharge : 95644 ≤ B6410GroupedAlphabet.twiceCharge f
   · exact (grouped_alphabet_scalar_6410 f lift bigCharge S deg many roots).trans (by decide)
-  have hcharge_lt : B6407LabelAlphabet.charge f < 44421 := by
+  have hcharge_lt : B6407LabelAlphabet.charge f < 47822 := by
     unfold B6407LabelAlphabet.charge
     unfold B6410GroupedAlphabet.twiceCharge at bigCharge
     omega
@@ -474,7 +474,7 @@ theorem strict_scalar_6410 :
   by_cases hhighW : 5540541 ≤ f.WF
   · have kcap (i : I) : f.k i ≤ 3 :=
       BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-    have hncap : (three f).card ≤ 14806 := by
+    have hncap : (three f).card ≤ 15940 := by
       have h3 : (three f).card = (B6407LabelAlphabet.forced f).card := by unfold three B6407LabelAlphabet.forced; congr 1
       unfold B6410GroupedAlphabet.twiceCharge at bigCharge; omega
     have hforced (P : K[X]) (hP : P ∈ S) : three f ⊆ fits u P := by

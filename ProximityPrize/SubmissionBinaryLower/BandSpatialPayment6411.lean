@@ -124,7 +124,7 @@ private theorem gap_of_sum (k : I→ℕ) (T : Finset I) (W : ℕ) (cap : ∀ i,k
     omega
   rw [←hcg]
   have w : wY=1048575 := rfl
-  change 1482028≤T.card at many
+  change 1481948≤T.card at many
   have base : 6*wY≤2*W := by omega
   have load := Int.ofNat_le.mpr orders
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_sum,Nat.cast_sub base] at load
@@ -206,10 +206,10 @@ theorem payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (fit : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤26999) :
-    FamilyPayment u₀ u₁ q S P Az (114000000000000000*q) := by
+    FamilyPayment u₀ u₁ q S P Az (115000000000000000*q) := by
   classical
   obtain ⟨ne,ord,height⟩ := caps f seed
-  let b := 114000000000000000*q
+  let b := 115000000000000000*q
   have pay : max (3804:ℚ) (B6407HybridP64.arklibBoundPowQ q 4 3804)≤(b:ℕ) := by
     rcases hq with rfl | rfl <;> decide +kernel
   have t : SliceTicket u₀ u₁ q S P Az b :=

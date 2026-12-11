@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaTerminalPhysical
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalCoreOrders6407
-import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaTerminalEasyFourthRows
+import ProximityPrize.SubmissionBinaryLower.EasyFourthCuts6412
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
@@ -132,7 +132,7 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
     (b degree mass : ℤ)
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
-    (combinedCap : 29*(g:ℚ)+40*(b:ℚ)≤109*(d:ℚ)+16*y+19*x 14+10*mass-63*x 6+49*x 5+59*x 4)
+    (adaptCap : 22*(g:ℚ)+40*(b:ℚ)≤64*(d:ℚ)+6*y+5*((x 18-x 19)/2)+4*x 10+12*x 14+10*mass-65*x 6+27*x 5+33*x 4)
     (allowance : x 3=x 4+x 5)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3) :
     degree≤mass := by
@@ -143,14 +143,13 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     linarith only [sLower,links.degree_S]
   have hgap : mass+1≤degree := by omega
   have hgapQ : (mass:ℚ)+1≤(degree:ℚ) := by exact_mod_cast hgap
-  have dRow : terminalEasyFourth.Predicate18 x := by
-    unfold terminalEasyFourth.Predicate18
-    linarith only [hgapQ,allowance,combinedCap,cleared,links.degree_G,links.degree_D,links.degree_K,links.degree_cost,
-      links.degree_V,links.degree_S,links.degree_Y]
-  exact terminalEasyFourth.exclude_rows x rows.intercept
+  have adapt : terminalEasyFourth.AdaptiveCut x := by
+    unfold terminalEasyFourth.AdaptiveCut
+    linarith only [hgapQ,allowance,adaptCap,cleared,links.degree_G,links.degree_D,links.degree_V,links.degree_S,links.degree_Y]
+  exact easyFourthCuts6412.exclude x rows
     ⟨rows.base0,rows.base2,rows.base3,rows.base4,rows.base5,rows.base6,rows.base7,
       rows.base8,rows.base9,rows.base10,rows.base12,rows.base13,rows.base14,
-      rows.base15,rows.base16,rows.base17,oddCap,sRow,dRow,rows.base1⟩ rows.price rows.first
+      rows.base15,rows.base16,rows.base17,oddCap,sRow,rows.base1⟩ adapt
 
 
 

@@ -17,25 +17,25 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 private theorem cleaned_weight_zm_aux_exterior6411 (W base s b reg n3 WF Wcap : ℕ)
-    (hpos : 1≤2*(base*1482028)) (hwf : WF≤5540540) (hn3 : n3≤14806)
-    (raw : W+2*b*reg≤2*(base*1482028+b*reg+b*n3)-1+s*(WF-1048574))
-    (hcap : 2*(base*1482028+b*14806)-1+s*(5540540-1048574)≤Wcap) : W≤Wcap := by
+    (hpos : 1≤2*(base*1481948)) (hwf : WF≤5540540) (hn3 : n3≤14806)
+    (raw : W+2*b*reg≤2*(base*1481948+b*reg+b*n3)-1+s*(WF-1048574))
+    (hcap : 2*(base*1481948+b*14806)-1+s*(5540540-1048574)≤Wcap) : W≤Wcap := by
   have h1 : b*n3≤b*14806 := Nat.mul_le_mul_left b hn3
   have h2 : s*(WF-1048574)≤s*(5540540-1048574) := Nat.mul_le_mul_left s (Nat.sub_le_sub_right hwf _)
-  have hpos' : 1 ≤ 2*(base*1482028+b*n3) := hpos.trans (Nat.mul_le_mul_left 2 (Nat.le_add_right _ _))
-  have h3 : 2*(base*1482028+b*reg+b*n3)-1 = 2*(base*1482028+b*n3)-1 + 2*b*reg := by
-    have eq : 2*(base*1482028+b*reg+b*n3) = 2*(base*1482028+b*n3) + 2*b*reg := by ring
+  have hpos' : 1 ≤ 2*(base*1481948+b*n3) := hpos.trans (Nat.mul_le_mul_left 2 (Nat.le_add_right _ _))
+  have h3 : 2*(base*1481948+b*reg+b*n3)-1 = 2*(base*1481948+b*n3)-1 + 2*b*reg := by
+    have eq : 2*(base*1481948+b*reg+b*n3) = 2*(base*1481948+b*n3) + 2*b*reg := by ring
     rw [eq, Nat.sub_add_comm hpos']
-  have h4 : W + 2*b*reg ≤ (2*(base*1482028+b*n3)-1 + s*(WF-1048574)) + 2*b*reg := by
+  have h4 : W + 2*b*reg ≤ (2*(base*1481948+b*n3)-1 + s*(WF-1048574)) + 2*b*reg := by
     rw [h3] at raw
-    calc W + 2*b*reg ≤ 2*(base*1482028+b*n3)-1 + 2*b*reg + s*(WF-1048574) := raw
-      _ = (2*(base*1482028+b*n3)-1 + s*(WF-1048574)) + 2*b*reg := by ring
-  have h5 : W ≤ 2*(base*1482028+b*n3)-1 + s*(WF-1048574) := Nat.le_of_add_le_add_right h4
-  have h6 : 2*(base*1482028+b*n3)-1 ≤ 2*(base*1482028+b*14806)-1 :=
+    calc W + 2*b*reg ≤ 2*(base*1481948+b*n3)-1 + 2*b*reg + s*(WF-1048574) := raw
+      _ = (2*(base*1481948+b*n3)-1 + s*(WF-1048574)) + 2*b*reg := by ring
+  have h5 : W ≤ 2*(base*1481948+b*n3)-1 + s*(WF-1048574) := Nat.le_of_add_le_add_right h4
+  have h6 : 2*(base*1481948+b*n3)-1 ≤ 2*(base*1481948+b*14806)-1 :=
     Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 (Nat.add_le_add_left h1 _)) 1
   exact h5.trans ((Nat.add_le_add h6 h2).trans hcap)
 
-private theorem base_pos_mul_exterior6411 (b : ℕ) (hb : 1 ≤ b) : 1 ≤ 2 * (b * 1482028) := by omega
+private theorem base_pos_mul_exterior6411 (b : ℕ) (hb : 1 ≤ b) : 1 ≤ 2 * (b * 1481948) := by omega
 private theorem six_le_bound_exterior6411 (a b c : ℕ) (h : a + 2 * b + 6 * c ≤ 88841) : c ≤ 14806 := by omega
 
 theorem cleaned_weight_zm_exterior6411 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
@@ -43,7 +43,7 @@ theorem cleaned_weight_zm_exterior6411 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
     (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) {W WF Wcap : ℕ}
     (wf : WF≤5540540) (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤88841)
     (raw : W+2*p.b*(regular f).card≤spatialCap p f+p.s*(WF-1048574))
-    (hcap : 2*(p.base*1482028+p.b*14806)-1+p.s*(5540540-1048574)≤Wcap) :
+    (hcap : 2*(p.base*1481948+p.b*14806)-1+p.s*(5540540-1048574)≤Wcap) :
     W≤Wcap := by
   have ms := missed_sum_r0 p hr f cap
   unfold spatialCap at raw
@@ -52,8 +52,9 @@ theorem cleaned_weight_zm_exterior6411 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
     (base_pos_mul_exterior6411 p.base hbase) wf (six_le_bound_exterior6411 _ _ _ alphabet) raw hcap
 
 
-private abbrev extWeight13 : ℕ := 44416655599
-private def extWitness13 (q : ℕ) : CapWitness := ⟨true,293,9199561069,309,416,433037,2967891984,9199730505*q,0,0⟩
+private abbrev extWeight13 : ℕ := 44419183199
+private def extWitness13 (q : ℕ) : CapWitness :=
+  if q=1 then ⟨true,244,9290246292,306,491,432882,2968949281,9290415737,0,0⟩ else ⟨true,244,9290246292,306,491,432882,2968949281,18580831474,0,0⟩
 private theorem extCheck13 (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance 8300 (plan13.J+4*plan13.s) extWeight13 priceGap13 q (priceSeed13 q)
       (priceBudget13 q) (extWitness13 q)=true := by
@@ -108,7 +109,7 @@ theorem plan13_exterior_payment6411 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ 
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(8300:ℤ)*((Az z).card-1482028)≤priceGap13 := by
+        2*(8300:ℤ)*((Az z).card-1481948)≤priceGap13 := by
     obtain ⟨b⟩ := native z hz
     exact cleaned_deficit_zm plan13 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 11500 _ _ _
       wt wf (gap z hz) (B6407BetaMarked.charge_identity b cap)
@@ -128,8 +129,9 @@ theorem plan13_exterior_payment6411 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ 
     exact (Nat.add_le_add_right loss _).trans (extRoom13 q)
 
 
-private abbrev extWeight16 : ℕ := 31091658919
-private def extWitness16 (q : ℕ) : CapWitness := ⟨true,373,7927735872,251,328,433125,3780188666,7927854477*q,0,0⟩
+private abbrev extWeight16 : ℕ := 31093428239
+private def extWitness16 (q : ℕ) : CapWitness :=
+  if q=1 then ⟨true,309,7959916577,250,389,432984,3781414341,7960035189,0,0⟩ else ⟨true,309,7959916577,250,389,432984,3781414341,15920070378,0,0⟩
 private theorem extCheck16 (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance 5810 (plan16.J+4*plan16.s) extWeight16 priceGap16 q (priceSeed16 q)
       (priceBudget16 q) (extWitness16 q)=true := by
@@ -184,7 +186,7 @@ theorem plan16_exterior_payment6411 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ 
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(5810:ℤ)*((Az z).card-1482028)≤priceGap16 := by
+        2*(5810:ℤ)*((Az z).card-1481948)≤priceGap16 := by
     obtain ⟨b⟩ := native z hz
     have hg : G_val f.WF f.k (Az z)≤(20971:ℤ) := by have := gap z hz; omega
     exact cleaned_deficit_zm plan16 rfl rfl rfl rfl (by decide) f cap _ f.WF _ 20971 _ _ _

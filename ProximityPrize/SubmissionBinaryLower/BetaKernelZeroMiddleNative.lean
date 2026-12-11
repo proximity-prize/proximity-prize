@@ -19,10 +19,10 @@ private theorem rat_pos {n : ℤ} (h : 0 < (n : ℚ)) : 0 < n := by exact_mod_ca
 theorem encoded_rooms_pos {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d) :
-    0 ≤ (209967319 : ℤ) - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 ∧
-    0 ≤ (215210194 : ℤ) - d.D.W_F - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 := by
+    0 ≤ (209487319 : ℤ) - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 ∧
+    0 ≤ (214730194 : ℤ) - d.D.W_F - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 := by
   have hsum := d.D.n_sum_eq_N
-  have hacard : 1482028 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
+  have hacard : 1481948 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
     rw [d.D.a_sum_eq_card]; exact d.D.hAz_card
   have hshl : d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 ≤ 1482999 := by
     rw [d.D.a_sum_eq_card]; exact low.shell
@@ -31,8 +31,8 @@ theorem encoded_rooms_pos {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q
   rw [gap_native] at hgap
   have hwlo : 5242874 ≤ d.D.W_F := by have := d.D.hWF_lo; change 5242875 ≤ d.D.W_F + 1 at this; omega
   have hwhi : d.D.W_F ≤ 5540540 := low.degreeHi
-  have hn3 : d.D.n3 ≤ 14806 := low.n3Cap
-  have hchg : exceptional d.D + 3 * d.D.n3 ≤ 44420 := native_charge d window low
+  have hn3 : d.D.n3 ≤ 15940 := low.n3Cap
+  have hchg : exceptional d.D + 3 * d.D.n3 ≤ 47821 := native_charge d window low
   change d.D.n0 + d.D.n1 + d.D.n2 + d.D.n3 = 2097152 at hsum
   omega
 

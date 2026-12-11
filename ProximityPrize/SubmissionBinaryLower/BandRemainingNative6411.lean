@@ -16,8 +16,8 @@ set_option maxRecDepth 6000
 set_option maxHeartbeats 2500000
 
 theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (lo : 5454043≤f.WF) (hi : f.WF≤5517295) (geom : Geometry f)
+    (f : Model u₀ u₁ q) (window : ResidualWindow f) (height : mixed q f.F≤40*q)
+    (lo : 5454043≤f.WF) (hi : f.WF≤5519477) (geom : Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (failUpper : ¬∀ up : Bool, 0<B6410Band1b.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
@@ -25,7 +25,7 @@ theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤26999) :
-    FamilyPayment u₀ u₁ q S P Az (114000000000000000*q) ∨
+    FamilyPayment u₀ u₁ q S P Az (115000000000000000*q) ∨
     ∃ z∈S, ∃ d : NativeAt f z (P z) (Az z), ∃ s : KerD45Syzygy d.D, ∃ den : K[X][X],
       (Az z).card<1483000 ∧ s.P0≠0 ∧ IsReduced ((f.F.coeff 1).coeff 4) den ∧
       (denominator (d.D.gj 2)).natDegree=den.natDegree := by
@@ -52,7 +52,7 @@ theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     have det := geom.determinant
     obtain ⟨s⟩ := (native_plane_or_escape (d z hz).D (by rwa [(d z hz).weight,(d z hz).orders]) fit).resolve_left avoid
     by_cases zero : s.P0=0
-    · exact Or.inl (B6411FullBandNative.payment_of_p0_zero hq f window lo hi geom failMid failUpper S P Az native gap
+    · exact Or.inl (B6411FullBandNative.payment_of_p0_zero hq f window height lo hi geom failMid failUpper S P Az native gap
         hz (d z hz) den red eq s zero)
     · exact Or.inr ⟨z,hz,d z hz,s,den,small,zero,red,eq⟩
   · left
