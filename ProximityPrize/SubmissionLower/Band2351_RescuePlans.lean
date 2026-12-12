@@ -954,14 +954,14 @@ noncomputable section
 theorem early_card_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (idx : ℕ) (hlt : idx < numEarly)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1) (hjd2 : 2 ≤ jetDegree G)
     (hjd : jetDegree G ≤ (earlyAt idx).a) (hsd : seedDegree G ≤ (earlyAt idx).s)
     (hrows : ∀ sid ∈ (earlyAt idx).ids,
       ∃ Q ∈ evaluated Crt (word M) (stageOfId sid).1.shape
-        (_root_.Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179672 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
+        (_root_.Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179662 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
     (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)).card ≤ (earlyAt idx).totalCap := by
   apply early_card_of_spec F Crt (earlyAt idx).toSpec (earlyAt_ok idx hlt) lo hi noPole residues
     prime slope hjd2 hjd hsd
@@ -972,14 +972,14 @@ theorem early_card_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Famil
 theorem normal_piece_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (idx : ℕ) (hlt : idx < numNorm)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
     (hjd : jetDegree G ≤ (normAt idx).a) (hsd : seedDegree G ≤ (normAt idx).s)
     (hrows : ∀ sid ∈ (normAt idx).ids,
       ∃ Q ∈ evaluated Crt (word M) (stageOfId sid).1.shape
-        (_root_.Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179672 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
+        (_root_.Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179662 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
     Nonempty (NormalPiece F Crt
       (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0))
       (normAt idx).fee (normAt idx).eStop (normAt idx).vStop) := by

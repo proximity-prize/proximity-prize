@@ -8,7 +8,7 @@ set_option maxHeartbeats 12000000
 set_option maxRecDepth 30000
 
 /-!
-# Complete Near-Model Closure on `[2351, 2428]` (`Band2351_NearModel`)
+# Complete Near-Model Closure on `[2371, 2428]` (`Band2351_NearModel`)
 
 Assembles all 5 helper classifications, canonical RGS partition, Branch 1 (`m = 0`),
 Case II (`m = 1, part = [31]`), `H1'` Subcase 2 (`buildRows_h1p_k0_dp` & `buildRows_h1p_two`),
@@ -448,7 +448,7 @@ private theorem mkRGS5 (na : Fin 5 → Prop) (eqv : Fin 5 → Fin 5 → Prop)
   · exact rev (h34 hnj hni)
   · exact ⟨fun _ => hrefl 4, fun _ => rfl⟩
 
-private noncomputable def buildRGS {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428) {D : PoleData h}
+private noncomputable def buildRGS {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) : RGSData Crt word :=
   let hk : ∀ k : Fin 5, HelperKind Crt word k := fun k => classifyHelper lo hi Crt word k
   have hex := mkRGS5 (fun k => (hk k).isNonaff) (fun i j => Associated (hkEx (hk i)) (hkEx (hk j)))
@@ -735,7 +735,7 @@ private theorem union_slot_pieces {u del} {M : Model u del} {Γ : Finset K}
 
 private theorem close_from_profCloses {u del} {M : Model u del} {Γ : Finset K}
     (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -813,7 +813,7 @@ private theorem close_from_profCloses {u del} {M : Model u del} {Γ : Finset K}
 private theorem close_from_choiceFitsProf {pid : ProfId} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (R : WideShrink.Rows (profOf pid) F Crt)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -835,7 +835,7 @@ private theorem close_from_choiceFitsProf {pid : ProfId} {u del} {M : Model u de
 private theorem close_from_pairFitsProf {pid : ProfId} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (R : WideShrink.Rows (profOf pid) F Crt)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -878,7 +878,7 @@ private theorem close_from_pairFitsProf {pid : ProfId} {u del} {M : Model u del}
 
 private theorem handleH1pSubcase2 {u del} {M : Model u del} {Γ : Finset K}
     (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -950,17 +950,17 @@ private theorem handleH1pSubcase2 {u del} {M : Model u del} {Γ : Finset K}
         (by omega) (by omega) (usesSeed_of_sd1 sd1) (usesSeed_of_sd1 sd1_0) (by omega) hwt_sum (by omega)
       have hW4_ex : ∃ w4f ∈ ([0, 1] : List ℕ),
           ((if w4f == 0 then 0 else 1) = 1 → ∃ Q ∈ evaluated Crt (word M) PairBanks.reqW4.bank.shape
-            (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179672 M.overhead.toNat 375 - 1), ¬ G ∣ Q) ∧
+            (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179662 M.overhead.toNat 375 - 1), ¬ G ∣ Q) ∧
           ((if w4f == 1 then 0 else 1) = 1 → ∃ Q ∈ evaluated Crt (word M) PairBanks.reqW4.bank.shape
-            (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179672 M.overhead.toNat 375 - 1), ¬ sd.canon 0 ∣ Q) := by
+            (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179662 M.overhead.toNat 375 - 1), ¬ sd.canon 0 ∣ Q) := by
         rcases hW4_pair with hG | hG0
         · exact ⟨1, by simp, fun _ => hG, fun h => by simp at h⟩
         · exact ⟨0, by simp, fun h => by simp at h, fun _ => hG0⟩
       have hD4_ex : ∃ d4f ∈ ([0, 1] : List ℕ),
           ((if d4f == 0 then 0 else 1) = 1 → ∃ Q ∈ evaluated Crt (word M) PairBanks.reqD4.bank.shape
-            (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179672 M.overhead.toNat 521 - 1), ¬ G ∣ Q) ∧
+            (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179662 M.overhead.toNat 521 - 1), ¬ G ∣ Q) ∧
           ((if d4f == 1 then 0 else 1) = 1 → ∃ Q ∈ evaluated Crt (word M) PairBanks.reqD4.bank.shape
-            (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179672 M.overhead.toNat 521 - 1), ¬ sd.canon 0 ∣ Q) := by
+            (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179662 M.overhead.toNat 521 - 1), ¬ sd.canon 0 ∣ Q) := by
         rcases hD4_pair with hG | hG0
         · exact ⟨1, by simp, fun _ => hG, fun h => by simp at h⟩
         · exact ⟨0, by simp, fun h => by simp at h, fun _ => hG0⟩
@@ -1070,23 +1070,23 @@ private theorem handleH1pSubcase2 {u del} {M : Model u del} {Γ : Finset K}
 
 private def caseII_a2_49_54 : RescuePlans.NormalEntry :=
   ⟨[.solo 0, .solo 1, .solo 2, .solo 3, .solo 4, .solo 8], 2, 56,
-    24548841556474254, 24168941922252057, 156609661920, 89, 1331, 4, 10, 0, 1⟩
+    24550189422575896, 24170289788353699, 156609661920, 89, 1331, 4, 10, 0, 1⟩
 
 private theorem caseII_a2_49_54_ok : caseII_a2_49_54.toSpec.ok = true := by decide +kernel
 
 private theorem caseII_a2_49_54_fit :
     let (pc, dc, wc, oC, sC) := profParams .p_31_31_31_0_0
-    fastFitsAnyBook pc dc wc oC sC 24548841556474254 89 1331 = true := by decide +kernel
+    fastFitsAnyBook pc dc wc oC sC 24550189422575896 89 1331 = true := by decide +kernel
 
 private theorem caseII_a2_49_54_lw :
     let (pc, dc, wc, oC, sC) := profParams .p_31_31_31_0_0
     fastFitsAnyBook pc dc wc oC sC _root_.B2351.Lower6960.Prefix6969Early.lowFee 0 0 = true := by decide +kernel
 
-/-! ### 5. Unconditional Near-Model Count Theorem on `[2351, 2428]` -/
+/-! ### 5. Unconditional Near-Model Count Theorem on `[2371, 2428]` -/
 
 theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
@@ -1458,7 +1458,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
           · have hwt299 : 298785 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
               have ht : _root_.B2351.Lower6960.Prefix6969Early.threshold ⟨55, by decide⟩ = 298785 := by decide
               omega
-            have hPG49 : Nonempty (NormalPiece F Crt (zeroSet F G) 24548841556474254 89 1331) := by
+            have hPG49 : Nonempty (NormalPiece F Crt (zeroSet F G) 24550189422575896 89 1331) := by
               apply RescueSpecsCore.normal_piece_of_spec F Crt caseII_a2_49_54.toSpec caseII_a2_49_54_ok
                 lo hi noPoleBlock residues hsp.1 hsp.2.1 (by dsimp [caseII_a2_49_54, RescuePlans.NormalEntry.toSpec]; omega)
                 (by dsimp [caseII_a2_49_54, RescuePlans.NormalEntry.toSpec]; omega)
@@ -1692,13 +1692,13 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
         -- Pair-avoidance pigeonhole for `W4` and `D4`
         have hW4_ex : ∃ w4f < m, ∀ i (hi_m : i < m), i ≠ w4f →
             ∃ Q ∈ evaluated Crt (word M) PairBanks.reqW4.bank.shape
-              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179672 M.overhead.toNat 375 - 1),
+              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179662 M.overhead.toNat 375 - 1),
               ¬ clsG i hi_m ∣ Q := by
           have hpair : ∀ x ∈ List.range m, ∀ y ∈ List.range m, x ≠ y →
               (∃ hx : x < m, ∃ Q ∈ evaluated Crt (word M) PairBanks.reqW4.bank.shape
-                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179672 M.overhead.toNat 375 - 1), ¬ clsG x hx ∣ Q) ∨
+                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179662 M.overhead.toNat 375 - 1), ¬ clsG x hx ∣ Q) ∨
               (∃ hy : y < m, ∃ Q ∈ evaluated Crt (word M) PairBanks.reqW4.bank.shape
-                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179672 M.overhead.toNat 375 - 1), ¬ clsG y hy ∣ Q) := by
+                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179662 M.overhead.toNat 375 - 1), ¬ clsG y hy ∣ Q) := by
             intro x hx y hy hne
             have hxm := List.mem_range.mp hx; have hym := List.mem_range.mp hy
             have sx := clsSpec x hxm; have sy := clsSpec y hym
@@ -1717,13 +1717,13 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
           exact ⟨f, List.mem_range.mp hf, fun i hi_m hne => (hrest i (List.mem_range.mpr hi_m) hne).2⟩
         have hD4_ex : ∃ d4f < m, ∀ i (hi_m : i < m), i ≠ d4f →
             ∃ Q ∈ evaluated Crt (word M) PairBanks.reqD4.bank.shape
-              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179672 M.overhead.toNat 521 - 1),
+              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179662 M.overhead.toNat 521 - 1),
               ¬ clsG i hi_m ∣ Q := by
           have hpair : ∀ x ∈ List.range m, ∀ y ∈ List.range m, x ≠ y →
               (∃ hx : x < m, ∃ Q ∈ evaluated Crt (word M) PairBanks.reqD4.bank.shape
-                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179672 M.overhead.toNat 521 - 1), ¬ clsG x hx ∣ Q) ∨
+                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179662 M.overhead.toNat 521 - 1), ¬ clsG x hx ∣ Q) ∨
               (∃ hy : y < m, ∃ Q ∈ evaluated Crt (word M) PairBanks.reqD4.bank.shape
-                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179672 M.overhead.toNat 521 - 1), ¬ clsG y hy ∣ Q) := by
+                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179662 M.overhead.toNat 521 - 1), ¬ clsG y hy ∣ Q) := by
             intro x hx y hy hne
             have hxm := List.mem_range.mp hx; have hym := List.mem_range.mp hy
             have sx := clsSpec x hxm; have sy := clsSpec y hym
@@ -1772,12 +1772,12 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
           have hwm0_le : wm0 ≤ 2 := by dsimp [wm0]; split_ifs <;> decide
           have hdm0_le : dm0 ≤ 2 := by dsimp [dm0]; split_ifs <;> decide
           have hW4_i : wm0 = 1 → ∃ Q ∈ evaluated Crt (word M) PairBanks.reqW4.bank.shape
-              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179672 M.overhead.toNat 375 - 1),
+              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179662 M.overhead.toNat 375 - 1),
               ¬ clsG i hi_m ∣ Q := fun h => by
             apply hW4_of i hi_m; dsimp [wm0] at h; split_ifs at h with hne
             exact bne_iff_ne.mp hne
           have hD4_i : dm0 = 1 → ∃ Q ∈ evaluated Crt (word M) PairBanks.reqD4.bank.shape
-              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179672 M.overhead.toNat 521 - 1),
+              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179662 M.overhead.toNat 521 - 1),
               ¬ clsG i hi_m ∣ Q := fun h => by
             apply hD4_of i hi_m; dsimp [dm0] at h; split_ifs at h with hne
             exact bne_iff_ne.mp hne
@@ -1826,11 +1826,11 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
         -- Build `badW5` and `badD5` bitmasks + independence via `avoiding_WDeep` & `avoiding_DDeep`
         obtain ⟨badW5, hWlt, hWiff⟩ := mkBitmask m (fun i hi_m =>
           ¬ ∃ Q ∈ evaluated Crt (word M) PairBanks.bankWDeep.shape
-              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179672 M.overhead.toNat PairBanks.resWDeep - 1),
+              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179662 M.overhead.toNat PairBanks.resWDeep - 1),
               ¬ clsG i hi_m ∣ Q)
         obtain ⟨badD5, hDlt, hDiff⟩ := mkBitmask m (fun i hi_m =>
           ¬ ∃ Q ∈ evaluated Crt (word M) PairBanks.bankDDeep.shape
-              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179672 M.overhead.toNat PairBanks.resDDeep - 1),
+              (_root_.Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179662 M.overhead.toNat PairBanks.resDDeep - 1),
               ¬ clsG i hi_m ∣ Q)
         have hW_ind : ∀ i (hi_x : i < xs.length) j (hj_x : j < xs.length), i ≠ j →
             pairEdge5B (xs[i]'hi_x).a (xs[i]'hi_x).slo (xs[j]'hj_x).a (xs[j]'hj_x).slo = true →
@@ -1941,19 +1941,19 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
             have hsp := clsSpec i hi_m
             obtain ⟨hsm1, hsm30⟩ := hsm_bds (part[i]'(by omega)) (List.getElem_mem (by omega))
             have hW4_i : wm' = 1 → ∃ Q ∈ evaluated Crt (word M) PairBanks.reqW4.bank.shape
-                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179672 M.overhead.toNat 375 - 1),
+                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqW4.bank.shape 179662 M.overhead.toNat 375 - 1),
                 ¬ clsG i hi_m ∣ Q := fun h => by
               apply hW4_of i hi_m; dsimp [wm'] at h; split_ifs at h with hg hne
               · omega
               · exact bne_iff_ne.mp hne
             have hD4_i : dm' = 1 → ∃ Q ∈ evaluated Crt (word M) PairBanks.reqD4.bank.shape
-                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179672 M.overhead.toNat 521 - 1),
+                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.reqD4.bank.shape 179662 M.overhead.toNat 521 - 1),
                 ¬ clsG i hi_m ∣ Q := fun h => by
               apply hD4_of i hi_m; dsimp [dm'] at h; split_ifs at h with hg hne
               · omega
               · exact bne_iff_ne.mp hne
             have hWD_i : wm' = 2 → ∃ Q ∈ evaluated Crt (word M) PairBanks.bankWDeep.shape
-                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179672 M.overhead.toNat PairBanks.resWDeep - 1),
+                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179662 M.overhead.toNat PairBanks.resWDeep - 1),
                 ¬ clsG i hi_m ∣ Q := fun h => by
               have hgw_t : gw = true := by dsimp [wm'] at h; split_ifs at h <;> first | assumption | omega
               have hbw0 : ((badW5 >>> i) &&& 1) = 0 := hsubW i hi_x (beq_iff_eq.mp hgw_t)
@@ -1961,7 +1961,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
               have hb1 := beq_iff_eq.mp ((hWiff i hi_m).mpr hno)
               omega
             have hDD_i : dm' = 2 → ∃ Q ∈ evaluated Crt (word M) PairBanks.bankDDeep.shape
-                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179672 M.overhead.toNat PairBanks.resDDeep - 1),
+                (_root_.Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179662 M.overhead.toNat PairBanks.resDDeep - 1),
                 ¬ clsG i hi_m ∣ Q := fun h => by
               have hgd_t : gd = true := by dsimp [dm'] at h; split_ifs at h <;> first | assumption | omega
               have hbd0 : ((badD5 >>> i) &&& 1) = 0 := hsubD i hi_x (beq_iff_eq.mp hgd_t)

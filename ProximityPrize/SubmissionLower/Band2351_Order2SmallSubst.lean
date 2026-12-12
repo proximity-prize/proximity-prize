@@ -12,13 +12,13 @@ set_option backward.isDefEq.respectTransparency false
 # Compact Order-2 69.77 Bank `(m = 78, B = 107, J = 29, U = 1790)` & General-`a` Case A
 
 Proves for the compact Order-2 jet CRT pole bank `(m = 78, B = 107, J = 29, U = 1790, W = 14013635)`
-uniformly across `2351 ≤ h ≤ 2428`:
+uniformly across `2371 ≤ h ≤ 2428`:
 1. `nodeRank2_78_107_29 : nodeRank2 78 107 29 = 522112`
 2. `supply_gt_avoid2_78` (`3 * h * triangle 1790 * sumJetBC2 107 29 < ∑ finrank`)
 3. `escape_of_jacDet_ne_zero_78` (`jacDet G ≠ 0 → ∃ W < 14013636, Q ∈ complete2, substEval2 G (centerEval2 Q) ≠ 0`)
 4. `clearedSubstGen_natDegree_le_gen` for ANY `1 ≤ a` (`≤ (a - 1) * K + B`)
-5. `caseA_zero_card_le_78` for ANY `2 ≤ a ≤ 7, 1 ≤ s ≤ 30` on `[2351, 2428]` (`d = 133499`)
-6. `separant_zero_card_le_gen` for ANY `2 ≤ a ≤ 7, 1 ≤ s ≤ 30` on `[2351, 2428]` (`d = 133499`).
+5. `caseA_zero_card_le_78` for ANY `2 ≤ a ≤ 7, 1 ≤ s ≤ 30` on `[2371, 2428]` (`d = 133499`)
+6. `separant_zero_card_le_gen` for ANY `2 ≤ a ≤ 7, 1 ≤ s ≤ 30` on `[2371, 2428]` (`d = 133499`).
 -/
 
 namespace Koala6976.Band2351.Order2Small
@@ -126,13 +126,13 @@ private theorem nodeRank2_78_107_29 : nodeRank2 78 107 29 = 522112 := by
     apply Finset.sum_congr rfl; intro q _; rw [sum107_eq]
   rw [h1]; decide +kernel
 
-theorem supply_gt_avoid2_78 {h : ℕ} (hlo : 2351 ≤ h) (hhi : h ≤ 2428)
+theorem supply_gt_avoid2_78 {h : ℕ} (hlo : 2371 ≤ h) (hhi : h ≤ 2428)
     {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D) (word : K1.I → K1_14.L) :
     3 * h * K1_14.triangle 1790 * sumJetBC2 107 29 <
       ∑ k ∈ Finset.range 14013636, Module.finrank K1_14.FX (evaluated2 Crt word 78 107 29 1790 k) := by
   have hw : rawWidthCond2 h 107 29 14013635 := by
     intro q hq r _
-    have hmul : q * (131071 - h) ≤ 107 * (131071 - 2351) := Nat.mul_le_mul hq (by omega)
+    have hmul : q * (131071 - h) ≤ 107 * (131071 - 2371) := Nat.mul_le_mul hq (by omega)
     omega
   have hge := evaluated2_sum_ge (hpos := by omega) (hchar := by change h < 2130706433; omega)
     (hhi := by omega) Crt word (m := 78) (U := 1790) hw
@@ -309,9 +309,9 @@ private theorem finrank_jet2Filt78_step (B J U k : ℕ) (V : Submodule FX Jet2) 
   omega
 
 /-- **CASE A ESCAPE FOR `(78, 107, 29, 1790)`:**
-Whenever `jacDet G ≠ 0` and `2351 ≤ h ≤ 2428`, produces `W < 14013636` and
+Whenever `jacDet G ≠ 0` and `2371 ≤ h ≤ 2428`, produces `W < 14013636` and
 `Q ∈ complete2 Crt word 78 107 29 1790 W` with `substEval2 G (centerEval2 Q) ≠ 0`. -/
-theorem escape_of_jacDet_ne_zero_78 {h : ℕ} (hlo : 2351 ≤ h) (hhi : h ≤ 2428)
+theorem escape_of_jacDet_ne_zero_78 {h : ℕ} (hlo : 2371 ≤ h) (hhi : h ≤ 2428)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (G : Jet) (hJ : jacDet G ≠ 0) :
     ∃ W < 14013636, ∃ Q ∈ complete2 Crt word 78 107 29 1790 W,
@@ -1059,7 +1059,7 @@ theorem clearedSubstGen_natDegree_le_gen {G : Jet} {a B K : ℕ} {P : Jet2}
     nlinarith
   omega
 
-/-- **GENERAL-`a` CASE A BOUND FOR `(78, 107, 29, 1790)` ON `[2351, 2428]` (`d = 133499`):**
+/-- **GENERAL-`a` CASE A BOUND FOR `(78, 107, 29, 1790)` ON `[2371, 2428]` (`d = 133499`):**
 For ANY `2 ≤ a ≤ 7`, `1 ≤ s ≤ 30`, `jetDegree G = a`, `seedDegree G ≤ s`, `jacDet G ≠ 0`:
 ```
 T.card ≤ (2*a - 1) * (p + 1) * s
@@ -1069,7 +1069,7 @@ where `R = MarkedAdaptive.price 262144 133499 179662`. -/
 theorem caseA_zero_card_le_78 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
     (F : P1.FamilyAt 179662 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (hlo : 2351 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2428)
+    (hlo : 2371 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2428)
     (hnoPole : ∀ i k, (D.block i).eval (nodeL k) ≠ 0)
     (hres : ∀ γ ∈ T, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 ≤ s) (hs30 : s ≤ 30)
@@ -1160,7 +1160,7 @@ theorem caseA_zero_card_le_78 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
     exact_mod_cast (Nat.add_le_add_right (Nat.mul_le_mul_right _ hH_deg) _)
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hcoef hRnn)
 
-/-- **GENERAL-`a` SEPARANT PRICING HELPER ON `[2351, 2428]`:** -/
+/-- **GENERAL-`a` SEPARANT PRICING HELPER ON `[2371, 2428]`:** -/
 theorem separant_zero_card_le_gen {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
     (F : P1.FamilyAt 179662 M Γ) (sub : T ⊆ Γ)
     (hhi : M.overhead.toNat ≤ 2428)

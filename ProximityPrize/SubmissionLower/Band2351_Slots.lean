@@ -424,7 +424,7 @@ open scoped Classical
 theorem count_of_fitsAnyBook_pid {pid : ProfId} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (R : Rows (profOf pid) F Crt)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -455,7 +455,7 @@ set_option maxRecDepth 30000
 /-!
 # Helper Classification, `HelperSlot.widen`, & Uniform Row Builders (`Band2351_Slots`)
 
-Bridges any family `F : Family M Γ` on `[2351, 2428]` to:
+Bridges any family `F : Family M Γ` on `[2371, 2428]` to:
 1. Canonical 5-helper classification (`HelperKind`: `.unit | .aff | .nonaff`) using
    `HelperForbid.forbid_a1_k` (`seedDegree G ≤ affineCap k`) and `forbid_helper`.
 2. `HelperSlot.widen`: 8-line monotonicity constructor handling ALL `killMask ∈ {1, 2}` and
@@ -496,7 +496,7 @@ open scoped Classical BigOperators
 
 /-! ### 1. Helper Classification & Associated-Prime Algebra -/
 
-/-- Exact trichotomy for helper bank `k : Fin 5` at height `h ∈ [2351, 2428]`. -/
+/-- Exact trichotomy for helper bank `k : Fin 5` at height `h ∈ [2371, 2428]`. -/
 inductive HelperKind {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5) where
   | unit
       (hno : ∀ Q : Jet, ¬ Common (evaluated Crt word (helperBank k).shape (helperCutoff k h)) Q)
@@ -512,8 +512,8 @@ inductive HelperKind {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I �
       (wtConst : jetDegree G * 128643 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
 
-/-- Classify helper `k` unconditionally on `2351 ≤ h ≤ 2428`. -/
-def classifyHelper {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428) {D : PoleData h}
+/-- Classify helper `k` unconditionally on `2371 ≤ h ≤ 2428`. -/
+def classifyHelper {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5) : HelperKind Crt word k :=
   if hex : ∃ G : Jet, Common (evaluated Crt word (helperBank k).shape (helperCutoff k h)) G then
     let G := Classical.choose hex
@@ -612,7 +612,7 @@ theorem isRelPrime_of_not_associated {G₁ G₂ : Jet} (p1 : Prime G₁) (p2 : P
   · exact p1.not_isUnit h1
   · exact hna ⟨hc.unit, rfl⟩
 
-theorem avoids_helper_of_not_associated {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoids_helper_of_not_associated {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5)
     (hk : HelperKind Crt word k) {G : Jet} (hprime : Prime G) (hsl : 0 < G.natDegree)
     (hus : UsesSeed G) (hjd2 : 2 ≤ jetDegree G)
@@ -679,7 +679,7 @@ def widenHelperSlot {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
 theorem slotOfRaw {u del} {M : Model u del} {Γ : Finset K} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (P : Fin 21 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (k : Fin 5) (hk : HelperKind Crt (word M) k)
@@ -735,7 +735,7 @@ theorem general_km_le_one (pid : ProfId) (hgen : profIsH1p pid = false) :
 Handles `km ∈ {0, 1, 2}` and all 4 shrink tiers (`raw, na, heavy, deep`) in ONE uniform theorem! -/
 theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (sd : SlotData Crt (word M))
@@ -823,8 +823,8 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
 
 /-! ### 3. `H1'` Subcase 2 Row Builders (`h1p_k0_*`, `h1p_raw/na/hvy/dp_hvy`) -/
 
-private theorem aux1_fit_at (u : ℕ) {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428) :
-    aux1Cutoff h + 2 * h * aux1Reserve < (auxBank1At u).shape.m * 179672 := by
+private theorem aux1_fit_at (u : ℕ) {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428) :
+    aux1Cutoff h + 2 * h * aux1Reserve < (auxBank1At u).shape.m * 179662 := by
   have hm : (auxBank1At u).shape.m = auxBank1.shape.m := rfl
   rw [hm]
   exact aux1_cutoff_fit lo (hi.trans (by decide))
@@ -833,7 +833,7 @@ private theorem aux1_fit_at (u : ℕ) {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 24
 exception `G` (unconditional — requires NOTHING about `H0` or `H1`!). -/
 theorem buildRows_h1p_k0_dp {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (sl1 : G.natDegree = 1)
@@ -874,7 +874,7 @@ theorem buildRows_h1p_k0_dp {u del} {M : Model u del} {Γ : Finset K} (F : Famil
 slot 0 has exception `sd.canon 0` and slots `1..4` have exception `G`! -/
 theorem buildRows_h1p_two {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (sd : SlotData Crt (word M))

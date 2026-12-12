@@ -11,9 +11,9 @@ set_option maxRecDepth 30000
 set_option maxHeartbeats 4000000
 
 /-!
-# High-Reserve Pair-Avoidance Banks on `[2351, 2428]` (`Band2351_PairBanks`)
+# High-Reserve Pair-Avoidance Banks on `[2371, 2428]` (`Band2351_PairBanks`)
 
-Proves 4 high-reserve `m = 10,000` pair-avoidance banks on `[2351, 2428]` (`A = 179672`):
+Proves 4 high-reserve `m = 10,000` pair-avoidance banks on `[2371, 2428]` (`A = 179662`):
 - **General Non-Affine Pair (`jet = 4, slope = 2, wt = 514570, seed = 2`):**
   - `pairW4`: `bankP4 218000` `(10000, 13900, 3200, 218000)` at `r = 375`
   - `pairD4`: `bankP4 544000` `(10000, 13900, 3200, 544000)` at `r = 522`
@@ -81,10 +81,10 @@ def PairEdge5 (a₁ s₁ a₂ s₂ : ℕ) : Prop :=
 theorem avoiding_either_cover (req : Request) (ends : List ℕ)
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 2)
     (hJ : req.shape.J < 131071 - 2428) (hU : req.shape.U < K1.p)
-    (hw : _root_.Lower6960.HelperSource.WidthGuard req.bank 179672 2351 req.reserve)
+    (hw : _root_.Lower6960.HelperSource.WidthGuard req.bank 179662 2371 req.reserve)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hcov : Cover (Triangular req) 2428 2351 ends)
-    {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+    (hcov : Cover (Triangular req) 2428 2371 ends)
+    {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -103,7 +103,7 @@ theorem avoiding_either_cover (req : Request) (ends : List ℕ)
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
   have hwide : req.shape.B * (131071 - h) < req.top h :=
-    _root_.Lower6960.HelperSource.width_at_height req.bank 179672 2351 h req.reserve
+    _root_.Lower6960.HelperSource.width_at_height req.bank 179662 2371 h req.reserve
       lo (hi.trans (by decide)) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hpos := PhysicalWindow.triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri
@@ -126,7 +126,7 @@ theorem avoiding_either_cover (req : Request) (ends : List ℕ)
       · apply RectangularHelperShift.common_power hp hW Crt word req.shape _ irr₂ s₂ u₂ hU _ P hP
         rw [RectangularHelperShift.all_axes]; exact all₂
 
-theorem avoiding_W4 {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoiding_W4 {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -137,12 +137,12 @@ theorem avoiding_W4 {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
     (hseed : 2 ≤ seedDegree G₁ + seedDegree G₂) :
     (∃ Q ∈ evaluated Crt word reqW4.shape (reqW4.top h - 1), ¬ G₁ ∣ Q) ∨
     (∃ Q ∈ evaluated Crt word reqW4.shape (reqW4.top h - 1), ¬ G₂ ∣ Q) :=
-  avoiding_either_cover reqW4 [2352, 2358, 2375, 2425, 2428] (bankP4_ok 218000) rfl (by decide) (by decide)
+  avoiding_either_cover reqW4 [2372, 2378, 2395, 2428] (bankP4_ok 218000) rfl (by decide) (by decide)
     (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
     (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel))
     lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hdeg hwt hseed
 
-theorem avoiding_D4 {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoiding_D4 {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -153,7 +153,7 @@ theorem avoiding_D4 {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
     (hseed : 2 ≤ seedDegree G₁ + seedDegree G₂) :
     (∃ Q ∈ evaluated Crt word reqD4.shape (reqD4.top h - 1), ¬ G₁ ∣ Q) ∨
     (∃ Q ∈ evaluated Crt word reqD4.shape (reqD4.top h - 1), ¬ G₂ ∣ Q) :=
-  avoiding_either_cover reqD4 [2352, 2358, 2375, 2425, 2428] (bankP4_ok 544000) rfl (by decide) (by decide)
+  avoiding_either_cover reqD4 [2372, 2378, 2395, 2428] (bankP4_ok 544000) rfl (by decide) (by decide)
     (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
     (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel))
     lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hdeg hwt hseed
@@ -188,7 +188,7 @@ private theorem pair_wt_le {a₁ a₂ w₁ w₂ k : ℕ}
     (hk : k ≤ a₁ + a₂) : k * 128643 - 2 ≤ w₁ + w₂ :=
   pair_wt_le_gen 128643 (by decide) ha₁ ha₂ hw₁ hw₂ hk
 
-theorem avoiding_WDeep {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoiding_WDeep {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -197,35 +197,35 @@ theorem avoiding_WDeep {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
     (hw₂ : jetDegree G₂ * 128643 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
     (ha₁ : 1 ≤ jetDegree G₁) (ha₂ : 1 ≤ jetDegree G₂)
     (hedge : PairEdge5 (jetDegree G₁) (seedDegree G₁) (jetDegree G₂) (seedDegree G₂)) :
-    (∃ Q ∈ evaluated Crt word bankWDeep.shape (_root_.Lower6960.HelperSource.cutoffCount bankWDeep.shape 179672 h resWDeep - 1), ¬ G₁ ∣ Q) ∨
-    (∃ Q ∈ evaluated Crt word bankWDeep.shape (_root_.Lower6960.HelperSource.cutoffCount bankWDeep.shape 179672 h resWDeep - 1), ¬ G₂ ∣ Q) := by
+    (∃ Q ∈ evaluated Crt word bankWDeep.shape (_root_.Lower6960.HelperSource.cutoffCount bankWDeep.shape 179662 h resWDeep - 1), ¬ G₁ ∣ Q) ∨
+    (∃ Q ∈ evaluated Crt word bankWDeep.shape (_root_.Lower6960.HelperSource.cutoffCount bankWDeep.shape 179662 h resWDeep - 1), ¬ G₂ ∣ Q) := by
   rcases hedge with ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩
-  · exact avoiding_either_cover reqWD_4 [2389, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
+  · exact avoiding_either_cover reqWD_4 [2409, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
       (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
       (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel)) lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂
       hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWD_5 [2397, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
+  · exact avoiding_either_cover reqWD_5 [2417, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
       (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
       (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel)) lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂
       hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWD_6 [2408, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
+  · exact avoiding_either_cover reqWD_6 [2428] (bankP5_ok 158000) rfl (by decide) (by decide)
       (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
       (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel)) lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂
       hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWD_7 [2351, 2354, 2363, 2389, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
+  · exact avoiding_either_cover reqWD_7 [2371, 2374, 2383, 2409, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
       (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
       (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel)) lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂
       hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWD_8 [2390, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
+  · exact avoiding_either_cover reqWD_8 [2410, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
       (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
       (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel)) lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂
       hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWD_9 [2364, 2405, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
+  · exact avoiding_either_cover reqWD_9 [2384, 2425, 2428] (bankP5_ok 158000) rfl (by decide) (by decide)
       (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
       (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel)) lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂
       hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
 
-theorem avoiding_DDeep {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoiding_DDeep {h : ℕ} (lo : 2371 ≤ h) (hi : h ≤ 2428)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -234,14 +234,14 @@ theorem avoiding_DDeep {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
     (hw₂ : jetDegree G₂ * 128643 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
     (ha₁ : 1 ≤ jetDegree G₁) (ha₂ : 1 ≤ jetDegree G₂)
     (hedge : PairEdge5 (jetDegree G₁) (seedDegree G₁) (jetDegree G₂) (seedDegree G₂)) :
-    (∃ Q ∈ evaluated Crt word bankDDeep.shape (_root_.Lower6960.HelperSource.cutoffCount bankDDeep.shape 179672 h resDDeep - 1), ¬ G₁ ∣ Q) ∨
-    (∃ Q ∈ evaluated Crt word bankDDeep.shape (_root_.Lower6960.HelperSource.cutoffCount bankDDeep.shape 179672 h resDDeep - 1), ¬ G₂ ∣ Q) := by
+    (∃ Q ∈ evaluated Crt word bankDDeep.shape (_root_.Lower6960.HelperSource.cutoffCount bankDDeep.shape 179662 h resDDeep - 1), ¬ G₁ ∣ Q) ∨
+    (∃ Q ∈ evaluated Crt word bankDDeep.shape (_root_.Lower6960.HelperSource.cutoffCount bankDDeep.shape 179662 h resDDeep - 1), ¬ G₂ ∣ Q) := by
   rcases hedge with ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩
-  · exact avoiding_either_cover reqDD_4 [2352, 2358, 2376, 2428] (bankP5_ok 428000) rfl (by decide) (by decide)
+  · exact avoiding_either_cover reqDD_4 [2372, 2378, 2396, 2428] (bankP5_ok 428000) rfl (by decide) (by decide)
       (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
       (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel)) lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂
       hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqDD_5 [2390, 2428] (bankP5_ok 428000) rfl (by decide) (by decide)
+  · exact avoiding_either_cover reqDD_5 [2410, 2428] (bankP5_ok 428000) rfl (by decide) (by decide)
       (by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide)
       (_root_.B2351.Opt6972FastCover.triangleCover (by decide +kernel)) lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂
       hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs

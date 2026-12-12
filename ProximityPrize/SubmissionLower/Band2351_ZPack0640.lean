@@ -52,7 +52,7 @@ def run {first last:ℕ} (a l wt:ℕ) (high:Option ℕ):List (Source first last)
 
 theorem sound {first last:ℕ} (ts:List (Source first last)) {a lo wt h:ℕ} {high:Option ℕ} {D:PoleData h}
     (Crt:CRTLift D) (word:K1.I→L) (hp:0<h) (hl:h≤131070) (earlier:first≤h) (later:h≤last)
-    {S:Finset Surface} (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179672 SpreadCatalogue.shape q)
+    {S:Finset Surface} (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (deg:G.graphDegree=a)
     {H:Equation} (on:NativeWitnessBank.witnessed N S H) (low:lo≤seedDegree N.poly)
     (up:∀v,high=some v→seedDegree N.poly≤v)
@@ -245,7 +245,7 @@ open scoped Classical
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 12000
 
-def fee (d w:ℕ):ℕ:=p*w+(3*(d*w)^2*(262144-d)^3)/(179672-d)^3
+def fee (d w:ℕ):ℕ:=p*w+(3*(d*w)^2*(262144-d)^3)/(179662-d)^3
 
 private theorem debit_mono (b:Book):Monotone (markedDebit b):=by
   intro i j le
