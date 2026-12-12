@@ -305,107 +305,83 @@ theorem m0Good2bTiles_ok : m0Good2bTiles.all checkM0Good2bTile = true := by
     decide +kernel
   simpa using h0
 
+-- Recomputed for A = 179662. Each interval fixes j and t.
 def g230pGood2bTiles : List Good2bTile := [
-  ⟨1, 19, 3, 4, 1, 1, 0, 61⟩,
-  ⟨2, 10, 5, 6, 1, 2, 0, 61⟩,
-  ⟨11, 19, 5, 6, 1, 2, 0, 61⟩,
-  ⟨20, 38, 3, 4, 1, 1, 0, 61⟩,
-  ⟨20, 26, 5, 6, 1, 1, 0, 61⟩,
-  ⟨20, 26, 6, 6, 2, 2, 0, 61⟩,
-  ⟨27, 32, 5, 6, 1, 1, 0, 61⟩,
-  ⟨27, 29, 6, 6, 2, 2, 0, 61⟩,
-  ⟨3, 8, 7, 8, 1, 2, 0, 61⟩,
-  ⟨9, 14, 7, 8, 1, 2, 0, 61⟩,
-  ⟨4, 14, 9, 10, 1, 1, 0, 61⟩,
-  ⟨4, 9, 9, 9, 2, 2, 0, 61⟩,
-  ⟨4, 9, 10, 10, 2, 2, 0, 61⟩,
-  ⟨10, 14, 9, 9, 2, 2, 0, 61⟩,
-  ⟨10, 11, 10, 10, 2, 2, 0, 61⟩,
-  ⟨3, 8, 9, 9, 3, 3, 0, 61⟩,
-  ⟨4, 8, 10, 10, 3, 3, 0, 61⟩,
-  ⟨9, 14, 9, 9, 3, 3, 0, 61⟩,
-  ⟨9, 11, 10, 10, 3, 3, 0, 61⟩,
-  ⟨15, 20, 7, 8, 1, 1, 0, 61⟩,
-  ⟨15, 20, 7, 7, 2, 2, 0, 61⟩,
-  ⟨15, 17, 8, 8, 2, 2, 0, 61⟩,
-  ⟨18, 20, 8, 8, 2, 2, 0, 61⟩,
-  ⟨21, 26, 7, 8, 1, 1, 0, 61⟩,
-  ⟨21, 23, 7, 7, 2, 2, 0, 61⟩,
-  ⟨24, 26, 7, 7, 2, 2, 0, 61⟩,
+  ⟨1, 34, 3, 3, 1, 1, 0, 61⟩,
+  ⟨35, 38, 3, 3, 1, 1, 0, 61⟩,
+  ⟨2, 33, 4, 4, 1, 1, 0, 61⟩,
+  ⟨34, 35, 4, 4, 1, 1, 0, 61⟩,
+  ⟨2, 29, 5, 5, 1, 1, 0, 61⟩,
+  ⟨30, 32, 5, 5, 1, 1, 0, 61⟩,
+  ⟨3, 27, 6, 6, 1, 1, 0, 61⟩,
+  ⟨28, 29, 6, 6, 1, 1, 0, 61⟩,
+  ⟨2, 19, 6, 6, 2, 2, 0, 61⟩,
+  ⟨20, 29, 6, 6, 2, 2, 0, 61⟩,
+  ⟨3, 24, 7, 7, 1, 1, 0, 61⟩,
+  ⟨25, 26, 7, 7, 1, 1, 0, 61⟩,
+  ⟨3, 17, 7, 7, 2, 2, 0, 61⟩,
+  ⟨18, 24, 7, 7, 2, 2, 0, 61⟩,
+  ⟨25, 26, 7, 7, 2, 2, 0, 61⟩,
+  ⟨4, 22, 8, 8, 1, 1, 0, 61⟩,
+  ⟨23, 23, 8, 8, 1, 1, 0, 61⟩,
+  ⟨3, 15, 8, 8, 2, 2, 0, 61⟩,
+  ⟨16, 20, 8, 8, 2, 2, 0, 61⟩,
   ⟨21, 22, 8, 8, 2, 2, 0, 61⟩,
   ⟨23, 23, 8, 8, 2, 2, 0, 61⟩,
-  ⟨15, 18, 9, 9, 1, 1, 0, 61⟩,
-  ⟨15, 16, 9, 9, 2, 2, 0, 61⟩,
-  ⟨17, 17, 9, 9, 2, 2, 0, 61⟩,
+  ⟨4, 18, 9, 9, 1, 1, 0, 61⟩,
+  ⟨4, 13, 9, 9, 2, 2, 0, 61⟩,
+  ⟨14, 17, 9, 9, 2, 2, 0, 61⟩,
   ⟨18, 18, 9, 9, 2, 2, 0, 61⟩,
-  ⟨15, 16, 9, 9, 3, 3, 0, 61⟩,
+  ⟨3, 13, 9, 9, 3, 3, 0, 61⟩,
+  ⟨14, 16, 9, 9, 3, 3, 0, 61⟩,
   ⟨17, 17, 9, 9, 3, 3, 0, 61⟩,
-  ⟨18, 18, 9, 9, 3, 3, 0, 61⟩
+  ⟨18, 18, 9, 9, 3, 3, 0, 61⟩,
+  ⟨5, 11, 10, 10, 1, 1, 0, 61⟩,
+  ⟨4, 11, 10, 10, 2, 2, 0, 61⟩,
+  ⟨4, 11, 10, 10, 3, 3, 0, 61⟩
 ]
 
-private theorem g230pGood2bTiles_ok_c0 : ((g230pGood2bTiles.drop 0).take 8).all checkG230pGood2bTile = true := by decide +kernel
-private theorem g230pGood2bTiles_ok_c8 : ((g230pGood2bTiles.drop 8).take 8).all checkG230pGood2bTile = true := by decide +kernel
-private theorem g230pGood2bTiles_ok_c16 : ((g230pGood2bTiles.drop 16).take 8).all checkG230pGood2bTile = true := by decide +kernel
-private theorem g230pGood2bTiles_ok_c24 : ((g230pGood2bTiles.drop 24).take 8).all checkG230pGood2bTile = true := by decide +kernel
-private theorem g230pGood2bTiles_ok_c32 : ((g230pGood2bTiles.drop 32).take 8).all checkG230pGood2bTile = true := by decide +kernel
 theorem g230pGood2bTiles_ok : g230pGood2bTiles.all checkG230pGood2bTile = true := by
-  have h0 : (g230pGood2bTiles.drop 0).all checkG230pGood2bTile = true := by
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 0), List.all_append, g230pGood2bTiles_ok_c0, Bool.true_and, List.drop_drop, show 8 + 0 = 8 by rfl]
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 8), List.all_append, g230pGood2bTiles_ok_c8, Bool.true_and, List.drop_drop, show 8 + 8 = 16 by rfl]
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 16), List.all_append, g230pGood2bTiles_ok_c16, Bool.true_and, List.drop_drop, show 8 + 16 = 24 by rfl]
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 24), List.all_append, g230pGood2bTiles_ok_c24, Bool.true_and, List.drop_drop, show 8 + 24 = 32 by rfl]
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 32), List.all_append, g230pGood2bTiles_ok_c32, Bool.true_and]
-    decide +kernel
-  simpa using h0
+  decide +kernel
 
+-- Recomputed for A = 179662. Each interval fixes j and t.
 def p30npGood2bTiles : List Good2bTile := [
-  ⟨36, 43, 3, 4, 1, 1, 2, 57⟩,
-  ⟨33, 39, 5, 5, 1, 1, 2, 64⟩,
-  ⟨30, 32, 6, 6, 1, 1, 2, 60⟩,
-  ⟨27, 32, 7, 7, 1, 1, 2, 58⟩,
-  ⟨33, 37, 6, 7, 1, 1, 2, 80⟩,
-  ⟨30, 32, 6, 6, 2, 2, 7, 4⟩,
-  ⟨27, 32, 7, 7, 2, 2, 7, 4⟩,
-  ⟨33, 37, 6, 7, 2, 2, 7, 6⟩,
+  ⟨39, 43, 3, 3, 1, 1, 2, 66⟩,
+  ⟨36, 41, 4, 4, 1, 1, 2, 58⟩,
+  ⟨33, 39, 5, 5, 1, 1, 2, 51⟩,
+  ⟨30, 37, 6, 6, 1, 1, 7, 4⟩,
+  ⟨30, 37, 6, 6, 2, 2, 7, 4⟩,
+  ⟨27, 35, 7, 7, 1, 1, 7, 4⟩,
+  ⟨27, 33, 7, 7, 2, 2, 7, 4⟩,
+  ⟨34, 35, 7, 7, 2, 2, 2, 87⟩,
   ⟨24, 32, 8, 8, 1, 1, 7, 4⟩,
-  ⟨24, 26, 8, 8, 2, 2, 7, 4⟩,
-  ⟨27, 28, 8, 8, 2, 2, 2, 78⟩,
-  ⟨29, 32, 8, 8, 2, 2, 2, 89⟩,
-  ⟨5, 11, 11, 11, 1, 2, 7, 5⟩,
-  ⟨12, 17, 10, 11, 1, 1, 7, 4⟩,
+  ⟨24, 27, 8, 8, 2, 2, 7, 4⟩,
+  ⟨28, 32, 8, 8, 2, 2, 6, 7⟩,
+  ⟨19, 29, 9, 9, 1, 1, 7, 4⟩,
+  ⟨19, 22, 9, 9, 2, 2, 7, 4⟩,
+  ⟨23, 29, 9, 9, 2, 2, 7, 6⟩,
+  ⟨19, 22, 9, 9, 3, 3, 7, 4⟩,
+  ⟨23, 29, 9, 9, 3, 3, 7, 6⟩,
+  ⟨12, 25, 10, 10, 1, 1, 7, 4⟩,
   ⟨12, 17, 10, 10, 2, 2, 7, 4⟩,
-  ⟨12, 17, 11, 11, 2, 2, 6, 7⟩,
-  ⟨5, 13, 12, 12, 1, 2, 2, 86⟩,
-  ⟨18, 23, 9, 10, 1, 1, 7, 4⟩,
-  ⟨19, 21, 9, 9, 2, 2, 7, 4⟩,
-  ⟨22, 23, 9, 9, 2, 2, 6, 6⟩,
-  ⟨18, 23, 10, 10, 2, 2, 6, 7⟩,
-  ⟨24, 29, 9, 10, 1, 2, 7, 7⟩,
-  ⟨18, 20, 11, 11, 1, 2, 2, 101⟩,
-  ⟨4, 10, 11, 11, 3, 3, 7, 4⟩,
-  ⟨12, 16, 10, 10, 3, 3, 7, 4⟩,
-  ⟨11, 16, 11, 11, 3, 3, 6, 7⟩,
-  ⟨19, 21, 9, 9, 3, 3, 7, 4⟩,
-  ⟨22, 23, 9, 9, 3, 3, 6, 6⟩,
-  ⟨17, 23, 10, 10, 3, 3, 7, 6⟩,
-  ⟨24, 29, 9, 10, 3, 3, 7, 7⟩,
-  ⟨17, 20, 11, 11, 3, 3, 2, 98⟩,
-  ⟨4, 13, 12, 13, 3, 4, 7, 7⟩
+  ⟨18, 25, 10, 10, 2, 2, 6, 7⟩,
+  ⟨12, 17, 10, 10, 3, 3, 7, 4⟩,
+  ⟨18, 25, 10, 10, 3, 3, 6, 7⟩,
+  ⟨5, 20, 11, 11, 1, 1, 7, 5⟩,
+  ⟨5, 19, 11, 11, 2, 2, 7, 5⟩,
+  ⟨20, 20, 11, 11, 2, 2, 2, 94⟩,
+  ⟨4, 12, 11, 11, 3, 3, 7, 4⟩,
+  ⟨13, 20, 11, 11, 3, 3, 6, 8⟩,
+  ⟨6, 13, 12, 12, 1, 1, 2, 75⟩,
+  ⟨5, 13, 12, 12, 2, 2, 6, 8⟩,
+  ⟨5, 13, 12, 12, 3, 3, 6, 8⟩,
+  ⟨4, 13, 12, 12, 4, 4, 6, 8⟩,
+  ⟨5, 5, 13, 13, 3, 3, 2, 94⟩,
+  ⟨5, 5, 13, 13, 4, 4, 2, 94⟩
 ]
 
-private theorem p30npGood2bTiles_ok_c0 : ((p30npGood2bTiles.drop 0).take 8).all checkP30npGood2bTile = true := by decide +kernel
-private theorem p30npGood2bTiles_ok_c8 : ((p30npGood2bTiles.drop 8).take 8).all checkP30npGood2bTile = true := by decide +kernel
-private theorem p30npGood2bTiles_ok_c16 : ((p30npGood2bTiles.drop 16).take 8).all checkP30npGood2bTile = true := by decide +kernel
-private theorem p30npGood2bTiles_ok_c24 : ((p30npGood2bTiles.drop 24).take 8).all checkP30npGood2bTile = true := by decide +kernel
 theorem p30npGood2bTiles_ok : p30npGood2bTiles.all checkP30npGood2bTile = true := by
-  have h0 : (p30npGood2bTiles.drop 0).all checkP30npGood2bTile = true := by
-    rw [← List.take_append_drop 8 (p30npGood2bTiles.drop 0), List.all_append, p30npGood2bTiles_ok_c0, Bool.true_and, List.drop_drop, show 8 + 0 = 8 by rfl]
-    rw [← List.take_append_drop 8 (p30npGood2bTiles.drop 8), List.all_append, p30npGood2bTiles_ok_c8, Bool.true_and, List.drop_drop, show 8 + 8 = 16 by rfl]
-    rw [← List.take_append_drop 8 (p30npGood2bTiles.drop 16), List.all_append, p30npGood2bTiles_ok_c16, Bool.true_and, List.drop_drop, show 8 + 16 = 24 by rfl]
-    rw [← List.take_append_drop 8 (p30npGood2bTiles.drop 24), List.all_append, p30npGood2bTiles_ok_c24, Bool.true_and]
-    decide +kernel
-  simpa using h0
-
+  decide +kernel
 
 theorem pr0Good2bTiles_cover :
     (List.range 7).all (fun j0 =>

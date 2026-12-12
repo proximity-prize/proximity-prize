@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.JetShadow
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bRoute
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCertCover24k
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24
@@ -201,7 +202,9 @@ theorem branch1_kill_of_minW24k_shift1 {k ι : Type*} [Field k] [CharP k K1.p]
     (T : Finset ι) (P : ι → Ideal (MvPolynomial (Fin 4) k))
     (hP : ∀ i ∈ T, (P i).IsPrime) (hht : ∀ i ∈ T, (P i).height ≤ 2)
     (hmin : ∀ g : MvPolynomial (Fin 4) k, g ≠ 0 → (∀ i ∈ T, g ∈ P i) →
-      535 ≤ linWeight 1 5 9 (shape4 g)) :
+      535 ≤ linWeight 1 5 9 (shape4 g))
+    (hc : Koala6977.Shadow.Regular (fun r => Module.finrank k
+      ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r))) :
     ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) <
       NEED_SHIFT1_6976 := by
@@ -220,12 +223,18 @@ theorem branch1_kill_of_minW24k_shift1 {k ι : Type*} [Field k] [CharP k K1.p]
       (fun g hg hg0 => hmin g hg0 (fun i hi => Ideal.mem_iInf.mp (Ideal.mem_iInf.mp hg i) hi))
       hq0 hqmem.2
     omega
-  have hchk := branch1_kill_535
-  unfold checkBranch1Kill24kV4 at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hsum3 := checkBranch1Kill24kLoopF_antitone_le f hanti hcap 1500 3 0 (by omega) hchk.1
-  rw [zero_add] at hsum3
-  have hlt3 : ∑ r ∈ Finset.Icc 3 maxOrder24000, f r < NEED_EFF_SHIFT1 := hsum3.trans_lt hchk.2
+  -- The minimum weight forces the profile to vanish at 526. Use its
+  -- curvature on [0,766] to charge all preceding layers.
+  have hz : f 526 ≤ 0 := (hcap 526 (by decide)).trans (by decide +kernel)
+  have hzero : f 0 ≤ S4_24000 :=
+    (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
+  have hlt3 : ∑ r ∈ Finset.Icc 3 maxOrder24000, f r < NEED_EFF_SHIFT1 := by
+    refine Koala6977.Shadow.chain_sound (u := f) hc (fun {_ _} h => hanti _ _ h) hzero
+      (xs := [(526, 0)]) ?_ (by decide +kernel) maxOrder24000
+    intro p hp
+    simp only [List.mem_singleton] at hp
+    subst p
+    exact hz
   have h1 : f 1 ≤ S4_24000 := (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
   have h2 : f 2 ≤ S4_24000 := (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
   have hsp : Finset.Icc 1 maxOrder24000 = insert 1 (insert 2 (Finset.Icc 3 maxOrder24000)) := by
@@ -484,7 +493,10 @@ theorem subcase2b_nonpers_cap_24k_mixed
                   g0_box g hg_irr hg_t1 hg_tlt hg_mem hbox hjb ht1' h3t f₁ f₂ hf₁ hf₂ hrel
             have hM24k : capW24k ctx.CW * CAP_UNIT ≤ ctx.M :=
               (Nat.mul_le_mul_right _ (min_le_left _ _)).trans hM
-            have hlt_lay := subcase2b_kill_nonpers_24k_6976 ctx hbent_sub ht1 hnotpers hM24k
+            have hc := Koala6977.JetShadow.regularJets
+              (fun zJet hZ => (hgood zJet (hT'2_sub hZ)).hZ_prime)
+              (fun zJet hZ => (hgood zJet (hT'2_sub hZ)).hZ_ht) hP2_all
+            have hlt_lay := subcase2b_kill_nonpers_24k_6976 ctx hc hbent_sub ht1 hnotpers hM24k
               (Nat.sub_le maxOrder24000 1)
             have hge_lay := hlayers24k_mono_subset hT'2_sub (fun ZP => ZP.comap genToGeo) hP2_full hlayers_T2
             exact absurd hlt_lay (not_lt.mpr hge_lay)
@@ -1003,7 +1015,7 @@ theorem subcase2b_global_pool_bound_24k_caseA
           · exact hgmem ZP hZP
         have := hno g hg0 hmemT; omega
       have hlt := branch1_kill_of_minW24k_shift1 T2 (fun ZP => ZP.comap genToGeo) hP2
-        (fun ZP hZ => (hht2 ZP hZ).le) hmin
+        (fun ZP hZ => (hht2 ZP hZ).le) hmin (Koala6977.JetShadow.regularJets (fun z h => (hgood z h).hZ_prime)             (fun z h => (hgood z h).hZ_ht) hP2)
       omega
     rw [hsum_eq]
     have hcap := subcase2b_nonpers_cap_24k_mixed hm T1 Γ₁ (by simp [T1]) (by simp [T1])
@@ -1040,22 +1052,19 @@ theorem subcase2b_global_pool_bound_24k_caseA
             (∀ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), q ∈ P i) →
             535 ≤ linWeight 1 5 9 (shape4 q) :=
           hgood_cap 535 (by decide) le_rfl h534_lt
-        have hht_good : ∀ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), (P i).height ≤ 2 := fun i hi => by
-          rcases Finset.mem_disjSum.mp (Finset.filter_subset _ _ hi) with ⟨_, h0, _⟩ | ⟨ZP, hZP, rfl⟩
+        -- Membership on the entire pool implies membership on its filter.
+        have hpool : ∀ q : GenJets, q ≠ 0 → (∀ z ∈ T2, q ∈ z.comap genToGeo) →
+            535 ≤ linWeight 1 5 9 (shape4 q) := by
+          intro q hq hall
+          apply hmin535 q hq
+          intro i hi
+          rcases Finset.mem_disjSum.mp (Finset.filter_subset _ _ hi) with ⟨_, h0, _⟩ | ⟨z, hz, rfl⟩
           · simp [T1] at h0
-          · exact (hht2 ZP hZP).le
-        have hlt := branch1_kill_of_minW24k_shift1 (T.filter fun i => ∀ R ∈ badR, R ∉ P i) P
-          (fun i hi => hP i (Finset.filter_subset _ _ hi)) hht_good hmin535
-        have hge : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
-            Module.finrank GenericField ↥(jetSubmodule24000 GenericField ⊓
-              symPowSubmodule (T.filter fun i => ∀ R ∈ badR, R ∉ P i) P
-                (fun i hi => hP i (Finset.filter_subset _ _ hi)) r) := by
-          refine hlayers_T2.trans (Finset.sum_le_sum fun r _ => ?_)
-          have : Module.Finite GenericField (jetSubmodule24000 GenericField) := jetSubmodule24000_finite
-          refine Submodule.finrank_mono (inf_le_inf_left _ fun q hq i hi => ?_)
-          rcases Finset.mem_disjSum.mp (Finset.filter_subset _ _ hi) with ⟨_, h0, _⟩ | ⟨ZP, hZP, rfl⟩
-          · simp [T1] at h0
-          · exact hq ZP hZP
+          · exact hall z hz
+        have hlt := branch1_kill_of_minW24k_shift1 T2 (fun z => z.comap genToGeo) hP2
+          (fun z h => (hht2 z h).le) hpool
+          (Koala6977.JetShadow.regularJets (fun z h => (hgood z h).hZ_prime)
+            (fun z h => (hgood z h).hZ_ht) hP2)
         omega
     have hbent_T : ∀ (T' : Finset (GenJets ⊕ Ideal GeoJets)), T' ⊆ T →
         ∀ (g0_box : Shape) (g : GenJets),
@@ -1299,7 +1308,7 @@ theorem subcase2b_global_pool_bound_24k_caseB
             rw [Finset.sum_disjSum]; simp [T1e, Γe]
           rw [heq] at hcap; omega
         have hlt := branch1_kill_of_minW24k_shift1 T2 (fun ZP => ZP.comap genToGeo) hP2
-          (fun ZP hZ => (hht2 ZP hZ).le) hmin535
+          (fun ZP hZ => (hht2 ZP hZ).le) hmin535 (Koala6977.JetShadow.regularJets (fun z h => (hgood z h).hZ_prime)             (fun z h => (hgood z h).hZ_ht) hP2)
         omega)
     simpa only [List.not_mem_nil, IsEmpty.forall_iff, implies_true, Finset.filter_true,
       List.map_nil, List.sum_nil, add_zero] using h0
@@ -1334,6 +1343,10 @@ theorem subcase2b_global_pool_bound_24k_caseB
             (T2.filter fun ZP => ∀ R ∈ badR2, R ∉ ZP.comap genToGeo) (fun ZP => ZP.comap genToGeo)
             (fun ZP hZ => hP2 ZP (Finset.filter_subset _ _ hZ))
             (fun ZP hZ => (hht2 ZP (Finset.filter_subset _ _ hZ)).le) hmin535
+            (Koala6977.JetShadow.regularJets
+              (fun z h => (hgood z (Finset.filter_subset _ _ h)).hZ_prime)
+              (fun z h => (hgood z (Finset.filter_subset _ _ h)).hZ_ht)
+              (fun z h => hP2 z (Finset.filter_subset _ _ h)))
           have hge := hlayers24k_mono_subset
             (Finset.filter_subset (fun ZP => ∀ R ∈ badR2, R ∉ ZP.comap genToGeo) T2)
             (fun ZP => ZP.comap genToGeo) hP2 hlayers_T2
