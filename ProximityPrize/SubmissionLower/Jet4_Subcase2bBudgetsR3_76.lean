@@ -17,9 +17,28 @@ open Koala6978.Jet4.Subcase2bAncAuxDefs (row3R3Cost)
 open Koala6978.Jet4.Row4Bank24000_6976 (layerNeed24000_6976)
 open Koala6978.Jet4.Subcase2bPers24BDefs (maxPersistentB24B)
 
-abbrev need24K22_76 : ℕ := 682660395086093179
+abbrev need24K22_76 : ℕ := 657399913130404252
 
 theorem need24K22_76_eq : layerNeed24000_6976 - 22 * 1911342284634230 = need24K22_76 := by decide
+
+-- The surcharge applies to each complete block of 81 units of weight.
+-- A list of total weight at most 503 pays at most six surcharges.
+def r3Price77 (w : ℕ) : ℕ :=
+  1180000000000 * w + 15125000000000 * (w / 81)
+
+theorem r3Price77_mono {w w' : ℕ} (h : w ≤ w') : r3Price77 w ≤ r3Price77 w' := by
+  unfold r3Price77
+  omega
+
+theorem r3Price77_sum {α : Type _} (l : List α) (w : α → ℕ) :
+    (l.map fun a => r3Price77 (w a)).sum ≤ r3Price77 (l.map w).sum := by
+  induction l with
+  | nil => simp [r3Price77]
+  | cons a l ih =>
+    simp only [List.map_cons, List.sum_cons]
+    refine Nat.le_trans (Nat.add_le_add_left ih (r3Price77 (w a))) ?_
+    unfold r3Price77
+    omega
 
 def checkRungR3Leaf76 (tb0 tb1 tj0 tj1 t0 tt1 mode bk M we : ℕ) : Bool :=
   if mode == 0 then
@@ -27,7 +46,7 @@ def checkRungR3Leaf76 (tb0 tb1 tj0 tj1 t0 tt1 mode bk M we : ℕ) : Bool :=
   else if mode == 2 then
     decide (bk = 2 ∧ 1 ≤ M ∧ 1 ≤ we) &&
     checkFactorFailBox4Weff 32160 13920 4320 tb0 tj0 t0 1911342284634230 need24K22_76 M we &&
-    decide (rungZeroAncLeafCost tb1 tj1 tt1 2 2 M we (32160, 13920, 0) 2 ≤ 1180000000000 * (tb0 + 7 * tj0))
+    decide (rungZeroAncLeafCost tb1 tj1 tt1 2 2 M we (32160, 13920, 0) 2 ≤ r3Price77 (tb0 + 7 * tj0))
   else false
 
 def checkRungR3Tree76 (b0 b1 j0 j1 t0 t1 : ℕ) : RungNoAncTree → Bool
@@ -72,7 +91,7 @@ theorem checkRungR3Tree76_sound : ∀ (tree : RungNoAncTree) (b0 b1 j0 j1 t0 t1 
         checkFactorFailBox4Weff 32160 13920 4320 tb0 tj0 tt0 1911342284634230
           (layerNeed24000_6976 - 22 * 1911342284634230) M we = true ∧
         rungZeroAncLeafCost tb1 tj1 tt1 2 2 M we (32160, 13920, 0) 2 ≤
-          1180000000000 * (b + 7 * j))) := by
+          r3Price77 (b + 7 * j))) := by
   intro tree; induction tree with
   | empty =>
     intro b0 b1 j0 j1 t0 t1 b j t h hb0 hb1 hj0 hj1 ht0 ht1 h1 ht0p h3t hjt hw
@@ -103,7 +122,7 @@ theorem checkRungR3Tree76_sound : ∀ (tree : RungNoAncTree) (b0 b1 j0 j1 t0 t1 
         simp only [show (2 == 0) = false from rfl, beq_self_eq_true, ↓reduceIte, Bool.false_eq_true,
           Bool.and_eq_true, decide_eq_true_eq] at h
         rw [need24K22_76_eq]
-        exact Or.inr ⟨rfl, h.1.1.2.1, h.1.1.2.2, h.1.2, h.2.trans (Nat.mul_le_mul_left _ hw_le)⟩
+        exact Or.inr ⟨rfl, h.1.1.2.1, h.1.1.2.2, h.1.2, Nat.le_trans h.2 (r3Price77_mono hw_le)⟩
       · simp [beq_false_of_ne hm0, beq_false_of_ne hm2] at h
   | splitB mid lo hi ihlo ihhi =>
     intro b0 b1 j0 j1 t0 t1 b j t h hb0 hb1 hj0 hj1 ht0 ht1 h1 ht0p h3t hjt hw
@@ -139,7 +158,7 @@ private theorem treeR3_76_c1_ok :
   decide +kernel
 
 private def treeR3_76_c2 : RungNoAncTree :=
-  (.splitJ 4 (.splitB 35 (.leaf 0 2 1 1) (.leaf 2 2 1 35)) (.splitB 38 (.splitB 34 (.splitJ 5 (.leaf 2 2 1 19) (.leaf 2 2 1 38)) (.leaf 2 2 1 56)) (.leaf 2 2 1 80)))
+  (.splitJ 4 (.splitB 35 (.leaf 0 2 1 1) (.leaf 2 2 1 22)) (.splitB 38 (.splitB 34 (.splitJ 5 (.splitB 32 (.leaf 0 2 1 1) (.leaf 2 2 1 29)) (.leaf 2 2 1 24)) (.leaf 2 2 1 43)) (.leaf 2 2 1 67)))
 
 private theorem treeR3_76_c2_ok :
     checkRungR3Tree76 30 46 3 6 1 2 treeR3_76_c2 = true := by
@@ -157,14 +176,14 @@ private theorem treeR3_76_n3_ok :
   rw [treeR3_76_c1_ok, treeR3_76_c2_ok]; rfl
 
 private def treeR3_76_c4 : RungNoAncTree :=
-  (.splitB 23 (.leaf 0 2 1 1) (.splitJ 7 (.splitB 26 (.leaf 0 2 1 1) (.leaf 2 2 1 36)) (.leaf 2 2 1 39)))
+  (.splitB 23 (.leaf 0 2 1 1) (.splitJ 7 (.splitB 26 (.leaf 0 2 1 1) (.splitB 28 (.leaf 2 2 1 23) (.leaf 2 2 1 36))) (.splitB 26 (.leaf 2 2 1 26) (.leaf 2 2 1 43))))
 
 private theorem treeR3_76_c4_ok :
     checkRungR3Tree76 12 29 7 8 1 3 treeR3_76_c4 = true := by
   decide +kernel
 
 private def treeR3_76_c5 : RungNoAncTree :=
-  (.splitB 20 (.splitB 16 (.splitJ 9 (.leaf 0 2 1 1) (.leaf 2 2 1 34)) (.splitJ 9 (.leaf 2 2 1 27) (.leaf 2 2 1 53))) (.leaf 2 2 1 46))
+  (.splitB 20 (.splitB 16 (.splitJ 9 (.leaf 0 2 1 1) (.splitB 14 (.leaf 2 2 1 21) (.leaf 2 2 1 33))) (.splitJ 9 (.splitB 18 (.leaf 0 2 1 1) (.leaf 2 2 1 24)) (.leaf 2 2 1 40))) (.leaf 2 2 1 33))
 
 private theorem treeR3_76_c5_ok :
     checkRungR3Tree76 12 29 9 10 1 3 treeR3_76_c5 = true := by
@@ -182,7 +201,7 @@ private theorem treeR3_76_n6_ok :
   rw [treeR3_76_c4_ok, treeR3_76_c5_ok]; rfl
 
 private def treeR3_76_c7 : RungNoAncTree :=
-  (.leaf 2 2 1 55)
+  (.splitJ 8 (.leaf 2 2 1 42) (.leaf 2 2 1 75))
 
 private theorem treeR3_76_c7_ok :
     checkRungR3Tree76 30 46 7 10 1 3 treeR3_76_c7 = true := by
@@ -211,7 +230,7 @@ private theorem treeR3_76_n9_ok :
   rw [treeR3_76_n3_ok, treeR3_76_n8_ok]; rfl
 
 private def treeR3_76_c10 : RungNoAncTree :=
-  (.splitJ 6 (.leaf 2 2 1 103) (.leaf 2 2 1 135))
+  (.splitJ 6 (.leaf 2 2 1 90) (.leaf 2 2 1 122))
 
 private theorem treeR3_76_c10_ok :
     checkRungR3Tree76 47 80 3 10 1 3 treeR3_76_c10 = true := by
@@ -229,7 +248,7 @@ private theorem treeR3_76_n11_ok :
   rw [treeR3_76_n9_ok, treeR3_76_c10_ok]; rfl
 
 private def treeR3_76_c12 : RungNoAncTree :=
-  (.leaf 2 2 1 204)
+  (.leaf 2 2 1 191)
 
 private theorem treeR3_76_c12_ok :
     checkRungR3Tree76 81 148 3 10 1 3 treeR3_76_c12 = true := by
@@ -247,7 +266,7 @@ private theorem treeR3_76_n13_ok :
   rw [treeR3_76_n11_ok, treeR3_76_c12_ok]; rfl
 
 private def treeR3_76_c14 : RungNoAncTree :=
-  (.leaf 2 2 3 212)
+  (.leaf 2 2 2 252)
 
 private theorem treeR3_76_c14_ok :
     checkRungR3Tree76 149 285 3 10 1 3 treeR3_76_c14 = true := by
@@ -265,7 +284,7 @@ private theorem treeR3_76_n15_ok :
   rw [treeR3_76_n13_ok, treeR3_76_c14_ok]; rfl
 
 private def treeR3_76_c16 : RungNoAncTree :=
-  (.leaf 2 2 4 309)
+  (.leaf 2 2 3 299)
 
 private theorem treeR3_76_c16_ok :
     checkRungR3Tree76 286 559 3 10 1 3 treeR3_76_c16 = true := by
@@ -294,14 +313,14 @@ private theorem treeR3_76_n18_ok :
   rw [treeR3_76_c0_ok, treeR3_76_n17_ok]; rfl
 
 private def treeR3_76_c19 : RungNoAncTree :=
-  (.splitJ 15 (.splitB 18 (.splitJ 13 (.splitJ 12 (.splitB 11 (.leaf 2 2 1 35) (.leaf 2 2 1 60)) (.leaf 2 2 1 85)) (.leaf 2 2 1 104)) (.leaf 2 2 1 82)) (.leaf 2 2 1 135))
+  (.splitJ 15 (.splitB 18 (.splitJ 13 (.splitJ 12 (.splitB 11 (.splitJ 11 (.leaf 2 2 1 22) (.leaf 2 2 1 48)) (.leaf 2 2 1 47)) (.leaf 2 2 1 72)) (.leaf 2 2 1 91)) (.leaf 2 2 1 69)) (.leaf 2 2 1 121))
 
 private theorem treeR3_76_c19_ok :
     checkRungR3Tree76 3 33 11 19 1 6 treeR3_76_c19 = true := by
   decide +kernel
 
 private def treeR3_76_c20 : RungNoAncTree :=
-  (.splitJ 15 (.leaf 2 2 1 129) (.leaf 2 2 1 178))
+  (.splitJ 15 (.leaf 2 2 1 116) (.leaf 2 2 1 165))
 
 private theorem treeR3_76_c20_ok :
     checkRungR3Tree76 34 63 11 19 1 6 treeR3_76_c20 = true := by
@@ -319,7 +338,7 @@ private theorem treeR3_76_n21_ok :
   rw [treeR3_76_c19_ok, treeR3_76_c20_ok]; rfl
 
 private def treeR3_76_c22 : RungNoAncTree :=
-  (.splitB 34 (.leaf 2 2 1 179) (.leaf 2 2 1 207))
+  (.splitB 34 (.leaf 2 2 1 166) (.leaf 2 2 1 194))
 
 private theorem treeR3_76_c22_ok :
     checkRungR3Tree76 1 63 20 28 1 9 treeR3_76_c22 = true := by
@@ -337,7 +356,7 @@ private theorem treeR3_76_n23_ok :
   rw [treeR3_76_n21_ok, treeR3_76_c22_ok]; rfl
 
 private def treeR3_76_c24 : RungNoAncTree :=
-  (.splitJ 19 (.splitB 95 (.leaf 2 2 1 201) (.leaf 2 2 2 203)) (.splitB 95 (.leaf 2 2 2 178) (.leaf 2 2 2 236)))
+  (.splitJ 19 (.splitB 95 (.leaf 2 2 1 187) (.leaf 2 2 1 230)) (.splitB 95 (.leaf 2 2 1 221) (.leaf 2 2 2 220)))
 
 private theorem treeR3_76_c24_ok :
     checkRungR3Tree76 64 126 11 28 1 9 treeR3_76_c24 = true := by
@@ -355,14 +374,14 @@ private theorem treeR3_76_n25_ok :
   rw [treeR3_76_n23_ok, treeR3_76_c24_ok]; rfl
 
 private def treeR3_76_c26 : RungNoAncTree :=
-  (.splitB 67 (.splitB 38 (.leaf 2 2 2 181) (.leaf 2 2 2 212)) (.splitB 97 (.leaf 2 2 2 239) (.leaf 2 2 3 210)))
+  (.splitB 67 (.splitB 38 (.leaf 2 2 1 222) (.leaf 2 2 2 195)) (.splitB 97 (.leaf 2 2 2 223) (.leaf 2 2 2 248)))
 
 private theorem treeR3_76_c26_ok :
     checkRungR3Tree76 7 126 29 37 1 15 treeR3_76_c26 = true := by
   decide +kernel
 
 private def treeR3_76_c27 : RungNoAncTree :=
-  (.splitB 69 (.leaf 2 2 2 246) (.splitJ 42 (.leaf 2 2 3 226) (.leaf 2 2 3 250)))
+  (.splitB 69 (.leaf 2 2 2 230) (.splitJ 42 (.leaf 2 2 2 256) (.leaf 2 2 2 267)))
 
 private theorem treeR3_76_c27_ok :
     checkRungR3Tree76 7 126 38 46 1 15 treeR3_76_c27 = true := by
@@ -391,21 +410,21 @@ private theorem treeR3_76_n29_ok :
   rw [treeR3_76_n25_ok, treeR3_76_n28_ok]; rfl
 
 private def treeR3_76_c30 : RungNoAncTree :=
-  (.splitB 189 (.splitJ 19 (.leaf 2 2 3 184) (.leaf 2 2 3 222)) (.splitJ 19 (.leaf 2 2 4 236) (.leaf 2 2 4 255)))
+  (.splitB 189 (.splitJ 19 (.leaf 2 2 2 240) (.leaf 2 2 2 254)) (.splitJ 19 (.leaf 2 2 3 266) (.leaf 2 2 3 274)))
 
 private theorem treeR3_76_c30_ok :
     checkRungR3Tree76 127 252 11 28 1 15 treeR3_76_c30 = true := by
   decide +kernel
 
 private def treeR3_76_c31 : RungNoAncTree :=
-  (.splitJ 37 (.splitB 158 (.leaf 2 2 3 250) (.leaf 2 2 4 235)) (.splitB 158 (.splitJ 42 (.leaf 2 2 4 223) (.leaf 2 2 4 242)) (.splitJ 42 (.leaf 2 2 4 258) (.leaf 2 2 4 269))))
+  (.splitJ 37 (.splitB 158 (.leaf 2 2 2 267) (.leaf 2 2 3 263)) (.splitB 158 (.splitJ 42 (.leaf 2 2 3 255) (.leaf 2 2 3 265)) (.splitJ 42 (.leaf 2 2 3 275) (.leaf 2 2 3 280))))
 
 private theorem treeR3_76_c31_ok :
     checkRungR3Tree76 127 189 29 46 1 15 treeR3_76_c31 = true := by
   decide +kernel
 
 private def treeR3_76_c32 : RungNoAncTree :=
-  (.splitJ 37 (.splitB 221 (.leaf 2 2 4 270) (.leaf 2 2 4 292)) (.splitB 221 (.splitJ 42 (.leaf 2 2 4 282) (.leaf 2 2 4 288)) (.splitJ 42 (.leaf 2 2 4 299) (.leaf 2 2 4 303))))
+  (.splitJ 37 (.splitB 221 (.leaf 2 2 3 281) (.leaf 2 2 3 293)) (.splitB 221 (.splitJ 42 (.leaf 2 2 3 288) (.leaf 2 2 3 291)) (.splitJ 42 (.leaf 2 2 4 284) (.leaf 2 2 4 287))))
 
 private theorem treeR3_76_c32_ok :
     checkRungR3Tree76 190 252 29 46 1 15 treeR3_76_c32 = true := by
@@ -445,28 +464,28 @@ private theorem treeR3_76_n35_ok :
   rw [treeR3_76_n29_ok, treeR3_76_n34_ok]; rfl
 
 private def treeR3_76_c36 : RungNoAncTree :=
-  (.splitB 73 (.leaf 2 2 3 238) (.splitB 103 (.leaf 2 2 3 266) (.splitJ 51 (.leaf 2 2 4 238) (.leaf 2 2 4 256))))
+  (.splitB 73 (.leaf 2 2 2 261) (.splitB 103 (.leaf 2 2 3 249) (.splitJ 51 (.leaf 2 2 3 263) (.leaf 2 2 3 273))))
 
 private theorem treeR3_76_c36_ok :
     checkRungR3Tree76 13 132 47 55 1 21 treeR3_76_c36 = true := by
   decide +kernel
 
 private def treeR3_76_c37 : RungNoAncTree :=
-  (.leaf 2 2 3 274)
+  (.leaf 2 2 3 258)
 
 private theorem treeR3_76_c37_ok :
     checkRungR3Tree76 18 75 56 64 1 21 treeR3_76_c37 = true := by
   decide +kernel
 
 private def treeR3_76_c38 : RungNoAncTree :=
-  (.splitB 104 (.leaf 2 2 4 256) (.splitJ 58 (.leaf 2 2 4 269) (.leaf 2 2 4 276)))
+  (.splitB 104 (.leaf 2 2 3 273) (.splitJ 58 (.leaf 2 2 3 280) (.leaf 2 2 3 284)))
 
 private theorem treeR3_76_c38_ok :
     checkRungR3Tree76 76 132 56 60 1 21 treeR3_76_c38 = true := by
   decide +kernel
 
 private def treeR3_76_c39 : RungNoAncTree :=
-  (.splitB 104 (.leaf 2 2 4 272) (.splitB 118 (.leaf 2 2 4 281) (.splitJ 62 (.leaf 2 2 4 285) (.splitT 11 (.leaf 2 2 4 289) (.splitB 125 (.leaf 2 2 4 289) (.leaf 2 2 4 291))))))
+  (.splitB 104 (.leaf 2 2 3 282) (.splitB 118 (.leaf 2 2 3 287) (.splitJ 62 (.leaf 2 2 3 289) (.splitT 11 (.leaf 2 2 4 273) (.splitB 125 (.leaf 2 2 4 273) (.leaf 2 2 4 275))))))
 
 private theorem treeR3_76_c39_ok :
     checkRungR3Tree76 76 132 61 64 1 21 treeR3_76_c39 = true := by
@@ -506,28 +525,28 @@ private theorem treeR3_76_n42_ok :
   rw [treeR3_76_c36_ok, treeR3_76_n41_ok]; rfl
 
 private def treeR3_76_c43 : RungNoAncTree :=
-  (.splitJ 51 (.leaf 2 2 3 290) (.splitB 147 (.leaf 2 2 4 272) (.leaf 2 2 3 301)))
+  (.splitJ 51 (.leaf 2 2 3 275) (.splitB 147 (.leaf 2 2 3 282) (.leaf 2 2 3 286)))
 
 private theorem treeR3_76_c43_ok :
     checkRungR3Tree76 133 162 47 55 1 18 treeR3_76_c43 = true := by
   decide +kernel
 
 private def treeR3_76_c44 : RungNoAncTree :=
-  (.splitB 177 (.leaf 2 2 4 279) (.splitJ 49 (.leaf 2 2 4 287) (.leaf 2 2 4 291)))
+  (.splitB 177 (.leaf 2 2 3 286) (.splitJ 49 (.leaf 2 2 3 290) (.leaf 2 2 4 275)))
 
 private theorem treeR3_76_c44_ok :
     checkRungR3Tree76 163 192 47 51 1 18 treeR3_76_c44 = true := by
   decide +kernel
 
 private def treeR3_76_c45 : RungNoAncTree :=
-  (.splitJ 53 (.leaf 2 2 4 287) (.leaf 2 2 4 290))
+  (.splitJ 53 (.leaf 2 2 3 290) (.leaf 2 2 3 292))
 
 private theorem treeR3_76_c45_ok :
     checkRungR3Tree76 163 177 52 55 1 18 treeR3_76_c45 = true := by
   decide +kernel
 
 private def treeR3_76_c46 : RungNoAncTree :=
-  (.splitJ 53 (.leaf 2 2 4 293) (.splitT 9 (.leaf 2 2 4 296) (.splitB 185 (.leaf 2 2 4 296) (.splitT 14 (.leaf 2 2 4 298) (.splitJ 54 (.leaf 2 2 4 298) (.leaf 2 2 4 299))))))
+  (.splitJ 53 (.leaf 2 2 4 277) (.splitT 9 (.leaf 2 2 4 280) (.splitB 185 (.leaf 2 2 4 280) (.splitT 14 (.leaf 2 2 4 283) (.splitJ 54 (.leaf 2 2 4 283) (.leaf 2 2 4 284))))))
 
 private theorem treeR3_76_c46_ok :
     checkRungR3Tree76 178 192 52 55 1 18 treeR3_76_c46 = true := by
@@ -567,14 +586,14 @@ private theorem treeR3_76_n49_ok :
   rw [treeR3_76_c43_ok, treeR3_76_n48_ok]; rfl
 
 private def treeR3_76_c50 : RungNoAncTree :=
-  (.splitJ 57 (.leaf 2 2 4 281) (.leaf 2 2 4 284))
+  (.splitJ 57 (.leaf 2 2 3 287) (.leaf 2 2 3 289))
 
 private theorem treeR3_76_c50_ok :
     checkRungR3Tree76 133 146 56 59 1 19 treeR3_76_c50 = true := by
   decide +kernel
 
 private def treeR3_76_c51 : RungNoAncTree :=
-  (.splitJ 57 (.leaf 2 2 4 286) (.splitT 10 (.leaf 2 2 4 289) (.splitB 153 (.leaf 2 2 4 289) (.splitT 15 (.leaf 2 2 4 292) (.splitJ 58 (.leaf 2 2 4 292) (.leaf 2 2 4 293))))))
+  (.splitJ 57 (.leaf 2 2 3 290) (.splitT 10 (.leaf 2 2 4 273) (.splitB 153 (.leaf 2 2 4 273) (.splitT 15 (.leaf 2 2 4 276) (.splitJ 58 (.leaf 2 2 4 276) (.leaf 2 2 4 277))))))
 
 private theorem treeR3_76_c51_ok :
     checkRungR3Tree76 147 160 56 59 1 19 treeR3_76_c51 = true := by
@@ -592,14 +611,14 @@ private theorem treeR3_76_n52_ok :
   rw [treeR3_76_c50_ok, treeR3_76_c51_ok]; rfl
 
 private def treeR3_76_c53 : RungNoAncTree :=
-  (.splitT 10 (.leaf 2 2 4 288) (.splitB 139 (.leaf 2 2 4 288) (.leaf 2 2 4 290)))
+  (.splitT 10 (.leaf 2 2 4 272) (.splitB 139 (.leaf 2 2 3 291) (.leaf 2 2 4 274)))
 
 private theorem treeR3_76_c53_ok :
     checkRungR3Tree76 133 146 60 61 1 21 treeR3_76_c53 = true := by
   decide +kernel
 
 private def treeR3_76_c54 : RungNoAncTree :=
-  (.splitT 11 (.splitB 139 (.leaf 2 2 4 292) (.leaf 2 2 4 293)) (.splitB 139 (.splitT 16 (.leaf 2 2 4 292) (.splitJ 62 (.leaf 2 2 4 292) (.leaf 2 2 4 293))) (.leaf 2 2 4 293)))
+  (.splitT 11 (.splitB 139 (.leaf 2 2 4 276) (.leaf 2 2 4 278)) (.splitB 139 (.splitT 16 (.leaf 2 2 4 276) (.splitJ 62 (.leaf 2 2 4 276) (.leaf 2 2 4 277))) (.leaf 2 2 4 278)))
 
 private theorem treeR3_76_c54_ok :
     checkRungR3Tree76 133 146 62 63 1 21 treeR3_76_c54 = true := by
@@ -617,21 +636,21 @@ private theorem treeR3_76_n55_ok :
   rw [treeR3_76_c53_ok, treeR3_76_c54_ok]; rfl
 
 private def treeR3_76_c56 : RungNoAncTree :=
-  (.splitB 153 (.leaf 2 2 4 292) (.leaf 2 2 4 295))
+  (.splitB 153 (.leaf 2 2 4 277) (.leaf 2 2 4 279))
 
 private theorem treeR3_76_c56_ok :
     checkRungR3Tree76 147 160 60 61 1 10 treeR3_76_c56 = true := by
   decide +kernel
 
 private def treeR3_76_c57 : RungNoAncTree :=
-  (.splitT 15 (.splitJ 60 (.leaf 2 2 4 292) (.leaf 2 2 4 294)) (.splitJ 60 (.leaf 2 2 4 292) (.leaf 2 2 4 294)))
+  (.splitT 15 (.splitJ 60 (.leaf 2 2 4 277) (.leaf 2 2 4 278)) (.splitJ 60 (.leaf 2 2 4 277) (.leaf 2 2 4 278)))
 
 private theorem treeR3_76_c57_ok :
     checkRungR3Tree76 147 153 60 61 11 20 treeR3_76_c57 = true := by
   decide +kernel
 
 private def treeR3_76_c58 : RungNoAncTree :=
-  (.splitT 15 (.leaf 2 2 4 295) (.splitB 157 (.leaf 2 2 4 295) (.leaf 2 2 4 296)))
+  (.splitT 15 (.leaf 2 2 4 279) (.splitB 157 (.leaf 2 2 4 279) (.leaf 2 2 4 280)))
 
 private theorem treeR3_76_c58_ok :
     checkRungR3Tree76 154 160 60 61 11 20 treeR3_76_c58 = true := by
@@ -682,28 +701,28 @@ private theorem treeR3_76_n62_ok :
   rw [treeR3_76_n52_ok, treeR3_76_n61_ok]; rfl
 
 private def treeR3_76_c63 : RungNoAncTree :=
-  (.splitT 10 (.leaf 2 2 4 292) (.splitB 167 (.leaf 2 2 4 292) (.splitT 15 (.leaf 2 2 4 294) (.splitJ 56 (.leaf 2 2 4 294) (.leaf 2 2 4 296)))))
+  (.splitT 10 (.leaf 2 2 4 276) (.splitB 167 (.leaf 2 2 4 276) (.splitT 15 (.leaf 2 2 4 278) (.splitJ 56 (.leaf 2 2 4 278) (.leaf 2 2 4 280)))))
 
 private theorem treeR3_76_c63_ok :
     checkRungR3Tree76 161 174 56 57 1 19 treeR3_76_c63 = true := by
   decide +kernel
 
 private def treeR3_76_c64 : RungNoAncTree :=
-  (.splitB 167 (.leaf 2 2 4 294) (.leaf 2 2 4 297))
+  (.splitB 167 (.leaf 2 2 4 279) (.leaf 2 2 4 281))
 
 private theorem treeR3_76_c64_ok :
     checkRungR3Tree76 161 174 58 59 1 10 treeR3_76_c64 = true := by
   decide +kernel
 
 private def treeR3_76_c65 : RungNoAncTree :=
-  (.splitT 15 (.splitJ 58 (.leaf 2 2 4 294) (.leaf 2 2 4 296)) (.splitJ 58 (.leaf 2 2 4 294) (.splitB 164 (.leaf 2 2 4 296) (.leaf 2 2 4 297))))
+  (.splitT 15 (.splitJ 58 (.leaf 2 2 4 279) (.leaf 2 2 4 280)) (.splitJ 58 (.leaf 2 2 4 279) (.splitB 164 (.leaf 2 2 4 280) (.leaf 2 2 4 281))))
 
 private theorem treeR3_76_c65_ok :
     checkRungR3Tree76 161 167 58 59 11 19 treeR3_76_c65 = true := by
   decide +kernel
 
 private def treeR3_76_c66 : RungNoAncTree :=
-  (.splitT 15 (.leaf 2 2 4 297) (.splitB 171 (.leaf 2 2 4 297) (.leaf 2 2 4 298)))
+  (.splitT 15 (.leaf 2 2 4 281) (.splitB 171 (.leaf 2 2 4 281) (.leaf 2 2 4 282)))
 
 private theorem treeR3_76_c66_ok :
     checkRungR3Tree76 168 174 58 59 11 19 treeR3_76_c66 = true := by
@@ -743,14 +762,14 @@ private theorem treeR3_76_n69_ok :
   rw [treeR3_76_c63_ok, treeR3_76_n68_ok]; rfl
 
 private def treeR3_76_c70 : RungNoAncTree :=
-  (.splitB 181 (.leaf 2 2 4 297) (.leaf 2 2 4 299))
+  (.splitB 181 (.leaf 2 2 4 281) (.leaf 2 2 4 284))
 
 private theorem treeR3_76_c70_ok :
     checkRungR3Tree76 175 188 56 57 1 10 treeR3_76_c70 = true := by
   decide +kernel
 
 private def treeR3_76_c71 : RungNoAncTree :=
-  (.splitB 181 (.splitT 15 (.splitJ 56 (.leaf 2 2 4 297) (.leaf 2 2 4 298)) (.splitJ 56 (.leaf 2 2 4 297) (.splitB 178 (.leaf 2 2 4 298) (.leaf 2 2 4 299)))) (.leaf 2 2 4 299))
+  (.splitB 181 (.splitT 15 (.splitJ 56 (.leaf 2 2 4 281) (.leaf 2 2 4 282)) (.splitJ 56 (.leaf 2 2 4 281) (.splitB 178 (.leaf 2 2 4 282) (.leaf 2 2 4 284)))) (.leaf 2 2 4 284))
 
 private theorem treeR3_76_c71_ok :
     checkRungR3Tree76 175 188 56 57 11 19 treeR3_76_c71 = true := by
@@ -801,21 +820,21 @@ private theorem treeR3_76_n75_ok :
   rw [treeR3_76_n49_ok, treeR3_76_n74_ok]; rfl
 
 private def treeR3_76_c76 : RungNoAncTree :=
-  (.splitB 207 (.splitJ 49 (.leaf 2 2 4 294) (.leaf 2 2 4 297)) (.splitJ 49 (.leaf 2 2 4 300) (.leaf 2 2 4 303)))
+  (.splitB 207 (.splitJ 49 (.leaf 2 2 4 278) (.leaf 2 2 4 281)) (.splitJ 49 (.leaf 2 2 4 285) (.leaf 2 2 4 287)))
 
 private theorem treeR3_76_c76_ok :
     checkRungR3Tree76 193 222 47 51 1 18 treeR3_76_c76 = true := by
   decide +kernel
 
 private def treeR3_76_c77 : RungNoAncTree :=
-  (.splitJ 53 (.leaf 2 2 4 299) (.splitT 9 (.leaf 2 2 4 301) (.splitB 197 (.splitT 14 (.leaf 2 2 4 301) (.splitJ 54 (.leaf 2 2 4 301) (.leaf 2 2 4 302))) (.leaf 2 2 4 302))))
+  (.splitJ 53 (.leaf 2 2 4 284) (.splitT 9 (.leaf 2 2 4 285) (.splitB 197 (.splitT 14 (.leaf 2 2 4 285) (.splitJ 54 (.leaf 2 2 4 285) (.leaf 2 2 4 286))) (.leaf 2 2 4 287))))
 
 private theorem treeR3_76_c77_ok :
     checkRungR3Tree76 193 204 52 55 1 18 treeR3_76_c77 = true := by
   decide +kernel
 
 private def treeR3_76_c78 : RungNoAncTree :=
-  (.splitT 9 (.leaf 2 2 4 303) (.splitB 210 (.leaf 2 2 4 303) (.leaf 2 2 4 305)))
+  (.splitT 9 (.leaf 2 2 4 288) (.splitB 210 (.leaf 2 2 4 288) (.leaf 2 2 4 290)))
 
 private theorem treeR3_76_c78_ok :
     checkRungR3Tree76 205 216 52 55 1 18 treeR3_76_c78 = true := by
@@ -844,7 +863,7 @@ private theorem treeR3_76_n80_ok :
   rw [treeR3_76_c76_ok, treeR3_76_n79_ok]; rfl
 
 private def treeR3_76_c81 : RungNoAncTree :=
-  (.splitJ 49 (.splitB 237 (.leaf 2 2 4 306) (.leaf 2 2 4 310)) (.leaf 2 2 4 308))
+  (.splitJ 49 (.splitB 237 (.leaf 2 2 4 290) (.leaf 2 2 4 295)) (.leaf 2 2 4 292))
 
 private theorem treeR3_76_c81_ok :
     checkRungR3Tree76 223 251 47 55 1 18 treeR3_76_c81 = true := by
@@ -884,21 +903,21 @@ private theorem treeR3_76_n84_ok :
   rw [treeR3_76_n42_ok, treeR3_76_n83_ok]; rfl
 
 private def treeR3_76_c85 : RungNoAncTree :=
-  (.splitJ 69 (.leaf 2 2 4 266) (.leaf 2 2 4 280))
+  (.splitJ 69 (.leaf 2 2 3 279) (.leaf 2 2 3 286))
 
 private theorem treeR3_76_c85_ok :
     checkRungR3Tree76 21 73 65 73 1 24 treeR3_76_c85 = true := by
   decide +kernel
 
 private def treeR3_76_c86 : RungNoAncTree :=
-  (.splitJ 68 (.leaf 2 2 4 281) (.splitT 12 (.leaf 2 2 4 289) (.splitB 85 (.leaf 2 2 4 289) (.leaf 2 2 4 292))))
+  (.splitJ 68 (.leaf 2 2 3 287) (.splitT 12 (.leaf 2 2 4 273) (.splitB 85 (.leaf 2 2 3 291) (.leaf 2 2 4 276))))
 
 private theorem treeR3_76_c86_ok :
     checkRungR3Tree76 74 99 65 72 1 24 treeR3_76_c86 = true := by
   decide +kernel
 
 private def treeR3_76_c87 : RungNoAncTree :=
-  (.splitB 112 (.splitT 11 (.leaf 2 2 4 288) (.splitJ 66 (.leaf 2 2 4 288) (.leaf 2 2 4 291))) (.splitT 11 (.leaf 2 2 4 291) (.splitB 119 (.leaf 2 2 4 291) (.leaf 2 2 4 293))))
+  (.splitB 112 (.splitT 11 (.leaf 2 2 3 291) (.splitJ 66 (.leaf 2 2 3 291) (.leaf 2 2 4 275))) (.splitT 11 (.leaf 2 2 4 275) (.splitB 119 (.leaf 2 2 4 275) (.leaf 2 2 4 277))))
 
 private theorem treeR3_76_c87_ok :
     checkRungR3Tree76 100 125 65 72 1 24 treeR3_76_c87 = true := by
@@ -927,7 +946,7 @@ private theorem treeR3_76_n89_ok :
   rw [treeR3_76_c85_ok, treeR3_76_n88_ok]; rfl
 
 private def treeR3_76_c90 : RungNoAncTree :=
-  (.splitJ 77 (.leaf 2 2 4 289) (.leaf 2 2 4 296))
+  (.splitJ 77 (.leaf 2 2 3 291) (.leaf 2 2 4 280))
 
 private theorem treeR3_76_c90_ok :
     checkRungR3Tree76 19 125 74 81 1 27 treeR3_76_c90 = true := by
@@ -967,21 +986,21 @@ private theorem treeR3_76_n93_ok :
   rw [treeR3_76_n35_ok, treeR3_76_n92_ok]; rfl
 
 private def treeR3_76_c94 : RungNoAncTree :=
-  (.splitB 315 (.leaf 2 2 4 298) (.leaf 2 2 4 318))
+  (.splitB 315 (.leaf 2 2 3 295) (.leaf 2 2 4 304))
 
 private theorem treeR3_76_c94_ok :
     checkRungR3Tree76 253 378 11 28 1 15 treeR3_76_c94 = true := by
   decide +kernel
 
 private def treeR3_76_c95 : RungNoAncTree :=
-  (.splitJ 37 (.splitB 284 (.leaf 2 2 4 306) (.leaf 2 2 4 316)) (.splitB 283 (.splitJ 42 (.leaf 2 2 4 310) (.splitB 266 (.leaf 2 2 4 312) (.leaf 2 2 4 316))) (.leaf 2 2 4 318)))
+  (.splitJ 37 (.splitB 284 (.leaf 2 2 4 291) (.leaf 2 2 4 301)) (.splitB 283 (.splitJ 42 (.leaf 2 2 4 296) (.splitB 266 (.leaf 2 2 4 298) (.leaf 2 2 4 301))) (.leaf 2 2 4 304)))
 
 private theorem treeR3_76_c95_ok :
     checkRungR3Tree76 253 315 29 46 1 15 treeR3_76_c95 = true := by
   decide +kernel
 
 private def treeR3_76_c96 : RungNoAncTree :=
-  (.splitB 346 (.leaf 2 2 4 321) (.leaf 2 2 4 325))
+  (.splitB 346 (.leaf 2 2 4 308) (.leaf 2 2 5 306))
 
 private theorem treeR3_76_c96_ok :
     checkRungR3Tree76 316 377 29 46 1 15 treeR3_76_c96 = true := by
@@ -1010,7 +1029,7 @@ private theorem treeR3_76_n98_ok :
   rw [treeR3_76_c94_ok, treeR3_76_n97_ok]; rfl
 
 private def treeR3_76_c99 : RungNoAncTree :=
-  (.splitB 441 (.leaf 2 2 4 325) (.leaf 2 2 4 329))
+  (.splitB 441 (.leaf 2 2 5 310) (.leaf 2 2 6 314))
 
 private theorem treeR3_76_c99_ok :
     checkRungR3Tree76 379 503 11 46 1 15 treeR3_76_c99 = true := by
@@ -1364,7 +1383,7 @@ theorem row3R3_tile_76 {b j : ℕ}
 
 theorem b500_we_24K1_76_ok :
     checkFactorFailBox4Weff 32160 13920 4320 500 3 1 1911342284634230
-      (layerNeed24000_6976 - 1 * 1911342284634230) 1 353 = true := by
+      (layerNeed24000_6976 - 1 * 1911342284634230) 1 340 = true := by
   decide +kernel
 
 end Koala6978.Jet4.Subcase2bBudgetsR3_76

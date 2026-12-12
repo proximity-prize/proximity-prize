@@ -563,15 +563,15 @@ private theorem bkk_4cut_gen_5D_bvp_core {w : K1.I → K1.K} {Γ : Finset K1.K} 
         ((le_sup_left.trans (Ideal.mem_minimalPrimesFinset.mp hSf.1).1.2) (Ideal.mem_map_of_mem oldEmbedding hq))
       have h0 : evalAlg5 (extend (s γ)) (oldEmbedding q) = 0 := (Finset.mem_filter.mp hγ).2 h1'
       rwa [evalAlg5_oldEmbedding_5d] at h0
-    let persistent : Finset I := Finset.univ.filter fun i => bvpPoly 133442 (g_of T.1.1) 133437 (K1.node i) (w i) ∈ T.2.2
+    let persistent : Finset I := Finset.univ.filter fun i => bvpPoly 133414 (g_of T.1.1) 133437 (K1.node i) (w i) ∈ T.2.2
     have hnc : K1_13_5.NodeCapacity w Δ s d_nat := by
       refine ⟨persistent, fun i hi γ hγ => ?_, fun i hi => ?_⟩
-      · have hmem : bvpPoly 133442 (g_of T.1.1) 133437 (K1.node i) (w i) ∈ T.2.2 := (Finset.mem_filter.mp hi).2
+      · have hmem : bvpPoly 133414 (g_of T.1.1) 133437 (K1.node i) (w i) ∈ T.2.2 := (Finset.mem_filter.mp hi).2
         have hγf := Finset.mem_filter.mp hγ
-        have h0 : evalAlg5 (extend (s γ)) (bvpPoly 133442 (g_of T.1.1) 133437 (K1.node i) (w i)) = 0 := hγf.2 hmem
+        have h0 : evalAlg5 (extend (s γ)) (bvpPoly 133414 (g_of T.1.1) 133437 (K1.node i) (w i)) = 0 := hγf.2 hmem
         exact (evalAlg5_bvpPoly_iff ((hm.degree γ hγf.1).trans_lt (by norm_num [Koala6978.Jet4.Descent.bankDegree6977]))
           (hgon γ hγf.1 (hZM_of γ hγ)).1 (hgon γ hγf.1 (hZM_of γ hγ)).2 (K1.node i) (w i)).mp h0
-      · have hnot : bvpPoly 133442 (g_of T.1.1) 133437 (K1.node i) (w i) ∉ T.2.2 := fun hm' =>
+      · have hnot : bvpPoly 133414 (g_of T.1.1) 133437 (K1.node i) (w i) ∉ T.2.2 := fun hm' =>
           hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i, hm'⟩)
         let U := (Δ.filter fun γ => (s γ).eval (K1.node i) = w i).image fun γ => jetPoint5Alg (extend (s γ))
         have hUcard : U.card = (Δ.filter fun γ => (s γ).eval (K1.node i) = w i).card :=
@@ -579,7 +579,7 @@ private theorem bkk_4cut_gen_5D_bvp_core {w : K1.I → K1.K} {Γ : Finset K1.K} 
             (fun γ hγ => (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1))
         have hpb := point_bound6_cut_5d (caps := ![c0, c1, c2, c3_out, c4B]) (hcoords_of c3_out c4B) hCp hCdim U
           (fun z hz => by obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz; exact (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).2)
-          (bvpPoly 133442 (g_of T.1.1) 133437 (K1.node i) (w i)) (bvpPoly_allowed3 hp_g hpt_g hg_p (by omega) _ _) hnot
+          (bvpPoly 133414 (g_of T.1.1) 133437 (K1.node i) (w i)) (bvpPoly_allowed3 hp_g hpt_g hg_p (by omega) _ _) hnot
           (fun z hz => by
             obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
             have hγf := Finset.mem_filter.mp hγ

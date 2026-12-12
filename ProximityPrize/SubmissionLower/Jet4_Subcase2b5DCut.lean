@@ -851,29 +851,29 @@ theorem bkk_4cut_gen_5D_enext_cov {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1
           Finset.card_image_of_injOn ((Koala6978.Jet4.Descent.jetPoint5Alg_injOn hm.to6978).mono
             ((hdem_sub C).trans (hhitT_sub _)))
         rw [← hUcard]
-        have hP_all : ∀ m ∈ (bvpPoly 133442 (g_of ZP.1) 133437 x a_val).support, Allowed3 c4E m :=
+        have hP_all : ∀ m ∈ (bvpPoly 133414 (g_of ZP.1) 133437 x a_val).support, Allowed3 c4E m :=
           bvpPoly_allowed3_c4E hp_g hpt_g hg_p (by omega) (by omega) x a_val
-        have hP_not : bvpPoly 133442 (g_of ZP.1) 133437 x a_val ∉ C.val := fun hmem => by
-          have h0 : evalAlg5 (extend (s δ)) (bvpPoly 133442 (g_of ZP.1) 133437 x a_val) = 0 := hhitT_le _ hδ hmem
+        have hP_not : bvpPoly 133414 (g_of ZP.1) 133437 x a_val ∉ C.val := fun hmem => by
+          have h0 : evalAlg5 (extend (s δ)) (bvpPoly 133414 (g_of ZP.1) 133437 x a_val) = 0 := hhitT_le _ hδ hmem
           have hδΓ := hhitT_sub _ hδ
           have hZM := hZM_of δ hδ
-          have hdeg : (s δ).natDegree < 133442 :=
+          have hdeg : (s δ).natDegree < 133414 :=
             (hm.degree δ hδΓ).trans_lt (by norm_num [Koala6978.Jet4.Descent.bankDegree6977])
           exact hδval ((evalAlg5_bvpPoly_iff hdeg (hgon δ hδΓ hZM).1 (hgon δ hδΓ hZM).2 x a_val).mp h0)
         exact point_bound6_cut_5d (caps := ![c0, c1, c2, c3_out, c4E]) (hcoords_of c3_out c4E) hCp hCdim U
           (fun z hz => by obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz; exact hhitT_le _ (hdem_sub C hγ))
-          (bvpPoly 133442 (g_of ZP.1) 133437 x a_val) hP_all hP_not
+          (bvpPoly 133414 (g_of ZP.1) 133437 x a_val) hP_all hP_not
           (fun z hz => by
             obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
             have hγH := hdem_sub C hγ
             have hγΓ := hhitT_sub _ hγH
             have hZM := hZM_of γ hγH
-            have hdeg : (s γ).natDegree < 133442 :=
+            have hdeg : (s γ).natDegree < 133414 :=
               (hm.degree γ hγΓ).trans_lt (by norm_num [Koala6978.Jet4.Descent.bankDegree6977])
             have hval : (s γ).eval x = a_val := by
               have hγ' : γ ∈ (hitT ⟨ZP, ⟨S, C.val⟩⟩).filter (fun γ => (s γ).eval x = a_val) := by rwa [← hdem_eq]
               exact (Finset.mem_filter.mp hγ').2
-            change evalAlg5 (extend (s γ)) (bvpPoly 133442 (g_of ZP.1) 133437 x a_val) = 0
+            change evalAlg5 (extend (s γ)) (bvpPoly 133414 (g_of ZP.1) 133437 x a_val) = 0
             exact (evalAlg5_bvpPoly_iff hdeg (hgon γ hγΓ hZM).1 (hgon γ hγΓ hZM).2 x a_val).mpr hval)
     have hle_nat : (∑ C ∈ M3, (hitT ⟨ZP, ⟨S, C⟩⟩).card) ≤ 2 * ∑ C ∈ M3ne.attach, (dem C).card := by
       rw [hsum_eq, ← hunion_eq, ← htot_eq]; exact hC_cap

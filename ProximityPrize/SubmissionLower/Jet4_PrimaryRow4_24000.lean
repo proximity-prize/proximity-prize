@@ -213,8 +213,8 @@ private theorem local_range_finite24000 (x y : Geom) :
     refine Submodule.sum_mem _ fun e he => ?_
     by_cases hx : e none < 24000
     · obtain ⟨hg, hj, ht, _⟩ := hR he
-      have hw := weight_le_add_mul_totalJetDegree 133441 e
-      change e.weight (differentialWeight 133441) ≤ e none + 133441 * e.weight jetDegreeWeight at hw
+      have hw := weight_le_add_mul_totalJetDegree 133413 e
+      change e.weight (differentialWeight 133413) ≤ e none + 133413 * e.weight jetDegreeWeight at hw
       have hOld : SourceEligible24000 e := ⟨hg, hj, ht, by omega⟩
       have hMono : monomial e (R.coeff e) ∈ SourceSpace24000 :=
         (MvPolynomial.monomial_mem_restrictSupport Geom).mpr (Or.inl hOld)
@@ -255,7 +255,7 @@ private theorem word_rank24000 (A D : ℕ) (hD : 3 < D) (w : I → K) :
       exact (sumConstant24000 (ι := I) rankCharge24000).trans
         (congrArg (fun n : ℕ => n * rankCharge24000) hc)
 
-def sourceRank24000 : ℕ := 32334135463354761003672
+def sourceRank24000 : ℕ := 32481588767095728445456
 
 def BankRow24000 (w : I → K) (T : ℕ) (P : Row 4) : Prop :=
   InBox (shape P) primaryBox24000 ∧ TrueWeightLE24000 bankDegree6977 P T ∧
@@ -276,10 +276,10 @@ theorem row4_24000_primary_rank_77 (w : I → K) :
   have hker : sourceRank24000 ≤ Module.finrank Geom (LinearMap.ker (wordMap24000 agreement6977 bankDegree6977 w)) := by
     have hr2 : Module.finrank Geom (LinearMap.range (wordMap24000 agreement6977 bankDegree6977 w)) ≤
         262144 * 12789760834014296335 := hr.trans (Nat.mul_le_mul_left 262144 hrc)
-    have hsum : sourceRank24000 + 262144 * 12789760834014296335 = 3385093199535198459445912 := by
+    have hsum : sourceRank24000 + 262144 * 12789760834014296335 = 3385240652838939426887696 := by
       unfold sourceRank24000; rfl
     have htot : Module.finrank Geom (LinearMap.range (wordMap24000 agreement6977 bankDegree6977 w)) +
-        Module.finrank Geom (LinearMap.ker (wordMap24000 agreement6977 bankDegree6977 w)) = 3385093199535198459445912 :=
+        Module.finrank Geom (LinearMap.ker (wordMap24000 agreement6977 bankDegree6977 w)) = 3385240652838939426887696 :=
       hdim.trans hcols
     have hle : Module.finrank Geom (LinearMap.range (wordMap24000 agreement6977 bankDegree6977 w)) + sourceRank24000 ≤
         Module.finrank Geom (LinearMap.range (wordMap24000 agreement6977 bankDegree6977 w)) +
@@ -988,19 +988,19 @@ theorem row4_24000_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Po
 
 /-! ### `h ≤ 2354` (`D = 133,425`) Export (`row4_24000_generic_layers_77_2354`) -/
 
-abbrev bankDegree6977_2354 : ℕ := 133425
+abbrev bankDegree6977_2354 : ℕ := 133413
 abbrev layerWidth24000_2354 : ℕ := agreement6977 - bankDegree6977_2354 + 3
-abbrev maxOrder24000_2354 : ℕ := 93251
-abbrev sourceRank24000_2354 : ℕ := 32916435683660004616120
-abbrev layerNeed24000_2354 : ℕ := 711860633297145429
+abbrev maxOrder24000_2354 : ℕ := 93283
+abbrev sourceRank24000_2354 : ℕ := 32481588767095728445456
+abbrev layerNeed24000_2354 : ℕ := 699449443392357312
 
 def BankRow24000_2354 (w : I → K) (T : ℕ) (P : Row 4) : Prop :=
   InBox (shape P) primaryBox24000 ∧ TrueWeightLE24000 bankDegree6977_2354 P T ∧
     JetsBounded24000 P ∧ Contact24000 w P
 
 private theorem finrank_source24000_6977_2354 :
-    Module.finrank Geom (Source24000 agreement6977 bankDegree6977_2354) = 3385675499755503703058360 := by
-  rw [exact_finrank24000 179662 133425 (by decide) (by decide) (by decide)]
+    Module.finrank Geom (Source24000 agreement6977 bankDegree6977_2354) = 3385240652838939426887696 := by
+  rw [exact_finrank24000 179643 133413 (by decide) (by decide) (by decide)]
 
 theorem row4_24000_primary_rank_77_2354 (w : I → K) :
     ∃ e : Fin sourceRank24000_2354 → Row 4, LinearIndependent Geom e ∧
@@ -1018,10 +1018,10 @@ theorem row4_24000_primary_rank_77_2354 (w : I → K) :
       Module.finrank Geom (LinearMap.ker (wordMap24000 agreement6977 bankDegree6977_2354 w)) := by
     have hr2 : Module.finrank Geom (LinearMap.range (wordMap24000 agreement6977 bankDegree6977_2354 w)) ≤
         262144 * 12789760834014296335 := hr.trans (Nat.mul_le_mul_left 262144 hrc)
-    have hsum : sourceRank24000_2354 + 262144 * 12789760834014296335 = 3385675499755503703058360 := by
+    have hsum : sourceRank24000_2354 + 262144 * 12789760834014296335 = 3385240652838939426887696 := by
       unfold sourceRank24000_2354; rfl
     have htot : Module.finrank Geom (LinearMap.range (wordMap24000 agreement6977 bankDegree6977_2354 w)) +
-        Module.finrank Geom (LinearMap.ker (wordMap24000 agreement6977 bankDegree6977_2354 w)) = 3385675499755503703058360 :=
+        Module.finrank Geom (LinearMap.ker (wordMap24000 agreement6977 bankDegree6977_2354 w)) = 3385240652838939426887696 :=
       hdim.trans hcols
     have hle : Module.finrank Geom (LinearMap.range (wordMap24000 agreement6977 bankDegree6977_2354 w)) +
         sourceRank24000_2354 ≤

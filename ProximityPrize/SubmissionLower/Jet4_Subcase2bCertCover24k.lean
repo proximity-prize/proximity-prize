@@ -142,6 +142,7 @@ private theorem allTilesFlat_ok :
 
 theorem subcase2b_nonpers_cap_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (ctx : Subcase2bCtx k ι)
+    (hc : Koala6977.Shadow.Regular (jetProfile ctx))
     (hbent_sub : ∀ (T' : Finset ι), T' ⊆ ctx.T → ∀ (g0_box : Shape) (g0 : MvPolynomial (Fin 4) k),
       Irreducible g0 → 1 ≤ (shape4 g0).t → (shape4 g0).t < K1.p →
       (∀ i ∈ T', g0 ∈ ctx.P i) → InBox (shape4 g0) g0_box →
@@ -155,7 +156,7 @@ theorem subcase2b_nonpers_cap_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [
     ∑ r ∈ Finset.Icc 3 maxOrder24000,
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) < NEED_EFF_SHIFT1 := by
   by_cases hkill : 535 ≤ ctx.CW
-  · exact branch1_kill_sound24kV4 ctx wSubTree24k_valid hkill branch1_kill_535
+  · exact branch1_kill_sound24kV4 ctx wSubTree24k_valid hkill hc branch1_kill_535
   · set b := (shape4 ctx.g0).b
     set j := (shape4 ctx.g0).j
     set t := (shape4 ctx.g0).t
@@ -186,10 +187,11 @@ theorem subcase2b_nonpers_cap_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [
     have hWlo_max : W_lo ≤ 554 := (min_le_right _ _).trans (by decide)
     have hgOwn := globalOwnW24k_valid ctx hbent_sub hWlo1 hWlo_le hWlo_max
     exact checkTileCert24kV4_sound ctx wSubTree24k_valid b2Tree24k_valid b2Tree24k_bounds
-      hblo hbhi hjlo hjhi htlo hthi hblo1 hjlo1 hgOwn hM htile_ok
+      hblo hbhi hjlo hjhi htlo hthi hblo1 hjlo1 hgOwn hM hc (by omega) htile_ok
 
 theorem subcase2b_kill_nonpers_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (ctx : Subcase2bCtx k ι)
+    (hc : Koala6977.Shadow.Regular (jetProfile ctx))
     (hbent_sub : ∀ (T' : Finset ι), T' ⊆ ctx.T → ∀ (g0_box : Shape) (g0 : MvPolynomial (Fin 4) k),
       Irreducible g0 → 1 ≤ (shape4 g0).t → (shape4 g0).t < K1.p →
       (∀ i ∈ T', g0 ∈ ctx.P i) → InBox (shape4 g0) g0_box →
@@ -204,6 +206,6 @@ theorem subcase2b_kill_nonpers_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] 
     ∑ r ∈ Finset.Icc 1 N,
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) <
       NEED_SHIFT1_6976 :=
-  sum_Icc1_le_of_sum_Icc1_lt_shift1 ctx hN (subcase2b_nonpers_cap_24k_6976 ctx hbent_sub ht1 hnotpers hM)
+  sum_Icc1_le_of_sum_Icc1_lt_shift1 ctx hN (subcase2b_nonpers_cap_24k_6976 ctx hc hbent_sub ht1 hnotpers hM)
 
 end Koala6978.Jet4.Subcase2bCertCover24k

@@ -5,6 +5,10 @@ import ProximityPrize.SubmissionLower.Z6969Pack0559
 import ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkDegrees
 import ProximityPrize.SubmissionLower.R6966ProofWordSurfacePrice
 import Mathlib.Algebra.MvPolynomial.Equiv
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 
 -- merged module Z6969Pack0575
@@ -31,8 +35,8 @@ open K1_14_2_2 (CutCover RowCaps)
 open K1_14_2_2_2_1 (jetDegree)
 open Far6969RescueGeometry (Model Family OnMark label_injective)
 open Research6966
-open Research6966.NonlinearMarkRows (Eqn evaluate)
-open Research6966.NonlinearMarkDegrees (cap)
+open _root_.Research6966.NonlinearMarkRows (Eqn evaluate)
+open _root_.Research6966.NonlinearMarkDegrees (cap)
 open Research6969
 open scoped Classical Differential
 attribute [local instance] Research6966.GenericPhysicalCentre.physical Research6966.GenericPhysicalCentre.seeds
@@ -103,14 +107,14 @@ theorem regular_cut_count {u₀ deleted} {M : Model u₀ deleted} {Γ T : Finset
     (caps : RowCaps G (graphShape a u))
     (roots : ∀ z∈T, jetAt G (M.label z) (F.scalar z) = 0)
     (good : ∀ z∈T, regular G (M.label z) (F.scalar z))
-    (dp : 0 < d) (gap : d < 179662) (deg : ∀ z∈T, (F.scalar z).natDegree ≤ d) :
+    (dp : 0 < d) (gap : d < 179643) (deg : ∀ z∈T, (F.scalar z).natDegree ≤ d) :
     (T.card : ℚ) ≤ ((u * C.cost 0 + (a-1) * C.cost 1 : ℕ) : ℚ) *
-      MarkedAdaptive.price 262144 d 179662 := by
+      MarkedAdaptive.price 262144 d 179643 := by
   have bcap : cap (fun _ => 1) u (numerator G) := by
     intro i
     rw [show numerator G = -G.coeff 0 from rfl, coeff_neg]
     exact Submodule.neg_mem _ (coefficient_cap caps 0 i)
-  have possible : 179662 ≤ Fintype.card I := by
+  have possible : 179643 ≤ Fintype.card I := by
     rw [IRSProfile.card_index]
     decide
   have tame : d < p := gap.trans (by decide)
@@ -195,7 +199,7 @@ private theorem ceil_up (q : ℚ) : q ≤ (q.ceil.toNat : ℚ) := by
 private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ) ≤ q) : a ≤ q.ceil.toNat := by
   exact_mod_cast bound.trans (ceil_up q)
 
-def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179662
+def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179643
 def seedRate (u : ℕ) : ℕ := (incidence * u).ceil.toNat + 4
 def ordRate (a : ℕ) : ℕ := (incidence * (a - 1 : ℕ) + mu).ceil.toNat + 4
 
@@ -584,7 +588,7 @@ private theorem ceil_up (q : ℚ) : q ≤ (q.ceil.toNat : ℚ) := by
 private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ) ≤ q) : a ≤ q.ceil.toNat := by
   exact_mod_cast bound.trans (ceil_up q)
 
-def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179662
+def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179643
 def seedRate (u : ℕ) : ℕ := (incidence * u).ceil.toNat + 4
 def ordRate (a : ℕ) : ℕ := (incidence * (a - 1 : ℕ) + mu).ceil.toNat + 4
 
@@ -629,7 +633,7 @@ theorem ordinate_count : (ordinateMarks R).card ≤ plan.initialCap 0 := by
   intro γ hγ δ hδ same
   exact F.distinct (mem_filter.mp hγ).1 (mem_filter.mp hδ).1 (scalar_atX_injective same)
 
-theorem rank_count (hi : M.overhead.toNat ≤ 2733) {τ scale : ℚ} (htau : 0 ≤ τ) (htau' : τ ≤ 1)
+theorem rank_count (hi : M.overhead.toNat ≤ 2753) {τ scale : ℚ} (htau : 0 ≤ τ) (htau' : τ ≤ 1)
     (small : rankB plan < p) :
     ((rankMarks R).card : ℚ) ≤ dotQ (rankWeight plan τ scale) (massQ R.initial.rankExit) +
       rankRound plan τ scale := by
@@ -725,7 +729,7 @@ def lossWeight (a u : ℕ) (i : ℕ) : Mass :=
 
 theorem curve_count {a u : ℕ} (ha : 2 ≤ a) (hu : 0 < u)
     (slope : G.natDegree = 1) (caps : RowCaps G (graphShape a u))
-    (hiM : M.overhead.toNat ≤ 2733)
+    (hiM : M.overhead.toNat ≤ 2753)
     (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
     {i : ℕ} (hi : i < B.steps) :
     ((regularCutMarks B i).card : ℚ) ≤ dotQ (lossWeight B a u i) (massQ (B.lost i)) := by
@@ -795,7 +799,7 @@ def charge (credit : Fin 4 → ℕ) : ℕ := ∑ k, credit k * mass B.final k
 
 theorem paid_count {a u : ℕ} (ha : 2 ≤ a) (hu : 0 < u)
     (prime : Prime G) (slope : G.natDegree = 1) (caps : RowCaps G (graphShape a u))
-    (small : (2*a-1)*u < p) (hiM : M.overhead.toNat ≤ 2733)
+    (small : (2*a-1)*u < p) (hiM : M.overhead.toNat ≤ 2753)
     (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
     {τ scale : ℚ} (htau : 0 ≤ τ) (htau' : τ ≤ 1) (rankSmall : rankB plan < p)
     (credit : Fin 4 → ℕ) (retained : ∀ k, (credit k : ℚ) ≤
@@ -894,7 +898,7 @@ structure Event (R : Run F Crt G plan) (survivors : Finset (Ideal Ambient))
 variable (R : Run F Crt G plan) {a u : ℕ}
 variable (ha : 2 ≤ a) (hu : 0 < u)
 variable (prime : Prime G) (slope : G.natDegree = 1) (caps : RowCaps G (graphShape a u))
-variable (small : (2*a-1)*u < p) (hi : M.overhead.toNat ≤ 2733)
+variable (small : (2*a-1)*u < p) (hi : M.overhead.toNat ≤ 2753)
 variable (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
 variable {τ scale : ℚ} (t0 : 0 ≤ τ) (t1 : τ ≤ 1) (rankSmall : rankB plan < p)
 variable {bound : ℕ} (credit : Fin 4 → ℕ)
@@ -1188,7 +1192,7 @@ theorem produce {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G rescue.primeShape)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179662 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179643 M.overhead.toNat 10-1)) G)
     (mainDegree : a ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
     (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw)
