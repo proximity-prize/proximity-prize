@@ -1265,15 +1265,16 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
       ∀ g : Row 4, toGeneric g ∈ W → toGeneric (separant g) ∉ W → Invariant g W →
         ∃ pq ∈ BadPairs_reg, intersectionIdeal pq.1 pq.2 ≤ W ∧
           (K1_13.TrueWeightLE pq.2 2000000000 ∨ toGen pq.2 ∈ (W.comap genToGeo) ^ 3))
-    (ht1 : 1 ≤ (shape F).t) (hF_pers : (shape F).j ≤ 10 ∧ (shape F).t ≤ 3 ∧
-      (shape F).b ≤ Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B (shape F).j)
-    (hndvd_Q230 : ¬ F ∣ Q_230) (hnot60 : ¬ IsKeptFactor B_24K60 (toGen F))
+    (ht1 : 1 ≤ (shape F).t) (hF_pers : ((shape F).j ≤ 10 ∧ (shape F).t ≤ 3 ∧
+      (shape F).b ≤ Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B (shape F).j) ∨
+      ((shape F).b = 4 ∧ (shape F).j = 11 ∧ (shape F).t = 3 ∧ ¬ IsKeptFactor B_8K30 (toGen F)))
+    (hndvd_Q230 : ¬ F ∣ Q_230) (hnot60 : IsKeptFactor B_8K30 (toGen F) → ¬ IsKeptFactor B_24K60 (toGen F))
     (hon : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0) :
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ (shape F).b * (shape F).b + (shape F).b * 32160 ∧
       (Γ_F \ Γ_keep).card ≤
-        (if IsKeptFactor B_8K30 (toGen F) then 1470000000000 else 1180000000000) *
+        (if IsKeptFactor B_8K30 (toGen F) then 1470000000000 else 1320000000000) *
           ((shape F).b + 7 * (shape F).j) ∧
       (S_keep : Set (Ideal GeoJets)).PairwiseDisjoint Γ₂ ∧
       Γ_keep = S_keep.biUnion Γ₂ ∧
@@ -1285,16 +1286,30 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
   have h3t : 3 * (shape F).t ≤ (shape F).j := by have := shape4_three_t_le_j (toGen F); rwa [hsh] at this
   have hjt : (shape F).j - (shape F).t ≤ 2 * (shape F).b := by
     have := shape4_j_le_two_b_add_t (toGen F); rw [hsh] at this; omega
-  have hc1 := List.all_eq_true.mp m0Good2bTiles_cover ((shape F).j - 3) (List.mem_range.mpr (by omega))
-  simp only [show (shape F).j - 3 + 3 = (shape F).j by omega] at hc1
-  have hc2 := List.all_eq_true.mp hc1 ((shape F).t - 1) (List.mem_range.mpr (by omega))
-  simp only [show (shape F).t - 1 + 1 = (shape F).t by omega] at hc2
-  have hc3 := List.all_eq_true.mp hc2 ((shape F).b - max 1 (((shape F).j - (shape F).t + 1) / 2)) (List.mem_range.mpr (by omega))
-  simp only [show max 1 (((shape F).j - (shape F).t + 1) / 2) + ((shape F).b - max 1 (((shape F).j - (shape F).t + 1) / 2)) = (shape F).b by omega] at hc3
-  obtain ⟨T, hTm, hTb⟩ := List.any_eq_true.mp hc3
-  unfold tileCovers at hTb; simp only [decide_eq_true_eq] at hTb
-  have hTok := List.all_eq_true.mp m0Good2bTiles_ok T hTm
-  unfold checkM0Good2bTile at hTok; simp only [Bool.and_eq_true, decide_eq_true_eq] at hTok
+  have hTex : ∃ T : Good2bTile,
+      (T.b0 ≤ (shape F).b ∧ (shape F).b ≤ T.b1 ∧ T.j0 ≤ (shape F).j ∧ (shape F).j ≤ T.j1 ∧ T.t0 ≤ (shape F).t ∧ (shape F).t ≤ T.t1) ∧
+      (((T.b1 ≤ 38 ∧ T.j1 ≤ 11 ∧ 1 ≤ T.t1 ∧ 3 * T.t1 ≤ T.j1) ∧
+        bvpGood2bCost T.b1 T.j1 T.t1 (10667, 4667, 0) 31 (32160, 13920, 0) 2 308 true false + m0SepExtra T.b1 T.j1 T.t1 ≤
+          1320000000000 * (T.b0 + 7 * T.j0)) ∧
+       (IsKeptFactor B_8K30 (toGen F) →
+        bvpGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) 61 (32160, 13920, 0) 2 308 true false + m0SepExtra T.b1 T.j1 T.t1 ≤
+          1470000000000 * (T.b0 + 7 * T.j0))) := by
+    rcases hF_pers with hpers | ⟨hb4, hj11, ht3, hnk30⟩
+    · have hc1 := List.all_eq_true.mp m0Good2bTiles_cover ((shape F).j - 3) (List.mem_range.mpr (by omega))
+      simp only [show (shape F).j - 3 + 3 = (shape F).j by omega] at hc1
+      have hc2 := List.all_eq_true.mp hc1 ((shape F).t - 1) (List.mem_range.mpr (by omega))
+      simp only [show (shape F).t - 1 + 1 = (shape F).t by omega] at hc2
+      have hc3 := List.all_eq_true.mp hc2 ((shape F).b - max 1 (((shape F).j - (shape F).t + 1) / 2)) (List.mem_range.mpr (by omega))
+      simp only [show max 1 (((shape F).j - (shape F).t + 1) / 2) + ((shape F).b - max 1 (((shape F).j - (shape F).t + 1) / 2)) = (shape F).b by omega] at hc3
+      obtain ⟨T, hTm, hTb⟩ := List.any_eq_true.mp hc3
+      unfold tileCovers at hTb; simp only [decide_eq_true_eq] at hTb
+      have hTok := List.all_eq_true.mp m0Good2bTiles_ok T hTm
+      unfold checkM0Good2bTile at hTok; simp only [Bool.and_eq_true, decide_eq_true_eq] at hTok
+      exact ⟨T, hTb, ⟨⟨hTok.1.1.1, by omega, hTok.1.1.2.2.1, hTok.1.1.2.2.2⟩,
+        hTok.1.2.trans (Nat.mul_le_mul_right _ (by decide))⟩, fun _ => hTok.2⟩
+    · exact ⟨⟨4, 4, 11, 11, 3, 3, 0, 0⟩, by simp [hb4, hj11, ht3],
+        ⟨⟨by decide, by decide, by decide, by decide⟩, m0_4_11_3_not30_ok⟩, fun hk => absurd hk hnk30⟩
+  obtain ⟨T, hTb, hTok⟩ := hTex
   have hK1p : 2000000000 < K1.p := by decide
   have hproper_sep : ¬ F ∣ separant F := not_dvd_separant_core hF ht1 (by omega)
   have hrel_sep := isRelPrime_toGeneric_core hF hproper_sep
@@ -1373,7 +1388,7 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
     exact Nat.add_le_add_left (Nat.add_le_add_right (Nat.add_le_add_right (Nat.le_add_right _ _) _) _) _
   by_cases hk30 : IsKeptFactor B_8K30 (toGen F)
   · rw [ite_eq_left hk30]
-    obtain ⟨Q₁, hprop₁, hQ₁b, hQ₁j, hQ₁ord⟩ := exists_cut_of_not_kept_bank B_24K60 hF_gen hnot60
+    obtain ⟨Q₁, hprop₁, hQ₁b, hQ₁j, hQ₁ord⟩ := exists_cut_of_not_kept_bank B_24K60 hF_gen (hnot60 hk30)
     rw [h60_box] at hQ₁b hQ₁j; dsimp only at hQ₁b hQ₁j; rw [h60_sh] at hQ₁ord
     have hrel₁ := isRelPrime_toGeneric_core hF hprop₁
     rcases hQ230_sep with hQ230_on | hsep_bp
@@ -1396,7 +1411,7 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
             exact hBad_Q230_reg W hWm.isPrime hht hk1 (hWm.le (Ideal.subset_span (Or.inl rfl))) hq hhit F
               (hWm.le (Ideal.subset_span (Or.inl rfl))) hsepW hinv)
           hFb_box ht1 (hTok.1.1.1.trans (by decide)) (hTok.1.1.2.1.trans (by decide)) hTok.1.1.2.2.1 hTok.1.1.2.2.2 hon
-      exact ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard.trans (hTok.2.trans (Nat.mul_le_mul_left _ (by omega))), hdisj, hcov, hSspec⟩
+      exact ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard.trans ((hTok.2 hk30).trans (Nat.mul_le_mul_left _ (by omega))), hdisj, hcov, hSspec⟩
     · obtain ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard, hdisj, hcov, hSspec⟩ :=
         g230_bvp_good2b_bound_76 hm hsub B_24K1 h1_box h1_sh
           (c1 := (32160, 13920, 0)) (l1 := 61) (deg_cont := 308) (extraSingCost := 0)
@@ -1424,7 +1439,7 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
       rw [Nat.add_zero] at hcard
       exact ⟨Γ_keep, S_keep, Γ₂, hksub, hSc,
         hcard.trans ((hcost_mono _ _ _ _ _).trans ((Nat.le_add_right _ _).trans
-          (hTok.2.trans (Nat.mul_le_mul_left _ (by omega))))), hdisj, hcov, hSspec⟩
+          ((hTok.2 hk30).trans (Nat.mul_le_mul_left _ (by omega))))), hdisj, hcov, hSspec⟩
   · rw [ite_eq_right hk30]
     obtain ⟨Q₁, hprop₁, hQ₁b, hQ₁j, hQ₁ord⟩ := exists_cut_of_not_kept_bank B_8K30 hF_gen hk30
     rw [h30_box] at hQ₁b hQ₁j; dsimp only at hQ₁b hQ₁j; rw [h30_sh] at hQ₁ord

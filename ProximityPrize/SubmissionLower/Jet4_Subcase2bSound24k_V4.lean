@@ -29,22 +29,79 @@ Locked constants:
 
 /-! ## Section 1: Locked `69.76` `shift = 1` Constants & `capW24k` -/
 
-def LAYER_NEED_6976 : ℕ := 724709925348046239
+def LAYER_NEED_6976 : ℕ := 699509680325258762
 def NEED_SHIFT1_6976 : ℕ := LAYER_NEED_6976 - symCount24000
-def NEED_EFF_SHIFT1 : ℕ := 718975898494143549
-def W_KILL_SHIFT1 : ℕ := 535
-def W_MAX_COVER_SHIFT1 : ℕ := 534
-def W_CAP_EFF_MAX : ℕ := 546
-def CAP_W24K_MAX : ℕ := 27356
+def NEED_EFF_SHIFT1 : ℕ := 693775653471356072
+def W_KILL_SHIFT1 : ℕ := 554
+def W_MAX_COVER_SHIFT1 : ℕ := 553
+def W_CAP_EFF_MAX : ℕ := 544
+def CAP_W24K_MAX : ℕ := 27344
 
-def capW24k (w : ℕ) : ℕ := min (capW8000 w) CAP_W24K_MAX
+def capW24k (w : ℕ) : ℕ :=
+  min (if 89 ≤ w ∧ w ≤ 98 then 2216 else if 99 ≤ w ∧ w ≤ 100 then 2292 else capW8000 w) CAP_W24K_MAX
 
-theorem capW24k_mono : Monotone capW24k := fun _ _ h =>
-  min_le_min_right _ (capW8000_mono h)
+def effWCap (w : ℕ) : ℕ :=
+  if 89 ≤ w ∧ w ≤ 98 then 88 else if 99 ≤ w ∧ w ≤ 100 then 90 else min w W_CAP_EFF_MAX
 
-theorem capW8000_le_capW24k_of_le_551 {w1 w2 : ℕ} (h1 : w1 ≤ W_CAP_EFF_MAX) (h2 : w1 ≤ w2) :
-    capW8000 w1 ≤ capW24k w2 :=
-  le_min (capW8000_mono h2) ((capW8000_mono h1).trans (by decide : capW8000 W_CAP_EFF_MAX ≤ CAP_W24K_MAX))
+theorem effWCap_le (w : ℕ) : effWCap w ≤ w := by
+  unfold effWCap; split_ifs <;> omega
+
+theorem effWCap_le_max (w : ℕ) : effWCap w ≤ W_CAP_EFF_MAX := by
+  unfold effWCap W_CAP_EFF_MAX; split_ifs <;> first | decide | exact min_le_right _ _
+
+theorem effWCap_pos {w : ℕ} (hw : 1 ≤ w) : 1 ≤ effWCap w := by
+  unfold effWCap W_CAP_EFF_MAX; split_ifs <;> first | decide | exact le_min hw (by decide)
+
+theorem capW8000_effWCap_eq (w : ℕ) : capW8000 (effWCap w) = capW24k w := by
+  unfold effWCap capW24k W_CAP_EFF_MAX CAP_W24K_MAX
+  split_ifs with h1 h2
+  · have h88 : capW8000 88 = 2216 := by decide
+    rw [h88]; decide
+  · have h90 : capW8000 90 = 2292 := by decide
+    rw [h90]; decide
+  · by_cases hw : w ≤ 544
+    · rw [min_eq_left hw]
+      have hle : capW8000 w ≤ 27344 := (capW8000_mono hw).trans (by decide)
+      exact (min_eq_left hle).symm
+    · rw [min_eq_right (by omega)]
+      have hge : 27344 ≤ capW8000 w := (by decide : 27344 ≤ capW8000 544).trans (capW8000_mono (by omega))
+      rw [min_eq_right hge]; decide
+
+theorem capW24k_le_capW8000 (w : ℕ) : capW24k w ≤ capW8000 w := by
+  rw [← capW8000_effWCap_eq]; exact capW8000_mono (effWCap_le w)
+
+theorem capW24k_le_max (w : ℕ) : capW24k w ≤ CAP_W24K_MAX := min_le_right _ _
+
+theorem effWCap_mono : Monotone effWCap := by
+  intro a b hab
+  unfold effWCap W_CAP_EFF_MAX
+  split_ifs <;> omega
+
+theorem capW24k_mono : Monotone capW24k := fun _ _ hab => by
+  rw [← capW8000_effWCap_eq, ← capW8000_effWCap_eq]
+  exact capW8000_mono (effWCap_mono hab)
+
+theorem capW8000_le_capW24k_of_effWCap {w1 w2 : ℕ} (h : w1 ≤ w2) :
+    capW8000 (effWCap w1) ≤ capW24k w2 := by
+  rw [capW8000_effWCap_eq]; exact capW24k_mono h
+
+private theorem capW24k_superadd_chk :
+    (List.range 543).all (fun i =>
+      let a := i + 11
+      (List.range (554 - a - 11)).all (fun j =>
+        let b := j + 11
+        decide (capW24k a + capW24k b ≤ capW24k (a + b)))) = true := by
+  decide +kernel
+
+theorem capW24k_superadd (a b : ℕ) (ha : 11 ≤ a) (hb : 11 ≤ b) (hab : a + b ≤ 553) :
+    capW24k a + capW24k b ≤ capW24k (a + b) := by
+  have h1 := List.all_eq_true.mp capW24k_superadd_chk (a - 11) (List.mem_range.mpr (by omega))
+  have h1' : (List.range (554 - a - 11)).all (fun j =>
+      let b := j + 11
+      decide (capW24k a + capW24k b ≤ capW24k (a + b))) = true := by
+    simpa only [show a - 11 + 11 = a by omega] using h1
+  have h2 := List.all_eq_true.mp h1' (b - 11) (List.mem_range.mpr (by omega))
+  simpa only [show b - 11 + 11 = b by omega, decide_eq_true_eq] using h2
 
 theorem sum_Icc1_lt_of_sum_Icc3_lt_shift1 {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (ctx : Subcase2bCtx k ι)
@@ -5434,7 +5491,7 @@ def checkTileCert24kV4 (unpack : List ℕ → List ℕ) (t34Top32 : ℕ → ℕ)
      tile.t_lo == 0 || tile.t_hi > 22 then false
   else
     let W_raw := tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo
-    let W_cap := nmin W_raw W_CAP_EFF_MAX
+    let W_cap := effWCap W_raw
     let W_hi := tile.b_hi + 5 * tile.j_hi + 9 * tile.t_hi
     let g0 := g0Box tile.b_hi tile.j_hi tile.t_hi
     let G := tile.gram
@@ -5950,7 +6007,7 @@ theorem checkTileCert24kV4_sound {k ι : Type*} [Field k] [CharP k K1.p] [Infini
     (hjlo : tile.j_lo ≤ (shape4 ctx.g0).j) (hjhi : (shape4 ctx.g0).j ≤ tile.j_hi)
     (htlo : tile.t_lo ≤ (shape4 ctx.g0).t) (hthi : (shape4 ctx.g0).t ≤ tile.t_hi)
     (hblo_pos : 1 ≤ tile.b_lo) (hjlo_pos : 1 ≤ tile.j_lo)
-    (hgOwn : GOwnRowValid24k ctx.T ctx.w ctx.vP (min (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo) W_CAP_EFF_MAX) gOwnRow)
+    (hgOwn : GOwnRowValid24k ctx.T ctx.w ctx.vP (effWCap (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo)) gOwnRow)
     (hM_cap : capW24k ctx.CW * CAP_UNIT ≤ ctx.M)
     (hchk : checkTileCert24kV4 unpack t34Top32 wSubF b2F b2Size gOwnRow tile = true) :
     ∑ r ∈ Finset.Icc 3 maxOrder24000,
@@ -5965,16 +6022,15 @@ theorem checkTileCert24kV4_sound {k ι : Type*} [Field k] [CharP k K1.p] [Infini
   have hthi22 : tile.t_hi ≤ 22 := by omega
   simp only [nmin_eq, baLinWeightsFast_eq] at hchk
   set W_raw := tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo
-  set W_lo := min W_raw W_CAP_EFF_MAX
+  set W_lo := effWCap W_raw
   set W_hi := tile.b_hi + 5 * tile.j_hi + 9 * tile.t_hi
   set g0B := g0Box tile.b_hi tile.j_hi tile.t_hi
-  have hWlo_pos : 1 ≤ W_lo := by dsimp [W_lo, W_raw, W_CAP_EFF_MAX]; omega
-  have hWlo_551 : W_lo ≤ W_CAP_EFF_MAX := min_le_right _ _
+  have hWlo_pos : 1 ≤ W_lo := effWCap_pos (by dsimp [W_raw]; omega)
   have hWraw_le : W_raw ≤ ctx.CW := by unfold Subcase2bCtx.CW linWeight; dsimp [W_raw]; omega
-  have hWlo_le : W_lo ≤ ctx.CW := (min_le_left _ _).trans hWraw_le
+  have hWlo_le : W_lo ≤ ctx.CW := (effWCap_le W_raw).trans hWraw_le
   have hWhi_ge : ctx.CW ≤ W_hi := by unfold Subcase2bCtx.CW linWeight; omega
   have hM : capW8000 W_lo * CAP_UNIT ≤ ctx.M :=
-    (Nat.mul_le_mul_right _ (capW8000_le_capW24k_of_le_551 hWlo_551 hWlo_le)).trans hM_cap
+    (Nat.mul_le_mul_right _ (capW8000_le_capW24k_of_effWCap hWraw_le)).trans hM_cap
   have hgram_ok : ¬ ((!(mkBAGram g0B).beq tile.gram) = true) := by
     intro h; rw [ite_eq_left h] at hchk; simp at hchk
   rw [ite_eq_right hgram_ok] at hchk

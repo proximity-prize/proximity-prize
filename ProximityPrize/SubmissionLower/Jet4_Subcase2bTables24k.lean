@@ -47,13 +47,13 @@ def pZ (r : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ := (r, 0, -1, -1, [])
 def pW (r n : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ := (r, n, -1, -1, [])
 
 def checkTileWrap24k (t : TileCert) : Bool :=
-  let W_lo := min (t.b_lo + 5 * t.j_lo + 9 * t.t_lo) W_CAP_EFF_MAX
+  let W_lo := effWCap (t.b_lo + 5 * t.j_lo + 9 * t.t_lo)
   Nat.ble 1 t.b_lo && Nat.ble 1 t.j_lo && Nat.ble 1 W_lo &&
   checkTileCert24kV4 id t34Top32_24k wSubTree24k b2Tree24k b2Size24k globalOwnW24k[W_lo - 1]! t
 
 def checkBp24k (tile : TileCert) (bp : ℕ × ℕ × ℤ × ℤ × List ℕ) : Bool :=
   let W_raw := tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo
-  let W_cap := nmin W_raw W_CAP_EFF_MAX
+  let W_cap := effWCap W_raw
   let g0 := g0Box tile.b_hi tile.j_hi tile.t_hi
   let G := tile.gram
   let MA_u := capW8000F W_cap
@@ -86,8 +86,8 @@ def checkBp24k (tile : TileCert) (bp : ℕ × ℕ × ℤ × ℤ × List ℕ) : B
 
 def checkTileHead24k (tile : TileCert) : Bool :=
   let W_raw := tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo
-  let W_lo := min W_raw W_CAP_EFF_MAX
-  let W_cap := nmin W_raw W_CAP_EFF_MAX
+  let W_lo := effWCap W_raw
+  let W_cap := effWCap W_raw
   let W_hi := tile.b_hi + 5 * tile.j_hi + 9 * tile.t_hi
   let g0 := g0Box tile.b_hi tile.j_hi tile.t_hi
   let G := tile.gram

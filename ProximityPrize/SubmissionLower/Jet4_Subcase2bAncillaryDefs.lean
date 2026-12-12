@@ -51,7 +51,7 @@ def w17Kill24K22With200Block_6976 (wr3 w200 r_max : ℕ) : ℕ :=
 
 def checkW17Kill24K22With200_6976 (m : ℕ) : Bool :=
   let w200 := 2 * m
-  let wr3 := 580 - 2 * m
+  let wr3 := 605 - 2 * m
   let r_max := 510
   decide (129600 < w17L24K22With200_6976 wr3 w200 (r_max + 1)) &&
   decide (w17Kill24K22With200Block_6976 wr3 w200 r_max < layerNeed24000_6976)

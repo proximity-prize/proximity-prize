@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Tree
+import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_24000_6976
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24_0
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24_1
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24_2
@@ -20,14 +21,15 @@ open Koala6978.Jet4.Subcase2bPers24Base Koala6978.Jet4.Subcase2bPers24Defs Koala
 open scoped Classical
 open Koala6978.Jet4.Subcase2bPers24_0 Koala6978.Jet4.Subcase2bPers24_1 Koala6978.Jet4.Subcase2bPers24_2 Koala6978.Jet4.Subcase2bPers24_3 Koala6978.Jet4.Subcase2bPers24_4 Koala6978.Jet4.Subcase2bPers24_5 Koala6978.Jet4.Subcase2bPers24_6 Koala6978.Jet4.Subcase2bPers24_7
 open Koala6978.Jet4.Row4Bank24000 (maxOrder24000 layerNeed24000 symCount24000)
+open Koala6978.Jet4.Row4Bank24000_6976 (layerNeed24000_6976)
 open Koala6978.Jet4.Case2C (maxPersistentB totalPrice78)
 open K1_13 (Shape InBox)
 
 export Koala6978.Jet4.Subcase2bPers24Base (S4_24000 B_MAX24000 J_MAX24000 T_MAX24000 PERS24_SB PERS24_SJ PERS24_PAD PERS24_VSTEP PERS24_NV PERS24_WSTEP PERS24_NW wSubPers24 wSubPers24Get jetSubmodule24000 jetSubmodule24000_finite jetSubmodule24000_finrank)
 
-abbrev PERS_TARGET_24 : ℕ := 27356
+abbrev PERS_TARGET_24 : ℕ := 27344
 abbrev PERS_W_KILL_24 : ℕ := 554
-abbrev NEED_EFF_PERS24 : ℕ := layerNeed24000 - 6 * symCount24000
+abbrev NEED_EFF_PERS24 : ℕ := layerNeed24000_6976 - 6 * symCount24000
 
 private def persTree_1 : PersTree := (PersTree.split 0 49 pt_1_0 (PersTree.split 0 59 pt_1_10 (PersTree.split 0 61 pt_1_110 (PersTree.split 0 64 pt_1_1110 (PersTree.split 0 71 pt_1_11110 (PersTree.split 0 89 pt_1_111110 (PersTree.split 0 13795 (PersTree.split 0 6942 pt_1_11111100 pt_1_11111101) pt_1_1111111)))))))
 private def persTree_2 : PersTree := pt_2_r
@@ -64,7 +66,7 @@ private def persTreeGet (mask : ℕ) : PersTree :=
   | 15 => persTree_15
   | _ => PersTree.leaf 0 0 0 0 0
 
-private theorem persTree_1_chk : checkOnePersTree2 27356 554 687981389684551932 1 persTree_1 = true := by
+private theorem persTree_1_chk : checkOnePersTree2 27344 554 688041626617453382 1 persTree_1 = true := by
   dsimp only [checkOnePersTree2, persTree_1]
   refine checkPersTree2_split_0 (by decide) (by decide) ?_ ?_
   ·
@@ -99,10 +101,10 @@ private theorem persTree_1_chk : checkOnePersTree2 27356 554 687981389684551932 
                   exact pt_1_11111101_chk
               ·
                 exact pt_1_1111111_chk
-private theorem persTree_2_chk : checkOnePersTree2 27356 554 687981389684551932 2 persTree_2 = true := by
+private theorem persTree_2_chk : checkOnePersTree2 27344 554 688041626617453382 2 persTree_2 = true := by
   dsimp only [checkOnePersTree2, persTree_2]
   exact pt_2_r_chk
-private theorem persTree_3_chk : checkOnePersTree2 27356 554 687981389684551932 3 persTree_3 = true := by
+private theorem persTree_3_chk : checkOnePersTree2 27344 554 688041626617453382 3 persTree_3 = true := by
   dsimp only [checkOnePersTree2, persTree_3]
   refine checkPersTree2_split_0 (by decide) (by decide) ?_ ?_
   ·
@@ -165,10 +167,10 @@ private theorem persTree_3_chk : checkOnePersTree2 27356 554 687981389684551932 
                   exact pt_3_11111101_chk
               ·
                 exact pt_3_1111111_chk
-private theorem persTree_4_chk : checkOnePersTree2 27356 554 687981389684551932 4 persTree_4 = true := by
+private theorem persTree_4_chk : checkOnePersTree2 27344 554 688041626617453382 4 persTree_4 = true := by
   dsimp only [checkOnePersTree2, persTree_4]
   exact pt_4_r_chk
-private theorem persTree_5_chk : checkOnePersTree2 27356 554 687981389684551932 5 persTree_5 = true := by
+private theorem persTree_5_chk : checkOnePersTree2 27344 554 688041626617453382 5 persTree_5 = true := by
   dsimp only [checkOnePersTree2, persTree_5]
   refine checkPersTree2_split_0 (by decide) (by decide) ?_ ?_
   ·
@@ -203,14 +205,14 @@ private theorem persTree_5_chk : checkOnePersTree2 27356 554 687981389684551932 
                   exact pt_5_11111110_chk
                 ·
                   exact pt_5_11111111_chk
-private theorem persTree_6_chk : checkOnePersTree2 27356 554 687981389684551932 6 persTree_6 = true := by
+private theorem persTree_6_chk : checkOnePersTree2 27344 554 688041626617453382 6 persTree_6 = true := by
   dsimp only [checkOnePersTree2, persTree_6]
   refine checkPersTree2_split_1 (by decide) (by decide) ?_ ?_
   ·
     exact pt_6_0_chk
   ·
     exact pt_6_1_chk
-private theorem persTree_7_chk : checkOnePersTree2 27356 554 687981389684551932 7 persTree_7 = true := by
+private theorem persTree_7_chk : checkOnePersTree2 27344 554 688041626617453382 7 persTree_7 = true := by
   dsimp only [checkOnePersTree2, persTree_7]
   refine checkPersTree2_split_0 (by decide) (by decide) ?_ ?_
   ·
@@ -273,10 +275,10 @@ private theorem persTree_7_chk : checkOnePersTree2 27356 554 687981389684551932 
                     exact pt_7_111111101_chk
                 ·
                   exact pt_7_11111111_chk
-private theorem persTree_8_chk : checkOnePersTree2 27356 554 687981389684551932 8 persTree_8 = true := by
+private theorem persTree_8_chk : checkOnePersTree2 27344 554 688041626617453382 8 persTree_8 = true := by
   dsimp only [checkOnePersTree2, persTree_8]
   exact pt_8_r_chk
-private theorem persTree_9_chk : checkOnePersTree2 27356 554 687981389684551932 9 persTree_9 = true := by
+private theorem persTree_9_chk : checkOnePersTree2 27344 554 688041626617453382 9 persTree_9 = true := by
   dsimp only [checkOnePersTree2, persTree_9]
   refine checkPersTree2_split_0 (by decide) (by decide) ?_ ?_
   ·
@@ -343,7 +345,7 @@ private theorem persTree_9_chk : checkOnePersTree2 27356 554 687981389684551932 
                     exact pt_9_111111101_chk
                 ·
                   exact pt_9_11111111_chk
-private theorem persTree_10_chk : checkOnePersTree2 27356 554 687981389684551932 10 persTree_10 = true := by
+private theorem persTree_10_chk : checkOnePersTree2 27344 554 688041626617453382 10 persTree_10 = true := by
   dsimp only [checkOnePersTree2, persTree_10]
   refine checkPersTree2_split_3 (by decide) (by decide) ?_ ?_
   ·
@@ -358,7 +360,7 @@ private theorem persTree_10_chk : checkOnePersTree2 27356 554 687981389684551932
         exact pt_10_101_chk
     ·
       exact pt_10_11_chk
-private theorem persTree_11_chk : checkOnePersTree2 27356 554 687981389684551932 11 persTree_11 = true := by
+private theorem persTree_11_chk : checkOnePersTree2 27344 554 688041626617453382 11 persTree_11 = true := by
   dsimp only [checkOnePersTree2, persTree_11]
   refine checkPersTree2_split_0 (by decide) (by decide) ?_ ?_
   ·
@@ -457,10 +459,10 @@ private theorem persTree_11_chk : checkOnePersTree2 27356 554 687981389684551932
                     exact pt_11_111111101_chk
                 ·
                   exact pt_11_11111111_chk
-private theorem persTree_12_chk : checkOnePersTree2 27356 554 687981389684551932 12 persTree_12 = true := by
+private theorem persTree_12_chk : checkOnePersTree2 27344 554 688041626617453382 12 persTree_12 = true := by
   dsimp only [checkOnePersTree2, persTree_12]
   exact pt_12_r_chk
-private theorem persTree_13_chk : checkOnePersTree2 27356 554 687981389684551932 13 persTree_13 = true := by
+private theorem persTree_13_chk : checkOnePersTree2 27344 554 688041626617453382 13 persTree_13 = true := by
   dsimp only [checkOnePersTree2, persTree_13]
   refine checkPersTree2_split_0 (by decide) (by decide) ?_ ?_
   ·
@@ -515,7 +517,7 @@ private theorem persTree_13_chk : checkOnePersTree2 27356 554 687981389684551932
                     exact pt_13_111111101_chk
                 ·
                   exact pt_13_11111111_chk
-private theorem persTree_14_chk : checkOnePersTree2 27356 554 687981389684551932 14 persTree_14 = true := by
+private theorem persTree_14_chk : checkOnePersTree2 27344 554 688041626617453382 14 persTree_14 = true := by
   dsimp only [checkOnePersTree2, persTree_14]
   refine checkPersTree2_split_3 (by decide) (by decide) ?_ ?_
   ·
@@ -534,7 +536,7 @@ private theorem persTree_14_chk : checkOnePersTree2 27356 554 687981389684551932
         exact pt_14_101_chk
     ·
       exact pt_14_11_chk
-private theorem persTree_15_chk : checkOnePersTree2 27356 554 687981389684551932 15 persTree_15 = true := by
+private theorem persTree_15_chk : checkOnePersTree2 27344 554 688041626617453382 15 persTree_15 = true := by
   dsimp only [checkOnePersTree2, persTree_15]
   refine checkPersTree2_split_0 (by decide) (by decide) ?_ ?_
   ·
@@ -634,7 +636,7 @@ private theorem persTree_15_chk : checkOnePersTree2 27356 554 687981389684551932
                   ·
                     exact pt_15_111111111_chk
 
-private theorem allPersTrees_chk : ∀ mask, 1 ≤ mask → mask ≤ 15 → checkOnePersTree2 27356 554 687981389684551932 mask (persTreeGet mask) = true := by
+private theorem allPersTrees_chk : ∀ mask, 1 ≤ mask → mask ≤ 15 → checkOnePersTree2 27344 554 688041626617453382 mask (persTreeGet mask) = true := by
   intro mask h1 h15
   have hcases : mask = 1 ∨ mask = 2 ∨ mask = 3 ∨ mask = 4 ∨ mask = 5 ∨ mask = 6 ∨ mask = 7 ∨ mask = 8 ∨ mask = 9 ∨ mask = 10 ∨ mask = 11 ∨ mask = 12 ∨ mask = 13 ∨ mask = 14 ∨ mask = 15 := by omega
   rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -703,7 +705,7 @@ theorem pers_bad_total_mass_le_24 {k ι : Type*} [Field k] [CharP k K1.p] [Infin
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r)) :
     (∑ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), w i) +
       (badR.map fun R => ∑ i ∈ T.filter (fun i => R ∈ P i), w i).sum ≤ PERS_TARGET_24 * CAP_UNIT :=
-  pers_bad_total_mass_le_24_generic 27356 554 687981389684551932 (by decide) persTreeGet allPersTrees_chk
+  pers_bad_total_mass_le_24_generic 27344 554 688041626617453382 (by decide) persTreeGet allPersTrees_chk
     T P hP w vP hvP_zero hvP_pos hvP_mul hvP_deriv3 hvP_sym
     hbent_sub badR hbad_ne hbad_irred hbad_pw hbad_pers hbad_gt hbad_tp hgood_cap hgood_r7 hlayers
 
@@ -753,7 +755,7 @@ theorem pers_bad_total_mass_le_24_shift1 {k ι : Type*} [Field k] [CharP k K1.p]
         q ∈ symPowSubmodule (T.filter (fun i => ∀ R ∈ badR, R ∉ P i)) P
           (fun i hi => hP i (Finset.filter_subset _ _ hi)) r →
         (if r = 1 then W_cut else (r * W_cut + 1) / 2) ≤ linWeight 1 5 9 (shape4 q))
-    (hlayers_shift1 : layerNeed24000 - 1 * symCount24000 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
+    (hlayers_shift1 : layerNeed24000_6976 - 1 * symCount24000 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r)) :
     (∑ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), w i) +
       (badR.map fun R => ∑ i ∈ T.filter (fun i => R ∈ P i), w i).sum ≤ PERS_TARGET_24 * CAP_UNIT := by
@@ -779,7 +781,7 @@ theorem pers_bad_total_mass_le_24_shift1 {k ι : Type*} [Field k] [CharP k K1.p]
     Finset.sum_le_sum_of_subset (Finset.Icc_subset_Icc_right (Nat.sub_le _ _))
   have hlayers_eff : NEED_EFF_PERS24 ≤ ∑ r ∈ Finset.Icc 6 maxOrder24000,
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) := by
-    dsimp only [NEED_EFF_PERS24, layerNeed24000, symCount24000] at hlayers_shift1 hhead ⊢
+    dsimp only [NEED_EFF_PERS24, layerNeed24000_6976, symCount24000] at hlayers_shift1 hhead ⊢
     omega
   exact pers_bad_total_mass_le_24 T P hP w vP hvP_zero hvP_pos hvP_mul hvP_deriv3 hvP_sym
     hbent_sub badR hbad_ne hbad_irred hbad_pw hbad_pers hbad_gt hbad_tp hgood_cap hgood_r7 hlayers_eff

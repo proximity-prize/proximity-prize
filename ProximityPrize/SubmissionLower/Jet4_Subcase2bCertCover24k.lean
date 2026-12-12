@@ -44,7 +44,7 @@ open Koala6978.Jet4.Subcase2bSound Koala6978.Jet4.Subcase2bSound24k Koala6978.Je
 open K1_13 (Shape InBox)
 open Koala6978.Jet4.Row4Bank24000 (maxOrder24000)
 
-theorem branch1_kill_535 : checkBranch1Kill24kV4 wSubTree24k 535 = true := by decide +kernel
+theorem branch1_kill_554 : checkBranch1Kill24kV4 wSubTree24k 554 = true := by decide +kernel
 
 def isPersPR714Shape (b j t : ℕ) : Bool :=
   (1 ≤ t && t ≤ 3 && 3 * t ≤ j && j ≤ 10) &&
@@ -60,13 +60,13 @@ def tileCoversPt (b j t : ℕ) (e : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) : Bo
 
 private def checkCoverT (t : ℕ) : Bool :=
   let boxesT := allTileBoxesList.filter fun e => e.2.2.2.2.1 ≤ t && t ≤ e.2.2.2.2.2
-  let jmax := (534 - 9 * t) / 5
+  let jmax := (553 - 9 * t) / 5
   (List.range (jmax + 1)).all fun j =>
     if j < 3 * t then true
     else
       let boxesJ := boxesT.filter fun e => e.2.2.1 ≤ j && j ≤ e.2.2.2.1
       let bmin := (j - t + 1) / 2
-      let bmax := 534 - 5 * j - 9 * t
+      let bmax := 553 - 5 * j - 9 * t
       (List.range (bmax + 1)).all fun b =>
         if b < bmin || isPersPR714Shape b j t then true
         else boxesJ.any (tileCoversPt b j t)
@@ -92,9 +92,10 @@ private theorem cover_3d_t18 : checkCoverT 18 = true := by decide +kernel
 private theorem cover_3d_t19 : checkCoverT 19 = true := by decide +kernel
 private theorem cover_3d_t20 : checkCoverT 20 = true := by decide +kernel
 private theorem cover_3d_t21 : checkCoverT 21 = true := by decide +kernel
-private theorem cover_3d_chk : (List.range 21).all (fun i => checkCoverT (i + 1)) = true := by
+private theorem cover_3d_t22 : checkCoverT 22 = true := by decide +kernel
+private theorem cover_3d_chk : (List.range 22).all (fun i => checkCoverT (i + 1)) = true := by
   rw [List.all_eq_true]; intro i hi; rw [List.mem_range] at hi
-  rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _
+  rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _
   · exact cover_3d_t1
   · exact cover_3d_t2
   · exact cover_3d_t3
@@ -116,6 +117,7 @@ private theorem cover_3d_chk : (List.range 21).all (fun i => checkCoverT (i + 1)
   · exact cover_3d_t19
   · exact cover_3d_t20
   · exact cover_3d_t21
+  · exact cover_3d_t22
   · omega
 
 private noncomputable def allTilesFlat : List TileCert :=
@@ -128,7 +130,7 @@ private theorem allTileBoxesList_eq_map :
 
 private theorem allTilesFlat_ok :
     ∀ t ∈ allTilesFlat,
-      let W_lo := min (t.b_lo + 5 * t.j_lo + 9 * t.t_lo) W_CAP_EFF_MAX
+      let W_lo := effWCap (t.b_lo + 5 * t.j_lo + 9 * t.t_lo)
       (1 ≤ t.b_lo ∧ 1 ≤ t.j_lo ∧ 1 ≤ W_lo) ∧
       checkTileCert24kV4 id t34Top32_24k wSubTree24k b2Tree24k b2Size24k globalOwnW24k[W_lo - 1]! t = true := by
   intro t ht
@@ -154,16 +156,16 @@ theorem subcase2b_nonpers_cap_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [
     (hM : capW24k ctx.CW * CAP_UNIT ≤ ctx.M) :
     ∑ r ∈ Finset.Icc 3 maxOrder24000,
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) < NEED_EFF_SHIFT1 := by
-  by_cases hkill : 535 ≤ ctx.CW
-  · exact branch1_kill_sound24kV4 ctx wSubTree24k_valid hkill branch1_kill_535
+  by_cases hkill : 554 ≤ ctx.CW
+  · exact branch1_kill_sound24kV4 ctx wSubTree24k_valid hkill branch1_kill_554
   · set b := (shape4 ctx.g0).b
     set j := (shape4 ctx.g0).j
     set t := (shape4 ctx.g0).t
     have h3tj : 3 * t ≤ j := shape4_three_t_le_j ctx.g0
     have hj2bt : j ≤ 2 * b + t := shape4_j_le_two_b_add_t ctx.g0
     have hCW_eq : ctx.CW = b + 5 * j + 9 * t := by simp [Subcase2bCtx.CW, b, j, t, linWeight]
-    have hWcov : b + 5 * j + 9 * t ≤ 534 := by omega
-    have ht21 : t ≤ 21 := by omega
+    have hWcov : b + 5 * j + 9 * t ≤ 553 := by omega
+    have ht22 : t ≤ 22 := by omega
     have hcov := List.all_eq_true.mp cover_3d_chk (t - 1) (List.mem_range.mpr (by omega))
     rw [show t - 1 + 1 = t by omega] at hcov
     unfold checkCoverT at hcov
@@ -181,9 +183,9 @@ theorem subcase2b_nonpers_cap_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [
     obtain ⟨⟨hblo1, hjlo1, hWlo1⟩, htile_ok⟩ := allTilesFlat_ok tile htile_mem
     simp only [tileCoversPt, Bool.and_eq_true, decide_eq_true_eq] at hbox_cov
     obtain ⟨⟨⟨⟨⟨hblo, hbhi⟩, hjlo⟩, hjhi⟩, htlo⟩, hthi⟩ := hbox_cov
-    set W_lo := min (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo) W_CAP_EFF_MAX
-    have hWlo_le : W_lo ≤ ctx.CW := (min_le_left _ _).trans (by omega)
-    have hWlo_max : W_lo ≤ 554 := (min_le_right _ _).trans (by decide)
+    set W_lo := effWCap (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo)
+    have hWlo_le : W_lo ≤ ctx.CW := (effWCap_le _).trans (by omega)
+    have hWlo_max : W_lo ≤ 554 := (effWCap_le_max _).trans (by decide)
     have hgOwn := globalOwnW24k_valid ctx hbent_sub hWlo1 hWlo_le hWlo_max
     exact checkTileCert24kV4_sound ctx wSubTree24k_valid b2Tree24k_valid b2Tree24k_bounds
       hblo hbhi hjlo hjhi htlo hthi hblo1 hjlo1 hgOwn hM htile_ok

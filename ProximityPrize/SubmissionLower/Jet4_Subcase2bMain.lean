@@ -10,9 +10,9 @@ set_option maxRecDepth 25000
 # Final `h ≤ 2350` Descent Assembly for Operation Mog-6976 (`Jet4_Subcase2bMain`)
 
 Combines:
-1. `Jet4_Subcase2bAncillary.ancillary_bound_76` (`Γ_anc.card ≤ 1,238,000,000,000,000` + `T1, T2, V` preconditions),
-2. `Jet4_Subcase2bPool24k.subcase2b_global_pool_bound_24k_caseA` (`T1 = [] → ≤ 273,560,000,000,000,000`),
-3. `Jet4_Subcase2bPool24k.subcase2b_global_pool_bound_24k_caseB` (`T1 ≠ [] → ≤ 273,560,000,000,000,000`),
+1. `Jet4_Subcase2bAncillary.ancillary_bound_76` (`Γ_anc.card ≤ 1,358,000,000,000,000` + `T1, T2, V` preconditions),
+2. `Jet4_Subcase2bPool24k.subcase2b_global_pool_bound_24k_caseA` (`T1 = [] → ≤ 273,440,000,000,000,000`),
+3. `Jet4_Subcase2bPool24k.subcase2b_global_pool_bound_24k_caseB` (`T1 ≠ [] → ≤ 273,440,000,000,000,000`),
 into the final low-height bound:
 - **`jet4_descent_bound_2350 : Γ.card ≤ 274,798,000,000,000,000`**!
 -/
@@ -46,7 +46,7 @@ theorem jet4_descent_bound_2350
     hgood, hcard2, hT1_not_T2, hdisj2, hbad2_pers_on,
     hV_jet, hV_T1, hV_T2, hlayers_mixed⟩ :=
     ancillary_bound_76 hm hhits hdeg E hE
-  have hpool : (T1.map fun F => (Γ₁ F).card).sum + (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27356 * CAP_UNIT := by
+  have hpool : (T1.map fun F => (Γ₁ F).card).sum + (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27344 * CAP_UNIT := by
     by_cases hT1_e : T1 = []
     · subst hT1_e
       simp only [List.map_nil, List.sum_nil, zero_add]
@@ -85,7 +85,7 @@ theorem jet4_descent_bound_2350
       _ ≤ (Γ_anc ∪ T1.toFinset.biUnion Γ₁).card + (T2.biUnion Γ₂).card := Finset.card_union_le _ _
       _ ≤ Γ_anc.card + (T1.toFinset.biUnion Γ₁).card + (T2.biUnion Γ₂).card :=
           Nat.add_le_add_right (Finset.card_union_le _ _) _
-  have hcap_eq : 27356 * CAP_UNIT = 273560000000000000 := by unfold CAP_UNIT; norm_num
+  have hcap_eq : 27344 * CAP_UNIT = 273440000000000000 := by unfold CAP_UNIT; norm_num
   omega
 
 end

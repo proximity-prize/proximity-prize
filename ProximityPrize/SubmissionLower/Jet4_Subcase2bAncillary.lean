@@ -1192,7 +1192,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     ∃ (Γ_anc : Finset K) (T1 : List GenJets) (Γ₁ : GenJets → Finset K)
       (T2 : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K)
       (V : ℕ → Submodule GenericField GenJets),
-      Γ_anc.card ≤ 1238000000000000 ∧
+      Γ_anc.card ≤ 1358000000000000 ∧
       Γ ⊆ Γ_anc ∪ T1.toFinset.biUnion Γ₁ ∪ T2.biUnion Γ₂ ∧
       (∀ F ∈ T1, Irreducible F) ∧
       T1.Pairwise (fun F₁ F₂ => ¬ Associated F₁ F₂) ∧
@@ -1385,12 +1385,10 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     have hneed_eq : NEED_SHIFT1_6976 = layerNeed24000_6976 - symCount24000 := rfl
     change NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1), d24 (r + 1)
     rw [hshift_eq, hneed_eq]; omega
-  have hsum_dsh : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d_sh r := by
+  have hsum_dsh : 697598338040624532 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d_sh r := by
     have hsub : Finset.Icc 1 (maxOrder24000 - 1) ⊆ Finset.Icc 1 maxOrder24000 :=
       Finset.Icc_subset_Icc_right (Nat.sub_le _ _)
-    have hlt : layerNeed24000 ≤ NEED_SHIFT1_6976 := by
-      change 699449443392357312 ≤ 724709925348046239 - 1911342284634230; norm_num
-    exact hlt.trans (hsum_V.trans (Finset.sum_le_sum_of_subset hsub))
+    exact hsum_V.trans (Finset.sum_le_sum_of_subset hsub)
   have hV_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (V r) = d_sh r := fun r hr => by
     dsimp only [V, d_sh, U24, d24]; by_cases h : r + 1 ≤ maxOrder24000_6976
     · refine (congrArg (fun S : Submodule GenericField GenJets => Module.finrank GenericField ↥S) (ite_eq_left h)).trans ?_
@@ -1783,7 +1781,8 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     decide (IsKeptFactor B_8K30 (toGen F) ∧ isPers24BShape2b (shape F).b (shape F).j (shape F).t = false)).toFinset
   let P30_nonG230_l : List (Row 4) := All_8K30.filter fun F =>
     decide (1 ≤ (shape F).t ∧ ¬ IsKeptFactor B_230 (toGen F) ∧
-      isPers24BShape2b (shape F).b (shape F).j (shape F).t = true)
+      (isPers24BShape2b (shape F).b (shape F).j (shape F).t = true ∨
+        ((shape F).b = 4 ∧ (shape F).j = 11 ∧ (shape F).t = 3)))
   let P30_nonG230 : Finset (Row 4) := P30_nonG230_l.toFinset
   have hsh_eq_ass_anc : ∀ {A B : Row 4}, A ≠ 0 → B ≠ 0 → Associated (toGen A) (toGen B) → shape A = shape B :=
     fun hA0 hB0 hass => shape_eq_of_associated_toGen_anc hA0 hB0 hass
@@ -2258,7 +2257,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
       121000000000 * (∑ G ∈ P60_G230, wF G) + 290000000000 * (∑ G ∈ G230_p_30, wF G) +
       155000000000 * (∑ G ∈ P30_G230_np, wF G) + 290000000000 * (∑ G ∈ P30_nonG230, wF G) ≤ 92021000000000
     omega
-  have hAnc_card : Γ_anc.card ≤ 1238000000000000 := by
+  have hAnc_card : Γ_anc.card ≤ 1358000000000000 := by
     have hu1 : Γ_anc.card ≤ Γ_lead.card + Γ_g2.card + Γ_bad_pr0.card + Γ_bad_k200.card +
         Γ_bad_p30.card + Γ_bad_p60t1.card + Γ_bad_p60t0.card + Γ_anc66.card +
         Γ_R1.card + Γ_R2.card + Γ_bad_r3.card + Γ_one.card := by

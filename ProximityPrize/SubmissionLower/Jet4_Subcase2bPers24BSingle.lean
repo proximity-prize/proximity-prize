@@ -31,7 +31,7 @@ def singleT1StepCostFast (b j t W2 r : ℕ) : ℕ :=
 def singleT1StepOf (idx : ℕ) : ℕ :=
   if idx == 284 || idx == 308 then 1
   else if idx == 0 || idx == 285 || idx == 286 || idx == 309 then 8
-  else if idx == 1 || idx == 2 || idx == 3 || idx == 4 || idx == 5 || idx == 130 || idx == 224 ||
+  else if idx == 38 || idx == 1 || idx == 2 || idx == 3 || idx == 4 || idx == 5 || idx == 130 || idx == 224 ||
           idx == 283 || idx == 287 || idx == 288 || idx == 307 || idx == 310 || idx == 311 then 16
   else 32
 
@@ -43,13 +43,13 @@ def checkSingleT1GoFast (step b j t W2 r tot : ℕ) : ℕ → Bool
   | 0 => false
   | fuel + 1 =>
     let cc := singleT1StepCostFast b j t W2 r
-    if cc == 0 then (tot < 687981389684551932)
+    if cc == 0 then (tot < 688041626617453382)
     else checkSingleT1GoFast step b j t W2 (r + step) (tot + step * cc) fuel
 
 def checkSingleT1IdxFast (idx : ℕ) : Bool :=
   let (b, j, t, tp) := t1Data24B[idx]!
   let W2 := singleT1W2[idx]!
-  (W2 == 0 || (W2 <= 554 && capW8000 (W2 - 1) * CAP_UNIT + tp <= 27356 * CAP_UNIT)) &&
+  (W2 == 0 || (W2 <= 554 && capW8000 (W2 - 1) * CAP_UNIT + tp <= 27344 * CAP_UNIT)) &&
   checkSingleT1GoFast (singleT1StepOf idx) b j t W2 6 0 1000
 
 private theorem singleT1Fast_0_raw : ((List.range 79).all fun i => checkSingleT1IdxFast i) = true := by decide +kernel

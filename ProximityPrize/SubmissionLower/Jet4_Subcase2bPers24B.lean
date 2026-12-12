@@ -51,6 +51,7 @@ open Koala6978.Jet4.Subcase2bPers24B_4 Koala6978.Jet4.Subcase2bPers24B_5 Koala69
 open Koala6978.Jet4.Subcase2bPers24B_8 Koala6978.Jet4.Subcase2bPers24B_9 Koala6978.Jet4.Subcase2bPers24B_10 Koala6978.Jet4.Subcase2bPers24B_11
 open Koala6978.Jet4.Subcase2bPers24B_12 Koala6978.Jet4.Subcase2bPers24B_13 Koala6978.Jet4.Subcase2bPers24B_14 Koala6978.Jet4.Subcase2bPers24B_15
 open Koala6978.Jet4.Row4Bank24000 (maxOrder24000 layerNeed24000 symCount24000)
+open Koala6978.Jet4.Row4Bank24000_6976 (layerNeed24000_6976)
 open Koala6978.Jet4.Case2C (maxPersistentB totalPrice78)
 open K1_13 (Shape InBox)
 
@@ -1765,7 +1766,7 @@ private theorem allPersTrees5_multi_chk (mask : ℕ) (h15 : mask ≤ 15) :
 
 /-- **Case B Mixed-Shift Total Mass Bound (`h ≤ 2370`, `U_24000`, `T1 ≠ []` at `s_1 = 60` (`Δ = 59`),
     `T2` at `s₂ = 1`, arbitrary `badR2` empty or nonempty):**
-    Proves `(T1.map w1).sum + m(T2_good) + m(badR2) ≤ PERS_TARGET_24_B * CAP_UNIT` (`27356 * CAP_UNIT`). -/
+    Proves `(T1.map w1).sum + m(T2_good) + m(badR2) ≤ PERS_TARGET_24_B * CAP_UNIT` (`27344 * CAP_UNIT`). -/
 theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (T1 : List (MvPolynomial (Fin 4) k))
     (hT1_ne : T1 ≠ [])
@@ -1823,7 +1824,7 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
     (hV_jet : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), V r ≤ jetSubmodule24000 k)
     (hV_T1 : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), ∀ F ∈ T1, ∀ f ∈ V r, F ^ (r - 59) ∣ f)
     (hV_T2 : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), V r ≤ symPowSubmodule T2 P2 hP2 r)
-    (hlayers_mixed : layerNeed24000 - 1 * symCount24000 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
+    (hlayers_mixed : layerNeed24000_6976 - 1 * symCount24000 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank k ↥(V r)) :
     (T1.map w1).sum +
       (∑ i ∈ T2.filter (fun i => ∀ R ∈ badR2, R ∉ P2 i), w2 i) +
@@ -1870,7 +1871,7 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
     Module.Finite.of_injective (Submodule.inclusion (hV_eff_jet r)) (Submodule.inclusion_injective (hV_eff_jet r))
   -- Strip `r = 1..5` (`≤ 5 * symCount24000`) to get `NEED_EFF_PERS24_B ≤ ∑ r ∈ Icc 6 maxOrder24000, finrank (V_eff r)`!
   have hlayers_eff : NEED_EFF_PERS24_B ≤ ∑ r ∈ Finset.Icc 6 maxOrder24000, Module.finrank k ↥(V_eff r) := by
-    have h1 : layerNeed24000 - 1 * symCount24000 ≤
+    have h1 : layerNeed24000_6976 - 1 * symCount24000 ≤
         ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1), Module.finrank k ↥(V_eff r) :=
       hlayers_mixed.trans (Finset.sum_le_sum fun r hr => by
         have := hV_eff_fin r; exact Submodule.finrank_mono (hV_le_eff r hr))
@@ -1889,7 +1890,7 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
     have hsub : ∑ r ∈ Finset.Icc 6 (maxOrder24000 - 1), Module.finrank k ↥(V_eff r) ≤
         ∑ r ∈ Finset.Icc 6 maxOrder24000, Module.finrank k ↥(V_eff r) :=
       Finset.sum_le_sum_of_subset (Finset.Icc_subset_Icc_right (Nat.sub_le _ _))
-    dsimp only [NEED_EFF_PERS24_B, layerNeed24000, symCount24000] at h1 hhead ⊢
+    dsimp only [NEED_EFF_PERS24_B, layerNeed24000_6976, symCount24000] at h1 hhead ⊢
     omega
   -- Contradiction setup
   by_contra hlt
@@ -1898,7 +1899,7 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
   have hP2g : ∀ i ∈ T2_good, (P2 i).IsPrime := fun i hi => hP2 i (Finset.filter_subset _ _ hi)
   set M1 : ℕ := (T1.map w1).sum
   set mGood : ℕ := ∑ i ∈ T2_good, w2 i
-  have hgt_tot : 27356 * CAP_UNIT < M1 + mGood + (badR2.map fun R => ∑ i ∈ T2.filter (fun i => R ∈ P2 i), w2 i).sum := hlt
+  have hgt_tot : 27344 * CAP_UNIT < M1 + mGood + (badR2.map fun R => ∑ i ∈ T2.filter (fun i => R ∈ P2 i), w2 i).sum := hlt
   -- Lookup every `F ∈ T1` in `t1Data24B` (316 shapes) and bound `w1 F ≤ tp(F)`!
   have hF_idx (F : MvPolynomial (Fin 4) k) (hF : F ∈ T1) :
       ∃ idx < 316, t1Data24B[idx]!.1 = (shape4 F).b ∧ t1Data24B[idx]!.2.1 = (shape4 F).j ∧
@@ -1942,7 +1943,7 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
         have hT2g_eq : T2_good = T2 := by
           ext i; simp [T2_good, hbad2_nil]
         have hM1_eq : M1 = w1 F₀ := by simp [M1]
-        have hgt_F₀ : 27356 * CAP_UNIT < w1 F₀ + mGood := by
+        have hgt_F₀ : 27344 * CAP_UNIT < w1 F₀ + mGood := by
           simpa [hM1_eq, hbad2_nil] using hgt_tot
         have hW2_lb : W2 ≠ 0 → ∀ (r : ℕ), 1 ≤ r → ∀ q : MvPolynomial (Fin 4) k, q ≠ 0 →
             q ∈ symPowSubmodule T2 P2 hP2 r →
@@ -2123,7 +2124,7 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
                 have := hV_eff_fin r
                 have hmono := Submodule.finrank_mono (hV_eff_anti r j (Finset.mem_Icc.mp hj).1)
                 omega
-              have hneed_eq : NEED_EFF_PERS24_B = 687981389684551932 := rfl
+              have hneed_eq : NEED_EFF_PERS24_B = 688041626617453382 := rfl
               omega
             · have hcc0b : (cc == 0) = false := beq_eq_false_iff_ne.mpr hcc0
               simp only [hcc0b, Bool.false_eq_true, ↓reduceIte] at h
@@ -2900,13 +2901,13 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
             have h3 := hMB_le_ub 3 b3 hq3.2 hz3 (by dsimp only [sumUb] at hsum_lt; omega)
             dsimp only [sumUb]; linarith
           have hmGood_gt : capW8000 (W_need - 1) * CAP_UNIT < mGood := by
-            have htot : 27356 * CAP_UNIT < M1 + mGood + (MB 0 + MB 1 + MB 2 + MB 3) := by
+            have htot : 27344 * CAP_UNIT < M1 + mGood + (MB 0 + MB 1 + MB 2 + MB 3) := by
               rw [hMB_sum]; exact hgt_tot
-            have h1 : capW8000 (W_need - 1) * CAP_UNIT ≤ (27356 - sumUb) * CAP_UNIT :=
+            have h1 : capW8000 (W_need - 1) * CAP_UNIT ≤ (27344 - sumUb) * CAP_UNIT :=
               Nat.mul_le_mul_right _ hcap_le
-            have h2 : (27356 - sumUb) * CAP_UNIT + sumUb * CAP_UNIT = 27356 * CAP_UNIT := by
+            have h2 : (27344 - sumUb) * CAP_UNIT + sumUb * CAP_UNIT = 27344 * CAP_UNIT := by
               rw [← add_mul, Nat.sub_add_cancel (by omega)]
-            have h3 : (27356 - sumUb) * CAP_UNIT < mGood := by linarith
+            have h3 : (27344 - sumUb) * CAP_UNIT < mGood := by linarith
             exact lt_of_le_of_lt h1 h3
           exact hgood2_cap W_need (Nat.pos_of_ne_zero hWne) hW_le hmGood_gt
         -- Per-step bound `finrank (V_eff r) ≤ cellStepCost5 ... r`!
@@ -3237,10 +3238,10 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
             set cc := cellStepCost5 a0 a1 a2 a3 v1_lo w1_lo ci0 ci1 ci2 ci3 W_need r
             have hcc_eq : cellStepCost5R a0 a1 a2 a3 v1_lo w1_lo (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r = cc := rfl
             rw [hcc_eq] at h
-            have hneed_eq : NEED_EFF_PERS24_B = 687981389684551932 := rfl
+            have hneed_eq : NEED_EFF_PERS24_B = 688041626617453382 := rfl
             cases hcc0 : Nat.beq cc 0
             · rw [hcc0] at h; simp only [Bool.cond_false] at h
-              cases hge : Nat.ble 687981389684551932 (Nat.add tot (Nat.mul step cc))
+              cases hge : Nat.ble 688041626617453382 (Nat.add tot (Nat.mul step cc))
               · rw [hge] at h; simp only [Bool.cond_false] at h
                 have ih' := ih (r + step) (tot + step * cc) h (by omega)
                 have hsub : Finset.Icc r maxOrder24000 ⊆
@@ -3263,7 +3264,7 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
               · rw [hge] at h; simp only [Bool.cond_true] at h; cases h
             · rw [hcc0] at h; simp only [Bool.cond_true] at h
               have hcc_zero : cc = 0 := by simpa using hcc0
-              have htot_lt : tot < 687981389684551932 := Nat.blt_eq.mp h
+              have htot_lt : tot < 688041626617453382 := Nat.blt_eq.mp h
               have hfr0 : Module.finrank k ↥(V_eff r) = 0 :=
                 Nat.eq_zero_of_le_zero ((hstep_bound r hr1).trans (le_of_eq hcc_zero))
               have hsum0 : ∑ j ∈ Finset.Icc r maxOrder24000, Module.finrank k ↥(V_eff j) = 0 := by

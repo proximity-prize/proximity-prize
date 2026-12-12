@@ -274,7 +274,7 @@ private theorem finrank_le_sub_w17RectLb_core {cols : Finset JetExp} {Q0 J T sym
       · simpa using htriv
 
 private theorem w17_kill_24K22_with_200_6976_sound {wr3 w200 R : ℕ}
-    (hw200_hi : w200 ≤ 80) (hsum_ge : 581 ≤ wr3 + w200)
+    (hw200_hi : w200 ≤ 80) (hsum_ge : 606 ≤ wr3 + w200)
     (V : ℕ → Submodule GenericField GenJets)
     (hV_le : ∀ r, V r ≤ MvPolynomial.restrictSupport GenericField (jetColumns24000 : Set JetExp))
     (hV_need : layerNeed24000_6976 ≤ ∑ r ∈ Finset.Icc 1 R, Module.finrank GenericField ↥(V r))
@@ -297,15 +297,15 @@ private theorem w17_kill_24K22_with_200_6976_sound {wr3 w200 R : ℕ}
   let m := w200 / 2
   have hm40 : m ≤ 40 := by omega
   have hw200_le : 2 * m ≤ w200 := by omega
-  have hwr3_le : 580 - 2 * m ≤ wr3 := by omega
+  have hwr3_le : 605 - 2 * m ≤ wr3 := by omega
   have hchk := checkW17Kill24K22With200_6976_ok hm40
   unfold checkW17Kill24K22With200_6976 at hchk
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hchk_cut : 129600 < w17L24K22With200_6976 (580 - 2 * m) (2 * m) 511 := hchk.1
-  have hchk_blk : w17Kill24K22With200Block_6976 (580 - 2 * m) (2 * m) 510 < layerNeed24000_6976 := hchk.2
+  have hchk_cut : 129600 < w17L24K22With200_6976 (605 - 2 * m) (2 * m) 511 := hchk.1
+  have hchk_blk : w17Kill24K22With200Block_6976 (605 - 2 * m) (2 * m) 510 < layerNeed24000_6976 := hchk.2
   clear hchk
   set w200' := 2 * m
-  set wr3' := 580 - 2 * m
+  set wr3' := 605 - 2 * m
   have hL_mono : ∀ r₁ r₂, r₁ ≤ r₂ → w17L24K22With200_6976 wr3' w200' r₁ ≤ w17L24K22With200_6976 wr3 w200 r₂ := by
     intro r₁ r₂ hr
     unfold w17L24K22With200_6976
@@ -486,7 +486,7 @@ theorem w17_extract_24K22_with_200_6976 {Γ : Finset K} {s : K → Polynomial K}
     ∃ fs : List (Row 4),
       (∀ F ∈ fs, Irreducible F ∧ Irreducible (toGen F)) ∧
       (fs.map fun F => linWeight 1 7 0 (shape F)).sum +
-        (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 580 ∧
+        (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 605 ∧
       ∀ ZP ∈ T, ∃ F ∈ fs, toGeneric F ∈ ZP := by
   classical
   have _ : CharP Geom K1.p := charP_of_injective_ringHom K1_13.embed.injective K1.p
@@ -581,12 +581,12 @@ theorem w17_extract_24K22_with_200_6976 {Γ : Finset K} {s : K → Polynomial K}
     have hVr : V r = B_24K22.U r := ite_eq_left hr
     rw [hVr, B_24K22.hfin r hr]
   have hex_g : ∃ g : GenJets, g ≠ 0 ∧ g ∈ (⨅ ZP ∈ T, ZP.comap genToGeo) ∧
-      linWeight 1 7 0 (shape4 g) + W_200 ≤ 580 := by
+      linWeight 1 7 0 (shape4 g) + W_200 ≤ 605 := by
     by_contra hno; push Not at hno
-    let C_W := 581 - W_200
+    let C_W := 606 - W_200
     have hmin : ∀ g ∈ (⨅ ZP ∈ T, ZP.comap genToGeo), g ≠ 0 → C_W ≤ linWeight 1 7 0 (shape4 g) := by
       intro g hg hg0; have := hno g hg0 hg; omega
-    refine w17_kill_24K22_with_200_6976_sound hW200_hi (show 581 ≤ C_W + W_200 by dsimp only [C_W]; omega) V hV_le hV_need ?_
+    refine w17_kill_24K22_with_200_6976_sound hW200_hi (show 606 ≤ C_W + W_200 by dsimp only [C_W]; omega) V hV_le hV_need ?_
     intro r hr24 f hf0 hfV
     dsimp only [V] at hfV; split_ifs at hfV with hr
     · have hr22 : r ∈ Finset.Icc (B_24K22.shift + 1) B_24K22.maxOrder :=
@@ -919,10 +919,10 @@ theorem kept_p8k60_prod_w17_le {Γ : Finset K} {s : K → Polynomial K} (B : Ban
     rw [hsum_eq]; exact hres
 
 private theorem k24_1_j10_kill :
-    checkFactorFailBox4 32160 13920 4320 1 10 1 symCount24000 layerNeed24000_6976 1 = true := by decide +kernel
+    checkFactorFailBox4 32160 13920 4320 1 11 1 symCount24000 layerNeed24000_6976 1 = true := by decide +kernel
 
 private theorem k24_1_maxB_ok :
-    (List.range 7).all (fun k =>
+    (List.range 8).all (fun k =>
       let j := k + 3
       checkFactorFailBox4 32160 13920 4320
         (Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B j + 1) j 1 symCount24000 layerNeed24000_6976 1) = true := by
@@ -943,9 +943,9 @@ theorem isPers24B_of_kept_24K1 {Γ : Finset K} {s : K → Polynomial K}
     have := shape4_j_le_two_b_add_t (toGen F); rw [hsh] at this; omega
   have hj3 : 3 ≤ (shape F).j := by omega
   have hb1 : 1 ≤ (shape F).b := by omega
-  have hj9 : (shape F).j ≤ 9 := by
+  have hj10 : (shape F).j ≤ 10 := by
     by_contra hgt; push Not at hgt
-    exact not_isKeptFactor_of_box4Ub_lt B_24K1 (toGen F) hF.ne_zero (b := 1) (j := 10) (t := 1)
+    exact not_isKeptFactor_of_box4Ub_lt B_24K1 (toGen F) hF.ne_zero (b := 1) (j := 11) (t := 1)
       (by rw [hsh]; exact hb1) (by rw [hsh]; omega) (by rw [hsh]; exact ht1)
       (by simp only [h1_box, h1_sym, h1_need, h1_sh]; exact k24_1_j10_kill) hkept1
   have hb_le : (shape F).b ≤ Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B (shape F).j := by

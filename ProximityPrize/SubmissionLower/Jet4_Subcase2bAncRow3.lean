@@ -1673,13 +1673,13 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
         ∃ pq ∈ BadPairs, intersectionIdeal pq.1 pq.2 ≤ W)
     {F : Row 4} (hF : Irreducible F) (_hF_gen : Irreducible (toGen F))
     (ht0 : (shape F).t = 0) (hd2 : 1 ≤ F.degreeOf 2)
-    (hw : (shape F).b + 7 * (shape F).j ≤ 580)
+    (hw : (shape F).b + 7 * (shape F).j ≤ 605)
     (hon : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0) :
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (H : Row 4),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ 360000 ∧
-      (Γ_F \ Γ_keep).card ≤ 1180000000000 * ((shape F).b + 7 * (shape F).j) ∧
-      Irreducible H ∧ 1 ≤ (shape H).t ∧ ¬ H ∣ F ∧ InBox (shape H) ⟨580, 83, 1⟩ ∧
+      (Γ_F \ Γ_keep).card ≤ 1320000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      Irreducible H ∧ 1 ≤ (shape H).t ∧ ¬ H ∣ F ∧ InBox (shape H) ⟨592, 87, 1⟩ ∧
       (∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W ∧
         toGeneric F ∈ W ∧ (intersectionIdeal H F).IsMinimalPrime W) ∧
       ∀ γ ∈ Γ_keep, ∃ W ∈ S_keep, W ≤ markIdeal (extend (s γ)) ∧
@@ -1795,7 +1795,7 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
       · exact absurd hpd_0 hne
     have hcard := row2_card_le_row2ElimCost (B := max 2 (j1 * b1)) (J := j1 * j1 / 2)
       (le_max_left _ _) (by
-        have h1 : j1 * b1 ≤ 82 * 580 := Nat.mul_le_mul hj_cap hb_cap
+        have h1 : j1 * b1 ≤ 86 * 591 := Nat.mul_le_mul hj_cap hb_cap
         have h2 : 51000 < K1.p := by decide
         omega)
       (hm.mono ((Finset.filter_subset _ _).trans hsub)) R hR0 hR_b hR_j hR_on
@@ -1826,9 +1826,9 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
     have hlen_lt : cycleLength (intersectionIdeal H F) W hWm.isPrime < (K1.p : ℕ∞) := by
       have hcl := ((Koala6978.Jet4.Descent.cutCycle_bounds_77 hH_irr (by omega) hH_ndvd).1 W hWm).2.2
       have hmul_lt : (shape H).b * (shape F).b < K1.p := by
-        have h1 : (shape H).b ≤ 580 := hH_box.1.trans (max_le hb_cap (by omega))
-        have h2 : (shape F).b ≤ 580 := hb.trans hb_cap
-        have h3 : (shape H).b * (shape F).b ≤ 580 * 580 := Nat.mul_le_mul h1 h2
+        have h1 : (shape H).b ≤ 592 := hH_box.1.trans (max_le (hb_cap.trans (by decide)) (by omega))
+        have h2 : (shape F).b ≤ 591 := hb.trans hb_cap
+        have h3 : (shape H).b * (shape F).b ≤ 592 * 591 := Nat.mul_le_mul h1 h2
         have h4 : 360000 < K1.p := by decide
         omega
       exact hcl.trans_lt (ENat.natCast_lt_natCast.mpr hmul_lt)
@@ -2040,10 +2040,10 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
   have hq1_ch : max j1 4 ≤ max b1 (max j1 4) := le_max_right _ _
   have hF_t0_le : (shape F).t ≤ 0 := le_of_eq ht0
   have hpb_prod : pb * max b1 (max j1 4) < K1.p := by
-    have h1 : pb ≤ 580 := max_le hb_cap (by omega)
-    have h2 : max b1 (max j1 4) ≤ 580 := max_le hb_cap (max_le (by omega) (by decide))
-    have h3 : pb * max b1 (max j1 4) ≤ 580 * 580 := Nat.mul_le_mul h1 h2
-    have h4 : 580 * 580 < K1.p := by decide
+    have h1 : pb ≤ 592 := max_le (hb_cap.trans (by decide)) (by omega)
+    have h2 : max b1 (max j1 4) ≤ 591 := max_le hb_cap (max_le (by omega) (by decide))
+    have h3 : pb * max b1 (max j1 4) ≤ 592 * 591 := Nat.mul_le_mul h1 h2
+    have h4 : 592 * 591 < K1.p := by decide
     exact lt_of_le_of_lt h3 h4
   have hcard_enx : Γ_enx.card ≤
       enxTerm c0 c1 c2 (32160, 13920, 0) c4E 2 +
@@ -2155,13 +2155,13 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
       simpa using mul_le_mul hcw1q hdeg1 zero_le_one (by positivity)
     have hAll_le : AllSurf.card ≤ (shape H).b * (shape F).b := by
       exact_mod_cast hsum1.trans hcb.2
-    have hHb : (shape H).b ≤ 580 := hH_box.1.trans (max_le hb_cap (by omega))
-    have hFb : (shape F).b ≤ 580 := hb.trans hb_cap
+    have hHb : (shape H).b ≤ 592 := hH_box.1.trans (max_le (hb_cap.trans (by decide)) (by omega))
+    have hFb : (shape F).b ≤ 591 := hb.trans hb_cap
     exact (Finset.card_le_card ((Finset.filter_subset _ _).trans (Finset.filter_subset _ _))).trans
       (hAll_le.trans ((Nat.mul_le_mul hHb hFb).trans (by decide)))
   refine ⟨Γ_keep, S_keep, H, (Finset.filter_subset _ _).trans (Finset.sdiff_subset.trans Finset.sdiff_subset),
     hS_keep_card, ?_, hH_irr, by omega, hH_ndvd,
-    ⟨hH_box.1.trans (max_le hb_cap (by dsimp only; omega)), hH_box.2.1.trans (by dsimp only; omega), hH_box.2.2⟩, ?_, ?_⟩
+    ⟨hH_box.1.trans (max_le (hb_cap.trans (by decide)) (by dsimp only; omega)), hH_box.2.1.trans (by dsimp only; omega), hH_box.2.2⟩, ?_, ?_⟩
   · have hsum_le : (Γ_F \ Γ_keep).card ≤ row3R3Cost b1 j1 := by
       unfold row3R3Cost; dsimp only
       have ha1 : (Γ_q230 ∪ Γ_8k).card ≤ bvpTerm c0 c1 c2 (308, 129, 0) c4b 1 +

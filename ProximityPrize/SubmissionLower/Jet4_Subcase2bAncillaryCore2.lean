@@ -302,7 +302,7 @@ theorem g230_dispatch_p30_R3_np {w_msg : I → K} {Γ Γ_F : Finset K} {s : K �
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ 1500000 ∧
-      (Γ_F \ Γ_keep).card ≤ 1658000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 2200000000000 * ((shape F).b + 7 * (shape F).j) ∧
       (∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W) ∧
       ∀ γ ∈ Γ_keep, ∃ W ∈ S_keep, W ≤ markIdeal (extend (s γ)) := by
   have hsh := shape4_toGen F

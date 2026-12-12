@@ -13,7 +13,7 @@ Target: Operation Mog-6976 (`A = 179,672`, `h ≤ 2350`, `D = 131,071 + 2,350 = 
 
 Reuses `exact_finrank24000` (from `Jet4_PrimaryRow4_24000_Rank`) and `rankCharge24000_le`
 (from `Jet4_PrimaryRow4_24000`) verbatim with zero rebuild of `Jet4_PrimaryRow4_24000`:
-- `Module.finrank Geom (Source24000 179672 133421) = 3,386,279,796,958,892,229,161,472`
+- `Module.finrank Geom (Source24000 179672 133441) = 3,386,279,796,958,892,229,161,472`
 - `sourceRank24000_6976 = 33,520,732,887,048,530,719,232`
 - `layerNeed24000_6976 = 724,709,925,348,046,239` (`379.1628L`, `NEED_EFF_SHIFT1 = 718,975,898,494,143,549`)
 - `maxOrder24000_6976 = 93,228`
@@ -36,13 +36,13 @@ open P0_9_2 (weight_eq_sum map_independent_family pointContact)
 open Koala6978.Jet4.Row4Bank24000
 open scoped BigOperators
 
-abbrev agreement6976 : ℕ := 179672
-abbrev bankDegree6976_2350 : ℕ := 133421
+abbrev agreement6976 : ℕ := 179662
+abbrev bankDegree6976_2350 : ℕ := 133441
 abbrev cutoff24000_6976 : ℕ := 24000 * agreement6976 - 1
 abbrev layerWidth24000_6976 : ℕ := agreement6976 - bankDegree6976_2350 + 3
-abbrev maxOrder24000_6976 : ℕ := 93228
-abbrev sourceRank24000_6976 : ℕ := 33520732887048530719232
-abbrev layerNeed24000_6976 : ℕ := 724709925348046239
+abbrev maxOrder24000_6976 : ℕ := 93283
+abbrev sourceRank24000_6976 : ℕ := 32334135463354761003672
+abbrev layerNeed24000_6976 : ℕ := 699509680325258762
 
 def BankRow24000_6976 (w : I → K) (T : ℕ) (P : Row 4) : Prop :=
   InBox (shape P) primaryBox24000 ∧ TrueWeightLE24000 bankDegree6976_2350 P T ∧
@@ -195,8 +195,8 @@ private theorem word_rank24000_6976 (A D : ℕ) (hD : 3 < D) (w : I → K) :
         (congrArg (fun n : ℕ => n * rankCharge24000) hc)
 
 private theorem finrank_source24000_6976_2350 :
-    Module.finrank Geom (Source24000 agreement6976 bankDegree6976_2350) = 3386279796958892229161472 := by
-  rw [exact_finrank24000 179672 133421 (by decide) (by decide) (by decide)]
+    Module.finrank Geom (Source24000 agreement6976 bankDegree6976_2350) = 3385093199535198459445912 := by
+  rw [exact_finrank24000 179662 133441 (by decide) (by decide) (by decide)]
 
 theorem row4_24000_primary_rank_76_2350 (w : I → K) :
     ∃ e : Fin sourceRank24000_6976 → Row 4, LinearIndependent Geom e ∧
@@ -214,11 +214,11 @@ theorem row4_24000_primary_rank_76_2350 (w : I → K) :
       Module.finrank Geom (LinearMap.ker (wordMap24000_6976 agreement6976 bankDegree6976_2350 w)) := by
     have hr2 : Module.finrank Geom (LinearMap.range (wordMap24000_6976 agreement6976 bankDegree6976_2350 w)) ≤
         262144 * 12789760834014296335 := hr.trans (Nat.mul_le_mul_left 262144 hrc)
-    have hsum : sourceRank24000_6976 + 262144 * 12789760834014296335 = 3386279796958892229161472 := by
+    have hsum : sourceRank24000_6976 + 262144 * 12789760834014296335 = 3385093199535198459445912 := by
       unfold sourceRank24000_6976; rfl
     have htot : Module.finrank Geom (LinearMap.range (wordMap24000_6976 agreement6976 bankDegree6976_2350 w)) +
         Module.finrank Geom (LinearMap.ker (wordMap24000_6976 agreement6976 bankDegree6976_2350 w)) =
-        3386279796958892229161472 := hdim.trans hcols
+        3385093199535198459445912 := hdim.trans hcols
     have hle : Module.finrank Geom (LinearMap.range (wordMap24000_6976 agreement6976 bankDegree6976_2350 w)) +
         sourceRank24000_6976 ≤
         Module.finrank Geom (LinearMap.range (wordMap24000_6976 agreement6976 bankDegree6976_2350 w)) +
@@ -874,21 +874,15 @@ theorem row4_24000_generic_layers_76_2350 {w : I → K} {Γ : Finset K} {s : K �
     have hw0 := hp.2.1 m hm
     have htot : m.sum (fun _ a => a) ≤ 32160 := (MvPolynomial.le_totalDegree hm).trans hp.1.1
     have hdiff : m.sum (fun i a => (Koala6978.Jet4.Descent.bankDegree6977 - i.val) * a) ≤
-        m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) + 20 * m.sum (fun _ a => a) := by
-      rw [Finsupp.sum_fintype _ _ (fun _ => by simp), Finsupp.sum_fintype _ _ (fun _ => by simp),
-        Finsupp.sum_fintype _ _ (fun _ => rfl), Finset.mul_sum, ← Finset.sum_add_distrib]
-      refine Finset.sum_le_sum fun i _ => ?_
-      have hi : i.val < 4 := i.isLt
-      have h1 : Koala6978.Jet4.Descent.bankDegree6977 - i.val = (bankDegree6976_2350 - i.val) + 20 := by
-        change 133441 - i.val = (133421 - i.val) + 20; omega
-      rw [h1, add_mul]
+        m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) + 0 * m.sum (fun _ a => a) := by
+      exact Nat.le_add_right _ _
     have hTle : Tof u₀ r₀ ≤ cutoff24000_6976 - 365 * layerWidth24000_6976 := by
       dsimp only [Tof]
       have h1 : 365 ≤ r₀ - 1 := by have := (Finset.mem_Icc.mp hr₀_mem).1; omega
       have h2 : 365 * layerWidth24000_6976 ≤ (r₀ - 1) * layerWidth24000_6976 + u₀ :=
         (Nat.mul_le_mul_right _ h1).trans (Nat.le_add_right _ _)
       exact Nat.sub_le_sub_left h2 _
-    have hnum : cutoff24000_6976 - 365 * layerWidth24000_6976 + 20 * 32160 ≤ cutoff24000 := by norm_num
+    have hnum : cutoff24000_6976 - 365 * layerWidth24000_6976 + 0 * 32160 ≤ cutoff24000 := by norm_num
     have hmul : 20 * m.sum (fun _ a => a) ≤ 20 * 32160 := Nat.mul_le_mul_left 20 htot
     change (Q_24K.coeff m).natDegree + m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) ≤ Tof u₀ r₀ at hw0
     omega

@@ -882,6 +882,31 @@ theorem trueWeight_of_pow76_24k {R_row Q_24K : Row 4}
   have hnum : 56735368 + 38 * 133671 ≤ 544035498 := by decide
   exact (Nat.add_le_add hmdeg hwt).trans hnum
 
+theorem trueWeight_of_pow75_24k {R_row Q_24K : Row 4}
+    (hQ0 : Q_24K ≠ 0) (hdvd : R_row ^ 75 ∣ Q_24K)
+    (hQdeg : ∀ m ∈ Q_24K.support, (Q_24K.coeff m).natDegree ≤ cutoff24000)
+    (hb38 : (shape R_row).b ≤ 38) :
+    (∀ m ∈ R_row.support, (R_row.coeff m).natDegree ≤ 57491839) ∧
+    K1_13.TrueWeightLE R_row 544035498 := by
+  have hx := natDegree_pow_dvd_row4 (by decide : 0 < 75) hQ0 hdvd hQdeg
+  have hdiv : cutoff24000 / 75 = 57491839 := by decide
+  rw [hdiv] at hx
+  refine ⟨hx, fun m hm => ?_⟩
+  have hmdeg : (R_row.coeff m).natDegree ≤ 57491839 := hx m hm
+  have hmsum : m.sum (fun _ a => a) ≤ 38 :=
+    (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s.sum fun _ a => a) hm).trans hb38
+  have hwt : m.sum (fun i a => (133671 - i.val) * a) ≤ 38 * 133671 := by
+    calc m.sum (fun i a => (133671 - i.val) * a)
+        ≤ m.sum (fun _ a => 133671 * a) := by
+          unfold Finsupp.sum
+          exact Finset.sum_le_sum fun i _ => Nat.mul_le_mul_right _ (Nat.sub_le _ _)
+      _ = 133671 * m.sum (fun _ a => a) := by
+          unfold Finsupp.sum; rw [Finset.mul_sum]
+      _ ≤ 133671 * 38 := Nat.mul_le_mul_left _ hmsum
+      _ = 38 * 133671 := mul_comm _ _
+  have hnum : 57491839 + 38 * 133671 ≤ 544035498 := by decide
+  exact (Nat.add_le_add hmdeg hwt).trans hnum
+
 /-- Pull back divisibility by a `t ≥ 1` irreducible `R_row : Row 4` from `GenJets` to `Row 4`. -/
 theorem dvd_row4_of_toGen_dvd {R_row H : Row 4}
     (hR_irr : Irreducible R_row) (hRt : 1 ≤ (shape R_row).t)
@@ -1266,16 +1291,20 @@ private theorem foldl_range_add (f : ℕ → ℕ) (init n : ℕ) :
     rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil, ih,
       Finset.sum_range_succ, Nat.add_assoc]
 
+private theorem boxKillBlock_68_chk_sh1 : boxKillBlock24K 68 8 16 4 870 < 697598338040624532 := by decide +kernel
+private theorem boxKillBlock_160_chk_sh1 : boxKillBlock24K 160 9 24 6 580 < 697598338040624532 := by decide +kernel
+
 private theorem box_shrink_kill_24k
+    (need : ℕ)
     (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField))
-    (hsum_d : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
+    (hsum_d : need ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
     (hd_le : ∀ r, d r ≤ symCount24000)
     (hU_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (U r) = d r)
     (hU_supp : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P.support ⊆ jetColumns24000)
     (sh db dj dt K_max : ℕ)
     (hK_le : sh + K_max ≤ maxOrder24000)
     (hK_hi : 32160 < (K_max + 1) * db ∨ 13920 < (K_max + 1) * dj ∨ 4320 < (K_max + 1) * dt)
-    (hkill : boxKillBlock24K sh db dj dt K_max < layerNeed24000)
+    (hkill : boxKillBlock24K sh db dj dt K_max < need)
     (H : GenJets) (hH0 : H ≠ 0)
     (hHb : db ≤ (shape4 H).b) (hHj : dj ≤ (shape4 H).j) (hHt : dt ≤ (shape4 H).t)
     (hH_dvd : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, H ^ (r - sh) ∣ P) :
@@ -1475,7 +1504,7 @@ private theorem dvd_of_C_mul_dvd {H P : GenJets} {c : Polynomial Geom} (hc0 : c 
 
 private theorem card_row4_t2_ge4_le_one
     (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField))
-    (hsum_d : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
+    (hsum_d : 697598338040624532 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
     (hd_le : ∀ r, d r ≤ symCount24000)
     (hU_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (U r) = d r)
     (hU_supp : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P.support ⊆ jetColumns24000)
@@ -1496,8 +1525,8 @@ private theorem card_row4_t2_ge4_le_one
   rw [shape4_toGen, shape4_toGen] at hm
   have hs1 := hS_sh R₁ hR₁
   have hs2 := hS_sh R₂ hR₂
-  refine box_shrink_kill_24k d U hsum_d hd_le hU_dim hU_supp 68 8 16 4 870 (by decide) (by decide)
-    boxKillBlock_68_chk (toGen (R₁ * R₂)) (by rw [map_mul]; exact mul_ne_zero h10 h20)
+  refine box_shrink_kill_24k 697598338040624532 d U hsum_d hd_le hU_dim hU_supp 68 8 16 4 870 (by decide) (by decide)
+    boxKillBlock_68_chk_sh1 (toGen (R₁ * R₂)) (by rw [map_mul]; exact mul_ne_zero h10 h20)
     (by rw [map_mul]; omega) (by rw [map_mul]; omega) (by rw [map_mul]; omega) (fun r hr P hP => ?_)
   by_cases hP0 : P = 0
   · subst hP0; exact dvd_zero _
@@ -1517,7 +1546,7 @@ private theorem card_row4_t2_ge4_le_one
 
 private theorem card_row4_p382_le_two
     (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField))
-    (hsum_d : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
+    (hsum_d : 697598338040624532 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
     (hd_le : ∀ r, d r ≤ symCount24000)
     (hU_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (U r) = d r)
     (hU_supp : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P.support ⊆ jetColumns24000)
@@ -1553,8 +1582,8 @@ private theorem card_row4_p382_le_two
   have hs1 := hS_sh R₁ hR₁
   have hs2 := hS_sh R₂ hR₂
   have hs3 := hS_sh R₃ hR₃
-  refine box_shrink_kill_24k d U hsum_d hd_le hU_dim hU_supp 160 9 24 6 580 (by decide) (by decide)
-    boxKillBlock_160_chk (toGen (R₁ * R₂ * R₃))
+  refine box_shrink_kill_24k 697598338040624532 d U hsum_d hd_le hU_dim hU_supp 160 9 24 6 580 (by decide) (by decide)
+    boxKillBlock_160_chk_sh1 (toGen (R₁ * R₂ * R₃))
     (by rw [map_mul, map_mul]; exact mul_ne_zero (mul_ne_zero h10 h20) h30)
     (by rw [map_mul, map_mul]; omega) (by rw [map_mul, map_mul]; omega) (by rw [map_mul, map_mul]; omega)
     (fun r hr P hP => ?_)
@@ -2421,6 +2450,8 @@ private theorem t2qCost_top_le {bR jR : ℕ} (hj8 : 8 ≤ jR) (hj10 : jR ≤ 10)
 private theorem t2qCost_p382_pair : 2 * t2qCost 1 2 ≤ 2600000000000 :=
   t2qCostFormula_p382_pair
 
+private def pow24K75 (b j t : ℕ) : ℕ := 365 - needL24K b j t
+
 open scoped Classical in
 private theorem leadElimOf_props_24k (inst : StrongNormalizationMonoid (Row 3))
     {R : Row 4} (hRi : Irreducible R)
@@ -2428,8 +2459,8 @@ private theorem leadElimOf_props_24k (inst : StrongNormalizationMonoid (Row 3))
       (shape R).j ≤ 10 ∧ (shape R).b ≤ maxPersistentB24B (shape R).j ∧
       1 ≤ (shape R).b ∧ (shape R).j - (shape R).t ≤ 2 * (shape R).b) :
     leadElimOf inst R ≠ 0 ∧
-    5 * (leadElimOf inst R).totalDegree ≤ pow24K (shape R).b (shape R).j (shape R).t * (shape R).b ∧
-    20 * indexDegree (leadElimOf inst R) ≤ pow24K (shape R).b (shape R).j (shape R).t * (shape R).j := by
+    5 * (leadElimOf inst R).totalDegree ≤ pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).b ∧
+    20 * indexDegree (leadElimOf inst R) ≤ pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).j := by
   letI := inst
   have hL0 := leadRow3_ne_zero hRi.ne_zero
   have hLb := leadRow3_totalDegree_le R
@@ -2529,8 +2560,8 @@ private theorem leadElimOf_props_24k (inst : StrongNormalizationMonoid (Row 3))
             (Finset.sum_mul ..).symm
         _ ≤ ((shape R).j - 3) * (shape R).j := Nat.mul_le_mul_right _ (by omega)
         _ = (shape R).j * ((shape R).j - 3) := mul_comm _ _
-    have hpow183 : 183 ≤ pow24K (shape R).b (shape R).j (shape R).t := by
-      unfold pow24K needL24K; split_ifs <;> omega
+    have hpow182 : 182 ≤ pow24K75 (shape R).b (shape R).j (shape R).t := by
+      unfold pow24K75 needL24K; split_ifs <;> omega
     have hb_le31 : (shape R).b - 1 ≤ 31 := by
       have hM : ∀ j, 5 ≤ j → j ≤ 10 → maxPersistentB24B j ≤ 32 := by decide
       have := hM (shape R).j h1.2 hp.2.2.2.1; omega
@@ -2538,12 +2569,12 @@ private theorem leadElimOf_props_24k (inst : StrongNormalizationMonoid (Row 3))
     refine ⟨hne, ?_, ?_⟩
     · calc 5 * _ ≤ 5 * ((shape R).b * ((shape R).b - 1)) := Nat.mul_le_mul_left 5 htd
         _ ≤ 5 * ((shape R).b * 31) := Nat.mul_le_mul_left 5 (Nat.mul_le_mul_left _ hb_le31)
-        _ ≤ 183 * (shape R).b := by omega
-        _ ≤ _ := Nat.mul_le_mul_right _ hpow183
+        _ ≤ 182 * (shape R).b := by omega
+        _ ≤ _ := Nat.mul_le_mul_right _ hpow182
     · calc 20 * _ ≤ 20 * ((shape R).j * ((shape R).j - 3)) := Nat.mul_le_mul_left 20 hjd
         _ ≤ 20 * ((shape R).j * 7) := Nat.mul_le_mul_left 20 (Nat.mul_le_mul_left _ hj_le7)
-        _ ≤ 183 * (shape R).j := by omega
-        _ ≤ _ := Nat.mul_le_mul_right _ hpow183
+        _ ≤ 182 * (shape R).j := by omega
+        _ ≤ _ := Nat.mul_le_mul_right _ hpow182
   · have hterm_ok (q₀ : Row 3) (hqM : q₀ ∈ (UniqueFactorizationMonoid.normalizedFactors (leadRow3 R)).toFinset) :
         K1_13_5_1.elimination q₀ ≠ 0 ∧
         (K1_13_5_1.elimination q₀).totalDegree ≤ q₀.totalDegree * ((shape R).b - 2) ∧
@@ -2621,9 +2652,9 @@ private theorem leadElimOf_props_24k (inst : StrongNormalizationMonoid (Row 3))
         _ = (∑ q₀ ∈ (UniqueFactorizationMonoid.normalizedFactors (leadRow3 R)).toFinset, indexDegree q₀) *
             ((shape R).j - 6) := (Finset.sum_mul ..).symm
         _ ≤ ((shape R).j - 6) * ((shape R).j - 6) := Nat.mul_le_mul_right _ (by omega)
-    have hpow206 : 206 ≤ pow24K (shape R).b (shape R).j (shape R).t := by
+    have hpow205 : 205 ≤ pow24K75 (shape R).b (shape R).j (shape R).t := by
       have hb3 : 3 ≤ (shape R).b := by omega
-      unfold pow24K needL24K
+      unfold pow24K75 needL24K
       by_cases hb4 : 4 ≤ (shape R).b
       · rw [ite_eq_left ⟨h3.1, h3.2, hb4⟩]; omega
       · have hbe3 : (shape R).b = 3 := by omega
@@ -2637,12 +2668,12 @@ private theorem leadElimOf_props_24k (inst : StrongNormalizationMonoid (Row 3))
     refine ⟨hne, ?_, ?_⟩
     · calc 5 * _ ≤ 5 * (((shape R).b - 2) * ((shape R).b - 2)) := Nat.mul_le_mul_left 5 htd
         _ ≤ 5 * (21 * (shape R).b) := Nat.mul_le_mul_left 5 (Nat.mul_le_mul hb21 (Nat.sub_le _ _))
-        _ ≤ 206 * (shape R).b := by omega
-        _ ≤ _ := Nat.mul_le_mul_right _ hpow206
+        _ ≤ 205 * (shape R).b := by omega
+        _ ≤ _ := Nat.mul_le_mul_right _ hpow205
     · calc 20 * _ ≤ 20 * (((shape R).j - 6) * ((shape R).j - 6)) := Nat.mul_le_mul_left 20 hjd
         _ ≤ 20 * (4 * (shape R).j) := Nat.mul_le_mul_left 20 (Nat.mul_le_mul hj4 (Nat.sub_le _ _))
-        _ ≤ 206 * (shape R).j := by omega
-        _ ≤ _ := Nat.mul_le_mul_right _ hpow206
+        _ ≤ 205 * (shape R).j := by omega
+        _ ≤ _ := Nat.mul_le_mul_right _ hpow205
   · have hj_le1 : indexDegree (leadRow3 R) ≤ 1 := by omega
     have hd0 : (K1_13_5_1.view (r := 2) (leadRow3 R)).natDegree = 0 := by
       have hw := K1_13_5_1.view_coeff_weight (r := 2) (fun i : Fin 3 => i.val) (leadRow3 R) _ le_rfl
@@ -2663,15 +2694,15 @@ private theorem leadElimOf_props_24k (inst : StrongNormalizationMonoid (Row 3))
           (fun i : Fin 2 => (i.castSucc : Fin 3).val)) = indexDegree ((K1_13_5_1.view (r := 2) (leadRow3 R)).coeff 0) := by
         rw [K1_13_1.indexDegree_eq]; rfl
       rw [h1', ← K1_13_1.indexDegree_eq, mul_zero, add_zero] at h; omega
-    have hpow76 : 76 ≤ pow24K (shape R).b (shape R).j (shape R).t := by
-      unfold pow24K needL24K; split_ifs <;> omega
+    have hpow75 : 75 ≤ pow24K75 (shape R).b (shape R).j (shape R).t := by
+      unfold pow24K75 needL24K; split_ifs <;> omega
     refine ⟨hnz, ?_, ?_⟩
     · calc 5 * _ ≤ 5 * (shape R).b := Nat.mul_le_mul_left 5 htb
-        _ ≤ 76 * (shape R).b := by omega
-        _ ≤ _ := Nat.mul_le_mul_right _ hpow76
+        _ ≤ 75 * (shape R).b := by omega
+        _ ≤ _ := Nat.mul_le_mul_right _ hpow75
     · calc 20 * _ ≤ 20 * 1 := Nat.mul_le_mul_left 20 htj
-        _ ≤ 76 * (shape R).j := by omega
-        _ ≤ _ := Nat.mul_le_mul_right _ hpow76
+        _ ≤ 75 * (shape R).j := by omega
+        _ ≤ _ := Nat.mul_le_mul_right _ hpow75
 
 /-- **Unconditional `m = 24000` Leading-Coefficient Strip (`gamma_lead_24k_bound_77`, `≤ 20.000 T`):**
     Strips `Γ_lead ⊆ Γ` with `Γ_lead.card ≤ 20,000,000,000,000` (`4.8 T + 12.6 T + 2.6 T`)
@@ -2684,14 +2715,14 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
     (hm : Messages6977 w Γ s)
     (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField))
     (r₀ : ℕ) (Q_24K : Row 4)
-    (hsum_d : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
+    (hsum_d : 697598338040624532 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
     (hd_le : ∀ r, d r ≤ symCount24000)
     (hU_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (U r) = d r)
     (hU_supp : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P.support ⊆ jetColumns24000)
     (hU_clear : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P ≠ 0 →
       ∃ Q : Row 4, ∃ c : Polynomial Geom, c ≠ 0 ∧
         toGen Q = MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c) * P)
-    (hr₀_ge : 366 ≤ r₀) (hr₀_le : r₀ ≤ maxOrder24000)
+    (hr₀_ge : 365 ≤ r₀) (hr₀_le : r₀ ≤ maxOrder24000)
     (hQ0 : Q_24K ≠ 0) (hQbank : BankRow24000 w cutoff24000 Q_24K)
     (hQmem : toGen Q_24K ∈ U r₀) :
     ∃ Γ_lead : Finset K, Γ_lead ⊆ Γ ∧ Γ_lead.card ≤ 20000000000000 ∧
@@ -2699,7 +2730,7 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
         isPers24BShape2b (shape R_row).b (shape R_row).j (shape R_row).t = true →
         (∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r,
           (toGen R_row) ^ (r - needL24K (shape R_row).b (shape R_row).j (shape R_row).t) ∣ P) →
-        (∀ e ∈ R_row.support, (R_row.coeff e).natDegree ≤ 56735368) ∧
+        (∀ e ∈ R_row.support, (R_row.coeff e).natDegree ≤ 57491839) ∧
         K1_13.TrueWeightLE R_row 544035498 ∧
         ∀ γ ∈ Γ \ Γ_lead, atJet R_row (extend (s γ)) = 0 → OnFactor R_row (extend (s γ)) := by
   classical
@@ -2730,15 +2761,15 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
         (toGen R) ^ (r - needL24K (shape R).b (shape R).j (shape R).t) ∣ P :=
     (Finset.mem_filter.mp hR).2.2
   have hP_pow (R : Row 4) (hR : R ∈ P_div) :
-      R ^ pow24K (shape R).b (shape R).j (shape R).t ∣ Q_24K := by
+      R ^ pow24K75 (shape R).b (shape R).j (shape R).t ∣ Q_24K := by
     have h1 := hP_dvdU R hR r₀ (Finset.mem_Icc.mpr ⟨by omega, hr₀_le⟩) (toGen Q_24K) hQmem
-    have hle : pow24K (shape R).b (shape R).j (shape R).t ≤ r₀ - needL24K (shape R).b (shape R).j (shape R).t := by
-      unfold pow24K; omega
+    have hle : pow24K75 (shape R).b (shape R).j (shape R).t ≤ r₀ - needL24K (shape R).b (shape R).j (shape R).t := by
+      unfold pow24K75; omega
     exact pow_dvd_row4_of_toGen_pow_dvd (hP_irr R hR) (hP_pers R hR).1 ((pow_dvd_pow _ hle).trans h1)
   have hP_xdeg (R : Row 4) (hR : R ∈ P_div) : ∀ e ∈ R.support, (R.coeff e).natDegree ≤ 538956000 := by
-    have h76 : 76 ≤ pow24K (shape R).b (shape R).j (shape R).t := by
-      unfold pow24K needL24K; split_ifs <;> omega
-    have htw := trueWeight_of_pow76_24k hQ0 ((pow_dvd_pow R h76).trans (hP_pow R hR)) hQxdeg (by
+    have h75 : 75 ≤ pow24K75 (shape R).b (shape R).j (shape R).t := by
+      unfold pow24K75 needL24K; split_ifs <;> omega
+    have htw := trueWeight_of_pow75_24k hQ0 ((pow_dvd_pow R h75).trans (hP_pow R hR)) hQxdeg (by
       have hM : ∀ j, j ≤ 10 → maxPersistentB24B j ≤ 38 := by decide
       exact (hP_pers R hR).2.2.2.2.1.trans (hM _ (hP_pers R hR).2.2.2.1))
     intro e he; exact (htw.1 e he).trans (by decide)
@@ -2747,17 +2778,17 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
     have hn1 := UniqueFactorizationMonoid.normalize_normalized_factor R₁ (Multiset.mem_toFinset.mp (Finset.mem_filter.mp h1).1)
     have hn2 := UniqueFactorizationMonoid.normalize_normalized_factor R₂ (Multiset.mem_toFinset.mp (Finset.mem_filter.mp h2).1)
     exact hne (by rw [← hn1, ← hn2]; exact normalize_eq_normalize_iff.mpr hass.dvd_dvd)
-  -- Pairwise non-associated normalized factors ⇒ `∏ R ∈ P_div, R ^ pow24K ∣ Q_24K`!
-  have hprod_dvd : (∏ R ∈ P_div, R ^ pow24K (shape R).b (shape R).j (shape R).t) ∣ Q_24K := by
+  -- Pairwise non-associated normalized factors ⇒ `∏ R ∈ P_div, R ^ pow24K75 ∣ Q_24K`!
+  have hprod_dvd : (∏ R ∈ P_div, R ^ pow24K75 (shape R).b (shape R).j (shape R).t) ∣ Q_24K := by
     have hpair : ∀ S : Finset (Row 4), S ⊆ P_div →
-        (∏ R ∈ S, R ^ pow24K (shape R).b (shape R).j (shape R).t) ∣ Q_24K := by
+        (∏ R ∈ S, R ^ pow24K75 (shape R).b (shape R).j (shape R).t) ∣ Q_24K := by
       intro S; refine Finset.induction_on S (fun _ => by simp) ?_
       intro a s has ih hsub
       rw [Finset.prod_insert has]
       have haP : a ∈ P_div := hsub (Finset.mem_insert_self a s)
       have hsP : s ⊆ P_div := fun x hx => hsub (Finset.mem_insert_of_mem hx)
-      have hcop : IsRelPrime (a ^ pow24K (shape a).b (shape a).j (shape a).t)
-          (∏ R ∈ s, R ^ pow24K (shape R).b (shape R).j (shape R).t) := by
+      have hcop : IsRelPrime (a ^ pow24K75 (shape a).b (shape a).j (shape a).t)
+          (∏ R ∈ s, R ^ pow24K75 (shape R).b (shape R).j (shape R).t) := by
         refine IsRelPrime.pow_left (IsRelPrime.prod_right fun R hR => IsRelPrime.pow_right ?_)
         refine (hP_irr a haP).isRelPrime_iff_not_dvd.mpr fun hdvd => has ?_
         have hEq : a = R := by
@@ -2768,11 +2799,11 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
         rwa [hEq]
       exact hcop.mul_dvd (hP_pow a haP) (ih hsP)
     exact hpair P_div (Finset.Subset.refl _)
-  -- Hence `∑ pow24K * b ≤ 32160` and `∑ pow24K * j ≤ 13920`!
-  have hsum_bj : (∑ R ∈ P_div, pow24K (shape R).b (shape R).j (shape R).t * (shape R).b) ≤ 32160 ∧
-      (∑ R ∈ P_div, pow24K (shape R).b (shape R).j (shape R).t * (shape R).j) ≤ 13920 := by
+  -- Hence `∑ pow24K75 * b ≤ 32160` and `∑ pow24K75 * j ≤ 13920`!
+  have hsum_bj : (∑ R ∈ P_div, pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).b) ≤ 32160 ∧
+      (∑ R ∈ P_div, pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).j) ≤ 13920 := by
     obtain ⟨V, hV⟩ := hprod_dvd
-    have hPprod_ne : (∏ R ∈ P_div, R ^ pow24K (shape R).b (shape R).j (shape R).t) ≠ 0 :=
+    have hPprod_ne : (∏ R ∈ P_div, R ^ pow24K75 (shape R).b (shape R).j (shape R).t) ≠ 0 :=
       Finset.prod_ne_zero_iff.mpr fun R hR => pow_ne_zero _ (hP_irr R hR).ne_zero
     have hV0 : V ≠ 0 := fun h0 => hQ0 (by rw [hV, h0, mul_zero])
     have hmul_Q := Koala6978.Jet4.Subcase2bCore.shape4_mul_eq (k := GenericField)
@@ -2780,14 +2811,14 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
       (fun h0 => hV0 (toGen_injective (h0.trans (map_zero _).symm)))
     rw [← map_mul, ← hV, shape4_toGen, shape4_toGen] at hmul_Q
     have hshape_prod : ∀ S : Finset (Row 4), (∀ R ∈ S, R ≠ 0) →
-        (shape (∏ R ∈ S, R ^ pow24K (shape R).b (shape R).j (shape R).t)).b =
-          ∑ R ∈ S, pow24K (shape R).b (shape R).j (shape R).t * (shape R).b ∧
-        (shape (∏ R ∈ S, R ^ pow24K (shape R).b (shape R).j (shape R).t)).j =
-          ∑ R ∈ S, pow24K (shape R).b (shape R).j (shape R).t * (shape R).j := by
+        (shape (∏ R ∈ S, R ^ pow24K75 (shape R).b (shape R).j (shape R).t)).b =
+          ∑ R ∈ S, pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).b ∧
+        (shape (∏ R ∈ S, R ^ pow24K75 (shape R).b (shape R).j (shape R).t)).j =
+          ∑ R ∈ S, pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).j := by
       intro S; refine Finset.induction_on S (fun _ => by simp [shape, indexDegree]) ?_
       intro a s has ih hne
       have ha0 := hne a (Finset.mem_insert_self a s)
-      have hs0 : (∏ R ∈ s, R ^ pow24K (shape R).b (shape R).j (shape R).t) ≠ 0 :=
+      have hs0 : (∏ R ∈ s, R ^ pow24K75 (shape R).b (shape R).j (shape R).t) ≠ 0 :=
         Finset.prod_ne_zero_iff.mpr fun R hR => pow_ne_zero _ (hne R (Finset.mem_insert_of_mem hR))
       have hpow_sh : ∀ k : ℕ, (shape (a ^ k)).b = k * (shape a).b ∧ (shape (a ^ k)).j = k * (shape a).j := by
         intro k; induction k with
@@ -2799,7 +2830,7 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
           rw [← map_mul, ← pow_succ, shape4_toGen, shape4_toGen, shape4_toGen] at hm
           exact ⟨by rw [hm.1, ihk.1, Nat.succ_mul], by rw [hm.2.1, ihk.2, Nat.succ_mul]⟩
       have hm := Koala6978.Jet4.Subcase2bCore.shape4_mul_eq (k := GenericField)
-        (fun h0 => pow_ne_zero (pow24K (shape a).b (shape a).j (shape a).t) ha0 (toGen_injective (h0.trans (map_zero _).symm)))
+        (fun h0 => pow_ne_zero (pow24K75 (shape a).b (shape a).j (shape a).t) ha0 (toGen_injective (h0.trans (map_zero _).symm)))
         (fun h0 => hs0 (toGen_injective (h0.trans (map_zero _).symm)))
       rw [← map_mul, shape4_toGen, shape4_toGen, shape4_toGen] at hm
       rw [Finset.prod_insert has, Finset.sum_insert has, Finset.sum_insert has, hm.1, hm.2.1,
@@ -2815,8 +2846,8 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
   let eOf : Row 4 → Row 2 := leadElimOf inst3
   have heOf_props (R : Row 4) (hR : R ∈ P_div) :
       eOf R ≠ 0 ∧
-      5 * (eOf R).totalDegree ≤ pow24K (shape R).b (shape R).j (shape R).t * (shape R).b ∧
-      20 * indexDegree (eOf R) ≤ pow24K (shape R).b (shape R).j (shape R).t * (shape R).j :=
+      5 * (eOf R).totalDegree ≤ pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).b ∧
+      20 * indexDegree (eOf R) ≤ pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).j :=
     leadElimOf_props_24k inst3 (hP_irr R hR) (hP_pers R hR)
   let E_lead : Row 2 := ∏ R ∈ P_div, eOf R
   have hE0 : E_lead ≠ 0 := Finset.prod_ne_zero_iff.mpr fun R hR => (heOf_props R hR).1
@@ -2825,7 +2856,7 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
       calc 5 * E_lead.totalDegree ≤ 5 * ∑ R ∈ P_div, (eOf R).totalDegree :=
             Nat.mul_le_mul_left 5 (totalDegree_finset_prod_le _ _)
         _ = ∑ R ∈ P_div, 5 * (eOf R).totalDegree := Finset.mul_sum ..
-        _ ≤ ∑ R ∈ P_div, pow24K (shape R).b (shape R).j (shape R).t * (shape R).b :=
+        _ ≤ ∑ R ∈ P_div, pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).b :=
             Finset.sum_le_sum fun R hR => (heOf_props R hR).2.1
         _ ≤ 32160 := hsum_bj.1
     omega
@@ -2836,7 +2867,7 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
           ≤ 20 * ∑ R ∈ P_div, indexDegree (eOf R) := Nat.mul_le_mul_left 20 (by
               simpa only [K1_13_1.indexDegree_eq] using weightedTotalDegree_finset_prod_le _ _ _)
         _ = ∑ R ∈ P_div, 20 * indexDegree (eOf R) := Finset.mul_sum ..
-        _ ≤ ∑ R ∈ P_div, pow24K (shape R).b (shape R).j (shape R).t * (shape R).j :=
+        _ ≤ ∑ R ∈ P_div, pow24K75 (shape R).b (shape R).j (shape R).t * (shape R).j :=
             Finset.sum_le_sum fun R hR => (heOf_props R hR).2.2
         _ ≤ 13920 := hsum_bj.2
     omega
@@ -3094,22 +3125,22 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
       unfold isPers24BShape2b at hR_pers
       simp only [Bool.and_eq_true, decide_eq_true_eq] at hR_pers
       exact ⟨hR_pers.1.1.1.1, hR_pers.1.1.1.2, hR_pers.1.1.2, hR_pers.1.2, hR_pers.2⟩
-    have hR_pow_Q : R_row ^ pow24K (shape R_row).b (shape R_row).j (shape R_row).t ∣ Q_24K := by
+    have hR_pow_Q : R_row ^ pow24K75 (shape R_row).b (shape R_row).j (shape R_row).t ∣ Q_24K := by
       have h1 := hR_dvdU r₀ (Finset.mem_Icc.mpr ⟨by omega, hr₀_le⟩) (toGen Q_24K) hQmem
-      have hle : pow24K (shape R_row).b (shape R_row).j (shape R_row).t ≤
+      have hle : pow24K75 (shape R_row).b (shape R_row).j (shape R_row).t ≤
           r₀ - needL24K (shape R_row).b (shape R_row).j (shape R_row).t := by
-        unfold pow24K; omega
+        unfold pow24K75; omega
       exact pow_dvd_row4_of_toGen_pow_dvd hR_irr hpR.1 ((pow_dvd_pow _ hle).trans h1)
-    have h76 : 76 ≤ pow24K (shape R_row).b (shape R_row).j (shape R_row).t := by
-      unfold pow24K needL24K; split_ifs <;> omega
-    have htw := trueWeight_of_pow76_24k hQ0 ((pow_dvd_pow R_row h76).trans hR_pow_Q) hQxdeg (by
+    have h75 : 75 ≤ pow24K75 (shape R_row).b (shape R_row).j (shape R_row).t := by
+      unfold pow24K75 needL24K; split_ifs <;> omega
+    have htw := trueWeight_of_pow75_24k hQ0 ((pow_dvd_pow R_row h75).trans hR_pow_Q) hQxdeg (by
       have hM : ∀ j, j ≤ 10 → maxPersistentB24B j ≤ 38 := by decide
       exact hpR.2.2.2.2.trans (hM _ hpR.2.2.2.1))
     refine ⟨htw.1, htw.2, fun γ hγ hR0 => ⟨hR0, fun htl0 => ?_⟩⟩
     have hγm := Finset.mem_sdiff.mp hγ
     apply hγm.2
     refine Finset.mem_filter.mpr ⟨hγm.1, ?_⟩
-    have hR_dvd_Q : R_row ∣ Q_24K := (dvd_pow_self R_row (by omega)).trans ((pow_dvd_pow R_row h76).trans hR_pow_Q)
+    have hR_dvd_Q : R_row ∣ Q_24K := (dvd_pow_self R_row (by omega)).trans ((pow_dvd_pow R_row h75).trans hR_pow_Q)
     obtain ⟨R, hRM, hR_assoc⟩ := UniqueFactorizationMonoid.exists_mem_normalizedFactors_of_dvd hQ0 hR_irr hR_dvd_Q
     have hsh_eq : shape R = shape R_row := by
       obtain ⟨u, hu⟩ := hR_assoc
