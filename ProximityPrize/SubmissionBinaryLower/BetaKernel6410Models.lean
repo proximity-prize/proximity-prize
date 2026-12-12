@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.BetaKernel6410_PM0
 import ProximityPrize.SubmissionBinaryLower.BetaKernel6410_PM1
 import ProximityPrize.SubmissionBinaryLower.BetaKernel6410_PM2
 import ProximityPrize.SubmissionBinaryLower.BetaKernel6410_PM3
+import ProximityPrize.SubmissionBinaryLower.LowTangentThird6418
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models
@@ -23,7 +24,7 @@ set_option maxRecDepth 10000
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-/-! ### Positive beta levels payment wrapper (`j ≥ 1`, Bank A / Bank B / Bank C) -/
+/-! ### Positive beta levels payment wrapper (`j ≥ 1`, 4-bank A / B / C / D + `LowTangentThird6418` for `PM3`) -/
 
 theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨ seed = 2)
     (f : Model u₀ u₁ seed) (window : ResidualWindow f)
@@ -37,37 +38,41 @@ theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ}
     (F : NativeRootLevel data) (hpos : 1 ≤ F.j)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : J0Ledger.taxDegree d.D = den.natDegree)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 46760)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 134541)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 49385)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 142305)
     (unpaidLong : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true) :
     FamilyPayment u₀ u₁ seed seeds P Az
       (5000000000000000000 * seed - 500000000 * seed - escapeReserve seed - denominatorReserve seed) := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
-  have hi : f.WF ≤ 5545500 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card ≤ 22423 := by
-    change count f.k 3 ≤ 22423
+  have hi : f.WF ≤ 5542191 := d.weight ▸ low.degreeHi
+  have n3 : (three f).card ≤ 23717 := by
+    change count f.k 3 ≤ 23717
     rw [← (same_counts d cap).2.2.2]
-    exact low.n3Cap
-  have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 134541 := by
+    omega
+  have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 142305 := by
     have ff := congrArg Finset.card (native_representative_marker_sites d).1
     change (nativeFiniteOneSites d.D).card = (B6407BetaMarked.finiteOnes f true).card at ff
     omega
-  by_cases j1 : F.j = 1
-  · rcases B6414ThirdMarkedA.Long.payment_or_affine_failure (marks := true) hq f window den red
-        cap hi n3 nF seeds P Az native gap with paid | unpaidA
-    · exact paid
+  rcases multibank4_payment_or_all_fail
+      (B6414ThirdMarkedA.Long.payment_or_affine_failure (marks := true) hq f window den red cap hi n3 nF seeds P Az native gap)
+      (B6413ThirdMarkedB.Long.payment_or_affine_failure (marks := true) hq f window den red cap hi n3 nF seeds P Az native gap)
+      (Or.inr unpaidLong)
+      (B6416ThirdMarkedD.Long.payment_or_affine_failure (marks := true) hq f window den red cap hi n3 nF seeds P Az native gap)
+    with paid | ⟨unpaidA, unpaidB, unpaidC, unpaidD⟩
+  · exact paid
+  · by_cases j1 : F.j = 1
     · exact (native_level_one_excluded_6410 hq d low geom deriv p0 data G F j1 tangent alphabet
-        den.natDegree stable unpaidA).elim
-  by_cases j2 : F.j = 2
-  · rcases B6414ThirdMarkedA.Long.payment_or_affine_failure (marks := true) hq f window den red
-        cap hi n3 nF seeds P Az native gap with paid | unpaidB
-    · exact paid
+        den.natDegree stable unpaidA unpaidB).elim
+    by_cases j2 : F.j = 2
     · exact (native_pm1_excluded_6410 hq d low geom deriv p0 data G F j2 tangent alphabet
-        den.natDegree stable unpaidB).elim
-  by_cases j3 : F.j = 3
-  · exact (native_pm2_excluded_6410 hq d low geom deriv p0 data G F j3 tangent alphabet
-      den.natDegree stable unpaidLong).elim
-  · exact (native_pm3_excluded_6410 hq d low geom deriv p0 data G F (by omega) tangent alphabet
-      den.natDegree stable unpaidLong).elim
+        den.natDegree stable unpaidB unpaidC).elim
+    by_cases j3 : F.j = 3
+    · exact (native_pm2_excluded_6410 hq d low geom deriv p0 data G F j3 tangent alphabet
+        den.natDegree stable unpaidC unpaidD).elim
+    · rcases B6418LowTangentThird.payment_or_ceiling f hq window n3 seeds P Az native d with paidLT3 | ceilLT3
+      · exact paidLT3
+      · exact (native_pm3_excluded_6410 hq d low geom deriv p0 data G F (by omega) tangent alphabet
+          (B6418LowTangentThird.native_ceiling d low ceilLT3)
+          den.natDegree stable unpaidC unpaidD).elim
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models

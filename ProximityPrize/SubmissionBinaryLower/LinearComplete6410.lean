@@ -132,9 +132,8 @@ private theorem low_gap_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
     (f : Model u₀ u₁ q) (kcap : ∀ i, f.k i ≤ 3)
     (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
     (seed : wYZ q f.F ≤ 1902) (ht : mixed q f.F < 40 * q)
-    (small : B6410GroupedAlphabet.twiceCharge f ≤ 134541)
-    (hch : B6407LabelAlphabet.charge f < 67271)
-    (ncap : (three f).card ≤ 22423)
+    (hch : B6407LabelAlphabet.charge f < 71153)
+    (ncap : (three f).card ≤ 23717)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z ∈ S, (P z).natDegree ≤ wY)
     (van : ∀ z ∈ S, evalContact (evalZContact f.F z) (P z) = 0)
@@ -144,11 +143,11 @@ private theorem low_gap_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
     (forced : ∀ z ∈ S, three f ⊆ Az z)
     (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 20972) :
     S.card ≤ 5000000000000000000 * q := by
-  by_cases hhiW : 5545501 ≤ f.WF
+  by_cases hhiW : 5542192 ≤ f.WF
   · have hhw := B6410HighWeight.labels hq f kcap (B6410Band1b.mixed_lower f) (by omega)
-      ncap hhiW hi.le S P Az deg van many agree bad forced (fun z hz => by have := gap z hz; omega)
+      (by omega) hhiW hi.le S P Az deg van many agree bad forced (fun z hz => by have := gap z hz; omega)
     omega
-  · have hwf_le : f.WF ≤ 5545500 := by omega
+  · have hwf_le : f.WF ≤ 5542191 := by omega
     by_cases hmild : ∃ z ∈ S, B6407Density.Mild f.k (Az z) f.WF
     · obtain ⟨z, hz, small⟩ := hmild
       have hloQ : (5242874 : ℚ) / 1048575 ≤ (f.WF : ℚ) / wY := by
@@ -175,7 +174,7 @@ private theorem low_gap_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
         · by_cases hsp : B6407SpatialStationary.SpatialStationary f
           · exact spatial_stationary_bound hq f lo hi seed hsp S P Az deg many
               (fun z hz i hi' => (agree z hz i).mp hi') bad gap
-          · exact B6407NativeLabelAssembly.native_protocol_6410 hq f small lo hwf_le seed ht
+          · exact B6407NativeLabelAssembly.native_protocol_6410 hq f lo hwf_le seed ht
               hout hstat hsp hch S P Az deg van many agree bad gap hdense
         · exact nonstationary_bound hq f lo seed hstat S P Az deg many agree bad hdense
       · unfold B6407UniformProtocol.Outside at hout
@@ -195,14 +194,14 @@ private theorem card_filter_exists_le {α β : Type*} [DecidableEq α]
   exact (Finset.card_le_card hsub).trans Finset.card_biUnion_le
 
 private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
-    (f : Model u₀ u₁ q) (hz : wYZ q f.F ≤ 211) (hlo : 5242874 ≤ f.WF) (hhi : f.WF < 5872020)
+    (f : Model u₀ u₁ q) (hz : wYZ q f.F ≤ 213) (hlo : 5242874 ≤ f.WF) (hhi : f.WF < 5872020)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z ∈ S, (P z).natDegree ≤ wY)
     (onF : ∀ z ∈ S, evalContact (evalZContact f.F z) (P z) = 0)
     (many : ∀ z ∈ S, A ≤ (Az z).card)
     (agree : ∀ z ∈ S, ∀ i, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z ^ q * u₁ i)
     (bad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z)) :
-    S.card ≤ 6_100_000_000_000_000_000 * q := by
+    S.card ≤ 5_500_000_000_000_000_000 * q := by
   have hz1902 : wYZ q f.F ≤ 1902 := hz.trans (by decide)
   by_cases hhigh1 : 106 * q + 1 ≤ mixed q f.F
   · have hh := BinaryHighFactor6410.high_factor hq f hz1902 hlo hhi.le hhigh1
@@ -211,17 +210,17 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
   · have hht106 : mixed q f.F ≤ 106 * q := by omega
     rcases B6410GroupedAlphabet.labels_or_small hq f hht106 S P Az deg onF many agree bad with hbig | hsmall
     · omega
-    · have hch_le : B6407LabelAlphabet.charge f ≤ 67270 := by
+    · have hch_le : B6407LabelAlphabet.charge f ≤ 71152 := by
         unfold B6407LabelAlphabet.charge
         unfold B6410GroupedAlphabet.twiceCharge at hsmall
         omega
       have h3_forced : (three f).card = (B6407LabelAlphabet.forced f).card := by
         unfold three B6407LabelAlphabet.forced; congr 1
-      have hncap_filter : (Finset.univ.filter fun i => f.k i = 3).card ≤ 22423 := by
-        change (B6407LabelAlphabet.forced f).card ≤ 22423
+      have hncap_filter : (Finset.univ.filter fun i => f.k i = 3).card ≤ 23717 := by
+        change (B6407LabelAlphabet.forced f).card ≤ 23717
         unfold B6410GroupedAlphabet.twiceCharge at hsmall
         omega
-      have hncap_three : (three f).card ≤ 22423 := by
+      have hncap_three : (three f).card ≤ 23717 := by
         rw [h3_forced]; exact hncap_filter
       by_cases hhigh2 : 40 * q ≤ mixed q f.F
       · have hh := BinaryHighFactor6410.high_factor_of_order_three_cap hq f hz1902 hlo hhi.le hhigh2
@@ -233,7 +232,7 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
           BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
         let Sbad : Finset K :=
           S.filter fun z => ∃ i ∈ three f, (B6407LabelFibre.leading f i).eval z = 0
-        have hSbad_card : Sbad.card ≤ 22423 * (106 * q) := by
+        have hSbad_card : Sbad.card ≤ 23717 * (106 * q) := by
           have ze (i : I) (hi3 : i ∈ three f) :
               (S.filter fun z => (B6407LabelFibre.leading f i).eval z = 0).card ≤ 106 * q := by
             have hex : B6407LabelFibre.exceptional f i :=
@@ -254,7 +253,7 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
                 card_filter_exists_le S (three f) fun i z => (B6407LabelFibre.leading f i).eval z = 0
             _ ≤ ∑ _i ∈ three f, (106 * q) := Finset.sum_le_sum ze
             _ = (three f).card * (106 * q) := by simp
-            _ ≤ 22423 * (106 * q) := Nat.mul_le_mul_right _ hncap_three
+            _ ≤ 23717 * (106 * q) := Nat.mul_le_mul_right _ hncap_three
         let S' := S.filter fun z => ¬ ∃ i ∈ three f, (B6407LabelFibre.leading f i).eval z = 0
         have hS'_sub : S' ⊆ S := Finset.filter_subset _ S
         have hforced (z : K) (hz' : z ∈ S') : three f ⊆ Az z := by
@@ -264,11 +263,11 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
           have safe : (B6407LabelFibre.leading f i).eval z ≠ 0 := fun h0 => hzNB ⟨i, hi3, h0⟩
           exact (agree z hzS i).mpr
             (B6407LabelFibre.order_three_fits f i (Finset.mem_filter.mp hi3).2 z safe (P z) (onF z hzS))
-        let Sb2 := S'.filter fun z => 33500 ≤ G_val f.WF f.k (Az z)
-        let Sb1 := S'.filter fun z => 20972 ≤ G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z) ≤ 33499
+        let Sb2 := S'.filter fun z => 35000 ≤ G_val f.WF f.k (Az z)
+        let Sb1 := S'.filter fun z => 20972 ≤ G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z) ≤ 34999
         let Slo := S'.filter fun z => G_val f.WF f.k (Az z) < 20972
         have hlo_card : Slo.card ≤ 5_000_000_000_000_000_000 * q :=
-          low_gap_bound hq f kcap hlo hhi hz1902 hht40 (by omega) (by omega) hncap_three Slo P Az
+          low_gap_bound hq f kcap hlo hhi hz1902 hht40 (by omega) hncap_three Slo P Az
             (fun z hz' => deg z (hS'_sub (Finset.mem_filter.mp hz').1))
             (fun z hz' => onF z (hS'_sub (Finset.mem_filter.mp hz').1))
             (fun z hz' => many z (hS'_sub (Finset.mem_filter.mp hz').1))
@@ -287,7 +286,7 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
             (rec : ∀ (L : Finset K) (P' : K→K[X]) (Az' : K→Finset I),
               (∀ z∈L,(P' z).natDegree≤wY) →
               (∀ z∈L,evalContact (evalZContact f.F z) (P' z)=0) →
-              (∀ z∈L,1481546≤(Az' z).card) →
+              (∀ z∈L,1481466≤(Az' z).card) →
               (∀ z∈L,∀ i∈Az' z,(P' z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
               (∀ z∈L,BadOn6407 u₀ u₁ (Az' z)) →
               (∀ z∈L,∀ i,f.k i=3 → i∈Az' z) →
@@ -297,9 +296,9 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
             (fun z h => many z (hS'_sub (sub h))) (fun z h i hi => (agree z (hS'_sub (sub h)) i).mp hi)
             (fun z h => bad z (hS'_sub (sub h))) (fun z h i h3 => hforced z (sub h)
               (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h3⟩)) g
-        by_cases hw1 : f.WF≤5416600
+        by_cases hw1 : f.WF≤5405000
         · let U := S'.filter fun z => 20972≤G_val f.WF f.k (Az z)
-          have paid := bank U (Finset.filter_subset _ _) (cut:=20972) (fee:=1080000000000000000)
+          have paid := bank U (Finset.filter_subset _ _) (cut:=20972) (fee:=499990000000000000)
             (B6412GapBank.band1OriginalLabels hq f hht40.le hlo hw1 hncap_filter)
             (fun z h => (Finset.mem_filter.mp h).2)
           have cover : S'⊆U∪Slo := by
@@ -309,13 +308,13 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
             · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hz,by omega⟩)
           have h := (Finset.card_le_card cover).trans (Finset.card_union_le _ _)
           omega
-        by_cases already : S.card≤6100000000000000000*q
+        by_cases already : S.card≤5500000000000000000*q
         · exact already
-        have hb2 : Sb2.card≤360000000000000000*q :=
-          bank Sb2 (Finset.filter_subset _ _) (cut:=33500)
+        have hb2 : Sb2.card≤199999000000000000*q :=
+          bank Sb2 (Finset.filter_subset _ _) (cut:=35000)
             (B6412GapBank.band2OriginalLabels hq f hht40.le hlo hhi.le hncap_filter)
             (fun z h => (Finset.mem_filter.mp h).2)
-        have jointFail (hw : f.WF≤5545500) : B6412JointH16Total.Failed f ∧ B6407H16Total.Failed f := by
+        have jointFail (hw : f.WF≤5542191) : B6412JointH16Total.Failed f ∧ B6407H16Total.Failed f := by
           constructor
           · rcases B6412JointH16Union.labels_or_failed hq f hlo hw hz1902 hht106 kcap hncap_three S' P Az
               (fun z h => deg z (hS'_sub h)) (fun z h => onF z (hS'_sub h))
@@ -333,7 +332,7 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
               apply already
               omega
             · exact failed
-        have hb1 : Sb1.card ≤ 210_000_000_000_000_000 * q := by
+        have hb1 : Sb1.card ≤ 199_999_000_000_000_000 * q := by
           exact B6411FullBandNative.labels hq f (by omega) hhi hz1902 hht40 hch_le Sb1 P Az
               (fun z hz' => deg z (hS'_sub (Finset.mem_filter.mp hz').1))
               (fun z hz' => onF z (hS'_sub (Finset.mem_filter.mp hz').1))
@@ -346,7 +345,7 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
           by_cases hB : ∃ i ∈ three f, (B6407LabelFibre.leading f i).eval z = 0
           · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hzS, hB⟩)
           · have hzS' : z ∈ S' := Finset.mem_filter.mpr ⟨hzS, hB⟩
-            by_cases hg2 : 33500 ≤ G_val f.WF f.k (Az z)
+            by_cases hg2 : 35000 ≤ G_val f.WF f.k (Az z)
             · exact Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hzS', hg2⟩))
             · by_cases hg1 : 20972 ≤ G_val f.WF f.k (Az z)
               · exact Finset.mem_union_right _ (Finset.mem_union_right _
@@ -359,7 +358,7 @@ private theorem hard_quartic_model_bound {u₀ u₁ : I → K} {q : ℕ} (hq : q
         rcases hq with rfl | rfl <;> omega
 
 theorem linear_bound_6410 :
-    B6410FactorCases.LinearFactorBound 6_100_000_000_000_000_000 12_200_000_000_000_000_000 := by
+    B6410FactorCases.LinearFactorBound 5_500_000_000_000_000_000 11_000_000_000_000_000_000 := by
   classical
   intro u₀ u₁ q hq F irr invariant slope hw _ hz S P Az deg onF many agree bad
   let W := wdeg wY F
@@ -400,14 +399,14 @@ theorem linear_bound_6410 :
       exactOrd := fun i => B6401PointSurplus.exists_twCoeff_exactTwOrd (hLoc_ne i)
       lower := (by decide : wY - 1 ≤ 5242874).trans hlo
     }
-    have hcard_cap : S.card ≤ 6_100_000_000_000_000_000 * q :=
+    have hcard_cap : S.card ≤ 5_500_000_000_000_000_000 * q :=
       hard_quartic_model_bound hq f hz hlo hhi S P Az deg onF many agree bad
-    have hQ : (S.card : ℚ) ≤ ((6_100_000_000_000_000_000 * q : ℕ) : ℚ) := by exact_mod_cast hcard_cap
+    have hQ : (S.card : ℚ) ≤ ((5_500_000_000_000_000_000 * q : ℕ) : ℚ) := by exact_mod_cast hcard_cap
     rcases hq with rfl | rfl <;> (simp only [↓reduceIte, show (2 : ℕ) ≠ 1 by decide]; norm_num at hQ ⊢; linarith)
   · -- Outside hard quartic: `B6410CertsT1T2.small_linear` (`≤ 1.2e18`)!
     have hW_cMax : (W : ℚ) / (wY : ℚ) ≤ B6410CertsT1T2.cMax := by
       rw [div_le_iff₀ (by decide : (0 : ℚ) < wY)]
-      have h : (W : ℚ) ≤ 20741643 := by exact_mod_cast hw
+      have h : (W : ℚ) ≤ 20740523 := by exact_mod_cast hw
       norm_num [wY, B6410CertsT1T2.cMax]
       linarith
     have ci := B6410CertsT1T2.small_linear u₀ u₁ hq hW_cMax le_rfl fc

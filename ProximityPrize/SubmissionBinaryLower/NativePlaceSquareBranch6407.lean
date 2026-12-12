@@ -24,7 +24,7 @@ local notation "E" => FractionRing K[X]
 
 /-- The actual zero-P₀ fourth-power companion equation. -/
 theorem native_zero_P0_companion {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
+    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY)
     (p q r : K[X])
     (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -101,7 +101,7 @@ theorem native_zero_P0_companion {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P
 
 /-- The native beta quartic identity from the actual plane and determinant. -/
 theorem native_beta_quartic_value {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
+    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY)
     (p q r d e Mn : K[X]) (qn : q≠0) (dn : d≠0) (en : e≠0)
     (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) (source : Mn=Ndom*e^8+d^8)
@@ -235,7 +235,7 @@ theorem NativeFlatBetaData.degree_rootK_Q2 {D : KerD45Data} {S : KerD45Syzygy D}
 squarefree source, with no chosen ratio in the hypotheses. -/
 theorem native_zero_P0_beta_split {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
-    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
+    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY)
     (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
     (p q r : K[X]) (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -273,7 +273,7 @@ theorem native_zero_P0_beta_split {D : KerD45Data} (S : KerD45Syzygy D)
 This rules out a nonzero derivative of `q*O` without any place estimates. -/
 theorem native_zero_P0_beta_trichotomy {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
-    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
+    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY)
     (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
     (p q r : K[X]) (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -341,7 +341,7 @@ local notation (priority := high) "X" => Polynomial.X
 companion vanishes. The remaining component is nonzero and gives the pure
 quartic value at the genuine rational plane. -/
 theorem native_zero_P0_square_normal_form {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
+    (gate : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
     (r2 : r^2=(D.gj 1*D.gj 0).derivative)

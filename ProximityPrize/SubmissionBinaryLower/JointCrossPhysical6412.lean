@@ -1,8 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
-import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaNonzeroCrossRowsJoint6412
-import ProximityPrize.SubmissionBinaryLower.CrossDirectRaw
-import ProximityPrize.SubmissionBinaryLower.JointCrossNativePass6412
-import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaDiscriminantPhysical6412
+import ProximityPrize.SubmissionBinaryLower.BandCaseBreaker6418Wall2Shear
+import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralRdegree6407
+import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareLow6407
+import ProximityPrize.SubmissionBinaryLower.BetaKernelNonzeroSquarePhysical
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDegrees6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPlane6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaCompanionFinite6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondInfinity6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaCrossZeroInfinity6407
@@ -15,7 +18,7 @@ open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
 set_option autoImplicit false
-set_option maxHeartbeats 3100000
+set_option maxHeartbeats 3300000
 set_option maxRecDepth 18000
 
 local notation "K" => BinaryIRSProfile.Field
@@ -30,7 +33,7 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 419440)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -45,10 +48,10 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
       (B6407H16Total.nativeExceptional n.D))
     (extendedUnpaid : ¬B6412JointH16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) (Pzero : A.P=0) (tau : ℕ)
-    (htax : 3*(tau:ℤ)≤(n.D.W_F:ℤ)-5242874+2*((n.D.n0:ℤ)+n.D.n1+n.D.n3+B6407H16Total.nativeExceptional n.D+33499))
-    (middleLo : 5416601≤n.D.W_F) (hq : seed=1 ∨ seed=2) :
-    B6411FullBandShear.AffinePass seed ((n.D.W_F:ℤ)-5242874) n.D.n0 n.D.n1 n.D.n3
-      (B6407H16Total.nativeExceptional n.D) (B6407H16Total.nativeExceptional n.D) tau := by
+    (htax : 3*(tau:ℤ)≤(n.D.W_F:ℤ)-5242874+2*((n.D.n0:ℤ)+n.D.n1+n.D.n3+B6407H16Total.nativeExceptional n.D+34999))
+    (middleLo : 5405001≤n.D.W_F) (hq : seed=1 ∨ seed=2) :
+    B6412TiltCapture.AffinePass seed ((n.D.W_F:ℤ)-5242874) n.D.n0 n.D.n1 n.D.n3
+      (B6407H16Total.nativeExceptional n.D) 0 tau := by
   let D := n.D
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
@@ -103,8 +106,8 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<419440 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<419440 at width6410
+  have widthI : t+2*l<421270 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<421270 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -144,20 +147,23 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
     omega
   have ⟨Rn,Rlo⟩ := native_R_degree_lower s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
   have Rlo' : 2097152≤4*ρ+4*k+2*a+12*l := Rlo
-  have companion : alphaNonzeroCrossJoint6412.CompanionUpper x := by
+  have companion : BandCaseBreaker6418Wall2Cuts.CompanionUpper x := by
     have rcap := native_r_wronskian_degree_cap s r r2
     have h := native_shifted_degree_max s q r qn uN qdeg rcap
     rcases h with h|h
     · left
-      change (e:ℚ)≤(φ:ℚ)+(t:ℚ)+(-4)
+      change (e:ℚ)≤(φ:ℚ)+(t:ℚ)-4
       have hi : e≤φ+t-4 := h
       have hq := Int.cast_le (R:=ℚ).mpr hi
       push_cast at hq
       linarith only [hq]
     · right
-      change (e:ℚ)≤2*(φ:ℚ)+2*(ε:ℚ)+(-2)
-      exact_mod_cast h
-  have polar : B6412DirectRaw.PolarUpper x := by
+      change (e:ℚ)≤2*(φ:ℚ)+2*(ε:ℚ)-2
+      have hi : e≤2*φ+2*ε-2 := h
+      have hq := Int.cast_le (R:=ℚ).mpr hi
+      push_cast at hq
+      linarith only [hq]
+  have polar : BandCaseBreaker6418Wall2Cuts.PolarUpper x := by
     let b := planeMap (C (Ndom.coeff 1))*(planeMap (D.gj 2))^2*R^4
     have cn' := nz _ (C_ne_zero.mpr locator_structure.2.1)
     have an := nz _ D.g2_ne_zero
@@ -179,10 +185,10 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
     · right
       change (e:ℚ)≤2*(a:ℚ)+4*(ρ:ℚ)
       exact_mod_cast h
-  have fourth : alphaNonzeroCrossJoint6412.FourthUpper x := by
-    unfold alphaNonzeroCrossJoint6412.FourthUpper alphaNonzeroCrossJoint6412.Predicate20
-      alphaNonzeroCrossJoint6412.Predicate23 alphaNonzeroCrossJoint6412.Predicate24
-    change 4*β≤(t:ℚ)-(a:ℚ)-4 ∨ 4*β≤4*(ε:ℚ)-4 ∨ 4*β≤(h:ℚ)+(-(a:ℚ))+2*(ε:ℚ)+(-2)
+  have fourth : BandCaseBreaker6418Wall2Cuts.FourthUpper x := by
+    unfold BandCaseBreaker6418Wall2Cuts.FourthUpper BandCaseBreaker6418Wall2Cuts.JCF1
+      BandCaseBreaker6418Wall2Cuts.JCF2 BandCaseBreaker6418Wall2Cuts.JCF3
+    change 4*β≤(t:ℚ)-(a:ℚ)-4 ∨ 4*β≤4*(ε:ℚ)-4 ∨ 4*β≤(h:ℚ)-(a:ℚ)+2*(ε:ℚ)-2
     have de : NativeAlphaData.bound4 D s=max (t-a-4) (max (4*ε-4) (h-a+2*ε-2)) := rfl
     have ce : 4*β=(NativeAlphaData.bound4 D s:ℚ) := by unfold β; ring
     rw [ce]
@@ -220,56 +226,47 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
     ring
   have finite := native_alpha_nonzero_phi_signed_bounds A B p0 bn qn r p2 q2 r2 Rn Tn Φn
     norm width low.orderCap n.primitiveFibre
-  have base0 : alphaNonzeroCrossJoint6412.Predicate0 x := by change (0:ℚ)≤D.n0; positivity
-  have base1 : alphaNonzeroCrossJoint6412.Predicate1 x := by change (0:ℚ)≤D.n1; positivity
-  have base2 : alphaNonzeroCrossJoint6412.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
-  have base3 : alphaNonzeroCrossJoint6412.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
-  have base4 : alphaNonzeroCrossJoint6412.Predicate4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤67270
+  have base0 : BandCaseBreaker6418Wall2Cuts.JC0 x := by change (0:ℚ)≤D.n0; positivity
+  have base1 : BandCaseBreaker6418Wall2Cuts.JC1 x := by change (0:ℚ)≤D.n1; positivity
+  have base2 : BandCaseBreaker6418Wall2Cuts.JC2 x := by change (0:ℚ)≤D.n3; positivity
+  have base3 : BandCaseBreaker6418Wall2Cuts.JC3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
+  have base4 : BandCaseBreaker6418Wall2Cuts.JC4 x := by
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤71152
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
-  have base5 : alphaNonzeroCrossJoint6412.Predicate5 x := by
+  have base5 : BandCaseBreaker6418Wall2Cuts.JC5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874
     unfold t
     push_cast
     ring
-  have base6 : alphaNonzeroCrossJoint6412.Predicate6 x := by change (l:ℚ)=(D.n0:ℚ)+D.n1; simp [l]
-  have base7 : alphaNonzeroCrossJoint6412.Predicate7 x := by
-    change (t:ℚ)+2*(l:ℚ)<419440
+  have base6 : BandCaseBreaker6418Wall2Cuts.JC6 x := by change (l:ℚ)=(D.n0:ℚ)+D.n1; simp [l]
+  have base7 : BandCaseBreaker6418Wall2Cuts.JC7 x := by
+    change (t:ℚ)+2*(l:ℚ)<421270
     exact_mod_cast widthI
-  have base8 : alphaNonzeroCrossJoint6412.Predicate8 x := by change (a:ℚ)≤(t:ℚ); exact_mod_cast aCap
-  have base9 : alphaNonzeroCrossJoint6412.Predicate9 x := by change (h:ℚ)+2≤(t:ℚ); exact_mod_cast hCap
-  have base10 : alphaNonzeroCrossJoint6412.Predicate10 x := by
+  have base8 : BandCaseBreaker6418Wall2Cuts.JC8 x := by change (a:ℚ)≤(t:ℚ); exact_mod_cast aCap
+  have base9 : BandCaseBreaker6418Wall2Cuts.JC9 x := by change (h:ℚ)+2≤(t:ℚ); exact_mod_cast hCap
+  have base10 : BandCaseBreaker6418Wall2Cuts.JC10 x := by
     change (0:ℚ)≤(ε:ℚ)
     exact_mod_cast (le_max_left (0:ℤ) (spatialDegree (planeValue s)-wY))
-  have base11 : alphaNonzeroCrossJoint6412.Predicate11 x := by
+  have base11 : BandCaseBreaker6418Wall2Cuts.JC11 x := by
     change (k:ℚ)+(ε:ℚ)+5≤2*(t:ℚ)
     exact_mod_cast kcap
-  have base12 : alphaNonzeroCrossJoint6412.Predicate12 x := by
+  have base12 : BandCaseBreaker6418Wall2Cuts.JC12 x := by
     change 2*(φ:ℚ)+(ε:ℚ)+3≤2*(t:ℚ)
     exact_mod_cast phiCap
-  have base13 : alphaNonzeroCrossJoint6412.Predicate13 x := by
+  have base13 : BandCaseBreaker6418Wall2Cuts.JC13 x := by
     change (φ:ℚ)=(d₁:ℚ)+2*(dy:ℚ)
     exact_mod_cast fdeg
-  have base14 : alphaNonzeroCrossJoint6412.Predicate14 x := by
+  have base14 : BandCaseBreaker6418Wall2Cuts.JC14 x := by
     change (524288:ℚ)-β-(dz:ℚ)≤(pole:ℚ)
     have z := Int.cast_le (R:=ℚ).mpr poleBudget
     push_cast at z
     unfold β
     linarith only [z]
-  have base15 : alphaNonzeroCrossJoint6412.Predicate15 x := by
+  have base15 : BandCaseBreaker6418Wall2Cuts.JC15 x := by
     change 4*(dz:ℚ)+2*(d₂:ℚ)≤(d₁:ℚ)
     exact_mod_cast degreeBudget
-  let y (i : ℕ) := if i=1 then x 2 else x i
-  have fail₀ : B6412DirectRaw.PriceFailure x :=
-    nonzeroSquare.total_failure (x:=y) (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (exc:=B6407H16Total.nativeExceptional D)
-      (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-      (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
-          exact (Int.cast_natCast _).symm) unpaid
-  have extendedFailure : alphaNonzeroCrossJoint6412.PriceFailure x :=
-    alphaNonzeroCrossJoint6412.price_failure_extended (x:=x) (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (e:=B6407H16Total.nativeExceptional D)
+  have extendedFailure : BandCaseBreaker6418Wall2Cuts.H16JntPF x :=
+    BandCaseBreaker6418Wall2Cuts.H16Jnt_pf_of_not_encoded (x:=x) (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (e:=B6407H16Total.nativeExceptional D)
       (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
@@ -277,10 +274,10 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
       (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
           exact (Int.cast_natCast _).symm) extendedUnpaid
   have foEq := (A.second_phi_cross_zero B Pzero Φn).2.2.2
-  have P16 : B6412DirectRaw.Predicate16 x := by
+  have P16 : BandCaseBreaker6418Wall2Cuts.JC16 x := by
     change (fo:ℚ)=(d₂:ℚ)+2*(dy:ℚ)
     exact_mod_cast foEq
-  have P17 : B6412DirectRaw.Predicate17 x := by
+  have P17 : BandCaseBreaker6418Wall2Cuts.JC17 x := by
     change 524288+(d₁:ℚ)+(dy:ℚ)-(e:ℚ)/2≤(pole:ℚ)
     have h := A.second_phi_cross_zero_infinity B Pzero Φn bn qn r p2 q2 r2 width norm
     change -2*spatialDegree (A.secondPhi B)=2*(524288+d₁+dy)-e at h
@@ -288,19 +285,17 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
     have w := Int.cast_le (R:=ℚ).mpr poleLower
     push_cast at z w
     linarith only [z,w]
-  have P18 : B6412DirectRaw.Predicate18 x := by
+  have P18 : BandCaseBreaker6418Wall2Cuts.JC18 x := by
     have h := finite.2 Pzero
     have intH : 3*((1048576+φ)-e)+18*pole≤18*k+4*a+6*d₂+60*l-72*(D.n3:ℤ) := by
       rw [loss]
       linarith only [h]
     have qH := Int.cast_le (R:=ℚ).mpr intH
     push_cast at qH
-    change 3*((1048576+(φ:ℚ))-(e:ℚ))+18*(pole:ℚ)≤
-      18*(k:ℚ)+4*(a:ℚ)+6*(d₂:ℚ)+60*(l:ℚ)+(-72)*(D.n3:ℚ)
+    change 3*(1048576+(φ:ℚ)-(e:ℚ))+18*(pole:ℚ)≤
+      18*(k:ℚ)+4*(a:ℚ)+6*(d₂:ℚ)+60*(l:ℚ)-72*(D.n3:ℚ)
     linarith only [qH]
-  have source : B6412DirectRaw.NativeRows x := ⟨base0,base1,base2,base3,base4,base5,base6,base7,
-    base8,base9,base10,base11,base12,base13,base14,base15,P16,P17,P18⟩
-  have plane : B6412DirectRaw.SecondPlaneUpper x := by
+  have plane : BandCaseBreaker6418Wall2Cuts.SecondPlaneUpper x := by
     have lim := A.second_plane_degree_cap bn qn Rn p2 q2 width
     rcases lim with lim|lim
     · left
@@ -315,22 +310,25 @@ theorem joint_cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : M
       have b := Int.cast_le (R:=ℚ).mpr h
       push_cast at b
       linarith only [b]
-
-  have gate : jointCrossPass6412.P102 x := by
-    change -1048575+3*(t:ℚ)+4*(l:ℚ)≤0
-    exact_mod_cast (by clear * - gateI; omega : -1048575+3*t+4*l≤0)
-  have mid : jointCrossPass6412.P107 x := by
-    change 5416601-(D.W_F:ℚ)≤0
-    apply sub_nonpos.mpr
+  have gate : BandCaseBreaker6418Wall2Cuts.JCP102 x := by
+    change 3*(t:ℚ)+4*(l:ℚ)≤1048575
+    exact_mod_cast (by clear * - gateI; omega : 3*t+4*l≤1048575)
+  have mid : BandCaseBreaker6418Wall2Cuts.JCP107 x := by
+    change (5405001:ℚ)≤(D.W_F:ℚ)
     exact_mod_cast middleLo
-  have tx : jointCrossPass6412.P701 x := by
-    change -66998 - (t:ℚ) - 2*(D.n0:ℚ) - 2*(D.n1:ℚ) - 2*(D.n3:ℚ) - 2*(B6407H16Total.nativeExceptional D:ℚ) + 3*(tau:ℚ) ≤ 0
-    exact_mod_cast (by change 3*(tau:ℤ)≤t+2*((D.n0:ℤ)+D.n1+D.n3+B6407H16Total.nativeExceptional D+33499) at htax; clear * - htax; omega :
-      -66998 - t - 2*(D.n0:ℤ) - 2*(D.n1:ℤ) - 2*(D.n3:ℤ) - 2*(B6407H16Total.nativeExceptional D:ℤ) + 3*(tau:ℤ) ≤ 0)
-  apply jointCrossPass6412.nativePass seed hq x t D.n0 D.n1 D.n3 (B6407H16Total.nativeExceptional D) tau rfl
-    (by change (D.W_F:ℚ)=((t+5242874:ℤ):ℚ); simp [t]) (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm) (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm) (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm) (by change ((B6407H16Total.nativeExceptional D):ℚ)=(((B6407H16Total.nativeExceptional D):ℤ):ℚ); exact (Int.cast_natCast _).symm) (by change (tau:ℚ)=((tau:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-  · intro _
-    exact jointCrossPass6412.allPass1 x source extendedFailure companion fourth polar plane gate mid tx
-  · intro _
-    exact jointCrossPass6412.allPass2 x source extendedFailure companion fourth polar plane gate mid tx
+  have tx : BandCaseBreaker6418Wall2Cuts.JCP701 x := by
+    change 3*(tau:ℚ)≤(t:ℚ)+2*((D.n0:ℚ)+(D.n1:ℚ)+(D.n3:ℚ)+(B6407H16Total.nativeExceptional D:ℚ)+34999)
+    have hq' := Int.cast_le (R:=ℚ).mpr (show 3*(tau:ℤ)≤t+2*((D.n0:ℤ)+D.n1+D.n3+B6407H16Total.nativeExceptional D+34999) from htax)
+    push_cast at hq'
+    linarith only [hq']
+  have zrows : BandCaseBreaker6418Wall2Cuts.JointCrossRows6418 x :=
+    ⟨base0,base1,base2,base3,base4,base5,base6,base7,base8,base9,base10,base11,base12,base13,base14,base15,P16,P17,P18,gate,mid,tx⟩
+  exact BandCaseBreaker6418Wall2Cuts.affine_pass_H40_of_joint_cross_6418 seed hq x zrows
+    t D.n0 D.n1 D.n3 (B6407H16Total.nativeExceptional D) tau rfl
+    (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+    (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+    (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+    (by change ((B6407H16Total.nativeExceptional D):ℚ)=(((B6407H16Total.nativeExceptional D):ℤ):ℚ); exact (Int.cast_natCast _).symm)
+    (by change (tau:ℚ)=((tau:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+    extendedFailure companion fourth polar plane
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

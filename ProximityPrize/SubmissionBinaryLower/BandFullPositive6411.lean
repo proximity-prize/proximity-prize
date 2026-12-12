@@ -6,10 +6,10 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralTzero6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelFlatWronskianPhysical
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaSmallPowerPhysical
-import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaDiscriminantPhysicalJoint6412
+import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreaker6418
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaCompanionCrossJoint6412
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaTerminalPhysical
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalExcluded6407
+import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerTerminal6418
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6411FullBandNative
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -22,12 +22,12 @@ open B6407SmallGateOrdinary B6407NativePlace B6407TerminalResultant
 open scoped Classical BigOperators
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-set_option maxHeartbeats 3100000
+set_option maxHeartbeats 3400000
 set_option maxRecDepth 6500
 
 theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (lo : 5416601≤f.WF) (hi : f.WF≤5530446)
+    (lo : 5405001≤f.WF) (hi : f.WF≤5533652)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
@@ -35,18 +35,18 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤33499)
+    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤34999)
     {z : K} (hz : z∈S) (d : NativeAt f z (P z) (Az z))
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
     (s : KerD45Syzygy d.D) (pn : s.P0≠0)
     (gate : DerivativeGate f)
-    (plane6410 : f.WF-5242874+2*(count f.k 0+count f.k 1)<370000)
+    (plane6410 : f.WF-5242874+2*(count f.k 0+count f.k 1)<397000)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D))
     (jointUnpaid : ¬B6412JointH16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) :
-    FamilyPayment u₀ u₁ q S P Az (209600000000000000*q) := by
+    FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) := by
   classical
-  have plane416 : f.WF-5242874+2*(count f.k 0+count f.k 1)<419440 := Nat.lt_trans plane6410 (by decide)
+  have plane416 : f.WF-5242874+2*(count f.k 0+count f.k 1)<421270 := Nat.lt_trans plane6410 (by decide)
   let low : GeometricRepresentative d := ⟨by
     rw [d.weight,d.orders,d.fitSet]; have := (gap z hz).1; omega,
     d.weight.symm ▸ window.weightCap, by
@@ -84,20 +84,21 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       p Q r qn p2 q2 r2 On qd flat R T Tn normal unpaid scope6412
   obtain ⟨A,Ysf,first⟩ := native_alpha_discriminant_split s p Q p2 q2 On flat qd R T normal
   rcases first with ⟨Cn,_⟩ | ⟨B,Czero,shape⟩
-  · exact (BetaKernel.Table.alphaDiscriminantJoint6412.native_first_discriminant_excluded d low window geom gate plane416 s pn
+  · exact (AlphaDiscBreaker6418.joint_first_discriminant_excluded_6418 d low window geom gate plane416 s pn
       p Q r qn p2 q2 r2 On R T Tn normal A Cn jointUnpaid lo).elim
   · by_cases phi : A.secondPhi B=0
     · obtain ⟨j,J,e,jHi,Jn,en,cop,gd,ed,diff⟩ := A.second_exact_level B bn width
       by_cases small : j≤2
-      · exact (BetaKernel.Table.alphaSmallPower.native_small_power_excluded d low window geom gate plane416
-          s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi j small J e Jn en diff gd ed unpaid (Or.inr (d.weight.symm ▸ lo))).elim
+      · exact (BetaKernel.Table.alphaSmallPower.native_small_power_excluded_joint6418 d low window geom gate plane416
+          s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi j small J e Jn en diff gd ed
+          (by rw [d.weight]; exact lo) unpaid).elim
       · obtain ⟨data⟩ := A.native_terminal_data B pn bn r p2 q2 r2 Tn phi normal width
         have rows := BetaKernel.Table.native_terminal_comparison_rows d low window geom plane416 s pn p Q r qn
           p2 q2 r2 On R T Tn normal A B data unpaid gate scope6412
-        exact (BetaKernel.Table.native_terminal_higher_excluded data pn bn qn p2 q2 r2 Tn normal
+        exact (BetaKernel.Table.native_terminal_higher_excluded_6418 data pn bn qn p2 q2 r2 Tn normal
           width low.orderCap d.primitiveFibre rows j (by omega) J e Jn en gd ed diff).elim
     · exact BetaKernel.Table.joint_companion_direct_payment6412 hq S P Az native lo hi
-        (fun z hz => by have hg := (gap z hz).2; omega) hz d den red stable low window geom gate plane416
+        (fun z hz => ⟨(gap z hz).1, by have hg := (gap z hz).2; omega⟩) hz d den red stable low window geom gate plane416
         s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi unpaid jointUnpaid
 
 

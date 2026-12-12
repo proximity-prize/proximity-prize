@@ -372,7 +372,7 @@ theorem denominator_of_zero_P0_band {D : KerD45Data} (S : KerD45Syzygy D)
     (two : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
     15*(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree≤
-      (9*D.W_F-49283042)+5*(D.W_F-5242874)+5*(D.W_F-5493212) := by
+      (9*D.W_F-49283042)+5*(D.W_F-5242874)+5*(D.W_F-5492972) := by
   obtain ⟨E,lo,sites⟩ := common_exterior_points_band S high two regular
   have room := uniform_resultant_tail_with_content ι ι.injective D two regular E 10
     (fun x hx => (sites x hx).1) (fun x hx => (sites x hx).2.2.2.2.2)

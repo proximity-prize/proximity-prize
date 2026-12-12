@@ -28,13 +28,13 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop where
   lower : 5242874≤f.WF
   upper : f.WF<5872020
-  weightCap : f.WF≤5545500
+  weightCap : f.WF≤5542191
   seed : wYZ q f.F≤1902
   height : mixed q f.F<40*q
   outside : B6407UniformProtocol.Outside f
   stationary : B6407StationaryQuartic.Stationary f
   spatial : ¬B6407SpatialStationary.SpatialStationary f
-  charge : B6407LabelAlphabet.charge f<67271
+  charge : B6407LabelAlphabet.charge f<71153
 
 theorem gap_native (D : KerD45Data) :
     G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ) := by
@@ -73,8 +73,8 @@ structure LowRepresentative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q
   orderCap : ∀ i,d.D.k i≤3
   affine : 11009985≤2*d.D.W_F+3*(N-d.D.n2)
   weightHi : d.D.W_F≤5518542+2*d.D.n3
-  n3Cap : d.D.n3≤22423
-  degreeHi : d.D.W_F≤5545500
+  n3Cap : d.D.n3≤23717
+  degreeHi : d.D.W_F≤5542191
 
 theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (window : ResidualWindow f) (d : NativeAt f z P Az)
@@ -96,13 +96,13 @@ theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
     have cap := kcap i
     omega
-  have n3cap : d.D.n3≤22423 := by
+  have n3cap : d.D.n3≤23717 := by
     have a := window.charge
     unfold B6407LabelAlphabet.charge at a
     omega
   have af := B6407UniformFamily.native_affine_bound d.D
   have hi := weight_from_shell d.D low' gp
-  have degHi : d.D.W_F≤5545500 := d.weight.symm ▸ window.weightCap
+  have degHi : d.D.W_F≤5542191 := d.weight.symm ▸ window.weightCap
   exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,by omega,hi,n3cap,degHi⟩
 
 /-- The determinant and first-component inequalities supply a genuine native
@@ -142,7 +142,7 @@ theorem labels_of_native_pricing (pricing : NativeRepresentativePricing) :
   classical
   intro u₀ u₁ q hq f lo hi seed ht outside stationary spatial charge S P Az deg van many agree bad gap dense
   let window : ResidualWindow f :=
-    ⟨lo,by omega,hi,seed,ht,outside,stationary,spatial,by omega⟩
+    ⟨lo,by omega,by omega,seed,ht,outside,stationary,spatial,by omega⟩
   obtain ⟨E,ec,supply⟩ := retained_supply hq f lo (by omega) seed (ht.le.trans (by omega)) S P Az deg van many agree
   let clean := S\E
   have back (z : K) (hz : z∈clean) : z∈S := (Finset.mem_sdiff.mp hz).1

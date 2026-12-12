@@ -174,21 +174,18 @@ def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q : ℕ) : ℕ :=
   let W := interpolationWeight m
   let V := varsKerDExact wY W s -
     varsKerDExact wY (W - ceilDivNat (cHiNum * wY) cHiDen) (s - d)
-  max (211 + q * (W / wY))
-    ⌈(((rankKerD m (s - d) : ℚ) * 211 + (q : ℚ) * (W / wY : ℕ) * V / (N : ℚ)) /
+  max (213 + q * (W / wY))
+    ⌈(((rankKerD m (s - d) : ℚ) * 213 + (q : ℚ) * (W / wY : ℕ) * V / (N : ℚ)) /
         ((m : ℚ) * m * ((δNum : ℚ) / δDen))) + 1⌉₊
 
 def priceLimit (d : ℕ) : ℕ :=
-  if d = 1 then 1199999999999980000 else 9999990000000000000
+  if d = 1 then 1199999999999980000 else 1499990000000000000
 
-/-- The quadratic price uses the slack below the two-linear-factor budget.
-Keep the scalar degree bound explicit so increasing that price preserves the list cap. -/
 def checkPrice (d m s cHiNum cHiDen δNum δDen q : ℕ) : Bool :=
-  let height := d * auxiliaryHeight d m s cHiNum cHiDen δNum δDen q + s * 211
+  let height := d * auxiliaryHeight d m s cHiNum cHiDen δNum δDen q + s * 213
   decide (max (height : ℚ)
     (B6410ArkLib.arklibBoundPowQ q (resultantDegree d m s cHiNum cHiDen) height)
-      ≤ (priceLimit d : ℚ) ∧
-    resultantDegree d m s cHiNum cHiDen ≤ 1_500_000_000_000)
+      ≤ (priceLimit d : ℚ))
 
 /-- Pure-`Int` endpoint check for Table 1 at `c = cNum / cDen`:
 Verifies `un_req - ua * A/N + vf1 * ((c-1)*wY + 1)/N + vlc1 * ((c-1-d1)*wY + 1)/N +
@@ -3075,7 +3072,7 @@ theorem card_le_of_quotient_surplus
     (hcard : ∀ z ∈ S, A ≤ (Az z).card)
     (hmatch : ∀ z ∈ S, ∀ i, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z ^ q₀ * u₁ i)
     (hbad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z))
-    (hDZ : D_ZF ≤ 211) :
+    (hDZ : D_ZF ≤ 213) :
     (S.card : ℚ) ≤ (priceLimit d : ℚ) := by
   let Fpoly : ContactPoly (Polynomial Fld) := ∑ e : KerDIdx wY W_F d, cC (f_coord e) * kerDBasisPoly e.1
   have hFne : Fpoly ≠ 0 := by
@@ -3127,7 +3124,7 @@ theorem card_le_of_quotient_surplus
       rw [(hmatch z hz i).mp hi]
       simp [linePow]; ring
     exact triEval_resultant_eq_zero Fpoly G d s (le_of_eq hFdeg) hGdeg (by omega) z (P z) (hFvan z hz) hGz
-  have hDZQ : (D_ZF : ℚ) ≤ 211 := by exact_mod_cast hDZ
+  have hDZQ : (D_ZF : ℚ) ≤ 213 := by exact_mod_cast hDZ
   have ht : (D_Z' : ℚ) ≤ (auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀ : ℚ) := by
     refine hDZ'_le.trans ?_
     unfold auxiliaryHeight interpolationWeight
@@ -3141,11 +3138,11 @@ theorem card_le_of_quotient_surplus
       exact add_le_add (mul_le_mul_of_nonneg_left hDZQ (Nat.cast_nonneg _)) le_rfl
   have htN : D_Z' ≤ auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀ := by exact_mod_cast ht
   have hHZ : ∀ j a, ((Φ.coeff j).coeff a).natDegree ≤
-      d * auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀ + s * 211 := by
+      d * auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀ + s * 213 := by
     intro j a
     exact (hH j a).trans (Nat.add_le_add (Nat.mul_le_mul_left d htN) (Nat.mul_le_mul_left s hDZ))
   have hq : 1 ≤ q₀ := by rcases hq₀ with rfl | rfl <;> decide
   exact (B6410ArkLib.card_le_of_biPoly_pow u₀ u₁ q₀ hq Φ _ _ hΦne hB hHZ S P Az
-    hP hcurve hcard (fun z hz i hi => (hmatch z hz i).mp hi) hbad).trans (of_decide_eq_true hchk).1
+    hP hcurve hcard (fun z hz i hi => (hmatch z hz i).mp hi) hbad).trans (of_decide_eq_true hchk)
 
 end ProximityPrize.SubmissionBinaryLower.B6410PointSurplus

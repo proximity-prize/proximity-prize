@@ -14,6 +14,7 @@ open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open B6407IntFarkas
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open NonzeroFields
+open scoped Classical BigOperators
 
 set_option autoImplicit false
 set_option maxHeartbeats 4200000
@@ -84,7 +85,7 @@ theorem total_failure {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℤ}
 theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤67270 := by
+    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤71152 := by
   have e : B6407H16Total.nativeExceptional n.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -104,12 +105,238 @@ theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ 
 theorem native_plane6410 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : GeometricRepresentative native)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 419440) :
-    native.D.W_F + 1 - 5 * wY + 2 * (native.D.n0 + native.D.n1) < 419440 := by
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270) :
+    native.D.W_F + 1 - 5 * wY + 2 * (native.D.n0 + native.D.n1) < 421270 := by
   have cap (i : I) : f.k i ≤ 3 := native.orders ▸ low.orderCap i
   have hs := B6407GateOrdinary.same_counts native cap
   rw [native.weight, hs.1, hs.2.1]
   norm_num [wY]
+  omega
+
+/-- Tighter `64.18` advanced polar mass bound retaining the `+1` credit per `k = 3` site (`D.n3`).
+At every `k = 3` site `i`, `order_three_fibre` gives `ord(D.gj 2) = 1`, hence `ord(D.gj 1) = 2 * ord(q) ≥ 2`
+(giving `max 0 (ord(b) - 1) ≥ 1` off the polar poles `T`), while on `T`, `native_high_shifted_contacts`
+supplies `4 ≤ ord((b*V)')`, improving `square_polar_middle_order` by at least `+1`. -/
+private theorem native_square_polar_mass_advanced_n3 {D : KerD45Data} {S : KerD45Syzygy D}
+    {p q r : K[X]} (d : NativeNonzeroSquareData S p q r) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
+    (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative) (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative)
+    (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative) (cap : ∀ i, D.k i ≤ 3)
+    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
+    (qd : q.derivative ≠ 0) :
+    4 * (nativeSquarePolarMass d : ℤ) + (D.n3 : ℤ) ≤
+      2 * (q.natDegree : ℤ) + (((D.gj 1).natDegree : ℤ) - 2097152) + 7 * ((D.n0 + D.n1 : ℕ) : ℤ) := by
+  let L := AlgebraicClosure K
+  let G := FractionRing L[X]
+  let jK := algebraMap K L
+  let ext := extend jK
+  let P := ext d.polar
+  let T := (ratModel P).denom.roots.toFinset
+  let σ (x : L) := -ord x P
+  let θ (x : L) := ord x (ext (planeMap q))
+  let H (x : L) := ord x (ext (planeMap (D.gj 1))) - ord x (ext (planeMap Ndom))
+  let l (x : L) := squarePolarAllowance D x
+  let domEmb : I ↪ L := ⟨fun i => jK (BinaryIRSProfile.domain i),
+    fun _ _ h => BinaryIRSProfile.domain.injective (jK.injective h)⟩
+  let threeNodes : Finset L := ((Finset.univ : Finset I).filter fun i => D.k i = 3).map domEmb
+  have hthree_card : threeNodes.card = D.n3 := by
+    unfold threeNodes KerD45Data.n3
+    rw [Finset.card_map]
+    refine Finset.card_bij (fun i _ => i) ?_ (fun _ _ _ _ h => h) ?_
+    · intro i hi; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢; omega
+    · intro i hi; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
+      exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, by have := cap i; omega⟩, rfl⟩
+  have nzG : ∀ u : K[X], u ≠ 0 → ext (planeMap u) ≠ 0 := fun u un =>
+    (_root_.map_ne_zero ext).mpr (fun z => un ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z)))
+  have an : ext (planeMap (D.gj 2)) ≠ 0 := nzG _ D.g2_ne_zero
+  have bn' : ext (planeMap (D.gj 1)) ≠ 0 := nzG _ bn
+  have qn' : ext (planeMap q) ≠ 0 := nzG _ qn
+  have mn : ext (planeMap Ndom) ≠ 0 := nzG _ (fun e => by have h := locator_degree; rw [e, natDegree_zero] at h; omega)
+  have ln : ext (planeMap (C (Ndom.coeff 1))) ≠ 0 := nzG _ (C_ne_zero.mpr locator_structure.2.1)
+  have ab : ext (planeMap (C (Ndom.coeff 1))) * (ext (planeMap (D.gj 2)) * ext (planeMap (D.gj 1))) =
+      ext (planeMap Ndom) * (ext (planeMap q)) ^ 2 := by
+    simpa only [map_mul, map_pow] using congrArg (fun u : K[X] => ext (planeMap u)) d.q_square
+  have sp (x : L) (mem : x ∈ T) : 0 < σ x := by
+    have e := (mem_roots (ratModel P).denom_ne_zero).mp (Multiset.mem_toFinset.mp mem)
+    have hp := (rootMultiplicity_pos (ratModel P).denom_ne_zero).mpr e
+    rw [← neg_ord_eq_denom_mult] at hp; unfold σ; omega
+  have total : (∑ x ∈ T, σ x) = (nativeSquarePolarMass d : ℤ) := by
+    change (∑ x ∈ T, σ x) = ((ratModel P).denom.natDegree : ℤ)
+    rw [← sum_neg_ord_eq_denom_degree P T Finset.Subset.rfl, Nat.cast_sum]
+    exact Finset.sum_congr rfl (fun x h => (Int.toNat_of_nonneg (sp x h).le).symm)
+  have three_facts (x : L) (hx : x ∈ threeNodes) :
+      ord x (ext (planeMap (D.gj 2))) = 1 ∧ 1 ≤ H x ∧ H x = 2 * θ x - 1 ∧ l x = 0 := by
+    obtain ⟨i, hi, ix⟩ := Finset.mem_map.mp hx
+    have h3 : D.k i = 3 := (Finset.mem_filter.mp hi).2
+    have hix : x = jK (BinaryIRSProfile.domain i) := ix.symm
+    have hord_a : ord x (ext (planeMap (D.gj 2))) = 1 := by
+      rw [hix, extended_polynomial_order, ← eq_rootMultiplicity_map jK.injective]
+      exact_mod_cast (B6407HighThreeProfile.order_three_fibre i h3 (primitive i)).2.2.2
+    have mo : ord x (ext (planeMap Ndom)) = 1 := square_polar_order_locator x ⟨i, hix⟩
+    have hu : ord x (ext (planeMap (C (Ndom.coeff 1)))) = 0 := extended_constant_order x _
+    have hrow := congrArg (ord x) ab
+    rw [ord_mul x ln (mul_ne_zero an bn'), ord_mul x an bn', hu, zero_add,
+      ord_mul x mn (pow_ne_zero 2 qn'), ord_pow x qn', mo, hord_a] at hrow
+    have hbs : 1 ≤ ord x (ext (planeMap (D.gj 1))) := by
+      rw [hix, extended_polynomial_order, ← eq_rootMultiplicity_map jK.injective]
+      have rz := (rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site (D := D) i (by omega))
+      omega
+    have hl : l x = 0 := by
+      unfold l squarePolarAllowance
+      apply ite_eq_right
+      intro hm
+      obtain ⟨k, km, hk⟩ := Finset.mem_map.mp hm
+      have ki : k = i := BinaryIRSProfile.domain.injective (jK.injective (hk.trans hix))
+      have := (Finset.mem_filter.mp km).2; rw [ki] at this; omega
+    have hH : H x = ord x (ext (planeMap (D.gj 1))) - 1 := by unfold H; rw [mo]
+    exact ⟨hord_a, by omega, by change H x = 2 * ord x (ext (planeMap q)) - 1; omega, hl⟩
+  have place_row (x : L) (hx : x ∈ T) :
+      2 * (σ x + θ x) + (if x ∈ threeNodes then (1 : ℤ) else 0) ≤
+        2 * ord x (ext (planeMap q.derivative)) + max 0 (H x) + 4 * l x := by
+    have hpole : ord x P < 0 := neg_pos.mp (sp x hx)
+    by_cases h3x : x ∈ threeNodes
+    · rw [ite_eq_left h3x]
+      obtain ⟨i, hi, ix⟩ := Finset.mem_map.mp h3x
+      have h3 : D.k i = 3 := (Finset.mem_filter.mp hi).2
+      have hix : x = jK (BinaryIRSProfile.domain i) := ix.symm
+      obtain ⟨hord_a, hH1, hHeq, hl0⟩ := three_facts x h3x
+      have pn : P ≠ 0 := fun e => by rw [e, square_polar_ord_zero] at hpole; omega
+      have mo : ord x (ext (planeMap Ndom)) = 1 := square_polar_order_locator x ⟨i, hix⟩
+      have hu : ord x (ext (planeMap (C (Ndom.coeff 1)))) = 0 := extended_constant_order x _
+      let a := ext (planeMap (D.gj 2))
+      let b := ext (planeMap (D.gj 1))
+      let Q := ext (planeMap q)
+      let M := ext (planeMap Ndom)
+      let lam := ext (planeMap (C (Ndom.coeff 1)))
+      let y := D.y i
+      let yy := ext (planeMap (C y))
+      let V := ext (planeValue S) + yy
+      let Py := ext (planeMap (p + q * C y))
+      have line : Q * ext (planeValue S) + ext (planeMap p) = M * P := by
+        simpa only [Q, M, P, map_add, map_mul] using congrArg ext d.line
+      have Ly : Q * V + Py = M * P := by
+        unfold V Py yy; simp only [map_add, map_mul]
+        linear_combination line + (Q * ext (planeMap (C y))) * CharTwo.two_eq_zero (R := G)
+      have dpol : rationalDerivative (P / a / lam) = 0 := by
+        have eqP : P = a * (ext (planeMap (C d.gamma)) * ext d.R) ^ 2 := by
+          simpa only [P, a, map_mul, map_pow] using congrArg ext d.polar_eq
+        rw [eqP, mul_div_cancel_left₀ _ an,
+          rationalDerivative_div _ _ ln, rationalDerivative_square]
+        have lc : rationalDerivative lam = 0 := by
+          dsimp only [lam]; rw [rationalDerivative_extend, rationalDerivative_algebraMap, derivative_C, map_zero, map_zero]
+        rw [lc, zero_mul, mul_zero, add_zero, zero_div]
+      have poleK : ord (BinaryIRSProfile.domain i) d.polar < 0 := by
+        have p0 : d.polar ≠ 0 := fun e => pn (by dsimp only [P]; rw [e, map_zero])
+        have hp : ord x (ext d.polar) < 0 := hpole
+        rwa [hix, ord_extend jK _ _ p0] at hp
+      have pm := native_high_shifted_p_order_at_pole d qn p2 q2 r2 i (by omega) (cap i) poleK
+      have pa : Py = 0 ∨ 2 ≤ ord x Py := by
+        rw [hix]; apply extended_order_at_least _ _ 2
+        exact pm.imp (fun h => by rw [h, map_zero]) (fun h => by rw [ord_algebraMap]; exact_mod_cast h)
+      have bC' : rationalDerivative (b * V) = 0 ∨ 4 ≤ ord x (rationalDerivative (b * V)) := by
+        have hb := (native_high_shifted_contacts S i (cap i)).2
+        dsimp only [b, V, yy]
+        rw [← map_add, ← map_mul, rationalDerivative_extend, hix]
+        have hfour : (4 : ℤ) ≤ ↑(2 * D.k i - 2 : ℕ) := by omega
+        exact extended_order_at_least _ _ 4 (hb.imp_right (hfour.trans ·))
+      have qdG : rationalDerivative Q ≠ 0 := by
+        dsimp only [Q]; rw [rationalDerivative_extend, rationalDerivative_algebraMap]; exact nzG _ qd
+      have ineq := square_polar_middle_order x an bn' qn' mn pn ln Ly ab dpol hu qdG 4 bC' 2 pa
+      have qdeq : rationalDerivative Q = ext (planeMap q.derivative) := by
+        dsimp only [Q]; rw [rationalDerivative_extend, rationalDerivative_algebraMap]
+      rw [qdeq, mo, hord_a] at ineq
+      have hHmax : max 0 (H x) = H x := max_eq_right (by omega)
+      have hHb : ord x b = H x + 1 := by
+        change ord x (ext (planeMap (D.gj 1))) = H x + 1
+        unfold H; rw [mo]; ring
+      rw [hHmax, hl0]
+      change 2 * (-ord x P + ord x Q) + 1 ≤ 2 * ord x (ext (planeMap q.derivative)) + H x + 4 * 0
+      change min (4 - 2 * 1 - ord x P + 1) (ord x b + 2 - ord x Q - 1 - 2 * 1 - ord x P + 1) ≤
+        ord x (ext (planeMap q.derivative)) at ineq
+      have hHeq' : H x = 2 * ord x Q - 1 := hHeq
+      rcases le_total (4 - 2 * 1 - ord x P + 1) (ord x b + 2 - ord x Q - 1 - 2 * 1 - ord x P + 1) with hs | hs
+      · rw [min_eq_left hs] at ineq; omega
+      · rw [min_eq_right hs] at ineq; omega
+    · rw [ite_eq_right h3x, add_zero]
+      exact (native_square_polar_place d bn qn p2 q2 r2 cap x hpole).2.2.1 qd
+  -- Global sum of max 0 (H x) over U = T ∪ threeNodes ∪ roots(B) ∪ roots(M)
+  let B := (D.gj 1).map jK
+  let Mpoly := Ndom.map jK
+  let U := (T ∪ threeNodes) ∪ (B.roots.toFinset ∪ Mpoly.roots.toFinset)
+  have hU_pt (x : L) : max 0 (H x) ≤ H x + l x := by
+    unfold H l
+    by_cases loc : ∃ i : I, x = jK (BinaryIRSProfile.domain i)
+    · obtain ⟨i, ix⟩ := loc
+      have mo := square_polar_order_locator x ⟨i, ix⟩
+      rw [mo, ix, extended_polynomial_order, ← eq_rootMultiplicity_map jK.injective]
+      by_cases high : 2 ≤ D.k i
+      · have pos := (rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site (D := D) i high)
+        have al : 0 ≤ squarePolarAllowance D (jK (BinaryIRSProfile.domain i)) := by
+          unfold squarePolarAllowance; split <;> omega
+        rw [max_eq_right (by omega)]; omega
+      · have al : squarePolarAllowance D (jK (BinaryIRSProfile.domain i)) = 1 := by
+          unfold squarePolarAllowance; apply ite_eq_left
+          exact Finset.mem_map.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega⟩, rfl⟩
+        rw [al]
+        have nonneg : 0 ≤ ((D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) : ℤ) := by positivity
+        rcases le_total (((D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) : ℤ) - 1) 0 with h | h
+        · rw [max_eq_left h]; omega
+        · rw [max_eq_right h]; omega
+    · rw [square_polar_order_locator_exterior x loc, sub_zero, extended_polynomial_order,
+        max_eq_right (by positivity)]
+      unfold squarePolarAllowance; split <;> omega
+  have hU_sum : (∑ x ∈ U, H x) = ((D.gj 1).natDegree : ℤ) - 2097152 := by
+    have cB : B.roots.toFinset ⊆ U := Finset.subset_union_left.trans Finset.subset_union_right
+    have cM : Mpoly.roots.toFinset ⊆ U := Finset.subset_union_right.trans Finset.subset_union_right
+    have hH_rew : ∀ x, H x = ((B.rootMultiplicity x : ℕ) : ℤ) - ((Mpoly.rootMultiplicity x : ℕ) : ℤ) := fun x => by
+      dsimp only [H, B, Mpoly, ext, jK]
+      rw [extended_polynomial_order, extended_polynomial_order]
+    simp only [hH_rew, Finset.sum_sub_distrib, ← Nat.cast_sum]
+    rw [sum_multiplicities_eq_degree B U cB, sum_multiplicities_eq_degree Mpoly U cM]
+    dsimp only [B, Mpoly, jK]
+    rw [natDegree_map_eq_of_injective (algebraMap K L).injective,
+      natDegree_map_eq_of_injective (algebraMap K L).injective, locator_degree]
+    rfl
+  have hU_bound : (∑ x ∈ T ∪ threeNodes, max 0 (H x)) ≤ ((D.gj 1).natDegree : ℤ) - 2097152 + ((D.n0 + D.n1 : ℕ) : ℤ) := by
+    have b1 := Finset.sum_le_sum_of_subset_of_nonneg (s := T ∪ threeNodes) (t := U)
+      Finset.subset_union_left (fun x _ _ => le_max_left (0 : ℤ) (H x))
+    have b2 := Finset.sum_le_sum (s := U) (fun x _ => hU_pt x)
+    rw [Finset.sum_add_distrib, hU_sum] at b2
+    have a : (∑ x ∈ U, l x) ≤ ((D.n0 + D.n1 : ℕ) : ℤ) := sum_allowance_le D U
+    omega
+  have hsplit : (∑ x ∈ T ∪ threeNodes, max 0 (H x)) =
+      (∑ x ∈ T, max 0 (H x)) + (∑ x ∈ threeNodes \ T, max 0 (H x)) := by
+    rw [← Finset.sum_union Finset.disjoint_sdiff, Finset.union_sdiff_self_eq_union]
+  have hout : ((threeNodes \ T).card : ℤ) ≤ ∑ x ∈ threeNodes \ T, max 0 (H x) := by
+    have h1 : ∀ x ∈ threeNodes \ T, (1 : ℤ) ≤ max 0 (H x) := fun x hx =>
+      (three_facts x (Finset.mem_sdiff.mp hx).1).2.1.trans (le_max_right _ _)
+    have h2 := Finset.sum_le_sum h1
+    simpa only [Finset.sum_const, nsmul_eq_mul, mul_one] using h2
+  have hin : (∑ x ∈ T, (if x ∈ threeNodes then (1 : ℤ) else 0)) = ((T ∩ threeNodes).card : ℤ) := by
+    rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
+    exact congrArg (Nat.cast (R := ℤ)) (by rw [Finset.filter_mem_eq_inter])
+  have hcard_n3 : (T ∩ threeNodes).card + (threeNodes \ T).card = D.n3 := by
+    have := Finset.card_inter_add_card_sdiff threeNodes T
+    rw [Finset.inter_comm] at this; omega
+  have hsum_row := Finset.sum_le_sum (s := T) place_row
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_add_distrib, total, hin,
+    Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at hsum_row
+  have hQ : (∑ x ∈ T, θ x) ≤ (q.natDegree : ℤ) := by
+    have hrew : ∀ x, θ x = (((q.map jK).rootMultiplicity x : ℕ) : ℤ) := fun x => by
+      dsimp only [θ, ext, jK]; exact extended_polynomial_order x q
+    simp only [hrew, ← Nat.cast_sum]
+    exact_mod_cast (sum_multiplicities_le_degree (q.map jK) T).trans_eq (natDegree_map_eq_of_injective jK.injective _)
+  have hQD : (∑ x ∈ T, ord x (ext (planeMap q.derivative))) ≤ (q.derivative.natDegree : ℤ) := by
+    have hrew : ∀ x, ord x (ext (planeMap q.derivative)) = (((q.derivative.map jK).rootMultiplicity x : ℕ) : ℤ) := fun x => by
+      dsimp only [ext, jK]; exact extended_polynomial_order x q.derivative
+    simp only [hrew, ← Nat.cast_sum]
+    exact_mod_cast (sum_multiplicities_le_degree (q.derivative.map jK) T).trans_eq (natDegree_map_eq_of_injective jK.injective _)
+  have hdd : (q.derivative.natDegree : ℤ) ≤ (q.natDegree : ℤ) := by
+    have := natDegree_derivative_le q; omega
+  have hLD : (∑ x ∈ T, l x) ≤ ((D.n0 + D.n1 : ℕ) : ℤ) := sum_allowance_le D T
+  have hleQ : (nativeSquarePolarMass d : ℤ) ≤ (∑ x ∈ T, θ x) + (∑ x ∈ T, l x) := by
+    rw [← total, ← Finset.sum_add_distrib]
+    exact Finset.sum_le_sum (fun x hx => (native_square_polar_place d bn qn p2 q2 r2 cap x (neg_pos.mp (sp x hx))).1)
   omega
 
 /-- The actual nonzero-P₀ square-coefficient branch contradicts failure of
@@ -117,7 +344,7 @@ the single total-degree price. -/
 theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az) (low : GeometricRepresentative n)
     (window : ResidualWindow f) (geometry : B6407SmallGateOrdinary.Geometry f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 419440)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270)
     (S : KerD45Syzygy n.D) (p0 : S.P0≠0)
     (square : rationalDerivative (nativeBetaCoefficient n.D)=0)
     (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
@@ -221,9 +448,10 @@ theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       exact_mod_cast flat dq
     · left
       unfold Predicate34
-      rw [x15,x10,x9,x3]
-      have b : 4*(nativeSquarePolarMass d:ℚ)≤2*(q.natDegree:ℚ)+
-          (((D.gj 1).natDegree:ℚ)-2097152)+7*((D.n0:ℚ)+D.n1) := by exact_mod_cast advanced dq
+      rw [x15,x6,x10,x9,x3]
+      have b : 4*(nativeSquarePolarMass d:ℚ)+(D.n3:ℚ)≤2*(q.natDegree:ℚ)+
+          (((D.gj 1).natDegree:ℚ)-2097152)+7*((D.n0:ℚ)+D.n1) := by
+        exact_mod_cast native_square_polar_mass_advanced_n3 d bn qn p2 q2 r2 low.orderCap n.primitiveFibre dq
       linarith only [b]
   have upper : MinorUpper x := by
     have En := nonzero_E S p0 q r qn q2 r2
@@ -279,10 +507,10 @@ theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       rw [x2,x3]
       have wf : 5242874≤D.W_F := by have h := D.hWF_lo; change 5242875≤D.W_F+1 at h; omega
       have g := native_plane6410 n low plane6410
-      change D.W_F+1-5242875+2*(D.n0+D.n1)<419440 at g
+      change D.W_F+1-5242875+2*(D.n0+D.n1)<421270 at g
       have ins : D.W_F+1-5242875=D.W_F-5242874 := by omega
       rw [ins] at g
-      have gQ : (↑(D.W_F-5242874:ℕ):ℚ)+2*((D.n0:ℚ)+D.n1)<419440 := by exact_mod_cast g
+      have gQ : (↑(D.W_F-5242874:ℕ):ℚ)+2*((D.n0:ℚ)+D.n1)<421270 := by exact_mod_cast g
       rw [Nat.cast_sub wf,Nat.cast_ofNat] at gQ
       linarith only [gQ]
     · unfold Predicate20

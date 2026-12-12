@@ -10,7 +10,7 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) : Prop where
   gapLo : 0≤G_val d.D.W_F d.D.k d.D.Az
-  degreeHi : d.D.W_F≤5545500
+  degreeHi : d.D.W_F≤5542191
   orderCap : ∀ i,d.D.k i≤3
 
 instance {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {z : K} {P : K[X]} {Az : Finset I}

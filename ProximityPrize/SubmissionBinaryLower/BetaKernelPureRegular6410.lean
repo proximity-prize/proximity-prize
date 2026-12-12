@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKernelSparseCore6410
 import ProximityPrize.SubmissionBinaryLower.BetaKernelPureRegularRows
-import ProximityPrize.SubmissionBinaryLower.MarkedThirdPure6416
+import ProximityPrize.SubmissionBinaryLower.MarkedThirdB6413
+import ProximityPrize.SubmissionBinaryLower.MarkedThird6412
 
 set_option Elab.async false
 
@@ -29,7 +30,7 @@ def baseRows : Array BetaKernel6410.Row := #[
   ⟨[(3, -1)], false⟩,
   ⟨[(5, -1)], false⟩,
   ⟨[(6, -1)], false⟩,
-  ⟨[(0, -67270), (5, 3), (6, 1)], false⟩,
+  ⟨[(0, -71152), (5, 3), (6, 1)], false⟩,
   ⟨[(3, -1), (4, -1), (7, 1)], true⟩,
   ⟨[(0, 5242874), (1, -1), (8, 1)], true⟩,
   ⟨[(0, -1048576), (7, 4), (8, 3)], false⟩,
@@ -42,172 +43,242 @@ def baseRows : Array BetaKernel6410.Row := #[
   ⟨[(3, -4), (5, 27), (7, -9), (10, 3), (13, -10)], false⟩
 ]
 
-def totRow0 : BetaKernel6410.Row := ⟨[(0, 207075319), (3, -160), (4, -160), (5, 1940), (6, -160)], false⟩
-def totRow1 : BetaKernel6410.Row := ⟨[(0, 212318194), (1, -1), (3, -160), (4, -160), (5, 1940), (6, -160)], false⟩
-def totRow2 : BetaKernel6410.Row := ⟨[(0, -22967299881813154819652), (1, 4157685134895838), (3, 11449082801111996), (4, 5723546321004356), (5, -3643063153416986), (6, 4708424560)], false⟩
-def totRow3 : BetaKernel6410.Row := ⟨[(0, -22967267858581978755738), (1, 4157684697470696), (3, 11449085990788754), (4, 5723550113057234), (5, -3642887203687052), (6, 9102643680)], false⟩
-def totRow4 : BetaKernel6410.Row := ⟨[(0, -45934599739701993409270), (1, 8315370265460734), (3, 22898165590297830), (4, 11447092636046670), (5, -7286126303039108), (6, 9416849120)], false⟩
-def totRow5 : BetaKernel6410.Row := ⟨[(0, -45934535693239641281442), (1, 8315369390610450), (3, 22898171969651346), (4, 11447100220152426), (5, -7285774403579240), (6, 18205287360)], false⟩
-def shearRow : BetaKernel6410.Row := ⟨[(0, -259985218349830), (2, -77554272), (3, 2441468177), (4, 1220595011), (5, -1166354755), (6, 3793), (8, 1000000000)], false⟩
-def roomSRow : BetaKernel6410.Row := ⟨[(0, 469804358), (2, -2200), (3, -1524), (4, -1524), (5, -562), (6, -1524)], false⟩
-def roomCRow : BetaKernel6410.Row := ⟨[(0, 469804359), (2, -2199), (3, -1524), (4, -1524), (5, -562), (6, -1524), (8, -1)], false⟩
+def totRow0 : BetaKernel6410.Row := ⟨[(0, 206595319), (3, -160), (4, -160), (5, 1940), (6, -160)], false⟩
+def totRow1 : BetaKernel6410.Row := ⟨[(0, 211838194), (1, -1), (3, -160), (4, -160), (5, 1940), (6, -160)], false⟩
+def totRow2 : BetaKernel6410.Row := ⟨[(0, -21536454218002697059652), (1, 3897828614895838), (3, 10733513081111996), (4, 5365823801004356), (5, -3415371313416986), (6, 4708424560)], false⟩
+def totRow3 : BetaKernel6410.Row := ⟨[(0, -21536422404735589155738), (1, 3897828177470696), (3, 10733516270788754), (4, 5365827593057234), (5, -3415195363687052), (6, 9102643680)], false⟩
+def totRow4 : BetaKernel6410.Row := ⟨[(0, -43072908412075951969270), (1, 7795657225460734), (3, 21467026150297830), (4, 10731647596046670), (5, -6830742623039108), (6, 9416849120)], false⟩
+def totRow5 : BetaKernel6410.Row := ⟨[(0, -43072844785541736161442), (1, 7795656350610450), (3, 21467032529651346), (4, 10731655180152426), (5, -6830390723579240), (6, 18205287360)], false⟩
+def shearBRow : BetaKernel6410.Row := ⟨[(0, -259799936379177), (2, -79853044), (3, 2404091694), (4, 1201890937), (5, -1121714155), (6, 3243), (8, 1000000000)], false⟩
+def roomSBRow : BetaKernel6410.Row := ⟨[(0, 582681083), (2, -2040), (3, -1542), (4, -1542), (5, 438), (6, -1542)], false⟩
+def roomCBRow : BetaKernel6410.Row := ⟨[(0, 582681084), (2, -2039), (3, -1542), (4, -1542), (5, 438), (6, -1542), (8, -1)], false⟩
+def shearCRow : BetaKernel6410.Row := ⟨[(0, -249084851832776), (2, -193743294), (3, 1821707797), (4, 905345538), (5, -920424997), (6, -10621360), (8, 1000000000)], false⟩
+def roomSCRow : BetaKernel6410.Row := ⟨[(0, 1022391725), (2, -3595), (3, -2688), (4, -2688), (5, -2288), (6, -2688)], false⟩
+def roomCCRow : BetaKernel6410.Row := ⟨[(0, 1022391726), (2, -3594), (3, -2688), (4, -2688), (5, -2288), (6, -2688), (8, -1)], false⟩
 
-def nonnegRow : BetaKernel6410.Row := ⟨[(4,-1)],false⟩
+private theorem leaf_roomSB_0 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow0.Holds x) (hs : roomSBRow.Holds x) : False := by
+  apply positive_constant x hx 153267959 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow0] ++ #[roomSBRow]) [(15, 120), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267959)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_shear_0 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow0.Holds x) (hs : shearRow.Holds x) : False := by
-  apply positive_constant x hx 154369079 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow0] ++ #[shearRow] ++ #[nonnegRow]) [(15, 120), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 154369079)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomSB_1 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow1.Holds x) (hs : roomSBRow.Holds x) : False := by
+  apply positive_constant x hx 153267960 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow1] ++ #[roomSBRow]) [(15, 119), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267960)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_shear_1 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow1.Holds x) (hs : shearRow.Holds x) : False := by
-  apply positive_constant x hx 154369080 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow1] ++ #[shearRow] ++ #[nonnegRow]) [(15, 119), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 154369080)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomSB_2 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow2.Holds x) (hs : roomSBRow.Holds x) : False := by
+  apply positive_constant x hx 516135061265794921911814908103 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow2] ++ #[roomSBRow]) [(0, 8059645009587650939035716681728), (1, 2198085002614813892464286367744), (2, 1465390001743209261642857578496), (3, 1465390001743209261642857578496), (4, 6706703567271063499581900), (5, 13188510015688883354785718206464), (6, 3663475004358023154107143946240), (8, 2198085002614813892464286367744), (9, -3493762020452521471125740), (10, -3493762020452521471125740), (11, -26826839853152412293398528), (12, 1746881010226260735562870), (13, 3353351783635531749790950), (14, 349376202045252147112574), (17, 28868007281816087671757824), (18, 91069066539956859647158278), (20, 9989772727628014248786198), (21, 30180166052719785748118550), (25, -6706703567271063499581900), (26, 3353351783635531749790950), (27, -6706703567271063499581900), (28, 3353351783635531749790950), (29, 33533517836355317497909500), (30, 3353351783635531749790950), (31, 8137378478), (32, 4212742556036428410039)] [(0, 516135061265794921911814908103)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_shear_2 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow2.Holds x) (hs : shearRow.Holds x) : False := by
-  apply positive_constant x hx 35320326614979030 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow2] ++ #[shearRow] ++ #[nonnegRow]) [(4, 4095996093750), (7, 1630218704759291904), (11, -16384000000000), (13, 1270649192448), (17, 13377040002593), (18, 36186390959705), (19, 62144512), (21, 18431982421875), (22, -16384000000000), (25, -4095996093750), (26, 2047998046875), (27, -4095996093750), (28, 2047998046875), (29, 20479980468750), (30, 2047998046875), (32, 16384), (33, 1566246238349)] [(0, 35320326614979030)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomSB_3 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow3.Holds x) (hs : roomSBRow.Holds x) : False := by
+  apply positive_constant x hx 258189234258271206959299209431 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow3] ++ #[roomSBRow]) [(0, 4029850964231311509490002558976), (1, 1099050262972175866224546152448), (2, 732700175314783910816364101632), (3, 732700175314783910816364101632), (4, 3353347020811465346268600), (5, 6594301577833055197347276914688), (6, 1831750438286959777040910254080), (8, 1099050262972175866224546152448), (9, -1746893347060165192643080), (10, -1746893347060165192643080), (11, -13413400875261771783340032), (12, 873446673530082596321540), (13, 1676673510405732673134300), (14, 174689334706016519264308), (17, 14434005780941377585518848), (18, 45535195919216714186539944), (20, 4994893009661092568693626), (21, 15090061593651594058208700), (25, -3353347020811465346268600), (26, 1676673510405732673134300), (27, -3353347020811465346268600), (28, 1676673510405732673134300), (29, 16766735104057326731343000), (30, 1676673510405732673134300), (31, 4068689239), (32, 2106379181860774736323)] [(0, 258189234258271206959299209431)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_shear_3 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow3.Holds x) (hs : shearRow.Holds x) : False := by
-  apply positive_constant x hx 35320326614979030 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow3] ++ #[shearRow] ++ #[nonnegRow]) [(4, 4095996093750), (7, 1630218704759291904), (11, -16384000000000), (13, 1270649192448), (17, 13377040002593), (18, 36186390959705), (19, 62144512), (21, 18431982421875), (22, -16384000000000), (25, -4095996093750), (26, 2047998046875), (27, -4095996093750), (28, 2047998046875), (29, 20479980468750), (30, 2047998046875), (32, 16384), (33, 1566246238349)] [(0, 35320326614979030)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomSB_4 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow4.Holds x) (hs : roomSBRow.Holds x) : False := by
+  apply positive_constant x hx 1032270121957548864893371080825 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow4] ++ #[roomSBRow]) [(0, 16119290010220278149461699461120), (1, 4396170002787348586216827125760), (2, 2930780001858232390811218083840), (3, 2930780001858232390811218083840), (4, 13413407127090169935605100), (5, 26377020016724091517300962754560), (6, 7326950004645580977028045209600), (8, 4396170002787348586216827125760), (9, -6987524037023144700077100), (10, -6987524037023144700077100), (11, -53653679676496967905574912), (12, 3493762018511572350038550), (13, 6706703563545084967802550), (14, 698752403702314470007710), (17, 57736014531556547039293440), (18, 182138132978725191047125466), (20, 19979545444156341270028850), (21, 60360332071905764710222950), (25, -13413407127090169935605100), (26, 6706703563545084967802550), (27, -13413407127090169935605100), (28, 6706703563545084967802550), (29, 67067035635450849678025500), (30, 6706703563545084967802550), (31, 8137378478), (32, 8425485107392059812705)] [(0, 1032270121957548864893371080825)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_shear_4 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow4.Holds x) (hs : shearRow.Holds x) : False := by
-  apply positive_constant x hx 35320326614979030 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow4] ++ #[shearRow] ++ #[nonnegRow]) [(4, 4095996093750), (7, 1630218704759291904), (11, -16384000000000), (13, 1270649192448), (17, 13377040002593), (18, 36186390959705), (19, 62144512), (21, 18431982421875), (22, -16384000000000), (25, -4095996093750), (26, 2047998046875), (27, -4095996093750), (28, 2047998046875), (29, 20479980468750), (30, 2047998046875), (32, 16384), (33, 1566246238349)] [(0, 35320326614979030)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomSB_5 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow5.Holds x) (hs : roomSBRow.Holds x) : False := by
+  apply positive_constant x hx 1032756936459043848906938102343 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow5] ++ #[roomSBRow]) [(0, 16119403847970222309350276333568), (1, 4396201049446424266186439000064), (2, 2930800699630949510790959333376), (3, 2930800699630949510790959333376), (4, 13413388075793904321515700), (5, 26377206296678545597118634000384), (6, 7327001749077373776977398333440), (8, 4396201049446424266186439000064), (9, -6987573384358762528397940), (10, -6987573384358762528397940), (11, -53653603471239230452137984), (12, 3493786692179381264198970), (13, 6706694037896952160757850), (14, 698757338435876252839794), (17, 57736023091689882037853184), (18, 182140783575678328498968686), (20, 19979572027544683047230958), (21, 60360246341072569446820650), (25, -13413388075793904321515700), (26, 6706694037896952160757850), (27, -13413388075793904321515700), (28, 6706694037896952160757850), (29, 67066940378969521607578500), (30, 6706694037896952160757850), (31, 8137378478), (32, 8425516722762301937919)] [(0, 1032756936459043848906938102343)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_shear_5 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow5.Holds x) (hs : shearRow.Holds x) : False := by
-  apply positive_constant x hx 35320326614979030 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow5] ++ #[shearRow] ++ #[nonnegRow]) [(4, 4095996093750), (7, 1630218704759291904), (11, -16384000000000), (13, 1270649192448), (17, 13377040002593), (18, 36186390959705), (19, 62144512), (21, 18431982421875), (22, -16384000000000), (25, -4095996093750), (26, 2047998046875), (27, -4095996093750), (28, 2047998046875), (29, 20479980468750), (30, 2047998046875), (32, 16384), (33, 1566246238349)] [(0, 35320326614979030)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomCB_0 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow0.Holds x) (hs : roomCBRow.Holds x) : False := by
+  apply positive_constant x hx 153267959 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow0] ++ #[roomCBRow]) [(15, 120), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267959)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_roomS_0 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow0.Holds x) (hs : roomSRow.Holds x) : False := by
-  apply positive_constant x hx 154369079 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow0] ++ #[roomSRow] ++ #[nonnegRow]) [(15, 120), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 154369079)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomCB_1 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow1.Holds x) (hs : roomCBRow.Holds x) : False := by
+  apply positive_constant x hx 153267960 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow1] ++ #[roomCBRow]) [(15, 119), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267960)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_roomS_1 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow1.Holds x) (hs : roomSRow.Holds x) : False := by
-  apply positive_constant x hx 154369080 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow1] ++ #[roomSRow] ++ #[nonnegRow]) [(15, 119), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 154369080)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomCB_2 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow2.Holds x) (hs : roomCBRow.Holds x) : False := by
+  apply positive_constant x hx 15469455007926747037229959710034 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow2] ++ #[roomCBRow]) [(0, 241729352523930985842883621289984), (1, 65926187051981177957150078533632), (2, 43950791367987451971433385689088), (3, 43950791367987451971433385689088), (4, 201026367455153052569037600), (5, 395557122311887067742900471201792), (6, 109876978419968629928583464222720), (8, 65926187051981177957150078533632), (9, -104786852283447866371711220), (10, -104786852283447866371711220), (11, -804106236676077790336909312), (12, 52393426141723933185855610), (13, 100513183727576526284518800), (14, 10478685228344786637171122), (17, 865561464760414719853838512), (18, 2730194607864867281132512590), (20, 299667174234346709216752560), (21, 904618653548188736560669200), (22, 126382276681092852301170), (25, -201026367455153052569037600), (26, 100513183727576526284518800), (27, -201026367455153052569037600), (28, 100513183727576526284518800), (29, 1005131837275765262845188000), (30, 100513183727576526284518800), (31, 243965116505), (32, 126382276681092852301170)] [(0, 15469455007926747037229959710034)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_roomS_2 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow2.Holds x) (hs : roomSRow.Holds x) : False := by
-  apply positive_constant x hx 254472341125665779817458602 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow2] ++ #[roomSRow] ++ #[nonnegRow]) [(4, 34877157522587226646800), (11, -139508763136273223254016), (13, 17438578761293613323400), (17, 145385767309914354278044), (18, 380386010842169008139558), (20, 12080021117038941034108), (21, 156947208851642519910600), (25, -34877157522587226646800), (26, 17438578761293613323400), (27, -34877157522587226646800), (28, 17438578761293613323400), (29, 174385787612936133234000), (30, 17438578761293613323400), (31, 33554432), (32, 7926626709678915147), (33, 23022957869797648511164)] [(0, 254472341125665779817458602)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomCB_3 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow3.Holds x) (hs : roomCBRow.Holds x) : False := by
+  apply positive_constant x hx 15476752534437562113937839841776 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow3] ++ #[roomCBRow]) [(0, 241731059352862693853273287294976), (1, 65926652550780734687256351080448), (2, 43951101700520489791504234053632), (3, 43951101700520489791504234053632), (4, 201026081696103487395504900), (5, 395559915304684408123538106482688), (6, 109877754251301224478760585134080), (8, 65926652550780734687256351080448), (9, -104787592173863625029335580), (10, -104787592173863625029335580), (11, -804105093638789444338188288), (12, 52393796086931812514667790), (13, 100513040848051743697752450), (14, 10478759217386362502933558), (17, 865561593363587251107993568), (18, 2730234340889876954136559170), (20, 299667573352096608932001140), (21, 904617367632465693279772050), (22, 126382750911646484179380), (25, -201026081696103487395504900), (26, 100513040848051743697752450), (27, -201026081696103487395504900), (28, 100513040848051743697752450), (29, 1005130408480517436977524500), (30, 100513040848051743697752450), (31, 243965116505), (32, 126382750911646484179380)] [(0, 15476752534437562113937839841776)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_roomS_3 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow3.Holds x) (hs : roomSRow.Holds x) : False := by
-  apply positive_constant x hx 63868918669157708539070814 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow3] ++ #[roomSRow] ++ #[nonnegRow]) [(4, 8719288463300670116400), (11, -34877187114680260231168), (13, 4359644231650335058200), (17, 36346474864911789344788), (18, 95097854879500628704274), (20, 3019968100142727815604), (21, 39236798084853015523800), (25, -8719288463300670116400), (26, 4359644231650335058200), (27, -8719288463300670116400), (28, 4359644231650335058200), (29, 43596442316503350582000), (30, 4359644231650335058200), (31, 8388608), (32, 1981656468931970481), (33, 5755775723287479053428)] [(0, 63868918669157708539070814)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomCB_4 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow4.Holds x) (hs : roomCBRow.Holds x) : False := by
+  apply positive_constant x hx 6187781999729698816178215814626 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow4] ++ #[roomCBRow]) [(0, 96691740955855584400477117218816), (1, 26370474806142432109221031968768), (2, 17580316537428288072814021312512), (3, 17580316537428288072814021312512), (4, 80410546937388309845600100), (5, 158222848836854592655326191812608), (6, 43950791343570720182035053281280), (8, 26370474806142432109221031968768), (9, -41914740890093536550555280), (10, -41914740890093536550555280), (11, -321642494491739300992909312), (12, 20957370445046768275277640), (13, 40205273468694154922800050), (14, 4191474089009353655055528), (17, 346224585711818508174856848), (18, 1092077842539232942803649762), (20, 119866869627146339776356820), (21, 361847461218247394305200450), (22, 50552910644352358876230), (25, -80410546937388309845600100), (26, 40205273468694154922800050), (27, -80410546937388309845600100), (28, 40205273468694154922800050), (29, 402052734686941549228000500), (30, 40205273468694154922800050), (31, 48793023301), (32, 50552910644352358876230)] [(0, 6187781999729698816178215814626)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_roomS_4 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow4.Holds x) (hs : roomSRow.Holds x) : False := by
-  apply positive_constant x hx 508944681984089185880908298 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow4] ++ #[roomSRow] ++ #[nonnegRow]) [(4, 69754315008843913232400), (11, -279017526127224147673088), (13, 34877157504421956616200), (17, 290771534468385205070556), (18, 760772021288099898388934), (20, 24160042221494304101564), (21, 313894417539797609545800), (25, -69754315008843913232400), (26, 34877157504421956616200), (27, -69754315008843913232400), (28, 34877157504421956616200), (29, 348771575044219566162000), (30, 34877157504421956616200), (31, 33554432), (32, 15853253411100889371), (33, 46045915715613372394236)] [(0, 508944681984089185880908298)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_roomCB_5 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow5.Holds x) (hs : roomCBRow.Holds x) : False := by
+  apply positive_constant x hx 30953505051670124234306839336614 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow5] ++ #[roomCBRow]) [(0, 483462118437141338023164918104064), (1, 131853305028311274006317704937472), (2, 87902203352207516004211803291648), (3, 87902203352207516004211803291648), (4, 402052163168842418880935100), (5, 791119830169867644037906229624832), (6, 219755508380518790010529508229120), (8, 131853305028311274006317704937472), (9, -209575184231299200068025120), (10, -209575184231299200068025120), (11, -1608210186384119812967104512), (12, 104787592115649600034012560), (13, 201026081584421209440467550), (14, 20957518423129920006802512), (17, 1731123185765437603382594352), (18, 5460468678746184060026341970), (20, 599335146371231498312281260), (21, 1809234734259790884964207950), (22, 252765501682869058137570), (25, -402052163168842418880935100), (26, 201026081584421209440467550), (27, -402052163168842418880935100), (28, 201026081584421209440467550), (29, 2010260815844212094404675500), (30, 201026081584421209440467550), (31, 243965116505), (32, 252765501682869058137570)] [(0, 30953505051670124234306839336614)]
+    ((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)) (by decide +kernel)
 
-private theorem leaf_roomS_5 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow5.Holds x) (hs : roomSRow.Holds x) : False := by
-  apply positive_constant x hx 510951349086019294558557606 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow5] ++ #[roomSRow] ++ #[nonnegRow]) [(4, 69754307670074820870000), (11, -279017496772119783014400), (13, 34877153835037410435000), (17, 290771798767850811272772), (18, 760782838639766911744010), (20, 24159744788558244558180), (21, 313894384515336693915000), (25, -69754307670074820870000), (26, 34877153835037410435000), (27, -69754307670074820870000), (28, 34877153835037410435000), (29, 348771538350374104350000), (30, 34877153835037410435000), (31, 33554432), (32, 15853251743198822925), (33, 46046205762317907799332)] [(0, 510951349086019294558557606)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_shearB_roomSC_0 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow0.Holds x) (hsB : shearBRow.Holds x) (hsC : roomSCRow.Holds x) : False := by
+  apply positive_constant x hx 153267959 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow0] ++ #[shearBRow] ++ #[roomSCRow]) [(15, 120), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267959)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
 
-private theorem leaf_roomC_0 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow0.Holds x) (hs : roomCRow.Holds x) : False := by
-  apply positive_constant x hx 154369079 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow0] ++ #[roomCRow] ++ #[nonnegRow]) [(15, 120), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 154369079)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_shearB_roomSC_1 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow1.Holds x) (hsB : shearBRow.Holds x) (hsC : roomSCRow.Holds x) : False := by
+  apply positive_constant x hx 153267960 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow1] ++ #[shearBRow] ++ #[roomSCRow]) [(15, 119), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267960)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
 
-private theorem leaf_roomC_1 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow1.Holds x) (hs : roomCRow.Holds x) : False := by
-  apply positive_constant x hx 154369080 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow1] ++ #[roomCRow] ++ #[nonnegRow]) [(15, 119), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 154369080)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_shearB_roomSC_2 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow2.Holds x) (hsB : shearBRow.Holds x) (hsC : roomSCRow.Holds x) : False := by
+  apply positive_constant x hx 2696052228652677503664074969618 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow2] ++ #[shearBRow] ++ #[roomSCRow]) [(0, 42886618369258019872968615657472), (1, 11696350464343096328991440633856), (2, 7797566976228730885994293755904), (3, 7797566976228730885994293755904), (4, 35096311766054125019479200), (5, 70178102786058577973948643803136), (6, 19493917440571827214985734389760), (8, 11696350464343096328991440633856), (9, -18590848389217211928354010), (10, -18590848389217211928354010), (11, -140385380946148707327279104), (12, 9295424194608605964177005), (13, 17548155883027062509739600), (14, 1859084838921721192835401), (17, 151537336939887472806374036), (18, 438165004759031323578342186), (20, 52562203341218795650778346), (21, 157933402947243562587656400), (25, -35096311766054125019479200), (26, 17548155883027062509739600), (27, -35096311766054125019479200), (28, 17548155883027062509739600), (29, 175481558830270625097396000), (30, 17548155883027062509739600), (31, 42693659761), (33, 12638227668109285230117)] [(0, 2696052228652677503664074969618)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
 
-private theorem leaf_roomC_2 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow2.Holds x) (hs : roomCRow.Holds x) : False := by
-  apply positive_constant x hx 6638006575198428337030503146 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow2] ++ #[roomCRow] ++ #[nonnegRow]) [(4, 913034159430587040432300), (11, -3652140120674581165899776), (13, 456517079715293520216150), (17, 3806419559802247838518542), (18, 9958158850666731536764568), (20, 316381507091971867484280), (21, 4108653717437641681945350), (22, 207602128110638253850), (25, -913034159430587040432300), (26, 456517079715293520216150), (27, -913034159430587040432300), (28, 456517079715293520216150), (29, 4565170797152935202161500), (30, 456517079715293520216150), (31, 878457027), (32, 207602128110638253850), (33, 602850124368019844996862)] [(0, 6638006575198428337030503146)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_shearB_roomSC_3 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow3.Holds x) (hsB : shearBRow.Holds x) (hsC : roomSCRow.Holds x) : False := by
+  apply positive_constant x hx 2697329247139922898609259582992 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow3] ++ #[shearBRow] ++ #[roomSCRow]) [(0, 42886919254852355860521841328128), (1, 11696432524050642507415047634944), (2, 7797621682700428338276698423296), (3, 7797621682700428338276698423296), (4, 35096261446644693347398500), (5, 70178595144303855044490285809664), (6, 19494054206751070845691746058240), (8, 11696432524050642507415047634944), (9, -18590978819609709592525240), (10, -18590978819609709592525240), (11, -140385179668319027142328320), (12, 9295489409804854796262620), (13, 17548130723322346673699250), (14, 1859097881960970959252524), (17, 151537359688908221653559624), (18, 438171809345373537456944106), (20, 52562273639488085002982104), (21, 157933176509901120063293250), (25, -35096261446644693347398500), (26, 17548130723322346673699250), (27, -35096261446644693347398500), (28, 17548130723322346673699250), (29, 175481307233223466736992500), (30, 17548130723322346673699250), (31, 42693659761), (33, 12638275091164648417938)] [(0, 2697329247139922898609259582992)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
 
-private theorem leaf_roomC_3 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow3.Holds x) (hs : roomCRow.Holds x) : False := by
-  apply positive_constant x hx 6664273909818454662574708474 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow3] ++ #[roomCRow] ++ #[nonnegRow]) [(4, 913034063371341599331600), (11, -3652139736437232964206592), (13, 456517031685670799665800), (17, 3806423019467864941138158), (18, 9958300450160870465786116), (20, 316377613672747913941440), (21, 4108653285171037196992200), (22, 207602106269063574200), (25, -913034063371341599331600), (26, 456517031685670799665800), (27, -913034063371341599331600), (28, 456517031685670799665800), (29, 4565170316856707996658000), (30, 456517031685670799665800), (31, 878457027), (32, 207602106269063574200), (33, 602853921076681576410318)] [(0, 6664273909818454662574708474)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_shearB_roomSC_4 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow4.Holds x) (hsB : shearBRow.Holds x) (hsC : roomSCRow.Holds x) : False := by
+  apply positive_constant x hx 5392104454306815948244464607690 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow4] ++ #[shearBRow] ++ #[roomSCRow]) [(0, 85773236690864966407331889807360), (1, 23392700915690445383817788129280), (2, 15595133943793630255878525419520), (3, 15595133943793630255878525419520), (4, 70192623493112010579311700), (5, 140356205494142672302906728775680), (6, 38987834859484075639696313548800), (8, 23392700915690445383817788129280), (9, -37181696757778239860245050), (10, -37181696757778239860245050), (11, -280770761736312308056981504), (12, 18590848378889119930122525), (13, 35096311746556005289655850), (14, 3718169675777823986024505), (17, 303074673711399788076851340), (18, 876330009031208828370036142), (20, 105124406624035460237637850), (21, 315866805719004047606902650), (25, -70192623493112010579311700), (26, 35096311746556005289655850), (27, -70192623493112010579311700), (28, 35096311746556005289655850), (29, 350963117465560052896558500), (30, 35096311746556005289655850), (31, 42693659761), (33, 25276455322176179438115)] [(0, 5392104454306815948244464607690)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
 
-private theorem leaf_roomC_4 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow4.Holds x) (hs : roomCRow.Holds x) : False := by
-  apply positive_constant x hx 13276013143425533936291087060 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow4] ++ #[roomCRow] ++ #[nonnegRow]) [(4, 1826068317910092442833900), (11, -7304280237544832151584768), (13, 913034158955046221416950), (17, 7612839115639475409322860), (18, 19916317690960310516677514), (20, 632763013854373835841960), (21, 8217307430595415992752550), (22, 415204256005023293050), (25, -1826068317910092442833900), (26, 913034158955046221416950), (27, -1826068317910092442833900), (28, 913034158955046221416950), (29, 9130341589550462214169500), (30, 913034158955046221416950), (31, 878457027), (32, 415204256005023293050), (33, 1205700248108079270089340)] [(0, 13276013143425533936291087060)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_shearB_roomSC_5 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow5.Holds x) (hsB : shearBRow.Holds x) (hsC : roomSCRow.Holds x) : False := by
+  apply positive_constant x hx 5394658491281306738134833834438 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow5] ++ #[shearBRow] ++ #[roomSCRow]) [(0, 85773838462053638382438341148672), (1, 23392865035105537740665002131456), (2, 15595243356737025160443334754304), (3, 15595243356737025160443334754304), (4, 70192522854293147235150300), (5, 140357190210633226443990012788736), (6, 38988108391842562901108336885760), (8, 23392865035105537740665002131456), (9, -37181957618563235188587510), (10, -37181957618563235188587510), (11, -280770359180652947687079936), (12, 18590978809281617594293755), (13, 35096261427146573617575150), (14, 3718195761856323518858751), (17, 303074719209441285771222516), (18, 876343618203893256127239982), (20, 105124547220574038942045366), (21, 315866352844319162558176350), (25, -70192522854293147235150300), (26, 35096261427146573617575150), (27, -70192522854293147235150300), (28, 35096261427146573617575150), (29, 350962614271465736175751500), (30, 35096261427146573617575150), (31, 42693659761), (33, 25276550168286905813757)] [(0, 5394658491281306738134833834438)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
 
-private theorem leaf_roomC_5 (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x)
-    (hb : Satisfies baseRows x) (ht : totRow5.Holds x) (hs : roomCRow.Holds x) : False := by
-  apply positive_constant x hx 4442849270888528862459832572 (by decide)
-  exact checked_nonpos x (baseRows ++ #[totRow5] ++ #[roomCRow] ++ #[nonnegRow]) [(4, 608689375263867186877500), (11, -2434759823023378582732800), (13, 304344687631933593438750), (17, 2537615344990236538187364), (18, 6638866963316196124906870), (20, 210918409005308642918760), (21, 2739102188687402340948750), (22, 138401404107291311250), (25, -608689375263867186877500), (26, 304344687631933593438750), (27, -608689375263867186877500), (28, 304344687631933593438750), (29, 3043446876319335934387500), (30, 304344687631933593438750), (31, 292819009), (32, 138401404107291311250), (33, 401902613841800910972084)] [(0, 4442849270888528862459832572)]
-    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hs)).append (Satisfies.singleton nn)) (by decide +kernel)
+private theorem leaf_shearB_roomCC_0 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow0.Holds x) (hsB : shearBRow.Holds x) (hsC : roomCCRow.Holds x) : False := by
+  apply positive_constant x hx 153267959 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow0] ++ #[shearBRow] ++ #[roomCCRow]) [(15, 120), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267959)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_roomCC_1 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow1.Holds x) (hsB : shearBRow.Holds x) (hsC : roomCCRow.Holds x) : False := by
+  apply positive_constant x hx 153267960 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow1] ++ #[shearBRow] ++ #[roomCCRow]) [(15, 119), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267960)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_roomCC_2 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow2.Holds x) (hsB : shearBRow.Holds x) (hsC : roomCCRow.Holds x) : False := by
+  apply positive_constant x hx 2993991717386630490724029129236 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow2] ++ #[shearBRow] ++ #[roomCCRow]) [(0, 47645131769875739600166475268096), (1, 12994126846329747163681765982208), (2, 8662751230886498109121177321472), (3, 8662751230886498109121177321472), (4, 38976486455284710864041400), (5, 77964761077978482982090595893248), (6, 21656878077216245272802943303680), (8, 12994126846329747163681765982208), (9, -20653608395782704613497680), (10, -20653608395782704613497680), (11, -155906094504776943867527168), (12, 10326804197891352306748840), (13, 19488243227642355432020700), (14, 2065360839578270461349768), (17, 168321623967200757529427128), (18, 486641406584052747500131790), (20, 58399558424188248695661120), (21, 175394189048781198888186300), (22, 14042475186788094700130), (25, -38976486455284710864041400), (26, 19488243227642355432020700), (27, -38976486455284710864041400), (28, 19488243227642355432020700), (29, 194882432276423554320207000), (30, 19488243227642355432020700), (31, 47420039975), (33, 14042475186788094700130)] [(0, 2993991717386630490724029129236)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_roomCC_3 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow3.Holds x) (hsB : shearBRow.Holds x) (hsC : roomCCRow.Holds x) : False := by
+  apply positive_constant x hx 8986230316780172894157494368612 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow3] ++ #[shearBRow] ++ #[roomCCRow]) [(0, 142936398015835853963030515679232), (1, 38982654004318869262644686094336), (2, 25988436002879246175096457396224), (3, 25988436002879246175096457396224), (4, 116929291637954166697791300), (5, 233895924025913215575868116566016), (6, 64971090007198115437741143490560), (8, 38982654004318869262644686094336), (9, -61961259848783603132001060), (10, -61961259848783603132001060), (11, -467717612602091136253689856), (12, 30980629924391801566000530), (13, 58464645818977083348895650), (14, 6196125984878360313200106), (17, 504964947798728937504152976), (18, 1459946893063536492504534530), (20, 175198909722437301613401540), (21, 526181812370793750140060850), (22, 42127583637215494726460), (25, -116929291637954166697791300), (26, 58464645818977083348895650), (27, -116929291637954166697791300), (28, 58464645818977083348895650), (29, 584646458189770833488956500), (30, 58464645818977083348895650), (31, 142260119925), (33, 42127583637215494726460)] [(0, 8986230316780172894157494368612)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_roomCC_4 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow4.Holds x) (hsB : shearBRow.Holds x) (hsC : roomCCRow.Holds x) : False := by
+  apply positive_constant x hx 3592790058866012507768972848352 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow4] ++ #[shearBRow] ++ #[roomCCRow]) [(0, 57174158092087949439456900022272), (1, 15592952206933077119851881824256), (2, 10395301471288718079901254549504), (3, 10395301471288718079901254549504), (4, 46771783720357103796864300), (5, 93557713241598462719111290945536), (6, 25988253678221795199753136373760), (8, 15592952206933077119851881824256), (9, -24784330061170382690194260), (10, -24784330061170382690194260), (11, -187087313301794036557807616), (12, 12392165030585191345097130), (13, 23385891860178551898432150), (14, 2478433006117038269019426), (17, 201985948648426267364266296), (18, 583969687576433151086989750), (20, 70079470070093070877153140), (21, 210473026741606967085889350), (22, 16850970214784119625410), (25, -46771783720357103796864300), (26, 23385891860178551898432150), (27, -46771783720357103796864300), (28, 23385891860178551898432150), (29, 233858918601785518984321500), (30, 23385891860178551898432150), (31, 28452023985), (33, 16850970214784119625410)] [(0, 3592790058866012507768972848352)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_roomCC_5 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow5.Holds x) (hsB : shearBRow.Holds x) (hsC : roomCCRow.Holds x) : False := by
+  apply positive_constant x hx 5990820207856875127605226067856 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow5] ++ #[shearBRow] ++ #[roomCCRow]) [(0, 95290931957619005840782226620416), (1, 25988435988441547047486061805568), (2, 17325623992294364698324041203712), (3, 17325623992294364698324041203712), (4, 77952861048661862398551900), (5, 155930615930649282284916370833408), (6, 43314059980735911745810103009280), (8, 25988435988441547047486061805568), (9, -41307506542907630677995780), (10, -41307506542907630677995780), (11, -311811741561496930697084928), (12, 20653753271453815338997890), (13, 38976430524330931199275950), (14, 4130750654290763067799578), (17, 336643298345461555551024888), (18, 973297928168307418481075690), (20, 116799273083403488479534020), (21, 350787874718978380793483550), (22, 28085055742541006459730), (25, -77952861048661862398551900), (26, 38976430524330931199275950), (27, -77952861048661862398551900), (28, 38976430524330931199275950), (29, 389764305243309311992759500), (30, 38976430524330931199275950), (31, 47420039975), (33, 28085055742541006459730)] [(0, 5990820207856875127605226067856)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_shearC_0 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow0.Holds x) (hsB : shearBRow.Holds x) (hsC : shearCRow.Holds x) : False := by
+  apply positive_constant x hx 153267959 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow0] ++ #[shearBRow] ++ #[shearCRow]) [(15, 120), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267959)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_shearC_1 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow1.Holds x) (hsB : shearBRow.Holds x) (hsC : shearCRow.Holds x) : False := by
+  apply positive_constant x hx 153267960 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow1] ++ #[shearBRow] ++ #[shearCRow]) [(15, 119), (18, 2420), (20, 160), (21, -160), (22, -120), (23, 40), (31, 1)] [(0, 153267960)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_shearC_2 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow2.Holds x) (hsB : shearBRow.Holds x) (hsC : shearCRow.Holds x) : False := by
+  apply positive_constant x hx 23921902248201664805848279 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow2] ++ #[shearBRow] ++ #[shearCRow]) [(4, 1214648795923535156250), (7, 159114330600813665967931392), (11, -4858599817216000000000), (13, 531452772728683058754), (17, 3051615821057250079378), (18, 11241489687565994333642), (20, 13369104501250990111), (21, 5465919581655908203125), (22, -4858599817216000000000), (25, -1214648795923535156250), (26, 607324397961767578125), (27, -1214648795923535156250), (28, 607324397961767578125), (29, 6073243979617675781250), (30, 607324397961767578125), (32, 3598801127283), (33, 1259798689933)] [(0, 23921902248201664805848279)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_shearC_3 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow3.Holds x) (hsB : shearBRow.Holds x) (hsC : shearCRow.Holds x) : False := by
+  apply positive_constant x hx 23921902248201664805848279 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow3] ++ #[shearBRow] ++ #[shearCRow]) [(4, 1214648795923535156250), (7, 159114330600813665967931392), (11, -4858599817216000000000), (13, 531452772728683058754), (17, 3051615821057250079378), (18, 11241489687565994333642), (20, 13369104501250990111), (21, 5465919581655908203125), (22, -4858599817216000000000), (25, -1214648795923535156250), (26, 607324397961767578125), (27, -1214648795923535156250), (28, 607324397961767578125), (29, 6073243979617675781250), (30, 607324397961767578125), (32, 3598801127283), (33, 1259798689933)] [(0, 23921902248201664805848279)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_shearC_4 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow4.Holds x) (hsB : shearBRow.Holds x) (hsC : shearCRow.Holds x) : False := by
+  apply positive_constant x hx 23921902248201664805848279 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow4] ++ #[shearBRow] ++ #[shearCRow]) [(4, 1214648795923535156250), (7, 159114330600813665967931392), (11, -4858599817216000000000), (13, 531452772728683058754), (17, 3051615821057250079378), (18, 11241489687565994333642), (20, 13369104501250990111), (21, 5465919581655908203125), (22, -4858599817216000000000), (25, -1214648795923535156250), (26, 607324397961767578125), (27, -1214648795923535156250), (28, 607324397961767578125), (29, 6073243979617675781250), (30, 607324397961767578125), (32, 3598801127283), (33, 1259798689933)] [(0, 23921902248201664805848279)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
+
+private theorem leaf_shearB_shearC_5 (x : ℕ → ℚ) (hx : x 0 = 1)
+    (hb : Satisfies baseRows x) (ht : totRow5.Holds x) (hsB : shearBRow.Holds x) (hsC : shearCRow.Holds x) : False := by
+  apply positive_constant x hx 23921902248201664805848279 (by decide)
+  exact checked_nonpos x (baseRows ++ #[totRow5] ++ #[shearBRow] ++ #[shearCRow]) [(4, 1214648795923535156250), (7, 159114330600813665967931392), (11, -4858599817216000000000), (13, 531452772728683058754), (17, 3051615821057250079378), (18, 11241489687565994333642), (20, 13369104501250990111), (21, 5465919581655908203125), (22, -4858599817216000000000), (25, -1214648795923535156250), (26, 607324397961767578125), (27, -1214648795923535156250), (28, 607324397961767578125), (29, 6073243979617675781250), (30, 607324397961767578125), (32, 3598801127283), (33, 1259798689933)] [(0, 23921902248201664805848279)]
+    (((hb.append (Satisfies.singleton ht)).append (Satisfies.singleton hsB)).append (Satisfies.singleton hsC)) (by decide +kernel)
 
 def TotalFail6410 (x : ℕ → ℚ) : Prop :=
   totRow0.Holds x ∨ totRow1.Holds x ∨ totRow2.Holds x ∨ totRow3.Holds x ∨ totRow4.Holds x ∨ totRow5.Holds x
 
-def ShearFail6410 (x : ℕ → ℚ) : Prop := roomSRow.Holds x ∨ roomCRow.Holds x ∨ shearRow.Holds x
+def ShearFail6410 (x : ℕ → ℚ) : Prop :=
+  roomSBRow.Holds x ∨ roomCBRow.Holds x ∨ (shearBRow.Holds x ∧ roomSCRow.Holds x) ∨ (shearBRow.Holds x ∧ roomCCRow.Holds x) ∨ (shearBRow.Holds x ∧ shearCRow.Holds x)
 
 theorem infeasible (x : ℕ → ℚ) (hx : x 0 = 1)
-    (nn : nonnegRow.Holds x) (hb : Satisfies baseRows x) (ht : TotalFail6410 x) (hs : ShearFail6410 x) : False := by
-  rcases hs with hS | hC | hSh
-  · rcases ht with h0 | h1 | h2 | h3 | h4 | h5
-    · exact leaf_roomS_0 x hx nn hb h0 hS
-    · exact leaf_roomS_1 x hx nn hb h1 hS
-    · exact leaf_roomS_2 x hx nn hb h2 hS
-    · exact leaf_roomS_3 x hx nn hb h3 hS
-    · exact leaf_roomS_4 x hx nn hb h4 hS
-    · exact leaf_roomS_5 x hx nn hb h5 hS
-  · rcases ht with h0 | h1 | h2 | h3 | h4 | h5
-    · exact leaf_roomC_0 x hx nn hb h0 hC
-    · exact leaf_roomC_1 x hx nn hb h1 hC
-    · exact leaf_roomC_2 x hx nn hb h2 hC
-    · exact leaf_roomC_3 x hx nn hb h3 hC
-    · exact leaf_roomC_4 x hx nn hb h4 hC
-    · exact leaf_roomC_5 x hx nn hb h5 hC
-  · rcases ht with h0 | h1 | h2 | h3 | h4 | h5
-    · exact leaf_shear_0 x hx nn hb h0 hSh
-    · exact leaf_shear_1 x hx nn hb h1 hSh
-    · exact leaf_shear_2 x hx nn hb h2 hSh
-    · exact leaf_shear_3 x hx nn hb h3 hSh
-    · exact leaf_shear_4 x hx nn hb h4 hSh
-    · exact leaf_shear_5 x hx nn hb h5 hSh
+    (hb : Satisfies baseRows x) (ht : TotalFail6410 x) (hs : ShearFail6410 x) : False := by
+  rcases hs with hs | hs | ⟨hsB, hsC⟩ | ⟨hsB, hsC⟩ | ⟨hsB, hsC⟩
+  · rcases ht with h | h | h | h | h | h
+    · exact leaf_roomSB_0 x hx hb h hs
+    · exact leaf_roomSB_1 x hx hb h hs
+    · exact leaf_roomSB_2 x hx hb h hs
+    · exact leaf_roomSB_3 x hx hb h hs
+    · exact leaf_roomSB_4 x hx hb h hs
+    · exact leaf_roomSB_5 x hx hb h hs
+  · rcases ht with h | h | h | h | h | h
+    · exact leaf_roomCB_0 x hx hb h hs
+    · exact leaf_roomCB_1 x hx hb h hs
+    · exact leaf_roomCB_2 x hx hb h hs
+    · exact leaf_roomCB_3 x hx hb h hs
+    · exact leaf_roomCB_4 x hx hb h hs
+    · exact leaf_roomCB_5 x hx hb h hs
+  · rcases ht with h | h | h | h | h | h
+    · exact leaf_shearB_roomSC_0 x hx hb h hsB hsC
+    · exact leaf_shearB_roomSC_1 x hx hb h hsB hsC
+    · exact leaf_shearB_roomSC_2 x hx hb h hsB hsC
+    · exact leaf_shearB_roomSC_3 x hx hb h hsB hsC
+    · exact leaf_shearB_roomSC_4 x hx hb h hsB hsC
+    · exact leaf_shearB_roomSC_5 x hx hb h hsB hsC
+  · rcases ht with h | h | h | h | h | h
+    · exact leaf_shearB_roomCC_0 x hx hb h hsB hsC
+    · exact leaf_shearB_roomCC_1 x hx hb h hsB hsC
+    · exact leaf_shearB_roomCC_2 x hx hb h hsB hsC
+    · exact leaf_shearB_roomCC_3 x hx hb h hsB hsC
+    · exact leaf_shearB_roomCC_4 x hx hb h hsB hsC
+    · exact leaf_shearB_roomCC_5 x hx hb h hsB hsC
+  · rcases ht with h | h | h | h | h | h
+    · exact leaf_shearB_shearC_0 x hx hb h hsB hsC
+    · exact leaf_shearB_shearC_1 x hx hb h hsB hsC
+    · exact leaf_shearB_shearC_2 x hx hb h hsB hsC
+    · exact leaf_shearB_shearC_3 x hx hb h hsB hsC
+    · exact leaf_shearB_shearC_4 x hx hb h hsB hsC
+    · exact leaf_shearB_shearC_5 x hx hb h hsB hsC
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410.PureRegular

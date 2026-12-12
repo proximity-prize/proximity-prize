@@ -29,31 +29,39 @@ theorem payment_of_middle_zero_package6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q
     {z : K} (hz:z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤46760)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤134541)
-    (marked : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤49385)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤142305)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (unpaid6410 : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     : FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
-  by_cases large : 1000000<S.card
-  · have agree (t : K) (ht : t∈S) : 1481546≤(Az t).card := by
-      obtain ⟨rep⟩:=native t ht
-      exact rep.fitSet ▸ rep.D.hAz_card
-    obtain ⟨Q,E,qn,qd,loss,seed,weight,root,deficit⟩ :=
-      native_priced_exterior_certificate6412 hq f window geom S P Az native gap hz d low s mid clean den red stable tangent alphabet marked unpaid unpaid6410 large agree
-    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,720,9130563601,250,185,432786,7582175792,9130699657*q,0,0⟩
-    have checked : Binary6407NativeCaps.allowance 6000 33650 35666402159 129924450 q (620158000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
-    have tk : SliceTicket u₀ u₁ q (S\E) P Az (4900000000000000000*q) :=
-      SliceTicket.lineOrder Q 6000 33650 (620158000*q) 35666402159 129924450
-        (wit q) checked qn qd seed weight
-        (fun z h => root z (Finset.mem_sdiff.mp h).1 (Finset.mem_sdiff.mp h).2)
-        (fun z h => deficit z (Finset.mem_sdiff.mp h).1)
-    refine ⟨E,1,fun _=>S\E,fun _=>4900000000000000000*q,fun _=>Finset.sdiff_subset,?_,fun _=>tk,?_⟩
-    · intro t ht
-      by_cases he : t∈E
-      · exact Finset.mem_union_left _ he
-      · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨ht,he⟩⟩)
-    · rw [Fin.sum_univ_one];unfold escapeReserve denominatorReserve;omega
-  · exact small_exterior_payment6411 hq (by omega)
+  rcases B6418RTNative.either_payment_or_failed_with_reserve hq f window S P Az native gap z d low with paid | rtFail
+  · exact paid
+  · have unpaidRT : ¬B6418RTNative.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D) :=
+      B6418RTNative.failed_at_native d low rtFail
+    by_cases large : 1000000<S.card
+    · have agree (t : K) (ht : t∈S) : 1481466≤(Az t).card := by
+        obtain ⟨rep⟩:=native t ht
+        have hA : 1481466 ≤ B6407HybridP64.A := by decide
+        exact hA.trans (rep.fitSet ▸ rep.D.hAz_card)
+      obtain ⟨Q,E,qn,qd,loss,seed,weight,root,deficit⟩ :=
+        native_priced_exterior_certificate6412 hq f window geom S P Az native gap hz d low s mid clean den red stable tangent alphabet unpaid unpaid6410 unpaidRT large agree
+      let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,748,9932962330,217,175,B6407HybridP64.A-B6401Params.wY-175,7602050321,9933090805*q,0,0⟩
+      have checked : Binary6407NativeCaps.allowance 5710 31780 33678924319 130245180 q (640148000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
+      have tk : SliceTicket u₀ u₁ q (S\E) P Az (4900000000000000000*q) :=
+        SliceTicket.lineOrder Q 5710 31780 (640148000*q) 33678924319 130245180
+          (wit q) checked qn qd seed weight
+          (fun z h => root z (Finset.mem_sdiff.mp h).1 (Finset.mem_sdiff.mp h).2)
+          (fun z h => by
+            have hd := deficit z (Finset.mem_sdiff.mp h).1
+            have hA : (1481466:ℤ) ≤ (B6407HybridP64.A:ℤ) := by decide
+            push_cast
+            linarith only [hd, hA])
+      refine ⟨E,1,fun _=>S\E,fun _=>4900000000000000000*q,fun _=>Finset.sdiff_subset,?_,fun _=>tk,?_⟩
+      · intro t ht
+        by_cases he : t∈E
+        · exact Finset.mem_union_left _ he
+        · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨ht,he⟩⟩)
+      · rw [Fin.sum_univ_one];unfold escapeReserve denominatorReserve;omega
+    · exact small_exterior_payment6411 hq (by omega)
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive

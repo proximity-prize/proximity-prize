@@ -153,7 +153,7 @@ theorem not_irred_kerD2_coeff1_zero {F0 : ContactPoly K}
   rcases hirr.isUnit_or_isUnit (by rw [← hH0_sq, sq] : F0 = H0 * H0) with hu | hu <;>
     exact absurd (Polynomial.natDegree_eq_zero_of_isUnit hu) (by omega)
 
-private theorem scalar_wYZ1_le_194 {W s : ℕ} (hW : W ≤ 20741643)
+private theorem scalar_wYZ1_le_194 {W s : ℕ} (hW : W ≤ 20740523)
     (F₀ : ContactPoly K) (hD : contactDeriv F₀ = 0) (hdeg : F₀.natDegree ≤ s) (hw : wdeg wY F₀ ≤ W) :
     wYZ 1 (cLiftZ F₀) ≤ 194 := by
   obtain ⟨f_coord, hF0_eq, _⟩ :=
@@ -166,14 +166,14 @@ private theorem scalar_wYZ1_le_194 {W s : ℕ} (hW : W ≤ 20741643)
   intro e _
   have grade := B6402Moments.global_grade_le wY W s (by decide) e
   unfold B6402SeedCoordinates.grade at grade
-  have room : W / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20741643 / (wY - 1) ≤ 194)
+  have room : W / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20740523 / (wY - 1) ≤ 194)
   simp only [fc, Polynomial.natDegree_C, zero_add, one_mul]
   clear * - grade room
   omega
 
 theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 3) (hW : wdeg wY F₀ ≤ 20741643)
+    (hdeg : F₀.natDegree = 3) (hW : wdeg wY F₀ ≤ 20740523)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0) :
     T.card ≤ 5_000_000_016 := by
@@ -196,7 +196,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
   have hlo : (3 + 2 * b) * wY - 3 ≤ W := by
     dsimp only [f3] at hY hdb
     rw [hw] at hweight hY ⊢; rw [hdb] at hY; omega
-  have hb8 : b ≤ 8 := by change W ≤ 20741643 at hW; rw [hw] at hlo; omega
+  have hb8 : b ≤ 8 := by change W ≤ 20740523 at hW; rw [hw] at hlo; omega
   have hdeg3 : f3.natDegree ≤ 16 := by omega
   let Tf3 := T.filter fun P => f3.eval P = 0
   let clean := T.filter fun P => f3.eval P ≠ 0
@@ -215,7 +215,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
       have hirrF : Irreducible F := B6402ScalarLift.irreducible F₀ hirr
       have hDF : F.natDegree = 3 := (cLiftZ_natDegree F₀).trans hdeg
       have hWF : wdeg wY F = W := cLiftZ_wdeg
-      have hZ : wYZ 1 F ≤ 211 := (scalar_wYZ1_le_194 hW F₀ hD hdeg.le le_rfl).trans (by decide)
+      have hZ : wYZ 1 F ≤ 213 := (scalar_wYZ1_le_194 hW F₀ hD hdeg.le le_rfl).trans (by decide)
       let L (i : I) := ∑ e, locC (fc e) *
         kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u (fun _ => 0) 1 i) e.1
       have hL (i : I) : L i ≠ 0 := B6401PointSurplus.localShift_ne_zero _ _ fc (hF ▸ hirrF.ne_zero)
@@ -262,7 +262,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
       rw [← hN] at hsur
       obtain ⟨G, hGne, _, hGdeg, hGW, _, hGZ, hndvd, hGvan, _⟩ :=
         B6401QuotBridge.exists_quotient_contact_interpolant_wtd_any
-          (dy := 1) (d := 3) (D_ZF := 211) (W_F := W)
+          (dy := 1) (d := 3) (D_ZF := 213) (W_F := W)
           (m := t.m) (W := t.weight) (s := t.s) (D_Z' := t.height)
           BinaryIRSProfile.domain (linePow u (fun _ => 0) 1) (by decide) hdeg_t hH_t
           (by simpa using hwidth_t) (B6407HybridP64.linePow_natDegree_le u (fun _ => 0) 1)
@@ -278,7 +278,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
         apply Nat.div_le_div_right
         exact hΦW.trans (Nat.add_le_add_left (Nat.mul_le_mul_left t.s (Nat.sub_le_sub_right hcu _)) _)
       have hHZ : ∀ j a, ((Φ.coeff j).coeff a).natDegree ≤ t.resultantHeight :=
-        degZ_resultant_le F G 3 t.s 211 t.height (natDegree_Z_le_of_wYZ hZ) hGZ
+        degZ_resultant_le F G 3 t.s 213 t.height (natDegree_Z_le_of_wYZ hZ) hGZ
       have hH_le : t.resultantHeight ≤ B6410CubicCase.quotCap := by
         exact_mod_cast (le_max_left (t.resultantHeight : ℚ) _).trans hcap_t
       have hdeg_le : t.degree c.upper ≤ 5_000_000_000 := by
@@ -303,7 +303,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
         have onG : evalContact (evalZContact G z) P = 0 := by
           apply hGvan A
             (by unfold B6410CubicCase.Ticket.weight B6410CubicCase.A A
-                have hpos : 1 ≤ 2 * 1481546 * t.m := Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm_pos)
+                have hpos : 1 ≤ 2 * 1481466 * t.m := Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm_pos)
                 omega)
             z P (hT P hPT).1 (fits u P) (hT P hPT).2.1
           · intro i hi; rw [eval_linePow]; simpa using (Finset.mem_filter.mp hi).2
@@ -355,6 +355,37 @@ private theorem scalar_of_tilted_cover {d2 dg d1 ds mode : ℕ} {l uq : ℚ}
       (fun i hi => by simpa using (Finset.mem_filter.mp hi).2) hv hnz
   exact (B6402ScalarEquation.count R ne (B6410TiltedT3.height p) cap ∅ hroom T hRvan).trans (rb.trans price.2.1)
 
+private theorem scalar_of_t2_recovery
+    {u : I → K} {F₀ : ContactPoly K} (model : B6407WeightedQuadratic.Model u (fun _ => 0))
+    (lift : model.F = cLiftZ F₀) (seed : mixed 1 model.F ≤ 196)
+    (fz : Finset I)
+    (lo : (47 : ℚ) / 20 ≤ (model.WF : ℚ) / wY) (hi : (model.WF : ℚ) / wY ≤ 5 / 2)
+    (geom : B6410TiltedT3.T2Profile model.k fz ((model.WF : ℚ) / wY))
+    (T : Finset (K[X]))
+    (hP : ∀ P ∈ T, P.natDegree ≤ wY)
+    (hmany : ∀ P ∈ T, A ≤ (fits u P).card)
+    (hvan : ∀ P ∈ T, evalContact F₀ P = 0)
+    (hnonzero : ∀ P ∈ T, (F₀.coeff 1).eval P ≠ 0) :
+    T.card ≤ 99950 := by
+  obtain ⟨R, ne, rb, cap, zero⟩ := B6410TiltedT3.from_t2_recovery model (seed.trans (by decide)) fz lo hi geom
+  have hroom : (∅ : Finset K).card + B6410TiltedT3.t2Height < Fintype.card K := by
+    rw [Finset.card_empty, zero_add, BF64.card_ext3]
+    exact B6410TiltedT3.t2Priced.2.2
+  have hRvan : ∀ z ∉ (∅ : Finset K), ∀ P ∈ T, triEval R z P = 0 := by
+    intro z _ P hPT
+    have hv : evalContact (evalZContact model.F z) P = 0 := by
+      rw [lift, evalZContact_cLiftZ]; exact hvan P hPT
+    have hnz : triEval (model.F.coeff 1) z P ≠ 0 := by
+      rw [lift]
+      have hc := congrArg (fun q : ContactPoly K => q.coeff 1) (evalZContact_cLiftZ F₀ z)
+      simp only [evalZContact, Polynomial.coeff_map, Polynomial.coe_mapRingHom] at hc
+      change (((cLiftZ F₀).coeff 1).map (Polynomial.mapRingHom (evalRingHom z))).eval P ≠ 0
+      rw [hc]
+      exact hnonzero P hPT
+    exact zero z P (fits u P) (hP P hPT) (hmany P hPT)
+      (fun i hi => by simpa using (Finset.mem_filter.mp hi).2) hv hnz
+  exact (B6402ScalarEquation.count R ne B6410TiltedT3.t2Height cap ∅ hroom T hRvan).trans (rb.trans B6410TiltedT3.t2Priced.2.1)
+
 private lemma mapC_kerDLocalPoly (x0 y0 : K) (e : ℕ × ℕ × ℕ × ℕ) :
     (kerDLocalPoly x0 y0 e).map (Polynomial.mapRingHom (Polynomial.mapRingHom Polynomial.C)) =
       kerDLocalPoly (Polynomial.C x0) (Polynomial.C y0) e := by
@@ -405,7 +436,7 @@ theorem htw_lift_const {W_F d : ℕ} (u : I → K) (fc : KerDIdx wY W_F d → K)
 
 theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 2) (hW : wdeg wY F₀ ≤ 20741643)
+    (hdeg : F₀.natDegree = 2) (hW : wdeg wY F₀ ≤ 20740523)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0) :
     T.card ≤ 1_500_000_000_050 := by
@@ -413,7 +444,7 @@ theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
   let W_F := wdeg wY F₀
   have hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ B6410CertsT1T2.cMax := by
     rw [div_le_iff₀ (by decide : (0 : ℚ) < wY)]
-    have h : (W_F : ℚ) ≤ 20741643 := by exact_mod_cast hW
+    have h : (W_F : ℚ) ≤ 20740523 := by exact_mod_cast hW
     norm_num [wY, B6410CertsT1T2.cMax]; linarith
   by_cases hf1 : F₀.coeff 1 = 0
   · exact False.elim (not_irred_kerD2_coeff1_zero hirr hD hdeg hf1)
@@ -514,7 +545,7 @@ theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
             exactOrd := fun i => by simpa only [line, B6402PrimarySystem.localized, fc] using
               (htw_lift f_coord i (k i)).2 (B6401PointSurplus.exists_twCoeff_exactTwOrd (hLoc_ne i)),
             lower := hWF_lo }
-          rcases recovery with ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩
+          rcases recovery with ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨rr, g, lo, hi, gl, gu, prof⟩ | ⟨lo, hi, prof⟩
           · exact (scalar_of_tilted_cover B6410TiltedT3.cover0 model rfl seed rr (fits u P₀) g lo hi gl gu prof
               TF_cl (fun P hP => (hT P (Finset.mem_filter.mp hP).1).1)
               (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.1)
@@ -531,6 +562,26 @@ theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
               (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.2)
               (fun P hP => (Finset.mem_filter.mp hP).2.1)).trans (by decide)
           · exact (scalar_of_tilted_cover B6410TiltedT3.cover3 model rfl seed rr (fits u P₀) g lo hi gl gu prof
+              TF_cl (fun P hP => (hT P (Finset.mem_filter.mp hP).1).1)
+              (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.1)
+              (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.2)
+              (fun P hP => (Finset.mem_filter.mp hP).2.1)).trans (by decide)
+          · exact (scalar_of_tilted_cover B6410TiltedT3.cover4 model rfl seed rr (fits u P₀) g lo hi gl gu prof
+              TF_cl (fun P hP => (hT P (Finset.mem_filter.mp hP).1).1)
+              (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.1)
+              (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.2)
+              (fun P hP => (Finset.mem_filter.mp hP).2.1)).trans (by decide)
+          · exact (scalar_of_tilted_cover B6410TiltedT3.cover5 model rfl seed rr (fits u P₀) g lo hi gl gu prof
+              TF_cl (fun P hP => (hT P (Finset.mem_filter.mp hP).1).1)
+              (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.1)
+              (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.2)
+              (fun P hP => (Finset.mem_filter.mp hP).2.1)).trans (by decide)
+          · exact (scalar_of_tilted_cover B6410TiltedT3.cover6 model rfl seed rr (fits u P₀) g lo hi gl gu prof
+              TF_cl (fun P hP => (hT P (Finset.mem_filter.mp hP).1).1)
+              (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.1)
+              (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.2)
+              (fun P hP => (Finset.mem_filter.mp hP).2.1)).trans (by decide)
+          · exact (scalar_of_t2_recovery model rfl seed (fits u P₀) lo hi prof
               TF_cl (fun P hP => (hT P (Finset.mem_filter.mp hP).1).1)
               (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.1)
               (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.2)

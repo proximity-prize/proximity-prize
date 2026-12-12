@@ -22,7 +22,7 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => BiPoly (Polynomial Fld)
 
-abbrev A : ℕ := 1481546
+abbrev A : ℕ := 1481466
 
 /-- The affine word is bad on an agreement set if its two components cannot
 both be interpolated there by polynomials of the code degree. -/
@@ -138,7 +138,7 @@ theorem card_le_of_biPoly_pow
     simpa only [show BinaryIRSProfile.domainSize = N from rfl] using hexcard
   exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
 
-abbrev quotCap : ℕ := 4_999_000_000_000_000
+abbrev quotCap : ℕ := 4_999_900_000_000_000
 
 structure Ticket where
   m : ℕ
@@ -151,19 +151,19 @@ def Ticket.weight (t : Ticket) : ℕ := 2 * A * t.m - 1
 def Ticket.degree (t : Ticket) (upper : ℕ) : ℕ :=
   (3 * t.weight + t.s * (upper - 3 * (wY - 1))) / wY
 
-def Ticket.resultantHeight (t : Ticket) : ℕ := 3 * t.height + t.s * 211
+def Ticket.resultantHeight (t : Ticket) : ℕ := 3 * t.height + t.s * 213
 
 def Ticket.columns (t : Ticket) (lower : ℕ) : ℕ :=
   fmE wY t.weight t.s - fmE wY (t.weight - lower) (t.s - 3)
 
 def Ticket.orderCost (t : Ticket) (k : ℕ) : ℕ :=
-  (t.height - 210) * (fmR t.m t.s - fmR (t.m-k) (t.s-3))
+  (t.height - 212) * (fmR t.m t.s - fmR (t.m-k) (t.s-3))
 
 def Ticket.base (t : Ticket) (lower : ℕ) : ℤ :=
-  (t.columns lower : ℤ) * (t.height + 1 - (t.weight/wY) : ℕ) - N * fmR t.m t.s * 211
+  (t.columns lower : ℤ) * (t.height + 1 - (t.weight/wY) : ℕ) - N * fmR t.m t.s * 213
 
 def Ticket.valid (upper : ℕ) (t : Ticket) : Bool :=
-  decide (0 < t.m ∧ 3 ≤ t.s ∧ 211 ≤ t.height ∧ t.weight / wY ≤ t.height ∧
+  decide (0 < t.m ∧ 3 ≤ t.s ∧ 213 ≤ t.height ∧ t.weight / wY ≤ t.height ∧
     max (t.resultantHeight : ℚ) (arklibBoundPowQ 1 (t.degree upper) t.resultantHeight) ≤ quotCap)
 
 /-- Nonnegative multipliers combine the fit-size, substitution-multiplicity,
@@ -308,235 +308,218 @@ theorem exists_ticket {ι : Type*} [Fintype ι] [DecidableEq ι] (c : Interval) 
     mul_le_mul_of_nonneg_left (by exact_mod_cast hlead) (by positivity)
   linarith [hc.2.2]
 
-def interval0 : Interval := ⟨0, 3145722, 4177913, 0, 0, 426569472, -625465952, [⟨21, 17, 846578, 1⟩]⟩
+def interval0 : Interval := ⟨0, 3145722, 4177913, 0, 0, 21324517200, -31267496450, [⟨21, 17, 846421, 50⟩]⟩
 theorem interval0_ok : interval0.valid := by decide +kernel
-def interval1 : Interval := ⟨0, 4177914, 5210105, 0, 0, 404452854, -657055971, [⟨23, 17, 719877, 1⟩]⟩
+def interval1 : Interval := ⟨0, 4177914, 5210105, 0, 0, 20218905400, -32846727100, [⟨23, 17, 719744, 50⟩]⟩
 theorem interval1_ok : interval1.valid := by decide +kernel
-def interval2 : Interval := ⟨0, 5210106, 6242297, 0, 0, 369915174, -713541960, [⟨25, 17, 626124, 1⟩]⟩
+def interval2 : Interval := ⟨0, 5210106, 6242297, 0, 0, 18492330900, -35670486000, [⟨25, 17, 626008, 50⟩]⟩
 theorem interval2_ok : interval2.valid := by decide +kernel
-def interval3 : Interval := ⟨0, 6242298, 7274489, 0, 0, 365511156, -798949164, [⟨28, 17, 539312, 1⟩]⟩
+def interval3 : Interval := ⟨0, 6242298, 7274489, 0, 0, 18272167800, -39940048200, [⟨28, 17, 539212, 50⟩]⟩
 theorem interval3_ok : interval3.valid := by decide +kernel
-def interval4 : Interval := ⟨0, 7274490, 8306681, 0, 0, 348419456, -916494656, [⟨31, 17, 473606, 1⟩]⟩
+def interval4 : Interval := ⟨0, 7274490, 8306681, 0, 0, 17417771200, -45816311200, [⟨31, 17, 473519, 50⟩]⟩
 theorem interval4_ok : interval4.valid := by decide +kernel
-def interval5 : Interval := ⟨0, 8306682, 9338873, 0, 0, 367500232, -1236137144, [⟨39, 17, 379859, 1⟩]⟩
+def interval5 : Interval := ⟨0, 8306682, 9338873, 0, 0, 18371623600, -61795461200, [⟨39, 17, 379789, 50⟩]⟩
 theorem interval5_ok : interval5.valid := by decide +kernel
-def interval6 : Interval := ⟨0, 9338874, 10371065, 0, 0, 155271712, -1380146114, [⟨32, 17, 422144, 1⟩]⟩
+def interval6 : Interval := ⟨0, 9338874, 10371065, 0, 0, 7762150400, -68994548800, [⟨32, 17, 422066, 50⟩]⟩
 theorem interval6_ok : interval6.valid := by decide +kernel
-def interval7 : Interval := ⟨0, 10371066, 11403257, 0, 0, 130004931, -1034487636, [⟨26, 17, 462861, 1⟩]⟩
+def interval7 : Interval := ⟨0, 10371066, 11403257, 0, 0, 6499038250, -51714767000, [⟨26, 17, 462775, 50⟩]⟩
 theorem interval7_ok : interval7.valid := by decide +kernel
-def interval8 : Interval := ⟨0, 11403258, 12435449, 0, 0, 116588052, -897080289, [⟨24, 17, 462861, 1⟩]⟩
+def interval8 : Interval := ⟨0, 11403258, 12435449, 0, 0, 5828319000, -44845676750, [⟨24, 17, 462775, 50⟩]⟩
 theorem interval8_ok : interval8.valid := by decide +kernel
-def interval9 : Interval := ⟨0, 12435450, 13467641, 0, 0, 98990379, -730439799, [⟨21, 17, 474984, 1⟩]⟩
+def interval9 : Interval := ⟨0, 12435450, 13467641, 0, 0, 4948601550, -36515220550, [⟨21, 17, 474896, 50⟩]⟩
 theorem interval9_ok : interval9.valid := by decide +kernel
-def interval10 : Interval := ⟨0, 13467642, 14499833, 0, 0, 83282256, -691080336, [⟨20, 17, 464178, 1⟩]⟩
+def interval10 : Interval := ⟨0, 13467642, 14499833, 0, 0, 4163340950, -34547611950, [⟨20, 17, 464092, 50⟩]⟩
 theorem interval10_ok : interval10.valid := by decide +kernel
-def interval11 : Interval := ⟨0, 14499834, 15532025, 0, 0, 74850600, -623301360, [⟨19, 17, 453850, 1⟩]⟩
+def interval11 : Interval := ⟨0, 14499834, 15532025, 0, 0, 3741837000, -31159297200, [⟨19, 17, 453766, 50⟩]⟩
 theorem interval11_ok : interval11.valid := by decide +kernel
-def interval12 : Interval := ⟨0, 15532026, 16564217, 0, 0, 66604828, -559613330, [⟨18, 17, 442767, 1⟩]⟩
+def interval12 : Interval := ⟨0, 15532026, 16564217, 0, 0, 3329624375, -27975481875, [⟨18, 17, 442685, 50⟩]⟩
 theorem interval12_ok : interval12.valid := by decide +kernel
-def interval13 : Interval := ⟨0, 16564218, 17596409, 0, 0, 63831565, -536312385, [⟨18, 17, 424340, 1⟩]⟩
+def interval13 : Interval := ⟨0, 16564218, 17596409, 0, 0, 3190983775, -26810624475, [⟨18, 17, 424261, 50⟩]⟩
 theorem interval13_ok : interval13.valid := by decide +kernel
-def interval14 : Interval := ⟨0, 17596410, 18628601, 0, 0, 55440430, -553388917, [⟨18, 17, 406367, 1⟩]⟩
+def interval14 : Interval := ⟨0, 17596410, 18628601, 0, 0, 2771509650, -27664336250, [⟨18, 17, 406292, 50⟩]⟩
 theorem interval14_ok : interval14.valid := by decide +kernel
-def interval15 : Interval := ⟨0, 18628602, 19660793, 0, 0, 53185996, -530885867, [⟨18, 17, 389851, 1⟩]⟩
+def interval15 : Interval := ⟨0, 18628602, 19660793, 0, 0, 2658808425, -26539388125, [⟨18, 17, 389779, 50⟩]⟩
 theorem interval15_ok : interval15.valid := by decide +kernel
-def interval16 : Interval := ⟨0, 19660794, 20692985, 0, 0, 51107102, -510134984, [⟨18, 17, 374621, 1⟩]⟩
+def interval16 : Interval := ⟨0, 19660794, 20692985, 0, 0, 2554884150, -25502048750, [⟨18, 17, 374552, 50⟩]⟩
 theorem interval16_ok : interval16.valid := by decide +kernel
-def interval17 : Interval := ⟨0, 20692986, 20732006, 0, 0, 51107102, -510134984, [⟨18, 17, 374621, 1⟩]⟩
+def interval17 : Interval := ⟨0, 20692986, 20735380, 0, 0, 2554884150, -25502048750, [⟨18, 17, 374552, 50⟩]⟩
 theorem interval17_ok : interval17.valid := by decide +kernel
-def interval18 : Interval := ⟨0, 20732007, 20739072, 0, 0, 51107102, -510134984, [⟨18, 17, 374621, 1⟩]⟩
+def interval18 : Interval := ⟨0, 20735381, 20740523, 0, 0, 2554884150, -25502048750, [⟨18, 17, 374552, 50⟩]⟩
 theorem interval18_ok : interval18.valid := by decide +kernel
-def interval19 : Interval := ⟨0, 20739073, 20741643, 0, 0, 51107102, -510134984, [⟨18, 17, 374621, 1⟩]⟩
-theorem interval19_ok : interval19.valid := by decide +kernel
-def interval20 : Interval := ⟨1, 5242872, 6275063, 0, 0, 369915174, -1083457134, [⟨25, 17, 626124, 1⟩]⟩
+def interval20 : Interval := ⟨1, 5242872, 6275063, 0, 0, 18492330900, -54162816900, [⟨25, 17, 626008, 50⟩]⟩
 theorem interval20_ok : interval20.valid := by decide +kernel
-def interval21 : Interval := ⟨1, 6275064, 7307255, 0, 0, 365511156, -1164460320, [⟨28, 17, 539312, 1⟩]⟩
+def interval21 : Interval := ⟨1, 6275064, 7307255, 0, 0, 18272167800, -58212216000, [⟨28, 17, 539212, 50⟩]⟩
 theorem interval21_ok : interval21.valid := by decide +kernel
-def interval22 : Interval := ⟨1, 7307256, 8339447, 0, 0, 352926630, -1312517990, [⟨32, 17, 461552, 1⟩]⟩
+def interval22 : Interval := ⟨1, 7307256, 8339447, 0, 0, 17643080250, -65613808250, [⟨32, 17, 461467, 50⟩]⟩
 theorem interval22_ok : interval22.valid := by decide +kernel
-def interval23 : Interval := ⟨1, 8339448, 9371639, 0, 0, 367500232, -1603637376, [⟨39, 17, 379859, 1⟩]⟩
+def interval23 : Interval := ⟨1, 8339448, 9371639, 0, 0, 18371623600, -80167084800, [⟨39, 17, 379789, 50⟩]⟩
 theorem interval23_ok : interval23.valid := by decide +kernel
-def interval24 : Interval := ⟨1, 9371640, 10403831, 0, 0, 117095356, -1077408108, [⟨24, 7, 654374, 1⟩]⟩
+def interval24 : Interval := ⟨1, 9371640, 10403831, 0, 0, 5853684850, -53860441050, [⟨24, 7, 654253, 50⟩]⟩
 theorem interval24_ok : interval24.valid := by decide +kernel
-def interval25 : Interval := ⟨1, 10403832, 11436023, 0, 0, 11854827, -546639245, [⟨12, 3, 1317413, 1⟩]⟩
+def interval25 : Interval := ⟨1, 10403832, 11436023, 0, 0, 592631550, -27326899250, [⟨12, 3, 1317169, 50⟩]⟩
 theorem interval25_ok : interval25.valid := by decide +kernel
-def interval26 : Interval := ⟨1, 11436024, 12468215, 0, 0, 4452426, -443758458, [⟨10, 3, 1484352, 1⟩]⟩
+def interval26 : Interval := ⟨1, 11436024, 12468215, 0, 0, 222580050, -22183811650, [⟨10, 3, 1484077, 50⟩]⟩
 theorem interval26_ok : interval26.valid := by decide +kernel
-def interval27 : Interval := ⟨1, 12468216, 13500407, 0, 0, 111139854, -1426851885, [⟨30, 14, 418029, 1⟩]⟩
+def interval27 : Interval := ⟨1, 12468216, 13500407, 0, 0, 5555968600, -71329446500, [⟨30, 14, 417952, 50⟩]⟩
 theorem interval27_ok : interval27.valid := by decide +kernel
-def interval28 : Interval := ⟨1, 13500408, 14532599, 0, 0, 111353837, -1199926756, [⟨27, 17, 396487, 1⟩]⟩
+def interval28 : Interval := ⟨1, 13500408, 14532599, 0, 0, 5702365800, -65440506150, [⟨29, 16, 390783, 50⟩]⟩
 theorem interval28_ok : interval28.valid := by decide +kernel
-def interval29 : Interval := ⟨1, 14532600, 15564791, 0, 0, 96222413, -1007398014, [⟨24, 17, 405357, 1⟩]⟩
+def interval29 : Interval := ⟨1, 14532600, 15564791, 0, 0, 4810230000, -50360576400, [⟨24, 17, 405282, 50⟩]⟩
 theorem interval29_ok : interval29.valid := by decide +kernel
-def interval30 : Interval := ⟨1, 15564792, 16596983, 0, 0, 69799785, -812638709, [⟨20, 17, 423239, 1⟩]⟩
+def interval30 : Interval := ⟨1, 15564792, 16596983, 0, 0, 3489345750, -40624443550, [⟨20, 17, 423161, 50⟩]⟩
 theorem interval30_ok : interval30.valid := by decide +kernel
-def interval31 : Interval := ⟨1, 16596984, 17629175, 0, 0, 62370511, -736220683, [⟨19, 17, 414632, 1⟩]⟩
+def interval31 : Interval := ⟨1, 16596984, 17629175, 0, 0, 3117946125, -36804194625, [⟨19, 17, 414555, 50⟩]⟩
 theorem interval31_ok : interval31.valid := by decide +kernel
-def interval32 : Interval := ⟨1, 17629176, 18661367, 0, 0, 59785071, -705702193, [⟨19, 17, 397453, 1⟩]⟩
+def interval32 : Interval := ⟨1, 17629176, 18661367, 0, 0, 4190694400, -45033594900, [⟨24, 20, 327608, 50⟩]⟩
 theorem interval32_ok : interval32.valid := by decide +kernel
-def interval33 : Interval := ⟨1, 18661368, 19693559, 0, 0, 53185996, -637257859, [⟨18, 17, 389851, 1⟩]⟩
+def interval33 : Interval := ⟨1, 18661368, 19693559, 0, 0, 2658808425, -31857004975, [⟨18, 17, 389779, 50⟩]⟩
 theorem interval33_ok : interval33.valid := by decide +kernel
-def interval34 : Interval := ⟨1, 19693560, 20725751, 0, 0, 46052553, -647731030, [⟨18, 17, 374621, 1⟩]⟩
+def interval34 : Interval := ⟨1, 19693560, 20725751, 0, 0, 2302203300, -32380583000, [⟨18, 17, 374552, 50⟩]⟩
 theorem interval34_ok : interval34.valid := by decide +kernel
-def interval35 : Interval := ⟨1, 20725752, 20734257, 0, 0, 46052553, -647731030, [⟨18, 17, 374621, 1⟩]⟩
+def interval35 : Interval := ⟨1, 20725752, 20737631, 0, 0, 2302203300, -32380583000, [⟨18, 17, 374552, 50⟩]⟩
 theorem interval35_ok : interval35.valid := by decide +kernel
-def interval36 : Interval := ⟨1, 20734258, 20740197, 0, 0, 46052553, -647731030, [⟨18, 17, 374621, 1⟩]⟩
+def interval36 : Interval := ⟨1, 20737632, 20740523, 0, 0, 2302203300, -32380583000, [⟨18, 17, 374552, 50⟩]⟩
 theorem interval36_ok : interval36.valid := by decide +kernel
-def interval37 : Interval := ⟨1, 20740198, 20741643, 0, 0, 46052553, -647731030, [⟨18, 17, 374621, 1⟩]⟩
-theorem interval37_ok : interval37.valid := by decide +kernel
-def interval38 : Interval := ⟨2, 7340022, 8372213, 0, 0, 351930600, -1660744400, [⟨32, 17, 460250, 1⟩]⟩
+def interval38 : Interval := ⟨2, 7340022, 8372213, 0, 0, 17643080250, -83256888500, [⟨32, 17, 461467, 50⟩]⟩
 theorem interval38_ok : interval38.valid := by decide +kernel
-def interval39 : Interval := ⟨2, 8372214, 9404405, 0, 0, 366645488, -1966553072, [⟨39, 17, 378976, 1⟩]⟩
+def interval39 : Interval := ⟨2, 8372214, 9404405, 0, 0, 18328886400, -98309481600, [⟨39, 17, 378906, 50⟩]⟩
 theorem interval39_ok : interval39.valid := by decide +kernel
-def interval40 : Interval := ⟨2, 9404406, 10436597, 0, 0, 87990275, -980351825, [⟨20, 6, 778885, 1⟩]⟩
+def interval40 : Interval := ⟨2, 9404406, 10436597, 0, 0, 4398700150, -49008526450, [⟨20, 6, 778741, 50⟩]⟩
 theorem interval40_ok : interval40.valid := by decide +kernel
-def interval41 : Interval := ⟨2, 10436598, 11468789, 0, 0, 11854827, -558494072, [⟨12, 3, 1317413, 1⟩]⟩
+def interval41 : Interval := ⟨2, 10436598, 11468789, 0, 0, 592631550, -27919530800, [⟨12, 3, 1317169, 50⟩]⟩
 theorem interval41_ok : interval41.valid := by decide +kernel
-def interval42 : Interval := ⟨2, 11468790, 12500981, 0, 0, 10892133, -605118500, [⟨13, 3, 1210447, 1⟩]⟩
+def interval42 : Interval := ⟨2, 11468790, 12500981, 0, 0, 544505850, -30250325000, [⟨13, 3, 1210223, 50⟩]⟩
 theorem interval42_ok : interval42.valid := by decide +kernel
-def interval43 : Interval := ⟨2, 12500982, 13017077, 0, 0, 11270300, -653677400, [⟨14, 3, 1127240, 1⟩]⟩
+def interval43 : Interval := ⟨2, 12500982, 13017077, 0, 0, 563411000, -32677838000, [⟨14, 3, 1127032, 50⟩]⟩
 theorem interval43_ok : interval43.valid := by decide +kernel
-def interval44 : Interval := ⟨2, 13017078, 13533173, 0, 0, 11117430, -644810940, [⟨14, 3, 1111953, 1⟩]⟩
+def interval44 : Interval := ⟨2, 13017078, 13533173, 0, 0, 555768500, -32234573000, [⟨14, 3, 1111747, 50⟩]⟩
 theorem interval44_ok : interval44.valid := by decide +kernel
-def interval45 : Interval := ⟨2, 13533174, 14565365, 0, 0, 3519210, -431455146, [⟨10, 3, 1407894, 1⟩]⟩
+def interval45 : Interval := ⟨2, 13533174, 14565365, 0, 0, 175927875, -21568757475, [⟨10, 3, 1407633, 50⟩]⟩
 theorem interval45_ok : interval45.valid := by decide +kernel
-def interval46 : Interval := ⟨2, 14565366, 15597557, 0, 0, 2968284, -369551358, [⟨9, 3, 1484352, 1⟩]⟩
+def interval46 : Interval := ⟨2, 14565366, 15597557, 0, 0, 148386700, -18474144150, [⟨9, 3, 1484077, 50⟩]⟩
 theorem interval46_ok : interval46.valid := by decide +kernel
-def interval47 : Interval := ⟨2, 15597558, 16629749, 0, 0, 5535392, -314133496, [⟨8, 4, 1384058, 1⟩]⟩
+def interval47 : Interval := ⟨2, 15597558, 16629749, 0, 0, 276718400, -15703769200, [⟨8, 4, 1383802, 50⟩]⟩
 theorem interval47_ok : interval47.valid := by decide +kernel
-def interval48 : Interval := ⟨2, 16629750, 17661941, 0, 0, 52077620, -819835800, [⟨18, 12, 515830, 1⟩]⟩
+def interval48 : Interval := ⟨2, 16629750, 17661941, 0, 0, 2603401250, -40984237500, [⟨18, 12, 515735, 50⟩]⟩
 theorem interval48_ok : interval48.valid := by decide +kernel
-def interval49 : Interval := ⟨2, 17661942, 18694133, 0, 0, 54091811, -851004855, [⟨19, 17, 396487, 1⟩]⟩
+def interval49 : Interval := ⟨2, 17661942, 18694133, 0, 0, 2704085475, -42542297125, [⟨19, 17, 396413, 50⟩]⟩
 theorem interval49_ok : interval49.valid := by decide +kernel
-def interval50 : Interval := ⟨2, 18694134, 19726325, 0, 0, 52064922, -819116630, [⟨19, 17, 381638, 1⟩]⟩
+def interval50 : Interval := ⟨2, 18694134, 19726325, 0, 0, 2602761525, -40948207875, [⟨19, 17, 381567, 50⟩]⟩
 theorem interval50_ok : interval50.valid := by decide +kernel
-def interval51 : Interval := ⟨2, 19726326, 20733524, 0, 0, 46052553, -739836136, [⟨18, 17, 374621, 1⟩]⟩
+def interval51 : Interval := ⟨2, 19726326, 20733524, 0, 0, 4823845200, -61113691000, [⟨29, 27, 233246, 50⟩]⟩
 theorem interval51_ok : interval51.valid := by decide +kernel
-def interval52 : Interval := ⟨2, 20733525, 20738144, 0, 0, 46052553, -739836136, [⟨18, 17, 374621, 1⟩]⟩
+def interval52 : Interval := ⟨2, 20733525, 20740523, 0, 0, 4837318025, -60793321125, [⟨29, 28, 227581, 50⟩]⟩
 theorem interval52_ok : interval52.valid := by decide +kernel
-def interval53 : Interval := ⟨2, 20738145, 20741643, 0, 0, 46052553, -739836136, [⟨18, 17, 374621, 1⟩]⟩
-theorem interval53_ok : interval53.valid := by decide +kernel
-def interval54 : Interval := ⟨3, 9437172, 10469363, 0, 0, 87990275, -1068342100, [⟨20, 6, 778885, 1⟩]⟩
+
+def interval54 : Interval := ⟨3, 9437172, 10469363, 0, 0, 4398700150, -53407226600, [⟨20, 6, 778741, 50⟩]⟩
 theorem interval54_ok : interval54.valid := by decide +kernel
-def interval55 : Interval := ⟨3, 10469364, 11501555, 0, 0, 11854827, -570348899, [⟨12, 3, 1317413, 1⟩]⟩
+def interval55 : Interval := ⟨3, 10469364, 11501555, 0, 0, 592631550, -28512162350, [⟨12, 3, 1317169, 50⟩]⟩
 theorem interval55_ok : interval55.valid := by decide +kernel
-def interval56 : Interval := ⟨3, 11501556, 12533747, 0, 0, 10812312, -611496312, [⟨13, 3, 1201578, 1⟩]⟩
+def interval56 : Interval := ⟨3, 11501556, 12533747, 0, 0, 540515700, -30569165700, [⟨13, 3, 1201356, 50⟩]⟩
 theorem interval56_ok : interval56.valid := by decide +kernel
-def interval57 : Interval := ⟨3, 12533748, 13049843, 0, 0, 11193340, -660407060, [⟨14, 3, 1119544, 1⟩]⟩
+def interval57 : Interval := ⟨3, 12533748, 13049843, 0, 0, 559563500, -33014246500, [⟨14, 3, 1119337, 50⟩]⟩
 theorem interval57_ok : interval57.valid := by decide +kernel
-def interval58 : Interval := ⟨3, 13049844, 13565939, 0, 0, 11117430, -655928370, [⟨14, 3, 1111953, 1⟩]⟩
+def interval58 : Interval := ⟨3, 13049844, 13565939, 0, 0, 555768500, -32790341500, [⟨14, 3, 1111747, 50⟩]⟩
 theorem interval58_ok : interval58.valid := by decide +kernel
-def interval59 : Interval := ⟨3, 13565940, 13983731, 0, 0, 9337224, -596415183, [⟨13, 3, 1167363, 1⟩]⟩
+def interval59 : Interval := ⟨3, 13565940, 13983731, 0, 0, 466774800, -29815240350, [⟨13, 3, 1167147, 50⟩]⟩
 theorem interval59_ok : interval59.valid := by decide +kernel
-def interval60 : Interval := ⟨3, 13983732, 14401523, 0, 0, 9271216, -592198922, [⟨13, 3, 1159112, 1⟩]⟩
+def interval60 : Interval := ⟨3, 13983732, 14401523, 0, 0, 463475200, -29604478400, [⟨13, 3, 1158898, 50⟩]⟩
 theorem interval60_ok : interval60.valid := by decide +kernel
-def interval61 : Interval := ⟨3, 14401524, 14917619, 0, 0, 3546060, -267727530, [⟨7, 3, 1773240, 1⟩]⟩
+def interval61 : Interval := ⟨3, 14401524, 14917619, 0, 0, 177270200, -13383900100, [⟨7, 3, 1772912, 50⟩]⟩
 theorem interval61_ok : interval61.valid := by decide +kernel
-def interval62 : Interval := ⟨3, 14917620, 15433715, 0, 0, 0, -169371892, [⟨5, 3, 2144158, 1⟩]⟩
+def interval62 : Interval := ⟨3, 14917620, 15433715, 0, 0, 0, -8467026450, [⟨5, 3, 2143761, 50⟩]⟩
 theorem interval62_ok : interval62.valid := by decide +kernel
-def interval63 : Interval := ⟨3, 15433716, 16465907, 0, 0, 0, -162979212, [⟨5, 3, 2063238, 1⟩]⟩
+def interval63 : Interval := ⟨3, 15433716, 16465907, 0, 0, 0, -8147455650, [⟨5, 3, 2062857, 50⟩]⟩
 theorem interval63_ok : interval63.valid := by decide +kernel
-def interval64 : Interval := ⟨3, 16465908, 17498099, 0, 0, 0, -218133951, [⟨6, 4, 1569519, 1⟩]⟩
+def interval64 : Interval := ⟨3, 16465908, 17498099, 0, 0, 0, -10904682050, [⟨6, 4, 1569229, 50⟩]⟩
 theorem interval64_ok : interval64.valid := by decide +kernel
-def interval65 : Interval := ⟨3, 17498100, 18530291, 0, 0, 0, -210089743, [⟨6, 4, 1511647, 1⟩]⟩
+def interval65 : Interval := ⟨3, 17498100, 18530291, 0, 0, 0, -10502541150, [⟨6, 4, 1511367, 50⟩]⟩
 theorem interval65_ok : interval65.valid := by decide +kernel
-def interval66 : Interval := ⟨3, 18530292, 19562483, 0, 0, 1801840, -258864421, [⟨7, 5, 1201437, 1⟩]⟩
+def interval66 : Interval := ⟨3, 18530292, 19562483, 0, 0, 90075375, -12940828875, [⟨7, 5, 1201215, 50⟩]⟩
 theorem interval66_ok : interval66.valid := by decide +kernel
-def interval67 : Interval := ⟨3, 19562484, 20594675, 0, 0, 1969236, -316062378, [⟨8, 6, 984828, 1⟩]⟩
+def interval67 : Interval := ⟨3, 19562484, 20594675, 0, 0, 98443600, -15800197800, [⟨8, 6, 984646, 50⟩]⟩
 theorem interval67_ok : interval67.valid := by decide +kernel
-def interval68 : Interval := ⟨3, 20594676, 20736460, 0, 0, 45118737, -912645672, [⟨19, 17, 367029, 1⟩]⟩
+def interval68 : Interval := ⟨3, 20594676, 20739834, 0, 0, 2255518650, -45623824400, [⟨19, 17, 366961, 50⟩]⟩
 theorem interval68_ok : interval68.valid := by decide +kernel
-def interval69 : Interval := ⟨3, 20736461, 20741299, 0, 0, 45118737, -912645672, [⟨19, 17, 367029, 1⟩]⟩
+def interval69 : Interval := ⟨3, 20739835, 20740523, 0, 0, 2255518650, -45623824400, [⟨19, 17, 366961, 50⟩]⟩
 theorem interval69_ok : interval69.valid := by decide +kernel
-def interval70 : Interval := ⟨3, 20741300, 20741643, 0, 0, 45118737, -912645672, [⟨19, 17, 367029, 1⟩]⟩
-theorem interval70_ok : interval70.valid := by decide +kernel
-def interval71 : Interval := ⟨4, 11534322, 12566513, 0, 0, 10812312, -622308624, [⟨13, 3, 1201578, 1⟩]⟩
+def interval71 : Interval := ⟨4, 11534322, 12566513, 0, 0, 540515700, -31109681400, [⟨13, 3, 1201356, 50⟩]⟩
 theorem interval71_ok : interval71.valid := by decide +kernel
-def interval72 : Interval := ⟨4, 12566514, 13082609, 0, 0, 11674894, -730211552, [⟨15, 3, 1061564, 1⟩]⟩
+def interval72 : Interval := ⟨4, 12566514, 13082609, 0, 0, 583636350, -36503800800, [⟨15, 3, 1061367, 50⟩]⟩
 theorem interval72_ok : interval72.valid := by decide +kernel
-def interval73 : Interval := ⟨4, 13082610, 13598705, 0, 0, 11525624, -720875392, [⟨15, 3, 1047994, 1⟩]⟩
+def interval73 : Interval := ⟨4, 13082610, 13598705, 0, 0, 576175050, -36037130400, [⟨15, 3, 1047801, 50⟩]⟩
 theorem interval73_ok : interval73.valid := by decide +kernel
-def interval74 : Interval := ⟨4, 13598706, 14016497, 0, 0, 9938286, -663656654, [⟨14, 3, 1104464, 1⟩]⟩
+def interval74 : Interval := ⟨4, 13598706, 14016497, 0, 0, 496822050, -33176672450, [⟨14, 3, 1104259, 50⟩]⟩
 theorem interval74_ok : interval74.valid := by decide +kernel
-def interval75 : Interval := ⟨4, 14016498, 14434289, 0, 0, 9871776, -659215264, [⟨14, 3, 1097074, 1⟩]⟩
+def interval75 : Interval := ⟨4, 14016498, 14434289, 0, 0, 493497900, -32954693100, [⟨14, 3, 1096872, 50⟩]⟩
 theorem interval75_ok : interval75.valid := by decide +kernel
-def interval76 : Interval := ⟨4, 14434290, 14950385, 0, 0, 3546060, -271273590, [⟨7, 3, 1773240, 1⟩]⟩
+def interval76 : Interval := ⟨4, 14434290, 14950385, 0, 0, 177270200, -13561170300, [⟨7, 3, 1772912, 50⟩]⟩
 theorem interval76_ok : interval76.valid := by decide +kernel
-def interval77 : Interval := ⟨4, 14950386, 15466481, 7893279, 877031, 1754062, -271879610, [⟨7, 3, 1754272, 1⟩]⟩
+def interval77 : Interval := ⟨4, 14950386, 15466481, 394591050, 43843450, 87686900, -13591469500, [⟨7, 3, 1753948, 50⟩]⟩
 theorem interval77_ok : interval77.valid := by decide +kernel
-def interval78 : Interval := ⟨4, 15466482, 16498673, 0, 0, 0, -162979212, [⟨5, 3, 2063238, 1⟩]⟩
+def interval78 : Interval := ⟨4, 15466482, 16498673, 0, 0, 0, -8147455650, [⟨5, 3, 2062857, 50⟩]⟩
 theorem interval78_ok : interval78.valid := by decide +kernel
-def interval79 : Interval := ⟨4, 16498674, 17530865, 0, 0, 0, -218133951, [⟨6, 4, 1569519, 1⟩]⟩
+def interval79 : Interval := ⟨4, 16498674, 17530865, 0, 0, 0, -10904682050, [⟨6, 4, 1569229, 50⟩]⟩
 theorem interval79_ok : interval79.valid := by decide +kernel
-def interval80 : Interval := ⟨4, 17530866, 18563057, 0, 0, 0, -210089743, [⟨6, 4, 1511647, 1⟩]⟩
+def interval80 : Interval := ⟨4, 17530866, 18563057, 0, 0, 0, -10502541150, [⟨6, 4, 1511367, 50⟩]⟩
 theorem interval80_ok : interval80.valid := by decide +kernel
-def interval81 : Interval := ⟨4, 18563058, 19595249, 0, 0, 0, -267873621, [⟨7, 5, 1201437, 1⟩]⟩
+def interval81 : Interval := ⟨4, 18563058, 19595249, 0, 0, 0, -13391205750, [⟨7, 5, 1201215, 50⟩]⟩
 theorem interval81_ok : interval81.valid := by decide +kernel
-def interval82 : Interval := ⟨4, 19595250, 20627441, 0, 0, 0, -258403703, [⟨7, 5, 1158971, 1⟩]⟩
+def interval82 : Interval := ⟨4, 19595250, 20627441, 0, 0, 0, -12917799050, [⟨7, 5, 1158757, 50⟩]⟩
 theorem interval82_ok : interval82.valid := by decide +kernel
-def interval83 : Interval := ⟨4, 20627442, 20734253, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
+def interval83 : Interval := ⟨4, 20627442, 20734253, 1272121500, 97855500, 0, -16390796250, [⟨8, 6, 978765, 50⟩]⟩
 theorem interval83_ok : interval83.valid := by decide +kernel
-def interval84 : Interval := ⟨4, 20734254, 20738508, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
+def interval84 : Interval := ⟨4, 20734254, 20740523, 1272121500, 97855500, 0, -16390796250, [⟨8, 6, 978765, 50⟩]⟩
 theorem interval84_ok : interval84.valid := by decide +kernel
-def interval85 : Interval := ⟨4, 20738509, 20741643, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
-theorem interval85_ok : interval85.valid := by decide +kernel
-def interval86 : Interval := ⟨5, 13631472, 14041071, 0, 0, 6159600, -392674500, [⟨9, 3, 1540110, 1⟩]⟩
+def interval86 : Interval := ⟨5, 13631472, 14041071, 0, 0, 307923000, -19630091250, [⟨9, 3, 1539825, 50⟩]⟩
 theorem interval86_ok : interval86.valid := by decide +kernel
-def interval87 : Interval := ⟨5, 14041072, 14450671, 0, 0, 6102284, -389020605, [⟨9, 3, 1525781, 1⟩]⟩
+def interval87 : Interval := ⟨5, 14041072, 14450671, 0, 0, 305057800, -19447434750, [⟨9, 3, 1525499, 50⟩]⟩
 theorem interval87_ok : interval87.valid := by decide +kernel
-def interval88 : Interval := ⟨5, 14450672, 14966767, 0, 0, 3546060, -274819650, [⟨7, 3, 1773240, 1⟩]⟩
+def interval88 : Interval := ⟨5, 14450672, 14966767, 0, 0, 177270200, -13738440500, [⟨7, 3, 1772912, 50⟩]⟩
 theorem interval88_ok : interval88.valid := by decide +kernel
-def interval89 : Interval := ⟨5, 14966768, 15482863, 7893279, 877031, 1754062, -273633672, [⟨7, 3, 1754272, 1⟩]⟩
+def interval89 : Interval := ⟨5, 14966768, 15482863, 394591050, 43843450, 87686900, -13679156400, [⟨7, 3, 1753948, 50⟩]⟩
 theorem interval89_ok : interval89.valid := by decide +kernel
-def interval90 : Interval := ⟨5, 15482864, 16515055, 0, 0, 0, -162979212, [⟨5, 3, 2063238, 1⟩]⟩
+def interval90 : Interval := ⟨5, 15482864, 16515055, 0, 0, 0, -8147455650, [⟨5, 3, 2062857, 50⟩]⟩
 theorem interval90_ok : interval90.valid := by decide +kernel
-def interval91 : Interval := ⟨5, 16515056, 17547247, 0, 0, 0, -218133951, [⟨6, 4, 1569519, 1⟩]⟩
+def interval91 : Interval := ⟨5, 16515056, 17547247, 0, 0, 0, -10904682050, [⟨6, 4, 1569229, 50⟩]⟩
 theorem interval91_ok : interval91.valid := by decide +kernel
-def interval92 : Interval := ⟨5, 17547248, 18579439, 0, 0, 0, -210089743, [⟨6, 4, 1511647, 1⟩]⟩
+def interval92 : Interval := ⟨5, 17547248, 18579439, 0, 0, 0, -10502541150, [⟨6, 4, 1511367, 50⟩]⟩
 theorem interval92_ok : interval92.valid := by decide +kernel
-def interval93 : Interval := ⟨5, 18579440, 19611631, 0, 0, 0, -267873621, [⟨7, 5, 1201437, 1⟩]⟩
+def interval93 : Interval := ⟨5, 18579440, 19611631, 0, 0, 0, -13391205750, [⟨7, 5, 1201215, 50⟩]⟩
 theorem interval93_ok : interval93.valid := by decide +kernel
-def interval94 : Interval := ⟨5, 19611632, 20643823, 0, 0, 0, -258403703, [⟨7, 5, 1158971, 1⟩]⟩
+def interval94 : Interval := ⟨5, 19611632, 20643823, 0, 0, 0, -12917799050, [⟨7, 5, 1158757, 50⟩]⟩
 theorem interval94_ok : interval94.valid := by decide +kernel
-def interval95 : Interval := ⟨5, 20643824, 20732926, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
+def interval95 : Interval := ⟨5, 20643824, 20736300, 1272121500, 97855500, 0, -16390796250, [⟨8, 6, 978765, 50⟩]⟩
 theorem interval95_ok : interval95.valid := by decide +kernel
-def interval96 : Interval := ⟨5, 20732927, 20739532, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
+def interval96 : Interval := ⟨5, 20736301, 20740523, 1272121500, 97855500, 0, -16390796250, [⟨8, 6, 978765, 50⟩]⟩
 theorem interval96_ok : interval96.valid := by decide +kernel
-def interval97 : Interval := ⟨5, 20739533, 20741643, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
-theorem interval97_ok : interval97.valid := by decide +kernel
-def interval98 : Interval := ⟨6, 15728622, 16760813, 0, 0, 0, -213116390, [⟨6, 3, 1853396, 1⟩]⟩
+def interval98 : Interval := ⟨6, 15728622, 16760813, 0, 0, 0, -10653847250, [⟨6, 3, 1853053, 50⟩]⟩
 theorem interval98_ok : interval98.valid := by decide +kernel
-def interval99 : Interval := ⟨6, 16760814, 17793005, 0, 0, 0, -216065770, [⟨6, 4, 1554640, 1⟩]⟩
+def interval99 : Interval := ⟨6, 16760814, 17793005, 0, 0, 0, -10801293850, [⟨6, 4, 1554353, 50⟩]⟩
 theorem interval99_ok : interval99.valid := by decide +kernel
-def interval100 : Interval := ⟨6, 17793006, 18825197, 0, 0, 0, -208170431, [⟨6, 4, 1497839, 1⟩]⟩
+def interval100 : Interval := ⟨6, 17793006, 18825197, 0, 0, 0, -10406596400, [⟨6, 4, 1497562, 50⟩]⟩
 theorem interval100_ok : interval100.valid := by decide +kernel
-def interval101 : Interval := ⟨6, 18825198, 19857389, 0, 0, 0, -264003679, [⟨7, 5, 1184083, 1⟩]⟩
+def interval101 : Interval := ⟨6, 18825198, 19857389, 0, 0, 0, -13197742100, [⟨7, 5, 1183864, 50⟩]⟩
 theorem interval101_ok : interval101.valid := by decide +kernel
-def interval102 : Interval := ⟨6, 19857390, 20732198, 0, 0, 0, -256589375, [⟨7, 5, 1150835, 1⟩]⟩
+def interval102 : Interval := ⟨6, 19857390, 20735572, 0, 0, 0, -12827104950, [⟨7, 5, 1150623, 50⟩]⟩
 theorem interval102_ok : interval102.valid := by decide +kernel
-def interval103 : Interval := ⟨6, 20732199, 20739168, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
+def interval103 : Interval := ⟨6, 20735573, 20740523, 1272121500, 97855500, 0, -16390796250, [⟨8, 6, 978765, 50⟩]⟩
 theorem interval103_ok : interval103.valid := by decide +kernel
-def interval104 : Interval := ⟨6, 20739169, 20741643, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
-theorem interval104_ok : interval104.valid := by decide +kernel
-def interval105 : Interval := ⟨7, 17825772, 18857963, 0, 0, 0, -208170431, [⟨6, 4, 1497839, 1⟩]⟩
+def interval105 : Interval := ⟨7, 17825772, 18857963, 0, 0, 0, -10406596400, [⟨6, 4, 1497562, 50⟩]⟩
 theorem interval105_ok : interval105.valid := by decide +kernel
-def interval106 : Interval := ⟨7, 18857964, 19890155, 0, 0, 0, -264003679, [⟨7, 5, 1184083, 1⟩]⟩
+def interval106 : Interval := ⟨7, 18857964, 19890155, 0, 0, 0, -13197742100, [⟨7, 5, 1183864, 50⟩]⟩
 theorem interval106_ok : interval106.valid := by decide +kernel
-def interval107 : Interval := ⟨7, 19890156, 20732710, 0, 0, 0, -256589375, [⟨7, 5, 1150835, 1⟩]⟩
+def interval107 : Interval := ⟨7, 19890156, 20736084, 0, 0, 0, -12827104950, [⟨7, 5, 1150623, 50⟩]⟩
 theorem interval107_ok : interval107.valid := by decide +kernel
-def interval108 : Interval := ⟨7, 20732711, 20739424, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
+def interval108 : Interval := ⟨7, 20736085, 20740523, 1272121500, 97855500, 0, -16390796250, [⟨8, 6, 978765, 50⟩]⟩
 theorem interval108_ok : interval108.valid := by decide +kernel
-def interval109 : Interval := ⟨7, 20739425, 20741643, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
-theorem interval109_ok : interval109.valid := by decide +kernel
-def interval110 : Interval := ⟨8, 19922922, 20733222, 0, 0, 0, -256589375, [⟨7, 5, 1150835, 1⟩]⟩
+def interval110 : Interval := ⟨8, 19922922, 20736596, 0, 0, 0, -12827104950, [⟨7, 5, 1150623, 50⟩]⟩
 theorem interval110_ok : interval110.valid := by decide +kernel
-def interval111 : Interval := ⟨8, 20733223, 20739680, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
+def interval111 : Interval := ⟨8, 20736597, 20740523, 1272121500, 97855500, 0, -16390796250, [⟨8, 6, 978765, 50⟩]⟩
 theorem interval111_ok : interval111.valid := by decide +kernel
-def interval112 : Interval := ⟨8, 20739681, 20741643, 25447136, 1957472, 0, -327876560, [⟨8, 6, 978946, 1⟩]⟩
-theorem interval112_ok : interval112.valid := by decide +kernel
 
 theorem interval_cover (b W : ℕ) (hb : b ≤ 8)
-    (hlo : (3+2*b)*wY-3 ≤ W) (hhi : W ≤ 20741643) :
+    (hlo : (3+2*b)*wY-3 ≤ W) (hhi : W ≤ 20740523) :
     ∃ c : Interval, c.valid ∧ c.b = b ∧ c.lower ≤ W ∧ W ≤ c.upper := by
   norm_num [wY] at hlo
   interval_cases b
@@ -574,11 +557,9 @@ theorem interval_cover (b W : ℕ) (hb : b ≤ 8)
         · by_cases split19660793 : W ≤ 19660793
           · exact ⟨interval15, interval15_ok, rfl, by change 18628602 ≤ W; omega, by change W ≤ 19660793; omega⟩
           · exact ⟨interval16, interval16_ok, rfl, by change 19660794 ≤ W; omega, by change W ≤ 20692985; omega⟩
-        · by_cases split20732006 : W ≤ 20732006
-          · exact ⟨interval17, interval17_ok, rfl, by change 20692986 ≤ W; omega, by change W ≤ 20732006; omega⟩
-          · by_cases split20739072 : W ≤ 20739072
-            · exact ⟨interval18, interval18_ok, rfl, by change 20732007 ≤ W; omega, by change W ≤ 20739072; omega⟩
-            · exact ⟨interval19, interval19_ok, rfl, by change 20739073 ≤ W; omega, by change W ≤ 20741643; omega⟩
+        · by_cases split20735380 : W ≤ 20735380
+          · exact ⟨interval17, interval17_ok, rfl, by change 20692986 ≤ W; omega, by change W ≤ 20735380; omega⟩
+          · exact ⟨interval18, interval18_ok, rfl, by change 20735381 ≤ W; omega, by change W ≤ 20740523; omega⟩
   · by_cases split14532599 : W ≤ 14532599
     · by_cases split9371639 : W ≤ 9371639
       · by_cases split7307255 : W ≤ 7307255
@@ -609,11 +590,9 @@ theorem interval_cover (b W : ℕ) (hb : b ≤ 8)
         · by_cases split19693559 : W ≤ 19693559
           · exact ⟨interval33, interval33_ok, rfl, by change 18661368 ≤ W; omega, by change W ≤ 19693559; omega⟩
           · exact ⟨interval34, interval34_ok, rfl, by change 19693560 ≤ W; omega, by change W ≤ 20725751; omega⟩
-        · by_cases split20734257 : W ≤ 20734257
-          · exact ⟨interval35, interval35_ok, rfl, by change 20725752 ≤ W; omega, by change W ≤ 20734257; omega⟩
-          · by_cases split20740197 : W ≤ 20740197
-            · exact ⟨interval36, interval36_ok, rfl, by change 20734258 ≤ W; omega, by change W ≤ 20740197; omega⟩
-            · exact ⟨interval37, interval37_ok, rfl, by change 20740198 ≤ W; omega, by change W ≤ 20741643; omega⟩
+        · by_cases split20737631 : W ≤ 20737631
+          · exact ⟨interval35, interval35_ok, rfl, by change 20725752 ≤ W; omega, by change W ≤ 20737631; omega⟩
+          · exact ⟨interval36, interval36_ok, rfl, by change 20737632 ≤ W; omega, by change W ≤ 20740523; omega⟩
   · by_cases split14565365 : W ≤ 14565365
     · by_cases split11468789 : W ≤ 11468789
       · by_cases split9404405 : W ≤ 9404405
@@ -642,9 +621,7 @@ theorem interval_cover (b W : ℕ) (hb : b ≤ 8)
         · by_cases split19726325 : W ≤ 19726325
           · exact ⟨interval50, interval50_ok, rfl, by change 18694134 ≤ W; omega, by change W ≤ 19726325; omega⟩
           · exact ⟨interval51, interval51_ok, rfl, by change 19726326 ≤ W; omega, by change W ≤ 20733524; omega⟩
-        · by_cases split20738144 : W ≤ 20738144
-          · exact ⟨interval52, interval52_ok, rfl, by change 20733525 ≤ W; omega, by change W ≤ 20738144; omega⟩
-          · exact ⟨interval53, interval53_ok, rfl, by change 20738145 ≤ W; omega, by change W ≤ 20741643; omega⟩
+        · exact ⟨interval52, interval52_ok, rfl, by change 20733525 ≤ W; omega, by change W ≤ 20740523; omega⟩
   · by_cases split14917619 : W ≤ 14917619
     · by_cases split13049843 : W ≤ 13049843
       · by_cases split11501555 : W ≤ 11501555
@@ -673,11 +650,9 @@ theorem interval_cover (b W : ℕ) (hb : b ≤ 8)
         · by_cases split19562483 : W ≤ 19562483
           · exact ⟨interval66, interval66_ok, rfl, by change 18530292 ≤ W; omega, by change W ≤ 19562483; omega⟩
           · exact ⟨interval67, interval67_ok, rfl, by change 19562484 ≤ W; omega, by change W ≤ 20594675; omega⟩
-        · by_cases split20736460 : W ≤ 20736460
-          · exact ⟨interval68, interval68_ok, rfl, by change 20594676 ≤ W; omega, by change W ≤ 20736460; omega⟩
-          · by_cases split20741299 : W ≤ 20741299
-            · exact ⟨interval69, interval69_ok, rfl, by change 20736461 ≤ W; omega, by change W ≤ 20741299; omega⟩
-            · exact ⟨interval70, interval70_ok, rfl, by change 20741300 ≤ W; omega, by change W ≤ 20741643; omega⟩
+        · by_cases split20739834 : W ≤ 20739834
+          · exact ⟨interval68, interval68_ok, rfl, by change 20594676 ≤ W; omega, by change W ≤ 20739834; omega⟩
+          · exact ⟨interval69, interval69_ok, rfl, by change 20739835 ≤ W; omega, by change W ≤ 20740523; omega⟩
   · by_cases split15466481 : W ≤ 15466481
     · by_cases split13598705 : W ≤ 13598705
       · by_cases split12566513 : W ≤ 12566513
@@ -704,9 +679,7 @@ theorem interval_cover (b W : ℕ) (hb : b ≤ 8)
         · by_cases split20627441 : W ≤ 20627441
           · exact ⟨interval82, interval82_ok, rfl, by change 19595250 ≤ W; omega, by change W ≤ 20627441; omega⟩
           · exact ⟨interval83, interval83_ok, rfl, by change 20627442 ≤ W; omega, by change W ≤ 20734253; omega⟩
-        · by_cases split20738508 : W ≤ 20738508
-          · exact ⟨interval84, interval84_ok, rfl, by change 20734254 ≤ W; omega, by change W ≤ 20738508; omega⟩
-          · exact ⟨interval85, interval85_ok, rfl, by change 20738509 ≤ W; omega, by change W ≤ 20741643; omega⟩
+        · exact ⟨interval84, interval84_ok, rfl, by change 20734254 ≤ W; omega, by change W ≤ 20740523; omega⟩
   · by_cases split17547247 : W ≤ 17547247
     · by_cases split14966767 : W ≤ 14966767
       · by_cases split14041071 : W ≤ 14041071
@@ -725,45 +698,37 @@ theorem interval_cover (b W : ℕ) (hb : b ≤ 8)
         · by_cases split19611631 : W ≤ 19611631
           · exact ⟨interval93, interval93_ok, rfl, by change 18579440 ≤ W; omega, by change W ≤ 19611631; omega⟩
           · exact ⟨interval94, interval94_ok, rfl, by change 19611632 ≤ W; omega, by change W ≤ 20643823; omega⟩
-      · by_cases split20732926 : W ≤ 20732926
-        · exact ⟨interval95, interval95_ok, rfl, by change 20643824 ≤ W; omega, by change W ≤ 20732926; omega⟩
-        · by_cases split20739532 : W ≤ 20739532
-          · exact ⟨interval96, interval96_ok, rfl, by change 20732927 ≤ W; omega, by change W ≤ 20739532; omega⟩
-          · exact ⟨interval97, interval97_ok, rfl, by change 20739533 ≤ W; omega, by change W ≤ 20741643; omega⟩
+      · by_cases split20736300 : W ≤ 20736300
+        · exact ⟨interval95, interval95_ok, rfl, by change 20643824 ≤ W; omega, by change W ≤ 20736300; omega⟩
+        · exact ⟨interval96, interval96_ok, rfl, by change 20736301 ≤ W; omega, by change W ≤ 20740523; omega⟩
   · by_cases split18825197 : W ≤ 18825197
     · by_cases split16760813 : W ≤ 16760813
       · exact ⟨interval98, interval98_ok, rfl, by change 15728622 ≤ W; omega, by change W ≤ 16760813; omega⟩
       · by_cases split17793005 : W ≤ 17793005
         · exact ⟨interval99, interval99_ok, rfl, by change 16760814 ≤ W; omega, by change W ≤ 17793005; omega⟩
         · exact ⟨interval100, interval100_ok, rfl, by change 17793006 ≤ W; omega, by change W ≤ 18825197; omega⟩
-    · by_cases split20732198 : W ≤ 20732198
+    · by_cases split20735572 : W ≤ 20735572
       · by_cases split19857389 : W ≤ 19857389
         · exact ⟨interval101, interval101_ok, rfl, by change 18825198 ≤ W; omega, by change W ≤ 19857389; omega⟩
-        · exact ⟨interval102, interval102_ok, rfl, by change 19857390 ≤ W; omega, by change W ≤ 20732198; omega⟩
-      · by_cases split20739168 : W ≤ 20739168
-        · exact ⟨interval103, interval103_ok, rfl, by change 20732199 ≤ W; omega, by change W ≤ 20739168; omega⟩
-        · exact ⟨interval104, interval104_ok, rfl, by change 20739169 ≤ W; omega, by change W ≤ 20741643; omega⟩
+        · exact ⟨interval102, interval102_ok, rfl, by change 19857390 ≤ W; omega, by change W ≤ 20735572; omega⟩
+      · exact ⟨interval103, interval103_ok, rfl, by change 20735573 ≤ W; omega, by change W ≤ 20740523; omega⟩
   · by_cases split19890155 : W ≤ 19890155
     · by_cases split18857963 : W ≤ 18857963
       · exact ⟨interval105, interval105_ok, rfl, by change 17825772 ≤ W; omega, by change W ≤ 18857963; omega⟩
       · exact ⟨interval106, interval106_ok, rfl, by change 18857964 ≤ W; omega, by change W ≤ 19890155; omega⟩
-    · by_cases split20732710 : W ≤ 20732710
-      · exact ⟨interval107, interval107_ok, rfl, by change 19890156 ≤ W; omega, by change W ≤ 20732710; omega⟩
-      · by_cases split20739424 : W ≤ 20739424
-        · exact ⟨interval108, interval108_ok, rfl, by change 20732711 ≤ W; omega, by change W ≤ 20739424; omega⟩
-        · exact ⟨interval109, interval109_ok, rfl, by change 20739425 ≤ W; omega, by change W ≤ 20741643; omega⟩
-  · by_cases split20733222 : W ≤ 20733222
-    · exact ⟨interval110, interval110_ok, rfl, by change 19922922 ≤ W; omega, by change W ≤ 20733222; omega⟩
-    · by_cases split20739680 : W ≤ 20739680
-      · exact ⟨interval111, interval111_ok, rfl, by change 20733223 ≤ W; omega, by change W ≤ 20739680; omega⟩
-      · exact ⟨interval112, interval112_ok, rfl, by change 20739681 ≤ W; omega, by change W ≤ 20741643; omega⟩
+    · by_cases split20736084 : W ≤ 20736084
+      · exact ⟨interval107, interval107_ok, rfl, by change 19890156 ≤ W; omega, by change W ≤ 20736084; omega⟩
+      · exact ⟨interval108, interval108_ok, rfl, by change 20736085 ≤ W; omega, by change W ≤ 20740523; omega⟩
+  · by_cases split20736596 : W ≤ 20736596
+    · exact ⟨interval110, interval110_ok, rfl, by change 19922922 ≤ W; omega, by change W ≤ 20736596; omega⟩
+    · exact ⟨interval111, interval111_ok, rfl, by change 20736597 ≤ W; omega, by change W ≤ 20740523; omega⟩
 
 theorem quotient_surplus {ι : Type*} [Fintype ι] (t : Ticket) {lower upper W : ℕ} {k : ι → ℕ}
     (ht : t.valid upper = true) (hlo : lower ≤ W) (hN : Fintype.card ι = N)
     (h : (↑(∑ i, t.orderCost (k i)) : ℤ) < t.base lower) :
     let V := varsKerDExact wY t.weight t.s - varsKerDExact wY (t.weight-W) (t.s-3)
     N * rankKerD t.m t.s * (t.height+1) + V * (t.weight/wY) <
-      V * (t.height+1) + (∑ i : ι, rankKerD (t.m - min (k i) t.m) (t.s-3))*(t.height-211+1) := by
+      V * (t.height+1) + (∑ i : ι, rankKerD (t.m - min (k i) t.m) (t.s-3))*(t.height-213+1) := by
   classical
   dsimp only
   unfold Ticket.valid at ht
@@ -771,8 +736,8 @@ theorem quotient_surplus {ι : Type*} [Fintype ι] (t : Ticket) {lower upper W :
   let R := rankKerD t.m t.s
   let V := varsKerDExact wY t.weight t.s - varsKerDExact wY (t.weight-W) (t.s-3)
   let U := ∑ i : ι, rankKerD (t.m - min (k i) t.m) (t.s-3)
-  let cost := t.height - 211 + 1
-  have hcost : t.height - 210 = cost := by dsimp [cost]; omega
+  let cost := t.height - 213 + 1
+  have hcost : t.height - 212 = cost := by dsimp [cost]; omega
   have hV : t.columns lower ≤ V := by
     unfold Ticket.columns V
     rw [← fmE_eq, ← fmE_eq]
@@ -794,7 +759,7 @@ theorem quotient_surplus {ι : Type*} [Fintype ι] (t : Ticket) {lower upper W :
         have hcast : (U : ℤ) = ∑ i : ι, (rankKerD (t.m-min (k i) t.m) (t.s-3) : ℤ) :=
           Nat.cast_sum _ _
         rw [← Finset.mul_sum, Finset.sum_sub_distrib, hconst, hcast]
-  have hbase : t.base lower ≤ (V : ℤ)*↑(t.height+1-t.weight/wY) - N*(R : ℤ)*211 := by
+  have hbase : t.base lower ≤ (V : ℤ)*↑(t.height+1-t.weight/wY) - N*(R : ℤ)*213 := by
     unfold Ticket.base
     rw [← fmR_eq]
     exact sub_le_sub_right (mul_le_mul_of_nonneg_right (by exact_mod_cast hV) (by positivity)) _
@@ -803,19 +768,19 @@ theorem quotient_surplus {ι : Type*} [Fintype ι] (t : Ticket) {lower upper W :
     rw [Nat.cast_sub (by omega)]
     push_cast <;> rfl
   rw [he] at hbase
-  have hd : (cost : ℤ)+211 = (t.height : ℤ)+1 := by
-    change (↑(t.height - 211) : ℤ) + 1 + 211 = (t.height : ℤ) + 1
+  have hd : (cost : ℤ)+213 = (t.height : ℤ)+1 := by
+    change (↑(t.height - 213) : ℤ) + 1 + 213 = (t.height : ℤ) + 1
     rw [Nat.cast_sub hH]
     ring
-  have hbase' : t.base lower ≤ (V : ℤ)*((cost : ℤ)+211-(t.weight/wY : ℕ)) - N*(R : ℤ)*211 := by
+  have hbase' : t.base lower ≤ (V : ℤ)*((cost : ℤ)+213-(t.weight/wY : ℕ)) - N*(R : ℤ)*213 := by
     rw [hd]
     exact hbase
   change N*R*(t.height+1)+V*(t.weight/wY) < V*(t.height+1)+U*cost
   have hfin : (N : ℤ)*(R : ℤ)*((t.height:ℤ)+1)+(V : ℤ)*(t.weight/wY : ℕ) <
       (V : ℤ)*((t.height:ℤ)+1)+(U : ℤ)*(cost : ℤ) := by
-    let common : ℤ := (N : ℤ)*(R : ℤ)*211 + (V : ℤ)*(t.weight/wY : ℕ) + (U : ℤ)*(cost : ℤ)
+    let common : ℤ := (N : ℤ)*(R : ℤ)*213 + (V : ℤ)*(t.weight/wY : ℕ) + (U : ℤ)*(cost : ℤ)
     have hs : (cost : ℤ)*(N*(R : ℤ)-(U : ℤ))+common <
-        (V : ℤ)*((cost : ℤ)+211-(t.weight/wY : ℕ)) - N*(R : ℤ)*211+common :=
+        (V : ℤ)*((cost : ℤ)+213-(t.weight/wY : ℕ)) - N*(R : ℤ)*213+common :=
       add_lt_add_of_lt_of_le (lt_of_lt_of_le h hbase') le_rfl
     rw [← hd]
     convert hs using 1 <;> dsimp [common] <;> ring

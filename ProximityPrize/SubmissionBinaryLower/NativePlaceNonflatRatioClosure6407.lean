@@ -88,7 +88,7 @@ private theorem plane_agreement_count {D : KerD45Data} (S : KerD45Syzygy D) (n d
 /-- The genuine nonflat zero-P₀ ratio would make the native witness equal
 the plane on too many original sites, contradicting nonescape. -/
 theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzygy D)
-    (p0 : S.P0=0) (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<432971)
+    (p0 : S.P0=0) (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<432891)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (ratioRoot : E) (ratio : ratioRoot^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
@@ -111,16 +111,16 @@ theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzy
   have cost := native_nonflat_plane_cost S q data bn qn p r n d dn cop rep p2 q2 r2 centre small
   have count := plane_agreement_count S n d dn rep
   have fit := D.hAz_card
-  change 1481546≤D.Az.card at fit
+  change 1481466≤D.Az.card at fit
   have lo := D.hWF_lo
   change 5242875≤D.W_F+1 at lo
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<432971 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<432891 at width
   omega
 
 theorem native_zero_P0_square_or_flat_beta {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
-    (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<432971)
+    (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<432891)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (small : ∀ i,D.k i≤3) : (∃ u : E, nativeBetaCoefficient D=u^2) ∨ Nonempty (NativeFlatBetaData S p q r) := by
@@ -133,14 +133,14 @@ theorem native_zero_P0_square_or_flat_beta {D : KerD45Data} (S : KerD45Syzygy D)
 theorem low_representative_square_or_flat_beta {u₀ u₁ : I→K} {seedPower : ℕ} {f : Model u₀ u₁ seedPower}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : LowRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f)
-    (plane6410 : f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 432971)
+    (plane6410 : f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 432891)
     (S : KerD45Syzygy native.D) (p0 : S.P0=0) (bn : native.D.gj 1≠0) :
     let D := native.D
     ∃ p q r : K[X], q≠0 ∧ p^2=(D.gj 2*D.gj 0).derivative ∧
       q^2=(D.gj 2*D.gj 1).derivative ∧ r^2=(D.gj 1*D.gj 0).derivative ∧
       ((∃ u : E, nativeBetaCoefficient D=u^2) ∨ Nonempty (NativeFlatBetaData S p q r)) := by
   obtain ⟨high,width74⟩ := native_representative_beta_gates native low geometry
-  have width : native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<432971 := by
+  have width : native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<432891 := by
     have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i
     have hs := B6407GateOrdinary.same_counts native cap
     rw [native.weight,hs.1,hs.2.1]

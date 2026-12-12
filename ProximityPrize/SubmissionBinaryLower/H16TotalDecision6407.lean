@@ -33,9 +33,9 @@ theorem either_payment_or_failed_with_reserve {u₀ u₁ : I→K} {q : ℕ} (hq 
     (z : K) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d) :
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-2000000000*q) ∨ Failed f := by
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
-  have hi : f.WF≤5545500 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card≤22423 := by
-    change count f.k 3≤22423
+  have hi : f.WF≤5542191 := d.weight ▸ low.degreeHi
+  have n3 : (three f).card≤23717 := by
+    change count f.k 3≤23717
     rw [←(same_counts d cap).2.2.2]
     exact low.n3Cap
   exact pay_or_fail (pay:=FamilyPayment u₀ u₁ q S P Az

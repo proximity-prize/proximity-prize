@@ -7,16 +7,16 @@ set_option maxRecDepth 6000
 set_option maxHeartbeats 2400000
 
 theorem affine_of_encoded {q : ℕ} (hq : q=1 ∨ q=2) (wf n₀ n₁ n₃ e tau : ℤ) (p : encodedPass q wf n₀ n₁ n₃ e tau) :
-    AffinePass q (wf-5242874) n₀ n₁ n₃ e e tau := by
+    AffinePass q (wf-5242874) n₀ n₁ n₃ e 0 tau := by
   let t := wf-5242874
   obtain ⟨r0,r1,h0,h1,h2⟩ := p
-  have c0 := raw_margin_eq_corner q hq 0 t n₀ n₁ n₃ e tau
-  have c1 := raw_margin_eq_corner q hq 1 t n₀ n₁ n₃ e tau
-  have c2 := raw_margin_eq_corner q hq 2 t n₀ n₁ n₃ e tau
-  change rawMargin q (5*q) 0 t n₀ n₁ n₃ e e tau = _ at c0
-  change rawMargin q (40*q) 0 t n₀ n₁ n₃ e e tau = _ at c1
-  change rawMargin q (40*q) (35*q) t n₀ n₁ n₃ e e tau = _ at c2
-  change AffinePass q t n₀ n₁ n₃ e e tau
+  have c0 := raw_margin_eq_corner q hq 0 t n₀ n₁ n₃ e 0 tau
+  have c1 := raw_margin_eq_corner q hq 1 t n₀ n₁ n₃ e 0 tau
+  have c2 := raw_margin_eq_corner q hq 2 t n₀ n₁ n₃ e 0 tau
+  change rawMargin q (5*q) 0 t n₀ n₁ n₃ e 0 tau = _ at c0
+  change rawMargin q (40*q) 0 t n₀ n₁ n₃ e 0 tau = _ at c1
+  change rawMargin q (40*q) (35*q) t n₀ n₁ n₃ e 0 tau = _ at c2
+  change AffinePass q t n₀ n₁ n₃ e 0 tau
   unfold AffinePass
   rw [c0,c1,c2]
   refine ⟨?_,?_,?_,?_,?_⟩

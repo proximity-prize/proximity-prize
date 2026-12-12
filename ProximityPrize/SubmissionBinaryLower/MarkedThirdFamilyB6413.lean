@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.MarkedThirdPure6416
+import ProximityPrize.SubmissionBinaryLower.MarkedThirdB6413
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6416PureMarked.Long
+namespace ProximityPrize.SubmissionBinaryLower.B6413ThirdMarkedB.Long
 
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -19,8 +19,8 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private theorem reserved_room {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    2097152*(40*q)+priceBudget q ≤ 5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q := by
+private theorem reserved_room {u₀ u₁ : I→K} {q : ℕ} (_f : Model u₀ u₁ q) :
+    2097152*(106*q)+priceBudget q ≤ 5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q := by
   unfold escapeReserve denominatorReserve
   simp only [priceBudget]
   omega
@@ -32,8 +32,8 @@ private theorem card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
 theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5545500) (n3 : (three f).card ≤ 22423)
-    (nFinite : (finiteOnes f marks).card ≤ 134541)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5542191) (n3 : (three f).card ≤ 23717)
+    (nFinite : (finiteOnes f marks).card ≤ 142305)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 20972)
@@ -41,7 +41,7 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
   let H := mixed q f.F
-  have ht : H ≤ 40*q := by have := window.height; omega
+  have ht : H ≤ 106*q := by have := window.height; omega
   have hT : H ≤ auxSeed q := ht.trans (Nat.mul_le_mul_right q (by decide))
   have wf : wY-1 ≤ f.WF := (by decide : wY-1 ≤ 5242874).trans window.lower
   obtain ⟨Q,E,qn,qd,loss,zcap,weight,order,root⟩ := model_capture f den red
@@ -58,7 +58,7 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
       exact d.D.hFvan
     have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
       rw [B6407HybridP64.eval_linePow,←d.fitSet,d.fullFits,d.message,d.received]
-    have many : 1481546 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
+    have many : 1481466 ≤ (Az z).card := (by decide : 1481466 ≤ B6407HybridP64.A).trans (d.fitSet ▸ d.D.hAz_card)
     exact root z he (P z) (Az z) pd onF fit (fit_load (marks:=marks) d many)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
@@ -68,10 +68,13 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
     have ch : G_val f.WF f.k (Az z)=(f.WF:ℤ)-1048574-∑ i∈Az z,(2*(f.k i:ℤ)-1) :=
       B6407BetaMarked.charge_identity d cap
     have forced : three f ⊆ Az z := all_three_fits d
-    simpa only [B6407HybridP64.A, Nat.cast_ofNat] using cleaned_deficit _ f.WF _ _ _ _ _ _ _ _
+    have hA : (1481466:ℤ) ≤ (B6407HybridP64.A:ℤ) := by decide
+    have hbase : (0:ℤ) ≤ 2*(base:ℤ) := by decide
+    have hdef := cleaned_deficit _ f.WF _ _ _ _ _ _ _ _
       weight wf nFinite (gap z hz) ch
       (order_sum (marks:=marks) forced cap
         (fun i => lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)) order)
+    nlinarith only [hdef, hA, hbase]
   have ticket : SliceTicket u₀ u₁ q (S\E) P Az (priceBudget q) :=
     SliceTicket.lineOrder Q base priceDegree (priceSeed q) priceWeight priceGap (priceWitness q)
       (priced_check q hq) qn qd zc qw
@@ -88,17 +91,17 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
 theorem payment_or_affine_failure {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5545500) (n3 : (three f).card ≤ 22423)
-    (nFinite : (finiteOnes f marks).card ≤ 134541)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5542191) (n3 : (three f).card ≤ 23717)
+    (nFinite : (finiteOnes f marks).card ≤ 142305)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 20972) :
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
       ¬AffinePassFor f den.natDegree marks := by
   by_cases pass : AffinePassFor f den.natDegree marks
-  · have ht : mixed q f.F ≤ 40*q := by have := window.height; omega
+  · have ht : mixed q f.F ≤ 106*q := by have := window.height; omega
     exact Or.inl (payment_of_native_surplus hq f window den red cap hi n3 nFinite S P Az native gap
       (surplus_of_affine hq f window.lower ht cap den red pass))
   · exact Or.inr pass
 
-end ProximityPrize.SubmissionBinaryLower.B6416PureMarked.Long
+end ProximityPrize.SubmissionBinaryLower.B6413ThirdMarkedB.Long

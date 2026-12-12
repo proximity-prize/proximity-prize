@@ -804,7 +804,6 @@ theorem interpolate_with_variable_orders {I : Type*} [Fintype I] [DecidableEq I]
     ∃ G : BiPoly (Polynomial K),G≠0 ∧ G.natDegree≤d ∧
       (∀ j i,((G.coeff j).coeff i).natDegree≤T) ∧
       (∀ z (P : K[X]),P.natDegree≤w → (triEval G z P).natDegree≤W) ∧
-      P64Caps.Weighted.weightedSupportDegree G w≤W ∧
       (∀ i∉E,P64LineOrder.OrdGE G (x i) (y i) m) ∧
       (∀ i∈E,P64LineOrder.OrdGE G (x i) (y i) (m-m/(r i+1))) ∧
       ∀ i∈E,∀ k<m,(tangent i)^(m-k)∣initial (P64LineOrder.lineShift G (x i) (y i)) k := by
@@ -889,17 +888,10 @@ theorem interpolate_with_variable_orders {I : Type*} [Fintype I] [DecidableEq I]
     simpa only [coeff_zero] using row
   have zero : poly (0 : C₀→K)=0 := (polyLinear w q W T d).map_zero
   refine ⟨poly u,fun h => un (poly_injective w q W T d (h.trans zero.symm)),poly_degree u,
-    (poly_solve_degrees u span).1,?_,?_,?_,?_,?_⟩
+    (poly_solve_degrees u span).1,?_,?_,?_,?_⟩
   · intro z P pd
     exact BCHKSSubstitutionVanish.triEval_natDegree_le_of_weighted_X_cap _ z P w W pd
       (poly_solve_degrees u span).2
-  · unfold P64Caps.Weighted.weightedSupportDegree
-    apply Finset.sup_le
-    intro j hj
-    have hne : (poly u).coeff j ≠ 0 := Polynomial.mem_support_iff.mp hj
-    have hd := (poly_solve_degrees u span).2 j ((poly u).coeff j).natDegree
-      (by rw [Polynomial.coeff_natDegree]; exact Polynomial.leadingCoeff_ne_zero.mpr hne)
-    omega
   · intro i ni a j aj
     apply Polynomial.ext
     intro b

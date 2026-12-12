@@ -127,8 +127,7 @@ theorem p_zero_impossible (D : KerD45Data) (wf : D.W_F=5510000) (uniform : ∀ i
   have a2 : D.a2=D.Az.card := by simp [KerD45Data.a2,uniform]
   have a3 : D.a3=0 := by simp [KerD45Data.a3,uniform]
   rw [a1,a2,a3,wf] at h2a_le
-  have ha := D.hAz_card
-  change 1481546≤D.Az.card at ha
+  have ha : 1481466≤D.Az.card := le_trans (by decide : 1481466 ≤ B6407HybridP64.A) D.hAz_card
   norm_num [wY] at h2a_le
   omega
 

@@ -27,12 +27,12 @@ theorem scalar_of_native_payment {u : I → K} {F₀ : ContactPoly K}
     (pay : ∀ (labels : Finset K) (Pmap : K → K[X]),
       (∀ z ∈ labels, Pmap z ∈ S) →
       (∀ z ∈ labels, Nonempty (NativeAt f z (Pmap z) (fits u (Pmap z)))) →
-      FamilyPayment u (fun _ => 0) 1 labels Pmap (fun z => fits u (Pmap z)) 5739000000500000000) :
-    S.card ≤ 5473136902332 := by
+      FamilyPayment u (fun _ => 0) 1 labels Pmap (fun z => fits u (Pmap z)) 5299500000500000000) :
+    S.card ≤ 5053997040271 := by
   classical
   by_contra hbig
-  obtain ⟨T, hTS, hT⟩ := Finset.exists_subset_card_eq (show 5473136902333 ≤ S.card by omega)
-  let size : ℕ := 5739000001000000001
+  obtain ⟨T, hTS, hT⟩ := Finset.exists_subset_card_eq (show 5053997040272 ≤ S.card by omega)
+  let size : ℕ := 5299500001000000001
   have room : T.card * size ≤ Fintype.card K := by rw [hT, BF64.card_ext3]; norm_num [size]
   obtain ⟨B, Pmap, hcard, hinv⟩ := exists_disjoint_blocks T size room
   let labels := T.biUnion B
@@ -52,11 +52,11 @@ theorem scalar_of_native_payment {u : I → K} {F₀ : ContactPoly K}
     · rintro ⟨⟨P, hP, hzP⟩, hzE⟩; exact ⟨P, hP, hzP, hzE⟩
   have paid := pay (labels \ E) Pmap (fun z hz => memS z (Finset.mem_sdiff.mp hz).1) native
   rw [← uniq] at paid
-  have large (P : K[X]) (hP : P ∈ T) : 5739000000500000000 < (B1 P).card := by
+  have large (P : K[X]) (hP : P ∈ T) : 5299500000500000000 < (B1 P).card := by
     have hsum : (B P).card ≤ (B1 P).card + E.card := Finset.card_le_card_sdiff_add_card
     have hs := hcard P hP
     unfold size at hs; omega
-  have budget : 5739000000500000000 < Fintype.card K := by rw [BF64.card_ext3]; norm_num
+  have budget : 5299500000500000000 < Fintype.card K := by rw [BF64.card_ext3]; norm_num
   have bound := scalar_card_of_family_payment budget T B1 large Pmap
     (fun P hP z hz => hinv P hP z (Finset.mem_sdiff.mp hz).1) Az paid
   omega

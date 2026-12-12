@@ -126,7 +126,7 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 419440)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -166,8 +166,8 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<419440 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<419440 at width6410
+  have widthI : t+2*l<421270 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<421270 at width6410
     unfold t l
     omega
   have qdeg := native_nonsquare_q_degree bn q qn q2 width On
@@ -203,7 +203,7 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
   have base2 : terminalSmall.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
   have base3 : terminalSmall.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
   have base4 : terminalSmall.Predicate4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤67270
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤71152
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
   have base5 : terminalSmall.Predicate5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874
@@ -212,7 +212,7 @@ theorem native_terminal_comparison_rows {u₀ u₁ : I→K} {seed : ℕ} {f : Mo
     ring
   have base6 : terminalSmall.Predicate6 x := by change (l:ℚ)=(D.n0:ℚ)+D.n1; simp [l]
   have base7 : terminalSmall.Predicate7 x := by
-    change (t:ℚ)+2*(l:ℚ)<419440
+    change (t:ℚ)+2*(l:ℚ)<421270
     exact_mod_cast widthI
   have base9 : terminalSmall.Predicate9 x := by change (a:ℚ)≤(t:ℚ); exact_mod_cast aCap
   have base10 : terminalSmall.Predicate10 x := by change (h:ℚ)+2≤(t:ℚ); exact_mod_cast hCap

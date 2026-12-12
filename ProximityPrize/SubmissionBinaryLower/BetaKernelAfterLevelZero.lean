@@ -29,7 +29,7 @@ local notation "I" => BinaryIRSProfile.Index
 def CorrectedCoverageAfterLevelZero : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 419440) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
@@ -56,8 +56,8 @@ def CorrectedCoverageAfterLevelZero : Prop :=
             ∀ p Q r : K[X], Q≠0 → p^2=(d.D.gj 2*d.D.gj 0).derivative →
             Q^2=(d.D.gj 2*d.D.gj 1).derivative → r^2=(d.D.gj 1*d.D.gj 0).derivative →
             ∀ data : NativeFlatBetaData s p Q r, (data.d*data.e).derivative=0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤46760 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤134541 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤49385 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤142305 →
             ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
@@ -105,10 +105,23 @@ theorem coverage_after_level_zero (core : CorrectedCoverageAfterLevelZero) :
     exact h.1 pn nonsquare Tn flat notFlat
   · intro p0 bn p Q r qn p2 q2 r2 data tangent alphabet affineFail
     by_cases diff : (data.d*data.e).derivative=0
-    · exact h.2 p0 bn p Q r qn p2 q2 r2 data diff tangent alphabet affineFail
-    · let G : PlaceInputs d.D p Q r := ⟨bn,qn,p2,q2,r2⟩
-      exact (BetaKernel6410Models.native_level_zero_scored_6410 hq d low gates derivativeGate G p0 diff tangent alphabet
-        den.natDegree (stable z hz d) affineFail).elim
+    · exact h.2 p0 bn p Q r qn p2 q2 r2 data diff (by omega) (by omega) affineFail
+    · have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
+      have hi : f.WF ≤ 5542191 := d.weight ▸ low.degreeHi
+      have n3 : (B6407MixedTotal.three f).card ≤ 23717 := by
+        change B6407GateOrdinary.count f.k 3 ≤ 23717
+        rw [← (B6407GateOrdinary.same_counts d cap).2.2.2]
+        omega
+      have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 142305 := by
+        have ff := congrArg Finset.card (native_representative_marker_sites d).1
+        change (nativeFiniteOneSites d.D).card = (B6407BetaMarked.finiteOnes f true).card at ff
+        omega
+      rcases B6414ThirdMarkedA.Long.payment_or_affine_failure (marks := true) hq f window den red
+          cap hi n3 nF S P Az native gap with paid | unpaidA
+      · exact Or.inl paid
+      · let G : PlaceInputs d.D p Q r := ⟨bn,qn,p2,q2,r2⟩
+        exact (BetaKernel6410Models.native_level_zero_scored_6410 hq d low gates derivativeGate G p0 diff (by omega) (by omega)
+          den.natDegree (stable z hz d) affineFail unpaidA).elim
 
 theorem protocol_of_corrected_after_level_zero (core : CorrectedCoverageAfterLevelZero) :
     B6407LabelAlphabet.RemainingLabels :=
@@ -116,3 +129,4 @@ theorem protocol_of_corrected_after_level_zero (core : CorrectedCoverageAfterLev
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
+

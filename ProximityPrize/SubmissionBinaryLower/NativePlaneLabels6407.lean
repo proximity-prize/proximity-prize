@@ -296,7 +296,7 @@ theorem fit_load_of_low_gap (D : KerD45Data) (upper : D.W_F<5872020)
   have g := B6401FactorBound.sum_2k_sub_1_le_G_val D.W_F D.k D.Az
   have h := D.hWF_lo
   have many := D.hAz_card
-  change 1481546≤D.Az.card at many
+  change 1481466≤D.Az.card at many
   rw [Finset.sum_sub_distrib,Finset.sum_const] at g
   simp only [nsmul_eq_mul,Nat.cast_id,mul_one] at g
   have cast : ((∑ i∈D.Az,2*D.k i : ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ) := by

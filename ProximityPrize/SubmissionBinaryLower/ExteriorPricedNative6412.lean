@@ -22,8 +22,8 @@ open B6407HybridP64 (linePow)
 open P64LineOrder P64Caps.Weighted
 theorem exterior_alphabet_to_model6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤134541) :
-    (ex1 f).card+2*(ex2 f).card+6*(three f).card≤134541 := by
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤142305) :
+    (ex1 f).card+2*(ex2 f).card+6*(three f).card≤142305 := by
   have h1 : (ex1 f).card=finiteOnes d.D := by
     have b : B6407BetaMarked.finiteOnes f=ex1 f := by simp only [B6407BetaMarked.finiteOnes,ex1,ite_true]
     exact (congrArg Finset.card (b.symm.trans (native_representative_marker_sites d).1.symm))
@@ -53,28 +53,27 @@ theorem native_priced_exterior_certificate6412 {u₀ u₁ : I→K} {q : ℕ} (hq
     {z : K} (hz:z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤46760)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤134541)
-    (marked : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤49385)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤142305)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (unpaid6410 : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
-    (large : 1000000<S.card) (agreement : ∀ t∈S,1481546≤(Az t).card) :
-    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤33650 ∧
+    (unpaidRT : ¬B6418RTNative.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
+    (large : 1000000<S.card) (agreement : ∀ t∈S,1481466≤(Az t).card) :
+    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤31780 ∧
       E.card≤2097152*(40*q)+10000000000000000*q ∧
-      (∀ j a, ((Q.coeff j).coeff a).natDegree≤620158000*q) ∧ weightedSupportDegree Q wY≤35666402159 ∧
+      (∀ j a, ((Q.coeff j).coeff a).natDegree≤640148000*q) ∧ weightedSupportDegree Q wY≤33678924319 ∧
       (∀ z∈S, z∉E → BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
       (∀ z∈S, (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(6000:ℤ)*((Az z).card-1481546)≤129924450) := by
+        2*(5710:ℤ)*((Az z).card-1481466)≤130245180) := by
   classical
   obtain ⟨rho,pn,away,supply,bad,badCard,units,factor⟩ :=
     native_exterior_package6412 hq f window geom S P Az native hz d low mid clean den red large
   let a:=nativeProfile d den.natDegree
   have k (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
-  have hi : f.WF≤5545500 := (d.weight ▸ low.degreeHi).trans (by decide)
+  have hi : f.WF≤5560000 := (d.weight ▸ low.degreeHi).trans (by decide)
   have mzero := d.generic_middle_zero clean mid
-  obtain ⟨w,rem⟩:=remaining_of_middle_zero d window low
-    ⟨hq,geom,mid,tangent,alphabet,(by simpa only [stable] using marked)⟩ s mid unpaid unpaid6410
+  obtain ⟨w,rem⟩:=remaining_of_middle_zero d window low s mid unpaid unpaid6410 unpaidRT
   have rows : ExteriorProfileRows6412 a rho.natDegree w.point w.s2e := by
     dsimp only [a]
     rw [←stable]

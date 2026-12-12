@@ -189,11 +189,11 @@ theorem order_sum_zm {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
   linarith only [h]
 
 private theorem cleaned_weight_zm_aux (W base s b reg n3 WF Wcap : ℕ)
-    (hpos : 1≤2*(base*1481948)) (hwf : WF≤5545500) (hn3 : n3≤15940)
+    (hpos : 1≤2*(base*1481948)) (hwf : WF≤5540540) (hn3 : n3≤15940)
     (raw : W+2*b*reg≤2*(base*1481948+b*reg+b*n3)-1+s*(WF-1048574))
-    (hcap : 2*(base*1481948+b*15940)-1+s*(5545500-1048574)≤Wcap) : W≤Wcap := by
+    (hcap : 2*(base*1481948+b*15940)-1+s*(5540540-1048574)≤Wcap) : W≤Wcap := by
   have h1 : b*n3≤b*15940 := Nat.mul_le_mul_left b hn3
-  have h2 : s*(WF-1048574)≤s*(5545500-1048574) := Nat.mul_le_mul_left s (Nat.sub_le_sub_right hwf _)
+  have h2 : s*(WF-1048574)≤s*(5540540-1048574) := Nat.mul_le_mul_left s (Nat.sub_le_sub_right hwf _)
   have hpos' : 1 ≤ 2*(base*1481948+b*n3) := hpos.trans (Nat.mul_le_mul_left 2 (Nat.le_add_right _ _))
   have h3 : 2*(base*1481948+b*reg+b*n3)-1 = 2*(base*1481948+b*n3)-1 + 2*b*reg := by
     have eq : 2*(base*1481948+b*reg+b*n3) = 2*(base*1481948+b*n3) + 2*b*reg := by ring
@@ -213,9 +213,9 @@ private theorem six_le_bound (a b c : ℕ) (h : a + 2 * b + 6 * c ≤ 81319) : c
 theorem cleaned_weight_zm {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
     (hboost : p.boost=0) (hr : p.r=0) (hu : p.u=0) (hv : p.v=0) (hbase : 1≤p.base)
     (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) {W WF Wcap : ℕ}
-    (wf : WF≤5545500) (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤81319)
+    (wf : WF≤5540540) (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤81319)
     (raw : W+2*p.b*(regular f).card≤spatialCap p f+p.s*(WF-1048574))
-    (hcap : 2*(p.base*1481948+p.b*15940)-1+p.s*(5545500-1048574)≤Wcap) :
+    (hcap : 2*(p.base*1481948+p.b*15940)-1+p.s*(5540540-1048574)≤Wcap) :
     W≤Wcap := by
   have ms := missed_sum_r0 p hr f cap
   unfold spatialCap at raw

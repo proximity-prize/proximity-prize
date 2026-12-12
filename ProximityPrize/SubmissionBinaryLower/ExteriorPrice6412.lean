@@ -4,29 +4,29 @@ open B6401Params
 open B6407IntFarkas (CapWitness)
 def checkSideP64 (d m B W_Phi DeltaMax q₀ : ℕ) (w : CapWitness) : Bool :=
   let M_W : ℕ := (4 * W_Phi) / wY
-  let N_eff : ℕ := (1481546 - wY) + DeltaMax
+  let N_eff : ℕ := (1481466 - wY) + DeltaMax
   let tNum : ℕ := N - wY
-  let tDen : ℕ := 1481546 - wY
+  let tDen : ℕ := 1481466 - wY
   let psi0 : ℕ := 1 + (2 * wY - 1) * (2 * w.h0 - 1) + 2 * (w.h0 - (2 * wY + 1))
   (d == 1) && (q₀ == 1 || q₀ == 2) &&
   (2 * B * W_Phi < 2 ^ 64) &&
   ((M_W + B) * (4 * W_Phi) < 2 ^ 64) &&
   (1 ≤ w.h0) && (1 ≤ w.q_aux) && (0 < w.M0) &&
   (B ≤ 2 * m * (w.h0 + 1)) &&
-  (1481546 + 4 * DeltaMax + 1 ≤ 4 * (w.h0 + 1) * wY) &&
+  (1481466 + 4 * DeltaMax + 1 ≤ 4 * (w.h0 + 1) * wY) &&
   (4 * B ≤ w.q_aux) &&
   (M_W * (8 * N) ≤ w.q_aux * w.slack) &&
   (8 * wY * w.slack * (w.h0 + 1) ^ 2 +
-    16 * wY * (1481546 - wY + 10000) * (w.h0 + 1) + (wY + 2) ^ 2 ≤
+    16 * wY * (1481466 - wY + 10000) * (w.h0 + 1) + (wY + 2) ^ 2 ≤
     64 * wY * w.P0 * (w.h0 + 1) ^ 2) &&
-  (w.M0 + w.P0 == 1481546 - wY) &&
+  (w.M0 + w.P0 == 1481466 - wY) &&
   (2 * N_eff ≤ w.M0 * (w.h0 + 1)) &&
   ((2 * w.h0 - 1) * tDen + tNum * psi0 ≤ w.Cd * tDen) &&
   (208984 ≤ w.Cd) &&
   (2 * N_eff * N * 6 + N * w.M0 ≤ w.Cd * w.M0) &&
   (16 * N_eff * N + N * 10000 ^ 2 ≤ w.Cd * 10000 ^ 2) &&
   (q₀ * (w.q_aux + M_W) ≤ w.Ch) &&
-  (153979518613 ≤ w.Ch * (w.h0 + 1)) &&
+  (156460624420 ≤ w.Ch * (w.h0 + 1)) &&
   (q₀ * (tNum + (N - wY - 1) * tDen) ≤ w.Ch * tDen) &&
   (2 * N_eff * N * (2 * q₀ + 2) ≤ w.Ch * w.M0) &&
   (2 * N_eff * (4 * q₀ + 1) ≤ w.Ch * 10000)
@@ -37,12 +37,12 @@ def allowance (m B W D q H cap : ℕ) (c : CapWitness) : Bool :=
     checkSideP64 1 m B W D q c &&
     decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤cap)
   else
-    let den := 1481546-1048575
+    let den := 1481466-1048575
     let num := 2097152-1048575
     let psi := 1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
     decide (1≤B ∧ (((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den ≤ cap*den))
 
 
-theorem receipt1 : allowance 6000 33650 35666402159 129924450 1 620158000 4900000000000000000 ⟨true,720,9130563601,250,185,432786,7582175792,9130699657,0,0⟩ = true := by decide +kernel
-theorem receipt2 : allowance 6000 33650 35666402159 129924450 2 1240316000 9800000000000000000 ⟨true,720,9130563601,250,185,432786,7582175792,18261399314,0,0⟩ = true := by decide +kernel
+theorem receipt1 : allowance 5710 31780 33678924319 130245180 1 640148000 4900000000000000000 ⟨true,748,9932962330,217,175,432716,7602050321,9933090805,0,0⟩ = true := by decide +kernel
+theorem receipt2 : allowance 5710 31780 33678924319 130245180 2 1280296000 9800000000000000000 ⟨true,748,9932962330,217,175,432716,7602050321,19866181610,0,0⟩ = true := by decide +kernel
 end ProximityPrize.SubmissionBinaryLower.ExteriorPrice6412

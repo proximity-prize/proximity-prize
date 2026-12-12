@@ -82,8 +82,8 @@ def Endpoint (p : Plan) (q H : ℕ) (d : Dual) : Prop :=
   (∀ k : Fin 3,12*cost p q H k≤d.ceiling) ∧
   (∀ k : Fin 4,12*cost p q H k≤d.ceiling-d.saving+d.slope*charge k+
     (if k.val=3 then (d.third:ℤ) else 0)) ∧
-  (2097152:ℤ)*d.ceiling-1481546*(d.saving:ℤ)+
-    d.slope*((p.upper:ℤ)-1048574-p.gap)+22423*(d.third:ℤ)<12*capacity p q H
+  (2097152:ℤ)*d.ceiling-1481466*(d.saving:ℤ)+
+    d.slope*((p.upper:ℤ)-1048574-p.gap)+23717*(d.third:ℤ)<12*capacity p q H
 
 instance (p : Plan) (q H : ℕ) (d : Dual) : Decidable (Endpoint p q H d) := by
   unfold Endpoint
@@ -93,7 +93,7 @@ def Ticket (p : Plan) (q cap : ℕ) (lo hi : Dual) : Prop :=
   p.tilt≤p.m ∧ 1≤p.s ∧ 40*q≤p.time*q ∧
   q*(p.weight/(wY-1))≤p.time*q-40*q+1 ∧
   q*(p.s+2*(p.m+2*p.tilt))≤p.time*q-40*q+1 ∧
-  (p.weight:ℤ)<(2*(p.m:ℤ)+3*p.tilt)*1481546-
+  (p.weight:ℤ)<(2*(p.m:ℤ)+3*p.tilt)*1481466-
     p.tilt*((p.upper:ℤ)-1048574-p.gap) ∧
   Endpoint p q 0 lo ∧ Endpoint p q (40*q) hi ∧
   max (p.price q:ℚ) (arklibBoundPowQ q p.degree (p.price q))≤(cap:ℚ)
@@ -105,8 +105,8 @@ instance (p : Plan) (q cap : ℕ) (lo hi : Dual) : Decidable (Ticket p q cap lo 
 private theorem endpoint_budget {p : Plan} {q H : ℕ} {d : Dual}
     (valid : Endpoint p q H d) (k : I→ℕ) (small : ∀ i,k i≤3)
     (S : Finset I) (forced : ∀ i,k i=3 → i∈S)
-    (ncap : (Finset.univ.filter fun i => k i=3).card≤22423)
-    (many : 1481546≤S.card)
+    (ncap : (Finset.univ.filter fun i => k i=3).card≤23717)
+    (many : 1481466≤S.card)
     (chargeCap : (∑ i∈S,charge (k i))≤(p.upper:ℤ)-1048574-p.gap) :
     (∑ i,cost p q H (k i))<capacity p q H := by
   let c := d.ceiling
@@ -134,10 +134,10 @@ private theorem endpoint_budget {p : Plan} {q H : ℕ} {d : Dual}
   have sum := Finset.sum_le_sum (s:=Finset.univ) (fun i (_ : i∈(Finset.univ : Finset I)) => one i)
   rw [←Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_add_distrib,fitSum,thirdSum] at sum
   simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,BinaryIRSProfile.card_index] at sum
-  have fs : (1481546:ℤ)≤S.card := by exact_mod_cast many
-  have nc : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤22423 := by exact_mod_cast ncap
+  have fs : (1481466:ℤ)≤S.card := by exact_mod_cast many
+  have nc : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤23717 := by exact_mod_cast ncap
   have e := valid.2.2
-  change (2097152:ℤ)*c-1481546*s+l*((p.upper:ℤ)-1048574-p.gap)+22423*a<
+  change (2097152:ℤ)*c-1481466*s+l*((p.upper:ℤ)-1048574-p.gap)+23717*a<
     12*capacity p q H at e
   change 12*(∑ i,cost p q H (k i))≤(2097152:ℤ)*c+((S.card:ℤ)*(-s)+
     l*(∑ i∈S,charge (k i)))+((Finset.univ.filter fun i => k i=3).card:ℤ)*a at sum
@@ -179,11 +179,11 @@ theorem labels_of_ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (p : Plan) (cap : ℕ) (l h : Dual) (checked : Ticket p q cap l h)
     (f : Model u₀ u₁ q) (seed : mixed q f.F≤40*q)
     (low : p.lower≤f.WF) (high : f.WF≤p.upper)
-    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤22423)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤23717)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481546≤(Az z).card)
+    (many : ∀ z∈S,1481466≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,∀ i,f.k i=3 → i∈Az z)
@@ -234,7 +234,7 @@ theorem labels_of_ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
         sourceSize wY (p.weight-f.WF) (p.s-1) q (T-H) :=
       mid.trans_le (sub_le_sub_left cf _)
     let offset : ℤ := (f.WF:ℤ)-(wY-1:ℕ)
-    have load' : (p.weight:ℤ)<(2*(p.m:ℤ)+3*p.tilt)*1481546-p.tilt*(offset-p.gap) := by
+    have load' : (p.weight:ℤ)<(2*(p.m:ℤ)+3*p.tilt)*1481466-p.tilt*(offset-p.gap) := by
       have e : offset-p.gap≤(p.upper:ℤ)-1048574-p.gap := by unfold offset; norm_num [wY]; omega
       exact load.trans_le (sub_le_sub_left (mul_le_mul_of_nonneg_left e (by positivity)) _)
     let Gmax : ℤ := offset+2097152

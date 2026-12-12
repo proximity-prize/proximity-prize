@@ -1,775 +1,783 @@
 import ProximityPrize.SubmissionBinaryLower.H16TotalMomentReceipts6407
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6412JointH16Moments
-open B6407TotalDegree
+open B6407TotalDegree (moments momentsAt)
 open scoped BigOperators
-set_option maxRecDepth 10000
-set_option maxHeartbeats 3500000
-private theorem madd (w s a b : ℕ) : moments w s (a+b)=moments w s a+∑ d∈Finset.range b,momentsAt w s (a+d) := by unfold moments; rw [Finset.sum_range_add]
-private theorem block_source_0 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (0+d))=(131328, 44739072, 46912250052864, 17990847895273344) := by decide +kernel
-private theorem source_512 : moments 1048575 3402 512=(131328, 44739072, 46912250052864, 17990847895273344) := by
-  simpa [moments] using block_source_0
-private theorem block_source_512 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (512+d))=(393472, 313174528, 328386824110336, 270051191524982656) := by decide +kernel
-private theorem source_1024 : moments 1048575 3402 1024=(524800, 357913600, 375299074163200, 288042039420256000) := by
+set_option autoImplicit false
+set_option maxRecDepth 8000
+set_option maxHeartbeats 2500000
+private theorem madd (w s n k : ℕ) : moments w s (n+k) = moments w s n + ∑ d∈Finset.range k, momentsAt w s (n+d) := by
+  unfold moments; rw [Finset.sum_range_add]
+private theorem source_0 : moments 1048575 3800 0=(0, 0, 0, 0) := rfl
+private theorem block_source_0 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (0+d))=(131328, 44739072, 46912250052864, 17990847895273344) := by decide +kernel
+private theorem source_512 : moments 1048575 3800 512=(131328, 44739072, 46912250052864, 17990847895273344) := by
   calc
-    _ = moments 1048575 3402 512 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (512+d) := madd _ _ 512 512
+    _ = moments 1048575 3800 0 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (0+d) := madd _ _ 0 512
+    _ = _ := by rw [source_0,block_source_0]; rfl
+private theorem block_source_512 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (512+d))=(393472, 313174528, 328386824110336, 270051191524982656) := by decide +kernel
+private theorem source_1024 : moments 1048575 3800 1024=(524800, 357913600, 375299074163200, 288042039420256000) := by
+  calc
+    _ = moments 1048575 3800 512 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (512+d) := madd _ _ 512 512
     _ = _ := by rw [source_512,block_source_512]; rfl
-private theorem block_source_1024 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (1024+d))=(655616, 850045440, 891335972225280, 1170488216496078720) := by decide +kernel
-private theorem source_1536 : moments 1048575 3402 1536=(1180416, 1207959040, 1266635046388480, 1458530255916334720) := by
+private theorem block_source_1024 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (1024+d))=(655616, 850045440, 891335972225280, 1170488216496078720) := by decide +kernel
+private theorem source_1536 : moments 1048575 3800 1536=(1180416, 1207959040, 1266635046388480, 1458530255916334720) := by
   calc
-    _ = moments 1048575 3402 1024 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (1024+d) := madd _ _ 1024 512
+    _ = moments 1048575 3800 1024 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (1024+d) := madd _ _ 1024 512
     _ = _ := by rw [source_1024,block_source_1024]; rfl
-private theorem block_source_1536 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (1536+d))=(917760, 1655351808, 1735759694397696, 3151646868560838528) := by decide +kernel
-private theorem source_2048 : moments 1048575 3402 2048=(2098176, 2863310848, 3002394740786176, 4610177124477173248) := by
+private theorem block_source_1536 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (1536+d))=(917760, 1655351808, 1735759694397696, 3151646868560838528) := by decide +kernel
+private theorem source_2048 : moments 1048575 3800 2048=(2098176, 2863310848, 3002394740786176, 4610177124477173248) := by
   calc
-    _ = moments 1048575 3402 1536 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (1536+d) := madd _ _ 1536 512
+    _ = moments 1048575 3800 1536 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (1536+d) := madd _ _ 1536 512
     _ = _ := by rw [source_1536,block_source_1536]; rfl
-private theorem block_source_2048 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (2048+d))=(1179904, 2729093632, 2861657990627584, 6645872093471539072) := by decide +kernel
-private theorem source_2560 : moments 1048575 3402 2560=(3278080, 5592404480, 5864052731413760, 11256049217948712320) := by
+private theorem block_source_2048 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (2048+d))=(1179904, 2729093632, 2861657990627584, 6645872093471539072) := by decide +kernel
+private theorem source_2560 : moments 1048575 3800 2560=(3278080, 5592404480, 5864052731413760, 11256049217948712320) := by
   calc
-    _ = moments 1048575 3402 2048 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (2048+d) := madd _ _ 2048 512
+    _ = moments 1048575 3800 2048 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (2048+d) := madd _ _ 2048 512
     _ = _ := by rw [source_2048,block_source_2048]; rfl
-private theorem block_source_2560 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (2560+d))=(1442048, 4071270912, 4269030860914944, 12085508836980457344) := by decide +kernel
-private theorem source_3072 : moments 1048575 3402 3072=(4720128, 9663675392, 10133083592328704, 23341558054929169664) := by
+private theorem block_source_2560 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (2560+d))=(1442048, 4071270912, 4269030860914944, 12085508836980457344) := by decide +kernel
+private theorem source_3072 : moments 1048575 3800 3072=(4720128, 9663675392, 10133083592328704, 23341558054929169664) := by
   calc
-    _ = moments 1048575 3402 2560 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (2560+d) := madd _ _ 2560 512
+    _ = moments 1048575 3800 2560 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (2560+d) := madd _ _ 2560 512
     _ = _ := by rw [source_2560,block_source_2560]; rfl
-private theorem block_source_3072 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (3072+d))=(1687630, 5623538452, 5896699048712731, 19687345653691924306) := by decide +kernel
-private theorem source_3584 : moments 1048575 3402 3584=(6407758, 15287213844, 16029782641041435, 43028903708621093970) := by
+private theorem block_source_3072 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (3072+d))=(1704192, 5681883648, 5957878305259776, 19902902044839870336) := by decide +kernel
+private theorem source_3584 : moments 1048575 3800 3584=(6424320, 15345559040, 16090961897588480, 43244460099769040000) := by
   calc
-    _ = moments 1048575 3402 3072 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (3072+d) := madd _ _ 3072 512
+    _ = moments 1048575 3800 3072 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (3072+d) := madd _ _ 3072 512
     _ = _ := by rw [source_3072,block_source_3072]; rfl
-private theorem block_source_3584 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (3584+d))=(1742080, 6688716032, 7013617450411776, 26968688437257278208) := by decide +kernel
-private theorem source_4096 : moments 1048575 3402 4096=(8149838, 21975929876, 23043400091453211, 69997592145878372178) := by
+private theorem block_source_3584 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (3584+d))=(1922528, 7385838516, 7744602012241520, 29796361018152961050) := by decide +kernel
+private theorem source_4096 : moments 1048575 3800 4096=(8346848, 22731397556, 23835563909830000, 73040821117922001050) := by
   calc
-    _ = moments 1048575 3402 3584 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (3584+d) := madd _ _ 3584 512
+    _ = moments 1048575 3800 3584 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (3584+d) := madd _ _ 3584 512
     _ = _ := by rw [source_3584,block_source_3584]; rfl
-private theorem block_source_4096 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (4096+d))=(1742080, 7580660992, 7948888636843776, 34629493070907544320) := by decide +kernel
-private theorem source_4608 : moments 1048575 3402 4608=(9891918, 29556590868, 30992288728296987, 104627085216785916498) := by
+private theorem block_source_4096 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (4096+d))=(1945856, 8467392256, 8878692138195200, 38680200778144345600) := by decide +kernel
+private theorem source_4608 : moments 1048575 3800 4608=(10292704, 31198789812, 32714256048025200, 111721021896066346650) := by
   calc
-    _ = moments 1048575 3402 4096 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (4096+d) := madd _ _ 4096 512
+    _ = moments 1048575 3800 4096 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (4096+d) := madd _ _ 4096 512
     _ = _ := by rw [source_4096,block_source_4096]; rfl
-private theorem block_source_4608 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (4608+d))=(1742080, 8472605952, 8884159823275776, 43248015399464178432) := by decide +kernel
-private theorem source_5120 : moments 1048575 3402 5120=(11633998, 38029196820, 39876448551572763, 147875100616250094930) := by
+private theorem block_source_4608 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (4608+d))=(1945856, 9463670528, 9923364627257600, 48306855734735859200) := by decide +kernel
+private theorem source_5120 : moments 1048575 3800 5120=(12238560, 40662460340, 42637620675282800, 160027877630802205850) := by
   calc
-    _ = moments 1048575 3402 4608 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (4608+d) := madd _ _ 4608 512
+    _ = moments 1048575 3800 4608 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (4608+d) := madd _ _ 4608 512
     _ = _ := by rw [source_4608,block_source_4608]; rfl
-private theorem block_source_5120 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (5120+d))=(1742080, 9364550912, 9819431009707776, 52824255422927180544) := by decide +kernel
-private theorem source_5632 : moments 1048575 3402 5632=(13376078, 47393747732, 49695879561280539, 200699356039177275474) := by
+private theorem block_source_5120 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (5120+d))=(1945856, 10459948800, 10968037116320000, 59003255320127270400) := by decide +kernel
+private theorem source_5632 : moments 1048575 3800 5632=(14184416, 51122409140, 53605657791602800, 219031132950929476250) := by
   calc
-    _ = moments 1048575 3402 5120 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (5120+d) := madd _ _ 5120 512
+    _ = moments 1048575 3800 5120 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (5120+d) := madd _ _ 5120 512
     _ = _ := by rw [source_5120,block_source_5120]; rfl
-private theorem block_source_5632 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (5632+d))=(1742080, 10256495872, 10754702196139776, 63358213141296550656) := by decide +kernel
-private theorem source_6144 : moments 1048575 3402 6144=(15118158, 57650243604, 60450581757420315, 264057569180473826130) := by
+private theorem block_source_5632 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (5632+d))=(1945856, 11456227072, 12012709605382400, 70769399534318579200) := by decide +kernel
+private theorem source_6144 : moments 1048575 3800 6144=(16130272, 62578636212, 65618367396985200, 289800532485248055450) := by
   calc
-    _ = moments 1048575 3402 5632 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (5632+d) := madd _ _ 5632 512
+    _ = moments 1048575 3800 5632 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (5632+d) := madd _ _ 5632 512
     _ = _ := by rw [source_5632,block_source_5632]; rfl
-private theorem block_source_6144 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (6144+d))=(1742080, 11148440832, 11689973382571776, 74849888554572288768) := by decide +kernel
-private theorem source_6656 : moments 1048575 3402 6656=(16860238, 68798684436, 72140555139992091, 338907457735046114898) := by
+private theorem block_source_6144 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (6144+d))=(1945856, 12452505344, 13057382094444800, 83605288377309785600) := by decide +kernel
+private theorem source_6656 : moments 1048575 3800 6656=(18076128, 75031141556, 78675749491430000, 373405820862557841050) := by
   calc
-    _ = moments 1048575 3402 6144 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (6144+d) := madd _ _ 6144 512
+    _ = moments 1048575 3800 6144 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (6144+d) := madd _ _ 6144 512
     _ = _ := by rw [source_6144,block_source_6144]; rfl
-private theorem block_source_6656 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (6656+d))=(1742080, 12040385792, 12625244569003776, 87299281662754394880) := by decide +kernel
-private theorem source_7168 : moments 1048575 3402 7168=(18602318, 80839070228, 84765799708995867, 426206739397800509778) := by
+private theorem block_source_6656 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (6656+d))=(1945856, 13448783616, 14102054583507200, 97510921849100889600) := by decide +kernel
+private theorem source_7168 : moments 1048575 3800 7168=(20021984, 88479925172, 92777804074937200, 470916742711658730650) := by
   calc
-    _ = moments 1048575 3402 6656 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (6656+d) := madd _ _ 6656 512
+    _ = moments 1048575 3800 6656 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (6656+d) := madd _ _ 6656 512
     _ = _ := by rw [source_6656,block_source_6656]; rfl
-private theorem block_source_7168 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (7168+d))=(1742080, 12932330752, 13560515755435776, 100706392465842868992) := by decide +kernel
-private theorem source_7680 : moments 1048575 3402 7680=(20344398, 93771400980, 98326315464431643, 526913131863643378770) := by
+private theorem block_source_7168 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (7168+d))=(1945856, 14445061888, 15146727072569600, 112486299949691891200) := by decide +kernel
+private theorem source_7680 : moments 1048575 3800 7680=(21967840, 102924987060, 107924531147506800, 583403042661350621850) := by
   calc
-    _ = moments 1048575 3402 7168 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (7168+d) := madd _ _ 7168 512
+    _ = moments 1048575 3800 7168 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (7168+d) := madd _ _ 7168 512
     _ = _ := by rw [source_7168,block_source_7168]; rfl
-private theorem block_source_7680 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (7680+d))=(1742080, 13824275712, 14495786941867776, 115071220963837711104) := by decide +kernel
-private theorem source_8192 : moments 1048575 3402 8192=(22086478, 107595676692, 112822102406299419, 641984352827481089874) := by
+private theorem block_source_7680 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (7680+d))=(1945856, 15441340160, 16191399561632000, 128531422679082790400) := by decide +kernel
+private theorem source_8192 : moments 1048575 3800 8192=(23913696, 118366327220, 124115930709138800, 711934465340433412250) := by
   calc
-    _ = moments 1048575 3402 7680 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (7680+d) := madd _ _ 7680 512
+    _ = moments 1048575 3800 7680 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (7680+d) := madd _ _ 7680 512
     _ = _ := by rw [source_7680,block_source_7680]; rfl
-private theorem block_source_8192 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (8192+d))=(1742080, 14716220672, 15431058128299776, 130393767156738921216) := by decide +kernel
-private theorem source_8704 : moments 1048575 3402 8704=(23828558, 122311897364, 128253160534599195, 772378119984220011090) := by
+private theorem block_source_8192 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (8192+d))=(1945856, 16437618432, 17236072050694400, 145646290037273587200) := by decide +kernel
+private theorem source_8704 : moments 1048575 3800 8704=(25859552, 134803945652, 141352002759833200, 857580755377706999450) := by
   calc
-    _ = moments 1048575 3402 8192 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (8192+d) := madd _ _ 8192 512
+    _ = moments 1048575 3800 8192 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (8192+d) := madd _ _ 8192 512
     _ = _ := by rw [source_8192,block_source_8192]; rfl
-private theorem block_source_8704 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (8704+d))=(1742080, 15608165632, 16366329314731776, 146674031044546499328) := by decide +kernel
-private theorem source_9216 : moments 1048575 3402 9216=(25570638, 137920062996, 144619489849330971, 919052151028766510418) := by
+private theorem block_source_8704 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (8704+d))=(1945856, 17433896704, 18280744539756800, 163830902024264281600) := by decide +kernel
+private theorem source_9216 : moments 1048575 3800 9216=(27805408, 152237842356, 159632747299590000, 1021411657401971281050) := by
   calc
-    _ = moments 1048575 3402 8704 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (8704+d) := madd _ _ 8704 512
+    _ = moments 1048575 3800 8704 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (8704+d) := madd _ _ 8704 512
     _ = _ := by rw [source_8704,block_source_8704]; rfl
-private theorem block_source_9216 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (9216+d))=(1742080, 16500110592, 17301600501163776, 163912012627260445440) := by decide +kernel
-private theorem source_9728 : moments 1048575 3402 9728=(27312718, 154420173588, 161921090350494747, 1082964163656026955858) := by
+private theorem block_source_9216 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (9216+d))=(1945856, 18430174976, 19325417028819200, 183085258640054873600) := by decide +kernel
+private theorem source_9728 : moments 1048575 3800 9728=(29751264, 170668017332, 178958164328409200, 1204496916042026154650) := by
   calc
-    _ = moments 1048575 3402 9216 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (9216+d) := madd _ _ 9216 512
+    _ = moments 1048575 3800 9216 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (9216+d) := madd _ _ 9216 512
     _ = _ := by rw [source_9216,block_source_9216]; rfl
-private theorem block_source_9728 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (9728+d))=(1742080, 17392055552, 18236871687595776, 182107711904880759552) := by decide +kernel
-private theorem source_10240 : moments 1048575 3402 10240=(29054798, 171812229140, 180157962038090523, 1265071875560907715410) := by
+private theorem block_source_9728 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (9728+d))=(1945856, 19426453248, 20370089517881600, 203409359884645363200) := by decide +kernel
+private theorem source_10240 : moments 1048575 3800 10240=(31697120, 190094470580, 199328253846290800, 1407906275926671517850) := by
   calc
-    _ = moments 1048575 3402 9728 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (9728+d) := madd _ _ 9728 512
+    _ = moments 1048575 3800 9728 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (9728+d) := madd _ _ 9728 512
     _ = _ := by rw [source_9728,block_source_9728]; rfl
-private theorem block_source_10240 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (10240+d))=(1742080, 18284000512, 19172142874027776, 201261128877407441664) := by decide +kernel
-private theorem source_10752 : moments 1048575 3402 10752=(30796878, 190096229652, 199330104912118299, 1466333004438315157074) := by
+private theorem block_source_10240 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (10240+d))=(1945856, 20422731520, 21414762006944000, 224803205758035750400) := by decide +kernel
+private theorem source_10752 : moments 1048575 3800 10752=(33642976, 210517202100, 220743015853234800, 1632709481684707268250) := by
   calc
-    _ = moments 1048575 3402 10240 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (10240+d) := madd _ _ 10240 512
+    _ = moments 1048575 3800 10240 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (10240+d) := madd _ _ 10240 512
     _ = _ := by rw [source_10240,block_source_10240]; rfl
-private theorem block_source_10752 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (10752+d))=(1742080, 19175945472, 20107414060459776, 221372263544840491776) := by decide +kernel
-private theorem source_11264 : moments 1048575 3402 11264=(32538958, 209272175124, 219437518972578075, 1687705267983155648850) := by
+private theorem block_source_10752 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (10752+d))=(1945856, 21419009792, 22459434496006400, 247266796260226035200) := by decide +kernel
+private theorem source_11264 : moments 1048575 3800 11264=(35588832, 231936211892, 243202450349241200, 1879976277944933303450) := by
   calc
-    _ = moments 1048575 3402 10752 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (10752+d) := madd _ _ 10752 512
+    _ = moments 1048575 3800 10752 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (10752+d) := madd _ _ 10752 512
     _ = _ := by rw [source_10752,block_source_10752]; rfl
-private theorem block_source_11264 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (11264+d))=(1742080, 20067890432, 21042685246891776, 242441115907179909888) := by decide +kernel
-private theorem source_11776 : moments 1048575 3402 11776=(34281038, 229340065556, 240480204219469851, 1930146383890335558738) := by
+private theorem block_source_11264 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (11264+d))=(1945856, 22415288064, 23504106985068800, 270800131391216217600) := by decide +kernel
+private theorem source_11776 : moments 1048575 3800 11776=(37534688, 254351499956, 266706557334310000, 2150776409336149521050) := by
   calc
-    _ = moments 1048575 3402 11264 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (11264+d) := madd _ _ 11264 512
+    _ = moments 1048575 3800 11264 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (11264+d) := madd _ _ 11264 512
     _ = _ := by rw [source_11264,block_source_11264]; rfl
-private theorem block_source_11776 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (11776+d))=(1742080, 20959835392, 21977956433323776, 264467685964425696000) := by decide +kernel
-private theorem source_12288 : moments 1048575 3402 12288=(36023118, 250299900948, 262458160652793627, 2194614069854761254738) := by
+private theorem block_source_11776 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (11776+d))=(1945856, 23411566336, 24548779474131200, 295403211151006297600) := by decide +kernel
+private theorem source_12288 : moments 1048575 3800 12288=(39480544, 277763066292, 291255336808441200, 2446179620487155818650) := by
   calc
-    _ = moments 1048575 3402 11776 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (11776+d) := madd _ _ 11776 512
+    _ = moments 1048575 3800 11776 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (11776+d) := madd _ _ 11776 512
     _ = _ := by rw [source_11776,block_source_11776]; rfl
-private theorem block_source_12288 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (12288+d))=(1742080, 21851780352, 22913227619755776, 287451973716577850112) := by decide +kernel
-private theorem source_12800 : moments 1048575 3402 12800=(37765198, 272151681300, 285371388272549403, 2482066043571339104850) := by
+private theorem block_source_12288 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (12288+d))=(1945856, 24407844608, 25593451963193600, 321076035539596275200) := by decide +kernel
+private theorem source_12800 : moments 1048575 3800 12800=(41426400, 302170910900, 316848788771634800, 2767255656026752093850) := by
   calc
-    _ = moments 1048575 3402 12288 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (12288+d) := madd _ _ 12288 512
+    _ = moments 1048575 3800 12288 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (12288+d) := madd _ _ 12288 512
     _ = _ := by rw [source_12288,block_source_12288]; rfl
-private theorem block_source_12800 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (12800+d))=(1742080, 22743725312, 23848498806187776, 311393979163636372224) := by decide +kernel
-private theorem source_13312 : moments 1048575 3402 13312=(39507278, 294895406612, 309219887078737179, 2793460022734975477074) := by
+private theorem block_source_12800 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (12800+d))=(1945856, 25404122880, 26638124452256000, 347818604556986150400) := by decide +kernel
+private theorem source_13312 : moments 1048575 3800 13312=(43372256, 327575033780, 343486913223890800, 3115074260583738244250) := by
   calc
-    _ = moments 1048575 3402 12800 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (12800+d) := madd _ _ 12800 512
+    _ = moments 1048575 3800 12800 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (12800+d) := madd _ _ 12800 512
     _ = _ := by rw [source_12800,block_source_12800]; rfl
-private theorem block_source_13312 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (13312+d))=(1742080, 23635670272, 24783769992619776, 336293702305601262336) := by decide +kernel
-private theorem source_13824 : moments 1048575 3402 13824=(41249358, 318531076884, 334003657071356955, 3129753725040576739410) := by
+private theorem block_source_13312 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (13312+d))=(1945856, 26400401152, 27682796941318400, 375630918203175923200) := by decide +kernel
+private theorem source_13824 : moments 1048575 3800 13824=(45318112, 353975434932, 371169710165209200, 3490705178786914167450) := by
   calc
-    _ = moments 1048575 3402 13312 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (13312+d) := madd _ _ 13312 512
+    _ = moments 1048575 3800 13312 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (13312+d) := madd _ _ 13312 512
     _ = _ := by rw [source_13312,block_source_13312]; rfl
-private theorem block_source_13824 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (13824+d))=(1742080, 24527615232, 25719041179051776, 362151143142472520448) := by decide +kernel
-private theorem source_14336 : moments 1048575 3402 14336=(42991438, 343058692116, 359722698250408731, 3491904868183049259858) := by
+private theorem block_source_13824 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (13824+d))=(1945856, 27396679424, 28727469430380800, 404512976478165593600) := by decide +kernel
+private theorem source_14336 : moments 1048575 3800 14336=(47263968, 381372114356, 399897179595590000, 3895218155265079761050) := by
   calc
-    _ = moments 1048575 3402 13824 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (13824+d) := madd _ _ 13824 512
+    _ = moments 1048575 3800 13824 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (13824+d) := madd _ _ 13824 512
     _ = _ := by rw [source_13824,block_source_13824]; rfl
-private theorem block_source_14336 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (14336+d))=(1742080, 25419560192, 26654312365483776, 388966301674250146560) := by decide +kernel
-private theorem source_14848 : moments 1048575 3402 14848=(44733518, 368478252308, 386377010615892507, 3880871169857299406418) := by
+private theorem block_source_14336 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (14336+d))=(1945856, 28392957696, 29772141919443200, 434464779381955161600) := by decide +kernel
+private theorem source_14848 : moments 1048575 3800 14848=(49209824, 409765072052, 429669321515033200, 4329682934647034922650) := by
   calc
-    _ = moments 1048575 3402 14336 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (14336+d) := madd _ _ 14336 512
+    _ = moments 1048575 3800 14336 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (14336+d) := madd _ _ 14336 512
     _ = _ := by rw [source_14336,block_source_14336]; rfl
-private theorem block_source_14848 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (14848+d))=(1742080, 26311505152, 27589583551915776, 416739177900934140672) := by decide +kernel
-private theorem source_15360 : moments 1048575 3402 15360=(46475598, 394789757460, 413966594167808283, 4297610347758233547090) := by
+private theorem block_source_14848 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (14848+d))=(1945856, 29389235968, 30816814408505600, 465486326914544627200) := by decide +kernel
+private theorem source_15360 : moments 1048575 3800 15360=(51155680, 439154308020, 460486135923538800, 4795169261561579549850) := by
   calc
-    _ = moments 1048575 3402 14848 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (14848+d) := madd _ _ 14848 512
+    _ = moments 1048575 3800 14848 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (14848+d) := madd _ _ 14848 512
     _ = _ := by rw [source_14848,block_source_14848]; rfl
-private theorem block_source_15360 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (15360+d))=(1742080, 27203450112, 28524854738347776, 445469771822524502784) := by decide +kernel
-private theorem source_15872 : moments 1048575 3402 15872=(48217678, 421993207572, 442491448906156059, 4743080119580758049874) := by
+private theorem block_source_15360 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (15360+d))=(1945856, 30385514240, 31861486897568000, 497577619075933990400) := by decide +kernel
+private theorem source_15872 : moments 1048575 3800 15872=(53101536, 469539822260, 492347622821106800, 5292746880637513540250) := by
   calc
-    _ = moments 1048575 3402 15360 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (15360+d) := madd _ _ 15360 512
+    _ = moments 1048575 3800 15360 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (15360+d) := madd _ _ 15360 512
     _ = _ := by rw [source_15360,block_source_15360]; rfl
-private theorem block_source_15872 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (15872+d))=(1742080, 28095395072, 29460125924779776, 475158083439021232896) := by decide +kernel
-private theorem source_16384 : moments 1048575 3402 16384=(49959758, 450088602644, 471951574830935835, 5218238203019779282770) := by
+private theorem block_source_15872 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (15872+d))=(1945856, 31381792512, 32906159386630400, 530738655866123251200) := by decide +kernel
+private theorem source_16384 : moments 1048575 3800 16384=(55047392, 500921614772, 525253782207737200, 5823485536503636791450) := by
   calc
-    _ = moments 1048575 3402 15872 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (15872+d) := madd _ _ 15872 512
+    _ = moments 1048575 3800 15872 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (15872+d) := madd _ _ 15872 512
     _ = _ := by rw [source_15872,block_source_15872]; rfl
-private theorem block_source_16384 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (16384+d))=(1742080, 28987340032, 30395397111211776, 505804112750424331008) := by decide +kernel
-private theorem source_16896 : moments 1048575 3402 16896=(51701838, 479075942676, 502346971942147611, 5724042315770203613778) := by
+private theorem block_source_16384 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (16384+d))=(1945856, 32378070784, 33950831875692800, 564969437285112409600) := by decide +kernel
+private theorem source_16896 : moments 1048575 3800 16896=(56993248, 533299685556, 559204614083430000, 6388454973788749201050) := by
   calc
-    _ = moments 1048575 3402 16384 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (16384+d) := madd _ _ 16384 512
+    _ = moments 1048575 3800 16384 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (16384+d) := madd _ _ 16384 512
     _ = _ := by rw [source_16384,block_source_16384]; rfl
-private theorem block_source_16896 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (16896+d))=(1742080, 29879284992, 31330668297643776, 537407859756733797120) := by decide +kernel
-private theorem source_17408 : moments 1048575 3402 17408=(53443918, 508955227668, 533677640239791387, 6261450175526937410898) := by
+private theorem block_source_16896 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (16896+d))=(1945856, 33374349056, 34995504364755200, 600269963332901465600) := by decide +kernel
+private theorem source_17408 : moments 1048575 3800 17408=(58939104, 566674034612, 594200118448185200, 6988724937121650666650) := by
   calc
-    _ = moments 1048575 3402 16896 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (16896+d) := madd _ _ 16896 512
+    _ = moments 1048575 3800 16896 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (16896+d) := madd _ _ 16896 512
     _ = _ := by rw [source_16896,block_source_16896]; rfl
-private theorem block_source_17408 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (17408+d))=(1742080, 30771229952, 32265939484075776, 569969324457949631232) := by decide +kernel
-private theorem source_17920 : moments 1048575 3402 17920=(55185998, 539726457620, 565943579723867163, 6831419499984887042130) := by
+private theorem block_source_17408 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (17408+d))=(1945856, 34370627328, 36040176853817600, 636640234009490419200) := by decide +kernel
+private theorem source_17920 : moments 1048575 3800 17920=(60884960, 601044661940, 630240295302002800, 7625365171131141085850) := by
   calc
-    _ = moments 1048575 3402 17408 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (17408+d) := madd _ _ 17408 512
+    _ = moments 1048575 3800 17408 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (17408+d) := madd _ _ 17408 512
     _ = _ := by rw [source_17408,block_source_17408]; rfl
-private theorem block_source_17920 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (17920+d))=(1742080, 31663174912, 33201210670507776, 603488506854071833344) := by decide +kernel
-private theorem source_18432 : moments 1048575 3402 18432=(56928078, 571389632532, 599144790394374939, 7434908006838958875474) := by
+private theorem block_source_17920 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (17920+d))=(1945856, 35366905600, 37084849342880000, 674080249314879270400) := by decide +kernel
+private theorem source_18432 : moments 1048575 3800 18432=(62830816, 636411567540, 667325144644882800, 8299445420446020356250) := by
   calc
-    _ = moments 1048575 3402 17920 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (17920+d) := madd _ _ 17920 512
+    _ = moments 1048575 3800 17920 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (17920+d) := madd _ _ 17920 512
     _ = _ := by rw [source_17920,block_source_17920]; rfl
-private theorem block_source_18432 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (18432+d))=(1742080, 32555119872, 34136481856939776, 637965406945100403456) := by decide +kernel
-private theorem source_18944 : moments 1048575 3402 18944=(58670158, 603944752404, 633281272251314715, 8072873413784059278930) := by
+private theorem block_source_18432 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (18432+d))=(1945856, 36363183872, 38129521831942400, 712590009249068019200) := by decide +kernel
+private theorem source_18944 : moments 1048575 3800 18944=(64776672, 672774751412, 705454666476825200, 9012035429695088375450) := by
   calc
-    _ = moments 1048575 3402 18432 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (18432+d) := madd _ _ 18432 512
+    _ = moments 1048575 3800 18432 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (18432+d) := madd _ _ 18432 512
     _ = _ := by rw [source_18432,block_source_18432]; rfl
-private theorem block_source_18944 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (18944+d))=(1742080, 33447064832, 35071753043371776, 673400024731035341568) := by decide +kernel
-private theorem source_19456 : moments 1048575 3402 19456=(60412238, 637391817236, 668353025294686491, 8746273438515094620498) := by
+private theorem block_source_18944 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (18944+d))=(1945856, 37359462144, 39174194321004800, 752169513812056665600) := by decide +kernel
+private theorem source_19456 : moments 1048575 3800 19456=(66722528, 710134213556, 744628860797830000, 9764204943507145041050) := by
   calc
-    _ = moments 1048575 3402 18944 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (18944+d) := madd _ _ 18944 512
+    _ = moments 1048575 3800 18944 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (18944+d) := madd _ _ 18944 512
     _ = _ := by rw [source_18944,block_source_18944]; rfl
-private theorem block_source_19456 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (19456+d))=(1742080, 34339009792, 36007024229803776, 709792360211876647680) := by decide +kernel
-private theorem source_19968 : moments 1048575 3402 19968=(62154318, 671730827028, 704360049524490267, 9456065798726971268178) := by
+private theorem block_source_19456 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (19456+d))=(1945856, 38355740416, 40218866810067200, 792818763003845209600) := by decide +kernel
+private theorem source_19968 : moments 1048575 3800 19968=(68668384, 748489953972, 784847727607897200, 10557023706510990250650) := by
   calc
-    _ = moments 1048575 3402 19456 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (19456+d) := madd _ _ 19456 512
+    _ = moments 1048575 3800 19456 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (19456+d) := madd _ _ 19456 512
     _ = _ := by rw [source_19456,block_source_19456]; rfl
-private theorem block_source_19968 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (19968+d))=(1742080, 35230954752, 36942295416235776, 747142413387624321792) := by decide +kernel
-private theorem source_20480 : moments 1048575 3402 20480=(63896398, 706961781780, 741302344940726043, 10203208212114595589970) := by
+private theorem block_source_19968 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (19968+d))=(1945856, 39352018688, 41263539299129600, 834537756824433651200) := by decide +kernel
+private theorem source_20480 : moments 1048575 3800 20480=(70614240, 787841972660, 826111266907026800, 11391561463335423901850) := by
   calc
-    _ = moments 1048575 3402 19968 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (19968+d) := madd _ _ 19968 512
+    _ = moments 1048575 3800 19968 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (19968+d) := madd _ _ 19968 512
     _ = _ := by rw [source_19968,block_source_19968]; rfl
-private theorem block_source_20480 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (20480+d))=(1742080, 36122899712, 37877566602667776, 785450184258278363904) := by decide +kernel
-private theorem source_20992 : moments 1048575 3402 20992=(65638478, 743084681492, 779179911543393819, 10988658396372873953874) := by
+private theorem block_source_20480 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (20480+d))=(1945856, 40348296960, 42308211788192000, 877326495273821990400) := by decide +kernel
+private theorem source_20992 : moments 1048575 3800 20992=(72560096, 828190269620, 868419478695218800, 12268887958609245892250) := by
   calc
-    _ = moments 1048575 3402 20480 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (20480+d) := madd _ _ 20480 512
+    _ = moments 1048575 3800 20480 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (20480+d) := madd _ _ 20480 512
     _ = _ := by rw [source_20480,block_source_20480]; rfl
-private theorem block_source_20992 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (20992+d))=(1742080, 37014844672, 38812837789099776, 824715672823838774016) := by decide +kernel
-private theorem source_21504 : moments 1048575 3402 21504=(67380558, 780099526164, 817992749332493595, 11813374069196712727890) := by
+private theorem block_source_20992 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (20992+d))=(1945856, 41344575232, 43352884277254400, 921184978352010227200) := by decide +kernel
+private theorem source_21504 : moments 1048575 3800 21504=(74505952, 869534844852, 911772362972473200, 13190072936961256119450) := by
   calc
-    _ = moments 1048575 3402 20992 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (20992+d) := madd _ _ 20992 512
+    _ = moments 1048575 3800 20992 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (20992+d) := madd _ _ 20992 512
     _ = _ := by rw [source_20992,block_source_20992]; rfl
-private theorem block_source_21504 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (21504+d))=(1742080, 37906789632, 39748108975531776, 864938879084305552128) := by decide +kernel
-private theorem source_22016 : moments 1048575 3402 22016=(69122638, 818006315796, 857740858308025371, 12678312948281018280018) := by
+private theorem block_source_21504 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (21504+d))=(1945856, 42340853504, 44397556766316800, 966113206058998361600) := by decide +kernel
+private theorem source_22016 : moments 1048575 3800 22016=(76451808, 911875698356, 956169919738790000, 14156186143020254481050) := by
   calc
-    _ = moments 1048575 3402 21504 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (21504+d) := madd _ _ 21504 512
+    _ = moments 1048575 3800 21504 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (21504+d) := madd _ _ 21504 512
     _ = _ := by rw [source_21504,block_source_21504]; rfl
-private theorem block_source_22016 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (22016+d))=(1742080, 38798734592, 40683380161963776, 906119803039678698240) := by decide +kernel
-private theorem source_22528 : moments 1048575 3402 22528=(70864718, 856805050388, 898424238469989147, 13584432751320696978258) := by
+private theorem block_source_22016 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (22016+d))=(1945856, 43337131776, 45442229255379200, 1012111178394786393600) := by decide +kernel
+private theorem source_22528 : moments 1048575 3800 22528=(78397664, 955212830132, 1001612148994169200, 15168297321415040874650) := by
   calc
-    _ = moments 1048575 3402 22016 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (22016+d) := madd _ _ 22016 512
+    _ = moments 1048575 3800 22016 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (22016+d) := madd _ _ 22016 512
     _ = _ := by rw [source_22016,block_source_22016]; rfl
-private theorem block_source_22528 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (22528+d))=(1742080, 39690679552, 41618651348395776, 948258444689958212352) := by decide +kernel
-private theorem source_23040 : moments 1048575 3402 23040=(72606798, 896495729940, 940042889818384923, 14532691196010655190610) := by
+private theorem block_source_22528 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (22528+d))=(1945856, 44333410048, 46486901744441600, 1059178895359374323200) := by decide +kernel
+private theorem source_23040 : moments 1048575 3800 23040=(80343520, 999546240180, 1048099050738610800, 16227476216774415197850) := by
   calc
-    _ = moments 1048575 3402 22528 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (22528+d) := madd _ _ 22528 512
+    _ = moments 1048575 3800 22528 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (22528+d) := madd _ _ 22528 512
     _ = _ := by rw [source_22528,block_source_22528]; rfl
-private theorem block_source_23040 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (23040+d))=(1742080, 40582624512, 42553922534827776, 991354804035144094464) := by decide +kernel
-private theorem source_23552 : moments 1048575 3402 23552=(74348878, 937078354452, 982596812353212699, 15524046000045799285074) := by
+private theorem block_source_23040 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (23040+d))=(1945856, 45329688320, 47531574233504000, 1107316356952762150400) := by decide +kernel
+private theorem source_23552 : moments 1048575 3800 23552=(82289376, 1044875928500, 1095630624972114800, 17334792573727177348250) := by
   calc
-    _ = moments 1048575 3402 23040 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (23040+d) := madd _ _ 23040 512
+    _ = moments 1048575 3800 23040 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (23040+d) := madd _ _ 23040 512
     _ = _ := by rw [source_23040,block_source_23040]; rfl
-private theorem block_source_23552 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (23552+d))=(1742080, 41474569472, 43489193721259776, 1035408881075236344576) := by decide +kernel
-private theorem source_24064 : moments 1048575 3402 24064=(76090958, 978552923924, 1026086006074472475, 16559454881121035629650) := by
+private theorem block_source_23552 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (23552+d))=(1945856, 46325966592, 48576246722566400, 1156523563174949875200) := by decide +kernel
+private theorem source_24064 : moments 1048575 3800 24064=(84235232, 1091201895092, 1144206871694681200, 18491316136902127223450) := by
   calc
-    _ = moments 1048575 3402 23552 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (23552+d) := madd _ _ 23552 512
+    _ = moments 1048575 3800 23552 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (23552+d) := madd _ _ 23552 512
     _ = _ := by rw [source_23552,block_source_23552]; rfl
-private theorem block_source_24064 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (24064+d))=(1742080, 42366514432, 44424464907691776, 1080420675810234962688) := by decide +kernel
-private theorem source_24576 : moments 1048575 3402 24576=(77833038, 1020919438356, 1070510470982164251, 17639875556931270592338) := by
+private theorem block_source_24064 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (24064+d))=(1945856, 47322244864, 49620919211628800, 1206800514025937497600) := by decide +kernel
+private theorem source_24576 : moments 1048575 3800 24576=(86181088, 1138524139956, 1193827790906310000, 19698116650928064721050) := by
   calc
-    _ = moments 1048575 3402 24064 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (24064+d) := madd _ _ 24064 512
+    _ = moments 1048575 3800 24064 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (24064+d) := madd _ _ 24064 512
     _ = _ := by rw [source_24064,block_source_24064]; rfl
-private theorem block_source_24576 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (24576+d))=(1742080, 43258459392, 45359736094123776, 1126390188240139948800) := by decide +kernel
-private theorem source_25088 : moments 1048575 3402 25088=(79575118, 1064177897748, 1115870207076288027, 18766265745171410541138) := by
+private theorem block_source_24576 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (24576+d))=(1945856, 48318523136, 50665591700691200, 1258147209505725017600) := by decide +kernel
+private theorem source_25088 : moments 1048575 3800 25088=(88126944, 1186842663092, 1244493382607001200, 20956263860433789738650) := by
   calc
-    _ = moments 1048575 3402 24576 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (24576+d) := madd _ _ 24576 512
+    _ = moments 1048575 3800 24576 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (24576+d) := madd _ _ 24576 512
     _ = _ := by rw [source_24576,block_source_24576]; rfl
-private theorem block_source_25088 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (25088+d))=(1742080, 44150404352, 46295007280555776, 1173317418364951302912) := by decide +kernel
-private theorem source_25600 : moments 1048575 3402 25600=(81317198, 1108328302100, 1162165214356843803, 19939583163536361844050) := by
+private theorem block_source_25088 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (25088+d))=(1945856, 49314801408, 51710264189753600, 1310563649614312435200) := by decide +kernel
+private theorem source_25600 : moments 1048575 3800 25600=(90072800, 1236157464500, 1296203646796754800, 22266827510048102173850) := by
   calc
-    _ = moments 1048575 3402 25088 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (25088+d) := madd _ _ 25088 512
+    _ = moments 1048575 3800 25088 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (25088+d) := madd _ _ 25088 512
     _ = _ := by rw [source_25088,block_source_25088]; rfl
-private theorem block_source_25600 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (25600+d))=(1742080, 45042349312, 47230278466987776, 1221202366184669025024) := by decide +kernel
-private theorem source_26112 : moments 1048575 3402 26112=(83059278, 1153370651412, 1209395492823831579, 21160785529721030869074) := by
+private theorem block_source_25600 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (25600+d))=(1945856, 50311079680, 52754936678816000, 1364049834351699750400) := by decide +kernel
+private theorem source_26112 : moments 1048575 3800 26112=(92018656, 1286468544180, 1348958583475570800, 23630877344399801924250) := by
   calc
-    _ = moments 1048575 3402 25600 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (25600+d) := madd _ _ 25600 512
+    _ = moments 1048575 3800 25600 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (25600+d) := madd _ _ 25600 512
     _ = _ := by rw [source_25600,block_source_25600]; rfl
-private theorem block_source_26112 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (26112+d))=(1742080, 45934294272, 48165549653419776, 1270045031699293115136) := by decide +kernel
-private theorem source_26624 : moments 1048575 3402 26624=(84801358, 1199304945684, 1257561042477251355, 22430830561420323984210) := by
+private theorem block_source_26112 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (26112+d))=(1945856, 51307357952, 53799609167878400, 1418605763717886963200) := by decide +kernel
+private theorem source_26624 : moments 1048575 3800 26624=(93964512, 1337775902132, 1402758192643449200, 25049483108117688887450) := by
   calc
-    _ = moments 1048575 3402 26112 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (26112+d) := madd _ _ 26112 512
+    _ = moments 1048575 3800 26112 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (26112+d) := madd _ _ 26112 512
     _ = _ := by rw [source_26112,block_source_26112]; rfl
-private theorem block_source_26624 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (26624+d))=(1742080, 46826239232, 49100820839851776, 1319845414908823573248) := by decide +kernel
-private theorem source_27136 : moments 1048575 3402 27136=(86543438, 1246131184916, 1306661863317103131, 23750675976329147557458) := by
+private theorem block_source_26624 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (26624+d))=(1945856, 52303636224, 54844281656940800, 1474231437712874073600) := by decide +kernel
+private theorem source_27136 : moments 1048575 3800 27136=(95910368, 1390079538356, 1457602474300390000, 26523714545830562961050) := by
   calc
-    _ = moments 1048575 3402 26624 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (26624+d) := madd _ _ 26624 512
+    _ = moments 1048575 3800 26624 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (26624+d) := madd _ _ 26624 512
     _ = _ := by rw [source_26624,block_source_26624]; rfl
-private theorem block_source_27136 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (27136+d))=(1742080, 47718184192, 50036092026283776, 1370603515813260399360) := by decide +kernel
-private theorem source_27648 : moments 1048575 3402 27648=(88285518, 1293849369108, 1356697955343386907, 25121279492142407956818) := by
+private theorem block_source_27136 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (27136+d))=(1945856, 53299914496, 55888954146003200, 1530926856336661081600) := by decide +kernel
+private theorem source_27648 : moments 1048575 3800 27648=(97856224, 1443379452852, 1513491428446393200, 28054641402167224042650) := by
   calc
-    _ = moments 1048575 3402 27136 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (27136+d) := madd _ _ 27136 512
+    _ = moments 1048575 3800 27136 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (27136+d) := madd _ _ 27136 512
     _ = _ := by rw [source_27136,block_source_27136]; rfl
-private theorem block_source_27648 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (27648+d))=(1742080, 48610129152, 50971363212715776, 1422319334412603593472) := by decide +kernel
-private theorem source_28160 : moments 1048575 3402 28160=(90027598, 1342459498260, 1407669318556102683, 26543598826555011550290) := by
+private theorem block_source_27648 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (27648+d))=(1945856, 54296192768, 56933626635065600, 1588692019589247987200) := by decide +kernel
+private theorem source_28160 : moments 1048575 3800 28160=(99802080, 1497675645620, 1570425055081458800, 29643333421756472029850) := by
   calc
-    _ = moments 1048575 3402 27648 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (27648+d) := madd _ _ 27648 512
+    _ = moments 1048575 3800 27648 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (27648+d) := madd _ _ 27648 512
     _ = _ := by rw [source_27648,block_source_27648]; rfl
-private theorem block_source_28160 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (28160+d))=(1742080, 49502074112, 51906634399147776, 1474992870706853155584) := by decide +kernel
-private theorem source_28672 : moments 1048575 3402 28672=(91769678, 1391961572372, 1459575952955250459, 28018591697261864705874) := by
+private theorem block_source_28160 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (28160+d))=(1945856, 55292471040, 57978299124128000, 1647526927470634790400) := by decide +kernel
+private theorem source_28672 : moments 1048575 3800 28672=(101747936, 1552968116660, 1628403354205586800, 31290860349227106820250) := by
   calc
-    _ = moments 1048575 3402 28160 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (28160+d) := madd _ _ 28160 512
+    _ = moments 1048575 3800 28160 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (28160+d) := madd _ _ 28160 512
     _ = _ := by rw [source_28160,block_source_28160]; rfl
-private theorem block_source_28672 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (28672+d))=(1742080, 50394019072, 52841905585579776, 1528624124696009085696) := by decide +kernel
-private theorem source_29184 : moments 1048575 3402 29184=(93511758, 1442355591444, 1512417858540830235, 29547215821957873791570) := by
+private theorem block_source_28672 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (28672+d))=(1945856, 56288749312, 59022971613190400, 1707431579980821491200) := by decide +kernel
+private theorem source_29184 : moments 1048575 3800 29184=(103693792, 1609256865972, 1687426325818777200, 32998291929207928311450) := by
   calc
-    _ = moments 1048575 3402 28672 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (28672+d) := madd _ _ 28672 512
+    _ = moments 1048575 3800 28672 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (28672+d) := madd _ _ 28672 512
     _ = _ := by rw [source_28672,block_source_28672]; rfl
-private theorem block_source_29184 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (29184+d))=(1742080, 51285964032, 53777176772011776, 1583213096380071383808) := by decide +kernel
-private theorem source_29696 : moments 1048575 3402 29696=(95253838, 1493641555476, 1566195035312842011, 31130428918337945175378) := by
+private theorem block_source_29184 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (29184+d))=(1945856, 57285027584, 60067644102252800, 1768405977119808089600) := by decide +kernel
+private theorem source_29696 : moments 1048575 3800 29696=(105639648, 1666541893556, 1747493969921030000, 34766697906327736401050) := by
   calc
-    _ = moments 1048575 3402 29184 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (29184+d) := madd _ _ 29184 512
+    _ = moments 1048575 3800 29184 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (29184+d) := madd _ _ 29184 512
     _ = _ := by rw [source_29184,block_source_29184]; rfl
-private theorem block_source_29696 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (29696+d))=(1742080, 52177908992, 54712447958443776, 1638759785759040049920) := by decide +kernel
-private theorem source_30208 : moments 1048575 3402 30208=(96995918, 1545819464468, 1620907483271285787, 32769188704096985225298) := by
+private theorem block_source_29696 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (29696+d))=(1945856, 58281305856, 61112316591315200, 1830450118887594585600) := by decide +kernel
+private theorem source_30208 : moments 1048575 3800 30208=(107585504, 1724823199412, 1808606286512345200, 36597148025215330986650) := by
   calc
-    _ = moments 1048575 3402 29696 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (29696+d) := madd _ _ 29696 512
+    _ = moments 1048575 3800 29696 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (29696+d) := madd _ _ 29696 512
     _ = _ := by rw [source_29696,block_source_29696]; rfl
-private theorem block_source_30208 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (30208+d))=(1742080, 53069853952, 55647719144875776, 1695264192832915084032) := by decide +kernel
-private theorem source_30720 : moments 1048575 3402 30720=(98737998, 1598889318420, 1676555202416161563, 34464452896929900309330) := by
+private theorem block_source_30208 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (30208+d))=(1945856, 59277584128, 62156989080377600, 1893564005284180979200) := by decide +kernel
+private theorem source_30720 : moments 1048575 3800 30720=(109531360, 1784100783540, 1870763275592722800, 38490712030499511965850) := by
   calc
-    _ = moments 1048575 3402 30208 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (30208+d) := madd _ _ 30208 512
+    _ = moments 1048575 3800 30208 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (30208+d) := madd _ _ 30208 512
     _ = _ := by rw [source_30208,block_source_30208]; rfl
-private theorem block_source_30720 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (30720+d))=(1742080, 53961798912, 56582990331307776, 1752726317601696486144) := by decide +kernel
-private theorem source_31232 : moments 1048575 3402 31232=(100480078, 1652851117332, 1733138192747469339, 36217179214531596795474) := by
+private theorem block_source_30720 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (30720+d))=(1945856, 60273862400, 63201661569440000, 1957747636309567270400) := by decide +kernel
+private theorem source_31232 : moments 1048575 3800 31232=(111477216, 1844374645940, 1933964937162162800, 40448459666809079236250) := by
   calc
-    _ = moments 1048575 3402 30720 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (30720+d) := madd _ _ 30720 512
+    _ = moments 1048575 3800 30720 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (30720+d) := madd _ _ 30720 512
     _ = _ := by rw [source_30720,block_source_30720]; rfl
-private theorem block_source_31232 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (31232+d))=(1742080, 54853743872, 57518261517739776, 1811146160065384256256) := by decide +kernel
-private theorem source_31744 : moments 1048575 3402 31744=(102222158, 1707704861204, 1790656454265209115, 38028325374596981051730) := by
+private theorem block_source_31232 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (31232+d))=(1945856, 61270140672, 64246334058502400, 2023001011963753459200) := by decide +kernel
+private theorem source_31744 : moments 1048575 3800 31744=(113423072, 1905644786612, 1998211271220665200, 42471460678772832695450) := by
   calc
-    _ = moments 1048575 3402 31232 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (31232+d) := madd _ _ 31232 512
+    _ = moments 1048575 3800 31232 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (31232+d) := madd _ _ 31232 512
     _ = _ := by rw [source_31232,block_source_31232]; rfl
-private theorem block_source_31744 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (31744+d))=(1742080, 55745688832, 58453532704171776, 1870523720223978394368) := by decide +kernel
-private theorem source_32256 : moments 1048575 3402 32256=(103964238, 1763450550036, 1849109986969380891, 39898849094820959446098) := by
+private theorem block_source_31744 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (31744+d))=(1945856, 62266418944, 65291006547564800, 2089324132246739545600) := by decide +kernel
+private theorem source_32256 : moments 1048575 3800 32256=(115368928, 1967911205556, 2063502277768230000, 44560784811019572241050) := by
   calc
-    _ = moments 1048575 3402 31744 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (31744+d) := madd _ _ 31744 512
+    _ = moments 1048575 3800 31744 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (31744+d) := madd _ _ 31744 512
     _ = _ := by rw [source_31744,block_source_31744]; rfl
-private theorem block_source_32256 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (32256+d))=(1742080, 56637633792, 59388803890603776, 1930858998077478900480) := by decide +kernel
-private theorem source_32768 : moments 1048575 3402 32768=(105706318, 1820088183828, 1908498790859984667, 41829708092898438346578) := by
+private theorem block_source_32256 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (32256+d))=(1945856, 63262697216, 66335679036627200, 2156716997158525529600) := by decide +kernel
+private theorem source_32768 : moments 1048575 3800 32768=(117314784, 2031173902772, 2129837956804857200, 46717501808178097770650) := by
   calc
-    _ = moments 1048575 3402 32256 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (32256+d) := madd _ _ 32256 512
+    _ = moments 1048575 3800 32256 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (32256+d) := madd _ _ 32256 512
     _ = _ := by rw [source_32256,block_source_32256]; rfl
-private theorem block_source_32768 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (32768+d))=(1742080, 57529578752, 60324075077035776, 1992151993625885774592) := by decide +kernel
-private theorem source_33280 : moments 1048575 3402 33280=(107448398, 1877617762580, 1968822865937020443, 43821860086524324121170) := by
+private theorem block_source_32768 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (32768+d))=(1945856, 64258975488, 67380351525689600, 2225179606699111411200) := by decide +kernel
+private theorem source_33280 : moments 1048575 3800 33280=(119260640, 2095432878260, 2197218308330546800, 48942681414877209181850) := by
   calc
-    _ = moments 1048575 3402 32768 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (32768+d) := madd _ _ 32768 512
+    _ = moments 1048575 3800 32768 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (32768+d) := madd _ _ 32768 512
     _ = _ := by rw [source_32768,block_source_32768]; rfl
-private theorem block_source_33280 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (33280+d))=(1742080, 58421523712, 61259346263467776, 2054402706869199016704) := by decide +kernel
-private theorem source_33792 : moments 1048575 3402 33792=(109190478, 1936039286292, 2030082212200488219, 45876262793393523137874) := by
+private theorem block_source_33280 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (33280+d))=(1945856, 65255253760, 68425024014752000, 2294711960868497190400) := by decide +kernel
+private theorem source_33792 : moments 1048575 3800 33792=(121206496, 2160688132020, 2265643332345298800, 51237393375745706372250) := by
   calc
-    _ = moments 1048575 3402 33280 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (33280+d) := madd _ _ 33280 512
+    _ = moments 1048575 3800 33280 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (33280+d) := madd _ _ 33280 512
     _ = _ := by rw [source_33280,block_source_33280]; rfl
-private theorem block_source_33792 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (33792+d))=(1742080, 59313468672, 62194617449899776, 2117611137807418626816) := by decide +kernel
-private theorem source_34304 : moments 1048575 3402 34304=(110932558, 1995352754964, 2092276829650387995, 47993873931200941764690) := by
+private theorem block_source_33792 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (33792+d))=(1945856, 66251532032, 69469696503814400, 2365314059666682867200) := by decide +kernel
+private theorem source_34304 : moments 1048575 3800 34304=(123152352, 2226939664052, 2335113028849113200, 53602707435412389239450) := by
   calc
-    _ = moments 1048575 3402 33792 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (33792+d) := madd _ _ 33792 512
+    _ = moments 1048575 3800 33792 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (33792+d) := madd _ _ 33792 512
     _ = _ := by rw [source_33792,block_source_33792]; rfl
-private theorem block_source_34304 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (34304+d))=(1742080, 60205413632, 63129888636331776, 2181777286440544604928) := by decide +kernel
-private theorem source_34816 : moments 1048575 3402 34816=(112674638, 2055558168596, 2155406718286719771, 50175651217641486369618) := by
+private theorem block_source_34304 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (34304+d))=(1945856, 67247810304, 70514368992876800, 2436985903093668441600) := by decide +kernel
+private theorem source_34816 : moments 1048575 3800 34816=(125098208, 2294187474356, 2405627397841990000, 56039693338506057681050) := by
   calc
-    _ = moments 1048575 3402 34304 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (34304+d) := madd _ _ 34304 512
+    _ = moments 1048575 3800 34304 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (34304+d) := madd _ _ 34304 512
     _ = _ := by rw [source_34304,block_source_34304]; rfl
-private theorem block_source_34816 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (34816+d))=(1742080, 61097358592, 64065159822763776, 2246901152768576951040) := by decide +kernel
-private theorem source_35328 : moments 1048575 3402 35328=(114416718, 2116655527188, 2219471878109483547, 52422552370410063320658) := by
+private theorem block_source_34816 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (34816+d))=(1945856, 68244088576, 71559041481939200, 2509727491149453913600) := by decide +kernel
+private theorem source_35328 : moments 1048575 3800 35328=(127044064, 2362431562932, 2477186439323929200, 58549420829655511594650) := by
   calc
-    _ = moments 1048575 3402 34816 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (34816+d) := madd _ _ 34816 512
+    _ = moments 1048575 3800 34816 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (34816+d) := madd _ _ 34816 512
     _ = _ := by rw [source_34816,block_source_34816]; rfl
-private theorem block_source_35328 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (35328+d))=(1742080, 61989303552, 65000431009195776, 2312982736791515665152) := by decide +kernel
-private theorem source_35840 : moments 1048575 3402 35840=(116158798, 2178644830740, 2284472309118679323, 54735535107201578985810) := by
+private theorem block_source_35328 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (35328+d))=(1945856, 69240366848, 72603713971001600, 2583538823834039283200) := by decide +kernel
+private theorem source_35840 : moments 1048575 3800 35840=(128989920, 2431671929780, 2549790153294930800, 61132959653489550877850) := by
   calc
-    _ = moments 1048575 3402 35328 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (35328+d) := madd _ _ 35328 512
+    _ = moments 1048575 3800 35328 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (35328+d) := madd _ _ 35328 512
     _ = _ := by rw [source_35328,block_source_35328]; rfl
-private theorem block_source_35840 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (35840+d))=(1742080, 62881248512, 65935702195627776, 2380022038509360747264) := by decide +kernel
-private theorem source_36352 : moments 1048575 3402 36352=(117900878, 2241526079252, 2350408011314307099, 57115557145710939733074) := by
+private theorem block_source_35840 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (35840+d))=(1945856, 70236645120, 73648386460064000, 2658419901147424550400) := by decide +kernel
+private theorem source_36352 : moments 1048575 3800 36352=(130935776, 2501908574900, 2623438539754994800, 63791379554636975428250) := by
   calc
-    _ = moments 1048575 3402 35840 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (35840+d) := madd _ _ 35840 512
+    _ = moments 1048575 3800 35840 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (35840+d) := madd _ _ 35840 512
     _ = _ := by rw [source_35840,block_source_35840]; rfl
-private theorem block_source_36352 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (36352+d))=(1742080, 63773193472, 66870973382059776, 2448019057922112197376) := by decide +kernel
-private theorem source_36864 : moments 1048575 3402 36864=(119642958, 2305299272724, 2417278984696366875, 59563576203633051930450) := by
+private theorem block_source_36352 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (36352+d))=(1945856, 71232923392, 74693058949126400, 2734370723089609715200) := by decide +kernel
+private theorem source_36864 : moments 1048575 3800 36864=(132881632, 2573141498292, 2698131598704121200, 66525750277726585143450) := by
   calc
-    _ = moments 1048575 3402 36352 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (36352+d) := madd _ _ 36352 512
+    _ = moments 1048575 3800 36352 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (36352+d) := madd _ _ 36352 512
     _ = _ := by rw [source_36352,block_source_36352]; rfl
-private theorem block_source_36864 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (36864+d))=(1742080, 64665138432, 67806244568491776, 2516973795029770015488) := by decide +kernel
-private theorem source_37376 : moments 1048575 3402 37376=(121385038, 2369964411156, 2485085229264858651, 62080549998662821945938) := by
+private theorem block_source_36864 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (36864+d))=(1945856, 72229201664, 75737731438188800, 2811391289660594777600) := by decide +kernel
+private theorem source_37376 : moments 1048575 3800 37376=(134827488, 2645370699956, 2773869330142310000, 69337141567387179921050) := by
   calc
-    _ = moments 1048575 3402 36864 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (36864+d) := madd _ _ 36864 512
+    _ = moments 1048575 3800 36864 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (36864+d) := madd _ _ 36864 512
     _ = _ := by rw [source_36864,block_source_36864]; rfl
-private theorem block_source_37376 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (37376+d))=(1742080, 65557083392, 68741515754923776, 2586886249832334201600) := by decide +kernel
-private theorem source_37888 : moments 1048575 3402 37888=(123127118, 2435521494548, 2553826745019782427, 64667436248495156147538) := by
+private theorem block_source_37376 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (37376+d))=(1945856, 73225479936, 76782403927251200, 2889481600860379737600) := by decide +kernel
+private theorem source_37888 : moments 1048575 3800 37888=(136773344, 2718596179892, 2850651734069561200, 72226623168247559658650) := by
   calc
-    _ = moments 1048575 3402 37376 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (37376+d) := madd _ _ 37376 512
+    _ = moments 1048575 3800 37376 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (37376+d) := madd _ _ 37376 512
     _ = _ := by rw [source_37376,block_source_37376]; rfl
-private theorem block_source_37888 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (37888+d))=(1742080, 66449028352, 69676786941355776, 2657756422329804755712) := by decide +kernel
-private theorem source_38400 : moments 1048575 3402 38400=(124869198, 2501970522900, 2623503531961138203, 67325192670824960903250) := by
+private theorem block_source_37888 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (37888+d))=(1945856, 74221758208, 77827076416313600, 2968641656688964595200) := by decide +kernel
+private theorem source_38400 : moments 1048575 3800 38400=(138719200, 2792817938100, 2928478810485874800, 75195264824936524253850) := by
   calc
-    _ = moments 1048575 3402 37888 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (37888+d) := madd _ _ 37888 512
+    _ = moments 1048575 3800 37888 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (37888+d) := madd _ _ 37888 512
     _ = _ := by rw [source_37888,block_source_37888]; rfl
-private theorem block_source_38400 : (∑ d∈Finset.range 512, momentsAt 1048575 3402 (38400+d))=(1742080, 67340973312, 70612058127787776, 2729584312522181677824) := by decide +kernel
-private theorem source_38912 : moments 1048575 3402 38912=(126611278, 2569311496212, 2694115590088925979, 70054776983347142581074) := by
+private theorem block_source_38400 : (∑ d∈Finset.range 512, momentsAt 1048575 3800 (38400+d))=(1945856, 75218036480, 78871748905376000, 3048871457146349350400) := by decide +kernel
+private theorem source_38912 : moments 1048575 3800 38912=(140665056, 2868035974580, 3007350559391250800, 78244136282082873604250) := by
   calc
-    _ = moments 1048575 3402 38400 + ∑ d∈Finset.range 512, momentsAt 1048575 3402 (38400+d) := madd _ _ 38400 512
+    _ = moments 1048575 3800 38400 + ∑ d∈Finset.range 512, momentsAt 1048575 3800 (38400+d) := madd _ _ 38400 512
     _ = _ := by rw [source_38400,block_source_38400]; rfl
-private theorem block_source_38912 : (∑ d∈Finset.range 404, momentsAt 1048575 3402 (38912+d))=(1374610, 53765808134, 56377479926241042, 2205140161545257376294) := by decide +kernel
-theorem source_moments : moments 1048575 3402 39316=(127985888, 2623077304346, 2750493070015167021, 72259917144892399957368) := by
+private theorem block_source_38912 : (∑ d∈Finset.range 489, momentsAt 1048575 3800 (38912+d))=(1858445, 72769272420, 76304036297219600, 2987799676748085264600) := by decide +kernel
+theorem source_moments : moments 1048575 3800 39401=(142523501, 2940805247000, 3083654595688470400, 81231935958830958868850) := by
   calc
-    _ = moments 1048575 3402 38912 + ∑ d∈Finset.range 404, momentsAt 1048575 3402 (38912+d) := madd _ _ 38912 404
+    _ = moments 1048575 3800 38912 + ∑ d∈Finset.range 489, momentsAt 1048575 3800 (38912+d) := madd _ _ 38912 489
     _ = _ := by rw [source_38912,block_source_38912]; rfl
-private theorem block_cofactor_0 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (0+d))=(131328, 44739072, 46912250052864, 17990847895273344) := by decide +kernel
-private theorem cofactor_512 : moments 1048575 3401 512=(131328, 44739072, 46912250052864, 17990847895273344) := by
-  simpa [moments] using block_cofactor_0
-private theorem block_cofactor_512 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (512+d))=(393472, 313174528, 328386824110336, 270051191524982656) := by decide +kernel
-private theorem cofactor_1024 : moments 1048575 3401 1024=(524800, 357913600, 375299074163200, 288042039420256000) := by
+private theorem cofactor_0 : moments 1048575 3799 0=(0, 0, 0, 0) := rfl
+private theorem block_cofactor_0 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (0+d))=(131328, 44739072, 46912250052864, 17990847895273344) := by decide +kernel
+private theorem cofactor_512 : moments 1048575 3799 512=(131328, 44739072, 46912250052864, 17990847895273344) := by
   calc
-    _ = moments 1048575 3401 512 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (512+d) := madd _ _ 512 512
+    _ = moments 1048575 3799 0 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (0+d) := madd _ _ 0 512
+    _ = _ := by rw [cofactor_0,block_cofactor_0]; rfl
+private theorem block_cofactor_512 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (512+d))=(393472, 313174528, 328386824110336, 270051191524982656) := by decide +kernel
+private theorem cofactor_1024 : moments 1048575 3799 1024=(524800, 357913600, 375299074163200, 288042039420256000) := by
+  calc
+    _ = moments 1048575 3799 512 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (512+d) := madd _ _ 512 512
     _ = _ := by rw [cofactor_512,block_cofactor_512]; rfl
-private theorem block_cofactor_1024 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (1024+d))=(655616, 850045440, 891335972225280, 1170488216496078720) := by decide +kernel
-private theorem cofactor_1536 : moments 1048575 3401 1536=(1180416, 1207959040, 1266635046388480, 1458530255916334720) := by
+private theorem block_cofactor_1024 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (1024+d))=(655616, 850045440, 891335972225280, 1170488216496078720) := by decide +kernel
+private theorem cofactor_1536 : moments 1048575 3799 1536=(1180416, 1207959040, 1266635046388480, 1458530255916334720) := by
   calc
-    _ = moments 1048575 3401 1024 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (1024+d) := madd _ _ 1024 512
+    _ = moments 1048575 3799 1024 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (1024+d) := madd _ _ 1024 512
     _ = _ := by rw [cofactor_1024,block_cofactor_1024]; rfl
-private theorem block_cofactor_1536 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (1536+d))=(917760, 1655351808, 1735759694397696, 3151646868560838528) := by decide +kernel
-private theorem cofactor_2048 : moments 1048575 3401 2048=(2098176, 2863310848, 3002394740786176, 4610177124477173248) := by
+private theorem block_cofactor_1536 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (1536+d))=(917760, 1655351808, 1735759694397696, 3151646868560838528) := by decide +kernel
+private theorem cofactor_2048 : moments 1048575 3799 2048=(2098176, 2863310848, 3002394740786176, 4610177124477173248) := by
   calc
-    _ = moments 1048575 3401 1536 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (1536+d) := madd _ _ 1536 512
+    _ = moments 1048575 3799 1536 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (1536+d) := madd _ _ 1536 512
     _ = _ := by rw [cofactor_1536,block_cofactor_1536]; rfl
-private theorem block_cofactor_2048 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (2048+d))=(1179904, 2729093632, 2861657990627584, 6645872093471539072) := by decide +kernel
-private theorem cofactor_2560 : moments 1048575 3401 2560=(3278080, 5592404480, 5864052731413760, 11256049217948712320) := by
+private theorem block_cofactor_2048 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (2048+d))=(1179904, 2729093632, 2861657990627584, 6645872093471539072) := by decide +kernel
+private theorem cofactor_2560 : moments 1048575 3799 2560=(3278080, 5592404480, 5864052731413760, 11256049217948712320) := by
   calc
-    _ = moments 1048575 3401 2048 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (2048+d) := madd _ _ 2048 512
+    _ = moments 1048575 3799 2048 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (2048+d) := madd _ _ 2048 512
     _ = _ := by rw [cofactor_2048,block_cofactor_2048]; rfl
-private theorem block_cofactor_2560 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (2560+d))=(1442048, 4071270912, 4269030860914944, 12085508836980457344) := by decide +kernel
-private theorem cofactor_3072 : moments 1048575 3401 3072=(4720128, 9663675392, 10133083592328704, 23341558054929169664) := by
+private theorem block_cofactor_2560 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (2560+d))=(1442048, 4071270912, 4269030860914944, 12085508836980457344) := by decide +kernel
+private theorem cofactor_3072 : moments 1048575 3799 3072=(4720128, 9663675392, 10133083592328704, 23341558054929169664) := by
   calc
-    _ = moments 1048575 3401 2560 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (2560+d) := madd _ _ 2560 512
+    _ = moments 1048575 3799 2560 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (2560+d) := madd _ _ 2560 512
     _ = _ := by rw [cofactor_2560,block_cofactor_2560]; rfl
-private theorem block_cofactor_3072 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (3072+d))=(1687448, 5622902908, 5896032633782004, 19685018006033631622) := by decide +kernel
-private theorem cofactor_3584 : moments 1048575 3401 3584=(6407576, 15286578300, 16029116226110708, 43026576060962801286) := by
+private theorem block_cofactor_3072 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (3072+d))=(1704192, 5681883648, 5957878305259776, 19902902044839870336) := by decide +kernel
+private theorem cofactor_3584 : moments 1048575 3799 3584=(6424320, 15345559040, 16090961897588480, 43244460099769040000) := by
   calc
-    _ = moments 1048575 3401 3072 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (3072+d) := madd _ _ 3072 512
+    _ = moments 1048575 3799 3072 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (3072+d) := madd _ _ 3072 512
     _ = _ := by rw [cofactor_3072,block_cofactor_3072]; rfl
-private theorem block_cofactor_3584 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (3584+d))=(1741568, 6686750464, 7011556406687744, 26960764362466831360) := by decide +kernel
-private theorem cofactor_4096 : moments 1048575 3401 4096=(8149144, 21973328764, 23040672632798452, 69987340423429632646) := by
+private theorem block_cofactor_3584 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (3584+d))=(1922232, 7384670204, 7743376950610772, 29791523433825160494) := by decide +kernel
+private theorem cofactor_4096 : moments 1048575 3799 4096=(8346552, 22730229244, 23834338848199252, 73035983533594200494) := by
   calc
-    _ = moments 1048575 3401 3584 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (3584+d) := madd _ _ 3584 512
+    _ = moments 1048575 3799 3584 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (3584+d) := madd _ _ 3584 512
     _ = _ := by rw [cofactor_3584,block_cofactor_3584]; rfl
-private theorem block_cofactor_4096 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (4096+d))=(1741568, 7578433280, 7946552715474944, 34619317749097868288) := by decide +kernel
-private theorem cofactor_4608 : moments 1048575 3401 4608=(9890712, 29551762044, 30987225348273396, 104606658172527500934) := by
+private theorem block_cofactor_4096 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (4096+d))=(1945344, 8465164544, 8876356217030144, 38670025457221298944) := by decide +kernel
+private theorem cofactor_4608 : moments 1048575 3799 4608=(10291896, 31195393788, 32710695065229396, 111706008990815499438) := by
   calc
-    _ = moments 1048575 3401 4096 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (4096+d) := madd _ _ 4096 512
+    _ = moments 1048575 3799 4096 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (4096+d) := madd _ _ 4096 512
     _ = _ := by rw [cofactor_4096,block_cofactor_4096]; rfl
-private theorem block_cofactor_4608 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (4608+d))=(1741568, 8470116096, 8881549024262144, 43235307355926998016) := by decide +kernel
-private theorem cofactor_5120 : moments 1048575 3401 5120=(11632280, 38021878140, 39868774372535540, 147841965528454498950) := by
+private theorem block_cofactor_4608 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (4608+d))=(1945344, 9461180672, 9920753828447744, 48294147692189641472) := by decide +kernel
+private theorem cofactor_5120 : moments 1048575 3799 5120=(12237240, 40656574460, 42631448893677140, 160000156683005140910) := by
   calc
-    _ = moments 1048575 3401 4608 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (4608+d) := madd _ _ 4608 512
+    _ = moments 1048575 3799 4608 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (4608+d) := madd _ _ 4608 512
     _ = _ := by rw [cofactor_4608,block_cofactor_4608]; rfl
-private theorem block_cofactor_5120 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (5120+d))=(1741568, 9361798912, 9816545333049344, 52808733182954220544) := by decide +kernel
-private theorem cofactor_5632 : moments 1048575 3401 5632=(13373848, 47383677052, 49685319705584884, 200650698711408719494) := by
+private theorem block_cofactor_5120 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (5120+d))=(1945344, 10457196800, 10965151439865344, 58987733081249606400) := by decide +kernel
+private theorem cofactor_5632 : moments 1048575 3799 5632=(14182584, 51113771260, 53596600333542484, 218987889764254747310) := by
   calc
-    _ = moments 1048575 3401 5120 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (5120+d) := madd _ _ 5120 512
+    _ = moments 1048575 3799 5120 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (5120+d) := madd _ _ 5120 512
     _ = _ := by rw [cofactor_5120,block_cofactor_5120]; rfl
-private theorem block_cofactor_5632 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (5632+d))=(1741568, 10253481728, 10751541641836544, 63339595230179535872) := by decide +kernel
-private theorem cofactor_6144 : moments 1048575 3401 6144=(15115416, 57637158780, 60436861347421428, 263990293941588255366) := by
+private theorem block_cofactor_5632 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (5632+d))=(1945344, 11453212928, 12009549051282944, 70750781624401193728) := by decide +kernel
+private theorem cofactor_6144 : moments 1048575 3799 6144=(16127928, 62566984188, 65606149384825428, 289738671388655941038) := by
   calc
-    _ = moments 1048575 3401 5632 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (5632+d) := madd _ _ 5632 512
+    _ = moments 1048575 3799 5632 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (5632+d) := madd _ _ 5632 512
     _ = _ := by rw [cofactor_5632,block_cofactor_5632]; rfl
-private theorem block_cofactor_6144 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (6144+d))=(1741568, 11145164544, 11686537950623744, 74827893497602944000) := by decide +kernel
-private theorem cofactor_6656 : moments 1048575 3401 6656=(16856984, 68782323324, 72123399298045172, 338818187439191199366) := by
+private theorem block_cofactor_6144 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (6144+d))=(1945344, 12449229056, 13053946662700544, 83583293321644403456) := by decide +kernel
+private theorem cofactor_6656 : moments 1048575 3799 6656=(18073272, 75016213244, 78660096047525972, 373321964710300344494) := by
   calc
-    _ = moments 1048575 3401 6144 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (6144+d) := madd _ _ 6144 512
+    _ = moments 1048575 3799 6144 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (6144+d) := madd _ _ 6144 512
     _ = _ := by rw [cofactor_6144,block_cofactor_6144]; rfl
-private theorem block_cofactor_6656 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (6656+d))=(1741568, 12036847360, 12621534259410944, 87273627985224444928) := by decide +kernel
-private theorem cofactor_7168 : moments 1048575 3401 7168=(18598552, 80819170684, 84744933557456116, 426091815424415644294) := by
+private theorem block_cofactor_6656 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (6656+d))=(1945344, 13445245184, 14098344274118144, 97485268172979235584) := by decide +kernel
+private theorem cofactor_7168 : moments 1048575 3799 7168=(20018616, 88461458428, 92758440321644116, 470807232883279580078) := by
   calc
-    _ = moments 1048575 3401 6656 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (6656+d) := madd _ _ 6656 512
+    _ = moments 1048575 3799 6656 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (6656+d) := madd _ _ 6656 512
     _ = _ := by rw [cofactor_6656,block_cofactor_6656]; rfl
-private theorem block_cofactor_7168 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (7168+d))=(1741568, 12928530176, 13556530568198144, 100676798693044038656) := by decide +kernel
-private theorem cofactor_7680 : moments 1048575 3401 7680=(20340120, 93747700860, 98301464125654260, 526768614117459682950) := by
+private theorem block_cofactor_7168 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (7168+d))=(1945344, 14441261312, 15142741885535744, 112456706178405690112) := by decide +kernel
+private theorem cofactor_7680 : moments 1048575 3799 7680=(21963960, 102902719740, 107901182207179860, 583263939061685270190) := by
   calc
-    _ = moments 1048575 3401 7168 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (7168+d) := madd _ _ 7168 512
+    _ = moments 1048575 3799 7168 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (7168+d) := madd _ _ 7168 512
     _ = _ := by rw [cofactor_7168,block_cofactor_7168]; rfl
-private theorem block_cofactor_7680 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (7680+d))=(1741568, 13820212992, 14491526876985344, 115037405621061725184) := by decide +kernel
-private theorem cofactor_8192 : moments 1048575 3401 8192=(22081688, 107567913852, 112792991002639604, 641806019738521408134) := by
+private theorem block_cofactor_7680 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (7680+d))=(1945344, 15437277440, 16187139496953344, 128497607337923767040) := by decide +kernel
+private theorem cofactor_8192 : moments 1048575 3799 8192=(23909304, 118339997180, 124088321704133204, 711761546399609037230) := by
   calc
-    _ = moments 1048575 3401 7680 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (7680+d) := madd _ _ 7680 512
+    _ = moments 1048575 3799 7680 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (7680+d) := madd _ _ 7680 512
     _ = _ := by rw [cofactor_7680,block_cofactor_7680]; rfl
-private theorem block_cofactor_8192 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (8192+d))=(1741568, 14711895808, 15426523185772544, 130355448769277504512) := by decide +kernel
-private theorem cofactor_8704 : moments 1048575 3401 8704=(23823256, 122279809660, 128219514188412148, 772161468507798912646) := by
+private theorem block_cofactor_8192 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (8192+d))=(1945344, 16433293568, 17231537108370944, 145607971651533466368) := by decide +kernel
+private theorem cofactor_8704 : moments 1048575 3799 8704=(25854648, 134773290748, 141319858812504148, 857369518051142503598) := by
   calc
-    _ = moments 1048575 3401 8192 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (8192+d) := madd _ _ 8192 512
+    _ = moments 1048575 3799 8192 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (8192+d) := madd _ _ 8192 512
     _ = _ := by rw [cofactor_8192,block_cofactor_8192]; rfl
-private theorem block_cofactor_8704 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (8704+d))=(1741568, 15603578624, 16361519494559744, 146630928137691376640) := by decide +kernel
-private theorem cofactor_9216 : moments 1048575 3401 9216=(25564824, 137883388284, 144581033682971892, 918792396645490289286) := by
+private theorem block_cofactor_8704 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (8704+d))=(1945344, 17429309696, 18275934719788544, 163787799119234788096) := by decide +kernel
+private theorem cofactor_9216 : moments 1048575 3799 9216=(27799992, 152202600444, 159595793532292692, 1021157317170377291694) := by
   calc
-    _ = moments 1048575 3401 8704 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (8704+d) := madd _ _ 8704 512
+    _ = moments 1048575 3799 8704 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (8704+d) := madd _ _ 8704 512
     _ = _ := by rw [cofactor_8704,block_cofactor_8704]; rfl
-private theorem block_cofactor_9216 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (9216+d))=(1741568, 16495261440, 17296515803346944, 163863843726303341568) := by decide +kernel
-private theorem cofactor_9728 : moments 1048575 3401 9728=(27306392, 154378649724, 161877549486318836, 1082656240371793630854) := by
+private theorem block_cofactor_9216 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (9216+d))=(1945344, 18425325824, 19320332331206144, 183037089741027732224) := by decide +kernel
+private theorem cofactor_9728 : moments 1048575 3799 9728=(29745336, 170627926268, 178916125863498836, 1204194406911405023918) := by
   calc
-    _ = moments 1048575 3401 9216 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (9216+d) := madd _ _ 9216 512
+    _ = moments 1048575 3799 9216 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (9216+d) := madd _ _ 9216 512
     _ = _ := by rw [cofactor_9216,block_cofactor_9216]; rfl
-private theorem block_cofactor_9728 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (9728+d))=(1741568, 17386944256, 18231512112134144, 182054195535113399296) := by decide +kernel
-private theorem cofactor_10240 : moments 1048575 3401 10240=(29047960, 171765593980, 180109061598452980, 1264710435906907030150) := by
+private theorem block_cofactor_9728 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (9728+d))=(1945344, 19421341952, 20364729942623744, 203355843516912298752) := by decide +kernel
+private theorem cofactor_10240 : moments 1048575 3799 10240=(31690680, 190049268220, 199280855806122580, 1407550250428317322670) := by
   calc
-    _ = moments 1048575 3401 9728 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (9728+d) := madd _ _ 9728 512
+    _ = moments 1048575 3799 9728 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (9728+d) := madd _ _ 9728 512
     _ = _ := by rw [cofactor_9728,block_cofactor_9728]; rfl
-private theorem block_cofactor_10240 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (10240+d))=(1741568, 18278627072, 19166508420921344, 201201983564121549824) := by decide +kernel
-private theorem cofactor_10752 : moments 1048575 3401 10752=(30789528, 190044221052, 199275570019374324, 1465912419471028579974) := by
+private theorem block_cofactor_10240 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (10240+d))=(1945344, 20417358080, 21409127554041344, 224744060446888487680) := by decide +kernel
+private theorem cofactor_10752 : moments 1048575 3799 10752=(33636024, 210466626300, 220689983360163924, 1632294310875205810350) := by
   calc
-    _ = moments 1048575 3401 10240 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (10240+d) := madd _ _ 10240 512
+    _ = moments 1048575 3799 10240 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (10240+d) := madd _ _ 10240 512
     _ = _ := by rw [cofactor_10240,block_cofactor_10240]; rfl
-private theorem block_cofactor_10752 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (10752+d))=(1741568, 19170309888, 20101504729708544, 221307207813327793152) := by decide +kernel
-private theorem cofactor_11264 : moments 1048575 3401 11264=(32531096, 209214530940, 219377074749082868, 1687219627284356373126) := by
+private theorem block_cofactor_10752 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (10752+d))=(1945344, 21413374208, 22453525165458944, 247201740530956299008) := by decide +kernel
+private theorem cofactor_11264 : moments 1048575 3799 11264=(35581368, 231880000508, 243143508525622868, 1879496051406162109358) := by
   calc
-    _ = moments 1048575 3401 10752 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (10752+d) := madd _ _ 10752 512
+    _ = moments 1048575 3799 10752 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (10752+d) := madd _ _ 10752 512
     _ = _ := by rw [cofactor_10752,block_cofactor_10752]; rfl
-private theorem block_cofactor_11264 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (11264+d))=(1741568, 20061992704, 21036501038495744, 242369868282732129280) := by decide +kernel
-private theorem cofactor_11776 : moments 1048575 3401 11776=(34272664, 229276523644, 240413575787578612, 1929589495567088502406) := by
+private theorem block_cofactor_11264 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (11264+d))=(1945344, 22409390336, 23497922776876544, 270728883769115732736) := by decide +kernel
+private theorem cofactor_11776 : moments 1048575 3799 11776=(37526712, 254289390844, 266641431302499412, 2150224935175277842094) := by
   calc
-    _ = moments 1048575 3401 11264 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (11264+d) := madd _ _ 11264 512
+    _ = moments 1048575 3799 11264 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (11264+d) := madd _ _ 11264 512
     _ = _ := by rw [cofactor_11264,block_cofactor_11264]; rfl
-private theorem block_cofactor_11776 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (11776+d))=(1741568, 20953675520, 21971497347282944, 264389964972334558208) := by decide +kernel
-private theorem cofactor_12288 : moments 1048575 3401 12288=(36014232, 250230199164, 262385073134861556, 2193979460539423060614) := by
+private theorem block_cofactor_11776 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (11776+d))=(1945344, 23405406464, 24542320388294144, 295325490161366788864) := by decide +kernel
+private theorem cofactor_12288 : moments 1048575 3799 12288=(39472056, 277694797308, 291183751690793556, 2445550425336644630958) := by
   calc
-    _ = moments 1048575 3401 11776 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (11776+d) := madd _ _ 11776 512
+    _ = moments 1048575 3799 11776 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (11776+d) := madd _ _ 11776 512
     _ = _ := by rw [cofactor_11776,block_cofactor_11776]; rfl
-private theorem block_cofactor_12288 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (12288+d))=(1741568, 21845358336, 22906493656070144, 287367497882135079936) := by decide +kernel
-private theorem cofactor_12800 : moments 1048575 3401 12800=(37755800, 272075557500, 285291566790931700, 2481346958421558140550) := by
+private theorem block_cofactor_12288 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (12288+d))=(1945344, 24401422592, 25586717999711744, 320991559707709467392) := by decide +kernel
+private theorem cofactor_12800 : moments 1048575 3799 12800=(41417400, 302096219900, 316770469690505300, 2766541985044354098350) := by
   calc
-    _ = moments 1048575 3401 12288 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (12288+d) := madd _ _ 12288 512
+    _ = moments 1048575 3799 12288 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (12288+d) := madd _ _ 12288 512
     _ = _ := by rw [cofactor_12288,block_cofactor_12288]; rfl
-private theorem block_cofactor_12800 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (12800+d))=(1741568, 22737041152, 23841489964857344, 311302467012133694464) := by decide +kernel
-private theorem cofactor_13312 : moments 1048575 3401 13312=(39497368, 294812598652, 309133056755789044, 2792649425433691835014) := by
+private theorem block_cofactor_12800 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (12800+d))=(1945344, 25397438720, 26631115611129344, 347727092408143768320) := by decide +kernel
+private theorem cofactor_13312 : moments 1048575 3799 13312=(43362744, 327493658620, 343401585301634644, 3114269077452497866670) := by
   calc
-    _ = moments 1048575 3401 12800 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (12800+d) := madd _ _ 12800 512
+    _ = moments 1048575 3799 12800 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (12800+d) := madd _ _ 12800 512
     _ = _ := by rw [cofactor_12800,block_cofactor_12800]; rfl
-private theorem block_cofactor_13312 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (13312+d))=(1741568, 23628723968, 24776486273644544, 336194872362330401792) := by decide +kernel
-private theorem cofactor_13824 : moments 1048575 3401 13824=(41238936, 318441322620, 333909543029433588, 3128844297796022236806) := by
+private theorem block_cofactor_13312 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (13312+d))=(1945344, 26393454848, 27675513222546944, 375532088262669691648) := by decide +kernel
+private theorem cofactor_13824 : moments 1048575 3799 13824=(45308088, 353887113468, 371077098524181588, 3489801165715167558318) := by
   calc
-    _ = moments 1048575 3401 13312 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (13312+d) := madd _ _ 13312 512
+    _ = moments 1048575 3799 13312 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (13312+d) := madd _ _ 13312 512
     _ = _ := by rw [cofactor_13312,block_cofactor_13312]; rfl
-private theorem block_cofactor_13824 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (13824+d))=(1741568, 24520406784, 25711482582431744, 362044713932725201920) := by decide +kernel
-private theorem cofactor_14336 : moments 1048575 3401 14336=(42980504, 342961729404, 359621025611865332, 3490889011728747438726) := by
+private theorem block_cofactor_13824 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (13824+d))=(1945344, 27389470976, 28719910833964544, 404406547271287237376) := by decide +kernel
+private theorem cofactor_14336 : moments 1048575 3799 14336=(47253432, 381276584444, 399797009358146132, 3894207712986454795694) := by
   calc
-    _ = moments 1048575 3401 13824 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (13824+d) := madd _ _ 13824 512
+    _ = moments 1048575 3799 13824 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (13824+d) := madd _ _ 13824 512
     _ = _ := by rw [cofactor_13824,block_cofactor_13824]; rfl
-private theorem block_cofactor_14336 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (14336+d))=(1741568, 25412089600, 26646478891218944, 388851991723318094848) := by decide +kernel
-private theorem cofactor_14848 : moments 1048575 3401 14848=(44722072, 368373819004, 386267504503084276, 3879741003452065533574) := by
+private theorem block_cofactor_14336 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (14336+d))=(1945344, 28385487104, 29764308445382144, 434350469433996405504) := by decide +kernel
+private theorem cofactor_14848 : moments 1048575 3799 14848=(49198776, 409662071548, 429561317803528276, 4328558182420451201198) := by
   calc
-    _ = moments 1048575 3401 14336 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (14336+d) := madd _ _ 14336 512
+    _ = moments 1048575 3799 14336 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (14336+d) := madd _ _ 14336 512
     _ = _ := by rw [cofactor_14336,block_cofactor_14336]; rfl
-private theorem block_cofactor_14848 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (14848+d))=(1741568, 26303772416, 27581475200006144, 416616705734109080576) := by decide +kernel
-private theorem cofactor_15360 : moments 1048575 3401 15360=(46463640, 394677591420, 413848979703090420, 4296357709186174614150) := by
+private theorem block_cofactor_14848 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (14848+d))=(1945344, 29381503232, 30808706056799744, 465363854750797196032) := by decide +kernel
+private theorem cofactor_15360 : moments 1048575 3799 15360=(51144120, 439043574780, 460370023860328020, 4793922037171248397230) := by
   calc
-    _ = moments 1048575 3401 14848 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (14848+d) := madd _ _ 14848 512
+    _ = moments 1048575 3799 14848 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (14848+d) := madd _ _ 14848 512
     _ = _ := by rw [cofactor_14848,block_cofactor_14848]; rfl
-private theorem block_cofactor_15360 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (15360+d))=(1741568, 27195455232, 28516471508793344, 445338855965098159104) := by decide +kernel
-private theorem cofactor_15872 : moments 1048575 3401 15872=(48205208, 421873046652, 442365451211883764, 4741696565151272773254) := by
+private theorem block_cofactor_15360 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (15360+d))=(1945344, 30377519360, 31853103668217344, 497446703221689608960) := by decide +kernel
+private theorem cofactor_15872 : moments 1048575 3799 15872=(53089464, 469421094140, 492223127528545364, 5291368740392938006190) := by
   calc
-    _ = moments 1048575 3401 15360 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (15360+d) := madd _ _ 15360 512
+    _ = moments 1048575 3799 15360 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (15360+d) := madd _ _ 15360 512
     _ = _ := by rw [cofactor_15360,block_cofactor_15360]; rfl
-private theorem block_cofactor_15872 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (15872+d))=(1741568, 28087138048, 29451467817580544, 475018442416285330432) := by decide +kernel
-private theorem cofactor_16384 : moments 1048575 3401 16384=(49946776, 449960184700, 471816919029464308, 5216715007567558103686) := by
+private theorem block_cofactor_15872 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (15872+d))=(1945344, 31373535488, 32897501279634944, 530599014846673644288) := by decide +kernel
+private theorem cofactor_16384 : moments 1048575 3799 16384=(55034808, 500794629628, 525120628808180308, 5821967755239611650478) := by
   calc
-    _ = moments 1048575 3401 15872 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (15872+d) := madd _ _ 15872 512
+    _ = moments 1048575 3799 15872 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (15872+d) := madd _ _ 15872 512
     _ = _ := by rw [cofactor_15872,block_cofactor_15872]; rfl
-private theorem block_cofactor_16384 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (16384+d))=(1741568, 28978820864, 30386464126367744, 505655465087670594560) := by decide +kernel
-private theorem cofactor_16896 : moments 1048575 3401 16896=(51688344, 478939005564, 502203383155832052, 5722370472655228698246) := by
+private theorem block_cofactor_16384 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (16384+d))=(1945344, 32369551616, 33941898891052544, 564820789625749302016) := by decide +kernel
+private theorem cofactor_16896 : moments 1048575 3799 16896=(56980152, 533164181244, 559062527699232852, 6386788544865360952494) := by
   calc
-    _ = moments 1048575 3401 16384 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (16384+d) := madd _ _ 16384 512
+    _ = moments 1048575 3799 16384 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (16384+d) := madd _ _ 16384 512
     _ = _ := by rw [cofactor_16384,block_cofactor_16384]; rfl
-private theorem block_cofactor_16896 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (16896+d))=(1741568, 29870503680, 31321460435154944, 537249923979253951488) := by decide +kernel
-private theorem cofactor_17408 : moments 1048575 3401 17408=(53429912, 508809509244, 533524843590986996, 6259620396634482649734) := by
+private theorem block_cofactor_16896 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (16896+d))=(1945344, 33365567744, 34986296502470144, 600112027558916582144) := by decide +kernel
+private theorem cofactor_17408 : moments 1048575 3799 17408=(58925496, 566529748988, 594048824201702996, 6986900572424277534638) := by
   calc
-    _ = moments 1048575 3401 16896 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (16896+d) := madd _ _ 16896 512
+    _ = moments 1048575 3799 16896 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (16896+d) := madd _ _ 16896 512
     _ = _ := by rw [cofactor_16896,block_cofactor_16896]; rfl
-private theorem block_cofactor_17408 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (17408+d))=(1741568, 30762186496, 32256456743942144, 569801819091035401216) := by decide +kernel
-private theorem cofactor_17920 : moments 1048575 3401 17920=(55171480, 539571695740, 565781300334929140, 6829422215725518050950) := by
+private theorem block_cofactor_17408 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (17408+d))=(1945344, 34361583872, 36030694113887744, 636472728646175484672) := by decide +kernel
+private theorem cofactor_17920 : moments 1048575 3799 17920=(60870840, 600891332860, 630079518315590740, 7623373301070453019310) := by
   calc
-    _ = moments 1048575 3401 17408 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (17408+d) := madd _ _ 17408 512
+    _ = moments 1048575 3799 17408 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (17408+d) := madd _ _ 17408 512
     _ = _ := by rw [cofactor_17408,block_cofactor_17408]; rfl
-private theorem block_cofactor_17920 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (17920+d))=(1741568, 31653869312, 33191453052729344, 603311150423014943744) := by decide +kernel
-private theorem cofactor_18432 : moments 1048575 3401 18432=(56913048, 571225565052, 598972753387658484, 7432733366148532994694) := by
+private theorem block_cofactor_17920 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (17920+d))=(1945344, 35357600000, 37075091725305344, 673902892887526009600) := by decide +kernel
+private theorem cofactor_18432 : moments 1048575 3799 18432=(62816184, 636248932860, 667154610040896084, 8297276193957979028910) := by
   calc
-    _ = moments 1048575 3401 17920 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (17920+d) := madd _ _ 17920 512
+    _ = moments 1048575 3799 17920 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (17920+d) := madd _ _ 17920 512
     _ = _ := by rw [cofactor_17920,block_cofactor_17920]; rfl
-private theorem block_cofactor_18432 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (18432+d))=(1741568, 32545552128, 34126449361516544, 637777917975192579072) := by decide +kernel
-private theorem cofactor_18944 : moments 1048575 3401 18944=(58654616, 603771117180, 633099202749175028, 8070511284123725573766) := by
+private theorem block_cofactor_18432 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (18432+d))=(1945344, 36353616128, 38119489336722944, 712402520282968156928) := by decide +kernel
+private theorem cofactor_18944 : moments 1048575 3799 18944=(64761528, 672602548988, 705274099377619028, 9009678714240947185838) := by
   calc
-    _ = moments 1048575 3401 18432 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (18432+d) := madd _ _ 18432 512
+    _ = moments 1048575 3799 18432 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (18432+d) := madd _ _ 18432 512
     _ = _ := by rw [cofactor_18432,block_cofactor_18432]; rfl
-private theorem block_cofactor_18944 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (18944+d))=(1741568, 33437234944, 35061445670303744, 673202121747568307200) := by decide +kernel
-private theorem cofactor_19456 : moments 1048575 3401 19456=(60396184, 637208352124, 668160648419478772, 8743713405871293880966) := by
+private theorem block_cofactor_18944 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (18944+d))=(1945344, 37349632256, 39163886948140544, 751971610832501926656) := by decide +kernel
+private theorem cofactor_19456 : moments 1048575 3799 19456=(66706872, 709952181244, 744437986325759572, 9761650325073449112494) := by
   calc
-    _ = moments 1048575 3401 18944 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (18944+d) := madd _ _ 18944 512
+    _ = moments 1048575 3799 18944 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (18944+d) := madd _ _ 18944 512
     _ = _ := by rw [cofactor_18944,block_cofactor_18944]; rfl
-private theorem block_cofactor_19456 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (19456+d))=(1741568, 34328917760, 35996441979090944, 709583761740142128128) := by decide +kernel
-private theorem cofactor_19968 : moments 1048575 3401 19968=(62137752, 671537269884, 704157090398569716, 9453297167611436009094) := by
+private theorem block_cofactor_19456 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (19456+d))=(1945344, 38345648384, 40208284559558144, 792610164536127318784) := by decide +kernel
+private theorem cofactor_19968 : moments 1048575 3799 19968=(68652216, 748297829628, 784646270885317716, 10554260489609576431278) := by
   calc
-    _ = moments 1048575 3401 19456 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (19456+d) := madd _ _ 19456 512
+    _ = moments 1048575 3799 19456 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (19456+d) := madd _ _ 19456 512
     _ = _ := by rw [cofactor_19456,block_cofactor_19456]; rfl
-private theorem block_cofactor_19968 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (19968+d))=(1741568, 35220600576, 36931438287878144, 746922837952914041856) := by decide +kernel
-private theorem cofactor_20480 : moments 1048575 3401 20480=(63879320, 706757870460, 741088528686447860, 10200220005564350050950) := by
+private theorem block_cofactor_19968 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (19968+d))=(1945344, 39341664512, 41252682170975744, 834318181393844333312) := by decide +kernel
+private theorem cofactor_20480 : moments 1048575 3799 20480=(70597560, 787639494140, 825898953056293460, 11388578671003420764590) := by
   calc
-    _ = moments 1048575 3401 19968 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (19968+d) := madd _ _ 19968 512
+    _ = moments 1048575 3799 19968 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (19968+d) := madd _ _ 19968 512
     _ = _ := by rw [cofactor_19968,block_cofactor_19968]; rfl
-private theorem block_cofactor_20480 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (20480+d))=(1741568, 36112283392, 37866434596665344, 785219350385884048384) := by decide +kernel
-private theorem cofactor_20992 : moments 1048575 3401 20992=(65620888, 742870153852, 778954963283113204, 10985439355950234099334) := by
+private theorem block_cofactor_20480 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (20480+d))=(1945344, 40337680640, 42297079782393344, 877095661405652970240) := by decide +kernel
+private theorem cofactor_20992 : moments 1048575 3799 20992=(72542904, 827977174780, 868196032838686804, 12265674332409073734830) := by
   calc
-    _ = moments 1048575 3401 20480 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (20480+d) := madd _ _ 20480 512
+    _ = moments 1048575 3799 20480 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (20480+d) := madd _ _ 20480 512
     _ = _ := by rw [cofactor_20480,block_cofactor_20480]; rfl
-private theorem block_cofactor_20992 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (20992+d))=(1741568, 37003966208, 38801430905452544, 824473299039052147712) := by decide +kernel
-private theorem cofactor_21504 : moments 1048575 3401 21504=(67362456, 779874120060, 817756394188565748, 11809912654989286247046) := by
+private theorem block_cofactor_20992 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (20992+d))=(1945344, 41333696768, 43341477393810944, 920942604571553229568) := by decide +kernel
+private theorem cofactor_21504 : moments 1048575 3799 21504=(74488248, 869310871548, 911537510232497748, 13186616936980626964398) := by
   calc
-    _ = moments 1048575 3401 20992 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (20992+d) := madd _ _ 20992 512
+    _ = moments 1048575 3799 20992 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (20992+d) := madd _ _ 20992 512
     _ = _ := by rw [cofactor_20992,block_cofactor_20992]; rfl
-private theorem block_cofactor_21504 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (21504+d))=(1741568, 37895649024, 39736427214239744, 864684683912418339840) := by decide +kernel
-private theorem cofactor_22016 : moments 1048575 3401 22016=(69104024, 817769769084, 857492821402805492, 12674597338901704586886) := by
+private theorem block_cofactor_21504 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (21504+d))=(1945344, 42329712896, 44385875005228544, 965859010891545111296) := by decide +kernel
+private theorem cofactor_22016 : moments 1048575 3799 22016=(76433592, 911640584444, 955923385237726292, 14152475947872172075694) := by
   calc
-    _ = moments 1048575 3401 21504 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (21504+d) := madd _ _ 21504 512
+    _ = moments 1048575 3799 21504 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (21504+d) := madd _ _ 21504 512
     _ = _ := by rw [cofactor_21504,block_cofactor_21504]; rfl
-private theorem block_cofactor_22016 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (22016+d))=(1741568, 38787331840, 40671423523026944, 905853505005982624768) := by decide +kernel
-private theorem cofactor_22528 : moments 1048575 3401 22528=(70845592, 856557100924, 898164244925832436, 13580450843907687211654) := by
+private theorem block_cofactor_22016 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (22016+d))=(1945344, 43325729024, 45430272616646144, 1011844880365628615424) := by decide +kernel
+private theorem cofactor_22528 : moments 1048575 3799 22528=(78378936, 954966313468, 1001353657854372436, 15164320828237800691118) := by
   calc
-    _ = moments 1048575 3401 22016 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (22016+d) := madd _ _ 22016 512
+    _ = moments 1048575 3799 22016 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (22016+d) := madd _ _ 22016 512
     _ = _ := by rw [cofactor_22016,block_cofactor_22016]; rfl
-private theorem block_cofactor_22528 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (22528+d))=(1741568, 39679014656, 41606419831814144, 947979762319745002496) := by decide +kernel
-private theorem cofactor_23040 : moments 1048575 3401 23040=(72587160, 896236115580, 939770664757646580, 14528430606227432214150) := by
+private theorem block_cofactor_22528 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (22528+d))=(1945344, 44321745152, 46474670228063744, 1058900212993803741952) := by decide +kernel
+private theorem cofactor_23040 : moments 1048575 3799 23040=(80324280, 999288058620, 1047828328082436180, 16223221041231604433070) := by
   calc
-    _ = moments 1048575 3401 22528 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (22528+d) := madd _ _ 22528 512
+    _ = moments 1048575 3799 22528 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (22528+d) := madd _ _ 22528 512
     _ = _ := by rw [cofactor_22528,block_cofactor_22528]; rfl
-private theorem block_cofactor_23040 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (23040+d))=(1741568, 40570697472, 42541416140601344, 991063455853705473024) := by decide +kernel
-private theorem cofactor_23552 : moments 1048575 3401 23552=(74328728, 936806813052, 982312080898247924, 15519494062081137687174) := by
+private theorem block_cofactor_23040 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (23040+d))=(1945344, 45317761280, 47519067839481344, 1107025008776070490880) := by decide +kernel
+private theorem cofactor_23552 : moments 1048575 3799 23552=(82269624, 1044605819900, 1095347395921917524, 17330246050007674923950) := by
   calc
-    _ = moments 1048575 3401 23040 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (23040+d) := madd _ _ 23040 512
+    _ = moments 1048575 3799 23040 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (23040+d) := madd _ _ 23040 512
     _ = _ := by rw [cofactor_23040,block_cofactor_23040]; rfl
-private theorem block_cofactor_23552 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (23552+d))=(1741568, 41462380288, 43476412449388544, 1035104585607864036352) := by decide +kernel
-private theorem cofactor_24064 : moments 1048575 3401 24064=(76070296, 978269193340, 1025788493347636468, 16554598647689001723526) := by
+private theorem block_cofactor_23552 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (23552+d))=(1945344, 46313777408, 48563465450898944, 1156219267712428862208) := by decide +kernel
+private theorem cofactor_24064 : moments 1048575 3799 24064=(84214968, 1090919597308, 1143910861372816468, 18486465317720103786158) := by
   calc
-    _ = moments 1048575 3401 23552 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (23552+d) := madd _ _ 23552 512
+    _ = moments 1048575 3799 23552 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (23552+d) := madd _ _ 23552 512
     _ = _ := by rw [cofactor_23552,block_cofactor_23552]; rfl
-private theorem block_cofactor_24064 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (24064+d))=(1741568, 42354063104, 44411408758175744, 1080103151582220692480) := by decide +kernel
-private theorem cofactor_24576 : moments 1048575 3401 24576=(77811864, 1020623256444, 1070199902105812212, 17634701799271222416006) := by
+private theorem block_cofactor_24064 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (24064+d))=(1945344, 47309793536, 49607863062316544, 1206482989802878855936) := by decide +kernel
+private theorem cofactor_24576 : moments 1048575 3799 24576=(86160312, 1138229390844, 1193518724435133012, 19692948307522982642094) := by
   calc
-    _ = moments 1048575 3401 24064 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (24064+d) := madd _ _ 24064 512
+    _ = moments 1048575 3799 24064 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (24064+d) := madd _ _ 24064 512
     _ = _ := by rw [cofactor_24064,block_cofactor_24064]; rfl
-private theorem block_cofactor_24576 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (24576+d))=(1741568, 43245745920, 45346405066962944, 1126059153776775441408) := by decide +kernel
-private theorem cofactor_25088 : moments 1048575 3401 25088=(79553432, 1063869002364, 1115546307172775156, 18760760953047997857414) := by
+private theorem block_cofactor_24576 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (24576+d))=(1945344, 48305809664, 50652260673734144, 1257816175047420472064) := by decide +kernel
+private theorem cofactor_25088 : moments 1048575 3799 25088=(88105656, 1186535200508, 1244170985108867156, 20950764482570403114158) := by
   calc
-    _ = moments 1048575 3401 24576 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (24576+d) := madd _ _ 24576 512
+    _ = moments 1048575 3799 24576 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (24576+d) := madd _ _ 24576 512
     _ = _ := by rw [cofactor_24576,block_cofactor_24576]; rfl
-private theorem block_cofactor_25088 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (25088+d))=(1741568, 44137428736, 46281401375750144, 1172972592191528283136) := by decide +kernel
-private theorem cofactor_25600 : moments 1048575 3401 25600=(81295000, 1108006431100, 1161827708548525300, 19933733545239526140550) := by
+private theorem block_cofactor_25088 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (25088+d))=(1945344, 49301825792, 51696658285151744, 1310218823446053710592) := by decide +kernel
+private theorem cofactor_25600 : moments 1048575 3799 25600=(90051000, 1235837026300, 1295867643394018900, 22260983306016456824750) := by
   calc
-    _ = moments 1048575 3401 25088 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (25088+d) := madd _ _ 25088 512
+    _ = moments 1048575 3799 25088 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (25088+d) := madd _ _ 25088 512
     _ = _ := by rw [cofactor_25088,block_cofactor_25088]; rfl
-private theorem block_cofactor_25600 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (25600+d))=(1741568, 45029111552, 47216397684537344, 1220843466826479217664) := by decide +kernel
-private theorem cofactor_26112 : moments 1048575 3401 26112=(83036568, 1153035542652, 1209044106233062644, 21154577012066005358214) := by
+private theorem block_cofactor_25600 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (25600+d))=(1945344, 50297841920, 52741055896569344, 1363690934998778571520) := by decide +kernel
+private theorem cofactor_26112 : moments 1048575 3799 26112=(91996344, 1286134868220, 1348608699290588244, 23624674241015235396270) := by
   calc
-    _ = moments 1048575 3401 25600 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (25600+d) := madd _ _ 25600 512
+    _ = moments 1048575 3799 25600 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (25600+d) := madd _ _ 25600 512
     _ = _ := by rw [cofactor_25600,block_cofactor_25600]; rfl
-private theorem block_cofactor_26112 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (26112+d))=(1741568, 45920794368, 48151393993324544, 1269671777681628244992) := by decide +kernel
-private theorem cofactor_26624 : moments 1048575 3401 26624=(84778136, 1198956337020, 1257195500226387188, 22424248789747633603206) := by
+private theorem block_cofactor_26112 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (26112+d))=(1945344, 51293858048, 53785453507986944, 1418232509705595054848) := by decide +kernel
+private theorem cofactor_26624 : moments 1048575 3799 26624=(93941688, 1337428726268, 1402394152798575188, 25042906750720830451118) := by
   calc
-    _ = moments 1048575 3401 26112 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (26112+d) := madd _ _ 26112 512
+    _ = moments 1048575 3799 26112 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (26112+d) := madd _ _ 26112 512
     _ = _ := by rw [cofactor_26112,block_cofactor_26112]; rfl
-private theorem block_cofactor_26624 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (26624+d))=(1741568, 46812477184, 49086390302111744, 1319457524756975365120) := by decide +kernel
-private theorem cofactor_27136 : moments 1048575 3401 27136=(86519704, 1245768814204, 1306281890528498932, 23743706314504608968326) := by
+private theorem block_cofactor_26624 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (26624+d))=(1945344, 52289874176, 54829851119404544, 1473843547566503160576) := by decide +kernel
+private theorem cofactor_27136 : moments 1048575 3799 27136=(95887032, 1389718600444, 1457224003917979732, 26516750298287333611694) := by
   calc
-    _ = moments 1048575 3401 26624 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (26624+d) := madd _ _ 26624 512
+    _ = moments 1048575 3799 26624 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (26624+d) := madd _ _ 26624 512
     _ = _ := by rw [cofactor_26624,block_cofactor_26624]; rfl
-private theorem block_cofactor_27136 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (27136+d))=(1741568, 47704160000, 50021386610898944, 1370200708052520578048) := by decide +kernel
-private theorem cofactor_27648 : moments 1048575 3401 27648=(88261272, 1293472974204, 1356303277139397876, 25113907022557129546374) := by
+private theorem block_cofactor_27136 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (27136+d))=(1945344, 53285890304, 55874248730822144, 1530524048581502888704) := by decide +kernel
+private theorem cofactor_27648 : moments 1048575 3799 27648=(97832376, 1443004490748, 1513098252648801876, 28047274346868836500398) := by
   calc
-    _ = moments 1048575 3401 27136 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (27136+d) := madd _ _ 27136 512
+    _ = moments 1048575 3799 27136 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (27136+d) := madd _ _ 27136 512
     _ = _ := by rw [cofactor_27136,block_cofactor_27136]; rfl
-private theorem block_cofactor_27648 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (27648+d))=(1741568, 48595842816, 50956382919686144, 1421901327568263883776) := by decide +kernel
-private theorem cofactor_28160 : moments 1048575 3401 28160=(90002840, 1342068817020, 1407259660059084020, 26535808350125393430150) := by
+private theorem block_cofactor_27648 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (27648+d))=(1945344, 54281906432, 56918646342239744, 1588274012750594239232) := by decide +kernel
+private theorem cofactor_28160 : moments 1048575 3799 28160=(99777720, 1497286397180, 1570016898991041620, 29635548359619430739630) := by
   calc
-    _ = moments 1048575 3401 27648 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (27648+d) := madd _ _ 27648 512
+    _ = moments 1048575 3799 27648 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (27648+d) := madd _ _ 27648 512
     _ = _ := by rw [cofactor_27648,block_cofactor_27648]; rfl
-private theorem block_cofactor_28160 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (28160+d))=(1741568, 49487525632, 51891379228473344, 1474559383304205282304) := by decide +kernel
-private theorem cofactor_28672 : moments 1048575 3401 28672=(91744408, 1391556342652, 1459151039287557364, 28010367733429598712454) := by
+private theorem block_cofactor_28160 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (28160+d))=(1945344, 55277922560, 57963043953657344, 1647093440073777212160) := by decide +kernel
+private theorem cofactor_28672 : moments 1048575 3799 28672=(101723064, 1552564319740, 1627979942944698964, 31282641799693207951790) := by
   calc
-    _ = moments 1048575 3401 28160 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (28160+d) := madd _ _ 28160 512
+    _ = moments 1048575 3799 28160 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (28160+d) := madd _ _ 28160 512
     _ = _ := by rw [cofactor_28160,block_cofactor_28160]; rfl
-private theorem block_cofactor_28672 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (28672+d))=(1741568, 50379208448, 52826375537260544, 1528174875260344773632) := by decide +kernel
-private theorem cofactor_29184 : moments 1048575 3401 29184=(93485976, 1441935551100, 1511977414824817908, 29538542608689943486086) := by
+private theorem block_cofactor_28672 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (28672+d))=(1945344, 56273938688, 59007441565074944, 1706982330551051807488) := by decide +kernel
+private theorem cofactor_29184 : moments 1048575 3799 29184=(103668408, 1608838258428, 1686987384509773908, 32989624130244259759278) := by
   calc
-    _ = moments 1048575 3401 28672 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (28672+d) := madd _ _ 28672 512
+    _ = moments 1048575 3799 28672 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (28672+d) := madd _ _ 28672 512
     _ = _ := by rw [cofactor_28672,block_cofactor_28672]; rfl
-private theorem block_cofactor_29184 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (29184+d))=(1741568, 51270891264, 53761371846047744, 1582747803436682357760) := by decide +kernel
-private theorem cofactor_29696 : moments 1048575 3401 29696=(95227544, 1493206442364, 1565738786670865652, 31121290412126625843846) := by
+private theorem block_cofactor_29184 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (29184+d))=(1945344, 57269954816, 60051839176492544, 1767940684182418025216) := by decide +kernel
+private theorem cofactor_29696 : moments 1048575 3799 29696=(105613752, 1666108213244, 1747039223686266452, 34757564814426677784494) := by
   calc
-    _ = moments 1048575 3401 29184 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (29184+d) := madd _ _ 29184 512
+    _ = moments 1048575 3799 29184 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (29184+d) := madd _ _ 29184 512
     _ = _ := by rw [cofactor_29184,block_cofactor_29184]; rfl
-private theorem block_cofactor_29696 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (29696+d))=(1741568, 52162574080, 54696368154834944, 1638278167833218034688) := by decide +kernel
-private theorem cofactor_30208 : moments 1048575 3401 30208=(96969112, 1545369016444, 1620435154825700596, 32759568579959843878534) := by
+private theorem block_cofactor_29696 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (29696+d))=(1945344, 58265970944, 61096236787910144, 1829968500967875865344) := by decide +kernel
+private theorem cofactor_30208 : moments 1048575 3799 30208=(107559096, 1724374184188, 1808135460474176596, 36587533315394553649838) := by
   calc
-    _ = moments 1048575 3401 29696 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (29696+d) := madd _ _ 29696 512
+    _ = moments 1048575 3799 29696 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (29696+d) := madd _ _ 29696 512
     _ = _ := by rw [cofactor_29696,block_cofactor_29696]; rfl
-private theorem block_cofactor_30208 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (30208+d))=(1741568, 53054256896, 55631364463622144, 1694765968449951804416) := by decide +kernel
-private theorem cofactor_30720 : moments 1048575 3401 30720=(98710680, 1598423273340, 1676066519289322740, 34454334548409795682950) := by
+private theorem block_cofactor_30208 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (30208+d))=(1945344, 59261987072, 62140634399327744, 1893065780907425327872) := by decide +kernel
+private theorem cofactor_30720 : moments 1048575 3799 30720=(109504440, 1783636171260, 1870276094873504340, 38480599096301978977710) := by
   calc
-    _ = moments 1048575 3401 30208 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (30208+d) := madd _ _ 30208 512
+    _ = moments 1048575 3799 30208 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (30208+d) := madd _ _ 30208 512
     _ = _ := by rw [cofactor_30208,block_cofactor_30208]; rfl
-private theorem block_cofactor_30720 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (30720+d))=(1741568, 53945939712, 56566360772409344, 1752211205286883666944) := by decide +kernel
-private theorem cofactor_31232 : moments 1048575 3401 31232=(100452248, 1652369213052, 1732632880061732084, 36206545753696679349894) := by
+private theorem block_cofactor_30720 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (30720+d))=(1945344, 60258003200, 63185032010745344, 1957232524001066412800) := by decide +kernel
+private theorem cofactor_31232 : moments 1048575 3799 31232=(111449784, 1843894174460, 1933461126884249684, 40437831620303045390510) := by
   calc
-    _ = moments 1048575 3401 30720 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (30720+d) := madd _ _ 30720 512
+    _ = moments 1048575 3799 30720 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (30720+d) := madd _ _ 30720 512
     _ = _ := by rw [cofactor_30720,block_cofactor_30720]; rfl
-private theorem block_cofactor_31232 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (31232+d))=(1741568, 54837622528, 57501357081196544, 1810613878344013622272) := by decide +kernel
-private theorem cofactor_31744 : moments 1048575 3401 31744=(102193816, 1707206835580, 1790134237142928628, 38017159632040692972166) := by
+private theorem block_cofactor_31232 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (31232+d))=(1945344, 61254019328, 64229429622162944, 2022468730248799120128) := by decide +kernel
+private theorem cofactor_31744 : moments 1048575 3799 31744=(113395128, 1905148193788, 1997690556506412628, 42460300350551844510638) := by
   calc
-    _ = moments 1048575 3401 31232 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (31232+d) := madd _ _ 31232 512
+    _ = moments 1048575 3799 31232 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (31232+d) := madd _ _ 31232 512
     _ = _ := by rw [cofactor_31232,block_cofactor_31232]; rfl
-private theorem block_cofactor_31744 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (31744+d))=(1741568, 55729305344, 58436353389983744, 1869973987621341670400) := by decide +kernel
-private theorem cofactor_32256 : moments 1048575 3401 32256=(103935384, 1762936140924, 1848570590532912372, 39887133619662034642566) := by
+private theorem block_cofactor_31744 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (31744+d))=(1945344, 62250035456, 65273827233580544, 2088774399650623449856) := by decide +kernel
+private theorem cofactor_32256 : moments 1048575 3799 32256=(115340472, 1967398229244, 2062964383739993172, 44549074750202467960494) := by
   calc
-    _ = moments 1048575 3401 31744 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (31744+d) := madd _ _ 31744 512
+    _ = moments 1048575 3799 31744 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (31744+d) := madd _ _ 31744 512
     _ = _ := by rw [cofactor_31744,block_cofactor_31744]; rfl
-private theorem block_cofactor_32256 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (32256+d))=(1741568, 56620988160, 59371349698770944, 1930291533118867811328) := by decide +kernel
-private theorem cofactor_32768 : moments 1048575 3401 32768=(105676952, 1819557129084, 1907941940231683316, 41817425152780902453894) := by
+private theorem block_cofactor_32256 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (32256+d))=(1945344, 63246051584, 66318224844998144, 2156149532206539401984) := by decide +kernel
+private theorem cofactor_32768 : moments 1048575 3799 32768=(117285816, 2030644280828, 2129282608584991316, 46705224282409007362478) := by
   calc
-    _ = moments 1048575 3401 32256 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (32256+d) := madd _ _ 32256 512
+    _ = moments 1048575 3799 32256 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (32256+d) := madd _ _ 32256 512
     _ = _ := by rw [cofactor_32256,block_cofactor_32256]; rfl
-private theorem block_cofactor_32768 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (32768+d))=(1741568, 57512670976, 60306346007558144, 1991566514836592045056) := by decide +kernel
-private theorem cofactor_33280 : moments 1048575 3401 33280=(107418520, 1877069800060, 1968248286239241460, 43808991667617494498950) := by
+private theorem block_cofactor_32768 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (32768+d))=(1945344, 64242067712, 67362622456415744, 2224594127916546976512) := by decide +kernel
+private theorem cofactor_33280 : moments 1048575 3799 33280=(119231160, 2094886348540, 2196645231041407060, 48929818410325554338990) := by
   calc
-    _ = moments 1048575 3401 32768 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (32768+d) := madd _ _ 32768 512
+    _ = moments 1048575 3799 32768 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (32768+d) := madd _ _ 32768 512
     _ = _ := by rw [cofactor_32768,block_cofactor_32768]; rfl
-private theorem block_cofactor_33280 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (33280+d))=(1741568, 58404353792, 61241342316345344, 2053798932774514371584) := by decide +kernel
-private theorem cofactor_33792 : moments 1048575 3401 33792=(109160088, 1935474153852, 2029489628555586804, 45862790600392008870534) := by
+private theorem block_cofactor_33280 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (33280+d))=(1945344, 65238083840, 68407020067833344, 2294108186780646173440) := by decide +kernel
+private theorem cofactor_33792 : moments 1048575 3799 33792=(121176504, 2160124432380, 2265052251109240404, 51223926597106200512430) := by
   calc
-    _ = moments 1048575 3401 33280 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (33280+d) := madd _ _ 33280 512
+    _ = moments 1048575 3799 33280 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (33280+d) := madd _ _ 33280 512
     _ = _ := by rw [cofactor_33280,block_cofactor_33280]; rfl
-private theorem block_cofactor_33792 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (33792+d))=(1741568, 59296036608, 62176338625132544, 2116988786932634790912) := by decide +kernel
-private theorem cofactor_34304 : moments 1048575 3401 34304=(110901656, 1994770190460, 2091665967180719348, 47979779387324643661446) := by
+private theorem block_cofactor_33792 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (33792+d))=(1945344, 66234099968, 69451417679250944, 2364691708798836992768) := by decide +kernel
+private theorem cofactor_34304 : moments 1048575 3799 34304=(123121848, 2226358532348, 2334503668788491348, 53588618305905037505198) := by
   calc
-    _ = moments 1048575 3401 33792 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (33792+d) := madd _ _ 33792 512
+    _ = moments 1048575 3799 33792 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (33792+d) := madd _ _ 33792 512
     _ = _ := by rw [cofactor_33792,block_cofactor_33792]; rfl
-private theorem block_cofactor_34304 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (34304+d))=(1741568, 60187719424, 63111334933919744, 2181136077310953303040) := by decide +kernel
-private theorem cofactor_34816 : moments 1048575 3401 34816=(112643224, 2054957909884, 2154777302114639092, 50160915464635596964486) := by
+private theorem block_cofactor_34304 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (34304+d))=(1945344, 67230116096, 70495815290668544, 2436344693971119434496) := by decide +kernel
+private theorem cofactor_34816 : moments 1048575 3799 34816=(125067192, 2293588648444, 2404999484079159892, 56024962999876156939694) := by
   calc
-    _ = moments 1048575 3401 34304 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (34304+d) := madd _ _ 34304 512
+    _ = moments 1048575 3799 34304 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (34304+d) := madd _ _ 34304 512
     _ = _ := by rw [cofactor_34304,block_cofactor_34304]; rfl
-private theorem block_cofactor_34816 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (34816+d))=(1741568, 61079402240, 64046331242706944, 2246240803909469907968) := by decide +kernel
-private theorem cofactor_35328 : moments 1048575 3401 35328=(114384792, 2116037312124, 2218823633357346036, 52407156268545066872454) := by
+private theorem block_cofactor_34816 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (34816+d))=(1945344, 68226132224, 71540212902086144, 2509067142297493498624) := by decide +kernel
+private theorem cofactor_35328 : moments 1048575 3799 35328=(127012536, 2361814780668, 2476539696981246036, 58534030142173650438318) := by
   calc
-    _ = moments 1048575 3401 34816 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (34816+d) := madd _ _ 34816 512
+    _ = moments 1048575 3799 34816 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (34816+d) := madd _ _ 34816 512
     _ = _ := by rw [cofactor_34816,block_cofactor_34816]; rfl
-private theorem block_cofactor_35328 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (35328+d))=(1741568, 61971085056, 64981327551494144, 2312302966728184605696) := by decide +kernel
-private theorem cofactor_35840 : moments 1048575 3401 35840=(116126360, 2178008397180, 2283804960908840180, 54719459235273251478150) := by
+private theorem block_cofactor_35328 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (35328+d))=(1945344, 69222148352, 72584610513503744, 2582859053777959185152) := by decide +kernel
+private theorem cofactor_35840 : moments 1048575 3799 35840=(128957880, 2431036929020, 2549124307494749780, 61116889195951609623470) := by
   calc
-    _ = moments 1048575 3401 35328 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (35328+d) := madd _ _ 35328 512
+    _ = moments 1048575 3799 35328 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (35328+d) := madd _ _ 35328 512
     _ = _ := by rw [cofactor_35328,block_cofactor_35328]; rfl
-private theorem block_cofactor_35840 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (35840+d))=(1741568, 62862767872, 65916323860281344, 2379322565767097396224) := by decide +kernel
-private theorem cofactor_36352 : moments 1048575 3401 36352=(117867928, 2240871165052, 2349721284769121524, 57098781801040348874374) := by
+private theorem block_cofactor_35840 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (35840+d))=(1945344, 70218164480, 73629008124921344, 2657720428412516494080) := by decide +kernel
+private theorem cofactor_36352 : moments 1048575 3799 36352=(130903224, 2501255093500, 2622753315619671124, 63774609624364126117550) := by
   calc
-    _ = moments 1048575 3401 35840 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (35840+d) := madd _ _ 35840 512
+    _ = moments 1048575 3799 35840 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (35840+d) := madd _ _ 35840 512
     _ = _ := by rw [cofactor_35840,block_cofactor_35840]; rfl
-private theorem block_cofactor_36352 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (36352+d))=(1741568, 63754450688, 66851320169068544, 2447299601026208279552) := by decide +kernel
-private theorem cofactor_36864 : moments 1048575 3401 36864=(119609496, 2304625615740, 2416572604938190068, 59546081402066557153926) := by
+private theorem block_cofactor_36352 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (36352+d))=(1945344, 71214180608, 74673405736338944, 2733651266201165425408) := by decide +kernel
+private theorem cofactor_36864 : moments 1048575 3799 36864=(132848568, 2572469274108, 2697426721356010068, 66508260890565291542958) := by
   calc
-    _ = moments 1048575 3401 36352 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (36352+d) := madd _ _ 36352 512
+    _ = moments 1048575 3799 36352 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (36352+d) := madd _ _ 36352 512
     _ = _ := by rw [cofactor_36352,block_cofactor_36352]; rfl
-private theorem block_cofactor_36864 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (36864+d))=(1741568, 64646133504, 67786316477855744, 2516234072505517255680) := by decide +kernel
-private theorem cofactor_37376 : moments 1048575 3401 37376=(121351064, 2369271749244, 2484358921416045812, 62062315474572074409606) := by
+private theorem block_cofactor_36864 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (36864+d))=(1945344, 72210196736, 75717803347756544, 2810651567143905979136) := by decide +kernel
+private theorem cofactor_37376 : moments 1048575 3799 37376=(134793912, 2644679470844, 2773144524703766612, 69318912457709197522094) := by
   calc
-    _ = moments 1048575 3401 36864 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (36864+d) := madd _ _ 36864 512
+    _ = moments 1048575 3799 36864 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (36864+d) := madd _ _ 36864 512
     _ = _ := by rw [cofactor_36864,block_cofactor_36864]; rfl
-private theorem block_cofactor_37376 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (37376+d))=(1741568, 65537816320, 68721312786642944, 2586125980205024324608) := by decide +kernel
-private theorem cofactor_37888 : moments 1048575 3401 37888=(123092632, 2434809565564, 2553080234202688756, 64648441454777098734214) := by
+private theorem block_cofactor_37376 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (37376+d))=(1945344, 73206212864, 76762200959174144, 2888721331240738155264) := by decide +kernel
+private theorem cofactor_37888 : moments 1048575 3799 37888=(136739256, 2717885683708, 2849906725662940756, 72207633788949935677358) := by
   calc
-    _ = moments 1048575 3401 37376 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (37376+d) := madd _ _ 37376 512
+    _ = moments 1048575 3799 37376 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (37376+d) := madd _ _ 37376 512
     _ = _ := by rw [cofactor_37376,block_cofactor_37376]; rfl
-private theorem block_cofactor_37888 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (37888+d))=(1741568, 66429499136, 69656309095430144, 2656975324124729486336) := by decide +kernel
-private theorem cofactor_38400 : moments 1048575 3401 38400=(124834200, 2501239064700, 2622736543298118900, 67305416778901828220550) := by
+private theorem block_cofactor_37888 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (37888+d))=(1945344, 74202228992, 77806598570591744, 2967860558491661953792) := by decide +kernel
+private theorem cofactor_38400 : moments 1048575 3799 38400=(138684600, 2792087912700, 2927713324233532500, 75175494347441597631150) := by
   calc
-    _ = moments 1048575 3401 37888 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (37888+d) := madd _ _ 37888 512
+    _ = moments 1048575 3799 37888 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (37888+d) := madd _ _ 37888 512
     _ = _ := by rw [cofactor_37888,block_cofactor_37888]; rfl
-private theorem block_cofactor_38400 : (∑ d∈Finset.range 512, momentsAt 1048575 3401 (38400+d))=(1741568, 67321181952, 70591305404217344, 2728782104264632740864) := by decide +kernel
-private theorem cofactor_38912 : moments 1048575 3401 38912=(126575768, 2568560246652, 2693327848702336244, 70034198883166460961414) := by
+private theorem block_cofactor_38400 : (∑ d∈Finset.range 512, momentsAt 1048575 3799 (38400+d))=(1945344, 75198245120, 78850996182009344, 3048069248896677374720) := by decide +kernel
+private theorem cofactor_38912 : moments 1048575 3799 38912=(140629944, 2867286157820, 3006564320415541844, 78223563596338275005870) := by
   calc
-    _ = moments 1048575 3401 38400 + ∑ d∈Finset.range 512, momentsAt 1048575 3401 (38400+d) := madd _ _ 38400 512
+    _ = moments 1048575 3799 38400 + ∑ d∈Finset.range 512, momentsAt 1048575 3799 (38400+d) := madd _ _ 38400 512
     _ = _ := by rw [cofactor_38400,block_cofactor_38400]; rfl
-private theorem block_cofactor_38912 : (∑ d∈Finset.range 399, momentsAt 1048575 3401 (38912+d))=(1357198, 53081370978, 55659796265681251, 2176929171843460122861) := by decide +kernel
-theorem cofactor_moments : moments 1048575 3401 39311=(127932966, 2621641617630, 2748987644968017495, 72211128055009921084275) := by
+private theorem block_cofactor_38912 : (∑ d∈Finset.range 484, momentsAt 1048575 3799 (38912+d))=(1838958, 72001642174, 75499118449961008, 2956092381739318002874) := by decide +kernel
+theorem cofactor_moments : moments 1048575 3799 39396=(142468902, 2939287799994, 3082063438865502852, 81179655978077593008744) := by
   calc
-    _ = moments 1048575 3401 38912 + ∑ d∈Finset.range 399, momentsAt 1048575 3401 (38912+d) := madd _ _ 38912 399
+    _ = moments 1048575 3799 38912 + ∑ d∈Finset.range 484, momentsAt 1048575 3799 (38912+d) := madd _ _ 38912 484
     _ = _ := by rw [cofactor_38912,block_cofactor_38912]; rfl
 end ProximityPrize.SubmissionBinaryLower.B6412JointH16Moments
