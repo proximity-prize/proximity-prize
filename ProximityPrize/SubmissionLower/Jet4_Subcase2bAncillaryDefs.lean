@@ -28,67 +28,6 @@ open Koala6978.Jet4.Subcase2bBudgets (cdivNat bvpTerm enxTerm bjhMixFast mainSha
   mainSharedCostEnx w17RectLb)
 open Koala6978.Jet4.Subcase2bAncLeadDefs (isPers24BShape2b)
 
-/-! ### 1. `24K@22 + shift-200` Factor `W17` Kill at 69.76 (`W_R3 + W_K200 ≤ 585`, step 2) -/
-
-def w17L24K22With200_6976 (wr3 w200 r : ℕ) : ℕ :=
-  if r ≤ 23 then 0
-  else if r ≤ 200 then ((r - 22) * wr3 + 1) / 2
-  else ((r - 22) * wr3 + 2 * (r - 200) * w200 + 1) / 2
-
-def w17Kill24K22With200Block_6976 (wr3 w200 r_max : ℕ) : ℕ :=
-  (List.range 260).foldl (fun acc k =>
-    let lo := k * 2
-    let hi := min (lo + 2) (r_max - 23)
-    if lo < hi then
-      let r_lo := 23 + lo + 1
-      let L_lo := w17L24K22With200_6976 wr3 w200 r_lo
-      if 129600 < L_lo then acc
-      else
-        let lb := w17RectLb 28799 13920 4320 L_lo
-        acc + (hi - lo) * (symCount24000 - min symCount24000 lb)
-    else acc)
-    (23 * symCount24000)
-
-def checkW17Kill24K22With200_6976 (m : ℕ) : Bool :=
-  let w200 := 2 * m
-  let wr3 := 580 - 2 * m
-  let r_max := 510
-  decide (129600 < w17L24K22With200_6976 wr3 w200 (r_max + 1)) &&
-  decide (w17Kill24K22With200Block_6976 wr3 w200 r_max < layerNeed24000_6976)
-
-private theorem w17_6976_chk_0 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 k) = true := by decide +kernel
-private theorem w17_6976_chk_1 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 4)) = true := by decide +kernel
-private theorem w17_6976_chk_2 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 8)) = true := by decide +kernel
-private theorem w17_6976_chk_3 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 12)) = true := by decide +kernel
-private theorem w17_6976_chk_4 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 16)) = true := by decide +kernel
-private theorem w17_6976_chk_5 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 20)) = true := by decide +kernel
-private theorem w17_6976_chk_6 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 24)) = true := by decide +kernel
-private theorem w17_6976_chk_7 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 28)) = true := by decide +kernel
-private theorem w17_6976_chk_8 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 32)) = true := by decide +kernel
-private theorem w17_6976_chk_9 : (List.range 5).all (fun k => checkW17Kill24K22With200_6976 (k + 36)) = true := by decide +kernel
-
-theorem checkW17Kill24K22With200_6976_ok {m : ℕ} (hm40 : m ≤ 40) :
-    checkW17Kill24K22With200_6976 m = true := by
-  by_cases h0 : m < 4
-  · exact List.all_eq_true.mp w17_6976_chk_0 m (List.mem_range.mpr h0)
-  by_cases h1 : m < 8
-  · have h := List.all_eq_true.mp w17_6976_chk_1 (m - 4) (List.mem_range.mpr (by omega)); simpa [show m - 4 + 4 = m by omega] using h
-  by_cases h2 : m < 12
-  · have h := List.all_eq_true.mp w17_6976_chk_2 (m - 8) (List.mem_range.mpr (by omega)); simpa [show m - 8 + 8 = m by omega] using h
-  by_cases h3 : m < 16
-  · have h := List.all_eq_true.mp w17_6976_chk_3 (m - 12) (List.mem_range.mpr (by omega)); simpa [show m - 12 + 12 = m by omega] using h
-  by_cases h4 : m < 20
-  · have h := List.all_eq_true.mp w17_6976_chk_4 (m - 16) (List.mem_range.mpr (by omega)); simpa [show m - 16 + 16 = m by omega] using h
-  by_cases h5 : m < 24
-  · have h := List.all_eq_true.mp w17_6976_chk_5 (m - 20) (List.mem_range.mpr (by omega)); simpa [show m - 20 + 20 = m by omega] using h
-  by_cases h6 : m < 28
-  · have h := List.all_eq_true.mp w17_6976_chk_6 (m - 24) (List.mem_range.mpr (by omega)); simpa [show m - 24 + 24 = m by omega] using h
-  by_cases h7 : m < 32
-  · have h := List.all_eq_true.mp w17_6976_chk_7 (m - 28) (List.mem_range.mpr (by omega)); simpa [show m - 28 + 28 = m by omega] using h
-  by_cases h8 : m < 36
-  · have h := List.all_eq_true.mp w17_6976_chk_8 (m - 32) (List.mem_range.mpr (by omega)); simpa [show m - 32 + 32 = m by omega] using h
-  have h := List.all_eq_true.mp w17_6976_chk_9 (m - 36) (List.mem_range.mpr (by omega)); simpa [show m - 36 + 36 = m by omega] using h
-
 /-! ### 2. Exact Shape Envelopes for `B_230@0`, `B_PR0@0`, & `B_8K60` -/
 
 def g230Sh0MaxBList : List ℕ :=

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.JetShadow
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bRoute
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCertCover24k
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24
@@ -484,7 +485,10 @@ theorem subcase2b_nonpers_cap_24k_mixed
                   g0_box g hg_irr hg_t1 hg_tlt hg_mem hbox hjb ht1' h3t f₁ f₂ hf₁ hf₂ hrel
             have hM24k : capW24k ctx.CW * CAP_UNIT ≤ ctx.M :=
               (Nat.mul_le_mul_right _ (min_le_left _ _)).trans hM
-            have hlt_lay := subcase2b_kill_nonpers_24k_6976 ctx hbent_sub ht1 hnotpers hM24k
+            have hc := Koala6977.JetShadow.regularJets
+              (fun Z hZ => (hgood Z (hT'2_sub hZ)).hZ_prime)
+              (fun Z hZ => (hgood Z (hT'2_sub hZ)).hZ_ht) hP2_all
+            have hlt_lay := subcase2b_kill_nonpers_24k_6976 ctx hc hbent_sub ht1 hnotpers hM24k
               (Nat.sub_le maxOrder24000 1)
             have hge_lay := hlayers24k_mono_subset hT'2_sub (fun ZP => ZP.comap genToGeo) hP2_full hlayers_T2
             exact absurd hlt_lay (not_lt.mpr hge_lay)
