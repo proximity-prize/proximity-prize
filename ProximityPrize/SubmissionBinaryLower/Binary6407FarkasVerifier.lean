@@ -50,7 +50,7 @@ local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
 
-def A : ℕ := 1481707
+def A : ℕ := 1481627
 def BadOn6407 (u₀ u₁ : Idx → Fld) (Az : Finset Idx) : Prop :=
   ¬ ∃ p₀ p₁ : Fld[X], p₀.natDegree ≤ wY ∧ p₁.natDegree ≤ wY ∧
     ∀ i ∈ Az, p₀.eval (BinaryIRSProfile.domain i) = u₀ i ∧
@@ -189,7 +189,7 @@ theorem card_le_of_biPoly_pow
   exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
 
 theorem cert208984_6407 :
-    ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1888168 839591 1272723 21 31 601 := by
+    ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1888168 839591 1272643 22 33 572 := by
   refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_⟩
   · simp only [ReedSolomon.HiddenDerivative.johnsonWeightedR,
       ReedSolomon.HiddenDerivative.johnsonWeightedU,
@@ -209,8 +209,8 @@ theorem cert208984_6407 :
     norm_num
 
 theorem count208984_6407 :
-    ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1888168 839591 1272723 31 601 ≤
-      149065348934 := by
+    ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1888168 839591 1272643 33 572 ≤
+      151205185594 := by
   simp only [ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount]
   norm_num
 end B6407HybridP64

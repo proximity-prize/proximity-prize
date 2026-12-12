@@ -59,7 +59,7 @@ theorem upper_failure (q : ℕ) (hq : q=1 ∨ q=2) (wf n₀ n₁ n₃ e : ℤ)
 
 theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (height : mixed q f.F≤40*q)
-    (lo : 5427001≤f.WF) (hi : f.WF≤5526049)
+    (lo : 5420001≤f.WF) (hi : f.WF≤5528232)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
@@ -67,7 +67,7 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤31999)
+    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤32999)
     {z : K} (hz : z∈S) (d : NativeAt f z (P z) (Az z))
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -91,8 +91,8 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have budget := window.charge
   unfold B6407LabelAlphabet.charge at budget
   rw [nforced] at budget
-  have cap3 : (three f).card≤19846 := by rw [n3eq]; omega
-  have charge : (B6407H16Total.exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤59538 := by omega
+  have cap3 : (three f).card≤21128 := by rw [n3eq]; omega
+  have charge : (B6407H16Total.exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤63384 := by omega
   have a := d.D.a_sum_eq_card
   have n := d.D.hAz_card
   have paid3 := B6407GateOrdinary.forced_a3 d cap
@@ -100,8 +100,8 @@ theorem payment_of_p0_zero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   rw [d.weight,d.orders,d.fitSet] at g
   obtain ⟨a0,a1,_,_⟩ := d.D.a_le_n
   rw [c0] at a0; rw [c1] at a1; rw [c3] at paid3
-  push_cast at g; change 1481707≤d.D.Az.card at n
-  have fit : 3*1481707+1048574+G_val f.WF f.k (Az z)-(f.WF:ℤ)≤4*(count f.k 0:ℤ)+2*(count f.k 1:ℤ)-2*(count f.k 3:ℤ) := by omega
+  push_cast at g; change 1481627≤d.D.Az.card at n
+  have fit : 3*1481627+1048574+G_val f.WF f.k (Az z)-(f.WF:ℤ)≤4*(count f.k 0:ℤ)+2*(count f.k 1:ℤ)-2*(count f.k 3:ℤ) := by omega
   rw [←e] at failUpper
   have ep := B6412PureTiltBounds.pass_of_tax hq (by exact_mod_cast lo) (by exact_mod_cast hi)
     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (gap z hz).2 charge fit tax

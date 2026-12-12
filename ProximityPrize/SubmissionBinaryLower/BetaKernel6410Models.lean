@@ -23,7 +23,7 @@ set_option maxRecDepth 10000
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-/-! ### Positive beta levels payment wrapper (`j ≥ 1`, Bank A + Bank B disjunction) -/
+/-! ### Positive beta levels payment wrapper (`j ≥ 1`, 4-bank A / B / C / D via `multibank4_payment_or_all_fail`) -/
 
 theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨ seed = 2)
     (f : Model u₀ u₁ seed) (window : ResidualWindow f)
@@ -37,37 +37,38 @@ theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ}
     (F : NativeRootLevel data) (hpos : 1 ≤ F.j)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : J0Ledger.taxDegree d.D = den.natDegree)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 42731)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 119077)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 43913)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 126769)
     (unpaidLong : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true) :
     FamilyPayment u₀ u₁ seed seeds P Az
       (5000000000000000000 * seed - 500000000 * seed - escapeReserve seed - denominatorReserve seed) := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   have hi : f.WF ≤ 5540540 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card ≤ 19846 := by
-    change count f.k 3 ≤ 19846
+  have n3 : (three f).card ≤ 21128 := by
+    change count f.k 3 ≤ 21128
     rw [← (same_counts d cap).2.2.2]
-    exact low.n3Cap
-  have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 119077 := by
+    omega
+  have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 126769 := by
     have ff := congrArg Finset.card (native_representative_marker_sites d).1
     change (nativeFiniteOneSites d.D).card = (B6407BetaMarked.finiteOnes f true).card at ff
     omega
-  by_cases j1 : F.j = 1
-  · rcases B6413ThirdMarkedB.Long.payment_or_affine_failure (marks := true) hq f window den red
-        cap hi n3 nF seeds P Az native gap with paid | unpaidB
-    · exact paid
+  rcases multibank4_payment_or_all_fail
+      (B6414ThirdMarkedA.Long.payment_or_affine_failure (marks := true) hq f window den red cap hi n3 nF seeds P Az native gap)
+      (B6413ThirdMarkedB.Long.payment_or_affine_failure (marks := true) hq f window den red cap hi n3 nF seeds P Az native gap)
+      (Or.inr unpaidLong)
+      (B6416ThirdMarkedD.Long.payment_or_affine_failure (marks := true) hq f window den red cap hi n3 nF seeds P Az native gap)
+    with paid | ⟨unpaidA, unpaidB, unpaidC, unpaidD⟩
+  · exact paid
+  · by_cases j1 : F.j = 1
     · exact (native_level_one_excluded_6410 hq d low geom deriv p0 data G F j1 tangent alphabet
-        den.natDegree stable unpaidB).elim
-  by_cases j2 : F.j = 2
-  · rcases B6413ThirdMarkedB.Long.payment_or_affine_failure (marks := true) hq f window den red
-        cap hi n3 nF seeds P Az native gap with paid | unpaidB
-    · exact paid
+        den.natDegree stable unpaidA unpaidB).elim
+    by_cases j2 : F.j = 2
     · exact (native_pm1_excluded_6410 hq d low geom deriv p0 data G F j2 tangent alphabet
-        den.natDegree stable unpaidB).elim
-  by_cases j3 : F.j = 3
-  · exact (native_pm2_excluded_6410 hq d low geom deriv p0 data G F j3 tangent alphabet
-      den.natDegree stable unpaidLong).elim
-  · exact (native_pm3_excluded_6410 hq d low geom deriv p0 data G F (by omega) tangent alphabet
-      den.natDegree stable unpaidLong).elim
+        den.natDegree stable unpaidB unpaidA).elim
+    by_cases j3 : F.j = 3
+    · exact (native_pm2_excluded_6410 hq d low geom deriv p0 data G F j3 tangent alphabet
+        den.natDegree stable unpaidC unpaidD).elim
+    · exact (native_pm3_excluded_6410 hq d low geom deriv p0 data G F (by omega) tangent alphabet
+        den.natDegree stable unpaidC unpaidD).elim
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models

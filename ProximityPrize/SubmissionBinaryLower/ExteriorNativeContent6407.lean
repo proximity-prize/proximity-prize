@@ -26,7 +26,7 @@ theorem content_dvd_g2 (D : KerD45Data) : spatialContent D∣D.gj 2 :=
 
 theorem content_degree_general (D : KerD45Data) (uniform : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    (spatialContent D).natDegree≤D.W_F-5493695 := by
+    (spatialContent D).natDegree≤D.W_F-5493455 := by
   let C₀ := spatialContent D
   have d2 : C₀∣D.gj 2 := content_dvd_g2 D
   have d10 : C₀∣EuclideanDomain.gcd (D.gj 1) (D.gj 0) := EuclideanDomain.gcd_dvd_right _ _
@@ -72,13 +72,12 @@ theorem content_degree_general (D : KerD45Data) (uniform : ∀ i,D.k i=2)
   simp only [ell,natDegree_pow,natDegree_X_sub_C,mul_one,Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at deg
   have w := D.natDegree_f1_eval_P_le
   norm_num [wY] at w
-  have h := D.hAz_card
-  change 1481707≤D.Az.card at h
+  have h : 1481627≤D.Az.card := le_trans (by decide : 1481627 ≤ B6407HybridP64.A) D.hAz_card
   omega
 
 theorem content_degree (D : KerD45Data) (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    (spatialContent D).natDegree≤16305 := by
+    (spatialContent D).natDegree≤16545 := by
   simpa [wf] using content_degree_general D uniform regular
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative

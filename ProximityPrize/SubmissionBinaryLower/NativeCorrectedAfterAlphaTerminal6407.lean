@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativeCorrectedAfterSecondCompanion6407
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalExcluded6407
+import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerTerminal6416
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
@@ -24,7 +24,7 @@ local notation "I" => BinaryIRSProfile.Index
 def CorrectedCoverageAfterAlphaTerminal : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416044) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416360) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
@@ -46,8 +46,8 @@ def CorrectedCoverageAfterAlphaTerminal : Prop :=
             ∀ p Q r : K[X], Q≠0 → p^2=(d.D.gj 2*d.D.gj 0).derivative →
             Q^2=(d.D.gj 2*d.D.gj 1).derivative → r^2=(d.D.gj 1*d.D.gj 0).derivative →
             ∀ data : NativeFlatBetaData s p Q r, (data.d*data.e).derivative=0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤42731 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤119077 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤43913 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤126769 →
             ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
@@ -71,7 +71,7 @@ theorem coverage_after_alpha_terminal (core : CorrectedCoverageAfterAlphaTermina
   obtain ⟨data⟩ := A.native_terminal_data B pn bn r p2 q2 r2 Tn Φzero normal width
   have rows := BetaKernel.Table.native_terminal_comparison_rows d low window gates plane6410 s pn p Q r qn
     p2 q2 r2 On R T Tn normal A B data unpaid gate (Or.inl ⟨low.degreeHi,low.weightHi,unpaid6410⟩)
-  exact (BetaKernel.Table.native_terminal_higher_excluded data pn bn qn p2 q2 r2 Tn normal
+  exact (BetaKernel.Table.native_terminal_higher_excluded_6416 data pn bn qn p2 q2 r2 Tn normal
     width low.orderCap d.primitiveFibre rows j jlo J e Jn en gd ed diff).elim
 
 theorem protocol_of_corrected_after_alpha_terminal (core : CorrectedCoverageAfterAlphaTerminal) :

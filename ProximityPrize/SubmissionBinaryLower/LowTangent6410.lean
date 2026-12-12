@@ -15,10 +15,10 @@ set_option maxHeartbeats 1900000
 set_option maxRecDepth 5500
 set_option Elab.async false
 
-abbrev multiplicity : ℕ := 5600
-abbrev spatial : ℕ := 8297559199
-abbrev ordinate : ℕ := 7913
-abbrev seed (q : ℕ) : ℕ := 35000000*q
+abbrev multiplicity : ℕ := 26000
+abbrev spatial : ℕ := 38522301999
+abbrev ordinate : ℕ := 36737
+abbrev seed (q : ℕ) : ℕ := 889700000*q
 abbrev coeffCap (q : ℕ) : ℕ := 45*q
 
 private theorem affine_sum (n : ℕ) (A B C D : ℤ) :
@@ -58,19 +58,19 @@ def multiplierGain (m r T H : ℕ) : ℕ :=
 
 private theorem price_columns (q : ℕ) (hq : q=1 ∨ q=2) :
     (cols q:ℤ)=
-      if q=1 then 1149109550377440289200 else 2298219067920705888675 := by
+      if q=1 then 629570548423481661032400 else 1259141096139332420555775 := by
   unfold cols
   have h := sum6 (ordinate+1) (spatial+1) 1048575 (seed q+1) q
-    (by intro j hj; change j<7914 at hj; change 1048575*j≤8297559200; omega)
-    (by intro j hj; have e := Nat.mul_le_mul_left q (show j≤35000000 by change j<7914 at hj; omega)
+    (by intro j hj; change j<36738 at hj; change 1048575*j≤38522302000; omega)
+    (by intro j hj; have e := Nat.mul_le_mul_left q (show j≤889700000 by change j<36738 at hj; omega)
         ; simpa [seed,mul_comm] using e.trans (Nat.le_add_right _ 1))
   have eq (j : ℕ) (hj : j∈Finset.range (ordinate+1)) :
       (spatial+1-1048575*j)*(seed q+1-q*j)=
         (spatial-1048575*j+1)*(seed q-q*j+1) := by
     have je := Finset.mem_range.mp hj
     have t : q*j≤seed q := by
-      simpa [seed,mul_comm] using Nat.mul_le_mul_left q (show j≤35000000 by change j<7914 at je; omega)
-    have w : 1048575*j≤spatial := by change j<7914 at je; change 1048575*j≤8297559199; omega
+      simpa [seed,mul_comm] using Nat.mul_le_mul_left q (show j≤889700000 by change j<36738 at je; omega)
+    have w : 1048575*j≤spatial := by change j<36738 at je; change 1048575*j≤38522301999; omega
     have a : spatial+1-1048575*j=spatial-1048575*j+1 := by omega
     have b : seed q+1-q*j=seed q-q*j+1 := by omega
     rw [a,b]
@@ -80,11 +80,11 @@ private theorem price_columns (q : ℕ) (hq : q=1 ∨ q=2) :
 
 private theorem price_ordinary (q : ℕ) (hq : q=1 ∨ q=2) :
     (ordinaryCost multiplicity q (seed q):ℤ)=
-      if q=1 then 548868746350400 else 1097737477018000 := by
+      if q=1 then 300727237104684000 else 601454473871355000 := by
   unfold ordinaryCost
   rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => (multiplicity-j)*(seed q-q*j+1)) multiplicity]
   have qcap (j : ℕ) (hj : j<multiplicity) : q*j≤seed q := by
-    simpa [seed,mul_comm] using Nat.mul_le_mul_left q (show j≤35000000 by change j<5600 at hj; omega)
+    simpa [seed,mul_comm] using Nat.mul_le_mul_left q (show j≤889700000 by change j<26000 at hj; omega)
   have h := sum6 multiplicity multiplicity 1 (seed q+1) q
     (by intro j hj; simpa using hj.le) (by intro j hj; exact (qcap j hj).trans (Nat.le_add_right _ 1))
   simp only [one_mul] at h
@@ -99,7 +99,7 @@ private theorem price_ordinary (q : ℕ) (hq : q=1 ∨ q=2) :
 
 private theorem price_marked (q : ℕ) (hq : q=1 ∨ q=2) :
     (markedCost multiplicity (seed q):ℤ)=
-      if q=1 then 548898015682800 else 1097796015682800 := by
+      if q=1 then 300730166438013000 else 601460332538013000 := by
   unfold markedCost
   rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => (j+1)*(seed q+1)) multiplicity,
     ←Finset.sum_mul,Finset.sum_add_distrib,Finset.sum_range_id]
@@ -108,114 +108,114 @@ private theorem price_marked (q : ℕ) (hq : q=1 ∨ q=2) :
 
 private theorem price_gain_1 (q : ℕ) (hq : q=1 ∨ q=2) :
     (multiplierGain multiplicity 1 (seed q) (coeffCap q):ℤ)=
-      if q=1 then 274070551419000 else 548141094998000 := by
+      if q=1 then 150326341366402500 else 300652682563805000 := by
   let term (k : ℕ) := if 1*(multiplicity-k)≤k then
     (k-1*(multiplicity-k)+1)*(seed q-coeffCap q*(multiplicity-k)+1) else 0
   change (↑(∑ k : Fin multiplicity,term k.val):ℤ)=_
   rw [Fin.sum_univ_eq_sum_range term multiplicity]
   have split : (∑ k∈Finset.range multiplicity,term k)=
-    (∑ k∈Finset.range 2800,term k)+∑ j∈Finset.range 2800,term (2800+j) :=
-    Finset.sum_range_add term 2800 2800
+    (∑ k∈Finset.range 13000,term k)+∑ j∈Finset.range 13000,term (13000+j) :=
+    Finset.sum_range_add term 13000 13000
   rw [split]
-  have low : (∑ k∈Finset.range 2800,term k)=0 := by
+  have low : (∑ k∈Finset.range 13000,term k)=0 := by
     apply Finset.sum_eq_zero
     intro k hk
     have h := Finset.mem_range.mp hk
     unfold term
-    rw [if_neg (by change ¬1*(5600-k)≤k; omega)]
+    rw [if_neg (by change ¬1*(26000-k)≤k; omega)]
   rw [low,zero_add,Nat.cast_sum]
   have sumRewrite :
-      (∑ j∈Finset.range 2800,
-        (↑(if 1*(multiplicity-(2800+j))≤2800+j then
-          (2800+j-1*(multiplicity-(2800+j))+1)*(seed q-coeffCap q*(multiplicity-(2800+j))+1)
+      (∑ j∈Finset.range 13000,
+        (↑(if 1*(multiplicity-(13000+j))≤13000+j then
+          (13000+j-1*(multiplicity-(13000+j))+1)*(seed q-coeffCap q*(multiplicity-(13000+j))+1)
            else 0):ℤ))=
-      ∑ j∈Finset.range 2800,(1-(-2:ℤ)*j)*
-        (((seed q:ℤ)+1-(coeffCap q:ℤ)*2800)-(-(coeffCap q:ℤ))*j) := by
+      ∑ j∈Finset.range 13000,(1-(-2:ℤ)*j)*
+        (((seed q:ℤ)+1-(coeffCap q:ℤ)*13000)-(-(coeffCap q:ℤ))*j) := by
     apply Finset.sum_congr rfl
     intro j hj
     have bound := Finset.mem_range.mp hj
-    have e : 1*(multiplicity-(2800+j))≤2800+j := by change 1*(5600-(2800+j))≤2800+j; omega
-    have v : 2800+j-1*(multiplicity-(2800+j))+1=1+2*j := by
-      change 2800+j-1*(5600-(2800+j))+1=_
+    have e : 1*(multiplicity-(13000+j))≤13000+j := by change 1*(26000-(13000+j))≤13000+j; omega
+    have v : 13000+j-1*(multiplicity-(13000+j))+1=1+2*j := by
+      change 13000+j-1*(26000-(13000+j))+1=_
       omega
-    have cap : coeffCap q*(multiplicity-(2800+j))≤seed q := by
-      have b := Nat.mul_le_mul_left q (show 45*(multiplicity-(2800+j))≤35000000 by
-        change 45*(5600-(2800+j))≤35000000
+    have cap : coeffCap q*(multiplicity-(13000+j))≤seed q := by
+      have b := Nat.mul_le_mul_left q (show 45*(multiplicity-(13000+j))≤889700000 by
+        change 45*(26000-(13000+j))≤889700000
         omega)
-      rw [←Nat.mul_assoc,mul_comm q 45,mul_comm q 35000000] at b
+      rw [←Nat.mul_assoc,mul_comm q 45,mul_comm q 889700000] at b
       exact b
-    have width : multiplicity-(2800+j)=2800-j := by change 5600-(2800+j)=_; omega
-    have hc : (↑(seed q-coeffCap q*(multiplicity-(2800+j))+1):ℤ)=
-        ((seed q:ℤ)+1-(coeffCap q:ℤ)*2800)-(-(coeffCap q:ℤ))*j := by
+    have width : multiplicity-(13000+j)=13000-j := by change 26000-(13000+j)=_; omega
+    have hc : (↑(seed q-coeffCap q*(multiplicity-(13000+j))+1):ℤ)=
+        ((seed q:ℤ)+1-(coeffCap q:ℤ)*13000)-(-(coeffCap q:ℤ))*j := by
       rw [Nat.cast_add,Nat.cast_sub cap,width]
-      simp only [Nat.cast_mul,Nat.cast_sub (show j≤2800 by omega),Nat.cast_one]
+      simp only [Nat.cast_mul,Nat.cast_sub (show j≤13000 by omega),Nat.cast_one]
       ring
     rw [if_pos e,v,Nat.cast_mul,hc]
     push_cast
     ring
   simp only [term]
   rw [sumRewrite]
-  have e := affine_sum 2800 1 (-2) ((seed q:ℤ)+1-(coeffCap q:ℤ)*2800) (-(coeffCap q:ℤ))
-  generalize (∑ j∈Finset.range 2800,(1-(-2:ℤ)*j)*
-    (((seed q:ℤ)+1-(coeffCap q:ℤ)*2800)-(-(coeffCap q:ℤ))*j))=v at e ⊢
+  have e := affine_sum 13000 1 (-2) ((seed q:ℤ)+1-(coeffCap q:ℤ)*13000) (-(coeffCap q:ℤ))
+  generalize (∑ j∈Finset.range 13000,(1-(-2:ℤ)*j)*
+    (((seed q:ℤ)+1-(coeffCap q:ℤ)*13000)-(-(coeffCap q:ℤ))*j))=v at e ⊢
   rcases hq with rfl|rfl <;> norm_num [seed,coeffCap] at e ⊢ <;> omega
 
 private theorem price_gain_3 (q : ℕ) (hq : q=1 ∨ q=2) :
     (multiplierGain multiplicity 3 (seed q) (coeffCap q):ℤ)=
-      if q=1 then 137068639829100 else 274137275739600 := by
+      if q=1 then 75165627333917250 else 150331254583341000 := by
   let term (k : ℕ) := if 3*(multiplicity-k)≤k then
     (k-3*(multiplicity-k)+1)*(seed q-coeffCap q*(multiplicity-k)+1) else 0
   change (↑(∑ k : Fin multiplicity,term k.val):ℤ)=_
   rw [Fin.sum_univ_eq_sum_range term multiplicity]
   have split : (∑ k∈Finset.range multiplicity,term k)=
-    (∑ k∈Finset.range 4200,term k)+∑ j∈Finset.range 1400,term (4200+j) :=
-    Finset.sum_range_add term 4200 1400
+    (∑ k∈Finset.range 19500,term k)+∑ j∈Finset.range 6500,term (19500+j) :=
+    Finset.sum_range_add term 19500 6500
   rw [split]
-  have low : (∑ k∈Finset.range 4200,term k)=0 := by
+  have low : (∑ k∈Finset.range 19500,term k)=0 := by
     apply Finset.sum_eq_zero
     intro k hk
     have h := Finset.mem_range.mp hk
     unfold term
-    rw [if_neg (by change ¬3*(5600-k)≤k; omega)]
+    rw [if_neg (by change ¬3*(26000-k)≤k; omega)]
   rw [low,zero_add,Nat.cast_sum]
   have sumRewrite :
-      (∑ j∈Finset.range 1400,
-        (↑(if 3*(multiplicity-(4200+j))≤4200+j then
-          (4200+j-3*(multiplicity-(4200+j))+1)*(seed q-coeffCap q*(multiplicity-(4200+j))+1)
+      (∑ j∈Finset.range 6500,
+        (↑(if 3*(multiplicity-(19500+j))≤19500+j then
+          (19500+j-3*(multiplicity-(19500+j))+1)*(seed q-coeffCap q*(multiplicity-(19500+j))+1)
            else 0):ℤ))=
-      ∑ j∈Finset.range 1400,(1-(-4:ℤ)*j)*
-        (((seed q:ℤ)+1-(coeffCap q:ℤ)*1400)-(-(coeffCap q:ℤ))*j) := by
+      ∑ j∈Finset.range 6500,(1-(-4:ℤ)*j)*
+        (((seed q:ℤ)+1-(coeffCap q:ℤ)*6500)-(-(coeffCap q:ℤ))*j) := by
     apply Finset.sum_congr rfl
     intro j hj
     have bound := Finset.mem_range.mp hj
-    have e : 3*(multiplicity-(4200+j))≤4200+j := by change 3*(5600-(4200+j))≤4200+j; omega
-    have v : 4200+j-3*(multiplicity-(4200+j))+1=1+4*j := by
-      change 4200+j-3*(5600-(4200+j))+1=_
+    have e : 3*(multiplicity-(19500+j))≤19500+j := by change 3*(26000-(19500+j))≤19500+j; omega
+    have v : 19500+j-3*(multiplicity-(19500+j))+1=1+4*j := by
+      change 19500+j-3*(26000-(19500+j))+1=_
       omega
-    have cap : coeffCap q*(multiplicity-(4200+j))≤seed q := by
-      have b := Nat.mul_le_mul_left q (show 45*(multiplicity-(4200+j))≤35000000 by
-        change 45*(5600-(4200+j))≤35000000
+    have cap : coeffCap q*(multiplicity-(19500+j))≤seed q := by
+      have b := Nat.mul_le_mul_left q (show 45*(multiplicity-(19500+j))≤889700000 by
+        change 45*(26000-(19500+j))≤889700000
         omega)
-      rw [←Nat.mul_assoc,mul_comm q 45,mul_comm q 35000000] at b
+      rw [←Nat.mul_assoc,mul_comm q 45,mul_comm q 889700000] at b
       exact b
-    have width : multiplicity-(4200+j)=1400-j := by change 5600-(4200+j)=_; omega
-    have hc : (↑(seed q-coeffCap q*(multiplicity-(4200+j))+1):ℤ)=
-        ((seed q:ℤ)+1-(coeffCap q:ℤ)*1400)-(-(coeffCap q:ℤ))*j := by
+    have width : multiplicity-(19500+j)=6500-j := by change 26000-(19500+j)=_; omega
+    have hc : (↑(seed q-coeffCap q*(multiplicity-(19500+j))+1):ℤ)=
+        ((seed q:ℤ)+1-(coeffCap q:ℤ)*6500)-(-(coeffCap q:ℤ))*j := by
       rw [Nat.cast_add,Nat.cast_sub cap,width]
-      simp only [Nat.cast_mul,Nat.cast_sub (show j≤1400 by omega),Nat.cast_one]
+      simp only [Nat.cast_mul,Nat.cast_sub (show j≤6500 by omega),Nat.cast_one]
       ring
     rw [if_pos e,v,Nat.cast_mul,hc]
     push_cast
     ring
   simp only [term]
   rw [sumRewrite]
-  have e := affine_sum 1400 1 (-4) ((seed q:ℤ)+1-(coeffCap q:ℤ)*1400) (-(coeffCap q:ℤ))
-  generalize (∑ j∈Finset.range 1400,(1-(-4:ℤ)*j)*
-    (((seed q:ℤ)+1-(coeffCap q:ℤ)*1400)-(-(coeffCap q:ℤ))*j))=v at e ⊢
+  have e := affine_sum 6500 1 (-4) ((seed q:ℤ)+1-(coeffCap q:ℤ)*6500) (-(coeffCap q:ℤ))
+  generalize (∑ j∈Finset.range 6500,(1-(-4:ℤ)*j)*
+    (((seed q:ℤ)+1-(coeffCap q:ℤ)*6500)-(-(coeffCap q:ℤ))*j))=v at e ⊢
   rcases hq with rfl|rfl <;> norm_num [seed,coeffCap] at e ⊢ <;> omega
 
 theorem mixed_price_surplus (q n₀ n₁ : ℕ) (hq : q=1 ∨ q=2)
-    (size : n₀+n₁≤2097152) (charge : 42732≤6*n₀+3*n₁) :
+    (size : n₀+n₁≤2097152) (charge : 43914≤6*n₀+3*n₁) :
     (2097152-(n₀+n₁))*ordinaryCost multiplicity q (seed q)+(n₀+n₁)*markedCost multiplicity (seed q) <
       cols q+
         n₀*multiplierGain multiplicity 1 (seed q) (coeffCap q)+
@@ -223,7 +223,7 @@ theorem mixed_price_surplus (q n₀ n₁ : ℕ) (hq : q=1 ∨ q=2)
   apply (Int.ofNat_lt).mp
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub size,Nat.cast_ofNat]
   rw [price_ordinary q hq,price_marked q hq,price_columns q hq,price_gain_1 q hq,price_gain_3 q hq]
-  have ch : (42732:ℤ)≤6*(n₀:ℤ)+3*n₁ := by exact_mod_cast charge
+  have ch : (43914:ℤ)≤6*(n₀:ℤ)+3*n₁ := by exact_mod_cast charge
   have zx : 0≤(n₀:ℤ) := by positivity
   have zy : 0≤(n₁:ℤ) := by positivity
   rcases hq with rfl|rfl <;> norm_num <;> linarith only [ch,zx,zy]
@@ -232,18 +232,18 @@ def p64Side (q deficit h aux slack p₀ m₀ cd ch : ℕ) : Prop :=
   let w := 1048575
   let n := 2097152
   let mW := 4*spatial/w
-  let excess := 433132+deficit
+  let excess := 433052+deficit
   let slope := n-w
   let psi := 1+(2*w-1)*(2*h-1)+2*(h-(2*w+1))
   (2*ordinate*spatial<2^64) ∧ ((mW+ordinate)*(4*spatial)<2^64) ∧
-  1≤h ∧ 1≤aux ∧ 0<m₀ ∧ ordinate≤5600*(h+1) ∧
-  1481707+4*deficit+1≤4*(h+1)*w ∧ 4*ordinate≤aux ∧ mW*(8*n)≤aux*slack ∧
-  8*w*slack*(h+1)^2+16*w*(433132+10000)*(h+1)+(w+2)^2≤64*w*p₀*(h+1)^2 ∧
-  p₀+m₀=433132 ∧ 2*excess≤m₀*(h+1) ∧
-  (2*h-1)*433132+slope*psi≤cd*433132 ∧ 208984≤cd ∧
+  1≤h ∧ 1≤aux ∧ 0<m₀ ∧ ordinate≤26000*(h+1) ∧
+  1481627+4*deficit+1≤4*(h+1)*w ∧ 4*ordinate≤aux ∧ mW*(8*n)≤aux*slack ∧
+  8*w*slack*(h+1)^2+16*w*(433052+10000)*(h+1)+(w+2)^2≤64*w*p₀*(h+1)^2 ∧
+  p₀+m₀=433052 ∧ 2*excess≤m₀*(h+1) ∧
+  (2*h-1)*433052+slope*psi≤cd*433052 ∧ 208984≤cd ∧
   2*excess*n*6+n*m₀≤cd*m₀ ∧ 16*excess*n+n*10000^2≤cd*10000^2 ∧
-  q*(aux+mW)≤ch ∧ 149065348934≤ch*(h+1) ∧
-  q*(slope+(n-w-1)*433132)≤ch*433132 ∧
+  q*(aux+mW)≤ch ∧ 151205185594≤ch*(h+1) ∧
+  q*(slope+(n-w-1)*433052)≤ch*433052 ∧
   2*excess*n*(2*q+2)≤ch*m₀ ∧ 2*excess*(4*q+1)≤ch*10000
 
 private instance (q deficit h aux slack p₀ m₀ cd ch : ℕ) :
@@ -258,24 +258,24 @@ def price (q cd ch : ℕ) : ℕ :=
 /-- The zero-deficit receipt applies if the caller proves the full
 line-order bound on its captured labels. -/
 theorem zero_deficit_price (q : ℕ) (hq : q=1 ∨ q=2) :
-    p64Side q 0 3 3540216273 150 28739 404393 29051436 37266337234 ∧
-      price q 29051436 37266337234≤10000000000000000*q := by
+    p64Side q 0 3 24654286685 100 28728 404324 29051057 49308867272 ∧
+      price q 29051057 49308867272≤100000000000000000*q := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 /-- Pricing arithmetic with an allowance for the ordinary marked-site
 line-order loss. -/
 theorem marked_price (q : ℕ) (hq : q=1 ∨ q=2) :
-    p64Side q 13585599 66 1327581103 400 1708 431424 819837744 2655225510 ∧
-      price q 819837744 2655225510≤30000000000000000*q := by
+    p64Side q 95146999 514 8218095562 300 253 432799 5559759581 (if q=1 then 8218242513 else 16436485026) ∧
+      price q 5559759581 (if q=1 then 8218242513 else 16436485026)≤4990000000000000000*q := by
   rcases hq with rfl|rfl <;> decide +kernel
 
-/-- The marked subset can be chosen with scaled charge at least 42732 and
+/-- The marked subset can be chosen with scaled charge at least 43914 and
 a total potential loss bounded by twice the marked-one loss per selected
 order-zero site. -/
-theorem select_counts (n₀ n₁ : ℕ) (large : 42732≤6*n₀+3*n₁) :
-    ∃ c₀≤n₀, ∃ c₁≤n₁, 42732≤6*c₀+3*c₁ ∧ 2*c₀+c₁≤14244 := by
-  let c₀ := min n₀ 7122
-  let c₁ := 14244-2*c₀
+theorem select_counts (n₀ n₁ : ℕ) (large : 43914≤6*n₀+3*n₁) :
+    ∃ c₀≤n₀, ∃ c₁≤n₁, 43914≤6*c₀+3*c₁ ∧ 2*c₀+c₁≤14638 := by
+  let c₀ := min n₀ 7319
+  let c₁ := 14638-2*c₀
   refine ⟨c₀,min_le_left _ _,c₁,?_,?_,?_⟩ <;> dsimp only [c₀, c₁] <;> omega
 
 end ProximityPrize.SubmissionBinaryLower.B6410TangentPrice

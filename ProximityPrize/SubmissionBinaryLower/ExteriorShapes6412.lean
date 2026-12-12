@@ -8,17 +8,17 @@ structure NativeRows (x:Fin 21→ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho:
   h1 : (-(n3) ≤ 0)
   h2 : (-(exceptional) ≤ 0)
   h3 : (-(n1)+e1 ≤ 0)
-  h4 : (-5518542+wf+(-2)*(n3) ≤ 0)
+  h4 : (-5528232+wf+(-2)*(n3) ≤ 0)
   h5 : (5242874+-(wf)+t=0)
-  h6 : (-42731+(6)*(n0)+(3)*(n1)+(-3)*(e1) ≤ 0)
-  h7 : (-119077+(6)*(n3)+(2)*(exceptional)+e1 ≤ 0)
+  h6 : (-43913+(6)*(n0)+(3)*(n1)+(-3)*(e1) ≤ 0)
+  h7 : (-126769+(6)*(n3)+(2)*(exceptional)+e1 ≤ 0)
   h8 : (-41942+(3)*(tax)+(-2)*(n0)+(-2)*(n3)+(-2)*(e1)+-(t) ≤ 0)
   h12 : (1+-(x 0)+-(x 1)+-(x 2)+-(x 3) ≤ 0)
   h13 : (-(x 0)+x 5 ≤ 0)
   h14 : (-(x 1)+x 6 ≤ 0)
   h16 : ((-2097152)*(x 0)+(4194304)*(x 1)+(6291456)*(x 2)+(-2097152)*(x 3)+(-8388608)*(x 4)+(2097152)*(x 10)+(-12582912)*(x 14)+(-16777216)*(x 15)+(-6291456)*(x 16)+(-2097152)*(x 17)+(2097152)*(x 18)+(3)*(s2e) ≤ 0)
   h17 : (10485745+(-1048576)*(x 10)+(8388608)*(x 11)+(1048576)*(x 17)+(-4194304)*(x 20) ≤ 0)
-  h18 : (1481707+(-2097152)*(x 5)+(-2097152)*(x 6)+(-2097152)*(x 7)+(-2097152)*(x 8) ≤ 0)
+  h18 : (1481627+(-2097152)*(x 5)+(-2097152)*(x 6)+(-2097152)*(x 7)+(-2097152)*(x 8) ≤ 0)
   h19 : (x 2+(3)*(x 3)+(2)*(x 4)+-(x 11)+x 14+x 15+x 16 ≤ 0)
   h20 : (2621425+(1048576)*(x 10)+(-524288)*(x 20) ≤ 0)
   h22 : ((-2097152)*(x 0)+n0=0)
@@ -35,30 +35,29 @@ structure NativeRows (x:Fin 21→ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho:
   h36 : (-(s2e) ≤ 0)
   h89 : (-(rho) ≤ 0)
   h90 : (1048574+(2097152)*(x 6)+(6291456)*(x 7)+(10485760)*(x 8)+-(wf)+tax+-(n0)+-(n3)+-(exceptional)+-(e1)+-(rho) ≤ 0)
-  deriv : 3*t+4*n0+4*n1 ≤ 1048575
 
-theorem rect0 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (1034747129) + (-3950) * (tax) + (-2940) * (n0) + (-2940) * (n1) + (-2540) * (exceptional) + (1024) * (rho) := by
-  linarith only [h.h1, h.h2, h.h3, h.h6, h.h7, h.h8, h.h89, h.deriv]
+theorem rect0 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (1111736129) + (-3600) * (tax) + (-2760) * (n0) + (-2760) * (n1) + (-2160) * (exceptional) + (1840) * (rho) := by
+  linarith only [h.h0, h.h1, h.h2, h.h4, h.h6, h.h7, h.h8, h.h89, h.h5]
 
-theorem rect1 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (1034747130) + (-3949) * (tax) + (-2940) * (n0) + (-2940) * (n1) + (-2540) * (exceptional) + (-1) * (t) + (1024) * (rho) := by
-  linarith only [h.h1, h.h2, h.h3, h.h6, h.h7, h.h8, h.h89, h.deriv]
+theorem rect1 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (1111736131) + (-3599) * (tax) + (-2760) * (n0) + (-2760) * (n1) + (-2160) * (exceptional) + (-1) * (t) + (1840) * (rho) := by
+  linarith only [h.h0, h.h1, h.h2, h.h4, h.h6, h.h7, h.h8, h.h89, h.h5]
 
-theorem corner10 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-12599851356412594250345) + (-5460725089878475) * (tax) + (110853856972660986) * (n0) + (55421810938229336) * (n1) + (-54419231812882906) * (n3) + (1512721942037890) * (exceptional) + (49478169086734673) * (t) + (2096538412574720) * (rho) := by
-  linarith only [h.h0, h.h1, h.h5, h.h6, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h22, h.h23, h.h24, h.h25, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90]
+theorem corner10 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-10331702812160431668660) + (-4017475133638800) * (tax) + (92652721524226576) * (n0) + (46322255342872636) * (n1) + (-44753037477909256) * (n3) + (1912632881955960) * (exceptional) + (40319238835177188) * (t) + (2006442769089360) * (rho) := by
+  linarith only [h.h0, h.h1, h.h2, h.h3, h.h6, h.h7, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90, h.h5, h.h22, h.h23, h.h24, h.h25]
 
-theorem corner11 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-12601395723896530296485) + (-5461084461006850) * (tax) + (110854654609676966) * (n0) + (55422611346876066) * (n1) + (-54415822136650916) * (n3) + (1512613142876440) * (exceptional) + (49478166612787603) * (t) + (2094715262310400) * (rho) := by
-  linarith only [h.h0, h.h1, h.h5, h.h6, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h22, h.h23, h.h24, h.h25, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90]
+theorem corner11 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-10332744948849900365650) + (-4017747180280800) * (tax) + (92653342653475806) * (n0) + (46322879087581566) * (n1) + (-44750213834434016) * (n3) + (1911895822731660) * (exceptional) + (40319236559051343) * (t) + (2003511266084160) * (rho) := by
+  linarith only [h.h0, h.h1, h.h2, h.h3, h.h6, h.h7, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90, h.h5, h.h22, h.h23, h.h24, h.h25]
 
-theorem corner12 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-12602432053663182552610) + (-5460365445706350) * (tax) + (110855457358301966) * (n0) + (55423414095501066) * (n1) + (-54415822136650916) * (n3) + (1513306674001440) * (exceptional) + (49477807241659228) * (t) + (2094435665510400) * (rho) := by
-  linarith only [h.h0, h.h1, h.h5, h.h6, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h22, h.h23, h.h24, h.h25, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90]
+theorem corner12 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-10333567732268012594650) + (-4017202860196800) * (tax) + (92653968621475806) * (n0) + (46323505055581566) * (n1) + (-44750213834434016) * (n3) + (1912385710731660) * (exceptional) + (40318964512409343) * (t) + (2003093954084160) * (rho) := by
+  linarith only [h.h0, h.h1, h.h2, h.h3, h.h6, h.h7, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90, h.h5, h.h22, h.h23, h.h24, h.h25]
 
-theorem corner20 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-25199702694828575368934) + (-10921450171955700) * (tax) + (221707713786958870) * (n0) + (110843621797285020) * (n1) + (-108838463548022098) * (n3) + (3025443881915580) * (exceptional) + (98956338102785144) * (t) + (4193076822153216) * (rho) := by
-  linarith only [h.h0, h.h1, h.h5, h.h6, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h22, h.h23, h.h24, h.h25, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90]
+theorem corner20 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-20663405607660082451174) + (-8034950260797600) * (tax) + (185305442899012710) * (n0) + (92644510611032250) * (n1) + (-89506074883634248) * (n3) + (3825265760827620) * (exceptional) + (80638477605322209) * (t) + (4012885534940320) * (rho) := by
+  linarith only [h.h0, h.h1, h.h2, h.h3, h.h6, h.h7, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90, h.h5, h.h22, h.h23, h.h24, h.h25]
 
-theorem corner21 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-25202791429796447461214) + (-10922168914212450) * (tax) + (221709309060990830) * (n0) + (110845222614578480) * (n1) + (-108831644195558118) * (n3) + (3025226283592680) * (exceptional) + (98956333154891004) * (t) + (4189430521624576) * (rho) := by
-  linarith only [h.h0, h.h1, h.h5, h.h6, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h22, h.h23, h.h24, h.h25, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90]
+theorem corner21 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-20665489881039019845154) + (-8035494354081600) * (tax) + (185306685157511170) * (n0) + (92645758100450110) * (n1) + (-89500427596683768) * (n3) + (3823791642379020) * (exceptional) + (80638473053070519) * (t) + (4007022528929920) * (rho) := by
+  linarith only [h.h0, h.h1, h.h2, h.h3, h.h6, h.h7, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90, h.h5, h.h22, h.h23, h.h24, h.h25]
 
-theorem corner22 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-25204864089329751973464) + (-10920730883611450) * (tax) + (221710914558240830) * (n0) + (110846828111828480) * (n1) + (-108831644195558118) * (n3) + (3026613345842680) * (exceptional) + (98955614412634254) * (t) + (4188871328024576) * (rho) := by
-  linarith only [h.h0, h.h1, h.h5, h.h6, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h22, h.h23, h.h24, h.h25, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90]
+theorem corner22 (x : Fin 21 → ℚ) (wf tax n0 n1 n3 exceptional e1 t s2e rho : ℚ) (h : NativeRows x wf tax n0 n1 n3 exceptional e1 t s2e rho) : 0 < (-20667135447875244303154) + (-8034405713913600) * (tax) + (185307937093511170) * (n0) + (92647010036450110) * (n1) + (-89500427596683768) * (n3) + (3824771418379020) * (exceptional) + (80637928959786519) * (t) + (4006187904929920) * (rho) := by
+  linarith only [h.h0, h.h1, h.h2, h.h3, h.h6, h.h7, h.h12, h.h13, h.h14, h.h16, h.h17, h.h18, h.h19, h.h20, h.h26, h.h27, h.h29, h.h31, h.h33, h.h34, h.h35, h.h36, h.h89, h.h90, h.h5, h.h22, h.h23, h.h24, h.h25]
 
 end ProximityPrize.SubmissionBinaryLower.ExteriorShapes6412

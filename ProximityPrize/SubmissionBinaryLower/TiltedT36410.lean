@@ -55,30 +55,24 @@ def Shape (d2 dg d1 ds mode : ℕ) : Prop :=
   (d2 = 6 ∧ dg = 6 ∧ d1 = 7 ∧ ds = 8 ∧ mode = 0) ∨
   (d2 = 8 ∧ dg = 4 ∧ d1 = 10 ∧ ds = 11 ∧ mode = 0) ∨
   (d2 = 8 ∧ dg = 8 ∧ d1 = 9 ∧ ds = 10 ∧ mode = 1) ∨
-  (d2=6 ∧ dg=6 ∧ d1=8 ∧ ds=9 ∧ mode=0) ∨
-  (d2=0 ∧ dg=0 ∧ d1=1 ∧ ds=1 ∧ mode=0)
-
-def profileOrder (mode dg ds k r : ℕ) : ℕ :=
-  if dg=0 then 0 else t3Vrf0Ord mode dg ds k r
+  (d2 = 6 ∧ dg = 6 ∧ d1 = 8 ∧ ds = 9 ∧ mode = 0)
 
 def rfOrder (p : Plan) (k r : ℕ) : ℕ :=
-  if p.dg=0 then 0 else if p.ds + 3 ≤ k then 2 * p.dg * k + p.ds * r - p.ds * p.dg
+  if p.ds + 3 ≤ k then 2 * p.dg * k + p.ds * r - p.ds * p.dg
   else t3Vrf0Ord p.mode p.dg p.ds k r
 
 private theorem shape_bounds (p : Plan) (shape : Shape p.d2 p.dg p.d1 p.ds p.mode) :
-    (p.dg ≤ 8 ∧ 2 * (p.dg / 2) = p.dg) ∧
+    (0 < p.dg ∧ p.dg ≤ 8 ∧ 2 * (p.dg / 2) = p.dg) ∧
     (0 < p.ds ∧ p.ds ≤ 11) ∧ p.mode ≠ 3 ∧ p.dg ≤ p.d2 ∧ p.dg ≤ p.d1 := by
-  rcases shape with ⟨h2, hg, h1, hs, hm⟩ | ⟨h2, hg, h1, hs, hm⟩ | ⟨h2, hg, h1, hs, hm⟩ | ⟨h2, hg, h1, hs, hm⟩ | ⟨h2, hg, h1, hs, hm⟩ <;>
+  rcases shape with ⟨h2, hg, h1, hs, hm⟩ | ⟨h2, hg, h1, hs, hm⟩ | ⟨h2, hg, h1, hs, hm⟩ | ⟨h2, hg, h1, hs, hm⟩ <;>
     rw [h2, hg, h1, hs, hm] <;> decide
 
 private theorem rfOrder_eq (p : Plan) (shape : Shape p.d2 p.dg p.d1 p.ds p.mode) (k r : ℕ) :
-    rfOrder p k r = profileOrder p.mode p.dg p.ds k r := by
-  by_cases hzero : p.dg=0
-  · simp [rfOrder,profileOrder,hzero]
-  simp only [rfOrder,profileOrder,if_neg hzero]
+    rfOrder p k r = t3Vrf0Ord p.mode p.dg p.ds k r := by
   obtain ⟨hg, hs, hm, _, _⟩ := shape_bounds p shape
+  unfold rfOrder
   split_ifs with hk
-  · exact (t3Vrf0Ord_eq_large _ _ _ _ _ (Nat.pos_of_ne_zero hzero) hs.1 hg.2 (fun e => (hm e).elim) hk).symm
+  · exact (t3Vrf0Ord_eq_large _ _ _ _ _ hg.1 hs.1 hg.2.2 (fun e => (hm e).elim) hk).symm
   · rfl
 
 def rhs (p : Plan) (k r : ℕ) (hit : Bool) : ℕ :=
@@ -130,9 +124,7 @@ theorem point_sound (p : Plan) (hknee : 2 ≤ p.knee ∧ p.knee ≤ 40)
     have a₄ : 2*40-1-r₀-(p.d1-p.dg) ≤ 2*k-1-r-(p.d1-p.dg) := by dsimp [r₀]; omega
     have a₅ : 2*40-2-r₀-(p.d2-p.dg) ≤ 2*k-2-r-(p.d2-p.dg) := by dsimp [r₀]; omega
     have al : rfOrder p 40 r₀ ≤ rfOrder p k r := by
-      by_cases hzero : p.dg=0
-      · simp [rfOrder,hzero]
-      simp only [rfOrder, if_neg hzero, if_pos (show p.ds + 3 ≤ 40 by omega),
+      simp only [rfOrder, if_pos (show p.ds + 3 ≤ 40 by omega),
         if_pos (show p.ds + 3 ≤ k by omega)]
       exact Nat.sub_le_sub_right (Nat.add_le_add
         (Nat.mul_le_mul_left (2*p.dg) (by omega))
@@ -160,14 +152,14 @@ def rawLinear (p : Plan) (c g : ℚ) : ℚ :=
 def objective (p : Plan) (c g : ℚ) : ℚ :=
   p.delta+(p.offset:ℚ)/(1600*p.scale)+rawLinear p c g/((N:ℚ)*p.scale)
 
-def positiveTop (d2 dg d1 : ℕ) (c : ℚ) : ℚ :=
+def top (d2 dg d1 : ℕ) (c : ℚ) : ℚ :=
   max (dg : ℚ) (c - ((max (2 + (d2 - dg)) (1 + (d1 - dg)) : ℕ) : ℚ) + 2 / (wY : ℚ))
 
 def quotient (p : Plan) (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ p.W 2 40 8 c
 
-def PositiveCorners (p : Plan) : Prop :=
-  objective p p.lo (p.dg:ℚ)<quotient p p.lo ∧ objective p p.lo (positiveTop p.d2 p.dg p.d1 p.lo)<quotient p p.lo ∧
-  objective p p.hi (p.dg:ℚ)<quotient p p.hi ∧ objective p p.hi (positiveTop p.d2 p.dg p.d1 p.hi)<quotient p p.hi
+def Corners (p : Plan) : Prop :=
+  objective p p.lo (p.dg:ℚ)<quotient p p.lo ∧ objective p p.lo (top p.d2 p.dg p.d1 p.lo)<quotient p p.lo ∧
+  objective p p.hi (p.dg:ℚ)<quotient p p.hi ∧ objective p p.hi (top p.d2 p.dg p.d1 p.hi)<quotient p p.hi
 
 private theorem affine (p : Plan) (x y a b t : ℚ) :
     objective p ((1-t)*x+t*y) ((1-t)*a+t*b) = (1-t)*objective p x a+t*objective p y b := by
@@ -183,8 +175,8 @@ private theorem between {a b c d t : ℚ} (h₀ : 0≤t) (h₁ : t≤1) (hl : a<
   have he := mul_le_mul_of_nonneg_left hl.le (sub_nonneg.mpr h₁)
   linarith
 
-private theorem positiveTrapezoid (p : Plan) (ok : PositiveCorners p) (span : p.lo<p.hi) (c g : ℚ)
-    (low : p.lo≤c) (high : c≤p.hi) (gl : (p.dg:ℚ)≤g) (gu : g≤positiveTop p.d2 p.dg p.d1 c) :
+theorem trapezoid (p : Plan) (ok : Corners p) (span : p.lo<p.hi) (c g : ℚ)
+    (low : p.lo≤c) (high : c≤p.hi) (gl : (p.dg:ℚ)≤g) (gu : g≤top p.d2 p.dg p.d1 c) :
     objective p c g<quotient p c := by
   let t := (c-p.lo)/(p.hi-p.lo)
   have den : 0<p.hi-p.lo := sub_pos.mpr span
@@ -192,20 +184,20 @@ private theorem positiveTrapezoid (p : Plan) (ok : PositiveCorners p) (span : p.
   have t₁ : t≤1 := (div_le_one den).mpr (sub_le_sub_right high _)
   have cl : c=(1-t)*p.lo+t*p.hi := by dsimp [t]; field_simp [den.ne']; ring
   let sh : ℚ := ((max (2 + (p.d2 - p.dg)) (1 + (p.d1 - p.dg)) : ℕ) : ℚ)
-  let ceiling := (1-t)*positiveTop p.d2 p.dg p.d1 p.lo+t*positiveTop p.d2 p.dg p.d1 p.hi
+  let ceiling := (1-t)*top p.d2 p.dg p.d1 p.lo+t*top p.d2 p.dg p.d1 p.hi
   have mb : (p.dg:ℚ)≤ceiling := by
     have l := mul_le_mul_of_nonneg_left (le_max_left ((p.dg:ℚ):ℚ) (p.lo-sh+2/wY)) (sub_nonneg.mpr t₁)
     have r := mul_le_mul_of_nonneg_left (le_max_left ((p.dg:ℚ):ℚ) (p.hi-sh+2/wY)) t₀
-    change (1-t)*(p.dg:ℚ)≤(1-t)*positiveTop p.d2 p.dg p.d1 p.lo at l
-    change t*(p.dg:ℚ)≤t*positiveTop p.d2 p.dg p.d1 p.hi at r
+    change (1-t)*(p.dg:ℚ)≤(1-t)*top p.d2 p.dg p.d1 p.lo at l
+    change t*(p.dg:ℚ)≤t*top p.d2 p.dg p.d1 p.hi at r
     dsimp only [ceiling]
     nlinarith only [l, r]
   have mc : g≤ceiling := by
     refine gu.trans (max_le mb ?_)
     have l := mul_le_mul_of_nonneg_left (le_max_right ((p.dg:ℚ):ℚ) (p.lo-sh+2/wY)) (sub_nonneg.mpr t₁)
     have r := mul_le_mul_of_nonneg_left (le_max_right ((p.dg:ℚ):ℚ) (p.hi-sh+2/wY)) t₀
-    change _≤(1-t)*positiveTop p.d2 p.dg p.d1 p.lo at l
-    change _≤t*positiveTop p.d2 p.dg p.d1 p.hi at r
+    change _≤(1-t)*top p.d2 p.dg p.d1 p.lo at l
+    change _≤t*top p.d2 p.dg p.d1 p.hi at r
     rw [cl]
     dsimp only [ceiling, sh] at l r ⊢
     nlinarith only [l,r]
@@ -217,7 +209,7 @@ private theorem positiveTrapezoid (p : Plan) (ok : PositiveCorners p) (span : p.
     rw [ax]
     exact (between t₀ t₁ ok.1 ok.2.2.1).trans_le sec
   have cap : objective p c ceiling<quotient p c := by
-    have ax := affine p p.lo p.hi (positiveTop p.d2 p.dg p.d1 p.lo) (positiveTop p.d2 p.dg p.d1 p.hi) t
+    have ax := affine p p.lo p.hi (top p.d2 p.dg p.d1 p.lo) (top p.d2 p.dg p.d1 p.hi) t
     rw [←cl] at ax
     change objective p c ceiling=_ at ax
     rw [ax]
@@ -235,36 +227,6 @@ private theorem positiveTrapezoid (p : Plan) (ok : PositiveCorners p) (span : p.
     rw [ax,←show (1-u)*quotient p c+u*quotient p c=quotient p c by ring]
     exact between u₀ u₁ bot cap
 
-def top (d2 dg d1 : ℕ) (c : ℚ) : ℚ :=
-  if dg=0 then 0 else positiveTop d2 dg d1 c
-
-def Corners (p : Plan) : Prop :=
-  objective p p.lo (p.dg:ℚ)<quotient p p.lo ∧ objective p p.lo (top p.d2 p.dg p.d1 p.lo)<quotient p p.lo ∧
-  objective p p.hi (p.dg:ℚ)<quotient p p.hi ∧ objective p p.hi (top p.d2 p.dg p.d1 p.hi)<quotient p p.hi
-
-theorem trapezoid (p : Plan) (ok : Corners p) (span : p.lo<p.hi) (c g : ℚ)
-    (low : p.lo≤c) (high : c≤p.hi) (gl : (p.dg:ℚ)≤g) (gu : g≤top p.d2 p.dg p.d1 c) :
-    objective p c g<quotient p c := by
-  by_cases hd : p.dg=0
-  · have z : g=0 := by
-      simpa [top,hd] using le_antisymm (show g≤0 by simpa [top,hd] using gu) (show 0≤g by simpa [hd] using gl)
-    subst g
-    let t := (c-p.lo)/(p.hi-p.lo)
-    have den : 0<p.hi-p.lo := sub_pos.mpr span
-    have ht : 0≤t := div_nonneg (sub_nonneg.mpr low) den.le
-    have ht1 : t≤1 := (div_le_one den).mpr (sub_le_sub_right high _)
-    have cl : c=(1-t)*p.lo+t*p.hi := by dsimp [t]; field_simp [den.ne']; ring
-    have pair := affine p p.lo p.hi 0 0 t
-    rw [←cl,show (1-t)*0+t*0=(0:ℚ) by ring] at pair
-    rw [pair]
-    have l := ok.1
-    have r := ok.2.2.1
-    rw [hd,Nat.cast_zero] at l r
-    exact (between ht ht1 l r).trans_le (B6402ProfileSecant.vquotLbQ_ge_secant p.W 2 40 8 (by decide) low high span)
-  · refine positiveTrapezoid p ?_ span c g low high gl ?_
-    · simpa only [Corners,PositiveCorners,top,if_neg hd] using ok
-    · simpa only [top,if_neg hd] using gu
-
 structure Profile {I : Type*} [Fintype I] (d2 dg d1 ds mode : ℕ) (k r : I → ℕ) (S : Finset I) (c g : ℚ) : Prop where
   rcap : ∀ i, r i≤2*k i
   many : A≤S.card
@@ -274,7 +236,7 @@ structure Profile {I : Type*} [Fintype I] (d2 dg d1 ds mode : ℕ) (k r : I → 
   gLead : (∑ i,((B6407ParityT3.charge d2 dg d1 (r i):ℕ):ℚ))≤(g-dg)*wY
   h1Lead : (∑ i,((2*k i-1-r i-(d1-dg):ℕ):ℚ))≤(c-1-g-((d1-dg:ℕ):ℚ))*wY+1
   h2Lead : (∑ i,((2*k i-2-r i-(d2-dg):ℕ):ℚ))≤(c-2-g-((d2-dg:ℕ):ℚ))*wY+2
-  rf : (∑ i,(profileOrder mode dg ds (k i) (r i):ℚ))≤((dg*(c-ds)+ds*g))*wY
+  rf : (∑ i,(t3Vrf0Ord mode dg ds (k i) (r i):ℚ))≤((dg*(c-ds)+ds*g))*wY
 
 private theorem sum_fit_eq {I : Type*} [Fintype I] [DecidableEq I] (S : Finset I) (f : I → ℕ) :
     (∑ i,fit (decide (i∈S)) (f i))=∑ i∈S,f i := by
@@ -306,7 +268,7 @@ theorem spatial {I : Type*} [Fintype I] [DecidableEq I] (n : Fintype.card I=N)
       v.vlcg*(∑ i,B6407ParityT3.charge p.d2 p.dg p.d1 (r i))+
       v.vlch1*(∑ i,(2*k i-1-r i-(p.d1-p.dg)))+
       v.vlch2*(∑ i,(2*k i-2-r i-(p.d2-p.dg)))+
-      v.vrf0*(∑ i,profileOrder p.mode p.dg p.ds (k i) (r i)) := by
+      v.vrf0*(∑ i,t3Vrf0Ord p.mode p.dg p.ds (k i) (r i)) := by
     dsimp only [u,v,rhs]
     simp only [Finset.sum_add_distrib,←Finset.mul_sum,sum_fit_eq,rfOrder_eq p shape]
   have eq := congrArg (fun n : ℕ => (n:ℚ)) expr
@@ -358,11 +320,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def loss (p : Plan) : ℕ :=
-  varsKerDExact wY p.W 8*(p.W/(wY-1)) + N*rankKerD (40+(p.knee-1)*p.d) 8*(208+8+2*(40+(p.knee-1)*p.d))
+  varsKerDExact wY p.W 8*(p.W/(wY-1)) + N*rankKerD (40+(p.knee-1)*p.d) 8*(210+8+2*(40+(p.knee-1)*p.d))
 
 def degree (p : Plan) : ℕ := (2*p.W+8*(p.WFhi-2*(wY-1)))/wY
 
-def height (p : Plan) : ℕ := 2*p.T+8*208
+def height (p : Plan) : ℕ := 2*p.T+8*210
 
 structure Valid (p : Plan) : Prop where
   span : p.lo<p.hi
@@ -373,8 +335,8 @@ structure Valid (p : Plan) : Prop where
   positive : 0<p.delta
   upper : p.hi*wY≤p.WFhi
   space : p.WFhi≤p.W
-  globalCap : p.W/(wY-1)+208≤p.T
-  localCap : 8+2*(40+(p.knee-1)*p.d)+208≤p.T
+  globalCap : p.W/(wY-1)+210≤p.T
+  localCap : 8+2*(40+(p.knee-1)*p.d)+210≤p.T
   cost : (loss p:ℚ)≤p.delta*N*1600*p.T
   load : p.W+p.d*(p.WFhi-(wY-1))<(2*40+(2*p.knee-3)*p.d)*A
   points : checkPoints p=true
@@ -397,17 +359,17 @@ private theorem local_cost (m s : ℕ) : localMoment m s≤rankKerD m s*(s+2*m) 
 private theorem rank_aux (μ k : ℕ) : rankKerD (μ-k) 6≤rankKerD μ 8 :=
   (rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide))
 
-private theorem fee (d knee k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤208) :
+private theorem fee (d knee k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤210) :
     localSize (mult 40 d knee k) 8 1 T-localSize (mult 40 d knee k-k) 6 1 (T-H) ≤
-      (rankFee d knee k:ℤ)*(T+1)+(rankKerD (40+(knee-1)*d) 8:ℤ)*((208+8+2*(40+(knee-1)*d):ℕ):ℤ) := by
+      (rankFee d knee k:ℤ)*(T+1)+(rankKerD (40+(knee-1)*d) 8:ℤ)*((210+8+2*(40+(knee-1)*d):ℕ):ℤ) := by
   let μ := mult 40 d knee k
   let a := rankKerD (μ-k) 6
   have μmax : μ≤40+(knee-1)*d := mult_le 40 d knee k hd
   have A : a≤rankKerD (40+(knee-1)*d) 8 :=
     (rank_aux μ k).trans (rankKerD_mono_left _ μmax)
   have L := local_cost (μ-k) 6
-  have LL : localMoment (μ-k) 6+a*H≤rankKerD (40+(knee-1)*d) 8*(208+8+2*(40+(knee-1)*d)) := by
-    have h₁ : 6+2*(μ-k)+H≤208+8+2*(40+(knee-1)*d) := by omega
+  have LL : localMoment (μ-k) 6+a*H≤rankKerD (40+(knee-1)*d) 8*(210+8+2*(40+(knee-1)*d)) := by
+    have h₁ : 6+2*(μ-k)+H≤210+8+2*(40+(knee-1)*d) := by omega
     have h₂ := Nat.mul_le_mul A h₁
     rw [Nat.mul_add] at h₂
     exact (Nat.add_le_add_right L _).trans h₂
@@ -415,7 +377,7 @@ private theorem fee (d knee k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤20
     rw [rankFee_eq]
     exact Nat.cast_sub (rank_aux μ k)
   have LC : (localMoment (μ-k) 6:ℤ)+a*H≤
-      (rankKerD (40+(knee-1)*d) 8:ℤ)*((208+8+2*(40+(knee-1)*d):ℕ):ℤ) := by exact_mod_cast LL
+      (rankKerD (40+(knee-1)*d) 8:ℤ)*((210+8+2*(40+(knee-1)*d):ℕ):ℤ) := by exact_mod_cast LL
   have nn : (0:ℤ)≤localMoment μ 8 := Int.natCast_nonneg _
   change localSize μ 8 1 T-localSize (μ-k) 6 1 (T-H)≤_
   unfold localSize
@@ -425,7 +387,7 @@ private theorem fee (d knee k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤20
   nlinarith only [LC,nn]
 
 theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : Valid p)
-    (WF H : ℕ) (ht : H≤p.T) (hh : H≤208) (k : E → ℕ)
+    (WF H : ℕ) (ht : H≤p.T) (hh : H≤210) (k : E → ℕ)
     (surplus : p.delta+(∑ i,(rankFee p.d p.knee (k i):ℚ))/((N:ℚ)*1600) <
       ((varsKerDExact wY p.W 8:ℚ)-varsKerDExact wY (p.W-WF) 6)/((N:ℚ)*1600)) :
     (∑ i,(localSize (mult 40 p.d p.knee (k i)) 8 1 p.T -
@@ -442,7 +404,7 @@ theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : V
   simp only [Finset.sum_add_distrib,←Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at lc
   have localQ : (∑ i,((localSize (mult 40 p.d p.knee (k i)) 8 1 p.T -
       localSize (mult 40 p.d p.knee (k i)-k i) 6 1 (p.T-H)):ℤ):ℚ) ≤
-      (∑ i,(rankFee p.d p.knee (k i):ℚ))*(p.T+1)+(N:ℚ)*(rankKerD (40+(p.knee-1)*p.d) 8:ℚ)*((208+8+2*(40+(p.knee-1)*p.d):ℕ):ℚ) := by
+      (∑ i,(rankFee p.d p.knee (k i):ℚ))*(p.T+1)+(N:ℚ)*(rankKerD (40+(p.knee-1)*p.d) 8:ℚ)*((210+8+2*(40+(p.knee-1)*p.d):ℕ):ℚ) := by
     have hq := (Int.cast_le (R:=ℚ)).mpr lc
     push_cast at hq ⊢
     nlinarith only [hq]
@@ -467,7 +429,7 @@ theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : V
   push_cast at localQ ⊢
   nlinarith only [strict,slack,lossOK,localQ,gc,cof,cm]
 
-theorem from_plan {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤208)
+theorem from_plan {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤210)
     (p : Plan) (ok : Valid p) (r : I → ℕ) (S : Finset I) (g : ℚ)
     (lo : p.lo≤(f.WF:ℚ)/wY) (hi : (f.WF:ℚ)/wY≤p.hi) (gl : (p.dg:ℚ)≤g) (gu : g≤top p.d2 p.dg p.d1 ((f.WF:ℚ)/wY))
     (geom : Profile p.d2 p.dg p.d1 p.ds p.mode f.k r S ((f.WF:ℚ)/wY) g) :
@@ -518,7 +480,7 @@ theorem join {d2 dg d1 ds mode : ℕ} {l p u : ℚ}
   · exact right c mid high
 
 theorem labels_of_cover {d2 dg d1 ds mode : ℕ} {l u : ℚ} (cover : Covers d2 dg d1 ds mode l u)
-    {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤208)
+    {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤210)
     (r : I → ℕ) (fits : Finset I) (g : ℚ)
     (lo : l≤(f.WF:ℚ)/wY) (hi : (f.WF:ℚ)/wY≤u)
     (gl : (dg:ℚ)≤g) (gu : g≤top d2 dg d1 ((f.WF:ℚ)/wY))
@@ -551,13 +513,19 @@ def thirdRecovery (c : T3Cert) : Bool :=
 
 def fourthRecovery (c : T3Cert) : Bool :=
   c.d2 == 6 && c.dg == 6 && c.d1 == 8 && c.hasDStar && c.dStar == 9 && c.mode == 0 &&
-    c.cLoNum == 9437173 && c.cLoDen == 1048575 && c.cHiNum == 1979 && c.cHiDen == 100
-
-def scalarRecovery (c : T2Cert) : Bool :=
-  c.d1 == 1 && c.d2 == 0 && c.cLoNum == 2097148 && c.cLoDen == 1048575 && c.cHiNum == 1979 && c.cHiDen == 100
+    c.cLoNum == 9437173 && c.cLoDen == 1048575 && c.cHiNum == 46 && c.cHiDen == 5
 
 def recoveryRow (c : T3Cert) : Bool :=
-  (firstRecovery c || secondRecovery c || thirdRecovery c) || fourthRecovery c
+  firstRecovery c || secondRecovery c || thirdRecovery c || fourthRecovery c
+
+def t2RecoveryRow (c : T2Cert) : Bool :=
+  c.d1 == 1 && c.d2 == 0 &&
+    c.cLoNum == 47 && c.cLoDen == 20 && c.cHiNum == 5 && c.cHiDen == 2
+
+structure T2Profile {E : Type*} [Fintype E] (k : E → ℕ) (S : Finset E) (c : ℚ) : Prop where
+  many : A ≤ S.card
+  f1Fit : (∑ i ∈ S, ((2 * k i - 1 : ℕ) : ℚ)) ≤ (c - 1) * wY + 1
+  lc1Lead : (∑ i, ((2 * k i - 1 - 1 : ℕ) : ℚ)) ≤ (c - 2) * wY + 1
 
 def Recovery {E : Type*} [Fintype E] (WF : ℕ) (k : E → ℕ) (fits : Finset E) : Prop :=
   (∃ r : E → ℕ, ∃ g : ℚ, (8388598:ℚ)/1048575 ≤ (WF:ℚ)/wY ∧ (WF:ℚ)/wY ≤ 89/10 ∧
@@ -566,10 +534,33 @@ def Recovery {E : Type*} [Fintype E] (WF : ℕ) (k : E → ℕ) (fits : Finset E
     4 ≤ g ∧ g ≤ top 8 4 10 ((WF:ℚ)/wY) ∧ Profile 8 4 10 11 0 k r fits ((WF:ℚ)/wY) g) ∨
   (∃ r : E → ℕ, ∃ g : ℚ, (10485748:ℚ)/1048575 ≤ (WF:ℚ)/wY ∧ (WF:ℚ)/wY ≤ 74448821/4194300 ∧
     8 ≤ g ∧ g ≤ top 8 8 9 ((WF:ℚ)/wY) ∧ Profile 8 8 9 10 1 k r fits ((WF:ℚ)/wY) g) ∨
-  (∃ r : E → ℕ, ∃ g : ℚ, (9437173:ℚ)/1048575 ≤ (WF:ℚ)/wY ∧ (WF:ℚ)/wY ≤ 1979/100 ∧
+  (∃ r : E → ℕ, ∃ g : ℚ, (9437173:ℚ)/1048575 ≤ (WF:ℚ)/wY ∧ (WF:ℚ)/wY ≤ 46/5 ∧
     6 ≤ g ∧ g ≤ top 6 6 8 ((WF:ℚ)/wY) ∧ Profile 6 6 8 9 0 k r fits ((WF:ℚ)/wY) g) ∨
-  (∃ r : E → ℕ, ∃ g : ℚ, (2097148:ℚ)/1048575 ≤ (WF:ℚ)/wY ∧ (WF:ℚ)/wY ≤ 1979/100 ∧
-    0 ≤ g ∧ g ≤ top 0 0 1 ((WF:ℚ)/wY) ∧ Profile 0 0 1 1 0 k r fits ((WF:ℚ)/wY) g)
+  ((47:ℚ)/20 ≤ (WF:ℚ)/wY ∧ (WF:ℚ)/wY ≤ 5/2 ∧ T2Profile k fits ((WF:ℚ)/wY))
+
+theorem t2_recovery_of_row {E : Type*} [Fintype E] (c : T2Cert) (W_F d1 d2 : ℕ)
+    (k : E → ℕ) (Az : Finset E)
+    (recover : t2RecoveryRow c = true)
+    (hcd1 : c.d1 = d1)
+    (hc_lo : (c.cLoNum : ℚ) / c.cLoDen ≤ (W_F : ℚ) / wY)
+    (hc_hi : (W_F : ℚ) / wY ≤ (c.cHiNum : ℚ) / c.cHiDen)
+    (hAz : A ≤ Az.card)
+    (hf1_sum : (∑ i ∈ Az, ((2 * k i - 1 : ℕ) : ℚ)) ≤ ((W_F : ℚ) / (wY : ℚ) - 1) * (wY : ℚ) + 1)
+    (hlc1_sum : (∑ i : E, ((2 * k i - 1 - c.d1 : ℕ) : ℚ)) ≤
+        ((W_F : ℚ) / (wY : ℚ) - 1 - (c.d1 : ℚ)) * (wY : ℚ) + 1) :
+    Recovery W_F k Az := by
+  simp only [t2RecoveryRow, Bool.and_eq_true, beq_iff_eq] at recover
+  have e1 : c.d1 = 1 := by clear * - recover; tauto
+  have loN : c.cLoNum = 47 := by clear * - recover; tauto
+  have loD : c.cLoDen = 20 := by clear * - recover; tauto
+  have hiN : c.cHiNum = 5 := by clear * - recover; tauto
+  have hiD : c.cHiDen = 2 := by clear * - recover; tauto
+  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, ⟨hAz, hf1_sum, ?_⟩⟩)))
+  · simpa only [loN, loD, Nat.cast_ofNat] using hc_lo
+  · simpa only [hiN, hiD, Nat.cast_ofNat] using hc_hi
+  · rw [e1] at hlc1_sum
+    have hsub : ((W_F : ℚ) / (wY : ℚ) - 1 - ((1 : ℕ) : ℚ)) = (W_F : ℚ) / (wY : ℚ) - 2 := by norm_num; ring
+    simpa only [hsub] using hlc1_sum
 
 
 /-- The three tagged table rows provide the fitted and leading-order bounds
@@ -597,10 +588,9 @@ theorem recovery_of_row {E : Type*} [Fintype E] (c : T3Cert) (W_F d2 dg d1 : ℕ
       (∑ i : E, (t3Vrf0Ord c.mode c.dg dStarEff (k i) (rr i) : ℚ)) ≤
         ((c.dg : ℚ) * ((W_F : ℚ) / (wY : ℚ) - (dStarEff : ℚ)) + (dStarEff : ℚ) * cgVal) * (wY : ℚ)) :
     Recovery W_F k Az := by
-  rcases Bool.or_eq_true_iff.mp recover with old | more
-  ·
-    have hr := Bool.or_eq_true_iff.mp old
-    rcases hr with fst12 | trd
+  have hr := Bool.or_eq_true_iff.mp recover
+  rcases hr with fst123 | fth
+  · rcases Bool.or_eq_true_iff.mp fst123 with fst12 | trd
     · rcases Bool.or_eq_true_iff.mp fst12 with fst | snd
       · simp only [firstRecovery, Bool.and_eq_true, beq_iff_eq] at fst
         have e2 : c.d2 = 6 := by clear * - fst; tauto
@@ -617,14 +607,14 @@ theorem recovery_of_row {E : Type*} [Fintype E] (c : T3Cert) (W_F d2 dg d1 : ℕ
         · simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
         · simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
         · simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
-        · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,positiveTop,Nat.cast_ofNat, if_neg (by decide : (6:ℕ) ≠ 0),if_neg (by decide : (4:ℕ) ≠ 0),if_neg (by decide : (8:ℕ) ≠ 0), ↓reduceIte] using hcg_hi
+        · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
         · refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
           · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
           · simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
           · simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
           · have b := hrf0 hasStar
             rw [eg,star,mode] at b
-            simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat,profileOrder,if_neg (by decide : (6:ℕ) ≠ 0),if_neg (by decide : (4:ℕ) ≠ 0),if_neg (by decide : (8:ℕ) ≠ 0),↓reduceIte] using b
+            simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
       · simp only [secondRecovery, Bool.and_eq_true, beq_iff_eq] at snd
         have e2 : c.d2 = 8 := by clear * - snd; tauto
         have eg : c.dg = 4 := by clear * - snd; tauto
@@ -640,14 +630,14 @@ theorem recovery_of_row {E : Type*} [Fintype E] (c : T3Cert) (W_F d2 dg d1 : ℕ
         · simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
         · simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
         · simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
-        · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,positiveTop,Nat.cast_ofNat, if_neg (by decide : (6:ℕ) ≠ 0),if_neg (by decide : (4:ℕ) ≠ 0),if_neg (by decide : (8:ℕ) ≠ 0), ↓reduceIte] using hcg_hi
+        · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
         · refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
           · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
           · simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
           · simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
           · have b := hrf0 hasStar
             rw [eg,star,mode] at b
-            simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat,profileOrder,if_neg (by decide : (6:ℕ) ≠ 0),if_neg (by decide : (4:ℕ) ≠ 0),if_neg (by decide : (8:ℕ) ≠ 0),↓reduceIte] using b
+            simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
     · simp only [thirdRecovery, Bool.and_eq_true, beq_iff_eq] at trd
       have e2 : c.d2 = 8 := by clear * - trd; tauto
       have eg : c.dg = 8 := by clear * - trd; tauto
@@ -663,68 +653,43 @@ theorem recovery_of_row {E : Type*} [Fintype E] (c : T3Cert) (W_F d2 dg d1 : ℕ
       · simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
       · simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
       · simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
-      · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,positiveTop,Nat.cast_ofNat, if_neg (by decide : (6:ℕ) ≠ 0),if_neg (by decide : (4:ℕ) ≠ 0),if_neg (by decide : (8:ℕ) ≠ 0), ↓reduceIte] using hcg_hi
+      · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
       · refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
         · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
         · simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
         · simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
         · have b := hrf0 hasStar
           rw [eg,star,mode] at b
-          simpa only [Bool.false_eq_true,show (1==3)=false by decide,↓reduceIte,Nat.cast_ofNat,profileOrder,if_neg (by decide : (6:ℕ) ≠ 0),if_neg (by decide : (4:ℕ) ≠ 0),if_neg (by decide : (8:ℕ) ≠ 0),↓reduceIte] using b
-  · simp only [fourthRecovery, Bool.and_eq_true, beq_iff_eq] at more
-    have e2 : c.d2 = 6 := by clear * - more; tauto
-    have eg : c.dg = 6 := by clear * - more; tauto
-    have e1 : c.d1 = 8 := by clear * - more; tauto
-    have hasStar : c.hasDStar = true := by clear * - more; tauto
-    have star : c.dStar = 9 := by clear * - more; tauto
-    have mode : c.mode = 0 := by clear * - more; tauto
-    have loN : c.cLoNum = 9437173 := by clear * - more; tauto
-    have loD : c.cLoDen = 1048575 := by clear * - more; tauto
-    have hiN : c.cHiNum = 1979 := by clear * - more; tauto
-    have hiD : c.cHiDen = 100 := by clear * - more; tauto
+          simpa only [Bool.false_eq_true,show (1==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+  · simp only [fourthRecovery, Bool.and_eq_true, beq_iff_eq] at fth
+    have e2 : c.d2 = 6 := by clear * - fth; tauto
+    have eg : c.dg = 6 := by clear * - fth; tauto
+    have e1 : c.d1 = 8 := by clear * - fth; tauto
+    have hasStar : c.hasDStar = true := by clear * - fth; tauto
+    have star : c.dStar = 9 := by clear * - fth; tauto
+    have mode : c.mode = 0 := by clear * - fth; tauto
+    have loN : c.cLoNum = 9437173 := by clear * - fth; tauto
+    have loD : c.cLoDen = 1048575 := by clear * - fth; tauto
+    have hiN : c.cHiNum = 46 := by clear * - fth; tauto
+    have hiD : c.cHiDen = 5 := by clear * - fth; tauto
     refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rr,cgVal,?_,?_,?_,?_,?_⟩)))
     · simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
     · simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
     · simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
-    · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,positiveTop,Nat.cast_ofNat, if_neg (by decide : (6:ℕ) ≠ 0),if_neg (by decide : (4:ℕ) ≠ 0),if_neg (by decide : (8:ℕ) ≠ 0), ↓reduceIte] using hcg_hi
+    · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
     · refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
       · simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
       · simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
       · simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
       · have b := hrf0 hasStar
         rw [eg,star,mode] at b
-        simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat,profileOrder,if_neg (by decide : (6:ℕ) ≠ 0),if_neg (by decide : (4:ℕ) ≠ 0),if_neg (by decide : (8:ℕ) ≠ 0),↓reduceIte] using b
-
-
-theorem recovery_of_scalar {E : Type*} [Fintype E] (c : T2Cert) (W_F : ℕ) (k : E → ℕ) (Az : Finset E)
-    (tag : scalarRecovery c = true)
-    (lo : (c.cLoNum:ℚ)/c.cLoDen≤(W_F:ℚ)/wY) (hi : (W_F:ℚ)/wY≤(c.cHiNum:ℚ)/c.cHiDen)
-    (many : A≤Az.card)
-    (f1 : (∑ i∈Az,((2*k i-1:ℕ):ℚ))≤((W_F:ℚ)/wY-1)*wY+1)
-    (f2 : (∑ i∈Az,((2*k i-2:ℕ):ℚ))≤((W_F:ℚ)/wY-2)*wY+2)
-    (l1 : (∑ i,((2*k i-1-c.d1:ℕ):ℚ))≤((W_F:ℚ)/wY-1-(c.d1:ℚ))*wY+1)
-    (l2 : (∑ i,((2*k i-2-c.d2:ℕ):ℚ))≤((W_F:ℚ)/wY-2-(c.d2:ℚ))*wY+2) :
-    Recovery W_F k Az := by
-  simp only [scalarRecovery,Bool.and_eq_true,beq_iff_eq] at tag
-  obtain ⟨⟨⟨⟨⟨a,b⟩,ln⟩,ld⟩,hn⟩,hd⟩ := tag
-  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨fun _ => 0,0,?_,?_,le_rfl,?_,?_⟩)))
-  · simpa only [ln,ld,Nat.cast_ofNat] using lo
-  · simpa only [hn,hd,Nat.cast_ofNat] using hi
-  · simp [top]
-  · refine ⟨fun i => Nat.zero_le _,many,?_,?_,?_,?_,?_,?_,?_⟩
-    · simp
-    · simpa using f1
-    · simpa using f2
-    · simp [B6407ParityT3.charge]
-    · simpa [a] using l1
-    · simpa [b] using l2
-    · simp [profileOrder]
+        simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
 
 -- Generated plans follow (T calibrated for seedCap = 208 = D_ZF + 2).
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 24000
 
-def plan0_0 : Plan := ⟨(8388598/1048575), (22998741/2796200), 2, 5, 6, 6, 7, 8, 0, 124128549, 8624528, 1055385, 10000000000, 45098571428800, (42477514445451301167021104147/9709385450655716474880000000000), ⟨908482143, 153125000, 295982143, 0, 1792067326, 1792067326, 0, 17857143⟩⟩
+def plan0_0 : Plan := ⟨(8388598/1048575), (22998741/2796200), 2, 5, 6, 6, 7, 8, 0, 124121029, 8624528, 551247, 10000000000, 45098571428800, (1683458771/200000000000), ⟨908482143, 153125000, 295982143, 0, 1791191462, 1791191462, 0, 17857143⟩⟩
 theorem plan0_0_valid : Valid plan0_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -732,7 +697,7 @@ theorem plan0_0_valid : Valid plan0_0 := by
 theorem plan0_0_cover : Covers 6 6 7 8 0 (8388598/1048575) (22998741/2796200) :=
   cover_leaf plan0_0 plan0_0_valid (by unfold Priced; decide +kernel)
 
-def plan0_1 : Plan := ⟨(22998741/2796200), (35441831/4194300), 2, 5, 6, 6, 7, 8, 0, 123656689, 8860458, 34506233, 10000000000, 45098571424000, (1289927510128841113044330859/9675495670599615774720000000000), ⟨142857143, 0, 142857143, 0, 913950893, 913950893, 0, 17857143⟩⟩
+def plan0_1 : Plan := ⟨(22998741/2796200), (35441831/4194300), 2, 11, 6, 6, 7, 8, 0, 159208217, 8860458, 775526, 10000000000, 70830000025600, (10764519903/1000000000000), ⟨250000000, 0, 250000000, 0, 266051136, 266051136, 0, 31250000⟩⟩
 theorem plan0_1_valid : Valid plan0_1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -740,7 +705,7 @@ theorem plan0_1_valid : Valid plan0_1 := by
 theorem plan0_1_cover : Covers 6 6 7 8 0 (22998741/2796200) (35441831/4194300) :=
   cover_leaf plan0_1 plan0_1_valid (by unfold Priced; decide +kernel)
 
-def plan0_2 : Plan := ⟨(35441831/4194300), (72771101/8388600), 2, 7, 6, 6, 7, 8, 0, 135038485, 9096388, 44733546, 10000000000, 53035714272000, (141851482358815161169230223/1119559136025111429120000000000), ⟨0, 0, 0, 0, 467187500, 645758929, 0, 22321429⟩⟩
+def plan0_2 : Plan := ⟨(35441831/4194300), (72771101/8388600), 2, 11, 6, 6, 7, 8, 0, 158736357, 9096388, 730627, 10000000000, 70830000025600, (71298271/6250000000), ⟨0, 0, 0, 0, 16051136, 266051136, 0, 31250000⟩⟩
 theorem plan0_2_valid : Valid plan0_2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -748,7 +713,7 @@ theorem plan0_2_valid : Valid plan0_2 := by
 theorem plan0_2_cover : Covers 6 6 7 8 0 (35441831/4194300) (72771101/8388600) :=
   cover_leaf plan0_2 plan0_2_valid (by unfold Priced; decide +kernel)
 
-def plan0_3 : Plan := ⟨(72771101/8388600), (89/10), 2, 9, 6, 6, 7, 8, 0, 146420281, 9332318, 2132667, 10000000000, 61612857369600, (2682958654838967061776376093/831192595515964391424000000000), ⟨0, 0, 0, 0, 228993056, 443278770, 0, 26785714⟩⟩
+def plan0_3 : Plan := ⟨(72771101/8388600), (89/10), 2, 9, 6, 6, 7, 8, 0, 146411481, 9332318, 1154886, 10000000000, 61612857369600, (5987777141/1000000000000), ⟨0, 0, 0, 0, 228993056, 443278770, 0, 26785714⟩⟩
 theorem plan0_3_valid : Valid plan0_3 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -758,7 +723,7 @@ theorem plan0_3_cover : Covers 6 6 7 8 0 (72771101/8388600) (89/10) :=
 
 theorem cover0 : Covers 6 6 7 8 0 (8388598/1048575) (89/10) := (join (join plan0_0_cover plan0_1_cover) (join plan0_2_cover plan0_3_cover))
 
-def plan1_0 : Plan := ⟨(11534323/1048575), (111/10), 2, 5, 8, 4, 10, 11, 0, 118099239, 11639183, 477503, 10000000000, 46480333364800, (268516181882907225854883/28694704572858368000000000), ⟨426250000, 0, 71041667, 0, 2356250000, 2427291667, 0, 6458333⟩⟩
+def plan1_0 : Plan := ⟨(11534323/1048575), (111/10), 2, 5, 8, 4, 10, 11, 0, 118091719, 11639183, 244497, 10000000000, 46480333364800, (9184489583/500000000000), ⟨426250000, 0, 71041667, 0, 2356250000, 2427291667, 0, 6458333⟩⟩
 theorem plan1_0_valid : Valid plan1_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -768,7 +733,7 @@ theorem plan1_0_cover : Covers 8 4 10 11 0 (11534323/1048575) (111/10) :=
 
 theorem cover1 : Covers 8 4 10 11 0 (11534323/1048575) (111/10) := plan1_0_cover
 
-def plan2_0 : Plan := ⟨(10485748/1048575), (22696571/2164800), 1, 6, 8, 8, 9, 10, 1, 121926844, 10993652, 1511369, 10000000000, 45220040320000, (1762429880578670813573793133/656711107869923082240000000000), ⟨2394375385, 229837554, 1015350062, 0, 1045893838, 723443792, 0, 46306246⟩⟩
+def plan2_0 : Plan := ⟨(10485748/1048575), (22696571/2164800), 1, 6, 8, 8, 9, 10, 1, 121919724, 10993652, 809603, 10000000000, 45216967660800, (5034627687/1000000000000), ⟨2390010775, 229226509, 1014651724, 0, 1044889978, 722963685, 0, 46349892⟩⟩
 theorem plan2_0_valid : Valid plan2_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -776,7 +741,7 @@ theorem plan2_0_valid : Valid plan2_0 := by
 theorem plan2_0_cover : Covers 8 8 9 10 1 (10485748/1048575) (22696571/2164800) :=
   cover_leaf plan2_0 plan2_0_valid (by unfold Priced; decide +kernel)
 
-def plan2_1 : Plan := ⟨(22696571/2164800), (1439693231/134217600), 2, 9, 8, 8, 9, 10, 1, 142589709, 11247604, 3061165, 10000000000, 61784286038400, (5980513729575789124026130109/2713682800616606269440000000000), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
+def plan2_1 : Plan := ⟨(22696571/2164800), (1439693231/134217600), 2, 9, 8, 8, 9, 10, 1, 142580909, 11247604, 1721183, 10000000000, 61784286038400, (3937763649/1000000000000), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
 theorem plan2_1_valid : Valid plan2_1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -784,7 +749,7 @@ theorem plan2_1_valid : Valid plan2_1 := by
 theorem plan2_1_cover : Covers 8 8 9 10 1 (22696571/2164800) (1439693231/134217600) :=
   cover_leaf plan2_1 plan2_1_valid (by unfold Priced; decide +kernel)
 
-def plan2_2 : Plan := ⟨(1439693231/134217600), (24536651/2236960), 2, 9, 8, 8, 9, 10, 1, 142081805, 11501556, 5116372, 10000000000, 61784286038400, (303926310995289552663346410499/230889504045858627256320000000000), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
+def plan2_2 : Plan := ⟨(1439693231/134217600), (24536651/2236960), 2, 9, 8, 8, 9, 10, 1, 142073005, 11501556, 3137555, 10000000000, 61784286038400, (1078247999/500000000000), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
 theorem plan2_2_valid : Valid plan2_2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -792,7 +757,7 @@ theorem plan2_2_valid : Valid plan2_2 := by
 theorem plan2_2_cover : Covers 8 8 9 10 1 (1439693231/134217600) (24536651/2236960) :=
   cover_leaf plan2_2 plan2_2_valid (by unfold Priced; decide +kernel)
 
-def plan2_3 : Plan := ⟨(24536651/2236960), (200277797/16777200), 0, 5, 8, 8, 9, 10, 1, 118536559, 12517363, 1094698, 10000000000, 41006666662400, (6722060779545458886712531477/2275885596196491755520000000000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
+def plan2_3 : Plan := ⟨(24536651/2236960), (200277797/16777200), 0, 5, 8, 8, 9, 10, 1, 118530159, 12517363, 578871, 10000000000, 41006666662400, (561253131/100000000000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
 theorem plan2_3_valid : Valid plan2_3 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -800,7 +765,7 @@ theorem plan2_3_valid : Valid plan2_3 := by
 theorem plan2_3_cover : Covers 8 8 9 10 1 (24536651/2236960) (200277797/16777200) :=
   cover_leaf plan2_3 plan2_3_valid (by unfold Priced; decide +kernel)
 
-def plan2_4 : Plan := ⟨(200277797/16777200), (38797271/2796200), 0, 5, 8, 8, 9, 10, 1, 118536559, 14548977, 179591, 10000000000, 41006666662400, (69207093683573170000842383729/3844032461924498145280000000000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
+def plan2_4 : Plan := ⟨(200277797/16777200), (38797271/2796200), 0, 5, 8, 8, 9, 10, 1, 118530159, 14548977, 90992, 10000000000, 41006666662400, (35705820103/1000000000000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
 theorem plan2_4_valid : Valid plan2_4 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -808,7 +773,7 @@ theorem plan2_4_valid : Valid plan2_4 := by
 theorem plan2_4_cover : Covers 8 8 9 10 1 (200277797/16777200) (38797271/2796200) :=
   cover_leaf plan2_4 plan2_4_valid (by unfold Priced; decide +kernel)
 
-def plan2_5 : Plan := ⟨(38797271/2796200), (74448821/4194300), 0, 5, 8, 8, 9, 10, 1, 118536559, 18612206, 69274, 10000000000, 41006666662400, (368087076798240726877721964197/7886277255443628687360000000000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
+def plan2_5 : Plan := ⟨(38797271/2796200), (74448821/4194300), 0, 5, 8, 8, 9, 10, 1, 118530159, 18612206, 34923, 10000000000, 41006666662400, (93032978937/1000000000000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
 theorem plan2_5_valid : Valid plan2_5 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -818,125 +783,276 @@ theorem plan2_5_cover : Covers 8 8 9 10 1 (38797271/2796200) (74448821/4194300) 
 
 theorem cover2 : Covers 8 8 9 10 1 (10485748/1048575) (74448821/4194300) := (join (join (join plan2_0_cover plan2_1_cover) (join plan2_2_cover plan2_3_cover)) (join plan2_4_cover plan2_5_cover))
 
-def plan3_0 : Plan := ⟨(9437173/1048575), (297/32), 1, 4, 6, 6, 8, 9, 0, 117261581, 9732087, 175547906, 1000000000000, 4029199999995200, (3044071720421/147260256865484800), ⟨0, 0, 0, 0, 106875000000, 121867966918, 49312500000, 5479166667⟩⟩
-
+def plan3_0 : Plan := ⟨(9437173/1048575), (46/5), 1, 6, 6, 6, 8, 9, 0, 123266486, 9646890, 624233, 10000000000, 43983999995200, (6579649449/1000000000000), ⟨0, 0, 0, 0, 192500000, 1279579050, 526875000, 58541667⟩⟩
 theorem plan3_0_valid : Valid plan3_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 
-theorem plan3_0_cover : Covers 6 6 8 9 0 (9437173/1048575) (297/32) :=
+theorem plan3_0_cover : Covers 6 6 8 9 0 (9437173/1048575) (46/5) :=
   cover_leaf plan3_0 plan3_0_valid (by unfold Priced; decide +kernel)
 
-def plan3_1 : Plan := ⟨(297/32), (77/8), 0, 2, 6, 6, 8, 9, 0, 118536559, 10092535, 171871493, 1000000000000, 3911000000025600, (2712290308103/144176258115174400), ⟨0, 0, 0, 0, 0, 0, 86250000000, 9583333333⟩⟩
+theorem cover3 : Covers 6 6 8 9 0 (9437173/1048575) (46/5) := plan3_0_cover
 
-theorem plan3_1_valid : Valid plan3_1 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
+/-! ### Tilted Table 2 recovery for `(d1, d2) = (1, 0)` on `[47/20, 5/2]` (`m = 50, s = 8, d = 2, knee = 4`) -/
 
-theorem plan3_1_cover : Covers 6 6 8 9 0 (297/32) (77/8) :=
-  cover_leaf plan3_1 plan3_1_valid (by unfold Priced; decide +kernel)
+def t2RankFee (k : ℕ) : ℕ :=
+  rankKerDFast (mult 50 2 4 k) 8 - rankKerDFast (mult 50 2 4 k - k) 6
 
-def plan3_2 : Plan := ⟨(77/8), (165/16), 0, 2, 6, 6, 8, 9, 0, 118536559, 10813430, 168923425, 1000000000000, 3911000000025600, (2712290308103/141703239434240000), ⟨0, 0, 0, 0, 0, 0, 86250000000, 9583333333⟩⟩
+theorem t2RankFee_eq (k : ℕ) :
+    t2RankFee k = rankKerD (mult 50 2 4 k) 8 - rankKerD (mult 50 2 4 k - k) 6 := by
+  simp only [t2RankFee, rankKerDFast_eq]
 
-theorem plan3_2_valid : Valid plan3_2 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
+private theorem t2_fee_constant (k : ℕ) (h : 50 ≤ k) : t2RankFee k = rankKerD 48 8 := by
+  rw [t2RankFee_eq]
+  unfold mult
+  rw [if_neg (by omega), Nat.min_eq_right (by omega), Nat.sub_self, zero_mul, add_zero,
+    Nat.sub_eq_zero_of_le (by omega : 50 - 2 ≤ k)]
+  have h0 : rankKerD 0 6 = 0 := by decide
+  rw [h0, Nat.sub_zero]
 
-theorem plan3_2_cover : Covers 6 6 8 9 0 (77/8) (165/16) :=
-  cover_leaf plan3_2 plan3_2_valid (by unfold Priced; decide +kernel)
+def t2Rhs (k : ℕ) (hit : Bool) : ℕ :=
+  1068000000 * fit hit (2 * k - 1) + 836142857 * (2 * k - 1 - 1)
 
-def plan3_3 : Plan := ⟨(165/16), (373/32), 0, 2, 6, 6, 8, 9, 0, 118536559, 12222453, 162780725, 1000000000000, 3911000000025600, (2712290308103/136550369198080000), ⟨0, 0, 0, 0, 0, 0, 86250000000, 9583333333⟩⟩
+def t2Point (k : ℕ) (hit : Bool) : Prop :=
+  10000000000 * t2RankFee k + 2500 * fit hit 1068000000 ≤ 58600000010000 + 2500 * t2Rhs k hit
 
-theorem plan3_3_valid : Valid plan3_3 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
+instance (k : ℕ) (hit : Bool) : Decidable (t2Point k hit) :=
+  inferInstanceAs (Decidable (_ ≤ _))
 
-theorem plan3_3_cover : Covers 6 6 8 9 0 (165/16) (373/32) :=
-  cover_leaf plan3_3 plan3_3_valid (by unfold Priced; decide +kernel)
+def checkT2Points : Bool :=
+  (List.range 51).all fun k => decide (t2Point k false) && decide (t2Point k true)
 
-def plan3_4 : Plan := ⟨(373/32), (115/8), 0, 2, 6, 6, 8, 9, 0, 118536559, 15073266, 151744687, 1000000000000, 3931800000000000, (2712290308103/127292669532569600), ⟨0, 0, 0, 0, 0, 0, 83812500000, 9312500000⟩⟩
+private theorem t2Points_ok : checkT2Points = true := by decide +kernel
 
-theorem plan3_4_valid : Valid plan3_4 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
+private theorem t2_point_sound (k : ℕ) (hit : Bool) : t2Point k hit := by
+  have bounded (a : ℕ) (ha : a ≤ 50) : t2Point a hit := by
+    have h := (List.all_eq_true.mp t2Points_ok) a (List.mem_range.mpr (by omega))
+    have e := (Bool.and_eq_true _ _).mp h
+    cases hit
+    · exact of_decide_eq_true e.1
+    · exact of_decide_eq_true e.2
+  by_cases hk : k ≤ 50
+  · exact bounded k hk
+  · have a1 : 2 * 50 - 1 ≤ 2 * k - 1 := by omega
+    have a2 : 2 * 50 - 1 - 1 ≤ 2 * k - 1 - 1 := by omega
+    have fit_mono {a b : ℕ} (h : a ≤ b) : fit hit a ≤ fit hit b := by cases hit <;> simp [fit, h]
+    have growth : t2Rhs 50 hit ≤ t2Rhs k hit := by
+      unfold t2Rhs
+      gcongr
+      exact fit_mono a1
+    have h := bounded 50 le_rfl
+    unfold t2Point at h ⊢
+    rw [t2_fee_constant k (by omega), ← t2_fee_constant 50 le_rfl]
+    exact h.trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ growth) _)
 
-theorem plan3_4_cover : Covers 6 6 8 9 0 (373/32) (115/8) :=
-  cover_leaf plan3_4 plan3_4_valid (by unfold Priced; decide +kernel)
+def t2RawLinear (c : ℚ) : ℚ :=
+  -(1068000000 : ℚ) * A + 1068000000 * ((c - 1) * wY + 1) + 836142857 * ((c - 2) * wY + 1)
 
-def plan3_5 : Plan := ⟨(115/8), (1979/100), 0, 2, 6, 6, 8, 9, 0, 118536559, 20751300, 133989429, 1000000000000, 3931800000000000, (2712290308103/112398479602483200), ⟨0, 0, 0, 0, 0, 0, 83812500000, 9312500000⟩⟩
+def t2Objective (c : ℚ) : ℚ :=
+  (1804271659 : ℚ) / 1000000000000 + (58600000010000 : ℚ) / (2500 * 10000000000) +
+    t2RawLinear c / ((N : ℚ) * 10000000000)
 
-theorem plan3_5_valid : Valid plan3_5 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
+def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 159833241 2 50 8 c
 
-theorem plan3_5_cover : Covers 6 6 8 9 0 (115/8) (1979/100) :=
-  cover_leaf plan3_5 plan3_5_valid (by unfold Priced; decide +kernel)
+private theorem t2Endpoints_ok :
+    t2Objective (47 / 20) < t2Quotient (47 / 20) ∧ t2Objective (5 / 2) < t2Quotient (5 / 2) := by
+  decide +kernel
 
-theorem cover3 : Covers 6 6 8 9 0 (9437173/1048575) (1979/100) := (join (join (join plan3_0_cover plan3_1_cover) (join plan3_2_cover plan3_3_cover)) (join plan3_4_cover plan3_5_cover))
+private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.card E = N)
+    (k : E → ℕ) (S : Finset E) (c : ℚ) (lo : (47 : ℚ) / 20 ≤ c) (hi : c ≤ 5 / 2)
+    (h : T2Profile k S c) :
+    (1804271659 : ℚ) / 1000000000000 + (∑ i, (t2RankFee (k i) : ℚ)) / ((N : ℚ) * 2500) < t2Quotient c := by
+  classical
+  let u (i : E) := t2Rhs (k i) (decide (i ∈ S))
+  have pt := Finset.sum_le_sum (s := Finset.univ) (fun (i : E) _ => t2_point_sound (k i) (decide (i ∈ S)))
+  change (∑ i, (10000000000 * t2RankFee (k i) + 2500 * fit (decide (i ∈ S)) 1068000000)) ≤
+    (∑ i, (58600000010000 + 2500 * u i)) at pt
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, sum_fit_eq, Finset.sum_const, Finset.card_univ, n,
+    nsmul_eq_mul, Nat.cast_id] at pt
+  have pq : (10000000000 : ℚ) * (∑ i, (t2RankFee (k i) : ℚ)) + 2500 * (S.card : ℚ) * 1068000000 ≤
+      (N : ℚ) * 58600000010000 + 2500 * (∑ i, (u i : ℚ)) := by
+    exact_mod_cast (show 10000000000 * (∑ i, t2RankFee (k i)) + 2500 * S.card * 1068000000 ≤
+      N * 58600000010000 + 2500 * (∑ i, u i) by simpa only [mul_assoc] using pt)
+  have expr : (∑ i, u i) =
+      1068000000 * (∑ i ∈ S, (2 * k i - 1)) + 836142857 * (∑ i, (2 * k i - 1 - 1)) := by
+    dsimp only [u, t2Rhs]
+    simp only [Finset.sum_add_distrib, ← Finset.mul_sum, sum_fit_eq]
+  have eq := congrArg (fun m : ℕ => (m : ℚ)) expr
+  push_cast at eq
+  have lin : (∑ i, (u i : ℚ)) - (S.card : ℚ) * 1068000000 ≤ t2RawLinear c := by
+    rw [eq]; unfold t2RawLinear
+    have count : (A : ℚ) ≤ S.card := by exact_mod_cast h.many
+    have h0 := mul_le_mul_of_nonneg_right count (by positivity : (0 : ℚ) ≤ 1068000000)
+    have h1 := mul_le_mul_of_nonneg_left h.f1Fit (by positivity : (0 : ℚ) ≤ 1068000000)
+    have h2 := mul_le_mul_of_nonneg_left h.lc1Lead (by positivity : (0 : ℚ) ≤ 836142857)
+    linarith only [h0, h1, h2]
+  have un : (∑ i, (t2RankFee (k i) : ℚ)) / ((N : ℚ) * 2500) ≤
+      (58600000010000 : ℚ) / (2500 * 10000000000) + t2RawLinear c / ((N : ℚ) * 10000000000) := by
+    have raw : (10000000000 : ℚ) * (∑ i, (t2RankFee (k i) : ℚ)) ≤
+        (N : ℚ) * 58600000010000 + 2500 * t2RawLinear c := by linarith only [pq, lin]
+    have nn : (0 : ℚ) < N := by decide
+    apply (div_le_iff₀ (by positivity)).mpr
+    have clean := (le_div_iff₀ (by positivity : (0 : ℚ) < 10000000000)).mpr (by linarith only [raw] :
+      (∑ i, (t2RankFee (k i) : ℚ)) * 10000000000 ≤ (N : ℚ) * 58600000010000 + 2500 * t2RawLinear c)
+    exact clean.trans (by field_simp [nn.ne']; ring_nf; exact le_rfl)
+  let t := (c - 47 / 20) / (5 / 2 - 47 / 20)
+  have den : (0 : ℚ) < 5 / 2 - 47 / 20 := by norm_num
+  have t0 : 0 ≤ t := div_nonneg (sub_nonneg.mpr lo) den.le
+  have t1 : t ≤ 1 := (div_le_one den).mpr (sub_le_sub_right hi _)
+  have cl : c = (1 - t) * (47 / 20) + t * (5 / 2) := by dsimp [t]; field_simp [den.ne']; ring
+  have aff : t2Objective c = (1 - t) * t2Objective (47 / 20) + t * t2Objective (5 / 2) := by
+    rw [cl]; unfold t2Objective t2RawLinear; ring
+  have sec : (1 - t) * t2Quotient (47 / 20) + t * t2Quotient (5 / 2) ≤ t2Quotient c :=
+    B6402ProfileSecant.vquotLbQ_ge_secant 159833241 2 50 8 (by decide) lo hi (by norm_num)
+  have objLt : t2Objective c < t2Quotient c := by
+    rw [aff]
+    exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
+  unfold t2Objective at objLt
+  linarith only [objLt, un]
 
-def plan4_0 : Plan := ⟨(2097148/1048575), (5/2), 1, 5, 0, 0, 1, 1, 0, 127335644, 2621438, 200575221, 1000000000000, 3726000000000000, (2708383914557/134603752278589440), ⟨128535798323, 0, 128535798323, 0, 237567048323, 109031250000, 0, 0⟩⟩
+private def t2Loss : ℕ :=
+  varsKerDExact wY 159833241 8 * (159833241 / (wY - 1)) + N * rankKerD 56 8 * (210 + 8 + 2 * 56)
 
-theorem plan4_0_valid : Valid plan4_0 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
+private theorem t2Loss_ok :
+    (t2Loss : ℚ) ≤ ((1804271659 : ℚ) / 1000000000000) * N * 2500 * 2640783 := by
+  decide +kernel
 
-theorem plan4_0_cover : Covers 0 0 1 1 0 (2097148/1048575) (5/2) :=
-  cover_leaf plan4_0 plan4_0_valid (by unfold Priced; decide +kernel)
+private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 210) :
+    localSize (mult 50 2 4 k) 8 1 T - localSize (mult 50 2 4 k - k) 6 1 (T - H) ≤
+      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 56 8 : ℤ) * ((210 + 8 + 2 * 56 : ℕ) : ℤ) := by
+  let μ := mult 50 2 4 k
+  let a := rankKerD (μ - k) 6
+  have μmax : μ ≤ 56 := mult_le 50 2 4 k (by decide)
+  have hA : a ≤ rankKerD 56 8 :=
+    ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide))).trans
+      (rankKerD_mono_left _ μmax)
+  have L := local_cost (μ - k) 6
+  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 56 8 * (210 + 8 + 2 * 56) := by
+    have h₁ : 6 + 2 * (μ - k) + H ≤ 210 + 8 + 2 * 56 := by omega
+    have h₂ := Nat.mul_le_mul hA h₁
+    rw [Nat.mul_add] at h₂
+    exact (Nat.add_le_add_right L _).trans h₂
+  have rf : (t2RankFee k : ℤ) = (rankKerD μ 8 : ℤ) - a := by
+    rw [t2RankFee_eq]
+    exact Nat.cast_sub ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide)))
+  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 56 8 : ℤ) * ((210 + 8 + 2 * 56 : ℕ) : ℤ) := by
+    exact_mod_cast LL
+  have nn : (0 : ℤ) ≤ localMoment μ 8 := Int.natCast_nonneg _
+  change localSize μ 8 1 T - localSize (μ - k) 6 1 (T - H) ≤ _
+  unfold localSize
+  rw [rf, Nat.cast_sub ht]
+  dsimp only [a] at LC ⊢
+  simp only [Nat.cast_one, one_mul]
+  nlinarith only [LC, nn]
 
-def plan4_1 : Plan := ⟨(5/2), (89/32), 2, 12, 0, 0, 1, 1, 0, 177032701, 2916350, 143769740, 1000000000000, 7228000000000000, (810229133817/12060279911219200), ⟨0, 0, 0, 0, 77500000000, 77500000000, 0, 0⟩⟩
+def t2Degree : ℕ := (2 * 159833241 + 8 * (2621438 - 2 * (wY - 1))) / wY
+def t2Height : ℕ := 2 * 2640783 + 8 * 210
 
-theorem plan4_1_valid : Valid plan4_1 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
+theorem t2Priced :
+    max (t2Height : ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height) ≤ 1000000000000000000 ∧
+    t2Degree ≤ 99950 ∧ t2Height < 2 ^ 192 := by
+  decide +kernel
 
-theorem plan4_1_cover : Covers 0 0 1 1 0 (5/2) (89/32) :=
-  cover_leaf plan4_1 plan4_1_valid (by unfold Priced; decide +kernel)
+theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 210)
+    (S : Finset I) (lo : (47 : ℚ) / 20 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 5 / 2)
+    (geom : T2Profile f.k S ((f.WF : ℚ) / wY)) :
+    ∃ R : BiPoly (Polynomial K), R ≠ 0 ∧ R.natDegree ≤ t2Degree ∧
+      (∀ j a, ((R.coeff j).coeff a).natDegree ≤ t2Height) ∧
+      ∀ (z : K) (P : K[X]) (U : Finset I), P.natDegree ≤ wY → A ≤ U.card →
+        (∀ i ∈ U, P.eval (BinaryIRSProfile.domain i) = u₀ i + z * u₁ i) →
+        evalContact (evalZContact f.F z) P = 0 → triEval (f.F.coeff 1) z P ≠ 0 →
+        triEval R z P = 0 := by
+  have pos : (0 : ℚ) < wY := by decide
+  have wfQ : (f.WF : ℚ) ≤ 2621438 := by
+    have h := mul_le_mul_of_nonneg_right hi pos.le
+    rw [div_mul_cancel₀ _ pos.ne'] at h
+    exact h.trans (by norm_num [wY])
+  have wf : f.WF ≤ 2621438 := by exact_mod_cast wfQ
+  have ww : f.WF ≤ 159833241 := wf.trans (by decide)
+  have n : Fintype.card I = N := by rw [BinaryIRSProfile.card_index]; rfl
+  have span := t2_spatial n f.k S ((f.WF : ℚ) / wY) lo hi geom
+  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 159833241 2 50 8 f.WF (by decide) ww
+    (show (f.WF : ℚ) / wY * wY ≤ f.WF by rw [div_mul_cancel₀ _ pos.ne'])
+  have hs : (1804271659 : ℚ) / 1000000000000 + (∑ i, (t2RankFee (f.k i) : ℚ)) / ((N : ℚ) * 2500) <
+      ((varsKerDExact wY 159833241 8 : ℚ) - varsKerDExact wY (159833241 - f.WF) 6) / ((N : ℚ) * 2500) := by
+    change _ ≤ ((varsKerDExact wY 159833241 8 : ℚ) - varsKerDExact wY (159833241 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
+    rw [show (N : ℚ) * 50 * 50 = (N : ℚ) * 2500 by ring] at hQ
+    exact span.trans_le hQ
+  have ht : mixed 1 f.F ≤ 2640783 := seed.trans (by decide)
+  have budget :
+      (∑ i, (localSize (mult 50 2 4 (f.k i)) 8 1 2640783 -
+        localSize (mult 50 2 4 (f.k i) - f.k i) 6 1 (2640783 - mixed 1 f.F))) <
+      sourceSize wY 159833241 8 1 2640783 - sourceSize wY (159833241 - f.WF) 6 1 (2640783 - mixed 1 f.F) := by
+    let H := mixed 1 f.F
+    let V : ℤ := (varsKerDExact wY 159833241 8 : ℤ) - varsKerDExact wY (159833241 - f.WF) 6
+    have lc : (∑ i, (localSize (mult 50 2 4 (f.k i)) 8 1 2640783 -
+        localSize (mult 50 2 4 (f.k i) - f.k i) 6 1 (2640783 - H))) ≤
+        (∑ i, (t2RankFee (f.k i) : ℤ)) * (2640783 + 1) + (N : ℤ) * (rankKerD 56 8 : ℤ) * ((210 + 8 + 2 * 56 : ℕ) : ℤ) := by
+      have each := Finset.sum_le_sum (s := Finset.univ) (fun i _ => t2_fee (f.k i) 2640783 H ht seed)
+      simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Finset.card_univ, n, nsmul_eq_mul] at each
+      exact each
+    have localQ : (∑ i, ((localSize (mult 50 2 4 (f.k i)) 8 1 2640783 -
+        localSize (mult 50 2 4 (f.k i) - f.k i) 6 1 (2640783 - H) : ℤ) : ℚ)) ≤
+        (∑ i, (t2RankFee (f.k i) : ℚ)) * (2640783 + 1) +
+        (N : ℚ) * (rankKerD 56 8 : ℚ) * ((210 + 8 + 2 * 56 : ℕ) : ℚ) := by
+      have hq := (Int.cast_le (R := ℚ)).mpr lc
+      push_cast at hq ⊢; nlinarith only [hq]
+    have gc : (gMoment wY 159833241 8 : ℚ) ≤ (varsKerDExact wY 159833241 8 : ℚ) * (159833241 / (wY - 1) : ℕ) := by
+      exact_mod_cast global_cost 159833241 8
+    have cof : (varsKerDExact wY (159833241 - f.WF) 6 : ℚ) * ((2640783 : ℚ) - H + 1) ≤
+        (varsKerDExact wY (159833241 - f.WF) 6 : ℚ) * (2640783 + 1) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      have hH : (0 : ℚ) ≤ H := by positivity
+      linarith
+    have cm : (0 : ℚ) ≤ (gMoment wY (159833241 - f.WF) 6 : ℚ) := by positivity
+    have slack : (t2Loss : ℚ) < ((1804271659 : ℚ) / 1000000000000) * N * 2500 * (2640783 + 1) := by
+      have hpos : (0 : ℚ) < ((1804271659 : ℚ) / 1000000000000) * N * 2500 := by norm_num [N]
+      linarith only [t2Loss_ok, hpos]
+    have lossOK : (varsKerDExact wY 159833241 8 : ℚ) * (159833241 / (wY - 1) : ℕ) +
+        (N : ℚ) * (rankKerD 56 8 : ℚ) * ((210 + 8 + 2 * 56 : ℕ) : ℚ) = (t2Loss : ℚ) := by
+      unfold t2Loss; push_cast; rfl
+    have strict : ((1804271659 : ℚ) / 1000000000000) * N * 2500 * (2640783 + 1) +
+        (∑ i, (t2RankFee (f.k i) : ℚ)) * (2640783 + 1) < (V : ℚ) * (2640783 + 1) := by
+      have nm : (0 : ℚ) < (N : ℚ) * 2500 := by norm_num [N]
+      have step := mul_lt_mul_of_pos_left hs nm
+      rw [mul_add, mul_div_cancel₀ _ nm.ne', mul_div_cancel₀ _ nm.ne'] at step
+      have tp : (0 : ℚ) < 2640783 + 1 := by positivity
+      have fin := mul_lt_mul_of_pos_right step tp
+      dsimp only [V]; push_cast at fin ⊢; nlinarith only [fin]
+    have sc : ((sourceSize wY 159833241 8 1 2640783 -
+        sourceSize wY (159833241 - f.WF) 6 1 (2640783 - H) : ℤ) : ℚ) =
+        (varsKerDExact wY 159833241 8 : ℚ) * (2640783 + 1) - gMoment wY 159833241 8 -
+        ((varsKerDExact wY (159833241 - f.WF) 6 : ℚ) * ((2640783 : ℚ) - H + 1) -
+          gMoment wY (159833241 - f.WF) 6) := by
+      unfold sourceSize
+      have ht' : H ≤ 2640783 := ht
+      push_cast [Nat.cast_sub ht']
+      ring
+    apply (Int.cast_lt (R := ℚ)).mp
+    rw [sc]
+    push_cast at localQ ⊢
+    dsimp only [V] at strict; push_cast at strict
+    nlinarith only [strict, slack, lossOK, localQ, gc, cof, cm]
+  have cg : 159833241 / (wY - 1) ≤ 2640783 - mixed 1 f.F + 1 := by
+    have hcap : 210 + 159833241 / (wY - 1) ≤ 2640783 := by decide
+    omega
+  have cl : 8 + 2 * (50 + (4 - 1) * 2) ≤ 2640783 - mixed 1 f.F + 1 := by omega
+  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 4 159833241 2640783 2621438 (by decide) (by decide)
+    wf (by decide) seed ht cg cl budget (by decide)
 
-def plan4_2 : Plan := ⟨(89/32), (49/16), 0, 2, 0, 0, 1, 1, 0, 118536559, 3211261, 210883198, 1000000000000, 3228000000000000, (2712290308103/176901648180838400), ⟨0, 0, 0, 0, 151875000000, 151875000000, 0, 0⟩⟩
-
-theorem plan4_2_valid : Valid plan4_2 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
-
-theorem plan4_2_cover : Covers 0 0 1 1 0 (89/32) (49/16) :=
-  cover_leaf plan4_2 plan4_2_valid (by unfold Priced; decide +kernel)
-
-def plan4_3 : Plan := ⟨(49/16), (67/16), 0, 2, 0, 0, 1, 1, 0, 118536559, 4390908, 203056574, 1000000000000, 3228000000000000, (2712290308103/170336200110899200), ⟨0, 0, 0, 0, 151875000000, 151875000000, 0, 0⟩⟩
-
-theorem plan4_3_valid : Valid plan4_3 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
-
-theorem plan4_3_cover : Covers 0 0 1 1 0 (49/16) (67/16) :=
-  cover_leaf plan4_3 plan4_3_valid (by unfold Priced; decide +kernel)
-
-def plan4_4 : Plan := ⟨(67/16), (205/32), 0, 2, 0, 0, 1, 1, 0, 118536559, 6717434, 189025736, 1000000000000, 3228000000000000, (2712290308103/158566280121548800), ⟨0, 0, 0, 0, 151875000000, 151875000000, 0, 0⟩⟩
-
-theorem plan4_4_valid : Valid plan4_4 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
-
-theorem plan4_4_cover : Covers 0 0 1 1 0 (67/16) (205/32) :=
-  cover_leaf plan4_4 plan4_4_valid (by unfold Priced; decide +kernel)
-
-def plan4_5 : Plan := ⟨(205/32), (87/8), 0, 2, 0, 0, 1, 1, 0, 118536559, 11403254, 166074787, 1000000000000, 3241000000000000, (2712290308103/139313628682649600), ⟨0, 0, 0, 0, 147812500000, 147812500000, 0, 0⟩⟩
-
-theorem plan4_5_valid : Valid plan4_5 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
-
-theorem plan4_5_cover : Covers 0 0 1 1 0 (205/32) (87/8) :=
-  cover_leaf plan4_5 plan4_5_valid (by unfold Priced; decide +kernel)
-
-def plan4_6 : Plan := ⟨(87/8), (1979/100), 0, 2, 0, 0, 1, 1, 0, 118536559, 20751300, 133989429, 1000000000000, 3267000000000000, (2712290308103/112398479602483200), ⟨0, 0, 0, 0, 143750000000, 143750000000, 0, 0⟩⟩
-
-theorem plan4_6_valid : Valid plan4_6 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
-
-theorem plan4_6_cover : Covers 0 0 1 1 0 (87/8) (1979/100) :=
-  cover_leaf plan4_6 plan4_6_valid (by unfold Priced; decide +kernel)
-
-theorem cover4 : Covers 0 0 1 1 0 (2097148/1048575) (1979/100) := (join (join (join plan4_0_cover plan4_1_cover) (join plan4_2_cover plan4_3_cover)) (join (join plan4_4_cover plan4_5_cover) plan4_6_cover))
+theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 210)
+    (fits : Finset I) (lo : (47 : ℚ) / 20 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 5 / 2)
+    (geom : T2Profile f.k fits ((f.WF : ℚ) / wY))
+    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (deg : ∀ z ∈ S, (P z).natDegree ≤ wY) (many : ∀ z ∈ S, A ≤ (Az z).card)
+    (matchP : ∀ z ∈ S, ∀ i ∈ Az z, (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z * u₁ i)
+    (onF : ∀ z ∈ S, evalContact (evalZContact f.F z) (P z) = 0)
+    (nonzero : ∀ z ∈ S, triEval (f.F.coeff 1) z (P z) ≠ 0) (bad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z)) :
+    (S.card : ℚ) ≤ 1000000000000000000 := by
+  obtain ⟨R, ne, rb, cap, zero⟩ := from_t2_recovery f seed fits lo hi geom
+  apply le_trans _ t2Priced.1
+  exact B6410ArkLib.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
+    (fun z hz => zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
+    many (fun z hz i hi => by simpa only [pow_one] using matchP z hz i hi) bad
 
 end ProximityPrize.SubmissionBinaryLower.B6410TiltedT3

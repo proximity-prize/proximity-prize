@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaCompanionCross6412
 import ProximityPrize.SubmissionBinaryLower.CrossDirectPhysical6412
 import ProximityPrize.SubmissionBinaryLower.BandCollarAlpha6411
+import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
@@ -19,7 +20,7 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
     (stable : (B6407ScaledShearPullback.denominator (n.D.gj 2)).natDegree=den.natDegree)
     (low : LowRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416044)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416360)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -58,16 +59,12 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
     omega
   have fp := cross_zero_affine_pass6412 n low window geometry derivativeGate plane6410 s p0
     p q r qn p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid cross den.natDegree tx hq
-  have n3 : (B6407MixedTotal.three f).card≤19846 := by
-    change B6407GateOrdinary.count f.k 3≤19846
+  have n3 : (B6407MixedTotal.three f).card≤21128 := by
+    change B6407GateOrdinary.count f.k 3≤21128
     exact c3 ▸ low.n3Cap
-  have hfi : (B6407BetaMarked.finiteOnes f false).card=0 := by simp [B6407BetaMarked.finiteOnes]
   rw [n.weight,c0,c1,c3,←B6407H16Total.exceptional_eq_native n] at fp
-  have ht : B6402MixedDegree.mixed seed f.F≤106*seed := by have := window.height; omega
-  have raw := B6411BandCollarShear.surplus_of_affine (marks:=false) hq f window.lower ht cap den red
-    (by simpa only [B6411BandCollarShear.AffinePassFor,hfi,Nat.cast_zero] using fp)
-  have paid := B6411BandCollarShear.payment_of_native_surplus_wide6412 (marks:=false) hq f window den red
-    cap window.weightCap n3 (by omega) S PP fits native (fun v hv => (gap v hv).trans (by decide)) raw
+  have paid := B6416CrossDirectShear.payment_of_affine_H40 hq f window cap window.weightCap n3
+    den red S PP fits native gap fp
   obtain ⟨bad,m,parts,cost,sub,cover,tickets,total⟩ := paid
   refine ⟨bad,m,parts,cost,sub,cover,tickets,total.trans ?_⟩
   rcases hq with rfl|rfl <;> decide

@@ -106,10 +106,10 @@ private theorem signed_supply6411 (D : KerD45Data) (r : ℕ)
 
 theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
-    (geom : B6407SmallGateOrdinary.Geometry f) (deriv : B6407SmallGateOrdinary.DerivativeGate f) (middle : d.D.gj 1=0)
+    (geom : B6407SmallGateOrdinary.Geometry f) (middle : d.D.gj 1=0)
     (s : KerD45Syzygy d.D) (w : Witness d.D s) (rem : Remaining w)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42731)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119077)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤43913)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤126769)
     (r : ℕ) (supply : tax d.D≤r+d.D.n0+finiteOnes d.D+exceptional d.D+d.D.n3+
       (d.D.W_F-wY+1-B6407P0Profile.fitLoad d.D)) :
     ExteriorProfileRows6412 (nativeProfile d (tax d.D)) r w.point w.s2e := by
@@ -117,11 +117,11 @@ theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u
   have g := actual_gap low
   obtain ⟨_,t₂⟩ := tax_bounds d low geom middle
   have finLe := finiteOnes_le d.D
-  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤42731 := by
-    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤42731 := by exact_mod_cast tangent
+  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤43913 := by
+    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤43913 := by exact_mod_cast tangent
     push_cast [Nat.cast_sub finLe] at t
     exact_mod_cast t
-  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤119077 := by exact_mod_cast alphabet
+  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤126769 := by exact_mod_cast alphabet
   simp only [ExteriorProfileRows6412,nativeProfile,Int.cast_natCast]
   change ExteriorShapes6412.NativeRows w.point d.D.W_F (tax d.D) d.D.n0 d.D.n1 d.D.n3
       (exceptional d.D) (finiteOnes d.D) ((d.D.W_F:ℚ)-5242874) w.s2e r
@@ -131,7 +131,9 @@ theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u
   · linarith only [Nat.cast_nonneg (α:=ℚ) (exceptional d.D)]
   · have hf : (finiteOnes d.D:ℚ)≤d.D.n1 := by exact_mod_cast finLe
     linarith only [hf]
-  · have hb : (d.D.W_F:ℚ)≤5518542+2*d.D.n3 := by exact_mod_cast low.weightHi
+  · have hb : (d.D.W_F:ℚ)≤5528232+2*d.D.n3 := by
+      have h0 : d.D.W_F ≤ 5528232 + 2 * d.D.n3 := low.weightHi.trans (by omega)
+      exact_mod_cast h0
     linarith only [hb]
   · ring
   · linarith only [tan]
@@ -172,17 +174,5 @@ theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u
   · rw [w.a1,w.a2,w.a3]
     simp only [show N=2097152 from rfl,Nat.cast_ofNat]
     linarith only [signed_supply6411 d.D r supply]
-  · have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
-    obtain ⟨c0,c1,_,_⟩ := B6407GateOrdinary.same_counts d cap
-    have hw := d.D.hWF_lo
-    change 5242875 ≤ d.D.W_F + 1 at hw
-    have w : 5242874 ≤ d.D.W_F := by omega
-    have bound : 3*(d.D.W_F - 5242874) + 4*(d.D.n0+d.D.n1) < 1048576 := by
-      rw [d.weight,c0,c1]
-      exact deriv
-    have b : 3*(d.D.W_F-5242874)+4*(d.D.n0+d.D.n1) ≤ 1048575 := by omega
-    have bq : (3:ℚ)*((d.D.W_F-5242874 : ℕ):ℚ)+4*((d.D.n0:ℚ)+d.D.n1) ≤ 1048575 := by exact_mod_cast b
-    push_cast [Nat.cast_sub w] at bq
-    linarith only [bq]
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive

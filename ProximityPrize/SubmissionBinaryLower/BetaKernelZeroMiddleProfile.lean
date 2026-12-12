@@ -148,7 +148,7 @@ theorem tax_le_s2e {D : KerD45Data} {S : KerD45Syzygy D} (w : Witness D S)
 theorem native_charge {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d) :
-    exceptional d.D + 3*d.D.n3 ≤ 59538 := by
+    exceptional d.D + 3*d.D.n3 ≤ 63384 := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   have n3 := (B6407GateOrdinary.same_counts d cap).2.2.2
   have ex := congrArg Finset.card (native_representative_marker_sites d).2

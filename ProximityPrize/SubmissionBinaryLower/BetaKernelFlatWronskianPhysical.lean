@@ -41,7 +41,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416044)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416360)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -83,8 +83,8 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<416044 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<416044 at width6410
+  have widthI : t+2*l<416360 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<416360 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -162,7 +162,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤59538
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤63384
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -170,7 +170,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       ring
     · change (l:ℚ)=(D.n0:ℚ)+D.n1
       simp [l]
-    · change (t:ℚ)+2*(l:ℚ)<416044
+    · change (t:ℚ)+2*(l:ℚ)<416360
       exact_mod_cast widthI
     · change (0:ℚ)≤(ε:ℚ)
       exact_mod_cast (le_max_left (0:ℤ) (spatialDegree (planeValue s)-wY))

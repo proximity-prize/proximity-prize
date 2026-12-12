@@ -22,8 +22,8 @@ open B6407HybridP64 (linePow)
 open P64LineOrder P64Caps.Weighted
 theorem exterior_alphabet_to_model6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119077) :
-    (ex1 f).card+2*(ex2 f).card+6*(three f).card≤119077 := by
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤126769) :
+    (ex1 f).card+2*(ex2 f).card+6*(three f).card≤126769 := by
   have h1 : (ex1 f).card=finiteOnes d.D := by
     have b : B6407BetaMarked.finiteOnes f=ex1 f := by simp only [B6407BetaMarked.finiteOnes,ex1,ite_true]
     exact (congrArg Finset.card (b.symm.trans (native_representative_marker_sites d).1.symm))
@@ -47,25 +47,25 @@ theorem exterior_alphabet_to_model6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model 
 
 theorem native_priced_exterior_certificate6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (geom : B6407SmallGateOrdinary.Geometry f)
-    (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
     {z : K} (hz:z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42731)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119077)
-    (marked : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤43913)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤126769)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
-    (large : 1000000<S.card) (agreement : ∀ t∈S,1481707≤(Az t).card) :
-    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤33700 ∧
+    (unpaid6410 : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
+    (affine : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true)
+    (large : 1000000<S.card) (agreement : ∀ t∈S,1481627≤(Az t).card) :
+    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤32470 ∧
       E.card≤2097152*(40*q)+10000000000000000*q ∧
-      (∀ j a, ((Q.coeff j).coeff a).natDegree≤700158000*q) ∧ weightedSupportDegree Q wY≤35658964429 ∧
+      (∀ j a, ((Q.coeff j).coeff a).natDegree≤620144000*q) ∧ weightedSupportDegree Q wY≤34345664199 ∧
       (∀ z∈S, z∉E → BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
       (∀ z∈S, (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(6000:ℤ)*((Az z).card-1481707)≤106650650) := by
+        2*(6090:ℤ)*((Az z).card-1481627)≤113526000) := by
   classical
   obtain ⟨rho,pn,away,supply,bad,badCard,units,factor⟩ :=
     native_exterior_package6412 hq f window geom S P Az native hz d low mid clean den red large
@@ -73,12 +73,11 @@ theorem native_priced_exterior_certificate6412 {u₀ u₁ : I→K} {q : ℕ} (hq
   have k (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   have hi : f.WF≤5560000 := (d.weight ▸ low.degreeHi).trans (by decide)
   have mzero := d.generic_middle_zero clean mid
-  obtain ⟨w,rem⟩:=remaining_of_middle_zero d window low
-    ⟨hq,geom,mid,tangent,alphabet,(by simpa only [stable] using marked)⟩ s mid unpaid
+  obtain ⟨w,rem⟩:=remaining_of_middle_zero hq d window low geom s mid stable unpaid unpaid6410 affine
   have rows : ExteriorProfileRows6412 a rho.natDegree w.point w.s2e := by
     dsimp only [a]
     rw [←stable]
-    exact native_exterior_rows6412 d low geom deriv mid s w rem tangent alphabet rho.natDegree supply
+    exact native_exterior_rows6412 d low geom mid s w rem tangent alphabet rho.natDegree supply
   have pass:=nativeRows_pass6412 false a rho.natDegree w.point w.s2e (by
     simpa only [Int.cast_sub,Int.cast_ofNat] using rows)
   have rank:=surplus_of_exterior_rows6412 false hq f window d k den red rho pass
