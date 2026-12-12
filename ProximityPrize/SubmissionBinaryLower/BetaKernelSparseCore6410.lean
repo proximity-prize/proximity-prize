@@ -119,103 +119,42 @@ theorem eval_normalize (x : ℕ → ℚ) (f : LinearForm) :
     · next h => simp [h, ih]
     · rw [eval_addColumn, ih]
 
-private def mergeCons (i : ℕ) (c : ℤ) (f' : LinearForm) (cont : LinearForm → LinearForm) :
-    LinearForm → LinearForm
-  | [] => (i, c) :: f'
-  | (j, d) :: g' =>
-    if i == j then
-      let s := c + d
-      if s == 0 then cont g' else (i, s) :: cont g'
-    else if i < j then
-      (i, c) :: cont ((j, d) :: g')
-    else
-      (j, d) :: mergeCons i c f' cont g'
+def combine (rows : Array Row) (dual : Dual) : LinearForm :=
+  normalize (terms rows dual)
 
-/-- O(L) structural merge of two sorted sparse linear forms, cancelling zero sums. -/
-def mergeAdd : LinearForm → LinearForm → LinearForm
-  | [], g => g
-  | (i, c) :: f', g => mergeCons i c f' (mergeAdd f') g
-
-private theorem eval_mergeCons (x : ℕ → ℚ) (i : ℕ) (c : ℤ) (f' : LinearForm)
-    (cont : LinearForm → LinearForm)
-    (hcont : ∀ g, eval x (cont g) = eval x f' + eval x g) (g : LinearForm) :
-    eval x (mergeCons i c f' cont g) = (c : ℚ) * x i + eval x f' + eval x g := by
-  induction g with
-  | nil => simp [mergeCons, eval]
-  | cons a g' ih =>
-    rcases a with ⟨j, d⟩
-    simp only [mergeCons]
-    split
-    · next hij =>
-        have heq : i = j := eq_of_beq hij
-        subst heq
-        split
-        · next hs =>
-            have hs0 : c + d = 0 := eq_of_beq hs
-            rw [hcont g', eval_cons]
-            have hcd : (c : ℚ) + (d : ℚ) = 0 := by exact_mod_cast hs0
-            have hmul : ((c : ℚ) + (d : ℚ)) * x i = 0 := by rw [hcd, zero_mul]
-            rw [add_mul] at hmul
-            rw [← add_assoc, add_right_comm ((c : ℚ) * x i) (eval x f') ((d : ℚ) * x i),
-              add_assoc ((c : ℚ) * x i) ((d : ℚ) * x i), ← add_assoc ((c : ℚ) * x i), hmul, zero_add]
-        · rw [eval_cons, hcont g', eval_cons, Int.cast_add, add_mul]
-          ac_rfl
-    · split
-      · rw [eval_cons, hcont ((j, d) :: g')]
-        ac_rfl
-      · rw [eval_cons, ih, eval_cons]
-        ac_rfl
-
-theorem eval_mergeAdd (x : ℕ → ℚ) (f g : LinearForm) :
-    eval x (mergeAdd f g) = eval x f + eval x g := by
-  induction f generalizing g with
-  | nil => simp [mergeAdd, eval]
-  | cons a f' ih =>
-    rcases a with ⟨i, c⟩
-    rw [mergeAdd, eval_mergeCons x i c f' (mergeAdd f') ih g, eval_cons]
-
-def combine (rows : Array Row) : Dual → LinearForm
-  | [] => []
-  | (i, w) :: rest =>
-    if w == 0 then combine rows rest
-    else mergeAdd (scale w (rowAt rows i).form) (combine rows rest)
-
-private theorem combine_nonpos (x : ℕ → ℚ) (rows : Array Row) (dual : Dual)
+private theorem terms_nonpos (x : ℕ → ℚ) (rows : Array Row) (dual : Dual)
     (h : ∀ i, i < rows.size → (rowAt rows i).Holds x)
     (checked : valid rows dual = true) :
-    eval x (combine rows dual) ≤ 0 := by
+    eval x (terms rows dual) ≤ 0 := by
   induction dual with
-  | nil => simp [combine, eval]
+  | nil => simp [terms, eval]
   | cons a dual ih =>
     rcases a with ⟨i, w⟩
     simp only [valid, List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at checked
-    rw [combine]
-    split
-    · exact ih checked.2
-    · rw [eval_mergeAdd, eval_scale]
-      have hr := h i checked.1.1
-      refine add_nonpos ?_ (ih checked.2)
-      by_cases he : (rowAt rows i).equality = true
-      · simp [Row.Holds, he] at hr
-        simp [hr]
-      · have hw : 0 ≤ w := by simpa [he] using checked.1.2
-        simp [Row.Holds, he] at hr
-        have hwQ : (0 : ℚ) ≤ (w : ℚ) := by
-          simpa only [Int.cast_zero] using (Int.cast_le (R := ℚ)).2 hw
-        exact mul_nonpos_of_nonneg_of_nonpos hwQ hr
+    have hr := h i checked.1.1
+    rw [terms, eval_append, eval_scale]
+    refine add_nonpos ?_ (ih checked.2)
+    by_cases he : (rowAt rows i).equality = true
+    · simp [Row.Holds, he] at hr
+      simp [hr]
+    · have hw : 0 ≤ w := by simpa [he] using checked.1.2
+      simp [Row.Holds, he] at hr
+      have hwQ : (0 : ℚ) ≤ (w : ℚ) := by
+        simpa only [Int.cast_zero] using (Int.cast_le (R := ℚ)).2 hw
+      exact mul_nonpos_of_nonneg_of_nonpos hwQ hr
 
 theorem checked_nonpos (x : ℕ → ℚ) (rows : Array Row) (dual : Dual) (out : LinearForm)
     (h : Satisfies rows x)
     (checked : valid rows dual = true ∧ combine rows dual = out) : eval x out ≤ 0 := by
-  rw [← checked.2]
-  apply combine_nonpos x rows dual ?_ checked.1
+  rw [← checked.2, combine, eval_normalize]
+  apply terms_nonpos x rows dual ?_ checked.1
   intro i hi
   simpa [rowAt, Array.getElem?_eq_getElem hi] using h i hi
 
 theorem checked_add (x : ℕ → ℚ) (f g out : LinearForm)
     (hf : eval x f ≤ 0) (hg : eval x g ≤ 0)
-    (checked : mergeAdd f g = out) : eval x out ≤ 0 := by
-  rw [← checked, eval_mergeAdd]
+    (checked : normalize (f ++ g) = out) : eval x out ≤ 0 := by
+  rw [← checked, eval_normalize, eval_append]
   exact add_nonpos hf hg
 
 theorem positive_constant (x : ℕ → ℚ) (one : x 0 = 1) (c : ℤ) (hc : 0 < c)

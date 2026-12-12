@@ -37,7 +37,7 @@ noncomputable def W {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (marks
   sourceWeight (regular f).card (three f).card (finiteOnes f marks).card
 
 private theorem abstract_load {J : Type} [Fintype J] [DecidableEq J]
-    (R F B A : Finset J) (all : B⊆A) (many : 1481627≤A.card) :
+    (R F B A : Finset J) (all : B⊆A) (many : 1481546≤A.card) :
     sourceWeight R.card B.card F.card <
       ∑ i,if i∈A then 2*(6850+(if i∈R then 1750 else 0)+(if i∈B then 1750 else 0)+(if i∈F then 92 else 0))
         else 2*((if i∈R then 1750 else 0)+(if i∈F then 92 else 0)) := by
@@ -67,7 +67,7 @@ theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u�
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) :
     W f marks<∑ i,if i∈Az then 2*primary f i marks else 2*missed f i marks :=
   abstract_load (regular f) (finiteOnes f marks) (three f) Az (all_three_fits d)
-    ((by decide : 1481627 ≤ B6407HybridP64.A).trans (d.fitSet ▸ d.D.hAz_card))
+    (d.fitSet ▸ d.D.hAz_card)
 
 theorem order_at (k r t b l : ℕ) (hk : k≤3)
     (eq : resultantOrder (6850+r+t+b) k 4850≤l+2*r) :

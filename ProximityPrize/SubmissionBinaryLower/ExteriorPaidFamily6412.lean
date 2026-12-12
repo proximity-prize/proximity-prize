@@ -29,31 +29,26 @@ theorem payment_of_middle_zero_package6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q
     {z : K} (hz:z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤43913)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤126769)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤46760)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤134541)
+    (marked : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (unpaid6410 : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
-    (affine : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true)
     : FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
   by_cases large : 1000000<S.card
-  · have agree (t : K) (ht : t∈S) : 1481627≤(Az t).card := by
+  · have agree (t : K) (ht : t∈S) : 1481546≤(Az t).card := by
       obtain ⟨rep⟩:=native t ht
-      have hA : 1481627 ≤ B6407HybridP64.A := by decide
-      exact hA.trans (rep.fitSet ▸ rep.D.hAz_card)
+      exact rep.fitSet ▸ rep.D.hAz_card
     obtain ⟨Q,E,qn,qd,loss,seed,weight,root,deficit⟩ :=
-      native_priced_exterior_certificate6412 hq f window geom S P Az native gap hz d low s mid clean den red stable tangent alphabet unpaid unpaid6410 affine large agree
-    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,526,3061444688,718,300,B6407HybridP64.A-B6401Params.wY-300,6629157099,4418039965*q,0,0⟩
-    have checked : Binary6407NativeCaps.allowance 6090 32470 34345664199 113526000 q (620144000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
+      native_priced_exterior_certificate6412 hq f window geom S P Az native gap hz d low s mid clean den red stable tangent alphabet marked unpaid unpaid6410 large agree
+    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,720,9130563601,250,185,432786,7582175792,9130699657*q,0,0⟩
+    have checked : Binary6407NativeCaps.allowance 6000 33650 35666402159 129924450 q (620158000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
     have tk : SliceTicket u₀ u₁ q (S\E) P Az (4900000000000000000*q) :=
-      SliceTicket.lineOrder Q 6090 32470 (620144000*q) 34345664199 113526000
+      SliceTicket.lineOrder Q 6000 33650 (620158000*q) 35666402159 129924450
         (wit q) checked qn qd seed weight
         (fun z h => root z (Finset.mem_sdiff.mp h).1 (Finset.mem_sdiff.mp h).2)
-        (fun z h => by
-          have hd := deficit z (Finset.mem_sdiff.mp h).1
-          have hA : (1481627:ℤ) ≤ (B6407HybridP64.A:ℤ) := by decide
-          push_cast
-          linarith only [hd, hA])
+        (fun z h => deficit z (Finset.mem_sdiff.mp h).1)
     refine ⟨E,1,fun _=>S\E,fun _=>4900000000000000000*q,fun _=>Finset.sdiff_subset,?_,fun _=>tk,?_⟩
     · intro t ht
       by_cases he : t∈E

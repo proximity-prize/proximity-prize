@@ -303,8 +303,8 @@ private theorem high_card {A : Type*} [DecidableEq A] (T : Finset A) (k : A→�
     have b := (Finset.mem_filter.mp y).2
     omega
 
-private theorem zero_middle_high_gate (wf high w N : ℕ) (lower : 5*w≤wf+1)
-    (room : N+w≤wf+2) (gate : 7*wf+N+8<8*high+23*w) :
+private theorem zero_middle_high_gate (wf high w N : ℕ) (ratio : N≤4*w) (lower : 5*w≤wf+1)
+    (room : N+w≤wf+2) (gate : 7*wf+N+8<8*high+23*w+(wf+1-5*w)) :
     2*(wf+1-5*w)+N+(wf+1-w)<4*high := by
   omega
 
@@ -324,7 +324,11 @@ theorem low_representative_zero_middle_simple_root_budget
   have room : 2097152+wY≤n.D.W_F+2 :=
     (by decide : 2097152+wY≤5*wY).trans (wf.trans (Nat.le_succ _))
   have high := (native_representative_beta_gates n low geometry).1
-  have budget := zero_middle_high_gate n.D.W_F (n.D.n2+n.D.n3) wY 2097152 wf room high
+  have high' := lt_of_lt_of_le high (Nat.add_le_add_left (min_le_right _ _) _)
+  have clean : 7*n.D.W_F+2097152+8<8*(n.D.n2+n.D.n3)+23*wY+(n.D.W_F+1-5*wY) := by
+    have h : wY=1048575 := rfl
+    omega
+  have budget := zero_middle_high_gate n.D.W_F (n.D.n2+n.D.n3) wY 2097152 (by decide) wf room clean
   rw [← card] at budget
   obtain ⟨κ,rel,kill⟩ := native_operator_zero n.D mid budget
   exact zero_middle_mixed_simple_root_budget n.D mid low.orderCap κ rel kill

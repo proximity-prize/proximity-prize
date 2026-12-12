@@ -29,7 +29,7 @@ set_option maxHeartbeats 3000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-def weight (m b n₃ : ℕ) : ℕ := 2*(m*1481627+b*n₃)-1
+def weight (m b n₃ : ℕ) : ℕ := 2*(m*1481546+b*n₃)-1
 
 noncomputable def depth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (m b : ℕ) (i : I) : ℕ :=
   m+if i∈three f then b else 0
@@ -117,7 +117,7 @@ theorem labels_of_surplus {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : 
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481627≤(Az z).card)
+    (many : ∀ z∈S,1481546≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
@@ -133,7 +133,7 @@ theorem labels_of_surplus {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : 
     (R:=Fin 0) (w:=wY) (W:=W) (WF:=f.WF) (s:=s) (q:=q) (T:=T) (H:=H) (J:=J)
     (by decide) hs height BinaryIRSProfile.domain (linePow u₀ u₁ q)
     (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k (depth f m b) (fun _ => 0)
-    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) m 0 b 1481627 hm (by decide)
+    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) m 0 b 1481546 hm (by decide)
     (fun _ h => (Finset.notMem_empty _ h).elim)
     (fun i => by simp [depth]) (fun i => by simp) (by simp [W,weight])
     f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.lifted
@@ -148,7 +148,7 @@ theorem labels_of_surplus {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : 
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        (2*m:ℤ)*((Az z).card-1481627)≤(s*Gmax:ℕ) := by
+        (2*m:ℤ)*((Az z).card-1481546)≤(s*Gmax:ℕ) := by
     have site (i : I) :
         (2*m:ℤ)+(if i∈three f then (2*b:ℤ) else 0)+(s:ℤ)*B6402ResidualGap.charge (f.k i)≤
           lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) := by
@@ -187,14 +187,14 @@ theorem labels_of_surplus {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : 
     have gg := gap z hz
     rw [←cg] at gg
     set t3 : ℕ := (three f).card
-    have pos : 1≤2*(m*1481627+b*t3) := by
-      have h1 : 1 ≤ m * 1481627 := Nat.mul_pos hm (by decide)
-      have h2 : 1 ≤ m * 1481627 + b * t3 := h1.trans (Nat.le_add_right _ _)
+    have pos : 1≤2*(m*1481546+b*t3) := by
+      have h1 : 1 ≤ m * 1481546 := Nat.mul_pos hm (by decide)
+      have h2 : 1 ≤ m * 1481546 + b * t3 := h1.trans (Nat.le_add_right _ _)
       exact h2.trans (Nat.le_mul_of_pos_left _ (by decide))
     have intW := Int.ofNat_le.mpr wt'
     have hfl : wY - 1 ≤ f.WF := f.lower
-    have hWeq : (W : ℤ) = 2 * ((m : ℤ) * 1481627 + (b : ℤ) * t3) - 1 := by
-      change ((2 * (m * 1481627 + b * t3) - 1 : ℕ) : ℤ) = _
+    have hWeq : (W : ℤ) = 2 * ((m : ℤ) * 1481546 + (b : ℤ) * t3) - 1 := by
+      change ((2 * (m * 1481546 + b * t3) - 1 : ℕ) : ℤ) = _
       rw [Nat.cast_sub pos]
       push_cast
       ring
@@ -215,7 +215,7 @@ theorem payment_of_surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481627≤(Az z).card)
+    (many : ∀ z∈S,1481546≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (forced : ∀ z∈S,three f⊆Az z)
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤(Gmax:ℤ)) :
@@ -230,7 +230,7 @@ theorem payment_of_surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (R:=Fin 0) (w:=wY) (W:=W) (WF:=f.WF) (s:=s) (q:=q) (T:=T) (H:=H) (J:=J)
     (by decide) hs height BinaryIRSProfile.domain (linePow u₀ u₁ q)
     (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k (depth f m b) (fun _ => 0)
-    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) m 0 b 1481627 hm (by decide)
+    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) m 0 b 1481546 hm (by decide)
     (fun _ h => (Finset.notMem_empty _ h).elim)
     (fun i => by simp [depth]) (fun i => by simp) (by simp [W,weight])
     f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.lifted
@@ -245,7 +245,7 @@ theorem payment_of_surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        (2*m:ℤ)*((Az z).card-1481627)≤(s*Gmax:ℕ) := by
+        (2*m:ℤ)*((Az z).card-1481546)≤(s*Gmax:ℕ) := by
     have site (i : I) :
         (2*m:ℤ)+(if i∈three f then (2*b:ℤ) else 0)+(s:ℤ)*B6402ResidualGap.charge (f.k i)≤
           lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) := by
@@ -284,14 +284,14 @@ theorem payment_of_surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     have gg := gap z hz
     rw [←cg] at gg
     set t3 : ℕ := (three f).card
-    have pos : 1≤2*(m*1481627+b*t3) := by
-      have h1 : 1 ≤ m * 1481627 := Nat.mul_pos hm (by decide)
-      have h2 : 1 ≤ m * 1481627 + b * t3 := h1.trans (Nat.le_add_right _ _)
+    have pos : 1≤2*(m*1481546+b*t3) := by
+      have h1 : 1 ≤ m * 1481546 := Nat.mul_pos hm (by decide)
+      have h2 : 1 ≤ m * 1481546 + b * t3 := h1.trans (Nat.le_add_right _ _)
       exact h2.trans (Nat.le_mul_of_pos_left _ (by decide))
     have intW := Int.ofNat_le.mpr wt'
     have hfl : wY - 1 ≤ f.WF := f.lower
-    have hWeq : (W : ℤ) = 2 * ((m : ℤ) * 1481627 + (b : ℤ) * t3) - 1 := by
-      change ((2 * (m * 1481627 + b * t3) - 1 : ℕ) : ℤ) = _
+    have hWeq : (W : ℤ) = 2 * ((m : ℤ) * 1481546 + (b : ℤ) * t3) - 1 := by
+      change ((2 * (m * 1481546 + b * t3) - 1 : ℕ) : ℤ) = _
       rw [Nat.cast_sub pos]
       push_cast
       ring
@@ -323,7 +323,7 @@ open scoped BigOperators
 
 set_option autoImplicit false
 set_option maxRecDepth 6500
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3500000
 
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -332,482 +332,344 @@ private theorem moments_add (w s a b : ℕ) :
     moments w s (a+b)=moments w s a+∑ d∈Finset.range b,momentsAt w s (a+d) := by
   unfold moments
   rw [Finset.sum_range_add]
-private theorem sourceChunk0 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (0+d))=(32896, 5592320, 5863964147840, 1122949134311360) := by decide +kernel
-private theorem sourceSum256 : moments 1048575 440 256=(32896, 5592320, 5863964147840, 1122949134311360) := by
+private theorem sourceChunk0 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (0+d))=(32896, 5592320, 5863964147840, 1122949134311360) := by decide +kernel
+private theorem sourceSum256 : moments 1048575 310 256=(32896, 5592320, 5863964147840, 1122949134311360) := by
   simpa only [zero_add,moments] using sourceChunk0
-private theorem sourceChunk256 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (256+d))=(95840, 37883140, 39723295154800, 16221177407881090) := by decide +kernel
-private theorem sourceSum512 : moments 1048575 440 512=(128736, 43475460, 45587259302640, 17344126542192450) := by
+private theorem sourceChunk256 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (256+d))=(78030, 30084830, 31546188742195, 12598876825166315) := by decide +kernel
+private theorem sourceSum512 : moments 1048575 310 512=(110926, 35677150, 37410152890035, 13721825959477675) := by
   rw [show 512=256+256 from rfl,moments_add,sourceSum256,sourceChunk256]
   decide +kernel
-private theorem sourceChunk512 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (512+d))=(112768, 72115072, 75618036841600, 49003461003861760) := by decide +kernel
-private theorem sourceSum768 : moments 1048575 440 768=(241504, 115590532, 121205296144240, 66347587546054210) := by
+private theorem sourceChunk512 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (512+d))=(79488, 50832512, 53301688969600, 34541577614029440) := by decide +kernel
+private theorem sourceSum768 : moments 1048575 310 768=(190414, 86509662, 90711841859635, 48263403573507115) := by
   rw [show 768=512+256 from rfl,moments_add,sourceSum512,sourceChunk512]
   decide +kernel
-private theorem sourceChunk768 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (768+d))=(112768, 100983680, 105888937475200, 95469252772847360) := by decide +kernel
-private theorem sourceSum1024 : moments 1048575 440 1024=(354272, 216574212, 227094233619440, 161816840318901570) := by
+private theorem sourceChunk768 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (768+d))=(79488, 71181440, 74639066147200, 67294414072935040) := by decide +kernel
+private theorem sourceSum1024 : moments 1048575 310 1024=(269902, 157691102, 165350908006835, 115557817646442155) := by
   rw [show 1024=768+256 from rfl,moments_add,sourceSum768,sourceChunk768]
   decide +kernel
-private theorem sourceChunk1024 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (1024+d))=(112768, 129852288, 136159838108800, 157433745666236160) := by decide +kernel
-private theorem sourceSum1280 : moments 1048575 440 1280=(467040, 346426500, 363254071728240, 319250585985137730) := by
+private theorem sourceChunk1024 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (1024+d))=(79488, 91530368, 95976443324800, 110971987646771840) := by decide +kernel
+private theorem sourceSum1280 : moments 1048575 310 1280=(349390, 249221470, 261327351331635, 226529805293213995) := by
   rw [show 1280=1024+256 from rfl,moments_add,sourceSum1024,sourceChunk1024]
   decide +kernel
-private theorem sourceChunk1280 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (1280+d))=(112768, 158720896, 166430738742400, 234896939684028160) := by decide +kernel
-private theorem sourceSum1536 : moments 1048575 440 1536=(579808, 505147396, 529684810470640, 554147525669165890) := by
+private theorem sourceChunk1280 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (1280+d))=(79488, 111879296, 117313820502400, 165574298335539840) := by decide +kernel
+private theorem sourceSum1536 : moments 1048575 310 1536=(428878, 361100766, 378641171834035, 392104103628753835) := by
   rw [show 1536=1280+256 from rfl,moments_add,sourceSum1280,sourceChunk1280]
   decide +kernel
-private theorem sourceChunk1536 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (1536+d))=(112768, 187589504, 196701639376000, 327858834826223360) := by decide +kernel
-private theorem sourceSum1792 : moments 1048575 440 1792=(692576, 692736900, 726386449846640, 882006360495389250) := by
+private theorem sourceChunk1536 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (1536+d))=(79488, 132228224, 138651197680000, 231101346139239040) := by decide +kernel
+private theorem sourceSum1792 : moments 1048575 310 1792=(508366, 493328990, 517292369514035, 623205449767992875) := by
   rw [show 1792=1536+256 from rfl,moments_add,sourceSum1536,sourceChunk1536]
   decide +kernel
-private theorem sourceChunk1792 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (1792+d))=(112768, 216458112, 226972540009600, 436319431092821760) := by decide +kernel
-private theorem sourceSum2048 : moments 1048575 440 2048=(805344, 909195012, 953358989856240, 1318325791588211010) := by
+private theorem sourceChunk1792 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (1792+d))=(79488, 152577152, 159988574857600, 307553131057869440) := by decide +kernel
+private theorem sourceSum2048 : moments 1048575 310 2048=(587854, 645906142, 677280944371635, 930758580825862315) := by
   rw [show 2048=1792+256 from rfl,moments_add,sourceSum1792,sourceChunk1792]
   decide +kernel
-private theorem sourceChunk2048 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (2048+d))=(112768, 245326720, 257243440643200, 560278728483823360) := by decide +kernel
-private theorem sourceSum2304 : moments 1048575 440 2304=(918112, 1154521732, 1210602430499440, 1878604520072034370) := by
+private theorem sourceChunk2048 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (2048+d))=(79488, 172926080, 181325952035200, 394929653091431040) := by decide +kernel
+private theorem sourceSum2304 : moments 1048575 310 2304=(667342, 818832222, 858606896406835, 1325688233917293355) := by
   rw [show 2304=2048+256 from rfl,moments_add,sourceSum2048,sourceChunk2048]
   decide +kernel
-private theorem sourceChunk2304 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (2304+d))=(112768, 274195328, 287514341276800, 699736726999228160) := by decide +kernel
-private theorem sourceSum2560 : moments 1048575 440 2560=(1030880, 1428717060, 1498116771776240, 2578341247071262530) := by
+private theorem sourceChunk2304 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (2304+d))=(79488, 193275008, 202663329212800, 493230912239923840) := by decide +kernel
+private theorem sourceSum2560 : moments 1048575 310 2560=(746830, 1012107230, 1061270225619635, 1818919146157217195) := by
   rw [show 2560=2304+256 from rfl,moments_add,sourceSum2304,sourceChunk2304]
   decide +kernel
-private theorem sourceChunk2560 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (2560+d))=(112768, 303063936, 317785241910400, 854693426639036160) := by decide +kernel
-private theorem sourceSum2816 : moments 1048575 440 2816=(1143648, 1731780996, 1815902013686640, 3433034673710298690) := by
+private theorem sourceChunk2560 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (2560+d))=(79488, 213623936, 224000706390400, 602456908503347840) := by decide +kernel
+private theorem sourceSum2816 : moments 1048575 310 2816=(826318, 1225731166, 1285270932010035, 2421376054660565035) := by
   rw [show 2816=2560+256 from rfl,moments_add,sourceSum2560,sourceChunk2560]
   decide +kernel
-private theorem sourceChunk2816 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (2816+d))=(112768, 331932544, 348056142544000, 1025148827403247360) := by decide +kernel
-private theorem sourceSum3072 : moments 1048575 440 3072=(1256416, 2063713540, 2163958156230640, 4458183501113546050) := by
+private theorem sourceChunk2816 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (2816+d))=(79488, 233972864, 245338083568000, 722607641881703040) := by decide +kernel
+private theorem sourceSum3072 : moments 1048575 310 3072=(905806, 1459704030, 1530609015578035, 3143983696542268075) := by
   rw [show 3072=2816+256 from rfl,moments_add,sourceSum2816,sourceChunk2816]
   decide +kernel
-private theorem sourceChunk3072 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (3072+d))=(112768, 360801152, 378327043177600, 1211102929291861760) := by decide +kernel
-private theorem sourceSum3328 : moments 1048575 440 3328=(1369184, 2424514692, 2542285199408240, 5669286430405407810) := by
+private theorem sourceChunk3072 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (3072+d))=(79488, 254321792, 266675460745600, 853683112374989440) := by decide +kernel
+private theorem sourceSum3328 : moments 1048575 310 3328=(985294, 1714025822, 1797284476323635, 3997666808917257515) := by
   rw [show 3328=3072+256 from rfl,moments_add,sourceSum3072,sourceChunk3072]
   decide +kernel
-private theorem sourceChunk3328 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (3328+d))=(112768, 389669760, 408597943811200, 1412555732304879360) := by decide +kernel
-private theorem sourceSum3584 : moments 1048575 440 3584=(1481952, 2814184452, 2950883143219440, 7081842162710287170) := by
+private theorem sourceChunk3328 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (3328+d))=(79488, 274670720, 288012837923200, 995683319983207040) := by decide +kernel
+private theorem sourceSum3584 : moments 1048575 310 3584=(1064782, 1988696542, 2085297314246835, 4993350128900464555) := by
   rw [show 3584=3328+256 from rfl,moments_add,sourceSum3328,sourceChunk3328]
   decide +kernel
-private theorem sourceChunk3584 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (3584+d))=(112768, 418538368, 438868844444800, 1629507236442300160) := by decide +kernel
-private theorem sourceSum3840 : moments 1048575 440 3840=(1594720, 3232722820, 3389751987664240, 8711349399152587330) := by
+private theorem sourceChunk3584 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (3584+d))=(79488, 295019648, 309350215100800, 1148608264706355840) := by decide +kernel
+private theorem sourceSum3840 : moments 1048575 310 3840=(1144270, 2283716190, 2394647529347635, 6141958393606820395) := by
   rw [show 3840=3584+256 from rfl,moments_add,sourceSum3584,sourceChunk3584]
   decide +kernel
-private theorem sourceChunk3840 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (3840+d))=(112768, 447406976, 469139745078400, 1861957441704124160) := by decide +kernel
-private theorem sourceSum4096 : moments 1048575 440 4096=(1707488, 3680129796, 3858891732742640, 10573306840856711490) := by
+private theorem sourceChunk3840 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (3840+d))=(79488, 315368576, 330687592278400, 1312457946544435840) := by decide +kernel
+private theorem sourceSum4096 : moments 1048575 310 4096=(1223758, 2599084766, 2725335121626035, 7454416340151256235) := by
   rw [show 4096=3840+256 from rfl,moments_add,sourceSum3840,sourceChunk3840]
   decide +kernel
-private theorem sourceChunk4096 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (4096+d))=(112768, 476275584, 499410645712000, 2109906348090351360) := by decide +kernel
-private theorem sourceSum4352 : moments 1048575 440 4352=(1820256, 4156405380, 4358302378454640, 12683213188947062850) := by
+private theorem sourceChunk4096 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (4096+d))=(79488, 335717504, 352024969456000, 1487232365497447040) := by decide +kernel
+private theorem sourceSum4352 : moments 1048575 310 4352=(1303246, 2934802270, 3077360091082035, 8941648705648703275) := by
   rw [show 4352=4096+256 from rfl,moments_add,sourceSum4096,sourceChunk4096]
   decide +kernel
-private theorem sourceChunk4352 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (4352+d))=(112768, 505144192, 529681546345600, 2373353955600981760) := by decide +kernel
-private theorem sourceSum4608 : moments 1048575 440 4608=(1933024, 4661549572, 4887983924800240, 15056567144548044610) := by
+private theorem sourceChunk4352 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (4352+d))=(79488, 356066432, 373362346633600, 1672931521565389440) := by decide +kernel
+private theorem sourceSum4608 : moments 1048575 310 4608=(1382734, 3290868702, 3450722437715635, 10614580227214092715) := by
   rw [show 4608=4352+256 from rfl,moments_add,sourceSum4352,sourceChunk4352]
   decide +kernel
-private theorem sourceChunk4608 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (4608+d))=(112768, 534012800, 559952446979200, 2652300264236015360) := by decide +kernel
-private theorem sourceSum4864 : moments 1048575 440 4864=(2045792, 5195562372, 5447936371779440, 17708867408784059970) := by
+private theorem sourceChunk4608 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (4608+d))=(79488, 376415360, 394699723811200, 1869555414748263040) := by decide +kernel
+private theorem sourceSum4864 : moments 1048575 310 4864=(1462222, 3667284062, 3845422161526835, 12484135641962355755) := by
   rw [show 4864=4608+256 from rfl,moments_add,sourceSum4608,sourceChunk4608]
   decide +kernel
-private theorem sourceChunk4864 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (4864+d))=(112768, 562881408, 590223347612800, 2946745273995452160) := by decide +kernel
-private theorem sourceSum5120 : moments 1048575 440 5120=(2158560, 5758443780, 6038159719392240, 20655612682779512130) := by
+private theorem sourceChunk4864 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (4864+d))=(79488, 396764288, 416037100988800, 2077104045046067840) := by decide +kernel
+private theorem sourceSum5120 : moments 1048575 310 5120=(1541710, 4064048350, 4261459262515635, 14561239687008423595) := by
   rw [show 5120=4864+256 from rfl,moments_add,sourceSum4864,sourceChunk4864]
   decide +kernel
-private theorem sourceChunk5120 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (5120+d))=(112768, 591750016, 620494248246400, 3256688984879292160) := by decide +kernel
-private theorem sourceSum5376 : moments 1048575 440 5376=(2271328, 6350193796, 6658653967638640, 23912301667658804290) := by
+private theorem sourceChunk5120 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (5120+d))=(79488, 417113216, 437374478166400, 2295577412458803840) := by decide +kernel
+private theorem sourceSum5376 : moments 1048575 310 5376=(1621198, 4481161566, 4698833740682035, 16856817099467227435) := by
   rw [show 5376=5120+256 from rfl,moments_add,sourceSum5120,sourceChunk5120]
   decide +kernel
-private theorem sourceChunk5376 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (5376+d))=(112768, 620618624, 650765148880000, 3582131396887535360) := by decide +kernel
-private theorem sourceSum5632 : moments 1048575 440 5632=(2384096, 6970812420, 7309419116518640, 27494433064546339650) := by
+private theorem sourceChunk5376 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (5376+d))=(79488, 437462144, 458711855344000, 2524975516986471040) := by decide +kernel
+private theorem sourceSum5632 : moments 1048575 310 5632=(1700686, 4918623710, 5157545596026035, 19381792616453698475) := by
   rw [show 5632=5376+256 from rfl,moments_add,sourceSum5376,sourceChunk5376]
   decide +kernel
-private theorem sourceChunk5632 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (5632+d))=(112768, 649487232, 681036049513600, 3923072510020181760) := by decide +kernel
-private theorem sourceSum5888 : moments 1048575 440 5888=(2496864, 7620299652, 7990455166032240, 31417505574566521410) := by
+private theorem sourceChunk5632 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (5632+d))=(79488, 457811072, 480049232521600, 2765298358629069440) := by decide +kernel
+private theorem sourceSum5888 : moments 1048575 310 5888=(1780174, 5376434782, 5637594828547635, 22147090975082767915) := by
   rw [show 5888=5632+256 from rfl,moments_add,sourceSum5632,sourceChunk5632]
   decide +kernel
-private theorem sourceChunk5888 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (5888+d))=(112768, 678355840, 711306950147200, 4279512324277231360) := by decide +kernel
-private theorem sourceSum6144 : moments 1048575 440 6144=(2609632, 8298655492, 8701762116179440, 35697017898843752770) := by
+private theorem sourceChunk5888 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (5888+d))=(79488, 478160000, 501386609699200, 3016545937386599040) := by decide +kernel
+private theorem sourceSum6144 : moments 1048575 310 6144=(1859662, 5854594782, 6138981438246835, 25163636912469366955) := by
   rw [show 6144=5888+256 from rfl,moments_add,sourceSum5888,sourceChunk5888]
   decide +kernel
-private theorem sourceChunk6144 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (6144+d))=(112768, 707224448, 741577850780800, 4651450839658684160) := by decide +kernel
-private theorem sourceSum6400 : moments 1048575 440 6400=(2722400, 9005879940, 9443339966960240, 40348468738502436930) := by
+private theorem sourceChunk6144 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (6144+d))=(79488, 498508928, 522723986876800, 3278718253259059840) := by decide +kernel
+private theorem sourceSum6400 : moments 1048575 310 6400=(1939150, 6353103710, 6661705425123635, 28442355165728426795) := by
   rw [show 6400=6144+256 from rfl,moments_add,sourceSum6144,sourceChunk6144]
   decide +kernel
-private theorem sourceChunk6400 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (6400+d))=(112768, 736093056, 771848751414400, 5038888056164540160) := by decide +kernel
-private theorem sourceSum6656 : moments 1048575 440 6656=(2835168, 9741972996, 10215188718374640, 45387356794666977090) := by
+private theorem sourceChunk6400 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (6400+d))=(79488, 518857856, 544061364054400, 3551815306246451840) := by decide +kernel
+private theorem sourceSum6656 : moments 1048575 310 6656=(2018638, 6871961566, 7205766789178035, 31994170471974878635) := by
   rw [show 6656=6400+256 from rfl,moments_add,sourceSum6400,sourceChunk6400]
   decide +kernel
-private theorem sourceChunk6656 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (6656+d))=(112768, 764961664, 802119652048000, 5441823973794799360) := by decide +kernel
-private theorem sourceSum6912 : moments 1048575 440 6912=(2947936, 10506934660, 11017308370422640, 50829180768461776450) := by
+private theorem sourceChunk6656 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (6656+d))=(79488, 539206784, 565398741232000, 3835837096348775040) := by decide +kernel
+private theorem sourceSum6912 : moments 1048575 310 6912=(2098126, 7411168350, 7771165530410035, 35830007568323653675) := by
   rw [show 6912=6656+256 from rfl,moments_add,sourceSum6656,sourceChunk6656]
   decide +kernel
-private theorem sourceChunk6912 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (6912+d))=(112768, 793830272, 832390552681600, 5860258592549461760) := by decide +kernel
-private theorem sourceSum7168 : moments 1048575 440 7168=(3060704, 11300764932, 11849698923104240, 56689439361011238210) := by
+private theorem sourceChunk6912 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (6912+d))=(79488, 559555712, 586736118409600, 4130783623566029440) := by decide +kernel
+private theorem sourceSum7168 : moments 1048575 310 7168=(2177614, 7970724062, 8357901648819635, 39960791191889683115) := by
   rw [show 7168=6912+256 from rfl,moments_add,sourceSum6912,sourceChunk6912]
   decide +kernel
-private theorem sourceChunk7168 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (7168+d))=(112768, 822698880, 862661453315200, 6294191912428527360) := by decide +kernel
-private theorem sourceSum7424 : moments 1048575 440 7424=(3173472, 12123463812, 12712360376419440, 62983631273439765570) := by
+private theorem sourceChunk7168 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (7168+d))=(79488, 579904640, 608073495587200, 4436654887898215040) := by decide +kernel
+private theorem sourceSum7424 : moments 1048575 310 7424=(2257102, 8550628702, 8965975144406835, 44397446079787898155) := by
   rw [show 7424=7168+256 from rfl,moments_add,sourceSum7168,sourceChunk7168]
   decide +kernel
-private theorem sourceChunk7424 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (7424+d))=(112768, 851567488, 892932353948800, 6743623933431996160) := by decide +kernel
-private theorem sourceSum7680 : moments 1048575 440 7680=(3286240, 12975031300, 13605292730368240, 69727255206871761730) := by
+private theorem sourceChunk7424 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (7424+d))=(79488, 600253568, 629410872764800, 4753450889345331840) := by decide +kernel
+private theorem sourceSum7680 : moments 1048575 310 7680=(2336590, 9150882270, 9595386017171635, 49150896969133229995) := by
   rw [show 7680=7424+256 from rfl,moments_add,sourceSum7424,sourceChunk7424]
   decide +kernel
-private theorem sourceChunk7680 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (7680+d))=(112768, 880436096, 923203254582400, 7208554655559868160) := by decide +kernel
-private theorem sourceSum7936 : moments 1048575 440 7936=(3399008, 13855467396, 14528495984950640, 76935809862431629890) := by
+private theorem sourceChunk7680 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (7680+d))=(79488, 620602496, 650748249942400, 5081171627907379840) := by decide +kernel
+private theorem sourceSum7936 : moments 1048575 310 7936=(2416078, 9771484766, 10246134267114035, 54232068597040609835) := by
   rw [show 7936=7680+256 from rfl,moments_add,sourceSum7680,sourceChunk7680]
   decide +kernel
-private theorem sourceChunk7936 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (7936+d))=(112768, 909304704, 953474155216000, 7688984078812143360) := by decide +kernel
-private theorem sourceSum8192 : moments 1048575 440 8192=(3511776, 14764772100, 15481970140166640, 84624793941243773250) := by
+private theorem sourceChunk7936 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (7936+d))=(79488, 640951424, 672085627120000, 5419817103584359040) := by decide +kernel
+private theorem sourceSum8192 : moments 1048575 310 8192=(2495566, 10412436190, 10918219894234035, 59651885700624968875) := by
   rw [show 8192=7936+256 from rfl,moments_add,sourceSum7936,sourceChunk7936]
   decide +kernel
-private theorem sourceChunk8192 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (8192+d))=(112768, 938173312, 983745055849600, 8184912203188821760) := by decide +kernel
-private theorem sourceSum8448 : moments 1048575 440 8448=(3624544, 15702945412, 16465715196016240, 92809706144432595010) := by
+private theorem sourceChunk8192 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (8192+d))=(79488, 661300352, 693423004297600, 5769387316376269440) := by decide +kernel
+private theorem sourceSum8448 : moments 1048575 310 8448=(2575054, 11073736542, 11611642898531635, 65421273017001238315) := by
   rw [show 8448=8192+256 from rfl,moments_add,sourceSum8192,sourceChunk8192]
   decide +kernel
-private theorem sourceChunk8448 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (8448+d))=(112768, 967041920, 1014015956483200, 8696339028689903360) := by decide +kernel
-private theorem sourceSum8704 : moments 1048575 440 8704=(3737312, 16669987332, 17479731152499440, 101506045173122498370) := by
+private theorem sourceChunk8448 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (8448+d))=(79488, 681649280, 714760381475200, 6129882266283111040) := by decide +kernel
+private theorem sourceSum8704 : moments 1048575 310 8704=(2654542, 11755385822, 12326403280006835, 71551155283284349355) := by
   rw [show 8704=8448+256 from rfl,moments_add,sourceSum8448,sourceChunk8448]
   decide +kernel
-private theorem sourceChunk8704 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (8704+d))=(112768, 995910528, 1044286857116800, 9223264555315388160) := by decide +kernel
-private theorem sourceSum8960 : moments 1048575 440 8960=(3850080, 17665897860, 18524018009616240, 110729309728437886530) := by
+private theorem sourceChunk8704 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (8704+d))=(79488, 701998208, 736097758652800, 6501301953304883840) := by decide +kernel
+private theorem sourceSum8960 : moments 1048575 310 8960=(2734030, 12457384030, 13062501038659635, 78052457236589233195) := by
   rw [show 8960=8704+256 from rfl,moments_add,sourceSum8704,sourceChunk8704]
   decide +kernel
-private theorem sourceChunk8960 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (8960+d))=(112768, 1024779136, 1074557757750400, 9765688783065276160) := by decide +kernel
-private theorem sourceSum9216 : moments 1048575 440 9216=(3962848, 18690676996, 19598575767366640, 120494998511503162690) := by
+private theorem sourceChunk8960 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (8960+d))=(79488, 722347136, 757435135830400, 6883646377441587840) := by decide +kernel
+private theorem sourceSum9216 : moments 1048575 310 9216=(2813518, 13179731166, 13819936174490035, 84936103614030821035) := by
   rw [show 9216=8960+256 from rfl,moments_add,sourceSum8960,sourceChunk8960]
   decide +kernel
-private theorem sourceChunk9216 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (9216+d))=(112768, 1053647744, 1104828658384000, 10323611711939567360) := by decide +kernel
-private theorem sourceSum9472 : moments 1048575 440 9472=(4075616, 19744324740, 20703404425750640, 130818610223442730050) := by
+private theorem sourceChunk9216 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (9216+d))=(79488, 742696064, 778772513008000, 7276915538693223040) := by decide +kernel
+private theorem sourceSum9472 : moments 1048575 310 9472=(2893006, 13922427230, 14598708687498035, 92213019152724044075) := by
   rw [show 9472=9216+256 from rfl,moments_add,sourceSum9216,sourceChunk9216]
   decide +kernel
-private theorem sourceChunk9472 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (9472+d))=(112768, 1082516352, 1135099559017600, 10897033341938261760) := by decide +kernel
-private theorem sourceSum9728 : moments 1048575 440 9728=(4188384, 20826841092, 21838503984768240, 141715643565380991810) := by
+private theorem sourceChunk9472 : (∑ d∈Finset.range 256,momentsAt 1048575 310 (9472+d))=(79488, 763044992, 800109890185600, 7681109437059789440) := by decide +kernel
+private theorem sourceSum9728 : moments 1048575 310 9728=(2972494, 14685472222, 15398818577683635, 99894128589783833515) := by
   rw [show 9728=9472+256 from rfl,moments_add,sourceSum9472,sourceChunk9472]
   decide +kernel
-private theorem sourceChunk9728 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (9728+d))=(112768, 1111384960, 1165370459651200, 11485953673061359360) := by decide +kernel
-private theorem sourceSum9984 : moments 1048575 440 9984=(4301152, 21938226052, 23003874444419440, 153201597238442351170) := by
-  rw [show 9984=9728+256 from rfl,moments_add,sourceSum9728,sourceChunk9728]
+private theorem sourceChunk9728 : (∑ d∈Finset.range 163,momentsAt 1048575 310 (9728+d))=(50612, 496453108, 520568309888795, 5106372052058805805) := by decide +kernel
+private theorem sourceSum9891 : moments 1048575 310 9891=(3023106, 15181925330, 15919386887572430, 105000500641842639320) := by
+  rw [show 9891=9728+163 from rfl,moments_add,sourceSum9728,sourceChunk9728]
   decide +kernel
-private theorem sourceChunk9984 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (9984+d))=(112768, 1140253568, 1195641360284800, 12090372705308860160) := by decide +kernel
-private theorem sourceSum10240 : moments 1048575 440 10240=(4413920, 23078479620, 24199515804704240, 165291969943751211330) := by
-  rw [show 10240=9984+256 from rfl,moments_add,sourceSum9984,sourceChunk9984]
-  decide +kernel
-private theorem sourceChunk10240 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (10240+d))=(112768, 1169122176, 1225912260918400, 12710290438680764160) := by decide +kernel
-private theorem sourceSum10496 : moments 1048575 440 10496=(4526688, 24247601796, 25425428065622640, 178002260382431975490) := by
-  rw [show 10496=10240+256 from rfl,moments_add,sourceSum10240,sourceChunk10240]
-  decide +kernel
-private theorem sourceChunk10496 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (10496+d))=(112768, 1197990784, 1256183161552000, 13345706873177071360) := by decide +kernel
-private theorem sourceSum10752 : moments 1048575 440 10752=(4639456, 25445592580, 26681611227174640, 191347967255609046850) := by
-  rw [show 10752=10496+256 from rfl,moments_add,sourceSum10496,sourceChunk10496]
-  decide +kernel
-private theorem sourceChunk10752 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (10752+d))=(112768, 1226859392, 1286454062185600, 13996622008797781760) := by decide +kernel
-private theorem sourceSum11008 : moments 1048575 440 11008=(4752224, 26672451972, 27968065289360240, 205344589264406828610) := by
-  rw [show 11008=10752+256 from rfl,moments_add,sourceSum10752,sourceChunk10752]
-  decide +kernel
-private theorem sourceChunk11008 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (11008+d))=(112768, 1255728000, 1316724962819200, 14663035845542895360) := by decide +kernel
-private theorem sourceSum11264 : moments 1048575 440 11264=(4864992, 27928179972, 29284790252179440, 220007625109949723970) := by
-  rw [show 11264=11008+256 from rfl,moments_add,sourceSum11008,sourceChunk11008]
-  decide +kernel
-private theorem sourceChunk11264 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (11264+d))=(112768, 1284596608, 1346995863452800, 15344948383412412160) := by decide +kernel
-private theorem sourceSum11520 : moments 1048575 440 11520=(4977760, 29212776580, 30631786115632240, 235352573493362136130) := by
-  rw [show 11520=11264+256 from rfl,moments_add,sourceSum11264,sourceChunk11264]
-  decide +kernel
-private theorem sourceChunk11520 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (11520+d))=(112768, 1313465216, 1377266764086400, 16042359622406332160) := by decide +kernel
-private theorem sourceSum11776 : moments 1048575 440 11776=(5090528, 30526241796, 32009052879718640, 251394933115768468290) := by
-  rw [show 11776=11520+256 from rfl,moments_add,sourceSum11520,sourceChunk11520]
-  decide +kernel
-private theorem sourceChunk11776 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (11776+d))=(112768, 1342333824, 1407537664720000, 16755269562524655360) := by decide +kernel
-private theorem sourceSum12032 : moments 1048575 440 12032=(5203296, 31868575620, 33416590544438640, 268150202678293123650) := by
-  rw [show 12032=11776+256 from rfl,moments_add,sourceSum11776,sourceChunk11776]
-  decide +kernel
-private theorem sourceChunk12032 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (12032+d))=(112768, 1371202432, 1437808565353600, 17483678203767381760) := by decide +kernel
-private theorem sourceSum12288 : moments 1048575 440 12288=(5316064, 33239778052, 34854399109792240, 285633880882060505410) := by
-  rw [show 12288=12032+256 from rfl,moments_add,sourceSum12032,sourceChunk12032]
-  decide +kernel
-private theorem sourceChunk12288 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (12288+d))=(112768, 1400071040, 1468079465987200, 18227585546134511360) := by decide +kernel
-private theorem sourceSum12544 : moments 1048575 440 12544=(5428832, 34639849092, 36322478575779440, 303861466428195016770) := by
-  rw [show 12544=12288+256 from rfl,moments_add,sourceSum12288,sourceChunk12288]
-  decide +kernel
-private theorem sourceChunk12544 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (12544+d))=(112768, 1428939648, 1498350366620800, 18986991589626044160) := by decide +kernel
-private theorem sourceSum12800 : moments 1048575 440 12800=(5541600, 36068788740, 37820828942400240, 322848458017821060930) := by
-  rw [show 12800=12544+256 from rfl,moments_add,sourceSum12544,sourceChunk12544]
-  decide +kernel
-private theorem sourceChunk12800 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (12800+d))=(112768, 1457808256, 1528621267254400, 19761896334241980160) := by decide +kernel
-private theorem sourceSum13056 : moments 1048575 440 13056=(5654368, 37526596996, 39349450209654640, 342610354352063041090) := by
-  rw [show 13056=12800+256 from rfl,moments_add,sourceSum12800,sourceChunk12800]
-  decide +kernel
-private theorem sourceChunk13056 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (13056+d))=(112768, 1486676864, 1558892167888000, 20552299779982319360) := by decide +kernel
-private theorem sourceSum13312 : moments 1048575 440 13312=(5767136, 39013273860, 40908342377542640, 363162654132045360450) := by
-  rw [show 13312=13056+256 from rfl,moments_add,sourceSum13056,sourceChunk13056]
-  decide +kernel
-private theorem sourceChunk13312 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (13312+d))=(112768, 1515545472, 1589163068521600, 21358201926847061760) := by decide +kernel
-private theorem sourceSum13568 : moments 1048575 440 13568=(5879904, 40528819332, 42497505446064240, 384520856058892422210) := by
-  rw [show 13568=13312+256 from rfl,moments_add,sourceSum13312,sourceChunk13312]
-  decide +kernel
-private theorem sourceChunk13568 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (13568+d))=(112768, 1544414080, 1619433969155200, 22179602774836207360) := by decide +kernel
-private theorem sourceSum13824 : moments 1048575 440 13824=(5992672, 42073233412, 44116939415219440, 406700458833728629570) := by
-  rw [show 13824=13568+256 from rfl,moments_add,sourceSum13568,sourceChunk13568]
-  decide +kernel
-private theorem sourceChunk13824 : (∑ d∈Finset.range 256,momentsAt 1048575 440 (13824+d))=(112768, 1573282688, 1649704869788800, 23016502323949756160) := by decide +kernel
-private theorem sourceSum14080 : moments 1048575 440 14080=(6105440, 43646516100, 45766644285008240, 429716961157678385730) := by
-  rw [show 14080=13824+256 from rfl,moments_add,sourceSum13824,sourceChunk13824]
-  decide +kernel
-private theorem sourceChunk14080 : (∑ d∈Finset.range 50,momentsAt 1048575 440 (14080+d))=(22025, 310651600, 325741496630000, 4594425563853020500) := by decide +kernel
-private theorem sourceSum14130 : moments 1048575 440 14130=(6127465, 43957167700, 46092385781638240, 434311386721531406230) := by
-  rw [show 14130=14080+50 from rfl,moments_add,sourceSum14080,sourceChunk14080]
-  decide +kernel
-
-private theorem sourceMoments : moments 1048575 440 14130=(6127465, 43957167700, 46092385781638240, 434311386721531406230) := sourceSum14130
-private theorem cofactorChunk0 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (0+d))=(32896, 5592320, 5863964147840, 1122949134311360) := by decide +kernel
-private theorem cofactorSum256 : moments 1048575 439 256=(32896, 5592320, 5863964147840, 1122949134311360) := by
+private theorem sourceMoments : moments 1048575 310 9891=(3023106, 15181925330, 15919386887572430, 105000500641842639320) := sourceSum9891
+private theorem cofactorChunk0 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (0+d))=(32896, 5592320, 5863964147840, 1122949134311360) := by decide +kernel
+private theorem cofactorSum256 : moments 1048575 309 256=(32896, 5592320, 5863964147840, 1122949134311360) := by
   simpa only [zero_add,moments] using cofactorChunk0
-private theorem cofactorChunk256 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (256+d))=(95768, 37848940, 39687433921444, 16204110732325990) := by decide +kernel
-private theorem cofactorSum512 : moments 1048575 439 512=(128664, 43441260, 45551398069284, 17327059866637350) := by
+private theorem cofactorChunk256 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (256+d))=(77828, 30002010, 31459345823214, 12562551067074105) := by decide +kernel
+private theorem cofactorSum512 : moments 1048575 309 512=(110724, 35594330, 37323309971054, 13685500201385465) := by
   rw [show 512=256+256 from rfl,moments_add,cofactorSum256,cofactorChunk256]
   decide +kernel
-private theorem cofactorChunk512 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (512+d))=(112512, 71951488, 75446506861312, 48892387421830528) := by decide +kernel
-private theorem cofactorSum768 : moments 1048575 439 768=(241176, 115392748, 120997904930596, 66219447288467878) := by
+private theorem cofactorChunk512 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (512+d))=(79232, 50668928, 53130158956032, 34430504010732288) := by decide +kernel
+private theorem cofactorSum768 : moments 1048575 309 768=(189956, 86263258, 90453468927086, 48116004212117753) := by
   rw [show 768=512+256 from rfl,moments_add,cofactorSum512,cofactorChunk512]
   decide +kernel
-private theorem cofactorChunk768 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (768+d))=(112512, 100754560, 105648688083712, 95252763642838400) := by decide +kernel
-private theorem cofactorSum1024 : moments 1048575 439 1024=(353688, 216147308, 226646593014308, 161472210931306278) := by
+private theorem cofactorChunk768 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (768+d))=(79232, 70952320, 74398816722432, 67077924913140480) := by decide +kernel
+private theorem cofactorSum1024 : moments 1048575 309 1024=(269188, 157215578, 164852285649518, 115193929125258233) := by
   rw [show 1024=768+256 from rfl,moments_add,cofactorSum768,cofactorChunk768]
   decide +kernel
-private theorem cofactorChunk1024 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (1024+d))=(112512, 129557632, 135850869306112, 157076656649715072) := by decide +kernel
-private theorem cofactorSum1280 : moments 1048575 439 1280=(466200, 345704940, 362497462320420, 318548867581021350) := by
+private theorem cofactorChunk1024 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (1024+d))=(79232, 91235712, 95667474488832, 110614898591945472) := by decide +kernel
+private theorem cofactorSum1280 : moments 1048575 309 1280=(348420, 248451290, 260519760138350, 225808827717203705) := by
   rw [show 1280=1024+256 from rfl,moments_add,cofactorSum1024,cofactorChunk1024]
   decide +kernel
-private theorem cofactorChunk1280 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (1280+d))=(112512, 158360704, 166053050528512, 234364066442460544) := by decide +kernel
-private theorem cofactorSum1536 : moments 1048575 439 1536=(578712, 504065644, 528550512848932, 552912934023481894) := by
+private theorem cofactorChunk1280 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (1280+d))=(79232, 111519104, 116936132255232, 165041425047147264) := by decide +kernel
+private theorem cofactorSum1536 : moments 1048575 309 1536=(427652, 359970394, 377455892393582, 390850252764350969) := by
   rw [show 1536=1280+256 from rfl,moments_add,cofactorSum1280,cofactorChunk1280]
   decide +kernel
-private theorem cofactorChunk1536 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (1536+d))=(112512, 187163776, 196255231750912, 327114993021074816) := by decide +kernel
-private theorem cofactorSum1792 : moments 1048575 439 1792=(691224, 691229420, 724805744599844, 880027927044556710) := by
+private theorem cofactorChunk1536 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (1536+d))=(79232, 131802496, 138204790021632, 230357504278745856) := by decide +kernel
+private theorem cofactorSum1792 : moments 1048575 309 1792=(506884, 491772890, 515660682415214, 621207757043096825) := by
   rw [show 1792=1536+256 from rfl,moments_add,cofactorSum1536,cofactorChunk1536]
   decide +kernel
-private theorem cofactorChunk1792 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (1792+d))=(112512, 215966848, 226457412973312, 435329436385557888) := by decide +kernel
-private theorem cofactorSum2048 : moments 1048575 439 2048=(803736, 907196268, 951263157573156, 1315357363430114598) := by
+private theorem cofactorChunk1792 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (1792+d))=(79232, 152085888, 159473447788032, 306563136286741248) := by decide +kernel
+private theorem cofactorSum2048 : moments 1048575 309 2048=(586116, 643858778, 675134130203246, 927770893329838073) := by
   rw [show 2048=1792+256 from rfl,moments_add,cofactorSum1792,cofactorChunk1792]
   decide +kernel
-private theorem cofactorChunk2048 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (2048+d))=(112512, 244769920, 256659594195712, 559007396535909760) := by decide +kernel
-private theorem cofactorSum2304 : moments 1048575 439 2304=(916248, 1151966188, 1207922751768868, 1874364759966024358) := by
+private theorem cofactorChunk2048 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (2048+d))=(79232, 172369280, 180742105554432, 393658321071133440) := by decide +kernel
+private theorem cofactorSum2304 : moments 1048575 309 2304=(665348, 816228058, 855876235757678, 1321429214400971513) := by
   rw [show 2304=2048+256 from rfl,moments_add,cofactorSum2048,cofactorChunk2048]
   decide +kernel
-private theorem cofactorChunk2304 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (2304+d))=(112512, 273572992, 286861775418112, 698148873472130432) := by decide +kernel
-private theorem cofactorSum2560 : moments 1048575 439 2560=(1028760, 1425539180, 1494784527186980, 2572513633438154790) := by
+private theorem cofactorChunk2304 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (2304+d))=(79232, 192652672, 202010763320832, 491643058631922432) := by decide +kernel
+private theorem cofactorSum2560 : moments 1048575 309 2560=(744580, 1008880730, 1057886999078510, 1813072273032893945) := by
   rw [show 2560=2304+256 from rfl,moments_add,cofactorSum2304,cofactorChunk2304]
   decide +kernel
-private theorem cofactorChunk2560 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (2560+d))=(112512, 302376064, 317063956640512, 852753867194219904) := by decide +kernel
-private theorem cofactorSum2816 : moments 1048575 439 2816=(1141272, 1727915244, 1811848483827492, 3425267500632374694) := by
+private theorem cofactorChunk2560 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (2560+d))=(79232, 212936064, 223279421087232, 600517348969108224) := by decide +kernel
+private theorem cofactorSum2816 : moments 1048575 309 2816=(823812, 1221816794, 1281166420165742, 2413589622002002169) := by
   rw [show 2816=2560+256 from rfl,moments_add,cofactorSum2560,cofactorChunk2560]
   decide +kernel
-private theorem cofactorChunk2816 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (2816+d))=(112512, 331179136, 347266137862912, 1022822377702178176) := by decide +kernel
-private theorem cofactorSum3072 : moments 1048575 439 3072=(1253784, 2059094380, 2159114621690404, 4448089878334552870) := by
+private theorem cofactorChunk2816 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (2816+d))=(79232, 233219456, 244548078853632, 720281192082690816) := by decide +kernel
+private theorem cofactorSum3072 : moments 1048575 309 3072=(903044, 1455036250, 1525714499019374, 3133870814084692985) := by
   rw [show 3072=2816+256 from rfl,moments_add,cofactorSum2816,cofactorChunk2816]
   decide +kernel
-private theorem cofactorChunk3072 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (3072+d))=(112512, 359982208, 377468319085312, 1208354404996005248) := by decide +kernel
-private theorem cofactorSum3328 : moments 1048575 439 3328=(1366296, 2419076588, 2536582940775716, 5656444283330558118) := by
+private theorem cofactorChunk3072 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (3072+d))=(79232, 253502848, 265816736620032, 850934587972670208) := by decide +kernel
+private theorem cofactorSum3328 : moments 1048575 309 3328=(982276, 1708539098, 1791531235639406, 3984805402057363193) := by
   rw [show 3328=3072+256 from rfl,moments_add,cofactorSum3072,cofactorChunk3072]
   decide +kernel
-private theorem cofactorChunk3328 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (3328+d))=(112512, 388785280, 407670500307712, 1409349949075701120) := by decide +kernel
-private theorem cofactorSum3584 : moments 1048575 439 3584=(1478808, 2807861868, 2944253441083428, 7065794232406259238) := by
+private theorem cofactorChunk3328 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (3328+d))=(79232, 273786240, 287085394386432, 992477536639046400) := by decide +kernel
+private theorem cofactorSum3584 : moments 1048575 309 3584=(1061508, 1982325338, 2078616630025838, 4977282938696409593) := by
   rw [show 3584=3328+256 from rfl,moments_add,cofactorSum3328,cofactorChunk3328]
   decide +kernel
-private theorem cofactorChunk3584 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (3584+d))=(112512, 417588352, 437872681530112, 1625809009941265792) := by decide +kernel
-private theorem cofactorSum3840 : moments 1048575 439 3840=(1591320, 3225450220, 3382126122613540, 8691603242347525030) := by
+private theorem cofactorChunk3584 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (3584+d))=(79232, 294069632, 308354052152832, 1144910038081819392) := by decide +kernel
+private theorem cofactorSum3840 : moments 1048575 309 3840=(1140740, 2276394970, 2386970682178670, 6122192976778228985) := by
   rw [show 3840=3584+256 from rfl,moments_add,cofactorSum3584,cofactorChunk3584]
   decide +kernel
-private theorem cofactorChunk3840 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (3840+d))=(112512, 446391424, 468074862752512, 1857731587592699264) := by decide +kernel
-private theorem cofactorSum4096 : moments 1048575 439 4096=(1703832, 3671841644, 3850200985366052, 10549334829940224294) := by
+private theorem cofactorChunk3840 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (3840+d))=(79232, 314353024, 329622709919232, 1308232092300989184) := by decide +kernel
+private theorem cofactorSum4096 : moments 1048575 309 4096=(1219972, 2590747994, 2716593392097902, 7430425069079218169) := by
   rw [show 4096=3840+256 from rfl,moments_add,cofactorSum3840,cofactorChunk3840]
   decide +kernel
-private theorem cofactorChunk4096 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (4096+d))=(112512, 475194496, 498277043974912, 2105117682030001536) := by decide +kernel
-private theorem cofactorSum4352 : moments 1048575 439 4352=(1816344, 4147036140, 4348478029340964, 12654452511970225830) := by
+private theorem cofactorChunk4096 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (4096+d))=(79232, 334636416, 350891367685632, 1482443699296555776) := by decide +kernel
+private theorem cofactorSum4352 : moments 1048575 309 4352=(1299204, 2925384410, 3067484759783534, 8912868768375773945) := by
   rw [show 4352=4096+256 from rfl,moments_add,cofactorSum4096,cofactorChunk4096]
   decide +kernel
-private theorem cofactorChunk4352 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (4352+d))=(112512, 503997568, 528479225197312, 2367967293253172608) := by decide +kernel
-private theorem cofactorSum4608 : moments 1048575 439 4608=(1928856, 4651033708, 4876957254538276, 15022419805223398438) := by
+private theorem cofactorChunk4352 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (4352+d))=(79232, 354919808, 372160025452032, 1667544859068519168) := by decide +kernel
+private theorem cofactorSum4608 : moments 1048575 309 4608=(1378436, 3280304218, 3439644785235566, 10580413627444293113) := by
   rw [show 4608=4352+256 from rfl,moments_add,cofactorSum4352,cofactorChunk4352]
   decide +kernel
-private theorem cofactorChunk4608 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (4608+d))=(112512, 532800640, 558681406419712, 2646280421262212480) := by decide +kernel
-private theorem cofactorSum4864 : moments 1048575 439 4864=(2041368, 5183834348, 5435638660957988, 17668700226485610918) := by
+private theorem cofactorChunk4608 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (4608+d))=(79232, 375203200, 393428683218432, 1863535571616879360) := by decide +kernel
+private theorem cofactorSum4864 : moments 1048575 309 4864=(1457668, 3655507418, 3833073468453998, 12443949199061172473) := by
   rw [show 4864=4608+256 from rfl,moments_add,cofactorSum4608,cofactorChunk4608]
   decide +kernel
-private theorem cofactorChunk4864 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (4864+d))=(112512, 561603712, 588883587642112, 2940057066057121152) := by decide +kernel
-private theorem cofactorSum5120 : moments 1048575 439 5120=(2153880, 5745438060, 6024522248600100, 20608757292542732070) := by
+private theorem cofactorChunk4864 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (4864+d))=(79232, 395486592, 414697340984832, 2070415836941636352) := by decide +kernel
+private theorem cofactorSum5120 : moments 1048575 309 5120=(1536900, 4050994010, 4247770809438830, 14514365036002808825) := by
   rw [show 5120=4864+256 from rfl,moments_add,cofactorSum4864,cofactorChunk4864]
   decide +kernel
-private theorem cofactorChunk5120 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (5120+d))=(112512, 590406784, 619085768864512, 3249297227637898624) := by decide +kernel
-private theorem cofactorSum5376 : moments 1048575 439 5376=(2266392, 6335844844, 6643608017464612, 23858054520180630694) := by
+private theorem cofactorChunk5120 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (5120+d))=(79232, 415769984, 435965998751232, 2288185655042790144) := by decide +kernel
+private theorem cofactorSum5376 : moments 1048575 309 5376=(1616132, 4466763994, 4683736808190062, 16802550691045598969) := by
   rw [show 5376=5120+256 from rfl,moments_add,cofactorSum5120,cofactorChunk5120]
   decide +kernel
-private theorem cofactorChunk5376 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (5376+d))=(112512, 619209856, 649287950086912, 3574000906004544896) := by decide +kernel
-private theorem cofactorSum5632 : moments 1048575 439 5632=(2378904, 6955054700, 7292895967551524, 27432055426185175590) := by
+private theorem cofactorChunk5376 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (5376+d))=(79232, 436053376, 457234656517632, 2516845025920340736) := by decide +kernel
+private theorem cofactorSum5632 : moments 1048575 309 5632=(1695364, 4902817370, 5140971464707694, 19319395716965939705) := by
   rw [show 5632=5376+256 from rfl,moments_add,cofactorSum5376,cofactorChunk5376]
   decide +kernel
-private theorem cofactorChunk5632 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (5632+d))=(112512, 648012928, 679490131309312, 3914168101157059968) := by decide +kernel
-private theorem cofactorSum5888 : moments 1048575 439 5888=(2491416, 7603067628, 7972386098860836, 31346223527342235558) := by
+private theorem cofactorChunk5632 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (5632+d))=(79232, 456336768, 478503314284032, 2756393949574288128) := by decide +kernel
+private theorem cofactorSum5888 : moments 1048575 309 5888=(1774596, 5359154138, 5619474778991726, 22075789666540227833) := by
   rw [show 5888=5632+256 from rfl,moments_add,cofactorSum5632,cofactorChunk5632]
   decide +kernel
-private theorem cofactorChunk5888 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (5888+d))=(112512, 676816000, 709692312531712, 4269798813095443840) := by decide +kernel
-private theorem cofactorSum6144 : moments 1048575 439 6144=(2603928, 8279883628, 8682078411392548, 35616022340437679398) := by
+private theorem cofactorChunk5888 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (5888+d))=(79232, 476620160, 499771972050432, 3006832426004632320) := by decide +kernel
+private theorem cofactorSum6144 : moments 1048575 309 6144=(1853828, 5835774298, 6119246751042158, 25082622092544860153) := by
   rw [show 6144=5888+256 from rfl,moments_add,cofactorSum5888,cofactorChunk5888]
   decide +kernel
-private theorem cofactorChunk6144 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (6144+d))=(112512, 705619072, 739894493754112, 4640893041819696512) := by decide +kernel
-private theorem cofactorSum6400 : moments 1048575 439 6400=(2716440, 8985502700, 9421972905146660, 40256915382257375910) := by
+private theorem cofactorChunk6144 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (6144+d))=(79232, 496903552, 521040629816832, 3268160455211373312) := by decide +kernel
+private theorem cofactorSum6400 : moments 1048575 309 6400=(1933060, 6332677850, 6640287380858990, 28350782547756233465) := by
   rw [show 6400=6144+256 from rfl,moments_add,cofactorSum6144,cofactorChunk6144]
   decide +kernel
-private theorem cofactorChunk6400 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (6400+d))=(112512, 734422144, 770096674976512, 5027450787329817984) := by decide +kernel
-private theorem cofactorSum6656 : moments 1048575 439 6656=(2828952, 9719924844, 10192069580123172, 45284366169587193894) := by
+private theorem cofactorChunk6400 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (6400+d))=(79232, 517186944, 542309287583232, 3540378037194511104) := by decide +kernel
+private theorem cofactorSum6656 : moments 1048575 309 6656=(2012292, 6849864794, 7182596668442222, 31891160584950744569) := by
   rw [show 6656=6400+256 from rfl,moments_add,cofactorSum6400,cofactorChunk6400]
   decide +kernel
-private theorem cofactorChunk6656 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (6656+d))=(112512, 763225216, 800298856198912, 5429472049625808256) := by decide +kernel
-private theorem cofactorSum6912 : moments 1048575 439 6912=(2941464, 10483150060, 10992368436322084, 50713838219213002150) := by
+private theorem cofactorChunk6656 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (6656+d))=(79232, 537470336, 563577945349632, 3823485171954045696) := by decide +kernel
+private theorem cofactorSum6912 : moments 1048575 309 6912=(2091524, 7387335130, 7746174613791854, 35714645756904790265) := by
   rw [show 6912=6656+256 from rfl,moments_add,cofactorSum6656,cofactorChunk6656]
   decide +kernel
-private theorem cofactorChunk6912 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (6912+d))=(112512, 792028288, 830501037421312, 5846956828707667328) := by decide +kernel
-private theorem cofactorSum7168 : moments 1048575 439 7168=(3053976, 11275178348, 11822869473743396, 56560795047920669478) := by
+private theorem cofactorChunk6912 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (6912+d))=(79232, 557753728, 584846603116032, 4117481859489977088) := by decide +kernel
+private theorem cofactorSum7168 : moments 1048575 309 7168=(2170756, 7945088858, 8331021216907886, 39832127616394767353) := by
   rw [show 7168=6912+256 from rfl,moments_add,cofactorSum6912,cofactorChunk6912]
   decide +kernel
-private theorem cofactorChunk7168 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (7168+d))=(112512, 820831360, 860703218643712, 6279905124575395200) := by decide +kernel
-private theorem cofactorSum7424 : moments 1048575 439 7424=(3166488, 12096009708, 12683572692387108, 62840700172496064678) := by
+private theorem cofactorChunk7168 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (7168+d))=(79232, 578037120, 606115260882432, 4422368099802305280) := by decide +kernel
+private theorem cofactorSum7424 : moments 1048575 309 7424=(2249988, 8523125978, 8937136477790318, 44254495716197072633) := by
   rw [show 7424=7168+256 from rfl,moments_add,cofactorSum7168,cofactorChunk7168]
   decide +kernel
-private theorem cofactorChunk7424 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (7424+d))=(112512, 849634432, 890905399866112, 6728316937228991872) := by decide +kernel
-private theorem cofactorSum7680 : moments 1048575 439 7680=(3279000, 12945644140, 13574478092253220, 69569017109725056550) := by
+private theorem cofactorChunk7424 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (7424+d))=(79232, 598320512, 627383918648832, 4738143892891030272) := by decide +kernel
+private theorem cofactorSum7680 : moments 1048575 309 7680=(2329220, 9121446490, 9564520396439150, 48992639609088102905) := by
   rw [show 7680=7424+256 from rfl,moments_add,cofactorSum7424,cofactorChunk7424]
   decide +kernel
-private theorem cofactorChunk7680 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (7680+d))=(112512, 878437504, 921107581088512, 7192192266668457344) := by decide +kernel
-private theorem cofactorSum7936 : moments 1048575 439 7936=(3391512, 13824081644, 14495585673341732, 76761209376393513894) := by
+private theorem cofactorChunk7680 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (7680+d))=(79232, 618603904, 648652576415232, 5064809238756152064) := by decide +kernel
+private theorem cofactorSum7936 : moments 1048575 309 7936=(2408452, 9740050394, 10213172972854382, 54057448847844254969) := by
   rw [show 7936=7680+256 from rfl,moments_add,cofactorSum7680,cofactorChunk7680]
   decide +kernel
-private theorem cofactorChunk7936 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (7936+d))=(112512, 907240576, 951309762310912, 7671531112893791616) := by decide +kernel
-private theorem cofactorSum8192 : moments 1048575 439 8192=(3504024, 14731322220, 15446895435652644, 84432740489287305510) := by
+private theorem cofactorChunk7936 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (7936+d))=(79232, 638887296, 669921234181632, 5402364137397670656) := by decide +kernel
+private theorem cofactorSum8192 : moments 1048575 309 8192=(2487684, 10378937690, 10883094207036014, 59459812985241925625) := by
   rw [show 8192=7936+256 from rfl,moments_add,cofactorSum7936,cofactorChunk7936]
   decide +kernel
-private theorem cofactorChunk8192 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (8192+d))=(112512, 936043648, 981511943533312, 8166333475904994688) := by decide +kernel
-private theorem cofactorSum8448 : moments 1048575 439 8448=(3616536, 15667365868, 16428407379185956, 92599073965192300198) := by
+private theorem cofactorChunk8192 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (8192+d))=(79232, 659170688, 691189891948032, 5750808588815586048) := by decide +kernel
+private theorem cofactorSum8448 : moments 1048575 309 8448=(2566916, 11038108378, 11574284098984046, 65210621574057511673) := by
   rw [show 8448=8192+256 from rfl,moments_add,cofactorSum8192,cofactorChunk8192]
   decide +kernel
-private theorem cofactorChunk8448 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (8448+d))=(112512, 964846720, 1011714124755712, 8676599355702066560) := by decide +kernel
-private theorem cofactorSum8704 : moments 1048575 439 8704=(3729048, 16632212588, 17440121503941668, 101275673320894366758) := by
+private theorem cofactorChunk8448 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (8448+d))=(79232, 679454080, 712458549714432, 6110142593009898240) := by decide +kernel
+private theorem cofactorSum8704 : moments 1048575 309 8704=(2646148, 11717562458, 12286742648698478, 71320764167067409913) := by
   rw [show 8704=8448+256 from rfl,moments_add,cofactorSum8448,cofactorChunk8448]
   decide +kernel
-private theorem cofactorChunk8704 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (8704+d))=(112512, 993649792, 1041916305978112, 9202328752285007232) := by decide +kernel
-private theorem cofactorSum8960 : moments 1048575 439 8960=(3841560, 17625862380, 18482037809919780, 110478002073179373990) := by
+private theorem cofactorChunk8704 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (8704+d))=(79232, 699737472, 733727207480832, 6480366149980607232) := by decide +kernel
+private theorem cofactorSum8960 : moments 1048575 309 8960=(2725380, 12417299930, 13020469856179310, 77801130317048017145) := by
   rw [show 8960=8704+256 from rfl,moments_add,cofactorSum8704,cofactorChunk8704]
   decide +kernel
-private theorem cofactorChunk8960 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (8960+d))=(112512, 1022452864, 1072118487200512, 9743521665653816704) := by decide +kernel
-private theorem cofactorSum9216 : moments 1048575 439 9216=(3954072, 18648315244, 19554156297120292, 120221523738833190694) := by
+private theorem cofactorChunk8960 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (8960+d))=(79232, 720020864, 754995865247232, 6861479259727713024) := by decide +kernel
+private theorem cofactorSum9216 : moments 1048575 309 9216=(2804612, 13137320794, 13775465721426542, 84662609576775730169) := by
   rw [show 9216=8960+256 from rfl,moments_add,cofactorSum8960,cofactorChunk8960]
   decide +kernel
-private theorem cofactorChunk9216 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (9216+d))=(112512, 1051255936, 1102320668422912, 10300178095808494976) := by decide +kernel
-private theorem cofactorSum9472 : moments 1048575 439 9472=(4066584, 19699571180, 20656476965543204, 130521701834641685670) := by
+private theorem cofactorChunk9216 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (9216+d))=(79232, 740304256, 776264523013632, 7253481922251215616) := by decide +kernel
+private theorem cofactorSum9472 : moments 1048575 309 9472=(2883844, 13877625050, 14551730244440174, 91916091499026945785) := by
   rw [show 9472=9216+256 from rfl,moments_add,cofactorSum9216,cofactorChunk9216]
   decide +kernel
-private theorem cofactorChunk9472 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (9472+d))=(112512, 1080059008, 1132522849645312, 10872298042749042048) := by decide +kernel
-private theorem cofactorSum9728 : moments 1048575 439 9728=(4179096, 20779630188, 21788999815188516, 141393999877390727718) := by
+private theorem cofactorChunk9472 : (∑ d∈Finset.range 256,momentsAt 1048575 309 (9472+d))=(79232, 760587648, 797533180780032, 7656374137551115008) := by decide +kernel
+private theorem cofactorSum9728 : moments 1048575 309 9728=(2963076, 14638212698, 15349263425220206, 99572465636578060793) := by
   rw [show 9728=9472+256 from rfl,moments_add,cofactorSum9472,cofactorChunk9472]
   decide +kernel
-private theorem cofactorChunk9728 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (9728+d))=(112512, 1108862080, 1162725030867712, 11459881506475457920) := by decide +kernel
-private theorem cofactorSum9984 : moments 1048575 439 9984=(4291608, 21888492268, 22951724846056228, 152853881383866185638) := by
-  rw [show 9984=9728+256 from rfl,moments_add,cofactorSum9728,cofactorChunk9728]
+private theorem cofactorChunk9728 : (∑ d∈Finset.range 158,momentsAt 1048575 309 (9728+d))=(48901, 479547696, 502841717790201, 4931224379342725551) := by decide +kernel
+private theorem cofactorSum9886 : moments 1048575 309 9886=(3011977, 15117760394, 15852105143010407, 104503690015920786344) := by
+  rw [show 9886=9728+158 from rfl,moments_add,cofactorSum9728,cofactorChunk9728]
   decide +kernel
-private theorem cofactorChunk9984 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (9984+d))=(112512, 1137665152, 1192927212090112, 12062928486987742592) := by decide +kernel
-private theorem cofactorSum10240 : moments 1048575 439 10240=(4404120, 23026157420, 24144652058146340, 164916809870853928230) := by
-  rw [show 10240=9984+256 from rfl,moments_add,cofactorSum9984,cofactorChunk9984]
-  decide +kernel
-private theorem cofactorChunk10240 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (10240+d))=(112512, 1166468224, 1223129393312512, 12681438984285896064) := by decide +kernel
-private theorem cofactorSum10496 : moments 1048575 439 10496=(4516632, 24192625644, 25367781451458852, 177598248855139824294) := by
-  rw [show 10496=10240+256 from rfl,moments_add,cofactorSum10240,cofactorChunk10240]
-  decide +kernel
-private theorem cofactorChunk10496 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (10496+d))=(112512, 1195271296, 1253331574534912, 13315412998369918336) := by decide +kernel
-private theorem cofactorSum10752 : moments 1048575 439 10752=(4629144, 25387896940, 26621113025993764, 190913661853509742630) := by
-  rw [show 10752=10496+256 from rfl,moments_add,cofactorSum10496,cofactorChunk10496]
-  decide +kernel
-private theorem cofactorChunk10752 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (10752+d))=(112512, 1224074368, 1283533755757312, 13964850529239809408) := by decide +kernel
-private theorem cofactorSum11008 : moments 1048575 439 11008=(4741656, 26611971308, 27904646781751076, 204878512382749552038) := by
-  rw [show 11008=10752+256 from rfl,moments_add,cofactorSum10752,cofactorChunk10752]
-  decide +kernel
-private theorem cofactorChunk11008 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (11008+d))=(112512, 1252877440, 1313735936979712, 14629751576895569280) := by decide +kernel
-private theorem cofactorSum11264 : moments 1048575 439 11264=(4854168, 27864848748, 29218382718730788, 219508263959645121318) := by
-  rw [show 11264=11008+256 from rfl,moments_add,cofactorSum11008,cofactorChunk11008]
-  decide +kernel
-private theorem cofactorChunk11264 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (11264+d))=(112512, 1281680512, 1343938118202112, 15310116141337197952) := by decide +kernel
-private theorem cofactorSum11520 : moments 1048575 439 11520=(4966680, 29146529260, 30562320836932900, 234818380100982319270) := by
-  rw [show 11520=11264+256 from rfl,moments_add,cofactorSum11264,cofactorChunk11264]
-  decide +kernel
-private theorem cofactorChunk11520 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (11520+d))=(112512, 1310483584, 1374140299424512, 16005944222564695424) := by decide +kernel
-private theorem cofactorSum11776 : moments 1048575 439 11776=(5079192, 30457012844, 31936461136357412, 250824324323547014694) := by
-  rw [show 11776=11520+256 from rfl,moments_add,cofactorSum11520,cofactorChunk11520]
-  decide +kernel
-private theorem cofactorChunk11776 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (11776+d))=(112512, 1339286656, 1404342480646912, 16717235820578061696) := by decide +kernel
-private theorem cofactorSum12032 : moments 1048575 439 12032=(5191704, 31796299500, 33340803617004324, 267541560144125076390) := by
-  rw [show 12032=11776+256 from rfl,moments_add,cofactorSum11776,cofactorChunk11776]
-  decide +kernel
-private theorem cofactorChunk12032 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (12032+d))=(112512, 1368089728, 1434544661869312, 17443990935377296768) := by decide +kernel
-private theorem cofactorSum12288 : moments 1048575 439 12288=(5304216, 33164389228, 34775348278873636, 284985551079502373158) := by
-  rw [show 12288=12032+256 from rfl,moments_add,cofactorSum12032,cofactorChunk12032]
-  decide +kernel
-private theorem cofactorChunk12288 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (12288+d))=(112512, 1396892800, 1464746843091712, 18186209566962400640) := by decide +kernel
-private theorem cofactorSum12544 : moments 1048575 439 12544=(5416728, 34561282028, 36240095121965348, 303171760646464773798) := by
-  rw [show 12544=12288+256 from rfl,moments_add,cofactorSum12288,cofactorChunk12288]
-  decide +kernel
-private theorem cofactorChunk12544 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (12544+d))=(112512, 1425695872, 1494949024314112, 18943891715333373312) := by decide +kernel
-private theorem cofactorSum12800 : moments 1048575 439 12800=(5529240, 35986977900, 37735044146279460, 322115652361798147110) := by
-  rw [show 12800=12544+256 from rfl,moments_add,cofactorSum12544,cofactorChunk12544]
-  decide +kernel
-private theorem cofactorChunk12800 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (12800+d))=(112512, 1454498944, 1525151205536512, 19717037380490214784) := by decide +kernel
-private theorem cofactorSum13056 : moments 1048575 439 13056=(5641752, 37441476844, 39260195351815972, 341832689742288361894) := by
-  rw [show 13056=12800+256 from rfl,moments_add,cofactorSum12800,cofactorChunk12800]
-  decide +kernel
-private theorem cofactorChunk13056 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (13056+d))=(112512, 1483302016, 1555353386758912, 20505646562432925056) := by decide +kernel
-private theorem cofactorSum13312 : moments 1048575 439 13312=(5754264, 38924778860, 40815548738574884, 362338336304721286950) := by
-  rw [show 13312=13056+256 from rfl,moments_add,cofactorSum13056,cofactorChunk13056]
-  decide +kernel
-private theorem cofactorChunk13312 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (13312+d))=(112512, 1512105088, 1585555567981312, 21309719261161504128) := by decide +kernel
-private theorem cofactorSum13568 : moments 1048575 439 13568=(5866776, 40436883948, 42401104306556196, 383648055565882791078) := by
-  rw [show 13568=13312+256 from rfl,moments_add,cofactorSum13312,cofactorChunk13312]
-  decide +kernel
-private theorem cofactorChunk13568 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (13568+d))=(112512, 1540908160, 1615757749203712, 22129255476675952000) := by decide +kernel
-private theorem cofactorSum13824 : moments 1048575 439 13824=(5979288, 41977792108, 44016862055759908, 405777311042558743078) := by
-  rw [show 13824=13568+256 from rfl,moments_add,cofactorSum13568,cofactorChunk13568]
-  decide +kernel
-private theorem cofactorChunk13824 : (∑ d∈Finset.range 256,momentsAt 1048575 439 (13824+d))=(112512, 1569711232, 1645959930426112, 22964255208976268672) := by decide +kernel
-private theorem cofactorSum14080 : moments 1048575 439 14080=(6091800, 43547503340, 45662821986186020, 428741566251535011750) := by
-  rw [show 14080=13824+256 from rfl,moments_add,cofactorSum13824,cofactorChunk13824]
-  decide +kernel
-private theorem cofactorChunk14080 : (∑ d∈Finset.range 45,momentsAt 1048575 439 (14080+d))=(19777, 278895254, 292442586627047, 4124028854191055194) := by decide +kernel
-private theorem cofactorSum14125 : moments 1048575 439 14125=(6111577, 43826398594, 45955264572813067, 432865595105726066944) := by
-  rw [show 14125=14080+45 from rfl,moments_add,cofactorSum14080,cofactorChunk14080]
-  decide +kernel
-
-private theorem cofactorMoments : moments 1048575 439 14125=(6111577, 43826398594, 45955264572813067, 432865595105726066944) := cofactorSum14125
-private theorem local_4998_439 : rankKerD 4998 439=10512302219 ∧ localMoment 4998 439=36583089319372 :=
+private theorem cofactorMoments : moments 1048575 309 9886=(3011977, 15117760394, 15852105143010407, 104503690015920786344) := cofactorSum9886
+private theorem local_3498_309 : rankKerD 3498 309=3625506379 ∧ localMoment 3498 309=8831929042607 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_4999_439 : rankKerD 4999 439=10516599760 ∧ localMoment 4999 439=36605051232710 :=
+private theorem local_3499_309 : rankKerD 3499 309=3627624365 ∧ localMoment 3499 309=8839505342240 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_5000_439 : rankKerD 5000 439=10520898180 ∧ localMoment 5000 439=36627021934290 :=
+private theorem local_3500_309 : rankKerD 3500 309=3629742970 ∧ localMoment 3500 309=8847085973635 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_5000_440 : rankKerD 5000 440=10543799760 ∧ localMoment 5000 440=36710371564970 :=
+private theorem local_3500_310 : rankKerD 3500 310=3640959365 ∧ localMoment 3500 310=8875675306855 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_6797_439 : rankKerD 6797 439=19665186057 ∧ localMoment 6797 439=92008889868918 :=
+private theorem local_4792_309 : rankKerD 4792 309=6884017712 ∧ localMoment 4792 309=22705517891883 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_6800_440 : rankKerD 6800 440=19726176660 ∧ localMoment 6800 440=92340409672370 :=
+private theorem local_4795_310 : rankKerD 4795 310=6914334750 ∧ localMoment 4795 310=22821691758390 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 private def sourcePart (q : ℕ) (W : ℤ) : ℤ :=
-  (W+1)*((200000000*(q:ℤ)+1)*6127465-q*43957167700)-
-    ((200000000*(q:ℤ)+1)*46092385781638240-q*434311386721531406230)
+  (W+1)*((400000000*(q:ℤ)+1)*3023106-q*15181925330)-
+    ((400000000*(q:ℤ)+1)*15919386887572430-q*105000500641842639320)
 
 private def cofactorPart (q H : ℕ) (W WF : ℤ) : ℤ :=
-  (W-WF+2)*((200000000*(q:ℤ)-H+1)*6111577-q*43826398594)-
-    ((200000000*(q:ℤ)-H+1)*45955264572813067-q*432865595105726066944)
+  (W-WF+2)*((400000000*(q:ℤ)-H+1)*3011977-q*15117760394)-
+    ((400000000*(q:ℤ)-H+1)*15852105143010407-q*104503690015920786344)
 
 /-- A lower bound on twice the exact quotient dimension surplus. -/
 def margin (q H : ℕ) (WF n₀ n₁ n₃ : ℤ) : ℤ :=
-  let W := 14816269999+3600*n₃
+  let W := 10370821999+2590*n₃
   sourcePart q W-cofactorPart q H W WF-
-    2*groupedCost 5000 440 1800 q (200000000*q) H n₀ n₁ n₃
+    2*groupedCost 3500 310 1295 q (400000000*q) H n₀ n₁ n₃
 
 private theorem margin_affine (q H : ℕ)
     (lo : 5*q≤H) (hi : H≤106*q) (qp : 0<q) (WF n₀ n₁ n₃ : ℤ)
@@ -832,55 +694,55 @@ private theorem margin_affine (q H : ℕ)
     omega
 
 private theorem small_gate_arith (q H wf c3 : ℕ) (hq : q = 1 ∨ q = 2)
-    (hH : H ≤ 106 * q) (wcap : wf ≤ 5540540) :
-    let W := weight 5000 1800 c3
-    let T := 200000000 * q
-    H ≤ T ∧ q * (440 + 2 * (5000 + 1800)) ≤ T - H + 1 ∧ wf ≤ W ∧
-      wY * 14129 ≤ W ∧ wY * (14129 - 5) ≤ W - wf ∧
-      q * 14129 ≤ T + 1 ∧ q * (14129 - 5) ≤ T - H + 1 ∧
-      (W : ℤ) = 14816269999 + 3600 * (c3 : ℤ) := by
+    (hH : H ≤ 106 * q) (wcap : wf ≤ 5545500) :
+    let W := weight 3500 1295 c3
+    let T := 400000000 * q
+    H ≤ T ∧ q * (310 + 2 * (3500 + 1295)) ≤ T - H + 1 ∧ wf ≤ W ∧
+      wY * 9890 ≤ W ∧ wY * (9890 - 5) ≤ W - wf ∧
+      q * 9890 ≤ T + 1 ∧ q * (9890 - 5) ≤ T - H + 1 ∧
+      (W : ℤ) = 10370821999 + 2590 * (c3 : ℤ) := by
   dsimp only [weight, wY]
-  have hpos : 1 ≤ 2 * (5000 * 1481627 + 1800 * c3) := by omega
+  have hpos : 1 ≤ 2 * (3500 * 1481546 + 1295 * c3) := by omega
   rcases hq with rfl | rfl <;> refine ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, ?_⟩ <;>
     (rw [Nat.cast_sub hpos]; push_cast; ring)
 
 private theorem surplus_of_margin {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3)
-    (hH : mixed q f.F≤106*q) (wcap : f.WF≤5540540)
+    (hH : mixed q f.F≤106*q) (wcap : f.WF≤5545500)
     (positive : 0<margin q (mixed q f.F) f.WF (count f.k 0) (count f.k 1) (count f.k 3)) :
-    Surplus f 5000 440 1800 14129 (200000000*q) := by
-  let W := weight 5000 1800 (three f).card
+    Surplus f 3500 310 1295 9890 (400000000*q) := by
+  let W := weight 3500 1295 (three f).card
   let H := mixed q f.F
-  let T := 200000000*q
+  let T := 400000000*q
   have h3 : (three f).card = count f.k 3 := by
     unfold three count
     congr 1
   obtain ⟨ht, loc, hw, sw, cw, st, ct, wc0⟩ := small_gate_arith q H f.WF (three f).card hq hH wcap
   have hw' : f.WF ≤ W := hw
   have ht' : H ≤ T := ht
-  have wc : (W:ℤ)=14816269999+3600*(count f.k 3:ℤ) := by
+  have wc : (W:ℤ)=10370821999+2590*(count f.k 3:ℤ) := by
     rw [← h3]
     exact wc0
-  have se := dimension_eq_moments 1048575 W 440 q T 14129 1 (by decide) (by decide) sw st
-  have ce := dimension_eq_moments 1048575 (W-f.WF) 439 q (T-H) 14124 2 (by decide) (by decide) cw ct
+  have se := dimension_eq_moments 1048575 W 310 q T 9890 1 (by decide) (by decide) sw st
+  have ce := dimension_eq_moments 1048575 (W-f.WF) 309 q (T-H) 9885 2 (by decide) (by decide) cw ct
   dsimp only at se ce
   rw [sourceMoments] at se
   rw [cofactorMoments] at ce
   dsimp only at se ce
   zify [hw',ht'] at se ce
-  have sl : (linearDimension wY W 440 q T 14129 1:ℤ)=sourcePart q W := by
+  have sl : (linearDimension wY W 310 q T 9890 1:ℤ)=sourcePart q W := by
     unfold sourcePart
-    change (linearDimension 1048575 W 440 q (200000000*q) 14129 1:ℤ) = _
+    change (linearDimension 1048575 W 310 q (400000000*q) 9890 1:ℤ) = _
     dsimp only [T] at se
     push_cast at se
     linear_combination se
-  have cl : (linearDimension wY (W-f.WF) 439 q (T-H) 14124 2:ℤ)=cofactorPart q H W f.WF := by
+  have cl : (linearDimension wY (W-f.WF) 309 q (T-H) 9885 2:ℤ)=cofactorPart q H W f.WF := by
     unfold cofactorPart
-    change (linearDimension 1048575 (W-f.WF) 439 q (200000000*q - H) 14124 2:ℤ) = _
+    change (linearDimension 1048575 (W-f.WF) 309 q (400000000*q - H) 9885 2:ℤ) = _
     dsimp only [T] at ce
     push_cast at ce
     linear_combination ce
-  apply surplus_of_linear f 5000 440 1800 14129 T kcap ht loc sw cw
+  apply surplus_of_linear f 3500 310 1295 9890 T kcap ht loc sw cw
   dsimp only
   rw [sl,cl,wc]
   unfold margin at positive
@@ -891,71 +753,71 @@ attribute [local irreducible] rankKerD localMoment
 private theorem encoded (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool) (WF n₀ n₁ n₃ : ℤ) :
     margin q ((if upper then 106 else 5)*q) WF n₀ n₁ n₃=
       if q=1 then
-        if upper=false then -6766071250168337951872+1222271549155098*WF+3438296466002476*n₀+1718972441792996*n₁-357908615907596*n₃
-        else -6766020374534720430538+1222270931885821*WF+3438294729618354*n₀+1718971573689714*n₁-357535329045672*n₃
+        if upper=false then -6671740484653289711212+1204775670191698*WF+3389242452245216*n₀+1694373630456846*n₁-361612512894896*n₃
+        else -6671722496928239045458+1204775365982021*WF+3389241596453834*n₀+1694373202623674*n₁-361482829120732*n₃
       else
-        if upper=false then -13532142466506096520530+2444543092198619*WF+6876592914813030*n₀+3437944874990910*n₁-715817230025868*n₃
-        else -13532040715238861477862+2444541857660065*WF+6876589442044786*n₀+3437943138784346*n₁-715070656302020*n₃
+        if upper=false then -13343480952627188894680+2409551337371419*WF+6778484896017250*n₀+3388747256677720*n₁-723225024885798*n₃
+        else -13343444977177087563172+2409550728952065*WF+6778483184434486*n₀+3388746401011376*n₁-722965657337470*n₃
     := by
   rcases hq with rfl|rfl <;> cases upper <;>
     norm_num [margin,sourcePart,cofactorPart,groupedCost,localCost,
-      local_4998_439.1, local_4998_439.2, local_4999_439.1, local_4999_439.2, local_5000_439.1, local_5000_439.2, local_5000_440.1, local_5000_440.2, local_6797_439.1, local_6797_439.2, local_6800_440.1, local_6800_440.2] <;> ring
+      local_3498_309.1, local_3498_309.2, local_3499_309.1, local_3499_309.2, local_3500_309.1, local_3500_309.2, local_3500_310.1, local_3500_310.2, local_4792_309.1, local_4792_309.2, local_4795_310.1, local_4795_310.2] <;> ring
 
 private def witness (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,56,2159194145,500,2011,431041,566101988,2652722555,0,0⟩ else ⟨true,56,2159194145,500,2011,431041,566101988,4318516988,0,0⟩
+  if q=1 then ⟨true,40,3783262208,200,2736,430235,407687924,3783307308,0,0⟩ else ⟨true,40,1891631104,400,2761,430210,407711493,3783352408,0,0⟩
 
 theorem price (q : ℕ) (hq : q=1 ∨ q=2) :
-    B6410CapSound.allowance 5000 15889 16868795839 9227240 q (200046640*q) (350000000000000000*q) (witness q)=true := by
+    B6410CapSound.allowance 3500 11130 11822944629 6501010 q (400032860*q) (350000000000000000*q) (witness q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem pay {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3) (hH : mixed q f.F≤106*q)
-    (wcap : f.WF≤5540540) (ncap : (three f).card≤21128)
+    (wcap : f.WF≤5545500) (ncap : (three f).card≤22423)
     (positive : 0<margin q (mixed q f.F) f.WF (count f.k 0) (count f.k 1) (count f.k 3))
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481627≤(Az z).card)
+    (many : ∀ z∈S,1481546≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤20971) :
     S.card≤350000000000000000*q := by
-  have wt : weight 5000 1800 (three f).card+440*(f.WF-(wY-1))≤16868795839 := by
+  have wt : weight 3500 1295 (three f).card+310*(f.WF-(wY-1))≤11822944629 := by
     unfold weight
     norm_num [wY]
     omega
-  have ht : 200000000*q+440*mixed q f.F≤200046640*q := by omega
-  exact labels_of_surplus hq f 5000 440 1800 14129 (200000000*q) 16868795839 (200046640*q) 20971 (350000000000000000*q) (witness q)
+  have ht : 400000000*q+310*mixed q f.F≤400032860*q := by omega
+  exact labels_of_surplus hq f 3500 310 1295 9890 (400000000*q) 11822944629 (400032860*q) 20971 (350000000000000000*q) (witness q)
     (by decide) (by decide) (hH.trans (Nat.mul_le_mul_right q (by decide))) kcap
     (surplus_of_margin hq f kcap hH wcap positive) wt ht (price q hq) S P Az deg van many agree bad forced gap
 
 private theorem geometry_of_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
-    (WF n₀ n₁ n₃ : ℕ) (lo : 5242874≤WF) (hi : WF≤5540540)
-    (shell : WF≤5518542+2*n₃) (ncap : n₃≤21128)
+    (WF n₀ n₁ n₃ : ℕ) (lo : 5242874≤WF) (hi : WF≤5545500)
+    (shell : WF≤5518542+2*n₃) (ncap : n₃≤22423)
     (lead : n₃≤WF-5242874)
     (failed : margin q ((if upper then 106 else 5)*q) WF n₀ n₁ n₃≤0) :
-    WF-5242874+2*(n₀+n₁)<416360 ∧
+    WF-5242874+2*(n₀+n₁)<419440 ∧
     WF-5242874+(n₀+n₁)<524288 ∧
     3*(WF-5242874)+4*(n₀+n₁)<1048576 ∧
-    7*(WF-5242874)+8*(n₀+n₁)<2097163 ∧
+    7*(WF-5242874)+8*(n₀+n₁)<2097163+8*n₃ ∧
     5*(WF-5242874)+6*(n₀+n₁)<2097152 := by
   rw [encoded q hq upper] at failed
   let t := WF-5242874
   have width : (WF:ℤ)=t+5242874 := by unfold t; omega
   have t0 : (0:ℤ)≤(t:ℤ) := by positivity
-  have tHi : (t:ℤ)≤297666 := by unfold t; omega
-  have n3Hi : (n₃:ℤ)≤21128 := by exact_mod_cast ncap
+  have tHi : (t:ℤ)≤302626 := by unfold t; omega
+  have n3Hi : (n₃:ℤ)≤22423 := by exact_mod_cast ncap
   have n3Lo : (0:ℤ)≤n₃ := by positivity
   have lead' : (n₃:ℤ)≤t := by exact_mod_cast lead
   have shell' : (t:ℤ)≤275668+2*n₃ := by unfold t; omega
   have n0 : (0:ℤ)≤n₀ := by positivity
   have n1 : (0:ℤ)≤n₁ := by positivity
   have rates :
-      (t:ℤ)+2*((n₀:ℤ)+n₁)<416360 ∧
+      (t:ℤ)+2*((n₀:ℤ)+n₁)<419440 ∧
       (t:ℤ)+((n₀:ℤ)+n₁)<524288 ∧
       3*(t:ℤ)+4*((n₀:ℤ)+n₁)<1048576 ∧
-      7*(t:ℤ)+8*((n₀:ℤ)+n₁)<2097163 ∧
+      7*(t:ℤ)+8*((n₀:ℤ)+n₁)<2097163+8*n₃ ∧
       5*(t:ℤ)+6*((n₀:ℤ)+n₁)<2097152 := by
     rcases hq with rfl|rfl <;> cases upper <;> norm_num at failed <;>
       refine ⟨?_,?_,?_,?_,?_⟩ <;>
@@ -966,10 +828,10 @@ private theorem geometry_of_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
 
 private theorem det_and_fourth_arith (wf a0 a1 a2 a3 : ℕ)
     (lo : 5242874 ≤ wf) (deriv : 3 * (wf - 5242874) + 4 * (a0 + a1) < 1048576)
-    (fourth : 7 * (wf - 5242874) + 8 * (a0 + a1) < 2097163)
+    (fourth : 7 * (wf - 5242874) + 8 * (a0 + a1) < 2097163+8*a3)
     (part : 2097152 = a0 + a1 + a2 + a3) :
     3 * wf - 8 * 1048575 + 1 < 2 * (a2 * 2 + a3 * 5) ∧
-      7 * wf + 2097152 + 8 < 8 * (a2 + a3) + 23 * 1048575 := by
+      7 * wf + 2097152 + 8 < 8 * (a2 + a3) + 23 * 1048575 + min (8*a3) (wf-5242874) := by
   omega
 
 /-- The paid alternative or the native determinant, fourth, plane, height,
@@ -977,20 +839,20 @@ ramification and derivative bounds for the low-gap shell. -/
 theorem labels_or_geometry {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3)
     (hlo : 5*q≤mixed q f.F) (hhi : mixed q f.F≤106*q)
-    (ncap : (three f).card≤21128) (lo : 5242874≤f.WF) (hi : f.WF≤5540540)
+    (ncap : (three f).card≤22423) (lo : 5242874≤f.WF) (hi : f.WF≤5545500)
     (shell : f.WF≤5518542+2*(three f).card)
     (lead : (three f).card≤f.WF-5242874)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481627≤(Az z).card)
+    (many : ∀ z∈S,1481546≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤20971) :
     S.card≤350000000000000000*q ∨
       (B6407SmallGateOrdinary.Geometry f ∧ B6407SmallGateOrdinary.DerivativeGate f ∧
-        f.WF-5242874+2*(count f.k 0+count f.k 1)<416360) := by
+        f.WF-5242874+2*(count f.k 0+count f.k 1)<419440) := by
   let n₀ := count f.k 0
   let n₁ := count f.k 1
   let n₂ := count f.k 2
@@ -1001,7 +863,7 @@ theorem labels_or_geometry {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have geometric (upper : Bool)
       (fail : margin q ((if upper then 106 else 5)*q) f.WF n₀ n₁ n₃≤0) :
       B6407SmallGateOrdinary.Geometry f ∧ B6407SmallGateOrdinary.DerivativeGate f ∧
-        f.WF-5242874+2*(n₀+n₁)<416360 := by
+        f.WF-5242874+2*(n₀+n₁)<419440 := by
     obtain ⟨plane,height,deriv,fourth,ram⟩ := geometry_of_endpoint q hq upper f.WF n₀ n₁ n₃
       lo hi (h3 ▸ shell) (h3 ▸ ncap) (h3 ▸ lead) fail
     have part := B6407GateOrdinary.sum_by_k (Finset.univ : Finset I) f.k kcap (fun _ => 1)
@@ -1036,7 +898,7 @@ theorem strong_gates_or_payment_6410 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
     (low : B6407NativeLabelAssembly.LowRepresentative rep) :
     B6407NativeLabelAssembly.FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q - 500000000*q) ∨
       (B6407SmallGateOrdinary.Geometry f ∧ B6407SmallGateOrdinary.DerivativeGate f ∧
-        f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) < 416360) := by
+        f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) < 419440) := by
   have kcap : ∀ i, f.k i ≤ 3 := fun i => rep.orders ▸ low.orderCap i
   have hlo : 5 * q ≤ mixed q f.F := B6402MixedDegree.quartic_lower q f.F f.quartic
   have hhi : mixed q f.F ≤ 106 * q := by
@@ -1045,7 +907,7 @@ theorem strong_gates_or_payment_6410 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
   have h3eq : (three f).card = rep.D.n3 := by
     change count f.k 3 = rep.D.n3
     exact (B6407GateOrdinary.same_counts rep kcap).2.2.2.symm
-  have ncap : (three f).card ≤ 21128 := by rw [h3eq]; exact low.n3Cap
+  have ncap : (three f).card ≤ 22423 := by rw [h3eq]; exact low.n3Cap
   have shell : f.WF ≤ 5518542 + 2 * (three f).card := by
     rw [h3eq, ← rep.weight]
     exact low.weightHi
@@ -1084,7 +946,7 @@ theorem strong_gates_or_payment_6410 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
   have geometric (upper : Bool)
       (fail : margin q ((if upper then 106 else 5)*q) f.WF n₀ n₁ n₃ ≤ 0) :
       B6407SmallGateOrdinary.Geometry f ∧ B6407SmallGateOrdinary.DerivativeGate f ∧
-        f.WF - 5242874 + 2*(n₀+n₁) < 416360 := by
+        f.WF - 5242874 + 2*(n₀+n₁) < 419440 := by
     obtain ⟨plane,height,deriv,fourth,ram⟩ := geometry_of_endpoint q hq upper f.WF n₀ n₁ n₃
       window.lower window.weightCap (h3 ▸ shell) (h3 ▸ ncap) (h3 ▸ lead) fail
     have part := B6407GateOrdinary.sum_by_k (Finset.univ : Finset I) f.k kcap (fun _ => 1)
@@ -1102,10 +964,10 @@ theorem strong_gates_or_payment_6410 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
     · left
       have pos := margin_affine q _ hlo hhi (by omega) _ _ _ _ a b
       have hw := window.weightCap
-      have wt : weight 5000 1800 (three f).card + 440 * (f.WF - (wY - 1)) ≤ 16868795839 := by
+      have wt : weight 3500 1295 (three f).card + 310 * (f.WF - (wY - 1)) ≤ 11822944629 := by
         unfold weight; norm_num [wY]; omega
-      have ht : 200000000*q + 440*mixed q f.F ≤ 200046640*q := by omega
-      have paySmall := payment_of_surplus f 5000 440 1800 14129 (200000000*q) 16868795839 (200046640*q)
+      have ht : 400000000*q + 310*mixed q f.F ≤ 400032860*q := by omega
+      have paySmall := payment_of_surplus f 3500 310 1295 9890 (400000000*q) 11822944629 (400032860*q)
         20971 (350000000000000000*q) (witness q) (by decide) (by decide)
         (hhi.trans (Nat.mul_le_mul_right q (by decide))) kcap
         (surplus_of_margin hq f kcap hhi window.weightCap pos) wt ht (price q hq) S P Az

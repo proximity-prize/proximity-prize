@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.PowerTotalNativeFailure6407
 import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaSmallPowerRows
 import ProximityPrize.SubmissionBinaryLower.BetaKernelFlatWronskianPhysical
@@ -29,11 +30,46 @@ private theorem price_failure {x : ℕ→ℚ} {w n₀ n₁ n₃ e : ℤ}
   have p := flatWronskian.price_failure wf a b c ex no
   exact p
 
+private theorem rat_nonneg {a : ℤ} (h : (0:ℚ)≤a) : 0≤a := by exact_mod_cast h
+private theorem rat_pos {a : ℤ} (h : (0:ℚ)<a) : 0<a := by exact_mod_cast h
+
+theorem total_failure {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℤ}
+    (w : x 2=wf) (a : x 4=n₀) (b : x 5=n₁) (c : x 6=n₃) (e : x 7=exc)
+    (unpaid : ¬B6417PowerTotal.EncodedPass wf n₀ n₁ n₃ exc) : ExtraFailure x := by
+  by_contra h
+  apply unpaid
+  unfold ExtraFailure at h
+  push_neg at h
+  obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆⟩ := h
+  unfold Predicate30 at h₁
+  unfold Predicate31 at h₂
+  unfold Predicate32 at h₃
+  unfold Predicate33 at h₄
+  unfold Predicate34 at h₅
+  unfold Predicate35 at h₆
+  rw [a,b,c,e] at h₁
+  rw [w,a,b,c,e] at h₂ h₃ h₄ h₅ h₆
+  refine ⟨?_,?_,?_⟩
+  · apply rat_nonneg
+    push_cast
+    linarith only [le_of_not_gt h₁]
+  · apply rat_nonneg
+    push_cast
+    linarith only [le_of_not_gt h₂]
+  · intro q hq u
+    apply rat_pos
+    rcases hq with rfl|rfl <;> cases u <;>
+      norm_num [B6417PowerTotal.encodedMargin] <;> push_cast
+    · linarith only [lt_of_not_ge h₃]
+    · linarith only [lt_of_not_ge h₄]
+    · linarith only [lt_of_not_ge h₅]
+    · linarith only [lt_of_not_ge h₆]
+
 theorem native_small_power_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416360)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 419440)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -47,7 +83,9 @@ theorem native_small_power_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model 
     (j : ℕ) (js : j≤2) (J e₁ : K[X]) (Jn : J≠0) (e₁n : e₁≠0)
     (diff : (J*e₁).derivative≠0) (gPower : A.secondG B=J^(2^j)) (dPower : B.den=e₁^(2^j))
     (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
-      (B6407H16Total.nativeExceptional n.D)) : False := by
+      (B6407H16Total.nativeExceptional n.D))
+    (scope : (¬B6417PowerTotal.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
+      (B6417PowerTotal.nativeExceptional n.D)) ∨ 5416601≤n.D.W_F) : False := by
   let D := n.D
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
@@ -91,8 +129,8 @@ theorem native_small_power_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model 
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<416360 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<416360 at width6410
+  have widthI : t+2*l<419440 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<419440 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -199,7 +237,7 @@ theorem native_small_power_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model 
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤63384
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤67270
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -207,7 +245,7 @@ theorem native_small_power_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model 
       ring
     · change (l:ℚ)=(D.n0:ℚ)+D.n1
       simp [l]
-    · change (t:ℚ)+2*(l:ℚ)<416360
+    · change (t:ℚ)+2*(l:ℚ)<419440
       exact_mod_cast widthI
     · change (a:ℚ)≤(t:ℚ)
       exact_mod_cast aCap
@@ -239,6 +277,19 @@ theorem native_small_power_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model 
       (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
           exact (Int.cast_natCast _).symm) unpaid
-  exact exclude_rows x rfl nrows fail companion polar plane
+  have more : ExtraFailure x ∨ Predicate36 x := by
+    rcases scope with no|lo
+    · left
+      exact total_failure (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (exc:=B6417PowerTotal.nativeExceptional D)
+        (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+        (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+        (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+        (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+        (by change (B6417PowerTotal.nativeExceptional D:ℚ)=((B6417PowerTotal.nativeExceptional D:ℤ):ℚ)
+            exact (Int.cast_natCast _).symm) no
+    · right
+      change (5416601:ℚ)≤D.W_F
+      exact_mod_cast lo
+  exact exclude_rows x rfl nrows more fail companion polar plane
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.alphaSmallPower

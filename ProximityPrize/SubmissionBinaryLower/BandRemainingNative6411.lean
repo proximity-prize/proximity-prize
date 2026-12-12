@@ -17,15 +17,15 @@ set_option maxHeartbeats 2500000
 
 theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (height : mixed q f.F≤40*q)
-    (lo : 5420001≤f.WF) (hi : f.WF≤5528232) (geom : Geometry f)
+    (lo : 5416601≤f.WF) (hi : f.WF≤5530446) (geom : Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (failUpper : ¬∀ up : Bool, 0<B6410Band1b.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤32999) :
-    FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) ∨
+    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤33499) :
+    FamilyPayment u₀ u₁ q S P Az (209600000000000000*q) ∨
     ∃ z∈S, ∃ d : NativeAt f z (P z) (Az z), ∃ s : KerD45Syzygy d.D, ∃ den : K[X][X],
       (Az z).card<1483000 ∧ s.P0≠0 ∧ IsReduced ((f.F.coeff 1).coeff 4) den ∧
       (denominator (d.D.gj 2)).natDegree=den.natDegree := by

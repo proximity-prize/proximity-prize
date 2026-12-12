@@ -68,8 +68,8 @@ theorem resolved_graded_jets6411 {K:Type*} [CommRing K] [CharP K 2]
     (F G : K[X][X][X]) (a b:K[X]) (J s d e:ℕ)
     (linear:F.natDegree ≤ 1) (gdeg:G.natDegree ≤ s-e) (graded:Homogeneous (d-e) G)
     (ee:e=d-J) (es:e ≤ s) (ds:d ≤ J+s)
-    (free:JetCap (F.coeff 0) 4) (slope:JetCap (F.coeff 1) 0)
-    (shear:JetCap (C a*F.coeff 0+C b*X*F.coeff 1) 1) :
+    (free:JetCap (F.coeff 0) 4) (slope:JetCap (F.coeff 1) 2)
+    (shear:JetCap (C a*F.coeff 0+C b*X*F.coeff 1) 3) :
     JetCap (resultant F (nativeLinear a b^e*G) 1 s) (J+3*s) := by
   classical
   let lin:=nativeLinear a b
@@ -107,8 +107,8 @@ homomorphism (in particular after Taylor expansion at a constant algebraic root)
 theorem native_graded_jet_cap6411 {K F:Type*} [CommRing K] [CharP K 2] [Field F] [CharP F 2]
     (φ:F[X][X]→+*K[X]) (f:K[X][X][X]) (a:F[X][X]) (w W s q T J:ℕ) (hw:0<w)
     (u:GradedSlots w W s q T J a.natDegree (seedDegree a)→F)
-    (linear:f.natDegree ≤ 1) (free:JetCap (f.coeff 0) 4) (slope:JetCap (f.coeff 1) 0)
-    (shear:JetCap (C (φ a)*f.coeff 0+C (φ a.derivative)*X*f.coeff 1) 1) :
+    (linear:f.natDegree ≤ 1) (free:JetCap (f.coeff 0) 4) (slope:JetCap (f.coeff 1) 2)
+    (shear:JetCap (C (φ a)*f.coeff 0+C (φ a.derivative)*X*f.coeff 1) 3) :
     JetCap (resultant f ((gradedSource a w W s q T J u).map (Polynomial.mapRingHom φ)) 1 s) (J+3*s) := by
   classical
   let Ds:=Grades w W s q T J a.natDegree (seedDegree a)

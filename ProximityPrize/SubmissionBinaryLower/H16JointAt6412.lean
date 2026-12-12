@@ -19,12 +19,12 @@ local notation "I" => BinaryIRSProfile.Index
 
 private theorem encoded_room (WF n₀ n₁ n₃ nr ne : ℕ)
     (part : n₀+n₁+n₃+nr+ne=2097152) :
-    let W := 2*(13606*1481627+236*nr+4600*n₃)-1
-    (wY*39280≤W ∧ wY*39275≤W-WF) ↔
-      (0≤119863667-472*((n₀:ℤ)+n₁+ne)+8728*n₃ ∧
-       0≤125106542-(WF:ℤ)-472*((n₀:ℤ)+n₁+ne)+8728*n₃) := by
+    let W := 2*(13612*1481546+236*nr+4600*n₃)-1
+    (wY*39315≤W ∧ wY*39310≤W-WF) ↔
+      (0≤98737922-472*((n₀:ℤ)+n₁+ne)+8728*n₃ ∧
+       0≤103980797-(WF:ℤ)-472*((n₀:ℤ)+n₁+ne)+8728*n₃) := by
   dsimp only
-  change (1048575*39280≤_ ∧ 1048575*39275≤_) ↔ _
+  change (1048575*39315≤_ ∧ 1048575*39310≤_) ↔ _
   omega
 
 theorem failed_at_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}

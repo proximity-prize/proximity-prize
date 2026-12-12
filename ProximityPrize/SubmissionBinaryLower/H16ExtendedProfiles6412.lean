@@ -23,10 +23,10 @@ local notation "I" => BinaryIRSProfile.Index
 open B6407MixedTotal (regular three)
 
 noncomputable def weight {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
-  2*(14664*A+255*(regular f).card+5254*(three f).card)-1
+  2*(14670*A+255*(regular f).card+5254*(three f).card)-1
 
 noncomputable def primaryDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
-  14664+(if i∈regular f then 255 else 0)+(if i∈three f then 5254 else 0)
+  14670+(if i∈regular f then 255 else 0)+(if i∈three f then 5254 else 0)
 
 noncomputable def missDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   if i∈regular f then 255 else 0
@@ -34,11 +34,11 @@ noncomputable def missDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q
 /-- The dimension inequality for the native mixed total-degree ticket (P64 64.8). -/
 def Surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   let H := mixed q f.F
-  let T := 1099000000*q
+  let T := 1100000000*q
   (∑ i,Fintype.card (Seeds (primaryDepth f i) 3666 q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 14919 3666 255 42322 (T+3666*H))+
-    Fintype.card (TotalSlots wY (weight f-f.WF) 3665 q (T-H) 42317) <
-    Fintype.card (TotalSlots wY (weight f) 3666 q T 42322)+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 14925 3666 255 42330 (T+3666*H))+
+    Fintype.card (TotalSlots wY (weight f-f.WF) 3665 q (T-H) 42325) <
+    Fintype.card (TotalSlots wY (weight f) 3666 q T 42330)+
     ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 3665 q (T-H))
 
 end ProximityPrize.SubmissionBinaryLower.B6412H16Total

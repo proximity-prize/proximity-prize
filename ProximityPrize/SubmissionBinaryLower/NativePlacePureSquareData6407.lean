@@ -36,7 +36,7 @@ structure NativePureSquareData {D : KerD45Data} (S : KerD45Syzygy D) (p q r : K[
     (planeMap Ndom)^11*rootK^10
 
 theorem native_pure_square_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY)
+    (gate : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (flat : rationalDerivative (nativeBetaCoefficient D)=0) : Nonempty (NativePureSquareData S p q r) := by

@@ -12,12 +12,12 @@ theorem match_pm1 :
   decide +kernel
 
 theorem pm1_size7 : positiveBeta1.rows.size = 659 := by decide +kernel
-theorem pm1_size10 : BetaKernel6410.PM1.rows.size = 704 := by decide +kernel
+theorem pm1_size10 : BetaKernel6410.PM1.rows.size = 703 := by decide +kernel
 
 def pm1_extras : List (ℕ × BetaKernel6410.Row) := [
-  (110, ⟨[(0, -43913), (10, 3), (673, 3), (675, -3)], false⟩),
-  (123, ⟨[(0, -126769), (674, 6), (675, 1), (676, 2)], false⟩),
-  (658, ⟨[(0, -254657855587783), (1, 1000000000), (673, 2216114035), (674, -1095135619), (676, 2261), (679, 1107787841), (682, -121674963)], false⟩),
+  (110, ⟨[(0, -46760), (10, 3), (673, 3), (675, -3)], false⟩),
+  (123, ⟨[(0, -134541), (674, 6), (675, 1), (676, 2)], false⟩),
+  (658, ⟨[(0, -257278761503131), (1, 1000000000), (673, 2319272981), (674, -1110637819), (676, 6389), (679, 1159500361), (682, -94899027)], false⟩),
   (659, ⟨[(38, -1)], false⟩),
   (660, ⟨[(67, -1)], false⟩),
   (661, ⟨[(85, -1)], false⟩),
@@ -61,8 +61,7 @@ def pm1_extras : List (ℕ × BetaKernel6410.Row) := [
   (699, ⟨[(413, -1)], false⟩),
   (700, ⟨[(522, -1)], false⟩),
   (701, ⟨[(576, -1)], false⟩),
-  (702, ⟨[(594, -1)], false⟩),
-  (703, ⟨[(0, -264126710817683), (1, 1000000000), (673, 2574276654), (674, -1083860566), (676, 868), (679, 1286934429), (682, -51108885)], false⟩)
+  (702, ⟨[(594, -1)], false⟩)
 ]
 theorem pm1_extras_ok : checkExtras 0 BetaKernel6410.PM1.rows.toList pm1_extras = true := by decide +kernel
 

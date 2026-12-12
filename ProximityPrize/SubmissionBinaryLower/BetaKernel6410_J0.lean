@@ -26,19 +26,26 @@ theorem native_level_zero_scored_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq :
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (G : PlaceInputs d.D p q r) (p0 : S.P0 = 0)
     (diff : (data.d * data.e).derivative ≠ 0)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 43913)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 126769)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 46760)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 134541)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
-    (unpaid : ¬B6412ThirdMarked.Long.AffinePassFor f denDegree true)
-    (unpaidA : ¬B6414ThirdMarkedA.Long.AffinePassFor f denDegree true) : False := by
+    (unpaid : ¬B6412ThirdMarked.Long.AffinePassFor f denDegree true) : False := by
   obtain ⟨F⟩ := native_root_level_exists data
   have hj : F.j = 0 := zero_of_nonflat F diff
   have g := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle S G.middle g
   let B := J0H1Ledger.native data G (fun i => (low.orderCap i).trans (by decide)) F hj
   have hfail := longPass_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaid)
-  have hfailA := longPassA_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaidA)
-  have hsat := j0h1_satisfies_all hq d low geom deriv B p0 m21 tangent alphabet hfail hfailA
-  exact BetaKernel6410.J0H1.infeasible (j0h1Point B (mkKerD45KData S p0 m21)) rfl hsat
+  have hsat := j0h1_satisfies_all hq d low geom deriv B p0 m21 tangent alphabet hfail
+  exact BetaKernel6410.J0H1.infeasible (j0h1Point B (mkKerD45KData S p0 m21)) rfl hsat (by
+    change (0 : ℚ) ≤ (d.D.n3 : ℚ)
+    positivity) (by
+    change ((d.D.gj 2).natDegree : ℚ) ≤ (j0Weight d.D : ℚ)
+    have a := d.D.natDegree_gj_le 2
+    change (d.D.gj 2).natDegree≤d.D.W_F+1-5242875 at a
+    have lo := d.D.hWF_lo
+    change 5242875≤d.D.W_F+1 at lo
+    have e : (((d.D.gj 2).natDegree : ℕ) : ℤ) ≤ j0Weight d.D := by unfold j0Weight; omega
+    exact_mod_cast e)
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models

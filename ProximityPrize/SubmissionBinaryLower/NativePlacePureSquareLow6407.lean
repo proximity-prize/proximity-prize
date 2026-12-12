@@ -56,7 +56,7 @@ private theorem tax_from_orders (tax wf ex E n0 n1 n2 n3 u1 u2 u3 gap origin : �
 set_option maxHeartbeats 500000 in
 /-- The 15-fold tax estimate in the exact signed native profile variables. -/
 theorem native_pure_square_tax {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY) (small : ∀ i,D.k i≤3) :
+    (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874)) (small : ∀ i,D.k i≤3) :
     15*((denominator (D.gj 2)).natDegree:ℤ)≤
       9*(D.W_F:ℤ)-26214370+5*((D.W_F:ℤ)-5242874)+
         10*((nativeExceptionalTwoSites D).card+D.n0+D.n1+D.n3:ℕ)+

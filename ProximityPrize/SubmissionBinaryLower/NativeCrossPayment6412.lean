@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaCompanionCross6412
 import ProximityPrize.SubmissionBinaryLower.CrossDirectPhysical6412
 import ProximityPrize.SubmissionBinaryLower.BandCollarAlpha6411
-import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
@@ -20,7 +19,7 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
     (stable : (B6407ScaledShearPullback.denominator (n.D.gj 2)).natDegree=den.natDegree)
     (low : LowRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416360)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 419440)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -43,7 +42,7 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
   have cross := native_second_cross_zero6412 n low window geometry derivativeGate plane6410 s p0 p q r qn
     p2 q2 r2 On R T Tn norm A B Φn extendedUnpaid
   obtain ⟨c0,c1,c2,c3⟩ := B6407GateOrdinary.same_counts n cap
-  have hasse : 7*n.D.W_F+2097152+8<8*(n.D.n2+n.D.n3)+23*B6401Params.wY := by
+  have hasse : 7*n.D.W_F+2097152+8<8*(n.D.n2+n.D.n3)+23*B6401Params.wY + min (8*n.D.n3) (n.D.W_F-5242874) := by
     rw [n.weight,c2,c3]
     exact geometry.fourth
   have tax := B6411BandCollar.alpha_cross_zero_denominator A B cross bn hasse
@@ -59,12 +58,33 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
     omega
   have fp := cross_zero_affine_pass6412 n low window geometry derivativeGate plane6410 s p0
     p q r qn p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid cross den.natDegree tx hq
-  have n3 : (B6407MixedTotal.three f).card≤21128 := by
-    change B6407GateOrdinary.count f.k 3≤21128
+  have n3 : (B6407MixedTotal.three f).card≤22423 := by
+    change B6407GateOrdinary.count f.k 3≤22423
     exact c3 ▸ low.n3Cap
+  have he : B6407H16Total.exceptionalCount f=(B6407LabelAlphabet.exceptions f).card := by
+    classical
+    have h : (B6407MixedTotal.regular f).card+(B6407LabelAlphabet.exceptions f).card=B6407GateOrdinary.count f.k 2 := by
+      have disj : Disjoint (B6407MixedTotal.regular f) (B6407LabelAlphabet.exceptions f) := by
+        rw [Finset.disjoint_left]
+        exact fun _ l r => (Finset.mem_filter.mp l).2.2 (Finset.mem_filter.mp r).2.2
+      rw [←Finset.card_union_of_disjoint disj]
+      unfold B6407GateOrdinary.count; apply congrArg Finset.card
+      ext i
+      simp only [Finset.mem_union,B6407MixedTotal.regular,B6407LabelAlphabet.exceptions,Finset.mem_filter,Finset.mem_univ,true_and]
+      rw [←and_or_left, or_comm]
+      exact ⟨And.left, fun h => ⟨h, Classical.em _⟩⟩
+    unfold B6407H16Total.exceptionalCount
+    omega
+  have hfi : (B6407LabelAlphabet.exceptions f).card≤67270 := by
+    have h := window.charge
+    unfold B6407LabelAlphabet.charge at h
+    omega
   rw [n.weight,c0,c1,c3,←B6407H16Total.exceptional_eq_native n] at fp
-  have paid := B6416CrossDirectShear.payment_of_affine_H40 hq f window cap window.weightCap n3
-    den red S PP fits native gap fp
+  have ht : B6402MixedDegree.mixed seed f.F≤106*seed := by have := window.height; omega
+  have raw := B6411BandCollarShear.surplus_of_affine (marks:=false) hq f window.lower ht cap den red
+    (by simpa only [B6411BandCollarShear.AffinePassFor,he] using fp)
+  have paid := B6411BandCollarShear.payment_of_native_surplus_wide6412 (marks:=false) hq f window den red
+    cap window.weightCap n3 hfi S PP fits native (fun v hv => (gap v hv).trans (by decide)) raw
   obtain ⟨bad,m,parts,cost,sub,cover,tickets,total⟩ := paid
   refine ⟨bad,m,parts,cost,sub,cover,tickets,total.trans ?_⟩
   rcases hq with rfl|rfl <;> decide

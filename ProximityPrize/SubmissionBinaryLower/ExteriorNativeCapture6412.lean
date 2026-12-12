@@ -27,7 +27,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
 noncomputable def spatialCap12 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
-  2*(p.base*1481627+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
+  2*(p.base*1481546+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
 
 
 def NativeExteriorSurplus641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) (rho : K[X]) : Prop :=
@@ -35,13 +35,13 @@ def NativeExteriorSurplus641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Mo
   let J := p.J
   let T := q*p.seed
   let H := mixed q f.F
-  let W := spatialCap12 p f+1840*rho.natDegree
+  let W := spatialCap12 p f+1280*rho.natDegree
   let R := ↥(regularSites f)
   let E := ↥(exceptionalSites f)
   (∑ i,Fintype.card (Seeds (primary p f i) S q T))+
     (∑ i : R,Fintype.card (B6402RegularSystem.Tests (primaryTest p f i.val) S (missed p f i.val) J (T+S*H)))+
     Fintype.card (ExceptionalRows E S (J+S) T H (fun e => missed p f e.val))+
-    Fintype.card (ExteriorTests 920 J S (T+S*H) rho.natDegree)+
+    Fintype.card (ExteriorTests 640 J S (T+S*H) rho.natDegree)+
     Fintype.card (GradedSlots wY (W-f.WF) (S-1) q (T-H) (J-4) d.natDegree (seedDegree d)) <
     Fintype.card (GradedSlots wY W S q T J d.natDegree (seedDegree d))+
       (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (S-1) q (T-H)))+
@@ -49,10 +49,10 @@ def NativeExteriorSurplus641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Mo
 
 def NativeExteriorFactor641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
     (d : K[X][X]) (rho : K[X]) : Prop :=
-  ∀ u : Global K wY (spatialCap12 p f+1840*rho.natDegree) p.s q (q*p.seed),
+  ∀ u : Global K wY (spatialCap12 p f+1280*rho.natDegree) p.s q (q*p.seed),
     (changedOrdinate (shearRatio d) (source q (q*p.seed) u)).natDegree≤p.J →
-    exteriorTests6411 f.F rho 920 p.J (q*p.seed+p.s*mixed q f.F) u=0 →
-    spatialEmbed6411 (rho^1840) ∣ resultant f.F (source q (q*p.seed) u) 1 p.s
+    exteriorTests6411 f.F rho 640 p.J (q*p.seed+p.s*mixed q f.F) u=0 →
+    spatialEmbed6411 (rho^1280) ∣ resultant f.F (source q (q*p.seed) u) 1 p.s
 
 private theorem ext_tail_at6411 {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
     (height : mixed q f.F≤H) (mid : (f.F.coeff 1).coeff 2=0) (i : I) (hi : i∈exceptionalSites f) :
@@ -137,10 +137,10 @@ theorem model_exterior_capture_r0641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
       (∑ r : R,Fintype.card (B6402RegularSystem.Tests (primary p f r.val) p.s p.b p.J
         (q*p.seed+p.s*(mixed q f.F))))+
       Fintype.card (ExceptionalRows E p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e => missed p f e.val))+
-      Fintype.card (ExteriorTests 920 p.J p.s (q*p.seed+p.s*(mixed q f.F)) rho.natDegree)+
-      Fintype.card (GradedSlots wY (spatialCap12 p f+1840*rho.natDegree-wdeg wY f.F) (p.s-1) q (q*p.seed-mixed q f.F) (p.J-4)
+      Fintype.card (ExteriorTests 640 p.J p.s (q*p.seed+p.s*(mixed q f.F)) rho.natDegree)+
+      Fintype.card (GradedSlots wY (spatialCap12 p f+1280*rho.natDegree-wdeg wY f.F) (p.s-1) q (q*p.seed-mixed q f.F) (p.J-4)
         d.natDegree (seedDegree d)) <
-      Fintype.card (GradedSlots wY (spatialCap12 p f+1840*rho.natDegree) p.s q (q*p.seed) p.J d.natDegree (seedDegree d))+
+      Fintype.card (GradedSlots wY (spatialCap12 p f+1280*rho.natDegree) p.s q (q*p.seed) p.J d.natDegree (seedDegree d))+
       (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (p.s-1) q (q*p.seed-mixed q f.F)))+
       Fintype.card (ExceptionalColumns E p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e => missed p f e.val)
         (fun e => tailDegree f e.val)) := by
@@ -148,7 +148,7 @@ theorem model_exterior_capture_r0641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
     exact test
   have cap := (factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).1
   obtain ⟨Q,drop,qn,qd,loss,seed,wt,ord,capture⟩ := interpolate_cleared_exterior6411
-    (w:=wY) (W:=spatialCap12 p f+1840*rho.natDegree) (WF:=f.WF) (s:=p.s) (T:=q*p.seed) (H:=mixed q f.F) (J:=p.J) (JB:=p.J+p.s)
+    (w:=wY) (W:=spatialCap12 p f+1280*rho.natDegree) (WF:=f.WF) (s:=p.s) (T:=q*p.seed) (H:=mixed q f.F) (J:=p.J) (JB:=p.J+p.s)
     (by decide) hs hH (Or.inr le_rfl) BinaryIRSProfile.domain (linePow u₀ u₁ q) reg ex
     (regular f) p.b f.k (primary p f) (missed p f) (fun _ => p.b) (fun e => missed p f e.val)
     (fun e => tailPower f e.val) cover mark f.fc f.F f.eq le_rfl f.irreducible
@@ -157,7 +157,7 @@ theorem model_exterior_capture_r0641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
     (fun r => (Finset.mem_filter.mp r.property).2.1) (fun r => (Finset.mem_filter.mp r.property).2.2)
     L (fun e => tailDegree f e.val)
     (fun e => (show tailDegree f e.val≤4 by unfold tailDegree; split_ifs <;> decide).trans room)
-    Ln (fun e => by unfold tailPower; split_ifs <;> decide) Lb Lf rho pn away 920 (spatialCap12 p f) rfl jetFactor budget
+    Ln (fun e => by unfold tailPower; split_ifs <;> decide) Lb Lf rho pn away 640 (spatialCap12 p f) rfl jetFactor budget
   have card : Fintype.card R≤2097152 := by
     rw [Fintype.card_coe]
     exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)

@@ -17,8 +17,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-abbrev agreement : ℕ := 1481627
-abbrev weight : ℕ := 20742777
+abbrev agreement : ℕ := 1481546
+abbrev weight : ℕ := 20741643
 
 def Agrees (u : I → K) (P : K[X]) : Prop :=
   P.natDegree ≤ wY ∧
@@ -299,7 +299,7 @@ theorem scalar_first_surplus :
     rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
         Finset.sum_range_succ, Finset.sum_range_zero]
     norm_num
-  have hv : varsKerDExact wY weight 3 = 334287679 := by
+  have hv : varsKerDExact wY weight 3 = 334250257 := by
     unfold varsKerDExact wY weight
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, show (2 : ℕ) = 1 + 1 by rfl]
     norm_num
@@ -432,7 +432,7 @@ theorem scalar_list_6410
       simpa only [Polynomial.coeff_C_zero, i, Polynomial.coeff_natDegree] using
         Polynomial.leadingCoeff_ne_zero.mpr hlead
     have hle := (wdeg_le_iff wY W0 (Polynomial.C G0)).mp hwG 0 G0.natDegree i hmon
-    change i + G0.natDegree * 1048575 + 0 * (1048575 - 1) ≤ 20742777 at hle
+    change i + G0.natDegree * 1048575 + 0 * (1048575 - 1) ≤ 20741643 at hle
     omega
   have hdegrees : ∑ F ∈ facs1.toFinset, F.natDegree ≤ 3 := by
     have hsum : ∀ m : Multiset (ContactPoly K), (∀ F ∈ m, Irreducible F) →

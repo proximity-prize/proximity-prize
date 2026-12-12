@@ -46,7 +46,7 @@ private theorem odd_source_root (a b m y : L[X]) (v : Γ) (x : L)
 theorem alpha_exterior_denominator {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (middle : D.gj 1≠0)
-    (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY) :
+    (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874)) :
     3*((denominator (D.gj 2)).natDegree:ℤ) ≤
       ((D.W_F:ℤ)-5242874)+2*((nativeExceptionalTwoSites D).card+D.n0+D.n1+D.n3:ℕ)+
       2*(G_val D.W_F D.k D.Az).toNat+2*((A.Y).natDegree:ℤ) := by
@@ -111,7 +111,7 @@ theorem alpha_cross_zero_denominator {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (B₂ : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (zero : A.P=0)
     (middle : D.gj 1≠0)
-    (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY) :
+    (high : 7*D.W_F+2097152+8<8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874)) :
     3*((denominator (D.gj 2)).natDegree:ℤ) ≤
       ((D.W_F:ℤ)-5242874)+2*((nativeExceptionalTwoSites D).card+D.n0+D.n1+D.n3:ℕ)+
       2*(G_val D.W_F D.k D.Az).toNat := by

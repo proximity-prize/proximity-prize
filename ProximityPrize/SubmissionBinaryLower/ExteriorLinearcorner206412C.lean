@@ -7,6 +7,6 @@ set_option maxRecDepth 64000
 set_option maxHeartbeats 1100000
 theorem corner20_6412cast (tag : Bool) (a : Profile) (r : ℤ) (x : Fin 21→ℚ) (s2e : ℚ)
     (rows : ExteriorShapes6412.NativeRows x a.wf a.tau a.n0 a.n1 a.n3 a.e2 a.e1
-      ((a.wf-5242874:ℤ):ℚ) s2e r) : (0:ℤ) < (-20663405607660082451174) + (-8034950260797600) * (a.tau) + (185305442899012710) * (a.n0) + (92644510611032250) * (a.n1) + (-89506074883634248) * (a.n3) + (3825265760827620) * (a.e2) + (80638477605322209) * ((a.wf-5242874)) + (4012885534940320) * (r) := by
+      ((a.wf-5242874:ℤ):ℚ) s2e r) : (0:ℤ) < (-22341186872759744149254) + (-9673250952080700) * (a.tau) + (196369643713692830) * (a.n0) + (98175863724018980) * (a.n1) + (-96688751431232218) * (a.n3) + (4319516336943590) * (a.e2) + (87402004622641419) * ((a.wf-5242874)) + (4235769900067840) * (r) := by
   exact_mod_cast (ExteriorShapes6412.corner20 x a.wf a.tau a.n0 a.n1 a.n3 a.e2 a.e1 ((a.wf-5242874:ℤ):ℚ) s2e r rows)
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

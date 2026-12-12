@@ -34,7 +34,7 @@ private theorem cardinal_surplus (P A R C V lc lv : ℕ)
 theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
     (sourceRoom : wY*8600≤weight f) (cofactorRoom : wY*8595≤weight f-f.WF)
-    (budget : let T := 900000000*q
+    (budget : let T := 960000000*q
               let H := mixed q f.F
       (linearDimension wY (weight f-f.WF) 519 q (T-H) 8595 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
@@ -43,7 +43,7 @@ theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2
     Surplus f := by
   classical
   let H := mixed q f.F
-  let T := 900000000*q
+  let T := 960000000*q
   have hT : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
   have depth (i : I) : primaryDepth f i≤4130 := by
     unfold primaryDepth

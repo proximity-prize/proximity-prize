@@ -77,7 +77,7 @@ theorem slope_fibre_zero_iff {D : KerD45Data} (i : I) (one : D.k i=1) :
   slope_fibre_zero_iff_of_positive (D := D) i (by omega) (by omega)
 
 theorem nativeOddSite_fibre {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY)
+    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
     (bn : D.gj 1≠0) (i : I) (small : D.k i≤3)
     (primitive : D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -122,7 +122,7 @@ theorem native_zero_P0_global_odd_bound {D : KerD45Data} (S : KerD45Syzygy D)
     (small : ∀ i, D.k i≤3)
     (primitive : ∀ i, D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY)
+    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
     (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 433774) :
     27*((denominator (D.gj 2)).natDegree : ℤ) ≤
       7*((D.gj 2).natDegree : ℤ) + 2*((D.ResY.natDegree : ℤ) - ∑ i : I, (nativeOddSite D i).base) +
@@ -210,7 +210,7 @@ theorem native_zero_P0_profile_odd_bound {D : KerD45Data} (S : KerD45Syzygy D)
     (small : ∀ i, D.k i≤3)
     (primitive : ∀ i, D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY)
+    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+D.n3)+23*wY + min (8*D.n3) (D.W_F-5242874))
     (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 433774)
     (slack : ℕ) (hSlack : D.W_F-wY+1-fitLoad D ≤ slack) :
     27*((denominator (D.gj 2)).natDegree : ℤ) ≤

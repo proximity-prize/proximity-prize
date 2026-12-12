@@ -8,9 +8,9 @@ theorem rect0_6412 (tag : Bool) (a : Profile) (r : ℤ) (x : Fin 21→ℚ) (s2e 
     (rows : ExteriorShapes6412.NativeRows x a.wf a.tau a.n0 a.n1 a.n3 a.e2 a.e1
       ((a.wf-5242874:ℤ):ℚ) s2e r) :
     let p:=selectedPlan12 tag
-    let W:=planWidth12 tag a.counts+1840*r
+    let W:=planWidth12 tag a.counts+1280*r
     1048575*((p.J:ℤ)+p.s)+a.tau*p.s≤W := by
-  have le : (0:ℤ) < (1111736129) + (-3600) * (a.tau) + (-2760) * (a.n0) + (-2760) * (a.n1) + (-2160) * (a.e2) + (1840) * (r) := by
+  have le : (0:ℤ) < (1253016039) + (-3950) * (a.tau) + (-3020) * (a.n0) + (-3020) * (a.n1) + (-2320) * (a.e2) + (1280) * (r) := by
     exact_mod_cast (ExteriorShapes6412.rect0 x a.wf a.tau a.n0 a.n1 a.n3 a.e2 a.e1 ((a.wf-5242874:ℤ):ℚ) s2e r rows)
   norm_num [selectedPlan12,plan6412,planWidth12,Profile.counts,Plan.base,classMiss,Fin.sum_univ_succ]
   linarith only [le]

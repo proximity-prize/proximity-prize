@@ -9,7 +9,7 @@ local notation "B" => K[X][X]
 local notation (priority := high) "Y" => (Polynomial.X : B)
 
 /-- Maximum ordinate degree of each spatial coefficient in coordinates centered at a fixed root. -/
-def JetCap (p : B) (n : ℕ) : Prop := ∀ (i j:ℕ), n + 4*i<j → (p.coeff j).coeff i=0
+def JetCap (p : B) (n : ℕ) : Prop := ∀ (i j:ℕ), n + 2*i<j → (p.coeff j).coeff i=0
 
 theorem jet_add {p q : B} {n : ℕ} (hp : JetCap p n) (hq : JetCap q n) : JetCap (p+q) n := by
   intro i j e; simp only [coeff_add,hp i j e,hq i j e,zero_add]
@@ -24,7 +24,7 @@ theorem jet_mul {p q : B} {m n : ℕ} (hp : JetCap p m) (hq : JetCap q n) : JetC
   apply Finset.sum_eq_zero
   intro xy hxy
   have eq' := Finset.HasAntidiagonal.mem_antidiagonal.mp hxy
-  by_cases h : m + 4*xy.1<ab.1
+  by_cases h : m + 2*xy.1<ab.1
   · rw [hp _ _ h,zero_mul]
   · rw [hq _ _ (by omega),mul_zero]
 
@@ -51,7 +51,7 @@ theorem jet_Y : JetCap (Y : B) 1 := by
   simp [coeff_X,Ne.symm e]
 
 /-- A degree drop in just the constant spatial layer bounds all higher Taylor layers. -/
-theorem jet_band (p : B) (m:ℕ) (upper : p.natDegree ≤ m + 4)
+theorem jet_band (p : B) (m:ℕ) (upper : p.natDegree ≤ m + 2)
     (first : ∀ j,m < j → (p.coeff j).coeff 0=0) : JetCap p m := by
   intro i j e
   by_cases z:i=0
@@ -61,7 +61,7 @@ theorem jet_band (p : B) (m:ℕ) (upper : p.natDegree ≤ m + 4)
 /-- The native linear shear produces this homogeneous resolved block. Both algebraic order
 and the ordinate cap are explicit, independent of the number of exterior points. -/
 theorem jet_scored_block (A B₁ lin : B) (c : K[X]) (J s d e k : ℕ)
-    (free : JetCap A 4) (slope : JetCap B₁ 0) (shear : JetCap lin 1)
+    (free : JetCap A 4) (slope : JetCap B₁ 2) (shear : JetCap lin 3)
     (edge : e = d - J) (grade : d ≤ J + s) (kr : k + e ≤ s) (kn : k + e ≤ d) :
     JetCap (C c*lin^e*A^k*B₁^(s-e-k)*(Y : B)^(d-e-k)) (J+3*s) := by
   have h := jet_mul (jet_mul (jet_mul (jet_mul (jet_constant c) (jet_pow shear e))
@@ -75,12 +75,12 @@ All bounds are on actual coefficients of arbitrary spatial degree. -/
 theorem native_jet_inputs (A B₁ : B) (den dd : K[X])
     (Amax:A.natDegree ≤ 5) (Bmax:B₁.natDegree ≤ 4) (den0 : den.coeff 0=0)
     (A0 : ∀ j,4<j → (A.coeff j).coeff 0=0) (B0 : ∀ j,0<j → (B₁.coeff j).coeff 0=0) :
-    JetCap A 4 ∧ JetCap B₁ 0 ∧ JetCap (C den*A+C dd*Y*B₁) 1 := by
+    JetCap A 4 ∧ JetCap B₁ 2 ∧ JetCap (C den*A+C dd*Y*B₁) 3 := by
   have capA := jet_band A 4 (Amax.trans (by decide)) A0
-  have capB := jet_band B₁ 0 (by simpa using Bmax) B0
+  have capB := jet_band B₁ 2 (by simpa using Bmax) (fun j h => B0 j (by omega))
   refine ⟨capA,capB,?_⟩
   apply jet_add
-  · apply jet_band _ 1 ((natDegree_C_mul_le _ _).trans Amax)
+  · apply jet_band _ 3 ((natDegree_C_mul_le _ _).trans Amax)
     intro j hj
     rw [coeff_C_mul,mul_coeff_zero,den0,zero_mul]
   · have h := jet_mul (jet_mul (jet_constant dd) jet_Y) capB

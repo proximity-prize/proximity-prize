@@ -966,6 +966,12 @@ def kindEq : NodePole.Kind → NodePole.Kind → Bool
 theorem kindEq_iff (a b : NodePole.Kind) : kindEq a b = true ↔ a = b := by
   cases a <;> cases b <;> simp [kindEq]
 
+private theorem rationalPaletteSum6416 (f : Fin nodePalette.length → ℤ) (g : Fin 66 → ℚ)
+    (each : ∀ i, g i = (f (nodePaletteIndex i) : ℚ)) :
+    (∑ i, g i) = ((∑ i, f i : ℤ) : ℚ) := by
+  rw [sum_nodePalette f, Int.cast_sum]
+  exact Finset.sum_congr rfl (fun i _ => each i)
+
 def origCostForm (k : Fin 3) : LinearForm :=
   origRootCountForm k ++
   ((List.finRange 66).map fun i =>
@@ -994,23 +1000,30 @@ theorem eval_origCostForm (k : Fin 3) :
         (((if (nodePalette.get (nodePaletteIndex i)).kind = nodeKindOfIndex k then (1 : ℤ) else 0) *
           (count (nodePoles data true) B.base.nodeSmall.tag (nodePaletteIndex i) : ℤ) : ℤ) : ℚ) := by
       intro i; rw [hiff, pt_nodePole]; push_cast; rfl
-    simp only [hstep, ← Int.cast_sum]
-    exact congrArg (fun z : ℤ => (z : ℚ))
-      (sum_nodePalette (fun i => (if (nodePalette.get i).kind = nodeKindOfIndex k then (1 : ℤ) else 0) *
-        (count (nodePoles data true) B.base.nodeSmall.tag i : ℤ))).symm
+    exact rationalPaletteSum6416 (fun i => (if (nodePalette.get i).kind = nodeKindOfIndex k then (1 : ℤ) else 0) *
+        (count (nodePoles data true) B.base.nodeSmall.tag i : ℤ)) _ hstep
   have hbig : BetaKernel6410.eval (j0h1Point B kd) [(match k.val with | 0 => 304 | 1 => 484 | _ => 660, 1)] =
       ((nodeBigTotals data k).count : ℚ) := by
+    rw [eval_cons, eval_nil, Int.cast_one, one_mul, add_zero]
     fin_cases k
-    · simp only [eval_cons, eval_nil, pt_304]; norm_num
-    · simp only [eval_cons, eval_nil, pt_484]; norm_num
-    · simp only [eval_cons, eval_nil, pt_660]; norm_num
-  rw [hp, hbig]; push_cast; ring
+    · exact pt_304 B kd
+    · exact pt_484 B kd
+    · exact pt_660 B kd
+  rw [hp, hbig]; simp only [Int.cast_add]
 
 def poleLeadForm : LinearForm :=
   ((List.finRange 32).map fun i => (95 + i.val, (exteriorPalette i).leading)) ++
   [(127, 1)] ++
   ((List.finRange 66).map fun i => (nodePoleSlot i, (nodePalette.get (nodePaletteIndex i)).leading)) ++
   [(305, 1), (485, 1), (661, 1)]
+
+private theorem evalThreeBig6416 (x : ℕ → ℚ) (a b c : ℕ) (v : Fin 3 → ℤ)
+    (ha : x a = (v 0 : ℚ)) (hb : x b = (v 1 : ℚ)) (hc : x c = (v 2 : ℚ)) :
+    BetaKernel6410.eval x [(a, 1), (b, 1), (c, 1)] = ((∑ k, v k : ℤ) : ℚ) ∧
+    BetaKernel6410.eval x [(a, -1), (b, -1), (c, -1)] = -((∑ k, v k : ℤ) : ℚ) := by
+  simp only [eval_cons, eval_nil, ha, hb, hc, Fin.sum_univ_three]
+  push_cast
+  constructor <;> ring
 
 theorem eval_poleLeadForm :
     BetaKernel6410.eval (j0h1Point B kd) poleLeadForm = (B.poleLeading : ℚ) := by
@@ -1022,9 +1035,7 @@ theorem eval_poleLeadForm :
     have hstep : ∀ i : Fin 66, ((nodePalette.get (nodePaletteIndex i)).leading : ℚ) * j0h1Point B kd (nodePoleSlot i) =
         (((nodePalette.get (nodePaletteIndex i)).leading * (count (nodePoles data true) B.base.nodeSmall.tag (nodePaletteIndex i) : ℤ) : ℤ) : ℚ) := by
       intro i; rw [pt_nodePole]; push_cast; rfl
-    simp only [hstep, ← Int.cast_sum]
-    exact congrArg (fun z : ℤ => (z : ℚ))
-      (sum_nodePalette (fun i => (nodePalette.get i).leading * (count (nodePoles data true) B.base.nodeSmall.tag i : ℤ))).symm
+    exact rationalPaletteSum6416 (fun i => (nodePalette.get i).leading * (count (nodePoles data true) B.base.nodeSmall.tag i : ℤ)) _ hstep
   have he : (∑ i : Fin 32, ((exteriorPalette i).leading : ℚ) * j0h1Point B kd (95 + i.val)) =
       ((∑ i, (exteriorPalette i).leading * (count (exteriorPoles data true) B.base.exteriorSmall.tag i : ℤ) : ℤ) : ℚ) := by
     have hstep : ∀ i : Fin 32, ((exteriorPalette i).leading : ℚ) * j0h1Point B kd (95 + i.val) =
@@ -1035,9 +1046,10 @@ theorem eval_poleLeadForm :
     simp only [eval_cons, eval_nil, pt_127]; norm_num
   have h2 : BetaKernel6410.eval (j0h1Point B kd) [(305, 1), (485, 1), (661, 1)] =
       ((∑ k, (nodeBigTotals data k).leading : ℤ) : ℚ) := by
-    simp only [eval_cons, eval_nil, pt_305, pt_485, pt_661, Fin.sum_univ_three]
-    push_cast; norm_num; ring
-  rw [he, hn, h1, h2]; push_cast; ring
+    exact (evalThreeBig6416 (j0h1Point B kd) 305 485 661 (fun k => (nodeBigTotals data k).leading)
+      (pt_305 B kd) (pt_485 B kd) (pt_661 B kd)).1
+  rw [he, hn, h1, h2]
+  simp only [Int.cast_add, Int.cast_sub, Int.cast_neg, sub_eq_add_neg]
 
 def poleRForm : LinearForm :=
   ((List.finRange 32).map fun i => (95 + i.val, -(exteriorPalette i).order)) ++
@@ -1059,9 +1071,7 @@ theorem eval_poleRForm :
     have hstep : ∀ i : Fin 66, ((NodePole.rho (nodePalette.get (nodePaletteIndex i)).pole) : ℚ) * j0h1Point B kd (nodePoleSlot i) =
         ((NodePole.rho (nodePalette.get (nodePaletteIndex i)).pole * (count (nodePoles data true) B.base.nodeSmall.tag (nodePaletteIndex i) : ℤ) : ℤ) : ℚ) := by
       intro i; rw [pt_nodePole]; push_cast; rfl
-    simp only [hstep, ← Int.cast_sum]
-    exact congrArg (fun z : ℤ => (z : ℚ))
-      (sum_nodePalette (fun i => NodePole.rho (nodePalette.get i).pole * (count (nodePoles data true) B.base.nodeSmall.tag i : ℤ))).symm
+    exact rationalPaletteSum6416 (fun i => NodePole.rho (nodePalette.get i).pole * (count (nodePoles data true) B.base.nodeSmall.tag i : ℤ)) _ hstep
   have he : (∑ i : Fin 32, ((-(exteriorPalette i).order : ℤ) : ℚ) * j0h1Point B kd (95 + i.val)) =
       -((∑ i, (exteriorPalette i).order * (count (exteriorPoles data true) B.base.exteriorSmall.tag i : ℤ) : ℤ) : ℚ) := by
     have hstep : ∀ i : Fin 32, ((-(exteriorPalette i).order : ℤ) : ℚ) * j0h1Point B kd (95 + i.val) =
@@ -1072,9 +1082,10 @@ theorem eval_poleRForm :
     simp only [eval_cons, eval_nil, pt_129]; norm_num
   have h2 : BetaKernel6410.eval (j0h1Point B kd) [(307, -1), (487, -1), (663, -1)] =
       -((∑ k, (nodeBigTotals data k).pole : ℤ) : ℚ) := by
-    simp only [eval_cons, eval_nil, pt_307, pt_487, pt_663, Fin.sum_univ_three]
-    push_cast; norm_num; ring
-  rw [he, hn, h1, h2]; push_cast; ring
+    exact (evalThreeBig6416 (j0h1Point B kd) 307 487 663 (fun k => (nodeBigTotals data k).pole)
+      (pt_307 B kd) (pt_487 B kd) (pt_663 B kd)).2
+  rw [he, hn, h1, h2]
+  simp only [Int.cast_add, Int.cast_sub, Int.cast_neg, sub_eq_add_neg]
 
 def scaleForm (c : ℤ) (l : LinearForm) : LinearForm := l.map fun p => (p.1, c * p.2)
 
@@ -1152,7 +1163,7 @@ inductive J0H1RowTag
   | origCapLeB (k b : Fin 3) (sh : Fin 7) | origBEqA4m (k b : Fin 3) | origBEqA (k b : Fin 3)
   | origCapLeC (k b : Fin 3) | origMrnEq2u (k b : Fin 3) (sh : Fin 7)
   | extBig13 | extBig20 | origBig2 (k : Fin 3) | origBig20 (k : Fin 3)
-  | sc112 | sc113 | sc124 | sc127 | sc129 | sc225 | sc241 | sc242 | sc243 | sc265 | sc267 | sc268 | sc298 | sc299 | sc647 | scTaxCap | scBmA | scG2LeT | scN3Cap
+  | sc112 | sc113 | sc124 | sc127 | sc129 | sc225 | sc241 | sc242 | sc243 | sc265 | sc267 | sc268 | sc298 | sc299 | sc647 | scTaxCap
   | wide108 | wide111 | wide125 | wide126 | wide128 | wide240 | wide266 | wide269 | wide645
 
 def J0H1RowTag.row : J0H1RowTag → BetaKernel6410.Row
@@ -1206,10 +1217,10 @@ def J0H1RowTag.row : J0H1RowTag → BetaKernel6410.Row
     let (nc, nl, np_) := match k.val with | 0 => (304, 305, 307) | 1 => (484, 485, 487) | _ => (660, 661, 663)
     ⟨[(nc, -nodeBigAllowance k), (nl, -7), (np_, 20)], false⟩
   | .sc112 => ⟨[(0, 5), (1, -2), (2, 2), (7, 1), (11, 4)], false⟩
-  | .sc113 => ⟨[(0, -43913), (10, 3), (665, 3), (667, -3)], false⟩
+  | .sc113 => ⟨[(0, -46760), (10, 3), (665, 3), (667, -3)], false⟩
   | .sc124 => ⟨[(0, 10485745), (686, -2097152), (687, -1048576), (688, 1048576), (689, 10485760), (692, 8388608), (693, 4194304), (724, -4194304)], false⟩
   | .sc127 => ⟨[(0, 2), (1, -1), (3, 1)], false⟩
-  | .sc129 => ⟨[(0, -126769), (666, 6), (667, 1), (668, 2)], false⟩
+  | .sc129 => ⟨[(0, -134541), (666, 6), (667, 1), (668, 2)], false⟩
   | .sc225 => ⟨[(4, -16), (5, -1), (13, 8)], false⟩
   | .sc241 => ⟨[(2, -1), (3, -1), (4, 8), (5, 1), (6, 2)], true⟩
   | .sc242 => ⟨[(0, 1048576), (4, 4), (6, 1), (685, -5242880), (686, -2097152), (692, -2097152), (693, 4194304)], true⟩
@@ -1219,11 +1230,8 @@ def J0H1RowTag.row : J0H1RowTag → BetaKernel6410.Row
   | .sc268 => ⟨[(10, -1), (665, 1), (671, 1)], true⟩
   | .sc298 => ⟨[(669, 1), (724, -1048575)], true⟩
   | .sc299 => ⟨[(0, -5242874), (1, -1), (669, 1)], true⟩
-  | .sc647 => ⟨[(0, -248365338485275), (1, 1000000000), (665, 1813694675), (666, -915886858), (668, -10574647), (671, 901363204), (674, -192890926)], false⟩
+  | .sc647 => ⟨[(0, -248150662168350), (1, 1000000000), (665, 1778882475), (666, -902054894), (668, -14747651), (671, 881850084), (674, -197991362)], false⟩
   | .scTaxCap => ⟨[(0, 3984642), (1, -18), (2, -7), (665, -42), (666, 16), (667, -16), (668, -16), (671, -16), (674, 27)], false⟩
-  | .scBmA => ⟨[(0, -264126710817683), (1, 1000000000), (665, 2574276654), (666, -1083860566), (668, 868), (671, 1286934429), (674, -51108885)], false⟩
-  | .scG2LeT => ⟨[(1, -1), (2, 1)], false⟩
-  | .scN3Cap => ⟨[(0, -21128), (666, 1)], false⟩
   | .wide108 => ⟨wide108Form, false⟩
   | .wide111 => ⟨wide111Form, false⟩
   | .wide125 => ⟨wide125Form, false⟩
@@ -1875,10 +1883,7 @@ def rowTags : Array J0H1RowTag := #[
   .nonnegOrigBkt 2 2 4 0,
   .nonnegOrigBkt 2 2 4 2,
   .nonnegNodePole 45,
-  .nonnegOrigBigCount 2,
-  .scBmA,
-  .scG2LeT,
-  .scN3Cap
+  .nonnegOrigBigCount 2
 ]
 
 def sameSparseRow (a b : BetaKernel6410.Row) : Bool :=
@@ -1903,17 +1908,207 @@ def checkRowTags : Bool :=
 
 theorem rowTags_ok : checkRowTags = true := by decide +kernel
 
+private theorem nonnegN0Point6416 (x : ℕ → ℚ) {n : ℕ} (hx : x 665 = (n : ℚ)) :
+    J0H1RowTag.nonnegN0.row.Holds x := by
+  simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, hx]
+  have pos : (0:ℚ) ≤ n := Nat.cast_nonneg _
+  push_cast
+  linarith only [pos]
+
+private theorem nonnegExcPoint6416 (x : ℕ → ℚ) {n : ℕ} (hx : x 668 = (n : ℚ)) :
+    J0H1RowTag.nonnegExc.row.Holds x := by
+  simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, hx]
+  have pos : (0:ℚ) ≤ n := Nat.cast_nonneg _
+  push_cast
+  linarith only [pos]
+
+private theorem nonnegOrigBigCount6416 (x : ℕ → ℚ) (v : Fin 3 → BigPoleTotals)
+    (h304 : x 304 = ((v 0).count : ℚ))
+    (h484 : x 484 = ((v 1).count : ℚ))
+    (h660 : x 660 = ((v 2).count : ℚ))
+    (bound : ∀ k, 0 ≤ (v k).count)
+    (k : Fin 3) : (J0H1RowTag.nonnegOrigBigCount k).row.Holds x := by
+  fin_cases k
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 0)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h304]
+    push_cast at h ⊢
+    linarith only [h]
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 1)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h484]
+    push_cast at h ⊢
+    linarith only [h]
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 2)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h660]
+    push_cast at h ⊢
+    linarith only [h]
+private theorem origBig26416 (x : ℕ → ℚ) (v : Fin 3 → BigPoleTotals)
+    (h304 : x 304 = ((v 0).count : ℚ))
+    (h305 : x 305 = ((v 0).leading : ℚ))
+    (h307 : x 307 = ((v 0).pole : ℚ))
+    (h484 : x 484 = ((v 1).count : ℚ))
+    (h485 : x 485 = ((v 1).leading : ℚ))
+    (h487 : x 487 = ((v 1).pole : ℚ))
+    (h660 : x 660 = ((v 2).count : ℚ))
+    (h661 : x 661 = ((v 2).leading : ℚ))
+    (h663 : x 663 = ((v 2).pole : ℚ))
+    (bound : ∀ k, 2 * (v k).pole ≤ (v k).leading + nodeDetAllowance k * (v k).count)
+    (k : Fin 3) : (J0H1RowTag.origBig2 k).row.Holds x := by
+  fin_cases k
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 0)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h304, h305, h307]
+    simp only [nodeDetAllowance] at h ⊢
+    push_cast at h ⊢
+    linarith only [h]
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 1)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h484, h485, h487]
+    simp only [nodeDetAllowance] at h ⊢
+    push_cast at h ⊢
+    linarith only [h]
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 2)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h660, h661, h663]
+    simp only [nodeDetAllowance] at h ⊢
+    push_cast at h ⊢
+    linarith only [h]
+private theorem origBig206416 (x : ℕ → ℚ) (v : Fin 3 → BigPoleTotals)
+    (h304 : x 304 = ((v 0).count : ℚ))
+    (h305 : x 305 = ((v 0).leading : ℚ))
+    (h307 : x 307 = ((v 0).pole : ℚ))
+    (h484 : x 484 = ((v 1).count : ℚ))
+    (h485 : x 485 = ((v 1).leading : ℚ))
+    (h487 : x 487 = ((v 1).pole : ℚ))
+    (h660 : x 660 = ((v 2).count : ℚ))
+    (h661 : x 661 = ((v 2).leading : ℚ))
+    (h663 : x 663 = ((v 2).pole : ℚ))
+    (bound : ∀ k, 20 * (v k).pole ≤ 7 * (v k).leading + nodeBigAllowance k * (v k).count)
+    (k : Fin 3) : (J0H1RowTag.origBig20 k).row.Holds x := by
+  fin_cases k
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 0)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h304, h305, h307]
+    simp only [nodeBigAllowance] at h ⊢
+    push_cast at h ⊢
+    linarith only [h]
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 1)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h484, h485, h487]
+    simp only [nodeBigAllowance] at h ⊢
+    push_cast at h ⊢
+    linarith only [h]
+  · have h := (Int.cast_le (R:=ℚ)).mpr (bound 2)
+    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, h660, h661, h663]
+    simp only [nodeBigAllowance] at h ⊢
+    push_cast at h ⊢
+    linarith only [h]
+private theorem splitScalar6416 (x : ℕ → ℚ) {n m : ℕ}
+    (a : x 10 = (n : ℚ) + m) (b : x 665 = n) (c : x 671 = m) :
+    J0H1RowTag.sc268.row.Holds x := by
+  simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, a, b, c]
+  push_cast
+  ring
+
+private theorem wide125_6416 (x : ℕ → ℚ) {n : ℕ} (h : x 665 = (n:ℚ))
+    (hz : x 664 = 0) (h2 : BetaKernel6410.eval x (origCostForm 2) ≤ (n : ℚ)) :
+    J0H1RowTag.wide125.row.Holds x := by
+  simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide125Form, BetaKernel6410.eval_append,eval_cons,eval_nil,h,hz]
+  push_cast
+  linarith only [h2]
+
+private theorem wide126_6416 (x : ℕ → ℚ) {n m : ℕ} (h : x 10 = (n:ℚ)+m)
+    (hz : x 664 = 0) (hw : x 488 = 0)
+    (h1 : BetaKernel6410.eval x (origCostForm 1) ≤ (m:ℚ))
+    (h2 : BetaKernel6410.eval x (origCostForm 2) ≤ (n : ℚ)) :
+    J0H1RowTag.wide126.row.Holds x := by
+  simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide126Form, BetaKernel6410.eval_append,eval_cons,eval_nil,h,hz,hw]
+  push_cast
+  linarith only [h1,h2]
+
+private theorem orig_bound_6416 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
+    {data : NativeFlatBetaData S p q r} (B : J0H1Ledger data) (kd : KerD45KData S)
+    (k : Fin 3) :
+    BetaKernel6410.eval (j0h1Point B kd) (origCostForm k) ≤
+      (((Finset.univ : Finset I).filter fun i => nodeKindIndex (D.k i) = k).card : ℚ) := by
+  rw [eval_origCostForm]
+  have lift {x : ℤ} {n : ℕ} (h : x ≤ n) : (x : ℚ) ≤ n := by exact_mod_cast h
+  exact lift (B.original_count_budget k)
+
+private theorem count0_6416 (D : KerD45Data) :
+    (((Finset.univ : Finset I).filter fun i => nodeKindIndex (D.k i) = 2).card : ℚ) = (D.n0 : ℚ) := by
+  apply congrArg (fun c : ℕ => (c : ℚ))
+  unfold KerD45Data.n0
+  apply congrArg Finset.card
+  ext i
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  unfold nodeKindIndex
+  split_ifs <;> omega
+
+private theorem count1_6416 (D : KerD45Data) :
+    (((Finset.univ : Finset I).filter fun i => nodeKindIndex (D.k i) = 1).card : ℚ) = (D.n1 : ℚ) := by
+  apply congrArg (fun c : ℕ => (c : ℚ))
+  unfold KerD45Data.n1
+  apply congrArg Finset.card
+  ext i
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  unfold nodeKindIndex
+  split_ifs <;> omega
+
+private theorem finish645_6416 (x : ℕ → ℚ) {n : ℕ} {R C amt : ℤ}
+    (h666 : x 666 = n) (h8 : x 8 = R)
+    (helig : (∑ i : Fin 24, (((if ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).leading ≤ 1 ∧ 0 < ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).order then (-1 : ℤ) else 0) : ℤ) : ℚ) * x (131 + i.val)) =
+          -(C : ℚ))
+    (hagg : BetaKernel6410.eval x
+          ((List.finRange 3).flatMap fun b => (List.finRange 7).map fun sh => (origBktSlot 0 b sh 0, -1)) =
+          -(amt : ℚ))
+    (bound : (n : ℤ) ≤ R + C + amt) : J0H1RowTag.wide645.row.Holds x := by
+  simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide645Form, BetaKernel6410.eval_append, eval_finRange]
+  rw [helig,hagg]
+  simp only [eval_cons,eval_nil,h666,h8]
+  have h := (Int.cast_le (R:=ℚ)).mpr bound
+  push_cast at h ⊢
+  linarith only [h]
+
+private theorem bucket645_6416 (x : ℕ → ℚ) {n : ℕ} {R : ℤ}
+    (counts : Fin (boundedOriginalPalette1 .H).length → ℤ) (v : PositiveRootBucket → Fin 7 → ℤ)
+    (h666 : x 666 = n) (h8 : x 8 = R)
+    (column : ∀ i : Fin 24, x (131 + i.val) = (counts ⟨i.val,i.isLt⟩ : ℚ))
+    (bucket : ∀ b sh, x (origBktSlot 0 b sh 0) = (v (bktOfFin3 b) sh : ℚ)) :
+    let eligible : ℤ := ∑ i, if ((boundedOriginalPalette1 .H).get i).leading ≤ 1 ∧
+        0 < ((boundedOriginalPalette1 .H).get i).order then counts i else 0
+    let high : ℤ := (∑ c, v .remainder c) + (∑ c, v .highPole c) + (∑ c, v .largeOrder c)
+    (n:ℤ) ≤ R + eligible + high → J0H1RowTag.wide645.row.Holds x := by
+  intro eligible high hbudget
+  have helig : (∑ i : Fin 24, (((if ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).leading ≤ 1 ∧ 0 < ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).order then (-1 : ℤ) else 0) : ℤ) : ℚ) * x (131 + i.val)) =
+      -(eligible : ℚ) := by
+    unfold eligible
+    have hstep : ∀ i : Fin 24,
+        (((if ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).leading ≤ 1 ∧ 0 < ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).order then (-1 : ℤ) else 0) : ℤ) : ℚ) *
+          x (131 + i.val) =
+        -((if ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).leading ≤ 1 ∧ 0 < ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).order then (counts ⟨i.val, i.isLt⟩ : ℤ) else 0 : ℤ) : ℚ) := by
+      intro i; rw [column]; split_ifs <;> push_cast <;> ring
+    simp only [hstep, Finset.sum_neg_distrib, ← Int.cast_sum]; rfl
+  have hflat : ∀ (l : List (Fin 3)) (g : Fin 3 → LinearForm),
+      BetaKernel6410.eval x (l.flatMap g) = (l.map fun i => BetaKernel6410.eval x (g i)).sum := by
+    intro l g; induction l with
+    | nil => simp [BetaKernel6410.eval]
+    | cons a t ih => rw [List.flatMap_cons, BetaKernel6410.eval_append, List.map_cons, List.sum_cons, ih]
+  have hagg : BetaKernel6410.eval x
+      ((List.finRange 3).flatMap fun b => (List.finRange 7).map fun sh => (origBktSlot 0 b sh 0, -1)) =
+      -(high : ℚ) := by
+    rw [hflat, ← Fin.sum_univ_def]
+    have hb (b : Fin 3) : BetaKernel6410.eval x
+        ((List.finRange 7).map fun sh => (origBktSlot 0 b sh 0, (-1 : ℤ))) =
+        -((∑ c : Fin 7, v (bktOfFin3 b) c : ℤ) : ℚ) := by
+      rw [eval_finRange]
+      simp only [bucket, Int.cast_neg, Int.cast_one, neg_mul, one_mul, Finset.sum_neg_distrib, Int.cast_sum]
+    simp only [hb, Fin.sum_univ_three, bktOfFin3_0, bktOfFin3_1, bktOfFin3_2, high]; push_cast; ring
+  exact finish645_6416 x h666 h8 helig hagg hbudget
+
 theorem J0H1RowTag.holds {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨ seed = 2)
     {f : B6402HardFactor.Model u₀ u₁ seed} {z : Fld} {P : Fld[X]} {Az : Finset I}
     (d : B6407NativeLabelAssembly.NativeAt f z P Az) (low : B6407NativeLabelAssembly.LowRepresentative d)
     (geom : B6407SmallGateOrdinary.Geometry f) (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0H1Ledger data) (p0 : S.P0 = 0) (m21 : S.M21 ≠ 0)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (B6407NativePlace.nativeFiniteOneSites d.D).card) ≤ 43913)
-    (alphabet : (B6407NativePlace.nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 126769)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (B6407NativePlace.nativeFiniteOneSites d.D).card) ≤ 46760)
+    (alphabet : (B6407NativePlace.nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 134541)
     (unpaid : ¬B6412ThirdMarked.Long.AffinePass seed (j0Weight d.D) d.D.n0 d.D.n1 d.D.n3
-      (J0Ledger.exceptionalCount d.D) (J0Ledger.finiteOneCount d.D) (J0Ledger.taxDegree d.D))
-    (unpaidA : ¬B6414ThirdMarkedA.Long.AffinePass seed (j0Weight d.D) d.D.n0 d.D.n1 d.D.n3
       (J0Ledger.exceptionalCount d.D) (J0Ledger.finiteOneCount d.D) (J0Ledger.taxDegree d.D))
     (t : J0H1RowTag) (hv : t.valid = true) :
     t.row.Holds (j0h1Point B (mkKerD45KData S p0 m21)) := by
@@ -1921,568 +2116,553 @@ theorem J0H1RowTag.holds {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨
   let x := j0h1Point B kd
   have hx0 : x 0 = 1 := rfl
   have sub := BetaKernel6410Models.finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 43913 := by
-    change 6 * d.D.n0 + 3 * (d.D.n1 - J0Ledger.finiteOneCount d.D) ≤ 43913 at tangent
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 46760 := by
+    change 6 * d.D.n0 + 3 * (d.D.n1 - J0Ledger.finiteOneCount d.D) ≤ 46760 at tangent
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 126769 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 134541 := by
     exact_mod_cast alphabet
   cases t with
   | nonnegExtCol i =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extCol]
-    have h : (0 : ℚ) ≤ (B.boundedExterior.tally ⟨i.val, i.isLt⟩ : ℚ) := Nat.cast_nonneg _
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extCol]
+      have h : (0 : ℚ) ≤ (B.boundedExterior.tally ⟨i.val, i.isLt⟩ : ℚ) := Nat.cast_nonneg _
+      push_cast; linarith only [h]
   | nonnegNodeColH i =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_nodeColH]
-    have h : (0 : ℚ) ≤ ((B.boundedNode .H).tally ⟨i.val, i.isLt⟩ : ℚ) := Nat.cast_nonneg _
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_nodeColH]
+      have h : (0 : ℚ) ≤ ((B.boundedNode .H).tally ⟨i.val, i.isLt⟩ : ℚ) := Nat.cast_nonneg _
+      push_cast; linarith only [h]
   | nonnegNodeColT i =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_nodeColT]
-    have h : (0 : ℚ) ≤ ((B.boundedNode .T).tally ⟨i.val, i.isLt⟩ : ℚ) := Nat.cast_nonneg _
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_nodeColT]
+      have h : (0 : ℚ) ≤ ((B.boundedNode .T).tally ⟨i.val, i.isLt⟩ : ℚ) := Nat.cast_nonneg _
+      push_cast; linarith only [h]
   | nonnegNodeColB i =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_nodeColB]
-    have h : (0 : ℚ) ≤ ((B.boundedNode .B).tally ⟨i.val, i.isLt⟩ : ℚ) := Nat.cast_nonneg _
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_nodeColB]
+      have h : (0 : ℚ) ≤ ((B.boundedNode .B).tally ⟨i.val, i.isLt⟩ : ℚ) := Nat.cast_nonneg _
+      push_cast; linarith only [h]
   | nonnegExtPole i =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extPole]
-    have h : (0 : ℚ) ≤ (count (exteriorPoles data true) B.base.exteriorSmall.tag i : ℚ) := Nat.cast_nonneg _
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extPole]
+      have h : (0 : ℚ) ≤ (count (exteriorPoles data true) B.base.exteriorSmall.tag i : ℚ) := Nat.cast_nonneg _
+      push_cast; linarith only [h]
   | nonnegNodePole i =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_nodePole]
-    have h : (0 : ℚ) ≤ (count (nodePoles data true) B.base.nodeSmall.tag (nodePaletteIndex i) : ℚ) := Nat.cast_nonneg _
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_nodePole]
+      have h : (0 : ℚ) ≤ (count (nodePoles data true) B.base.nodeSmall.tag (nodePaletteIndex i) : ℚ) := Nat.cast_nonneg _
+      push_cast; linarith only [h]
   | nonnegExtBkt b sh fld =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt]
-    have hnn := B.exterior_nonnegative (bktOfFin3 b) sh
-    fin_cases fld
-    · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).tau := by exact_mod_cast hnn.2.1
-      change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).tau : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
-    · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).count := by exact_mod_cast hnn.1
-      change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).count : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
-    · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).leading := by exact_mod_cast hnn.2.2.1
-      change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).leading : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
-    · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).middle := by exact_mod_cast hnn.2.2.2.1
-      change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).middle : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
-    · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).planePole := by exact_mod_cast hnn.2.2.2.2
-      change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).planePole : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt]
+      have hnn := B.exterior_nonnegative (bktOfFin3 b) sh
+      fin_cases fld
+      · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).tau := by exact_mod_cast hnn.2.1
+        change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).tau : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
+      · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).count := by exact_mod_cast hnn.1
+        change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).count : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
+      · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).leading := by exact_mod_cast hnn.2.2.1
+        change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).leading : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
+      · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).middle := by exact_mod_cast hnn.2.2.2.1
+        change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).middle : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
+      · have h : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).planePole := by exact_mod_cast hnn.2.2.2.2
+        change ((-1 : ℤ) : ℚ) * ((B.exteriorBucket (bktOfFin3 b) sh).planePole : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
   | nonnegOrigBkt k b sh fld =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt]
-    have hnn := B.original_geometry (bktOfFin3 b) k sh
-    fin_cases fld
-    · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).count := by exact_mod_cast hnn.2.1
-      change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).count : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
-    · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).tau := by exact_mod_cast hnn.2.2.1
-      change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).tau : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
-    · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).leading := by exact_mod_cast hnn.2.2.2.1
-      change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).leading : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
-    · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).middle := by exact_mod_cast hnn.2.2.2.2.1
-      change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).middle : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
-    · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).planePole := by exact_mod_cast hnn.2.2.2.2.2.1
-      change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).planePole : ℚ) + 0 ≤ 0
-      push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt]
+      have hnn := B.original_geometry (bktOfFin3 b) k sh
+      fin_cases fld
+      · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).count := by exact_mod_cast hnn.2.1
+        change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).count : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
+      · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).tau := by exact_mod_cast hnn.2.2.1
+        change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).tau : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
+      · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).leading := by exact_mod_cast hnn.2.2.2.1
+        change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).leading : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
+      · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).middle := by exact_mod_cast hnn.2.2.2.2.1
+        change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).middle : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
+      · have h : (0 : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).planePole := by exact_mod_cast hnn.2.2.2.2.2.1
+        change ((-1 : ℤ) : ℚ) * ((B.originalBucket (bktOfFin3 b) k sh).planePole : ℚ) + 0 ≤ 0
+        push_cast; linarith only [h]
   | nonnegScalarZero idx =>
-    simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
-    rcases hv with (rfl | rfl) | rfl
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_7]; norm_num
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_488]; norm_num
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_664]; norm_num
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
+      rcases hv with (rfl | rfl) | rfl
+      · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_7]; norm_num
+      · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_488]; norm_num
+      · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_664]; norm_num
   | nonnegE =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_4]
-    have h : (0 : ℚ) ≤ (data.e.natDegree : ℚ) := Nat.cast_nonneg _; push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_4]
+      have h : (0 : ℚ) ≤ (data.e.natDegree : ℚ) := Nat.cast_nonneg _; push_cast; linarith only [h]
   | nonnegOffRoot =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_8]
-    have h : (0 : ℚ) ≤ ((∑ z ∈ offRootZeros data, ROrder data z : ℤ) : ℚ) := by exact_mod_cast off_root_zeros_nonnegative data
-    push_cast at h ⊢; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_8]
+      have h : (0 : ℚ) ≤ ((∑ z ∈ offRootZeros data, ROrder data z : ℤ) : ℚ) := by exact_mod_cast off_root_zeros_nonnegative data
+      push_cast at h ⊢; linarith only [h]
   | nonnegFoldLeadRes =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_9]
-    have h : (0 : ℚ) ≤ (B.foldedLeadingResidual : ℚ) := by exact_mod_cast B.folded_leading_residual_nonnegative
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_9]
+      have h : (0 : ℚ) ≤ (B.foldedLeadingResidual : ℚ) := by exact_mod_cast B.folded_leading_residual_nonnegative
+      push_cast; linarith only [h]
   | nonnegN0 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_665]
-    have h : (0 : ℚ) ≤ (d.D.n0 : ℚ) := Nat.cast_nonneg _; push_cast; linarith only [h]
+    exact nonnegN0Point6416 (j0h1Point B kd) (pt_665 B kd)
   | nonnegExc =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_668]
-    have h : (0 : ℚ) ≤ (J0Ledger.exceptionalCount d.D : ℚ) := Nat.cast_nonneg _; push_cast; linarith only [h]
+    exact nonnegExcPoint6416 (j0h1Point B kd) (pt_668 B kd)
   | nonnegExtBigLead =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_127]
-    have h : (0 : ℚ) ≤ ((exteriorBigTotals data).leading : ℚ) := by exact_mod_cast (exterior_big_budgets data B.base.inputs).2.1
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_127]
+      have h : (0 : ℚ) ≤ ((exteriorBigTotals data).leading : ℚ) := by exact_mod_cast (exterior_big_budgets data B.base.inputs).2.1
+      push_cast; linarith only [h]
   | nonnegOrigBigCount k =>
-    fin_cases k
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_304]
-      have h : (0 : ℚ) ≤ ((nodeBigTotals data 0).count : ℚ) := by exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 0).1
-      push_cast; linarith only [h]
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_484]
-      have h : (0 : ℚ) ≤ ((nodeBigTotals data 1).count : ℚ) := by exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 1).1
-      push_cast; linarith only [h]
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_660]
-      have h : (0 : ℚ) ≤ ((nodeBigTotals data 2).count : ℚ) := by exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 2).1
-      push_cast; linarith only [h]
+    exact nonnegOrigBigCount6416 (j0h1Point B kd) (nodeBigTotals data)
+      (pt_304 B kd)
+      (pt_484 B kd)
+      (pt_660 B kd)
+      (fun i => (node_big_budgets data B.base.inputs B.base.cap i).1) k
   | extTauEq b sh =>
-    simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_1]
-    fin_cases b
-    · have h : (B.exteriorBucket .remainder sh).tau = (B.exteriorBucket .remainder sh).count := by simpa [bucketTotals] using (B.exterior_sizes .remainder sh).1
-      have hq : ((B.exteriorBucket .remainder sh).tau : ℚ) = (B.exteriorBucket .remainder sh).count := by exact_mod_cast h
-      simp only [bktOfFin3]; push_cast; linarith only [hq]
-    · have h : (B.exteriorBucket .highPole sh).tau = (B.exteriorBucket .highPole sh).count := by simpa [bucketTotals] using (B.exterior_sizes .highPole sh).1
-      have hq : ((B.exteriorBucket .highPole sh).tau : ℚ) = (B.exteriorBucket .highPole sh).count := by exact_mod_cast h
-      simp only [bktOfFin3]; push_cast; linarith only [hq]
-    · simp at hv
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_1]
+      fin_cases b
+      · have h : (B.exteriorBucket .remainder sh).tau = (B.exteriorBucket .remainder sh).count := by simpa [bucketTotals] using (B.exterior_sizes .remainder sh).1
+        have hq : ((B.exteriorBucket .remainder sh).tau : ℚ) = (B.exteriorBucket .remainder sh).count := by exact_mod_cast h
+        simp only [bktOfFin3]; push_cast; linarith only [hq]
+      · have h : (B.exteriorBucket .highPole sh).tau = (B.exteriorBucket .highPole sh).count := by simpa [bucketTotals] using (B.exterior_sizes .highPole sh).1
+        have hq : ((B.exteriorBucket .highPole sh).tau : ℚ) = (B.exteriorBucket .highPole sh).count := by exact_mod_cast h
+        simp only [bktOfFin3]; push_cast; linarith only [hq]
+      · simp at hv
   | extTauLo sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_1]
-    have hs : 2 * (B.exteriorBucket .largeOrder sh).count ≤ (B.exteriorBucket .largeOrder sh).tau := by
-      simpa [bucketTotals] using B.exterior_sizes .largeOrder sh
-    have hq : 2 * ((B.exteriorBucket .largeOrder sh).count : ℚ) ≤ (B.exteriorBucket .largeOrder sh).tau := by exact_mod_cast hs
-    simp only [bktOfFin3_2]; push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_1]
+      have hs : 2 * (B.exteriorBucket .largeOrder sh).count ≤ (B.exteriorBucket .largeOrder sh).tau := by
+        simpa [bucketTotals] using B.exterior_sizes .largeOrder sh
+      have hq : 2 * ((B.exteriorBucket .largeOrder sh).count : ℚ) ≤ (B.exteriorBucket .largeOrder sh).tau := by exact_mod_cast hs
+      simp only [bktOfFin3_2]; push_cast; linarith only [hq]
   | extRemBox sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_1, extBktField_2, extBktField_3]
-    have hs : 19 * (B.exteriorBucket .remainder sh).count ≤ (B.exteriorBucket .remainder sh).leading + (B.exteriorBucket .remainder sh).middle := by
-      simpa [bucketTotals] using (B.exterior_sizes .remainder sh).2
-    have hq : 19 * ((B.exteriorBucket .remainder sh).count : ℚ) ≤ (B.exteriorBucket .remainder sh).leading + (B.exteriorBucket .remainder sh).middle := by exact_mod_cast hs
-    simp only [bktOfFin3_0]; push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_1, extBktField_2, extBktField_3]
+      have hs : 19 * (B.exteriorBucket .remainder sh).count ≤ (B.exteriorBucket .remainder sh).leading + (B.exteriorBucket .remainder sh).middle := by
+        simpa [bucketTotals] using (B.exterior_sizes .remainder sh).2
+      have hq : 19 * ((B.exteriorBucket .remainder sh).count : ℚ) ≤ (B.exteriorBucket .remainder sh).leading + (B.exteriorBucket .remainder sh).middle := by exact_mod_cast hs
+      simp only [bktOfFin3_0]; push_cast; linarith only [hq]
   | extHpPole sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_1, extBktField_5]
-    have hs : 5 * (B.exteriorBucket .highPole sh).count ≤ (B.exteriorBucket .highPole sh).ROrder := by
-      simpa [bucketTotals] using (B.exterior_sizes .highPole sh).2
-    have hq : 5 * ((B.exteriorBucket .highPole sh).count : ℚ) ≤ (B.exteriorBucket .highPole sh).ROrder := by exact_mod_cast hs
-    simp only [bktOfFin3_1]; push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_1, extBktField_5]
+      have hs : 5 * (B.exteriorBucket .highPole sh).count ≤ (B.exteriorBucket .highPole sh).ROrder := by
+        simpa [bucketTotals] using (B.exterior_sizes .highPole sh).2
+      have hq : 5 * ((B.exteriorBucket .highPole sh).count : ℚ) ≤ (B.exteriorBucket .highPole sh).ROrder := by exact_mod_cast hs
+      simp only [bktOfFin3_1]; push_cast; linarith only [hq]
   | extDet b sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_2, extBktField_5]
-    have hg : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).leading + 2 * (B.exteriorBucket (bktOfFin3 b) sh).ROrder := by
-      exact_mod_cast (B.exterior_geometry (bktOfFin3 b) sh).2.1
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_2, extBktField_5]
+      have hg : (0 : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).leading + 2 * (B.exteriorBucket (bktOfFin3 b) sh).ROrder := by
+        exact_mod_cast (B.exterior_geometry (bktOfFin3 b) sh).2.1
+      push_cast; linarith only [hg]
   | extPlane b sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_2, extBktField_4, extBktField_5]
-    have hg : ((B.exteriorBucket (bktOfFin3 b) sh).planePole : ℚ) ≤ 2 * (B.exteriorBucket (bktOfFin3 b) sh).leading + 4 * (B.exteriorBucket (bktOfFin3 b) sh).ROrder := by
-      exact_mod_cast (B.exterior_geometry (bktOfFin3 b) sh).2.2.1
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_2, extBktField_4, extBktField_5]
+      have hg : ((B.exteriorBucket (bktOfFin3 b) sh).planePole : ℚ) ≤ 2 * (B.exteriorBucket (bktOfFin3 b) sh).leading + 4 * (B.exteriorBucket (bktOfFin3 b) sh).ROrder := by
+        exact_mod_cast (B.exterior_geometry (bktOfFin3 b) sh).2.2.1
+      push_cast; linarith only [hg]
   | ext5m b sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_2, extBktField_3, extBktField_4]
-    have hg : 5 * ((B.exteriorBucket (bktOfFin3 b) sh).planePole : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).leading + (B.exteriorBucket (bktOfFin3 b) sh).middle + 8 * (B.exteriorBucket (bktOfFin3 b) sh).tau := by
-      exact_mod_cast (B.exterior_geometry (bktOfFin3 b) sh).2.2.2.1
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_2, extBktField_3, extBktField_4]
+      have hg : 5 * ((B.exteriorBucket (bktOfFin3 b) sh).planePole : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) sh).leading + (B.exteriorBucket (bktOfFin3 b) sh).middle + 8 * (B.exteriorBucket (bktOfFin3 b) sh).tau := by
+        exact_mod_cast (B.exterior_geometry (bktOfFin3 b) sh).2.2.2.1
+      push_cast; linarith only [hg]
   | extCls0 b =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_4, extBktField_5]
-    have hg : 2 * ((B.exteriorBucket (bktOfFin3 b) 0).tau : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) 0).planePole + (B.exteriorBucket (bktOfFin3 b) 0).ROrder := by
-      exact_mod_cast (B.exterior_geometry (bktOfFin3 b) 0).2.2.2.2
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_4, extBktField_5]
+      have hg : 2 * ((B.exteriorBucket (bktOfFin3 b) 0).tau : ℚ) ≤ (B.exteriorBucket (bktOfFin3 b) 0).planePole + (B.exteriorBucket (bktOfFin3 b) 0).ROrder := by
+        exact_mod_cast (B.exterior_geometry (bktOfFin3 b) 0).2.2.2.2
+      push_cast; linarith only [hg]
   | extCls1 b =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_2, extBktField_3, extBktField_4, extBktField_5]
-    have hg : 8 * ((B.exteriorBucket (bktOfFin3 b) 1).tau : ℚ) + (B.exteriorBucket (bktOfFin3 b) 1).middle ≤ 2 * (B.exteriorBucket (bktOfFin3 b) 1).planePole + 4 * (B.exteriorBucket (bktOfFin3 b) 1).ROrder + (B.exteriorBucket (bktOfFin3 b) 1).leading := by
-      exact_mod_cast (B.exterior_geometry (bktOfFin3 b) 1).2.2.2.2
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_2, extBktField_3, extBktField_4, extBktField_5]
+      have hg : 8 * ((B.exteriorBucket (bktOfFin3 b) 1).tau : ℚ) + (B.exteriorBucket (bktOfFin3 b) 1).middle ≤ 2 * (B.exteriorBucket (bktOfFin3 b) 1).planePole + 4 * (B.exteriorBucket (bktOfFin3 b) 1).ROrder + (B.exteriorBucket (bktOfFin3 b) 1).leading := by
+        exact_mod_cast (B.exterior_geometry (bktOfFin3 b) 1).2.2.2.2
+      push_cast; linarith only [hg]
   | extCls2 b =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_2, extBktField_5]
-    have hg : 8 * ((B.exteriorBucket (bktOfFin3 b) 2).tau : ℚ) ≤ 4 * (B.exteriorBucket (bktOfFin3 b) 2).ROrder + (B.exteriorBucket (bktOfFin3 b) 2).leading := by
-      exact_mod_cast (B.exterior_geometry (bktOfFin3 b) 2).2.2.2.2
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_extBkt, extBktField_0, extBktField_2, extBktField_5]
+      have hg : 8 * ((B.exteriorBucket (bktOfFin3 b) 2).tau : ℚ) ≤ 4 * (B.exteriorBucket (bktOfFin3 b) 2).ROrder + (B.exteriorBucket (bktOfFin3 b) 2).leading := by
+        exact_mod_cast (B.exterior_geometry (bktOfFin3 b) 2).2.2.2.2
+      push_cast; linarith only [hg]
   | origCntLeTau k b sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1]
-    have hg : ((B.originalBucket (bktOfFin3 b) k sh).count : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).tau := by
-      exact_mod_cast (B.original_geometry (bktOfFin3 b) k sh).1
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1]
+      have hg : ((B.originalBucket (bktOfFin3 b) k sh).count : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).tau := by
+        exact_mod_cast (B.original_geometry (bktOfFin3 b) k sh).1
+      push_cast; linarith only [hg]
   | origTauEq k b sh =>
-    simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1]
-    fin_cases b
-    · have h : (B.originalBucket .remainder k sh).tau = (B.originalBucket .remainder k sh).count := by simpa [bucketTotals] using (B.original_sizes .remainder k sh).1
-      have hq : ((B.originalBucket .remainder k sh).tau : ℚ) = (B.originalBucket .remainder k sh).count := by exact_mod_cast h
-      simp only [bktOfFin3]; push_cast; linarith only [hq]
-    · have h : (B.originalBucket .highPole k sh).tau = (B.originalBucket .highPole k sh).count := by simpa [bucketTotals] using (B.original_sizes .highPole k sh).1
-      have hq : ((B.originalBucket .highPole k sh).tau : ℚ) = (B.originalBucket .highPole k sh).count := by exact_mod_cast h
-      simp only [bktOfFin3]; push_cast; linarith only [hq]
-    · simp at hv
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1]
+      fin_cases b
+      · have h : (B.originalBucket .remainder k sh).tau = (B.originalBucket .remainder k sh).count := by simpa [bucketTotals] using (B.original_sizes .remainder k sh).1
+        have hq : ((B.originalBucket .remainder k sh).tau : ℚ) = (B.originalBucket .remainder k sh).count := by exact_mod_cast h
+        simp only [bktOfFin3]; push_cast; linarith only [hq]
+      · have h : (B.originalBucket .highPole k sh).tau = (B.originalBucket .highPole k sh).count := by simpa [bucketTotals] using (B.original_sizes .highPole k sh).1
+        have hq : ((B.originalBucket .highPole k sh).tau : ℚ) = (B.originalBucket .highPole k sh).count := by exact_mod_cast h
+        simp only [bktOfFin3]; push_cast; linarith only [hq]
+      · simp at hv
   | origTauLo k sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1]
-    have hs : 2 * (B.originalBucket .largeOrder k sh).count ≤ (B.originalBucket .largeOrder k sh).tau := by
-      simpa [bucketTotals] using B.original_sizes .largeOrder k sh
-    have hq : 2 * ((B.originalBucket .largeOrder k sh).count : ℚ) ≤ (B.originalBucket .largeOrder k sh).tau := by exact_mod_cast hs
-    simp only [bktOfFin3_2]; push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1]
+      have hs : 2 * (B.originalBucket .largeOrder k sh).count ≤ (B.originalBucket .largeOrder k sh).tau := by
+        simpa [bucketTotals] using B.original_sizes .largeOrder k sh
+      have hq : 2 * ((B.originalBucket .largeOrder k sh).count : ℚ) ≤ (B.originalBucket .largeOrder k sh).tau := by exact_mod_cast hs
+      simp only [bktOfFin3_2]; push_cast; linarith only [hq]
   | origRemBox k sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_3]
-    have hs : 19 * (B.originalBucket .remainder k sh).count ≤ (B.originalBucket .remainder k sh).leading + ((B.originalBucket .remainder k sh).middle - nodeShift k * (B.originalBucket .remainder k sh).count) := by
-      simpa [bucketTotals] using (B.original_sizes .remainder k sh).2
-    have hq : (19 + (nodeShift k : ℚ)) * (B.originalBucket .remainder k sh).count ≤ (B.originalBucket .remainder k sh).leading + (B.originalBucket .remainder k sh).middle := by
-      have : (19 + nodeShift k) * (B.originalBucket .remainder k sh).count ≤ (B.originalBucket .remainder k sh).leading + (B.originalBucket .remainder k sh).middle := by linarith only [hs]
-      exact_mod_cast this
-    simp only [bktOfFin3_0]; push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_3]
+      have hs : 19 * (B.originalBucket .remainder k sh).count ≤ (B.originalBucket .remainder k sh).leading + ((B.originalBucket .remainder k sh).middle - nodeShift k * (B.originalBucket .remainder k sh).count) := by
+        simpa [bucketTotals] using (B.original_sizes .remainder k sh).2
+      have hq : (19 + (nodeShift k : ℚ)) * (B.originalBucket .remainder k sh).count ≤ (B.originalBucket .remainder k sh).leading + (B.originalBucket .remainder k sh).middle := by
+        have : (19 + nodeShift k) * (B.originalBucket .remainder k sh).count ≤ (B.originalBucket .remainder k sh).leading + (B.originalBucket .remainder k sh).middle := by linarith only [hs]
+        exact_mod_cast this
+      simp only [bktOfFin3_0]; push_cast; linarith only [hq]
   | origHpPole k sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_5]
-    have hs : 5 * (B.originalBucket .highPole k sh).count ≤ (B.originalBucket .highPole k sh).ROrder := by
-      simpa [bucketTotals] using (B.original_sizes .highPole k sh).2
-    have hq : 5 * ((B.originalBucket .highPole k sh).count : ℚ) ≤ (B.originalBucket .highPole k sh).ROrder := by exact_mod_cast hs
-    simp only [bktOfFin3_1]; push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_5]
+      have hs : 5 * (B.originalBucket .highPole k sh).count ≤ (B.originalBucket .highPole k sh).ROrder := by
+        simpa [bucketTotals] using (B.original_sizes .highPole k sh).2
+      have hq : 5 * ((B.originalBucket .highPole k sh).count : ℚ) ≤ (B.originalBucket .highPole k sh).ROrder := by exact_mod_cast hs
+      simp only [bktOfFin3_1]; push_cast; linarith only [hq]
   | origDet k b sh =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_5]
-    have hg : (-(nodeDetAllowance k : ℚ)) * (B.originalBucket (bktOfFin3 b) k sh).count ≤ (B.originalBucket (bktOfFin3 b) k sh).leading + 2 * (B.originalBucket (bktOfFin3 b) k sh).ROrder := by
-      exact_mod_cast (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.1
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_5]
+      have hg : (-(nodeDetAllowance k : ℚ)) * (B.originalBucket (bktOfFin3 b) k sh).count ≤ (B.originalBucket (bktOfFin3 b) k sh).leading + 2 * (B.originalBucket (bktOfFin3 b) k sh).ROrder := by
+        exact_mod_cast (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.1
+      push_cast; linarith only [hg]
   | origPlane k b sh =>
-    simp only [J0H1RowTag.valid, bne_iff_ne] at hv
-    have hne : sh ≠ 0 := fun h0 => hv (by rw [h0]; rfl)
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_4, origBktField_5]
-    have hg : ((B.originalBucket (bktOfFin3 b) k sh).planePole : ℚ) ≤ 2 * (B.originalBucket (bktOfFin3 b) k sh).leading + 4 * (B.originalBucket (bktOfFin3 b) k sh).ROrder + (2 - (nodeContact k : ℚ)) * (B.originalBucket (bktOfFin3 b) k sh).count := by
-      exact_mod_cast ((B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.2 hne).1
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, bne_iff_ne] at hv
+      have hne : sh ≠ 0 := fun h0 => hv (by rw [h0]; rfl)
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_4, origBktField_5]
+      have hg : ((B.originalBucket (bktOfFin3 b) k sh).planePole : ℚ) ≤ 2 * (B.originalBucket (bktOfFin3 b) k sh).leading + 4 * (B.originalBucket (bktOfFin3 b) k sh).ROrder + (2 - (nodeContact k : ℚ)) * (B.originalBucket (bktOfFin3 b) k sh).count := by
+        exact_mod_cast ((B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.2 hne).1
+      push_cast; linarith only [hg]
   | orig5m k b sh =>
-    simp only [J0H1RowTag.valid, bne_iff_ne] at hv
-    have hne : sh ≠ 0 := fun h0 => hv (by rw [h0]; rfl)
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1, origBktField_2, origBktField_3, origBktField_4]
-    have hg : 5 * ((B.originalBucket (bktOfFin3 b) k sh).planePole : ℚ) + ((nodeWronskian k : ℚ) + 1 + nodeShift k) * (B.originalBucket (bktOfFin3 b) k sh).count ≤ (B.originalBucket (bktOfFin3 b) k sh).leading + (B.originalBucket (bktOfFin3 b) k sh).middle + 8 * (B.originalBucket (bktOfFin3 b) k sh).tau := by
-      exact_mod_cast ((B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.2 hne).2
-    push_cast; linarith only [hg]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, bne_iff_ne] at hv
+      have hne : sh ≠ 0 := fun h0 => hv (by rw [h0]; rfl)
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1, origBktField_2, origBktField_3, origBktField_4]
+      have hg : 5 * ((B.originalBucket (bktOfFin3 b) k sh).planePole : ℚ) + ((nodeWronskian k : ℚ) + 1 + nodeShift k) * (B.originalBucket (bktOfFin3 b) k sh).count ≤ (B.originalBucket (bktOfFin3 b) k sh).leading + (B.originalBucket (bktOfFin3 b) k sh).middle + 8 * (B.originalBucket (bktOfFin3 b) k sh).tau := by
+        exact_mod_cast ((B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.2 hne).2
+      push_cast; linarith only [hg]
   | origCapLeA k b sh =>
-    simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1, origBktField_2, origBktField_5]
-    have hg := (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.1
-    have hA : nodeContact k * (B.originalBucket (bktOfFin3 b) k sh).count ≤ (B.originalBucket (bktOfFin3 b) k sh).leading + 4 * (B.originalBucket (bktOfFin3 b) k sh).count + 4 * (B.originalBucket (bktOfFin3 b) k sh).ROrder - 8 * (B.originalBucket (bktOfFin3 b) k sh).tau := by
-      rcases hv with h0 | h3
-      · have : sh = 0 := Fin.ext h0; subst this; exact hg.2
-      · have : sh = 3 := Fin.ext h3; subst this; exact hg.2.1
-    have hq : ((nodeContact k : ℚ) - 4) * (B.originalBucket (bktOfFin3 b) k sh).count + 8 * (B.originalBucket (bktOfFin3 b) k sh).tau - (B.originalBucket (bktOfFin3 b) k sh).leading - 4 * (B.originalBucket (bktOfFin3 b) k sh).ROrder ≤ 0 := by
-      have : (nodeContact k - 4) * (B.originalBucket (bktOfFin3 b) k sh).count + 8 * (B.originalBucket (bktOfFin3 b) k sh).tau - (B.originalBucket (bktOfFin3 b) k sh).leading - 4 * (B.originalBucket (bktOfFin3 b) k sh).ROrder ≤ 0 := by linarith only [hA]
-      exact_mod_cast this
-    push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1, origBktField_2, origBktField_5]
+      have hg := (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.1
+      have hA : nodeContact k * (B.originalBucket (bktOfFin3 b) k sh).count ≤ (B.originalBucket (bktOfFin3 b) k sh).leading + 4 * (B.originalBucket (bktOfFin3 b) k sh).count + 4 * (B.originalBucket (bktOfFin3 b) k sh).ROrder - 8 * (B.originalBucket (bktOfFin3 b) k sh).tau := by
+        rcases hv with h0 | h3
+        · have : sh = 0 := Fin.ext h0; subst this; exact hg.2
+        · have : sh = 3 := Fin.ext h3; subst this; exact hg.2.1
+      have hq : ((nodeContact k : ℚ) - 4) * (B.originalBucket (bktOfFin3 b) k sh).count + 8 * (B.originalBucket (bktOfFin3 b) k sh).tau - (B.originalBucket (bktOfFin3 b) k sh).leading - 4 * (B.originalBucket (bktOfFin3 b) k sh).ROrder ≤ 0 := by
+        have : (nodeContact k - 4) * (B.originalBucket (bktOfFin3 b) k sh).count + 8 * (B.originalBucket (bktOfFin3 b) k sh).tau - (B.originalBucket (bktOfFin3 b) k sh).leading - 4 * (B.originalBucket (bktOfFin3 b) k sh).ROrder ≤ 0 := by linarith only [hA]
+        exact_mod_cast this
+      push_cast; linarith only [hq]
   | orig2uLeMr k b sh =>
-    simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_1, origBktField_4, origBktField_5]
-    have hg := (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.1
-    have hU : 2 * (B.originalBucket (bktOfFin3 b) k sh).tau ≤ (B.originalBucket (bktOfFin3 b) k sh).planePole + (B.originalBucket (bktOfFin3 b) k sh).ROrder := by
-      rcases hv with h1 | h2
-      · have : sh = 1 := Fin.ext h1; subst this; exact hg.1
-      · have : sh = 2 := Fin.ext h2; subst this; exact hg.1
-    have hq : 2 * ((B.originalBucket (bktOfFin3 b) k sh).tau : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).planePole + (B.originalBucket (bktOfFin3 b) k sh).ROrder := by exact_mod_cast hU
-    push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_1, origBktField_4, origBktField_5]
+      have hg := (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.1
+      have hU : 2 * (B.originalBucket (bktOfFin3 b) k sh).tau ≤ (B.originalBucket (bktOfFin3 b) k sh).planePole + (B.originalBucket (bktOfFin3 b) k sh).ROrder := by
+        rcases hv with h1 | h2
+        · have : sh = 1 := Fin.ext h1; subst this; exact hg.1
+        · have : sh = 2 := Fin.ext h2; subst this; exact hg.1
+      have hq : 2 * ((B.originalBucket (bktOfFin3 b) k sh).tau : ℚ) ≤ (B.originalBucket (bktOfFin3 b) k sh).planePole + (B.originalBucket (bktOfFin3 b) k sh).ROrder := by exact_mod_cast hU
+      push_cast; linarith only [hq]
   | origCapLeB k b sh =>
-    simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_3, origBktField_4]
-    have hg := (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.1
-    have hB : nodeContact k * (B.originalBucket (bktOfFin3 b) k sh).count ≤ (B.originalBucket (bktOfFin3 b) k sh).count + ((B.originalBucket (bktOfFin3 b) k sh).middle - nodeShift k * (B.originalBucket (bktOfFin3 b) k sh).count) - 2 * (B.originalBucket (bktOfFin3 b) k sh).planePole := by
-      rcases hv with (h1 | h3) | h5
-      · have : sh = 1 := Fin.ext h1; subst this; exact hg.2.2
-      · have : sh = 3 := Fin.ext h3; subst this; exact hg.2.2
-      · have : sh = 5 := Fin.ext h5; subst this; exact hg.2.2
-    have hq : ((nodeContact k : ℚ) - 1 + nodeShift k) * (B.originalBucket (bktOfFin3 b) k sh).count - (B.originalBucket (bktOfFin3 b) k sh).middle + 2 * (B.originalBucket (bktOfFin3 b) k sh).planePole ≤ 0 := by
-      have : (nodeContact k - 1 + nodeShift k) * (B.originalBucket (bktOfFin3 b) k sh).count - (B.originalBucket (bktOfFin3 b) k sh).middle + 2 * (B.originalBucket (bktOfFin3 b) k sh).planePole ≤ 0 := by linarith only [hB]
-      exact_mod_cast this
-    push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_3, origBktField_4]
+      have hg := (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.1
+      have hB : nodeContact k * (B.originalBucket (bktOfFin3 b) k sh).count ≤ (B.originalBucket (bktOfFin3 b) k sh).count + ((B.originalBucket (bktOfFin3 b) k sh).middle - nodeShift k * (B.originalBucket (bktOfFin3 b) k sh).count) - 2 * (B.originalBucket (bktOfFin3 b) k sh).planePole := by
+        rcases hv with (h1 | h3) | h5
+        · have : sh = 1 := Fin.ext h1; subst this; exact hg.2.2
+        · have : sh = 3 := Fin.ext h3; subst this; exact hg.2.2
+        · have : sh = 5 := Fin.ext h5; subst this; exact hg.2.2
+      have hq : ((nodeContact k : ℚ) - 1 + nodeShift k) * (B.originalBucket (bktOfFin3 b) k sh).count - (B.originalBucket (bktOfFin3 b) k sh).middle + 2 * (B.originalBucket (bktOfFin3 b) k sh).planePole ≤ 0 := by
+        have : (nodeContact k - 1 + nodeShift k) * (B.originalBucket (bktOfFin3 b) k sh).count - (B.originalBucket (bktOfFin3 b) k sh).middle + 2 * (B.originalBucket (bktOfFin3 b) k sh).planePole ≤ 0 := by linarith only [hB]
+        exact_mod_cast this
+      push_cast; linarith only [hq]
   | origBEqA4m k b =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_3, origBktField_4]
-    have hE := ((B.original_geometry (bktOfFin3 b) k 2).2.2.2.2.2.2.2.1).2
-    have hq : ((1 - nodeShift k) * (B.originalBucket (bktOfFin3 b) k 2).count - (B.originalBucket (bktOfFin3 b) k 2).leading + (B.originalBucket (bktOfFin3 b) k 2).middle + 2 * (B.originalBucket (bktOfFin3 b) k 2).planePole : ℤ) = 0 := by
-      linarith only [hE]
-    have hq' : (((1 - (nodeShift k : ℚ)) * (B.originalBucket (bktOfFin3 b) k 2).count - (B.originalBucket (bktOfFin3 b) k 2).leading + (B.originalBucket (bktOfFin3 b) k 2).middle + 2 * (B.originalBucket (bktOfFin3 b) k 2).planePole)) = 0 := by exact_mod_cast hq
-    push_cast; linarith only [hq']
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_3, origBktField_4]
+      have hE := ((B.original_geometry (bktOfFin3 b) k 2).2.2.2.2.2.2.2.1).2
+      have hq : ((1 - nodeShift k) * (B.originalBucket (bktOfFin3 b) k 2).count - (B.originalBucket (bktOfFin3 b) k 2).leading + (B.originalBucket (bktOfFin3 b) k 2).middle + 2 * (B.originalBucket (bktOfFin3 b) k 2).planePole : ℤ) = 0 := by
+        linarith only [hE]
+      have hq' : (((1 - (nodeShift k : ℚ)) * (B.originalBucket (bktOfFin3 b) k 2).count - (B.originalBucket (bktOfFin3 b) k 2).leading + (B.originalBucket (bktOfFin3 b) k 2).middle + 2 * (B.originalBucket (bktOfFin3 b) k 2).planePole)) = 0 := by exact_mod_cast hq
+      push_cast; linarith only [hq']
   | origBEqA k b =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1, origBktField_2, origBktField_3, origBktField_4, origBktField_5]
-    have hE := ((B.original_geometry (bktOfFin3 b) k 4).2.2.2.2.2.2.2.1).2
-    have hq : ((-3 - nodeShift k) * (B.originalBucket (bktOfFin3 b) k 4).count + 8 * (B.originalBucket (bktOfFin3 b) k 4).tau - (B.originalBucket (bktOfFin3 b) k 4).leading + (B.originalBucket (bktOfFin3 b) k 4).middle - 2 * (B.originalBucket (bktOfFin3 b) k 4).planePole - 4 * (B.originalBucket (bktOfFin3 b) k 4).ROrder : ℤ) = 0 := by
-      linarith only [hE]
-    have hq' : (((-3 - (nodeShift k : ℚ)) * (B.originalBucket (bktOfFin3 b) k 4).count + 8 * (B.originalBucket (bktOfFin3 b) k 4).tau - (B.originalBucket (bktOfFin3 b) k 4).leading + (B.originalBucket (bktOfFin3 b) k 4).middle - 2 * (B.originalBucket (bktOfFin3 b) k 4).planePole - 4 * (B.originalBucket (bktOfFin3 b) k 4).ROrder)) = 0 := by exact_mod_cast hq
-    push_cast; linarith only [hq']
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1, origBktField_2, origBktField_3, origBktField_4, origBktField_5]
+      have hE := ((B.original_geometry (bktOfFin3 b) k 4).2.2.2.2.2.2.2.1).2
+      have hq : ((-3 - nodeShift k) * (B.originalBucket (bktOfFin3 b) k 4).count + 8 * (B.originalBucket (bktOfFin3 b) k 4).tau - (B.originalBucket (bktOfFin3 b) k 4).leading + (B.originalBucket (bktOfFin3 b) k 4).middle - 2 * (B.originalBucket (bktOfFin3 b) k 4).planePole - 4 * (B.originalBucket (bktOfFin3 b) k 4).ROrder : ℤ) = 0 := by
+        linarith only [hE]
+      have hq' : (((-3 - (nodeShift k : ℚ)) * (B.originalBucket (bktOfFin3 b) k 4).count + 8 * (B.originalBucket (bktOfFin3 b) k 4).tau - (B.originalBucket (bktOfFin3 b) k 4).leading + (B.originalBucket (bktOfFin3 b) k 4).middle - 2 * (B.originalBucket (bktOfFin3 b) k 4).planePole - 4 * (B.originalBucket (bktOfFin3 b) k 4).ROrder)) = 0 := by exact_mod_cast hq
+      push_cast; linarith only [hq']
   | origCapLeC k b =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_5]
-    have hC := ((B.original_geometry (bktOfFin3 b) k 5).2.2.2.2.2.2.2.1).2.1
-    have hq : ((nodeContact k - 3) * (B.originalBucket (bktOfFin3 b) k 5).count - (B.originalBucket (bktOfFin3 b) k 5).leading - 4 * (B.originalBucket (bktOfFin3 b) k 5).ROrder : ℤ) ≤ 0 := by
-      linarith only [hC]
-    have hq' : (((nodeContact k : ℚ) - 3) * (B.originalBucket (bktOfFin3 b) k 5).count - (B.originalBucket (bktOfFin3 b) k 5).leading - 4 * (B.originalBucket (bktOfFin3 b) k 5).ROrder) ≤ 0 := by exact_mod_cast hq
-    push_cast; linarith only [hq']
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_2, origBktField_5]
+      have hC := ((B.original_geometry (bktOfFin3 b) k 5).2.2.2.2.2.2.2.1).2.1
+      have hq : ((nodeContact k - 3) * (B.originalBucket (bktOfFin3 b) k 5).count - (B.originalBucket (bktOfFin3 b) k 5).leading - 4 * (B.originalBucket (bktOfFin3 b) k 5).ROrder : ℤ) ≤ 0 := by
+        linarith only [hC]
+      have hq' : (((nodeContact k : ℚ) - 3) * (B.originalBucket (bktOfFin3 b) k 5).count - (B.originalBucket (bktOfFin3 b) k 5).leading - 4 * (B.originalBucket (bktOfFin3 b) k 5).ROrder) ≤ 0 := by exact_mod_cast hq
+      push_cast; linarith only [hq']
   | origMrnEq2u k b sh =>
-    simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1, origBktField_4, origBktField_5]
-    have hg := (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.1
-    have hE : (B.originalBucket (bktOfFin3 b) k sh).planePole + (B.originalBucket (bktOfFin3 b) k sh).ROrder + (B.originalBucket (bktOfFin3 b) k sh).count = 2 * (B.originalBucket (bktOfFin3 b) k sh).tau := by
-      rcases hv with h5 | h6
-      · have : sh = 5 := Fin.ext h5; subst this; exact hg.1
-      · have : sh = 6 := Fin.ext h6; subst this; exact hg.1
-    have hq : ((B.originalBucket (bktOfFin3 b) k sh).planePole : ℚ) + (B.originalBucket (bktOfFin3 b) k sh).ROrder + (B.originalBucket (bktOfFin3 b) k sh).count = 2 * (B.originalBucket (bktOfFin3 b) k sh).tau := by exact_mod_cast hE
-    push_cast; linarith only [hq]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.valid, Bool.or_eq_true, beq_iff_eq] at hv
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_origBkt, origBktField_0, origBktField_1, origBktField_4, origBktField_5]
+      have hg := (B.original_geometry (bktOfFin3 b) k sh).2.2.2.2.2.2.2.1
+      have hE : (B.originalBucket (bktOfFin3 b) k sh).planePole + (B.originalBucket (bktOfFin3 b) k sh).ROrder + (B.originalBucket (bktOfFin3 b) k sh).count = 2 * (B.originalBucket (bktOfFin3 b) k sh).tau := by
+        rcases hv with h5 | h6
+        · have : sh = 5 := Fin.ext h5; subst this; exact hg.1
+        · have : sh = 6 := Fin.ext h6; subst this; exact hg.1
+      have hq : ((B.originalBucket (bktOfFin3 b) k sh).planePole : ℚ) + (B.originalBucket (bktOfFin3 b) k sh).ROrder + (B.originalBucket (bktOfFin3 b) k sh).count = 2 * (B.originalBucket (bktOfFin3 b) k sh).tau := by exact_mod_cast hE
+      push_cast; linarith only [hq]
   | extBig13 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_129, pt_130]
-    have h : 13 * ((exteriorBigTotals data).count : ℚ) ≤ (exteriorBigTotals data).pole := by exact_mod_cast (exterior_big_budgets data B.base.inputs).2.2.2.2.1
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_129, pt_130]
+      have h : 13 * ((exteriorBigTotals data).count : ℚ) ≤ (exteriorBigTotals data).pole := by exact_mod_cast (exterior_big_budgets data B.base.inputs).2.2.2.2.1
+      push_cast; linarith only [h]
   | extBig20 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_127, pt_129, pt_130]
-    have h : 20 * ((exteriorBigTotals data).pole : ℚ) ≤ 7 * (exteriorBigTotals data).leading + 3 * (exteriorBigTotals data).count := by exact_mod_cast (exterior_big_budgets data B.base.inputs).2.2.2.2.2
-    push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_127, pt_129, pt_130]
+      have h : 20 * ((exteriorBigTotals data).pole : ℚ) ≤ 7 * (exteriorBigTotals data).leading + 3 * (exteriorBigTotals data).count := by exact_mod_cast (exterior_big_budgets data B.base.inputs).2.2.2.2.2
+      push_cast; linarith only [h]
   | origBig2 k =>
-    fin_cases k
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_304, pt_305, pt_307]
-      have h : 2 * ((nodeBigTotals data 0).pole : ℚ) ≤ (nodeBigTotals data 0).leading + nodeDetAllowance 0 * (nodeBigTotals data 0).count := by
-        exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 0).2.2.2.2.2.2
-      simp only [nodeDetAllowance] at h ⊢; push_cast at h ⊢; linarith only [h]
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_484, pt_485, pt_487]
-      have h : 2 * ((nodeBigTotals data 1).pole : ℚ) ≤ (nodeBigTotals data 1).leading + nodeDetAllowance 1 * (nodeBigTotals data 1).count := by
-        exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 1).2.2.2.2.2.2
-      simp only [nodeDetAllowance] at h ⊢; push_cast at h ⊢; linarith only [h]
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_660, pt_661, pt_663]
-      have h : 2 * ((nodeBigTotals data 2).pole : ℚ) ≤ (nodeBigTotals data 2).leading + nodeDetAllowance 2 * (nodeBigTotals data 2).count := by
-        exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 2).2.2.2.2.2.2
-      simp only [nodeDetAllowance] at h ⊢; push_cast at h ⊢; linarith only [h]
+    exact origBig26416 (j0h1Point B kd) (nodeBigTotals data)
+      (pt_304 B kd) (pt_305 B kd) (pt_307 B kd)
+      (pt_484 B kd) (pt_485 B kd) (pt_487 B kd)
+      (pt_660 B kd) (pt_661 B kd) (pt_663 B kd)
+      (fun i => (node_big_budgets data B.base.inputs B.base.cap i).2.2.2.2.2.2) k
   | origBig20 k =>
-    fin_cases k
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_304, pt_305, pt_307]
-      have h : 20 * ((nodeBigTotals data 0).pole : ℚ) ≤ 7 * (nodeBigTotals data 0).leading + nodeBigAllowance 0 * (nodeBigTotals data 0).count := by
-        exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 0).2.2.2.2.2.1
-      simp only [nodeBigAllowance] at h ⊢; push_cast at h ⊢; linarith only [h]
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_484, pt_485, pt_487]
-      have h : 20 * ((nodeBigTotals data 1).pole : ℚ) ≤ 7 * (nodeBigTotals data 1).leading + nodeBigAllowance 1 * (nodeBigTotals data 1).count := by
-        exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 1).2.2.2.2.2.1
-      simp only [nodeBigAllowance] at h ⊢; push_cast at h ⊢; linarith only [h]
-    · simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_660, pt_661, pt_663]
-      have h : 20 * ((nodeBigTotals data 2).pole : ℚ) ≤ 7 * (nodeBigTotals data 2).leading + nodeBigAllowance 2 * (nodeBigTotals data 2).count := by
-        exact_mod_cast (node_big_budgets data B.base.inputs B.base.cap 2).2.2.2.2.2.1
-      simp only [nodeBigAllowance] at h ⊢; push_cast at h ⊢; linarith only [h]
+    exact origBig206416 (j0h1Point B kd) (nodeBigTotals data)
+      (pt_304 B kd) (pt_305 B kd) (pt_307 B kd)
+      (pt_484 B kd) (pt_485 B kd) (pt_487 B kd)
+      (pt_660 B kd) (pt_661 B kd) (pt_663 B kd)
+      (fun i => (node_big_budgets data B.base.inputs B.base.cap i).2.2.2.2.2.1) k
   | sc112 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_0, pt_1, pt_2, pt_7, pt_11]
-    have h := (Int.cast_le (R := ℚ)).2 (positive_root_infinity_slack data B.base.inputs)
-    push_cast at h; push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_0, pt_1, pt_2, pt_7, pt_11]
+      have h := (Int.cast_le (R := ℚ)).2 (positive_root_infinity_slack data B.base.inputs)
+      push_cast at h; push_cast; linarith only [h]
   | sc113 =>
-    exact BetaKernel6410Models.row_tan10 hx0 (by rfl) (by rfl) (by rfl) ta
+    as_aux_lemma =>
+      exact BetaKernel6410Models.row_tan10 hx0 (by rfl) (by rfl) (by rfl) ta
   | sc124 =>
-    have hsat := (realizeB_at S kd (nativeWindow low)).2 bRow22 (by simp [bRows])
-    have h686 : x 686 = pointB S kd 10 := pt_table B kd 10
-    have h687 : x 687 = pointB S kd 11 := pt_table B kd 11
-    have h688 : x 688 = pointB S kd 12 := pt_table B kd 12
-    have h689 : x 689 = pointB S kd 13 := pt_table B kd 13
-    have h692 : x 692 = pointB S kd 16 := pt_table B kd 16
-    have h693 : x 693 = pointB S kd 17 := pt_table B kd 17
-    have h724 : x 724 = pointB S kd 48 := pt_table B kd 48
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil]
-    change (10485745 : ℚ) * x 0 + ((-2097152 : ℚ) * x 686 + ((-1048576 : ℚ) * x 687 +
-      ((1048576 : ℚ) * x 688 + ((10485760 : ℚ) * x 689 + ((8388608 : ℚ) * x 692 +
-      ((4194304 : ℚ) * x 693 + ((-4194304 : ℚ) * x 724 + 0))))))) ≤ 0
-    rw [hx0, h686, h687, h688, h689, h692, h693, h724]
-    norm_num [bRow22, RowSatLe, evalRow, BASE_DEN, N] at hsat
-    linarith only [hsat]
+    as_aux_lemma =>
+      have hsat := (realizeB_at S kd (nativeWindow low)).2 bRow22 (by simp [bRows])
+      have h686 : x 686 = pointB S kd 10 := pt_table B kd 10
+      have h687 : x 687 = pointB S kd 11 := pt_table B kd 11
+      have h688 : x 688 = pointB S kd 12 := pt_table B kd 12
+      have h689 : x 689 = pointB S kd 13 := pt_table B kd 13
+      have h692 : x 692 = pointB S kd 16 := pt_table B kd 16
+      have h693 : x 693 = pointB S kd 17 := pt_table B kd 17
+      have h724 : x 724 = pointB S kd 48 := pt_table B kd 48
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil]
+      change (10485745 : ℚ) * x 0 + ((-2097152 : ℚ) * x 686 + ((-1048576 : ℚ) * x 687 +
+        ((1048576 : ℚ) * x 688 + ((10485760 : ℚ) * x 689 + ((8388608 : ℚ) * x 692 +
+        ((4194304 : ℚ) * x 693 + ((-4194304 : ℚ) * x 724 + 0))))))) ≤ 0
+      rw [hx0, h686, h687, h688, h689, h692, h693, h724]
+      norm_num [bRow22, RowSatLe, evalRow, BASE_DEN, N] at hsat
+      linarith only [hsat]
   | sc127 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_0, pt_1, pt_3]
-    have h := j0_middle_slack d.D
-    unfold j0Weight; push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_0, pt_1, pt_3]
+      have h := j0_middle_slack d.D
+      unfold j0Weight; push_cast; linarith only [h]
   | sc129 =>
-    exact BetaKernel6410Models.row_al hx0 (by rfl) (by rfl) (by rfl) alphabet
+    as_aux_lemma =>
+      exact BetaKernel6410Models.row_al hx0 (by rfl) (by rfl) (by rfl) alphabet
   | sc225 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_4, pt_5, pt_13]
-    have h := large_root_excess_degree_budget B.level (by rw [B.j_eq]; omega : B.level.j ≤ 4)
-    rw [B.order_eq] at h; push_cast at h ⊢; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, pt_4, pt_5, pt_13]
+      have h := large_root_excess_degree_budget B.level (by rw [B.j_eq]; omega : B.level.j ≤ 4)
+      rw [B.order_eq] at h; push_cast at h ⊢; linarith only [h]
   | sc241 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_2, pt_3, pt_4, pt_5, pt_6]
-    have hInt : ((d.D.gj 2).natDegree : ℤ) + (d.D.gj 1).natDegree - 2097152 = 2 * betaFirstDegree data + data.source.natDegree :=
-      data.degree_coefficient_source B.base.inputs.middle
-    have h := congrArg (fun z : ℤ => (z : ℚ)) hInt
-    push_cast at h; push_cast; linarith only [h]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_2, pt_3, pt_4, pt_5, pt_6]
+      have hInt : ((d.D.gj 2).natDegree : ℤ) + (d.D.gj 1).natDegree - 2097152 = 2 * betaFirstDegree data + data.source.natDegree :=
+        data.degree_coefficient_source B.base.inputs.middle
+      have h := congrArg (fun z : ℤ => (z : ℚ)) hInt
+      push_cast at h; push_cast; linarith only [h]
   | sc242 =>
-    have h685 : x 685 = pointB S kd 9 := pt_table B kd 9
-    have h686 : x 686 = pointB S kd 10 := pt_table B kd 10
-    have h692 : x 692 = pointB S kd 16 := pt_table B kd 16
-    have h693 : x 693 = pointB S kd 17 := pt_table B kd 17
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
-    change (1048576 : ℚ) * x 0 + ((4 : ℚ) * x 4 + ((1 : ℚ) * x 6 + ((-5242880 : ℚ) * x 685 +
-      ((-2097152 : ℚ) * x 686 + ((-2097152 : ℚ) * x 692 + ((4194304 : ℚ) * x 693 + 0)))))) = 0
-    rw [hx0, h685, h686, h692, h693]
-    rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
-    rw [c9, c10, c16, c17]
-    have h := (j0_signed_degree_links data B.base.inputs p0 m21).1
-    simp only [x, pt_4, pt_6, show N = 2097152 by rfl, Nat.cast_ofNat, Nat.cast_mul] at h ⊢
-    linarith only [h]
+    as_aux_lemma =>
+      have h685 : x 685 = pointB S kd 9 := pt_table B kd 9
+      have h686 : x 686 = pointB S kd 10 := pt_table B kd 10
+      have h692 : x 692 = pointB S kd 16 := pt_table B kd 16
+      have h693 : x 693 = pointB S kd 17 := pt_table B kd 17
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
+      change (1048576 : ℚ) * x 0 + ((4 : ℚ) * x 4 + ((1 : ℚ) * x 6 + ((-5242880 : ℚ) * x 685 +
+        ((-2097152 : ℚ) * x 686 + ((-2097152 : ℚ) * x 692 + ((4194304 : ℚ) * x 693 + 0)))))) = 0
+      rw [hx0, h685, h686, h692, h693]
+      rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
+      rw [c9, c10, c16, c17]
+      have h := (j0_signed_degree_links data B.base.inputs p0 m21).1
+      simp only [x, pt_4, pt_6, show N = 2097152 by rfl, Nat.cast_ofNat, Nat.cast_mul] at h ⊢
+      linarith only [h]
   | sc243 =>
-    have h685 : x 685 = pointB S kd 9 := pt_table B kd 9
-    have h689 : x 689 = pointB S kd 13 := pt_table B kd 13
-    have h692 : x 692 = pointB S kd 16 := pt_table B kd 16
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
-    change (2097152 : ℚ) * x 0 + ((1 : ℚ) * x 2 + ((2 : ℚ) * x 11 + ((-1048576 : ℚ) * x 685 +
-      ((-2097152 : ℚ) * x 689 + ((-2097152 : ℚ) * x 692 + 0))))) = 0
-    rw [hx0, h685, h689, h692]
-    rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
-    rw [c9, c13, c16]
-    have h := (j0_signed_degree_links data B.base.inputs p0 m21).2
-    simp only [x, pt_2, pt_11, show N = 2097152 by rfl, Nat.cast_ofNat, Nat.cast_mul] at h ⊢
-    linarith only [h]
+    as_aux_lemma =>
+      have h685 : x 685 = pointB S kd 9 := pt_table B kd 9
+      have h689 : x 689 = pointB S kd 13 := pt_table B kd 13
+      have h692 : x 692 = pointB S kd 16 := pt_table B kd 16
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
+      change (2097152 : ℚ) * x 0 + ((1 : ℚ) * x 2 + ((2 : ℚ) * x 11 + ((-1048576 : ℚ) * x 685 +
+        ((-2097152 : ℚ) * x 689 + ((-2097152 : ℚ) * x 692 + 0))))) = 0
+      rw [hx0, h685, h689, h692]
+      rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
+      rw [c9, c13, c16]
+      have h := (j0_signed_degree_links data B.base.inputs p0 m21).2
+      simp only [x, pt_2, pt_11, show N = 2097152 by rfl, Nat.cast_ofNat, Nat.cast_mul] at h ⊢
+      linarith only [h]
   | sc265 =>
-    have h687 : x 687 = pointB S kd 11 := pt_table B kd 11
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
-    change (1 : ℚ) * x 2 + ((-2097152 : ℚ) * x 687 + 0) = 0
-    rw [h687]
-    rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
-    rw [c11]; simp only [x, pt_2, show N = 2097152 by rfl, Nat.cast_ofNat]; ring
+    as_aux_lemma =>
+      have h687 : x 687 = pointB S kd 11 := pt_table B kd 11
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
+      change (1 : ℚ) * x 2 + ((-2097152 : ℚ) * x 687 + 0) = 0
+      rw [h687]
+      rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
+      rw [c11]; simp only [x, pt_2, show N = 2097152 by rfl, Nat.cast_ofNat]; ring
   | sc267 =>
-    have h688 : x 688 = pointB S kd 12 := pt_table B kd 12
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
-    change (2097152 : ℚ) * x 0 + ((1 : ℚ) * x 3 + ((-2097152 : ℚ) * x 688 + 0)) = 0
-    rw [hx0, h688]
-    rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
-    rw [c12]; simp only [x, pt_3, show N = 2097152 by rfl, Nat.cast_ofNat]; ring
+    as_aux_lemma =>
+      have h688 : x 688 = pointB S kd 12 := pt_table B kd 12
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
+      change (2097152 : ℚ) * x 0 + ((1 : ℚ) * x 3 + ((-2097152 : ℚ) * x 688 + 0)) = 0
+      rw [hx0, h688]
+      rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
+      rw [c12]; simp only [x, pt_3, show N = 2097152 by rfl, Nat.cast_ofNat]; ring
   | sc268 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_10, pt_665, pt_671]
-    push_cast; ring
+    exact splitScalar6416 (j0h1Point B kd) (pt_10 B kd) (pt_665 B kd) (pt_671 B kd)
   | sc298 =>
-    have h724 : x 724 = pointB S kd 48 := pt_table B kd 48
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
-    change (1 : ℚ) * x 669 + ((-1048575 : ℚ) * x 724 + 0) = 0
-    rw [h724]
-    rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
-    rw [c48]; simp only [x, pt_669, show wY = 1048575 by rfl, Nat.cast_ofNat]; ring
+    as_aux_lemma =>
+      have h724 : x 724 = pointB S kd 48 := pt_table B kd 48
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil]
+      change (1 : ℚ) * x 669 + ((-1048575 : ℚ) * x 724 + 0) = 0
+      rw [h724]
+      rcases coordinatesB S kd with ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c48⟩
+      rw [c48]; simp only [x, pt_669, show wY = 1048575 by rfl, Nat.cast_ofNat]; ring
   | sc299 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_0, pt_1, pt_669, j0Weight]
-    push_cast; ring
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, eval_cons, eval_nil, pt_0, pt_1, pt_669, j0Weight]
+      push_cast; ring
   | sc647 =>
-    have tax := j0_native_tax d low geom S p0 B.base.inputs.middle
-    exact BetaKernel6410Models.row_bm hq hx0 (by rfl) (by rfl) (by rfl)
-      (by rfl) (by rfl) (by rfl)
-      (BetaKernel6410Models.j0Weight_nonneg d.D) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) ta al
-      (BetaKernel6410Models.deriv_int d low deriv) tax (Int.ofNat_le.mpr sub) unpaid
+    as_aux_lemma =>
+      have tax := j0_native_tax d low geom S p0 B.base.inputs.middle
+      exact BetaKernel6410Models.row_bm hq hx0 (by rfl) (by rfl) (by rfl)
+        (by rfl) (by rfl) (by rfl)
+        (BetaKernel6410Models.j0Weight_nonneg d.D) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+        (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) ta al
+        (BetaKernel6410Models.deriv_int d low deriv) tax (Int.ofNat_le.mpr sub) unpaid
   | scTaxCap =>
-    have taxT := BetaKernel6410Models.j0_native_tax_tight d low geom S p0 B.base.inputs.middle
-    exact BetaKernel6410Models.row_taxCap_7x2_at hx0 (by rfl) (by rfl)
-      (by rfl) (by rfl) (by rfl) (by rfl)
-      (by rfl) (by rfl) taxT
-  | scBmA =>
-    have tax := j0_native_tax d low geom S p0 B.base.inputs.middle
-    exact BetaKernel6410Models.row_bm_A hq hx0 (by rfl) (by rfl) (by rfl)
-      (by rfl) (by rfl) (by rfl)
-      (BetaKernel6410Models.j0Weight_nonneg d.D) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) ta al
-      (BetaKernel6410Models.deriv_int d low deriv) tax (Int.ofNat_le.mpr sub) unpaidA
-  | scG2LeT =>
-    exact BetaKernel6410Models.row_le_int_rev (by rfl) (by rfl) (BetaKernel6410Models.g2_le_j0Weight d.D)
-  | scN3Cap =>
-    exact BetaKernel6410Models.row_n3_le_N3 hx0 (by rfl) (by omega)
+    as_aux_lemma =>
+      have taxT := BetaKernel6410Models.j0_native_tax_tight d low geom S p0 B.base.inputs.middle
+      exact BetaKernel6410Models.row_taxCap_7x2_at hx0 (by rfl) (by rfl)
+        (by rfl) (by rfl) (by rfl) (by rfl)
+        (by rfl) (by rfl) taxT
   | wide108 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide108Form, BetaKernel6410.eval_append]
-    have h1 : BetaKernel6410.eval (j0h1Point B kd) [(13, -1)] = -(largeRootExcess B.level : ℚ) := by
-      simp only [eval_cons, eval_nil, pt_13]; push_cast; ring
-    have h2 := eval_extBktLinear B kd 2 (-1) 1 0 0 0
-    have hflat : ∀ (l : List (Fin 3)) (g : Fin 3 → LinearForm),
-        BetaKernel6410.eval (j0h1Point B kd) (l.flatMap g) = (l.map fun i => BetaKernel6410.eval (j0h1Point B kd) (g i)).sum := by
-      intro l g; induction l with
-      | nil => simp [BetaKernel6410.eval]
-      | cons a t ih => rw [List.flatMap_cons, BetaKernel6410.eval_append, List.map_cons, List.sum_cons, ih]
-    have h3 : BetaKernel6410.eval (j0h1Point B kd)
-        ((List.finRange 3).flatMap fun k =>
-          (List.finRange 7).flatMap fun sh => [(origBktSlot k 2 sh 0, -1 - 0 * nodeShift k), (origBktSlot k 2 sh 1, 1), (origBktSlot k 2 sh 2, 0), (origBktSlot k 2 sh 3, 0), (origBktSlot k 2 sh 5, 0)]) =
-        ((∑ i ∈ positiveNodeGroup B.level .largeOrder, (-1 + 1 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i) : ℤ) : ℚ) := by
-      rw [hflat, ← Fin.sum_univ_def]; simp only [eval_origBktLinear, ← Int.cast_sum]
-      apply congrArg (fun z : ℤ => (z : ℚ))
-      rw [bktOfFin3_2]
-      exact sum_palette (fun i => nodeKindIndex (d.D.k i)) (fun _ i => -1 + 1 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i)
-    rw [h1, h2, h3]
-    unfold largeRootExcess
-    rw [B.order_eq]
-    have e1 : (∑ x ∈ positiveExteriorGroup B.level .largeOrder, (-1 + 1 * tauOrder data x + 0 * leadingOrder d.D x + 0 * middleExteriorOrder d.D x + 0 * ROrder data x)) =
-        ∑ x ∈ positiveExteriorGroup B.level .largeOrder, (tauOrder data x - 1) := Finset.sum_congr rfl fun _ _ => by ring
-    have e2 : (∑ i ∈ positiveNodeGroup B.level .largeOrder, (-1 + 1 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i)) =
-        ∑ i ∈ positiveNodeGroup B.level .largeOrder, (nodeTau data i - 1) := Finset.sum_congr rfl fun _ _ => by ring
-    rw [bktOfFin3_2, e1, e2]; push_cast; linarith
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide108Form, BetaKernel6410.eval_append]
+      have h1 : BetaKernel6410.eval (j0h1Point B kd) [(13, -1)] = -(largeRootExcess B.level : ℚ) := by
+        simp only [eval_cons, eval_nil, pt_13]; push_cast; ring
+      have h2 := eval_extBktLinear B kd 2 (-1) 1 0 0 0
+      have hflat : ∀ (l : List (Fin 3)) (g : Fin 3 → LinearForm),
+          BetaKernel6410.eval (j0h1Point B kd) (l.flatMap g) = (l.map fun i => BetaKernel6410.eval (j0h1Point B kd) (g i)).sum := by
+        intro l g; induction l with
+        | nil => simp [BetaKernel6410.eval]
+        | cons a t ih => rw [List.flatMap_cons, BetaKernel6410.eval_append, List.map_cons, List.sum_cons, ih]
+      have h3 : BetaKernel6410.eval (j0h1Point B kd)
+          ((List.finRange 3).flatMap fun k =>
+            (List.finRange 7).flatMap fun sh => [(origBktSlot k 2 sh 0, -1 - 0 * nodeShift k), (origBktSlot k 2 sh 1, 1), (origBktSlot k 2 sh 2, 0), (origBktSlot k 2 sh 3, 0), (origBktSlot k 2 sh 5, 0)]) =
+          ((∑ i ∈ positiveNodeGroup B.level .largeOrder, (-1 + 1 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i) : ℤ) : ℚ) := by
+        rw [hflat, ← Fin.sum_univ_def]; simp only [eval_origBktLinear, ← Int.cast_sum]
+        apply congrArg (fun z : ℤ => (z : ℚ))
+        rw [bktOfFin3_2]
+        exact sum_palette (fun i => nodeKindIndex (d.D.k i)) (fun _ i => -1 + 1 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i)
+      rw [h1, h2, h3]
+      unfold largeRootExcess
+      rw [B.order_eq]
+      have e1 : (∑ x ∈ positiveExteriorGroup B.level .largeOrder, (-1 + 1 * tauOrder data x + 0 * leadingOrder d.D x + 0 * middleExteriorOrder d.D x + 0 * ROrder data x)) =
+          ∑ x ∈ positiveExteriorGroup B.level .largeOrder, (tauOrder data x - 1) := Finset.sum_congr rfl fun _ _ => by ring
+      have e2 : (∑ i ∈ positiveNodeGroup B.level .largeOrder, (-1 + 1 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i)) =
+          ∑ i ∈ positiveNodeGroup B.level .largeOrder, (nodeTau data i - 1) := Finset.sum_congr rfl fun _ _ => by ring
+      rw [bktOfFin3_2, e1, e2]; push_cast; linarith
   | wide111 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide111Form, BetaKernel6410.eval_append,
-      eval_extFoldForm, eval_origFoldForm]
-    have h6 : BetaKernel6410.eval (j0h1Point B kd) [(6, -2)] = -2 * (betaFirstDegree data : ℚ) := by
-      simp only [eval_cons, eval_nil, pt_6]; norm_num
-    have hphi := (Int.cast_le (R := ℚ)).2 B.phi_fold_bound
-    have he1 : (fun x => (0 : ℤ) + 0 * tauOrder data x + 1 * leadingOrder d.D x + 1 * middleExteriorOrder d.D x + 0 * ROrder data x) =
-        fun x => leadingOrder d.D x + middleExteriorOrder d.D x := funext fun _ => by ring
-    have he2 : (fun i => (-1 : ℤ) + 0 * nodeTau data i + 1 * nodeLeading d.D i + 1 * nodeMiddle d.D i + 0 * nodeROrder data i) =
-        fun i => nodeLeading d.D i + nodeMiddle d.D i - 1 := funext fun _ => by ring
-    rw [h6, he1, he2]; push_cast at hphi; linarith only [hphi]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide111Form, BetaKernel6410.eval_append,
+        eval_extFoldForm, eval_origFoldForm]
+      have h6 : BetaKernel6410.eval (j0h1Point B kd) [(6, -2)] = -2 * (betaFirstDegree data : ℚ) := by
+        simp only [eval_cons, eval_nil, pt_6]; norm_num
+      have hphi := (Int.cast_le (R := ℚ)).2 B.phi_fold_bound
+      have he1 : (fun x => (0 : ℤ) + 0 * tauOrder data x + 1 * leadingOrder d.D x + 1 * middleExteriorOrder d.D x + 0 * ROrder data x) =
+          fun x => leadingOrder d.D x + middleExteriorOrder d.D x := funext fun _ => by ring
+      have he2 : (fun i => (-1 : ℤ) + 0 * nodeTau data i + 1 * nodeLeading d.D i + 1 * nodeMiddle d.D i + 0 * nodeROrder data i) =
+          fun i => nodeLeading d.D i + nodeMiddle d.D i - 1 := funext fun _ => by ring
+      rw [h6, he1, he2]; push_cast at hphi; linarith only [hphi]
   | wide125 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide125Form, BetaKernel6410.eval_append, eval_origCostForm]
-    have h665 : BetaKernel6410.eval (j0h1Point B kd) [(665, -1), (664, 1)] = -(d.D.n0 : ℚ) := by simp only [eval_cons, eval_nil, pt_665, pt_664]; push_cast; ring
-    have eq2 : ((Finset.univ : Finset I).filter fun i => nodeKindIndex (d.D.k i) = 2).card = d.D.n0 := by
-      unfold KerD45Data.n0; apply congrArg Finset.card; ext i
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]; unfold nodeKindIndex; split_ifs <;> omega
-    have hb := B.original_count_budget 2; rw [eq2] at hb
-    have hq := (Int.cast_le (R := ℚ)).2 hb
-    rw [h665]; push_cast at hq ⊢; linarith only [hq]
+    exact wide125_6416 (j0h1Point B kd) (pt_665 B kd) (pt_664 B kd)
+      ((orig_bound_6416 B kd 2).trans_eq (count0_6416 d.D))
   | wide126 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide126Form, BetaKernel6410.eval_append, eval_origCostForm]
-    have h10 : BetaKernel6410.eval (j0h1Point B kd) [(10, -1), (488, 1), (664, 1)] = -((d.D.n0 : ℚ) + d.D.n1) := by simp only [eval_cons, eval_nil, pt_10, pt_488, pt_664]; push_cast; ring
-    have eq1 : ((Finset.univ : Finset I).filter fun i => nodeKindIndex (d.D.k i) = 1).card = d.D.n1 := by
-      unfold KerD45Data.n1; apply congrArg Finset.card; ext i
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]; unfold nodeKindIndex; split_ifs <;> omega
-    have eq2 : ((Finset.univ : Finset I).filter fun i => nodeKindIndex (d.D.k i) = 2).card = d.D.n0 := by
-      unfold KerD45Data.n0; apply congrArg Finset.card; ext i
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]; unfold nodeKindIndex; split_ifs <;> omega
-    have hb1 := B.original_count_budget 1; rw [eq1] at hb1
-    have hb2 := B.original_count_budget 2; rw [eq2] at hb2
-    have hq1 := (Int.cast_le (R := ℚ)).2 hb1
-    have hq2 := (Int.cast_le (R := ℚ)).2 hb2
-    rw [h10]; push_cast at hq1 hq2 ⊢; linarith only [hq1, hq2]
+    exact wide126_6416 (j0h1Point B kd) (pt_10 B kd) (pt_664 B kd) (pt_488 B kd)
+      ((orig_bound_6416 B kd 1).trans_eq (count1_6416 d.D))
+      ((orig_bound_6416 B kd 2).trans_eq (count0_6416 d.D))
   | wide128 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide128Form, BetaKernel6410.eval_append,
-      eval_finRange, eval_origRootCountForm, pt_extPole]
-    have h45 : BetaKernel6410.eval (j0h1Point B kd) [(4, -8), (5, -1)] = -(data.source.natDegree : ℚ) := by
-      simp only [eval_cons, eval_nil, pt_4, pt_5]; push_cast; ring
-    have hb := (Int.cast_le (R := ℚ)).2 B.source_count_budget
-    rw [h45]; simp only [Fin.sum_univ_three] at hb; push_cast at hb ⊢; linarith only [hb]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide128Form, BetaKernel6410.eval_append,
+        eval_finRange, eval_origRootCountForm, pt_extPole]
+      have h45 : BetaKernel6410.eval (j0h1Point B kd) [(4, -8), (5, -1)] = -(data.source.natDegree : ℚ) := by
+        simp only [eval_cons, eval_nil, pt_4, pt_5]; push_cast; ring
+      have hb := (Int.cast_le (R := ℚ)).2 B.source_count_budget
+      rw [h45]; simp only [Fin.sum_univ_three] at hb; push_cast at hb ⊢; linarith only [hb]
   | wide240 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, wide240Form, BetaKernel6410.eval_append, eval_extFoldForm, eval_origFoldForm]
-    have h04 : BetaKernel6410.eval (j0h1Point B kd) [(0, -262144), (4, -1)] = -262144 - (data.e.natDegree : ℚ) := by
-      simp only [eval_cons, eval_nil, pt_0, pt_4]; push_cast; ring
-    have he1 : (fun x => (0 : ℤ) + 1 * tauOrder data x + 0 * leadingOrder d.D x + 0 * middleExteriorOrder d.D x + 0 * ROrder data x) = tauOrder data := funext fun _ => by ring
-    have he2 : (fun i => (0 : ℤ) + 1 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i) = nodeTau data := funext fun _ => by ring
-    have htau := congrArg (fun a : ℤ => (a : ℚ)) B.tau_fold_exact
-    have hd : (data.d.natDegree : ℚ) = 262144 + data.e.natDegree := by exact_mod_cast data.degree_d
-    rw [h04, he1, he2]; push_cast at htau; linarith only [htau, hd]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, wide240Form, BetaKernel6410.eval_append, eval_extFoldForm, eval_origFoldForm]
+      have h04 : BetaKernel6410.eval (j0h1Point B kd) [(0, -262144), (4, -1)] = -262144 - (data.e.natDegree : ℚ) := by
+        simp only [eval_cons, eval_nil, pt_0, pt_4]; push_cast; ring
+      have he1 : (fun x => (0 : ℤ) + 1 * tauOrder data x + 0 * leadingOrder d.D x + 0 * middleExteriorOrder d.D x + 0 * ROrder data x) = tauOrder data := funext fun _ => by ring
+      have he2 : (fun i => (0 : ℤ) + 1 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i) = nodeTau data := funext fun _ => by ring
+      have htau := congrArg (fun a : ℤ => (a : ℚ)) B.tau_fold_exact
+      have hd : (data.d.natDegree : ℚ) = 262144 + data.e.natDegree := by exact_mod_cast data.degree_d
+      rw [h04, he1, he2]; push_cast at htau; linarith only [htau, hd]
   | wide266 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, wide266Form, BetaKernel6410.eval_append, eval_scaleForm,
-      eval_extFoldForm, eval_origFoldForm, eval_poleLeadForm]
-    have h29 : BetaKernel6410.eval (j0h1Point B kd) [(2, 1), (9, -1), (488, -1), (664, -1)] = ((d.D.gj 2).natDegree : ℚ) - B.foldedLeadingResidual := by
-      simp only [eval_cons, eval_nil, pt_2, pt_9, pt_488, pt_664]; push_cast; ring
-    have he1 : (fun x => (0 : ℤ) + 0 * tauOrder data x + 1 * leadingOrder d.D x + 0 * middleExteriorOrder d.D x + 0 * ROrder data x) = leadingOrder d.D := funext fun _ => by ring
-    have he2 : (fun i => (0 : ℤ) + 0 * nodeTau data i + 1 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i) = nodeLeading d.D := funext fun _ => by ring
-    rw [h29, he1, he2]; unfold J0H1Ledger.foldedLeadingResidual; push_cast; ring
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, wide266Form, BetaKernel6410.eval_append, eval_scaleForm,
+        eval_extFoldForm, eval_origFoldForm, eval_poleLeadForm]
+      have h29 : BetaKernel6410.eval (j0h1Point B kd) [(2, 1), (9, -1), (488, -1), (664, -1)] = ((d.D.gj 2).natDegree : ℚ) - B.foldedLeadingResidual := by
+        simp only [eval_cons, eval_nil, pt_2, pt_9, pt_488, pt_664]; push_cast; ring
+      have he1 : (fun x => (0 : ℤ) + 0 * tauOrder data x + 1 * leadingOrder d.D x + 0 * middleExteriorOrder d.D x + 0 * ROrder data x) = leadingOrder d.D := funext fun _ => by ring
+      have he2 : (fun i => (0 : ℤ) + 0 * nodeTau data i + 1 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 0 * nodeROrder data i) = nodeLeading d.D := funext fun _ => by ring
+      rw [h29, he1, he2]; unfold J0H1Ledger.foldedLeadingResidual; push_cast; ring
   | wide269 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, wide269Form, BetaKernel6410.eval_append, eval_scaleForm,
-      eval_extFoldForm, eval_origFoldForm, eval_poleRForm]
-    have h118 : BetaKernel6410.eval (j0h1Point B kd) [(11, 1), (8, -1)] = (spatialDegree data.R : ℚ) - ((∑ z ∈ offRootZeros data, ROrder data z : ℤ) : ℚ) := by
-      simp only [eval_cons, eval_nil, pt_8, pt_11]; push_cast; ring
-    have he1 : (fun x => (0 : ℤ) + 0 * tauOrder data x + 0 * leadingOrder d.D x + 0 * middleExteriorOrder d.D x + 1 * ROrder data x) = ROrder data := funext fun _ => by ring
-    have he2 : (fun i => (0 : ℤ) + 0 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 1 * nodeROrder data i) = nodeROrder data := funext fun _ => by ring
-    have hR := congrArg (fun a : ℤ => (a : ℚ)) B.signed_R_fold
-    rw [h118, he1, he2]; push_cast at hR ⊢; linarith only [hR]
+    as_aux_lemma =>
+      simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, ↓reduceIte, wide269Form, BetaKernel6410.eval_append, eval_scaleForm,
+        eval_extFoldForm, eval_origFoldForm, eval_poleRForm]
+      have h118 : BetaKernel6410.eval (j0h1Point B kd) [(11, 1), (8, -1)] = (spatialDegree data.R : ℚ) - ((∑ z ∈ offRootZeros data, ROrder data z : ℤ) : ℚ) := by
+        simp only [eval_cons, eval_nil, pt_8, pt_11]; push_cast; ring
+      have he1 : (fun x => (0 : ℤ) + 0 * tauOrder data x + 0 * leadingOrder d.D x + 0 * middleExteriorOrder d.D x + 1 * ROrder data x) = ROrder data := funext fun _ => by ring
+      have he2 : (fun i => (0 : ℤ) + 0 * nodeTau data i + 0 * nodeLeading d.D i + 0 * nodeMiddle d.D i + 1 * nodeROrder data i) = nodeROrder data := funext fun _ => by ring
+      have hR := congrArg (fun a : ℤ => (a : ℚ)) B.signed_R_fold
+      rw [h118, he1, he2]; push_cast at hR ⊢; linarith only [hR]
   | wide645 =>
-    simp only [J0H1RowTag.row, BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, wide645Form, BetaKernel6410.eval_append, eval_finRange]
-    have h666 : BetaKernel6410.eval (j0h1Point B kd) [(666, 1), (8, -1)] = (d.D.n3 : ℚ) - ((∑ z ∈ offRootZeros data, ROrder data z : ℤ) : ℚ) := by
-      simp only [eval_cons, eval_nil, pt_8, pt_666]; push_cast; ring
-    have helig : (∑ i : Fin 24, (((if ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).leading ≤ 1 ∧ 0 < ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).order then (-1 : ℤ) else 0) : ℤ) : ℚ) * j0h1Point B kd (131 + i.val)) =
-        -(B.eligibleBoundedColumns : ℚ) := by
-      unfold J0H1Ledger.eligibleBoundedColumns
-      have hstep : ∀ i : Fin 24,
-          (((if ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).leading ≤ 1 ∧ 0 < ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).order then (-1 : ℤ) else 0) : ℤ) : ℚ) *
-            j0h1Point B kd (131 + i.val) =
-          -((if ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).leading ≤ 1 ∧ 0 < ((boundedOriginalPalette1 .H).get ⟨i.val, i.isLt⟩).order then ((B.boundedNode .H).tally ⟨i.val, i.isLt⟩ : ℤ) else 0 : ℤ) : ℚ) := by
-        intro i; rw [pt_nodeColH]; split_ifs <;> push_cast <;> ring
-      simp only [hstep, Finset.sum_neg_distrib, ← Int.cast_sum]; rfl
-    have hflat : ∀ (l : List (Fin 3)) (g : Fin 3 → LinearForm),
-        BetaKernel6410.eval (j0h1Point B kd) (l.flatMap g) = (l.map fun i => BetaKernel6410.eval (j0h1Point B kd) (g i)).sum := by
-      intro l g; induction l with
-      | nil => simp [BetaKernel6410.eval]
-      | cons a t ih => rw [List.flatMap_cons, BetaKernel6410.eval_append, List.map_cons, List.sum_cons, ih]
-    have hagg : BetaKernel6410.eval (j0h1Point B kd)
-        ((List.finRange 3).flatMap fun b => (List.finRange 7).map fun sh => (origBktSlot 0 b sh 0, -1)) =
-        -(B.highAggregateCount : ℚ) := by
-      rw [hflat, ← Fin.sum_univ_def]
-      have hb (b : Fin 3) : BetaKernel6410.eval (j0h1Point B kd)
-          ((List.finRange 7).map fun sh => (origBktSlot 0 b sh 0, (-1 : ℤ))) =
-          -((∑ c : Fin 7, (B.originalBucket (bktOfFin3 b) 0 c).count : ℤ) : ℚ) := by
-        rw [eval_finRange]
-        simp only [pt_origBkt, origBktField_0, Int.cast_neg, Int.cast_one, neg_mul, one_mul, Finset.sum_neg_distrib, Int.cast_sum]
-      simp only [hb, Fin.sum_univ_three, bktOfFin3_0, bktOfFin3_1, bktOfFin3_2, J0H1Ledger.highAggregateCount]; push_cast; ring
-    have hbud := (Int.cast_le (R := ℚ)).2 (B.eligible_high_budget low.orderCap (fun i _ => d.primitiveFibre i))
-    rw [h666, helig, hagg]; push_cast at hbud ⊢; linarith only [hbud]
+    exact bucket645_6416 (j0h1Point B kd) (B.boundedNode .H).tally
+      (fun b c => (B.originalBucket b 0 c).count) (pt_666 B kd) (pt_8 B kd)
+      (pt_nodeColH B kd) (fun b sh => pt_origBkt B kd 0 b sh 0)
+      (B.eligible_high_budget low.orderCap (fun i _ => d.primitiveFibre i))
 
 theorem j0h1_satisfies_all {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨ seed = 2)
     {f : B6402HardFactor.Model u₀ u₁ seed} {z : Fld} {P : Fld[X]} {Az : Finset I}
@@ -2490,11 +2670,9 @@ theorem j0h1_satisfies_all {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 �
     (geom : B6407SmallGateOrdinary.Geometry f) (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0H1Ledger data) (p0 : S.P0 = 0) (m21 : S.M21 ≠ 0)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (B6407NativePlace.nativeFiniteOneSites d.D).card) ≤ 43913)
-    (alphabet : (B6407NativePlace.nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 126769)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (B6407NativePlace.nativeFiniteOneSites d.D).card) ≤ 46760)
+    (alphabet : (B6407NativePlace.nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 134541)
     (unpaid : ¬B6412ThirdMarked.Long.AffinePass seed (j0Weight d.D) d.D.n0 d.D.n1 d.D.n3
-      (J0Ledger.exceptionalCount d.D) (J0Ledger.finiteOneCount d.D) (J0Ledger.taxDegree d.D))
-    (unpaidA : ¬B6414ThirdMarkedA.Long.AffinePass seed (j0Weight d.D) d.D.n0 d.D.n1 d.D.n3
       (J0Ledger.exceptionalCount d.D) (J0Ledger.finiteOneCount d.D) (J0Ledger.taxDegree d.D)) :
     BetaKernel6410.Satisfies BetaKernel6410.J0H1.rows (j0h1Point B (mkKerD45KData S p0 m21)) := by
   intro i hi
@@ -2506,6 +2684,6 @@ theorem j0h1_satisfies_all {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 �
   have hit : i < rowTags.size := hc.1 ▸ hi
   simp only [Array.getElem?_eq_getElem hit, Array.getElem?_eq_getElem hi, Bool.and_eq_true] at hall
   exact holds_of_sameSparseRow hall.2
-    (J0H1RowTag.holds hq d low geom deriv B p0 m21 tangent alphabet unpaid unpaidA rowTags[i] hall.1)
+    (J0H1RowTag.holds hq d low geom deriv B p0 m21 tangent alphabet unpaid rowTags[i] hall.1)
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes.J0H1

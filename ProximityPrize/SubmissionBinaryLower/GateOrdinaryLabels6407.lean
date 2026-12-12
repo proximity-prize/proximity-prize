@@ -27,7 +27,7 @@ def DeterminantGate {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop
   3*f.WF-8*wY+1<2*(∑ i : I,KerD45Data.detOrd (f.k i))
 
 def FourthGate {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
-  7*f.WF+2097152+8<8*(count f.k 2+count f.k 3)+23*wY
+  7*f.WF+2097152+8<8*(count f.k 2+count f.k 3)+23*wY + min (8*count f.k 3) (f.WF-5242874)
 
 theorem sum_by_k {I₀ : Type*} [DecidableEq I₀] (s : Finset I₀) (k : I₀→ℕ)
     (cap : ∀ i,k i≤3) (p : ℕ→ℕ) :

@@ -88,7 +88,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap : ℕ}
       exact Classical.choose_spec ((hS_mem z).mp hz)
     have hmatch : ∀ z ∈ S, ∀ i : Idx, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z * u₁ i :=
       fun z _ i => by simp only [Az, agr, mem_polynomialAgreementSet]
-    let W0 : ℕ := 20742777
+    let W0 : ℕ := 20741643
     obtain ⟨Q,hQ_ne,hQ_D,hQ_deg,hQ_wdeg,hQ_wYZ,van⟩ :=
       BinaryHeadroom.first_6410 BinaryIRSProfile.card_index
         BinaryIRSProfile.domain (linePow u₀ u₁ 1) (fun i => linePow_natDegree_le u₀ u₁ 1 i)
@@ -130,17 +130,17 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap : ℕ}
       have h1 : wdegBiDom wY G0 ≤ W0 := by simpa using wdegBiDom_le_of_wdeg_coeff hG0_wdeg 0
       have h2 := wdegBiDom_ge_natDegree_mul wY G0 hG0_ne
       have hle := h2.trans h1
-      have hW0 : W0 = 20742777 := by norm_num [W0, A]
+      have hW0 : W0 = 20741643 := by norm_num [W0, A]
       have hw : wY = 1048575 := rfl
       rw [hw] at hle; omega
-    have hG0_wYZ : wYZ 1 (Polynomial.C G0) ≤ 208 := by
+    have hG0_wYZ : wYZ 1 (Polynomial.C G0) ≤ 211 := by
       have h1 := wYZ_mul 1 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hf1p_ne uQ.ne_zero)
       rw [← mul_assoc, show Polynomial.C G0 * facs1.prod * (uQ : ContactPoly (Polynomial Fld)) = Q by
         rw [← hfacs0_eq, hQ_fac]] at h1; omega
     -- Bound `S0` (roots of `G0`): `≤ 10^12`!
     let S0 := S.filter fun z => triEval G0 z (P z) = 0
     have hS0_card : (S0.card : ℚ) ≤ (1000000000000 : ℚ) := by
-      have hark := B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 208 hG0_ne hG0_deg
+      have hark := B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 211 hG0_ne hG0_deg
         (fun j a => by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) S0 P Az
         (fun z hz => (hPspec z (Finset.mem_filter.mp hz).1).1)
         (fun z hz => (Finset.mem_filter.mp hz).2)
@@ -271,7 +271,7 @@ theorem line_and_list_budget {linearCap1 linearCap2 quadCap cubicCap listCap : �
 
 theorem wave3_line_and_list_budget :
     lineCap 3_700_000_000_000_000_000 7_400_000_000_000_000_000
-      1_500_000_000_000_000_000 5_000_000_000_000_000 + 15_000_000_000_000 ≤ 2^64 := by
+      10_000_000_000_000_000_000 5_000_000_000_000_000 + 15_000_000_000_000 ≤ 2^64 := by
   decide +kernel
 
 /-- Package the exact line-agreement bound and its combined budget with the

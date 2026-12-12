@@ -18,7 +18,11 @@ private theorem primary_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
       (primaryCoeff12 tag c).2.1*H+(primaryCoeff12 tag c).2.2*q := by
   cases tag <;> fin_cases c <;>
     norm_num [primaryDebt,primaryCoeff12,selectedPlan12,plan6412,Plan.base,classOrder,classPrimary,classMiss,
-      local_6088_3599.1, local_6088_3599.2, local_6089_3599.1, local_6089_3599.2, local_6090_3599.1, local_6090_3599.2, local_6090_3600.1, local_6090_3600.2, local_6388_3599.1, local_6388_3599.2, local_6390_3600.1, local_6390_3600.2, local_7467_3599.1, local_7467_3599.2, local_7468_3599.1, local_7468_3599.2, local_7470_3600.1, local_7470_3600.2] <;>
+      local_5998_3949.1, local_5998_3949.2, local_5999_3949.1, local_5999_3949.2,
+      local_6000_3949.1, local_6000_3949.2, local_6000_3950.1, local_6000_3950.2,
+      local_6198_3949.1, local_6198_3949.2, local_6200_3950.1, local_6200_3950.2,
+      local_7497_3949.1, local_7497_3949.2, local_7498_3949.1, local_7498_3949.2,
+      local_7500_3950.1, local_7500_3950.2] <;>
     push_cast <;> ring
 
 private theorem regular_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
@@ -28,9 +32,9 @@ private theorem regular_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
   · simp [regularDebt,regularUnits12,selectedPlan12,plan6412,Plan.base,classPrimary,classMiss]
   · simp [regularDebt,regularUnits12,selectedPlan12,plan6412,Plan.base,classPrimary,classMiss]
   · simp [regularDebt,regularUnits12,selectedPlan12,plan6412,Plan.base,classPrimary,classMiss]
-  · change (Fintype.card (B6402RegularSystem.Tests 7470 3600 1380 18070
-        (q*620000000+3600*H)):ℤ)=11191800*((q:ℤ)*620000000+3600*H+1)
-    rw [B6402RegularSystem.card_tests 7470 3600 1380 18070 _ (by decide) (by decide)]
+  · change (Fintype.card (B6402RegularSystem.Tests 7510 3950 1510 17850
+        (q*620000000+3950*H)):ℤ)=12517900*((q:ℤ)*620000000+3950*H+1)
+    rw [B6402RegularSystem.card_tests 7510 3950 1510 17850 _ (by decide) (by decide)]
     push_cast
     ring
   · simp [regularDebt,regularUnits12,selectedPlan12,plan6412,Plan.base,classPrimary,classMiss]
@@ -38,9 +42,9 @@ private theorem regular_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
   · simp [regularDebt,regularUnits12,selectedPlan12,plan6412,Plan.base,classPrimary,classMiss]
   · simp [regularDebt,regularUnits12,selectedPlan12,plan6412,Plan.base,classPrimary,classMiss]
   · simp [regularDebt,regularUnits12,selectedPlan12,plan6412,Plan.base,classPrimary,classMiss]
-  · change (Fintype.card (B6402RegularSystem.Tests 7470 3600 1380 18070
-        (q*620000000+3600*H)):ℤ)=11191800*((q:ℤ)*620000000+3600*H+1)
-    rw [B6402RegularSystem.card_tests 7470 3600 1380 18070 _ (by decide) (by decide)]
+  · change (Fintype.card (B6402RegularSystem.Tests 7510 3950 1510 17850
+        (q*620000000+3950*H)):ℤ)=12517900*((q:ℤ)*620000000+3950*H+1)
+    rw [B6402RegularSystem.card_tests 7510 3950 1510 17850 _ (by decide) (by decide)]
     push_cast
     ring
   · simp [regularDebt,regularUnits12,selectedPlan12,plan6412,Plan.base,classPrimary,classMiss]
@@ -56,11 +60,11 @@ private theorem tailBill_linear (s J T H depth d : ℕ) :
   intro i _
   ring
 
-private theorem tail_col_300 :
-    (∑ i ∈ Finset.range 300, ((((3600:ℕ):ℤ)+3*i+1)*((1:ℕ):ℤ))) = 1214850 := by decide +kernel
+private theorem tail_col_200 :
+    (∑ i ∈ Finset.range 350, ((((3950:ℕ):ℤ)+3*i+1)*((1:ℕ):ℤ))) = 1566075 := by decide +kernel
 
-private theorem tail_spec_300 :
-    (∑ i ∈ Finset.range 300, ((((3600:ℕ):ℤ)+3*i+1)*(((1:ℕ):ℤ)*i+((18070+3600:ℕ):ℤ)+5*i+1))) = 27457234350 := by decide +kernel
+private theorem tail_spec_200 :
+    (∑ i ∈ Finset.range 350, ((((3950:ℕ):ℤ)+3*i+1)*(((1:ℕ):ℤ)*i+((17850+3950:ℕ):ℤ)+5*i+1))) = 35845993575 := by decide +kernel
 
 private theorem tail_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
     tailDebt (selectedPlan12 tag) q H c=
@@ -70,16 +74,16 @@ private theorem tail_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
-  · change tailBill 3600 (18070+3600) (q*620000000) H 300 1 = 1214850*((q:ℤ)*620000000+1)+27457234350*H
-    rw [tailBill_linear, tail_col_300, tail_spec_300]
+  · change tailBill 3950 (17850+3950) (q*620000000) H 350 1 = 1566075*((q:ℤ)*620000000+1)+35845993575*H
+    rw [tailBill_linear, tail_col_200, tail_spec_200]
     push_cast; ring
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
-  · change tailBill 3600 (18070+3600) (q*620000000) H 300 1 = 1214850*((q:ℤ)*620000000+1)+27457234350*H
-    rw [tailBill_linear, tail_col_300, tail_spec_300]
+  · change tailBill 3950 (17850+3950) (q*620000000) H 350 1 = 1566075*((q:ℤ)*620000000+1)+35845993575*H
+    rw [tailBill_linear, tail_col_200, tail_spec_200]
     push_cast; ring
   · simp [tailDebt,tailColumns12,tailSpectral12,plan6412,tailBill]
 

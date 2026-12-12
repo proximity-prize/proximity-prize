@@ -204,7 +204,7 @@ private theorem gap_of_sum (k : I→ℕ) (T : Finset I) (W : ℕ) (cap : ∀ i,k
     omega
   rw [←hcg]
   have w : wY=1048575 := rfl
-  change 1481627≤T.card at many
+  change 1481546≤T.card at many
   have base : 6*wY≤2*W := by omega
   have load := Int.ofNat_le.mpr orders
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_sum,Nat.cast_sub base] at load
