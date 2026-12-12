@@ -864,10 +864,11 @@ theorem trueWeight_of_pow76_24k {R_row Q_24K : Row 4}
     (∀ m ∈ R_row.support, (R_row.coeff m).natDegree ≤ 56735368) ∧
     K1_13.TrueWeightLE R_row 544035498 := by
   have hx := natDegree_pow_dvd_row4 (by decide : 0 < 76) hQ0 hdvd hQdeg
-  have hdiv : cutoff24000 / 76 = 56735368 := by decide
-  rw [hdiv] at hx
-  refine ⟨hx, fun m hm => ?_⟩
-  have hmdeg : (R_row.coeff m).natDegree ≤ 56735368 := hx m hm
+  have hdiv : cutoff24000 / 76 ≤ 56735368 := by decide
+  have hx' : ∀ m ∈ R_row.support, (R_row.coeff m).natDegree ≤ 56735368 :=
+    fun m hm => (hx m hm).trans hdiv
+  refine ⟨hx', fun m hm => ?_⟩
+  have hmdeg : (R_row.coeff m).natDegree ≤ 56735368 := hx' m hm
   have hmsum : m.sum (fun _ a => a) ≤ 38 :=
     (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s.sum fun _ a => a) hm).trans hb38
   have hwt : m.sum (fun i a => (133671 - i.val) * a) ≤ 38 * 133671 := by

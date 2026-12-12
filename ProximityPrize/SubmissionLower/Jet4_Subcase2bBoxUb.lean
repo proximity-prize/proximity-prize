@@ -59,27 +59,8 @@ def sumPolyZ (lo hi : ℕ) (c3 c2 c1 c0 : ℤ) : ℤ :=
 def c4Nat (n : ℕ) : ℕ :=
   if n < 4 then 0 else n * (n - 1) * (n - 2) * (n - 3) / 24
 
-@[inline] private def minN (a b : ℕ) : ℕ :=
-  match Nat.ble a b with | true => a | false => b
-
-private theorem minN_eq (a b : ℕ) : minN a b = min a b := by
-  unfold minN
-  cases h : Nat.ble a b
-  · have hlt : b < a := by
-      have : ¬ (a ≤ b) := by rw [← Nat.ble_eq, h]; decide
-      omega
-    exact (min_eq_right (Nat.le_of_lt hlt)).symm
-  · exact (min_eq_left (by rw [← Nat.ble_eq]; exact h)).symm
-
-private def box4Reg2Nat (M3 D K s1 s2 : ℕ) : ℕ :=
-  (9 * (s1 * s1 + D * s2) + K * K * (s1 + D * (M3 + 1)) - 6 * K * (s2 + D * s1) + 7) / 8
-
-private def box4UbFastReg2 (B J T : ℕ) : ℕ :=
-  let M3 := minN T (minN B (J / 3))
-  let s1 := M3 * (M3 + 1) / 2
-  box4Reg2Nat M3 (2 * B + 2 - J) (J + 2) s1 (s1 * (2 * M3 + 1) / 3)
-
-private def box4UbSlow (B J T : ℕ) : ℕ :=
+/-- O(1) upper bound on `|{m : Fin 4 →₀ ℕ | m 0 + m 1 + m 2 + m 3 ≤ B ∧ m 1 + 2*m 2 + 3*m 3 ≤ J ∧ m 3 ≤ T}|`. -/
+def box4Ub (B J T : ℕ) : ℕ :=
   let M3 := min T (min B (J / 3))
   let split := (J - B + 1) / 2
   let reg1 :=
@@ -95,12 +76,6 @@ private def box4UbSlow (B J T : ℕ) : ℕ :=
       let num : ℤ := sumPolyZ split M3 9 (9 * D - 6 * K) (K * K - 6 * D * K) (D * K * K)
       Int.toNat ((num + 7) / 8)
   reg1 + reg2
-
-/-- O(1) upper bound on `|{m : Fin 4 →₀ ℕ | m 0 + m 1 + m 2 + m 3 ≤ B ∧ m 1 + 2*m 2 + 3*m 3 ≤ J ∧ m 3 ≤ T}|`. -/
-def box4Ub (B J T : ℕ) : ℕ :=
-  match Nat.ble J B with
-  | true => box4UbFastReg2 B J T
-  | false => box4UbSlow B J T
 
 private theorem s0Z_eq (n : ℕ) : s0Z n = ∑ _i ∈ Finset.range (n + 1), (1 : ℤ) := by
   simp [s0Z]
@@ -424,73 +399,7 @@ theorem mem_box4Finset_of_mem_support {B J T : ℕ} {m : JetExp} (hm : m ∈ Box
   · simp only [Finset.mem_sigma, Finset.mem_range]; omega
   · ext i; fin_cases i <;> simp [Finsupp.add_apply]
 
-private theorem box4Ub_eq_slow (B J T : ℕ) : box4Ub B J T = box4UbSlow B J T := by
-  unfold box4Ub
-  cases h : Nat.ble J B
-  · rfl
-  · have hJB : J ≤ B := by rw [← Nat.ble_eq]; exact h
-    unfold box4UbFastReg2 box4Reg2Nat box4UbSlow
-    have hsp : (J - B + 1) / 2 = 0 := by omega
-    simp only [minN_eq, hsp, ↓reduceIte, Nat.not_lt_zero, zero_add]
-    set M3 := min T (min B (J / 3))
-    set D : ℕ := 2 * B + 2 - J
-    set K : ℕ := J + 2
-    set s1 : ℕ := M3 * (M3 + 1) / 2
-    set s2 : ℕ := s1 * (2 * M3 + 1) / 3
-    have h2dvd : 2 ∣ M3 * (M3 + 1) := by
-      rcases Nat.even_or_odd M3 with ⟨k, hk⟩ | ⟨k, hk⟩
-      · exact ⟨k * (M3 + 1), by rw [hk]; ring⟩
-      · exact ⟨M3 * (k + 1), by rw [hk]; ring⟩
-    have hs1_mul : 2 * s1 = M3 * (M3 + 1) := Nat.mul_div_cancel' h2dvd
-    have hs2_eq : s2 = M3 * (M3 + 1) * (2 * M3 + 1) / 6 := by
-      have h1 : M3 * (M3 + 1) * (2 * M3 + 1) = 2 * (s1 * (2 * M3 + 1)) := by
-        rw [← hs1_mul]; ring
-      rw [h1, show (6 : ℕ) = 2 * 3 from rfl, Nat.mul_div_mul_left _ _ (by decide)]
-    have hDZ : (D : ℤ) = 2 * (B : ℤ) - (J : ℤ) + 2 := by dsimp only [D]; omega
-    have hKZ : (K : ℤ) = (J : ℤ) + 2 := by dsimp only [K]; omega
-    have hs0Z : s0Z (M3 : ℤ) = ((M3 + 1 : ℕ) : ℤ) := by simp [s0Z]
-    have hs1Z : s1Z (M3 : ℤ) = (s1 : ℤ) := by
-      simp only [s1Z, Nat.cast_nonneg, ↓reduceIte]
-      have : ((M3 : ℤ) * ((M3 : ℤ) + 1)) = ((M3 * (M3 + 1) : ℕ) : ℤ) := by push_cast; ring
-      rw [this]; exact_mod_cast (rfl : M3 * (M3 + 1) / 2 = s1)
-    have hs2Z : s2Z (M3 : ℤ) = (s2 : ℤ) := by
-      simp only [s2Z, Nat.cast_nonneg, ↓reduceIte]
-      have : ((M3 : ℤ) * ((M3 : ℤ) + 1) * (2 * (M3 : ℤ) + 1)) = ((M3 * (M3 + 1) * (2 * M3 + 1) : ℕ) : ℤ) := by
-        push_cast; ring
-      rw [this]; exact_mod_cast hs2_eq.symm
-    have hs3Z : s3Z (M3 : ℤ) = ((s1 * s1 : ℕ) : ℤ) := by
-      simp only [s3Z, Nat.cast_nonneg, ↓reduceIte]
-      have hq : ((M3 : ℤ) * ((M3 : ℤ) + 1)) / 2 = (s1 : ℤ) := by
-        have := hs1Z; simp only [s1Z, Nat.cast_nonneg, ↓reduceIte] at this; exact this
-      rw [hq, sq]; push_cast; rfl
-    set pHi : ℕ := 9 * (s1 * s1 + D * s2) + K * K * (s1 + D * (M3 + 1))
-    set nHi : ℕ := 6 * K * (s2 + D * s1)
-    have hnum_eq : sumPolyZ 0 M3 9 (9 * (2 * (B : ℤ) - (J : ℤ) + 2) - 6 * ((J : ℤ) + 2))
-        (((J : ℤ) + 2) * ((J : ℤ) + 2) - 6 * (2 * (B : ℤ) - (J : ℤ) + 2) * ((J : ℤ) + 2))
-        ((2 * (B : ℤ) - (J : ℤ) + 2) * ((J : ℤ) + 2) * ((J : ℤ) + 2)) = (pHi : ℤ) - (nHi : ℤ) := by
-      unfold sumPolyZ
-      simp only [Nat.not_lt_zero, ↓reduceIte, sub_zero, ← hDZ, ← hKZ, hs0Z, hs1Z, hs2Z, hs3Z]
-      dsimp only [pHi, nHi]; push_cast; ring
-    have hnum_nonneg : 0 ≤ (pHi : ℤ) - (nHi : ℤ) := by
-      rw [← hnum_eq, sumPolyZ_eq]
-      refine Finset.sum_nonneg fun m hm => ?_
-      have hfactor : 9 * (m : ℤ) ^ 3 + (9 * (2 * (B : ℤ) - (J : ℤ) + 2) - 6 * ((J : ℤ) + 2)) * (m : ℤ) ^ 2 +
-          (((J : ℤ) + 2) * ((J : ℤ) + 2) - 6 * (2 * (B : ℤ) - (J : ℤ) + 2) * ((J : ℤ) + 2)) * (m : ℤ) +
-          (2 * (B : ℤ) - (J : ℤ) + 2) * ((J : ℤ) + 2) * ((J : ℤ) + 2) =
-          ((J : ℤ) + 2 - 3 * (m : ℤ)) ^ 2 * (2 * (B : ℤ) - (J : ℤ) + 2 + (m : ℤ)) := by ring
-      rw [hfactor]
-      have : 0 ≤ 2 * (B : ℤ) - (J : ℤ) + 2 + (m : ℤ) := by omega
-      positivity
-    have hle : nHi ≤ pHi := by omega
-    rw [hnum_eq]
-    have hsub : (pHi : ℤ) - (nHi : ℤ) + 7 = ((pHi - nHi + 7 : ℕ) : ℤ) := by omega
-    rw [hsub]
-    have hdiv : (((pHi - nHi + 7 : ℕ) : ℤ) / 8).toNat = (pHi - nHi + 7) / 8 := by omega
-    exact hdiv.symm
-
 theorem card_box4Finset_le_box4Ub (B J T : ℕ) : (box4Finset B J T).card ≤ box4Ub B J T := by
-  rw [box4Ub_eq_slow]
-  unfold box4UbSlow
   set M3 := min T (min B (J / 3))
   set split := (J - B + 1) / 2
   have h1 : (box4Finset B J T).card ≤
@@ -904,103 +813,10 @@ def box4WeffTailLoop (B J T b j t symCount M W_eff : ℕ) : ℕ → ℕ → ℕ 
       let c := min symCount (box4Ub (B - k * b) (J - k * j) (T - k * t))
       box4WeffTailLoop B J T b j t symCount M W_eff fuel (k + 1) (acc + mult * c)
 
-def box4WeffM1Loop (b j t symCount : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ × Bool
-  | 0, _, _, _, acc => (acc, false)
-  | fuel + 1, B, J, T, acc =>
-    match Nat.ble b B && Nat.ble j J && Nat.ble t T with
-    | false => (acc, true)
-    | true =>
-      let B1 := B - b; let J1 := J - j; let T1 := T - t
-      box4WeffM1Loop b j t symCount fuel B1 J1 T1 (acc + minN symCount (box4Ub B1 J1 T1))
-
-def box4WeffTailFast (B J T b j t symCount M W_eff : ℕ) : ℕ × Bool :=
-  match Nat.beq M 1 with
-  | true => box4WeffM1Loop b j t symCount (box4MaxK B J T b j t) B J T 0
-  | false => box4WeffTailLoop B J T b j t symCount M W_eff (box4MaxK B J T b j t) 1 0
-
-private theorem rReq_one (W_eff k : ℕ) : rReq 1 W_eff k = k + W_eff := by
-  unfold rReq rReqAux; simp [rReqAux]
-
-private theorem box4WeffM1Loop_eq (B J T b j t symCount W_eff : ℕ) :
-    ∀ fuel k0 acc, 1 ≤ k0 → (k0 - 1) * b ≤ B → (k0 - 1) * j ≤ J → (k0 - 1) * t ≤ T →
-      box4WeffM1Loop b j t symCount fuel (B - (k0 - 1) * b) (J - (k0 - 1) * j) (T - (k0 - 1) * t) acc =
-        box4WeffTailLoop B J T b j t symCount 1 W_eff fuel k0 acc := by
-  intro fuel
-  induction fuel with
-  | zero => intros; rfl
-  | succ m ih =>
-    intro k0 acc hk0 hB hJ hT
-    unfold box4WeffM1Loop box4WeffTailLoop
-    have hk_eq : (k0 - 1) * b + b = k0 * b := by
-      calc (k0 - 1) * b + b = (k0 - 1 + 1) * b := by ring
-        _ = k0 * b := by rw [Nat.sub_add_cancel hk0]
-    have hkj_eq : (k0 - 1) * j + j = k0 * j := by
-      calc (k0 - 1) * j + j = (k0 - 1 + 1) * j := by ring
-        _ = k0 * j := by rw [Nat.sub_add_cancel hk0]
-    have hkt_eq : (k0 - 1) * t + t = k0 * t := by
-      calc (k0 - 1) * t + t = (k0 - 1 + 1) * t := by ring
-        _ = k0 * t := by rw [Nat.sub_add_cancel hk0]
-    have hcond : (Nat.ble b (B - (k0 - 1) * b) && Nat.ble j (J - (k0 - 1) * j) && Nat.ble t (T - (k0 - 1) * t)) =
-        !(decide (B < k0 * b) || decide (J < k0 * j) || decide (T < k0 * t)) := by
-      cases hb : Nat.ble b (B - (k0 - 1) * b) <;>
-      cases hj : Nat.ble j (J - (k0 - 1) * j) <;>
-      cases ht : Nat.ble t (T - (k0 - 1) * t)
-      all_goals
-        simp only [Bool.and_false, Bool.false_and, Bool.and_true]
-      · have h1 : ¬ b ≤ B - (k0 - 1) * b := by rw [← Nat.ble_eq, hb]; decide
-        simp [show B < k0 * b by omega]
-      · have h1 : ¬ b ≤ B - (k0 - 1) * b := by rw [← Nat.ble_eq, hb]; decide
-        simp [show B < k0 * b by omega]
-      · have h1 : ¬ b ≤ B - (k0 - 1) * b := by rw [← Nat.ble_eq, hb]; decide
-        simp [show B < k0 * b by omega]
-      · have h1 : ¬ b ≤ B - (k0 - 1) * b := by rw [← Nat.ble_eq, hb]; decide
-        simp [show B < k0 * b by omega]
-      · have h2 : ¬ j ≤ J - (k0 - 1) * j := by rw [← Nat.ble_eq, hj]; decide
-        simp [show J < k0 * j by omega]
-      · have h2 : ¬ j ≤ J - (k0 - 1) * j := by rw [← Nat.ble_eq, hj]; decide
-        simp [show J < k0 * j by omega]
-      · have h3 : ¬ t ≤ T - (k0 - 1) * t := by rw [← Nat.ble_eq, ht]; decide
-        simp [show T < k0 * t by omega]
-      · have h1 : b ≤ B - (k0 - 1) * b := by rw [← Nat.ble_eq]; exact hb
-        have h2 : j ≤ J - (k0 - 1) * j := by rw [← Nat.ble_eq]; exact hj
-        have h3 : t ≤ T - (k0 - 1) * t := by rw [← Nat.ble_eq]; exact ht
-        simp [show ¬ B < k0 * b by omega, show ¬ J < k0 * j by omega, show ¬ T < k0 * t by omega]
-    by_cases hstop : (decide (B < k0 * b) || decide (J < k0 * j) || decide (T < k0 * t)) = true
-    · rw [hcond, hstop]; simp
-    · have hstopf : (decide (B < k0 * b) || decide (J < k0 * j) || decide (T < k0 * t)) = false :=
-        Bool.eq_false_iff.mpr hstop
-      rw [hcond, hstopf]
-      simp only [Bool.not_false, Bool.false_eq_true, ↓reduceIte, rReq_one, minN_eq]
-      have h1 : k0 + W_eff - (k0 - 1 + W_eff) = 1 := by omega
-      rw [h1, one_mul]
-      have hsB : B - (k0 - 1) * b - b = B - k0 * b := by rw [Nat.sub_sub, hk_eq]
-      have hsJ : J - (k0 - 1) * j - j = J - k0 * j := by rw [Nat.sub_sub, hkj_eq]
-      have hsT : T - (k0 - 1) * t - t = T - k0 * t := by rw [Nat.sub_sub, hkt_eq]
-      rw [hsB, hsJ, hsT]
-      have hleB : k0 * b ≤ B := by
-        simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hstopf; omega
-      have hleJ : k0 * j ≤ J := by
-        simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hstopf; omega
-      have hleT : k0 * t ≤ T := by
-        simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hstopf; omega
-      simpa only [Nat.add_sub_cancel] using ih (k0 + 1) (acc + min symCount (box4Ub (B - k0 * b) (J - k0 * j) (T - k0 * t)))
-        (by omega) hleB hleJ hleT
-
-private theorem box4WeffTailFast_eq (B J T b j t symCount M W_eff : ℕ) :
-    box4WeffTailFast B J T b j t symCount M W_eff =
-      box4WeffTailLoop B J T b j t symCount M W_eff (box4MaxK B J T b j t) 1 0 := by
-  unfold box4WeffTailFast
-  cases h : Nat.beq M 1
-  · rfl
-  · have hM1 : M = 1 := Nat.eq_of_beq_eq_true h
-    subst hM1
-    simpa only [Nat.sub_self, zero_mul, Nat.sub_zero] using
-      box4WeffM1Loop_eq B J T b j t symCount W_eff (box4MaxK B J T b j t) 1 0 le_rfl (by simp) (by simp) (by simp)
-
 def checkFactorFailBox4Weff (B J T b j t symCount layerNeed M W_eff : ℕ) : Bool :=
   if M = 0 || W_eff = 0 then false
   else
-    let res := box4WeffTailFast B J T b j t symCount M W_eff
+    let res := box4WeffTailLoop B J T b j t symCount M W_eff (box4MaxK B J T b j t) 1 0
     res.2 && decide ((W_eff - 1) * symCount + res.1 < layerNeed)
 
 theorem box4WeffTailLoop_sound {B J T b j t symCount M W_eff : ℕ}
@@ -1067,7 +883,7 @@ theorem exists_layer_avoid_rReq {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K
     have hW' : W_eff = 0 := by omega
     simp [hW'] at hchk
   simp only [show M ≠ 0 by omega, show W_eff ≠ 0 by omega, decide_false, Bool.or_false,
-    Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq, box4WeffTailFast_eq] at hchk
+    Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hchk
   -- Define block sum `g k = ∑ r ∈ Icc (rReq (k-1)) (rReq k - 1), if r ≤ B.maxOrder then B.d r else 0`
   let g (k : ℕ) : ℕ :=
     ∑ r ∈ Finset.Icc (rReq M W_eff (k - 1)) (rReq M W_eff k - 1),

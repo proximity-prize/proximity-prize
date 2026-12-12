@@ -59,7 +59,7 @@ theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
     (hJ : req.shape.J < 131071 - 2580) (hU : req.shape.U < K1.p)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179662 2429 req.reserve)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179652 2429 req.reserve)
     (hcov : Cover (Triangular req) 2580 2429 ends)
     {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
@@ -72,7 +72,7 @@ theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
   obtain ⟨a, b, ha, hb, hble, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179662 2429 h req.reserve
+  have hwide := Lower6960.HelperSource.width_at_height req.bank 179652 2429 h req.reserve
     lo (hi.trans (by decide)) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hpos := triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri
@@ -207,7 +207,7 @@ private theorem shrink_core (k : Fin 5) (u deg wt sd : ℕ) (ends : List ℕ)
     (hu : u ≤ helperU k) (hJ : (bankAt k u).shape.J < 131071 - 2580)
     (hU : (bankAt k u).shape.U < K1.p)
     (hres : 2 * helperReserve k ≤ (bankAt k u).shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard (bankAt k u) 179662 2429 (helperReserve k))
+    (hw : Lower6960.HelperSource.WidthGuard (bankAt k u) 179652 2429 (helperReserve k))
     (hcov : Cover (Triangular ⟨bankAt k u, helperReserve k, deg + 1, 2, wt + 128490, sd + 1⟩) 2580 2429 ends)
     {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
@@ -225,7 +225,7 @@ private theorem shrink_core (k : Fin 5) (u deg wt sd : ℕ) (ends : List ℕ)
   obtain ⟨a, b, ha, hb, hble, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height (bankAt k u) 179662 2429 h (helperReserve k)
+  have hwide := Lower6960.HelperSource.width_at_height (bankAt k u) 179652 2429 h (helperReserve k)
     lo (hi.trans (by decide)) hres hw
   have hcut : (⟨bankAt k u, helperReserve k, deg + 1, 2, wt + 128490, sd + 1⟩ : Request).top h - 1 =
       helperCutoff k h := by

@@ -571,7 +571,6 @@ private theorem boxMaxVW_sound {k ι : Type*} [Field k]
       omega
   have hib_lt_NB : ¬ (B_MAX24000 / PERS24_SB + 1 ≤ ib) := by omega
   simp only [hib_lt_NB, ite_false] at hrow
-  rw [ambCount24000_ub_shift_fast_eq] at hrow
   have hwsub_sz : wSubPers24.size = PERS24_NW := by
     have h := wSubPers24_chk; unfold checkWSubPers24 at h; simp only [Bool.and_eq_true, beq_iff_eq] at h; exact h.1
   have hcell_raw := checkBoxRowFn24_sound (boxMaxVW24Get v) (B_MAX24000 - ib * PERS24_SB) (J_MAX24000 - ij * PERS24_SJ)
@@ -3223,60 +3222,41 @@ theorem pers_bad_total_mass_le_24_mixed {k ι : Type*} [Field k] [CharP k K1.p] 
                   rw [hdisj, finrank_bot, add_zero, jetSubmodule24000_finrank, jetBoxSubmodule24_finrank] at hgr
                   have h1 : wsc ≤ ambCount24000 wsb wsj wst := hwp.2.1
                   omega
-        -- Unwind `checkPersLeaf5GoRStep` (any `step ≥ 1`) to contradict `hlayers_eff`!
-        have hleaf_step : ∀ (step : ℕ), 1 ≤ step → ∀ fuel r tot,
-            checkPersLeaf5GoRStep step a0 a1 a2 a3 v1_lo w1_lo (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r tot fuel = true →
+        -- Unwind `checkPersLeaf5GoR` to contradict `hlayers_eff`!
+        have hleaf_lt : ∀ fuel r tot,
+            checkPersLeaf5GoR a0 a1 a2 a3 v1_lo w1_lo (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r tot fuel = true →
             1 ≤ r →
             tot + ∑ j ∈ Finset.Icc r maxOrder24000, Module.finrank k ↥(V_eff j) < NEED_EFF_PERS24_B := by
-          intro step hstep1 fuel; induction fuel with
-          | zero => intro r tot h _; simp [checkPersLeaf5GoRStep] at h
+          intro fuel; induction fuel with
+          | zero => intro r tot h _; simp [checkPersLeaf5GoR] at h
           | succ f ih =>
             intro r tot h hr1
-            unfold checkPersLeaf5GoRStep at h; dsimp only at h
-            rw [cellStepCost5RFast_eq] at h
+            unfold checkPersLeaf5GoR at h; dsimp only at h
             set cc := cellStepCost5 a0 a1 a2 a3 v1_lo w1_lo ci0 ci1 ci2 ci3 W_need r
             have hcc_eq : cellStepCost5R a0 a1 a2 a3 v1_lo w1_lo (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r = cc := rfl
             rw [hcc_eq] at h
-            have hneed_eq : NEED_EFF_PERS24_B = 687981389684551932 := rfl
-            cases hcc0 : Nat.beq cc 0
-            · rw [hcc0] at h; simp only [Bool.cond_false] at h
-              cases hge : Nat.ble 687981389684551932 (Nat.add tot (Nat.mul step cc))
-              · rw [hge] at h; simp only [Bool.cond_false] at h
-                have ih' := ih (r + step) (tot + step * cc) h (by omega)
-                have hsub : Finset.Icc r maxOrder24000 ⊆
-                    Finset.Icc r (r + step - 1) ∪ Finset.Icc (r + step) maxOrder24000 := by
-                  intro x hx; simp only [Finset.mem_Icc, Finset.mem_union] at hx ⊢; omega
-                have hsum_le : ∑ j ∈ Finset.Icc r maxOrder24000, Module.finrank k ↥(V_eff j) ≤
-                    (∑ j ∈ Finset.Icc r (r + step - 1), Module.finrank k ↥(V_eff j)) +
-                    (∑ j ∈ Finset.Icc (r + step) maxOrder24000, Module.finrank k ↥(V_eff j)) := by
-                  refine (Finset.sum_le_sum_of_subset hsub).trans ?_
-                  rw [← Finset.sum_union_inter]; exact Nat.le_add_right _ _
-                have hblk_le : ∑ j ∈ Finset.Icc r (r + step - 1), Module.finrank k ↥(V_eff j) ≤ step * cc := by
-                  have := hV_eff_fin r
-                  calc ∑ j ∈ Finset.Icc r (r + step - 1), Module.finrank k ↥(V_eff j)
-                      ≤ ∑ _ ∈ Finset.Icc r (r + step - 1), cc :=
-                        Finset.sum_le_sum fun j hj =>
-                          (Submodule.finrank_mono (hV_eff_anti r j (Finset.mem_Icc.mp hj).1)).trans (hstep_bound r hr1)
-                    _ = (Finset.Icc r (r + step - 1)).card * cc := by rw [Finset.sum_const, smul_eq_mul]
-                    _ ≤ step * cc := Nat.mul_le_mul_right cc (by rw [Nat.card_Icc]; omega)
-                omega
-              · rw [hge] at h; simp only [Bool.cond_true] at h; cases h
-            · rw [hcc0] at h; simp only [Bool.cond_true] at h
-              have hcc_zero : cc = 0 := by simpa using hcc0
-              have htot_lt : tot < 687981389684551932 := Nat.blt_eq.mp h
+            by_cases hcc0 : cc = 0
+            · simp only [hcc0, beq_self_eq_true, ↓reduceIte, decide_eq_true_eq] at h
               have hfr0 : Module.finrank k ↥(V_eff r) = 0 :=
-                Nat.eq_zero_of_le_zero ((hstep_bound r hr1).trans (le_of_eq hcc_zero))
+                Nat.eq_zero_of_le_zero ((hstep_bound r hr1).trans (le_of_eq hcc0))
               have hsum0 : ∑ j ∈ Finset.Icc r maxOrder24000, Module.finrank k ↥(V_eff j) = 0 := by
                 refine Finset.sum_eq_zero fun j hj => ?_
                 have := hV_eff_fin r
                 have hmono := Submodule.finrank_mono (hV_eff_anti r j (Finset.mem_Icc.mp hj).1)
                 omega
+              have hneed_eq : NEED_EFF_PERS24_B = 687981389684551932 := rfl
               omega
-        have hfinal : 0 + ∑ j ∈ Finset.Icc 6 maxOrder24000, Module.finrank k ↥(V_eff j) < NEED_EFF_PERS24_B := by
-          rcases hleaf with (h8 | h2) | h1
-          · exact hleaf_step 8 (by omega) 250 6 0 h8 (by omega)
-          · exact hleaf_step 2 (by omega) 900 6 0 h2 (by omega)
-          · exact hleaf_step 1 (by omega) 1800 6 0 h1 (by omega)
+            · have hcc0b : (cc == 0) = false := beq_eq_false_iff_ne.mpr hcc0
+              simp only [hcc0b, Bool.false_eq_true, ↓reduceIte] at h
+              have ih' := ih (r + 1) (tot + cc) h (by omega)
+              by_cases hrmax : r ≤ maxOrder24000
+              · have hsp : Finset.Icc r maxOrder24000 = insert r (Finset.Icc (r + 1) maxOrder24000) := by
+                  ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
+                rw [hsp, Finset.sum_insert (by simp)]
+                have hstep := hstep_bound r hr1
+                omega
+              · rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]; omega
+        have hfinal := hleaf_lt 1800 6 0 hleaf (by omega)
         rw [zero_add] at hfinal
         omega
     -- Invoke `hwalk` on root tree `persTree5Get isMulti mask`!

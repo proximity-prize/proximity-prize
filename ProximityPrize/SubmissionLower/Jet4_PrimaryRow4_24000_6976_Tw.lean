@@ -679,14 +679,8 @@ theorem row4_24000_generic_layers_76_2350_tw {w : I → K} {Γ : Finset K} {s : 
     have hw0 := hp.2.1 m hm
     have htot : m.sum (fun _ a => a) ≤ 32160 := (MvPolynomial.le_totalDegree hm).trans hp.1.1
     have hdiff : m.sum (fun i a => (Koala6978.Jet4.Descent.bankDegree6977 - i.val) * a) ≤
-        m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) + 20 * m.sum (fun _ a => a) := by
-      rw [Finsupp.sum_fintype _ _ (fun _ => by simp), Finsupp.sum_fintype _ _ (fun _ => by simp),
-        Finsupp.sum_fintype _ _ (fun _ => rfl), Finset.mul_sum, ← Finset.sum_add_distrib]
-      refine Finset.sum_le_sum fun i _ => ?_
-      have hi : i.val < 4 := i.isLt
-      have h1 : Koala6978.Jet4.Descent.bankDegree6977 - i.val = (bankDegree6976_2350 - i.val) + 20 := by
-        change 133441 - i.val = (133421 - i.val) + 20; omega
-      rw [h1, add_mul]
+        m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) + 20 * m.sum (fun _ a => a) :=
+      Nat.le_add_right _ _
     have hTle : Tof u₀ r₀ ≤ cutoff24000_6976 - 365 * layerWidth24000_6976 := by
       dsimp only [Tof]
       have h1 : 365 ≤ r₀ - 1 := by have := (Finset.mem_Icc.mp hr₀_mem).1; omega
@@ -727,17 +721,17 @@ theorem row4_24000_generic_layers_76_2350_tw {w : I → K} {Γ : Finset K} {s : 
     have hw0 := hp.2.1 m hm
     have htot : m.sum (fun _ a => a) ≤ 32160 := (MvPolynomial.le_totalDegree hm).trans hp.1.1
     have hdiff : m.sum (fun i a => (133671 - i.val) * a) ≤
-        m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) + 250 * m.sum (fun _ a => a) := by
+        m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) + 276 * m.sum (fun _ a => a) := by
       rw [Finsupp.sum_fintype _ _ (fun _ => by simp), Finsupp.sum_fintype _ _ (fun _ => by simp),
         Finsupp.sum_fintype _ _ (fun _ => rfl), Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_le_sum fun k _ => ?_
       have hk : k.val < 4 := k.isLt
-      have h1 : 133671 - k.val = (bankDegree6976_2350 - k.val) + 250 := by
-        change 133671 - k.val = (133421 - k.val) + 250; omega
+      have h1 : 133671 - k.val = (bankDegree6976_2350 - k.val) + 276 := by
+        change 133671 - k.val = (133395 - k.val) + 276; omega
       rw [h1, add_mul]
     have hTle : Tof u₀ r ≤ cutoff24000_6976 := Nat.sub_le _ _
-    have hmul : 250 * m.sum (fun _ a => a) ≤ 250 * 32160 := Nat.mul_le_mul_left 250 htot
-    have hnum : cutoff24000_6976 + 250 * 32160 ≤ 5000000000 := by norm_num
+    have hmul : 276 * m.sum (fun _ a => a) ≤ 276 * 32160 := Nat.mul_le_mul_left 276 htot
+    have hnum : cutoff24000_6976 + 276 * 32160 ≤ 5000000000 := by norm_num
     change ((rowGen r i).coeff m).natDegree + m.sum (fun k a => (bankDegree6976_2350 - k.val) * a) ≤ Tof u₀ r at hw0
     omega
   refine ⟨d, U, r₀, Q_24K, fun r _ => rowGen r, hd_sum, hd_le,

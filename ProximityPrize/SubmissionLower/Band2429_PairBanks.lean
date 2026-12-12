@@ -54,7 +54,7 @@ theorem avoiding_either (req : PhysicalWindow.Request) (ends : List ℕ)
     (hsl : req.slope = 2)
     (hJ : req.shape.J < 131071 - 2580)
     (hU : req.shape.U < K1.p)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179662 2429 req.reserve)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179652 2429 req.reserve)
     (hres : 2 * req.reserve ≤ req.shape.B)
     (hcov : PhysicalWindow.Cover (PhysicalWindow.Triangular req) 2580 2429 ends)
     {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
@@ -76,7 +76,7 @@ theorem avoiding_either (req : PhysicalWindow.Request) (ends : List ℕ)
   obtain ⟨a, b, ha, hb, hble, htri⟩ := PhysicalWindow.covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179662 2429 h req.reserve
+  have hwide := Lower6960.HelperSource.width_at_height req.bank 179652 2429 h req.reserve
     lo (hi.trans (by decide)) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hpos := PhysicalWindow.triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri

@@ -54,69 +54,6 @@ def cellStepCostR2 (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need
 def cellStepCost2 (a0 a1 a2 a3 ci0 ci1 ci2 ci3 W_need r : ℕ) : ℕ :=
   cellStepCostR2 a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r
 
-def cellStepCostR2Fast (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) : ℕ :=
-  let eV0 := bif Nat.beq a0 0 then 0 else Nat.div (Nat.mul a0 (evalBucketRVGoFast r false 0 r0)) 1000000
-  let eV1 := bif Nat.beq a1 0 then 0 else Nat.div (Nat.mul a1 (evalBucketRVGoFast r false 0 r1)) 1000000
-  let eV2 := bif Nat.beq a2 0 then 0 else Nat.div (Nat.mul a2 (evalBucketRVGoFast r false 0 r2)) 1000000
-  let eV3 := bif Nat.beq a3 0 then 0 else Nat.div (Nat.mul a3 (evalBucketRVGoFast r false 0 r3)) 1000000
-  let eV := Nat.add (Nat.add (Nat.add eV0 eV1) eV2) eV3
-  let vidx := Nat.div eV PERS24_VSTEP
-  let Lw := bif Nat.beq W_need 0 then 0 else bif Nat.beq r 1 then W_need else Nat.div (Nat.add (Nat.mul r W_need) 1) 2
-  let wq := Nat.div Lw PERS24_WSTEP
-  let widx := bif Nat.ble wq 192 then wq else 192
-  let c1 := bif Nat.ble PERS24_NV vidx then 0 else boxMaxVW24Get vidx widx
-  let Lw_tot := Nat.add eV Lw
-  let c2 :=
-    bif Nat.beq Lw_tot 0 then S4_24000
-    else bif Nat.blt 140640 Lw_tot then 0
-    else
-      let wtq := Nat.div Lw_tot PERS24_WSTEP
-      let wtidx := bif Nat.ble wtq 192 then wtq else 192
-      Nat.sub S4_24000 (wSubPers24Get wtidx).2.2.2
-  bif Nat.ble c1 c2 then c1 else c2
-
-theorem cellStepCostR2Fast_eq (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) :
-    cellStepCostR2Fast a0 a1 a2 a3 r0 r1 r2 r3 W_need r =
-      cellStepCostR2 a0 a1 a2 a3 r0 r1 r2 r3 W_need r := by
-  have hmin : ∀ x y : ℕ, (bif Nat.ble x y then x else y) = min x y := by
-    intro x y; cases h : Nat.ble x y
-    · have hlt : y < x := by
-        by_contra hle; push_neg at hle
-        have := Nat.ble_eq_true_of_le hle; rw [h] at this; cases this
-      simp [min_eq_right (le_of_lt hlt)]
-    · simp [min_eq_left (Nat.le_of_ble_eq_true h)]
-  have hbeq0 : ∀ (x y z : ℕ), (bif Nat.beq x 0 then y else z) = (if x == 0 then y else z) := by
-    intro x y z; cases h : Nat.beq x 0
-    · have : (x == 0) = false := h; simp [this]
-    · have : (x == 0) = true := h; simp [this]
-  have hbeq1 : ∀ (x y z : ℕ), (bif Nat.beq x 1 then y else z) = (if x == 1 then y else z) := by
-    intro x y z; cases h : Nat.beq x 1
-    · have : (x == 1) = false := h; simp [this]
-    · have : (x == 1) = true := h; simp [this]
-  have hble_ite : ∀ (a b y z : ℕ), (bif Nat.ble a b then y else z) = (if a ≤ b then y else z) := by
-    intro a b y z; cases h : Nat.ble a b
-    · have : ¬ (a ≤ b) := by intro hle; have := Nat.ble_eq_true_of_le hle; rw [h] at this; cases this
-      simp [this]
-    · simp [Nat.le_of_ble_eq_true h]
-  have hblt_ite : ∀ (a b y z : ℕ), (bif Nat.blt a b then y else z) = (if a < b then y else z) := by
-    intro a b y z; cases h : Nat.blt a b
-    · have : ¬ (a < b) := by intro hlt; rw [Nat.blt_eq.mpr hlt] at h; cases h
-      simp [this]
-    · simp [Nat.blt_eq.mp h]
-  unfold cellStepCostR2Fast cellStepCostR2
-  simp only [evalBucketRVGoFast_eq, hmin, hbeq0, hbeq1, hble_ite, hblt_ite]
-  rfl
-
-def checkPersLeafGoR2Step (step need : ℕ) (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need : ℕ) (r tot : ℕ) : ℕ → Bool
-  | 0 => false
-  | fuel + 1 =>
-    let cc := cellStepCostR2Fast a0 a1 a2 a3 r0 r1 r2 r3 W_need r
-    bif Nat.beq cc 0 then Nat.blt tot need
-    else
-      let tot' := Nat.add tot (Nat.mul step cc)
-      bif Nat.ble need tot' then false
-      else checkPersLeafGoR2Step step need a0 a1 a2 a3 r0 r1 r2 r3 W_need (Nat.add r step) tot' fuel
-
 def checkPersLeafGoR2 (need : ℕ) (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need : ℕ) (r tot : ℕ) : ℕ → Bool
   | 0 => false
   | fuel + 1 =>
@@ -131,10 +68,7 @@ def checkPersLeaf2 (target wKill need : ℕ) (a0 b0 a1 b1 a2 b2 a3 b3 ci0 ci1 ci
   (b0 == 0 || 1 <= ci0) && (b1 == 0 || 1 <= ci1) && (b2 == 0 || 1 <= ci2) && (b3 == 0 || 1 <= ci3) &&
   (ub0 <= persCaps[ci0]!) && (ub1 <= persCaps[ci1]!) && (ub2 <= persCaps[ci2]!) && (ub3 <= persCaps[ci3]!) &&
   (W_need == 0 || (W_need <= wKill && sumUb < target && capW8000 (W_need - 1) <= target - sumUb)) &&
-  let r0 := mrlEnvGet 0 ci0; let r1 := mrlEnvGet 1 ci1; let r2 := mrlEnvGet 2 ci2; let r3 := mrlEnvGet 3 ci3
-  (checkPersLeafGoR2Step 8 need a0 a1 a2 a3 r0 r1 r2 r3 W_need 6 0 250 ||
-   checkPersLeafGoR2Step 2 need a0 a1 a2 a3 r0 r1 r2 r3 W_need 6 0 900 ||
-   checkPersLeafGoR2Step 1 need a0 a1 a2 a3 r0 r1 r2 r3 W_need 6 0 1800)
+  checkPersLeafGoR2 need a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need 6 0 1800
 
 def checkPersTree2 (target wKill need : ℕ) (a0 b0 a1 b1 a2 b2 a3 b3 : ℕ) : PersTree → Bool
   | .leaf ci0 ci1 ci2 ci3 W_need => checkPersLeaf2 target wKill need a0 b0 a1 b1 a2 b2 a3 b3 ci0 ci1 ci2 ci3 W_need
@@ -698,7 +632,6 @@ private theorem boxMaxVW_sound {k ι : Type*} [Field k]
       omega
   have hib_lt_NB : ¬ (B_MAX24000 / PERS24_SB + 1 ≤ ib) := by omega
   simp only [hib_lt_NB, ite_false] at hrow
-  rw [ambCount24000_ub_shift_fast_eq] at hrow
   have hwsub_sz : wSubPers24.size = PERS24_NW := by
     have h := wSubPers24_chk; unfold checkWSubPers24 at h; simp only [Bool.and_eq_true, beq_iff_eq] at h; exact h.1
   have hcell_raw := checkBoxRowFn24_sound (boxMaxVW24Get v) (B_MAX24000 - ib * PERS24_SB) (J_MAX24000 - ij * PERS24_SJ)
@@ -1670,72 +1603,52 @@ theorem pers_bad_total_mass_le_24_generic {k ι : Type*} [Field k] [CharP k K1.p
                 have h1 : wsc ≤ ambCount24000 wsb wsj wst := hwp.2.1
                 have h2 : Module.finrank k ↥U + ambCount24000 wsb wsj wst ≤ S4_24000 := hgr
                 omega
-      -- Unwind `checkPersLeafGoR2Step` (any `step ≥ 1`) to get `∑ r ∈ Icc 6 maxOrder24000, finrank U_r < need`!
-      have hleaf_step : ∀ (step : ℕ), 1 ≤ step → ∀ fuel r tot,
-          checkPersLeafGoR2Step step need a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r tot fuel = true →
+      -- Unwind `checkPersLeafGoR2` to get `∑ r ∈ Icc 6 maxOrder24000, finrank U_r < need`!
+      have hleaf_lt : ∀ fuel r tot,
+          checkPersLeafGoR2 need a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r tot fuel = true →
           1 ≤ r →
           tot + ∑ j ∈ Finset.Icc r maxOrder24000,
             Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) < need := by
-        intro step hstep1 fuel
+        intro fuel
         induction fuel with
-        | zero => intro r tot h _; simp [checkPersLeafGoR2Step] at h
+        | zero => intro r tot h _; simp [checkPersLeafGoR2] at h
         | succ f ih =>
           intro r tot h hr1
-          unfold checkPersLeafGoR2Step at h
+          unfold checkPersLeafGoR2 at h
           dsimp only at h
-          rw [cellStepCostR2Fast_eq] at h
           set cc := cellStepCost2 a0 a1 a2 a3 ci0 ci1 ci2 ci3 W_need r
           have hcc_eq : cellStepCostR2 a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r = cc := rfl
           rw [hcc_eq] at h
-          have hmono_r : ∀ j, r ≤ j →
-              Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) ≤
-                Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) := by
-            intro j hrj
-            have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
-            have : Module.Finite k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) :=
-              Module.Finite.of_injective (Submodule.inclusion inf_le_left) (Submodule.inclusion_injective inf_le_left)
-            exact Submodule.finrank_mono (inf_le_inf_left _ fun f hf i hi => Ideal.pow_le_pow_right hrj (hf i hi))
-          cases hcc0 : Nat.beq cc 0
-          · rw [hcc0] at h; simp only [Bool.cond_false] at h
-            cases hge : Nat.ble need (Nat.add tot (Nat.mul step cc))
-            · rw [hge] at h; simp only [Bool.cond_false] at h
-              have ih' := ih (r + step) (tot + step * cc) h (by omega)
-              have hsub : Finset.Icc r maxOrder24000 ⊆
-                  Finset.Icc r (r + step - 1) ∪ Finset.Icc (r + step) maxOrder24000 := by
-                intro x hx; simp only [Finset.mem_Icc, Finset.mem_union] at hx ⊢; omega
-              have hsum_le : ∑ j ∈ Finset.Icc r maxOrder24000,
-                    Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) ≤
-                  (∑ j ∈ Finset.Icc r (r + step - 1),
-                    Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j)) +
-                  (∑ j ∈ Finset.Icc (r + step) maxOrder24000,
-                    Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j)) := by
-                refine (Finset.sum_le_sum_of_subset hsub).trans ?_
-                rw [← Finset.sum_union_inter]; exact Nat.le_add_right _ _
-              have hblk_le : ∑ j ∈ Finset.Icc r (r + step - 1),
-                    Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) ≤ step * cc := by
-                calc ∑ j ∈ Finset.Icc r (r + step - 1),
-                      Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j)
-                    ≤ ∑ _ ∈ Finset.Icc r (r + step - 1), cc :=
-                      Finset.sum_le_sum fun j hj => (hmono_r j (Finset.mem_Icc.mp hj).1).trans (hstep_bound r hr1)
-                  _ = (Finset.Icc r (r + step - 1)).card * cc := by rw [Finset.sum_const, smul_eq_mul]
-                  _ ≤ step * cc := Nat.mul_le_mul_right cc (by rw [Nat.card_Icc]; omega)
-              omega
-            · rw [hge] at h; simp only [Bool.cond_true] at h; cases h
-          · rw [hcc0] at h; simp only [Bool.cond_true] at h
-            have hcc_zero : cc = 0 := by simpa using hcc0
-            have htot_lt : tot < need := Nat.blt_eq.mp h
+          by_cases hcc0 : cc = 0
+          · simp only [hcc0, beq_self_eq_true, ite_true, decide_eq_true_eq] at h
+            have hneed_eq : need = need := rfl
             have hfr0 : Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) = 0 :=
-              Nat.eq_zero_of_le_zero ((hstep_bound r hr1).trans (le_of_eq hcc_zero))
+              Nat.eq_zero_of_le_zero ((hstep_bound r hr1).trans (le_of_eq hcc0))
             have hsum0 : ∑ j ∈ Finset.Icc r maxOrder24000,
-                Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) = 0 :=
-              Finset.sum_eq_zero fun j hj => Nat.eq_zero_of_le_zero ((hmono_r j (Finset.mem_Icc.mp hj).1).trans (le_of_eq hfr0))
+                Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) = 0 := by
+              refine Finset.sum_eq_zero fun j hj => ?_
+              have hrj : r ≤ j := (Finset.mem_Icc.mp hj).1
+              have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
+              have : Module.Finite k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) :=
+                Module.Finite.of_injective (Submodule.inclusion inf_le_left) (Submodule.inclusion_injective inf_le_left)
+              have hmono : Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) ≤
+                  Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) :=
+                Submodule.finrank_mono (inf_le_inf_left _ fun f hf i hi => Ideal.pow_le_pow_right hrj (hf i hi))
+              omega
             omega
-      have hfinal : 0 + ∑ j ∈ Finset.Icc 6 maxOrder24000,
-          Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP j) < need := by
-        rcases hleaf with (h8 | h2) | h1
-        · exact hleaf_step 8 (by omega) 250 6 0 h8 (by omega)
-        · exact hleaf_step 2 (by omega) 900 6 0 h2 (by omega)
-        · exact hleaf_step 1 (by omega) 1800 6 0 h1 (by omega)
+          · have hcc0b : (cc == 0) = false := by simp [hcc0]
+            simp only [hcc0b, Bool.false_eq_true, ite_false] at h
+            have ih' := ih (r + 1) (tot + cc) h (by omega)
+            by_cases hrmax : r ≤ maxOrder24000
+            · have hsp : Finset.Icc r maxOrder24000 = insert r (Finset.Icc (r + 1) maxOrder24000) := by
+                ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
+              rw [hsp, Finset.sum_insert (by simp)]
+              have hstep := hstep_bound r (by omega)
+              omega
+            · have hemp : Finset.Icc r maxOrder24000 = ∅ := Finset.Icc_eq_empty (by omega)
+              rw [hemp, Finset.sum_empty]
+              omega
+      have hfinal := hleaf_lt 1800 6 0 hleaf (by omega)
       rw [zero_add] at hfinal
       omega
   -- Invoke `hwalk` on the root tree `(persTreeGet mask)`!

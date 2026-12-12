@@ -3529,13 +3529,13 @@ theorem bkk_4cut_5D_gen {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Pol
           exact bvpPoly_allowed3 hp hpt hf_box (by decide) _ _
         have hDnot : D ∉ T.2.2 := fun hmem => by
           have hγ₁Γ := (Finset.mem_filter.mp hγ₁).1
-          exact hmiss ((evalAlg5_bvpPoly_iff (Nat.lt_succ_of_le (hm.degree γ₁ hγ₁Γ))
+          exact hmiss ((evalAlg5_bvpPoly_iff ((hm.degree γ₁ hγ₁Γ).trans_lt (by decide))
             (hon γ₁ hγ₁Γ) (hreg γ₁ hγ₁Γ) _ _).mp ((Finset.mem_filter.mp hγ₁).2 hmem))
         have hDvan : ∀ z ∈ pts, MvPolynomial.eval z D = 0 := fun z hz => by
           obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
           have hγf := Finset.mem_filter.mp hγ
           have hγΓ := (Finset.mem_filter.mp hγf.1).1
-          exact (evalAlg5_bvpPoly_iff (Nat.lt_succ_of_le (hm.degree γ hγΓ))
+          exact (evalAlg5_bvpPoly_iff ((hm.degree γ hγΓ).trans_lt (by decide))
             (hon γ hγΓ) (hreg γ hγΓ) _ _).mpr hγf.2
         have hpb := point_bound6_cut_r (hcoords_of c4Main) hCp hCdim pts (fun z hz => by
             obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz

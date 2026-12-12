@@ -4,6 +4,10 @@ import ProximityPrize.SubmissionLower.R6966ProofNativeSeedDegree
 import ProximityPrize.SubmissionLower.R6966ProofNearTerminalFacts
 import ProximityPrize.SubmissionLower.Fast070
 
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 
 -- Source: Research6969.JointProjection

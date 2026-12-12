@@ -32,9 +32,9 @@ private theorem pole_cap : P1_7_1.groupedPoleMoment shape.B shape.J ≤ moment :
 
 private theorem from_fee {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) (e a n : ℕ)
     (ep : 0 < e) (ap : 0 < a)
-    (full : 2*131071*SpreadInterval.maxOrder shape e < shape.m*179662)
-    (cost : SpreadInterval.costSum shape 179662 e a n 2429 2733 ≤ 1274321800) :
-    PadeCutoff.excluded 179662 h e a n shape box nodes moment := by
+    (full : 2*131071*SpreadInterval.maxOrder shape e < shape.m*179652)
+    (cost : SpreadInterval.costSum shape 179652 e a n 2429 2733 ≤ 1274321800) :
+    PadeCutoff.excluded 179652 h e a n shape box nodes moment := by
   apply SpreadInterval.excluded (by decide) lower upper (by decide) (by decide)
     ap ep (by decide) full
   unfold SpreadInterval.Positive
@@ -44,248 +44,248 @@ private theorem from_fee {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) (e 
     decide +kernel
 
 private theorem case23_8_21 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 23 8 21 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 23 8 21 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case23_9_22 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 23 9 22 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 23 9 22 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case23_10_23 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 23 10 23 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 23 10 23 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case23_12_23 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 23 12 23 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 23 12 23 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case23_13_23 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 23 13 23 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 23 13 23 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case24_7_21 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 24 7 21 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 24 7 21 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case24_8_22 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 24 8 22 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 24 8 22 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case24_9_23 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 24 9 23 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 24 9 23 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case24_10_24 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 24 10 24 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 24 10 24 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case24_13_24 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 24 13 24 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 24 13 24 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case24_14_24 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 24 14 24 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 24 14 24 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_6_24 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 6 24 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 6 24 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_7_25 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 7 25 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 7 25 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_8_26 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 8 26 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 8 26 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_9_27 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 9 27 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 9 27 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_10_28 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 10 28 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 10 28 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_15_28 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 15 28 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 15 28 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_16_28 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 16 28 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 16 28 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_17_28 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 17 28 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 17 28 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case28_18_28 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 28 18 28 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 28 18 28 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_5_28 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 5 28 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 5 28 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_6_29 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 6 29 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 6 29 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_7_30 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 7 30 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 7 30 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_8_31 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 8 31 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 8 31 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_9_32 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 9 32 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 9 32 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_10_33 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 10 33 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 10 33 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_17_33 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 17 33 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 17 33 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_18_33 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 18 33 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 18 33 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_19_33 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 19 33 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 19 33 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_20_33 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 20 33 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 20 33 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_21_33 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 21 33 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 21 33 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_22_33 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 22 33 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 22 33 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case33_23_33 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 33 23 33 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 33 23 33 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_4_42 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 4 42 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 4 42 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_5_43 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 5 43 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 5 43 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_6_44 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 6 44 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 6 44 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_7_45 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 7 45 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 7 45 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_8_46 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 8 46 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 8 46 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_9_47 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 9 47 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 9 47 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_10_48 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 10 48 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 10 48 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_11_49 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 11 49 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 11 49 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_12_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 12 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 12 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_26_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 26 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 26 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_27_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 27 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 27 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_28_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 28 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 28 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_29_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 29 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 29 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_30_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 30 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 30 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_31_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 31 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 31 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_32_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 32 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 32 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_33_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 33 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 33 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_34_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 34 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 34 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_35_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 35 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 35 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_36_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 36 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 36 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_37_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 37 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 37 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 private theorem case50_38_50 {h : ℕ} (lower : 2429 ≤ h) (upper : h ≤ 2733) :
-    PadeCutoff.excluded 179662 h 50 38 50 shape box nodes moment := by
+    PadeCutoff.excluded 179652 h 50 38 50 shape box nodes moment := by
   exact from_fee lower upper _ _ _ (by decide) (by decide) (by decide) (ZSpreadFast.costSum_le_of_fast (by decide +kernel))
 
 theorem classify23 {h : ℕ} {D : PoleData h}
     (lower : 2429 ≤ h) (upper : h ≤ 2733) (Crt : CRTLift D) (word : K1.I → L)
     (S : Finset Surface) (live : S.Nonempty)
-    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {f : Equation} (whole : ProjectedProduct S f) (large : 23 ≤ f.natDegree) :
     ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ 7 ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) 10 := by
   have left (a : ℕ) (lo : 7 < a) (hi : a ≤ 10) :
-      PadeCutoff.excluded 179662 h 23 a (23-10+a) shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 23 a (23-10+a) shape box nodes moment := by
     interval_cases a
     · exact case23_8_21 lower upper
     · exact case23_9_22 lower upper
     · exact case23_10_23 lower upper
   have right (a : ℕ) (lo : 12 ≤ a) (hi : a ≤ 13) :
-      PadeCutoff.excluded 179662 h 23 a 23 shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 23 a 23 shape box nodes moment := by
     interval_cases a
     · exact case23_12_23 lower upper
     · exact case23_13_23 lower upper
   have fits : TerminalBanks.inside shape SpreadCatalogue.shape := by unfold TerminalBanks.inside; decide
-  have width : shape.B*(131071-h) ≤ shape.m*179662 :=
+  have width : shape.B*(131071-h) ≤ shape.m*179652 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lower 131071)).trans (by decide)
   obtain ⟨g, proof, small | graph⟩ :=
-    PadeCutoff.counted_packet (A:=179662) (e:=23) (c:=10) (amax:=7)
+    PadeCutoff.counted_packet (A:=179652) (e:=23) (c:=10) (amax:=7)
       (by omega) (by omega) (by change h < 2130706433; omega) Crt word box fits (by decide) (by decide)
       (by decide) (by decide) width node_cap pole_cap S live geo pass (by decide) (by decide) left right
   · exact (Nat.not_lt_of_ge (large.trans_eq (Research6966.NearTerminal.same_degree whole proof)) small).elim
@@ -294,27 +294,27 @@ theorem classify23 {h : ℕ} {D : PoleData h}
 theorem classify24 {h : ℕ} {D : PoleData h}
     (lower : 2429 ≤ h) (upper : h ≤ 2733) (Crt : CRTLift D) (word : K1.I → L)
     (S : Finset Surface) (live : S.Nonempty)
-    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {f : Equation} (whole : ProjectedProduct S f) (large : 24 ≤ f.natDegree) :
     ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ 6 ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) 10 := by
   have left (a : ℕ) (lo : 6 < a) (hi : a ≤ 10) :
-      PadeCutoff.excluded 179662 h 24 a (24-10+a) shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 24 a (24-10+a) shape box nodes moment := by
     interval_cases a
     · exact case24_7_21 lower upper
     · exact case24_8_22 lower upper
     · exact case24_9_23 lower upper
     · exact case24_10_24 lower upper
   have right (a : ℕ) (lo : 13 ≤ a) (hi : a ≤ 14) :
-      PadeCutoff.excluded 179662 h 24 a 24 shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 24 a 24 shape box nodes moment := by
     interval_cases a
     · exact case24_13_24 lower upper
     · exact case24_14_24 lower upper
   have fits : TerminalBanks.inside shape SpreadCatalogue.shape := by unfold TerminalBanks.inside; decide
-  have width : shape.B*(131071-h) ≤ shape.m*179662 :=
+  have width : shape.B*(131071-h) ≤ shape.m*179652 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lower 131071)).trans (by decide)
   obtain ⟨g, proof, small | graph⟩ :=
-    PadeCutoff.counted_packet (A:=179662) (e:=24) (c:=10) (amax:=6)
+    PadeCutoff.counted_packet (A:=179652) (e:=24) (c:=10) (amax:=6)
       (by omega) (by omega) (by change h < 2130706433; omega) Crt word box fits (by decide) (by decide)
       (by decide) (by decide) width node_cap pole_cap S live geo pass (by decide) (by decide) left right
   · exact (Nat.not_lt_of_ge (large.trans_eq (Research6966.NearTerminal.same_degree whole proof)) small).elim
@@ -323,12 +323,12 @@ theorem classify24 {h : ℕ} {D : PoleData h}
 theorem classify28 {h : ℕ} {D : PoleData h}
     (lower : 2429 ≤ h) (upper : h ≤ 2733) (Crt : CRTLift D) (word : K1.I → L)
     (S : Finset Surface) (live : S.Nonempty)
-    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {f : Equation} (whole : ProjectedProduct S f) (large : 28 ≤ f.natDegree) :
     ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ 5 ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) 10 := by
   have left (a : ℕ) (lo : 5 < a) (hi : a ≤ 10) :
-      PadeCutoff.excluded 179662 h 28 a (28-10+a) shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 28 a (28-10+a) shape box nodes moment := by
     interval_cases a
     · exact case28_6_24 lower upper
     · exact case28_7_25 lower upper
@@ -336,17 +336,17 @@ theorem classify28 {h : ℕ} {D : PoleData h}
     · exact case28_9_27 lower upper
     · exact case28_10_28 lower upper
   have right (a : ℕ) (lo : 15 ≤ a) (hi : a ≤ 18) :
-      PadeCutoff.excluded 179662 h 28 a 28 shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 28 a 28 shape box nodes moment := by
     interval_cases a
     · exact case28_15_28 lower upper
     · exact case28_16_28 lower upper
     · exact case28_17_28 lower upper
     · exact case28_18_28 lower upper
   have fits : TerminalBanks.inside shape SpreadCatalogue.shape := by unfold TerminalBanks.inside; decide
-  have width : shape.B*(131071-h) ≤ shape.m*179662 :=
+  have width : shape.B*(131071-h) ≤ shape.m*179652 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lower 131071)).trans (by decide)
   obtain ⟨g, proof, small | graph⟩ :=
-    PadeCutoff.counted_packet (A:=179662) (e:=28) (c:=10) (amax:=5)
+    PadeCutoff.counted_packet (A:=179652) (e:=28) (c:=10) (amax:=5)
       (by omega) (by omega) (by change h < 2130706433; omega) Crt word box fits (by decide) (by decide)
       (by decide) (by decide) width node_cap pole_cap S live geo pass (by decide) (by decide) left right
   · exact (Nat.not_lt_of_ge (large.trans_eq (Research6966.NearTerminal.same_degree whole proof)) small).elim
@@ -355,12 +355,12 @@ theorem classify28 {h : ℕ} {D : PoleData h}
 theorem classify33 {h : ℕ} {D : PoleData h}
     (lower : 2429 ≤ h) (upper : h ≤ 2733) (Crt : CRTLift D) (word : K1.I → L)
     (S : Finset Surface) (live : S.Nonempty)
-    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {f : Equation} (whole : ProjectedProduct S f) (large : 33 ≤ f.natDegree) :
     ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ 4 ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) 10 := by
   have left (a : ℕ) (lo : 4 < a) (hi : a ≤ 10) :
-      PadeCutoff.excluded 179662 h 33 a (33-10+a) shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 33 a (33-10+a) shape box nodes moment := by
     interval_cases a
     · exact case33_5_28 lower upper
     · exact case33_6_29 lower upper
@@ -369,7 +369,7 @@ theorem classify33 {h : ℕ} {D : PoleData h}
     · exact case33_9_32 lower upper
     · exact case33_10_33 lower upper
   have right (a : ℕ) (lo : 17 ≤ a) (hi : a ≤ 23) :
-      PadeCutoff.excluded 179662 h 33 a 33 shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 33 a 33 shape box nodes moment := by
     interval_cases a
     · exact case33_17_33 lower upper
     · exact case33_18_33 lower upper
@@ -379,10 +379,10 @@ theorem classify33 {h : ℕ} {D : PoleData h}
     · exact case33_22_33 lower upper
     · exact case33_23_33 lower upper
   have fits : TerminalBanks.inside shape SpreadCatalogue.shape := by unfold TerminalBanks.inside; decide
-  have width : shape.B*(131071-h) ≤ shape.m*179662 :=
+  have width : shape.B*(131071-h) ≤ shape.m*179652 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lower 131071)).trans (by decide)
   obtain ⟨g, proof, small | graph⟩ :=
-    PadeCutoff.counted_packet (A:=179662) (e:=33) (c:=10) (amax:=4)
+    PadeCutoff.counted_packet (A:=179652) (e:=33) (c:=10) (amax:=4)
       (by omega) (by omega) (by change h < 2130706433; omega) Crt word box fits (by decide) (by decide)
       (by decide) (by decide) width node_cap pole_cap S live geo pass (by decide) (by decide) left right
   · exact (Nat.not_lt_of_ge (large.trans_eq (Research6966.NearTerminal.same_degree whole proof)) small).elim
@@ -391,12 +391,12 @@ theorem classify33 {h : ℕ} {D : PoleData h}
 theorem classify50 {h : ℕ} {D : PoleData h}
     (lower : 2429 ≤ h) (upper : h ≤ 2733) (Crt : CRTLift D) (word : K1.I → L)
     (S : Finset Surface) (live : S.Nonempty)
-    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {f : Equation} (whole : ProjectedProduct S f) (large : 50 ≤ f.natDegree) :
     ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ 3 ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) 12 := by
   have left (a : ℕ) (lo : 3 < a) (hi : a ≤ 12) :
-      PadeCutoff.excluded 179662 h 50 a (50-12+a) shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 50 a (50-12+a) shape box nodes moment := by
     interval_cases a
     · exact case50_4_42 lower upper
     · exact case50_5_43 lower upper
@@ -408,7 +408,7 @@ theorem classify50 {h : ℕ} {D : PoleData h}
     · exact case50_11_49 lower upper
     · exact case50_12_50 lower upper
   have right (a : ℕ) (lo : 26 ≤ a) (hi : a ≤ 38) :
-      PadeCutoff.excluded 179662 h 50 a 50 shape box nodes moment := by
+      PadeCutoff.excluded 179652 h 50 a 50 shape box nodes moment := by
     interval_cases a
     · exact case50_26_50 lower upper
     · exact case50_27_50 lower upper
@@ -424,10 +424,10 @@ theorem classify50 {h : ℕ} {D : PoleData h}
     · exact case50_37_50 lower upper
     · exact case50_38_50 lower upper
   have fits : TerminalBanks.inside shape SpreadCatalogue.shape := by unfold TerminalBanks.inside; decide
-  have width : shape.B*(131071-h) ≤ shape.m*179662 :=
+  have width : shape.B*(131071-h) ≤ shape.m*179652 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lower 131071)).trans (by decide)
   obtain ⟨g, proof, small | graph⟩ :=
-    PadeCutoff.counted_packet (A:=179662) (e:=50) (c:=12) (amax:=3)
+    PadeCutoff.counted_packet (A:=179652) (e:=50) (c:=12) (amax:=3)
       (by omega) (by omega) (by change h < 2130706433; omega) Crt word box fits (by decide) (by decide)
       (by decide) (by decide) width node_cap pole_cap S live geo pass (by decide) (by decide) left right
   · exact (Nat.not_lt_of_ge (large.trans_eq (Research6966.NearTerminal.same_degree whole proof)) small).elim

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Rescue739Pure04
 import ProximityPrize.SubmissionLower.Jet4_SymbolicPower
 import ProximityPrize.SubmissionLower.Low48BentCycleCap
 
@@ -55,7 +56,7 @@ section SubspaceAvoidance
 open MvPolynomial Finset UniqueFactorizationMonoid
 open scoped BigOperators
 
-/-- **Finite-field subspace covering avoidance:**
+/- **Finite-field subspace covering avoidance:**
 Over a finite field `k`, a `k`-vector space `V` cannot be covered by fewer than `Fintype.card k`
 proper `k`-subspaces. -/
 theorem exists_notMem_biUnion_proper_submodules_fin {k V ι : Type*} [Field k] [Fintype k]
@@ -124,7 +125,7 @@ theorem exists_notMem_biUnion_proper_submodules_fin {k V ι : Type*} [Field k] [
     rwa [smul_smul, inv_mul_cancel₀ hunit, one_smul] at hsm
   exact hu (g t₁).val (g t₁).property hu_mem
 
-/-- **Infinite-field subspace covering avoidance:**
+/- **Infinite-field subspace covering avoidance:**
 Over an infinite field `k`, a `k`-vector space `V` cannot be covered by any finite family
 of proper `k`-subspaces. -/
 theorem exists_notMem_biUnion_proper_submodules_infinite {k V ι : Type*} [Field k] [Infinite k]
@@ -135,7 +136,7 @@ theorem exists_notMem_biUnion_proper_submodules_infinite {k V ι : Type*} [Field
     (fun i : ↥S => U i.val) (fun i => hprop i.val i.property)
   exact ⟨v, fun i hi => hv ⟨i, hi⟩⟩
 
-/-- Cardinality lower bound `K1.p ≤ Fintype.card K1.K` (`2,130,706,433 ≤ |K1.K|`). -/
+/- Cardinality lower bound `K1.p ≤ Fintype.card K1.K` (`2,130,706,433 ≤ |K1.K|`). -/
 theorem k1_p_le_card_K : K1.p ≤ Fintype.card K1.K := by
   have _ : Fact (Nat.Prime K1.p) := ⟨Koala6978.Jet4.AlgGeo.k1_p_prime⟩
   have hinj : Function.Injective (ZMod.castHom (dvd_refl K1.p) K1.K) :=
@@ -143,16 +144,16 @@ theorem k1_p_le_card_K : K1.p ≤ Fintype.card K1.K := by
   have hle := Fintype.card_le_of_injective _ hinj
   rwa [ZMod.card K1.p] at hle
 
-/-- Explicit bound `15000 < Fintype.card K1.K` (with huge margin: `K1.p = 2,130,706,433`). -/
+/- Explicit bound `15000 < Fintype.card K1.K` (with huge margin: `K1.p = 2,130,706,433`). -/
 theorem card_K_gt_15000 : 15000 < Fintype.card K1.K :=
   (by decide : 15000 < K1.p).trans_le k1_p_le_card_K
 
-/-- No irreducible polynomial divides every element of the submodule `W`. -/
+/- No irreducible polynomial divides every element of the submodule `W`. -/
 def HasNoCommonDivisor {n : ℕ} {k : Type*} [Field k]
     (W : Submodule k (MvPolynomial (Fin n) k)) : Prop :=
   ∀ p : MvPolynomial (Fin n) k, Irreducible p → ∃ g ∈ W, ¬ p ∣ g
 
-/-- Exact weighted-degree additivity `(a * b).weightedTotalDegree w = a.weightedTotalDegree w + b.weightedTotalDegree w`
+/- Exact weighted-degree additivity `(a * b).weightedTotalDegree w = a.weightedTotalDegree w + b.weightedTotalDegree w`
 over any field `k` for nonzero polynomials `a, b`. -/
 theorem weightedTotalDegree_mul_eq {n : ℕ} {k : Type*} [Field k] (w : Fin n → ℕ)
     {a b : MvPolynomial (Fin n) k} (ha : a ≠ 0) (hb : b ≠ 0) :
@@ -246,14 +247,14 @@ theorem weightedTotalDegree_mul_eq {n : ℕ} {k : Type*} [Field k] (w : Fin n �
     Finset.le_sup (f := fun m => Finsupp.weight w m) hmem
   rwa [map_add, hwa, hwb] at hle
 
-/-- Exact total-degree additivity over any field `k`. -/
+/- Exact total-degree additivity over any field `k`. -/
 theorem totalDegree_mul_eq {n : ℕ} {k : Type*} [Field k]
     {a b : MvPolynomial (Fin n) k} (ha : a ≠ 0) (hb : b ≠ 0) :
     (a * b).totalDegree = a.totalDegree + b.totalDegree := by
   have h := weightedTotalDegree_mul_eq (1 : Fin n → ℕ) ha hb
   simpa only [MvPolynomial.weightedTotalDegree_one] using h
 
-/-- Every irreducible polynomial in `MvPolynomial (Fin n) k` has `totalDegree ≥ 1`. -/
+/- Every irreducible polynomial in `MvPolynomial (Fin n) k` has `totalDegree ≥ 1`. -/
 theorem one_le_totalDegree_of_irreducible {n : ℕ} {k : Type*} [Field k]
     {p : MvPolynomial (Fin n) k} (hp : Irreducible p) : 1 ≤ p.totalDegree := by
   by_contra h
@@ -262,7 +263,7 @@ theorem one_le_totalDegree_of_irreducible {n : ℕ} {k : Type*} [Field k]
   have hc : p.coeff 0 ≠ 0 := fun hz => hp.ne_zero (by rw [hC, hz, map_zero])
   exact hp.not_isUnit (hC ▸ (isUnit_iff_ne_zero.mpr hc).map MvPolynomial.C)
 
-/-- A nonzero polynomial `f` has at most `f.totalDegree` irreducible factors (counting multiplicity). -/
+/- A nonzero polynomial `f` has at most `f.totalDegree` irreducible factors (counting multiplicity). -/
 theorem card_normalizedFactors_le_totalDegree {n : ℕ} {k : Type*} [Field k]
     [NormalizationMonoid (MvPolynomial (Fin n) k)]
     {f : MvPolynomial (Fin n) k} (hf : f ≠ 0) :
@@ -296,7 +297,7 @@ theorem card_normalizedFactors_le_totalDegree {n : ℕ} {k : Type*} [Field k]
   have hle := hms (normalizedFactors f) (fun p hp => irreducible_of_normalized_factor p hp)
   omega
 
-/-- Coprimality criterion in a UFD: if no irreducible factor of `f₁` divides `f₂`, then
+/- Coprimality criterion in a UFD: if no irreducible factor of `f₁` divides `f₂`, then
 `IsRelPrime f₁ f₂`. -/
 theorem isRelPrime_of_forall_normalizedFactors_not_dvd {n : ℕ} {k : Type*} [Field k]
     [NormalizationMonoid (MvPolynomial (Fin n) k)]
@@ -310,7 +311,7 @@ theorem isRelPrime_of_forall_normalizedFactors_not_dvd {n : ℕ} {k : Type*} [Fi
   obtain ⟨q, hq_mem, hqp⟩ := exists_mem_normalizedFactors_of_dvd hf₁ hp_irr (hpd.trans hd₁)
   exact hndvd q hq_mem (hqp.symm.dvd.trans (hpd.trans hd₂))
 
-/-- **Coprime-partner extraction (finite field `k`):**
+/- **Coprime-partner extraction (finite field `k`):**
 If `W : Submodule k (MvPolynomial (Fin n) k)` has no common irreducible divisor, and `f₁ ∈ W`
 is nonzero with `f₁.totalDegree < Fintype.card k`, then `∃ f₂ ∈ W, f₂ ≠ 0 ∧ IsRelPrime f₁ f₂`. -/
 theorem exists_coprime_in_submodule_fin {n : ℕ} {k : Type*} [Field k] [Fintype k]
@@ -348,7 +349,7 @@ theorem exists_coprime_in_submodule_fin {n : ℕ} {k : Type*} [Field k] [Fintype
       exact hndvd p (Multiset.mem_toFinset.mp hp) (hz ▸ dvd_zero p)
     exact ⟨f₂, hf₂W, hf₂0, isRelPrime_of_forall_normalizedFactors_not_dvd hf₁ hndvd⟩
 
-/-- **Coprime-partner extraction (infinite field `k`, e.g., `K1_13_6.GenericField`):**
+/- **Coprime-partner extraction (infinite field `k`, e.g., `K1_13_6.GenericField`):**
 If `W : Submodule k (MvPolynomial (Fin n) k)` has no common irreducible divisor, and `f₁ ∈ W`
 is nonzero, then `∃ f₂ ∈ W, f₂ ≠ 0 ∧ IsRelPrime f₁ f₂` (with NO degree bound). -/
 theorem exists_coprime_in_submodule_infinite {n : ℕ} {k : Type*} [Field k] [Infinite k]
@@ -383,7 +384,7 @@ theorem exists_coprime_in_submodule_infinite {n : ℕ} {k : Type*} [Field k] [In
       exact hndvd p (Multiset.mem_toFinset.mp hp) (hz ▸ dvd_zero p)
     exact ⟨f₂, hf₂W, hf₂0, isRelPrime_of_forall_normalizedFactors_not_dvd hf₁ hndvd⟩
 
-/-- Specialized `Row4K := MvPolynomial (Fin 4) K1.K` coprime-partner corollary for `deg f₁ ≤ 15,000`. -/
+/- Specialized `Row4K := MvPolynomial (Fin 4) K1.K` coprime-partner corollary for `deg f₁ ≤ 15,000`. -/
 abbrev Row4K := MvPolynomial (Fin 4) K1.K
 
 theorem exists_coprime_row4K {W : Submodule K1.K Row4K} (hncd : HasNoCommonDivisor W)
@@ -400,7 +401,7 @@ section SubBoxGrassmannGCD
 open MvPolynomial Finset
 open scoped BigOperators
 
-/-- 3-component shape `(totalDegree, indexDegree, degreeOf 3)` of a 4-variable polynomial. -/
+/- 3-component shape `(totalDegree, indexDegree, degreeOf 3)` of a 4-variable polynomial. -/
 def shape4 {k : Type*} [CommSemiring k] (f : MvPolynomial (Fin 4) k) : K1_13.Shape :=
   ⟨f.totalDegree, f.weightedTotalDegree (fun i : Fin 4 => i.val), f.degreeOf 3⟩
 
@@ -415,7 +416,7 @@ theorem shape4_t_eq {k : Type*} [CommSemiring k] (f : MvPolynomial (Fin 4) k) :
     (shape4 f).t = f.weightedTotalDegree (Pi.single (3 : Fin 4) 1) :=
   (MvPolynomial.weightedTotalDegree_piSingle (3 : Fin 4) f).symm
 
-/-- Exact additivity of `shape4` under multiplication of nonzero polynomials over any field `k`. -/
+/- Exact additivity of `shape4` under multiplication of nonzero polynomials over any field `k`. -/
 theorem shape4_mul_eq {k : Type*} [Field k] {a b : MvPolynomial (Fin 4) k}
     (ha : a ≠ 0) (hb : b ≠ 0) :
     (shape4 (a * b)).b = (shape4 a).b + (shape4 b).b ∧
@@ -425,11 +426,11 @@ theorem shape4_mul_eq {k : Type*} [Field k] {a b : MvPolynomial (Fin 4) k}
   rw [shape4_t_eq, shape4_t_eq, shape4_t_eq]
   exact weightedTotalDegree_mul_eq (Pi.single (3 : Fin 4) 1) ha hb
 
-/-- Monomial support of the 4-variable box `Box₄(B, J, T)`. -/
+/- Monomial support of the 4-variable box `Box₄(B, J, T)`. -/
 def Box4Support (B J T : ℕ) : Set (Fin 4 →₀ ℕ) :=
   {m | m.sum (fun _ c => c) ≤ B ∧ m.sum (fun i c => i.val * c) ≤ J ∧ m 3 ≤ T}
 
-/-- Submodule of `MvPolynomial (Fin 4) k` supported in `Box₄(B, J, T)`. -/
+/- Submodule of `MvPolynomial (Fin 4) k` supported in `Box₄(B, J, T)`. -/
 def Box4Submodule (k : Type*) [Field k] (B J T : ℕ) : Submodule k (MvPolynomial (Fin 4) k) :=
   MvPolynomial.restrictSupport k (Box4Support B J T)
 
@@ -449,7 +450,7 @@ theorem mem_box4Submodule_iff {k : Type*} [Field k] {B J T : ℕ} {f : MvPolynom
     · simpa only [Finsupp.degree] using hb m hm
     · simpa only [Finsupp.weight_apply, smul_eq_mul, mul_comm] using hj m hm
 
-/-- General linear-inequality (tapered) box submodule `{f | ∀ r, f.weightedTotalDegree (w r) ≤ C r}`. -/
+/- General linear-inequality (tapered) box submodule `{f | ∀ r, f.weightedTotalDegree (w r) ≤ C r}`. -/
 def LinearBoxSubmodule {n m : ℕ} (k : Type*) [Field k]
     (w : Fin m → Fin n → ℕ) (C : Fin m → ℕ) : Submodule k (MvPolynomial (Fin n) k) :=
   MvPolynomial.restrictSupport k {e : Fin n →₀ ℕ | ∀ r : Fin m, Finsupp.weight (w r) e ≤ C r}
@@ -461,7 +462,7 @@ theorem mem_linearBoxSubmodule_iff {n m : ℕ} {k : Type*} [Field k]
   simp only [Set.subset_def, Finset.mem_coe, MvPolynomial.weightedTotalDegree, Finset.sup_le_iff]
   exact ⟨fun h r e he => h e he r, fun h e he r => h r e he⟩
 
-/-- **Grassmann intersection lower bound:**
+/- **Grassmann intersection lower bound:**
 For `W, B₂ ≤ B₀` inside a finite-dimensional ambient subspace `B₀`:
 `finrank W + finrank B₂ ≤ finrank B₀ + finrank (W ⊓ B₂)`. -/
 theorem grassmann_inf_finrank {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
@@ -478,7 +479,7 @@ theorem grassmann_inf_finrank {k V : Type*} [Field k] [AddCommGroup V] [Module k
   have heq := Submodule.finrank_sup_add_finrank_inf_eq W B₂
   omega
 
-/-- Quotient subspace `W / h := { q | h * q ∈ W }`. -/
+/- Quotient subspace `W / h := { q | h * q ∈ W }`. -/
 def quotientSubmodule {n : ℕ} {k : Type*} [Field k]
     (W : Submodule k (MvPolynomial (Fin n) k)) (h : MvPolynomial (Fin n) k) :
     Submodule k (MvPolynomial (Fin n) k) where
@@ -496,7 +497,7 @@ def quotientSubmodule {n : ℕ} {k : Type*} [Field k]
     rw [mul_smul_comm]
     exact W.smul_mem c ha
 
-/-- Linear equivalence `quotientSubmodule W h ≃ₗ[k] W` when `h ≠ 0` divides every `f ∈ W`. -/
+/- Linear equivalence `quotientSubmodule W h ≃ₗ[k] W` when `h ≠ 0` divides every `f ∈ W`. -/
 def quotientSubmoduleEquiv {n : ℕ} {k : Type*} [Field k]
     (W : Submodule k (MvPolynomial (Fin n) k)) {h : MvPolynomial (Fin n) k}
     (hh : h ≠ 0) (hdvd : ∀ f ∈ W, h ∣ f) :
@@ -517,7 +518,7 @@ theorem finrank_quotientSubmodule {n : ℕ} {k : Type*} [Field k]
     Module.finrank k (quotientSubmodule W h) = Module.finrank k W :=
   (quotientSubmoduleEquiv W hh hdvd).finrank_eq
 
-/-- **UFD GCD Splitting Lemma:**
+/- **UFD GCD Splitting Lemma:**
 Every nonzero subspace `W : Submodule k (MvPolynomial (Fin n) k)` admits a nonzero common divisor
 `h` such that `W' := quotientSubmodule W h` has `finrank W' = finrank W` and
 `HasNoCommonDivisor W'`. -/
@@ -563,7 +564,7 @@ theorem exists_gcd_quotient_submodule {n : ℕ} {k : Type*} [Field k]
   have hp1 : 1 ≤ p.totalDegree := one_le_totalDegree_of_irreducible hp
   omega
 
-/-- Downward box-shifting for `Box4Submodule`: dividing out a common divisor `h` shifts
+/- Downward box-shifting for `Box4Submodule`: dividing out a common divisor `h` shifts
 `Box₄(b₂, j₂, t₂)` down to `Box₄(b₂ - b(h), j₂ - j(h), t₂ - t(h))`. -/
 theorem quotientSubmodule_le_box4_sub {k : Type*} [Field k] {b₂ j₂ t₂ : ℕ}
     {W₂ : Submodule k (MvPolynomial (Fin 4) k)} (hW₂ : W₂ ≤ Box4Submodule k b₂ j₂ t₂)
@@ -579,7 +580,7 @@ theorem quotientSubmodule_le_box4_sub {k : Type*} [Field k] {b₂ j₂ t₂ : �
     have hadd := shape4_mul_eq hh hq0
     omega
 
-/-- Downward box-shifting for any tapered `LinearBoxSubmodule`: dividing out a common divisor `h`
+/- Downward box-shifting for any tapered `LinearBoxSubmodule`: dividing out a common divisor `h`
 shifts each linear bound `C r` down to `C r - h.weightedTotalDegree (w r)`. -/
 theorem quotientSubmodule_le_linearBox_sub {n m : ℕ} {k : Type*} [Field k]
     {w : Fin m → Fin n → ℕ} {C : Fin m → ℕ}
@@ -596,7 +597,7 @@ theorem quotientSubmodule_le_linearBox_sub {n m : ℕ} {k : Type*} [Field k]
     have hadd := weightedTotalDegree_mul_eq (w r) hh hq0
     omega
 
-/-- **Combined Sub-Box Grassmann + UFD GCD Splitting + Coprime Pair (finite field `k`):**
+/- **Combined Sub-Box Grassmann + UFD GCD Splitting + Coprime Pair (finite field `k`):**
 Given finite-dimensional `B₀`, `W ≤ B₀`, `B₂ ≤ B₀` with `finrank W + finrank B₂ ≥ finrank B₀ + 2`,
 let `W₂ := W ⊓ B₂`. Then:
 1. `2 ≤ finrank W₂`, and there exists `h ≠ 0` dividing all of `W₂` such that
@@ -642,7 +643,7 @@ theorem subbox_grassmann_gcd_split_fin {n : ℕ} {k : Type*} [Field k] [Fintype 
     exists_coprime_in_submodule_fin hncd hf'₁.1 hf'₁0 (hdegB₁ f'₁ hf'₁.2)
   exact ⟨f'₁, hf'₁, f'₂, hf'₂W, hf'₁0, hf'₂0, hcop⟩
 
-/-- **Combined Sub-Box Grassmann + UFD GCD Splitting + Coprime Pair (infinite field `k`):**
+/- **Combined Sub-Box Grassmann + UFD GCD Splitting + Coprime Pair (infinite field `k`):**
 Same as `subbox_grassmann_gcd_split_fin` over any infinite field `k` (e.g., `K1_13_6.GenericField`),
 with NO degree bound on `B₁`. -/
 theorem subbox_grassmann_gcd_split_infinite {n : ℕ} {k : Type*} [Field k] [Infinite k]
@@ -691,17 +692,17 @@ section R7MultihomogSymbolic
 open MvPolynomial Finset Koala6978.Jet4.AlgGeo
 open scoped BigOperators
 
-/-- Non-negative linear shape weight `W(b, j, t) = W_b * b + W_j * j + W_t * t`. -/
+/- Non-negative linear shape weight `W(b, j, t) = W_b * b + W_j * j + W_t * t`. -/
 def linWeight (W_b W_j W_t : ℕ) (s : K1_13.Shape) : ℕ :=
   W_b * s.b + W_j * s.j + W_t * s.t
 
-/-- Local symbolic power membership `f ∈ P^{(r)}` (order `≥ r` in `Localization.AtPrime P`). -/
+/- Local symbolic power membership `f ∈ P^{(r)}` (order `≥ r` in `Localization.AtPrime P`). -/
 def MemSymbolicPower {n : ℕ} {k : Type*} [Field k]
     (P : Ideal (MvPolynomial (Fin n) k)) [P.IsPrime] (r : ℕ) (f : MvPolynomial (Fin n) k) : Prop :=
   algebraMap (MvPolynomial (Fin n) k) (Localization.AtPrime P) f ∈
     IsLocalRing.maximalIdeal (Localization.AtPrime P) ^ r
 
-/-- **Finite-intersection Frobenius bracket identity** (`(⋂_i P_i)^[q] = ⋂_i P_i^[q]`
+/- **Finite-intersection Frobenius bracket identity** (`(⋂_i P_i)^[q] = ⋂_i P_i^[q]`
 over any field of char `p`, via `Jet4_SymbolicPower.frobCoord`). -/
 private theorem frobeniusIdeal_iInf_le {n : ℕ} {k : Type*} [Field k]
     (p : ℕ) [Fact p.Prime] [CharP k p] (e : ℕ)
@@ -716,7 +717,7 @@ private theorem frobeniusIdeal_iInf_le {n : ℕ} {k : Type*} [Field k]
   intro i hi
   exact frobCoord_mem_of_mem_frobeniusIdeal p e b j a _ (hf i hi)
 
-/-- **Finite-intersection Hochster–Huneke (`⋂_i P_i^{(h r)} ⊆ (⋂_i P_i)^r`)** whenever each
+/- **Finite-intersection Hochster–Huneke (`⋂_i P_i^{(h r)} ⊆ (⋂_i P_i)^r`)** whenever each
 `m_{P_i}` is generated by `≤ h` elements (`1 ≤ h`). -/
 theorem symbolic_power_iInf_subset_power_of_span {n : ℕ} {k : Type*} [Field k]
     (p : ℕ) [Fact p.Prime] [CharP k p]
@@ -794,7 +795,7 @@ theorem symbolic_power_iInf_subset_power_of_span {n : ℕ} {k : Type*} [Field k]
     exact hmul
   exact mem_of_mul_pow_mem_frobeniusIdeal p e (pow_ne_zero r hf0) hdeg_lt hfrfq
 
-/-- Tri-degree of a monomial `m : Fin 7 →₀ ℕ` in `R₇ = k[y₀, y₁, y₂, y₃, z_b, z_j, z_t]`:
+/- Tri-degree of a monomial `m : Fin 7 →₀ ℕ` in `R₇ = k[y₀, y₁, y₂, y₃, z_b, z_j, z_t]`:
 - coord `0` (`b`-degree): `m 0 + m 1 + m 2 + m 3 + m 4`
 - coord `1` (`j`-degree): `m 1 + 2 * m 2 + 3 * m 3 + m 5`
 - coord `2` (`t`-degree): `m 3 + m 6` -/
@@ -803,12 +804,12 @@ def triDeg7 (m : Fin 7 →₀ ℕ) : Fin 3 →₀ ℕ :=
   Finsupp.single 1 (m 1 + 2 * m 2 + 3 * m 3 + m 5) +
   Finsupp.single 2 (m 3 + m 6)
 
-/-- Projection of a 7-variable exponent to its first 4 (`y₀..y₃`) variables. -/
+/- Projection of a 7-variable exponent to its first 4 (`y₀..y₃`) variables. -/
 def proj4 (m : Fin 7 →₀ ℕ) : Fin 4 →₀ ℕ :=
   Finsupp.single 0 (m 0) + Finsupp.single 1 (m 1) +
   Finsupp.single 2 (m 2) + Finsupp.single 3 (m 3)
 
-/-- Tri-homogenizing ring homomorphism `R₇ →+* MvPolynomial (Fin 3) R₄`:
+/- Tri-homogenizing ring homomorphism `R₇ →+* MvPolynomial (Fin 3) R₄`:
 - `y₀ ↦ C(X 0) * Z₀`
 - `y₁ ↦ C(X 1) * Z₀ * Z₁`
 - `y₂ ↦ C(X 2) * Z₀ * Z₁²`
@@ -869,7 +870,7 @@ private theorem triHomogMap_monomial {k : Type*} [CommRing k] (m : Fin 7 →₀ 
       MvPolynomial.monomial_mul_monomial, mul_one]
     rfl
 
-/-- Tri-homogenization `triHomog f ∈ R₇` of `f ∈ R₄` with shape `s = shape4 f`. -/
+/- Tri-homogenization `triHomog f ∈ R₇` of `f ∈ R₄` with shape `s = shape4 f`. -/
 def triHomog {k : Type*} [CommRing k] (f : MvPolynomial (Fin 4) k) : MvPolynomial (Fin 7) k := by
   classical
   let s := shape4 f
@@ -882,11 +883,11 @@ def triHomog {k : Type*} [CommRing k] (f : MvPolynomial (Fin 4) k) : MvPolynomia
        Finsupp.single 6 (s.t - m 3))
       (f.coeff m)
 
-/-- Tri-degree exponent `(s.b, s.j, s.t) : Fin 3 →₀ ℕ`. -/
+/- Tri-degree exponent `(s.b, s.j, s.t) : Fin 3 →₀ ℕ`. -/
 def shapeToFinsupp (s : K1_13.Shape) : Fin 3 →₀ ℕ :=
   Finsupp.single 0 s.b + Finsupp.single 1 s.j + Finsupp.single 2 s.t
 
-/-- Fundamental identity: `triHomogMap k (triHomog f) = monomial (shapeToFinsupp (shape4 f)) f`. -/
+/- Fundamental identity: `triHomogMap k (triHomog f) = monomial (shapeToFinsupp (shape4 f)) f`. -/
 theorem triHomogMap_triHomog {k : Type*} [CommRing k] (f : MvPolynomial (Fin 4) k) :
     triHomogMap k (triHomog f) = MvPolynomial.monomial (shapeToFinsupp (shape4 f)) f := by
   classical
@@ -933,7 +934,7 @@ theorem triHomogMap_triHomog {k : Type*} [CommRing k] (f : MvPolynomial (Fin 4) 
   rw [Finset.sum_congr rfl hterm, ← map_sum]
   exact congrArg (MvPolynomial.monomial (shapeToFinsupp (shape4 f))) (MvPolynomial.as_sum f).symm
 
-/-- Every `d`-th coefficient of `triHomogMap k F` lies in `Box₄(d 0, d 1, d 2)`. -/
+/- Every `d`-th coefficient of `triHomogMap k F` lies in `Box₄(d 0, d 1, d 2)`. -/
 theorem shape4_coeff_triHomogMap_le {k : Type*} [CommRing k]
     (F : MvPolynomial (Fin 7) k) (d : Fin 3 →₀ ℕ) :
     (shape4 ((triHomogMap k F).coeff d)).b ≤ d 0 ∧
@@ -980,7 +981,7 @@ theorem shape4_coeff_triHomogMap_le {k : Type*} [CommRing k]
     rw [MvPolynomial.degreeOf_eq_sup]
     exact Finset.sup_le fun u hu => (hsupp u hu).2.2
 
-/-- Injectivity of `triHomogMap k`. -/
+/- Injectivity of `triHomogMap k`. -/
 theorem triHomogMap_injective (k : Type*) [CommRing k] : Function.Injective (triHomogMap k) := by
   classical
   intro F G hFG
@@ -1040,7 +1041,7 @@ theorem triHomogMap_injective (k : Type*) [CommRing k] : Function.Injective (tri
     exact hzero
   · exact MvPolynomial.notMem_support_iff.mp hm
 
-/-- Tri-homogenized ideal `P^* ⊂ R₇` of an ideal `P ⊂ R₄`. -/
+/- Tri-homogenized ideal `P^* ⊂ R₇` of an ideal `P ⊂ R₄`. -/
 def triHomogIdeal {k : Type*} [CommRing k] (P : Ideal (MvPolynomial (Fin 4) k)) :
     Ideal (MvPolynomial (Fin 7) k) :=
   RingHom.ker ((MvPolynomial.map (Ideal.Quotient.mk P)).comp (triHomogMap k))
@@ -1108,7 +1109,7 @@ private theorem triHomogMap_zPow7 {k : Type*} [CommRing k] (e : Fin 3 →₀ ℕ
   refine congrArg (fun u => MvPolynomial.monomial u (1 : MvPolynomial (Fin 4) k)) ?_
   ext i; fin_cases i <;> simp
 
-/-- Lifting `≤ h` local generators of `m_P` in `R₄` to `≤ h` local generators of `m_{P^*}` in `R₇`. -/
+/- Lifting `≤ h` local generators of `m_P` in `R₄` to `≤ h` local generators of `m_{P^*}` in `R₇`. -/
 private theorem triHomogIdeal_local_generators {k : Type*} [Field k]
     (P : Ideal (MvPolynomial (Fin 4) k)) [P.IsPrime] {h : ℕ} (hht : P.height ≤ h) :
     let _ := triHomogIdeal_isPrime (inferInstance : P.IsPrime)
@@ -1273,7 +1274,7 @@ private theorem triHomogIdeal_local_generators {k : Type*} [Field k]
     rw [hF_eq]
     exact Ideal.mul_mem_left _ _ hmem_mul
 
-/-- Lifting `f ∈ P^{(r)}` in `R₄` to `triHomog f ∈ (P^*)^{(r)}` in `R₇`. -/
+/- Lifting `f ∈ P^{(r)}` in `R₄` to `triHomog f ∈ (P^*)^{(r)}` in `R₇`. -/
 theorem triHomog_mem_symbolicPower {k : Type*} [Field k]
     {P : Ideal (MvPolynomial (Fin 4) k)} [P.IsPrime] {r : ℕ} {f : MvPolynomial (Fin 4) k}
     (hf : MemSymbolicPower P r f) :
@@ -1389,7 +1390,7 @@ theorem triHomog_mem_symbolicPower {k : Type*} [Field k]
   rw [hfeq]
   exact Ideal.mul_mem_left _ _ hmem
 
-/-- **Height-2 `R₇` Finite-Intersection Symbolic Power Containment (`(J^*)^{(2r)} ⊆ (J^*)^r`):**
+/- **Height-2 `R₇` Finite-Intersection Symbolic Power Containment (`(J^*)^{(2r)} ⊆ (J^*)^r`):**
 For any finite set `T` of height-`≤ 2` primes `P_i ⊂ MvPolynomial (Fin 4) k` over a field `k`
 of prime characteristic `p`:
 `⋂_{i ∈ T} (P_i^*)^{(2 r)} ⊆ (⋂_{i ∈ T} P_i^*)^r`. -/
@@ -1409,7 +1410,7 @@ theorem triHomog_symbolicPower_two_mul_le_pow {k : Type*} [Field k]
   · intro i hi
     exact hF i hi
 
-/-- If every nonzero `g ∈ ⋂_{i ∈ T} P_i` has `C_W ≤ linWeight W_b W_j W_t (shape4 g)`, then
+/- If every nonzero `g ∈ ⋂_{i ∈ T} P_i` has `C_W ≤ linWeight W_b W_j W_t (shape4 g)`, then
 every coefficient of `triHomogMap k H` for `H ∈ (⋂_{i ∈ T} P_i^*)^r` at tri-degree `d` with
 `W_b * d 0 + W_j * d 1 + W_t * d 2 < r * C_W` vanishes. -/
 private theorem coeff_triHomogMap_eq_zero_of_mem_pow {k : Type*} [CommRing k]
@@ -1461,7 +1462,7 @@ private theorem coeff_triHomogMap_eq_zero_of_mem_pow {k : Type*} [CommRing k]
     · intro a b ha hb d hd
       rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ha d hd, hb d hd, add_zero]
 
-/-- **`R₇` Multihomogenization Arbitrary Linear-Weight Bound:**
+/- **`R₇` Multihomogenization Arbitrary Linear-Weight Bound:**
 For any non-negative linear weight `W(b, j, t) = W_b * b + W_j * j + W_t * t`, any prime `p`,
 any field `k` of characteristic `p`, and any finite set `T` of height-`≤ 2` primes
 `P_i ⊂ MvPolynomial (Fin 4) k`:
@@ -1506,7 +1507,7 @@ theorem r7_symbolic_power_weight_bound {k : Type*} [Field k]
   rw [hcoeff] at hzero
   exact pow_ne_zero 2 hf0 hzero
 
-/-- Convenience specialization of `r7_symbolic_power_weight_bound` at characteristic `K1.p`
+/- Convenience specialization of `r7_symbolic_power_weight_bound` at characteristic `K1.p`
 (applicable directly to `K1.K`, `K1_13_6.GenericField`, and `K1_13_6.GeoField`). -/
 theorem r7_symbolic_power_weight_bound_K1p {k : Type*} [Field k] [CharP k K1.p]
     {ι : Type*} (T : Finset ι) (P : ι → Ideal (MvPolynomial (Fin 4) k))
@@ -1528,7 +1529,7 @@ section MultiPrimeCauchyGreedy
 open Finset
 open scoped BigOperators
 
-/-- **Pure-`ℕ` weighted Cauchy–Schwarz inequality:**
+/- **Pure-`ℕ` weighted Cauchy–Schwarz inequality:**
 `(∑ x ∈ T, a x * m x)^2 ≤ (∑ x ∈ T, m x) * (∑ x ∈ T, a x ^ 2 * m x)`. -/
 theorem nat_weighted_cauchy_schwarz {α : Type*} (T : Finset α) (a m : α → ℕ) :
     (∑ x ∈ T, a x * m x) ^ 2 ≤ (∑ x ∈ T, m x) * (∑ x ∈ T, a x ^ 2 * m x) := by
@@ -1561,12 +1562,12 @@ theorem nat_weighted_cauchy_schwarz {α : Type*} (T : Finset α) (a m : α → �
     rw [h1, h2, h3]; ring
   linarith
 
-/-- Head mass `M(T_{≤ j}) := ∑_{P ∈ T, k P ≤ j} m P`. -/
+/- Head mass `M(T_{≤ j}) := ∑_{P ∈ T, k P ≤ j} m P`. -/
 def headMass {α : Type*} (T : Finset α) (k m : α → ℕ) (j : ℕ) : ℕ := by
   classical
   exact ∑ P ∈ T.filter (fun P => k P ≤ j), m P
 
-/-- Tail mass `M(T_{≥ j}) := ∑_{P ∈ T, k P ≥ j} m P`. -/
+/- Tail mass `M(T_{≥ j}) := ∑_{P ∈ T, k P ≥ j} m P`. -/
 def tailMass {α : Type*} (T : Finset α) (k m : α → ℕ) (j : ℕ) : ℕ := by
   classical
   exact ∑ P ∈ T.filter (fun P => j ≤ k P), m P
@@ -1632,7 +1633,7 @@ private theorem sum_range_odd_desc (r : ℕ) :
   simp only [Nat.sub_zero, Nat.zero_le, ↓reduceIte] at h
   exact h.symm
 
-/-- **Linear Abel / level-set identity (head mass form):**
+/- **Linear Abel / level-set identity (head mass form):**
 `∑_{P ∈ T} (r - k P) * m P = ∑_{j < r} headMass T k m j`. -/
 theorem sum_tsub_mul_eq_sum_headMass {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) :
     (∑ P ∈ T, (r - k P) * m P) = ∑ j ∈ Finset.range r, headMass T k m j := by
@@ -1649,7 +1650,7 @@ theorem sum_tsub_mul_eq_sum_headMass {α : Type*} (T : Finset α) (k m : α → 
     _ = ∑ j ∈ Finset.range r, headMass T k m j :=
           Finset.sum_congr rfl fun j _ => by rw [headMass, Finset.sum_filter]
 
-/-- **Linear Abel / level-set identity (tail mass form):**
+/- **Linear Abel / level-set identity (tail mass form):**
 `∑_{P ∈ T} (r - k P) * m P + ∑_{j < r} tailMass T k m (j + 1) = r * ∑_{P ∈ T} m P`. -/
 theorem sum_tsub_mul_add_tailMass {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) :
     (∑ P ∈ T, (r - k P) * m P) + (∑ j ∈ Finset.range r, tailMass T k m (j + 1)) =
@@ -1658,7 +1659,7 @@ theorem sum_tsub_mul_add_tailMass {α : Type*} (T : Finset α) (k m : α → ℕ
   simp_rw [headMass_add_tailMass]
   simp
 
-/-- **Quadratic Abel / level-set identity (head mass form):**
+/- **Quadratic Abel / level-set identity (head mass form):**
 `∑_{P ∈ T} (r - k P)^2 * m P = ∑_{j < r} (2 * (r - 1 - j) + 1) * headMass T k m j`. -/
 theorem sum_tsub_sq_mul_eq_sum_headMass {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) :
     (∑ P ∈ T, (r - k P) ^ 2 * m P) =
@@ -1678,7 +1679,7 @@ theorem sum_tsub_sq_mul_eq_sum_headMass {α : Type*} (T : Finset α) (k m : α �
           refine Finset.sum_congr rfl fun j _ => ?_
           rw [headMass, Finset.mul_sum, Finset.sum_filter]
 
-/-- **Quadratic Abel / level-set identity (tail mass form):**
+/- **Quadratic Abel / level-set identity (tail mass form):**
 `∑_{P ∈ T} (r - k P)^2 * m P + ∑_{j < r} (2 * (r - 1 - j) + 1) * tailMass T k m (j + 1) = r^2 * ∑_{P ∈ T} m P`. -/
 theorem sum_tsub_sq_mul_add_tailMass {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) :
     (∑ P ∈ T, (r - k P) ^ 2 * m P) +
@@ -1692,7 +1693,7 @@ theorem sum_tsub_sq_mul_add_tailMass {α : Type*} (T : Finset α) (k m : α → 
     rw [← Nat.mul_add, headMass_add_tailMass]
   rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, sum_range_odd_desc]
 
-/-- Greedy allocation filling prefix capacities `u 0, u 1, ...` up to total budget `S`. -/
+/- Greedy allocation filling prefix capacities `u 0, u 1, ...` up to total budget `S`. -/
 def greedyAlloc (u : ℕ → ℕ) (S : ℕ) (j : ℕ) : ℕ :=
   min (u j) (S - ∑ i ∈ Finset.range j, u i)
 
@@ -1708,7 +1709,7 @@ theorem sum_greedyAlloc_eq (u : ℕ → ℕ) (S r : ℕ) :
     unfold greedyAlloc
     omega
 
-/-- **Pure-`ℕ` Greedy LP Optimality (`greedy_weighted_sum_le`):**
+/- **Pure-`ℕ` Greedy LP Optimality (`greedy_weighted_sum_le`):**
 For any non-increasing weights `w` (`j₁ ≤ j₂ < r → w j₂ ≤ w j₁`), capacities `u`, and any
 feasible allocation `x` (`∀ j < r, x j ≤ u j` and `∑_{j < r} x j ≤ S`):
 `∑_{j < r} w j * x j ≤ ∑_{j < r} w j * greedyAlloc u S j`. -/
@@ -1795,7 +1796,7 @@ theorem greedy_weighted_sum_le (r : ℕ) (w u x : ℕ → ℕ) (S : ℕ)
       exact Finset.sum_congr rfl fun j _ => by ring
     linarith
 
-/-- **Pure-`ℕ` `greedy_sum_sq` Bound:**
+/- **Pure-`ℕ` `greedy_sum_sq` Bound:**
 For any finite set `T`, orders `k : α → ℕ`, masses `m : α → ℕ`, head-mass upper bounds
 `∀ j < r, headMass T k m j ≤ u j`, and linear budget `∑_{P ∈ T} (r - k P) * m P ≤ S`:
 `∑_{P ∈ T} (r - k P)^2 * m P ≤ ∑_{j < r} (2 * (r - 1 - j) + 1) * greedyAlloc u S j`. -/
@@ -1817,21 +1818,21 @@ section BentBilinearForm
 
 open K1_13 (Shape InBox)
 
-/-- Graph cap of `g₀` (`Low48BentSupport.graph g₀`). -/
-def bentGraph77 (g₀ : Shape) : Low48Price.BentCap := Low48BentSupport.graph g₀
+/- Graph cap of `g₀` (`Low48BentSupport.graph g₀`). -/
 
-/-- `k`-step lifted cap of `g₀` (`Low48BentSupport.lifted g₀ k`). -/
-def bentLift77 (k : ℕ) (g₀ : Shape) : Low48Price.BentCap := Low48BentSupport.lifted g₀ k
 
-/-- Direct 5D `B_A(g₀; p, q)` mixed-volume wrapper over `Low48Price.ambientMix` at
-`L = K1_13.taylorLength = 133,672`. -/
+
+
+
+
+
 def B_A (g₀ p q : Shape) : ℕ :=
   Low48Price.ambientMix
     [(p, 0), (q, 0), bentGraph77 g₀,
      bentLift77 (K1_13.taylorLength - 4) g₀,
      bentLift77 (K1_13.taylorLength - 3) g₀]
 
-/-- Signed integer version of `Low48Price.ambientMix` on a 5-tuple of caps. -/
+/- Signed integer version of `Low48Price.ambientMix` on a 5-tuple of caps. -/
 def ambientMixZ (c0 c1 c2 c3 c4 : Low48Price.BentCap) : ℤ :=
   ([c0, c1, c2, c3, c4].sublists.foldl (fun acc boxes =>
     let s := boxes.foldl Low48Price.addBent (⟨0, 0, 0⟩, 0)
@@ -1878,13 +1879,13 @@ private theorem ambientMixZ_eq_d5 (c0 c1 c2 c3 c4 : Low48Price.BentCap) :
   norm_num only
   ring
 
-/-- **Unconditional symmetry of `B_A`:** `B_A g₀ p q = B_A g₀ q p`. -/
+/- **Unconditional symmetry of `B_A`:** `B_A g₀ p q = B_A g₀ q p`. -/
 theorem B_A_symm (g₀ p q : Shape) : B_A g₀ p q = B_A g₀ q p := by
   unfold B_A
   rw [ambientMix_eq_toNat, ambientMix_eq_toNat, ambientMixZ_eq_d5, ambientMixZ_eq_d5]
   rw [dStep_comm (p.b : ℤ) p.j p.t (0 : ℕ) (q.b : ℤ) q.j q.t (0 : ℕ)]
 
-/-- Exact symmetric trilinear polarization `pol3 f (u₂,v₂,w₂,h₂) (u₃,v₃,w₃,h₃) (u₄,v₄,w₄,h₄)`
+/- Exact symmetric trilinear polarization `pol3 f (u₂,v₂,w₂,h₂) (u₃,v₃,w₃,h₃) (u₄,v₄,w₄,h₄)`
 for 3-factor monomials in Chamber coordinates `(u, v, w, h) = (B - J, J - 3T, T - 2H, H)`. -/
 private def s3 (a2 a3 a4 b2 b3 b4 c2 c3 c4 : ℤ) : ℤ :=
   a2 * b3 * c4 + a2 * b4 * c3 + a3 * b2 * c4 + a3 * b4 * c2 + a4 * b2 * c3 + a4 * b3 * c2
@@ -1896,7 +1897,7 @@ private theorem s3_nonneg {a2 a3 a4 b2 b3 b4 c2 c3 c4 : ℤ}
     0 ≤ s3 a2 a3 a4 b2 b3 b4 c2 c3 c4 := by
   unfold s3; positivity
 
-/-- Chamber-coordinate bilinear form for `ambientMixZ (p, 0) (q, 0) c₂ c₃ c₄` with
+/- Chamber-coordinate bilinear form for `ambientMixZ (p, 0) (q, 0) c₂ c₃ c₄` with
 `uᵢ = bᵢ - jᵢ`, `vᵢ = jᵢ - 3 tᵢ`, `wᵢ = tᵢ - 2 hᵢ`, `hᵢ = cᵢ.2`. -/
 private def chamberMixZ (pb pj pt qb qj qt u2 v2 w2 h2 u3 v3 w3 h3 u4 v4 w4 h4 : ℤ) : ℤ :=
   let cBJ := 15360 * (h2 * h3 * h4) +
@@ -1927,7 +1928,7 @@ private def chamberMixZ (pb pj pt qb qj qt u2 v2 w2 h2 u3 v3 w3 h3 u4 v4 w4 h4 :
   pj * (cBJ * uq + cBJJJ * qj + cJT * qt) +
   pt * (cBT * uq + (cBT + cJT) * vq + 2 * cBT * qt)
 
-/-- Exact polynomial identity equating `ambientMixZ (p, 0) (q, 0) c₂ c₃ c₄` with the manifestly
+/- Exact polynomial identity equating `ambientMixZ (p, 0) (q, 0) c₂ c₃ c₄` with the manifestly
 Chamber-positive bilinear form `chamberMixZ`. -/
 private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Low48Price.BentCap) :
     ambientMixZ (p, 0) (q, 0) c2 c3 c4 =
@@ -2114,7 +2115,7 @@ private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Low48Price.
   simpa only [Nat.cast_zero] using hgen p.b p.j p.t q.b q.j q.t
     c2.1.b c2.1.j c2.1.t c2.2 c3.1.b c3.1.j c3.1.t c3.2 c4.1.b c4.1.j c4.1.t c4.2
 
-/-- Non-negativity of `ambientMixZ (p, 0) (q, 0) c2 c3 c4` whenever `q, c2, c3, c4` are Chamber. -/
+/- Non-negativity of `ambientMixZ (p, 0) (q, 0) c2 c3 c4` whenever `q, c2, c3, c4` are Chamber. -/
 theorem ambientMixZ_nonneg {p q : Shape} {c2 c3 c4 : Low48Price.BentCap}
     (hq : Low48BentLattice.Chamber (q, 0))
     (h2 : Low48BentLattice.Chamber c2)
@@ -2142,7 +2143,7 @@ theorem ambientMixZ_nonneg {p q : Shape} {c2 c3 c4 : Low48Price.BentCap}
   have hs3 := s3_nonneg hu2 hu3 hu4 hv2 hv3 hv4 hh2 hh3 hh4
   positivity
 
-/-- Monotonicity of `ambientMixZ` in its first shape `p` whenever `q, c2, c3, c4` are Chamber. -/
+/- Monotonicity of `ambientMixZ` in its first shape `p` whenever `q, c2, c3, c4` are Chamber. -/
 theorem ambientMixZ_mono_left {p p' q : Shape} {c2 c3 c4 : Low48Price.BentCap}
     (hp : InBox p p')
     (hq : Low48BentLattice.Chamber (q, 0))
@@ -2182,7 +2183,7 @@ theorem ambientMixZ_mono_left {p p' q : Shape} {c2 c3 c4 : Low48Price.BentCap}
     · exact mul_le_mul_of_nonneg_right hpj (by positivity)
   · exact mul_le_mul_of_nonneg_right hpt (by positivity)
 
-/-- **Left monotonicity of `B_A`:** if `g₀` satisfies the bent Chamber conditions
+/- **Left monotonicity of `B_A`:** if `g₀` satisfies the bent Chamber conditions
 (`g₀.j ≤ g₀.b`, `1 ≤ g₀.t`, `3 * g₀.t + 3 ≤ g₀.j`), `q` is Chamber (`q.j ≤ q.b ∧ 3 * q.t ≤ q.j`),
 and `InBox p p'`, then `B_A g₀ p q ≤ B_A g₀ p' q`. -/
 theorem B_A_mono_left {g₀ p p' q : Shape}
@@ -2199,7 +2200,7 @@ theorem B_A_mono_left {g₀ p p' q : Shape}
     Low48BentSupport.lifted_chamber hb hj (by decide)
   exact Int.toNat_le_toNat (ambientMixZ_mono_left hp hqC h2 h3 h4)
 
-/-- **Right monotonicity of `B_A`:** if `g₀` satisfies the bent Chamber conditions, `p` is Chamber,
+/- **Right monotonicity of `B_A`:** if `g₀` satisfies the bent Chamber conditions, `p` is Chamber,
 and `InBox q q'`, then `B_A g₀ p q ≤ B_A g₀ p q'`. -/
 theorem B_A_mono_right {g₀ p q q' : Shape}
     (hb : g₀.j ≤ g₀.b) (ht : 1 ≤ g₀.t) (hj : 3 * g₀.t + 3 ≤ g₀.j)
@@ -2208,7 +2209,7 @@ theorem B_A_mono_right {g₀ p q q' : Shape}
   rw [B_A_symm g₀ p q, B_A_symm g₀ p q']
   exact B_A_mono_left hb ht hj hp hq
 
-/-- **Joint monotonicity of `B_A`:** if `g₀` satisfies the bent Chamber conditions, `q` and `p'`
+/- **Joint monotonicity of `B_A`:** if `g₀` satisfies the bent Chamber conditions, `q` and `p'`
 are Chamber, `InBox p p'`, and `InBox q q'`, then `B_A g₀ p q ≤ B_A g₀ p' q'`. -/
 theorem B_A_mono {g₀ p p' q q' : Shape}
     (hb : g₀.j ≤ g₀.b) (ht : 1 ≤ g₀.t) (hj : 3 * g₀.t + 3 ≤ g₀.j)
@@ -2217,7 +2218,7 @@ theorem B_A_mono {g₀ p p' q q' : Shape}
     B_A g₀ p q ≤ B_A g₀ p' q' :=
   (B_A_mono_left hb ht hj hq hle_p).trans (B_A_mono_right hb ht hj hp' hle_q)
 
-/-- **Left additivity of `B_A`:** `B_A g₀ (p₁.plus p₂) q = B_A g₀ p₁ q + B_A g₀ p₂ q`
+/- **Left additivity of `B_A`:** `B_A g₀ (p₁.plus p₂) q = B_A g₀ p₁ q + B_A g₀ p₂ q`
 whenever `g₀` and `q` are Chamber-valid. -/
 theorem B_A_add_left {g₀ p₁ p₂ q : Shape}
     (hb : g₀.j ≤ g₀.b) (ht : 1 ≤ g₀.t) (hj : 3 * g₀.t + 3 ≤ g₀.j)
@@ -2246,7 +2247,7 @@ theorem B_A_add_left {g₀ p₁ p₂ q : Shape}
   rw [haddZ]
   omega
 
-/-- **Right additivity of `B_A`:** `B_A g₀ p (q₁.plus q₂) = B_A g₀ p q₁ + B_A g₀ p q₂`
+/- **Right additivity of `B_A`:** `B_A g₀ p (q₁.plus q₂) = B_A g₀ p q₁ + B_A g₀ p q₂`
 whenever `g₀` and `p` are Chamber-valid. -/
 theorem B_A_add_right {g₀ p q₁ q₂ : Shape}
     (hb : g₀.j ≤ g₀.b) (ht : 1 ≤ g₀.t) (hj : 3 * g₀.t + 3 ≤ g₀.j)
