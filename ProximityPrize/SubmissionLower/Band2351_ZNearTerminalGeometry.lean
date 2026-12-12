@@ -688,10 +688,10 @@ open scoped Classical
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 7000
 
-abbrev On {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179672 M Γ)
+abbrev On {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179662 M Γ)
     (q:Surface) (z:K):Prop:=∀ P∈q.asIdeal,jetAt P (M.label z) (F.scalar z)=0
 
-structure Split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179672 M Γ)
+structure Split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179662 M Γ)
     (T:Finset K) (S:Finset Surface) (G:Jet) where
   onEq:Equation
   offEq:Equation
@@ -705,7 +705,7 @@ structure Split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 1
   onMarks:∀z∈onLabels,∃q∈owning G S,On F q z
   offMarks:∀z∈offLabels,∃q∈outside G S,On F q z
 
-theorem exists_split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179672 M Γ)
+theorem exists_split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179662 M Γ)
     (T:Finset K) (S:Finset Surface) (G:Jet) (geo:∀q∈S,Parent q) (cover:∀z∈T,∃q∈S,On F q z):
     Nonempty (Split F T S G) := by
   classical
@@ -722,7 +722,7 @@ theorem exists_split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.Famil
     intro hit
     exact off (mem_filter.mpr ⟨present,q,mem_filter.mpr ⟨hq,hit⟩,mark⟩)
 
-theorem measured {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.FamilyAt 179672 M Γ}
+theorem measured {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.FamilyAt 179662 M Γ}
     (P:Split F T S G) (sources:Finset (Ideal Ambient)) (active:∀J∈sources,Active J)
     (origins:∀q∈S,∃J∈sources,q.asIdeal=J.comap toJet):
     P.onEq.natDegree+P.offEq.natDegree≤mass sources 0 ∧
@@ -739,7 +739,7 @@ theorem measured {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.Fam
       exact ⟨Q,mem_filter.mpr ⟨hQ,by have off: G∉q.asIdeal:=(mem_filter.mp h).2;rwa [eq] at off⟩,eq⟩)
   exact ⟨(Nat.add_le_add geomA.1 geomB.1).trans_eq (split_mass ..),(Nat.add_le_add geomA.2 geomB.2).trans_eq (split_mass ..)⟩
 
-theorem labels_root {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.FamilyAt 179672 M Γ}
+theorem labels_root {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.FamilyAt 179662 M Γ}
     (P:Split F T S G):
     (∀z∈P.onLabels,(P.onEq.map (graphEval (M.label z))).eval (atX (F.scalar z))=0) ∧
     (∀z∈P.offLabels,(P.offEq.map (graphEval (M.label z))).eval (atX (F.scalar z))=0) := by
@@ -783,7 +783,7 @@ open scoped Classical
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 8500
 
-variable {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179672 M Γ) (sub:T⊆Γ)
+variable {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179662 M Γ) (sub:T⊆Γ)
 variable {parents:Finset Surface} {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive)
 variable (S:Split F T parents N.poly)
 
@@ -807,10 +807,10 @@ theorem marked {v w:ℕ} (high:M.overhead.toNat≤2733)
 include sub gp
 theorem nonlinear {d u v:ℕ} (large:2≤G.graphDegree) (up:0<u)
     (seed:∀j i,((N.poly.coeff j).coeff i).totalDegree≤u) (bound:K1_14_4.seedDegree S.onEq≤v)
-    (small:(2*G.graphDegree-1)*u<p) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179672) (tame:d<p) :
+    (small:(2*G.graphDegree-1)*u<p) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p) :
     S.onLabels.card≤(2*G.graphDegree-1)*((p+1)*u)+S.onEq.natDegree*JointRouted.seedWeight d u^2+
       2*v*JointRouted.seedWeight d u*JointRouted.ordWeight d (G.graphDegree-1) := by
-  have fit:179672≤Fintype.card K1.I:=by rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18)];decide
+  have fit:179662≤Fintype.card K1.I:=by rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18)];decide
   have a:=NativeSurfaceCount.price_equation F (S.onSub.trans sub) S.onProduct.primitive.ne_zero N gp large up
     seed ((K1_14_4.seedDegree_le_iff ..).mp bound) small phys dp gap fit tame (by
       intro z hz;obtain ⟨q,_,owned,atQ⟩:=owners F N S z hz
@@ -821,8 +821,8 @@ theorem nonlinear {d u v:ℕ} (large:2≤G.graphDegree) (up:0<u)
 
 theorem affine {d width:ℕ} (linear:G.graphDegree=1) (up:0<width)
     (seed:∀j i,((N.poly.coeff j).coeff i).totalDegree≤width) (small:width<p)
-    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179672) (tame:d<p) :
-    S.onLabels.card≤p*width+(3*(d*width)^2*(262144-d)^3)/(179672-d)^3 := by
+    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p) :
+    S.onLabels.card≤p*width+(3*(d*width)^2*(262144-d)^3)/(179662-d)^3 := by
   apply NativeAffineTariff.price_floor F (S.onSub.trans sub) N gp linear width up _ small d phys tame dp gap
     (by decide) (owners F N S)
   intro j i
@@ -886,7 +886,7 @@ structure Inputs (b:Book) (gradeCap offCap:ℕ) where
 
 /-- Construct the input to the price ledger from actual projected parents.
 The filtered on-graph and off-graph sources partition their seed mass. -/
-theorem inputs {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} {F:P1.FamilyAt 179672 M Γ}
+theorem inputs {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} {F:P1.FamilyAt 179662 M Γ}
     {A G} (S:Split F T A G) (sub:T⊆Γ) (hi:M.overhead.toNat≤2733)
     (book:Book) (gradeCap offCap:ℕ) (ge:3≤gradeCap)
     (J:Finset (Ideal K1_14_2.Ambient)) (active:∀q∈J,K1_14_2_2.Active q)
@@ -1014,7 +1014,7 @@ set_option maxHeartbeats 1300000
 a label that is not a root of the global off-graph polynomial has an actual
 on-graph parent. Counting the entire specialized off factor first also gives
 the exact seed credit of the original full projection. -/
-structure Parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179672 M Γ) (T:Finset K)
+structure Parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179662 M Γ) (T:Finset K)
     (parents:Finset Surface) (G:Jet) (f H J:Equation) where
   onEq:Equation
   offLabels:Finset K
@@ -1033,7 +1033,7 @@ structure Parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179672 M 
   offRoots:∀z∈offLabels,(J.map (graphEval (M.label z))).eval (atX (F.scalar z))=0
   onSurface:∀z∈onLabels,∃q∈NearBook.owning G parents,GraphPartition.On F q z
 
-theorem parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179672 M Γ) {T:Finset K}
+theorem parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179662 M Γ) {T:Finset K}
     (parents:Finset Surface) (G:Jet) {f H J:Equation} (full:JointProjection.Product parents f)
     (on:JointProjection.Product (NearBook.owning G parents) H) (off:JointProjection.Product (NearBook.outside G parents) J)
     (marks:∀z∈T,∃q∈parents,GraphPartition.On F q z) : Nonempty (Parts F T parents G f H J) := by
@@ -1262,16 +1262,16 @@ theorem regular {a₀ : P1.Words} {deleted : Finset I} {maxHeight agreement d U:
   rwa [show W.card=T.card from card_image_of_injective _ inject] at counted
 
 
-theorem round {t r u d:ℕ} (bound:(t:ℚ)≤((3*r*u^2:ℕ):ℚ)*price (Fintype.card I) d 179672^3) :
+theorem round {t r u d:ℕ} (bound:(t:ℚ)≤((3*r*u^2:ℕ):ℚ)*price (Fintype.card I) d 179662^3) :
     t≤3*JointRouted.ordWeight d r*JointRouted.seedWeight d u^2:=by
-  let R:=price (Fintype.card I) d 179672
+  let R:=price (Fintype.card I) d 179662
   have z:0≤R:=by unfold R price;positivity
   have xs:R*u≤(JointRouted.seedWeight d u:ℚ):=by
     unfold JointRouted.seedWeight;push_cast
     have cp:=Nat.le_ceil (R*u);linarith
   have ys:R*r≤(JointRouted.ordWeight d r:ℚ):=by
     unfold JointRouted.ordWeight
-    let extra:ℚ:=((Fintype.card I-d:ℕ):ℚ)/(179672-d:ℕ)
+    let extra:ℚ:=((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ)
     have en:0≤extra:=by dsimp [extra];positivity
     have cp:=Nat.le_ceil (R*r+extra)
     push_cast
@@ -1840,14 +1840,14 @@ private theorem supported (P:Eqn (Fin 2) FX) (empty:∀i,(P.coeff i).totalDegree
 
 /-- When the differential equation has no seed, every regular word lies
 on the dummy zero-seed line. Its point count costs only the ordinate degree. -/
-theorem line {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179672 M Γ) (sub:T⊆Γ)
-    {r d:ℕ} (rp:0<r) (dp:0<d) (gap:d<179672) (tame:d<p)
+theorem line {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179662 M Γ) (sub:T⊆Γ)
+    {r d:ℕ} (rp:0<r) (dp:0<d) (gap:d<179662) (tame:d<p)
     (A B:Eqn (Fin 2) FX) (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
     (az:∀i,(A.coeff i).totalDegree=0) (bz:∀i,(B.coeff i).totalDegree=0)
     (degree:∀z∈T,(F.scalar z).natDegree≤d)
     (laws:∀z∈T,let ev:=evaluate (NativeSurfaceCount.label (M.label z)) (atX (F.scalar z))
       (ev A*atX (F.scalar z).derivative=ev B) ∧ ev A≠0) :
-    (T.card:ℚ)≤(r:ℚ)*MarkedAdaptive.price (Fintype.card I) d 179672 := by
+    (T.card:ℚ)≤(r:ℚ)*MarkedAdaptive.price (Fintype.card I) d 179662 := by
   let H:Eqn (Fin 2) FX:=Polynomial.C (MvPolynomial.X 0)
   have hm:supportedOn 0 H:=by
     intro n k hk
@@ -1856,7 +1856,7 @@ theorem line {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 1
     | succ n=>simp [H]
   have hv (i:ℕ):(H.coeff i).degreeOf 0≤1:=by
     cases i <;>simp [H,MvPolynomial.degreeOf_X]
-  have size:179672≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  have size:179662≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
   have pair (z) (hz:z∈T):
       evaluate (fun _=>0) (atX (F.scalar z)) A * atX (F.scalar z).derivative =
         evaluate (fun _=>0) (atX (F.scalar z)) B ∧ evaluate (fun _=>0) (atX (F.scalar z)) A≠0:=by
@@ -1872,7 +1872,7 @@ theorem line {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 1
 
 /-- A seed-independent retained equation has at most its degree many
 distinct marked words, regardless of the number of labels. -/
-theorem roots {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179672 M Γ)
+theorem roots {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179662 M Γ)
     (sub:T⊆Γ) (H:Eqn (Fin 2) FX) (hn:H≠0) (empty:∀i,(H.coeff i).totalDegree=0)
     (hits:∀z∈T,evaluate (NativeSurfaceCount.label (M.label z)) (atX (F.scalar z)) H=0) : T.card≤H.natDegree:=by
   classical
@@ -1902,7 +1902,7 @@ open Finset
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 9000
 
-abbrev A:ℕ:=179672
+abbrev A:ℕ:=179662
 abbrev n:ℕ:=262144
 def num (d u:ℕ):ℕ:=(n-A)*((2*d-1)*u)+(A-d)
 def linePrice (d u:ℕ):ℕ:=num d u^2/(A-d)^2
@@ -1954,7 +1954,7 @@ theorem family {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt
     (low:RawPhysicalDegree.weight (131071-h) (131071-h-1) phys.raw<cutoff) (ok:Valid last width cutoff fee): T.card≤fee:=by
   have hl:h≤131070:=by omega
   have primeCap:131071+h<p:=by change 131071+h<2130706433;omega
-  have lastA:131071+last<A:=by change 131071+last<179672;omega
+  have lastA:131071+last<A:=by change 131071+last<179662;omega
   have physical:131071+M.overhead≤(131071+h:ℕ):=by omega
   have priced:=PhysicalHelperTariff.price F sub hp hl phys prime slope quad width (131071+h) cap char
     physical le_rfl primeCap (by omega) nodes res belongs
@@ -1983,7 +1983,7 @@ attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.
 set_option maxRecDepth 9500
 set_option maxHeartbeats 1600000
 
-variable {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179672 M Γ)
+variable {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179662 M Γ)
 variable {G:Pade.Row SeedField} (N:Research6966.PadeNativeQuotient.Native G)
 
 abbrev ev (z:K):Equation→+*FX:=evaluate (label (M.label z)) (atX (F.scalar z))
@@ -2014,26 +2014,26 @@ private theorem degree {d:ℕ} (phys:131071+M.overhead≤(d:ℤ)) (sub:T⊆Γ) {
 
 theorem constant_regular {d:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     (empty:∀j i,((N.poly.coeff j).coeff i).totalDegree≤0) (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ))
-    (dp:0<d) (gap:d<179672) (tame:d<p) (laws:∀z∈T,law F N z) (reg:∀z∈T,regular F N z) :
+    (dp:0<d) (gap:d<179662) (tame:d<p) (laws:∀z∈T,law F N z) (reg:∀z∈T,regular F N z) :
     T.card≤JointRouted.ordWeight d (G.graphDegree-1):=by
   obtain ⟨ord,rh⟩:=NativeGraphMarks.equation_degrees N gp
   have raw:=ZeroSeeds.line F sub (by omega:0<G.graphDegree-1) dp gap tame (den N) (rhs N) ord
     (rh.trans (by omega)) (fun i=>Nat.eq_zero_of_le_zero (empty 1 i))
     (fun i=>by simpa only [rhs,coeff_neg,MvPolynomial.totalDegree_neg] using Nat.eq_zero_of_le_zero (empty 0 i))
     (fun _ hz=>degree F phys sub hz) (fun z hz=>⟨laws z hz,reg z hz⟩)
-  let R:=MarkedAdaptive.price (Fintype.card I) d 179672
-  have ceil:=Nat.le_ceil (R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179672-d:ℕ))
-  have extra:(0:ℚ)≤((Fintype.card I-d:ℕ):ℚ)/(179672-d:ℕ):=by positivity
+  let R:=MarkedAdaptive.price (Fintype.card I) d 179662
+  have ceil:=Nat.le_ceil (R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ))
+  have extra:(0:ℚ)≤((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ):=by positivity
   have bound:(T.card:ℚ)≤(JointRouted.ordWeight d (G.graphDegree-1):ℚ):=by
     change (T.card:ℚ)≤((G.graphDegree-1:ℕ):ℚ)*R at raw
     unfold JointRouted.ordWeight
-    change (T.card:ℚ)≤((⌈R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179672-d:ℕ)⌉₊+4:ℕ):ℚ)
+    change (T.card:ℚ)≤((⌈R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ)⌉₊+4:ℕ):ℚ)
     push_cast;linarith
   exact_mod_cast bound
 
 theorem ambient {d width:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     (cap:∀j i,((N.poly.coeff j).coeff i).totalDegree≤width) (char:(2*G.graphDegree-1)*width<p)
-    (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179672) (tame:d<p)
+    (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p)
     (laws:∀z∈T,law F N z) :
     T.card≤(2*G.graphDegree-1)*((p+1)*width)+3*JointRouted.ordWeight d (G.graphDegree-1)*JointRouted.seedWeight d width^2:=by
   obtain ⟨S,part,good,split⟩:=good F N gp cap char laws
@@ -2045,13 +2045,13 @@ theorem ambient {d width:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
       (fun z hz=>laws z (part hz)) good
     rw [show JointRouted.seedWeight d 0=4 by simp [JointRouted.seedWeight]]
     exact word.trans ((Nat.le_mul_of_pos_left _ (by decide:0<3)).trans (Nat.le_mul_of_pos_right _ (by decide:0<4^2)))
-  · have fit:179672≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  · have fit:179662≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
     exact NativeAmbient.round (NativeAmbient.regular F (part.trans sub) N gp nonlinear (Nat.pos_of_ne_zero zero)
       cap phys dp gap fit tame (fun z hz=>laws z (part hz)) good)
 
 theorem on_surface {d width:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     (cap:∀j i,((N.poly.coeff j).coeff i).totalDegree≤width) (char:(2*G.graphDegree-1)*width<p)
-    (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179672) (tame:d<p)
+    (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p)
     {H:Equation} (hn:H≠0) (laws:∀z∈T,law F N z) (roots:∀z∈T,ev F z H=0) :
     T.card≤(2*G.graphDegree-1)*((p+1)*width)+H.natDegree*JointRouted.seedWeight d width^2+
       2*K1_14_4.seedDegree H*JointRouted.seedWeight d width*JointRouted.ordWeight d (G.graphDegree-1) := by
@@ -2066,7 +2066,7 @@ theorem on_surface {d width:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
       have n:=constant_regular F N gp nonlinear cap (part.trans sub) phys dp gap tame (fun z hz=>laws z (part hz)) reg
       simp only [Nat.mul_zero,Nat.zero_add] at split
       exact (split.trans n).trans ((Nat.le_mul_of_pos_left _ (show 0<2*K1_14_4.seedDegree H*4 by positivity)).trans (Nat.le_add_left ..))
-  · have fit:179672≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  · have fit:179662≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
     exact NativeSurfaceCount.round_price (NativeSurfaceCount.price_equation F sub hn N gp nonlinear (Nat.pos_of_ne_zero zero)
       cap ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) char phys dp gap fit tame laws roots)
 

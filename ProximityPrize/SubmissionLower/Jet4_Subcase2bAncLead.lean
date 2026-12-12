@@ -35,7 +35,7 @@ open Koala6978.Jet4.Subcase2bPers24Base (S4_24000 ambCount24000_ub_shift
   quotientSubmodule_le_jetSubmoduleShift24)
 open Koala6978.Jet4.Subcase2bPers24BDefs (maxPersistentB24B)
 open Koala6978.Jet4.Subcase2bAncLeadDefs (isPers24BShape2b needL24K pow24K pers_ba_24k_le
-  boxKillBlock24K boxKillBlock_68_chk boxKillBlock_160_chk
+  boxKillBlock24K boxKillBlock_67_chk boxKillBlock_159_chk
   t2qCostFormula t2qCostFormula_mono_b21 t2qCostFormula_mono_j21 t2qCostFormula_superadd21
   t2qCostFormula_top_le t2qCostFormula_p382_pair)
 export Koala6978.Jet4.Subcase2bAncLeadDefs (isPers24BShape2b needL24K pow24K pers_ba_24k_le)
@@ -1268,14 +1268,14 @@ private theorem foldl_range_add (f : ℕ → ℕ) (init n : ℕ) :
 
 private theorem box_shrink_kill_24k
     (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField))
-    (hsum_d : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
+    (hsum_d : layerNeed24000 - symCount24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
     (hd_le : ∀ r, d r ≤ symCount24000)
     (hU_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (U r) = d r)
     (hU_supp : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P.support ⊆ jetColumns24000)
     (sh db dj dt K_max : ℕ)
     (hK_le : sh + K_max ≤ maxOrder24000)
     (hK_hi : 32160 < (K_max + 1) * db ∨ 13920 < (K_max + 1) * dj ∨ 4320 < (K_max + 1) * dt)
-    (hkill : boxKillBlock24K sh db dj dt K_max < layerNeed24000)
+    (hkill : boxKillBlock24K sh db dj dt K_max < layerNeed24000 - symCount24000)
     (H : GenJets) (hH0 : H ≠ 0)
     (hHb : db ≤ (shape4 H).b) (hHj : dj ≤ (shape4 H).j) (hHt : dt ≤ (shape4 H).t)
     (hH_dvd : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, H ^ (r - sh) ∣ P) :
@@ -1475,7 +1475,7 @@ private theorem dvd_of_C_mul_dvd {H P : GenJets} {c : Polynomial Geom} (hc0 : c 
 
 private theorem card_row4_t2_ge4_le_one
     (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField))
-    (hsum_d : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
+    (hsum_d : layerNeed24000 - symCount24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
     (hd_le : ∀ r, d r ≤ symCount24000)
     (hU_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (U r) = d r)
     (hU_supp : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P.support ⊆ jetColumns24000)
@@ -1486,7 +1486,7 @@ private theorem card_row4_t2_ge4_le_one
     (hS_irr : ∀ R ∈ S, Irreducible R)
     (hS_pw : ∀ R₁ ∈ S, ∀ R₂ ∈ S, R₁ ≠ R₂ → ¬ Associated R₁ R₂)
     (hS_sh : ∀ R ∈ S, 4 ≤ (shape R).b ∧ 8 ≤ (shape R).j ∧ 2 ≤ (shape R).t)
-    (hS_dvd : ∀ R ∈ S, ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, (toGen R) ^ (r - 68) ∣ P) :
+    (hS_dvd : ∀ R ∈ S, ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, (toGen R) ^ (r - 67) ∣ P) :
     S.card ≤ 1 := by
   by_contra hgt
   obtain ⟨R₁, hR₁, R₂, hR₂, hne⟩ := Finset.one_lt_card.mp (by omega : 1 < S.card)
@@ -1496,28 +1496,28 @@ private theorem card_row4_t2_ge4_le_one
   rw [shape4_toGen, shape4_toGen] at hm
   have hs1 := hS_sh R₁ hR₁
   have hs2 := hS_sh R₂ hR₂
-  refine box_shrink_kill_24k d U hsum_d hd_le hU_dim hU_supp 68 8 16 4 870 (by decide) (by decide)
-    boxKillBlock_68_chk (toGen (R₁ * R₂)) (by rw [map_mul]; exact mul_ne_zero h10 h20)
+  refine box_shrink_kill_24k d U hsum_d hd_le hU_dim hU_supp 67 8 16 4 870 (by decide) (by decide)
+    boxKillBlock_67_chk (toGen (R₁ * R₂)) (by rw [map_mul]; exact mul_ne_zero h10 h20)
     (by rw [map_mul]; omega) (by rw [map_mul]; omega) (by rw [map_mul]; omega) (fun r hr P hP => ?_)
   by_cases hP0 : P = 0
   · subst hP0; exact dvd_zero _
   · obtain ⟨Q, c, hc0, hQc⟩ := hU_clear r hr P hP hP0
-    have hd1 : R₁ ^ (r - 68) ∣ Q :=
+    have hd1 : R₁ ^ (r - 67) ∣ Q :=
       pow_dvd_row4_of_toGen_pow_dvd (hS_irr R₁ hR₁) (by omega)
         ((hS_dvd R₁ hR₁ r hr P hP).trans ⟨MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c), by rw [hQc, mul_comm]⟩)
-    have hd2 : R₂ ^ (r - 68) ∣ Q :=
+    have hd2 : R₂ ^ (r - 67) ∣ Q :=
       pow_dvd_row4_of_toGen_pow_dvd (hS_irr R₂ hR₂) (by omega)
         ((hS_dvd R₂ hR₂ r hr P hP).trans ⟨MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c), by rw [hQc, mul_comm]⟩)
-    have hd12 : (R₁ * R₂) ^ (r - 68) ∣ Q :=
+    have hd12 : (R₁ * R₂) ^ (r - 67) ∣ Q :=
       coprime_pow_prod_dvd (hS_irr R₁ hR₁) (hS_irr R₂ hR₂) (hS_pw R₁ hR₁ R₂ hR₂ hne) hd1 hd2
-    have hdg : (toGen (R₁ * R₂)) ^ (r - 68) ∣ toGen Q := by
+    have hdg : (toGen (R₁ * R₂)) ^ (r - 67) ∣ toGen Q := by
       rw [← map_pow]; exact map_dvd toGen hd12
     rw [hQc] at hdg
     exact dvd_of_C_mul_dvd hc0 hdg
 
 private theorem card_row4_p382_le_two
     (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField))
-    (hsum_d : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
+    (hsum_d : layerNeed24000 - symCount24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
     (hd_le : ∀ r, d r ≤ symCount24000)
     (hU_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (U r) = d r)
     (hU_supp : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P.support ⊆ jetColumns24000)
@@ -1528,7 +1528,7 @@ private theorem card_row4_p382_le_two
     (hS_irr : ∀ R ∈ S, Irreducible R)
     (hS_pw : ∀ R₁ ∈ S, ∀ R₂ ∈ S, R₁ ≠ R₂ → ¬ Associated R₁ R₂)
     (hS_sh : ∀ R ∈ S, 3 ≤ (shape R).b ∧ 8 ≤ (shape R).j ∧ 2 ≤ (shape R).t)
-    (hS_dvd : ∀ R ∈ S, ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, (toGen R) ^ (r - 160) ∣ P) :
+    (hS_dvd : ∀ R ∈ S, ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, (toGen R) ^ (r - 159) ∣ P) :
     S.card ≤ 2 := by
   by_contra hgt
   obtain ⟨R₁, hR₁, R₂, hR₂, hne12⟩ := Finset.one_lt_card.mp (by omega : 1 < S.card)
@@ -1553,34 +1553,34 @@ private theorem card_row4_p382_le_two
   have hs1 := hS_sh R₁ hR₁
   have hs2 := hS_sh R₂ hR₂
   have hs3 := hS_sh R₃ hR₃
-  refine box_shrink_kill_24k d U hsum_d hd_le hU_dim hU_supp 160 9 24 6 580 (by decide) (by decide)
-    boxKillBlock_160_chk (toGen (R₁ * R₂ * R₃))
+  refine box_shrink_kill_24k d U hsum_d hd_le hU_dim hU_supp 159 9 24 6 580 (by decide) (by decide)
+    boxKillBlock_159_chk (toGen (R₁ * R₂ * R₃))
     (by rw [map_mul, map_mul]; exact mul_ne_zero (mul_ne_zero h10 h20) h30)
     (by rw [map_mul, map_mul]; omega) (by rw [map_mul, map_mul]; omega) (by rw [map_mul, map_mul]; omega)
     (fun r hr P hP => ?_)
   by_cases hP0 : P = 0
   · subst hP0; exact dvd_zero _
   · obtain ⟨Q, c, hc0, hQc⟩ := hU_clear r hr P hP hP0
-    have hd1 : R₁ ^ (r - 160) ∣ Q :=
+    have hd1 : R₁ ^ (r - 159) ∣ Q :=
       pow_dvd_row4_of_toGen_pow_dvd (hS_irr R₁ hR₁) (by omega)
         ((hS_dvd R₁ hR₁ r hr P hP).trans ⟨MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c), by rw [hQc, mul_comm]⟩)
-    have hd2 : R₂ ^ (r - 160) ∣ Q :=
+    have hd2 : R₂ ^ (r - 159) ∣ Q :=
       pow_dvd_row4_of_toGen_pow_dvd (hS_irr R₂ hR₂) (by omega)
         ((hS_dvd R₂ hR₂ r hr P hP).trans ⟨MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c), by rw [hQc, mul_comm]⟩)
-    have hd3 : R₃ ^ (r - 160) ∣ Q :=
+    have hd3 : R₃ ^ (r - 159) ∣ Q :=
       pow_dvd_row4_of_toGen_pow_dvd (hS_irr R₃ hR₃) (by omega)
         ((hS_dvd R₃ hR₃ r hr P hP).trans ⟨MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c), by rw [hQc, mul_comm]⟩)
-    have hd12 : (R₁ * R₂) ^ (r - 160) ∣ Q :=
+    have hd12 : (R₁ * R₂) ^ (r - 159) ∣ Q :=
       coprime_pow_prod_dvd (hS_irr R₁ hR₁) (hS_irr R₂ hR₂) (hS_pw R₁ hR₁ R₂ hR₂ hne12) hd1 hd2
-    have hcop3 : IsRelPrime ((R₁ * R₂) ^ (r - 160)) (R₃ ^ (r - 160)) := by
+    have hcop3 : IsRelPrime ((R₁ * R₂) ^ (r - 159)) (R₃ ^ (r - 159)) := by
       refine IsRelPrime.pow_left (IsRelPrime.pow_right (IsRelPrime.mul_left ?_ ?_))
       · exact (hS_irr R₁ hR₁).isRelPrime_iff_not_dvd.mpr fun hd =>
           hS_pw R₁ hR₁ R₃ hR₃ hne31.symm (associated_of_dvd_dvd hd ((hS_irr R₁ hR₁).dvd_symm (hS_irr R₃ hR₃) hd))
       · exact (hS_irr R₂ hR₂).isRelPrime_iff_not_dvd.mpr fun hd =>
           hS_pw R₂ hR₂ R₃ hR₃ hne32.symm (associated_of_dvd_dvd hd ((hS_irr R₂ hR₂).dvd_symm (hS_irr R₃ hR₃) hd))
-    have hd123 : (R₁ * R₂ * R₃) ^ (r - 160) ∣ Q := by
+    have hd123 : (R₁ * R₂ * R₃) ^ (r - 159) ∣ Q := by
       rw [mul_pow]; exact hcop3.mul_dvd hd12 hd3
-    have hdg : (toGen (R₁ * R₂ * R₃)) ^ (r - 160) ∣ toGen Q := by
+    have hdg : (toGen (R₁ * R₂ * R₃)) ^ (r - 159) ∣ toGen Q := by
       rw [← map_pow]; exact map_dvd toGen hd123
     rw [hQc] at hdg
     exact dvd_of_C_mul_dvd hc0 hdg
@@ -2684,14 +2684,14 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
     (hm : Messages6977 w Γ s)
     (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField))
     (r₀ : ℕ) (Q_24K : Row 4)
-    (hsum_d : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
+    (hsum_d : layerNeed24000 - symCount24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d r)
     (hd_le : ∀ r, d r ≤ symCount24000)
     (hU_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (U r) = d r)
     (hU_supp : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P.support ⊆ jetColumns24000)
     (hU_clear : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ U r, P ≠ 0 →
       ∃ Q : Row 4, ∃ c : Polynomial Geom, c ≠ 0 ∧
         toGen Q = MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c) * P)
-    (hr₀_ge : 366 ≤ r₀) (hr₀_le : r₀ ≤ maxOrder24000)
+    (hr₀_ge : 365 ≤ r₀) (hr₀_le : r₀ ≤ maxOrder24000)
     (hQ0 : Q_24K ≠ 0) (hQbank : BankRow24000 w cutoff24000 Q_24K)
     (hQmem : toGen Q_24K ∈ U r₀) :
     ∃ Γ_lead : Finset K, Γ_lead ⊆ Γ ∧ Γ_lead.card ≤ 20000000000000 ∧
@@ -3041,7 +3041,7 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
       (fun R hR => let hf := (Finset.mem_filter.mp hR).2; ⟨hf.2.2, hf.2.1, by omega⟩)
       (fun R hR r hr P hP => ?_)
     have hRf := Finset.mem_filter.mp hR
-    have hnd : needL24K (shape R).b (shape R).j (shape R).t = 68 := by
+    have hnd : needL24K (shape R).b (shape R).j (shape R).t = 67 := by
       unfold needL24K; rw [ite_eq_left hRf.2]
     have h1 := hP_dvdU R hRf.1 r hr P hP
     rwa [hnd] at h1
@@ -3066,7 +3066,7 @@ theorem gamma_lead_24k_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
     have hRf := Finset.mem_filter.mp hR
     have hp := hP_pers R hRf.1
     have hj8eq : (shape R).j = 8 := by omega
-    have hnd : needL24K (shape R).b (shape R).j (shape R).t = 160 := by
+    have hnd : needL24K (shape R).b (shape R).j (shape R).t = 159 := by
       unfold needL24K
       rw [ite_eq_right (by omega), ite_eq_left ⟨hRf.2.2.2, hj8eq, hRf.2.1⟩]
     have h1 := hP_dvdU R hRf.1 r hr P hP

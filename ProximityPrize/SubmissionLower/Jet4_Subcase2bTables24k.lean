@@ -92,13 +92,13 @@ def checkTileHead24k (tile : TileCert) : Bool :=
   let g0 := g0Box tile.b_hi tile.j_hi tile.t_hi
   let G := tile.gram
   let MA_u := capW8000F W_cap
-  let res := typeBLoop24kV4 wSubTree24k W_raw 1500 3 tile.bps.toList S4_24000 0
+  let ys := tile.bps.toList.map (fun p => (p.1,p.2.1)) ++ [(281280 / W_raw + 1, 0)]
   Nat.ble 1 tile.b_lo && Nat.ble 1 tile.j_lo && Nat.ble 1 W_lo &&
   !(tile.b_hi < tile.b_lo || tile.j_hi < tile.j_lo || tile.t_hi < tile.t_lo || tile.t_lo == 0 || tile.t_hi > 22) &&
   (mkBAGram g0).beq G && !tile.isTypeA &&
   checkExNumNFast W_hi tile.t_lo MA_u g0 G tile.ex_num &&
   checkAlphaAllN24kFast W_cap MA_u g0 G globalOwnW24k[W_lo - 1]! tile.alpha_N &&
-  res.2 && (res.1 < NEED_EFF_SHIFT1)
+  decide (Koala6977.Shadow.bill 0 S4_24000 ys < NEED_EFF_SHIFT1)
 
 theorem checkTileWrap24k_of_split (tile : TileCert)
     (hHead : checkTileHead24k tile = true)
@@ -106,7 +106,7 @@ theorem checkTileWrap24k_of_split (tile : TileCert)
     checkTileWrap24k tile = true := by
   unfold checkTileHead24k at hHead
   simp only [Bool.and_eq_true, Bool.not_eq_true'] at hHead
-  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩ := hHead
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩ := hHead
   have hbp : ∀ bp ∈ tile.bps.toList, checkBp24k tile bp = true := List.all_eq_true.mp hBps
   unfold checkTileWrap24k checkTileCert24kV4 checkTypeBN24kV4
   dsimp only
@@ -123,6 +123,6 @@ theorem checkTileWrap24k_of_split (tile : TileCert)
     have hb := hbp bp hmem
     unfold checkBp24k at hb; dsimp only at hb; rw [hwg] at hb
     exact hf hb
-  · exact (Bool.and_eq_true _ _).mpr ⟨h9, h10⟩
+  · exact h9
 
 end Koala6978.Jet4.Subcase2bTables24k
