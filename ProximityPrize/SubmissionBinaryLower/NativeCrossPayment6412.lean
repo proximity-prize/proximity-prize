@@ -40,7 +40,7 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
   have cap (i : I) : f.k i≤3 := n.orders ▸ low.orderCap i
   have bn : n.D.gj 1≠0 := fun h => p0 (native_P0_zero_of_middle_zero s h)
   have cross := native_second_cross_zero6412 n low window geometry derivativeGate plane6410 s p0 p q r qn
-    p2 q2 r2 On R T Tn norm A B Φn extendedUnpaid
+    p2 q2 r2 On R T Tn norm A B Φn extendedUnpaid unpaid
   obtain ⟨c0,c1,c2,c3⟩ := B6407GateOrdinary.same_counts n cap
   have hasse : 7*n.D.W_F+2097152+8<8*(n.D.n2+n.D.n3)+23*B6401Params.wY := by
     rw [n.weight,c2,c3]
@@ -58,8 +58,8 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
     omega
   have fp := cross_zero_affine_pass6412 n low window geometry derivativeGate plane6410 s p0
     p q r qn p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid cross den.natDegree tx hq
-  have n3 : (B6407MixedTotal.three f).card≤19846 := by
-    change B6407GateOrdinary.count f.k 3≤19846
+  have n3 : (B6407MixedTotal.three f).card≤21142 := by
+    change B6407GateOrdinary.count f.k 3≤21142
     exact c3 ▸ low.n3Cap
   have hfi : (B6407BetaMarked.finiteOnes f false).card=0 := by simp [B6407BetaMarked.finiteOnes]
   rw [n.weight,c0,c1,c3,←B6407H16Total.exceptional_eq_native n] at fp

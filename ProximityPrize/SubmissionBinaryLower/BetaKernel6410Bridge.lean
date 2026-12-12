@@ -129,10 +129,10 @@ private theorem totalFail_of_encoded {x : ℕ→ℚ} (hx : x 0 = 1) {WF n₀ n�
   simp only [Row.Holds, totRow0, totRow1, totRow2, totRow3, totRow4, totRow5,
     eval, List.map, List.sum_cons, List.sum_nil, hx, a, b, c, d, e] at h0 h1 h2 h3 h4 h5
   refine ⟨?_,?_,?_⟩
-  · have hq1 : (0:ℚ) ≤ ((208041319 - 160 * (n₀ + n₁ + E) + 1940 * n₃ : ℤ) : ℚ) := by
+  · have hq1 : (0:ℚ) ≤ ((207561319 - 160 * (n₀ + n₁ + E) + 1940 * n₃ : ℤ) : ℚ) := by
       push_cast; norm_num at h0; linarith only [h0]
     exact_mod_cast hq1
-  · have hq2 : (0:ℚ) ≤ ((213284194 - WF - 160 * (n₀ + n₁ + E) + 1940 * n₃ : ℤ) : ℚ) := by
+  · have hq2 : (0:ℚ) ≤ ((212804194 - WF - 160 * (n₀ + n₁ + E) + 1940 * n₃ : ℤ) : ℚ) := by
       push_cast; norm_num at h1; linarith only [h1]
     exact_mod_cast hq2
   · intro q hq upper
@@ -153,36 +153,36 @@ private theorem shearFail_of_long (q : ℕ) (hq : q = 1 ∨ q = 2) {x : ℕ → 
   rcases hfail with hS | hC | h0 | h1 | h2
   · left
     unfold B6412ThirdMarked.Long.affineWeight at hS
-    have hq' : (((591752253 - 2200 * tau - 1664 * n₀ - 1664 * n₁ - 1224 * n₃ - 1664 * E : ℤ)) : ℚ) ≤ 0 := by
-      exact_mod_cast (by omega : 591752253 - 2200 * tau - 1664 * n₀ - 1664 * n₁ - 1224 * n₃ - 1664 * E ≤ 0)
+    have hq' : (((603935165 - 2200 * tau - 1670 * n₀ - 1670 * n₁ - 1230 * n₃ - 1670 * E : ℤ)) : ℚ) ≤ 0 := by
+      exact_mod_cast (by omega : 603935165 - 2200 * tau - 1670 * n₀ - 1670 * n₁ - 1230 * n₃ - 1670 * E ≤ 0)
     push_cast at hq'
     simp only [Row.Holds, roomSRow, eval, List.map, List.sum_cons, List.sum_nil, hx, hn0, hn1, hn3, hE, htau]
     norm_num; linarith only [hq']
   · right; left
     unfold B6412ThirdMarked.Long.affineWeight at hC
-    have hq' : (((591752254 - 2199 * tau - 1664 * n₀ - 1664 * n₁ - 1224 * n₃ - 1664 * E - t : ℤ)) : ℚ) ≤ 0 := by
-      exact_mod_cast (by omega : 591752254 - 2199 * tau - 1664 * n₀ - 1664 * n₁ - 1224 * n₃ - 1664 * E - t ≤ 0)
+    have hq' : (((603935166 - 2199 * tau - 1670 * n₀ - 1670 * n₁ - 1230 * n₃ - 1670 * E - t : ℤ)) : ℚ) ≤ 0 := by
+      exact_mod_cast (by omega : 603935166 - 2199 * tau - 1670 * n₀ - 1670 * n₁ - 1230 * n₃ - 1670 * E - t ≤ 0)
     push_cast at hq'
     simp only [Row.Holds, roomCRow, eval, List.map, List.sum_cons, List.sum_nil, hx, ht, hn0, hn1, hn3, hE, htau]
     norm_num; linarith only [hq']
   · right; right
     have hi := B6412ThirdMarked.Long.conservative_of_encodedCorner q hq 0 hn00 hn10 hn30 hE0 htau0 h0
     simp only [mul_zero, add_zero] at hi
-    have hq' : ((-251707730941454 + 1000000000 * t + 2045245730 * n₀ + 1022362472 * n₁ - 1016321762 * n₃ + 3735 * E - 144281995 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
+    have hq' : ((-252099749863925 + 1000000000 * t + 2045245730 * n₀ + 1022362472 * n₁ - 1016321762 * n₃ + 3735 * E - 144281995 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
     push_cast at hq'
     simp only [Row.Holds, shearRow, eval, List.map, List.sum_cons, List.sum_nil, hx, ht, hn0, hn1, hn3, hE, htau]
     norm_num; linarith only [hq']
   · right; right
     have hi := B6412ThirdMarked.Long.conservative_of_encodedCorner q hq 1 hn00 hn10 hn30 hE0 htau0 h1
     simp only [mul_zero, add_zero] at hi
-    have hq' : ((-251707730941454 + 1000000000 * t + 2045245730 * n₀ + 1022362472 * n₁ - 1016321762 * n₃ + 3735 * E - 144281995 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
+    have hq' : ((-252099749863925 + 1000000000 * t + 2045245730 * n₀ + 1022362472 * n₁ - 1016321762 * n₃ + 3735 * E - 144281995 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
     push_cast at hq'
     simp only [Row.Holds, shearRow, eval, List.map, List.sum_cons, List.sum_nil, hx, ht, hn0, hn1, hn3, hE, htau]
     norm_num; linarith only [hq']
   · right; right
     have hi := B6412ThirdMarked.Long.conservative_of_encodedCorner q hq 2 hn00 hn10 hn30 hE0 htau0 h2
     simp only [mul_zero, add_zero] at hi
-    have hq' : ((-251707730941454 + 1000000000 * t + 2045245730 * n₀ + 1022362472 * n₁ - 1016321762 * n₃ + 3735 * E - 144281995 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
+    have hq' : ((-252099749863925 + 1000000000 * t + 2045245730 * n₀ + 1022362472 * n₁ - 1016321762 * n₃ + 3735 * E - 144281995 * tau : ℤ) : ℚ) ≤ 0 := by exact_mod_cast hi
     push_cast at hq'
     simp only [Row.Holds, shearRow, eval, List.map, List.sum_cons, List.sum_nil, hx, ht, hn0, hn1, hn3, hE, htau]
     norm_num; linarith only [hq']
@@ -190,7 +190,7 @@ private theorem shearFail_of_long (q : ℕ) (hq : q = 1 ∨ q = 2) {x : ℕ → 
 private theorem unmarked_alphabet_charge_6410 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (low : LowRepresentative d) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional d.D + 3 * d.D.n3 ≤ 59538 := by
+    B6407H16Total.nativeExceptional d.D + 3 * d.D.n3 ≤ 63426 := by
   have e : B6407H16Total.nativeExceptional d.D = (B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -214,13 +214,13 @@ private theorem scalar_coord {D : KerD45Data} (s : KerD45Syzygy D) (kd : KerD45K
   simp only [physical, withTableB, overlay, ite_eq_right left, dite_eq_right nope]
 
 private theorem regularBase6415 (x : ℕ → ℚ) (hx : x 0=1)
-    (charge : x 6+3*x 5≤59538)
+    (charge : x 6+3*x 5≤63426)
     (physicalRows : ∀ i, i<31 → i≠20 → BetaKernel.pureRegular.Holds x i) :
     Satisfies baseRows x := by
   intro i hi
   by_cases eq20 : i=20
   · subst i
-    change ((([(0, (-59538 : ℤ)), (5, 3), (6, 1)] : LinearForm).map fun (i,c) => (c:ℚ)*x i).sum) ≤ 0
+    change ((([(0, (-63426 : ℤ)), (5, 3), (6, 1)] : LinearForm).map fun (i,c) => (c:ℚ)*x i).sum) ≤ 0
     simp only [List.map,List.sum_cons,List.sum_nil,hx]
     push_cast
     linarith only [charge]
@@ -243,11 +243,11 @@ theorem pure_regular_payment_6410 {u₀ u₁ : I→K} {seed : ℕ} (hq : seed=1 
     FamilyPayment u₀ u₁ seed S P Az (5000000000000000000*seed-500000000*seed-escapeReserve seed-denominatorReserve seed) := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   have hi : f.WF ≤ 5540540 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card ≤ 19846 := by
-    change count f.k 3 ≤ 19846
+  have n3 : (three f).card ≤ 21142 := by
+    change count f.k 3 ≤ 21142
     rw [← (same_counts d cap).2.2.2]
     exact low.n3Cap
-  have nF : (B6407BetaMarked.finiteOnes f false).card ≤ 119077 := by
+  have nF : (B6407BetaMarked.finiteOnes f false).card ≤ 126853 := by
     simp [B6407BetaMarked.finiteOnes]
   rcases B6412ThirdMarked.Long.payment_or_affine_failure (marks:=false) hq f window den red
       cap hi n3 nF S P Az native gap with paid | shearUnpaid
@@ -286,9 +286,9 @@ theorem pure_regular_payment_6410 {u₀ u₁ : I→K} {seed : ℕ} (hq : seed=1 
         simp [B6407BetaMarked.finiteOnes]
       rw [hcard0]
       exact hp
-    have hcharge : B6407H16Total.nativeExceptional d.D + 3 * d.D.n3 ≤ 59538 :=
+    have hcharge : B6407H16Total.nativeExceptional d.D + 3 * d.D.n3 ≤ 63426 :=
       unmarked_alphabet_charge_6410 d low window
-    have hcapRat : (B6407H16Total.nativeExceptional d.D : ℚ)+3*(d.D.n3:ℚ)≤59538 := by
+    have hcapRat : (B6407H16Total.nativeExceptional d.D : ℚ)+3*(d.D.n3:ℚ)≤63426 := by
       exact_mod_cast hcharge
     have hbase := regularBase6415 x hx (by rw [exc,e]; exact hcapRat) hcommon
     have hshear := shearFail_of_long seed hq hx (by push_cast; exact t) (by rw [← n₀]; exact_mod_cast b)

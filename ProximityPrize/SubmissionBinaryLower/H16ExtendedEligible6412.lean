@@ -53,20 +53,20 @@ def exactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
 def encodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ :=
   if q=1 then
     if upper then
-      -895125403125149227013072+162167935268978936*WF+440983051299254646*n₀+220484054578246922*n₁-166943122606248200*n₃+1022409196480*nₑ
+      -895279183588418752843472+162167935268978936*WF+440983051299254646*n₀+220484054578246922*n₁-166943122606248200*n₃+1022409196480*nₑ
     else
-      -895132070070700634749576+162167949260908088*WF+440982489967405162*n₀+220483474221740296*n₁-166971818988835070*n₃+423029410150*nₑ
+      -895285817705546306991496+162167949260908088*WF+440982489967405162*n₀+220483474221740296*n₁-166971818988835070*n₃+423029410150*nₑ
   else if upper then
-      -1790250805485627514517026+324335870399423920*WF+881966102221797046*n₀+440968108968144540*n₁-333886245069860026*n₃+2044818392960*nₑ
+      -1790558366412035226008866+324335870399423920*WF+881966102221797046*n₀+440968108968144540*n₁-333886245069860026*n₃+2044818392960*nₑ
     else
-      -1790264139376730329990034+324335898383282224*WF+881964979558098078*n₀+440966948255131288*n₁-333943637835033766*n₃+846058820300*nₑ
+      -1790571634646290334304914+324335898383282224*WF+881964979558098078*n₀+440966948255131288*n₁-333943637835033766*n₃+846058820300*nₑ
 
 attribute [local irreducible] rankKerD localMoment
 
 theorem exact_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀+n₁+n₃+nᵣ+nₑ=2097152)
-    (weight : W=2*(14664*1481707+255*(nᵣ:ℤ)+5254*(n₃:ℤ))-1) :
+    (weight : W=2*(14664*1481627+255*(nᵣ:ℤ)+5254*(n₃:ℤ))-1) :
     exactMargin q W WF ((if upper then 106 else 5)*q) n₀ n₁ n₃ nᵣ=
       encodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [weight]
@@ -209,14 +209,14 @@ theorem mixed_lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : 5*q�
   omega
 
 private theorem weight_int_aux (reg n3 : ℕ) :
-    ((2*(14664*1481707+255*reg+5254*n3)-1:ℕ):ℤ)=
-      2*(14664*1481707+255*(reg:ℤ)+5254*(n3:ℤ))-1 := by
-  have ap : 1≤2*(14664*1481707+255*reg+5254*n3) := by omega
+    ((2*(14664*1481627+255*reg+5254*n3)-1:ℕ):ℤ)=
+      2*(14664*1481627+255*(reg:ℤ)+5254*(n3:ℤ))-1 := by
+  have ap : 1≤2*(14664*1481627+255*reg+5254*n3) := by omega
   rw [Nat.cast_sub ap]
   push_cast <;> rfl
 
 theorem weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (weight f:ℤ)=2*(14664*1481707+255*((regular f).card:ℤ)+5254*(count f.k 3:ℤ))-1 :=
+    (weight f:ℤ)=2*(14664*1481627+255*((regular f).card:ℤ)+5254*(count f.k 3:ℤ))-1 :=
   weight_int_aux (regular f).card (three f).card
 
 private theorem exceptional_part {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -241,7 +241,7 @@ attribute [local irreducible] exactMargin encodedMargin Surplus
 
 theorem endpoint_bridge (q W WF H n0 n1 n3 nr ne : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5*q≤H) (hi : H≤106*q) (part : n0+n1+n3+nr+ne=2097152)
-    (weight : (W:ℤ)=2*(14664*1481707+255*(nr:ℤ)+5254*(n3:ℤ))-1)
+    (weight : (W:ℤ)=2*(14664*1481627+255*(nr:ℤ)+5254*(n3:ℤ))-1)
     (positive : ∀ upper : Bool,0<encodedMargin q upper WF n0 n1 n3 ne) :
     0<exactMargin q W WF H n0 n1 n3 nr := by
   have atEnd (upper : Bool) :

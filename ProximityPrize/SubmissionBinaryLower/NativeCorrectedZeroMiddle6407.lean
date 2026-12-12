@@ -48,8 +48,8 @@ def CorrectedCoverageAfterZeroMiddle : Prop :=
           (s.P0 ≠ 0 → FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             NonzeroSupportedRealization s) ∧
           (s.P0 = 0 → d.D.gj 1≠0 → rationalDerivative (nativeBetaCoefficient d.D)≠0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤42731 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤119077 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤45449 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤126853 →
             ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)

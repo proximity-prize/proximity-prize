@@ -23,22 +23,21 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 attribute [local irreducible] BetaKernel6410.PM1.rows positiveBeta1.rows
 
-/-! ### Model PM1 (`BetaKernel6410.PM1`) -/
+open B6407IntFarkas
+attribute [local irreducible] pointB
+theorem pm1_table62 {D : KerD45Data} {S : KerD45Syzygy D} (kd : KerD45KData S) (w : Window D)
+    (x : ℕ → ℚ) (hx : x 0 = 1)
+    (c9 : x 693=pointB S kd 9) (c10 : x 694=pointB S kd 10)
+    (c11 : x 695=pointB S kd 11) (c12 : x 696=pointB S kd 12)
+    (c16 : x 700=pointB S kd 16) (c17 : x 701=pointB S kd 17) :
+    (⟨[(0,-15),(693,2621440),(694,1048576),(695,-524288),(696,-524288),(700,1048576),(701,-2097152)],false⟩ :
+      BetaKernel6410.Row).Holds x := by
+  have h := (realizeB_at S kd w).2 bRow62 (by simp [bRows])
+  norm_num [bRow62,RowSatLe,evalRow,BASE_DEN,N] at h
+  norm_num [BetaKernel6410.Row.Holds,BetaKernel6410.eval,hx,c9,c10,c11,c12,c16,c17]
+  linarith only [h]
 
-private theorem realizePM1Cuts (x : ℕ → ℚ) (v : Fin 49 → ℚ)
-    (hx : x 0=1) (coord : ∀ j : Fin 49, x (684+j.val)=v j)
-    (tab : RowSatLe v bRow62) (weight : 5242874*x 0+(1*x 1+(-1048575*x 732+0))=0) :
-    Satisfies BetaKernel6410.PM1.tableCuts x := by
-  intro i hi
-  change i<2 at hi
-  interval_cases i
-  · norm_num [B6407Table4Common.RowSatLe, B6407Table4Common.evalRow, bRow62,
-      B6407IntFarkas.BASE_DEN, B6401Params.N] at tab
-    change -15 * x 0 + (2621440 * x 693 + (1048576 * x 694 +
-      (-524288 * x 695 + (-524288 * x 696 + (1048576 * x 700 + (-2097152 * x 701 + 0)))))) ≤ 0
-    rw [hx, show x 693 = v 9 from coord 9, show x 694 = v 10 from coord 10, show x 695 = v 11 from coord 11, show x 696 = v 12 from coord 12, show x 700 = v 16 from coord 16, show x 701 = v 17 from coord 17]
-    linarith only [tab]
-  · exact weight
+/-! ### Model PM1 (`BetaKernel6410.PM1`) -/
 
 theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨ seed = 2)
     {f : Model u₀ u₁ seed} {z : Fld} {P : Fld[X]} {Az : Finset I}
@@ -47,8 +46,8 @@ theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
     {s : KerD45Syzygy d.D} (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (level : F.j = 2)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 42731)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 119077)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 45449)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 126853)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
     (unpaid : ¬B6413ThirdMarkedB.Long.AffinePassFor f denDegree true) : False := by
   have e : F.modeledOrder = positiveModeOrder 1 := by
@@ -58,11 +57,11 @@ theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
   have gate := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle s G.middle gate
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 42731 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 45449 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 119077 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 126853 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom s p0 G.middle
   let kd := mkKerD45KData s p0 m21
@@ -98,7 +97,7 @@ theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
             BetaKernel6410RowMatch.match_pm1 i (Nat.zero_le i) (by omega) hi (by omega) hns
             (by rw [show 0 + (i - 0) = i by omega]; exact h_old)
     · have hge : 658 ≤ i := by omega
-      have hlt_tot : i < 703 := by omega
+      have hlt_tot : i < 704 := by omega
       interval_cases i
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM1.rows BetaKernel6410RowMatch.pm1_extras BetaKernel6410RowMatch.pm1_extras_ok 658 hi 2 (by decide) _ rfl
           (row_bm_B hq hx c1 (cn0.trans (Int.cast_natCast _).symm) (cn3.trans (Int.cast_natCast _).symm)
@@ -194,16 +193,8 @@ theorem native_pm1_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
           (row_nonneg_int (by dsimp only [x]; rw [PositivePoint1.actual_base B hm kd 576 (by decide)]; rfl) (B.original_geometry .remainder 2 3).2.2.1)
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM1.rows BetaKernel6410RowMatch.pm1_extras BetaKernel6410RowMatch.pm1_extras_ok 702 hi 46 (by decide) _ rfl
           (row_nonneg_int (by dsimp only [x]; rw [PositivePoint1.actual_base B hm kd 594 (by decide)]; rfl) (B.original_geometry .remainder 2 4).2.2.1)
-  have coord (j : Fin 49) : x (684 + j.val) = pointB s kd j :=
-    PositivePoint1.actual_table B hm kd j
-  clear_value x
-  apply BetaKernel6410.PM1.infeasible x hx hsat
-  apply realizePM1Cuts x (pointB s kd) hx coord ((realizeB_at s kd (nativeWindow low)).2 bRow62
-    (List.getElem_mem (l:=bRows) (n:=62) (by decide)))
-  rw [hx, c1, show x 732=pointB s kd 48 from coord 48]
-  have last : pointB s kd 48 = (d.D.W_F : ℚ) / 1048575 := geometryCoord9 s kd
-  rw [last]
-  simp only [j0Weight, Int.cast_sub, Int.cast_natCast, Int.cast_ofNat]
-  ring
+      · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM1.rows BetaKernel6410RowMatch.pm1_extras BetaKernel6410RowMatch.pm1_extras_ok 703 hi 47 (by decide) _ rfl
+          (pm1_table62 kd (nativeWindow low) x hx (PositivePoint1.actual_table B hm kd 9) (PositivePoint1.actual_table B hm kd 10) (PositivePoint1.actual_table B hm kd 11) (PositivePoint1.actual_table B hm kd 12) (PositivePoint1.actual_table B hm kd 16) (PositivePoint1.actual_table B hm kd 17))
+  exact BetaKernel6410.PM1.infeasible x hx hsat
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models

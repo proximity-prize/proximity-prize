@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.R3TerminalSmallTransport6416
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSmall6415
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointNative6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointBounds6407
@@ -340,7 +341,7 @@ theorem native_terminal_small_power_excluded
   change (spatialDegree v:ℚ)=_ at V
   change (spatialDegree S:ℚ)=_ at SD
   change (spatialDegree source:ℚ)=_ at YD
-  refine rows.exclude_transport_small ?_ ?_ ?_
+  refine rows.exclude_transport_small ?_ ?_ ?_ ?_
   · unfold terminalTransportSmall.Predicate18
     have hb := Int.cast_le (R:=ℚ).mpr bnd
     push_cast at hb
@@ -380,5 +381,6 @@ theorem native_terminal_small_power_excluded
         (terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2)+58*((D.n0:ℚ)+(D.n1:ℚ))
     linarith only [hb]
 
+  · exact native_terminal_extra_small_6416 data p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J e Jn en gPow dPow df
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

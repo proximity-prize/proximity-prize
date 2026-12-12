@@ -65,9 +65,9 @@ theorem local_6000_3949 : rankKerD 6000 3949 = 105673892900 ∧ localMoment 6000
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_6000_3950 : rankKerD 6000 3950 = 105693998175 ∧ localMoment 6000 3950 = 579056917335725 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6198_3949 : rankKerD 6198 3949 = 113669266649 ∧ localMoment 6198 3949 = 637086718283077 :=
+theorem local_6248_3949 : rankKerD 6248 3949 = 115737274224 ∧ localMoment 6248 3949 = 652381917064977 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6200_3950 : rankKerD 6200 3950 = 113773363275 ∧ localMoment 6200 3950 = 637862986787325 :=
+theorem local_6250_3950 : rankKerD 6250 3950 = 115842585800 ∧ localMoment 6250 3950 = 653171893525225 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_7467_3949 : rankKerD 7467 3949 = 172264823897 ∧ localMoment 7467 3949 = 1106384844178018 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)

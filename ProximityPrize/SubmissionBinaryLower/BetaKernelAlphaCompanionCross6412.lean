@@ -40,6 +40,8 @@ theorem native_second_cross_zero6412 {u₀ u₁ : I→K} {seed : ℕ} {f : Model
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Φn : A.secondPhi B≠0)
     (extendedUnpaid : ¬B6412H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
+      (B6407H16Total.nativeExceptional n.D))
+    (totalUnpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) :
     A.P=0 := by
   let D := n.D
@@ -195,7 +197,7 @@ theorem native_second_cross_zero6412 {u₀ u₁ : I→K} {seed : ℕ} {f : Model
   have base2 : alphaNonzeroCross6412.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
   have base3 : alphaNonzeroCross6412.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
   have base4 : alphaNonzeroCross6412.Predicate4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤59538
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤63426
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
   have base5 : alphaNonzeroCross6412.Predicate5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874
@@ -237,6 +239,14 @@ theorem native_second_cross_zero6412 {u₀ u₁ : I→K} {seed : ℕ} {f : Model
       (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
           exact (Int.cast_natCast _).symm) extendedUnpaid
+  have totalFailure : alphaNonzeroCross6412.TotalFailure x :=
+    alphaNonzeroCross6412.total_failure6416 (x:=x) (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (exc:=B6407H16Total.nativeExceptional D)
+      (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
+          exact (Int.cast_natCast _).symm) totalUnpaid
   by_contra Pzero
   have P16 : alphaNonzeroCross6412.Predicate16 x := by
     change (ρ:ℚ)+(k:ℚ)+3*(l:ℚ)≥524288
@@ -300,6 +310,6 @@ theorem native_second_cross_zero6412 {u₀ u₁ : I→K} {seed : ℕ} {f : Model
   have hdy : alphaNonzeroCross6412.Predicate34 x := by change (0:ℚ)≤(dy:ℚ); unfold dy; positivity
   have hdz : alphaNonzeroCross6412.Predicate35 x := by change (0:ℚ)≤(dz:ℚ); unfold dz; positivity
   have hpole : alphaNonzeroCross6412.Predicate36 x := by change (0:ℚ)≤(pole:ℚ); unfold pole; positivity
-  exact alphaNonzeroCross6412.exclude_rows x rfl source extendedFailure companion fourth plane polar hdy hdz hpole
+  exact alphaNonzeroCross6412.exclude_rows x rfl source extendedFailure companion fourth plane polar hdy hdz hpole totalFailure
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

@@ -20,8 +20,8 @@ set_option linter.unusedVariables false
 /-- Tighter logarithmic-derivative site bonuses for `2*g1 - 8*D + (loss - k) - 3*Y`. -/
 def TerminalSiteKind.logTightBonus : TerminalSiteKind → ℤ
   | .three => 6
-  | .one => -4
-  | .zero => -6
+  | .one => -6
+  | .zero => -8
   | _ => 0
 
 private theorem hep_of (n : TerminalPointNumbers) :
@@ -77,6 +77,513 @@ private theorem hpb_of {k : TerminalSiteKind} {n : TerminalPointNumbers} :
     rw [max_eq_right hle]
     omega
 
+private theorem transportLeaf0 {a h o g1 P wp m yy zz e2 k kr loss R x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ m) (u5 : 0 ≤ o) (u6 : P = e2 + 2 * wp) (u7 : a + h = 2 * o + yy) (u8 : ep ≤ a + 2 * R) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss ≤ 0) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : x = e2 + wp) (u15 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf1 {a h o g1 P wp m yy zz e2 th k kr loss R x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ P) (u2 : 0 ≤ h) (u3 : 0 ≤ o) (u4 : 2 * m ≤ th) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss ≤ 0) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th - m - a = 2 * R) (u14 : x = e2 + wp) (u15 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf2 {a h o g g1 P wp m yy zz e2 th k kr loss R x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ o) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : ep ≤ a + 2 * R) (u8 : ep ≤ th - m) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss ≤ 2 * m - th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th = o + 2 * g) (u15 : x = e2 + wp) (u16 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf3 {o g g1 zd P wp zz e2 k kr loss R fw x sc pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ P) (u2 : 0 ≤ g) (u3 : 0 ≤ o) (u4 : 0 ≤ zd) (u5 : P = e2 + 2 * wp) (u6 : fw = wp + (R - g1)) (u7 : g - R - pb ≤ P) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : o = 2 * e2 + zz) (u12 : pb = 0) (u13 : sc = k + R - g1) (u14 : wp = g + zd) (u15 : x = e2 + wp) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf4 {a h o g g1 P wp m zz e2 th k kr loss R x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ h) (u5 : 0 ≤ o) (u6 : 2 * pb - (th - ep - h) = 0) (u7 : P = e2 + 2 * wp) (u8 : g - R - pb ≤ P) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss ≤ 2 * m - th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - a = 2 * R) (u15 : th = o + 2 * g) (u16 : x = e2 + wp) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf5 {a h o g g1 zd P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ g) (u4 : 0 ≤ h) (u5 : 0 ≤ th - ep - h) (u6 : 0 ≤ zd) (u7 : 2 * pb - (th - ep - h) = 1) (u8 : P = e2 + 2 * wp) (u9 : a + h = 2 * o + yy) (u10 : fw = wp + (R - g1)) (u11 : g - R - pb ≤ P) (u12 : g1 = 0) (u13 : k = 2 * kr) (u14 : loss = -(o + 2 * fw)) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : th - m - a = 2 * R) (u18 : th = o + 2 * g) (u19 : wp = g + zd) (u20 : x = e2 + wp) (u21 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf6 {a h o g g1 P wp m yy zz e2 th k kr loss R x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ P) (u2 : 0 ≤ g) (u3 : 0 ≤ h) (u4 : 0 ≤ o) (u5 : 2 * m ≤ th) (u6 : P = e2 + 2 * wp) (u7 : a + h = 2 * o + yy) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss ≤ 0) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th - m - a = 2 * R) (u14 : th = o + 2 * g) (u15 : x = e2 + wp) (u16 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf7 {a h o g1 P wp m yy zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ o) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : ep ≤ a + 2 * R) (u8 : ep ≤ th - m) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : loss ≤ 2 * m - th) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : x = e2 + wp) (u16 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf8 {o g g1 yd P wp zz e2 k kr loss R fw x sc pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ P) (u2 : 0 ≤ g) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : P = e2 + 2 * wp) (u6 : fw = wp + (R - g1)) (u7 : g - R - pb ≤ P) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : o = 2 * e2 + zz) (u12 : pb = 0) (u13 : sc = k + R - g1) (u14 : wp = g1 + yd) (u15 : x = e2 + wp) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf9 {a h o g g1 yd P wp m zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ g) (u4 : 0 ≤ h) (u5 : 0 ≤ o) (u6 : 0 ≤ yd) (u7 : 2 * pb - (th - ep - h) = 0) (u8 : P = e2 + 2 * wp) (u9 : fw = wp + (R - g1)) (u10 : g - R - pb ≤ P) (u11 : g1 = 0) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - a = 2 * R) (u17 : th = o + 2 * g) (u18 : th ≤ 2 * m) (u19 : wp = g1 + yd) (u20 : x = e2 + wp) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf10 {a h o g g1 yd P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ o) (u5 : 0 ≤ th - ep - h) (u6 : 0 ≤ yd) (u7 : 2 * pb - (th - ep - h) = 1) (u8 : P = e2 + 2 * wp) (u9 : a + h = 2 * o + yy) (u10 : fw = wp + (R - g1)) (u11 : g - R - pb ≤ P) (u12 : g1 = 0) (u13 : k = 2 * kr) (u14 : loss = -(o + 2 * fw)) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : th - m - a = 2 * R) (u18 : th = o + 2 * g) (u19 : wp = g1 + yd) (u20 : x = e2 + wp) (u21 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf11 {a h o g1 P wp m yy zz e2 k kr loss R x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ h) (u5 : 0 ≤ m) (u6 : P = e2 + 2 * wp) (u7 : a + h = 2 * o + yy) (u8 : ep ≤ a + 2 * R) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss ≤ 0) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : x = e2 + wp) (u15 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf12 {o g g1 yd zd P wp m zz e2 th k kr loss R fw x sc pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ P) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : P = e2 + 2 * wp) (u5 : fw = wp + (R - g1)) (u6 : g + zd = g1 + yd) (u7 : g + zd ≤ wp) (u8 : g - R - pb ≤ P) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : m ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : pb = 0) (u15 : sc = k + R - g1) (u16 : th = o + 2 * g) (u17 : th ≤ 2 * m) (u18 : x = e2 + wp) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf13 {a h o g g1 zd P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ g) (u4 : 0 ≤ h) (u5 : 0 ≤ th - ep - h) (u6 : 0 ≤ zd) (u7 : 2 * pb - (th - ep - h) = 1) (u8 : P = e2 + 2 * wp) (u9 : a + h = 2 * o + yy) (u10 : fw = wp + (R - g1)) (u11 : g + zd ≤ wp) (u12 : g - R - pb ≤ P) (u13 : g1 = 0) (u14 : k = 2 * kr) (u15 : loss = -(o + 2 * fw)) (u16 : o = 2 * e2 + zz) (u17 : sc = k + R - g1) (u18 : th - m - a = 2 * R) (u19 : th = o + 2 * g) (u20 : x = e2 + wp) (u21 : yy ≤ 1) : False := by
+  omega
+
+private theorem transportLeaf14 {o g1 wp m zz e2 k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ wp) (u5 : 2 * ep ≤ k) (u6 : fw = wp + (R - g1)) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : x = e2 + wp) (u13 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13]
+
+private theorem transportLeaf15 {o g1 P wp m zz e2 k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ m) (u4 : 0 ≤ o) (u5 : 2 * ep ≤ k) (u6 : P = e2 + 2 * wp) (u7 : fw = wp + (R - g1)) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : x = e2 + wp) (u14 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf16 {h o g1 P wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ o) (u5 : 0 ≤ th - ep - h) (u6 : 2 * ep ≤ k) (u7 : P = e2 + 2 * wp) (u8 : fw = wp + (R - g1)) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th ≤ 2 * m) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf17 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ zd) (u4 : 2 * ep ≤ k) (u5 : 2 * m ≤ th) (u6 : fw = wp + (R - g1)) (u7 : g + zd ≤ wp) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf18 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ zd) (u4 : 2 * ep ≤ k) (u5 : fw = wp + (R - g1)) (u6 : g + zd ≤ wp) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf19 {o g1 P wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ o) (u4 : 2 * ep ≤ k) (u5 : P = e2 + 2 * wp) (u6 : fw = wp + (R - g1)) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th ≤ 2 * m) (u14 : x = e2 + wp) (u15 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf20 {a o g g1 zd wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ g) (u4 : 0 ≤ m) (u5 : 0 ≤ o) (u6 : 0 ≤ zd) (u7 : 2 * ep ≤ k) (u8 : 32 ≤ g1) (u9 : Vv = kr - 2 * x) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : loss ≤ 0) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : wp = g + zd) (u17 : x = e2 + wp) (u18 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf21 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ g) (u4 : 0 ≤ o) (u5 : 0 ≤ zd) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : ep ≤ th - m) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : loss ≤ 2 * m - th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : wp = g + zd) (u17 : x = e2 + wp) (u18 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf22 {a o g g1 zd wp m zz e2 th k kr loss R x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ zd) (u4 : 2 * ep ≤ k) (u5 : Vv = kr - 2 * x) (u6 : k = 2 * kr) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th - m - a = 2 * R) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf23 {a o g1 yd zd wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ m) (u4 : 0 ≤ o) (u5 : 0 ≤ yd) (u6 : 0 ≤ zd) (u7 : 2 * ep ≤ k) (u8 : 32 ≤ g1) (u9 : Vv = kr - 2 * x) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : loss ≤ 0) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : wp = g1 + yd) (u17 : x = e2 + wp) (u18 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf24 {a o g1 yd zd wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : ep ≤ a + 2 * R) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf25 {a o g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - a = 2 * R) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf26 {a o g1 zd wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ m) (u4 : 0 ≤ o) (u5 : 0 ≤ wp) (u6 : 0 ≤ zd) (u7 : 2 * ep ≤ k) (u8 : 32 ≤ g1) (u9 : Vv = kr - 2 * x) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : loss ≤ 0) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : x = e2 + wp) (u17 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf27 {a o g g1 yd zd wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : ep ≤ a + 2 * R) (u10 : fw = wp + (R - g1)) (u11 : g + zd = g1 + yd) (u12 : g + zd ≤ wp) (u13 : k = 2 * kr) (u14 : loss = -(o + 2 * fw)) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf28 {a o g g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : g + zd = g1 + yd) (u10 : g + zd ≤ wp) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - a = 2 * R) (u17 : x = e2 + wp) (u18 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf29 {o g yd zd wp m zz e2 k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ g) (u3 : 0 ≤ m) (u4 : 0 ≤ o) (u5 : 0 ≤ yd) (u6 : 0 ≤ zd) (u7 : 2 * ep ≤ k) (u8 : loss ≤ 0) (u9 : o = 2 * e2 + zz) (u10 : wp = g + zd) (u11 : x = e2 + wp) (u12 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12]
+
+private theorem transportLeaf30 {o g yd zd wp m zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ g) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep ≤ k) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : th = o + 2 * g) (u11 : wp = g + zd) (u12 : x = e2 + wp) (u13 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13]
+
+private theorem transportLeaf31 {o yd wp m zz e2 k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ wp) (u5 : 0 ≤ yd) (u6 : 2 * ep ≤ k) (u7 : loss ≤ 0) (u8 : o = 2 * e2 + zz) (u9 : x = e2 + wp) (u10 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10]
+
+private theorem transportLeaf32 {o yd wp m zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ wp) (u4 : 0 ≤ yd) (u5 : 2 * ep ≤ k) (u6 : ep ≤ th - m) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : x = e2 + wp) (u11 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11]
+
+private theorem transportLeaf33 {a h o g g1 yd zd wp m yy zz e2 th k loss R fw x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : a + h = 2 * o + yy) (u8 : fw = wp + (R - g1)) (u9 : g1 + yd ≤ g + zd) (u10 : loss = -(o + 2 * fw)) (u11 : o = 2 * e2 + zz) (u12 : th - m - a = 2 * R) (u13 : th = o + 2 * g) (u14 : wp = g1 + yd) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zd = 0) (u18 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf34 {o yd P wp m zz e2 k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ m) (u4 : 0 ≤ o) (u5 : 0 ≤ yd) (u6 : 2 * ep ≤ k) (u7 : P = e2 + 2 * wp) (u8 : loss ≤ 0) (u9 : o = 2 * e2 + zz) (u10 : x = e2 + wp) (u11 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11]
+
+private theorem transportLeaf35 {o g yd zd wp m zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ g) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep ≤ k) (u7 : g + zd ≤ wp) (u8 : loss ≤ 2 * m - th) (u9 : m ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : th = o + 2 * g) (u12 : x = e2 + wp) (u13 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13]
+
+private theorem transportLeaf36 {o g g1 zd wp zz e2 k kr loss R fw x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ g) (u2 : 0 ≤ o) (u3 : 0 ≤ zd) (u4 : fw = wp + (R - g1)) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 0) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : wp = g + zd) (u12 : x = e2 + wp) (u13 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13]
+
+private theorem transportLeaf37 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ g) (u3 : 0 ≤ o) (u4 : 0 ≤ zd) (u5 : ep ≤ th - m) (u6 : fw = wp + (R - g1)) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 2 * m - th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : wp = g + zd) (u15 : x = e2 + wp) (u16 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf38 {a o g g1 zd wp m zz e2 th k kr loss R fw x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ zd) (u2 : a = 0) (u3 : fw = wp + (R - g1)) (u4 : g1 = 0) (u5 : k = 2 * kr) (u6 : loss = -(o + 2 * fw)) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th - m - a = 2 * R) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf39 {o g1 wp zz e2 k kr loss R fw x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ o) (u2 : 0 ≤ wp) (u3 : fw = wp + (R - g1)) (u4 : g1 = 0) (u5 : k = 2 * kr) (u6 : loss = -(o + 2 * fw)) (u7 : loss ≤ 0) (u8 : o = 2 * e2 + zz) (u9 : sc = k + R - g1) (u10 : x = e2 + wp) (u11 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11]
+
+private theorem transportLeaf40 {a o g1 wp m zz e2 th k kr loss R x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ wp) (u4 : a = 0) (u5 : ep ≤ a + 2 * R) (u6 : ep ≤ th - m) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss ≤ 2 * m - th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : x = e2 + wp) (u13 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13]
+
+private theorem transportLeaf41 {a o g g1 P wp m zz e2 th k kr loss R fw x sc pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ o) (u2 : 0 ≤ wp) (u3 : P = e2 + 2 * wp) (u4 : a = 0) (u5 : fw = wp + (R - g1)) (u6 : g - R - pb ≤ P) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : pb = 0) (u13 : sc = k + R - g1) (u14 : th - m - a = 2 * R) (u15 : th = o + 2 * g) (u16 : x = e2 + wp) (u17 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf42 {a h o g g1 P wp m zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ o) (u4 : 0 ≤ wp) (u5 : 2 * pb - (th - ep - h) = 0) (u6 : P = e2 + 2 * wp) (u7 : a = 0) (u8 : fw = wp + (R - g1)) (u9 : g - R - pb ≤ P) (u10 : g1 = 0) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - a = 2 * R) (u17 : th = o + 2 * g) (u18 : x = e2 + wp) (u19 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19]
+
+private theorem transportLeaf43 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ o) (u4 : 0 ≤ yy) (u5 : 2 * pb - (th - ep - h) = 1) (u6 : P = e2 + 2 * wp) (u7 : a + h = 2 * o + yy) (u8 : a = 0) (u9 : fw = wp + (R - g1)) (u10 : g - R - pb ≤ P) (u11 : g1 = 0) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : m ≤ 2 * th) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : th - m - a = 2 * R) (u18 : th = o + 2 * g) (u19 : x = e2 + wp) (u20 : zz = 0) : False := by
+  omega
+
+private theorem transportLeaf44 {o g1 P wp zz e2 k kr loss R fw x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ P) (u2 : 0 ≤ o) (u3 : P = e2 + 2 * wp) (u4 : fw = wp + (R - g1)) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 0) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : x = e2 + wp) (u12 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12]
+
+private theorem transportLeaf45 {o g g1 zd P wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ o) (u4 : 0 ≤ zd) (u5 : P = e2 + 2 * wp) (u6 : ep ≤ th - m) (u7 : fw = wp + (R - g1)) (u8 : g + zd ≤ wp) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : loss ≤ 2 * m - th) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : th = o + 2 * g) (u16 : x = e2 + wp) (u17 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf46 {a o g g1 zd wp m zz e2 th k kr loss R fw x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ zd) (u2 : a = 0) (u3 : fw = wp + (R - g1)) (u4 : g + zd ≤ wp) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 2 * m - th) (u9 : m ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th - m - a = 2 * R) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf47 {a o g1 zd P wp zz e2 k kr loss R fw x Vv sc : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ P) (u2 : 0 ≤ a + zz + 4 * sc) (u3 : 0 ≤ o) (u4 : 0 ≤ zd) (u5 : 32 ≤ g1) (u6 : P = e2 + 2 * wp) (u7 : Vv = kr - 2 * x) (u8 : a = 0) (u9 : fw = wp + (R - g1)) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : loss ≤ 0) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf48 {a o g1 zd P wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ o) (u4 : 0 ≤ zd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : P = e2 + 2 * wp) (u8 : Vv = kr - 2 * x) (u9 : a = 0) (u10 : ep ≤ th - m) (u11 : fw = wp + (R - g1)) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : loss ≤ 2 * m - th) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf49 {a o g g1 zd wp m zz e2 th k kr loss R x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ zd) (u3 : 2 * ep ≤ k) (u4 : Vv = kr - 2 * x) (u5 : a = 0) (u6 : k = 2 * kr) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th - m - a = 2 * R) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf50 {a o g1 yd zd wp zz e2 k kr loss R fw x Vv sc : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ a + zz + 4 * sc) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 32 ≤ g1) (u6 : Vv = kr - 2 * x) (u7 : a = 0) (u8 : fw = wp + (R - g1)) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : loss ≤ 0) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : wp = g1 + yd) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf51 {a o g1 yd zd wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : ep ≤ a + 2 * R) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf52 {a o g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - a = 2 * R) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf53 {a o g g1 yd zd wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : ep ≤ a + 2 * R) (u10 : fw = wp + (R - g1)) (u11 : g + zd = g1 + yd) (u12 : g + zd ≤ wp) (u13 : k = 2 * kr) (u14 : loss = -(o + 2 * fw)) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf54 {a o g g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : g + zd = g1 + yd) (u10 : g + zd ≤ wp) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - a = 2 * R) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf55 {a o g g1 yd zd wp m zz e2 th k loss R fw x sc : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ a + zz + 4 * sc) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * m ≤ th) (u7 : a = 0) (u8 : fw = wp + (R - g1)) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 0) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : wp = g + zd) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf56 {o g yd zd P wp m zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 2 * ep ≤ k) (u6 : P = e2 + 2 * wp) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : th = o + 2 * g) (u11 : wp = g + zd) (u12 : x = e2 + wp) (u13 : zd = 0) (u14 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf57 {o g1 yd wp m zz e2 k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : loss ≤ 0) (u8 : o = 2 * e2 + zz) (u9 : wp = g1 + yd) (u10 : x = e2 + wp) (u11 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11]
+
+private theorem transportLeaf58 {o g1 yd wp m zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : 2 * ep ≤ k) (u5 : 32 ≤ g1) (u6 : ep ≤ th - m) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : wp = g1 + yd) (u11 : x = e2 + wp) (u12 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12]
+
+private theorem transportLeaf59 {a o g1 yd wp m zz e2 th k loss R fw x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : 2 * ep ≤ k) (u5 : 32 ≤ g1) (u6 : a = 0) (u7 : fw = wp + (R - g1)) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 2 * m - th) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : th - m - a = 2 * R) (u13 : wp = g1 + yd) (u14 : x = e2 + wp) (u15 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf60 {o g g1 yd zd wp m zz e2 k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ o) (u4 : 0 ≤ yd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : g + zd = g1 + yd) (u8 : g + zd ≤ wp) (u9 : loss ≤ 0) (u10 : o = 2 * e2 + zz) (u11 : x = e2 + wp) (u12 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12]
+
+private theorem transportLeaf61 {o g g1 yd zd wp m zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : g + zd = g1 + yd) (u8 : g + zd ≤ wp) (u9 : loss ≤ 2 * m - th) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : th = o + 2 * g) (u13 : x = e2 + wp) (u14 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf62 {a h o g g1 zd wp m yy zz e2 th k kr loss R x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ g) (u2 : 0 ≤ h) (u3 : 0 ≤ zd) (u4 : a + h = 2 * o + yy) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th - m - a = 2 * R) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : yy ≤ 1) (u16 : zz = 0) : False := by
+  omega
+
+private theorem transportLeaf63 {a h o g g1 yd wp m yy zz e2 th k kr loss R x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ g1) (u3 : 0 ≤ h) (u4 : 0 ≤ yd) (u5 : 1 ≤ a) (u6 : a + h = 2 * o + yy) (u7 : ep ≤ a + 2 * R) (u8 : ep ≤ th - m) (u9 : k = 2 * kr) (u10 : loss ≤ 2 * m - th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : wp = g1 + yd) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 0) : False := by
+  omega
+
+private theorem transportLeaf64 {a o g g1 P wp m zz e2 th k kr loss R x sc pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ g) (u2 : 0 ≤ o) (u3 : 1 ≤ a) (u4 : P = e2 + 2 * wp) (u5 : g - R - pb ≤ P) (u6 : g1 = 0) (u7 : k = 2 * kr) (u8 : loss ≤ 2 * m - th) (u9 : o = 2 * e2 + zz) (u10 : pb = 0) (u11 : sc = k + R - g1) (u12 : th - m - a = 2 * R) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf65 {a h o g g1 P wp m zz e2 th k kr loss R x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ o) (u5 : 1 ≤ a) (u6 : 2 * pb - (th - ep - h) = 0) (u7 : P = e2 + 2 * wp) (u8 : g - R - pb ≤ P) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss ≤ 2 * m - th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - a = 2 * R) (u15 : th = o + 2 * g) (u16 : x = e2 + wp) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf66 {h o g g1 yd P wp m zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ m) (u4 : 0 ≤ o) (u5 : 0 ≤ yd) (u6 : 2 * pb - (th - ep - h) = 1) (u7 : P = e2 + 2 * wp) (u8 : fw = wp + (R - g1)) (u9 : g - R - pb ≤ P) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th = o + 2 * g) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : zz = 0) : False := by
+  omega
+
+private theorem transportLeaf67 {o g g1 zd wp zz e2 k kr loss R fw x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ g) (u2 : 0 ≤ o) (u3 : 0 ≤ zd) (u4 : fw = wp + (R - g1)) (u5 : g + zd ≤ wp) (u6 : g1 = 0) (u7 : k = 2 * kr) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 0) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : x = e2 + wp) (u13 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13]
+
+private theorem transportLeaf68 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ zd) (u3 : ep ≤ th - m) (u4 : fw = wp + (R - g1)) (u5 : g + zd ≤ wp) (u6 : g1 = 0) (u7 : k = 2 * kr) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 2 * m - th) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf69 {a h o g g1 zd wp m yy zz e2 th k kr loss R x sc : ℤ} (u0 : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ g) (u2 : 0 ≤ h) (u3 : 0 ≤ zd) (u4 : a + h = 2 * o + yy) (u5 : g + zd ≤ wp) (u6 : g1 = 0) (u7 : k = 2 * kr) (u8 : loss ≤ 2 * m - th) (u9 : m ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th - m - a = 2 * R) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : yy ≤ 1) (u16 : zz = 0) : False := by
+  omega
+
+private theorem transportLeaf70 {a o g1 zd P wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ m) (u4 : 0 ≤ o) (u5 : 0 ≤ zd) (u6 : 1 ≤ a) (u7 : 2 * ep ≤ k) (u8 : 32 ≤ g1) (u9 : P = e2 + 2 * wp) (u10 : Vv = kr - 2 * x) (u11 : fw = wp + (R - g1)) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : loss ≤ 0) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf71 {a o g1 zd P wp m zz e2 th k kr loss R x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a + zz + 4 * sc) (u4 : 0 ≤ o) (u5 : 0 ≤ zd) (u6 : 1 ≤ a) (u7 : 2 * ep ≤ k) (u8 : 32 ≤ g1) (u9 : P = e2 + 2 * wp) (u10 : Vv = kr - 2 * x) (u11 : ep ≤ a + 2 * R) (u12 : ep ≤ th - m) (u13 : k = 2 * kr) (u14 : loss ≤ 2 * m - th) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf72 {a o g g1 zd P wp m zz e2 th k kr loss R x Vv sc ep pb : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ zd) (u3 : 1 ≤ a) (u4 : 2 * ep ≤ k) (u5 : P = e2 + 2 * wp) (u6 : Vv = kr - 2 * x) (u7 : g - R - pb ≤ P) (u8 : k = 2 * kr) (u9 : loss ≤ 2 * m - th) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : pb = 0) (u13 : sc = k + R - g1) (u14 : th = o + 2 * g) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf73 {a h o g g1 zd P wp m zz e2 th k kr loss R x Vv sc ep pb : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ zd) (u4 : 1 ≤ a) (u5 : 2 * ep ≤ k) (u6 : 2 * pb - (th - ep - h) = 0) (u7 : P = e2 + 2 * wp) (u8 : Vv = kr - 2 * x) (u9 : g - R - pb ≤ P) (u10 : k = 2 * kr) (u11 : loss ≤ 2 * m - th) (u12 : m ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : th = o + 2 * g) (u16 : x = e2 + wp) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf74 {a h o g g1 zd P wp m zz e2 th k kr loss R x Vv sc ep pb : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ zd) (u4 : 1 ≤ a) (u5 : 2 * ep ≤ k) (u6 : 2 * pb - (th - ep - h) = 1) (u7 : P = e2 + 2 * wp) (u8 : Vv = kr - 2 * x) (u9 : g - R - pb ≤ P) (u10 : k = 2 * kr) (u11 : loss ≤ 2 * m - th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - a = 2 * R) (u15 : th = o + 2 * g) (u16 : wp = g + zd) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf75 {a h o g1 yd zd wp yy zz e2 k kr loss R fw x Vv sc : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ a + zz + 4 * sc) (u2 : 0 ≤ h) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 1 ≤ a) (u6 : 32 ≤ g1) (u7 : Vv = kr - 2 * x) (u8 : a + h = 2 * o + yy) (u9 : fw = wp + (R - g1)) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : loss ≤ 0) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : yy ≤ 1) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf76 {a h o g1 yd zd wp m yy zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 1 ≤ a) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : a + h = 2 * o + yy) (u10 : ep ≤ th - m) (u11 : fw = wp + (R - g1)) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : loss ≤ 2 * m - th) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : wp = g1 + yd) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf77 {a h o g1 yd zd wp m yy zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 1 ≤ a) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : a + h = 2 * o + yy) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - a = 2 * R) (u17 : wp = g1 + yd) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf78 {a h o g1 zd P wp m yy zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ m) (u5 : 0 ≤ zd) (u6 : 1 ≤ a) (u7 : 2 * ep ≤ k) (u8 : 32 ≤ g1) (u9 : P = e2 + 2 * wp) (u10 : Vv = kr - 2 * x) (u11 : a + h = 2 * o + yy) (u12 : fw = wp + (R - g1)) (u13 : k = 2 * kr) (u14 : loss = -(o + 2 * fw)) (u15 : loss ≤ 0) (u16 : o = 2 * e2 + zz) (u17 : sc = k + R - g1) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf79 {a h o g1 zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ zd) (u5 : 1 ≤ a) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : P = e2 + 2 * wp) (u9 : Vv = kr - 2 * x) (u10 : a + h = 2 * o + yy) (u11 : ep ≤ th - m) (u12 : fw = wp + (R - g1)) (u13 : k = 2 * kr) (u14 : loss = -(o + 2 * fw)) (u15 : loss ≤ 2 * m - th) (u16 : o = 2 * e2 + zz) (u17 : sc = k + R - g1) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf80 {a h o g g1 yd zd wp m yy zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 1 ≤ a) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : a + h = 2 * o + yy) (u10 : fw = wp + (R - g1)) (u11 : g + zd = g1 + yd) (u12 : g + zd ≤ wp) (u13 : k = 2 * kr) (u14 : loss = -(o + 2 * fw)) (u15 : m ≤ 2 * th) (u16 : o = 2 * e2 + zz) (u17 : sc = k + R - g1) (u18 : th - m - a = 2 * R) (u19 : x = e2 + wp) (u20 : yy ≤ 1) (u21 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20, u21]
+
+private theorem transportLeaf81 {a h o yd P wp m yy zz e2 k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ h) (u4 : 0 ≤ m) (u5 : 0 ≤ yd) (u6 : 1 ≤ a) (u7 : 2 * ep ≤ k) (u8 : P = e2 + 2 * wp) (u9 : a + h = 2 * o + yy) (u10 : loss ≤ 0) (u11 : o = 2 * e2 + zz) (u12 : x = e2 + wp) (u13 : yy ≤ 1) (u14 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf82 {a h o g yd zd wp m yy zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ yd) (u4 : 1 ≤ a) (u5 : 2 * ep ≤ k) (u6 : a + h = 2 * o + yy) (u7 : loss ≤ 2 * m - th) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : th = o + 2 * g) (u11 : th ≤ 2 * m) (u12 : wp = g + zd) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zd = 0) (u16 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf83 {a h o g1 yd wp m yy zz e2 k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ m) (u4 : 0 ≤ yd) (u5 : 1 ≤ a) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : a + h = 2 * o + yy) (u9 : loss ≤ 0) (u10 : o = 2 * e2 + zz) (u11 : wp = g1 + yd) (u12 : x = e2 + wp) (u13 : yy ≤ 1) (u14 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf84 {a h o g1 yd wp m yy zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ m) (u4 : 0 ≤ yd) (u5 : 1 ≤ a) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : a + h = 2 * o + yy) (u9 : ep ≤ th - m) (u10 : loss ≤ 2 * m - th) (u11 : o = 2 * e2 + zz) (u12 : wp = g1 + yd) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf85 {a h o g1 yd wp m yy zz e2 th k loss R fw x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ yd) (u4 : 1 ≤ a) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : a + h = 2 * o + yy) (u8 : fw = wp + (R - g1)) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 2 * m - th) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : th - m - a = 2 * R) (u14 : wp = g1 + yd) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf86 {a h o g g1 yd zd wp m yy zz e2 k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ m) (u4 : 0 ≤ yd) (u5 : 1 ≤ a) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : a + h = 2 * o + yy) (u9 : g + zd = g1 + yd) (u10 : g + zd ≤ wp) (u11 : loss ≤ 0) (u12 : o = 2 * e2 + zz) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf87 {a h o g g1 yd zd wp m yy zz e2 th k loss x ep : ℤ} (u0 : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ h) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 1 ≤ a) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : a + h = 2 * o + yy) (u9 : g + zd = g1 + yd) (u10 : g + zd ≤ wp) (u11 : loss ≤ 2 * m - th) (u12 : m ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : th = o + 2 * g) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf88 {o g g1 zd wp m zz e2 th k kr loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ m) (u2 : 0 ≤ zd) (u3 : fw = wp + (R - g1)) (u4 : g1 = 0) (u5 : k = 2 * kr) (u6 : loss = -(o + 2 * fw)) (u7 : loss ≤ 0) (u8 : m + 4 ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th = o + 2 * g) (u12 : wp = g + zd) (u13 : x = e2 + wp) (u14 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf89 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ zd) (u3 : ep ≤ th - m) (u4 : fw = wp + (R - g1)) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 2 * m - th) (u9 : m + 4 ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf90 {a o g g1 zd wp m zz e2 th k kr loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ zd) (u2 : a = 1) (u3 : fw = wp + (R - g1)) (u4 : g1 = 0) (u5 : k = 2 * kr) (u6 : loss = -(o + 2 * fw)) (u7 : loss ≤ 2 * m - th) (u8 : m + 4 ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th - m - a = 2 * R) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf91 {a h o g1 yd wp yy zz e2 k kr loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ g1) (u2 : 0 ≤ yd) (u3 : 2 ≤ h) (u4 : a + h = 2 * o + yy) (u5 : a = 1) (u6 : fw = wp + (R - g1)) (u7 : k = 2 * kr) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 0) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : wp = g1 + yd) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zz = 0) : False := by
+  omega
+
+private theorem transportLeaf92 {a h o g1 wp m yy zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ wp) (u3 : 2 ≤ h) (u4 : a + h = 2 * o + yy) (u5 : a = 1) (u6 : ep ≤ a + 2 * R) (u7 : fw = wp + (R - g1)) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : loss ≤ 2 * m - th) (u12 : m + 4 ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf93 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc pb : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ wp) (u2 : 2 ≤ h) (u3 : P = e2 + 2 * wp) (u4 : a + h = 2 * o + yy) (u5 : a = 1) (u6 : fw = wp + (R - g1)) (u7 : g - R - pb ≤ P) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m + 4 ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : pb = 0) (u14 : sc = k + R - g1) (u15 : th - m - a = 2 * R) (u16 : th = o + 2 * g) (u17 : x = e2 + wp) (u18 : yy ≤ 1) (u19 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19]
+
+private theorem transportLeaf94 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ wp) (u3 : 2 * pb - (th - ep - h) = 0) (u4 : 2 ≤ h) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : a = 1) (u8 : fw = wp + (R - g1)) (u9 : g - R - pb ≤ P) (u10 : g1 = 0) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m + 4 ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - a = 2 * R) (u17 : th = o + 2 * g) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf95 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ wp) (u3 : 2 * pb - (th - ep - h) = 1) (u4 : 2 ≤ h) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : a = 1) (u8 : fw = wp + (R - g1)) (u9 : g - R - pb ≤ P) (u10 : g1 = 0) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m + 4 ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - a = 2 * R) (u17 : th = o + 2 * g) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf96 {o g g1 zd wp m zz e2 th k kr loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ m) (u2 : 0 ≤ zd) (u3 : fw = wp + (R - g1)) (u4 : g + zd ≤ wp) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 0) (u9 : m + 4 ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th = o + 2 * g) (u13 : x = e2 + wp) (u14 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf97 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ zd) (u3 : ep ≤ th - m) (u4 : fw = wp + (R - g1)) (u5 : g + zd ≤ wp) (u6 : g1 = 0) (u7 : k = 2 * kr) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 2 * m - th) (u10 : m + 4 ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf98 {a h o g g1 zd wp m yy zz e2 th k kr loss R x sc : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u1 : 0 ≤ wp) (u2 : 0 ≤ zd) (u3 : 2 ≤ h) (u4 : a + h = 2 * o + yy) (u5 : g + zd ≤ wp) (u6 : g1 = 0) (u7 : k = 2 * kr) (u8 : loss ≤ 2 * m - th) (u9 : m + 4 ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th - m - a = 2 * R) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : yy ≤ 1) (u16 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf99 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ zd) (u4 : 2 * ep ≤ k) (u5 : fw = wp + (R - g1)) (u6 : g1 = 0) (u7 : k = 2 * kr) (u8 : loss = -(o + 2 * fw)) (u9 : m + 4 ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf100 {a h o g1 yd wp m yy zz e2 k kr loss R fw x sc ep : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ g1) (u3 : 0 ≤ m) (u4 : 0 ≤ yd) (u5 : 2 * ep ≤ k) (u6 : 2 ≤ h) (u7 : a + h = 2 * o + yy) (u8 : a = 1) (u9 : fw = wp + (R - g1)) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : wp = g1 + yd) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 0) : False := by
+  omega
+
+private theorem transportLeaf101 {a h o g1 wp m yy zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ wp) (u3 : 2 * ep ≤ k) (u4 : 2 ≤ h) (u5 : a + h = 2 * o + yy) (u6 : a = 1) (u7 : fw = wp + (R - g1)) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m + 4 ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th ≤ 2 * m) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf102 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : -6 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ zd) (u4 : 2 * ep ≤ k) (u5 : fw = wp + (R - g1)) (u6 : g + zd ≤ wp) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : m + 4 ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf103 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ m) (u2 : 0 ≤ zd) (u3 : 18 ≤ a + zz + 4 * sc) (u4 : 32 ≤ g1) (u5 : Vv = kr - 2 * x) (u6 : a = 1) (u7 : fw = wp + (R - g1)) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 0) (u11 : m + 4 ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th = o + 2 * g) (u15 : wp = g + zd) (u16 : x = e2 + wp) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf104 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ zd) (u3 : 18 ≤ a + zz + 4 * sc) (u4 : 32 ≤ g1) (u5 : Vv = kr - 2 * x) (u6 : a = 1) (u7 : ep ≤ th - m) (u8 : fw = wp + (R - g1)) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : loss ≤ 2 * m - th) (u12 : m + 4 ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : th = o + 2 * g) (u16 : wp = g + zd) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf105 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ zd) (u2 : 18 ≤ a + zz + 4 * sc) (u3 : Vv = kr - 2 * x) (u4 : a = 1) (u5 : fw = wp + (R - g1)) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 2 * m - th) (u9 : m + 4 ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th - m - a = 2 * R) (u13 : th = o + 2 * g) (u14 : wp = g + zd) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf106 {a h o g1 zd wp yy zz e2 k kr loss R fw x Vv sc : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ wp) (u2 : 0 ≤ zd) (u3 : 18 ≤ a + zz + 4 * sc) (u4 : 2 ≤ h) (u5 : 32 ≤ g1) (u6 : Vv = kr - 2 * x) (u7 : a + h = 2 * o + yy) (u8 : a = 1) (u9 : fw = wp + (R - g1)) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : loss ≤ 0) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf107 {a o g g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ wp) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep ≤ k) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : a = 1) (u10 : ep ≤ a + 2 * R) (u11 : fw = wp + (R - g1)) (u12 : g1 + yd ≤ g + zd) (u13 : k = 2 * kr) (u14 : loss = -(o + 2 * fw)) (u15 : loss ≤ 2 * m - th) (u16 : o = 2 * e2 + zz) (u17 : sc = k + R - g1) (u18 : th = o + 2 * g) (u19 : x = e2 + wp) (u20 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf108 {a h o g1 yd zd wp m yy zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ yd) (u3 : 0 ≤ zd) (u4 : 2 * ep ≤ k) (u5 : 2 ≤ h) (u6 : 32 ≤ g1) (u7 : Vv = kr - 2 * x) (u8 : a + h = 2 * o + yy) (u9 : a = 1) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m + 4 ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - a = 2 * R) (u17 : wp = g1 + yd) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf109 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ m) (u2 : 0 ≤ zd) (u3 : 18 ≤ a + zz + 4 * sc) (u4 : 32 ≤ g1) (u5 : Vv = kr - 2 * x) (u6 : a = 1) (u7 : fw = wp + (R - g1)) (u8 : g + zd ≤ wp) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : loss ≤ 0) (u12 : m + 4 ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : th = o + 2 * g) (u16 : x = e2 + wp) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf110 {a h o g g1 yd zd wp m yy zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 2 * ep ≤ k) (u6 : 2 ≤ h) (u7 : 32 ≤ g1) (u8 : Vv = kr - 2 * x) (u9 : a + h = 2 * o + yy) (u10 : a = 1) (u11 : ep ≤ a + 2 * R) (u12 : fw = wp + (R - g1)) (u13 : g + zd = g1 + yd) (u14 : g + zd ≤ wp) (u15 : k = 2 * kr) (u16 : loss = -(o + 2 * fw)) (u17 : o = 2 * e2 + zz) (u18 : sc = k + R - g1) (u19 : x = e2 + wp) (u20 : yy ≤ 1) (u21 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20, u21]
+
+private theorem transportLeaf111 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc : ℤ} (u0 : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u1 : 0 ≤ zd) (u2 : 18 ≤ a + zz + 4 * sc) (u3 : Vv = kr - 2 * x) (u4 : a = 1) (u5 : fw = wp + (R - g1)) (u6 : g + zd ≤ wp) (u7 : k = 2 * kr) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 2 * m - th) (u10 : m + 4 ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th - m - a = 2 * R) (u14 : th = o + 2 * g) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf112 {a h o g g1 yd zd wp m yy zz e2 th k loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ m) (u2 : 0 ≤ yd) (u3 : 0 ≤ zd) (u4 : 18 ≤ a + zz + 4 * sc) (u5 : 2 ≤ h) (u6 : a + h = 2 * o + yy) (u7 : a = 1) (u8 : fw = wp + (R - g1)) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 0) (u11 : m + 4 ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th = o + 2 * g) (u15 : wp = g + zd) (u16 : x = e2 + wp) (u17 : yy ≤ 1) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf113 {a h o g g1 yd zd wp m yy zz e2 th k loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ o) (u2 : 0 ≤ yd) (u3 : 0 ≤ zd) (u4 : 18 ≤ a + zz + 4 * sc) (u5 : 2 ≤ h) (u6 : a + h = 2 * o + yy) (u7 : fw = wp + (R - g1)) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 2 * m - th) (u10 : m + 4 ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : th ≤ 2 * m) (u15 : wp = g + zd) (u16 : x = e2 + wp) (u17 : yy ≤ 1) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf114 {a h o g1 yd wp yy zz e2 k loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ wp) (u2 : 0 ≤ yd) (u3 : 18 ≤ a + zz + 4 * sc) (u4 : 2 ≤ h) (u5 : a + h = 2 * o + yy) (u6 : a = 1) (u7 : fw = wp + (R - g1)) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 0) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : x = e2 + wp) (u13 : yy ≤ 1) (u14 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf115 {o g g1 yd zd wp m zz e2 th k loss x ep : ℤ} (u0 : -6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ o) (u3 : 0 ≤ wp) (u4 : 0 ≤ yd) (u5 : 2 * ep ≤ k) (u6 : 32 ≤ g1) (u7 : ep ≤ th - m) (u8 : g1 + yd ≤ g + zd) (u9 : loss ≤ 2 * m - th) (u10 : o = 2 * e2 + zz) (u11 : th = o + 2 * g) (u12 : x = e2 + wp) (u13 : zd = 0) (u14 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf116 {a h o g1 yd wp m yy zz e2 th k loss R fw x sc ep : ℤ} (u0 : -6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ yd) (u3 : 18 ≤ a + zz + 4 * sc) (u4 : 2 * ep ≤ k) (u5 : 2 ≤ h) (u6 : 32 ≤ g1) (u7 : a + h = 2 * o + yy) (u8 : a = 1) (u9 : fw = wp + (R - g1)) (u10 : loss = -(o + 2 * fw)) (u11 : m + 4 ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - a = 2 * R) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : yy ≤ 1) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf117 {a h o g1 yd P wp yy zz e2 k loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ P) (u2 : 0 ≤ yd) (u3 : 18 ≤ a + zz + 4 * sc) (u4 : 2 ≤ h) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : a = 1) (u8 : fw = wp + (R - g1)) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 0) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf118 {a h o g g1 yd zd wp m yy zz e2 th k loss R fw x sc : ℤ} (u0 : -6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u1 : 0 ≤ o) (u2 : 0 ≤ yd) (u3 : 0 ≤ zd) (u4 : 18 ≤ a + zz + 4 * sc) (u5 : 2 ≤ h) (u6 : a + h = 2 * o + yy) (u7 : fw = wp + (R - g1)) (u8 : g + zd ≤ wp) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 2 * m - th) (u11 : m + 4 ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th = o + 2 * g) (u15 : th ≤ 2 * m) (u16 : x = e2 + wp) (u17 : yy ≤ 1) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf119 {o g g1 zd wp m zz e2 th k kr loss R fw x sc : ℤ} (u0 : 0 ≤ m) (u1 : 0 ≤ zd) (u2 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u3 : fw = wp + (R - g1)) (u4 : g1 = 0) (u5 : k = 2 * kr) (u6 : loss = -(o + 2 * fw)) (u7 : loss ≤ 2) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th = o + 2 * g) (u12 : wp = g + zd) (u13 : x = e2 + wp) (u14 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf120 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 ≤ 2 * ep - m) (u1 : 0 ≤ zd) (u2 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u3 : ep ≤ th - m) (u4 : fw = wp + (R - g1)) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 2 * m - th + 2) (u9 : m ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf121 {a h o g g1 zd wp m yy zz e2 th k kr loss R x sc : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ g) (u2 : 0 ≤ zd) (u3 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u4 : a + h = 2 * o + yy) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss ≤ 2 * m - th + 2) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th - m - 1 - a = 2 * R) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : yy ≤ 1) (u16 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf122 {a h o g1 P wp yy zz e2 k kr loss R fw x sc : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ P) (u2 : 0 ≤ a) (u3 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u4 : P = e2 + 2 * wp) (u5 : a + h = 2 * o + yy) (u6 : fw = wp + (R - g1)) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 2) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf123 {a h o g1 P wp m yy zz e2 th k kr loss R x sc ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : ep - 1 ≤ a + 2 * R) (u8 : ep ≤ th - m) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss ≤ 2 * m - th + 2) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : x = e2 + wp) (u15 : yy ≤ 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf124 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc pb : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ P) (u2 : 0 ≤ a) (u3 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u4 : P = e2 + 2 * wp) (u5 : a + h = 2 * o + yy) (u6 : fw = wp + (R - g1)) (u7 : g - 1 - R - pb ≤ P) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : pb = 0) (u14 : sc = k + R - g1) (u15 : th - m - 1 - a = 2 * R) (u16 : th = o + 2 * g) (u17 : x = e2 + wp) (u18 : yy ≤ 1) (u19 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19]
+
+private theorem transportLeaf125 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 2 * pb - (th - ep - h - 1) = 0) (u5 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u6 : P = e2 + 2 * wp) (u7 : a + h = 2 * o + yy) (u8 : fw = wp + (R - g1)) (u9 : g - 1 - R - pb ≤ P) (u10 : g1 = 0) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - 1 - a = 2 * R) (u17 : th = o + 2 * g) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf126 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 2 * pb - (th - ep - h - 1) = 1) (u5 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u6 : P = e2 + 2 * wp) (u7 : a + h = 2 * o + yy) (u8 : fw = wp + (R - g1)) (u9 : g - 1 - R - pb ≤ P) (u10 : g1 = 0) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - 1 - a = 2 * R) (u17 : th = o + 2 * g) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf127 {a h o g g1 zd P wp m yy zz e2 th k kr loss R fw x sc : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ P) (u2 : 0 ≤ g) (u3 : 0 ≤ zd) (u4 : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : fw = wp + (R - g1)) (u8 : g + zd ≤ wp) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : m ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : th - m - 1 - a = 2 * R) (u16 : th = o + 2 * g) (u17 : x = e2 + wp) (u18 : yy ≤ 1) (u19 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19]
+
+private theorem transportLeaf128 {o g1 P wp m zz e2 k kr loss R fw x sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ m) (u4 : 2 * ep - 2 ≤ k) (u5 : 6 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u6 : P = e2 + 2 * wp) (u7 : fw = wp + (R - g1)) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : x = e2 + wp) (u14 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf129 {a o g1 zd P wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ m) (u5 : 0 ≤ zd) (u6 : 2 * ep - 2 ≤ k) (u7 : 32 ≤ g1) (u8 : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u9 : P = e2 + 2 * wp) (u10 : Vv = kr - 2 * x) (u11 : fw = wp + (R - g1)) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : loss ≤ 2) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf130 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ g) (u4 : 0 ≤ zd) (u5 : 2 * ep - 2 ≤ k) (u6 : 32 ≤ g1) (u7 : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u8 : Vv = kr - 2 * x) (u9 : ep ≤ th - m) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : loss ≤ 2 * m - th + 2) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : wp = g + zd) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf131 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc : ℤ} (u0 : -10 ≤ a + zz + 4 * sc) (u1 : 0 ≤ a) (u2 : 0 ≤ zd) (u3 : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u4 : Vv = kr - 2 * x) (u5 : fw = wp + (R - g1)) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 2 * m - th + 2) (u9 : m ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th - m - 1 - a = 2 * R) (u13 : th = o + 2 * g) (u14 : wp = g + zd) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf132 {a o g1 zd P wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ zd) (u5 : 2 * ep - 2 ≤ k) (u6 : 32 ≤ g1) (u7 : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u8 : P = e2 + 2 * wp) (u9 : Vv = kr - 2 * x) (u10 : ep ≤ th - m) (u11 : fw = wp + (R - g1)) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : loss ≤ 2 * m - th + 2) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf133 {a o g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ yd) (u3 : 0 ≤ zd) (u4 : 2 * ep - 2 ≤ k) (u5 : 32 ≤ g1) (u6 : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - 1 - a = 2 * R) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf134 {a o g g1 zd wp zz e2 k kr loss R fw x Vv sc : ℤ} (u0 : -1 ≤ o) (u1 : -10 ≤ a + zz + 4 * sc) (u2 : 0 ≤ a) (u3 : 0 ≤ g) (u4 : 0 ≤ zd) (u5 : 32 ≤ g1) (u6 : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : g + zd ≤ wp) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : loss ≤ 2) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf135 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ g) (u4 : 0 ≤ zd) (u5 : 2 * ep - 2 ≤ k) (u6 : 32 ≤ g1) (u7 : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u8 : Vv = kr - 2 * x) (u9 : ep ≤ th - m) (u10 : fw = wp + (R - g1)) (u11 : g + zd ≤ wp) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : loss ≤ 2 * m - th + 2) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf136 {a o g g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ yd) (u3 : 0 ≤ zd) (u4 : 2 * ep - 2 ≤ k) (u5 : 32 ≤ g1) (u6 : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : g + zd = g1 + yd) (u10 : g + zd ≤ wp) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - 1 - a = 2 * R) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf137 {a h o g yd zd wp m yy zz e2 th k loss x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ m) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep - 2 ≤ k) (u7 : 2 * m ≤ th) (u8 : 6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u9 : a + h = 2 * o + yy) (u10 : loss ≤ 2) (u11 : o = 2 * e2 + zz) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : yy ≤ 1) (u16 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf138 {a h o g g1 yd zd wp m yy zz e2 th k loss R fw x sc : ℤ} (u0 : -1 ≤ h) (u1 : -10 ≤ a + zz + 4 * sc) (u2 : 0 ≤ a) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u6 : a + h = 2 * o + yy) (u7 : fw = wp + (R - g1)) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 2 * m - th + 2) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : th ≤ 2 * m) (u15 : wp = g + zd) (u16 : x = e2 + wp) (u17 : yy ≤ 1) (u18 : zz = 1) : False := by
+  omega
+
+private theorem transportLeaf139 {a h o g1 yd wp m yy zz e2 k loss x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ m) (u4 : 0 ≤ yd) (u5 : 2 * ep - 2 ≤ k) (u6 : 32 ≤ g1) (u7 : 6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u8 : a + h = 2 * o + yy) (u9 : loss ≤ 2) (u10 : o = 2 * e2 + zz) (u11 : wp = g1 + yd) (u12 : x = e2 + wp) (u13 : yy ≤ 1) (u14 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf140 {a h o g1 yd wp m yy zz e2 th k loss x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ yd) (u4 : 2 * ep - 2 ≤ k) (u5 : 32 ≤ g1) (u6 : 6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u7 : a + h = 2 * o + yy) (u8 : ep ≤ th - m) (u9 : loss ≤ 2 * m - th + 2) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : wp = g1 + yd) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf141 {a h o g1 yd wp m yy zz e2 th k loss R fw x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ yd) (u4 : 2 * ep - 2 ≤ k) (u5 : 32 ≤ g1) (u6 : 6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u7 : a + h = 2 * o + yy) (u8 : fw = wp + (R - g1)) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 2 * m - th + 2) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : th - m - 1 - a = 2 * R) (u14 : wp = g1 + yd) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf142 {a h o g g1 yd zd wp yy zz e2 k loss R fw x sc : ℤ} (u0 : -1 ≤ h) (u1 : -10 ≤ a + zz + 4 * sc) (u2 : 0 ≤ a) (u3 : 0 ≤ yd) (u4 : 32 ≤ g1) (u5 : 6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u6 : a + h = 2 * o + yy) (u7 : fw = wp + (R - g1)) (u8 : g + zd = g1 + yd) (u9 : g + zd ≤ wp) (u10 : loss = -(o + 2 * fw)) (u11 : loss ≤ 2) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : x = e2 + wp) (u15 : yy ≤ 1) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf143 {a h o g g1 yd zd wp m yy zz e2 th k loss R fw x sc : ℤ} (u0 : -1 ≤ h) (u1 : -1 ≤ o) (u2 : -10 ≤ a + zz + 4 * sc) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 32 ≤ g1) (u6 : 6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u7 : a + h = 2 * o + yy) (u8 : fw = wp + (R - g1)) (u9 : g + zd = g1 + yd) (u10 : g + zd ≤ wp) (u11 : loss = -(o + 2 * fw)) (u12 : loss ≤ 2 * m - th + 2) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th = o + 2 * g) (u17 : x = e2 + wp) (u18 : yy ≤ 1) (u19 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19]
+
+private theorem transportLeaf144 {o g g1 zd wp m zz e2 th k kr loss R fw x sc : ℤ} (u0 : 0 ≤ m) (u1 : 0 ≤ zd) (u2 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u3 : fw = wp + (R - g1)) (u4 : g1 = 0) (u5 : k = 2 * kr) (u6 : loss = -(o + 2 * fw)) (u7 : loss ≤ 2) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th = o + 2 * g) (u12 : wp = g + zd) (u13 : x = e2 + wp) (u14 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf145 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 ≤ 2 * ep - m) (u1 : 0 ≤ zd) (u2 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u3 : ep ≤ th - m) (u4 : fw = wp + (R - g1)) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 2 * m - th + 2) (u9 : m ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf146 {a h o g g1 zd wp m yy zz e2 th k kr loss R x sc : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ g) (u2 : 0 ≤ zd) (u3 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u4 : a + h = 2 * o + yy) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss ≤ 2 * m - th + 2) (u8 : m ≤ 2 * th) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : th - m - 1 - a = 2 * R) (u12 : th = o + 2 * g) (u13 : wp = g + zd) (u14 : x = e2 + wp) (u15 : yy ≤ 1) (u16 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf147 {o g1 P wp zz e2 k kr loss R fw x sc : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ P) (u2 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u3 : P = e2 + 2 * wp) (u4 : fw = wp + (R - g1)) (u5 : g1 = 0) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 2) (u9 : o = 2 * e2 + zz) (u10 : sc = k + R - g1) (u11 : x = e2 + wp) (u12 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12]
+
+private theorem transportLeaf148 {a h o g1 P wp m yy zz e2 th k kr loss R x sc ep : ℤ} (u0 : -1 ≤ h) (u1 : -1 ≤ o) (u2 : 0 ≤ 2 * ep - m) (u3 : 0 ≤ P) (u4 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u5 : P = e2 + 2 * wp) (u6 : a + h = 2 * o + yy) (u7 : ep - 1 ≤ a + 2 * R) (u8 : ep ≤ th - m) (u9 : g1 = 0) (u10 : k = 2 * kr) (u11 : loss ≤ 2 * m - th + 2) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : x = e2 + wp) (u15 : yy ≤ 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf149 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc pb : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ P) (u2 : 0 ≤ a) (u3 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u4 : P = e2 + 2 * wp) (u5 : a + h = 2 * o + yy) (u6 : fw = wp + (R - g1)) (u7 : g - 1 - R - pb ≤ P) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : pb = 0) (u14 : sc = k + R - g1) (u15 : th - m - 1 - a = 2 * R) (u16 : th = o + 2 * g) (u17 : x = e2 + wp) (u18 : yy ≤ 1) (u19 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19]
+
+private theorem transportLeaf150 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 2 * pb - (th - ep - h - 1) = 0) (u5 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u6 : P = e2 + 2 * wp) (u7 : a + h = 2 * o + yy) (u8 : fw = wp + (R - g1)) (u9 : g - 1 - R - pb ≤ P) (u10 : g1 = 0) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - 1 - a = 2 * R) (u17 : th = o + 2 * g) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf151 {a h o g g1 P wp m yy zz e2 th k kr loss R fw x sc ep pb : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 2 * pb - (th - ep - h - 1) = 1) (u5 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u6 : P = e2 + 2 * wp) (u7 : a + h = 2 * o + yy) (u8 : fw = wp + (R - g1)) (u9 : g - 1 - R - pb ≤ P) (u10 : g1 = 0) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - 1 - a = 2 * R) (u17 : th = o + 2 * g) (u18 : x = e2 + wp) (u19 : yy ≤ 1) (u20 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20]
+
+private theorem transportLeaf152 {a h o g1 P wp yy zz e2 k kr loss R fw x sc : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ P) (u2 : 0 ≤ a) (u3 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u4 : P = e2 + 2 * wp) (u5 : a + h = 2 * o + yy) (u6 : fw = wp + (R - g1)) (u7 : g1 = 0) (u8 : k = 2 * kr) (u9 : loss = -(o + 2 * fw)) (u10 : loss ≤ 2) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf153 {o g g1 zd wp m zz e2 th k kr loss R fw x sc ep : ℤ} (u0 : 0 ≤ 2 * ep - m) (u1 : 0 ≤ zd) (u2 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u3 : ep ≤ th - m) (u4 : fw = wp + (R - g1)) (u5 : g + zd ≤ wp) (u6 : g1 = 0) (u7 : k = 2 * kr) (u8 : loss = -(o + 2 * fw)) (u9 : loss ≤ 2 * m - th + 2) (u10 : m ≤ 2 * th) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : th = o + 2 * g) (u14 : x = e2 + wp) (u15 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf154 {a h o g g1 zd wp m yy zz e2 th k kr loss R fw x sc : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ a) (u2 : 0 ≤ g) (u3 : 0 ≤ zd) (u4 : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz) (u5 : a + h = 2 * o + yy) (u6 : fw = wp + (R - g1)) (u7 : g + zd ≤ wp) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - 1 - a = 2 * R) (u15 : th = o + 2 * g) (u16 : x = e2 + wp) (u17 : yy ≤ 1) (u18 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf155 {o g1 P wp m zz e2 k kr loss R fw x sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ m) (u4 : 2 * ep - 2 ≤ k) (u5 : 8 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz) (u6 : P = e2 + 2 * wp) (u7 : fw = wp + (R - g1)) (u8 : g1 = 0) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : o = 2 * e2 + zz) (u12 : sc = k + R - g1) (u13 : x = e2 + wp) (u14 : zz = 0) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf156 {a o g1 zd P wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ m) (u5 : 0 ≤ zd) (u6 : 2 * ep - 2 ≤ k) (u7 : 32 ≤ g1) (u8 : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u9 : P = e2 + 2 * wp) (u10 : Vv = kr - 2 * x) (u11 : fw = wp + (R - g1)) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : loss ≤ 2) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf157 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -11 ≤ a + zz + 4 * sc) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ a) (u3 : 0 ≤ zd) (u4 : 32 ≤ g1) (u5 : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u6 : Vv = kr - 2 * x) (u7 : ep ≤ th - m) (u8 : fw = wp + (R - g1)) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : loss ≤ 2 * m - th + 2) (u12 : m ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : th = o + 2 * g) (u16 : wp = g + zd) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf158 {a o g g1 zd wp m zz e2 th k kr loss R fw x Vv sc : ℤ} (u0 : -11 ≤ a + zz + 4 * sc) (u1 : 0 ≤ a) (u2 : 0 ≤ zd) (u3 : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u4 : Vv = kr - 2 * x) (u5 : fw = wp + (R - g1)) (u6 : k = 2 * kr) (u7 : loss = -(o + 2 * fw)) (u8 : loss ≤ 2 * m - th + 2) (u9 : m ≤ 2 * th) (u10 : o = 2 * e2 + zz) (u11 : sc = k + R - g1) (u12 : th - m - 1 - a = 2 * R) (u13 : th = o + 2 * g) (u14 : wp = g + zd) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf159 {a o g1 yd zd wp m zz e2 k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ m) (u3 : 0 ≤ yd) (u4 : 0 ≤ zd) (u5 : 2 * ep - 2 ≤ k) (u6 : 32 ≤ g1) (u7 : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u8 : Vv = kr - 2 * x) (u9 : ep - 1 ≤ a + 2 * R) (u10 : fw = wp + (R - g1)) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf160 {a o g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ yd) (u3 : 0 ≤ zd) (u4 : 2 * ep - 2 ≤ k) (u5 : 32 ≤ g1) (u6 : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : k = 2 * kr) (u10 : loss = -(o + 2 * fw)) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : sc = k + R - g1) (u14 : th - m - 1 - a = 2 * R) (u15 : wp = g1 + yd) (u16 : x = e2 + wp) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf161 {a o g1 zd P wp zz e2 k kr loss R fw x Vv sc : ℤ} (u0 : -1 ≤ o) (u1 : -11 ≤ a + zz + 4 * sc) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ zd) (u5 : 32 ≤ g1) (u6 : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u7 : P = e2 + 2 * wp) (u8 : Vv = kr - 2 * x) (u9 : fw = wp + (R - g1)) (u10 : k = 2 * kr) (u11 : loss = -(o + 2 * fw)) (u12 : loss ≤ 2) (u13 : o = 2 * e2 + zz) (u14 : sc = k + R - g1) (u15 : x = e2 + wp) (u16 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16]
+
+private theorem transportLeaf162 {a o g1 zd P wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ zd) (u5 : 2 * ep - 2 ≤ k) (u6 : 32 ≤ g1) (u7 : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u8 : P = e2 + 2 * wp) (u9 : Vv = kr - 2 * x) (u10 : ep ≤ th - m) (u11 : fw = wp + (R - g1)) (u12 : k = 2 * kr) (u13 : loss = -(o + 2 * fw)) (u14 : loss ≤ 2 * m - th + 2) (u15 : o = 2 * e2 + zz) (u16 : sc = k + R - g1) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf163 {a o g g1 yd zd wp m zz e2 th k kr loss R fw x Vv sc ep : ℤ} (u0 : -1 ≤ o) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ yd) (u3 : 0 ≤ zd) (u4 : 2 * ep - 2 ≤ k) (u5 : 32 ≤ g1) (u6 : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz) (u7 : Vv = kr - 2 * x) (u8 : fw = wp + (R - g1)) (u9 : g + zd = g1 + yd) (u10 : g + zd ≤ wp) (u11 : k = 2 * kr) (u12 : loss = -(o + 2 * fw)) (u13 : m ≤ 2 * th) (u14 : o = 2 * e2 + zz) (u15 : sc = k + R - g1) (u16 : th - m - 1 - a = 2 * R) (u17 : x = e2 + wp) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf164 {a h o yd P wp m yy zz e2 k loss x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ m) (u5 : 0 ≤ yd) (u6 : 2 * ep - 2 ≤ k) (u7 : 8 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u8 : P = e2 + 2 * wp) (u9 : a + h = 2 * o + yy) (u10 : loss ≤ 2) (u11 : o = 2 * e2 + zz) (u12 : x = e2 + wp) (u13 : yy ≤ 1) (u14 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]
+
+private theorem transportLeaf165 {a h o g yd zd P wp m yy zz e2 th k loss x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep - 2 ≤ k) (u7 : 8 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u8 : P = e2 + 2 * wp) (u9 : a + h = 2 * o + yy) (u10 : loss ≤ 2 * m - th + 2) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : th = o + 2 * g) (u14 : wp = g + zd) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
+private theorem transportLeaf166 {a h o yd P wp m yy zz e2 th k loss x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ yd) (u5 : 2 * ep - 2 ≤ k) (u6 : 8 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u7 : P = e2 + 2 * wp) (u8 : a + h = 2 * o + yy) (u9 : ep ≤ th - m) (u10 : loss ≤ 2 * m - th + 2) (u11 : m ≤ 2 * th) (u12 : o = 2 * e2 + zz) (u13 : x = e2 + wp) (u14 : yy ≤ 1) (u15 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
+
+private theorem transportLeaf167 {a h o g g1 yd zd P wp m yy zz e2 th k loss R fw x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ yd) (u5 : 2 * ep - 2 ≤ k) (u6 : 8 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u7 : P = e2 + 2 * wp) (u8 : a + h = 2 * o + yy) (u9 : fw = wp + (R - g1)) (u10 : g1 + yd ≤ g + zd) (u11 : loss = -(o + 2 * fw)) (u12 : o = 2 * e2 + zz) (u13 : th - m - 1 - a = 2 * R) (u14 : th = o + 2 * g) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zd = 0) (u18 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18]
+
+private theorem transportLeaf168 {a h o g yd zd P wp m yy zz e2 th k loss x ep : ℤ} (u0 : -1 ≤ h) (u1 : 0 ≤ 2 * ep - m) (u2 : 0 ≤ P) (u3 : 0 ≤ a) (u4 : 0 ≤ yd) (u5 : 0 ≤ zd) (u6 : 2 * ep - 2 ≤ k) (u7 : 8 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz) (u8 : P = e2 + 2 * wp) (u9 : a + h = 2 * o + yy) (u10 : g + zd ≤ wp) (u11 : loss ≤ 2 * m - th + 2) (u12 : m ≤ 2 * th) (u13 : o = 2 * e2 + zz) (u14 : th = o + 2 * g) (u15 : x = e2 + wp) (u16 : yy ≤ 1) (u17 : zz = 1) : False := by
+  linarith only [u0, u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17]
+
 private theorem logTight6413_exterior_away_plus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -93,53 +600,45 @@ private theorem logTight6413_exterior_away_plus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hg1 : g1 = 0) (hzz_sp : zz = 0 ∨ zz = 1) :
-    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  have hzz0 : 0 ≤ zz := by rcases hzz_sp with h | h <;> omega
-  have hzz1 : zz ≤ 1 := by rcases hzz_sp with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hSeq, hcf, hdeq, hg1, hloss, ho, hpeq, hsc2, hsf, hwp]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hg1, hloss, hmcap, hmp, ho, hpb2, hpeq, hsc2, hsf, hwr, hzz0]
-        clear * - h_rd; omega
-      · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, ho, hpb2, hpeq, hsc2, hsf, hwr, hzz0]
-        clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hP, hSeq, hcf, hcr1, hdeq, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsc2, hsf, hwr, hzd]
-          clear * - h_rd; omega
-        · rcases hzz_sp with hzz | hzz
-          · rcases hyy with hyy | hyy
-            · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (0) + (1) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep0, hff, hg1, hh, hp, hpl, hsc2, hsf, hyy, hzz]
-              clear * - h_rd; omega
-            · rcases hep with hep | hep
-              · clear * - hDeq hP hSeq hcf hdeq hep hff hg1 hh hloss hpb1 hpeq hpl hsc1 hsc2 hsf hyy hzz; omega
-              · linarith only [hDeq, hP, hSeq, hcf, hdeq, hep, hg1, hh, hmp, ho, hp, hpb2, hsc2, hsf, hwr, hzz]
-          · linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hg1, hh, hmp, ho, hp, hpb2, hsc2, hsf, hwr, hzz]
-        · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (0) + (5) := by linarith only [hDeq, hP, hSeq, hcf, hcr2, hdeq, hep0, hg1, hloss, ho, hp, hpeq, hsc2, hsf, hwr, hzd, hzz0]
-          clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (0) + (1) := by linarith only [hDeq, hSeq, hcf, hdeq, hg1, hloss, hmcap, hmp, ho, hpb2, hpeq, hsc2, hsf, hwp, hwr, hzz0]
-        clear * - h_rd; omega
-      · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hSeq, hcf, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, ho, hpb2, hpeq, hsc2, hsf, hwp, hwr, hzz0]
-        clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (10 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (10 : ℤ) * (0) + (9) := by linarith only [hDeq, hP, hSeq, hcf, hcr1, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, ho, hpb2, hpeq, hsc2, hsf, hwr, hzd]
-          clear * - h_rd; omega
-        · rcases hzz_sp with hzz | hzz
-          · rcases hyy with hyy | hyy
-            · rcases hep with hep | hep
-              · clear * - hDeq hSeq hcf hdeq hep hg1 hh hloss hmp ho hpb1 hpb2 hpeq hsc2 hsf hwp hwr hzz; omega
-              · linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hep, hff, hg1, hh, hloss, hmp, ho, hp, hpb1, hpb2, hpeq, hsf, hwr, hyd, hyy]
-            · rcases hep with hep | hep
-              · clear * - hDeq hSeq hcf hdeq hep hff hg1 hh hloss hmp ho hp hpb1 hpb2 hpeq hsc1 hsf hwr hyy hzz; omega
-              · linarith only [hDeq, hP, hSeq, hcf, hdeq, hep, hff, hg1, hh, hmp, ho, hp, hpb2, hsc2, hsf, hwr, hyy, hzz]
-          · linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, ho, hpb2, hpeq, hsc2, hsf, hwr, hzz]
-        · have h_rd : (10 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (10 : ℤ) * (0) + (9) := by linarith only [hDeq, hP, hSeq, hcf, hcr2, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, ho, hpb2, hpeq, hsc2, hsf, hwr, hzd]
-          clear * - h_rd; omega
+    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf0 badI hep0 hP hh hm ho hcf hff hpe0x1 hg1 hdeq hsc0x1 hsf hSeq hDeq hyy1
+      · exact transportLeaf1 badI hP hh ho hsc0x0 hcf hff hg1 hdeq hsc0x1 hmcap hsf hSeq hpe1x0 hDeq hyy1
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf2 badI hep0 hP hh ho hcf hff hpe0x1 hpe0x0 hg1 hdeq hsc1x1 hsf hSeq hwr hDeq hyy1
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf3 badI hP hg ho hzd hcf hpeq hmp hg1 hdeq hloss hsf hpb0x1 hSeq hcr0x0 hDeq
+        · exact transportLeaf4 badI hep0 hP ha hh ho hpb1x1 hcf hmp hg1 hdeq hsc1x1 hsf hSeq hpe1x0 hwr hDeq
+        · exact transportLeaf5 badI hep0 hP hg hh hpb2x0 hzd hpb2x1 hcf hff hpeq hmp hg1 hdeq hloss hsf hSeq hpe1x0 hwr hcr0x0 hDeq hyy1
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf0 badI hep0 hP hh hm ho hcf hff hpe0x1 hg1 hdeq hsc0x1 hsf hSeq hDeq hyy1
+      · exact transportLeaf6 badI hP hg hh ho hsc0x0 hcf hff hg1 hdeq hsc0x1 hsf hSeq hpe1x0 hwr hDeq hyy1
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf7 badI hep0 hP hh ho hcf hff hpe0x1 hpe0x0 hg1 hdeq hloss hsc1x1 hsf hSeq hDeq hyy1
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf8 badI hP hg ho hyd hcf hpeq hmp hg1 hdeq hloss hsf hpb0x1 hSeq hcr1x0 hDeq
+        · exact transportLeaf9 badI hep0 ha hg hh ho hyd hpb1x1 hcf hpeq hmp hg1 hdeq hloss hsf hSeq hpe1x0 hwr hsc1x0 hcr1x0 hDeq
+        · exact transportLeaf10 badI hep0 hP hh ho hpb2x0 hyd hpb2x1 hcf hff hpeq hmp hg1 hdeq hloss hsf hSeq hpe1x0 hwr hcr1x0 hDeq hyy1
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf11 badI hep0 hP ha hh hm hcf hff hpe0x1 hg1 hdeq hsc0x1 hsf hSeq hDeq hyy1
+      · exact transportLeaf1 badI hP hh ho hsc0x0 hcf hff hg1 hdeq hsc0x1 hmcap hsf hSeq hpe1x0 hDeq hyy1
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf7 badI hep0 hP hh ho hcf hff hpe0x1 hpe0x0 hg1 hdeq hloss hsc1x1 hsf hSeq hDeq hyy1
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf12 badI hP ho hyd hcf hpeq hcr2x0 hcr2x1 hmp hg1 hdeq hloss hmcap hsf hpb0x1 hSeq hwr hsc1x0 hDeq
+        · exact transportLeaf4 badI hep0 hP ha hh ho hpb1x1 hcf hmp hg1 hdeq hsc1x1 hsf hSeq hpe1x0 hwr hDeq
+        · exact transportLeaf13 badI hep0 hP hg hh hpb2x0 hzd hpb2x1 hcf hff hpeq hcr2x1 hmp hg1 hdeq hloss hsf hSeq hpe1x0 hwr hDeq hyy1
+
 private theorem logTight6413_exterior_away_minus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -156,14 +655,144 @@ private theorem logTight6413_exterior_away_minus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hg1 : g1 = 0) (hzz_sp : zz = 0 ∨ zz = 1) :
-    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  have hzz0 : 0 ≤ zz := by rcases hzz_sp with h | h <;> omega
-  have hzz1 : zz ≤ 1 := by rcases hzz_sp with h | h <;> omega
-  linarith only [hDeq, hP, hSeq, hcf, hdeq, hdl, hep0, hg1, hloss, hm, ho, hpeq, hsf, hwp]
+    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf16 badI hep0 hP hh ho hpb2x0 hdl hcf hpeq hg1 hdeq hloss hsf hSeq hsc1x0 hDeq hzz_sp1x0
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf17 badI hep0 hm hzd hdl hsc0x0 hpeq hcr2x1 hg1 hdeq hloss hsf hSeq hwr hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf17 badI hep0 hm hzd hdl hsc0x0 hpeq hcr2x1 hg1 hdeq hloss hsf hSeq hwr hDeq hzz_sp1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf18 badI hep0 hm hzd hdl hpeq hcr2x1 hg1 hdeq hloss hmcap hsf hSeq hwr hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf19 badI hep0 hP ho hdl hcf hpeq hg1 hdeq hloss hmcap hsf hSeq hsc1x0 hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf19 badI hep0 hP ho hdl hcf hpeq hg1 hdeq hloss hmcap hsf hSeq hsc1x0 hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf19 badI hep0 hP ho hdl hcf hpeq hg1 hdeq hloss hmcap hsf hSeq hsc1x0 hDeq hzz_sp1x0
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf19 badI hep0 hP ho hdl hcf hpeq hg1 hdeq hloss hmcap hsf hSeq hsc1x0 hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+        · rcases hzz_sp with hzz_sp0x0 | hzz_sp1x0
+          · exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp0x0
+          · exact transportLeaf15 badI hep0 hP hm ho hdl hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz_sp1x0
+
 private theorem logTight6413_exterior_near_first
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -180,19 +809,30 @@ private theorem logTight6413_exterior_near_first
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 0) :
-    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hg1, hloss, hm, ho, hpeq, hsc2, hsf, hzd0, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hg1, hloss, ho, hp, hpeq, hsc2, hsf, hzd0, hzz]
-    · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-      · linarith only [hDeq, hSeq, hVeq, ha, hcr1, hdeq, hdl, hep0, hmcap, hp, hsc2, hsf, hwr, hzd0, hzz]
-      · linarith only [hDeq, hSeq, hVeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hyd, hzd0, hzz]
-      · linarith only [hDeq, hSeq, hVeq, hcr1, hcr2, hdeq, hdl, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hyd, hzd0, hzz]
+    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf20 badI hep0 ha hg hm ho hzd hdl hg1 hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hcr0x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf21 badI hep0 ha hg ho hzd hdl hg1 hVeq hpe0x0 hpeq hdeq hloss hsc1x1 hsf hSeq hcr0x0 hDeq hzz
+      · exact transportLeaf22 badI hep0 ha hzd hdl hVeq hdeq hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf23 badI hep0 ha hm ho hyd hzd hdl hg1 hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hcr1x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf24 badI hep0 hm ho hyd hzd hdl hg1 hVeq hpe0x1 hpeq hdeq hloss hsf hSeq hcr1x0 hDeq hzz
+      · exact transportLeaf25 badI hep0 ho hyd hzd hdl hg1 hVeq hpeq hdeq hloss hmcap hsf hSeq hpe1x0 hcr1x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf26 badI hep0 ha hm ho hwp hzd hdl hg1 hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf27 badI hep0 hm ho hyd hzd hdl hg1 hVeq hpe0x1 hpeq hcr2x0 hcr2x1 hdeq hloss hsf hSeq hDeq hzz
+      · exact transportLeaf28 badI hep0 ho hyd hzd hdl hg1 hVeq hpeq hcr2x0 hcr2x1 hdeq hloss hmcap hsf hSeq hpe1x0 hDeq hzz
+
 private theorem logTight6413_exterior_near_second
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -209,21 +849,26 @@ private theorem logTight6413_exterior_near_second
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 0) :
-    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · have h_rd : (2 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (2 : ℤ) * (0) + (1) := by linarith only [hDeq, hP, hcf, hdl, hep0, hm, ho, hsc2, hsf, hyd, hzz]
-    clear * - h_rd; omega
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · have h_rd : (4 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hP, hcf, hdl, hep0, hmcap, ho, hp, hsc2, hsf, hyd, hzz]
-      clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, ha, hcf, hdl, hep0, hg1, hloss, hmcap, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
+    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf29 badI hep0 hg hm ho hyd hzd hdl hsc0x1 hsf hcr0x0 hDeq hzz
+    · exact transportLeaf30 badI hep0 hg ho hyd hzd hdl hsc1x1 hmcap hsf hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf31 badI hep0 hm ho hwp hyd hdl hsc0x1 hsf hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf32 badI hep0 ho hwp hyd hdl hpe0x0 hsc1x1 hmcap hsf hDeq hzz
+      · exact transportLeaf33 badI hep0 hh ho hyd hdl hg1 hff hpeq hcr1x1 hloss hsf hpe1x0 hwr hcr1x0 hDeq hyy1 hzd0 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf34 badI hep0 hP hm ho hyd hdl hcf hsc0x1 hsf hDeq hzz
+    · exact transportLeaf35 badI hep0 hg ho hyd hzd hdl hcr2x1 hsc1x1 hmcap hsf hwr hDeq hzz
+
 private theorem logTight6413_high_away_plus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 0) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -240,30 +885,33 @@ private theorem logTight6413_high_away_plus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 0 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (0) + (1) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hg1, hloss, ho, hpeq, hsc2, hsf, hzz]
-    clear * - h_rd; omega
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep0, hg1, ho, hp, hpl, hsc2, hsf, hzz]
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (0) + (1) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hg1, hloss, hmcap, hmp, ho, hp, hpb2, hpeq, hsf, hwr, hzz]
-        clear * - h_rd; omega
-      · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep0, hg1, hh, hmp, ho, hp, hpb2, hsc2, hsf, hwr, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (0) + (1) := by linarith only [hDeq, hP, hSeq, ha, hcf, hcr1, hdeq, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hcf hdeq hep hg1 hh hloss hmp ho hpb1 hpb2 hpeq hsc2 hsf hwp hwr hzz; omega
-            · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep, hff, hg1, hh, hloss, hmp, hp, hpb1, hpb2, hpeq, hsf, hwr, hyy, hzz]
-              clear * - h_rd; omega
-          · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep0, hff, hg1, hloss, hmp, ho, hp, hpb1, hpb2, hpeq, hsf, hwr, hyy, hzz]
-        · linarith only [hDeq, hSeq, ha, hcr2, hdeq, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hwp, hwr, hzd, hzz]
+    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf36 badI hg ho hzd hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hcr0x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf37 badI hep0 hg ho hzd hpe0x0 hpeq hg1 hdeq hloss hsc1x1 hsf hSeq hwr hcr0x0 hDeq hzz
+      · exact transportLeaf38 badI hzd ha hpeq hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf39 badI ho hwp hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf40 badI hep0 ho hwp ha hpe0x1 hpe0x0 hg1 hdeq hsc1x1 hsf hSeq hDeq hzz
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf41 badI ho hwp hcf ha hpeq hmp hg1 hdeq hloss hmcap hsf hpb0x1 hSeq hpe1x0 hwr hDeq hzz
+        · exact transportLeaf42 badI hep0 hh ho hwp hpb1x1 hcf ha hpeq hmp hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hzz
+        · exact transportLeaf43 badI hep0 hP ho hyy0 hpb2x1 hcf hff ha hpeq hmp hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf44 badI hP ho hcf hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf45 badI hep0 hP ho hzd hcf hpe0x0 hpeq hcr2x1 hg1 hdeq hloss hsc1x1 hsf hSeq hwr hDeq hzz
+      · exact transportLeaf46 badI hzd ha hpeq hcr2x1 hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hpe1x0 hwr hDeq hzz
+
 private theorem logTight6413_high_away_minus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 0) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -280,12 +928,15 @@ private theorem logTight6413_high_away_minus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 0 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  linarith only [hDeq, hSeq, hdeq, hdl, hep0, hg1, hloss, hm, ho, hpeq, hsf, hwp, hzz]
+    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz
+
 private theorem logTight6413_high_near_first
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 0) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -302,28 +953,30 @@ private theorem logTight6413_high_near_first
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 0 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hg1, hloss, ho, hpeq, hres, hsc2, hsf, hzd0, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hg1, hloss, ho, hp, hpeq, hsc2, hsf, hzd0, hzz]
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · have h_rd : (4 : ℤ) * (-2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hSeq, hVeq, ha, hcf, hdeq, hloss, hmcap, hmp, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hzd0]
-        clear * - h_rd; omega
-      · have h_rd : (8 : ℤ) * (-2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv) ≤ (8 : ℤ) * (0) + (7) := by linarith only [hDeq, hSeq, hVeq, ha, hcf, hdeq, hep0, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hzd0]
-        clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hVeq hcf hcr1 hdeq hep hff hloss hmp ho hp hpb1 hpb2 hpeq hres hsc2 hsf hwr hyy hzd0 hzz; omega
-            · linarith only [hDeq, hSeq, hVeq, ha, hcr1, hdeq, hdl, hep, hh, hp, hpb1, hsc2, hsf, hwr, hzd0, hzz]
-          · linarith only [hDeq, hSeq, hVeq, ha, hcr1, hdeq, hep0, hff, hloss, ho, hp, hpb1, hpeq, hres, hsc2, hsf, hwr, hyy, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hVeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hyd, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hVeq, ha, hcf, hcr1, hcr2, hdeq, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsf, hwr, hyd, hzd0, hzz]
+    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf47 badI hP hres ho hzd hg1 hcf hVeq ha hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf48 badI hep0 hP ho hzd hdl hg1 hcf hVeq ha hpe0x0 hpeq hdeq hloss hsc1x1 hsf hSeq hDeq hzz
+      · exact transportLeaf49 badI hep0 hzd hdl hVeq ha hdeq hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf50 badI hres ho hyd hzd hg1 hVeq ha hpeq hdeq hloss hsc0x1 hsf hSeq hcr1x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf51 badI hep0 hm ho hyd hzd hdl hg1 hVeq hpe0x1 hpeq hdeq hloss hsf hSeq hcr1x0 hDeq hzz
+      · exact transportLeaf52 badI hep0 ho hyd hzd hdl hg1 hVeq hpeq hdeq hloss hmcap hsf hSeq hpe1x0 hcr1x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf47 badI hP hres ho hzd hg1 hcf hVeq ha hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf53 badI hep0 hm ho hyd hzd hdl hg1 hVeq hpe0x1 hpeq hcr2x0 hcr2x1 hdeq hloss hsf hSeq hDeq hzz
+      · exact transportLeaf54 badI hep0 ho hyd hzd hdl hg1 hVeq hpeq hcr2x0 hcr2x1 hdeq hloss hmcap hsf hSeq hpe1x0 hDeq hzz
+
 private theorem logTight6413_high_near_second
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 0) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -340,19 +993,26 @@ private theorem logTight6413_high_near_second
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 0 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hcf, hdl, hep0, hm, ho, hsc2, hsf, hyd, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, hcf, hdl, hep0, hmcap, ho, hp, hsc2, hsf, hyd, hzz]
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, ha, hcf, hg1, hloss, hmcap, hmp, ho, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
+    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf55 badI hres hm ho hyd hzd hsc0x0 ha hpeq hloss hsc0x1 hsf hSeq hwr hcr0x0 hDeq hzz
+    · exact transportLeaf56 badI hep0 hP ho hyd hdl hcf hsc1x1 hmcap hsf hwr hcr0x0 hDeq hzd0 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf57 badI hep0 hm ho hyd hdl hg1 hsc0x1 hsf hcr1x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf58 badI hep0 ho hyd hdl hg1 hpe0x0 hsc1x1 hmcap hsf hcr1x0 hDeq hzz
+      · exact transportLeaf59 badI hep0 ho hyd hdl hg1 ha hpeq hloss hsc1x1 hmcap hsf hpe1x0 hcr1x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf60 badI hep0 hm ho hyd hdl hg1 hcr2x0 hcr2x1 hsc0x1 hsf hDeq hzz
+    · exact transportLeaf61 badI hep0 ho hyd hzd hdl hg1 hcr2x0 hcr2x1 hsc1x1 hmcap hsf hwr hDeq hzz
+
 private theorem logTight6413_exception_away_plus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 1 ≤ a) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -369,44 +1029,33 @@ private theorem logTight6413_exception_away_plus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 0 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hff, hg1, hh, hloss, hpeq, hsc2, hsf, hyy1, hzz]
-    clear * - h_rd; omega
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · have h_rd : (8 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (8 : ℤ) * (0) + (7) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hff, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc2, hsf, hwr, hyy1, hzz]
-        clear * - h_rd; omega
-      · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, ho, hpb2, hpeq, hsc2, hsf, hwr, hzz]
-        clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (0) + (3) := by linarith only [hDeq, hSeq, hcr1, hdeq, hep0, hg1, hloss, hmcap, hp, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hep0, hff, hg1, hh, hp, hpl, hsc2, hsf, hyd, hyy, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hP hSeq hcf hdeq hep hff hg1 hh hloss hpb1 hpeq hpl hsc1 hsc2 hsf hyy hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep, hff, hg1, hh, hmp, hp, hpb2, hsc2, hsf, hwr, hyy, hzz]
-        · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (0) + (5) := by linarith only [hDeq, hP, hSeq, hcf, hcr2, hdeq, hep0, hg1, hloss, ho, hp, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, ha, hcf, hdeq, hg1, hloss, hmcap, hmp, hp, hpb2, hpeq, hsc2, hsf, hwr, hzz]
-      · linarith only [hDeq, hSeq, ha, hcf, hdeq, hep0, hg1, hh, hloss, hmp, hp, hpb2, hpeq, hsc1, hsc2, hsf, hwr, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (9 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (9 : ℤ) * (0) + (8) := by linarith only [hDeq, hSeq, ha, hcf, hcr1, hdeq, hep0, hg1, hh, hloss, hmp, hp, hpb2, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · linarith only [hDeq, hSeq, ha, hcf, hcr1, hdeq, hep0, hff, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hsf, hwr, hyd, hyy]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hcf hdeq hep hff hg1 hh hloss hmp ho hp hpb1 hpb2 hpeq hsc1 hsf hwr hyy hzz; omega
-            · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (0) + (1) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep, hff, hg1, hh, hmp, hp, hpb2, hsc2, hsf, hwr, hyy, hzz]
-              clear * - h_rd; omega
-        · have h_rd : (9 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (9 : ℤ) * (0) + (8) := by linarith only [hDeq, hSeq, ha, hcf, hcr2, hdeq, hep0, hg1, hh, hloss, hmp, hp, hpb2, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
+    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf36 badI hg ho hzd hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hcr0x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf37 badI hep0 hg ho hzd hpe0x0 hpeq hg1 hdeq hloss hsc1x1 hsf hSeq hwr hcr0x0 hDeq hzz
+      · exact transportLeaf62 badI hg hh hzd hff hg1 hdeq hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf39 badI ho hwp hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf63 badI hep0 hg1_0 hh hyd ha hff hpe0x1 hpe0x0 hdeq hsc1x1 hsf hSeq hwr hcr1x0 hDeq hyy1 hzz
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf64 badI hg ho ha hcf hmp hg1 hdeq hsc1x1 hsf hpb0x1 hSeq hpe1x0 hwr hDeq
+        · exact transportLeaf65 badI hep0 hP hh ho ha hpb1x1 hcf hmp hg1 hdeq hsc1x1 hsf hSeq hpe1x0 hwr hDeq
+        · exact transportLeaf66 badI hep0 hh hm ho hyd hpb2x1 hcf hpeq hmp hdeq hloss hsf hSeq hwr hcr1x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf67 badI hg ho hzd hpeq hcr2x1 hg1 hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf68 badI hep0 hzd hpe0x0 hpeq hcr2x1 hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hwr hDeq hzz
+      · exact transportLeaf69 badI hg hh hzd hff hcr2x1 hg1 hdeq hsc1x1 hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+
 private theorem logTight6413_exception_away_minus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 1 ≤ a) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -423,13 +1072,15 @@ private theorem logTight6413_exception_away_minus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 0 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (0) + (1) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hdl, hep0, hg1, hloss, hm, ho, hpeq, hsf, hzz]
-  clear * - h_rd; omega
+    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  exact transportLeaf14 badI hep0 hm ho hwp hdl hpeq hg1 hdeq hloss hsf hSeq hDeq hzz
+
 private theorem logTight6413_exception_near_first
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 1 ≤ a) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -446,17 +1097,33 @@ private theorem logTight6413_exception_near_first
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 0 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hg1, hloss, ho, hpeq, hres, hsc2, hsf, hzd0, hzz]
-  · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-    · linarith only [hDeq, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hmcap, hmp, hpb2, hsc2, hsf, hwr, hzd0]
-    · linarith only [hDeq, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hh, hmcap, hmp, hpb2, hsc2, hsf, hwr, hzd0]
-    · linarith only [hDeq, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hh, hmcap, hmp, hpb2, hsc2, hsf, hwr, hzd0]
+    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf70 badI hep0 hP hm ho hzd ha hdl hg1 hcf hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf71 badI hep0 hP hres ho hzd ha hdl hg1 hcf hVeq hpe0x1 hpe0x0 hdeq hsc1x1 hsf hSeq hDeq hzz
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf72 badI hep0 hzd ha hdl hcf hVeq hmp hdeq hsc1x1 hmcap hsf hpb0x1 hSeq hwr hDeq hzz
+        · exact transportLeaf73 badI hep0 hh hzd ha hdl hpb1x1 hcf hVeq hmp hdeq hsc1x1 hmcap hsf hSeq hwr hDeq hzz
+        · exact transportLeaf74 badI hep0 hh hzd ha hdl hpb2x1 hcf hVeq hmp hdeq hsc1x1 hsf hSeq hpe1x0 hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf75 badI hres hh hyd hzd ha hg1 hVeq hff hpeq hdeq hloss hsc0x1 hsf hSeq hcr1x0 hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf76 badI hep0 hh hyd hzd ha hdl hg1 hVeq hff hpe0x0 hpeq hdeq hloss hsc1x1 hsf hSeq hcr1x0 hDeq hyy1 hzz
+      · exact transportLeaf77 badI hep0 hh hyd hzd ha hdl hg1 hVeq hff hpeq hdeq hloss hmcap hsf hSeq hpe1x0 hcr1x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf78 badI hep0 hP hh hm hzd ha hdl hg1 hcf hVeq hff hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf79 badI hep0 hP hh hzd ha hdl hg1 hcf hVeq hff hpe0x0 hpeq hdeq hloss hsc1x1 hsf hSeq hDeq hyy1 hzz
+      · exact transportLeaf80 badI hep0 hh hyd hzd ha hdl hg1 hVeq hff hpeq hcr2x0 hcr2x1 hdeq hloss hmcap hsf hSeq hpe1x0 hDeq hyy1 hzz
+
 private theorem logTight6413_exception_near_second
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 1 ≤ a) (hh : 0 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -473,19 +1140,26 @@ private theorem logTight6413_exception_near_second
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 0 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp ≤ 0 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hcf, hdl, hep0, hm, ho, hsc2, hsf, hyd, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hff, hh, hmcap, hp, hsc2, hsf, hyd, hyy1, hzz]
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, ha, hcf, hg1, hloss, hmcap, hmp, ho, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
+    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz ≤ 0 := by
+  by_contra! bad
+  have badI : 0 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf81 badI hep0 hP hh hm hyd ha hdl hcf hff hsc0x1 hsf hDeq hyy1 hzz
+    · exact transportLeaf82 badI hep0 hh hyd ha hdl hff hsc1x1 hmcap hsf hwr hsc1x0 hcr0x0 hDeq hyy1 hzd0 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf83 badI hep0 hh hm hyd ha hdl hg1 hff hsc0x1 hsf hcr1x0 hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf84 badI hep0 hh hm hyd ha hdl hg1 hff hpe0x0 hsc1x1 hsf hcr1x0 hDeq hyy1 hzz
+      · exact transportLeaf85 badI hep0 hh hyd ha hdl hg1 hff hpeq hloss hsc1x1 hmcap hsf hpe1x0 hcr1x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf86 badI hep0 hh hm hyd ha hdl hg1 hff hcr2x0 hcr2x1 hsc0x1 hsf hDeq hyy1 hzz
+    · exact transportLeaf87 badI hep0 hh hyd hzd ha hdl hg1 hff hcr2x0 hcr2x1 hsc1x1 hmcap hsf hwr hDeq hyy1 hzz
+
 private theorem logTight6413_three_away_plus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 1) (hh : 2 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -502,30 +1176,33 @@ private theorem logTight6413_three_away_plus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 18 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc ≤ -6 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, ha, hcf, hdeq, hff, hg1, hh, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwp, hwr, hyy1, hzz]
-      · linarith only [hDeq, hSeq, ha, hcf, hdeq, hep0, hff, hg1, hh, hloss, hm, hmp, hpb2, hpeq, hsf, hwp, hwr, hyy1, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hep0, hg1, hloss, hm, hmcap, hpeq, hpl, hsf, hwr, hzd, hzz]
-        · rcases hyy with hyy | hyy
-          · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hep0, hff, hg1, hh, hloss, hm, hpeq, hpl, hsf, hyd, hyy, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hff hg1 hh hloss hpeq hsc2 hsf hwp hyy hzz; omega
-            · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (-6) + (1) := by linarith only [hDeq, hSeq, ha, hcf, hcr1, hdeq, hep, hff, hh, hloss, hm, hmp, hpb2, hpeq, hsf, hwr, hyd, hyy, hzz]
-              clear * - h_rd; omega
-        · linarith only [hDeq, hSeq, ha, hcr2, hdeq, hep0, hg1, hloss, hm, hmcap, hpeq, hpl, hsf, hwr, hzd, hzz]
-    · linarith only [hDeq, hSeq, ha, hdeq, hff, hg1, hh, hloss, hmcap, hp, hpeq, hsc1, hsf, hwp, hyy1, hzz]
-  · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-    · linarith only [hDeq, hSeq, ha, hcf, hdeq, hff, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc1, hsf, hwp, hwr, hyy1, hzz]
-    · linarith only [hDeq, hSeq, ha, hcf, hdeq, hep0, hff, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc1, hsf, hwp, hwr, hyy1, hzz]
-    · linarith only [hDeq, hSeq, ha, hcf, hdeq, hep0, hff, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc1, hsf, hwp, hwr, hyy1, hzz]
+    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz ≤ -6 := by
+  by_contra! bad
+  have badI : -6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf88 badI hm hzd hpeq hg1 hdeq hloss hsc0x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf89 badI hep0 hzd hpe0x0 hpeq hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+      · exact transportLeaf90 badI hzd ha hpeq hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf91 badI hg1_0 hyd hh hff ha hpeq hdeq hloss hsc0x1 hsf hSeq hcr1x0 hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf92 badI hep0 hwp hh hff ha hpe0x1 hpeq hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hDeq hyy1 hzz
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf93 badI hwp hh hcf hff ha hpeq hmp hg1 hdeq hloss hmcap hsf hpb0x1 hSeq hpe1x0 hwr hDeq hyy1 hzz
+        · exact transportLeaf94 badI hep0 hwp hpb1x1 hh hcf hff ha hpeq hmp hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+        · exact transportLeaf95 badI hep0 hwp hpb2x1 hh hcf hff ha hpeq hmp hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf96 badI hm hzd hpeq hcr2x1 hg1 hdeq hloss hsc0x1 hmcap hsf hSeq hwr hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf97 badI hep0 hzd hpe0x0 hpeq hcr2x1 hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hwr hDeq hzz
+      · exact transportLeaf98 badI hwp hzd hh hff hcr2x1 hg1 hdeq hsc1x1 hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+
 private theorem logTight6413_three_away_minus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 1) (hh : 2 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -542,74 +1219,20 @@ private theorem logTight6413_three_away_minus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 18 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc ≤ -6 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (-6) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hloss hm hp hpb1 hpeq hsf hwp hyy hzz; omega
-            · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyd, hyy, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hloss hm hmcap hpb1 hpeq hsf hwp hyy hzz; omega
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hloss hm hp hpb1 hpeq hsf hwp hyy hzz; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (-6) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (-6) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hh hloss hm hpeq hsf hwp hyy hzz; omega
-            · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyd, hyy, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hh hloss hm hpeq hsf hwp hyy hzz; omega
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hloss hm ho hpb2 hpeq hsf hwp hwr hyy hzz; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (-6) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (-6) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hh hloss hm hpeq hsf hwp hyy hzz; omega
-            · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyd, hyy, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hh hloss hm hpeq hsf hwp hyy hzz; omega
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hh hloss hm hpeq hsf hwp hyy hzz; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (-6) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, ha, hdeq, hep1, hff, hh, hloss, hm, hp, hpb1, hpeq, hres, hsf, hwp, hyy1, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hg1 hloss hm ho hp hpeq hsf hwp hwr hzz; omega
-            · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyd, hyy, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hg1 hloss hm ho hp hpeq hsf hwp hwr hzz; omega
-            · clear * - hDeq hSeq hdeq hdl hep hff hg1 hloss hm ho hp hpb2 hpeq hsf hwp hyy hzz; omega
-        · linarith only [hDeq, hSeq, ha, hcr2, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hg1 hloss hm ho hp hpeq hsf hwp hwr hzz; omega
-            · linarith only [hDeq, hSeq, ha, hcr1, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyd, hyy, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq ha hdeq hdl hep hg1 hloss hm ho hp hpeq hsf hwp hwr hzz; omega
-            · clear * - hDeq hSeq ha hdeq hdl hep hff hg1 hh hloss hm hpeq hsf hwp hyy hzz; omega
-        · linarith only [hDeq, hSeq, ha, hcr2, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-  · have h_rd : (6 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (6 : ℤ) * (-6) + (5) := by linarith only [hDeq, hSeq, ha, hdeq, hdl, hep0, hff, hg1, hh, hloss, hmcap, hpeq, hsc1, hsf, hwp, hyy1, hzz]
-    clear * - h_rd; omega
+    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz ≤ -6 := by
+  by_contra! bad
+  have badI : -6 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · exact transportLeaf99 badI hep0 hm hzd hdl hpeq hg1 hdeq hloss hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf100 badI hep0 hg1_0 hm hyd hdl hh hff ha hpeq hdeq hloss hsf hSeq hcr1x0 hDeq hyy1 hzz
+    · exact transportLeaf101 badI hep0 hwp hdl hh hff ha hpeq hg1 hdeq hloss hmcap hsf hSeq hsc1x0 hDeq hyy1 hzz
+  · exact transportLeaf102 badI hep0 hm hzd hdl hpeq hcr2x1 hg1 hdeq hloss hmcap hsf hSeq hwr hDeq hzz
+
 private theorem logTight6413_three_near_first
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 1) (hh : 2 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -626,19 +1249,30 @@ private theorem logTight6413_three_near_first
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 18 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv ≤ -6 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hff, hg1, hh, hloss, hpeq, hres, hsc2, hsf, hyy1, hzd0, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hp, hpeq, hsc2, hsf, hyy1, hzd0, hzz]
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, hVeq, ha, hcf, hdeq, hloss, hmcap, hmp, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hzd0]
-      · linarith only [hDeq, hSeq, hVeq, ha, hcf, hdeq, hep0, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hzd0]
-      · linarith only [hDeq, hSeq, hVeq, ha, hcf, hdeq, hep0, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hzd0]
+    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz ≤ -6 := by
+  by_contra! bad
+  have badI : -6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf103 badI hm hzd hres hg1 hVeq ha hpeq hdeq hloss hsc0x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf104 badI hep0 hzd hres hg1 hVeq ha hpe0x0 hpeq hdeq hloss hsc1x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+      · exact transportLeaf105 badI hzd hres hVeq ha hpeq hdeq hloss hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf106 badI hwp hzd hres hh hg1 hVeq hff ha hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf107 badI hep0 ho hwp hyd hzd hdl hg1 hVeq ha hpe0x1 hpeq hcr1x1 hdeq hloss hsc1x1 hsf hSeq hwr hDeq hzz
+      · exact transportLeaf108 badI hep0 hyd hzd hdl hh hg1 hVeq hff ha hpeq hdeq hloss hmcap hsf hSeq hpe1x0 hcr1x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf109 badI hm hzd hres hg1 hVeq ha hpeq hcr2x1 hdeq hloss hsc0x1 hmcap hsf hSeq hwr hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf110 badI hep0 hm hyd hzd hdl hh hg1 hVeq hff ha hpe0x1 hpeq hcr2x0 hcr2x1 hdeq hloss hsf hSeq hDeq hyy1 hzz
+      · exact transportLeaf111 badI hzd hres hVeq ha hpeq hcr2x1 hdeq hloss hsc1x1 hmcap hsf hSeq hpe1x0 hwr hDeq hzz
+
 private theorem logTight6413_three_near_second
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 1) (hh : 2 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -655,20 +1289,26 @@ private theorem logTight6413_three_near_second
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : 18 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp ≤ -6 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hSeq, ha, hcf, hff, hh, hloss, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · have h_rd : (6 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (6 : ℤ) * (-6) + (5) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdl, hep0, hff, hh, hloss, hp, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-      clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, ha, hcf, hff, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hyd, hyy1, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hff, hg1, hh, hloss, hmp, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hyy1, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hff, hg1, hh, hloss, hmp, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hyy1, hzz]
+    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz ≤ -6 := by
+  by_contra! bad
+  have badI : -6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf112 badI hm hyd hzd hres hh hff ha hpeq hloss hsc0x1 hmcap hsf hSeq hwr hcr0x0 hDeq hyy1 hzz
+    · exact transportLeaf113 badI ho hyd hzd hres hh hff hpeq hloss hsc1x1 hmcap hsf hSeq hwr hsc1x0 hcr0x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf114 badI hwp hyd hres hh hff ha hpeq hloss hsc0x1 hsf hSeq hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf115 badI hep0 ho hwp hyd hdl hg1 hpe0x0 hcr1x1 hsc1x1 hsf hwr hDeq hzd0 hzz
+      · exact transportLeaf116 badI hep0 hyd hres hdl hh hg1 hff ha hpeq hloss hmcap hsf hSeq hpe1x0 hcr1x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf117 badI hP hyd hres hh hcf hff ha hpeq hloss hsc0x1 hsf hSeq hDeq hyy1 hzz
+    · exact transportLeaf118 badI ho hyd hzd hres hh hff hpeq hcr2x1 hloss hsc1x1 hmcap hsf hSeq hwr hsc1x0 hDeq hyy1 hzz
+
 private theorem logTight6413_one_away_plus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : -1 ≤ h) (ho : -1 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -685,157 +1325,33 @@ private theorem logTight6413_one_away_plus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : -10 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc ≤ 4 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hg1, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg1, hh, hloss, hm, hmcap, hmp, hpb2, hpeq, hpl, hsf, hwr, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hP hSeq hcf hdeq hep hff hg1 hloss hm hp hpb1 hpeq hpl hsc2 hsf hyy hzz; omega
-            · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep, hff, hg1, hh, hloss, hm, hmp, hp, hpb2, hpeq, hpl, hsf, hwr, hyy, hzz]
-              clear * - h_rd; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hg1, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hep0, hg1, hh, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg1, hh, hloss, hm, hpeq, hpl, hsc2, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hg1 hloss ho hpeq hsc2 hsf hwp hzz; omega
-            · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep, hff, hg1, hh, hloss, hm, hmp, hpb2, hpeq, hsf, hwr, hyy, hzz]
-              clear * - h_rd; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hep0, hg1, hh, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hg1, hloss, hm, hmcap, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg1, hh, hloss, hm, hpeq, hpl, hsc2, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hg1 hloss ho hpeq hsc2 hsf hwp hzz; omega
-            · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep, hff, hg1, hh, hloss, hm, hpeq, hpl, hsc2, hsf, hyy, hzz]
-              clear * - h_rd; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hg1, hloss, hm, hmcap, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hg1, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hff, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hsc1, hsf, hwr, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hP hSeq hcf hdeq hep hff hg1 hloss hmcap hp hpb1 hpeq hsc1 hsc2 hsf hyy hzz; omega
-            · clear * - hDeq hP hSeq hcf hdeq hep hff hg1 hloss hmcap hp hpb1 hpeq hsc1 hsc2 hsf hyy hzz; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hg1, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hep0, hg1, hh, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg, hg1, hh, hloss, hp, hpb1, hpeq, hsc1, hsf, hwr, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hg1 hloss ho hpeq hsc2 hsf hwp hzz; omega
-            · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep, hff, hg1, hh, hloss, hmp, hp, hpb1, hpb2, hpeq, hsf, hwr, hyy, hzz]
-              clear * - h_rd; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hep0, hg1, hh, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hg1, hloss, hm, hmcap, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg, hg1, hh, hloss, hp, hpb1, hpeq, hsc1, hsf, hwr, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hg1 hloss ho hpeq hsc2 hsf hwp hzz; omega
-            · clear * - hDeq hSeq hdeq hg1 hloss ho hpeq hsc2 hsf hwp hzz; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hg1, hloss, hm, hmcap, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hg1, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg1, hh, hloss, hm, hmcap, hmp, hpb2, hpeq, hpl, hsf, hwr, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hP hSeq hcf hdeq hep hff hg1 hloss hp hpb1 hpeq hpl hsc1 hsc2 hsf hyy hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep, hff, hg1, hloss, hmp, hp, hpb1, hpb2, hpeq, hsc1, hsf, hwr, hyy, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hg1, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg1, hh, hloss, hm, hmp, hpb2, hpeq, hpl, hsf, hwr, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hP hSeq hcf hdeq hep hff hg1 hh hloss hpb1 hpeq hpl hsc1 hsc2 hsf hyy hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep, hff, hg1, hh, hloss, hmp, hp, hpb2, hpeq, hsc1, hsf, hwr, hyy, hzz]
-        · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hSeq, hcr1, hdeq, hep0, hg1, hloss, hmcap, hp, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (3 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (3 : ℤ) * (4) + (2) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg1, hh, hloss, hm, hp, hpeq, hpl, hsc2, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hP hSeq hcf hdeq hep hff hg1 hh hloss hpb1 hpeq hpl hsc1 hsc2 hsf hyy hzz; omega
-            · have h_rd : (3 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (3 : ℤ) * (4) + (2) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep, hff, hg1, hh, hloss, hp, hpeq, hpl, hsc1, hsc2, hsf, hyy, hzz]
-              clear * - h_rd; omega
-        · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hSeq, hcr2, hdeq, hep0, hg1, hloss, hmcap, hp, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hg1, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hff, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hsf, hwr, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hcf hdeq hg1 hloss hmcap hmp ho hpb2 hpeq hsc2 hsf hwp hwr hzz; omega
-            · clear * - hDeq hSeq hcf hdeq hg1 hloss hmcap hmp ho hpb2 hpeq hsc2 hsf hwp hwr hzz; omega
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hg1, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (3 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (3 : ℤ) * (4) + (2) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc1, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep0, hff, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hsf, hwr, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hcf hdeq hep hff hg1 hh hloss hmp ho hp hpb1 hpb2 hpeq hsc1 hsf hwr hyy hzz; omega
-            · linarith only [hDeq, hSeq, ha, hcf, hdeq, hep, hg1, hh, hloss, hmp, hp, hpb1, hpb2, hpeq, hsc1, hsf, hwr, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hep0, hg1, hh, hloss, hm, hmcap, hmp, hpb2, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hSeq, hcf, hcr1, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hcf hdeq hep hg1 hh hloss hmp ho hpb1 hpb2 hpeq hsc2 hsf hwp hwr hzz; omega
-            · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep, hff, hg1, hh, hloss, hmp, hp, hpb1, hpb2, hpeq, hsf, hwr, hyy, hzz]
-              clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hcf hdeq hep hff hg1 hh hloss hmp ho hp hpb1 hpb2 hpeq hsc1 hsf hwr hyy hzz; omega
-            · clear * - hDeq hSeq hcf hdeq hep hff hg1 hh hloss hmp ho hp hpb1 hpb2 hpeq hsc1 hsf hwr hyy hzz; omega
-        · have h_rd : (6 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hSeq, hcf, hcr2, hdeq, hep0, hg1, hh, hloss, hmcap, hmp, hpb2, hpeq, hsc2, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
+    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz ≤ 6 := by
+  by_contra! bad
+  have badI : 6 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf119 hm hzd badI hpeq hg1 hdeq hloss hsc0x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf120 hep0 hzd badI hpe0x0 hpeq hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+      · exact transportLeaf121 hh hg hzd badI hff hg1 hdeq hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf122 hh hP ha badI hcf hff hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf123 hh hep0 hP ha badI hcf hff hpe0x1 hpe0x0 hg1 hdeq hsc1x1 hsf hSeq hDeq hyy1
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf124 hh hP ha badI hcf hff hpeq hmp hg1 hdeq hloss hmcap hsf hpb0x1 hSeq hpe1x0 hwr hDeq hyy1 hzz
+        · exact transportLeaf125 hh hep0 hP ha hpb1x1 badI hcf hff hpeq hmp hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+        · exact transportLeaf126 hh hep0 hP ha hpb2x1 badI hcf hff hpeq hmp hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf122 hh hP ha badI hcf hff hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf123 hh hep0 hP ha badI hcf hff hpe0x1 hpe0x0 hg1 hdeq hsc1x1 hsf hSeq hDeq hyy1
+      · exact transportLeaf127 hh hP hg hzd badI hcf hff hpeq hcr2x1 hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+
 private theorem logTight6413_one_away_minus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : -1 ≤ h) (ho : -1 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -852,150 +1368,15 @@ private theorem logTight6413_one_away_minus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : -10 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc ≤ 4 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (8 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (8 : ℤ) * (4) + (7) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hloss, hm, hmcap, hpb1, hpeq, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss hm ho hpeq hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hh, hloss, hm, hpb1, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss hm ho hpeq hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hh, hloss, hm, hpb1, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hh, hloss, hm, hpb1, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss hm ho hpeq hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hh, hloss, hm, hpb1, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, ha, hcr1, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (8 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (8 : ℤ) * (4) + (7) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hloss, hm, hp, hpb1, hpeq, hres, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss hm ho hpeq hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, hcf, hdeq, hdl, hep, hg1, hloss, hm, ho, hpeq, hsf, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, ha, hcr2, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, ha, hcr1, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss hm ho hpeq hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, ha, hcr2, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, ha, hcr1, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss hm ho hpeq hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, ha, hcr2, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (8 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (8 : ℤ) * (4) + (7) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hloss, hm, hmcap, hpb1, hpeq, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss ho hp hpeq hsc1 hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep, hff, hg1, hloss, hp, hpb1, hpeq, hsc1, hsf, hyy, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss ho hp hpeq hsc1 hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep, hff, hg1, hh, hloss, hp, hpeq, hsc1, hsf, hyy, hzz]
-        · have h_rd : (3 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (3 : ℤ) * (4) + (2) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hloss, hmcap, hpeq, hsc1, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hm, hmcap, hpeq, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hm, hpeq, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss ho hp hpeq hsc1 hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep, hff, hg1, hh, hloss, hp, hpeq, hsc1, hsf, hyy, hzz]
-        · have h_rd : (3 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (3 : ℤ) * (4) + (2) := by linarith only [hDeq, hSeq, hcr2, hdeq, hdl, hep0, hg1, hloss, hmcap, hpeq, hsc1, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, ha, hcr1, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (32 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (32 : ℤ) * (4) + (31) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hff, hg1, hloss, hm, hp, hpb1, hpeq, hres, hsc1, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hdeq hdl hep hg1 hloss hmcap ho hpeq hsc1 hsf hwp hzz; omega
-            · linarith only [hDeq, hP, hSeq, hcf, hdeq, hdl, hep, hg1, hloss, hm, ho, hpeq, hsf, hzz]
-        · have h_rd : (2 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (2 : ℤ) * (4) + (1) := by linarith only [hDeq, hSeq, ha, hcr2, hdeq, hloss, hm, hmcap, hp, hpeq, hres, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (6 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hSeq, ha, hcr1, hdeq, hloss, hmcap, hp, hpeq, hres, hsc1, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (12 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (12 : ℤ) * (4) + (11) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hmcap, hpeq, hsc1, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hcf hdeq hdl hep hff hg1 hloss hmp ho hp hpb1 hpb2 hpeq hsc1 hsc2 hsf hwr hyy hzz; omega
-            · linarith only [hDeq, hSeq, hcf, hdeq, hdl, hep, hff, hg1, hh, hloss, hmp, ho, hp, hpb1, hpb2, hpeq, hsc1, hsf, hwr, hyy, hzz]
-        · have h_rd : (6 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hSeq, ha, hcr2, hdeq, hloss, hmcap, hp, hpeq, hres, hsc1, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · have h_rd : (6 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hSeq, ha, hcr1, hdeq, hloss, hmcap, hp, hpeq, hres, hsc1, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
-        · rcases hyy with hyy | hyy
-          · have h_rd : (12 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (12 : ℤ) * (4) + (11) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hdl, hep0, hff, hg1, hh, hloss, hmcap, hpeq, hsc1, hsf, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hcf hdeq hdl hep hff hg1 hloss hmp ho hp hpb1 hpb2 hpeq hsc1 hsc2 hsf hwr hyy hzz; omega
-            · linarith only [hDeq, hP, hSeq, hcf, hdeq, hdl, hep, hg1, hh, hloss, ho, hpb1, hpeq, hsc1, hsf, hzz]
-        · have h_rd : (6 : ℤ) * (2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc) ≤ (6 : ℤ) * (4) + (5) := by linarith only [hDeq, hSeq, ha, hcr2, hdeq, hloss, hmcap, hp, hpeq, hres, hsc1, hsf, hwr, hzd, hzz]
-          clear * - h_rd; omega
+    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz ≤ 6 := by
+  by_contra! bad
+  have badI : 6 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  exact transportLeaf128 ho hep0 hP hm hdl badI hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz
+
 private theorem logTight6413_one_near_first
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : -1 ≤ h) (ho : -1 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -1012,46 +1393,30 @@ private theorem logTight6413_one_near_first
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : -10 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv ≤ 4 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hg1, hloss, ho, hpeq, hres, hsc2, hsf, hzd0, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hg1, hloss, ho, hp, hpeq, hsc2, hsf, hzd0, hzz]
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hVeq ha hcf hcr1 hdeq hep hloss hmp hp hpb2 hpeq hres hsc2 hwr hzd0 hzz; omega
-            · clear * - hDeq hSeq hVeq ha hcf hcr1 hdeq hdl hep hloss hmp hp hpb2 hsc2 hsf hzd0 hzz; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hVeq ha hcf hcr1 hdeq hep hloss hmp hp hpb2 hpeq hres hsc2 hwr hzd0 hzz; omega
-            · clear * - hDeq hSeq hVeq ha hcf hcr1 hdeq hdl hep hloss hmp hp hpb2 hsc2 hsf hzd0 hzz; omega
-        · linarith only [hDeq, hSeq, hVeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hyd, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hVeq, ha, hcf, hcr1, hdeq, hdl, hep0, hff, hg1, hloss, hmp, ho, hp, hpb1, hpb2, hpeq, hsf, hwr, hyd, hyy1, hzd0, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hVeq hcf hcr1 hdeq hep hff hloss hmp ho hp hpb1 hpb2 hpeq hres hsc2 hsf hwr hyy hzd0 hzz; omega
-            · linarith only [hDeq, hSeq, hVeq, ha, hcr1, hdeq, hdl, hep, hh, hp, hpb1, hsc2, hsf, hwr, hzd0, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hVeq hcf hcr1 hdeq hep hff hloss hmp ho hp hpb1 hpb2 hpeq hres hsc2 hsf hwr hyy hzd0 hzz; omega
-            · linarith only [hDeq, hSeq, hVeq, ha, hcr1, hdeq, hdl, hep, hh, hp, hpb1, hsc2, hsf, hwr, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hVeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hyd, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hVeq, ha, hcf, hcr1, hcr2, hdeq, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsf, hwr, hyd, hzd0, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hVeq hcf hcr1 hdeq hep hff hloss hmp ho hp hpb1 hpb2 hpeq hres hsc2 hsf hwr hyy hzd0 hzz; omega
-            · linarith only [hDeq, hSeq, hVeq, ha, hcr1, hdeq, hdl, hep, hh, hp, hpb1, hsc2, hsf, hwr, hzd0, hzz]
-          · rcases hep with hep | hep
-            · clear * - hDeq hSeq hVeq hcf hcr1 hdeq hep hff hloss hmp ho hp hpb1 hpb2 hpeq hres hsc2 hsf hwr hyy hzd0 hzz; omega
-            · linarith only [hDeq, hSeq, hVeq, ha, hcr1, hdeq, hdl, hep, hh, hp, hpb1, hsc2, hsf, hwr, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hVeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hyd, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hVeq, ha, hcf, hcr1, hcr2, hdeq, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsf, hwr, hyd, hzd0, hzz]
+    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz ≤ 6 := by
+  by_contra! bad
+  have badI : 6 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf129 ho hep0 hP ha hm hzd hdl hg1 badI hcf hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf130 ho hep0 ha hg hzd hdl hg1 badI hVeq hpe0x0 hpeq hdeq hloss hsc1x1 hsf hSeq hcr0x0 hDeq hzz
+      · exact transportLeaf131 hres ha hzd badI hVeq hpeq hdeq hloss hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf129 ho hep0 hP ha hm hzd hdl hg1 badI hcf hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf132 ho hep0 hP ha hzd hdl hg1 badI hcf hVeq hpe0x0 hpeq hdeq hloss hsc1x1 hsf hSeq hDeq hzz
+      · exact transportLeaf133 ho hep0 hyd hzd hdl hg1 badI hVeq hpeq hdeq hloss hmcap hsf hSeq hpe1x0 hcr1x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf134 ho hres ha hg hzd hg1 badI hVeq hpeq hcr2x1 hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf135 ho hep0 ha hg hzd hdl hg1 badI hVeq hpe0x0 hpeq hcr2x1 hdeq hloss hsc1x1 hsf hSeq hDeq hzz
+      · exact transportLeaf136 ho hep0 hyd hzd hdl hg1 badI hVeq hpeq hcr2x0 hcr2x1 hdeq hloss hmcap hsf hSeq hpe1x0 hDeq hzz
+
 private theorem logTight6413_one_near_second
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : -1 ≤ h) (ho : -1 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -1068,78 +1433,26 @@ private theorem logTight6413_one_near_second
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : -10 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp ≤ 4 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · have h_rd : (8 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (8 : ℤ) * (4) + (7) := by linarith only [hDeq, hP, hSeq, ha, hcf, hff, hh, hloss, hpeq, hres, hsc2, hsf, hyd, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hcr1 hdl hep hm ho hp hsc2 hsf hwr hyd hzd0 hzz; omega
-            · linarith only [hDeq, hcr1, hdl, hep, hm, ho, hp, hsc2, hsf, hwr, hyd, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hcr2, hep1, hff, hg1, hloss, ho, hp, hpb1, hpeq, hres, hsc2, hsf, hwr, hyd, hyy1, hzd0, hzz]
-        · linarith only [hDeq, ha, hcr1, hcr2, hdl, hep1, hff, hg1, hp, hpb1, hsc2, hsf, hwr, hyd, hyy1, hzd0, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · have h_rd : (8 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (8 : ℤ) * (4) + (7) := by linarith only [hDeq, hP, hSeq, ha, hcf, hff, hh, hloss, hpeq, hres, hsc2, hsf, hyd, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hcr1 hdl hep hm ho hp hsc2 hsf hwr hyd hzd0 hzz; omega
-            · linarith only [hDeq, ha, hcr1, hdl, hep, hff, hh, hm, hp, hsc2, hsf, hwr, hyd, hyy, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hff, hg1, hh, hloss, ho, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hcr2, hff, hg1, hh, hloss, ho, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · have h_rd : (8 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (8 : ℤ) * (4) + (7) := by linarith only [hDeq, hP, hSeq, ha, hcf, hff, hh, hloss, hpeq, hres, hsc2, hsf, hyd, hyy, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hcr1 hdl hep hm ho hp hsc2 hsf hwr hyd hzd0 hzz; omega
-            · linarith only [hDeq, ha, hcr1, hdl, hep, hff, hh, hm, hp, hsc2, hsf, hwr, hyd, hyy, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hff, hg1, hh, hloss, ho, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hcr2, hff, hg1, hh, hloss, ho, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-    · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-      · linarith only [hDeq, hSeq, ha, hcr1, hg1, hloss, hm, ho, hp, hpeq, hres, hsc2, hsf, hwr, hyd, hzd0, hzz]
-      · linarith only [hDeq, hSeq, hcr1, hff, hg1, hh, hloss, ho, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-      · linarith only [hDeq, hSeq, hcr1, hcr2, hff, hg1, hh, hloss, ho, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · have h_rd : (4 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (4 : ℤ) * (4) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hcr1, hff, hh, hloss, hp, hpb1, hpeq, hres, hsc2, hsf, hwr, hyd, hyy, hzd0, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hcr1 hdl hep ho hp hsc1 hsc2 hsf hwr hyd hzd0 hzz; omega
-            · linarith only [hDeq, ha, hcr1, hdl, hep, hff, hp, hpb1, hsc1, hsc2, hsf, hwr, hyd, hyy, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hcr2, hff, hg1, hloss, ho, hp, hpb1, hpeq, hpl, hres, hsc2, hsf, hwr, hyd, hyy1, hzd0, hzz]
-        · linarith only [hDeq, ha, hcr1, hcr2, hdl, hep1, hff, hg1, hloss, hp, hpb1, hpeq, hpl, hsf, hwr, hyd, hyy1, hzd0, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · have h_rd : (12 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (12 : ℤ) * (4) + (11) := by linarith only [hDeq, hP, hSeq, ha, hcf, hcr1, hep0, hff, hh, hloss, hp, hpeq, hres, hsc2, hsf, hwr, hyd, hyy, hzd0, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hcr1 hdl hep ho hp hsc1 hsc2 hsf hwr hyd hzd0 hzz; omega
-            · linarith only [hDeq, ha, hcr1, hdl, hep, hff, hh, hp, hsc1, hsc2, hsf, hwr, hyd, hyy, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hcr2, hep0, hff, hg1, hh, hloss, ho, hpeq, hpl, hres, hsc2, hsf, hwr, hyd, hyy1, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hcr2, hep0, hff, hg1, hh, hloss, ho, hpeq, hpl, hres, hsc2, hsf, hwr, hyd, hyy1, hzd0, hzz]
-      · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-        · rcases hyy with hyy | hyy
-          · have h_rd : (12 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (12 : ℤ) * (4) + (11) := by linarith only [hDeq, hP, hSeq, ha, hcf, hcr1, hep0, hff, hh, hloss, hp, hpeq, hres, hsc2, hsf, hwr, hyd, hyy, hzd0, hzz]
-            clear * - h_rd; omega
-          · rcases hep with hep | hep
-            · clear * - hDeq hcr1 hdl hep ho hp hsc1 hsc2 hsf hwr hyd hzd0 hzz; omega
-            · linarith only [hDeq, ha, hcr1, hdl, hep, hff, hh, hp, hsc1, hsc2, hsf, hwr, hyd, hyy, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hcr2, hep0, hff, hg1, hh, hloss, ho, hpeq, hpl, hres, hsc2, hsf, hwr, hyd, hyy1, hzd0, hzz]
-        · linarith only [hDeq, hSeq, hcr1, hcr2, hep0, hff, hg1, hh, hloss, ho, hpeq, hpl, hres, hsc2, hsf, hwr, hyd, hyy1, hzd0, hzz]
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, ha, hcf, hg1, hloss, hmcap, hmp, ho, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
+    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz ≤ 6 := by
+  by_contra! bad
+  have badI : 6 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf137 hh hep0 ha hm hyd hzd hdl hsc0x0 badI hff hsc0x1 hsf hwr hcr0x0 hDeq hyy1 hzz
+    · exact transportLeaf138 hh hres ha hyd hzd badI hff hpeq hloss hsc1x1 hmcap hsf hSeq hwr hsc1x0 hcr0x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf139 hh hep0 ha hm hyd hdl hg1 badI hff hsc0x1 hsf hcr1x0 hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf140 hh hep0 ha hyd hdl hg1 badI hff hpe0x0 hsc1x1 hmcap hsf hcr1x0 hDeq hyy1 hzz
+      · exact transportLeaf141 hh hep0 ha hyd hdl hg1 badI hff hpeq hloss hsc1x1 hmcap hsf hpe1x0 hcr1x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf142 hh hres ha hyd hg1 badI hff hpeq hcr2x0 hcr2x1 hloss hsc0x1 hsf hSeq hDeq hyy1 hzz
+    · exact transportLeaf143 hh ho hres hyd hzd hg1 badI hff hpeq hcr2x0 hcr2x1 hloss hsc1x1 hmcap hsf hSeq hwr hDeq hyy1 hzz
+
 private theorem logTight6413_zero_away_plus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : -1 ≤ h) (ho : -1 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -1156,21 +1469,33 @@ private theorem logTight6413_zero_away_plus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : -11 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc ≤ 6 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · have h_rd : (4 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (4 : ℤ) * (6) + (3) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hff, hg1, hh, hloss, hpeq, hsc2, hsf, hyy1, hzz]
-    clear * - h_rd; omega
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg1, hh, hloss, hm, hmcap, hpeq, hpl, hsc2, hsf, hyy1, hzz]
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hff, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hsf, hwr, hyy1, hzz]
-      · linarith only [hDeq, hP, hSeq, ha, hcf, hdeq, hep0, hff, hg1, hh, hloss, hmcap, hmp, hp, hpb2, hpeq, hsf, hwr, hyy1, hzz]
-      · have h_rd : (2 : ℤ) * (2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc) ≤ (2 : ℤ) * (6) + (1) := by linarith only [hDeq, hP, hSeq, hcf, hdeq, hep0, hff, hg1, hh, hloss, hmcap, hmp, ho, hp, hpb2, hpeq, hsf, hwr, hyy1, hzz]
-        clear * - h_rd; omega
+    2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz ≤ 8 := by
+  by_contra! bad
+  have badI : 8 + 1 ≤ 2 * g1 - 12 * x + loss - k - 5 * zz + 6 * kr - 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf144 hm hzd badI hpeq hg1 hdeq hloss hsc0x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf145 hep0 hzd badI hpe0x0 hpeq hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+      · exact transportLeaf146 hh hg hzd badI hff hg1 hdeq hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf147 ho hP badI hcf hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf148 hh ho hep0 hP badI hcf hff hpe0x1 hpe0x0 hg1 hdeq hsc1x1 hsf hSeq hDeq hyy1
+      · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
+        · exact transportLeaf149 hh hP ha badI hcf hff hpeq hmp hg1 hdeq hloss hmcap hsf hpb0x1 hSeq hpe1x0 hwr hDeq hyy1 hzz
+        · exact transportLeaf150 hh hep0 hP ha hpb1x1 badI hcf hff hpeq hmp hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+        · exact transportLeaf151 hh hep0 hP ha hpb2x1 badI hcf hff hpeq hmp hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf152 hh hP ha badI hcf hff hpeq hg1 hdeq hloss hsc0x1 hsf hSeq hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf153 hep0 hzd badI hpe0x0 hpeq hcr2x1 hg1 hdeq hloss hsc1x1 hmcap hsf hSeq hwr hDeq hzz
+      · exact transportLeaf154 hh ha hg hzd badI hff hpeq hcr2x1 hg1 hdeq hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hzz
+
 private theorem logTight6413_zero_away_minus
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : -1 ≤ h) (ho : -1 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -1187,12 +1512,15 @@ private theorem logTight6413_zero_away_minus
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : -11 ≤ a + zz + 4 * sc) (hg1 : g1 = 0) (hzz : zz = 0) :
-    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc ≤ 6 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  linarith only [hDeq, hP, hSeq, hcf, hdeq, hdl, hep0, hg1, hloss, hm, ho, hpeq, hsf, hzz]
+    2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz ≤ 8 := by
+  by_contra! bad
+  have badI : 8 + 1 ≤ 2 * g1 - 4 * x + loss - k - zz - 6 * kr + 2 * sc + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  exact transportLeaf155 ho hep0 hP hm hdl badI hcf hpeq hg1 hdeq hloss hsf hSeq hDeq hzz
+
 private theorem logTight6413_zero_near_first
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : -1 ≤ h) (ho : -1 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -1209,20 +1537,30 @@ private theorem logTight6413_zero_near_first
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : -11 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv ≤ 6 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hg1, hloss, ho, hpeq, hres, hsc2, hsf, hzd0, hzz]
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · linarith only [hDeq, hP, hSeq, hVeq, ha, hcf, hdeq, hdl, hep0, hg1, hloss, ho, hp, hpeq, hsc2, hsf, hzd0, hzz]
-    · rcases hcr with ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩ | ⟨hcr1, hcr2⟩
-      · have h_rd : (4 : ℤ) * (-2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv) ≤ (4 : ℤ) * (6) + (3) := by linarith only [hDeq, hSeq, hVeq, ha, hcr1, hdeq, hloss, hmcap, hp, hpeq, hres, hsc2, hsf, hwr, hzd0, hzz]
-        clear * - h_rd; omega
-      · linarith only [hDeq, hSeq, hVeq, hcr1, hdeq, hdl, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hyd, hzd0, hzz]
-      · linarith only [hDeq, hSeq, hVeq, hcr1, hcr2, hdeq, hdl, hep0, hg1, hloss, hmcap, ho, hp, hpeq, hsf, hyd, hzd0, hzz]
+    -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz ≤ 8 := by
+  by_contra! bad
+  have badI : 8 + 1 ≤ -2 * g1 + 4 * x + loss - k - zz - 2 * zd - 2 * a - 2 * sc + 4 * Vv + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf156 ho hep0 hP ha hm hzd hdl hg1 badI hcf hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf157 hres hep0 ha hzd hg1 badI hVeq hpe0x0 hpeq hdeq hloss hsc1x1 hmcap hsf hSeq hwr hcr0x0 hDeq hzz
+      · exact transportLeaf158 hres ha hzd badI hVeq hpeq hdeq hloss hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf156 ho hep0 hP ha hm hzd hdl hg1 badI hcf hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf159 ho hep0 hm hyd hzd hdl hg1 badI hVeq hpe0x1 hpeq hdeq hloss hsf hSeq hcr1x0 hDeq hzz
+      · exact transportLeaf160 ho hep0 hyd hzd hdl hg1 badI hVeq hpeq hdeq hloss hmcap hsf hSeq hpe1x0 hcr1x0 hDeq hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf161 ho hres hP ha hzd hg1 badI hcf hVeq hpeq hdeq hloss hsc0x1 hsf hSeq hDeq hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf162 ho hep0 hP ha hzd hdl hg1 badI hcf hVeq hpe0x0 hpeq hdeq hloss hsc1x1 hsf hSeq hDeq hzz
+      · exact transportLeaf163 ho hep0 hyd hzd hdl hg1 badI hVeq hpeq hcr2x0 hcr2x1 hdeq hloss hmcap hsf hSeq hpe1x0 hDeq hzz
+
 private theorem logTight6413_zero_near_second
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : 0 ≤ a) (hh : -1 ≤ h) (ho : -1 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
@@ -1239,27 +1577,30 @@ private theorem logTight6413_zero_near_second
     (hloss : loss = -(o + 2 * fw)) (hDeq : x = e2 + wp) (hVeq : Vv = kr - 2 * x)
     (hSeq : sc = k + R - g1)
     (hres : -11 ≤ a + zz + 4 * sc) (hg1 : 32 ≤ g1) (hzd0 : zd = 0) (hzz : zz = 1) :
-    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp ≤ 6 := by
-  have hyy0 : 0 ≤ yy := by rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by rcases hep with h | h <;> omega
-  rcases hsc with ⟨hsc1, hsc2⟩ | ⟨hsc1, hsc2⟩
-  · have h_rd : (4 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (4 : ℤ) * (6) + (3) := by linarith only [hDeq, hP, hSeq, hcf, hff, hh, hloss, ho, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-    clear * - h_rd; omega
-  · rcases hpe with ⟨hp, hpl⟩ | hp
-    · have h_rd : (6 : ℤ) * (-8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp) ≤ (6 : ℤ) * (6) + (5) := by linarith only [hDeq, hP, hSeq, ha, hcf, hdl, hep0, hff, hh, hloss, hp, hpeq, hres, hsc2, hsf, hyd, hyy1, hzz]
-      clear * - h_rd; omega
-    · rcases hpb with ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩ | ⟨hpb1, hpb2⟩
-      · linarith only [hDeq, hSeq, ha, hcf, hg1, hloss, hmcap, hmp, ho, hp, hpb2, hpeq, hres, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
-      · linarith only [hDeq, hP, ha, hcf, hdl, hep0, hg1, hh, hloss, hmp, ho, hp, hpb2, hpeq, hsc2, hsf, hwr, hyd, hzz]
-
+    -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz ≤ 8 := by
+  by_contra! bad
+  have badI : 8 + 1 ≤ -8 * x + loss - k - 3 * zz - 2 * yd + 2 * wp + 2 * zz := by clear * - bad; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+  rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf164 hh hep0 hP ha hm hyd hdl badI hcf hff hsc0x1 hsf hDeq hyy1 hzz
+    · exact transportLeaf165 hh hep0 hP ha hyd hzd hdl badI hcf hff hsc1x1 hmcap hsf hwr hcr0x0 hDeq hyy1 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf164 hh hep0 hP ha hm hyd hdl badI hcf hff hsc0x1 hsf hDeq hyy1 hzz
+    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+      · exact transportLeaf166 hh hep0 hP ha hyd hdl badI hcf hff hpe0x0 hsc1x1 hmcap hsf hDeq hyy1 hzz
+      · exact transportLeaf167 hh hep0 hP ha hyd hdl badI hcf hff hpeq hcr1x1 hloss hsf hpe1x0 hwr hDeq hyy1 hzd0 hzz
+  · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+    · exact transportLeaf164 hh hep0 hP ha hm hyd hdl badI hcf hff hsc0x1 hsf hDeq hyy1 hzz
+    · exact transportLeaf168 hh hep0 hP ha hyd hzd hdl badI hcf hff hcr2x1 hsc1x1 hmcap hsf hwr hDeq hyy1 hzz
 
 theorem TerminalPointRows.log_tight_near {k : TerminalSiteKind} {n : TerminalPointNumbers}
     (data : TerminalPointRows k n) (root32 : n.secondNumerator % 32 = 0)
     (rootPos : 0 < n.secondNumerator) :
-    2 * n.secondNumerator + k.logTightBonus - 8 * n.terminalDenominator + n.signedCost - 3 * n.finalSource ≤
+    2 * n.secondNumerator + k.logTightBonus - 8 * n.terminalDenominator + n.signedCost - n.finalSource ≤
       2 * min n.logFirst n.logSecond := by
   have hsc := hsc_of data
   have hpe := hpe_of data
@@ -1505,7 +1846,7 @@ theorem TerminalPointRows.log_tight_near {k : TerminalSiteKind} {n : TerminalPoi
 
 theorem TerminalPointRows.log_tight_away {k : TerminalSiteKind} {n : TerminalPointNumbers}
     (data : TerminalPointRows k n) (rootZero : n.secondNumerator = 0) :
-    2 * n.secondNumerator + k.logTightBonus - 8 * n.terminalDenominator + n.signedCost - 3 * n.finalSource +
+    2 * n.secondNumerator + k.logTightBonus - 8 * n.terminalDenominator + n.signedCost - n.finalSource +
       2 * |n.logSigma| ≤ 0 := by
   have hsc := hsc_of data
   have hpe := hpe_of data
@@ -1825,13 +2166,13 @@ theorem terminal_power_of_log_budget_tight {F : Type*} [Field F] [CharP F 2] [Pe
     (gdiv : ∀ x, ((2 ^ j : ℕ) : ℤ) ∣ ord x G_p)
     (ddiv : ∀ x, ((2 ^ j : ℕ) : ℤ) ∣ denOrder x)
     (order : ∀ x, 4 * ord x U = denOrder x + sigma x)
-    (near : ∀ x, let target := 2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - 3 * ord x Y_p;
+    (near : ∀ x, let target := 2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - ord x Y_p;
       0 < ord x G_p → 0 < target → target ≤ 8 * ord x (U + 1))
-    (away : ∀ x, ord x G_p = 0 → bonus x - 8 * ord x D_p + ord x C_p - 3 * ord x Y_p + 2 * |sigma x| ≤ 0)
+    (away : ∀ x, ord x G_p = 0 → bonus x - 8 * ord x D_p + ord x C_p - ord x Y_p + 2 * |sigma x| ≤ 0)
     (markers : Finset F) (bonus_zero : ∀ x ∉ markers, bonus x = 0)
     (lower : ℤ)
     (total : lower ≤ ∑ x ∈ markers, bonus x)
-    (positive : 0 < 7 * spatialDegree G_p - 32 * spatialDegree D_p + 4 * spatialDegree C_p - 12 * spatialDegree Y_p + 4 * lower) :
+    (positive : 0 < 7 * spatialDegree G_p - 32 * spatialDegree D_p + 4 * spatialDegree C_p - 4 * spatialDegree Y_p + 4 * lower) :
     ∃ V : FractionRing F[X], U = V ^ (2 ^ (j - 4)) := by
   rcases terminal_power_or_derivative U (j - 4) with h | ⟨i, ih, v, dv, eq⟩
   · exact h
@@ -1864,11 +2205,11 @@ theorem terminal_power_of_log_budget_tight {F : Type*} [Field F] [CharP F 2] [Pe
     unfold H
     exact_mod_cast pow_dvd_pow 2 (show i + 3 ≤ j by omega)
   have haway (x : F) (zero : ord x G_p = 0) :
-      2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - 3 * ord x Y_p + 2 * |sigma x| ≤ 0 := by
+      2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - ord x Y_p + 2 * |sigma x| ≤ 0 := by
     rw [zero, mul_zero, zero_add]
     exact away x zero
   have localProof (x : F) (_ : x ∈ sites) :
-      2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - 3 * ord x Y_p -
+      2 * ord x G_p + bonus x - 8 * ord x D_p + ord x C_p - ord x Y_p -
         (if 0 < ord x G_p then 8 * I else 0) ≤ 8 * I * ord x log :=
     terminal_log_site_tight x vn dv i eq _ _ _ _ (gn x) (hdvd.trans (ddiv x))
       (order x) (near x) (haway x)
@@ -1900,8 +2241,8 @@ local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
 
 noncomputable def terminalTransportLogTightBonus (D : KerD45Data) (x : L) : ℤ :=
-  6 * alphaThreeCredit D x - 4 * terminalSiteCredit (fun i => D.k i = 1) x -
-    6 * terminalSiteCredit (fun i => D.k i = 0) x
+  6 * alphaThreeCredit D x - 6 * terminalSiteCredit (fun i => D.k i = 1) x -
+    8 * terminalSiteCredit (fun i => D.k i = 0) x
 
 noncomputable def terminalTransportLogTightSites (D : KerD45Data) : Finset L :=
   alphaThreeSites D ∪ (terminalMarkedSites (fun i => D.k i = 1) ∪ terminalMarkedSites (fun i => D.k i = 0))
@@ -1931,7 +2272,7 @@ private theorem zero_card_tight (D : KerD45Data) :
   simp only [Finset.mem_filter]
 
 theorem terminalTransportLogTightBonus_sum (D : KerD45Data) (cap : ∀ i, D.k i ≤ 3) :
-    6 * (D.n3 : ℤ) - 4 * (D.n1 : ℤ) - 6 * (D.n0 : ℤ) ≤
+    6 * (D.n3 : ℤ) - 6 * (D.n1 : ℤ) - 8 * (D.n0 : ℤ) ≤
       ∑ x ∈ terminalTransportLogTightSites D, terminalTransportLogTightBonus D x := by
   let s := terminalTransportLogTightSites D
   have ht : alphaThreeSites D ⊆ s := Finset.subset_union_left
@@ -1993,7 +2334,7 @@ noncomputable def terminalLogTightTarget (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (r : K[X]) (bonus : L → ℤ) (x : L) : ℤ :=
   2 * ord x (ext (planeMap (A.secondG B))) + bonus x - 8 * ord x (ext (A.terminalD B)) +
-    ord x (ext (terminalCost s p q r)) - 3 * ord x (ext (A.terminalY B))
+    ord x (ext (terminalCost s p q r)) - ord x (ext (A.terminalY B))
 
 structure TerminalLogTightPlaceRows (data : A.TerminalData B r) (bonus : L → ℤ) : Prop where
   near : ∀ x : L, 0 < ord x (ext (planeMap (A.secondG B))) →
@@ -2052,7 +2393,7 @@ theorem native_terminal_log_lift_tight (data : A.TerminalData B r)
     (markers : Finset L) (bonus_zero : ∀ x ∉ markers, bonus x = 0)
     (b : ℤ) (total : b ≤ ∑ x ∈ markers, bonus x)
     (positive : 0 < 7 * spatialDegree (planeMap (A.secondG B)) - 32 * spatialDegree (A.terminalD B) +
-      4 * spatialDegree (terminalCost s p q r) - 12 * spatialDegree (A.terminalY B) + 4 * b) :
+      4 * spatialDegree (terminalCost s p q r) - 4 * spatialDegree (A.terminalY B) + 4 * b) :
     ∃ root : EL, terminalNormalizedV A B j e C₄ = root ^ (2 ^ (j - 4)) := by
   let u := terminalNormalizedV A B j e C₄
   by_cases atOne : u + 1 = 0
@@ -2125,25 +2466,25 @@ theorem native_terminal_log_lift_tight (data : A.TerminalData B r)
   have n : ext (terminalLogErrA data) + ext (terminalLogErrB A B) ≠ 0 :=
     fun zero => pow_ne_zero 4 atOne (id.trans zero)
   have near (x : L) (h : 0 < ord x g)
-      (t : 0 < 2 * ord x g + bonus x - 8 * ord x d + ord x cost - 3 * ord x y) :
-      2 * ord x g + bonus x - 8 * ord x d + ord x cost - 3 * ord x y ≤ 8 * ord x (u + 1) := by
+      (t : 0 < 2 * ord x g + bonus x - 8 * ord x d + ord x cost - ord x y) :
+      2 * ord x g + bonus x - 8 * ord x d + ord x cost - ord x y ≤ 8 * ord x (u + 1) := by
     have m := min_le_ord_add x (nz₀ _ aN) (nz₀ _ bN) n
     rw [← id, ord_pow x atOne] at m
     push_cast at m
     have b := localRows.near x h t
     unfold terminalLogTightTarget at b
-    change 2 * ord x g + bonus x - 8 * ord x d + ord x cost - 3 * ord x y ≤
+    change 2 * ord x g + bonus x - 8 * ord x d + ord x cost - ord x y ≤
       2 * min (ord x (ext (terminalLogErrA data))) (ord x (ext (terminalLogErrB A B))) at b
     linarith only [b, m]
   have away (x : L) (h : ord x g = 0) :
-      bonus x - 8 * ord x d + ord x cost - 3 * ord x y + 2 * |terminalLogSigma data x| ≤ 0 := by
+      bonus x - 8 * ord x d + ord x cost - ord x y + 2 * |terminalLogSigma data x| ≤ 0 := by
     have e := localRows.away x h
     unfold terminalLogTightTarget at e
-    change 2 * ord x g + bonus x - 8 * ord x d + ord x cost - 3 * ord x y + 2 * |terminalLogSigma data x| ≤ 0 at e
+    change 2 * ord x g + bonus x - 8 * ord x d + ord x cost - ord x y + 2 * |terminalLogSigma data x| ≤ 0 at e
     rwa [h, mul_zero, zero_add] at e
   have uN_0 := native_shifted_quotient_nonzero s p0 q r q2 r2
   have cN : terminalCost s p q r ≠ 0 := inv_ne_zero (mul_ne_zero uN_0 data.det_ne)
-  have pos : 0 < 7 * spatialDegree g - 32 * spatialDegree d + 4 * spatialDegree cost - 12 * spatialDegree y + 4 * b := by
+  have pos : 0 < 7 * spatialDegree g - 32 * spatialDegree d + 4 * spatialDegree cost - 4 * spatialDegree y + 4 * b := by
     unfold g d cost y
     rw [spatialDegree_extend _ _ (nz_t _ data.secondG_ne), spatialDegree_extend _ _ data.den_ne,
       spatialDegree_extend _ _ cN, spatialDegree_extend _ _ (A.terminalY_ne B)]

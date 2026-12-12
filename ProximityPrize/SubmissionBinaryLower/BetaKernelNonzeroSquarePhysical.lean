@@ -84,7 +84,7 @@ theorem total_failure {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℤ}
 theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤59538 := by
+    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤63426 := by
   have e : B6407H16Total.nativeExceptional n.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card

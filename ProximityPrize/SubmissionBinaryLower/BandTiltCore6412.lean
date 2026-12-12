@@ -5,23 +5,23 @@ namespace ProximityPrize.SubmissionBinaryLower.B6412TiltCapture
 
 open P64Caps.Weighted B6407IntFarkas
 set_option autoImplicit false
-set_option maxRecDepth 6000
+set_option maxRecDepth 14138
 set_option maxHeartbeats 2000000
 
-abbrev base : ℕ := 2048
-abbrev slopeCap : ℕ := 896
-abbrev regularDepth : ℕ := 324
+abbrev base : ℕ := 4838
+abbrev slopeCap : ℕ := 1855
+abbrev regularDepth : ℕ := 690
 abbrev finiteDepth : ℕ := 0
-abbrev ordinateCap : ℕ := 6000
-abbrev priceDegree : ℕ := 9620
-abbrev priceWeight : ℕ := 10087922095
-abbrev priceGap : ℕ := 23025279
-abbrev auxSeed (q : ℕ) := 72000000*q
-abbrev priceSeed (q : ℕ) := 72035840*q
-abbrev priceBudget (q : ℕ) := 99000000000000000*q
+abbrev ordinateCap : ℕ := 14138
+abbrev priceDegree : ℕ := 21594
+abbrev priceWeight : ℕ := 22660364658
+abbrev priceGap : ℕ := 48163600
+abbrev auxSeed (q : ℕ) := 300000000*q
+abbrev priceSeed (q : ℕ) := 300074200*q
+abbrev priceBudget (q : ℕ) := 850000000000000000*q
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true,124,6456208262,100,900,432232,1367915145,6456246744*q,0,0⟩
+  if q=1 then ⟨true,279,4017329933,361,441,432611,2829058999,4017416375,0,0⟩ else ⟨true,279,4017329933,361,441,432611,2829058999,8034832750,0,0⟩
 
 theorem priced_check (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance base priceDegree priceWeight priceGap q (priceSeed q)
@@ -35,15 +35,15 @@ theorem height_budget (q H : ℕ) (height : H≤40*q) :
 
 
 def sourceWeight (nReg nThree nFinite wf : ℕ) : ℕ :=
-  5632*1481707+648*(nReg+nThree)+512*(1048574+20972)-512*wf-1
+  12892*1481627+1380*(nReg+nThree)+1072*(1048574+20972)-1072*wf-1
 
-theorem weight_int6412 (nReg nThree nFinite wf : ℕ) (hi : wf≤5526049) :
-    (sourceWeight nReg nThree nFinite wf:ℤ)=5632*1481707+648*((nReg:ℤ)+nThree)+512*(1048574+20972)-512*wf-1 := by
+theorem weight_int6412 (nReg nThree nFinite wf : ℕ) (hi : wf≤5528231) :
+    (sourceWeight nReg nThree nFinite wf:ℤ)=12892*1481627+1380*((nReg:ℤ)+nThree)+1072*(1048574+20972)-1072*wf-1 := by
   unfold sourceWeight
   omega
 
 theorem cleaned_weight {W WF nReg nThree nFinite : ℕ}
-    (lo : 1048574≤WF) (wf : WF≤5526049) (three : nThree≤19846)
+    (lo : 1048574≤WF) (wf : WF≤5528231) (three : nThree≤21142)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite WF+slopeCap*(WF-1048574)) :
     W≤priceWeight := by
   have e:=weight_int6412 nReg nThree nFinite WF wf
@@ -54,10 +54,10 @@ theorem cleaned_weight {W WF nReg nThree nFinite : ℕ}
 theorem cleaned_deficit (W WF nReg nThree nFinite fits fitFinite : ℕ)
     (G lineSum charge : ℤ)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite WF+slopeCap*(WF-1048574))
-    (lo : 1048574≤WF) (hi : WF≤5526049) (many : 1481707≤fits)
-    (gap : G<32000) (rootGap : G=(WF:ℤ)-1048574-charge)
-    (order : (5632:ℤ)*fits+2*regularDepth*nThree+2*finiteDepth*fitFinite+384*charge≤lineSum) :
-    (W:ℤ)-lineSum+2*base*(fits-1481707)≤priceGap := by
+    (lo : 1048574≤WF) (hi : WF≤5528231) (many : 1481627≤fits)
+    (gap : G<32800) (rootGap : G=(WF:ℤ)-1048574-charge)
+    (order : (12892:ℤ)*fits+2*regularDepth*nThree+2*finiteDepth*fitFinite+783*charge≤lineSum) :
+    (W:ℤ)-lineSum+2*base*(fits-1481627)≤priceGap := by
   have e:=weight_int6412 nReg nThree nFinite WF hi
   zify [lo] at raw
   norm_num [base,regularDepth,finiteDepth,slopeCap,priceGap] at raw order ⊢
@@ -79,7 +79,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 noncomputable def primary {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (marks : Bool := true) :=
-  (1536+512*(3-min (f.k i) 3))+(if i∈regular f then regularDepth else 0)+(if i∈three f then regularDepth else 0)+
+  (3766+1072*(3-min (f.k i) 3))+(if i∈regular f then regularDepth else 0)+(if i∈three f then regularDepth else 0)+
     (if i∈finiteOnes f marks then finiteDepth else 0)
 
 noncomputable def missed {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (marks : Bool := true) :=
@@ -97,15 +97,15 @@ theorem all_three_fits {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 
 
 theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u₁ q}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (many : 1481707≤Az.card)
-    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5526049) (gap : 20972≤G_val f.WF f.k Az) :
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (many : 1481627≤Az.card)
+    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5528231) (gap : 20972≤G_val f.WF f.k Az) :
     W f marks<∑ i,if i∈Az then 2*primary f i marks else 2*missed f i marks := by
   classical
   have forced := all_three_fits d
   have split (i : I) :
       ((if i ∈ Az then 2*primary f i marks else 2*missed f i marks : ℕ) : ℤ) =
-      (if i∈regular f then (648:ℤ) else 0)+(if i∈three f then (648:ℤ) else 0)+
-      (if i∈Az then 5632-512*(2*(f.k i:ℤ)-1) else 0) := by
+      (if i∈regular f then (1380:ℤ) else 0)+(if i∈three f then (1380:ℤ) else 0)+
+      (if i∈Az then 12892-1072*(2*(f.k i:ℤ)-1) else 0) := by
     have hk:=cap i
     by_cases hA:i∈Az
     · by_cases hr:i∈regular f <;> by_cases hb:i∈three f <;> by_cases he:i∈finiteOnes f marks <;>
@@ -114,7 +114,7 @@ theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u�
       by_cases hr:i∈regular f <;> by_cases he:i∈finiteOnes f marks <;>
         simp [hA,h3,hr,he,missed,regularDepth,finiteDepth]
   have sm : ((∑ i,if i∈Az then 2*primary f i marks else 2*missed f i marks :ℕ):ℤ) =
-      648*((regular f).card:ℤ)+648*((three f).card:ℤ)+5632*(Az.card:ℤ)-512*∑ i∈Az,(2*(f.k i:ℤ)-1) := by
+      1380*((regular f).card:ℤ)+1380*((three f).card:ℤ)+12892*(Az.card:ℤ)-1072*∑ i∈Az,(2*(f.k i:ℤ)-1) := by
     rw [Nat.cast_sum]
     simp only [split,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter,
       Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul,←Finset.mul_sum]
@@ -125,8 +125,8 @@ theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u�
   unfold W
   omega
 theorem order_at (k r t b l : ℕ) (hk : k≤3)
-    (eq : resultantOrder ((1536+512*(3-min k 3))+r+t+b) k 896≤l+2*r) :
-    (5632:ℤ)+2*t+2*b+384*(2*(k:ℤ)-1)≤l := by
+    (eq : resultantOrder ((3766+1072*(3-min k 3))+r+t+b) k 1855≤l+2*r) :
+    (12892:ℤ)+2*t+2*b+783*(2*(k:ℤ)-1)≤l := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
 open B6407BetaMarked (charge_identity)
@@ -135,13 +135,13 @@ theorem order_sum {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u
     {Az : Finset I} (forced : three f⊆Az) (cap : ∀ i,f.k i≤3)
     (L : I→ℕ) (low : ∀ i,resultantOrder (primary f i marks) (f.k i) slopeCap≤
       L i+(if i∈regular f then 2*regularDepth else 0)) :
-    (5632:ℤ)*Az.card+2*regularDepth*(three f).card+
-      2*finiteDepth*(Az∩finiteOnes f marks).card+384*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤
+    (12892:ℤ)*Az.card+2*regularDepth*(three f).card+
+      2*finiteDepth*(Az∩finiteOnes f marks).card+783*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤
       ∑ i∈Az,(L i:ℤ) := by
   classical
   have site (i : I) :
-      (5632:ℤ)+(if i∈three f then (2*regularDepth:ℤ) else 0)+
-        (if i∈finiteOnes f marks then (2*finiteDepth:ℤ) else 0)+384*(2*(f.k i:ℤ)-1)≤L i := by
+      (12892:ℤ)+(if i∈three f then (2*regularDepth:ℤ) else 0)+
+        (if i∈finiteOnes f marks then (2*finiteDepth:ℤ) else 0)+783*(2*(f.k i:ℤ)-1)≤L i := by
     have h := order_at (f.k i) (if i∈regular f then regularDepth else 0)
       (if i∈three f then regularDepth else 0) (if i∈finiteOnes f marks then finiteDepth else 0) (L i) (cap i) (by simpa only [primary,base,slopeCap,mul_ite,mul_zero] using low i)
     push_cast at h
@@ -183,7 +183,7 @@ local notation (priority := high) "X" => Polynomial.X
 def SurplusAt {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (d : K[X][X])
     (s J T H : ℕ) (marks : Bool := true) : Prop :=
   (∑ i,Fintype.card (Seeds (primary f i marks) s q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 2372 s 324 J (T+s*H))+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 5528 s 690 J (T+s*H))+
     Fintype.card (ExceptionalRows (Fin (finiteOnes f marks).card) s (J+s) T H (fun _ => 0))+
     Fintype.card (GradedSlots wY (W f marks-f.WF) (s-1) q (T-mixed q f.F) (J-4) d.natDegree (seedDegree d)) <
   Fintype.card (GradedSlots wY (W f marks) s q T J d.natDegree (seedDegree d))+
@@ -202,7 +202,7 @@ private theorem enum {J : Type} [DecidableEq J] (S : Finset J) :
 
 private theorem regular_site {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (f : Model u₀ u₁ q)
     (i : I) (hit : i∈regular f) : f.k i=2 ∧
-      evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0 ∧ primary f i marks=2372 ∧ missed f i marks=324 := by
+      evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0 ∧ primary f i marks=5528 ∧ missed f i marks=690 := by
   have h := (Finset.mem_filter.mp hit).2
   have hn : i∉three f := fun m => (by decide : (2:ℕ)≠3)
     (h.1.symm.trans (Finset.mem_filter.mp m).2)
@@ -218,9 +218,9 @@ private theorem finite_site {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (f : Mo
   exact ⟨h.1,h.2,by simp [missed,hit,hr]⟩
 
 private theorem tests_const {R : Type} [Fintype R] (m : R→ℕ) (s J T : ℕ)
-    (h : ∀ i,m i=2372) :
-    (∑ i,Fintype.card (B6402RegularSystem.Tests (m i) s 324 J T)) =
-      Fintype.card R*Fintype.card (B6402RegularSystem.Tests 2372 s 324 J T) := by
+    (h : ∀ i,m i=5528) :
+    (∑ i,Fintype.card (B6402RegularSystem.Tests (m i) s 690 J T)) =
+      Fintype.card R*Fintype.card (B6402RegularSystem.Tests 5528 s 690 J T) := by
   simp only [h,Finset.sum_const,nsmul_eq_mul,Nat.cast_id,Finset.card_univ]
 
 private theorem finite_tail {u₀ u₁ : I→K} {q H : ℕ} {marks : Bool} (f : Model u₀ u₁ q)
@@ -251,7 +251,7 @@ theorem model_capture {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (f : Model u�
   choose L Ln Lb Lf using fun i => finite_tail f height (e i) (emem i)
   have budget :
       (∑ i,Fintype.card (Seeds (primary f i marks) s q T))+
-        (∑ j,Fintype.card (B6402RegularSystem.Tests (primary f (r j) marks) s 324 J (T+s*H)))+
+        (∑ j,Fintype.card (B6402RegularSystem.Tests (primary f (r j) marks) s 690 J (T+s*H)))+
         Fintype.card (ExceptionalRows (Fin (finiteOnes f marks).card) s (J+s) T H (fun _ => 0))+
         Fintype.card (GradedSlots wY (W f marks-wdeg wY f.F) (s-1) q (T-mixed q f.F) (J-4) d.natDegree (seedDegree d)) <
       Fintype.card (GradedSlots wY (W f marks) s q T J d.natDegree (seedDegree d))+
@@ -259,11 +259,11 @@ theorem model_capture {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (f : Model u�
         Fintype.card (ExceptionalColumns (Fin (finiteOnes f marks).card) s (J+s) T H (fun _ => 0) (fun _ => 4)) := by
     rw [tests_const _ s J _ (fun i => (regular_site (marks:=marks) f _ (rmem i)).2.2.1),Fintype.card_fin,f.fw]
     exact surplus
-  have cover (i : I) (hi : i∈regular f) : ∃ j, r j=i ∧ (324:ℕ)=regularDepth := by
+  have cover (i : I) (hi : i∈regular f) : ∃ j, r j=i ∧ (690:ℕ)=regularDepth := by
     obtain ⟨j,hj⟩ := ronto i hi
     exact ⟨j,hj,rfl⟩
   have mark (i : I) (non : missed f i marks≠0) :
-      (∃ j,r j=i ∧ 324=missed f i marks) ∨ (∃ j,e j=i ∧ 0=missed f i marks) := by
+      (∃ j,r j=i ∧ 690=missed f i marks) ∨ (∃ j,e j=i ∧ 0=missed f i marks) := by
     by_cases hr : i∈regular f
     · obtain ⟨j,hj⟩ := ronto i hr
       exact Or.inl ⟨j,hj,(regular_site (marks:=marks) f i hr).2.2.2.symm⟩
@@ -275,7 +275,7 @@ theorem model_capture {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (f : Model u�
   obtain ⟨Q,E,qn,qd,loss,seed,wt,ord,van⟩ := interpolate_cleared
     (J:=J) (JB:=J+s) (by decide : 1<wY) hs hH (Or.inr le_rfl)
     BinaryIRSProfile.domain (linePow u₀ u₁ q) r e (regular f) regularDepth f.k (fun i => primary f i marks) (fun i => missed f i marks)
-    (fun _ => 324) (fun _ => 0) (fun _ => 1) cover mark f.fc f.F f.eq height f.irreducible f.slope f.invariant
+    (fun _ => 690) (fun _ => 0) (fun _ => 1) cover mark f.fc f.F f.eq height f.irreducible f.slope f.invariant
     f.fw.le wf f.quartic f.ord f.degree f.lifted f.exactOrd (B6407HybridP64.linePow_natDegree_le u₀ u₁ q)
     d red.1 red.2.1 cd (fun i => (regular_site (marks:=marks) f _ (rmem i)).1) (fun i => (regular_site (marks:=marks) f _ (rmem i)).2.1)
     L (fun _ => 4) (fun _ => room) Ln (fun _ => by decide) Lb Lf budget
@@ -304,7 +304,7 @@ noncomputable def marginAtWith {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u�
   let H := mixed q f.F
   let lhs :=
     (∑ i,Fintype.card (Seeds (primary f i marks) s q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 2372 s 324 J (T+s*H))+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 5528 s 690 J (T+s*H))+
     Fintype.card (ExceptionalRows (Fin (finiteOnes f marks).card) s (J+s) T H (fun _ => 0))+
     gradedCount wY (W f marks-f.WF) (s-1) q (T-H) (J-4) tau h
   let rhs := gradedCount wY (W f marks) s q T J tau h+

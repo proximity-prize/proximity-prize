@@ -17,10 +17,10 @@ set_option maxRecDepth 6500
 
 theorem old_wide_family6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤19846)
+    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤21142)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<32000) :
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<32800) :
     FamilyPayment u₀ u₁ q S P Az (5299500000500000000*q) ∨ Failed f := by
   classical
   by_cases fail : Failed f

@@ -84,9 +84,9 @@ private theorem counts_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁
   exact profile_count_ext (classCount f) (nativeProfile d tau) eq0 eq1 eq2 eq3 eq4 eq5
 
 private theorem cast_cap (b m boost n : ℕ)
-    (nz : 1≤2*(b*1481707+m+boost*n)) :
-    ((2*(b*1481707+m+boost*n)-1:ℕ):ℤ)=
-      2*((b:ℤ)*1481707+m+(boost:ℤ)*n)-1 := by
+    (nz : 1≤2*(b*1481627+m+boost*n)) :
+    ((2*(b*1481627+m+boost*n)-1:ℕ):ℤ)=
+      2*((b:ℤ)*1481627+m+(boost:ℤ)*n)-1 := by
   rw [Nat.cast_sub nz]
   push_cast
   rfl
@@ -124,8 +124,8 @@ private theorem class_missed {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model
     (∑ i,missed p f i)=∑ c,classCount f c*classMiss p c :=
   (reclassify_missed p f cap).trans (sum_class_nat f (classMiss p))
 
-private theorem spatialCap12_cast_positive (b m boost n : ℕ) (hb : 1≤b*1481707) :
-    ((2*(b*1481707+m+boost*n)-1:ℕ):ℤ)=2*((b:ℤ)*1481707+m+(boost:ℤ)*n)-1 := by
+private theorem spatialCap12_cast_positive (b m boost n : ℕ) (hb : 1≤b*1481627) :
+    ((2*(b*1481627+m+boost*n)-1:ℕ):ℤ)=2*((b:ℤ)*1481627+m+(boost:ℤ)*n)-1 := by
   apply cast_cap
   omega
 
@@ -143,15 +143,15 @@ private theorem width_native (tag : Bool) {u₀ u₁ : I→K} {q : ℕ} (f : Mod
   let p := selectedPlan12 tag
   let m := ∑ i,missed p f i
   let n := (three f).card
-  have base : 1≤p.base*1481707 := by cases tag <;> decide
+  have base : 1≤p.base*1481627 := by cases tag <;> decide
   have castMiss : (m:ℤ)=∑ c,(classCount f c:ℤ)*classMiss p c :=
     (congrArg Int.ofNat (class_missed p f cap)).trans (cast_sum_six (classCount f) (classMiss p))
   have th' : (n:ℤ)=(classCount f 5:ℤ) := congrArg Int.ofNat (three_count f cap)
-  let form (v cnt : ℤ) := 2*((p.base:ℤ)*1481707+v+((p.b:ℤ)+p.boost)*cnt)-1
+  let form (v cnt : ℤ) := 2*((p.base:ℤ)*1481627+v+((p.b:ℤ)+p.boost)*cnt)-1
   calc
     (spatialCap12 p f:ℤ)=form m n := by
       have h := spatialCap12_cast_positive p.base m (p.b+p.boost) n base
-      exact h.trans (congrArg (fun l : ℤ => 2*((p.base:ℤ)*1481707+m+l*n)-1)
+      exact h.trans (congrArg (fun l : ℤ => 2*((p.base:ℤ)*1481627+m+l*n)-1)
         (Nat.cast_add p.b p.boost))
     _ = planWidth12 tag (fun c => classCount f c) := congrArg₂ form castMiss th'
 

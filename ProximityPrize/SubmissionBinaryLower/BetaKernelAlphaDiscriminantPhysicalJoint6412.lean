@@ -45,6 +45,8 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (A : NativeAlphaData s p q R T) (cn : A.discriminant≠0)
     (unpaid : ¬B6412JointH16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
+      (B6407H16Total.nativeExceptional n.D))
+    (totalUnpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) : False := by
   let D := n.D
   let t : ℤ := (D.W_F:ℤ)-5242874
@@ -206,7 +208,7 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤59538
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤63426
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -255,6 +257,14 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
           exact (Int.cast_natCast _).symm) unpaid
-  exact exclude_rows x rfl nrows fail companion polar plane
+  have totalFailure : TotalFailure x :=
+    total_failure6416 (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (exc:=B6407H16Total.nativeExceptional D)
+      (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
+      (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
+          exact (Int.cast_natCast _).symm) totalUnpaid
+  exact exclude_rows x rfl nrows fail companion polar plane totalFailure
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.alphaDiscriminantJoint6412

@@ -162,7 +162,7 @@ theorem native_flat_wronskian_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤59538
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤63426
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t

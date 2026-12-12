@@ -16,56 +16,54 @@ set_option maxHeartbeats 2500000
 
 open B6407HomogeneousShear (cut)
 open B6407TotalDegree (diagonalTop)
-private theorem sourcePrefix897 : affineMoments 1048575 896 6000 897 = ![402753,240577792,0,252263737957504,169584297841932064,0,0,0] :=
+private theorem sourcePrefix1856 : affineMoments 1048575 1855 14138 1856 = ![1723296,2131142720,0,2234661912052640,3109532050621248560,0,0,0] := 
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
-private theorem sourcePrefix6001 : affineMoments 1048575 896 6000 6001 = ![4978489,16020004664,0,16798174221478472,67644150570288289616,0,0,0] := by
-  apply extendPairReceipt 1048575 896 6000 897 2552 0 896 0 897 0 0 (by decide) _ _ sourcePrefix897
+private theorem sourcePrefix14138 : affineMoments 1048575 1855 14138 14138 = ![24512547,184365391412,0,193320918102932015,1831521508939601825420,0,0,0] := by
+  apply extendPairReceipt 1048575 1855 14138 1856 6141 0 1855 0 1856 0 0 (by decide) _ _ sourcePrefix1856
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem sourcePrefix6897 : affineMoments 1048575 896 6000 6897 = ![5379897,18548540856,120088192,19449533819230344,84364281391332329264,811973234532807648,774358834816,53829682816] := by
-  apply extendPairReceipt 1048575 896 6000 6001 448 1 895 2 895 2 (-2) (by decide) _ _ sourcePrefix6001
+private theorem sourcePrefix14139 : affineMoments 1048575 1855 14138 14139 = ![24514402,184391617402,0,193348418018676680,1831910302748399899190,0,0,0] := by
+  rw [show 14139=14138+1 by decide, momentsNext, sourcePrefix14138]
+  decide +kernel
+
+private theorem sourcePrefix15993 : affineMoments 1048575 1855 14138 15993 = ![26234914,209780925307,1064709249,219971009427462215,2225120315097570078260,16819815011760285240,16040642293497,987782931135] := by
+  apply extendPairReceipt 1048575 1855 14138 14139 927 1 1855 2 1853 2 (-2) (by decide) _ _ sourcePrefix14139
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-theorem source_moments : affineMoments 1048575 896 6000 6897 = ![5379897,18548540856,120088192,19449533819230344,84364281391332329264,811973234532807648,774358834816,53829682816] := sourcePrefix6897
-#print axioms source_moments
+private theorem sourcePrefix15994 : affineMoments 1048575 1855 14138 15994 = ![26234915,209780941300,1064711104,219971026197320335,2225120583297910991420,16819846119847097840,16040671960512,987786372160] := by
+  rw [show 15994=15993+1 by decide, momentsNext, sourcePrefix15993]
+  decide +kernel
 
-private theorem cofactorPrefix896 : affineMoments 1048575 895 5996 896 = ![401856,239774080,0,251420986048960,168829192131876640,0,0,0] :=
+theorem source_moments : affineMoments 1048575 1855 14138 15994 = ![26234915,209780941300,1064711104,219971026197320335,2225120583297910991420,16819846119847097840,16040671960512,987786372160] := sourcePrefix15994
+
+private theorem cofactorPrefix1855 : affineMoments 1048575 1854 14134 1855 = ![1721440,2127699840,0,2231051795878080,3102835285117439760,0,0,0] := 
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
-private theorem cofactorPrefix5996 : affineMoments 1048575 895 5996 5996 = ![4968906,15975546130,0,16751556120763960,67399977734622937390,0,0,0] := by
-  apply extendPairReceipt 1048575 895 5996 896 2550 0 895 0 896 0 0 (by decide) _ _ cofactorPrefix896
+private theorem cofactorPrefix14135 : affineMoments 1048575 1854 14134 14135 = ![24494700,184188529980,0,193135465654808340,1829370365242739997300,0,0,0] := by
+  apply extendPairReceipt 1048575 1854 14134 1855 6140 0 1854 0 1855 0 0 (by decide) _ _ cofactorPrefix1855
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem cofactorPrefix5997 : affineMoments 1048575 895 5996 5997 = ![4969801,15980912550,0,16757183214215395,67433717786957741650,0,0,0] := by
-  rw [show 5997=5996+1 by decide, momentsNext, cofactorPrefix5996]
-  decide +kernel
-
-private theorem cofactorPrefix6891 : affineMoments 1048575 895 5996 6891 = ![5370313,18502068391,119685889,19400803961219810,84093555691175452700,808687905179238710,771225697259,53589106815] := by
-  apply extendPairReceipt 1048575 895 5996 5997 447 1 895 2 893 2 (-2) (by decide) _ _ cofactorPrefix5997
+private theorem cofactorPrefix15989 : affineMoments 1048575 1854 14134 15989 = ![26213358,209543032743,1062990591,219721561265259468,2221925890986792896103,16787650385936655651,16009967683659,985658670465] := by
+  apply extendPairReceipt 1048575 1854 14134 14135 927 1 1853 2 1853 2 (-2) (by decide) _ _ cofactorPrefix14135
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem cofactorPrefix6892 : affineMoments 1048575 895 5996 6892 = ![5370314,18502075282,119686784,19400811186949240,84093605483676954830,808694372207078560,771231864704,53589907840] := by
-  rw [show 6892=6891+1 by decide, momentsNext, cofactorPrefix6891]
-  decide +kernel
-
-theorem cofactor_moments : affineMoments 1048575 895 5996 6892 = ![5370314,18502075282,119686784,19400811186949240,84093605483676954830,808694372207078560,771231864704,53589907840] := cofactorPrefix6892
-#print axioms cofactor_moments
+theorem cofactor_moments : affineMoments 1048575 1854 14134 15989 = ![26213358,209543032743,1062990591,219721561265259468,2221925890986792896103,16787650385936655651,16009967683659,985658670465] := cofactorPrefix15989
 
 end ProximityPrize.SubmissionBinaryLower.B6412TiltCapture

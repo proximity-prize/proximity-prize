@@ -20,7 +20,7 @@ private theorem primary_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
     norm_num [primaryDebt,primaryCoeff12,selectedPlan12,plan6412,Plan.base,classOrder,classPrimary,classMiss,
       local_5998_3949.1, local_5998_3949.2, local_5999_3949.1, local_5999_3949.2,
       local_6000_3949.1, local_6000_3949.2, local_6000_3950.1, local_6000_3950.2,
-      local_6198_3949.1, local_6198_3949.2, local_6200_3950.1, local_6200_3950.2,
+      local_6248_3949.1, local_6248_3949.2, local_6250_3950.1, local_6250_3950.2,
       local_7467_3949.1, local_7467_3949.2, local_7468_3949.1, local_7468_3949.2,
       local_7470_3950.1, local_7470_3950.2] <;>
     push_cast <;> ring
@@ -60,11 +60,11 @@ private theorem tailBill_linear (s J T H depth d : ℕ) :
   intro i _
   ring
 
-private theorem tail_col_200 :
-    (∑ i ∈ Finset.range 200, ((((3950:ℕ):ℤ)+3*i+1)*(1:ℕ))) = 849900 := by decide +kernel
+private theorem tail_col_250 :
+    (∑ i ∈ Finset.range 250, ((((3950:ℕ):ℤ)+3*i+1)*(1:ℕ))) = 1081125 := by decide +kernel
 
-private theorem tail_spec_200 :
-    (∑ i ∈ Finset.range 200, ((((3950:ℕ):ℤ)+3*i+1)*((1:ℕ)*i+((17900+3950:ℕ):ℤ)+5*i+1))) = 19090554900 := by decide +kernel
+private theorem tail_spec_250 :
+    (∑ i ∈ Finset.range 250, ((((3950:ℕ):ℤ)+3*i+1)*((1:ℕ)*i+((17900+3950:ℕ):ℤ)+5*i+1))) = 24454699875 := by decide +kernel
 
 private theorem tail_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
     tailDebt (selectedPlan12 tag) q H c=
@@ -74,16 +74,16 @@ private theorem tail_eq (tag : Bool) (q H : ℕ) (c : Fin 6) :
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
-  · change tailBill 3950 (17900+3950) (q*700000000) H 200 1 = 849900*((q:ℤ)*700000000+1)+19090554900*H
-    rw [tailBill_linear, tail_col_200, tail_spec_200]
+  · change tailBill 3950 (17900+3950) (q*700000000) H 250 1 = 1081125*((q:ℤ)*700000000+1)+24454699875*H
+    rw [tailBill_linear, tail_col_250, tail_spec_250]
     push_cast; ring
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
-  · change tailBill 3950 (17900+3950) (q*700000000) H 200 1 = 849900*((q:ℤ)*700000000+1)+19090554900*H
-    rw [tailBill_linear, tail_col_200, tail_spec_200]
+  · change tailBill 3950 (17900+3950) (q*700000000) H 250 1 = 1081125*((q:ℤ)*700000000+1)+24454699875*H
+    rw [tailBill_linear, tail_col_250, tail_spec_250]
     push_cast; ring
   · simp [tailDebt,tailColumns12,tailSpectral12,selectedPlan12,plan6412,tailBill]
 

@@ -11,10 +11,10 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 4000000
 
 def PriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
-  ((-23913956653256455561652 : ℚ) + 4330922814895838 * wf + 11926129281111996 * n0 + 5962028001004356 * n1 - 3794857713416986 * n3 + 4708424560 * E ≤ 0) ∨
-  ((-23913924207472592325738 : ℚ) + 4330922377470696 * wf + 11926132470788754 * n0 + 5962031793057234 * n1 - 3794681763687052 * n3 + 9102643680 * E ≤ 0) ∨
-  ((-47827913282598910807270 : ℚ) + 8661845625460734 * wf + 23852258550297830 * n0 + 11924055996046670 * n1 - 7589715423039108 * n3 + 9416849120 * E ≤ 0) ∨
-  ((-47827848391031184335442 : ℚ) + 8661844750610450 * wf + 23852264929651346 * n0 + 11924063580152426 * n1 - 7589363523579240 * n3 + 18205287360 * E ≤ 0)
+  ((-23919082555248037801652 : ℚ) + 4330922814895838 * wf + 11926129281111996 * n0 + 5962028001004356 * n1 - 3794857713416986 * n3 + 4708424560 * E ≤ 0) ∨
+  ((-23919050319428242725738 : ℚ) + 4330922377470696 * wf + 11926132470788754 * n0 + 5962031793057234 * n1 - 3794681763687052 * n3 + 9102643680 * E ≤ 0) ∨
+  ((-47838165086576949367270 : ℚ) + 8661845625460734 * wf + 23852258550297830 * n0 + 11924055996046670 * n1 - 7589715423039108 * n3 + 9416849120 * E ≤ 0) ∨
+  ((-47838100614937359215442 : ℚ) + 8661844750610450 * wf + 23852264929651346 * n0 + 11924063580152426 * n1 - 7589363523579240 * n3 + 18205287360 * E ≤ 0)
 
 private lemma phys_whi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
@@ -63,8 +63,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 59538 := by
-  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 59538 := by exact_mod_cast native_charge d window low
+    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 63426 := by
+  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 63426 := by exact_mod_cast native_charge d window low
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -72,8 +72,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
 private lemma phys_n3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (2097152 : ℚ) * w.point 3 ≤ 19846 := by
-  have h : (d.D.n3 : ℚ) ≤ 19846 := by exact_mod_cast low.n3Cap
+    (2097152 : ℚ) * w.point 3 ≤ 21142 := by
+  have h : (d.D.n3 : ℚ) ≤ 21142 := by exact_mod_cast low.n3Cap
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -1577,8 +1577,8 @@ structure MarkedMiddleInputs {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ 
   seedCase : seed=1 ∨ seed=2
   geometry : B6407SmallGateOrdinary.Geometry f
   middle : d.D.gj 1=0
-  tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42731
-  alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119077
+  tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤45449
+  alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤126853
   unpaid : ¬B6412ThirdMarked.Long.AffinePassFor f (tax d.D) true
 
 private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -1618,8 +1618,8 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       push_cast at c
       linarith only [c]
     exact bound hlo hld
-  have tbound {a b c : ℕ} (hcb : c≤b) (h : 6*a+3*(b-c)≤42731) :
-      6*(a:ℚ)+3*((b:ℚ)-c)≤42731 := by
+  have tbound {a b c : ℕ} (hcb : c≤b) (h : 6*a+3*(b-c)≤45449) :
+      6*(a:ℚ)+3*((b:ℚ)-c)≤45449 := by
     have e := (Nat.cast_le (α:=ℚ)).mpr h
     push_cast [Nat.cast_sub hcb] at e
     exact e

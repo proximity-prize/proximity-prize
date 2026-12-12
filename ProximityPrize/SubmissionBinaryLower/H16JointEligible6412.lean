@@ -41,7 +41,7 @@ private theorem local_3078_519 : rankKerD 13840 3163 = 542018857764 ∧ localMom
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 def exactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
-  let T := 895000000*q
+  let T := 873824726*q
   ((W+1)*(((T:ℤ)+1)*119311935-q*2436565460980) -
     (((T:ℤ)+1)*2554921442166236080-q*67048694876193676792615)) -
   ((W-WF+2)*(((T:ℤ)-H+1)*119259996-q*2435177484258) -
@@ -53,20 +53,20 @@ def exactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
 def encodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ :=
   if q=1 then
     if upper then
-      -589152113149454538870538+106735248720216162*WF+290255810499397122*n₀+145122650073735034*n₁-109608860742344264*n₃+814632428936*nₑ
+      -575311582672894474454646+104209885627677258*WF+283388403815013902*n₀+141689080707502022*n₁-107015006480155648*n₃+814632428936*nₑ
     else
-      -589157446143325534732048+106735260765475758*WF+290255365658012376*n₀+145122188853928496*n₁-109631323249501224*n₃+337035478660*nₑ
+      -575316889444717140207996+104209897672936854*WF+283387958973629156*n₀+141688619487695484*n₁-107037468987312608*n₃+337035478660*nₑ
   else if upper then
-      -1178304225640624440062738+213470497321172328*WF+580511620674481714*n₀+290245299985320130*n₁-219217721362194044*n₃+1629264857872*nₑ
+      -1150623164687391242105514+208419771136094520*WF+566776807305715274*n₀+283378161252854106*n₁-214030012837816812*n₃+1629264857872*nₑ
     else
-      -1178314891628366431785758+213470521411691520*WF+580510730991712222*n₀+290244377545707054*n₁-219262646376507964*n₃+674070957320*nₑ
+      -1150633778231036573612214+208419795226613712*WF+566775917622945782*n₀+283377238813241030*n₁-214074937852130732*n₃+674070957320*nₑ
 
 attribute [local irreducible] rankKerD localMoment
 
 theorem exact_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀+n₁+n₃+nᵣ+nₑ=2097152)
-    (weight : W=2*(13606*1481707+236*(nᵣ:ℤ)+4600*(n₃:ℤ))-1) :
+    (weight : W=2*(13606*1481627+236*(nᵣ:ℤ)+4600*(n₃:ℤ))-1) :
     exactMargin q W WF ((if upper then 106 else 5)*q) n₀ n₁ n₃ nᵣ=
       encodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [weight]
@@ -125,7 +125,7 @@ private theorem cofactor_linear_eq (W WF q T H : ℕ) (hW : WF≤W) (hT : H≤T)
   linear_combination cs
 
 private theorem endpoint_cofactor_room (q H : ℕ) (hq : q=1 ∨ q=2)
-    (hi : H≤106*q) : q*39279≤895000000*q-H+1 := by
+    (hi : H≤106*q) : q*39279≤873824726*q-H+1 := by
   rcases hq with rfl|rfl <;> omega
 
 theorem surplus_of_exact_margin {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
@@ -135,7 +135,7 @@ theorem surplus_of_exact_margin {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (pos : 0<exactMargin q (weight f) f.WF (mixed q f.F) (count f.k 0)
       (count f.k 1) (count f.k 3) (regular f).card) : Surplus f := by
   classical
-  let T := 895000000*q
+  let T := 873824726*q
   let H := mixed q f.F
   let W := weight f
   have hT : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
@@ -209,14 +209,14 @@ theorem mixed_lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : 5*q�
   omega
 
 private theorem weight_int_aux (reg n3 : ℕ) :
-    ((2*(13606*1481707+236*reg+4600*n3)-1:ℕ):ℤ)=
-      2*(13606*1481707+236*(reg:ℤ)+4600*(n3:ℤ))-1 := by
-  have ap : 1≤2*(13606*1481707+236*reg+4600*n3) := by omega
+    ((2*(13606*1481627+236*reg+4600*n3)-1:ℕ):ℤ)=
+      2*(13606*1481627+236*(reg:ℤ)+4600*(n3:ℤ))-1 := by
+  have ap : 1≤2*(13606*1481627+236*reg+4600*n3) := by omega
   rw [Nat.cast_sub ap]
   push_cast <;> rfl
 
 theorem weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (weight f:ℤ)=2*(13606*1481707+236*((regular f).card:ℤ)+4600*(count f.k 3:ℤ))-1 :=
+    (weight f:ℤ)=2*(13606*1481627+236*((regular f).card:ℤ)+4600*(count f.k 3:ℤ))-1 :=
   weight_int_aux (regular f).card (three f).card
 
 private theorem exceptional_part {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
@@ -241,7 +241,7 @@ attribute [local irreducible] exactMargin encodedMargin Surplus
 
 theorem endpoint_bridge (q W WF H n0 n1 n3 nr ne : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5*q≤H) (hi : H≤106*q) (part : n0+n1+n3+nr+ne=2097152)
-    (weight : (W:ℤ)=2*(13606*1481707+236*(nr:ℤ)+4600*(n3:ℤ))-1)
+    (weight : (W:ℤ)=2*(13606*1481627+236*(nr:ℤ)+4600*(n3:ℤ))-1)
     (positive : ∀ upper : Bool,0<encodedMargin q upper WF n0 n1 n3 ne) :
     0<exactMargin q W WF H n0 n1 n3 nr := by
   have atEnd (upper : Bool) :

@@ -25,7 +25,7 @@ def Upper {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop := ∀ up
 
 private theorem native_fit {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {z : K} {P : K[X]} {Az : Finset I}
     (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3) :
-    3*1481707+1048574+G_val f.WF f.k Az-(f.WF:ℤ)≤4*(count f.k 0:ℤ)+2*(count f.k 1:ℤ)-2*(count f.k 3:ℤ) := by
+    3*1481627+1048574+G_val f.WF f.k Az-(f.WF:ℤ)≤4*(count f.k 0:ℤ)+2*(count f.k 1:ℤ)-2*(count f.k 3:ℤ) := by
   obtain ⟨c0,c1,_,c3⟩ := same_counts d cap
   have a := d.D.a_sum_eq_card
   have n := d.D.hAz_card
@@ -34,17 +34,18 @@ private theorem native_fit {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
   rw [d.weight,d.orders,d.fitSet] at g
   obtain ⟨a0,a1,_,_⟩ := d.D.a_le_n
   rw [c0] at a0; rw [c1] at a1; rw [c3] at paid3
-  push_cast at g; change 1481707≤d.D.Az.card at n; omega
+  push_cast at g; change 1481627≤d.D.Az.card at n; omega
 
 theorem payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (lo : 5427001≤f.WF) (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q)
-    (chg : B6407LabelAlphabet.charge f≤59538)
-    (fm : ¬(f.WF≤5526049 ∧ Mid f)) (fu : ¬Upper f)
+    (lo : 5420101≤f.WF) (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q)
+    (chg : B6407LabelAlphabet.charge f≤63426)
+    (fm : ¬(f.WF≤5528231 ∧ Mid f)) (fu : ¬Upper f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤31999)
-    (jointFail : f.WF≤5540540 → B6412JointH16Total.Failed f ∧ B6407H16Total.Failed f) :
-    FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) := by
+    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤32799)
+    (jointFail : f.WF≤5540540 → B6412JointH16Total.Failed f ∧ B6407H16Total.Failed f)
+    (gapNarrow : f.WF≤5470000 → ∀ z∈S, G_val f.WF f.k (Az z)≤26999) :
+    FamilyPayment u₀ u₁ q S P Az (851000000000000000*q) := by
   classical
   by_cases nonempty : S.Nonempty
   · obtain ⟨z,hz⟩ := nonempty
@@ -60,15 +61,15 @@ theorem payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀
     have charge := chg
     unfold B6407LabelAlphabet.charge at charge
     rw [f3] at charge
-    have ch : ((B6407LabelAlphabet.exceptions f).card:ℤ)+3*(count f.k 3:ℤ)≤59538 := by omega
+    have ch : ((B6407LabelAlphabet.exceptions f).card:ℤ)+3*(count f.k 3:ℤ)≤63426 := by omega
     have fitw := native_fit w cap
     have upper := upper_failure q hq _ _ _ _ _ fu
     have hiZ := weight_of_upper_failure c0 c1 c3 ce (gap z hz).1 fitw upper
-    have hi : f.WF≤5526049 := by omega
+    have hi : f.WF≤5528231 := by omega
     have notMid : ¬Mid f := fun h => fm ⟨hi,h⟩
     have mid := mid_failure q hq _ _ _ _ _ notMid
-    have frontier := full_frontier_of_failed (by exact_mod_cast lo) hiZ c0 c1 c3 ce (gap z hz).1 (gap z hz).2 ch fitw mid upper
-    have pair : count f.k 0+count f.k 1≤56472 := by exact_mod_cast frontier.1
+    have frontier := full_frontier_of_failed (by exact_mod_cast (show 5420001 ≤ f.WF by omega)) hiZ c0 c1 c3 ce (gap z hz).1 (gap z hz).2 ch fitw mid upper
+    have pair : count f.k 0+count f.k 1≤68488 := by exact_mod_cast frontier.1
     have corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281 := by exact_mod_cast frontier.2
     let r (z : K) (hz : z∈S) := Classical.choice (native z hz)
     have deg (z : K) (hz : z∈S) : (P z).natDegree≤wY := (r z hz).message ▸ (r z hz).D.hPdeg
@@ -78,13 +79,16 @@ theorem payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀
       rw [←(r z hz).message,←(r z hz).received i]
       exact ((r z hz).fullFits i).mp ((r z hz).fitSet.symm ▸ h)
     rcases B6411BandCollarOpening.paid_or_geometric_representative hq f lo hi seed ht (by omega) pair corr S P Az native deg many fit gap with paid|⟨window,geom,der,plane,_,_⟩
-    · exact paid
+    · obtain ⟨E,k,ps,cs,hp,hc,ht,hb⟩ := paid
+      exact ⟨E,k,ps,cs,hp,hc,ht,by omega⟩
     rcases B6411RemainingBand.residue hq f window ht.le lo hi geom notMid fu S P Az native gap with paid|⟨z,hz,d,s,den,_,pn,red,stable⟩
     · exact paid
     obtain ⟨b0,b1,b2,b3⟩ := same_counts d cap
     have failed := jointFail (by omega)
     have unpaid := B6407H16Total.failed_at_native_wide6412 d cap failed.2
-    exact payment_of_p0_nonzero hq f window lo hi geom notMid fu S P Az native gap hz d den red stable s pn der plane unpaid (B6412JointAt.failed_at_native d cap failed.1)
+    have small := payment_of_p0_nonzero hq f window lo hi geom notMid fu S P Az native gap hz d den red stable s pn der plane unpaid (B6412JointAt.failed_at_native d cap failed.1) gapNarrow
+    obtain ⟨E,k,ps,cs,hp,hc,ht,hb⟩ := small
+    exact ⟨E,k,ps,cs,hp,hc,ht,by omega⟩
   · have e : S=∅ := Finset.not_nonempty_iff_eq_empty.mp nonempty
     exact ⟨S,0,Fin.elim0,Fin.elim0,fun i => Fin.elim0 i,Finset.subset_union_left,fun i => Fin.elim0 i,by simp [e]⟩
 end ProximityPrize.SubmissionBinaryLower.B6411FullBandNative

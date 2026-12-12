@@ -176,7 +176,7 @@ theorem predicate17 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate17 x) :
   unfold Predicate17 at h
   linarith only [h]
 
-def Predicate18 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (59538 : ℚ))
+def Predicate18 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (63426 : ℚ))
 theorem predicate18 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate18 x) :
     BetaKernel.nonzeroSquare.Holds x 18 := by
   change r18.Holds x
@@ -296,7 +296,7 @@ theorem predicate32 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate32 x) :
   unfold Predicate32 at h
   linarith only [h]
 
-def Predicate33 (x : ℕ → ℚ) : Prop := ((((((208041319 : ℚ) + ((-(160 : ℚ)) * (x 4))) + ((-(160 : ℚ)) * (x 5))) + ((1940 : ℚ) * (x 6))) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate33 (x : ℕ → ℚ) : Prop := ((((((207561319 : ℚ) + ((-(160 : ℚ)) * (x 4))) + ((-(160 : ℚ)) * (x 5))) + ((1940 : ℚ) * (x 6))) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 theorem predicate33 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate33 x) :
     BetaKernel.nonzeroSquare.Holds x 33 := by
   change r33.Holds x
@@ -336,7 +336,7 @@ theorem predicate37 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate37 x) :
   unfold Predicate37 at h
   linarith only [h]
 
-def Predicate38 (x : ℕ → ℚ) : Prop := (((((((213284194 : ℚ) + ((-(1 : ℚ)) * (x 1))) + ((-(160 : ℚ)) * (x 4))) + ((-(160 : ℚ)) * (x 5))) + ((1940 : ℚ) * (x 6))) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
+def Predicate38 (x : ℕ → ℚ) : Prop := (((((((212804194 : ℚ) + ((-(1 : ℚ)) * (x 1))) + ((-(160 : ℚ)) * (x 4))) + ((-(160 : ℚ)) * (x 5))) + ((1940 : ℚ) * (x 6))) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 theorem predicate38 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate38 x) :
     BetaKernel.nonzeroSquare.Holds x 38 := by
   change r38.Holds x
@@ -344,7 +344,7 @@ theorem predicate38 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate38 x) :
   unfold Predicate38 at h
   linarith only [h]
 
-def Predicate39 (x : ℕ → ℚ) : Prop := (((((((-(23913956653256455561652 : ℚ)) + ((4330922814895838 : ℚ) * (x 1))) + ((11926129281111996 : ℚ) * (x 4))) + ((5962028001004356 : ℚ) * (x 5))) + ((-(3794857713416986 : ℚ)) * (x 6))) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate39 (x : ℕ → ℚ) : Prop := (((((((-(23919082555248037801652 : ℚ)) + ((4330922814895838 : ℚ) * (x 1))) + ((11926129281111996 : ℚ) * (x 4))) + ((5962028001004356 : ℚ) * (x 5))) + ((-(3794857713416986 : ℚ)) * (x 6))) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate39 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate39 x) :
     BetaKernel.nonzeroSquare.Holds x 39 := by
   change r39.Holds x
@@ -352,7 +352,7 @@ theorem predicate39 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate39 x) :
   unfold Predicate39 at h
   linarith only [h]
 
-def Predicate40 (x : ℕ → ℚ) : Prop := (((((((-(23913924207472592325738 : ℚ)) + ((4330922377470696 : ℚ) * (x 1))) + ((11926132470788754 : ℚ) * (x 4))) + ((5962031793057234 : ℚ) * (x 5))) + ((-(3794681763687052 : ℚ)) * (x 6))) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate40 (x : ℕ → ℚ) : Prop := (((((((-(23919050319428242725738 : ℚ)) + ((4330922377470696 : ℚ) * (x 1))) + ((11926132470788754 : ℚ) * (x 4))) + ((5962031793057234 : ℚ) * (x 5))) + ((-(3794681763687052 : ℚ)) * (x 6))) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate40 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate40 x) :
     BetaKernel.nonzeroSquare.Holds x 40 := by
   change r40.Holds x
@@ -360,7 +360,7 @@ theorem predicate40 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate40 x) :
   unfold Predicate40 at h
   linarith only [h]
 
-def Predicate41 (x : ℕ → ℚ) : Prop := (((((((-(47827913282598910807270 : ℚ)) + ((8661845625460734 : ℚ) * (x 1))) + ((23852258550297830 : ℚ) * (x 4))) + ((11924055996046670 : ℚ) * (x 5))) + ((-(7589715423039108 : ℚ)) * (x 6))) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate41 (x : ℕ → ℚ) : Prop := (((((((-(47838165086576949367270 : ℚ)) + ((8661845625460734 : ℚ) * (x 1))) + ((23852258550297830 : ℚ) * (x 4))) + ((11924055996046670 : ℚ) * (x 5))) + ((-(7589715423039108 : ℚ)) * (x 6))) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate41 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate41 x) :
     BetaKernel.nonzeroSquare.Holds x 41 := by
   change r41.Holds x
@@ -368,7 +368,7 @@ theorem predicate41 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate41 x) :
   unfold Predicate41 at h
   linarith only [h]
 
-def Predicate42 (x : ℕ → ℚ) : Prop := (((((((-(47827848391031184335442 : ℚ)) + ((8661844750610450 : ℚ) * (x 1))) + ((23852264929651346 : ℚ) * (x 4))) + ((11924063580152426 : ℚ) * (x 5))) + ((-(7589363523579240 : ℚ)) * (x 6))) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
+def Predicate42 (x : ℕ → ℚ) : Prop := (((((((-(47838100614937359215442 : ℚ)) + ((8661844750610450 : ℚ) * (x 1))) + ((23852264929651346 : ℚ) * (x 4))) + ((11924063580152426 : ℚ) * (x 5))) + ((-(7589363523579240 : ℚ)) * (x 6))) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
 theorem predicate42 (x : ℕ → ℚ) (hx : x 0=1) (h : Predicate42 x) :
     BetaKernel.nonzeroSquare.Holds x 42 := by
   change r42.Holds x
