@@ -51,7 +51,7 @@ theorem exteriorTests_low6411 {w W s q T H : ℕ}
     (e : K→+*L) (F : ContactPoly (Polynomial K)) (rho : K[X]) (hr : rho.Monic)
     (b J : ℕ) (u : Global K w W s q T) (hw : 0<w) (height : B6402MixedDegree.mixed q F≤H)
     (hu : exteriorTests6411 F rho b J (T+s*H) u=0) {x : L} (hx : (rho.map e).eval x=0)
-    {h j : ℕ} (hh : h<b) (hj : j≤J+3*s+8*h) :
+    {h j : ℕ} (hh : h<b) (hj : j≤J+3*s+4*h) :
     ((lineShiftHom x 0 (liftExterior6411 e (resultant F (source q T u) 1 s))).coeff j).coeff (2*h)=0 := by
   ext l
   rw [coeff_zero,exterior_shift_coord6411]

@@ -64,8 +64,8 @@ private theorem arklibBoundPowQ_one_ge {deg height : ℕ} (hdeg : 1 ≤ deg) :
 private theorem endpoint_budget_s {p : Plan} {H : ℕ} {d : Dual}
     (valid : Endpoint p 1 H d) (k : I → ℕ) (small : ∀ i, k i ≤ 3)
     (S : Finset I) (forced : ∀ i, k i = 3 → i ∈ S)
-    (ncap : (Finset.univ.filter fun i => k i = 3).card ≤ 18550)
-    (many : 1481787 ≤ S.card)
+    (ncap : (Finset.univ.filter fun i => k i = 3).card ≤ 19846)
+    (many : 1481707 ≤ S.card)
     (chargeCap : (∑ i ∈ S, charge (k i)) ≤ (p.upper : ℤ) - 1048574 - p.gap) :
     (∑ i, cost p 1 H (k i)) < capacity p 1 H := by
   let c := d.ceiling
@@ -93,10 +93,10 @@ private theorem endpoint_budget_s {p : Plan} {H : ℕ} {d : Dual}
   have sum := Finset.sum_le_sum (s := Finset.univ) (fun i (_ : i ∈ (Finset.univ : Finset I)) => one i)
   rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_add_distrib, fitSum, thirdSum] at sum
   simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, BinaryIRSProfile.card_index] at sum
-  have fs : (1481787 : ℤ) ≤ S.card := by exact_mod_cast many
-  have nc : ((Finset.univ.filter fun i => k i = 3).card : ℤ) ≤ 18550 := by exact_mod_cast ncap
+  have fs : (1481707 : ℤ) ≤ S.card := by exact_mod_cast many
+  have nc : ((Finset.univ.filter fun i => k i = 3).card : ℤ) ≤ 19846 := by exact_mod_cast ncap
   have e := valid.2.2
-  change (2097152 : ℤ) * c - 1481787 * s + l * ((p.upper : ℤ) - 1048574 - p.gap) + 18550 * a <
+  change (2097152 : ℤ) * c - 1481707 * s + l * ((p.upper : ℤ) - 1048574 - p.gap) + 19846 * a <
     12 * capacity p 1 H at e
   change 12 * (∑ i, cost p 1 H (k i)) ≤ (2097152 : ℤ) * c + ((S.card : ℤ) * (-s) +
     l * (∑ i ∈ S, charge (k i))) + ((Finset.univ.filter fun i => k i = 3).card : ℤ) * a at sum
@@ -130,11 +130,11 @@ theorem scalar_of_ticket {u : I → K} {F₀ : ContactPoly K}
     (small : cap ≤ 499990000000000000)
     (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) (seed : mixed 1 f.F ≤ 40 * 1)
     (low : p.lower ≤ f.WF) (high : f.WF ≤ p.upper)
-    (ncap : (Finset.univ.filter fun i => f.k i = 3).card ≤ 18550)
+    (ncap : (Finset.univ.filter fun i => f.k i = 3).card ≤ 19846)
     (S : Finset (K[X])) (Az : K[X] → Finset I)
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (onF : ∀ P ∈ S, evalContact F₀ P = 0)
-    (many : ∀ P ∈ S, 1481787 ≤ (Az P).card)
+    (many : ∀ P ∈ S, 1481707 ≤ (Az P).card)
     (agree : ∀ P ∈ S, ∀ i ∈ Az P, P.eval (BinaryIRSProfile.domain i) = u i)
     (forced : ∀ P ∈ S, ∀ i, f.k i = 3 → i ∈ Az P)
     (gap : ∀ P ∈ S, (p.gap : ℤ) ≤ G_val f.WF f.k (Az P)) :
@@ -183,7 +183,7 @@ theorem scalar_of_ticket {u : I → K} {F₀ : ContactPoly K}
         sourceSize wY (p.weight - f.WF) (p.s - 1) 1 (T - H) :=
       mid.trans_le (sub_le_sub_left cf _)
     let offset : ℤ := (f.WF : ℤ) - (wY - 1 : ℕ)
-    have load' : (p.weight : ℤ) < (2 * (p.m : ℤ) + 3 * p.tilt) * 1481787 - p.tilt * (offset - p.gap) := by
+    have load' : (p.weight : ℤ) < (2 * (p.m : ℤ) + 3 * p.tilt) * 1481707 - p.tilt * (offset - p.gap) := by
       have e : offset - p.gap ≤ (p.upper : ℤ) - 1048574 - p.gap := by unfold offset; norm_num [wY]; omega
       exact load.trans_le (sub_le_sub_left (mul_le_mul_of_nonneg_left e (by positivity)) _)
     let Gmax : ℤ := offset + 2097152

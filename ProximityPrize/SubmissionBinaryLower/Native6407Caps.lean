@@ -240,7 +240,7 @@ def checkSideP64 (d m B W_Phi DeltaMax q₀ : ℕ) (w : CapWitness) : Bool :=
   (2 * N_eff * N * 6 + N * w.M0 ≤ w.Cd * w.M0) &&
   (16 * N_eff * N + N * 10000 ^ 2 ≤ w.Cd * 10000 ^ 2) &&
   (q₀ * (w.q_aux + M_W) ≤ w.Ch) &&
-  (145865620625 ≤ w.Ch * (w.h0 + 1)) &&
+  (149065348934 ≤ w.Ch * (w.h0 + 1)) &&
   (q₀ * (tNum + (N - wY - 1) * tDen) ≤ w.Ch * tDen) &&
   (2 * N_eff * N * (2 * q₀ + 2) ≤ w.Ch * w.M0) &&
   (2 * N_eff * (4 * q₀ + 1) ≤ w.Ch * 10000)
@@ -353,7 +353,7 @@ private lemma checkSideP64_card_le
     rw [show ((16 * N_eff * N : ℕ) : ℚ) / (10000 ^ 2 : ℚ) + (N : ℚ) =
         (((16 * N_eff * N : ℕ) : ℚ) + (N : ℚ) * (10000 ^ 2 : ℚ)) / (10000 ^ 2 : ℚ) by ring]
     rw [div_le_iff₀ (by norm_num)]; push_cast at hQ ⊢; linarith
-  have hCh_lightQ : ((145865620625 : ℕ) : ℚ) / ((w.h0 + 1 : ℕ) : ℚ) ≤ (w.Ch : ℚ) := by
+  have hCh_lightQ : ((149065348934 : ℕ) : ℚ) / ((w.h0 + 1 : ℕ) : ℚ) ≤ (w.Ch : ℚ) := by
     rw [div_le_iff₀ (by positivity)]; exact_mod_cast hCh_light
   have hCh_arkQ : (q₀ : ℚ) * ((((N - wY : ℕ) : ℚ) / ((B6407HybridP64.A - wY : ℕ) : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) ≤ (w.Ch : ℚ) := by
     have hQ : ((q₀ * (tNum + (N - wY - 1) * tDen) : ℕ) : ℚ) ≤ (w.Ch : ℚ) * (tDen : ℚ) := by exact_mod_cast hCh_ark
@@ -367,7 +367,7 @@ private lemma checkSideP64_card_le
     rw [div_le_iff₀ (by norm_num)]; exact_mod_cast hCh_c6
   have hp64 := hybrid_p64_card_le u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
     S P Az hP hcurve hcard hmatch hbad hΦgap
-    22 33 552 145865620625 cert208984_6407 count208984_6407 (by norm_num)
+    21 31 601 149065348934 cert208984_6407 count208984_6407 (by norm_num)
     w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ hMh
     (w.Cd : ℚ) (w.Ch : ℚ) hCd_arkQ (by exact_mod_cast hCd_light) hCd_c7Q hCd_c6Q
     (by exact_mod_cast hCh_aux) hCh_lightQ hCh_arkQ hCh_c7Q hCh_c6Q
@@ -669,7 +669,7 @@ def allowance (m B W D q H cap : ℕ) (c : CapWitness) : Bool :=
     checkSideP64 1 m B W D q c &&
     decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤cap)
   else
-    let den := 1481787-1048575
+    let den := 1481707-1048575
     let num := 2097152-1048575
     let psi := 1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
     decide (1≤B ∧ (((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den ≤ cap*den))

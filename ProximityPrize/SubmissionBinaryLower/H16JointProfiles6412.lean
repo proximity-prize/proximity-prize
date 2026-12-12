@@ -34,12 +34,12 @@ noncomputable def missDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q
 /-- The dimension inequality for the native mixed total-degree ticket (P64 64.8). -/
 def Surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   let H := mixed q f.F
-  let T := 860000000*q
-  (∑ i,Fintype.card (Seeds (primaryDepth f i) 3402 q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 13842 3402 236 39315 (T+3402*H))+
-    Fintype.card (TotalSlots wY (weight f-f.WF) 3401 q (T-H) 39310) <
-    Fintype.card (TotalSlots wY (weight f) 3402 q T 39315)+
-    ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 3401 q (T-H))
+  let T := 895000000*q
+  (∑ i,Fintype.card (Seeds (primaryDepth f i) 3164 q T))+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 13842 3164 236 39284 (T+3164*H))+
+    Fintype.card (TotalSlots wY (weight f-f.WF) 3163 q (T-H) 39279) <
+    Fintype.card (TotalSlots wY (weight f) 3164 q T 39284)+
+    ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 3163 q (T-H))
 
 end ProximityPrize.SubmissionBinaryLower.B6412JointH16Total
 

@@ -33,13 +33,13 @@ private theorem cardinal_surplus (P A R C V lc lv : ℕ)
 
 theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (sourceRoom : wY*62150≤weight f) (cofactorRoom : wY*62145≤weight f-f.WF)
+    (sourceRoom : wY*62197≤weight f) (cofactorRoom : wY*62192≤weight f-f.WF)
     (budget : let T := 2202317541*q
               let H := mixed q f.F
-      (linearDimension wY (weight f-f.WF) 1800 q (T-H) 62145 2 : ℤ)+
+      (linearDimension wY (weight f-f.WF) 1800 q (T-H) 62192 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
-            (regular f).card*(B6407TotalDegree.feeRows 21955 1801 204 62150)*(T+1801*H+1)) <
-        (linearDimension wY (weight f) 1801 q T 62150 1 : ℤ)) :
+            (regular f).card*(B6407TotalDegree.feeRows 21955 1801 204 62197)*(T+1801*H+1)) <
+        (linearDimension wY (weight f) 1801 q T 62197 1 : ℤ)) :
     Surplus f := by
   classical
   let H := mixed q f.F
@@ -63,24 +63,24 @@ theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2
     unfold localCost
     zify [hT] at a b
     omega
-  have low := (linearDimension_bounds wY (weight f) 1801 q T 62150 (by decide) sourceRoom).1
-  have high := (linearDimension_bounds wY (weight f-f.WF) 1800 q (T-H) 62145 (by decide) cofactorRoom).2
+  have low := (linearDimension_bounds wY (weight f) 1801 q T 62197 (by decide) sourceRoom).1
+  have high := (linearDimension_bounds wY (weight f-f.WF) 1800 q (T-H) 62192 (by decide) cofactorRoom).2
   dsimp only at budget
-  change (linearDimension wY (weight f-f.WF) 1800 q (T-H) 62145 2 : ℤ)+
+  change (linearDimension wY (weight f-f.WF) 1800 q (T-H) 62192 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
-            (regular f).card*(B6407TotalDegree.feeRows 21955 1801 204 62150)*(T+1801*H+1)) <
-        (linearDimension wY (weight f) 1801 q T 62150 1 : ℤ) at budget
+            (regular f).card*(B6407TotalDegree.feeRows 21955 1801 204 62197)*(T+1801*H+1)) <
+        (linearDimension wY (weight f) 1801 q T 62197 1 : ℤ) at budget
   simp only [local_eq] at budget
   rw [sum_int_sub] at budget
   unfold Surplus
   change (∑ i,Fintype.card (Seeds (primaryDepth f i) 1801 q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 21955 1801 204 62150 (T+1801*H))+
-    Fintype.card (TotalSlots wY (weight f-f.WF) 1800 q (T-H) 62145) <
-    Fintype.card (TotalSlots wY (weight f) 1801 q T 62150)+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 21955 1801 204 62197 (T+1801*H))+
+    Fintype.card (TotalSlots wY (weight f-f.WF) 1800 q (T-H) 62192) <
+    Fintype.card (TotalSlots wY (weight f) 1801 q T 62197)+
     ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 1800 q (T-H))
-  rw [B6402RegularSystem.card_tests 21955 1801 204 62150 _ (by decide) (by decide)]
+  rw [B6402RegularSystem.card_tests 21955 1801 204 62197 _ (by decide) (by decide)]
   apply cardinal_surplus _ _ _ _ _ _ _ low high
-  change _+2*(_- _+(((regular f).card*(feeRows 21955 1801 204 62150*(T+1801*H+1)):ℕ):ℤ)) < _
+  change _+2*(_- _+(((regular f).card*(feeRows 21955 1801 204 62197*(T+1801*H+1)):ℕ):ℤ)) < _
   push_cast
   rw [←mul_assoc ((regular f).card:ℤ)]
   push_cast at budget

@@ -4,744 +4,3124 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 6200
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.jointCrossPass6412
 set_option autoImplicit false
-private theorem cut_4_0 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : P107 x) (h5 : P701 x) (h6 : P804 x) (h7 : alphaNonzeroCrossJoint6412.Predicate18 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold P107 at h4; unfold P701 at h5; unfold P804 at h6; unfold alphaNonzeroCrossJoint6412.Predicate18 at h7; linarith only [h0,h1,h2,h3,h4,h5,h6,h7]
-private theorem cut_4_1 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : P107 x) (h5 : P701 x) (h6 : P804 x) (h7 : alphaNonzeroCrossJoint6412.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold P107 at h4; unfold P701 at h5; unfold P804 at h6; unfold alphaNonzeroCrossJoint6412.Predicate26 at h7; linarith only [h0,h1,h2,h3,h4,h5,h6,h7]
-private theorem cut_4_2 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_3 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_4 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P804 x) (h16 : alphaNonzeroCrossJoint6412.Predicate27 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P804 at h15; unfold alphaNonzeroCrossJoint6412.Predicate27 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_5 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P804 x) (h16 : alphaNonzeroCrossJoint6412.Predicate27 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P804 at h15; unfold alphaNonzeroCrossJoint6412.Predicate27 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_6 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P804 x) (h14 : alphaNonzeroCrossJoint6412.Predicate27 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P804 at h13; unfold alphaNonzeroCrossJoint6412.Predicate27 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_7 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P804 x) (h14 : alphaNonzeroCrossJoint6412.Predicate27 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P804 at h13; unfold alphaNonzeroCrossJoint6412.Predicate27 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_8 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_9 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P804 x) (h17 : alphaNonzeroCrossJoint6412.Predicate27 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P804 at h16; unfold alphaNonzeroCrossJoint6412.Predicate27 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_4_10 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_11 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_12 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P804 x) (h16 : alphaNonzeroCrossJoint6412.Predicate28 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P804 at h15; unfold alphaNonzeroCrossJoint6412.Predicate28 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_13 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P804 x) (h16 : alphaNonzeroCrossJoint6412.Predicate28 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P804 at h15; unfold alphaNonzeroCrossJoint6412.Predicate28 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_14 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P804 x) (h14 : alphaNonzeroCrossJoint6412.Predicate28 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P804 at h13; unfold alphaNonzeroCrossJoint6412.Predicate28 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_15 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P804 x) (h14 : alphaNonzeroCrossJoint6412.Predicate28 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P804 at h13; unfold alphaNonzeroCrossJoint6412.Predicate28 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_16 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_17 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P804 x) (h17 : alphaNonzeroCrossJoint6412.Predicate28 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P804 at h16; unfold alphaNonzeroCrossJoint6412.Predicate28 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_4_18 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_19 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_20 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P804 x) (h16 : alphaNonzeroCrossJoint6412.Predicate29 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P804 at h15; unfold alphaNonzeroCrossJoint6412.Predicate29 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_21 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P804 x) (h16 : alphaNonzeroCrossJoint6412.Predicate29 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P804 at h15; unfold alphaNonzeroCrossJoint6412.Predicate29 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_22 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P804 x) (h14 : alphaNonzeroCrossJoint6412.Predicate29 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P804 at h13; unfold alphaNonzeroCrossJoint6412.Predicate29 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_23 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P804 x) (h14 : alphaNonzeroCrossJoint6412.Predicate29 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P804 at h13; unfold alphaNonzeroCrossJoint6412.Predicate29 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_24 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_25 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P804 x) (h17 : alphaNonzeroCrossJoint6412.Predicate29 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P804 at h16; unfold alphaNonzeroCrossJoint6412.Predicate29 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_4_26 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_27 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_28 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P804 x) (h16 : alphaNonzeroCrossJoint6412.Predicate30 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P804 at h15; unfold alphaNonzeroCrossJoint6412.Predicate30 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_29 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P804 x) (h16 : alphaNonzeroCrossJoint6412.Predicate30 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P804 at h15; unfold alphaNonzeroCrossJoint6412.Predicate30 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_30 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P804 x) (h14 : alphaNonzeroCrossJoint6412.Predicate30 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P804 at h13; unfold alphaNonzeroCrossJoint6412.Predicate30 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_31 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P804 x) (h14 : alphaNonzeroCrossJoint6412.Predicate30 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P804 at h13; unfold alphaNonzeroCrossJoint6412.Predicate30 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_4_32 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P804 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P804 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_4_33 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P804 x) (h17 : alphaNonzeroCrossJoint6412.Predicate30 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P804 at h16; unfold alphaNonzeroCrossJoint6412.Predicate30 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
+private theorem cert_4_0 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate2 x) (z2 : B6412DirectRaw.Predicate4 x) (z3 : B6412DirectRaw.Predicate5 x) (z4 : P107 x) (z5 : P701 x) (z6 : P804 x) (z7 : alphaNonzeroCrossJoint6412.Predicate18 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate2 at z1
+  unfold B6412DirectRaw.Predicate4 at z2
+  unfold B6412DirectRaw.Predicate5 at z3
+  unfold P107 at z4
+  unfold P701 at z5
+  unfold P804 at z6
+  unfold alphaNonzeroCrossJoint6412.Predicate18 at z7
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7]
+
+private theorem cert_4_1 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate2 x) (z2 : B6412DirectRaw.Predicate4 x) (z3 : B6412DirectRaw.Predicate5 x) (z4 : P107 x) (z5 : P701 x) (z6 : P804 x) (z7 : alphaNonzeroCrossJoint6412.Predicate26 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate2 at z1
+  unfold B6412DirectRaw.Predicate4 at z2
+  unfold B6412DirectRaw.Predicate5 at z3
+  unfold P107 at z4
+  unfold P701 at z5
+  unfold P804 at z6
+  unfold alphaNonzeroCrossJoint6412.Predicate26 at z7
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7]
+
+private theorem cert_4_2 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_3 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_4 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_5 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_6 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_7 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_8 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_9 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P804 x) (z19 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P804 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_4_10 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P107 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P107 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_11 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P107 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P107 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_12 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_13 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_14 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_15 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_16 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_17 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P804 x) (z19 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P804 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_4_18 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_19 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_20 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_21 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_22 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_23 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_24 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_25 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P804 x) (z19 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P804 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_4_26 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate1 x) (z2 : B6412DirectRaw.Predicate10 x) (z3 : B6412DirectRaw.Predicate11 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate20 x) (z11 : B6412DirectRaw.Predicate21 x) (z12 : B6412DirectRaw.Predicate3 x) (z13 : B6412DirectRaw.Predicate4 x) (z14 : B6412DirectRaw.Predicate5 x) (z15 : B6412DirectRaw.Predicate6 x) (z16 : B6412DirectRaw.Predicate8 x) (z17 : P701 x) (z18 : P804 x) (z19 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate1 at z1
+  unfold B6412DirectRaw.Predicate10 at z2
+  unfold B6412DirectRaw.Predicate11 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate20 at z10
+  unfold B6412DirectRaw.Predicate21 at z11
+  unfold B6412DirectRaw.Predicate3 at z12
+  unfold B6412DirectRaw.Predicate4 at z13
+  unfold B6412DirectRaw.Predicate5 at z14
+  unfold B6412DirectRaw.Predicate6 at z15
+  unfold B6412DirectRaw.Predicate8 at z16
+  unfold P701 at z17
+  unfold P804 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_4_27 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_28 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_29 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_30 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P804 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P804 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_4_31 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_32 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P804 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P804 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_4_33 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P804 x) (z19 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P804 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
 theorem close_4 (x : ℕ→ℚ) (src : B6412DirectRaw.NativeRows x)
     (p0 : alphaNonzeroCrossJoint6412.PriceFailure x)
     (p1 : B6412DirectRaw.CompanionUpper x) (p2 : B6412DirectRaw.FourthUpper x)
     (p3 : B6412DirectRaw.PolarUpper x) (p4 : B6412DirectRaw.SecondPlaneUpper x)
     (a102 : P102 x) (a107 : P107 x) (a701 : P701 x) : ¬P804 x := by
   intro hsh
-  rcases p0 with c0|c0|c0|c0|c0|c0 <;> rcases p1 with c1|c1 <;> rcases p2 with c2|c2|c2 <;> rcases p3 with c3|c3 <;> rcases p4 with c4|c4
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_4_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_5 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_5 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_8 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_4_8 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_4_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_9 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_9 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_13 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_13 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_16 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_4_16 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_4_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_17 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_17 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_21 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_21 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_24 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_4_24 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_4_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_25 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_25 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_29 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_29 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_32 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_4_32 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_4_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_33 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_33 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_4_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_4_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-private theorem cut_5_0 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : P107 x) (h5 : P701 x) (h6 : P805 x) (h7 : alphaNonzeroCrossJoint6412.Predicate18 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold P107 at h4; unfold P701 at h5; unfold P805 at h6; unfold alphaNonzeroCrossJoint6412.Predicate18 at h7; linarith only [h0,h1,h2,h3,h4,h5,h6,h7]
-private theorem cut_5_1 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : P107 x) (h5 : P701 x) (h6 : P805 x) (h7 : alphaNonzeroCrossJoint6412.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold P107 at h4; unfold P701 at h5; unfold P805 at h6; unfold alphaNonzeroCrossJoint6412.Predicate26 at h7; linarith only [h0,h1,h2,h3,h4,h5,h6,h7]
-private theorem cut_5_2 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_3 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_4 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P805 x) (h16 : alphaNonzeroCrossJoint6412.Predicate27 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P805 at h15; unfold alphaNonzeroCrossJoint6412.Predicate27 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_5 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P805 x) (h16 : alphaNonzeroCrossJoint6412.Predicate27 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P805 at h15; unfold alphaNonzeroCrossJoint6412.Predicate27 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_6 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P805 x) (h14 : alphaNonzeroCrossJoint6412.Predicate27 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P805 at h13; unfold alphaNonzeroCrossJoint6412.Predicate27 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_7 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P805 x) (h14 : alphaNonzeroCrossJoint6412.Predicate27 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P805 at h13; unfold alphaNonzeroCrossJoint6412.Predicate27 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_8 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_9 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P805 x) (h17 : alphaNonzeroCrossJoint6412.Predicate27 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P805 at h16; unfold alphaNonzeroCrossJoint6412.Predicate27 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_5_10 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_11 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_12 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P805 x) (h16 : alphaNonzeroCrossJoint6412.Predicate28 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P805 at h15; unfold alphaNonzeroCrossJoint6412.Predicate28 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_13 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P805 x) (h16 : alphaNonzeroCrossJoint6412.Predicate28 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P805 at h15; unfold alphaNonzeroCrossJoint6412.Predicate28 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_14 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P805 x) (h14 : alphaNonzeroCrossJoint6412.Predicate28 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P805 at h13; unfold alphaNonzeroCrossJoint6412.Predicate28 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_15 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P805 x) (h14 : alphaNonzeroCrossJoint6412.Predicate28 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P805 at h13; unfold alphaNonzeroCrossJoint6412.Predicate28 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_16 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_17 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P805 x) (h17 : alphaNonzeroCrossJoint6412.Predicate28 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P805 at h16; unfold alphaNonzeroCrossJoint6412.Predicate28 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_5_18 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_19 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_20 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P805 x) (h16 : alphaNonzeroCrossJoint6412.Predicate29 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P805 at h15; unfold alphaNonzeroCrossJoint6412.Predicate29 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_21 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P805 x) (h16 : alphaNonzeroCrossJoint6412.Predicate29 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P805 at h15; unfold alphaNonzeroCrossJoint6412.Predicate29 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_22 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P805 x) (h14 : alphaNonzeroCrossJoint6412.Predicate29 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P805 at h13; unfold alphaNonzeroCrossJoint6412.Predicate29 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_23 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P805 x) (h14 : alphaNonzeroCrossJoint6412.Predicate29 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P805 at h13; unfold alphaNonzeroCrossJoint6412.Predicate29 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_24 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_25 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P805 x) (h17 : alphaNonzeroCrossJoint6412.Predicate29 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P805 at h16; unfold alphaNonzeroCrossJoint6412.Predicate29 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_5_26 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_27 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_28 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P805 x) (h16 : alphaNonzeroCrossJoint6412.Predicate30 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P805 at h15; unfold alphaNonzeroCrossJoint6412.Predicate30 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_29 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P805 x) (h16 : alphaNonzeroCrossJoint6412.Predicate30 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P805 at h15; unfold alphaNonzeroCrossJoint6412.Predicate30 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_30 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P805 x) (h14 : alphaNonzeroCrossJoint6412.Predicate30 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P805 at h13; unfold alphaNonzeroCrossJoint6412.Predicate30 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_31 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P805 x) (h14 : alphaNonzeroCrossJoint6412.Predicate30 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P805 at h13; unfold alphaNonzeroCrossJoint6412.Predicate30 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_5_32 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P805 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P805 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_5_33 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P805 x) (h17 : alphaNonzeroCrossJoint6412.Predicate30 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P805 at h16; unfold alphaNonzeroCrossJoint6412.Predicate30 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
+  rcases p0 with v0|v0|v0|v0|v0|v0
+  · exact cert_4_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh v0
+  · exact cert_4_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_4_2 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_3 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_4 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_4_5 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_4_6 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_4_7 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_4_8 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_9 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_4_10 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a107 a701 hsh v0
+      · exact cert_4_11 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a107 a701 hsh v0
+      · exact cert_4_12 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_4_13 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_4_14 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_4_15 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_4_16 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_17 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_4_18 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_19 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_20 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_4_21 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_4_22 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_4_23 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_4_24 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_25 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_4_26 x src.row0 src.row1 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row3 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_27 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_28 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_4_29 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_4_30 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_4_31 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_4_32 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_4_33 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+
+private theorem cert_5_0 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate2 x) (z2 : B6412DirectRaw.Predicate4 x) (z3 : B6412DirectRaw.Predicate5 x) (z4 : P107 x) (z5 : P701 x) (z6 : P805 x) (z7 : alphaNonzeroCrossJoint6412.Predicate18 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate2 at z1
+  unfold B6412DirectRaw.Predicate4 at z2
+  unfold B6412DirectRaw.Predicate5 at z3
+  unfold P107 at z4
+  unfold P701 at z5
+  unfold P805 at z6
+  unfold alphaNonzeroCrossJoint6412.Predicate18 at z7
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7]
+
+private theorem cert_5_1 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate2 x) (z2 : B6412DirectRaw.Predicate4 x) (z3 : B6412DirectRaw.Predicate5 x) (z4 : P107 x) (z5 : P701 x) (z6 : P805 x) (z7 : alphaNonzeroCrossJoint6412.Predicate26 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate2 at z1
+  unfold B6412DirectRaw.Predicate4 at z2
+  unfold B6412DirectRaw.Predicate5 at z3
+  unfold P107 at z4
+  unfold P701 at z5
+  unfold P805 at z6
+  unfold alphaNonzeroCrossJoint6412.Predicate26 at z7
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7]
+
+private theorem cert_5_2 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_3 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_4 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_5 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_6 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_7 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_8 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_9 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P805 x) (z19 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P805 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_5_10 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P107 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P107 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_11 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P107 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P107 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_12 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_13 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_14 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_15 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_16 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_17 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P805 x) (z19 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P805 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_5_18 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_19 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_20 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_21 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_22 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_23 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_24 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_25 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P805 x) (z19 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P805 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_5_26 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate1 x) (z2 : B6412DirectRaw.Predicate10 x) (z3 : B6412DirectRaw.Predicate11 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate20 x) (z11 : B6412DirectRaw.Predicate21 x) (z12 : B6412DirectRaw.Predicate3 x) (z13 : B6412DirectRaw.Predicate4 x) (z14 : B6412DirectRaw.Predicate5 x) (z15 : B6412DirectRaw.Predicate6 x) (z16 : B6412DirectRaw.Predicate8 x) (z17 : P701 x) (z18 : P805 x) (z19 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate1 at z1
+  unfold B6412DirectRaw.Predicate10 at z2
+  unfold B6412DirectRaw.Predicate11 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate20 at z10
+  unfold B6412DirectRaw.Predicate21 at z11
+  unfold B6412DirectRaw.Predicate3 at z12
+  unfold B6412DirectRaw.Predicate4 at z13
+  unfold B6412DirectRaw.Predicate5 at z14
+  unfold B6412DirectRaw.Predicate6 at z15
+  unfold B6412DirectRaw.Predicate8 at z16
+  unfold P701 at z17
+  unfold P805 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_5_27 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_28 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_29 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_30 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P805 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P805 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_5_31 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_32 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P805 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P805 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_5_33 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P805 x) (z19 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P805 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
 theorem close_5 (x : ℕ→ℚ) (src : B6412DirectRaw.NativeRows x)
     (p0 : alphaNonzeroCrossJoint6412.PriceFailure x)
     (p1 : B6412DirectRaw.CompanionUpper x) (p2 : B6412DirectRaw.FourthUpper x)
     (p3 : B6412DirectRaw.PolarUpper x) (p4 : B6412DirectRaw.SecondPlaneUpper x)
     (a102 : P102 x) (a107 : P107 x) (a701 : P701 x) : ¬P805 x := by
   intro hsh
-  rcases p0 with c0|c0|c0|c0|c0|c0 <;> rcases p1 with c1|c1 <;> rcases p2 with c2|c2|c2 <;> rcases p3 with c3|c3 <;> rcases p4 with c4|c4
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_5_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_5 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_5 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_8 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_5_8 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_5_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_9 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_9 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_13 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_13 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_16 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_5_16 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_5_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_17 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_17 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_21 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_21 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_24 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_5_24 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_5_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_25 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_25 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_29 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_29 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_32 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_5_32 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_5_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_33 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_33 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_5_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_5_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-private theorem cut_6_0 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : P107 x) (h5 : P701 x) (h6 : P806 x) (h7 : alphaNonzeroCrossJoint6412.Predicate18 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold P107 at h4; unfold P701 at h5; unfold P806 at h6; unfold alphaNonzeroCrossJoint6412.Predicate18 at h7; linarith only [h0,h1,h2,h3,h4,h5,h6,h7]
-private theorem cut_6_1 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : P107 x) (h5 : P701 x) (h6 : P806 x) (h7 : alphaNonzeroCrossJoint6412.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold P107 at h4; unfold P701 at h5; unfold P806 at h6; unfold alphaNonzeroCrossJoint6412.Predicate26 at h7; linarith only [h0,h1,h2,h3,h4,h5,h6,h7]
-private theorem cut_6_2 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_3 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_4 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P806 x) (h16 : alphaNonzeroCrossJoint6412.Predicate27 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P806 at h15; unfold alphaNonzeroCrossJoint6412.Predicate27 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_5 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P806 x) (h16 : alphaNonzeroCrossJoint6412.Predicate27 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P806 at h15; unfold alphaNonzeroCrossJoint6412.Predicate27 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_6 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P806 x) (h14 : alphaNonzeroCrossJoint6412.Predicate27 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P806 at h13; unfold alphaNonzeroCrossJoint6412.Predicate27 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_7 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P806 x) (h14 : alphaNonzeroCrossJoint6412.Predicate27 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P806 at h13; unfold alphaNonzeroCrossJoint6412.Predicate27 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_8 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_9 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P806 x) (h17 : alphaNonzeroCrossJoint6412.Predicate27 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P806 at h16; unfold alphaNonzeroCrossJoint6412.Predicate27 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_6_10 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_11 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_12 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P806 x) (h16 : alphaNonzeroCrossJoint6412.Predicate28 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P806 at h15; unfold alphaNonzeroCrossJoint6412.Predicate28 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_13 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P806 x) (h16 : alphaNonzeroCrossJoint6412.Predicate28 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P806 at h15; unfold alphaNonzeroCrossJoint6412.Predicate28 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_14 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P806 x) (h14 : alphaNonzeroCrossJoint6412.Predicate28 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P806 at h13; unfold alphaNonzeroCrossJoint6412.Predicate28 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_15 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P806 x) (h14 : alphaNonzeroCrossJoint6412.Predicate28 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P806 at h13; unfold alphaNonzeroCrossJoint6412.Predicate28 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_16 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_17 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P806 x) (h17 : alphaNonzeroCrossJoint6412.Predicate28 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P806 at h16; unfold alphaNonzeroCrossJoint6412.Predicate28 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_6_18 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_19 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_20 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P806 x) (h16 : alphaNonzeroCrossJoint6412.Predicate29 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P806 at h15; unfold alphaNonzeroCrossJoint6412.Predicate29 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_21 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P806 x) (h16 : alphaNonzeroCrossJoint6412.Predicate29 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P806 at h15; unfold alphaNonzeroCrossJoint6412.Predicate29 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_22 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P806 x) (h14 : alphaNonzeroCrossJoint6412.Predicate29 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P806 at h13; unfold alphaNonzeroCrossJoint6412.Predicate29 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_23 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P806 x) (h14 : alphaNonzeroCrossJoint6412.Predicate29 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P806 at h13; unfold alphaNonzeroCrossJoint6412.Predicate29 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_24 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_25 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P806 x) (h17 : alphaNonzeroCrossJoint6412.Predicate29 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P806 at h16; unfold alphaNonzeroCrossJoint6412.Predicate29 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_6_26 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_27 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_28 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P806 x) (h16 : alphaNonzeroCrossJoint6412.Predicate30 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P806 at h15; unfold alphaNonzeroCrossJoint6412.Predicate30 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_29 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P806 x) (h16 : alphaNonzeroCrossJoint6412.Predicate30 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P806 at h15; unfold alphaNonzeroCrossJoint6412.Predicate30 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_30 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P806 x) (h14 : alphaNonzeroCrossJoint6412.Predicate30 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P806 at h13; unfold alphaNonzeroCrossJoint6412.Predicate30 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_31 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P806 x) (h14 : alphaNonzeroCrossJoint6412.Predicate30 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P806 at h13; unfold alphaNonzeroCrossJoint6412.Predicate30 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_6_32 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P806 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P806 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_6_33 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P806 x) (h17 : alphaNonzeroCrossJoint6412.Predicate30 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P806 at h16; unfold alphaNonzeroCrossJoint6412.Predicate30 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
+  rcases p0 with v0|v0|v0|v0|v0|v0
+  · exact cert_5_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh v0
+  · exact cert_5_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_5_2 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_3 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_4 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_5_5 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_5_6 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_5_7 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_5_8 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_9 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_5_10 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a107 a701 hsh v0
+      · exact cert_5_11 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a107 a701 hsh v0
+      · exact cert_5_12 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_5_13 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_5_14 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_5_15 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_5_16 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_17 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_5_18 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_19 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_20 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_5_21 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_5_22 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_5_23 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_5_24 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_25 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_5_26 x src.row0 src.row1 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row3 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_27 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_28 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_5_29 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_5_30 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_5_31 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_5_32 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_5_33 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+
+private theorem cert_6_0 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate2 x) (z2 : B6412DirectRaw.Predicate4 x) (z3 : B6412DirectRaw.Predicate5 x) (z4 : P107 x) (z5 : P701 x) (z6 : P806 x) (z7 : alphaNonzeroCrossJoint6412.Predicate18 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate2 at z1
+  unfold B6412DirectRaw.Predicate4 at z2
+  unfold B6412DirectRaw.Predicate5 at z3
+  unfold P107 at z4
+  unfold P701 at z5
+  unfold P806 at z6
+  unfold alphaNonzeroCrossJoint6412.Predicate18 at z7
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7]
+
+private theorem cert_6_1 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate2 x) (z2 : B6412DirectRaw.Predicate4 x) (z3 : B6412DirectRaw.Predicate5 x) (z4 : P107 x) (z5 : P701 x) (z6 : P806 x) (z7 : alphaNonzeroCrossJoint6412.Predicate26 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate2 at z1
+  unfold B6412DirectRaw.Predicate4 at z2
+  unfold B6412DirectRaw.Predicate5 at z3
+  unfold P107 at z4
+  unfold P701 at z5
+  unfold P806 at z6
+  unfold alphaNonzeroCrossJoint6412.Predicate26 at z7
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7]
+
+private theorem cert_6_2 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_3 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_4 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_5 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_6 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_7 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_8 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_9 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P806 x) (z19 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P806 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_6_10 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P107 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P107 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_11 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P107 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P107 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_12 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_13 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_14 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_15 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_16 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_17 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P806 x) (z19 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P806 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_6_18 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_19 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_20 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_21 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_22 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_23 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_24 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_25 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P806 x) (z19 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P806 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_6_26 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate1 x) (z2 : B6412DirectRaw.Predicate10 x) (z3 : B6412DirectRaw.Predicate11 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate20 x) (z11 : B6412DirectRaw.Predicate21 x) (z12 : B6412DirectRaw.Predicate3 x) (z13 : B6412DirectRaw.Predicate4 x) (z14 : B6412DirectRaw.Predicate5 x) (z15 : B6412DirectRaw.Predicate6 x) (z16 : B6412DirectRaw.Predicate8 x) (z17 : P701 x) (z18 : P806 x) (z19 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate1 at z1
+  unfold B6412DirectRaw.Predicate10 at z2
+  unfold B6412DirectRaw.Predicate11 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate20 at z10
+  unfold B6412DirectRaw.Predicate21 at z11
+  unfold B6412DirectRaw.Predicate3 at z12
+  unfold B6412DirectRaw.Predicate4 at z13
+  unfold B6412DirectRaw.Predicate5 at z14
+  unfold B6412DirectRaw.Predicate6 at z15
+  unfold B6412DirectRaw.Predicate8 at z16
+  unfold P701 at z17
+  unfold P806 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_6_27 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_28 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_29 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_30 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P806 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P806 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_6_31 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_32 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P806 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P806 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_6_33 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P806 x) (z19 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P806 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
 theorem close_6 (x : ℕ→ℚ) (src : B6412DirectRaw.NativeRows x)
     (p0 : alphaNonzeroCrossJoint6412.PriceFailure x)
     (p1 : B6412DirectRaw.CompanionUpper x) (p2 : B6412DirectRaw.FourthUpper x)
     (p3 : B6412DirectRaw.PolarUpper x) (p4 : B6412DirectRaw.SecondPlaneUpper x)
     (a102 : P102 x) (a107 : P107 x) (a701 : P701 x) : ¬P806 x := by
   intro hsh
-  rcases p0 with c0|c0|c0|c0|c0|c0 <;> rcases p1 with c1|c1 <;> rcases p2 with c2|c2|c2 <;> rcases p3 with c3|c3 <;> rcases p4 with c4|c4
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_6_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_5 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_5 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_8 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_6_8 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_6_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_9 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_9 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_13 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_13 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_16 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_6_16 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_6_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_17 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_17 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_21 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_21 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_24 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_6_24 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_6_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_25 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_25 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_29 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_29 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_32 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_6_32 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_6_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_33 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_33 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_6_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_6_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-private theorem cut_7_0 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : P107 x) (h5 : P701 x) (h6 : P807 x) (h7 : alphaNonzeroCrossJoint6412.Predicate18 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold P107 at h4; unfold P701 at h5; unfold P807 at h6; unfold alphaNonzeroCrossJoint6412.Predicate18 at h7; linarith only [h0,h1,h2,h3,h4,h5,h6,h7]
-private theorem cut_7_1 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : P107 x) (h5 : P701 x) (h6 : P807 x) (h7 : alphaNonzeroCrossJoint6412.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold P107 at h4; unfold P701 at h5; unfold P807 at h6; unfold alphaNonzeroCrossJoint6412.Predicate26 at h7; linarith only [h0,h1,h2,h3,h4,h5,h6,h7]
-private theorem cut_7_2 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_3 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_4 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P807 x) (h16 : alphaNonzeroCrossJoint6412.Predicate27 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P807 at h15; unfold alphaNonzeroCrossJoint6412.Predicate27 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_5 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P807 x) (h16 : alphaNonzeroCrossJoint6412.Predicate27 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P807 at h15; unfold alphaNonzeroCrossJoint6412.Predicate27 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_6 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P807 x) (h14 : alphaNonzeroCrossJoint6412.Predicate27 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P807 at h13; unfold alphaNonzeroCrossJoint6412.Predicate27 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_7 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P807 x) (h14 : alphaNonzeroCrossJoint6412.Predicate27 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P807 at h13; unfold alphaNonzeroCrossJoint6412.Predicate27 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_8 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate27 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate27 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_9 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P807 x) (h17 : alphaNonzeroCrossJoint6412.Predicate27 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P807 at h16; unfold alphaNonzeroCrossJoint6412.Predicate27 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_7_10 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_11 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_12 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P807 x) (h16 : alphaNonzeroCrossJoint6412.Predicate28 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P807 at h15; unfold alphaNonzeroCrossJoint6412.Predicate28 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_13 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P807 x) (h16 : alphaNonzeroCrossJoint6412.Predicate28 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P807 at h15; unfold alphaNonzeroCrossJoint6412.Predicate28 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_14 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P807 x) (h14 : alphaNonzeroCrossJoint6412.Predicate28 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P807 at h13; unfold alphaNonzeroCrossJoint6412.Predicate28 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_15 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P807 x) (h14 : alphaNonzeroCrossJoint6412.Predicate28 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P807 at h13; unfold alphaNonzeroCrossJoint6412.Predicate28 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_16 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate28 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate28 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_17 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P807 x) (h17 : alphaNonzeroCrossJoint6412.Predicate28 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P807 at h16; unfold alphaNonzeroCrossJoint6412.Predicate28 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_7_18 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_19 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_20 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P807 x) (h16 : alphaNonzeroCrossJoint6412.Predicate29 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P807 at h15; unfold alphaNonzeroCrossJoint6412.Predicate29 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_21 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P807 x) (h16 : alphaNonzeroCrossJoint6412.Predicate29 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P807 at h15; unfold alphaNonzeroCrossJoint6412.Predicate29 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_22 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P807 x) (h14 : alphaNonzeroCrossJoint6412.Predicate29 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P807 at h13; unfold alphaNonzeroCrossJoint6412.Predicate29 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_23 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P807 x) (h14 : alphaNonzeroCrossJoint6412.Predicate29 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P807 at h13; unfold alphaNonzeroCrossJoint6412.Predicate29 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_24 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate29 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate29 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_25 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P807 x) (h17 : alphaNonzeroCrossJoint6412.Predicate29 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P807 at h16; unfold alphaNonzeroCrossJoint6412.Predicate29 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
-private theorem cut_7_26 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate21 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_27 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate20 x) (h17 : B6412DirectRaw.Predicate26 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate20 at h16; unfold B6412DirectRaw.Predicate26 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_28 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P807 x) (h16 : alphaNonzeroCrossJoint6412.Predicate30 x) (h17 : B6412DirectRaw.Predicate20 x) (h18 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P807 at h15; unfold alphaNonzeroCrossJoint6412.Predicate30 at h16; unfold B6412DirectRaw.Predicate20 at h17; unfold B6412DirectRaw.Predicate27 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_29 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate10 x) (h7 : B6412DirectRaw.Predicate11 x) (h8 : B6412DirectRaw.Predicate12 x) (h9 : B6412DirectRaw.Predicate13 x) (h10 : B6412DirectRaw.Predicate14 x) (h11 : B6412DirectRaw.Predicate15 x) (h12 : B6412DirectRaw.Predicate17 x) (h13 : B6412DirectRaw.Predicate18 x) (h14 : P701 x) (h15 : P807 x) (h16 : alphaNonzeroCrossJoint6412.Predicate30 x) (h17 : B6412DirectRaw.Predicate28 x) (h18 : B6412DirectRaw.Predicate21 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate10 at h6; unfold B6412DirectRaw.Predicate11 at h7; unfold B6412DirectRaw.Predicate12 at h8; unfold B6412DirectRaw.Predicate13 at h9; unfold B6412DirectRaw.Predicate14 at h10; unfold B6412DirectRaw.Predicate15 at h11; unfold B6412DirectRaw.Predicate17 at h12; unfold B6412DirectRaw.Predicate18 at h13; unfold P701 at h14; unfold P807 at h15; unfold alphaNonzeroCrossJoint6412.Predicate30 at h16; unfold B6412DirectRaw.Predicate28 at h17; unfold B6412DirectRaw.Predicate21 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_30 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P807 x) (h14 : alphaNonzeroCrossJoint6412.Predicate30 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate23 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P807 at h13; unfold alphaNonzeroCrossJoint6412.Predicate30 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate23 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_31 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate16 x) (h10 : B6412DirectRaw.Predicate17 x) (h11 : B6412DirectRaw.Predicate18 x) (h12 : P701 x) (h13 : P807 x) (h14 : alphaNonzeroCrossJoint6412.Predicate30 x) (h15 : B6412DirectRaw.Predicate28 x) (h16 : B6412DirectRaw.Predicate25 x) (h17 : B6412DirectRaw.Predicate24 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate16 at h9; unfold B6412DirectRaw.Predicate17 at h10; unfold B6412DirectRaw.Predicate18 at h11; unfold P701 at h12; unfold P807 at h13; unfold alphaNonzeroCrossJoint6412.Predicate30 at h14; unfold B6412DirectRaw.Predicate28 at h15; unfold B6412DirectRaw.Predicate25 at h16; unfold B6412DirectRaw.Predicate24 at h17; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17]
-private theorem cut_7_32 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate11 x) (h7 : B6412DirectRaw.Predicate12 x) (h8 : B6412DirectRaw.Predicate13 x) (h9 : B6412DirectRaw.Predicate14 x) (h10 : B6412DirectRaw.Predicate15 x) (h11 : B6412DirectRaw.Predicate17 x) (h12 : B6412DirectRaw.Predicate18 x) (h13 : P701 x) (h14 : P807 x) (h15 : alphaNonzeroCrossJoint6412.Predicate30 x) (h16 : B6412DirectRaw.Predicate28 x) (h17 : B6412DirectRaw.Predicate26 x) (h18 : B6412DirectRaw.Predicate22 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate11 at h6; unfold B6412DirectRaw.Predicate12 at h7; unfold B6412DirectRaw.Predicate13 at h8; unfold B6412DirectRaw.Predicate14 at h9; unfold B6412DirectRaw.Predicate15 at h10; unfold B6412DirectRaw.Predicate17 at h11; unfold B6412DirectRaw.Predicate18 at h12; unfold P701 at h13; unfold P807 at h14; unfold alphaNonzeroCrossJoint6412.Predicate30 at h15; unfold B6412DirectRaw.Predicate28 at h16; unfold B6412DirectRaw.Predicate26 at h17; unfold B6412DirectRaw.Predicate22 at h18; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18]
-private theorem cut_7_33 (x : ℕ→ℚ) (h0 : B6412DirectRaw.Predicate0 x) (h1 : B6412DirectRaw.Predicate2 x) (h2 : B6412DirectRaw.Predicate4 x) (h3 : B6412DirectRaw.Predicate5 x) (h4 : B6412DirectRaw.Predicate6 x) (h5 : B6412DirectRaw.Predicate8 x) (h6 : B6412DirectRaw.Predicate9 x) (h7 : B6412DirectRaw.Predicate10 x) (h8 : B6412DirectRaw.Predicate11 x) (h9 : B6412DirectRaw.Predicate12 x) (h10 : B6412DirectRaw.Predicate13 x) (h11 : B6412DirectRaw.Predicate14 x) (h12 : B6412DirectRaw.Predicate15 x) (h13 : B6412DirectRaw.Predicate17 x) (h14 : B6412DirectRaw.Predicate18 x) (h15 : P701 x) (h16 : P807 x) (h17 : alphaNonzeroCrossJoint6412.Predicate30 x) (h18 : B6412DirectRaw.Predicate28 x) (h19 : B6412DirectRaw.Predicate27 x) : False := by unfold B6412DirectRaw.Predicate0 at h0; unfold B6412DirectRaw.Predicate2 at h1; unfold B6412DirectRaw.Predicate4 at h2; unfold B6412DirectRaw.Predicate5 at h3; unfold B6412DirectRaw.Predicate6 at h4; unfold B6412DirectRaw.Predicate8 at h5; unfold B6412DirectRaw.Predicate9 at h6; unfold B6412DirectRaw.Predicate10 at h7; unfold B6412DirectRaw.Predicate11 at h8; unfold B6412DirectRaw.Predicate12 at h9; unfold B6412DirectRaw.Predicate13 at h10; unfold B6412DirectRaw.Predicate14 at h11; unfold B6412DirectRaw.Predicate15 at h12; unfold B6412DirectRaw.Predicate17 at h13; unfold B6412DirectRaw.Predicate18 at h14; unfold P701 at h15; unfold P807 at h16; unfold alphaNonzeroCrossJoint6412.Predicate30 at h17; unfold B6412DirectRaw.Predicate28 at h18; unfold B6412DirectRaw.Predicate27 at h19; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19]
+  rcases p0 with v0|v0|v0|v0|v0|v0
+  · exact cert_6_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh v0
+  · exact cert_6_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_6_2 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_3 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_4 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_6_5 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_6_6 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_6_7 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_6_8 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_9 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_6_10 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a107 a701 hsh v0
+      · exact cert_6_11 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a107 a701 hsh v0
+      · exact cert_6_12 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_6_13 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_6_14 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_6_15 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_6_16 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_17 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_6_18 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_19 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_20 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_6_21 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_6_22 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_6_23 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_6_24 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_25 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_6_26 x src.row0 src.row1 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row3 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_27 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_28 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_6_29 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_6_30 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_6_31 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_6_32 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_6_33 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+
+private theorem cert_7_0 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate2 x) (z2 : B6412DirectRaw.Predicate4 x) (z3 : B6412DirectRaw.Predicate5 x) (z4 : P107 x) (z5 : P701 x) (z6 : P807 x) (z7 : alphaNonzeroCrossJoint6412.Predicate18 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate2 at z1
+  unfold B6412DirectRaw.Predicate4 at z2
+  unfold B6412DirectRaw.Predicate5 at z3
+  unfold P107 at z4
+  unfold P701 at z5
+  unfold P807 at z6
+  unfold alphaNonzeroCrossJoint6412.Predicate18 at z7
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7]
+
+private theorem cert_7_1 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate2 x) (z2 : B6412DirectRaw.Predicate4 x) (z3 : B6412DirectRaw.Predicate5 x) (z4 : P107 x) (z5 : P701 x) (z6 : P807 x) (z7 : alphaNonzeroCrossJoint6412.Predicate26 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate2 at z1
+  unfold B6412DirectRaw.Predicate4 at z2
+  unfold B6412DirectRaw.Predicate5 at z3
+  unfold P107 at z4
+  unfold P701 at z5
+  unfold P807 at z6
+  unfold alphaNonzeroCrossJoint6412.Predicate26 at z7
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7]
+
+private theorem cert_7_2 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_3 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_4 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_5 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_6 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_7 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_8 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_9 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P807 x) (z19 : alphaNonzeroCrossJoint6412.Predicate27 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P807 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate27 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_7_10 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P107 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P107 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_11 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P107 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P107 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_12 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_13 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_14 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_15 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_16 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_17 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P807 x) (z19 : alphaNonzeroCrossJoint6412.Predicate28 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P807 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate28 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_7_18 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_19 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_20 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_21 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_22 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_23 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_24 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_25 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P807 x) (z19 : alphaNonzeroCrossJoint6412.Predicate29 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P807 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate29 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_7_26 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate1 x) (z2 : B6412DirectRaw.Predicate10 x) (z3 : B6412DirectRaw.Predicate11 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate20 x) (z11 : B6412DirectRaw.Predicate21 x) (z12 : B6412DirectRaw.Predicate3 x) (z13 : B6412DirectRaw.Predicate4 x) (z14 : B6412DirectRaw.Predicate5 x) (z15 : B6412DirectRaw.Predicate6 x) (z16 : B6412DirectRaw.Predicate8 x) (z17 : P701 x) (z18 : P807 x) (z19 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate1 at z1
+  unfold B6412DirectRaw.Predicate10 at z2
+  unfold B6412DirectRaw.Predicate11 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate20 at z10
+  unfold B6412DirectRaw.Predicate21 at z11
+  unfold B6412DirectRaw.Predicate3 at z12
+  unfold B6412DirectRaw.Predicate4 at z13
+  unfold B6412DirectRaw.Predicate5 at z14
+  unfold B6412DirectRaw.Predicate6 at z15
+  unfold B6412DirectRaw.Predicate8 at z16
+  unfold P701 at z17
+  unfold P807 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
+private theorem cert_7_27 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_28 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate20 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : B6412DirectRaw.Predicate9 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate20 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold B6412DirectRaw.Predicate9 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_29 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate21 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate21 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_30 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate14 x) (z5 : B6412DirectRaw.Predicate15 x) (z6 : B6412DirectRaw.Predicate17 x) (z7 : B6412DirectRaw.Predicate18 x) (z8 : B6412DirectRaw.Predicate2 x) (z9 : B6412DirectRaw.Predicate22 x) (z10 : B6412DirectRaw.Predicate26 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : P701 x) (z17 : P807 x) (z18 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate14 at z4
+  unfold B6412DirectRaw.Predicate15 at z5
+  unfold B6412DirectRaw.Predicate17 at z6
+  unfold B6412DirectRaw.Predicate18 at z7
+  unfold B6412DirectRaw.Predicate2 at z8
+  unfold B6412DirectRaw.Predicate22 at z9
+  unfold B6412DirectRaw.Predicate26 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold P701 at z16
+  unfold P807 at z17
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z18
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18]
+
+private theorem cert_7_31 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate23 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate23 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_32 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate11 x) (z2 : B6412DirectRaw.Predicate12 x) (z3 : B6412DirectRaw.Predicate13 x) (z4 : B6412DirectRaw.Predicate16 x) (z5 : B6412DirectRaw.Predicate17 x) (z6 : B6412DirectRaw.Predicate18 x) (z7 : B6412DirectRaw.Predicate2 x) (z8 : B6412DirectRaw.Predicate24 x) (z9 : B6412DirectRaw.Predicate25 x) (z10 : B6412DirectRaw.Predicate28 x) (z11 : B6412DirectRaw.Predicate4 x) (z12 : B6412DirectRaw.Predicate5 x) (z13 : B6412DirectRaw.Predicate6 x) (z14 : B6412DirectRaw.Predicate8 x) (z15 : P701 x) (z16 : P807 x) (z17 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate11 at z1
+  unfold B6412DirectRaw.Predicate12 at z2
+  unfold B6412DirectRaw.Predicate13 at z3
+  unfold B6412DirectRaw.Predicate16 at z4
+  unfold B6412DirectRaw.Predicate17 at z5
+  unfold B6412DirectRaw.Predicate18 at z6
+  unfold B6412DirectRaw.Predicate2 at z7
+  unfold B6412DirectRaw.Predicate24 at z8
+  unfold B6412DirectRaw.Predicate25 at z9
+  unfold B6412DirectRaw.Predicate28 at z10
+  unfold B6412DirectRaw.Predicate4 at z11
+  unfold B6412DirectRaw.Predicate5 at z12
+  unfold B6412DirectRaw.Predicate6 at z13
+  unfold B6412DirectRaw.Predicate8 at z14
+  unfold P701 at z15
+  unfold P807 at z16
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z17
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17]
+
+private theorem cert_7_33 (x : ℕ→ℚ) (z0 : B6412DirectRaw.Predicate0 x) (z1 : B6412DirectRaw.Predicate10 x) (z2 : B6412DirectRaw.Predicate11 x) (z3 : B6412DirectRaw.Predicate12 x) (z4 : B6412DirectRaw.Predicate13 x) (z5 : B6412DirectRaw.Predicate14 x) (z6 : B6412DirectRaw.Predicate15 x) (z7 : B6412DirectRaw.Predicate17 x) (z8 : B6412DirectRaw.Predicate18 x) (z9 : B6412DirectRaw.Predicate2 x) (z10 : B6412DirectRaw.Predicate27 x) (z11 : B6412DirectRaw.Predicate28 x) (z12 : B6412DirectRaw.Predicate4 x) (z13 : B6412DirectRaw.Predicate5 x) (z14 : B6412DirectRaw.Predicate6 x) (z15 : B6412DirectRaw.Predicate8 x) (z16 : B6412DirectRaw.Predicate9 x) (z17 : P701 x) (z18 : P807 x) (z19 : alphaNonzeroCrossJoint6412.Predicate30 x) : False := by
+  unfold B6412DirectRaw.Predicate0 at z0
+  unfold B6412DirectRaw.Predicate10 at z1
+  unfold B6412DirectRaw.Predicate11 at z2
+  unfold B6412DirectRaw.Predicate12 at z3
+  unfold B6412DirectRaw.Predicate13 at z4
+  unfold B6412DirectRaw.Predicate14 at z5
+  unfold B6412DirectRaw.Predicate15 at z6
+  unfold B6412DirectRaw.Predicate17 at z7
+  unfold B6412DirectRaw.Predicate18 at z8
+  unfold B6412DirectRaw.Predicate2 at z9
+  unfold B6412DirectRaw.Predicate27 at z10
+  unfold B6412DirectRaw.Predicate28 at z11
+  unfold B6412DirectRaw.Predicate4 at z12
+  unfold B6412DirectRaw.Predicate5 at z13
+  unfold B6412DirectRaw.Predicate6 at z14
+  unfold B6412DirectRaw.Predicate8 at z15
+  unfold B6412DirectRaw.Predicate9 at z16
+  unfold P701 at z17
+  unfold P807 at z18
+  unfold alphaNonzeroCrossJoint6412.Predicate30 at z19
+  linarith only [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19]
+
 theorem close_7 (x : ℕ→ℚ) (src : B6412DirectRaw.NativeRows x)
     (p0 : alphaNonzeroCrossJoint6412.PriceFailure x)
     (p1 : B6412DirectRaw.CompanionUpper x) (p2 : B6412DirectRaw.FourthUpper x)
     (p3 : B6412DirectRaw.PolarUpper x) (p4 : B6412DirectRaw.SecondPlaneUpper x)
     (a102 : P102 x) (a107 : P107 x) (a701 : P701 x) : ¬P807 x := by
   intro hsh
-  rcases p0 with c0|c0|c0|c0|c0|c0 <;> rcases p1 with c1|c1 <;> rcases p2 with c2|c2|c2 <;> rcases p3 with c3|c3 <;> rcases p4 with c4|c4
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh c0
-  · exact cut_7_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_2 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_3 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_4 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_5 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_5 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_8 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_7_8 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_7_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_9 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_9 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_6 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_7 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_10 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_11 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_12 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_13 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_13 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_16 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_7_16 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_7_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_17 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_17 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_14 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_15 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_18 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_19 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_20 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_21 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_21 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_24 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_7_24 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_7_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_25 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_25 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_22 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_23 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_26 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_27 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_28 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_29 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_29 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_32 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_7_32 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2 c3
-  · exact cut_7_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_33 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_33 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row9 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 a701 hsh c0 c1 c2
-  · exact cut_7_30 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
-  · exact cut_7_31 x src.row0 src.row2 src.row4 src.row5 src.row6 src.row8 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 a701 hsh c0 c1 c3 c4
+  rcases p0 with v0|v0|v0|v0|v0|v0
+  · exact cert_7_0 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh v0
+  · exact cert_7_1 x src.row0 src.row2 src.row4 src.row5 a107 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_7_2 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_3 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_4 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_7_5 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_7_6 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_7_7 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_7_8 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_9 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_7_10 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a107 a701 hsh v0
+      · exact cert_7_11 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a107 a701 hsh v0
+      · exact cert_7_12 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_7_13 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_7_14 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_7_15 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_7_16 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_17 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_7_18 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_19 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_20 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_7_21 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_7_22 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_7_23 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_7_24 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_25 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+  · rcases p1 with v1|v1
+    · rcases p2 with v2|v2|v2
+      · exact cert_7_26 x src.row0 src.row1 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row3 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_27 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_28 x src.row0 src.row10 src.row11 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v1 v2 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+    · rcases p2 with v2|v2|v2
+      · exact cert_7_29 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · rcases p3 with v3|v3
+        · exact cert_7_30 x src.row0 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v3 v2 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+        · rcases p4 with v4|v4
+          · exact cert_7_31 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+          · exact cert_7_32 x src.row0 src.row11 src.row12 src.row13 src.row16 src.row17 src.row18 src.row2 v4 v3 v1 src.row4 src.row5 src.row6 src.row8 a701 hsh v0
+      · exact cert_7_33 x src.row0 src.row10 src.row11 src.row12 src.row13 src.row14 src.row15 src.row17 src.row18 src.row2 v2 v1 src.row4 src.row5 src.row6 src.row8 src.row9 a701 hsh v0
+
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.jointCrossPass6412

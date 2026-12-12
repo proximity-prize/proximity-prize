@@ -36,9 +36,9 @@ def Surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   let H := mixed q f.F
   let T := 2202317541*q
   (∑ i,Fintype.card (Seeds (primaryDepth f i) 1801 q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 21955 1801 204 62150 (T+1801*H))+
-    Fintype.card (TotalSlots wY (weight f-f.WF) 1800 q (T-H) 62145) <
-    Fintype.card (TotalSlots wY (weight f) 1801 q T 62150)+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 21955 1801 204 62197 (T+1801*H))+
+    Fintype.card (TotalSlots wY (weight f-f.WF) 1800 q (T-H) 62192) <
+    Fintype.card (TotalSlots wY (weight f) 1801 q T 62197)+
     ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 1800 q (T-H))
 
 end ProximityPrize.SubmissionBinaryLower.B6412FlatH16Total

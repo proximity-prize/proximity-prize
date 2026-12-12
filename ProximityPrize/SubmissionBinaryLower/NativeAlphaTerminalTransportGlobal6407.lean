@@ -48,13 +48,13 @@ theorem TerminalComparisonRows.transport_loss_degree_contradiction {x : ℕ→�
     (creditF : (bonusF:ℚ)≤-13*x 6+14*x 5+16*x 4)
     (creditG : (bonusG:ℚ)≤-33*x 6+45*x 5+42*x 4)
     (creditH : (bonusH:ℚ)≤-17*x 6+26*x 5+28*x 4)
-    (creditI : (bonusI:ℚ)≤-24*x 6+15*x 5+23*x 4)
+    (creditI : (bonusI:ℚ)≤-34*x 6+30*x 5+46*x 4)
     (lossG : 34*(g-rDeg)≤10*detDeg+90*d+29*y+2*bonusG)
     (lossH : 22*(g-rDeg)≤6*detDeg+60*d+19*y+2*bonusH)
     (lossF : 6*(g-rDeg)≤2*detDeg+15*d+4*y+bonusF)
     (lossD : 56*cost≤96*d+15*y+2*bonusD)
     (lossE : 22*(g-rDeg)≤6*detDeg+60*d+15*y+2*bonusE)
-    (lossI : 18*(g-rDeg)≤4*detDeg+52*d+19*y+2*bonusI) : False := by
+    (lossI : 36*(g-rDeg)≤8*detDeg+104*d+35*y+2*bonusI) : False := by
   refine rows.exclude_transport_loss ?_ ?_ ?_ ?_ ?_ ?_
   · unfold terminalTransportLoss.Predicate17
     have h := Int.cast_le (R:=ℚ).mpr lossD
@@ -204,8 +204,8 @@ private theorem terminal_loss_I_degree_bound {F : Type*} [Field F] [IsAlgClosed 
     (hdet : terminalSupport det⊆sites) (hd : terminalSupport d⊆sites) (hy : terminalSupport y⊆sites)
     (w bonus : F→ℤ) (b : ℤ)
     (sum : (∑ z∈sites,bonus z)≤b) (mass : 2*(∑ x∈sites,w x)≤spatialDegree y)
-    (point : ∀ x∈sites, 9*(ord x g-ord x rV)≤2*ord x det+26*ord x d+8*ord x y+3*w x+bonus x) :
-    18*(spatialDegree g-spatialDegree rV)≤4*spatialDegree det+52*spatialDegree d+19*spatialDegree y+2*b := by
+    (point : ∀ x∈sites, 18*(ord x g-ord x rV)≤4*ord x det+52*ord x d+16*ord x y+3*w x+bonus x) :
+    36*(spatialDegree g-spatialDegree rV)≤8*spatialDegree det+104*spatialDegree d+35*spatialDegree y+2*b := by
   have h := Finset.sum_le_sum point
   simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
     terminal_sum_degree g sites hg,terminal_sum_degree rV sites hr,
@@ -240,9 +240,9 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
         3*ord z (ext (nativeDeterminantValue p q r))+30*ord z (ext (A.terminalD B))+
         8*ord z (ext (A.terminalY B))+3*((2^j:ℕ):ℤ)*(m-m%2)+terminalLossHBonus6412 D z)
     (localRowI : ∀ z : L, let m := ord z (ext (planeMap J));
-      9*(ord z (ext (planeMap (A.secondG B)))-ord z (ext R))≤
-        2*ord z (ext (nativeDeterminantValue p q r))+26*ord z (ext (A.terminalD B))+
-        8*ord z (ext (A.terminalY B))+3*((2^j:ℕ):ℤ)*(m-m%2)+terminalLossIBonus6413 D z) : False := by
+      18*(ord z (ext (planeMap (A.secondG B)))-ord z (ext R))≤
+        4*ord z (ext (nativeDeterminantValue p q r))+52*ord z (ext (A.terminalD B))+
+        16*ord z (ext (A.terminalY B))+3*((2^j:ℕ):ℤ)*(m-m%2)+terminalLossIBonus6413 D z) : False := by
   let d := ext (A.terminalD B)
   let c := ext (terminalCost s p q r)
   let yV := ext (A.terminalY B)
@@ -269,7 +269,7 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
   let bF : ℤ := -13*(D.n3:ℤ)+14*D.n1+16*D.n0
   let bG : ℤ := -33*(D.n3:ℤ)+45*D.n1+42*D.n0
   let bH : ℤ := -17*(D.n3:ℤ)+26*D.n1+28*D.n0
-  let bI : ℤ := -24*(D.n3:ℤ)+15*D.n1+23*D.n0
+  let bI : ℤ := -34*(D.n3:ℤ)+30*D.n1+46*D.n0
   have sumD : (∑ x∈sites,terminalLossDBonus6410 D x)≤bD :=
     (terminalLossDBonus6410_sum D cap sites thh oh zh).le
   have sumE : (∑ x∈sites,terminalLossEBonus6410 D x)≤bE :=
@@ -337,7 +337,7 @@ theorem native_terminal_transport_loss_excluded (data : A.TerminalData B r)
     unfold bH
     push_cast
     exact le_rfl
-  · change (bI:ℚ)≤-24*(D.n3:ℚ)+15*D.n1+23*D.n0
+  · change (bI:ℚ)≤-34*(D.n3:ℚ)+30*D.n1+46*D.n0
     unfold bI
     push_cast
     exact le_rfl

@@ -108,22 +108,22 @@ private theorem model_equation_cleared {u₀ u₁ : I→K} {q : ℕ}
 /-- Native P64 interpolation and cleared capture for the total-degree ticket. -/
 theorem capturing_equation_cleared {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q) (surplus : Surplus f) :
-    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤52923 ∧
-      E.card≤2097152*(106*q) ∧ (∀ j a,((Q.coeff j).coeff a).natDegree≤860360612*q) ∧
-      weightedSupportDegree Q wY+2*236*(regular f).card≤weight f+3402*(f.WF-(wY-1)) ∧
-      (∀ i,resultantOrder (primaryDepth f i) (f.k i) 3402≤
+    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤51940 ∧
+      E.card≤2097152*(106*q) ∧ (∀ j a,((Q.coeff j).coeff a).natDegree≤895335384*q) ∧
+      weightedSupportDegree Q wY+2*236*(regular f).card≤weight f+3164*(f.WF-(wY-1)) ∧
+      (∀ i,resultantOrder (primaryDepth f i) (f.k i) 3164≤
         lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*236 else 0)) ∧
       ∀ (z : K) (P : K[X]) (Az : Finset I),z∉E →
         P.natDegree≤wY → evalContact (evalZContact f.F z) P=0 →
         (∀ i,i∈Az ↔ P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
         A≤Az.card → three f⊆Az → BCHKSSubstitutionVanish.triEval Q z P=0 := by
   let H := mixed q f.F
-  let T := 860000000*q
+  let T := 895000000*q
   have ht : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
-  obtain ⟨Q,E,n,d,loss,sc,wt,ordQ,cap⟩ := model_equation_cleared f 3402 39315 T H (by decide) ht le_rfl surplus
+  obtain ⟨Q,E,n,d,loss,sc,wt,ordQ,cap⟩ := model_equation_cleared f 3164 39284 T H (by decide) ht le_rfl surplus
   refine ⟨Q,E,n,d,loss.trans (Nat.mul_le_mul_left _ height),?_,wt,ordQ,cap⟩
   intro j a
-  have h1 := (sc j a).trans (Nat.add_le_add_left (Nat.mul_le_mul_left 3402 height) T)
+  have h1 := (sc j a).trans (Nat.add_le_add_left (Nat.mul_le_mul_left 3164 height) T)
   exact h1.trans (by dsimp [T]; rcases hq with rfl|rfl <;> omega)
 
 end ProximityPrize.SubmissionBinaryLower.B6412JointH16Total
@@ -159,21 +159,21 @@ private abbrev witnessNative := H16JointPrice6412.price
 private abbrev price_native := @H16JointPrice6412.priced
 
 private theorem order_at (k r t l : ℕ) (hk : k≤3)
-    (eq : resultantOrder (13606+r+t) k 3402≤l+2*r) :
-    (2*13606:ℤ)+2*t+3402*(2*(k:ℤ)-1)≤l := by
+    (eq : resultantOrder (13606+r+t) k 3164≤l+2*r) :
+    (2*13606:ℤ)+2*t+3164*(2*(k:ℤ)-1)≤l := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
 private theorem cleaned_weight_aux (d r t wf wfCap wpCap cA : ℕ) (hc : 1≤cA)
-    (hi : wf≤wfCap) (ht : t≤18550)
-    (wt : d+2*236*r≤2*(cA+236*r+4600*t)-1+3402*wf)
-    (room : 2*(cA+4600*18550)-1+3402*wfCap≤wpCap) : d≤wpCap := by
+    (hi : wf≤wfCap) (ht : t≤19846)
+    (wt : d+2*236*r≤2*(cA+236*r+4600*t)-1+3164*wf)
+    (room : 2*(cA+4600*19846)-1+3164*wfCap≤wpCap) : d≤wpCap := by
   omega
 
 theorem cleaned_weight {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
     {WFcap WPcap : ℕ}
-    (hi : f.WF≤WFcap) (n3 : (three f).card≤18550)
-    (wt : weightedSupportDegree Q wY+2*236*(regular f).card≤weight f+3402*(f.WF-(wY-1)))
-    (room : 2*(13606*A+4600*18550)-1+3402*(WFcap-(wY-1))≤WPcap) :
+    (hi : f.WF≤WFcap) (n3 : (three f).card≤19846)
+    (wt : weightedSupportDegree Q wY+2*236*(regular f).card≤weight f+3164*(f.WF-(wY-1)))
+    (room : 2*(13606*A+4600*19846)-1+3164*(WFcap-(wY-1))≤WPcap) :
     weightedSupportDegree Q wY≤WPcap :=
   cleaned_weight_aux (weightedSupportDegree Q wY) (regular f).card (three f).card
     (f.WF-(wY-1)) (WFcap-(wY-1)) WPcap (13606*A) (by norm_num [A])
@@ -200,16 +200,16 @@ private theorem charge_gap (wf : ℕ) (k : I → ℕ) (Az : Finset I) :
 theorem cleaned_deficit {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
     {Az : Finset I} {gapMax : ℕ}
     (kcap : ∀ i,f.k i≤3) (forced : three f⊆Az)
-    (wt : weightedSupportDegree Q wY+2*236*(regular f).card≤weight f+3402*(f.WF-(wY-1)))
-    (ordQ : ∀ i,resultantOrder (primaryDepth f i) (f.k i) 3402≤
+    (wt : weightedSupportDegree Q wY+2*236*(regular f).card≤weight f+3164*(f.WF-(wY-1)))
+    (ordQ : ∀ i,resultantOrder (primaryDepth f i) (f.k i) 3164≤
       lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*236 else 0))
     (gap : G_val f.WF f.k Az≤(gapMax:ℤ)) :
     (weightedSupportDegree Q wY:ℤ)-
       (∑ i∈Az,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-      2*(13606:ℤ)*((Az.card:ℤ)-A)≤(3402*gapMax:ℕ) := by
+      2*(13606:ℤ)*((Az.card:ℤ)-A)≤(3164*gapMax:ℕ) := by
   classical
   have site (i : I) :
-      (2*13606:ℤ)+(if i∈three f then (2*4600:ℤ) else 0)+3402*(2*(f.k i:ℤ)-1)≤
+      (2*13606:ℤ)+(if i∈three f then (2*4600:ℤ) else 0)+3164*(2*(f.k i:ℤ)-1)≤
         lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) := by
     have h := order_at (f.k i) (if i∈regular f then 236 else 0)
       (if i∈three f then 4600 else 0) (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
@@ -231,7 +231,7 @@ theorem cleaned_deficit {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q
     rw [min_eq_left (kcap i)]
   rw [chEq] at cg
   have wI : (weightedSupportDegree Q wY:ℤ)+2*236*(regular f).card≤
-      2*(13606*A+236*(regular f).card+4600*(three f).card)-1+3402*((f.WF:ℤ)-(wY-1:ℕ)) := by
+      2*(13606*A+236*(regular f).card+4600*(three f).card)-1+3164*((f.WF:ℤ)-(wY-1:ℕ)) := by
     have h := Int.ofNat_le.mpr wt
     unfold weight at h
     have hA : 1≤A := by decide
@@ -247,16 +247,16 @@ theorem cleaned_deficit {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q
 retained-label family using P64 cleared line-order pricing. -/
 theorem payment_of_surplus_with_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (kcap : ∀ i,f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤18550)
+    (kcap : ∀ i,f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤19846)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<31000)
-    (capBudget : ℕ) (room : 2097152*(106*q)+5299500000000000000*q≤capBudget)
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<32000)
+    (capBudget : ℕ) (room : 2097152*(106*q)+5299400000000000000*q≤capBudget)
     (surplus : Surplus f) : FamilyPayment u₀ u₁ q S P Az capBudget := by
   classical
   obtain ⟨Q,E,proper,qcap,exc,upper,wt,ordQ,cap⟩ := capturing_equation_cleared hq f height surplus
-  let cost := 5299500000000000000*q
-  have qw : weightedSupportDegree Q wY≤55774716175 := cleaned_weight hi n3 wt (by norm_num [A, wY])
+  let cost := 5299400000000000000*q
+  have qw : weightedSupportDegree Q wY≤54715374507 := cleaned_weight hi n3 wt (by norm_num [A, wY])
   have forced (z : K) (hz : z∈S) : three f⊆Az z := by
     obtain ⟨d⟩ := native z hz
     intro i hi'
@@ -279,12 +279,12 @@ theorem payment_of_surplus_with_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
   have deficit (z : K) (hz : z∈S\E) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(13606:ℤ)*((Az z).card-(A:ℤ))≤105458598 := by
+        2*(13606:ℤ)*((Az z).card-(A:ℤ))≤101244836 := by
     have hzS := (Finset.mem_sdiff.mp hz).1
-    have hg : G_val f.WF f.k (Az z)≤(30999:ℕ) := by have := gap z hzS; omega
+    have hg : G_val f.WF f.k (Az z)≤(31999:ℕ) := by have := gap z hzS; omega
     exact cleaned_deficit kcap (forced z hzS) wt ordQ hg
   have ticket : SliceTicket u₀ u₁ q (S\E) P Az cost :=
-    SliceTicket.lineOrder Q 13606 52923 (860360612*q) 55774716175 105458598 (witnessNative q)
+    SliceTicket.lineOrder Q 13606 51940 (895335384*q) 54715374507 101244836 (witnessNative q)
       (price_native q hq) proper qcap upper qw roots deficit
   refine ⟨E,1,fun _ => S\E,fun _ => cost,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
   · intro z hz
@@ -297,10 +297,10 @@ theorem payment_of_surplus_with_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
 
 theorem joint_family_or_failed {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤18550)
+    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤19846)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<31000) :
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<32000) :
     FamilyPayment u₀ u₁ q S P Az (5299500000500000000*q) ∨ Failed f := by
   classical
   by_cases fail : Failed f

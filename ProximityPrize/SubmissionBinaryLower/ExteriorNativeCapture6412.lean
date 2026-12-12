@@ -27,7 +27,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
 noncomputable def spatialCap12 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
-  2*(p.base*1481787+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
+  2*(p.base*1481707+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
 
 
 def NativeExteriorSurplus641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) (rho : K[X]) : Prop :=

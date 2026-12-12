@@ -13,7 +13,7 @@ structure TableCommon (x : Fin 21→ℚ) : Prop where
   h13 : (((0 : ℚ) + ((-(1 : ℚ)) * (x (0 : Fin 21))) + ((1 : ℚ) * (x (5 : Fin 21)))) ≤ (0 : ℚ))
   h14 : (((0 : ℚ) + ((-(1 : ℚ)) * (x (1 : Fin 21))) + ((1 : ℚ) * (x (6 : Fin 21)))) ≤ (0 : ℚ))
   h17 : (((0 : ℚ) + ((-(1048576 : ℚ)) * (x (10 : Fin 21))) + ((8388608 : ℚ) * (x (11 : Fin 21))) + ((1048576 : ℚ) * (x (17 : Fin 21))) + ((-(4194304 : ℚ)) * (x (20 : Fin 21)))) ≤ (-(10485745 : ℚ)))
-  h18 : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1481787 : ℚ)))
+  h18 : (((0 : ℚ) + ((-(2097152 : ℚ)) * (x (5 : Fin 21))) + ((-(2097152 : ℚ)) * (x (6 : Fin 21))) + ((-(2097152 : ℚ)) * (x (7 : Fin 21))) + ((-(2097152 : ℚ)) * (x (8 : Fin 21)))) ≤ (-(1481707 : ℚ)))
   h19 : (((0 : ℚ) + ((1 : ℚ) * (x (2 : Fin 21))) + ((3 : ℚ) * (x (3 : Fin 21))) + ((2 : ℚ) * (x (4 : Fin 21))) + ((-(1 : ℚ)) * (x (11 : Fin 21))) + ((1 : ℚ) * (x (14 : Fin 21))) + ((1 : ℚ) * (x (15 : Fin 21))) + ((1 : ℚ) * (x (16 : Fin 21)))) ≤ (0 : ℚ))
   h20 : (((0 : ℚ) + ((1048576 : ℚ) * (x (10 : Fin 21))) + ((-(524288 : ℚ)) * (x (20 : Fin 21)))) ≤ (-(2621425 : ℚ)))
 private def projection12 : SparseRow := ⟨[(0,-8388608), (1,-8388608), (2,-8388608), (3,-8388608)], -1, 1⟩
@@ -60,10 +60,10 @@ private theorem row17 {D : KerD45Data} {s : KerD45Syzygy D} (w : Witness D s)
   norm_num [projection17, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
-private def projection18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1481787, 2097152⟩
+private def projection18 : SparseRow := ⟨[(5,-8388608), (6,-8388608), (7,-8388608), (8,-8388608)], -1481707, 2097152⟩
 
 private theorem row18 {D : KerD45Data} {s : KerD45Syzygy D} (w : Witness D s)
-    (rem : Remaining w) : (((0 : ℚ) + ((-(2097152 : ℚ)) * (w.point (5 : Fin 21))) + ((-(2097152 : ℚ)) * (w.point (6 : Fin 21))) + ((-(2097152 : ℚ)) * (w.point (7 : Fin 21))) + ((-(2097152 : ℚ)) * (w.point (8 : Fin 21)))) ≤ (-(1481787 : ℚ))) := by
+    (rem : Remaining w) : (((0 : ℚ) + ((-(2097152 : ℚ)) * (w.point (5 : Fin 21))) + ((-(2097152 : ℚ)) * (w.point (6 : Fin 21))) + ((-(2097152 : ℚ)) * (w.point (7 : Fin 21))) + ((-(2097152 : ℚ)) * (w.point (8 : Fin 21)))) ≤ (-(1481707 : ℚ))) := by
   have check : checkPick (rows w.rGt w.r4g4 w.bCase) projection18 (0,4) = true := by
     rcases rem with ⟨ha,hb,hc⟩ | ⟨ha,hb,hc⟩ | ⟨ha,hb,hc⟩ | ⟨ha,hb,hc⟩ | ⟨ha,hb,hc⟩ <;>
       rw [ha,hb,hc] <;> decide +kernel
