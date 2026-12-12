@@ -56,8 +56,8 @@ def CorrectedCoverageAfterLevelZero : Prop :=
             ∀ p Q r : K[X], Q≠0 → p^2=(d.D.gj 2*d.D.gj 0).derivative →
             Q^2=(d.D.gj 2*d.D.gj 1).derivative → r^2=(d.D.gj 1*d.D.gj 0).derivative →
             ∀ data : NativeFlatBetaData s p Q r, (data.d*data.e).derivative=0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤49385 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤142305 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤52109 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤150005 →
             ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
@@ -107,12 +107,12 @@ theorem coverage_after_level_zero (core : CorrectedCoverageAfterLevelZero) :
     by_cases diff : (data.d*data.e).derivative=0
     · exact h.2 p0 bn p Q r qn p2 q2 r2 data diff (by omega) (by omega) affineFail
     · have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
-      have hi : f.WF ≤ 5542191 := d.weight ▸ low.degreeHi
-      have n3 : (B6407MixedTotal.three f).card ≤ 23717 := by
-        change B6407GateOrdinary.count f.k 3 ≤ 23717
+      have hi : f.WF ≤ 5544499 := d.weight ▸ low.degreeHi
+      have n3 : (B6407MixedTotal.three f).card ≤ 25000 := by
+        change B6407GateOrdinary.count f.k 3 ≤ 25000
         rw [← (B6407GateOrdinary.same_counts d cap).2.2.2]
         omega
-      have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 142305 := by
+      have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 150005 := by
         have ff := congrArg Finset.card (native_representative_marker_sites d).1
         change (nativeFiniteOneSites d.D).card = (B6407BetaMarked.finiteOnes f true).card at ff
         omega

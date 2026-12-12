@@ -78,9 +78,9 @@ def NativeRepresentativePricing6410 : Prop :=
 
 def RemainingLabels6410 : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
-    5242874≤f.WF → f.WF≤5542191 → wYZ q f.F≤1902 → B6402MixedDegree.mixed q f.F<40*q →
+    5242874≤f.WF → f.WF≤5544499 → wYZ q f.F≤1902 → B6402MixedDegree.mixed q f.F<40*q →
     B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f →
-    ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<71153 →
+    ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<75003 →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
       (∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) →
@@ -107,7 +107,7 @@ theorem pricing_of_jet_stabilized_6410 (core : JetStabilizedPricing) :
     apply ((D z hz).fullFits i).mp
     rwa [(D z hz).fitSet]
   obtain ⟨EE,escapeLoss,avoids⟩ := remove_escapes_of_low_gap hq f window.seed window.upper S P Az D geometry.determinant gap pd agree bad
-  have WFhi : f.WF≤5542191 := rep.weight ▸ low.degreeHi
+  have WFhi : f.WF≤5544499 := rep.weight ▸ low.degreeHi
   have hht106 : B6402MixedDegree.mixed q f.F < 106 * q := window.height.trans_le (by omega)
   obtain ⟨den,ED,red,denLoss,stays⟩ := stable_denominator_small f WFhi hht106
   obtain ⟨EJ,jetLoss,cleanJet⟩ := stable_lower_jets f hht106.le
@@ -141,7 +141,7 @@ theorem pricing_of_jet_stabilized_6410 (core : JetStabilizedPricing) :
         (avoids z zS (fun he => (Finset.mem_sdiff.mp h).2 (Finset.mem_union_left _ he)))
       have cap (i : I) : f.k i≤3 := r.orders ▸ rLow.orderCap i
       have cs := B6407GateOrdinary.same_counts r cap
-      have ft₄ : 7*r.D.W_F+2097152+8<8*(r.D.n2+r.D.n3)+23*wY := by
+      have ft₄ : 7*r.D.W_F+2097152+8<8*(r.D.n2+2*r.D.n3)+23*wY := by
         rw [r.weight,cs.2.2.1,cs.2.2.2]
         exact geometry.fourth
       obtain ⟨R,T,normal⟩ := B6407NativePlace.native_fourth_normal_form_of_profile s ft₄

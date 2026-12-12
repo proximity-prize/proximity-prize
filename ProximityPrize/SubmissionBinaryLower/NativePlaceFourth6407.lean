@@ -173,7 +173,7 @@ private theorem card_highPlaneSites {D : KerD45Data} (S : KerD45Syzygy D) :
 
 /-- The native raw-coordinate degree bound pays for the missing off-plane sites. -/
 theorem native_hasse_budget_of_profile {D : KerD45Data} (S : KerD45Syzygy D)
-    (gate : 7*D.W_F + 2097152 + 8 < 8*(D.n2 + D.n3) + 23*wY) :
+    (gate : 7*D.W_F + 2097152 + 8 < 8*(D.n2+2*D.n3) + 23*wY) :
     2*(D.gj 2).natDegree +
       (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree < 4*(highPlaneSites S).card := by
   classical
@@ -191,7 +191,7 @@ theorem native_hasse_budget_of_profile {D : KerD45Data} (S : KerD45Syzygy D)
     rw [← max_add_add_right]
     exact max_le (dδ.trans (Nat.le_succ _)) redis
   have eq := S.Q2_U_bound
-  have qlo : 4*(D.n2 + D.n3) ≤ S.Q2.natDegree + 2*(highPlaneSites S).card := by
+  have qlo : 4*(D.n2 + 2*D.n3) ≤ S.Q2.natDegree + 2*(highPlaneSites S).card := by
     rw [card_highPlaneSites S]
     omega
   have a := D.natDegree_gj_le 2
@@ -214,7 +214,7 @@ theorem native_hasse_budget_of_profile {D : KerD45Data} (S : KerD45Syzygy D)
   omega
 
 theorem native_fourth_normal_form_of_profile {D : KerD45Data} (S : KerD45Syzygy D)
-    (gate : 7*D.W_F + 2097152 + 8 < 8*(D.n2 + D.n3) + 23*wY) :
+    (gate : 7*D.W_F + 2097152 + 8 < 8*(D.n2+2*D.n3) + 23*wY) :
     ∃ R T : E, (D.f1.map planeMap).eval (planeValue S) / planeMap (D.gj 2) =
       (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4 :=
   native_fourth_normal_form_of_high_sites S (native_hasse_budget_of_profile S gate)

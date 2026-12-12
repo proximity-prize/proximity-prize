@@ -43,7 +43,7 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
   have cross := native_second_cross_zero6412 n low window geometry derivativeGate plane6410 s p0 p q r qn
     p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid
   obtain ⟨c0,c1,c2,c3⟩ := B6407GateOrdinary.same_counts n cap
-  have hasse : 7*n.D.W_F+2097152+8<8*(n.D.n2+n.D.n3)+23*B6401Params.wY := by
+  have hasse : 7*n.D.W_F+2097152+8<8*(n.D.n2+2*n.D.n3)+23*B6401Params.wY := by
     rw [n.weight,c2,c3]
     exact geometry.fourth
   have tax := B6411BandCollar.alpha_cross_zero_denominator A B cross bn hasse
@@ -58,9 +58,9 @@ theorem native_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f 
     push_cast at tax
     omega
   have fp := cross_zero_affine_pass6412 n low window geometry derivativeGate plane6410 s p0
-    p q r qn p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid cross den.natDegree tx low.weightHi hq
-  have n3 : (B6407MixedTotal.three f).card≤23717 := by
-    change B6407GateOrdinary.count f.k 3≤23717
+    p q r qn p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid cross den.natDegree stable tx low.weightHi hq
+  have n3 : (B6407MixedTotal.three f).card≤25000 := by
+    change B6407GateOrdinary.count f.k 3≤25000
     exact c3 ▸ low.n3Cap
   rw [n.weight,c0,c1,c3,←B6407H16Total.exceptional_eq_native n] at fp
   have paid := B6418CrossDirectShear.payment_of_affine_H40 hq f window cap window.weightCap n3

@@ -10,33 +10,33 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 4000000
 
 def PriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
-  ((-21536454218002697059652 : ℚ) + 3897828614895838 * wf + 10733513081111996 * n0 + 5365823801004356 * n1 - 3415371313416986 * n3 + 4708424560 * E ≤ 0) ∨
-  ((-21536422404735589155738 : ℚ) + 3897828177470696 * wf + 10733516270788754 * n0 + 5365827593057234 * n1 - 3415195363687052 * n3 + 9102643680 * E ≤ 0) ∨
-  ((-43072908412075951969270 : ℚ) + 7795657225460734 * wf + 21467026150297830 * n0 + 10731647596046670 * n1 - 6830742623039108 * n3 + 9416849120 * E ≤ 0) ∨
-  ((-43072844785541736161442 : ℚ) + 7795656350610450 * wf + 21467032529651346 * n0 + 10731655180152426 * n1 - 6830390723579240 * n3 + 18205287360 * E ≤ 0)
+  ((-21541067527994279299652 : ℚ) + 3897828614895838 * wf + 10733513081111996 * n0 + 5365823801004356 * n1 - 3415371313416986 * n3 + 4708424560 * E ≤ 0) ∨
+  ((-21541035924691239555738 : ℚ) + 3897828177470696 * wf + 10733516270788754 * n0 + 5365827593057234 * n1 - 3415195363687052 * n3 + 9102643680 * E ≤ 0) ∨
+  ((-43082135032053990529270 : ℚ) + 7795657225460734 * wf + 21467026150297830 * n0 + 10731647596046670 * n1 - 6830742623039108 * n3 + 9416849120 * E ≤ 0) ∨
+  ((-43082071825447911041442 : ℚ) + 7795656350610450 * wf + 21467032529651346 * n0 + 10731655180152426 * n1 - 6830390723579240 * n3 + 18205287360 * E ≤ 0)
 
 def ExtPriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
-  ((137152119 : ℚ) - 560 * (n0 + n1 + E) + 11040 * n3 < 0) ∨
-  ((142394994 : ℚ) - wf - 560 * (n0 + n1 + E) + 11040 * n3 < 0) ∨
-  ((-982422297385808099218762 : ℚ) + 177898585300154348 * wf + 482751154800452556 * n0 + 241367809125138856 * n1 - 192309215935519136 * n3 + 582159056360 * E ≤ 0) ∨
-  ((-982412198537564758411498 : ℚ) + 177898567021214546 * wf + 482752056481741874 * n0 + 241368735608200274 * n1 - 192267887665847912 * n3 + 1533442233680 * E ≤ 0) ∨
-  ((-1964844593772189943235870 : ℚ) + 355797170419329094 * wf + 965502309109797310 * n0 + 482735618004732010 * n1 - 384618431675400568 * n3 + 1164318112720 * E ≤ 0) ∨
-  ((-1964824396075703261621342 : ℚ) + 355797133861449490 * wf + 965504112472375946 * n0 + 482737470970854846 * n1 - 384535775136058120 * n3 + 3066884467360 * E ≤ 0)
+  ((134592119 : ℚ) - 560 * (n0 + n1 + E) + 11040 * n3 < 0) ∨
+  ((139834994 : ℚ) - wf - 560 * (n0 + n1 + E) + 11040 * n3 < 0) ∨
+  ((-982579823699215850898762 : ℚ) + 177898585300154348 * wf + 482751154800452556 * n0 + 241367809125138856 * n1 - 192309215935519136 * n3 + 582159056360 * E ≤ 0) ∨
+  ((-982569771645058403211498 : ℚ) + 177898567021214546 * wf + 482752056481741874 * n0 + 241368735608200274 * n1 - 192267887665847912 * n3 + 1533442233680 * E ≤ 0) ∨
+  ((-1965159646398845193155870 : ℚ) + 355797170419329094 * wf + 965502309109797310 * n0 + 482735618004732010 * n1 - 384618431675400568 * n3 + 1164318112720 * E ≤ 0) ∨
+  ((-1965139542290530297781342 : ℚ) + 355797133861449490 * wf + 965504112472375946 * n0 + 482737470970854846 * n1 - 384535775136058120 * n3 + 3066884467360 * E ≤ 0)
 
 def RTPriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
-  ((-16404676881 : ℚ) + 3000 * wf - 560 * (n0 + n1 + E) + 5040 * n3 < 0) ∨
-  ((-16399434006 : ℚ) + 2999 * wf - 560 * (n0 + n1 + E) + 5040 * n3 < 0) ∨
-  ((-1933149877196090034805762 : ℚ) + 350330105958863348 * wf + 716217760837042556 * n0 + 421934156909851856 * n1 - 542660866752937136 * n3 + 582159056360 * E ≤ 0) ∨
-  ((-1933251158272220651605522 : ℚ) + 350349102482787278 * wf + 716259312323645686 * n0 + 421957678442943486 * n1 - 542684550791748296 * n3 + 911811642560 * E ≤ 0) ∨
-  ((-3866299752357251860838870 : ℚ) + 700660211548950094 * wf + 1432435520920165310 * n0 + 843868313375558010 * n1 - 1085321732934642568 * n3 + 1164318112720 * E ≤ 0) ∨
-  ((-3866502314509513094438390 : ℚ) + 700698204596797954 * wf + 1432518623893371570 * n0 + 843915356441741270 * n1 - 1085369101012264888 * n3 + 1823623285120 * E ≤ 0)
+  ((-16406516881 : ℚ) + 3000 * wf - 560 * (n0 + n1 + E) + 5040 * n3 < 0) ∨
+  ((-16401274006 : ℚ) + 2999 * wf - 560 * (n0 + n1 + E) + 5040 * n3 < 0) ∨
+  ((-1933259298222571856325762 : ℚ) + 350330105958863348 * wf + 716217760837042556 * n0 + 421934156909851856 * n1 - 542660866752937136 * n3 + 582159056360 * E ≤ 0) ∨
+  ((-1933360590953788841925522 : ℚ) + 350349102482787278 * wf + 716259312323645686 * n0 + 421957678442943486 * n1 - 542684550791748296 * n3 + 911811642560 * E ≤ 0) ∨
+  ((-3866518594410100321718870 : ℚ) + 700660211548950094 * wf + 1432435520920165310 * n0 + 843868313375558010 * n1 - 1085321732934642568 * n3 + 1164318112720 * E ≤ 0) ∨
+  ((-3866721179872534292918390 : ℚ) + 700698204596797954 * wf + 1432518623893371570 * n0 + 843915356441741270 * n1 - 1085369101012264888 * n3 + 1823623285120 * E ≤ 0)
 
 private lemma phys_whi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (1048575 : ℚ) * w.point 20 - 4194304 * w.point 3 ≤ 5533652 := by
-  have h1 : (d.D.W_F : ℚ) ≤ 5533652 + 2 * (d.D.n3 : ℚ) := by
-    have h0 : d.D.W_F ≤ 5533652 + 2 * d.D.n3 := low.weightHi.trans (by omega)
+    (1048575 : ℚ) * w.point 20 - 4194304 * w.point 3 ≤ 5535847 := by
+  have h1 : (d.D.W_F : ℚ) ≤ 5535847 + 2 * (d.D.n3 : ℚ) := by
+    have h0 : d.D.W_F ≤ 5535847 + 2 * d.D.n3 := low.weightHi.trans (by omega)
     exact_mod_cast h0
   have hw := w.weight; have hn := w.n3
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn
@@ -45,8 +45,8 @@ private lemma phys_whi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
 private lemma phys_dhi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (1048575 : ℚ) * w.point 20 ≤ 5542191 := by
-  have h1 : (d.D.W_F : ℚ) ≤ 5542191 := by exact_mod_cast low.degreeHi
+    (1048575 : ℚ) * w.point 20 ≤ 5544499 := by
+  have h1 : (d.D.W_F : ℚ) ≤ 5544499 := by exact_mod_cast low.degreeHi
   have hw := w.weight
   simp only [show wY = 1048575 from rfl, Nat.cast_ofNat] at hw
   linarith only [h1, hw]
@@ -80,8 +80,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 71152 := by
-  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 71152 := by exact_mod_cast native_charge d window low
+    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 75002 := by
+  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 75002 := by exact_mod_cast native_charge d window low
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -89,8 +89,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
 private lemma phys_n3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (2097152 : ℚ) * w.point 3 ≤ 23717 := by
-  have h : (d.D.n3 : ℚ) ≤ 23717 := by exact_mod_cast (low.n3Cap.trans (by decide))
+    (2097152 : ℚ) * w.point 3 ≤ 25000 := by
+  have h : (d.D.n3 : ℚ) ≤ 25000 := by exact_mod_cast (low.n3Cap.trans (by decide))
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -1631,11 +1631,87 @@ private theorem r_21_6 (x : Fin 21 → ℚ)
   norm_num [p_21_6, RowSatLe, evalRow, BASE_DEN, N] at sat
   linarith only [sat]
 
+private def mid6419_e0 : SparseRow := ⟨[(0, 8388608), (1, 8388608), (2, 8388608), (3, 8388608)], 8388608, 8388608⟩
+private theorem cert_mid6419_e0 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
+    (1:ℚ)*x 0+(1:ℚ)*x 1+(1:ℚ)*x 2+(1:ℚ)*x 3 = (1:ℚ) := by
+  have h1 := checkPick_sound x _ ub eq mid6419_e0 (1,0) (by decide +kernel)
+  have h2 := checkPick_sound x _ ub eq (signed (-1) mid6419_e0) (2,0) (by decide +kernel)
+  norm_num [mid6419_e0,signed,RowSatLe,evalRow,BASE_DEN,N] at h1 h2
+  linarith only [h1,h2]
+
+private def mid6419_e1 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
+private theorem cert_mid6419_e1 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
+    (1:ℚ)*x 2+(3:ℚ)*x 3+(2:ℚ)*x 4+(1:ℚ)*x 14+(1:ℚ)*x 15+(1:ℚ)*x 16+(-1:ℚ)*x 11 = (0:ℚ) := by
+  have h1 := checkPick_sound x _ ub eq mid6419_e1 (1,1) (by decide +kernel)
+  have h2 := checkPick_sound x _ ub eq (signed (-1) mid6419_e1) (2,1) (by decide +kernel)
+  norm_num [mid6419_e1,signed,RowSatLe,evalRow,BASE_DEN,N] at h1 h2
+  linarith only [h1,h2]
+
+private def mid6419_u13 : SparseRow := ⟨[(1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (17, -8388608)], 120, 8388608⟩
+private theorem cert_mid6419_u13 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
+    (1048576:ℚ)*x 1+(3145728:ℚ)*x 2+(3145728:ℚ)*x 3+(-1048576:ℚ)*x 14+(-3145728:ℚ)*x 15+(-1048576:ℚ)*x 17 ≤ (15:ℚ) := by
+  have h0 := checkPick_sound x _ ub eq mid6419_u13 (0,13) (by decide +kernel)
+  norm_num [mid6419_u13,RowSatLe,evalRow,BASE_DEN,N] at h0
+  linarith only [h0]
+
+private def mid6419_u14 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)], -83885960, 8388608⟩
+private theorem cert_mid6419_u14 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
+    (8388608:ℚ)*x 11+(1048576:ℚ)*x 17+(-1048576:ℚ)*x 10+(-4194304:ℚ)*x 20 ≤ (-10485745:ℚ) := by
+  have h0 := checkPick_sound x _ ub eq mid6419_u14 (0,14) (by decide +kernel)
+  norm_num [mid6419_u14,RowSatLe,evalRow,BASE_DEN,N] at h0
+  linarith only [h0]
+
+private def mid6419_u17 : SparseRow := ⟨[(10, 8388608), (20, -4194304)], -20971400, 8388608⟩
+private theorem cert_mid6419_u17 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
+    (1048576:ℚ)*x 10+(-524288:ℚ)*x 20 ≤ (-2621425:ℚ) := by
+  have h0 := checkPick_sound x _ ub eq mid6419_u17 (0,17) (by decide +kernel)
+  norm_num [mid6419_u17,RowSatLe,evalRow,BASE_DEN,N] at h0
+  linarith only [h0]
+
+private def mid6419_u26 : SparseRow := ⟨[(18, 16777216), (17, -8388608), (1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (16, -8388608)], 120, 8388608⟩
+private theorem cert_mid6419_u26 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
+    (2097152:ℚ)*x 18+(-1048576:ℚ)*x 17+(1048576:ℚ)*x 1+(3145728:ℚ)*x 2+(3145728:ℚ)*x 3+(-1048576:ℚ)*x 14+(-3145728:ℚ)*x 15+(-1048576:ℚ)*x 16 ≤ (15:ℚ) := by
+  have h0 := checkPick_sound x _ ub eq mid6419_u26 (0,26) (by decide +kernel)
+  norm_num [mid6419_u26,RowSatLe,evalRow,BASE_DEN,N] at h0
+  linarith only [h0]
+
+private def mid6419_u29 : SparseRow := ⟨[(0, -50331648), (1, -33554432), (14, -16777216), (15, -50331648), (9, -41943040), (11, -16777216)], -25165704, 8388608⟩
+private theorem cert_mid6419_u29 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
+    (-6291456:ℚ)*x 0+(-4194304:ℚ)*x 1+(-2097152:ℚ)*x 14+(-6291456:ℚ)*x 15+(-5242880:ℚ)*x 9+(-2097152:ℚ)*x 11 ≤ (-3145713:ℚ) := by
+  have h0 := checkPick_sound x _ ub eq mid6419_u29 (0,29) (by decide +kernel)
+  norm_num [mid6419_u29,RowSatLe,evalRow,BASE_DEN,N] at h0
+  linarith only [h0]
+
+private def mid6419_u30 : SparseRow := ⟨[(9, 33554432), (0, -67108864), (1, -25165824), (14, -41943040), (15, -92274688), (16, -67108864), (10, -16777216), (17, -8388608), (2, 25165824), (3, 25165824)], 120, 8388608⟩
+private theorem cert_mid6419_u30 (x : Fin 21 → ℚ)
+    (ub : ∀ r ∈ (rows true true 3).1.toList, RowSatLe x r)
+    (eq : ∀ r ∈ (rows true true 3).2.toList, RowSatEq x r) :
+    (4194304:ℚ)*x 9+(-8388608:ℚ)*x 0+(-3145728:ℚ)*x 1+(-5242880:ℚ)*x 14+(-11534336:ℚ)*x 15+(-8388608:ℚ)*x 16+(-2097152:ℚ)*x 10+(-1048576:ℚ)*x 17+(3145728:ℚ)*x 2+(3145728:ℚ)*x 3 ≤ (15:ℚ) := by
+  have h0 := checkPick_sound x _ ub eq mid6419_u30 (0,30) (by decide +kernel)
+  norm_num [mid6419_u30,RowSatLe,evalRow,BASE_DEN,N] at h0
+  linarith only [h0]
+
 private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
     (ha : w.rGt = true) (hb : w.r4g4 = true) (hc : w.bCase = 3)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤52109)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤150005)
     (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (extFail : ExtPriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (rtFail : RTPriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : False := by
@@ -1643,41 +1719,68 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   have hw := w.weight; have hn0 := w.n0; have hn1 := w.n1; have hn3 := w.n3
   have hE0 : (0 : ℚ) ≤ exceptional d.D := Nat.cast_nonneg _
   simp only [show wY = 1048575 from rfl, show N = 2097152 from rfl, Nat.cast_ofNat] at hw hn0 hn1 hn3
-  rcases rtFail with hRT | hRT | hRT | hRT | hRT | hRT
-  · rcases extFail with hExt | hExt | hExt | hExt | hExt | hExt
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hRT, hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hRT, hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hRT, hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hRT, hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · rcases extFail with hExt | hExt | hExt | hExt | hExt | hExt
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hRT, hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hRT, hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hRT, hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-    · rcases fail with hfail | hfail | hfail | hfail <;>
-        linarith only [hRT, hExt, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · rcases fail with hfail | hfail | hfail | hfail <;>
-      linarith only [hRT, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · rcases fail with hfail | hfail | hfail | hfail <;>
-      linarith only [hRT, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · rcases fail with hfail | hfail | hfail | hfail <;>
-      linarith only [hRT, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
-  · rcases fail with hfail | hfail | hfail | hfail <;>
-      linarith only [hRT, hfail, hw, hn0, hn1, hn3, hE0, r_21_2 w.point ub eq, r_21_3 w.point ub eq, r_21_4 w.point ub eq, r_21_5 w.point ub eq, r_21_6 w.point ub eq, r_21_1 w.point ub eq, r_21_0 w.point ub eq, phys_whi low w, phys_dhi low w, phys_chg d window low w, w.nonnegative 0, w.nonnegative 1, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
+  have finLe := finiteOnes_le d.D
+  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤52109 := by
+    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤52109 := by exact_mod_cast tangent
+    push_cast [Nat.cast_sub finLe] at t
+    exact_mod_cast t
+  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤150005 := by exact_mod_cast alphabet
+  have fit : (finiteOnes d.D:ℚ)≤2097152 * (w.point 14+w.point 16+w.point 18) := by
+    have h : (finiteOnes d.D:ℚ)≤(w.e1:ℚ)+w.erem+s.D1.natDegree := by exact_mod_cast finiteOnes_le_e1_erem_D1 w
+    have h14 := w.fit1; have h16 := w.fitRemainder; have h18 := w.D1
+    simp only [show N = 2097152 from rfl,Nat.cast_ofNat] at h14 h16 h18
+    linarith only [h,h14,h16,h18]
+  have ve0 := cert_mid6419_e0 w.point ub eq
+  have ve1 := cert_mid6419_e1 w.point ub eq
+  have vu13 := cert_mid6419_u13 w.point ub eq
+  have vu14 := cert_mid6419_u14 w.point ub eq
+  have vu17 := cert_mid6419_u17 w.point ub eq
+  have vu26 := cert_mid6419_u26 w.point ub eq
+  have vu29 := cert_mid6419_u29 w.point ub eq
+  have vu30 := cert_mid6419_u30 w.point ub eq
+  rcases extFail with he | he | he | he | he | he
+  · rcases rtFail with hr | hr | hr | hr | hr | hr
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+  · rcases rtFail with hr | hr | hr | hr | hr | hr
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 3, tan, alph, hE0]
+  · rcases rtFail with hr | hr | hr | hr | hr | hr
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 3, w.nonnegative 16, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, alph, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 3, w.nonnegative 16, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, alph, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+  · rcases rtFail with hr | hr | hr | hr | hr | hr
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 3, w.nonnegative 16, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, alph, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 3, w.nonnegative 16, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, alph, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+  · rcases rtFail with hr | hr | hr | hr | hr | hr
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 3, w.nonnegative 16, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, alph, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 3, w.nonnegative 16, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, alph, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+  · rcases rtFail with hr | hr | hr | hr | hr | hr
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 3, w.nonnegative 16, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, alph, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 3, w.nonnegative 16, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, alph, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
+    · linarith only [he, hr, hw, hn0, hn1, hn3, w.nonnegative 0, w.nonnegative 4, w.nonnegative 16, vu13, vu14, vu17, vu29, vu30, tan, w.nonnegative 14, ve0, ve1, hE0, vu26, fit]
 
 private def p_22_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
 private theorem c_22_0 : checkPick (rows true true 4) p_22_0 (1, 1) = true := by decide +kernel
@@ -1820,6 +1923,8 @@ theorem remaining_of_failure {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ 
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤52109)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤150005)
     (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (extFail : ExtPriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (rtFail : RTPriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : Remaining w := by
@@ -1849,7 +1954,7 @@ theorem remaining_of_failure {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ 
   · simp [Remaining, ha, hb, hc]
   · exact (branch19 d window low w ha hb hc fail).elim
   · simp [Remaining, ha, hb, hc]
-  · exact (branch21 d window low w ha hb hc fail extFail rtFail).elim
+  · exact (branch21 d window low w ha hb hc tangent alphabet fail extFail rtFail).elim
   · exact (branch22 d window low w ha hb hc fail).elim
   · exact (branch23 d window low w ha hb hc fail).elim
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle

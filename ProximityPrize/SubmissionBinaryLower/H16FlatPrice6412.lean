@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.Native6407Caps
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.H16FlatPrice6412
-def price (q : ℕ) : B6407IntFarkas.CapWitness := ⟨true,219,10373725480,450,560,432331,2225801449,10374003725*q,0,0⟩
+def price (q : ℕ) : B6407IntFarkas.CapWitness := ⟨true,219,9830742167,475,563,432248,2226223786,9831020497*q,0,0⟩
 theorem priced (q : ℕ) (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 21751 69279 72940270844 37768771 q (2202490906*q)
+    Binary6407NativeCaps.allowance 21751 69279 72962614696 37768771 q (2202490906*q)
       (4950000000000000000*q) (price q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 theorem budget (q : ℕ) :

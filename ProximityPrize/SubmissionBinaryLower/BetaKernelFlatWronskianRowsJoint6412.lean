@@ -7,7 +7,7 @@ namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.flatWronskianJoi
 def Predicate0 (x : ℕ → ℚ) : Prop := ((x 4) ≥ (0 : ℚ))
 def Predicate1 (x : ℕ → ℚ) : Prop := ((x 6) ≥ (0 : ℚ))
 def Predicate2 (x : ℕ → ℚ) : Prop := ((x 7) ≥ (0 : ℚ))
-def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (71152 : ℚ))
+def Predicate3 (x : ℕ → ℚ) : Prop := (((x 7) + ((3 : ℚ) * (x 6))) ≤ (75002 : ℚ))
 def Predicate4 (x : ℕ → ℚ) : Prop := ((x 2) = ((x 1) + (5242874 : ℚ)))
 def Predicate5 (x : ℕ → ℚ) : Prop := ((x 3) = ((x 4) + (x 5)))
 def Predicate6 (x : ℕ → ℚ) : Prop := (((x 1) + ((2 : ℚ) * (x 3))) < (421270 : ℚ))
@@ -17,16 +17,16 @@ def Predicate9 (x : ℕ → ℚ) : Prop := ((((2 : ℚ) * (x 11)) + (x 10) + (3 
 def Predicate10 (x : ℕ → ℚ) : Prop := (((x 8) + (x 10) + (5 : ℚ)) ≤ ((2 : ℚ) * (x 1)))
 def Predicate11 (x : ℕ → ℚ) : Prop := ((0 : ℚ) ≤ (x 5))
 def Predicate12 (x : ℕ → ℚ) : Prop := (((2097152 : ℚ) + (x 11) + ((2 : ℚ) * (x 6))) ≤ (((2 : ℚ) * (x 9)) + ((2 : ℚ) * (x 8)) + ((8 : ℚ) * (x 3))))
-def Predicate13 (x : ℕ → ℚ) : Prop := (((((((111288351 : ℚ) + ((-(530 : ℚ)) * (x 4))) + ((-(530 : ℚ)) * (x 5))) + ((8670 : ℚ) * (x 6))) + ((-(530 : ℚ)) * (x 7))) < (0 : ℚ)))
+def Predicate13 (x : ℕ → ℚ) : Prop := (((((((109111391 : ℚ) + ((-(530 : ℚ)) * (x 4))) + ((-(530 : ℚ)) * (x 5))) + ((8670 : ℚ) * (x 6))) + ((-(530 : ℚ)) * (x 7))) < (0 : ℚ)))
 def Predicate14 (x : ℕ → ℚ) : Prop := ((x 9) ≤ ((x 11) + (x 1) + (-4 : ℚ)))
 def Predicate15 (x : ℕ → ℚ) : Prop := 2097158+16*x 6-2*x 1+4*x 11-4*x 8-12*x 3≤x 8
 def Predicate16 (x : ℕ → ℚ) : Prop := 2097158+16*x 6-2*x 1+4*x 11-4*x 8-12*x 3≤x 9
 def Predicate17 (x : ℕ → ℚ) : Prop := ((x 9) ≤ (((2 : ℚ) * (x 11)) + ((2 : ℚ) * (x 10)) + (-2 : ℚ)))
-def Predicate18 (x : ℕ → ℚ) : Prop := ((((((((116531226 : ℚ) + ((-(1 : ℚ)) * (x 2))) + ((-(530 : ℚ)) * (x 4))) + ((-(530 : ℚ)) * (x 5))) + ((8670 : ℚ) * (x 6))) + ((-(530 : ℚ)) * (x 7))) < (0 : ℚ)))
-def Predicate19 (x : ℕ → ℚ) : Prop := ((((((((-(536549129823517680177068 : ℚ)) + ((97160851306324398 : ℚ) * (x 2))) + ((262346811194516478 : ℚ) * (x 4))) + ((131168433858500570 : ℚ) * (x 5))) + ((-(107384800280258166 : ℚ)) * (x 6))) + ((421144886290 : ℚ) * (x 7))) ≤ (0 : ℚ)))
-def Predicate20 (x : ℕ → ℚ) : Prop := ((((((((-(536542127460153679202354 : ℚ)) + ((97160836916965296 : ℚ) * (x 2))) + ((262347545735797630 : ℚ) * (x 4))) + ((131169187826908310 : ℚ) * (x 5))) + ((-(107357212767131644 : ℚ)) * (x 6))) + ((1194538885620 : ℚ) * (x 7))) ≤ (0 : ℚ)))
-def Predicate21 (x : ℕ → ℚ) : Prop := ((((((((-(1073098258860292457825470 : ℚ)) + ((194321702470179894 : ℚ) * (x 2))) + ((524693622004352578 : ℚ) * (x 4))) + ((262336867524668550 : ℚ) * (x 5))) + ((-(214769600403057740 : ℚ)) * (x 6))) + ((842289772580 : ℚ) * (x 7))) ≤ (0 : ℚ)))
-def Predicate22 (x : ℕ → ℚ) : Prop := ((((((((-(1073084254133564455876042 : ℚ)) + ((194321673691461690 : ℚ) * (x 2))) + ((524695091086914882 : ℚ) * (x 4))) + ((262338375461484030 : ℚ) * (x 5))) + ((-(214714425376804696 : ℚ)) * (x 6))) + ((2389077771240 : ℚ) * (x 7))) ≤ (0 : ℚ)))
+def Predicate18 (x : ℕ → ℚ) : Prop := ((((((((114354266 : ℚ) + ((-(1 : ℚ)) * (x 2))) + ((-(530 : ℚ)) * (x 4))) + ((-(530 : ℚ)) * (x 5))) + ((8670 : ℚ) * (x 6))) + ((-(530 : ℚ)) * (x 7))) < (0 : ℚ)))
+def Predicate19 (x : ℕ → ℚ) : Prop := ((((((((-(536630190481185890323948 : ℚ)) + ((97160851306324398 : ℚ) * (x 2))) + ((262346811194516478 : ℚ) * (x 4))) + ((131168433858500570 : ℚ) * (x 5))) + ((-(107384800280258166 : ℚ)) * (x 6))) + ((421144886290 : ℚ) * (x 7))) ≤ (0 : ℚ)))
+def Predicate20 (x : ℕ → ℚ) : Prop := ((((((((-(536623219442881080039154 : ℚ)) + ((97160836916965296 : ℚ) * (x 2))) + ((262347545735797630 : ℚ) * (x 4))) + ((131169187826908310 : ℚ) * (x 5))) + ((-(107357212767131644 : ℚ)) * (x 6))) + ((1194538885620 : ℚ) * (x 7))) ≤ (0 : ℚ)))
+def Predicate21 (x : ℕ → ℚ) : Prop := ((((((((-(1073260380175510018280190 : ℚ)) + ((194321702470179894 : ℚ) * (x 2))) + ((524693622004352578 : ℚ) * (x 4))) + ((262336867524668550 : ℚ) * (x 5))) + ((-(214769600403057740 : ℚ)) * (x 6))) + ((842289772580 : ℚ) * (x 7))) ≤ (0 : ℚ)))
+def Predicate22 (x : ℕ → ℚ) : Prop := ((((((((-(1073246438098900397710602 : ℚ)) + ((194321673691461690 : ℚ) * (x 2))) + ((524695091086914882 : ℚ) * (x 4))) + ((262338375461484030 : ℚ) * (x 5))) + ((-(214714425376804696 : ℚ)) * (x 6))) + ((2389077771240 : ℚ) * (x 7))) ≤ (0 : ℚ)))
 structure NativeRows (x : ℕ → ℚ) : Prop where
   row0 : Predicate0 x
   row1 : Predicate1 x
@@ -55,9 +55,9 @@ theorem price_failure_extended {x : ℕ→ℚ} {wf n₀ n₁ n₃ e : ℤ}
   intro q hq upper; apply (Int.cast_pos (R := ℚ)).mp
   rcases hq with rfl|rfl <;> cases upper <;> norm_num [B6412JointH16Total.encodedMargin] <;> push_cast <;> linarith only [h₃,h₄,h₅,h₆]
 def P102 (x : ℕ→ℚ) : Prop := -1048575 + (3)* x 1 + (4)* x 3≤0
-def P105 (x : ℕ→ℚ) : Prop := 5513944 + (-1)* x 2 + (-4)* x 4 + (-2)* x 5 + (2)* x 6≤0
+def P105 (x : ℕ→ℚ) : Prop := 5513704 + (-1)* x 2 + (-4)* x 4 + (-2)* x 5 + (2)* x 6≤0
 def P107 (x : ℕ→ℚ) : Prop := 5405001 + (-1)* x 2≤0
-def P109 (x : ℕ→ℚ) : Prop := -5533652 + (1)* x 2≤0
+def P109 (x : ℕ→ℚ) : Prop := -5535847 + (1)* x 2≤0
 private theorem cut0 (x : ℕ→ℚ) (h0 : Predicate0 x) (h1 : Predicate1 x) (h2 : Predicate2 x) (h3 : Predicate3 x) (h4 : Predicate5 x) (h5 : Predicate7 x) (h6 : Predicate8 x) (h7 : Predicate10 x) (h8 : Predicate11 x) (h9 : P102 x) (h10 : P107 x) (h11 : P109 x) (h12 : Predicate15 x) (h13 : flatWronskian.Predicate13 x) : False := by unfold Predicate0 at h0; unfold Predicate1 at h1; unfold Predicate2 at h2; unfold Predicate3 at h3; unfold Predicate5 at h4; unfold Predicate7 at h5; unfold Predicate8 at h6; unfold Predicate10 at h7; unfold Predicate11 at h8; unfold P102 at h9; unfold P107 at h10; unfold P109 at h11; unfold Predicate15 at h12; unfold flatWronskian.Predicate13 at h13; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13]
 private theorem cut1 (x : ℕ→ℚ) (h0 : Predicate0 x) (h1 : Predicate1 x) (h2 : Predicate2 x) (h3 : Predicate3 x) (h4 : Predicate5 x) (h5 : Predicate7 x) (h6 : Predicate8 x) (h7 : Predicate10 x) (h8 : Predicate11 x) (h9 : P102 x) (h10 : P107 x) (h11 : P109 x) (h12 : Predicate15 x) (h13 : flatWronskian.Predicate18 x) : False := by unfold Predicate0 at h0; unfold Predicate1 at h1; unfold Predicate2 at h2; unfold Predicate3 at h3; unfold Predicate5 at h4; unfold Predicate7 at h5; unfold Predicate8 at h6; unfold Predicate10 at h7; unfold Predicate11 at h8; unfold P102 at h9; unfold P107 at h10; unfold P109 at h11; unfold Predicate15 at h12; unfold flatWronskian.Predicate18 at h13; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13]
 private theorem cut2 (x : ℕ→ℚ) (h0 : Predicate0 x) (h1 : Predicate1 x) (h2 : Predicate2 x) (h3 : Predicate4 x) (h4 : Predicate5 x) (h5 : Predicate7 x) (h6 : Predicate8 x) (h7 : Predicate10 x) (h8 : Predicate11 x) (h9 : Predicate12 x) (h10 : P105 x) (h11 : P107 x) (h12 : P109 x) (h13 : Predicate14 x) (h14 : Predicate15 x) (h15 : flatWronskian.Predicate19 x) : False := by unfold Predicate0 at h0; unfold Predicate1 at h1; unfold Predicate2 at h2; unfold Predicate4 at h3; unfold Predicate5 at h4; unfold Predicate7 at h5; unfold Predicate8 at h6; unfold Predicate10 at h7; unfold Predicate11 at h8; unfold Predicate12 at h9; unfold P105 at h10; unfold P107 at h11; unfold P109 at h12; unfold Predicate14 at h13; unfold Predicate15 at h14; unfold flatWronskian.Predicate19 at h15; linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15]

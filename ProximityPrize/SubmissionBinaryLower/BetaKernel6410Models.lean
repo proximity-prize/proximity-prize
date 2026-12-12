@@ -38,18 +38,18 @@ theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ}
     (F : NativeRootLevel data) (hpos : 1 ≤ F.j)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : J0Ledger.taxDegree d.D = den.natDegree)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 49385)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 142305)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 52109)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 150005)
     (unpaidLong : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true) :
     FamilyPayment u₀ u₁ seed seeds P Az
       (5000000000000000000 * seed - 500000000 * seed - escapeReserve seed - denominatorReserve seed) := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
-  have hi : f.WF ≤ 5542191 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card ≤ 23717 := by
-    change count f.k 3 ≤ 23717
+  have hi : f.WF ≤ 5544499 := d.weight ▸ low.degreeHi
+  have n3 : (three f).card ≤ 25000 := by
+    change count f.k 3 ≤ 25000
     rw [← (same_counts d cap).2.2.2]
     omega
-  have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 142305 := by
+  have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 150005 := by
     have ff := congrArg Finset.card (native_representative_marker_sites d).1
     change (nativeFiniteOneSites d.D).card = (B6407BetaMarked.finiteOnes f true).card at ff
     omega

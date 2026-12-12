@@ -303,16 +303,11 @@ private theorem high_card {A : Type*} [DecidableEq A] (T : Finset A) (k : A→�
     have b := (Finset.mem_filter.mp y).2
     omega
 
-private theorem zero_middle_high_gate (wf high w N : ℕ) (lower : 5*w≤wf+1)
-    (room : N+w≤wf+2) (gate : 7*wf+N+8<8*high+23*w) :
-    2*(wf+1-5*w)+N+(wf+1-w)<4*high := by
-  omega
-
 /-- The mixed-profile high-site gate supplies the zero-middle Hasse identity
-at the actual low representative. -/
+at the geometric representative. -/
 theorem low_representative_zero_middle_simple_root_budget
     {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {z : K} {P : K[X]} {Az : Finset I}
-    (n : NativeAt f z P Az) (low : LowRepresentative n)
+    (n : NativeAt f z P Az) (low : GeometricRepresentative n)
     (geometry : B6407SmallGateOrdinary.Geometry f) (mid : n.D.gj 1=0) :
     let D := n.D
     3*((denominator (D.gj 2)).natDegree:ℤ)≤((D.gj 2).natDegree:ℤ)+
@@ -320,11 +315,12 @@ theorem low_representative_zero_middle_simple_root_budget
   have card : ((Finset.univ : Finset I).filter fun i => 2≤n.D.k i).card=n.D.n2+n.D.n3 := by
     unfold n2 n3
     exact high_card Finset.univ n.D.k
-  have wf : 5*wY≤n.D.W_F+1 := n.D.hWF_lo
-  have room : 2097152+wY≤n.D.W_F+2 :=
-    (by decide : 2097152+wY≤5*wY).trans (wf.trans (Nat.le_succ _))
-  have high := (native_representative_beta_gates n low geometry).1
-  have budget := zero_middle_high_gate n.D.W_F (n.D.n2+n.D.n3) wY 2097152 wf room high
+  have gate := (native_representative_beta_gates n low geometry).2
+  have total := n.D.n_sum_eq_N
+  change n.D.n0+n.D.n1+n.D.n2+n.D.n3=2097152 at total
+  have budget : 2*(n.D.W_F+1-5*wY)+2097152+(n.D.W_F+1-wY)<4*(n.D.n2+n.D.n3) := by
+    unfold wY at gate ⊢
+    omega
   rw [← card] at budget
   obtain ⟨κ,rel,kill⟩ := native_operator_zero n.D mid budget
   exact zero_middle_mixed_simple_root_budget n.D mid low.orderCap κ rel kill

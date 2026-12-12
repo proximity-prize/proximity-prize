@@ -28,20 +28,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-abbrev multiplicity : ℕ := 12000
-abbrev thirdBoost : ℕ := 4800
-abbrev baseSpatial : ℕ := 17777591999
-abbrev ordinate : ℕ := 16954
-abbrev priceWeight : ℕ := 17891433599
-abbrev priceGap : ℕ := 50400000
-abbrev seed (q : ℕ) : ℕ := 350000000 * q
+abbrev multiplicity : ℕ := 26600
+abbrev thirdBoost : ℕ := 9576
+abbrev baseSpatial : ℕ := 39404867599
+abbrev ordinate : ℕ := 37579
+abbrev priceWeight : ℕ := 39644267599
+abbrev priceGap : ℕ := 115510499
+abbrev seed (q : ℕ) : ℕ := 740000000 * q
 abbrev coeffCap (q : ℕ) : ℕ := 45 * q
 
 noncomputable def zeroSites {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter (fun i => f.k i = 0)
 
 def TangentThirdCeiling {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
-  6 * (zeroSites f).card + 2 * (three f).card ≤ 50000
+  6 * (zeroSites f).card + 2 * (three f).card ≤ 52105
 
 private theorem affine_sum (n : ℕ) (A0 B0 C0 D0 : ℤ) :
     6 * (∑ j ∈ Finset.range n, (A0 - B0 * j) * (C0 - D0 * j)) =
@@ -73,19 +73,19 @@ private def colsSlope (q : ℕ) : ℕ :=
 
 private theorem price_colsBase (q : ℕ) (hq : q = 1 ∨ q = 2) :
     (colsBase q : ℤ) =
-      if q = 1 then 52747638807772269327750 else 105495277464834566308125 := by
+      if q = 1 then 547906150915903607761000 else 1095812301091380965704750 := by
   unfold colsBase
   have h := sum6 (ordinate + 1) (baseSpatial + 1) 1048575 (seed q + 1) q
-    (by intro j hj; change j < 16955 at hj; change 1048575 * j ≤ 17777592000; omega)
-    (by intro j hj; have e := Nat.mul_le_mul_left q (show j ≤ 350000000 by change j < 16955 at hj; omega)
+    (by intro j hj; change j < 37580 at hj; change 1048575 * j ≤ 39404867600; omega)
+    (by intro j hj; have e := Nat.mul_le_mul_left q (show j ≤ 740000000 by change j < 37580 at hj; omega)
         ; simpa [seed, mul_comm] using e.trans (Nat.le_add_right _ 1))
   have eq (j : ℕ) (hj : j ∈ Finset.range (ordinate + 1)) :
       (baseSpatial + 1 - 1048575 * j) * (seed q + 1 - q * j) =
         (baseSpatial - 1048575 * j + 1) * (seed q - q * j + 1) := by
     have je := Finset.mem_range.mp hj
     have t : q * j ≤ seed q := by
-      simpa [seed, mul_comm] using Nat.mul_le_mul_left q (show j ≤ 350000000 by change j < 16955 at je; omega)
-    have w : 1048575 * j ≤ baseSpatial := by change j < 16955 at je; change 1048575 * j ≤ 17777591999; omega
+      simpa [seed, mul_comm] using Nat.mul_le_mul_left q (show j ≤ 740000000 by change j < 37580 at je; omega)
+    have w : 1048575 * j ≤ baseSpatial := by change j < 37580 at je; change 1048575 * j ≤ 39404867599; omega
     have a : baseSpatial + 1 - 1048575 * j = baseSpatial - 1048575 * j + 1 := by omega
     have b : seed q + 1 - q * j = seed q - q * j + 1 := by omega
     rw [a, b]
@@ -95,17 +95,17 @@ private theorem price_colsBase (q : ℕ) (hq : q = 1 ∨ q = 2) :
 
 private theorem price_colsSlope (q : ℕ) (hq : q = 1 ∨ q = 2) :
     (colsSlope q : ℤ) =
-      if q = 1 then 5934106289420 else 11868212561885 := by
+      if q = 1 then 27808493928170 else 55616987818760 := by
   unfold colsSlope
   have h := sum6 (ordinate + 1) 1 0 (seed q + 1) q
     (by intro _ _; omega)
-    (by intro j hj; have e := Nat.mul_le_mul_left q (show j ≤ 350000000 by change j < 16955 at hj; omega)
+    (by intro j hj; have e := Nat.mul_le_mul_left q (show j ≤ 740000000 by change j < 37580 at hj; omega)
         ; simpa [seed, mul_comm] using e.trans (Nat.le_add_right _ 1))
   have eq (j : ℕ) (hj : j ∈ Finset.range (ordinate + 1)) :
       (1 - 0 * j) * (seed q + 1 - q * j) = seed q - q * j + 1 := by
     have je := Finset.mem_range.mp hj
     have t : q * j ≤ seed q := by
-      simpa [seed, mul_comm] using Nat.mul_le_mul_left q (show j ≤ 350000000 by change j < 16955 at je; omega)
+      simpa [seed, mul_comm] using Nat.mul_le_mul_left q (show j ≤ 740000000 by change j < 37580 at je; omega)
     simp only [zero_mul, Nat.sub_zero, one_mul]
     omega
   rw [Finset.sum_congr rfl eq] at h
@@ -123,7 +123,7 @@ private theorem cols_split (q c₃ : ℕ) :
         (baseSpatial - 1048575 * j + 1) * (seed q - q * j + 1) +
         thirdBoost * c₃ * (seed q - q * j + 1) := by
     have je := Finset.mem_range.mp hj
-    have hw : 1048575 * j ≤ baseSpatial := by change j < 16955 at je; change 1048575 * j ≤ 17777591999; omega
+    have hw : 1048575 * j ≤ baseSpatial := by change j < 37580 at je; change 1048575 * j ≤ 39404867599; omega
     have hsub : baseSpatial + thirdBoost * c₃ - 1048575 * j + 1 =
         (baseSpatial - 1048575 * j + 1) + thirdBoost * c₃ := by omega
     change (baseSpatial + thirdBoost * c₃ - 1048575 * j + 1) * (seed q - q * j + 1) = _
@@ -133,11 +133,11 @@ private theorem cols_split (q c₃ : ℕ) :
 
 private theorem price_ordinary_m (q : ℕ) (hq : q = 1 ∨ q = 2) :
     (ordinaryCost multiplicity q (seed q) : ℤ) =
-      if q = 1 then 25201812072008000 else 50403624072010000 := by
+      if q = 1 then 261803905504464400 else 523607810655135500 := by
   unfold ordinaryCost
   rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => (multiplicity - j) * (seed q - q * j + 1)) multiplicity]
   have qcap (j : ℕ) (hj : j < multiplicity) : q * j ≤ seed q := by
-    simpa [seed, mul_comm] using Nat.mul_le_mul_left q (show j ≤ 350000000 by change j < 12000 at hj; omega)
+    simpa [seed, mul_comm] using Nat.mul_le_mul_left q (show j ≤ 740000000 by change j < 26600 at hj; omega)
   have h := sum6 multiplicity multiplicity 1 (seed q + 1) q
     (by intro j hj; simpa using hj.le) (by intro j hj; exact (qcap j hj).trans (Nat.le_add_right _ 1))
   simp only [one_mul] at h
@@ -152,11 +152,11 @@ private theorem price_ordinary_m (q : ℕ) (hq : q = 1 ∨ q = 2) :
 
 private theorem price_ordinary_m3 (q : ℕ) (hq : q = 1 ∨ q = 2) :
     (ordinaryCost (multiplicity + thirdBoost) q (seed q) : ℤ) =
-      if q = 1 then 49394149869131200 else 98788299597134000 := by
+      if q = 1 then 484225596287898976 else 968451191921428376 := by
   unfold ordinaryCost
   rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => (multiplicity + thirdBoost - j) * (seed q - q * j + 1)) (multiplicity + thirdBoost)]
   have qcap (j : ℕ) (hj : j < multiplicity + thirdBoost) : q * j ≤ seed q := by
-    simpa [seed, mul_comm] using Nat.mul_le_mul_left q (show j ≤ 350000000 by change j < 16800 at hj; omega)
+    simpa [seed, mul_comm] using Nat.mul_le_mul_left q (show j ≤ 740000000 by change j < 36176 at hj; omega)
   have h := sum6 (multiplicity + thirdBoost) (multiplicity + thirdBoost) 1 (seed q + 1) q
     (by intro j hj; simpa using hj.le) (by intro j hj; exact (qcap j hj).trans (Nat.le_add_right _ 1))
   simp only [one_mul] at h
@@ -171,7 +171,7 @@ private theorem price_ordinary_m3 (q : ℕ) (hq : q = 1 ∨ q = 2) :
 
 private theorem price_marked (q : ℕ) (hq : q = 1 ∨ q = 2) :
     (markedCost multiplicity (seed q) : ℤ) =
-      if q = 1 then 25202100072006000 else 50404200072006000 := by
+      if q = 1 then 261807042353793300 else 523614084353793300 := by
   unfold markedCost
   rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => (j + 1) * (seed q + 1)) multiplicity,
     ← Finset.sum_mul, Finset.sum_add_distrib, Finset.sum_range_id]
@@ -180,58 +180,58 @@ private theorem price_marked (q : ℕ) (hq : q = 1 ∨ q = 2) :
 
 private theorem price_gain_1 (q : ℕ) (hq : q = 1 ∨ q = 2) :
     (multiplierGain multiplicity 1 (seed q) (coeffCap q) : ℤ) =
-      if q = 1 then 12596759225955000 else 25193518415910000 := by
+      if q = 1 then 130863306641765250 else 261726613106640500 := by
   let term (k : ℕ) := if 1 * (multiplicity - k) ≤ k then
     (k - 1 * (multiplicity - k) + 1) * (seed q - coeffCap q * (multiplicity - k) + 1) else 0
   change (↑(∑ k : Fin multiplicity, term k.val) : ℤ) = _
   rw [Fin.sum_univ_eq_sum_range term multiplicity]
   have split : (∑ k ∈ Finset.range multiplicity, term k) =
-    (∑ k ∈ Finset.range 6000, term k) + ∑ j ∈ Finset.range 6000, term (6000 + j) :=
-    Finset.sum_range_add term 6000 6000
+    (∑ k ∈ Finset.range 13300, term k) + ∑ j ∈ Finset.range 13300, term (13300 + j) :=
+    Finset.sum_range_add term 13300 13300
   rw [split]
-  have low : (∑ k ∈ Finset.range 6000, term k) = 0 := by
+  have low : (∑ k ∈ Finset.range 13300, term k) = 0 := by
     apply Finset.sum_eq_zero
     intro k hk
     have h := Finset.mem_range.mp hk
     unfold term
-    rw [if_neg (by change ¬1 * (12000 - k) ≤ k; omega)]
+    rw [if_neg (by change ¬1 * (26600 - k) ≤ k; omega)]
   rw [low, zero_add, Nat.cast_sum]
   have sumRewrite :
-      (∑ j ∈ Finset.range 6000,
-        (↑(if 1 * (multiplicity - (6000 + j)) ≤ 6000 + j then
-          (6000 + j - 1 * (multiplicity - (6000 + j)) + 1) * (seed q - coeffCap q * (multiplicity - (6000 + j)) + 1)
+      (∑ j ∈ Finset.range 13300,
+        (↑(if 1 * (multiplicity - (13300 + j)) ≤ 13300 + j then
+          (13300 + j - 1 * (multiplicity - (13300 + j)) + 1) * (seed q - coeffCap q * (multiplicity - (13300 + j)) + 1)
            else 0) : ℤ)) =
-      ∑ j ∈ Finset.range 6000, (1 - (-2 : ℤ) * j) *
-        (((seed q : ℤ) + 1 - (coeffCap q : ℤ) * 6000) - (-(coeffCap q : ℤ)) * j) := by
+      ∑ j ∈ Finset.range 13300, (1 - (-2 : ℤ) * j) *
+        (((seed q : ℤ) + 1 - (coeffCap q : ℤ) * 13300) - (-(coeffCap q : ℤ)) * j) := by
     apply Finset.sum_congr rfl
     intro j hj
     have bound := Finset.mem_range.mp hj
-    have e : 1 * (multiplicity - (6000 + j)) ≤ 6000 + j := by change 1 * (12000 - (6000 + j)) ≤ 6000 + j; omega
-    have v : 6000 + j - 1 * (multiplicity - (6000 + j)) + 1 = 1 + 2 * j := by
-      change 6000 + j - 1 * (12000 - (6000 + j)) + 1 = _; omega
-    have cap : coeffCap q * (multiplicity - (6000 + j)) ≤ seed q := by
-      have b := Nat.mul_le_mul_left q (show 45 * (multiplicity - (6000 + j)) ≤ 350000000 by
-        change 45 * (12000 - (6000 + j)) ≤ 350000000; omega)
-      rw [← Nat.mul_assoc, mul_comm q 45, mul_comm q 350000000] at b
+    have e : 1 * (multiplicity - (13300 + j)) ≤ 13300 + j := by change 1 * (26600 - (13300 + j)) ≤ 13300 + j; omega
+    have v : 13300 + j - 1 * (multiplicity - (13300 + j)) + 1 = 1 + 2 * j := by
+      change 13300 + j - 1 * (26600 - (13300 + j)) + 1 = _; omega
+    have cap : coeffCap q * (multiplicity - (13300 + j)) ≤ seed q := by
+      have b := Nat.mul_le_mul_left q (show 45 * (multiplicity - (13300 + j)) ≤ 740000000 by
+        change 45 * (26600 - (13300 + j)) ≤ 740000000; omega)
+      rw [← Nat.mul_assoc, mul_comm q 45, mul_comm q 740000000] at b
       exact b
-    have width : multiplicity - (6000 + j) = 6000 - j := by change 12000 - (6000 + j) = _; omega
-    have hc : (↑(seed q - coeffCap q * (multiplicity - (6000 + j)) + 1) : ℤ) =
-        ((seed q : ℤ) + 1 - (coeffCap q : ℤ) * 6000) - (-(coeffCap q : ℤ)) * j := by
+    have width : multiplicity - (13300 + j) = 13300 - j := by change 26600 - (13300 + j) = _; omega
+    have hc : (↑(seed q - coeffCap q * (multiplicity - (13300 + j)) + 1) : ℤ) =
+        ((seed q : ℤ) + 1 - (coeffCap q : ℤ) * 13300) - (-(coeffCap q : ℤ)) * j := by
       rw [Nat.cast_add, Nat.cast_sub cap, width]
-      simp only [Nat.cast_mul, Nat.cast_sub (show j ≤ 6000 by omega), Nat.cast_one]
+      simp only [Nat.cast_mul, Nat.cast_sub (show j ≤ 13300 by omega), Nat.cast_one]
       ring
     rw [if_pos e, v, Nat.cast_mul, hc]
     push_cast
     ring
   simp only [term]
   rw [sumRewrite]
-  have e := affine_sum 6000 1 (-2) ((seed q : ℤ) + 1 - (coeffCap q : ℤ) * 6000) (-(coeffCap q : ℤ))
-  generalize (∑ j ∈ Finset.range 6000, (1 - (-2 : ℤ) * j) *
-    (((seed q : ℤ) + 1 - (coeffCap q : ℤ) * 6000) - (-(coeffCap q : ℤ)) * j)) = v at e ⊢
+  have e := affine_sum 13300 1 (-2) ((seed q : ℤ) + 1 - (coeffCap q : ℤ) * 13300) (-(coeffCap q : ℤ))
+  generalize (∑ j ∈ Finset.range 13300, (1 - (-2 : ℤ) * j) *
+    (((seed q : ℤ) + 1 - (coeffCap q : ℤ) * 13300) - (-(coeffCap q : ℤ)) * j)) = v at e ⊢
   rcases hq with rfl | rfl <;> norm_num [seed, coeffCap] at e ⊢ <;> omega
 
 private theorem mixed_price_surplus (q c₀ c₃ : ℕ) (hq : q = 1 ∨ q = 2)
-    (size : c₀ + c₃ ≤ 2097152) (charge : 50001 ≤ 6 * c₀ + 2 * c₃) :
+    (size : c₀ + c₃ ≤ 2097152) (charge : 52106 ≤ 6 * c₀ + 2 * c₃) :
     (2097152 - (c₀ + c₃)) * ordinaryCost multiplicity q (seed q) +
       c₃ * ordinaryCost (multiplicity + thirdBoost) q (seed q) +
       c₀ * markedCost multiplicity (seed q) <
@@ -241,21 +241,21 @@ private theorem mixed_price_surplus (q c₀ c₃ : ℕ) (hq : q = 1 ∨ q = 2)
   simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_sub size, Nat.cast_ofNat]
   rw [price_ordinary_m q hq, price_ordinary_m3 q hq, price_marked q hq,
     price_colsBase q hq, price_colsSlope q hq, price_gain_1 q hq]
-  have ch : (50001 : ℤ) ≤ 6 * (c₀ : ℤ) + 2 * c₃ := by exact_mod_cast charge
+  have ch : (52106 : ℤ) ≤ 6 * (c₀ : ℤ) + 2 * c₃ := by exact_mod_cast charge
   have zx : 0 ≤ (c₀ : ℤ) := by positivity
   have zy : 0 ≤ (c₃ : ℤ) := by positivity
   rcases hq with rfl | rfl <;> norm_num [thirdBoost] <;> linarith only [ch, zx, zy]
 
 private def witnessLT3 (q : ℕ) : B6407IntFarkas.CapWitness :=
-  ⟨true, 291, 4580179968, 250, 411, B6407HybridP64.A - 1048575 - 411, 2960041077, 4580248218 * q, 0, 0⟩
+  ⟨true, 543, 10148940612, 250, 235, 432576, 6747290907, 10149091843 * q, 0, 0⟩
 
 private theorem p64_priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 6000 ordinate priceWeight priceGap q (seed q)
-      (4990000000000000000 * q) (witnessLT3 q) = true := by
+    Binary6407NativeCaps.allowance 13300 ordinate priceWeight priceGap q (seed q)
+      (4999999900000000000 * q) (witnessLT3 q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 private theorem reserved_room (q : ℕ) :
-    4990000000000000000 * q ≤ 5000000000000000000 * q - 500000000 * q - escapeReserve q - denominatorReserve q := by
+    4999999900000000000 * q ≤ 5000000000000000000 * q - 500000000 * q - escapeReserve q - denominatorReserve q := by
   unfold escapeReserve denominatorReserve
   omega
 
@@ -543,7 +543,7 @@ private theorem capture_boosted {x : I ↪ K} {y : I → K[X]}
   exact Nat.not_le_of_lt load cap
 
 theorem payment_of_large_charge {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q)
-    (hq : q = 1 ∨ q = 2) (window : ResidualWindow f) (hn3 : (three f).card ≤ 23717)
+    (hq : q = 1 ∨ q = 2) (window : ResidualWindow f) (hn3 : (three f).card ≤ 25000)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
     {z₀ : K} {P₀ : K[X]} {Az₀ : Finset I} (d₀ : NativeAt f z₀ P₀ Az₀)
@@ -551,12 +551,12 @@ theorem payment_of_large_charge {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ 
     FamilyPayment u₀ u₁ q S P Az
       (5000000000000000000 * q - 500000000 * q - escapeReserve q - denominatorReserve q) := by
   classical
-  have hbig : 50001 ≤ 6 * (zeroSites f).card + 2 * (three f).card := by
+  have hbig : 52106 ≤ 6 * (zeroSites f).card + 2 * (three f).card := by
     unfold TangentThirdCeiling at many; omega
-  let c₀ := min (zeroSites f).card 8334
+  let c₀ := min (zeroSites f).card 8685
   have hc₀ : c₀ ≤ (zeroSites f).card := min_le_left _ _
-  have hc₀_cap : c₀ ≤ 8334 := min_le_right _ _
-  have hch : 50001 ≤ 6 * c₀ + 2 * (three f).card := by dsimp [c₀]; omega
+  have hc₀_cap : c₀ ≤ 8685 := min_le_right _ _
+  have hch : 52106 ≤ 6 * c₀ + 2 * (three f).card := by dsimp [c₀]; omega
   obtain ⟨zeros, hzsub, hzcard⟩ := Finset.exists_subset_card_eq hc₀
   let T3 := three f
   have zj (i : I) (h : i ∈ zeros) : f.k i = 0 := (Finset.mem_filter.mp (hzsub h)).2
@@ -591,7 +591,7 @@ theorem payment_of_large_charge {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ 
     (m := multiplicity) (b3 := thirdBoost) (H := coeffCap q)
     BinaryIRSProfile.domain y (B6407HybridP64.linePow_natDegree_le u₀ u₁ q)
     zeros T3 dj (B6407LowTangent.siteTangent f) (fun i hi => (prop i hi).1) box
-    hspan (by simpa [seed, mul_comm] using Nat.mul_le_mul_left q (by decide : ordinate ≤ 350000000)) (by unfold coeffCap seed multiplicity; rw [mul_right_comm]; exact Nat.mul_le_mul_right q (by decide)) hfee
+    hspan (by simpa [seed, mul_comm] using Nat.mul_le_mul_left q (by decide : ordinate ≤ 740000000)) (by unfold coeffCap seed multiplicity; rw [mul_right_comm]; exact Nat.mul_le_mul_right q (by decide)) hfee
   have hW_le : W ≤ priceWeight := Nat.add_le_add_left (Nat.mul_le_mul_left thirdBoost hn3) baseSpatial
   have gwt_cap : P64Caps.Weighted.weightedSupportDegree G wY ≤ priceWeight := gwt.trans hW_le
   have root (z : K) (hz : z ∈ S) : BCHKSSubstitutionVanish.triEval G z (P z) = 0 := by
@@ -614,20 +614,20 @@ theorem payment_of_large_charge {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ 
   have deficit (z : K) (hz : z ∈ S) :
       (P64Caps.Weighted.weightedSupportDegree G wY : ℤ) -
         (∑ i ∈ Az z, (P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-        2 * (6000 : ℤ) * ((Az z).card - 1481466) ≤ priceGap := by
+        2 * (13300 : ℤ) * ((Az z).card - 1481386) ≤ priceGap := by
     obtain ⟨b⟩ := native z hz
     have hT3sub : T3 ⊆ Az z := all_three_fits b
     have lo_each (i : I) (_ : i ∈ Az z) :
-        (12000 : ℤ) + (if i ∈ T3 then (4800 : ℤ) else 0) - (if i ∈ zeros then (6000 : ℤ) else 0) ≤
+        (26600 : ℤ) + (if i ∈ T3 then (9576 : ℤ) else 0) - (if i ∈ zeros then (13300 : ℤ) else 0) ≤
           (P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ) := by
       by_cases hiz : i ∈ zeros
       · have hi3 : i ∉ T3 := fun h => Finset.disjoint_left.mp dj hiz h
         have hord := (P64LineOrder.ordGE_iff gn (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)
           (multiplicity - multiplicity / 2)).mp (mord i hiz)
-        have hval : multiplicity - multiplicity / 2 = 6000 := by decide
+        have hval : multiplicity - multiplicity / 2 = 13300 := by decide
         rw [hval] at hord
         simp only [hiz, hi3, ite_true, ite_false, add_zero]
-        change (6000 : ℤ) ≤ _
+        change (13300 : ℤ) ≤ _
         exact_mod_cast hord
       · have hord := (P64LineOrder.ordGE_iff gn (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)
           (multiplicity + if i ∈ T3 then thirdBoost else 0)).mp (ord i hiz)
@@ -646,20 +646,20 @@ theorem payment_of_large_charge {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ 
     have hwt : (P64Caps.Weighted.weightedSupportDegree G wY : ℤ) ≤ (baseSpatial : ℤ) + (thirdBoost : ℤ) * T3.card := by
       exact_mod_cast gwt
     have hzZ : ((Az z ∩ zeros).card : ℤ) ≤ (c₀ : ℤ) := by exact_mod_cast hzle
-    have hcZ : (c₀ : ℤ) ≤ 8334 := by exact_mod_cast hc₀_cap
-    change _ ≤ (50400000 : ℤ)
-    change _ ≤ (17777591999 : ℤ) + 4800 * T3.card at hwt
+    have hcZ : (c₀ : ℤ) ≤ 8685 := by exact_mod_cast hc₀_cap
+    change _ ≤ (115510499 : ℤ)
+    change _ ≤ (39404867599 : ℤ) + 9576 * T3.card at hwt
     linarith only [hsum, hwt, hzZ, hcZ]
-  let c := 4990000000000000000 * q
+  let c := 4999999900000000000 * q
   have ticket : SliceTicket u₀ u₁ q S P Az c :=
-    SliceTicket.lineOrder G 6000 ordinate (seed q) priceWeight priceGap (witnessLT3 q)
+    SliceTicket.lineOrder G 13300 ordinate (seed q) priceWeight priceGap (witnessLT3 q)
       (p64_priced q hq) gn gd sz gwt_cap root deficit
   refine ⟨∅, 1, fun _ => S, fun _ => c, fun _ => le_rfl, ?_, fun _ => ticket, ?_⟩
   · exact fun z hz => Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0, Finset.mem_univ _, hz⟩)
   · simpa only [Finset.card_empty, zero_add, Fin.sum_univ_one] using reserved_room q
 
 theorem payment_or_ceiling {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q)
-    (hq : q = 1 ∨ q = 2) (window : ResidualWindow f) (hn3 : (three f).card ≤ 23717)
+    (hq : q = 1 ∨ q = 2) (window : ResidualWindow f) (hn3 : (three f).card ≤ 25000)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
     {z₀ : K} {P₀ : K[X]} {Az₀ : Finset I} (d₀ : NativeAt f z₀ P₀ Az₀) :
@@ -672,7 +672,7 @@ theorem payment_or_ceiling {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ 
 theorem native_ceiling {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (small : TangentThirdCeiling f) :
-    6 * d.D.n0 + 2 * d.D.n3 ≤ 50000 := by
+    6 * d.D.n0 + 2 * d.D.n3 ≤ 52105 := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   obtain ⟨n0, _, _, n3⟩ := B6407GateOrdinary.same_counts d cap
   rw [n0, n3]

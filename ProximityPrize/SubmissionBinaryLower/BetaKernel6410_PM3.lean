@@ -25,9 +25,9 @@ attribute [local irreducible] BetaKernel6410.PM3.rows positiveBeta3.rows
 
 private theorem row_lt3 {x : ℕ → ℚ} {k0 k3 : ℕ} {n0 n3 : ℕ}
     (h0 : x 0 = 1) (hn0 : x k0 = n0) (hn3 : x k3 = n3)
-    (hlt3 : 6 * n0 + 2 * n3 ≤ 50000) :
-    (BetaKernel6410.Row.mk [(0, -50000), (k0, 6), (k3, 2)] false).Holds x := by
-  have hq : 6 * (n0 : ℚ) + 2 * n3 ≤ 50000 := by exact_mod_cast hlt3
+    (hlt3 : 6 * n0 + 2 * n3 ≤ 52105) :
+    (BetaKernel6410.Row.mk [(0, -52105), (k0, 6), (k3, 2)] false).Holds x := by
+  have hq : 6 * (n0 : ℚ) + 2 * n3 ≤ 52105 := by exact_mod_cast hlt3
   simp only [BetaKernel6410.Row.Holds, Bool.false_eq_true, ↓reduceIte, BetaKernel6410.eval,
     List.map, List.sum_cons, List.sum_nil, h0, hn0, hn3]
   norm_num; linarith only [hq]
@@ -41,9 +41,9 @@ theorem native_pm3_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
     {s : KerD45Syzygy d.D} (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (level : 4 ≤ F.j)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 49385)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 142305)
-    (lt3 : 6 * d.D.n0 + 2 * d.D.n3 ≤ 50000)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 52109)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 150005)
+    (lt3 : 6 * d.D.n0 + 2 * d.D.n3 ≤ 52105)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
     (unpaid : ¬B6412ThirdMarked.Long.AffinePassFor f denDegree true)
     (unpaidD : ¬B6416ThirdMarkedD.Long.AffinePassFor f denDegree true) : False := by
@@ -54,11 +54,11 @@ theorem native_pm3_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
   have gate := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle s G.middle gate
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 49385 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 52109 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 142305 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 150005 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom s p0 G.middle
   have force := B6407GateOrdinary.forced_a3 d (fun i => d.orders ▸ low.orderCap i)
@@ -90,8 +90,8 @@ theorem native_pm3_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed
     have h := PositivePoint3.actual_table B hm kd 8
     have hpb := (coordinatesB s kd).2.2.2.2.2.2.2.2.1
     change x 871 = pointB s kd 8 at h; rw [h, hpb]; rfl
-  have hcard : 1481466 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
-    have h : 1481466 ≤ d.D.Az.card := (by decide : 1481466 ≤ B6407HybridP64.A).trans d.D.hAz_card
+  have hcard : 1481386 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
+    have h : 1481386 ≤ d.D.Az.card := (by decide : 1481386 ≤ B6407HybridP64.A).trans d.D.hAz_card
     rwa [← d.D.a_sum_eq_card] at h
   have hfail := longPass_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaid)
   have hfailD := longPassD_to_native d low (J0Ledger.taxDegree d.D) (stable ▸ unpaidD)

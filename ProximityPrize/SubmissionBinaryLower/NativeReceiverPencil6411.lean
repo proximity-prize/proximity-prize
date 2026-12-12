@@ -50,8 +50,10 @@ theorem receiver_at_seed {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     rw [d.orders,←d₀.orders]
     unfold KerD45Data.n2 KerD45Data.n3
     exact countHigh _ _
-  have gate := (native_representative_beta_gates d₀ low geom).1
-  change 7*d₀.D.W_F+2097152+8<8*(d₀.D.n2+d₀.D.n3)+23*1048575 at gate
+  have gate := (native_representative_beta_gates d₀ low geom).2
+  unfold wY at gate
+  have total := d₀.D.n_sum_eq_N
+  change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at total
   have wf : d.D.W_F=d₀.D.W_F := d.weight.trans d₀.weight.symm
   have hmin := d.D.hWF_lo
   change 5242875≤d.D.W_F+1 at hmin

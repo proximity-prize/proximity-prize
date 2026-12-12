@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.CrossSimpleSum6419
 import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.BandCaseBreaker6418CrossDirect
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6407
@@ -48,6 +49,7 @@ theorem cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : B6402Ha
       (B6407H16Total.nativeExceptional n.D))
     (extendedUnpaid : ¬B6412H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) (Pzero : A.P=0) (tau : ℕ)
+    (stable : (B6407ScaledShearPullback.denominator (n.D.gj 2)).natDegree=tau)
     (htax : 3*(tau:ℤ)≤(n.D.W_F:ℤ)-5242874+2*((n.D.n0:ℤ)+n.D.n1+n.D.n3+B6407H16Total.nativeExceptional n.D+20971))
     (h106 : n.D.W_F≤5518542+2*n.D.n3)
     (hq : seed=1 ∨ seed=2) :
@@ -234,7 +236,7 @@ theorem cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : B6402Ha
   have base2 : BandCaseBreaker6418CrossDirectCuts.CD2 x := by change (0:ℚ)≤D.n3; positivity
   have base3 : BandCaseBreaker6418CrossDirectCuts.CD3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
   have base4 : BandCaseBreaker6418CrossDirectCuts.CD4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤71152
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤75002
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
   have base5 : BandCaseBreaker6418CrossDirectCuts.CD5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874
@@ -299,7 +301,7 @@ theorem cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : B6402Ha
     have wt : 0≤t := by dsimp [t]; omega
     exact_mod_cast wt
   have h101 : BandCaseBreaker6418CrossDirectCuts.CDP101 x := by
-    change (D.W_F:ℚ)≤5542191
+    change (D.W_F:ℚ)≤5544499
     exact_mod_cast low.degreeHi
   have h106' : BandCaseBreaker6418CrossDirectCuts.CDP106 x := by
     change (D.W_F:ℚ)-2*(D.n3:ℚ)≤5518542
@@ -309,8 +311,26 @@ theorem cross_zero_affine_pass6412 {u₀ u₁ : I→K} {seed : ℕ} {f : B6402Ha
     change 3*(tau:ℚ)≤(t:ℚ)+2*((D.n0:ℚ)+D.n1+D.n3+B6407H16Total.nativeExceptional D+20971)
     have hi : 3*(tau:ℤ)≤t+2*((D.n0:ℤ)+D.n1+D.n3+B6407H16Total.nativeExceptional D+20971) := htax
     exact_mod_cast hi
+  have gapPaid : BandCaseBreaker6418CrossDirectCuts.CDP702 x := by
+    have h := native_alpha_zero_phi_simple6419 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width
+      low.orderCap n.primitiveFibre Pzero
+    rw [nativeExceptionalTwoSites_fibre, stable] at h
+    have intH : 3*((1048576+φ)-e)+18*pole+6*(tau:ℤ)≤
+        18*k+4*a+6*d₂+60*l-72*(D.n3:ℤ)+2*t+
+        4*(l+(D.n3:ℤ)+B6407H16Total.nativeExceptional D) := by
+      rw [loss]
+      change -3*spatialDegree (nativeShiftedQuotient s q r)+18*pole+6*(tau:ℤ)≤
+        18*k+4*a+6*d₂+60*l-72*(D.n3:ℤ)+2*t+
+        4*((D.n0+D.n1+D.n3+B6407H16Total.nativeExceptional D:ℕ):ℤ) at h
+      dsimp only [l] at h ⊢
+      push_cast at h ⊢
+      simpa only [neg_mul, mul_neg] using h
+    change 3*(1048576+(φ:ℚ)-(e:ℚ))+18*(pole:ℚ)+6*(tau:ℚ)≤
+      18*(k:ℚ)+4*(a:ℚ)+6*(d₂:ℚ)+60*(l:ℚ)-72*(D.n3:ℚ)+2*(t:ℚ)+
+        4*((l:ℚ)+D.n3+B6407H16Total.nativeExceptional D)
+    exact_mod_cast intH
   have rows : BandCaseBreaker6418CrossDirectCuts.CrossDirectRows6418 x :=
-    ⟨base0,base1,base2,base3,base4,base5,base6,base7,base8,base9,base10,base11,base12,base13,base14,base15,P16,P17,P18,h102,tpos,h101,h106',tx⟩
+    ⟨base0,base1,base2,base3,base4,base5,base6,base7,base8,base9,base10,base11,base12,base13,base14,base15,P16,P17,P18,h102,tpos,h101,h106',tx,gapPaid⟩
   have plane : BandCaseBreaker6418CrossDirectCuts.SecondPlaneUpper x := by
     have lim := A.second_plane_degree_cap bn qn Rn p2 q2 width
     rcases lim with lim|lim

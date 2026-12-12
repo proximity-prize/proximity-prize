@@ -27,14 +27,14 @@ set_option maxRecDepth 15000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-/-! # Reverse-Tilt TotalSlots Payer for Native (`G < 20972`, `H ≤ 40*q`, `A = 1481466`)
+/-! # Reverse-Tilt TotalSlots Payer for Native (`G < 20972`, `H ≤ 40*q`, `A = 1481386`)
 Reuses `H16ExtendedMoments6412` (`s = 4100`, `J = 46200`) with `(m, d, s, br, b3, T₁) = (16000, 1500, 4100, 280, 2800, 950000000)`. -/
 
 def priceWitness (q : ℕ) : B6407IntFarkas.CapWitness :=
-  ⟨true, 494, 9393525956, 450, 280, 432611, 5028967166, 9393777910 * q, 0, 0⟩
+  ⟨true,495,9698346764,436,278,432533,5029869022,9698598801*q,0,0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 11500 62600 66048300899 85981099 q (950164000 * q)
+    Binary6407NativeCaps.allowance 11500 62600 66070032499 85981099 q (950164000 * q)
       (4950000000000000000 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
@@ -102,19 +102,19 @@ def exactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ nₑ : ℕ) : ℤ 
 def encodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ :=
   if q = 1 then
     if upper then
-      (-1933251158272220651605522:ℤ)+350349102482787278*WF+716259312323645686*n₀+421957678442943486*n₁-542684550791748296*n₃+911811642560*nₑ
+      (-1933360590953788841925522:ℤ)+350349102482787278*WF+716259312323645686*n₀+421957678442943486*n₁-542684550791748296*n₃+911811642560*nₑ
     else
-      (-1933149877196090034805762:ℤ)+350330105958863348*WF+716217760837042556*n₀+421934156909851856*n₁-542660866752937136*n₃+582159056360*nₑ
+      (-1933259298222571856325762:ℤ)+350330105958863348*WF+716217760837042556*n₀+421934156909851856*n₁-542660866752937136*n₃+582159056360*nₑ
   else
     if upper then
-      (-3866502314509513094438390:ℤ)+700698204596797954*WF+1432518623893371570*n₀+843915356441741270*n₁-1085369101012264888*n₃+1823623285120*nₑ
+      (-3866721179872534292918390:ℤ)+700698204596797954*WF+1432518623893371570*n₀+843915356441741270*n₁-1085369101012264888*n₃+1823623285120*nₑ
     else
-      (-3866299752357251860838870:ℤ)+700660211548950094*WF+1432435520920165310*n₀+843868313375558010*n₁-1085321732934642568*n₃+1164318112720*nₑ
+      (-3866518594410100321718870:ℤ)+700660211548950094*WF+1432435520920165310*n₀+843868313375558010*n₁-1085321732934642568*n₃+1164318112720*nₑ
 
 theorem exact_endpoint (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀ + n₁ + n₃ + nᵣ + nₑ = 2097152)
-    (hW : W = 2 * (16000 * 1481466 + 280 * (nᵣ : ℤ) + 2800 * (n₃ : ℤ)) + 3000 * WF - (3000 * (3 * 1481466 + 1048574 + 20971) + 1)) :
+    (hW : W = 2 * (16000 * 1481386 + 280 * (nᵣ : ℤ) + 2800 * (n₃ : ℤ)) + 3000 * WF - (3000 * (3 * 1481386 + 1048574 + 20971) + 1)) :
     exactMargin q W WF ((if upper then 40 else 5) * q) n₀ n₁ n₃ nᵣ nₑ =
       encodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [hW]
@@ -295,20 +295,20 @@ def Pass {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
 def Failed {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) : Prop := ¬Pass f
 
 def EncodedPass (WF n₀ n₁ n₃ nₑ : ℤ) : Prop :=
-  0 ≤ (-16404676881:ℤ)+3000*WF-560*(n₀+n₁+nₑ)+5040*n₃ ∧
-  0 ≤ (-16399434006:ℤ)+2999*WF-560*(n₀+n₁+nₑ)+5040*n₃ ∧
+  0 ≤ (-16406516881:ℤ)+3000*WF-560*(n₀+n₁+nₑ)+5040*n₃ ∧
+  0 ≤ (-16401274006:ℤ)+2999*WF-560*(n₀+n₁+nₑ)+5040*n₃ ∧
   (∀ qp : ℕ, qp = 1 ∨ qp = 2 → ∀ upper : Bool, 0 < encodedMargin qp upper WF n₀ n₁ n₃ nₑ)
 
 private theorem weight_int_eq (nr n3 wf : ℕ) :
-    ((2 * (16000 * 1481466 + 280 * nr + 2800 * n3) + 3000 * wf - (3000 * (3 * 1481466 + 1048574 + 20971) + 1) : ℕ) : ℤ) =
-      2 * (16000 * 1481466 + 280 * (nr : ℤ) + 2800 * (n3 : ℤ)) + 3000 * (wf : ℤ) - (3000 * (3 * 1481466 + 1048574 + 20971) + 1) := by
+    ((2 * (16000 * 1481386 + 280 * nr + 2800 * n3) + 3000 * wf - (3000 * (3 * 1481386 + 1048574 + 20971) + 1) : ℕ) : ℤ) =
+      2 * (16000 * 1481386 + 280 * (nr : ℤ) + 2800 * (n3 : ℤ)) + 3000 * (wf : ℤ) - (3000 * (3 * 1481386 + 1048574 + 20971) + 1) := by
   omega
 
 private theorem encoded_room (WF n₀ n₁ n₃ nr ne : ℕ) (part : n₀ + n₁ + n₃ + nr + ne = 2097152) :
-    let W := 2 * (16000 * 1481466 + 280 * nr + 2800 * n₃) + 3000 * WF - (3000 * (3 * 1481466 + 1048574 + 20971) + 1)
+    let W := 2 * (16000 * 1481386 + 280 * nr + 2800 * n₃) + 3000 * WF - (3000 * (3 * 1481386 + 1048574 + 20971) + 1)
     (wY * 46200 ≤ W ∧ wY * 46195 ≤ W - WF) ↔
-      (0 ≤ (-16404676881:ℤ)+3000*(WF:ℤ)-560*((n₀:ℤ)+(n₁:ℤ)+(ne:ℤ))+5040*(n₃:ℤ) ∧
-       0 ≤ (-16399434006:ℤ)+2999*(WF:ℤ)-560*((n₀:ℤ)+(n₁:ℤ)+(ne:ℤ))+5040*(n₃:ℤ)) := by
+      (0 ≤ (-16406516881:ℤ)+3000*(WF:ℤ)-560*((n₀:ℤ)+(n₁:ℤ)+(ne:ℤ))+5040*(n₃:ℤ) ∧
+       0 ≤ (-16401274006:ℤ)+2999*(WF:ℤ)-560*((n₀:ℤ)+(n₁:ℤ)+(ne:ℤ))+5040*(n₃:ℤ)) := by
   dsimp only
   change (1048575 * 46200 ≤ _ ∧ 1048575 * 46195 ≤ _) ↔ _
   omega
@@ -326,10 +326,10 @@ theorem surplus_of_passes {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
   change 2097152 = count f.k 0 + count f.k 1 + count f.k 2 + count f.k 3 at sumk
   have part : count f.k 0 + count f.k 1 + count f.k 3 + (regular f).card + exceptionalCount f = 2097152 := by
     unfold exceptionalCount; omega
-  have hW : (weight f : ℤ) = 2 * (16000 * 1481466 + 280 * ((regular f).card : ℤ) + 2800 * ((count f.k 3) : ℤ)) +
-      3000 * (f.WF : ℤ) - (3000 * (3 * 1481466 + 1048574 + 20971) + 1) := by
+  have hW : (weight f : ℤ) = 2 * (16000 * 1481386 + 280 * ((regular f).card : ℤ) + 2800 * ((count f.k 3) : ℤ)) +
+      3000 * (f.WF : ℤ) - (3000 * (3 * 1481386 + 1048574 + 20971) + 1) := by
     unfold weight
-    have hA : A = 1481466 := rfl
+    have hA : A = 1481386 := rfl
     have h3 : (three f).card = count f.k 3 := rfl
     rw [hA, h3]
     exact weight_int_eq (regular f).card (count f.k 3) f.WF
@@ -415,13 +415,13 @@ private theorem tilted_load {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁
     (charge_gap f.WF f.k Az).symm
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at cg
-  have hW : (weight f : ℤ) = 2 * (16000 * 1481466 + 280 * ((regular f).card : ℤ) + 2800 * ((three f).card : ℤ)) +
-      3000 * (f.WF : ℤ) - (3000 * (3 * 1481466 + 1048574 + 20971) + 1) :=
+  have hW : (weight f : ℤ) = 2 * (16000 * 1481386 + 280 * ((regular f).card : ℤ) + 2800 * ((three f).card : ℤ)) +
+      3000 * (f.WF : ℤ) - (3000 * (3 * 1481386 + 1048574 + 20971) + 1) :=
     weight_int_eq (regular f).card (three f).card f.WF
   apply Int.ofNat_lt.mp
   rw [hsum, hW]
   push_cast at cg
-  have hm : (1481466 : ℤ) ≤ (Az.card : ℤ) := by exact_mod_cast many
+  have hm : (1481386 : ℤ) ≤ (Az.card : ℤ) := by exact_mod_cast many
   linarith only [cg, gapHi, hm]
 
 theorem generic_regular_capture_cleared
@@ -512,8 +512,8 @@ private theorem cleaned_deficit {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ 
     apply Finset.sum_congr rfl; intro i _; unfold B6402ResidualGap.charge; rw [min_eq_left (kcap i)]
   rw [chEq] at cg
   have wI : (weightedSupportDegree Q wY : ℤ) + 560 * ((regular f).card : ℤ) ≤
-      2 * (16000 * 1481466 + 280 * ((regular f).card : ℤ) + 2800 * ((three f).card : ℤ)) +
-      3000 * (f.WF : ℤ) - (3000 * (3 * 1481466 + 1048574 + 20971) + 1) + 4100 * ((f.WF : ℤ) - 1048574) := by
+      2 * (16000 * 1481386 + 280 * ((regular f).card : ℤ) + 2800 * ((three f).card : ℤ)) +
+      3000 * (f.WF : ℤ) - (3000 * (3 * 1481386 + 1048574 + 20971) + 1) + 4100 * ((f.WF : ℤ) - 1048574) := by
     have h := Int.ofNat_le.mpr wt
     have hwf := f.lower
     have hw : (wY - 1 : ℕ) = 1048574 := by decide
@@ -525,25 +525,25 @@ private theorem cleaned_deficit {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ 
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at cg
   have hG : (f.WF : ℤ) - 1048574 - (∑ i ∈ Az, (2 * (f.k i : ℤ) - 1)) ≤ 20971 := cg ▸ gap
-  change _ - _ + 2 * (11500 : ℤ) * ((Az.card : ℤ) - (1481466 : ℕ)) ≤ (85981099 : ℕ)
+  change _ - _ + 2 * (11500 : ℤ) * ((Az.card : ℤ) - (1481386 : ℕ)) ≤ (85981099 : ℕ)
   push_cast at sumL hG ⊢
   nlinarith only [wI, sumL, hG]
 
 private theorem cleaned_weight {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
-    (hi : f.WF ≤ 5542191) (n3 : (three f).card ≤ 23717)
+    (hi : f.WF ≤ 5544499) (n3 : (three f).card ≤ 25000)
     (wt : weightedSupportDegree Q wY + 2 * 280 * (regular f).card ≤ weight f + 4100 * (f.WF - (wY - 1))) :
-    weightedSupportDegree Q wY ≤ 66048300899 := by
+    weightedSupportDegree Q wY ≤ 66070032499 := by
   have hwf := f.lower
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at wt hwf
   unfold weight at wt
-  have hA : A = 1481466 := rfl
+  have hA : A = 1481386 := rfl
   rw [hA] at wt
   omega
 
 theorem payment_with_denominator_reserve {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (height : mixed q f.F ≤ 40 * q)
-    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5542191) (n3 : (three f).card ≤ 23717)
+    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5544499) (n3 : (three f).card ≤ 25000)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 20972)
@@ -591,7 +591,7 @@ theorem payment_with_denominator_reserve {u₀ u₁ : I → K} {q : ℕ} (hq : q
   have upper (j a : ℕ) : ((Q.coeff j).coeff a).natDegree ≤ 950164000 * q := by
     have h1 := (sc j a).trans (Nat.add_le_add_left (Nat.mul_le_mul_left 4100 height) T)
     dsimp [T] at h1; rcases hq with rfl | rfl <;> omega
-  have qw : weightedSupportDegree Q wY ≤ 66048300899 := cleaned_weight hi n3 wt
+  have qw : weightedSupportDegree Q wY ≤ 66070032499 := cleaned_weight hi n3 wt
   have forced (z : K) (hz : z ∈ S) : three f ⊆ Az z := by
     obtain ⟨d⟩ := native z hz
     intro i hi'; rw [← d.fitSet]; apply d.forcedFits i; rw [d.orders]; exact (Finset.mem_filter.mp hi').2
@@ -617,7 +617,7 @@ theorem payment_with_denominator_reserve {u₀ u₁ : I → K} {q : ℕ} (hq : q
     exact cleaned_deficit kcap (forced z hzS) wt ordQ hg
   let cost := 4950000000000000000 * q
   have ticket : SliceTicket u₀ u₁ q (S \ E) P Az cost :=
-    SliceTicket.lineOrder Q 11500 62600 (950164000 * q) 66048300899 85981099
+    SliceTicket.lineOrder Q 11500 62600 (950164000 * q) 66070032499 85981099
       (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
   refine ⟨E, 1, fun _ => S \ E, fun _ => cost, fun _ => Finset.sdiff_subset, ?_, fun _ => ticket, ?_⟩
   · intro z hz
@@ -637,9 +637,9 @@ theorem either_payment_or_failed_with_reserve {u₀ u₁ : I → K} {q : ℕ} (h
     (z : K) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d) :
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000 * q - 500000000 * q - escapeReserve q - 2000000000 * q) ∨ Failed f := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
-  have hi : f.WF ≤ 5542191 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card ≤ 23717 := by
-    change count f.k 3 ≤ 23717
+  have hi : f.WF ≤ 5544499 := d.weight ▸ low.degreeHi
+  have n3 : (three f).card ≤ 25000 := by
+    change count f.k 3 ≤ 25000
     rw [← (same_counts d cap).2.2.2]
     exact low.n3Cap
   by_cases hfail : Failed f
@@ -669,7 +669,7 @@ theorem failed_at_native {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
   intro h
   apply failed
   have hroom := (encoded_room f.WF (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card (exceptionalCount f) part).mpr ⟨h.1, h.2.1⟩
-  have hA : A = 1481466 := rfl
+  have hA : A = 1481386 := rfl
   have h3 : (three f).card = count f.k 3 := rfl
   refine ⟨?_, ?_, h.2.2⟩
   · unfold weight; rw [hA, h3]; exact hroom.1

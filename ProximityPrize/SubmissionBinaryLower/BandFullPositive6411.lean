@@ -27,7 +27,7 @@ set_option maxRecDepth 6500
 
 theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (lo : 5405001≤f.WF) (hi : f.WF≤5533652)
+    (lo : 5405001≤f.WF) (hi : f.WF≤5535847)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
@@ -97,7 +97,7 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
           p2 q2 r2 On R T Tn normal A B data unpaid gate scope6412
         exact (BetaKernel.Table.native_terminal_higher_excluded_6418 data pn bn qn p2 q2 r2 Tn normal
           width low.orderCap d.primitiveFibre rows j (by omega) J e Jn en gd ed diff).elim
-    · exact BetaKernel.Table.joint_companion_direct_payment6412 hq S P Az native lo hi
+    · exact BetaKernel.Table.joint_companion_direct_payment6412 hq S P Az native lo hi failUpper
         (fun z hz => ⟨(gap z hz).1, by have hg := (gap z hz).2; omega⟩) hz d den red stable low window geom gate plane416
         s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi unpaid jointUnpaid
 

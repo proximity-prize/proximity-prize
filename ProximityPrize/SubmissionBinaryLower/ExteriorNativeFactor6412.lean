@@ -331,7 +331,7 @@ private theorem shift_chart_spatial6411 (x:L) (Q:BiPoly (Polynomial K)) (n j:ℕ
   exact (exterior_shift_seed6411 jK (Q.coeff j) x n l).symm
 
 /-- Low imposed tests (tight `4*i` slope from `JetCap2`), free high jets, and native regularity
-produce a full even power `rho^1840` on the entire resultant with only K-valued imposed tests. -/
+produce a full even power `rho^1776` on the entire resultant with only K-valued imposed tests. -/
 theorem native_exterior_factor641112 {u₀ u₁ : I→K} {q : ℕ} (p:Plan) (f:Model u₀ u₁ q)
     (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den) (mid:(f.F.coeff 1).coeff 2=0)
     (ρ:K[X]) (mon:ρ.Monic) (simple:∀ x:L,(ρ.map jK).rootMultiplicity x ≤ 1)
@@ -343,7 +343,7 @@ theorem native_exterior_factor641112 {u₀ u₁ : I→K} {q : ℕ} (p:Plan) (f:M
     NativeExteriorFactor641112 p f den ρ := by
   classical
   intro u cap tests
-  let W:=spatialCap12 p f+1840*ρ.natDegree
+  let W:=spatialCap12 p f+1776*ρ.natDegree
   let T:=q*p.seed
   let G:=source q T u
   let Q:=resultant f.F G 1 p.s
@@ -365,7 +365,7 @@ theorem native_exterior_factor641112 {u₀ u₁ : I→K} {q : ℕ} (p:Plan) (f:M
     exact resultant_map_map (R:=BiPoly (Polynomial K)) (S:=BiPoly (Polynomial L)) f.F G 1 p.s
       (liftExterior6411 jK)
   have rn : ρ.map jK≠0 := (Polynomial.map_ne_zero_iff (jK).injective).mpr mon.ne_zero
-  apply exterior_divisor_descends6411 jK ρ mon (ρ.map jK).roots.toFinset (exterior_factorization6411 ρ mon simple) 920
+  apply exterior_divisor_descends6411 jK ρ mon (ρ.map jK).roots.toFinset (exterior_factorization6411 ρ mon simple) 888
   intro x hx
   have z : (ρ.map jK).eval x=0 := (mem_roots rn).mp (Multiset.mem_toFinset.mp hx)
   obtain ⟨un,van⟩:=root x z
@@ -381,13 +381,13 @@ theorem native_exterior_factor641112 {u₀ u₁ : I→K} {q : ℕ} (p:Plan) (f:M
     wY W p.s q T p.J (by decide) u cap
   let QL:=resultant FL sourceL 1 p.s
   rw [←equiv]
-  apply B6402RegularLocator.locator_of_tests FL sourceL x 0 920 p.s QL.natDegree 0 lin dg invF invG regular
+  apply B6402RegularLocator.locator_of_tests FL sourceL x 0 888 p.s QL.natDegree 0 lin dg invF invG regular
   · change QL.natDegree ≤ QL.natDegree+4*p.s;omega
   · intro i j h;omega
   · intro i hi j _ _
     rw [equiv]
     by_cases low:j ≤ p.J+3*p.s+4*i
-    · exact exteriorTests_low6411 jK f.F ρ mon 920 p.J u (by decide) le_rfl tests z hi low
+    · exact exteriorTests_low6411 jK f.F ρ mon 888 p.J u (by decide) le_rfl tests z hi low
     · rw [shift_chart_spatial6411]
       exact high (2*i) j (by omega)
 

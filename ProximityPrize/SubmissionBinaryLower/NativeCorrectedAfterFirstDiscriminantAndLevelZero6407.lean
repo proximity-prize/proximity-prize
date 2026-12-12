@@ -54,8 +54,8 @@ def CorrectedCoverageAfterFirstDiscriminantAndLevelZero : Prop :=
             ∀ p Q r : K[X], Q≠0 → p^2=(d.D.gj 2*d.D.gj 0).derivative →
             Q^2=(d.D.gj 2*d.D.gj 1).derivative → r^2=(d.D.gj 1*d.D.gj 0).derivative →
             ∀ data : NativeFlatBetaData s p Q r, (data.d*data.e).derivative=0 →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤49385 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤142305 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤52109 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤150005 →
             ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
@@ -77,7 +77,7 @@ theorem coverage_after_first_discriminant_and_level_zero
   obtain ⟨A,Ysf,branch⟩ := native_alpha_discriminant_split s p Q p2 q2 On (flat Q q2) (qd Q q2) R T normal
   rcases branch with ⟨Cn,_⟩ | B
   · exact (AlphaDiscBreaker6418.native_first_discriminant_excluded_6418 d low window gates gate plane6410 s pn
-      p Q r qn p2 q2 r2 On R T Tn normal A Cn unpaid).elim
+      p Q r qn p2 q2 r2 On R T Tn normal A Cn unpaid unpaid6410).elim
   · exact h.1 pn nonsquare Tn flat qd ⟨p,Q,r,qn,p2,q2,r2,A,Ysf,B⟩
 
 theorem protocol_of_corrected_after_first_discriminant_and_level_zero

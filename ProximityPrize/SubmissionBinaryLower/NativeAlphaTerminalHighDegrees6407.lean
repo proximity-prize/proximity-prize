@@ -133,6 +133,7 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     (b degree mass : ℤ)
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
     (adaptCap : 22*(g:ℚ)+40*(b:ℚ)≤64*(d:ℚ)+6*y+5*((x 18-x 19)/2)+4*x 10+12*x 14+10*mass-65*x 6+27*x 5+33*x 4)
+    (newCap : 15*(g:ℚ)+44*(b:ℚ)≤52*(d:ℚ)+4*x 14+11*mass+48*x 3-92*x 6)
     (allowance : x 3=x 4+x 5)
     (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3) :
     degree≤mass := by
@@ -146,10 +147,13 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
   have adapt : terminalEasyFourth.AdaptiveCut x := by
     unfold terminalEasyFourth.AdaptiveCut
     linarith only [hgapQ,allowance,adaptCap,cleared,links.degree_G,links.degree_D,links.degree_V,links.degree_S,links.degree_Y]
+  have physical : easyFourthCuts6412.Adaptive6419 x := by
+    unfold easyFourthCuts6412.Adaptive6419
+    linarith only [hgapQ,allowance,newCap,cleared,links.degree_G,links.degree_D,links.degree_V,links.degree_S,links.degree_Y]
   exact easyFourthCuts6412.exclude x rows
     ⟨rows.base0,rows.base2,rows.base3,rows.base4,rows.base5,rows.base6,rows.base7,
       rows.base8,rows.base9,rows.base10,rows.base12,rows.base13,rows.base14,
-      rows.base15,rows.base16,rows.base17,oddCap,sRow,rows.base1⟩ adapt
+      rows.base15,rows.base16,rows.base17,oddCap,sRow,rows.base1⟩ adapt physical
 
 
 

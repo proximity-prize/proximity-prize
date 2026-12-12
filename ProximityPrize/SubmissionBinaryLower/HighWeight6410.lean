@@ -230,14 +230,14 @@ private theorem moments_closed_odd (w s p m0 m1 m2 m3 : ℕ) (hw : 1 ≤ w) (hs 
     rw [che] at hm
     linarith
 
-private theorem sourceSum56513 : moments 1048575 1570 56513 = (87521217, 2507179249072, 2628965412736189360, 99071198290428231371080) :=
-  moments_closed_odd 1048575 1570 27471 87521217 2507179249072 2628965412736189360 99071198290428231371080 (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-private theorem sourceSum57246 : moments 1048575 1570 57246 = (88672393, 2572656988776, 2697623732742926095, 102976468920487971654895) :=
-  moments_closed_even 1048575 1570 27838 88672393 2572656988776 2697623732742926095 102976468920487971654895 (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-private theorem cofactorSum56508 : moments 1048575 1569 56508 = (87458426, 2505140186398, 2626827302685188036, 98981839378464154512188) :=
-  moments_closed_odd 1048575 1569 27469 87458426 2505140186398 2626827302685188036 98981839378464154512188 (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-private theorem cofactorSum57241 : moments 1048575 1569 57241 = (88608869, 2570570481580, 2695435873553419064, 102883937250006945994760) :=
-  moments_closed_even 1048575 1569 27836 88608869 2570570481580 2695435873553419064 102883937250006945994760 (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+private theorem sourceSum56510 : moments 1048575 1570 56510 = (87516505, 2506912969240, 2628686198365048095, 99055419607097372722015) :=
+  moments_closed_even 1048575 1570 27470 87516505 2506912969240 2628686198365048095 99055419607097372722015 (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+private theorem sourceSum57241 : moments 1048575 1570 57241 = (88664541, 2572207516740, 2697152427608938860, 102949490000686675637140) :=
+  moments_closed_odd 1048575 1570 27835 88664541 2572207516740 2697152427608938860 102949490000686675637140 (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+private theorem cofactorSum56505 : moments 1048575 1569 56505 = (87453717, 2504874099644, 2626548290770805912, 98966073531226785687944) :=
+  moments_closed_even 1048575 1569 27468 87453717 2504874099644 2626548290770805912 98966073531226785687944 (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+private theorem cofactorSum57236 : moments 1048575 1569 57236 = (88601022, 2570121334994, 2694964909678157732, 102856980219698283634844) :=
+  moments_closed_odd 1048575 1569 27833 88601022 2570121334994 2694964909678157732 102856980219698283634844 (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 private theorem local_20000_1570 : rankKerD 20000 1570=604211691905 ∧ localMoment 20000 1570=8376277476666760 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
@@ -258,18 +258,18 @@ private theorem local_27897_1569 : rankKerD 27897 1569=1187779550902 ∧ localMo
 
 attribute [local irreducible] rankKerD localMoment
 
-/-! ### Part 1: Unboosted Fallback (`5000 ≤ n₀ + n₁`, `J = 56512`, `b_reg = 0`) -/
+/-! ### Part 1: Unboosted Fallback (`5000 ≤ n₀ + n₁`, `J = 56509`, `b_reg = 0`) -/
 
 private def sourcePartFb (q : ℕ) (W : ℤ) : ℤ :=
-  (W+1)*((2000000000*(q:ℤ)+1)*87521217-q*2507179249072)-
-    ((2000000000*(q:ℤ)+1)*2628965412736189360-q*99071198290428231371080)
+  (W+1)*((2000000000*(q:ℤ)+1)*87516505-q*2506912969240)-
+    ((2000000000*(q:ℤ)+1)*2628686198365048095-q*99055419607097372722015)
 
 private def cofactorPartFb (q H : ℕ) (W WF : ℤ) : ℤ :=
-  (W-WF+2)*((2000000000*(q:ℤ)-H+1)*87458426-q*2505140186398)-
-    ((2000000000*(q:ℤ)-H+1)*2626827302685188036-q*98981839378464154512188)
+  (W-WF+2)*((2000000000*(q:ℤ)-H+1)*87453717-q*2504874099644)-
+    ((2000000000*(q:ℤ)-H+1)*2626548290770805912-q*98966073531226785687944)
 
 def marginFb (q H : ℕ) (WF n₀ n₁ n₃ : ℤ) : ℤ :=
-  let W := 59258639999+15800*n₃
+  let W := 59255439999+15800*n₃
   sourcePartFb q W-cofactorPartFb q H W WF-
     2*groupedCost 20000 1570 7900 q (2000000000*q) H n₀ n₁ n₃
 
@@ -295,11 +295,11 @@ private theorem hw_arith_fb (q H wf c3 : ℕ) (hq : q = 1 ∨ q = 2)
     let W := weight 20000 7900 c3
     let T := 2000000000 * q
     H ≤ T ∧ q * (1570 + 2 * (20000 + 7900)) ≤ T - H + 1 ∧ wf ≤ W ∧
-      wY * 56512 ≤ W ∧ wY * (56512 - 5) ≤ W - wf ∧
-      q * 56512 ≤ T + 1 ∧ q * (56512 - 5) ≤ T - H + 1 ∧
-      (W : ℤ) = 59258639999 + 15800 * (c3 : ℤ) := by
+      wY * 56509 ≤ W ∧ wY * (56509 - 5) ≤ W - wf ∧
+      q * 56509 ≤ T + 1 ∧ q * (56509 - 5) ≤ T - H + 1 ∧
+      (W : ℤ) = 59255439999 + 15800 * (c3 : ℤ) := by
   dsimp only [weight, wY]
-  have hpos : 1 ≤ 2 * (20000 * 1481466 + 7900 * c3) := by omega
+  have hpos : 1 ≤ 2 * (20000 * 1481386 + 7900 * c3) := by omega
   rcases hq with rfl | rfl <;> refine ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, ?_⟩ <;>
     (rw [Nat.cast_sub hpos]; push_cast; ring)
 
@@ -307,59 +307,59 @@ private theorem surplus_of_margin_fb {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3)
     (hH : mixed q f.F≤106*q) (wcap : f.WF≤5872020)
     (positive : 0<marginFb q (mixed q f.F) f.WF (count f.k 0) (count f.k 1) (count f.k 3)) :
-    Surplus f 20000 1570 7900 56512 (2000000000*q) := by
+    Surplus f 20000 1570 7900 56509 (2000000000*q) := by
   let W := weight 20000 7900 (three f).card
   let H := mixed q f.F
   let T := 2000000000*q
   have h3 : (three f).card = count f.k 3 := by unfold three count; congr 1
   obtain ⟨ht, loc, hw, sw, cw, st, ct, wc0⟩ := hw_arith_fb q H f.WF (three f).card hq hH wcap
-  have wc : (W:ℤ)=59258639999+15800*(count f.k 3:ℤ) := by rw [← h3]; exact wc0
-  have se := dimension_eq_moments 1048575 W 1570 q T 56512 1 (by decide) (by decide) sw st
-  have ce := dimension_eq_moments 1048575 (W-f.WF) 1569 q (T-H) 56507 2 (by decide) (by decide) cw ct
+  have wc : (W:ℤ)=59255439999+15800*(count f.k 3:ℤ) := by rw [← h3]; exact wc0
+  have se := dimension_eq_moments 1048575 W 1570 q T 56509 1 (by decide) (by decide) sw st
+  have ce := dimension_eq_moments 1048575 (W-f.WF) 1569 q (T-H) 56504 2 (by decide) (by decide) cw ct
   dsimp only at se ce
-  rw [sourceSum56513] at se
-  rw [cofactorSum56508] at ce
+  rw [sourceSum56510] at se
+  rw [cofactorSum56505] at ce
   dsimp only at se ce
   zify [hw,ht] at se ce
-  have sl : (linearDimension wY W 1570 q T 56512 1:ℤ)=sourcePartFb q W := by
+  have sl : (linearDimension wY W 1570 q T 56509 1:ℤ)=sourcePartFb q W := by
     unfold sourcePartFb
-    change (linearDimension 1048575 W 1570 q (2000000000*q) 56512 1:ℤ) = _
+    change (linearDimension 1048575 W 1570 q (2000000000*q) 56509 1:ℤ) = _
     dsimp only [T] at se; push_cast at se; linear_combination se
-  have cl : (linearDimension wY (W-f.WF) 1569 q (T-H) 56507 2:ℤ)=cofactorPartFb q H W f.WF := by
+  have cl : (linearDimension wY (W-f.WF) 1569 q (T-H) 56504 2:ℤ)=cofactorPartFb q H W f.WF := by
     unfold cofactorPartFb
-    change (linearDimension 1048575 (W-f.WF) 1569 q (2000000000*q - H) 56507 2:ℤ) = _
+    change (linearDimension 1048575 (W-f.WF) 1569 q (2000000000*q - H) 56504 2:ℤ) = _
     dsimp only [T] at ce; rw [Nat.cast_sub (by exact hw : f.WF ≤ W), Nat.cast_sub ht] at ce; push_cast at ce; linear_combination ce
-  apply surplus_of_linear f 20000 1570 7900 56512 T kcap ht loc sw cw
+  apply surplus_of_linear f 20000 1570 7900 56509 T kcap ht loc sw cw
   dsimp only; rw [sl,cl,wc]; unfold marginFb at positive; linarith only [positive]
 
 private theorem encoded_fb (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool) (WF n₀ n₁ n₃ : ℤ) :
     marginFb q ((if upper then 106 else 5)*q) WF n₀ n₁ n₃=
       if q=1 then
-        if upper=false then -969524214370922908327982+174914346509979898*WF+492369101112552536*n₀+246178272681842546*n₁-23612649282037846*n₃
-        else -969521824698347765477728+174914337676678872*WF+492369076247659274*n₀+246178260249712954*n₁-23591063408274032*n₃
+        if upper=false then -969876692153015082788632+174904928776085488*WF+492369101112552536*n₀+246178272681842546*n₁-23707446603463846*n₃
+        else -969874330749220433979463+174904919943260071*WF+492369076247659274*n₀+246178260249712954*n₁-23685868244322232*n₃
       else
-        if upper=false then -1939048428257082935072630+349828692932501370*WF+984738201978918010*n₀+492356545240594700*n₁-47225298552270978*n₃
-        else -1939043648911932649372122+349828675265899318*WF+984738152249131486*n₀+492356520376335516*n₁-47182126804743350*n₃
+        if upper=false then -1939753383821091043237780+349809857464717259*WF+984738201978918010*n₀+492356545240594700*n₁-47414893195075578*n₃
+        else -1939748661013501745619442+349809839799066425*WF+984738152249131486*n₀+492356520376335516*n₁-47371736476792350*n₃
     := by
   rcases hq with rfl|rfl <;> cases upper <;>
     norm_num [marginFb,sourcePartFb,cofactorPartFb,groupedCost,localCost,local_20000_1570.1, local_20000_1570.2, local_20000_1569.1, local_20000_1569.2, local_19999_1569.1, local_19999_1569.2, local_19998_1569.1, local_19998_1569.2, local_20190_1570.1, local_20190_1570.2, local_20188_1569.1, local_20188_1569.2, local_27900_1570.1, local_27900_1570.2, local_27897_1569.1, local_27897_1569.2] <;> ring
 
 private def witnessFb (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,173,7168652739,600,712,432179,1944499435,7168909110,0,0⟩ else ⟨true,173,7168652739,600,712,432179,1944499435,14337818220,0,0⟩
+  if q=1 then ⟨true,191,8816151972,488,639,432172,1944526238,8816408408,0,0⟩ else ⟨true,191,8816151972,488,639,432172,1944526238,17632816816,0,0⟩
 
 private theorem price_fb (q : ℕ) (hq : q=1 ∨ q=2) :
-    B6410CapSound.allowance 20000 62792 67206178819 32924470 q (2000166420*q) (3950000000000000000*q) (witnessFb q)=true := by
+    B6410CapSound.allowance 20000 62789 67223250219 32924470 q (2000166420*q) (3950000000000000000*q) (witnessFb q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem labels_fb {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3)
     (hlo : 5*q≤mixed q f.F) (hhi : mixed q f.F≤106*q)
-    (ncap : (three f).card≤23717) (hpair : 5000≤count f.k 0+count f.k 1)
-    (low : 5542192≤f.WF) (high : f.WF≤5872020)
+    (ncap : (three f).card≤25000) (hpair : 5000≤count f.k 0+count f.k 1)
+    (low : 5544500≤f.WF) (high : f.WF≤5872020)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481466≤(Az z).card)
+    (many : ∀ z∈S,1481386≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
@@ -368,9 +368,9 @@ private theorem labels_fb {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have fp (upper : Bool) :
       0<marginFb q ((if upper then 106 else 5)*q) f.WF (count f.k 0) (count f.k 1) (count f.k 3) := by
     rw [encoded_fb q hq upper]
-    have wl : (5542192:ℤ)≤f.WF := by exact_mod_cast low
+    have wl : (5544500:ℤ)≤f.WF := by exact_mod_cast low
     have h3 : (three f).card = count f.k 3 := by unfold three count; congr 1
-    have n3u : (count f.k 3:ℤ)≤23717 := by exact_mod_cast (h3 ▸ ncap)
+    have n3u : (count f.k 3:ℤ)≤25000 := by exact_mod_cast (h3 ▸ ncap)
     have n3l : (0:ℤ)≤(count f.k 3:ℤ) := by positivity
     have n0 : 0≤(count f.k 0:ℤ) := by positivity
     have n1 : 0≤(count f.k 1:ℤ) := by positivity
@@ -378,10 +378,10 @@ private theorem labels_fb {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     rcases hq with rfl|rfl <;> cases upper <;>
       simp only [ite_true, ite_false, show (2:ℕ) ≠ 1 by decide, show (true = false) ↔ False by decide] <;>
       linarith only [wl,n3u,n3l,n0,n1,hp]
-  have wt : weight 20000 7900 (three f).card+1570*(f.WF-(wY-1))≤67206178819 := by
+  have wt : weight 20000 7900 (three f).card+1570*(f.WF-(wY-1))≤67223250219 := by
     unfold weight; norm_num [wY]; omega
   have ht : 2000000000*q+1570*mixed q f.F≤2000166420*q := by omega
-  have hle := labels_of_surplus hq f 20000 1570 7900 56512 (2000000000*q) 67206178819 (2000166420*q) 20971 (3950000000000000000*q) (witnessFb q)
+  have hle := labels_of_surplus hq f 20000 1570 7900 56509 (2000000000*q) 67223250219 (2000166420*q) 20971 (3950000000000000000*q) (witnessFb q)
     (by decide) (by decide) (hhi.trans (Nat.mul_le_mul_right q (by decide))) kcap
     (surplus_of_margin_fb hq f kcap hhi high (margin_affine_fb q _ hlo hhi (by omega) _ _ _ _ (fp false) (fp true)))
     wt ht (price_fb q hq) S P Az deg van many agree bad forced gap
@@ -391,28 +391,28 @@ private theorem scalar_fb {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = B6401FactorBound.cLiftZ F₀)
     (kcap : ∀ i, f.k i ≤ 3)
     (hlo : 5 * 1 ≤ mixed 1 f.F) (hhi : mixed 1 f.F ≤ 106 * 1)
-    (ncap : (three f).card ≤ 23717) (hpair : 5000 ≤ count f.k 0 + count f.k 1)
-    (low : 5542192 ≤ f.WF) (high : f.WF ≤ 5872020)
+    (ncap : (three f).card ≤ 25000) (hpair : 5000 ≤ count f.k 0 + count f.k 1)
+    (low : 5544500 ≤ f.WF) (high : f.WF ≤ 5872020)
     (S : Finset (K[X]))
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (onF : ∀ P ∈ S, evalContact F₀ P = 0)
-    (many : ∀ P ∈ S, 1481466 ≤ (Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i).card)
+    (many : ∀ P ∈ S, 1481386 ≤ (Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i).card)
     (forced : ∀ P ∈ S, three f ⊆ Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i) :
     S.card ≤ 65000 := by
   classical
   have fp (upper : Bool) :
       0 < marginFb 1 ((if upper then 106 else 5) * 1) f.WF (count f.k 0) (count f.k 1) (count f.k 3) := by
     rw [encoded_fb 1 (Or.inl rfl) upper]
-    have wl : (5542192 : ℤ) ≤ f.WF := by exact_mod_cast low
+    have wl : (5544500 : ℤ) ≤ f.WF := by exact_mod_cast low
     have h3 : (three f).card = count f.k 3 := by unfold three count; congr 1
-    have n3u : (count f.k 3 : ℤ) ≤ 23717 := by exact_mod_cast (h3 ▸ ncap)
+    have n3u : (count f.k 3 : ℤ) ≤ 25000 := by exact_mod_cast (h3 ▸ ncap)
     have n3l : (0 : ℤ) ≤ (count f.k 3 : ℤ) := by positivity
     have n0 : 0 ≤ (count f.k 0 : ℤ) := by positivity
     have n1 : 0 ≤ (count f.k 1 : ℤ) := by positivity
     have hp : (5000 : ℤ) ≤ (count f.k 0 : ℤ) + (count f.k 1 : ℤ) := by exact_mod_cast hpair
     cases upper <;> simp only [ite_true, ite_false, show (true = false) ↔ False by decide] <;>
       linarith only [wl, n3u, n3l, n0, n1, hp]
-  have surp : Surplus f 20000 1570 7900 56512 (2000000000 * 1) :=
+  have surp : Surplus f 20000 1570 7900 56509 (2000000000 * 1) :=
     surplus_of_margin_fb (Or.inl rfl) f kcap hhi high (margin_affine_fb 1 _ hlo hhi (by decide) _ _ _ _ (fp false) (fp true))
   let H := mixed 1 f.F
   let W := weight 20000 7900 (three f).card
@@ -421,10 +421,10 @@ private theorem scalar_fb {u : I → K} {F₀ : ContactPoly K}
   unfold Surplus at budget
   rw [← f.fw] at budget
   obtain ⟨Q, E, qn, qd, exc, zcap, _, _, roots⟩ := regular_capture_cleared
-    (R := Fin 0) (w := wY) (W := W) (WF := f.WF) (s := 1570) (q := 1) (T := 2000000000 * 1) (H := H) (J := 56512)
+    (R := Fin 0) (w := wY) (W := W) (WF := f.WF) (s := 1570) (q := 1) (T := 2000000000 * 1) (H := H) (J := 56509)
     (by decide) (by decide) hT BinaryIRSProfile.domain (linePow u (fun _ => 0) 1)
     (B6407HybridP64.linePow_natDegree_le u (fun _ => 0) 1) f.k (depth f 20000 7900) (fun _ => 0)
-    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) 20000 0 7900 1481466 (by decide) (by decide)
+    Fin.elim0 (fun _ => 0) (fun _ h => (h rfl).elim) ∅ (three f) 20000 0 7900 1481386 (by decide) (by decide)
     (fun _ h => (Finset.notMem_empty _ h).elim)
     (fun i => by simp [depth]) (fun i => by simp) (by simp [W, weight])
     f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.lifted
@@ -441,10 +441,10 @@ private theorem scalar_fb {u : I → K} {F₀ : ContactPoly K}
     exact roots z (by simp [emp]) P (Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i)
       (deg P hP) hvan (fun i => by rw [B6407HybridP64.eval_linePow]; simp) (many P hP) (forced P hP)).trans qd).trans (by decide)
 
-/-! ### Part 2: Regular-Boosted `RegBoost` Main Branch (`n₀ + n₁ < 5000`, `J = 57245`, `b_reg = 190`) -/
+/-! ### Part 2: Regular-Boosted `RegBoost` Main Branch (`n₀ + n₁ < 5000`, `J = 57240`, `b_reg = 190`) -/
 
 noncomputable def regWeight {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
-  2*(20000*1481466+190*(regular f).card+7900*(three f).card)-1
+  2*(20000*1481386+190*(regular f).card+7900*(three f).card)-1
 
 noncomputable def regDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   20000+(if i∈regular f then 190 else 0)+(if i∈three f then 7900 else 0)
@@ -456,9 +456,9 @@ def RegSurplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   let H := mixed q f.F
   let T := 2000000000*q
   (∑ i,Fintype.card (Seeds (regDepth f i) 1570 q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 20190 1570 190 57245 (T+1570*H))+
-    Fintype.card (TotalSlots wY (regWeight f-f.WF) 1569 q (T-H) 57240) <
-    Fintype.card (TotalSlots wY (regWeight f) 1570 q T 57245)+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 20190 1570 190 57240 (T+1570*H))+
+    Fintype.card (TotalSlots wY (regWeight f-f.WF) 1569 q (T-H) 57235) <
+    Fintype.card (TotalSlots wY (regWeight f) 1570 q T 57240)+
     ∑ i,Fintype.card (Seeds (regDepth f i-f.k i) 1569 q (T-H))
 
 private def regLocalCost (q T H mm k : ℕ) : ℤ :=
@@ -511,25 +511,25 @@ private theorem cardinal_surplus_hw (P A R C V lc lv : ℕ)
 
 def regExactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
   let T := 2000000000*q
-  ((W+1)*(((T:ℤ)+1)*88672393-q*2572656988776) -
-    (((T:ℤ)+1)*2697623732742926095-q*102976468920487971654895)) -
-  ((W-WF+2)*(((T:ℤ)-H+1)*88608869-q*2570570481580) -
-    (((T:ℤ)-H+1)*2695435873553419064-q*102883937250006945994760)) -
+  ((W+1)*(((T:ℤ)+1)*88664541-q*2572207516740) -
+    (((T:ℤ)+1)*2697152427608938860-q*102949490000686675637140)) -
+  ((W-WF+2)*(((T:ℤ)-H+1)*88601022-q*2570121334994) -
+    (((T:ℤ)-H+1)*2694964909678157732-q*102856980219698283634844)) -
   2*(regGroupedCost q T H n₀ n₁ n₃ nᵣ+
-    nᵣ*(feeRows 20190 1570 190 57245)*(T+1570*H+1))
+    nᵣ*(feeRows 20190 1570 190 57240)*(T+1570*H+1))
 
 def regEncodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ :=
   if q=1 then
-    if upper=false then -982149796322804986187592+177215167075082944*WF+492369495914448766*n₀+246178667483738776*n₁-450113207010816*n₃+394801896230*nₑ
-    else -982147649719574298620423+177215158125587175*WF+492369566009831254*n₀+246178750011884934*n₁-426596496031852*n₃+489762171980*nₑ
+    if upper=false then -982466383911891266432442+177199473524260918*WF+492369495790772066*n₀+246178667360062076*n₁-608108808569516*n₃+394678219530*nₑ
+    else -982464265342175378662008+177199464575557696*WF+492369565886039414*n₀+246178749888093094*n₁-584604619948292*n₃+489638380140*nₑ
   else
-    if upper=false then -1964299592154534534255700+354430334061557019*WF+984738991582710470*n₀+492357334844387160*n₁-900226413798318*n₃+789603792460*nₑ
-    else -1964295298948073159121362+354430316162565481*WF+984739131773475446*n₀+492357499900679476*n₁-853192991840390*n₃+979524343960*nₑ
+    if upper=false then -1964932767332548799479150+354398946959920814*WF+984738991335357070*n₀+492357334597033760*n₁-1216217616836718*n₃+789356439060*nₑ
+    else -1964928530193117023938282+354398929062514370*WF+984739131525891766*n₀+492357499653095796*n₁-1169209239594270*n₃+979276760280*nₑ
 
 private theorem reg_exact_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀+n₁+n₃+nᵣ+nₑ=2097152)
-    (hW : W=2*(20000*1481466+190*(nᵣ:ℤ)+7900*(n₃:ℤ))-1) :
+    (hW : W=2*(20000*1481386+190*(nᵣ:ℤ)+7900*(n₃:ℤ))-1) :
     regExactMargin q W WF ((if upper then 106 else 5)*q) n₀ n₁ n₃ nᵣ =
       regEncodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [hW]
@@ -558,12 +558,12 @@ private theorem reg_endpoint_positive (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ n
   · have a0 := mul_pos a p; have a1 := mul_nonneg lop p'.le; omega
 
 private theorem reg_cofactor_room_hw (q H : ℕ) (hq : q=1 ∨ q=2)
-    (hi : H≤106*q) : q*57240≤2000000000*q-H+1 := by
+    (hi : H≤106*q) : q*57235≤2000000000*q-H+1 := by
   rcases hq with rfl|rfl <;> omega
 
 private theorem reg_surplus_of_margin {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q) (kcap : ∀ i,f.k i≤3)
-    (sourceRoom : wY*57245≤regWeight f) (cofactorRoom : wY*57240≤regWeight f-f.WF)
+    (sourceRoom : wY*57240≤regWeight f) (cofactorRoom : wY*57235≤regWeight f-f.WF)
     (pos : 0<regExactMargin q (regWeight f) f.WF (mixed q f.F) (count f.k 0)
       (count f.k 1) (count f.k 3) (regular f).card) : RegSurplus f := by
   classical
@@ -572,7 +572,7 @@ private theorem reg_surplus_of_margin {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
   let W := regWeight f
   have hT : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
   have hW : f.WF≤W := by
-    have c : 1≤W-f.WF := (by decide : 1≤wY*57240).trans cofactorRoom
+    have c : 1≤W-f.WF := (by decide : 1≤wY*57235).trans cofactorRoom
     omega
   have depth (i : I) : regDepth f i≤28090 := by
     unfold regDepth; split_ifs <;> decide
@@ -589,35 +589,35 @@ private theorem reg_surplus_of_margin {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
     have a := seeds_exact (regDepth f i) 1570 q T (room1 i)
     have b := seeds_exact (regDepth f i-f.k i) 1569 q (T-H) (room2 i)
     unfold regLocalCost; zify [hT] at a b; omega
-  have rt : q*57245≤T+1 := by rcases hq with rfl|rfl <;> decide
-  have rc : q*57240≤T-H+1 := reg_cofactor_room_hw q H hq height
-  have se := dimension_eq_moments 1048575 W 1570 q T 57245 1 (by decide) (by decide) sourceRoom rt
-  have ce := dimension_eq_moments 1048575 (W-f.WF) 1569 q (T-H) 57240 2 (by decide) (by decide) cofactorRoom rc
+  have rt : q*57240≤T+1 := by rcases hq with rfl|rfl <;> decide
+  have rc : q*57235≤T-H+1 := reg_cofactor_room_hw q H hq height
+  have se := dimension_eq_moments 1048575 W 1570 q T 57240 1 (by decide) (by decide) sourceRoom rt
+  have ce := dimension_eq_moments 1048575 (W-f.WF) 1569 q (T-H) 57235 2 (by decide) (by decide) cofactorRoom rc
   dsimp only at se ce
-  rw [sourceSum57246] at se
-  rw [cofactorSum57241] at ce
+  rw [sourceSum57241] at se
+  rw [cofactorSum57236] at ce
   dsimp only at se ce
   zify [hW,hT] at se ce
-  have budget : (linearDimension wY (W-f.WF) 1569 q (T-H) 57240 2 : ℤ)+
+  have budget : (linearDimension wY (W-f.WF) 1569 q (T-H) 57235 2 : ℤ)+
       2*((∑ i,regLocalCost q T H (regDepth f i) (f.k i))+
-        (regular f).card*(feeRows 20190 1570 190 57245)*(T+1570*H+1)) <
-      (linearDimension wY W 1570 q T 57245 1 : ℤ) := by
+        (regular f).card*(feeRows 20190 1570 190 57240)*(T+1570*H+1)) <
+      (linearDimension wY W 1570 q T 57240 1 : ℤ) := by
     rw [reg_local_cost_grouped f T H kcap]
-    change (linearDimension 1048575 (W-f.WF) 1569 q (T-H) 57240 2 : ℤ) + _ <
-      (linearDimension 1048575 W 1570 q T 57245 1 : ℤ)
+    change (linearDimension 1048575 (W-f.WF) 1569 q (T-H) 57235 2 : ℤ) + _ <
+      (linearDimension 1048575 W 1570 q T 57240 1 : ℤ)
     unfold regExactMargin at pos
     dsimp only [T,H,W] at se ce pos ⊢
     push_cast at se ce pos ⊢
     linarith only [se, ce, pos]
-  have low := (linearDimension_bounds wY W 1570 q T 57245 (by decide) sourceRoom).1
-  have high := (linearDimension_bounds wY (W-f.WF) 1569 q (T-H) 57240 (by decide) cofactorRoom).2
+  have low := (linearDimension_bounds wY W 1570 q T 57240 (by decide) sourceRoom).1
+  have high := (linearDimension_bounds wY (W-f.WF) 1569 q (T-H) 57235 (by decide) cofactorRoom).2
   simp only [local_eq] at budget
   rw [sum_int_sub_hw] at budget
   unfold RegSurplus
   dsimp only
-  rw [B6402RegularSystem.card_tests 20190 1570 190 57245 _ (by decide) (by decide)]
+  rw [B6402RegularSystem.card_tests 20190 1570 190 57240 _ (by decide) (by decide)]
   apply cardinal_surplus_hw _ _ _ _ _ _ _ low high
-  change _+2*(_- _+(((regular f).card*(feeRows 20190 1570 190 57245*(T+1570*H+1)):ℕ):ℤ)) < _
+  change _+2*(_- _+(((regular f).card*(feeRows 20190 1570 190 57240*(T+1570*H+1)):ℕ):ℤ)) < _
   push_cast
   rw [←mul_assoc ((regular f).card:ℤ)]
   push_cast at budget
@@ -641,7 +641,7 @@ private theorem reg_site_hw {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q
 
 private theorem reg_capturing_equation {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q) (surplus : RegSurplus f) :
-    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤63525 ∧
+    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤63520 ∧
       E.card≤2097152*(106*q) ∧ (∀ j a,((Q.coeff j).coeff a).natDegree≤2000166420*q) ∧
       weightedSupportDegree Q wY+2*190*(regular f).card≤regWeight f+1570*(f.WF-(wY-1)) ∧
       (∀ i,resultantOrder (regDepth f i) (f.k i) 1570≤
@@ -649,7 +649,7 @@ private theorem reg_capturing_equation {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
       ∀ (z : K) (P : K[X]) (Az : Finset I),z∉E →
         P.natDegree≤wY → evalContact (evalZContact f.F z) P=0 →
         (∀ i,i∈Az ↔ P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
-        1481466≤Az.card → three f⊆Az → BCHKSSubstitutionVanish.triEval Q z P=0 := by
+        1481386≤Az.card → three f⊆Az → BCHKSSubstitutionVanish.triEval Q z P=0 := by
   classical
   let H := mixed q f.F
   let T := 2000000000*q
@@ -659,12 +659,12 @@ private theorem reg_capturing_equation {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
   have facts (r : R) := reg_site_hw f (reg r) (mem r)
   have num :
       (∑ i,Fintype.card (Seeds (regDepth f i) 1570 q T))+
-        (∑ r : R,Fintype.card (B6402RegularSystem.Tests (regDepth f (reg r)) 1570 190 57245 (T+1570*H)))+
-        Fintype.card (TotalSlots wY (regWeight f-wdeg wY f.F) 1569 q (T-mixed q f.F) 57240) <
-      Fintype.card (TotalSlots wY (regWeight f) 1570 q T 57245)+
+        (∑ r : R,Fintype.card (B6402RegularSystem.Tests (regDepth f (reg r)) 1570 190 57240 (T+1570*H)))+
+        Fintype.card (TotalSlots wY (regWeight f-wdeg wY f.F) 1569 q (T-mixed q f.F) 57235) <
+      Fintype.card (TotalSlots wY (regWeight f) 1570 q T 57240)+
         (∑ i,Fintype.card (Seeds (regDepth f i-f.k i) 1569 q (T-H))) := by
-    have tc : (∑ r : R,Fintype.card (B6402RegularSystem.Tests (regDepth f (reg r)) 1570 190 57245 (T+1570*H))) =
-        Fintype.card R*Fintype.card (B6402RegularSystem.Tests 20190 1570 190 57245 (T+1570*H)) := by
+    have tc : (∑ r : R,Fintype.card (B6402RegularSystem.Tests (regDepth f (reg r)) 1570 190 57240 (T+1570*H))) =
+        Fintype.card R*Fintype.card (B6402RegularSystem.Tests 20190 1570 190 57240 (T+1570*H)) := by
       simp only [fun r => (facts r).2.2,Finset.sum_const,nsmul_eq_mul,Nat.cast_id,Finset.card_univ]
     rw [tc,show Fintype.card R=(regular f).card from Fintype.card_fin _,f.fw]
     exact surplus
@@ -675,10 +675,10 @@ private theorem reg_capturing_equation {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
     · obtain ⟨r,hr⟩ := onto i hh; exact ⟨r,hr,by simp only [regMiss,ite_eq_left hh]⟩
     · exact (hi (by simp only [regMiss,ite_eq_right hh])).elim
   obtain ⟨Q,E,proper,qcap,ec,sc,wt,ordQ,cap⟩ := regular_capture_cleared
-    (w:=wY) (W:=regWeight f) (WF:=f.WF) (s:=1570) (q:=q) (T:=T) (H:=H) (J:=57245)
+    (w:=wY) (W:=regWeight f) (WF:=f.WF) (s:=1570) (q:=q) (T:=T) (H:=H) (J:=57240)
     (by decide) (by decide) hT BinaryIRSProfile.domain (linePow u₀ u₁ q)
     (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k (regDepth f) (regMiss f)
-    reg (fun _ => 190) marks (regular f) (three f) 20000 190 7900 1481466
+    reg (fun _ => 190) marks (regular f) (three f) 20000 190 7900 1481386
     (by decide) (by decide) cover (fun _ => rfl) (fun _ => rfl) le_rfl f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant
     f.fw.le f.lower f.lifted
     (slope_one_quartic f.F f.slope (f.degree 0) f.quartic) f.quartic f.degree f.ord f.exactOrd
@@ -698,31 +698,31 @@ private theorem reg_order_at (k r t l : ℕ) (hk : k≤3)
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
 private theorem reg_cleaned_weight {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
-    (hi : f.WF≤5872020) (n3 : (three f).card≤23717)
+    (hi : f.WF≤5872020) (n3 : (three f).card≤25000)
     (wt : weightedSupportDegree Q wY+2*190*(regular f).card≤regWeight f+1570*(f.WF-(wY-1))) :
-    weightedSupportDegree Q wY≤67206178819 := by
+    weightedSupportDegree Q wY≤67223250219 := by
   have hwY : wY = 1048575 := rfl
   have h1 : f.WF - (wY - 1) ≤ 4823446 := by rw [hwY]; omega
-  have h2 : regWeight f ≤ 59633368599 + 2 * 190 * (regular f).card := by
+  have h2 : regWeight f ≤ 59650439999 + 2 * 190 * (regular f).card := by
     unfold regWeight
-    have hstep : 2 * (20000 * 1481466 + 190 * (regular f).card + 7900 * (three f).card) ≤
-        2 * (20000 * 1481466 + 190 * (regular f).card + 7900 * 23717) :=
+    have hstep : 2 * (20000 * 1481386 + 190 * (regular f).card + 7900 * (three f).card) ≤
+        2 * (20000 * 1481386 + 190 * (regular f).card + 7900 * 25000) :=
       Nat.mul_le_mul_left 2 (Nat.add_le_add_left (Nat.mul_le_mul_left 7900 n3) _)
     have hsub := Nat.sub_le_sub_right hstep 1
-    have heq : 2 * (20000 * 1481466 + 190 * (regular f).card + 7900 * 23717) - 1 =
-        59633368599 + 2 * 190 * (regular f).card := by
-      have : 2 * (20000 * 1481466 + 190 * (regular f).card + 7900 * 23717) =
-          (59633368599 + 2 * 190 * (regular f).card) + 1 := by ring
+    have heq : 2 * (20000 * 1481386 + 190 * (regular f).card + 7900 * 25000) - 1 =
+        59650439999 + 2 * 190 * (regular f).card := by
+      have : 2 * (20000 * 1481386 + 190 * (regular f).card + 7900 * 25000) =
+          (59650439999 + 2 * 190 * (regular f).card) + 1 := by ring
       rw [this, Nat.add_sub_cancel]
     exact hsub.trans_eq heq
   have h4 : 1570 * (f.WF - (wY - 1)) ≤ 7572810220 :=
     (Nat.mul_le_mul_left 1570 h1).trans (by norm_num)
   have h5 : weightedSupportDegree Q wY + 2 * 190 * (regular f).card ≤
-      67206178819 + 2 * 190 * (regular f).card := by
+      67223250219 + 2 * 190 * (regular f).card := by
     calc weightedSupportDegree Q wY + 2 * 190 * (regular f).card
         ≤ regWeight f + 1570 * (f.WF - (wY - 1)) := wt
-      _ ≤ (59633368599 + 2 * 190 * (regular f).card) + 7572810220 := Nat.add_le_add h2 h4
-      _ = 67206178819 + 2 * 190 * (regular f).card := by ring
+      _ ≤ (59650439999 + 2 * 190 * (regular f).card) + 7572810220 := Nat.add_le_add h2 h4
+      _ = 67223250219 + 2 * 190 * (regular f).card := by ring
   exact Nat.le_of_add_le_add_right h5
 
 private theorem reg_cleaned_deficit {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
@@ -733,7 +733,7 @@ private theorem reg_cleaned_deficit {u₀ u₁ : I→K} {q : ℕ} {f : Model u�
     (gap : G_val f.WF f.k Az≤20971) :
     (weightedSupportDegree Q wY:ℤ)-
       (∑ i∈Az,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-      2*(20000:ℤ)*((Az.card:ℤ)-1481466)≤32924470 := by
+      2*(20000:ℤ)*((Az.card:ℤ)-1481386)≤32924470 := by
   classical
   have site (i : I) :
       (2*20000:ℤ)+(if i∈three f then (2*7900:ℤ) else 0)+1570*(2*(f.k i:ℤ)-1)≤
@@ -766,10 +766,10 @@ private theorem reg_cleaned_deficit {u₀ u₁ : I→K} {q : ℕ} {f : Model u�
     Finset.sum_congr rfl fun i _ => by unfold B6402ResidualGap.charge; rw [min_eq_left (kcap i)]
   rw [chEq] at cg
   have wI : (weightedSupportDegree Q wY:ℤ)+2*190*(regular f).card≤
-      2*(20000*1481466+190*(regular f).card+7900*(three f).card)-1+1570*((f.WF:ℤ)-(wY-1:ℕ)) := by
+      2*(20000*1481386+190*(regular f).card+7900*(three f).card)-1+1570*((f.WF:ℤ)-(wY-1:ℕ)) := by
     have h := Int.ofNat_le.mpr wt
     unfold regWeight at h
-    have hpos : 1≤2*(20000*1481466+190*(regular f).card+7900*(three f).card) := by omega
+    have hpos : 1≤2*(20000*1481386+190*(regular f).card+7900*(three f).card) := by omega
     have hwf := f.lower
     push_cast [Nat.cast_sub hpos,Nat.cast_sub hwf] at h
     exact h
@@ -779,16 +779,16 @@ private theorem reg_cleaned_deficit {u₀ u₁ : I→K} {q : ℕ} {f : Model u�
 
 private theorem reg_partition_rooms (wf n0 n1 n2 n3 nr ne : ℕ)
     (hi : wf ≤ 5872020) (hpair : n0 + n1 < 5000)
-    (hN : n0 + n1 + n2 + n3 = 2097152) (hcard : nr + ne = n2) (hch : ne + 3 * n3 ≤ 71152) :
+    (hN : n0 + n1 + n2 + n3 = 2097152) (hcard : nr + ne = n2) (hch : ne + 3 * n3 ≤ 75002) :
     n0 + n1 + n3 + nr + ne = 2097152 ∧
-    1048575 * 57245 ≤ 2 * (20000 * 1481466 + 190 * nr + 7900 * n3) - 1 ∧
-    1048575 * 57240 ≤ 2 * (20000 * 1481466 + 190 * nr + 7900 * n3) - 1 - wf := by
+    1048575 * 57240 ≤ 2 * (20000 * 1481386 + 190 * nr + 7900 * n3) - 1 ∧
+    1048575 * 57235 ≤ 2 * (20000 * 1481386 + 190 * nr + 7900 * n3) - 1 - wf := by
   omega
 
 private theorem reg_weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (regWeight f:ℤ)=2*(20000*1481466+190*((regular f).card:ℤ)+7900*((three f).card:ℤ))-1 := by
+    (regWeight f:ℤ)=2*(20000*1481386+190*((regular f).card:ℤ)+7900*((three f).card:ℤ))-1 := by
   unfold regWeight
-  have hpos : 1≤2*(20000*1481466+190*(regular f).card+7900*(three f).card) := by omega
+  have hpos : 1≤2*(20000*1481386+190*(regular f).card+7900*(three f).card) := by omega
   rw [Nat.cast_sub hpos]; push_cast; ring
 
 private theorem reg_counts_partition {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (kcap : ∀ i, f.k i ≤ 3) :
@@ -817,35 +817,35 @@ private theorem reg_counts_partition {u₀ u₁ : I→K} {q : ℕ} (f : Model u�
       · exact Or.inl ⟨h, hx⟩
 
 private def witnessReg (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,173,7168652739,600,712,432179,1944499435,7168909110,0,0⟩ else ⟨true,173,7168652739,600,712,432179,1944499435,14337818220,0,0⟩
+  if q=1 then ⟨true,191,8673955973,496,640,432171,1944530733,8674212409,0,0⟩ else ⟨true,191,8673955973,496,640,432171,1944530733,17348424818,0,0⟩
 
 private theorem price_reg (q : ℕ) (hq : q=1 ∨ q=2) :
-    B6410CapSound.allowance 20000 63525 67206178819 32924470 q (2000166420*q) (3950000000000000000*q) (witnessReg q)=true := by
+    B6410CapSound.allowance 20000 63520 67223250219 32924470 q (2000166420*q) (3950000000000000000*q) (witnessReg q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem reg_surplus_ready {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i, f.k i ≤ 3)
     (hlo : 5*q≤mixed q f.F) (hhi : mixed q f.F≤106*q)
-    (lowCharge : B6407LabelAlphabet.charge f≤71152)
+    (lowCharge : B6407LabelAlphabet.charge f≤75002)
     (hpair : count f.k 0+count f.k 1<5000)
-    (low : 5542192≤f.WF) (high : f.WF≤5872020) : RegSurplus f := by
+    (low : 5544500≤f.WF) (high : f.WF≤5872020) : RegSurplus f := by
   obtain ⟨hN, hcard⟩ := reg_counts_partition f kcap
   have h3c : (three f).card = count f.k 3 := by unfold three count; congr 1
   have h3f : (three f).card = (B6407LabelAlphabet.forced f).card := by unfold three B6407LabelAlphabet.forced; congr 1
-  have hch : (B6407LabelAlphabet.exceptions f).card + 3 * count f.k 3 ≤ 71152 := by
+  have hch : (B6407LabelAlphabet.exceptions f).card + 3 * count f.k 3 ≤ 75002 := by
     rw [← h3c, h3f]; exact lowCharge
   obtain ⟨part, srcRoom, cofRoom⟩ := reg_partition_rooms f.WF (count f.k 0) (count f.k 1) (count f.k 2)
     (count f.k 3) (regular f).card (B6407LabelAlphabet.exceptions f).card high hpair hN hcard hch
   have h3eq : (three f).card = count f.k 3 := h3c
   have pass (upper : Bool) : 0 < regEncodedMargin q upper f.WF (count f.k 0) (count f.k 1)
       (count f.k 3) (B6407LabelAlphabet.exceptions f).card := by
-    have wl : (5542192 : ℤ) ≤ f.WF := by exact_mod_cast low
+    have wl : (5544500 : ℤ) ≤ f.WF := by exact_mod_cast low
     have n0 : (0 : ℤ) ≤ count f.k 0 := by positivity
     have n1 : (0 : ℤ) ≤ count f.k 1 := by positivity
     have n3 : (0 : ℤ) ≤ count f.k 3 := by positivity
     have ne0 : (0 : ℤ) ≤ (B6407LabelAlphabet.exceptions f).card := by positivity
     have hp : (count f.k 0 : ℤ) + (count f.k 1 : ℤ) ≤ 4999 := by exact_mod_cast (show count f.k 0 + count f.k 1 ≤ 4999 by omega)
-    have hchZ : ((B6407LabelAlphabet.exceptions f).card : ℤ) + 3 * (count f.k 3 : ℤ) ≤ 71152 := by exact_mod_cast hch
+    have hchZ : ((B6407LabelAlphabet.exceptions f).card : ℤ) + 3 * (count f.k 3 : ℤ) ≤ 75002 := by exact_mod_cast hch
     rcases hq with rfl|rfl <;> cases upper <;>
       simp only [regEncodedMargin, ite_true, ite_false, show (2:ℕ) ≠ 1 by decide, show (true = false) ↔ False by decide] <;>
       linarith only [wl, n0, n1, n3, ne0, hp, hchZ]
@@ -862,23 +862,23 @@ private theorem reg_surplus_ready {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=
 private theorem labels_reg {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3)
     (hlo : 5*q≤mixed q f.F) (hhi : mixed q f.F≤106*q)
-    (lowCharge : B6407LabelAlphabet.charge f≤71152) (hpair : count f.k 0+count f.k 1<5000)
-    (low : 5542192≤f.WF) (high : f.WF≤5872020)
+    (lowCharge : B6407LabelAlphabet.charge f≤75002) (hpair : count f.k 0+count f.k 1<5000)
+    (low : 5544500≤f.WF) (high : f.WF≤5872020)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481466≤(Az z).card)
+    (many : ∀ z∈S,1481386≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)≤20971) :
     S.card≤4000000000000000000*q := by
-  have n3Le : (three f).card ≤ 23717 := by
+  have n3Le : (three f).card ≤ 25000 := by
     have h3f : (three f).card = (B6407LabelAlphabet.forced f).card := by unfold three B6407LabelAlphabet.forced; congr 1
     unfold B6407LabelAlphabet.charge at lowCharge; omega
   have surp := reg_surplus_ready hq f kcap hlo hhi lowCharge hpair low high
   obtain ⟨Q,E,proper,qcap,exc,upper,wt,ordQ,cap⟩ := reg_capturing_equation hq f hhi surp
-  have qw : weightedSupportDegree Q wY≤67206178819 := reg_cleaned_weight high n3Le wt
+  have qw : weightedSupportDegree Q wY≤67223250219 := reg_cleaned_weight high n3Le wt
   let G := S\E
   have memS {z : K} (hz : z∈G) : z∈S := (Finset.mem_sdiff.mp hz).1
   have notE {z : K} (hz : z∈G) : z∉E := (Finset.mem_sdiff.mp hz).2
@@ -889,10 +889,10 @@ private theorem labels_reg {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈G) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(20000:ℤ)*((Az z).card-1481466)≤32924470 :=
+        2*(20000:ℤ)*((Az z).card-1481386)≤32924470 :=
     reg_cleaned_deficit kcap (forced z (memS hz)) wt ordQ (gap z (memS hz))
   have gcard : G.card≤3950000000000000000*q := by
-    have hqcard := B6410CapSound.priced_labels u₀ u₁ 20000 63525 (2000166420*q) 67206178819 32924470 q
+    have hqcard := B6410CapSound.priced_labels u₀ u₁ 20000 63520 (2000166420*q) 67223250219 32924470 q
       (3950000000000000000*q) (witnessReg q) hq (price_reg q hq) Q proper qw qcap upper
       G P Az (fun z hz => deg z (memS hz)) roots (fun z hz => many z (memS hz))
       (fun z hz => agree z (memS hz)) (fun z hz => bad z (memS hz)) deficit
@@ -909,12 +909,12 @@ private theorem scalar_reg {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = B6401FactorBound.cLiftZ F₀)
     (kcap : ∀ i, f.k i ≤ 3)
     (hlo : 5 * 1 ≤ mixed 1 f.F) (hhi : mixed 1 f.F ≤ 106 * 1)
-    (lowCharge : B6407LabelAlphabet.charge f ≤ 71152) (hpair : count f.k 0 + count f.k 1 < 5000)
-    (low : 5542192 ≤ f.WF) (high : f.WF ≤ 5872020)
+    (lowCharge : B6407LabelAlphabet.charge f ≤ 75002) (hpair : count f.k 0 + count f.k 1 < 5000)
+    (low : 5544500 ≤ f.WF) (high : f.WF ≤ 5872020)
     (S : Finset (K[X]))
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (onF : ∀ P ∈ S, evalContact F₀ P = 0)
-    (many : ∀ P ∈ S, 1481466 ≤ (Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i).card)
+    (many : ∀ P ∈ S, 1481386 ≤ (Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i).card)
     (forced : ∀ P ∈ S, three f ⊆ Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i) :
     S.card ≤ 65000 := by
   have surp := reg_surplus_ready (Or.inl rfl) f kcap hlo hhi lowCharge hpair low high
@@ -931,16 +931,16 @@ private theorem scalar_reg {u : I → K} {F₀ : ContactPoly K}
 
 /-! ### Part 3: Top-Level `64.17` `HighWeight` Theorems (Preserving `WF_CAP = 5,540,540`!) -/
 
-/-- The regular-boosted high-weight ticket removes `5542192 ≤ f.WF ≤ 5872020` at `64.17`,
+/-- The regular-boosted high-weight ticket removes `5544500 ≤ f.WF ≤ 5872020` at `64.17`,
 preserving the exact `64.14–64.16` `WF_CAP = 5,540,540` interface via `RegBoost` + unboosted fallback. -/
 theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (kcap : ∀ i,f.k i≤3)
     (hlo : 5*q≤mixed q f.F) (hhi : mixed q f.F≤106*q)
-    (lowCharge : B6407LabelAlphabet.charge f≤71152) (low : 5542192≤f.WF) (high : f.WF≤5872020)
+    (lowCharge : B6407LabelAlphabet.charge f≤75002) (low : 5544500≤f.WF) (high : f.WF≤5872020)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481466≤(Az z).card)
+    (many : ∀ z∈S,1481386≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,three f⊆Az z)
@@ -948,26 +948,26 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     S.card≤4000000000000000000*q := by
   by_cases hpair : count f.k 0 + count f.k 1 < 5000
   · exact labels_reg hq f kcap hlo hhi lowCharge hpair low high S P Az deg van many agree bad forced gap
-  · have ncap : (three f).card ≤ 23717 := by
+  · have ncap : (three f).card ≤ 25000 := by
       have h3f : (three f).card = (B6407LabelAlphabet.forced f).card := by unfold three B6407LabelAlphabet.forced; congr 1
       unfold B6407LabelAlphabet.charge at lowCharge; omega
     exact labels_fb hq f kcap hlo hhi ncap (by omega) low high S P Az deg van many agree bad forced gap
 
-/-- Scalar list bound for the high-weight native shell (`5542192 ≤ f.WF ≤ 5872020`) at `64.17`. -/
+/-- Scalar list bound for the high-weight native shell (`5544500 ≤ f.WF ≤ 5872020`) at `64.17`. -/
 theorem scalar {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = B6401FactorBound.cLiftZ F₀)
     (kcap : ∀ i, f.k i ≤ 3)
     (hlo : 5 * 1 ≤ mixed 1 f.F) (hhi : mixed 1 f.F ≤ 106 * 1)
-    (lowCharge : B6407LabelAlphabet.charge f ≤ 71152) (low : 5542192 ≤ f.WF) (high : f.WF ≤ 5872020)
+    (lowCharge : B6407LabelAlphabet.charge f ≤ 75002) (low : 5544500 ≤ f.WF) (high : f.WF ≤ 5872020)
     (S : Finset (K[X]))
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (onF : ∀ P ∈ S, evalContact F₀ P = 0)
-    (many : ∀ P ∈ S, 1481466 ≤ (Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i).card)
+    (many : ∀ P ∈ S, 1481386 ≤ (Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i).card)
     (forced : ∀ P ∈ S, three f ⊆ Finset.univ.filter fun i : I => P.eval (BinaryIRSProfile.domain i) = u i) :
     S.card ≤ 65000 := by
   by_cases hpair : count f.k 0 + count f.k 1 < 5000
   · exact scalar_reg f lift kcap hlo hhi lowCharge hpair low high S deg onF many forced
-  · have ncap : (three f).card ≤ 23717 := by
+  · have ncap : (three f).card ≤ 25000 := by
       have h3f : (three f).card = (B6407LabelAlphabet.forced f).card := by unfold three B6407LabelAlphabet.forced; congr 1
       unfold B6407LabelAlphabet.charge at lowCharge; omega
     exact scalar_fb f lift kcap hlo hhi ncap (by omega) low high S deg onF many forced

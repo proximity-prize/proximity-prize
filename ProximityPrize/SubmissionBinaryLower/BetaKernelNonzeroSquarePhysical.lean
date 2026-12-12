@@ -85,7 +85,7 @@ theorem total_failure {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℤ}
 theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤71152 := by
+    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤75002 := by
   have e : B6407H16Total.nativeExceptional n.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -125,7 +125,7 @@ private theorem native_square_polar_mass_advanced_n3 {D : KerD45Data} {S : KerD4
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
     (qd : q.derivative ≠ 0) :
     4 * (nativeSquarePolarMass d : ℤ) + (D.n3 : ℤ) ≤
-      2 * (q.natDegree : ℤ) + (((D.gj 1).natDegree : ℤ) - 2097152) + 7 * ((D.n0 + D.n1 : ℕ) : ℤ) := by
+      2 * (q.natDegree : ℤ) + (((D.gj 1).natDegree : ℤ) - 2097152) + 6 * nativeSquarePolarLow d + ((D.n0 + D.n1 : ℕ) : ℤ) := by
   let L := AlgebraicClosure K
   let G := FractionRing L[X]
   let jK := algebraMap K L
@@ -337,6 +337,7 @@ private theorem native_square_polar_mass_advanced_n3 {D : KerD45Data} {S : KerD4
   have hleQ : (nativeSquarePolarMass d : ℤ) ≤ (∑ x ∈ T, θ x) + (∑ x ∈ T, l x) := by
     rw [← total, ← Finset.sum_add_distrib]
     exact Finset.sum_le_sum (fun x hx => (native_square_polar_place d bn qn p2 q2 r2 cap x (neg_pos.mp (sp x hx))).1)
+  have eqL : (∑ x ∈ T, l x) = nativeSquarePolarLow d := rfl
   omega
 
 /-- The actual nonzero-P₀ square-coefficient branch contradicts failure of
@@ -447,12 +448,26 @@ theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       rw [x15,x8,x3]
       exact_mod_cast flat dq
     · left
-      unfold Predicate34
-      rw [x15,x6,x10,x9,x3]
-      have b : 4*(nativeSquarePolarMass d:ℚ)+(D.n3:ℚ)≤2*(q.natDegree:ℚ)+
-          (((D.gj 1).natDegree:ℚ)-2097152)+7*((D.n0:ℚ)+D.n1) := by
-        exact_mod_cast native_square_polar_mass_advanced_n3 d bn qn p2 q2 r2 low.orderCap n.primitiveFibre dq
-      linarith only [b]
+      have price := native_square_polar_mass_advanced_n3 d bn qn p2 q2 r2 low.orderCap n.primitiveFibre dq
+      change 4*(nativeSquarePolarMass d:ℤ)+(D.n3:ℤ) ≤ 2*(q.natDegree:ℤ)+(((D.gj 1).natDegree:ℤ)-2097152)+6*nativeSquarePolarLow d+((D.n0+D.n1:ℕ):ℤ) at price
+      have overlap := native_square_companion_overlap d qn p2 q2 r2
+      rw [spatialDegree_mul Qn d.T_ne,spatialDegree_algebraMap] at overlap
+      change nativeSquarePolarLow d-(nativeSquarePolarMass d:ℤ)-((D.n0+D.n1:ℕ):ℤ) ≤ (q.natDegree:ℤ)+spatialDegree d.T at overlap
+      have allowance : nativeSquarePolarLow d ≤ ((D.n0+D.n1:ℕ):ℤ) := by
+        exact sum_allowance_le D _
+      have joint : (D.n3:ℤ) ≤ 2*(nativeSquarePolarMass d:ℤ) + 8*q.natDegree +
+          (((D.gj 1).natDegree:ℤ)-2097152) + 6*spatialDegree d.T + 7*((D.n0+D.n1:ℕ):ℤ) := by omega
+      constructor
+      · unfold Predicate34
+        rw [x15,x6,x10,x9,x3]
+        have b : 4*(nativeSquarePolarMass d:ℚ)+(D.n3:ℚ)≤2*(q.natDegree:ℚ)+
+            (((D.gj 1).natDegree:ℚ)-2097152)+7*((D.n0:ℚ)+D.n1) := by
+          exact_mod_cast (show 4*(nativeSquarePolarMass d:ℤ)+(D.n3:ℤ)≤2*(q.natDegree:ℤ)+
+            (((D.gj 1).natDegree:ℤ)-2097152)+7*((D.n0+D.n1:ℕ):ℤ) by omega)
+        linarith only [b]
+      · unfold Predicate43
+        rw [x6,x15,x10,x9,x14,x3]
+        exact_mod_cast joint
   have upper : MinorUpper x := by
     have En := nonzero_E S p0 q r qn q2 r2
     have h := E_degree_bound S q r qn En

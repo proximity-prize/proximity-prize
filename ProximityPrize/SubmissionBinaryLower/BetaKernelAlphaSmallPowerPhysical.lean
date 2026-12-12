@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.AlphaSmallResultant6417
 import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaSmallPowerRows
 import ProximityPrize.SubmissionBinaryLower.BetaKernelFlatWronskianPhysical
@@ -218,7 +219,7 @@ theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f :
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤71152
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤75002
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -250,6 +251,14 @@ theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f :
       have z' := Int.cast_le (R:=ℚ).mpr fin
       push_cast at z'
       linarith only [z']
+    · obtain ⟨data⟩ := A.native_terminal_data B p0 bn r p2 q2 r2 Tn Φzero norm width
+      have h := data.small_resultant_order bn qn p2 q2 r2 width
+      change (2097152:ℚ)+18*D.n3+3*(d₁:ℚ)+4*(dy:ℚ)+2*(dp:ℚ) ≤
+        (a:ℚ)+4*(k:ℚ)+2*(e:ℚ)+11*D.n0+10*D.n1
+      exact_mod_cast h
+    · have h := (native_R_degree_lower_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI).2
+      change (524288:ℚ)+4*(D.n3:ℚ)≤(ρ:ℚ)+(k:ℚ)+3*(l:ℚ)
+      exact_mod_cast h
   have fail : PriceFailure x :=
     price_failure (w:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (e:=B6407H16Total.nativeExceptional D)
       (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
@@ -456,7 +465,7 @@ theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤71152
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤75002
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -488,6 +497,14 @@ theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {
       have z' := Int.cast_le (R:=ℚ).mpr fin
       push_cast at z'
       linarith only [z']
+    · obtain ⟨data⟩ := A.native_terminal_data B p0 bn r p2 q2 r2 Tn Φzero norm width
+      have h := data.small_resultant_order bn qn p2 q2 r2 width
+      change (2097152:ℚ)+18*D.n3+3*(d₁:ℚ)+4*(dy:ℚ)+2*(dp:ℚ) ≤
+        (a:ℚ)+4*(k:ℚ)+2*(e:ℚ)+11*D.n0+10*D.n1
+      exact_mod_cast h
+    · have h := (native_R_degree_lower_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI).2
+      change (524288:ℚ)+4*(D.n3:ℚ)≤(ρ:ℚ)+(k:ℚ)+3*(l:ℚ)
+      exact_mod_cast h
   have fail : PriceFailure x :=
     price_failure (w:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3) (e:=B6407H16Total.nativeExceptional D)
       (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)

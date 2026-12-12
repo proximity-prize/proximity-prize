@@ -15,14 +15,14 @@ abbrev excDepth : ℕ := 120
 abbrev finiteDepth : ℕ := 0
 abbrev ordinateCap : ℕ := 6014
 abbrev priceDegree : ℕ := 8894
-abbrev priceWeight : ℕ := 9318837639
-abbrev priceGap : ℕ := 36103879
+abbrev priceWeight : ℕ := 9320385459
+abbrev priceGap : ℕ := 36859555
 abbrev auxSeed (q : ℕ) := 58000000*q
 abbrev priceSeed (q : ℕ) := 58028800*q
 abbrev priceBudget (q : ℕ) := 129000000000000000*q
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true,210,1703989927,350,569,432322,2128932991,1704025475*q,0,0⟩
+  ⟨true,213,1565609286,381,566,432245,2173303573,1565644840*q,0,0⟩
 
 theorem priced_check (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance base priceDegree priceWeight priceGap q (priceSeed q)
@@ -36,15 +36,15 @@ theorem height_budget (q H : ℕ) (height : H≤40*q) :
 
 
 def sourceWeight (nReg nThree nExc wf : ℕ) : ℕ :=
-  5416*1481466+552*(nReg+nThree)+240*nExc+440*(1048574+20972)-440*wf-1
+  5452*1481386+552*(nReg+nThree)+240*nExc+452*(1048574+20972)-452*wf-1
 
-theorem weight_int6412 (nReg nThree nExc wf : ℕ) (hi : wf≤5533652) :
-    (sourceWeight nReg nThree nExc wf:ℤ)=5416*1481466+552*((nReg:ℤ)+nThree)+240*nExc+440*(1048574+20972)-440*wf-1 := by
+theorem weight_int6412 (nReg nThree nExc wf : ℕ) (hi : wf≤5535847) :
+    (sourceWeight nReg nThree nExc wf:ℤ)=5452*1481386+552*((nReg:ℤ)+nThree)+240*nExc+452*(1048574+20972)-452*wf-1 := by
   unfold sourceWeight
   omega
 
 theorem cleaned_weight {W WF nReg nThree nExc : ℕ}
-    (lo : 1048574≤WF) (wf : WF≤5533652) (three : nThree≤23717) (exc : nExc≤71152)
+    (lo : 1048574≤WF) (wf : WF≤5535847) (three : nThree≤25000) (exc : nExc≤75002)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nExc WF+slopeCap*(WF-1048574)) :
     W≤priceWeight := by
   have e:=weight_int6412 nReg nThree nExc WF wf
@@ -55,10 +55,10 @@ theorem cleaned_weight {W WF nReg nThree nExc : ℕ}
 theorem cleaned_deficit (W WF nReg nThree nExc fits fitExc : ℕ)
     (G lineSum charge : ℤ)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nExc WF+slopeCap*(WF-1048574))
-    (lo : 1048574≤WF) (hi : WF≤5533652) (many : 1481466≤fits) (exc : nExc≤71152)
+    (lo : 1048574≤WF) (hi : WF≤5535847) (many : 1481386≤fits) (exc : nExc≤75002)
     (gap : G<35000) (rootGap : G=(WF:ℤ)-1048574-charge)
-    (order : (5416:ℤ)*fits+2*regularDepth*nThree+2*excDepth*fitExc+280*charge≤lineSum) :
-    (W:ℤ)-lineSum+2*base*(fits-1481466)≤priceGap := by
+    (order : (5452:ℤ)*fits+2*regularDepth*nThree+2*excDepth*fitExc+268*charge≤lineSum) :
+    (W:ℤ)-lineSum+2*base*(fits-1481386)≤priceGap := by
   have e:=weight_int6412 nReg nThree nExc WF hi
   zify [lo] at raw
   norm_num [base,regularDepth,excDepth,slopeCap,priceGap] at raw order ⊢
@@ -105,7 +105,7 @@ theorem excTwo_card_eq {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
   omega
 
 noncomputable def primary {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (_marks : Bool := true) :=
-  (1608+440*(3-min (f.k i) 3))+(if i∈regular f then regularDepth else 0)+(if i∈three f then regularDepth else 0)+
+  (1596+452*(3-min (f.k i) 3))+(if i∈regular f then regularDepth else 0)+(if i∈three f then regularDepth else 0)+
     (if i∈excTwo f then excDepth else 0)
 
 noncomputable def missed {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (_marks : Bool := true) :=
@@ -123,8 +123,8 @@ theorem all_three_fits {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 
 
 theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u₁ q}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (many : 1481466≤Az.card)
-    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5533652) (gap : 20972≤G_val f.WF f.k Az) :
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (many : 1481386≤Az.card)
+    (cap : ∀ i, f.k i≤3) (hi : f.WF≤5535847) (gap : 20972≤G_val f.WF f.k Az) :
     W f marks<∑ i,if i∈Az then 2*primary f i marks else 2*missed f i marks := by
   classical
   have forced := all_three_fits d
@@ -132,7 +132,7 @@ theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u�
       ((if i ∈ Az then 2*primary f i marks else 2*missed f i marks : ℕ) : ℤ) =
       (if i∈regular f then (552:ℤ) else 0)+(if i∈three f then (552:ℤ) else 0)+
       (if i∈excTwo f then (240:ℤ) else 0)+
-      (if i∈Az then 5416-440*(2*(f.k i:ℤ)-1) else 0) := by
+      (if i∈Az then 5452-452*(2*(f.k i:ℤ)-1) else 0) := by
     have hk:=cap i
     by_cases hA:i∈Az
     · by_cases hr:i∈regular f <;> by_cases hb:i∈three f <;> by_cases he:i∈excTwo f <;>
@@ -142,7 +142,7 @@ theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u�
         simp [hA,h3,hr,he,missed,regularDepth,excDepth]
   have sm : ((∑ i,if i∈Az then 2*primary f i marks else 2*missed f i marks :ℕ):ℤ) =
       552*((regular f).card:ℤ)+552*((three f).card:ℤ)+240*((excTwo f).card:ℤ)+
-      5416*(Az.card:ℤ)-440*∑ i∈Az,(2*(f.k i:ℤ)-1) := by
+      5452*(Az.card:ℤ)-452*∑ i∈Az,(2*(f.k i:ℤ)-1) := by
     rw [Nat.cast_sum]
     simp only [split,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter,
       Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul,←Finset.mul_sum]
@@ -154,8 +154,8 @@ theorem fit_load {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u�
   omega
 
 theorem order_at (k r t e l : ℕ) (hk : k≤3)
-    (eq : resultantOrder ((1608+440*(3-min k 3))+r+t+e) k 720≤l+2*r) :
-    (5416:ℤ)+2*t+2*e+280*(2*(k:ℤ)-1)≤l := by
+    (eq : resultantOrder ((1596+452*(3-min k 3))+r+t+e) k 720≤l+2*r) :
+    (5452:ℤ)+2*t+2*e+268*(2*(k:ℤ)-1)≤l := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
 open B6407BetaMarked (charge_identity)
@@ -164,13 +164,13 @@ theorem order_sum {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} {f : Model u₀ u
     {Az : Finset I} (forced : three f⊆Az) (cap : ∀ i,f.k i≤3)
     (L : I→ℕ) (low : ∀ i,resultantOrder (primary f i marks) (f.k i) slopeCap≤
       L i+(if i∈regular f then 2*regularDepth else 0)) :
-    (5416:ℤ)*Az.card+2*regularDepth*(three f).card+
-      2*excDepth*(Az∩excTwo f).card+280*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤
+    (5452:ℤ)*Az.card+2*regularDepth*(three f).card+
+      2*excDepth*(Az∩excTwo f).card+268*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤
       ∑ i∈Az,(L i:ℤ) := by
   classical
   have site (i : I) :
-      (5416:ℤ)+(if i∈three f then (2*regularDepth:ℤ) else 0)+
-        (if i∈excTwo f then (2*excDepth:ℤ) else 0)+280*(2*(f.k i:ℤ)-1)≤L i := by
+      (5452:ℤ)+(if i∈three f then (2*regularDepth:ℤ) else 0)+
+        (if i∈excTwo f then (2*excDepth:ℤ) else 0)+268*(2*(f.k i:ℤ)-1)≤L i := by
     have h := order_at (f.k i) (if i∈regular f then regularDepth else 0)
       (if i∈three f then regularDepth else 0) (if i∈excTwo f then excDepth else 0) (L i) (cap i)
       (by simpa only [primary,base,slopeCap,mul_ite,mul_zero] using low i)

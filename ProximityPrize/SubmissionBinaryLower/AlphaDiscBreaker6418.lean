@@ -577,7 +577,7 @@ proves directly that `B6412H16Total.EncodedPass` and `B6412JointH16Total.Encoded
 both hold on the feasible polytope of the 8 branches (`Companion × Polar × FirstPlane`). -/
 private theorem alphadisc_core_lower {t WF l n0 n1 n3 exc a h k e eps phi rho d1 dy dp fo dc : ℤ}
     (ht0 : 0 ≤ t) (hn0 : 0 ≤ n0) (hn1 : 0 ≤ n1) (hn3 : 0 ≤ n3) (hexc : 0 ≤ exc)
-    (hchg : exc + 3 * n3 ≤ 71152)
+    (hchg : exc + 3 * n3 ≤ 75002)
     (hWF : WF = t + 5242874) (hl : l = n0 + n1) (hplane : t + 2 * l < 421270)
     (hgate : 3 * t + 4 * l < 1048576)
     (ha : a ≤ t) (hh : h + 2 ≤ t) (heps : 0 ≤ eps)
@@ -589,18 +589,26 @@ private theorem alphadisc_core_lower {t WF l n0 n1 n3 exc a h k e eps phi rho d1
     (hcomp : e ≤ phi + t - 4 ∨ e ≤ 2 * phi + 2 * eps - 2)
     (hpol : e ≤ k ∨ e ≤ 2 * a + 4 * rho)
     (hfp : 2 * (dp + rho) ≤ 2 * dy + t - 4 ∨ 4 * (dp + rho) ≤ 4 * dy + 2 * (h + t - phi) - eps - 7) :
-    B6407H16Total.EncodedPass WF n0 n1 n3 exc ∧
+    (B6407H16Total.EncodedPass WF n0 n1 n3 exc ∨ B6412H16Total.EncodedPass WF n0 n1 n3 exc) ∧
       (5405001 ≤ WF → B6412JointH16Total.EncodedPass WF n0 n1 n3 exc) := by
   have hcore : 22 * WF + 29 * n0 + 29 * n1 - 24 * n3 ≥ 22 * 5526000 := by
     rcases hcomp with hc | hc <;> rcases hpol with hp | hp <;> rcases hfp with hfp | hfp <;> linarith
   have hWF_hi : WF ≤ 5664144 := by linarith only [hWF, hplane, hl, hn0, hn1]
   have hl_hi : l ≤ 210635 := by linarith only [hplane, ht0]
   constructor
-  · refine ⟨by linarith only [hl, hl_hi, hchg, hn3, hexc], by linarith only [hl, hl_hi, hchg, hn3, hexc, hWF_hi], ?_⟩
-    intro qp hqp upper
-    rcases hqp with rfl | rfl <;> cases upper <;>
-      norm_num [B6407H16Total.encodedMargin] <;>
-      linarith only [hcore, hn0, hn1, hn3, hexc, hchg]
+  · by_cases ok : ∀ qp : ℕ, qp=1 ∨ qp=2 → ∀ upper : Bool, 0<B6407H16Total.encodedMargin qp upper WF n0 n1 n3 exc
+    · exact Or.inl ⟨by linarith only [hl, hl_hi, hchg, hn3, hexc], by linarith only [hl, hl_hi, hchg, hn3, hexc, hWF_hi], ok⟩
+    · push_neg at ok
+      obtain ⟨qf,hqf,uf,bad⟩ := ok
+      right
+      rcases hqf with rfl|rfl <;> cases uf <;> norm_num [B6407H16Total.encodedMargin] at bad <;>
+        refine ⟨?_,?_,?_⟩
+      all_goals
+        first
+        | linarith only [bad,hcore,hplane,hWF,hl,ht0,hn0,hn1,hn3,hexc,hchg]
+        | intro qp hp up
+          rcases hp with rfl|rfl <;> cases up <;> norm_num [B6412H16Total.encodedMargin] <;>
+            linarith only [bad,hcore,hplane,hWF,hl,ht0,hn0,hn1,hn3,hexc,hchg]
   · intro hlo
     have hl_j : l ≤ 129571 := by linarith only [hplane, hWF, hlo]
     refine ⟨by linarith only [hl, hl_j, hchg, hn3, hexc], by linarith only [hl, hl_j, hchg, hn3, hexc, hWF_hi], ?_⟩
@@ -624,7 +632,7 @@ theorem native_first_discriminant_passes_6418 {u₀ u₁ : I → K} {seed : ℕ}
     (R T : E) (Tn : T ≠ 0) (norm : (n.D.f1.map planeMap).eval (planeValue s) / planeMap (n.D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
     (A : NativeAlphaData s p q R T) (cn : A.discriminant ≠ 0) :
-    B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3 (B6407H16Total.nativeExceptional n.D) ∧
+    (B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3 (B6407H16Total.nativeExceptional n.D) ∨ B6412H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3 (B6407H16Total.nativeExceptional n.D)) ∧
     (5405001 ≤ (n.D.W_F : ℤ) →
       B6412JointH16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3 (B6407H16Total.nativeExceptional n.D)) := by
   let D := n.D
@@ -713,7 +721,7 @@ theorem native_first_discriminant_passes_6418 {u₀ u₁ : I → K} {seed : ℕ}
     exact le_max_iff.mp hd
   have plane : 2 * (dp + ρ) ≤ 2 * dy + t - 4 ∨ 4 * (dp + ρ) ≤ 4 * dy + 2 * (h + t - φ) - ε - 7 :=
     A.first_plane_degree_cap bn qn (A.P_ne_of_discriminant_ne cn) Rn p2 q2 width On
-  have hchg : (B6407H16Total.nativeExceptional D : ℤ) + 3 * (D.n3 : ℤ) ≤ 71152 := by
+  have hchg : (B6407H16Total.nativeExceptional D : ℤ) + 3 * (D.n3 : ℤ) ≤ 75002 := by
     exact_mod_cast BetaKernel.Table.nonzeroSquare.native_alphabet_charge n low window
   have ht0 : 0 ≤ t := by
     have h := D.hWF_lo; change 5242875 ≤ D.W_F + 1 at h; unfold t; omega
@@ -738,9 +746,11 @@ theorem native_first_discriminant_excluded_6418 {u₀ u₁ : I → K} {seed : �
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
     (A : NativeAlphaData s p q R T) (cn : A.discriminant ≠ 0)
     (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
+      (B6407H16Total.nativeExceptional n.D))
+    (unpaidExtra : ¬B6410H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) : False :=
-  unpaid (native_first_discriminant_passes_6418 n low window geometry derivativeGate plane6410
-    s p0 p q r qn p2 q2 r2 On R T Tn norm A cn).1
+  (native_first_discriminant_passes_6418 n low window geometry derivativeGate plane6410
+    s p0 p q r qn p2 q2 r2 On R T Tn norm A cn).1.elim unpaid (fun paid => unpaidExtra (Or.inl paid))
 
 /-- Drop-in replacement for `BetaKernel.Table.alphaDiscriminantJoint6412.native_first_discriminant_excluded`
 (accepting `< 421270`, matching `BandFullPositive6411.lean:87`; no `middleLo` hypothesis needed). -/

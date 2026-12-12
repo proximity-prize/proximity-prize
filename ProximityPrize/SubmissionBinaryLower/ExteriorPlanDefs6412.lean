@@ -38,19 +38,19 @@ def momentFormula (M : Fin 8→ℕ) (W T q h tau a : ℤ) : ℤ :=
 def cornerHeight (q : ℕ) (c : Fin 3) : ℕ := ![5*q,40*q,40*q] c
 def cornerSpectral (q : ℕ) (c : Fin 3) : ℕ := ![0,0,35*q] c
 
-abbrev plan6412 : Plan := ⟨7150,3700,1440,16980,0,640000000,0,0,370⟩
+abbrev plan6412 : Plan := ⟨5937,3554,1202,14200,0,1078000000,0,0,434⟩
 abbrev selectedPlan12 (_ : Bool) : Plan := plan6412
 def planWidth12 (tag : Bool) (n : Fin 6→ℤ) : ℤ :=
   let p := selectedPlan12 tag
-  2*(p.base*1481466+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
+  2*(p.base*1481386+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
 
-def sourceMoments12 (_ : Bool) : Fin 8→ℕ := ![62838191,649731188440,8445590400,681291764683526150,8702896069961967764300,166757565393603904275,159032581197400,15626456205400]
+def sourceMoments12 (_ : Bool) : Fin 8→ℕ := ![50477455,448075751335,7484871491,469840941270276790,5115904049534523875770,125396616295518685526,119587665398765,13302490226565]
 
-def cofactorMoments12 (_ : Bool) : Fin 8→ℕ := ![62806412,649245585494,8438745400,680782573664610612,8694304379937753091644,166582592416726778625,158865713780000,15609571869600]
-def primaryCoeff12 (_ : Bool) (c : Fin 6) : ℤ×ℤ×ℤ := ![(18325960,90000928495,-132569386760),(53731100,89965523355,-373771717520),(53731100,89965523355,-373771717520),(123629801,148568828574,-1008458534498),(97597771,103532382519,-705157500798),(169674703,148522783672,-1386456285292)] c
-def regularUnits12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,11260800,0,0]
-def tailColumns12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,0,1574165,0]
-def tailSpectral12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,0,34373885965,0]
+def cofactorMoments12 (_ : Bool) : Fin 8→ℕ := ![50449040,447697395883,7478556033,469444207277906762,5110144547965373162950,125255523048888107106,119453108243509,13287526799041]
+def primaryCoeff12 (_ : Bool) (c : Fin 6) : ℤ×ℤ×ℤ := ![(11910451,57267214129,-78265400254),(39248415,57239876165,-237578601365),(39248415,57239876165,-237578601365),(92221538,95194075129,-647866451652),(75504482,69741918073,-479209249988),(128087902,95158208765,-898169152363)] c
+def regularUnits12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,8512564,0,0]
+def tailColumns12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,0,1824753,0]
+def tailSpectral12 (_ : Bool) : Fin 6→ℤ := ![0,0,0,0,34891462767,0]
 def debtFormula12 (tag : Bool) (q H : ℕ) (n : Fin 6→ℤ) : ℤ :=
   let p := selectedPlan12 tag
   let T : ℤ := q*p.seed
@@ -64,17 +64,17 @@ def rawMargin12 (tag : Bool) (q H h : ℕ) (a : Profile) : ℤ :=
   momentFormula (sourceMoments12 tag) W T q h a.tau 1-
     momentFormula (cofactorMoments12 tag) (W-a.wf) (T-H) q h a.tau 2-2*debtFormula12 tag q H a.counts
 
-def exteriorUnits6412 (_ : Bool) : ℕ := 27525480
+def exteriorUnits6412 (_ : Bool) : ℕ := 23653656
 
 theorem exteriorUnits_eq6412 (tag : Bool) :
-    (∑ i : Fin 920, ((selectedPlan12 tag).J+3*(selectedPlan12 tag).s+4*i.val+1)) = exteriorUnits6412 tag := by
-  have total (a : ℕ) : (∑ i : Fin 920, (a+4*i.val+1)) = 920*(a+1)+4*(920*919/2) := by
-    have eq (i : Fin 920) : a+4*i.val+1 = (a+1)+4*i.val := by omega
+    (∑ i : Fin 888, ((selectedPlan12 tag).J+3*(selectedPlan12 tag).s+4*i.val+1)) = exteriorUnits6412 tag := by
+  have total (a : ℕ) : (∑ i : Fin 888, (a+4*i.val+1)) = 888*(a+1)+4*(888*887/2) := by
+    have eq (i : Fin 888) : a+4*i.val+1 = (a+1)+4*i.val := by omega
     simp only [eq,Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
       nsmul_eq_mul]
     rw [Finset.sum_fin_eq_sum_range]
-    have cut : (∑ i ∈ Finset.range 920, if h : i<920 then (⟨i,h⟩ : Fin 920).val else 0) =
-        ∑ i ∈ Finset.range 920, i := by
+    have cut : (∑ i ∈ Finset.range 888, if h : i<888 then (⟨i,h⟩ : Fin 888).val else 0) =
+        ∑ i ∈ Finset.range 888, i := by
       apply Finset.sum_congr rfl
       intro i hi
       simp [Finset.mem_range.mp hi]
@@ -89,7 +89,7 @@ def exteriorSlope6412 (M : Fin 8→ℕ) (T q h : ℤ) : ℤ :=
 def exteriorDelta6412 (tag : Bool) (q H h : ℕ) : ℤ :=
   let p := selectedPlan12 tag
   let T : ℤ := q*p.seed
-  1840*(exteriorSlope6412 (sourceMoments12 tag) T q h -
+  1776*(exteriorSlope6412 (sourceMoments12 tag) T q h -
        exteriorSlope6412 (cofactorMoments12 tag) (T-H) q h) -
   2*(exteriorUnits6412 tag:ℤ)*(T+(p.s:ℤ)*H+1)
 
@@ -98,7 +98,7 @@ def exteriorRaw6412 (tag : Bool) (q H h : ℕ) (a : Profile) (r : ℤ) : ℤ :=
 
 def ExteriorLowerPass6412 (tag : Bool) (a : Profile) (r:ℤ) : Prop :=
   let p:=selectedPlan12 tag
-  let W:=planWidth12 tag a.counts+1840*r
+  let W:=planWidth12 tag a.counts+1776*r
   1048575*((p.J:ℤ)+p.s)+a.tau*p.s≤W ∧
   1048575*((p.J:ℤ)+p.s-5)+a.tau*(p.s-1)≤W-a.wf ∧
   ∀ q : ℕ,q=1 ∨ q=2 → ∀ c : Fin 3, 0<exteriorRaw6412 tag q (cornerHeight q c) (cornerSpectral q c) a r

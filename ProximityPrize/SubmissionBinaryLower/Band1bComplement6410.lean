@@ -412,21 +412,21 @@ def exactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ : ℕ) : ℤ :=
 def encodedMargin (q : ℕ) (upper : Bool) (WF n₀ n₁ n₃ nₑ : ℤ) : ℤ :=
   if q=1 then
     if upper = false then
-      -2548845655682358331092+461325858773530*WF+1258156773196796*n₀+628971574072946*n₁-403007444892896*n₃+6161756700*nₑ
+      -2549367541336327291092+461325858773530*WF+1258156773196796*n₀+628971574072946*n₁-403007444892896*n₃+6161756700*nₑ
     else
-      -2548813672043574708738+461325392813565*WF+1258161644466994*n₀+628977080840194*n₁-402811217426292*n₃+12303799000*nₑ
+      -2549335781358326868738+461325392813565*WF+1258161644466994*n₀+628977080840194*n₁-402811217426292*n₃+12303799000*nₑ
   else
     if upper = false then
-      -5097691285875783285480+922651712933595*WF+2516313533811690*n₀+1257943141856040*n₁-806014885755638*n₃+12323513400*nₑ
+      -5098735057178502165480+922651712933595*WF+2516313533811690*n₀+1257943141856040*n₁-806014885755638*n₃+12323513400*nₑ
     else
-      -5097627318598216040772+922650781013665*WF+2516323276352086*n₀+1257954155390536*n₁-805622430822430*n₃+24607598000*nₑ
+      -5098671537222501320772+922650781013665*WF+2516323276352086*n₀+1257954155390536*n₁-805622430822430*n₃+24607598000*nₑ
 
 attribute [local irreducible] rankKerD localMoment
 
 theorem exact_endpoint (q : ℕ) (hq : q=1 ∨ q=2) (upper : Bool)
     (W WF : ℤ) (n₀ n₁ n₃ nᵣ nₑ : ℕ)
     (partition : n₀+n₁+n₃+nᵣ+nₑ=2097152)
-    (weight : W=2*(3000*1481466+100*(nᵣ:ℤ)+1050*(n₃:ℤ))-1) :
+    (weight : W=2*(3000*1481386+100*(nᵣ:ℤ)+1050*(n₃:ℤ))-1) :
     exactMargin q W WF ((if upper then 106 else 5)*q) n₀ n₁ n₃ nᵣ=
       encodedMargin q upper WF n₀ n₁ n₃ nₑ := by
   rw [weight]
@@ -669,16 +669,16 @@ private theorem order_at (k r t l : ℕ) (hk : k≤3)
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
 private theorem cleaned_weight_aux (d r t wf wfCap wpCap cA : ℕ) (hc : 1≤cA)
-    (hi : wf≤wfCap) (ht : t≤23717)
+    (hi : wf≤wfCap) (ht : t≤25000)
     (wt : d+2*100*r≤2*(cA+100*r+1050*t)-1+550*wf)
-    (room : 2*(cA+1050*23717)-1+550*wfCap≤wpCap) : d≤wpCap := by
+    (room : 2*(cA+1050*25000)-1+550*wfCap≤wpCap) : d≤wpCap := by
   omega
 
 theorem cleaned_weight {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
     {WFcap WPcap : ℕ}
-    (hi : f.WF≤WFcap) (n3 : (three f).card≤23717)
+    (hi : f.WF≤WFcap) (n3 : (three f).card≤25000)
     (wt : weightedSupportDegree Q wY+2*100*(regular f).card≤weight f+550*(f.WF-(wY-1)))
-    (room : 2*(3000*A+1050*23717)-1+550*(WFcap-(wY-1))≤WPcap) :
+    (room : 2*(3000*A+1050*25000)-1+550*(WFcap-(wY-1))≤WPcap) :
     weightedSupportDegree Q wY≤WPcap :=
   cleaned_weight_aux (weightedSupportDegree Q wY) (regular f).card (three f).card
     (f.WF-(wY-1)) (WFcap-(wY-1)) WPcap (3000*A) (by decide)
@@ -764,10 +764,10 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 private def witnessBand1b (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,109,1854637343,400,1058,431833,1149120028,1854681561,0,0⟩ else ⟨true,109,1236424896,600,1083,431808,1149186436,2472938228,0,0⟩
+  if q=1 then ⟨true,113,1495945877,496,1035,431776,1149266787,1495990103,0,0⟩ else ⟨true,113,1495945877,496,1035,431776,1149266787,2991980206,0,0⟩
 
 private theorem price_band1b {q : ℕ} (hq : q=1 ∨ q=2) :
-    B6410CapSound.allowance 3000 10874 11591496449 19249450 q ((100000000+58300)*q)
+    B6410CapSound.allowance 3000 10874 11593710749 19249450 q ((100000000+58300)*q)
       (119000000000000000*q) (witnessBand1b q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
@@ -790,7 +790,7 @@ theorem charge_gap (wf : ℕ) (k : I → ℕ) (Az : Finset I) :
   ring
 
 private theorem weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (weight f:ℤ)=2*(3000*1481466+100*((regular f).card:ℤ)+1050*((three f).card:ℤ))-1 := by
+    (weight f:ℤ)=2*(3000*1481386+100*((regular f).card:ℤ)+1050*((three f).card:ℤ))-1 := by
   unfold weight
   have positive : 1≤2*(3000*A+100*(regular f).card+1050*(three f).card) :=
     ((by decide : 1≤3000*A).trans (Nat.le_add_right _ _)).trans
@@ -799,18 +799,18 @@ private theorem weight_int {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
 
 private theorem gap_counts_arith (wf c0 c1 c2 c3 n0 n1 n2 n3 az : ℕ)
     (hpart : c0 + c1 + c2 + c3 = az) (le0 : c0 ≤ n0) (le1 : c1 ≤ n1) (le2 : c2 ≤ n2)
-    (le3 : c3 ≤ n3) (ge3 : n3 ≤ c3) (hA : (1481466 : ℤ) ≤ (az : ℤ))
+    (le3 : c3 ≤ n3) (ge3 : n3 ≤ c3) (hA : (1481386 : ℤ) ≤ (az : ℤ))
     (gapLo : 20972 ≤ (wf : ℤ) - 1048574 - (-(c0 : ℤ) + c1 + 3 * c2 + 5 * c3))
     (gapHi : (wf : ℤ) - 1048574 - (-(c0 : ℤ) + c1 + 3 * c2 + 5 * c3) ≤ 34999) :
-    (5513944 - (wf : ℤ) ≤ 4 * (n0 : ℤ) + 2 * (n1 : ℤ) - 2 * (n3 : ℤ)) ∧
+    (5513704 - (wf : ℤ) ≤ 4 * (n0 : ℤ) + 2 * (n1 : ℤ) - 2 * (n3 : ℤ)) ∧
     ((wf : ℤ) - 1083573 ≤ (n1 : ℤ) + 3 * (n2 : ℤ) + 5 * (n3 : ℤ)) := by
   constructor <;> omega
 
 /-- From a single `z` with `three f ⊆ Az z`, `20972 ≤ G_val f.WF f.k (Az z) ≤ 34999`,
-we get BOTH `4*n0 + 2*n1 - 2*n3 ≥ 5513944 - f.WF` AND `n1 + 3*n2 + 5*n3 ≥ f.WF - 1083573`. -/
+we get BOTH `4*n0 + 2*n1 - 2*n3 ≥ 5513704 - f.WF` AND `n1 + 3*n2 + 5*n3 ≥ f.WF - 1083573`. -/
 theorem edge_gap_fit {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (kcap : ∀ i, f.k i≤3) (Az : Finset I) (many : A≤Az.card) (forced : three f⊆Az) :
-    3*1481466+1048574+G_val f.WF f.k Az-(f.WF:ℤ)≤4*(B6407GateOrdinary.count f.k 0:ℤ)+
+    3*1481386+1048574+G_val f.WF f.k Az-(f.WF:ℤ)≤4*(B6407GateOrdinary.count f.k 0:ℤ)+
       2*(B6407GateOrdinary.count f.k 1:ℤ)-2*(B6407GateOrdinary.count f.k 3:ℤ) := by
   have ch_eq : G_val f.WF f.k Az=(f.WF:ℤ)-(wY-1:ℕ)-∑ i∈Az,B6402ResidualGap.charge (f.k i) :=
     (charge_gap f.WF f.k Az).symm
@@ -846,7 +846,7 @@ theorem edge_gap_fit {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     Finset.card_le_card fun i hi => Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
   have ge3 : B6407GateOrdinary.count f.k 3≤c3 :=
     Finset.card_le_card fun i hi => Finset.mem_filter.mpr ⟨forced hi,(Finset.mem_filter.mp hi).2⟩
-  have hA : (1481466:ℤ)≤(Az.card:ℤ) := by exact_mod_cast many
+  have hA : (1481386:ℤ)≤(Az.card:ℤ) := by exact_mod_cast many
   have hw : (wY-1:ℕ)=1048574 := by decide
   rw [ch_eq,hch,hw]
   omega
@@ -854,7 +854,7 @@ theorem edge_gap_fit {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
 private theorem gap_forces_counts {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
     (kcap : ∀ i, f.k i≤3) (Az : Finset I) (many : A≤Az.card) (forced : three f⊆Az)
     (gapLo : 20972≤G_val f.WF f.k Az) (gapHi : G_val f.WF f.k Az≤34999) :
-    (5513944-(f.WF:ℤ)≤4*(B6407GateOrdinary.count f.k 0:ℤ)+2*(B6407GateOrdinary.count f.k 1:ℤ)-
+    (5513704-(f.WF:ℤ)≤4*(B6407GateOrdinary.count f.k 0:ℤ)+2*(B6407GateOrdinary.count f.k 1:ℤ)-
       2*(B6407GateOrdinary.count f.k 3:ℤ)) ∧
     ((f.WF:ℤ)-1083573≤(B6407GateOrdinary.count f.k 1:ℤ)+3*(B6407GateOrdinary.count f.k 2:ℤ)+
       5*(B6407GateOrdinary.count f.k 3:ℤ)) := by
@@ -892,21 +892,21 @@ private theorem gap_forces_counts {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ 
     Finset.card_le_card fun i hi => Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
   have ge3 : B6407GateOrdinary.count f.k 3≤c3 :=
     Finset.card_le_card fun i hi => Finset.mem_filter.mpr ⟨forced hi,(Finset.mem_filter.mp hi).2⟩
-  have hA : (1481466:ℤ)≤(Az.card:ℤ) := by exact_mod_cast many
+  have hA : (1481386:ℤ)≤(Az.card:ℤ) := by exact_mod_cast many
   have hw : (wY-1:ℕ)=1048574 := by decide
   rw [ch_eq,hch,hw] at gapLo gapHi
   exact gap_counts_arith f.WF c0 c1 c2 c3 _ _ _ _ Az.card hpart le0 le1 le2 le3 ge3 hA gapLo gapHi
 
 private theorem reg_lo_arith (wf n0 n1 n2 n3 nr ne : ℕ)
     (lo : 5405001 ≤ wf) (hN : n0 + n1 + n2 + n3 = 2097152) (regs : nr ≤ n2)
-    (hcard : nr + ne = n2) (hch : ne + 3 * n3 ≤ 71152)
+    (hcard : nr + ne = n2) (hch : ne + 3 * n3 ≤ 75002)
     (hHighOrd : (wf : ℤ) - 1083573 ≤ (n1 : ℤ) + 3 * (n2 : ℤ) + 5 * (n3 : ℤ)) :
-    n0 + n1 + n3 + nr + ne = 2097152 ∧ 1040986 ≤ nr := by
+    n0 + n1 + n3 + nr + ne = 2097152 ∧ wf + 2*n3 ≤ 3330729 + 2*nr := by
   omega
 
-private theorem rooms_aux (reg n3 wf : ℕ) (hreg : 1040986≤reg) (hwf : wf<5872020) :
-    1048575*8674≤2*(3000*1481466+100*reg+1050*n3)-1 ∧
-    1048575*8669≤2*(3000*1481466+100*reg+1050*n3)-1-wf := by
+private theorem rooms_aux (reg n3 wf : ℕ) (hreg : wf+2*n3 ≤ 3330729+2*reg) (hwf : 5405001≤wf) :
+    1048575*8674≤2*(3000*1481386+100*reg+1050*n3)-1 ∧
+    1048575*8669≤2*(3000*1481386+100*reg+1050*n3)-1-wf := by
   omega
 
 theorem mixed_lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : 5*q≤mixed q f.F := by
@@ -923,15 +923,15 @@ theorem mixed_lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : 5*q�
     (leadingCoeff_ne_zero.mpr ne)
   omega
 
-private theorem mul3_le_44420 (n : ℕ) (h : 3 * n ≤ 71152) : n ≤ 23717 := by omega
+private theorem mul3_le_44420 (n : ℕ) (h : 3 * n ≤ 75002) : n ≤ 25000 := by omega
 
-/-- Direct card bound for the Band 1b complement (`WF > 5513944`, `20972 ≤ G ≤ 34999`, low charge). -/
+/-- Direct card bound for the Band 1b complement (`WF > 5513704`, `20972 ≤ G ≤ 34999`, low charge). -/
 theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (ht : mixed q f.F≤106*q)
     (lo : 5405001≤f.WF) (hi : f.WF<5872020)
     (pass : ∀ upper : Bool, 0 < encodedMargin q upper f.WF (B6407GateOrdinary.count f.k 0)
       (B6407GateOrdinary.count f.k 1) (B6407GateOrdinary.count f.k 3) (B6407LabelAlphabet.exceptions f).card)
-    (lowCharge : B6407LabelAlphabet.charge f≤71152)
+    (lowCharge : B6407LabelAlphabet.charge f≤75002)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
@@ -946,13 +946,13 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have h3_forced : (three f).card = (B6407LabelAlphabet.forced f).card := by
     unfold three B6407LabelAlphabet.forced
     congr 1
-  have n3Le : (three f).card≤23717 := by
+  have n3Le : (three f).card≤25000 := by
     rw [h3_forced]
     exact mul3_le_44420 _ ((Nat.le_add_left _ _).trans lowCharge)
   obtain ⟨Sbad, hSbad_mem, bad_card⟩ :
       ∃ Sbad : Finset K,
         (∀ z, z ∈ Sbad ↔ ∃ i ∈ three f, z ∈ S ∧ (B6407LabelFibre.leading f i).eval z = 0) ∧
-        Sbad.card ≤ 23717 * (106 * q) := by
+        Sbad.card ≤ 25000 * (106 * q) := by
     refine ⟨(three f).biUnion fun i => S.filter fun z => (B6407LabelFibre.leading f i).eval z = 0, ?_, ?_⟩
     · intro z
       simp only [Finset.mem_biUnion, Finset.mem_filter]
@@ -975,7 +975,7 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
             Finset.card_biUnion_le
         _ ≤ ∑ _i ∈ three f, (106 * q) := Finset.sum_le_sum ze
         _ = (three f).card * (106 * q) := by simp
-        _ ≤ 23717 * (106 * q) := Nat.mul_le_mul_right _ n3Le
+        _ ≤ 25000 * (106 * q) := Nat.mul_le_mul_right _ n3Le
   have forced_of_not_bad : ∀ z∈S, z∉Sbad → three f⊆Az z := by
     intro z hzS hzNot i hi3
     have safe : (B6407LabelFibre.leading f i).eval z≠0 := by
@@ -1023,14 +1023,14 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     have h3c : (three f).card = B6407GateOrdinary.count f.k 3 := by
       unfold three B6407GateOrdinary.count
       congr 1
-    have hch : (B6407LabelAlphabet.exceptions f).card + 3 * B6407GateOrdinary.count f.k 3 ≤ 71152 := by
+    have hch : (B6407LabelAlphabet.exceptions f).card + 3 * B6407GateOrdinary.count f.k 3 ≤ 75002 := by
       rw [← h3c, h3_forced]
       exact lowCharge
     obtain ⟨part, regLo⟩ := reg_lo_arith f.WF (B6407GateOrdinary.count f.k 0)
       (B6407GateOrdinary.count f.k 1) (B6407GateOrdinary.count f.k 2)
       (B6407GateOrdinary.count f.k 3) (regular f).card (B6407LabelAlphabet.exceptions f).card
       lo hN regs hcard hch hHighOrd
-    have rooms := rooms_aux (regular f).card (three f).card f.WF regLo hi
+    have rooms := rooms_aux (regular f).card (three f).card f.WF regLo lo
     have srcRoom : wY*8674≤weight f := rooms.1
     have cofRoom : wY*8669≤weight f-f.WF := rooms.2
     have surp : Surplus f := surplus_of_exact_margin hq f ht kcap srcRoom cofRoom (by
@@ -1042,7 +1042,7 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       rw [←exact_endpoint q hq true _ _ _ _ _ _ _ part w] at p₁
       exact endpoint_positive q _ _ _ _ _ _ _ (by omega) (mixed_lower f) ht p₀ p₁)
     obtain ⟨Q,E,proper,qcap,exc,upper,wt,ordQ,cap⟩ := capturing_equation_cleared hq f ht surp
-    have qw : weightedSupportDegree Q wY≤11591496449 :=
+    have qw : weightedSupportDegree Q wY≤11593710749 :=
       cleaned_weight (by omega : f.WF ≤ 5872019) n3Le wt (by decide)
     let G := (S\E)\Sbad
     have memS {z : K} (hz : z∈G) : z∈S := (Finset.mem_sdiff.mp (Finset.mem_sdiff.mp hz).1).1
@@ -1056,10 +1056,10 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     have deficit (z : K) (hz : z∈G) :
         (weightedSupportDegree Q wY:ℤ)-
           (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-          2*(3000:ℤ)*((Az z).card-1481466)≤19249450 :=
+          2*(3000:ℤ)*((Az z).card-1481386)≤19249450 :=
       cleaned_deficit kcap (forced z hz) wt ordQ (gap z (memS hz)).2
     have gcard : G.card≤119000000000000000*q := by
-      have hqcard := B6410CapSound.priced_labels u₀ u₁ 3000 10874 (100058300*q) 11591496449 19249450 q
+      have hqcard := B6410CapSound.priced_labels u₀ u₁ 3000 10874 (100058300*q) 11593710749 19249450 q
         (119000000000000000*q) (witnessBand1b q) hq (price_band1b hq) Q proper qw qcap upper
         G P Az (fun z hz => deg z (memS hz)) roots (fun z hz => many z (memS hz))
         (fun z hz => agree z (memS hz)) (fun z hz => bad z (memS hz)) deficit
@@ -1080,13 +1080,13 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     have sc := (Finset.card_le_card sub).trans bad_card
     rcases hq with rfl|rfl <;> omega
 
-/-- Scalar list bound for the Band 1b complement (`WF > 5513944`, `20972 ≤ G ≤ 34999`, low charge). -/
+/-- Scalar list bound for the Band 1b complement (`WF > 5513704`, `20972 ≤ G ≤ 34999`, low charge). -/
 theorem scalar {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = B6401FactorBound.cLiftZ F₀)
     (ht : mixed 1 f.F ≤ 106 * 1) (lo : 5405001 ≤ f.WF) (hi : f.WF < 5872020)
     (pass : ∀ upper : Bool, 0 < encodedMargin 1 upper f.WF (B6407GateOrdinary.count f.k 0)
       (B6407GateOrdinary.count f.k 1) (B6407GateOrdinary.count f.k 3) (B6407LabelAlphabet.exceptions f).card)
-    (lowCharge : B6407LabelAlphabet.charge f ≤ 71152)
+    (lowCharge : B6407LabelAlphabet.charge f ≤ 75002)
     (S : Finset (K[X]))
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (onF : ∀ P ∈ S, evalContact F₀ P = 0)
@@ -1134,13 +1134,13 @@ theorem scalar {u : I → K} {F₀ : ContactPoly K}
         · exact Or.inl ⟨h, hx⟩
     have h3c : (three f).card = B6407GateOrdinary.count f.k 3 := by
       unfold three B6407GateOrdinary.count; congr 1
-    have hch : (B6407LabelAlphabet.exceptions f).card + 3 * B6407GateOrdinary.count f.k 3 ≤ 71152 := by
+    have hch : (B6407LabelAlphabet.exceptions f).card + 3 * B6407GateOrdinary.count f.k 3 ≤ 75002 := by
       rw [← h3c, h3_forced]; exact lowCharge
     obtain ⟨part, regLo⟩ := reg_lo_arith f.WF (B6407GateOrdinary.count f.k 0)
       (B6407GateOrdinary.count f.k 1) (B6407GateOrdinary.count f.k 2)
       (B6407GateOrdinary.count f.k 3) (regular f).card (B6407LabelAlphabet.exceptions f).card
       lo hN regs hcard hch hHighOrd
-    have rooms := rooms_aux (regular f).card (three f).card f.WF regLo hi
+    have rooms := rooms_aux (regular f).card (three f).card f.WF regLo lo
     have surp : Surplus f := surplus_of_exact_margin (Or.inl rfl) f ht kcap rooms.1 rooms.2 (by
       have w := weight_int f; rw [h3c] at w
       have p₀ := pass false; have p₁ := pass true

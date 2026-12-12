@@ -53,16 +53,16 @@ def CorrectedCoverageAfterJetPricing : Prop :=
           (s.P0 ≠ 0 → FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             NonzeroSupportedRealization s) ∧
           (s.P0 = 0 → (d.D.gj 1=0 ∨ rationalDerivative (nativeBetaCoefficient d.D)≠0) →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤49385 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤142305 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤52109 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤150005 →
             ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
 
 private theorem grouped_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
-    (small : B6407GroupedAlphabet.twiceCharge f≤142305) :
-    (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤142305 := by
+    (small : B6407GroupedAlphabet.twiceCharge f≤150005) :
+    (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤150005 := by
   have e : B6407H16Total.nativeExceptional d.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -99,12 +99,12 @@ theorem pricing_after_jet_payment (core : CorrectedCoverageAfterJetPricing) : Je
     have ng := grouped_native d low grouped
     have nt := native_ceiling d low ceiling
     by_cases pure : d.D.gj 1=0 ∨ rationalDerivative (nativeBetaCoefficient d.D)≠0
-    · have hi : f.WF≤5542191 := d.weight ▸ low.degreeHi
-      have n3 : (three f).card≤23717 := by
-        change B6407GateOrdinary.count f.k 3≤23717
+    · have hi : f.WF≤5544499 := d.weight ▸ low.degreeHi
+      have n3 : (three f).card≤25000 := by
+        change B6407GateOrdinary.count f.k 3≤25000
         rw [←(B6407GateOrdinary.same_counts d cap).2.2.2]
         exact low.n3Cap
-      have nF : (finiteOnes f true).card≤142305 := by
+      have nF : (finiteOnes f true).card≤150005 := by
         unfold B6407GroupedAlphabet.twiceCharge at grouped
         omega
       rcases B6412ThirdMarked.Long.payment_or_affine_failure (marks:=true) hq f window den red

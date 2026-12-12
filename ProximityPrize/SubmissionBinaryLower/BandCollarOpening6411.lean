@@ -27,11 +27,12 @@ theorem outside {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (Az : Fins
   have h0 : (Az.filter fun i => f.k i=0)=∅ := by ext i; simp [uniform]
   rw [weight,h0,h1,h2,h3] at gap
   norm_num [wY] at gap
-  change 1481466≤Az.card at many; omega
+  change 1481386≤Az.card at many; omega
 
 theorem geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
-    (lo : 5405001≤f.WF) (hi : f.WF≤5533652) (pair : count f.k 0+count f.k 1≤89167)
-    (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281) :
+    (lo : 5405001≤f.WF) (hi : f.WF≤5535847) (pair : count f.k 0+count f.k 1≤92495)
+    (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281+8*count f.k 3 ∧
+      7*f.WF+8*(count f.k 0+count f.k 1)<38798060) :
     Geometry f ∧ DerivativeGate f ∧ f.WF-5242874+2*(count f.k 0+count f.k 1)<397000 := by
   have cap (i : I) : f.k i≤3 :=
     BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
@@ -41,14 +42,15 @@ theorem geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   have ds := determinant_sum f.k cap
   refine ⟨⟨?_,?_,by omega,by omega,by omega,by omega⟩,?_,by omega⟩
   · unfold DeterminantGate; rw [ds]; change 3*f.WF-8*1048575+1<2*(count f.k 2*2+count f.k 3*5); omega
-  · unfold FourthGate; change 7*f.WF+2097152+8<8*(count f.k 2+count f.k 3)+23*1048575; omega
+  · unfold FourthGate; change 7*f.WF+2097152+8<8*(count f.k 2+2*count f.k 3)+23*1048575; omega
   · unfold DerivativeGate; omega
 
 theorem paid_or_geometric_representative {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (lo : 5405001≤f.WF) (hi : f.WF≤5533652)
-    (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q) (charge : B6407LabelAlphabet.charge f<71153)
-    (pair : count f.k 0+count f.k 1≤89167)
-    (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281)
+    (f : Model u₀ u₁ q) (lo : 5405001≤f.WF) (hi : f.WF≤5535847)
+    (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q) (charge : B6407LabelAlphabet.charge f<75003)
+    (pair : count f.k 0+count f.k 1≤92495)
+    (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281+8*count f.k 3 ∧
+      7*f.WF+8*(count f.k 0+count f.k 1)<38798060)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)

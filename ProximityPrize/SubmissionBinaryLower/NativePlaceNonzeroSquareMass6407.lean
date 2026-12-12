@@ -558,6 +558,19 @@ private theorem pole_cost_add (x : L) (a b : G) (hn : a+b≠0) :
   · rw [min_eq_right h] at o
     exact max_le (by omega) (by omega)
 
+noncomputable def nativeSquarePolarLow {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
+    (d : NativeNonzeroSquareData S p q r) : ℤ :=
+  ∑ x ∈ (ratModel (ext d.polar)).denom.roots.toFinset, squarePolarAllowance D x
+
+private theorem pole_cost_max (x : L) (a b : G) (hn : a+b≠0) :
+    max 0 (-ord x (a+b)) ≤ max (max 0 (-ord x a)) (max 0 (-ord x b)) := by
+  by_cases an : a=0
+  · rw [an,zero_add]; exact le_max_right _ _
+  by_cases bn : b=0
+  · rw [bn,add_zero]; exact le_max_left _ _
+  have h := min_le_ord_add x an bn hn
+  omega
+
 /-- The nonzero companion qT can have poles only from the polar and the
 low-node determinant. This yields its true signed degree bound. -/
 theorem native_square_companion_degree {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
@@ -592,6 +605,63 @@ theorem native_square_companion_degree {D : KerD45Data} {S : KerD45Syzygy D} {p 
   change _≤((ratModel U).num.natDegree:ℤ)-(ratModel U).denom.natDegree
   have nonneg : 0≤((ratModel U).num.natDegree:ℤ) := by positivity
   omega
+
+theorem native_square_companion_overlap {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
+    (d : NativeNonzeroSquareData S p q r) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
+    (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
+    nativeSquarePolarLow d-(nativeSquarePolarMass d:ℤ)-((D.n0+D.n1:ℕ):ℤ)≤spatialDegree (planeMap q*d.T) := by
+  let u := planeMap q*d.T
+  let U := ext u
+  let k := ext d.determinant
+  let v := ext d.polar
+  let V := (ratModel v).denom.roots.toFinset
+  let T := (ratModel U).denom.roots.toFinset ∪ V
+  have un : u≠0 := mul_ne_zero (fun z => qn ((IsFractionRing.injective K[X] (FractionRing K[X]))
+    (by simpa [planeMap] using z))) d.T_ne
+  have Un : U≠0 := (_root_.map_ne_zero ext).mpr un
+  have sum : U=k+v := by
+    unfold U k v u
+    rw [d.determinant_eq,map_add,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+  let l := squarePolarAllowance D
+  have hx (x : L) : max 0 (-ord x U) + (if x ∈ V then l x else 0) ≤ max 0 (-ord x v) + l x := by
+    have bound := square_determinant_finite_pole_bound d p2 q2 r2 x
+    change max 0 (-ord x k) ≤ l x at bound
+    have mx := pole_cost_max x k v (sum ▸ Un)
+    rw [←sum] at mx
+    have llo : 0≤l x := by unfold l squarePolarAllowance; split <;> decide
+    by_cases mem : x∈V
+    · rw [if_pos mem]
+      have pos := (mem_roots (ratModel v).denom_ne_zero).mp (Multiset.mem_toFinset.mp mem)
+      have mult := (rootMultiplicity_pos (ratModel v).denom_ne_zero).mpr pos
+      have vp : 0 < -ord x v := by
+        rw [← neg_ord_eq_denom_mult] at mult
+        omega
+      have lhi : l x≤1 := by unfold l squarePolarAllowance; split <;> decide
+      omega
+    · rw [if_neg mem]; omega
+  have h := Finset.sum_le_sum (s:=T) (fun x _ => hx x)
+  have vt : V ⊆ T := Finset.subset_union_right
+  have ut : (ratModel U).denom.roots.toFinset ⊆ T := Finset.subset_union_left
+  have inside : (∑ x∈T,if x∈V then l x else 0) = nativeSquarePolarLow d := by
+    rw [←Finset.sum_filter]
+    have eq : T.filter (·∈V) = V := by
+      ext x
+      simp only [Finset.mem_filter]
+      exact ⟨And.right,fun h => ⟨vt h,h⟩⟩
+    rw [eq]
+    rfl
+  rw [Finset.sum_add_distrib,Finset.sum_add_distrib,inside,sum_pole_cost_eq T U ut,
+    sum_pole_cost_eq T v vt] at h
+  have al := sum_allowance_le D T
+  change (∑ x∈T,l x)≤((D.n0+D.n1:ℕ):ℤ) at al
+  change nativeSquarePolarLow d-(nativeSquarePolarMass d:ℤ)-((D.n0+D.n1:ℕ):ℤ)≤spatialDegree u
+  rw [←spatialDegree_extend jK u un]
+  change _≤((ratModel U).num.natDegree:ℤ)-(ratModel U).denom.natDegree
+  have mass : ((ratModel v).denom.natDegree:ℤ) = (nativeSquarePolarMass d:ℤ) := rfl
+  have nonneg : 0≤((ratModel U).num.natDegree:ℤ) := by positivity
+  omega
+
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
