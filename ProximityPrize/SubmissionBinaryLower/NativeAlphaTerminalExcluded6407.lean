@@ -1,10 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossHBridge6412
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossGBridge6412
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthNative6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSmallTransport6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointTransport6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalTransportGlobal6407
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossFBridge6411
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
@@ -48,33 +45,14 @@ theorem native_terminal_higher_excluded
     j large J Jn gPow
   obtain ⟨C₄,cPow⟩ := native_terminal_easy_fourth data degreeRows p0 bn qn p2 q2 r2 Tn norm width
     cap primitive j large J e Jn gPow dPow fourth
-  have hRoot : ∃ root : FractionRing (AlgebraicClosure K)[X],
-      terminalNormalizedV A B j e C₄=root^(2^(j-4)) := by
-    by_cases h4 : j=4
-    · subst h4
-      exact ⟨terminalNormalizedV A B 4 e C₄, by simp⟩
-    · have large5 : 5≤j := by omega
-      have log := native_terminal_log_place_rows data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-        j large5 J Jn gPow
-      have logTight := native_terminal_log_tight_place_rows data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-        j large5 J Jn gPow
-      exact native_terminal_transport_log data degreeRows p0 bn qn q2 r2 width cap
-        j large5 J e Jn gPow dPow C₄ cPow log logTight
-  obtain ⟨root,ratioPow⟩ := hRoot
-  exact native_terminal_transport_loss_excluded data degreeRows p0 bn qn q2 r2 width cap
-    j J e Jn en df gPow dPow
-    (native_terminal_loss_D_6410 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
-    (native_terminal_loss_E_6410 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
-    (native_terminal_loss_F_6411 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
-    (native_terminal_loss_G_6412 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
-    (native_terminal_loss_H_6412 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
-    (native_terminal_loss_I_6413 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
-      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
-
+  rcases terminal_power_or_derivative (terminalNormalizedV A B j e C₄) (j-3)
+    with ⟨root,hpow⟩|⟨i,hi,root,dv,hpow⟩
+  · exact native_power_exclude1 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      degreeRows j large J e Jn en df gPow dPow C₄ root cPow hpow
+  rcases (show i+5≤j ∨ i+4=j by omega) with low|top
+  · exact native_power_exclude0 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      degreeRows j large J e Jn en df gPow dPow C₄ root cPow i low dv hpow
+  · exact native_power_exclude2 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      degreeRows j large J e Jn en df gPow dPow C₄ root cPow i top dv hpow
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

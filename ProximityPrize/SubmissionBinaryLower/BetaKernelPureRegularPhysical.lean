@@ -35,7 +35,7 @@ private theorem native_table_complete : ∀ i : Fin 9, i.val ∈ Set.range reali
 theorem unmarked_alphabet_charge {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (low : LowRepresentative d) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional d.D+3*d.D.n3≤59538 := by
+    B6407H16Total.nativeExceptional d.D+3*d.D.n3≤63358 := by
   have e : B6407H16Total.nativeExceptional d.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -56,7 +56,7 @@ theorem unmarked_alphabet_charge {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model
 pure-square geometry without the mixed marker ceilings. -/
 theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : Fld} {P : Fld[X]} {Az : Finset I} (d : NativeAt f z P Az)
-    (low : LowRepresentative d) (window : ResidualWindow f)
+    (low : LowRepresentative d) (_window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (gate : B6407SmallGateOrdinary.DerivativeGate f)
     (S : KerD45Syzygy d.D) {p q r : Fld[X]} (data : NativePureSquareData S p q r)
     (Pzero : S.P0=0) (Mnonzero : S.M21≠0) (bn : d.D.gj 1≠0) (qn : q≠0)
@@ -126,11 +126,11 @@ theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u�
   · apply predicate9 x x0
     unfold Predicate9
     rw [v 3 (by decide) (by decide),x14,c0]
-    norm_num [pureSquare.physicalBase,N] <;> ring
+    norm_num [pureSquare.physicalBase,N]; ring
   · apply predicate10 x x0
     unfold Predicate10
     rw [v 4 (by decide) (by decide),x15,c1]
-    norm_num [pureSquare.physicalBase,N] <;> ring
+    norm_num [pureSquare.physicalBase,N]; ring
   · apply predicate11 x x0
     unfold Predicate11
     rw [v 1 (by decide) (by decide),x62,c48]
@@ -238,11 +238,11 @@ theorem physical_common_rows {u₀ u₁ : I → Fld} {seed : ℕ} {f : Model u�
   · apply predicate25 x x0
     unfold Predicate25
     rw [v 10 (by decide) (by decide),x25,c11]
-    norm_num [pureSquare.physicalBase,N] <;> ring
+    norm_num [pureSquare.physicalBase,N]; ring
   · apply predicate26 x x0
     unfold Predicate26
     rw [v 11 (by decide) (by decide),x26,c12]
-    norm_num [pureSquare.physicalBase,N] <;> ring
+    norm_num [pureSquare.physicalBase,N]; ring
   · apply predicate27 x x0
     unfold Predicate27
     rw [v 12 (by decide) (by decide),x23,c9,x31,c17,x24,c10,x30,c16]

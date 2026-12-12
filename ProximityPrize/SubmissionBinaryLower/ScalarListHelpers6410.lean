@@ -94,7 +94,7 @@ private theorem stationary_of_cLiftZ {u : I → K} {F₀ : ContactPoly K}
 
 theorem grouped_alphabet_scalar_6410 {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀)
-    (big : 119078 ≤ B6410GroupedAlphabet.twiceCharge f)
+    (big : 126718 ≤ B6410GroupedAlphabet.twiceCharge f)
     (S : Finset (K[X])) (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
     (roots : ∀ P ∈ S, evalContact F₀ P = 0) :
@@ -459,9 +459,9 @@ theorem strict_scalar_6410 :
   by_cases spatial : B6407SpatialStationary.SpatialStationary f
   · rw [B6407SpatialStationary.spatial_scalar_empty u F₀ f lift lo hiRat res spatial S deg many roots gap,
       Finset.card_empty]; omega
-  by_cases bigCharge : 119078 ≤ B6410GroupedAlphabet.twiceCharge f
+  by_cases bigCharge : 126718 ≤ B6410GroupedAlphabet.twiceCharge f
   · exact (grouped_alphabet_scalar_6410 f lift bigCharge S deg many roots).trans (by decide)
-  have hcharge_lt : B6407LabelAlphabet.charge f < 59539 := by
+  have hcharge_lt : B6407LabelAlphabet.charge f < 63359 := by
     unfold B6407LabelAlphabet.charge
     unfold B6410GroupedAlphabet.twiceCharge at bigCharge
     omega
@@ -471,10 +471,10 @@ theorem strict_scalar_6410 :
       have := (div_lt_div_iff₀ hwQ (by norm_num : (0 : ℚ) < 5)).mp hiRat; linarith
     have hnat : f.WF * 5 < 28 * wY := by exact_mod_cast hmul
     have hw : wY = 1048575 := rfl; omega
-  by_cases hhighW : 5540541 ≤ f.WF
+  by_cases hhighW : 5543001 ≤ f.WF
   · have kcap (i : I) : f.k i ≤ 3 :=
       BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-    have hncap : (three f).card ≤ 19846 := by
+    have hncap : (three f).card ≤ 21119 := by
       have h3 : (three f).card = (B6407LabelAlphabet.forced f).card := by unfold three B6407LabelAlphabet.forced; congr 1
       unfold B6410GroupedAlphabet.twiceCharge at bigCharge; omega
     have hforced (P : K[X]) (hP : P ∈ S) : three f ⊆ fits u P := by
@@ -484,7 +484,7 @@ theorem strict_scalar_6410 :
     have hht106 : mixed 1 f.F ≤ 106 * 1 := (scalar_mixed_le_five f lift).trans (by decide)
     exact (B6410HighWeight.scalar f lift kcap (B6410Band1b.mixed_lower f) hht106
       hncap hhighW hi.le S deg roots many hforced).trans (by decide)
-  have hwf_cap : f.WF ≤ 5540540 := by omega
+  have hwf_cap : f.WF ≤ 5543000 := by omega
   have seed : wYZ 1 f.F ≤ 1902 := (scalar_wYZ_le_192 f lift).trans (by decide)
   have ht : mixed 1 f.F < 40 * 1 := (scalar_mixed_le_five f lift).trans_lt (by norm_num)
   have ht106 : mixed 1 f.F < 106 * 1 := ht.trans_le (by decide)
@@ -635,7 +635,7 @@ theorem strict_scalar_6410 :
     have affineLoad : r.D.W_F + 1 - 5 * wY + 2 * (r.D.n0 + r.D.n1) < 433774 := by
       rw [r.weight, cs.1, cs.2.1]; have pl := geometry.plane; norm_num [wY]; omega
     have paidU : FamilyPayment u (fun _ => 0) 1 U P_map Az capJet :=
-      B6407NativeLabelAssembly.native_jet_pricing (Or.inl rfl) f window geometry derivativeGate plane6410
+      B6407NativeLabelAssembly.native_jet_pricing (Or.inl rfl) f (by omega) window geometry derivativeGate plane6410
         U P_map Az (fun z hz => hsupply z (hU_sub_S1 hz))
         (fun z hz => hgapz z (Finset.mem_sdiff.mp (hU_sub_S1 hz)).1)
         (fun z hz => hdensez z (Finset.mem_sdiff.mp (hU_sub_S1 hz)).1)

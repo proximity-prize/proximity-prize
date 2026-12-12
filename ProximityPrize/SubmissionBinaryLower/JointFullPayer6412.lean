@@ -21,7 +21,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 private theorem reserved_room {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    2097152*(106*q)+priceBudget q ≤ 130000000000000000*q := by
+    2097152*(106*q)+priceBudget q ≤ 209600000000000000*q := by
   skip
   simp only [priceBudget]
   omega
@@ -33,13 +33,13 @@ private theorem card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
 theorem payment_of_native_surplus_joint6412 {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5526049) (n3 : (three f).card ≤ 19846)
-    (nFinite : (finiteOnes f marks).card ≤ 119077)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5528233) (n3 : (three f).card ≤ 21119)
+    (nFinite : (finiteOnes f marks).card ≤ 126717)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 32000)
+    (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 32500)
     (surplus : NativeSurplus f den marks) :
-    FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) := by
+    FamilyPayment u₀ u₁ q S P Az (209600000000000000*q) := by
   classical
   let H := mixed q f.F
   have ht : H ≤ 106*q := by have := window.height; omega
@@ -47,7 +47,7 @@ theorem payment_of_native_surplus_joint6412 {u₀ u₁ : I→K} {q : ℕ} {marks
   have wf : wY-1 ≤ f.WF := (by decide : wY-1 ≤ 5242874).trans window.lower
   obtain ⟨Q,E,qn,qd,loss,zcap,weight,order,root⟩ := model_capture f den red
     slopeCap ordinateCap (auxSeed q) H (by decide) hT (by decide) le_rfl wf surplus
-  have qw : weightedSupportDegree Q wY ≤ priceWeight := cleaned_weight (hi.trans (by decide)) (n3.trans (by decide)) nFinite weight
+  have qw : weightedSupportDegree Q wY ≤ priceWeight := cleaned_weight hi (n3.trans (by decide)) nFinite weight
   have zc (j a : ℕ) : ((Q.coeff j).coeff a).natDegree ≤ priceSeed q :=
     (zcap j a).trans (height_budget q H ht)
   have van (z : K) (hz : z∈S) (he : z∉E) : BCHKSSubstitutionVanish.triEval Q z (P z)=0 := by
@@ -59,7 +59,7 @@ theorem payment_of_native_surplus_joint6412 {u₀ u₁ : I→K} {q : ℕ} {marks
       exact d.D.hFvan
     have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
       rw [B6407HybridP64.eval_linePow,←d.fitSet,d.fullFits,d.message,d.received]
-    have many : 1481707 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
+    have many : 1481627 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
     exact root z he (P z) (Az z) pd onF fit (fit_load (marks:=marks) d many)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
@@ -75,7 +75,7 @@ theorem payment_of_native_surplus_joint6412 {u₀ u₁ : I→K} {q : ℕ} {marks
         (fun i => lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)) order)
   have ticket : SliceTicket u₀ u₁ q (S\E) P Az (priceBudget q) :=
     SliceTicket.lineOrder Q base priceDegree (priceSeed q) priceWeight priceGap (priceWitness q)
-      (priced_check q hq) qn qd zc qw
+      (priced_check q hq) qn (qd.trans (by decide)) zc qw
       (fun z hz => van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
       (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
   refine ⟨E,1,fun _ => S\E,fun _ => priceBudget q,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩

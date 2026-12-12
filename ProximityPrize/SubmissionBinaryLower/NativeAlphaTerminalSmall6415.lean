@@ -10,7 +10,7 @@ set_option linter.unusedVariables false
 
 /-- Marked-site contribution to the combined signed cost and resultant bound. -/
 def TerminalSiteKind.transportBonus6415 : TerminalSiteKind → ℤ
-  | .three => 0
+  | .three => -24
   | .one => 29
   | .zero => 29
   | _ => 0
@@ -816,10 +816,97 @@ private theorem transport6415_exception_int
       · exact transportLeaf101 hep0 hh hm ho hyd hg1c2x0 badI hff hpe0x1 hpeq hcr2x0 hcr2x1 hchgLo hloss hsf hSeq hDeq hyy1 hg1c2x2
       · exact transportLeaf102 hh ho hyd hzd hg1c2x0 badI hff hpeq hcr2x0 hcr2x1 hchgLo hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hg1c2x2
 
+private theorem boostLeaf0 {a h o g1 wp m yy zz e2 k loss R fw x sc ep chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c0x0 : g1 = 0) (hg1c0x1 : zz = 0) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hpe0x1 : ep ≤ a + 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwp : 0 ≤ wp) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf1 {a o g g1 zd wp m zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hcr0x0 : wp = g + zd) (hg1c0x0 : g1 = 0) (hg1c0x1 : zz = 0) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf2 {a h o g1 wp m yy zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hff : a + h = 2 * o + yy) (hg1c0x0 : g1 = 0) (hg1c0x1 : zz = 0) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsc0x0 : 2 * m ≤ th) (hsf : o = 2 * e2 + zz) (hwp : 0 ≤ wp) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf3 {a o g g1 P wp m zz e2 th k loss R fw x sc pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchg : 0 ≤ chg) (hg1c0x0 : g1 = 0) (hg1c0x1 : zz = 0) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hmp : g - R - pb ≤ P) (hpb0x1 : pb = 0) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsc1x0 : th ≤ 2 * m) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) : False := by
+  omega
+
+private theorem boostLeaf4 {a h o g g1 P wp m zz e2 th k loss R fw x sc ep pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchg : 0 ≤ chg) (hep0 : 0 ≤ 2 * ep - m) (hg1c0x0 : g1 = 0) (hg1c0x1 : zz = 0) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hmp : g - R - pb ≤ P) (hpb1x1 : 2 * pb - (th - ep - h) = 0) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsc1x0 : th ≤ 2 * m) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) : False := by
+  omega
+
+private theorem boostLeaf5 {a h o g g1 yd P wp m yy zz e2 th k loss R fw x sc ep pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchg : 0 ≤ chg) (hcr1x0 : wp = g1 + yd) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1_0 : 0 ≤ g1) (hg1c0x1 : zz = 0) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hmp : g - R - pb ≤ P) (hpb2x1 : 2 * pb - (th - ep - h) = 1) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf6 {a o g g1 zd wp m zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hcr2x1 : g + zd ≤ wp) (hg1c0x0 : g1 = 0) (hg1c0x1 : zz = 0) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf7 {o g g1 zd wp m zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (hchg : 0 ≤ chg) (hcr0x0 : wp = g + zd) (hg1c1x2 : zz = 1) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hmcap : m + 4 ≤ 2 * th) (hpeq : fw = wp + (R - g1)) (hsc0x1 : loss ≤ 0) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf8 {o g g1 zd wp m zz e2 th k loss R fw x sc ep chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (hchg : 0 ≤ chg) (hcr0x0 : wp = g + zd) (hep0 : 0 ≤ 2 * ep - m) (hg1c1x2 : zz = 1) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hpe0x0 : ep ≤ th - m) (hpeq : fw = wp + (R - g1)) (hsc1x1 : loss ≤ 2 * m - th) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf9 {a h o g1 yd wp m yy zz e2 k loss R fw x sc ep chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hcr1x0 : wp = g1 + yd) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hpe0x1 : ep ≤ a + 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf10 {a h o g g1 yd zd wp m yy zz e2 k loss R fw x sc ep chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hcr2x0 : g + zd = g1 + yd) (hcr2x1 : g + zd ≤ wp) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hpe0x1 : ep ≤ a + 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf11 {a o g g1 zd wp m zz e2 th k loss R x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hcr0x0 : wp = g + zd) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hm : 0 ≤ m) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hsc0x1 : loss ≤ 0) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf12 {a o g g1 zd wp m zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hcr0x0 : wp = g + zd) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsc1x1 : loss ≤ 2 * m - th) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf13 {a h o g1 yd wp yy zz e2 k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hcr1x0 : wp = g1 + yd) (hff : a + h = 2 * o + yy) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hpeq : fw = wp + (R - g1)) (hsc0x1 : loss ≤ 0) (hsf : o = 2 * e2 + zz) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf14 {a h o g g1 yd P wp yy zz e2 k loss R fw x sc pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchg : 0 ≤ chg) (hcr1x0 : wp = g1 + yd) (hff : a + h = 2 * o + yy) (hg : 0 ≤ g) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmp : g - R - pb ≤ P) (hpb0x1 : pb = 0) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf15 {a h o g g1 yd P wp m yy zz e2 th k loss R fw x sc ep pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchg : 0 ≤ chg) (hcr1x0 : wp = g1 + yd) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmp : g - R - pb ≤ P) (hpb1x0 : 0 ≤ th - ep - h) (hpb1x1 : 2 * pb - (th - ep - h) = 0) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf16 {a h o g g1 yd P wp m yy zz e2 th k loss R fw x sc ep pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchg : 0 ≤ chg) (hcr1x0 : wp = g1 + yd) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmp : g - R - pb ≤ P) (hpb2x0 : 0 ≤ th - ep - h) (hpb2x1 : 2 * pb - (th - ep - h) = 1) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf17 {a h o g g1 yd zd wp m yy zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchg : 0 ≤ chg) (hcr2x0 : g + zd = g1 + yd) (hcr2x1 : g + zd ≤ wp) (hff : a + h = 2 * o + yy) (hg1c1x0 : g1 = 8) (hg1c1x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf18 {o g g1 zd wp m zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (hchgLo : g1 - 8 ≤ chg) (hcr0x0 : wp = g + zd) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hmcap : m + 4 ≤ 2 * th) (hpeq : fw = wp + (R - g1)) (hsc0x1 : loss ≤ 0) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf19 {o g g1 zd wp m zz e2 th k loss R fw x sc ep chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (hchgLo : g1 - 8 ≤ chg) (hcr0x0 : wp = g + zd) (hep0 : 0 ≤ 2 * ep - m) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hpe0x0 : ep ≤ th - m) (hpeq : fw = wp + (R - g1)) (hsc1x1 : loss ≤ 2 * m - th) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf20 {a h o g1 yd wp m yy zz e2 k loss R fw x sc ep chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchgLo : g1 - 8 ≤ chg) (hcr1x0 : wp = g1 + yd) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hpe0x1 : ep ≤ a + 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf21 {a h o g g1 yd zd wp m yy zz e2 k loss R fw x sc ep chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchgLo : g1 - 8 ≤ chg) (hcr2x0 : g + zd = g1 + yd) (hcr2x1 : g + zd ≤ wp) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hm : 0 ≤ m) (hpe0x1 : ep ≤ a + 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf22 {a o g g1 zd wp m zz e2 th k loss R x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchgLo : g1 - 8 ≤ chg) (hcr0x0 : wp = g + zd) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hm : 0 ≤ m) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hsc0x1 : loss ≤ 0) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf23 {a o g g1 zd wp m zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchgLo : g1 - 8 ≤ chg) (hcr0x0 : wp = g + zd) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsc1x1 : loss ≤ 2 * m - th) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hzd : 0 ≤ zd) : False := by
+  omega
+
+private theorem boostLeaf24 {a h o g1 yd wp yy zz e2 k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchgLo : g1 - 8 ≤ chg) (hcr1x0 : wp = g1 + yd) (hff : a + h = 2 * o + yy) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hpeq : fw = wp + (R - g1)) (hsc0x1 : loss ≤ 0) (hsf : o = 2 * e2 + zz) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf25 {a h o g g1 yd P wp yy zz e2 k loss R fw x sc pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchgLo : g1 - 8 ≤ chg) (hcr1x0 : wp = g1 + yd) (hff : a + h = 2 * o + yy) (hg : 0 ≤ g) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmp : g - R - pb ≤ P) (hpb0x1 : pb = 0) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf26 {a h o g g1 yd P wp m yy zz e2 th k loss R fw x sc ep pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchgLo : g1 - 8 ≤ chg) (hcr1x0 : wp = g1 + yd) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmp : g - R - pb ≤ P) (hpb1x0 : 0 ≤ th - ep - h) (hpb1x1 : 2 * pb - (th - ep - h) = 0) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf27 {a h o g g1 yd P wp m yy zz e2 th k loss R fw x sc ep pb chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hcf : P = e2 + 2 * wp) (hchgLo : g1 - 8 ≤ chg) (hcr1x0 : wp = g1 + yd) (hep0 : 0 ≤ 2 * ep - m) (hff : a + h = 2 * o + yy) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmp : g - R - pb ≤ P) (hpb2x0 : 0 ≤ th - ep - h) (hpb2x1 : 2 * pb - (th - ep - h) = 1) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) : False := by
+  omega
+
+private theorem boostLeaf28 {a h o g g1 yd zd wp m yy zz e2 th k loss R fw x sc chg : ℤ} (bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k)) (hDeq : x = e2 + wp) (hSeq : sc = k + R - g1) (ha : a = 1) (hchgLo : g1 - 8 ≤ chg) (hcr2x0 : g + zd = g1 + yd) (hcr2x1 : g + zd ≤ wp) (hff : a + h = 2 * o + yy) (hg1c2x0 : 16 ≤ g1) (hg1c2x2 : zz = 1) (hh : 2 ≤ h) (hloss : loss = -(o + 2 * fw)) (hmcap : m + 4 ≤ 2 * th) (hpe1x0 : th - m - a = 2 * R) (hpeq : fw = wp + (R - g1)) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g) (hyd : 0 ≤ yd) (hyy1 : yy ≤ 1) (hzd : 0 ≤ zd) : False := by
+  omega
+
 private theorem transport6415_three_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
     (ha : a = 1) (hh : 2 ≤ h) (ho : 0 ≤ o) (hg : 0 ≤ g) (hg1_0 : 0 ≤ g1)
-    (hyd : 0 ≤ yd) (hzd : 0 ≤ zd) (hP : 0 ≤ P) (hwp : 0 ≤ wp) (hm : 0 ≤ m) (hmcap : m ≤ 2 * th)
+    (hyd : 0 ≤ yd) (hzd : 0 ≤ zd) (hP : 0 ≤ P) (hwp : 0 ≤ wp) (hm : 0 ≤ m) (hmcap : m + 4 ≤ 2 * th)
     (hyy : yy = 0 ∨ yy = 1) (hff : a + h = 2 * o + yy) (hsf : o = 2 * e2 + zz) (hwr : th = o + 2 * g)
     (hep : 2 * ep - m = 0 ∨ 2 * ep - m = 1) (hdl : 2 * ep ≤ k)
     (hsc : (2 * m ≤ th ∧ loss ≤ 0) ∨ (th ≤ 2 * m ∧ loss ≤ 2 * m - th))
@@ -834,70 +921,61 @@ private theorem transport6415_three_int
     (hres : 18 ≤ a + zz + 4 * sc)
     (chg : ℤ) (hchg : 0 ≤ chg) (hchgLo : g1 - 8 ≤ chg)
     (hg1c : (g1 = 0 ∧ zz = 0) ∨ (g1 = 8 ∧ zd = 0 ∧ zz = 1) ∨ (16 ≤ g1 ∧ zd = 0 ∧ zz = 1)) :
-    12 * (loss - k) ≤ 21 * x + 2 * chg + zz - 12 * sc + 0 := by
-  by_contra! bad
-  have badI : 21 * x + 2 * chg + zz - 12 * sc + 0 + 1 ≤ 12 * (loss - k) := by clear * - bad; omega
-  have hyy0 : 0 ≤ yy := by clear * - hyy; rcases hyy with h | h <;> omega
-  have hyy1 : yy ≤ 1 := by clear * - hyy; rcases hyy with h | h <;> omega
-  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; rcases hep with h | h <;> omega
-  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; rcases hep with h | h <;> omega
+    12 * (loss - k) ≤ 21 * x + 2 * chg + zz - 12 * sc - 24 := by
+  by_contra! neg
+  have bad : 21 * x + 2 * chg + zz - 12 * sc - 24 + 1 ≤ 12 * (loss - k) := by clear * - neg; omega
+  have hyy0 : 0 ≤ yy := by clear * - hyy; omega
+  have hyy1 : yy ≤ 1 := by clear * - hyy; omega
+  have hep0 : 0 ≤ 2 * ep - m := by clear * - hep; omega
+  have hep1 : 2 * ep - m ≤ 1 := by clear * - hep; omega
   rcases hg1c with ⟨hg1c0x0,hg1c0x1⟩ | ⟨hg1c1x0,hg1c1x1,hg1c1x2⟩ | ⟨hg1c2x0,hg1c2x1,hg1c2x2⟩
-  · rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
-      · exact transportLeaf103 hep0 hchg hg hm hzd hh badI hff ha hpe0x1 hpeq hg1c0x0 hloss hsf hSeq hcr0x0 hDeq hyy1 hg1c0x1
-      · exact transportLeaf104 hchg hg hzd hh badI hff ha hpeq hg1c0x0 hloss hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hyy1 hg1c0x1
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
-      · exact transportLeaf105 hep0 hchg hm ho hwp hh badI hff hpe0x1 hpeq hg1c0x0 hloss hsf hSeq hDeq hyy1 hg1c0x1
+  · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+    · exact boostLeaf0 bad hDeq hSeq ha hchg hep0 hff hg1c0x0 hg1c0x1 hh hloss hm hpe0x1 hpeq hsf hwp hyy1
+    · rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
+      · exact boostLeaf1 bad hDeq hSeq ha hchg hcr0x0 hg1c0x0 hg1c0x1 hloss hm hmcap hpe1x0 hpeq hsf hwr hzd
       · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
-        · exact transportLeaf106 hchg ho hwp badI hpeq hloss hsc0x1 hsf hSeq hDeq hg1c0x1
+        · exact boostLeaf2 bad hDeq hSeq ha hchg hff hg1c0x0 hg1c0x1 hh hloss hmcap hpe1x0 hpeq hsc0x0 hsf hwp hyy1
         · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
-          · exact transportLeaf107 hchg hwp hh badI hcf hff ha hpeq hmp hg1c0x0 hloss hmcap hsf hpb0x1 hSeq hpe1x0 hwr hDeq hyy1 hg1c0x1
-          · exact transportLeaf108 hep0 hP hchg ho hpb1x0 hpb1x1 hh badI hcf hff hpeq hmp hg1c0x0 hloss hsf hSeq hpe1x0 hwr hDeq hyy1 hg1c0x1
-          · exact transportLeaf109 hep0 hP hchg ho hpb2x0 hpb2x1 hh badI hcf hff hpeq hmp hg1c0x0 hloss hsf hSeq hpe1x0 hwr hDeq hyy1 hg1c0x1
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
-      · exact transportLeaf105 hep0 hchg hm ho hwp hh badI hff hpe0x1 hpeq hg1c0x0 hloss hsf hSeq hDeq hyy1 hg1c0x1
-      · exact transportLeaf110 hchg hg hzd hh badI hff ha hpeq hcr2x1 hg1c0x0 hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hg1c0x1
-  · rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+          · exact boostLeaf3 bad hDeq hSeq ha hcf hchg hg1c0x0 hg1c0x1 hloss hmcap hmp hpb0x1 hpe1x0 hpeq hsc1x0 hsf hwr
+          · exact boostLeaf4 bad hDeq hSeq ha hcf hchg hep0 hg1c0x0 hg1c0x1 hh hloss hmcap hmp hpb1x1 hpe1x0 hpeq hsc1x0 hsf hwr
+          · exact boostLeaf5 bad hDeq hSeq ha hcf hchg hcr1x0 hep0 hff hg1_0 hg1c0x1 hh hloss hmcap hmp hpb2x1 hpe1x0 hpeq hsf hwr hyd hyy1
+      · exact boostLeaf6 bad hDeq hSeq ha hchg hcr2x1 hg1c0x0 hg1c0x1 hloss hm hmcap hpe1x0 hpeq hsf hwr hzd
+  · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+    · rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
       · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
-        · exact transportLeaf111 hP hchg hh badI hcf hff ha hpeq hloss hsc0x1 hsf hSeq hDeq hyy1 hg1c1x2
-        · exact transportLeaf112 hep0 hP hchg hzd hh badI hcf hff ha hpe0x0 hpeq hloss hsc1x1 hsf hSeq hwr hcr0x0 hDeq hyy1 hg1c1x2
+        · exact boostLeaf7 bad hDeq hSeq hchg hcr0x0 hg1c1x2 hloss hm hmcap hpeq hsc0x1 hsf hwr hzd
+        · exact boostLeaf8 bad hDeq hSeq hchg hcr0x0 hep0 hg1c1x2 hloss hmcap hpe0x0 hpeq hsc1x1 hsf hwr hzd
+      · exact boostLeaf9 bad hDeq hSeq ha hchg hcr1x0 hep0 hff hg1c1x0 hg1c1x2 hh hloss hm hpe0x1 hpeq hsf hyd hyy1
+      · exact boostLeaf10 bad hDeq hSeq ha hchg hcr2x0 hcr2x1 hep0 hff hg1c1x0 hg1c1x2 hh hloss hm hpe0x1 hpeq hsf hyd hyy1
+    · rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
       · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
-        · exact transportLeaf113 hchg hm hzd badI ha hpeq hg1c1x0 hloss hsc0x1 hsf hSeq hpe1x0 hwr hcr0x0 hDeq hg1c1x2
-        · exact transportLeaf114 hchg hzd badI ha hpeq hg1c1x0 hloss hsc1x1 hmcap hsf hSeq hpe1x0 hwr hcr0x0 hDeq hg1c1x2
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
-      · exact transportLeaf115 hep0 hchg hm hyd hh badI hff ha hpe0x1 hpeq hg1c1x0 hloss hsf hSeq hcr1x0 hDeq hyy1 hg1c1x2
+        · exact boostLeaf11 bad hDeq hSeq ha hchg hcr0x0 hg1c1x0 hg1c1x2 hm hmcap hpe1x0 hsc0x1 hsf hwr hzd
+        · exact boostLeaf12 bad hDeq hSeq ha hchg hcr0x0 hg1c1x0 hg1c1x2 hloss hmcap hpe1x0 hpeq hsc1x1 hsf hwr hzd
       · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
-        · exact transportLeaf116 hchg hwp hh badI hff ha hpeq hloss hsc0x1 hsf hSeq hDeq hyy1 hg1c1x2
+        · exact boostLeaf13 bad hDeq hSeq ha hchg hcr1x0 hff hg1c1x0 hg1c1x2 hh hloss hpeq hsc0x1 hsf hyd hyy1
         · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
-          · exact transportLeaf117 hchg ho hyd hh badI hcf hff hpeq hmp hg1c1x0 hloss hmcap hsf hpb0x1 hSeq hpe1x0 hwr hcr1x0 hDeq hyy1 hg1c1x2
-          · exact transportLeaf118 hep0 hchg ho hpb1x0 hyd hpb1x1 hh badI hcf hff hpeq hmp hg1c1x0 hloss hsf hSeq hpe1x0 hwr hcr1x0 hDeq hyy1 hg1c1x2
-          · exact transportLeaf119 hep0 hchg hm ho hyd hpb2x1 hh badI hcf hpeq hmp hg1c1x0 hloss hsf hSeq hwr hcr1x0 hDeq hg1c1x2
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
-      · exact transportLeaf120 hep0 hchg hm ho hyd hh badI hff hpe0x1 hpeq hcr2x0 hcr2x1 hg1c1x0 hloss hsf hSeq hDeq hyy1 hg1c1x2
-      · exact transportLeaf121 hchg ho hyd hzd hh badI hff hpeq hcr2x0 hcr2x1 hg1c1x0 hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hg1c1x2
-  · rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+          · exact boostLeaf14 bad hDeq hSeq ha hcf hchg hcr1x0 hff hg hg1c1x0 hg1c1x2 hh hloss hmp hpb0x1 hpeq hsf hyd hyy1
+          · exact boostLeaf15 bad hDeq hSeq ha hcf hchg hcr1x0 hep0 hff hg1c1x0 hg1c1x2 hh hloss hmp hpb1x0 hpb1x1 hpe1x0 hpeq hsf hwr hyd hyy1
+          · exact boostLeaf16 bad hDeq hSeq ha hcf hchg hcr1x0 hep0 hff hg1c1x0 hg1c1x2 hh hloss hmp hpb2x0 hpb2x1 hpe1x0 hpeq hsf hwr hyd hyy1
+      · exact boostLeaf17 bad hDeq hSeq ha hchg hcr2x0 hcr2x1 hff hg1c1x0 hg1c1x2 hh hloss hmcap hpe1x0 hpeq hsf hwr hyd hyy1 hzd
+  · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
+    · rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
       · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
-        · exact transportLeaf116 hchg hwp hh badI hff ha hpeq hloss hsc0x1 hsf hSeq hDeq hyy1 hg1c2x2
-        · exact transportLeaf122 hep0 hP ho hzd hg1c2x0 badI hcf hpe0x0 hpeq hchgLo hloss hsc1x1 hsf hSeq hwr hcr0x0 hDeq hg1c2x2
+        · exact boostLeaf18 bad hDeq hSeq hchgLo hcr0x0 hg1c2x0 hg1c2x2 hloss hm hmcap hpeq hsc0x1 hsf hwr hzd
+        · exact boostLeaf19 bad hDeq hSeq hchgLo hcr0x0 hep0 hg1c2x0 hg1c2x2 hloss hmcap hpe0x0 hpeq hsc1x1 hsf hwr hzd
+      · exact boostLeaf20 bad hDeq hSeq ha hchgLo hcr1x0 hep0 hff hg1c2x0 hg1c2x2 hh hloss hm hpe0x1 hpeq hsf hyd hyy1
+      · exact boostLeaf21 bad hDeq hSeq ha hchgLo hcr2x0 hcr2x1 hep0 hff hg1c2x0 hg1c2x2 hh hloss hm hpe0x1 hpeq hsf hyd hyy1
+    · rcases hcr with ⟨hcr0x0,hcr0x1⟩ | ⟨hcr1x0,hcr1x1⟩ | ⟨hcr2x0,hcr2x1⟩
       · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
-        · exact transportLeaf116 hchg hwp hh badI hff ha hpeq hloss hsc0x1 hsf hSeq hDeq hyy1 hg1c2x2
+        · exact boostLeaf22 bad hDeq hSeq ha hchgLo hcr0x0 hg1c2x0 hg1c2x2 hm hmcap hpe1x0 hsc0x1 hsf hwr hzd
+        · exact boostLeaf23 bad hDeq hSeq ha hchgLo hcr0x0 hg1c2x0 hg1c2x2 hloss hmcap hpe1x0 hpeq hsc1x1 hsf hwr hzd
+      · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
+        · exact boostLeaf24 bad hDeq hSeq ha hchgLo hcr1x0 hff hg1c2x0 hg1c2x2 hh hloss hpeq hsc0x1 hsf hyd hyy1
         · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
-          · exact transportLeaf123 hg1c2x0 badI hcf ha hpeq hmp hchgLo hloss hsc1x1 hsf hpb0x1 hSeq hpe1x0 hwr hcr0x0 hDeq hg1c2x1 hg1c2x2
-          · exact transportLeaf124 hep0 hg hpb1x0 hzd hpb1x1 hh badI hcf hff hpeq hmp hchgLo hloss hsc1x1 hsf hSeq hpe1x0 hwr hcr0x0 hDeq hyy1 hg1c2x2
-          · exact transportLeaf125 hep0 hpb2x0 hzd hg1c2x0 hpb2x1 hh badI hcf hpeq hmp hchgLo hloss hsc1x1 hsf hSeq hwr hcr0x0 hDeq hg1c2x2
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
-      · exact transportLeaf126 hep0 hm ho hyd hg1c2x0 hh badI hff hpe0x1 hpeq hchgLo hloss hsf hSeq hcr1x0 hDeq hyy1 hg1c2x2
-      · rcases hsc with ⟨hsc0x0,hsc0x1⟩ | ⟨hsc1x0,hsc1x1⟩
-        · exact transportLeaf68 ho hyd hg1c2x0 badI hpeq hchgLo hloss hsc0x1 hsf hSeq hcr1x0 hDeq hg1c2x2
-        · rcases hpb with ⟨hpb0x0,hpb0x1⟩ | ⟨hpb1x0,hpb1x1⟩ | ⟨hpb2x0,hpb2x1⟩
-          · exact transportLeaf127 ho hyd hg1c2x0 hh badI hcf hff hpeq hmp hchgLo hloss hmcap hsf hpb0x1 hSeq hpe1x0 hwr hcr1x0 hDeq hyy1 hg1c2x2
-          · exact transportLeaf128 hep0 ho hpb1x0 hyd hg1c2x0 hpb1x1 hh badI hcf hff hpeq hmp hchgLo hloss hsf hSeq hpe1x0 hwr hcr1x0 hDeq hyy1 hg1c2x2
-          · exact transportLeaf129 hep0 hm ho hyd hg1c2x0 hpb2x1 hh badI hcf hpeq hmp hchgLo hloss hsf hSeq hwr hcr1x0 hDeq hg1c2x2
-    · rcases hpe with ⟨hpe0x0,hpe0x1⟩ | hpe1x0
-      · exact transportLeaf130 hep0 hm ho hyd hg1c2x0 hh badI hff hpe0x1 hpeq hcr2x0 hcr2x1 hchgLo hloss hsf hSeq hDeq hyy1 hg1c2x2
-      · exact transportLeaf131 ho hyd hzd hg1c2x0 hh badI hff hpeq hcr2x0 hcr2x1 hchgLo hloss hmcap hsf hSeq hpe1x0 hwr hDeq hyy1 hg1c2x2
+          · exact boostLeaf25 bad hDeq hSeq ha hcf hchgLo hcr1x0 hff hg hg1c2x0 hg1c2x2 hh hloss hmp hpb0x1 hpeq hsf hyd hyy1
+          · exact boostLeaf26 bad hDeq hSeq ha hcf hchgLo hcr1x0 hep0 hff hg1c2x0 hg1c2x2 hh hloss hmp hpb1x0 hpb1x1 hpe1x0 hpeq hsf hwr hyd hyy1
+          · exact boostLeaf27 bad hDeq hSeq ha hcf hchgLo hcr1x0 hep0 hff hg1c2x0 hg1c2x2 hh hloss hmp hpb2x0 hpb2x1 hpe1x0 hpeq hsf hwr hyd hyy1
+      · exact boostLeaf28 bad hDeq hSeq ha hchgLo hcr2x0 hcr2x1 hff hg1c2x0 hg1c2x2 hh hloss hmcap hpe1x0 hpeq hsf hwr hyd hyy1 hzd
 
 private theorem transport6415_one_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb : ℤ)
@@ -1233,7 +1311,7 @@ theorem TerminalPointRows.transport_cost_6415 {k : TerminalSiteKind} {n : Termin
       (by simpa [TerminalSiteKind.lowAllowance] using data.source_lower)
       data.first_numerator_nonneg data.second_numerator_nonneg
       data.first_denominator_nonneg data.second_denominator_nonneg
-      data.cross_nonneg data.cross_polynomial_nonneg data.effective_pole_nonneg data.effective_pole_cap
+      data.cross_nonneg data.cross_polynomial_nonneg data.effective_pole_nonneg (data.three_effective_pole_cap rfl)
       data.first_source_simple data.first_factor data.second_factor data.wronskian
       (hep_of n) (by simpa [TerminalSiteKind.lowAllowance] using data.determinant_lower)
       hsc hpe (by simpa [TerminalSiteKind.lowAllowance] using data.middle_plane) hpb
@@ -1241,7 +1319,7 @@ theorem TerminalPointRows.transport_cost_6415 {k : TerminalSiteKind} {n : Termin
       data.phi_eq data.det_eq data.loss data.D_eq data.V_eq data.S_eq
       (by have := data.three_resultant rfl; omega)
       charge chargeNonnegative charge8 (hg1_node rfl)
-    simpa [TerminalPointNumbers.signedCost] using hgoal
+    simpa [TerminalPointNumbers.signedCost,sub_eq_add_neg] using hgoal
   | one =>
     simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.transportBonus6415, mul_one] at hsc hpe hpb ⊢
     have hgoal := transport6415_one_int

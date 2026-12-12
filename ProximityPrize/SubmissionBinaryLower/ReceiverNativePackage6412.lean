@@ -46,9 +46,9 @@ theorem native_exterior_package6412 {u₀ u₁ : I→K} {q : ℕ} (hq:q=1 ∨ q=
   have dmax:=d.D.natDegree_gj_le 2
   change (d.D.gj 2).natDegree ≤ d.D.W_F+1-5242875 at dmax
   rw [d.weight] at dmax
-  have dr:r.natDegree ≤ 297666:=by omega
-  have cm:r.natDegree*mixed q f.F ≤ 297666*(40*q):=Nat.mul_le_mul dr ht.le
-  have reserve:297666*(40*q) ≤ 10000000000000000*q:=by
+  have dr:r.natDegree ≤ 300126:=by omega
+  have cm:r.natDegree*mixed q f.F ≤ 300126*(40*q):=Nat.mul_le_mul dr ht.le
+  have reserve:300126*(40*q) ≤ 10000000000000000*q:=by
     rw [←Nat.mul_assoc];exact Nat.mul_le_mul_right q (by decide)
   refine ⟨r,mon.ne_zero,?_,count,bad,price.trans (cm.trans reserve),units,?_⟩
   · intro i zeros

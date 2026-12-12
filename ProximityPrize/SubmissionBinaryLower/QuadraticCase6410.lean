@@ -284,11 +284,23 @@ theorem t23_surplus_of_point {W_F : ℕ} (f_coord : KerDIdx wY W_F 2 → Fld)
           (d2 : ℚ) * ((W_F : ℚ) - ((wY : ℚ) - 1)) + (d1 : ℚ) * ((W_F : ℚ) - 2 * ((wY : ℚ) - 1)) -
             (d1 : ℚ) * (d2 : ℚ) * (wY : ℚ) := by field_simp [hwYQ.ne']; ring
       linarith [hQ, heq]
-    by_cases tag : B6410TiltedT3.scalarRecovery c = true
-    · exact Or.inr (B6410TiltedT3.recovery_of_scalar c W_F k Az tag hc_lo hc_hi hAz
-        hf1_sum hf2_sum hlc1_sum hlc2_sum)
+    by_cases tilt : tiltedPair c = true
+    · simp only [tiltedPair, Bool.and_eq_true, beq_iff_eq] at tilt
+      obtain ⟨⟨⟨⟨⟨e1,e2⟩,al⟩,bl⟩,ah⟩,bh⟩ := tilt
+      refine Or.inr (Or.inr (Or.inr (Or.inr ⟨fun _ => 0,0,?_,?_,le_rfl,?_,?_⟩)))
+      · simpa only [al,bl,Nat.cast_ofNat] using hc_lo
+      · simpa only [ah,bh,Nat.cast_ofNat] using hc_hi
+      · exact le_max_left _ _
+      · refine ⟨fun _ => Nat.zero_le _, hAz, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+        · simp
+        · simpa only [Nat.sub_zero,sub_zero] using hf1_sum
+        · simpa only [Nat.sub_zero,sub_zero] using hf2_sum
+        · simp [B6407ParityT3.charge]
+        · simpa only [e1,Nat.sub_zero,sub_zero] using hlc1_sum
+        · simpa only [e2,Nat.sub_zero,sub_zero] using hlc2_sum
+        · simp [B6407IntSmallCerts.t3Vrf0Ord, B6407IntSmallCerts.resOrdWeighted2Fast]
     have hchk : B6410PointSurplus.checkT2Cert c = true := by
-      simpa only [checkT2Entry,Bool.eq_false_iff.mpr tag,Bool.false_or] using hc_entry
+      exact (Bool.or_eq_true_iff.mp hc_entry).resolve_left tilt
     have ⟨hm0, hsurp_fn⟩ := B6410PointSurplus.checkT2Cert_sound c hchk ((W_F : ℚ) / (wY : ℚ)) hc_lo hc_hi Az hAz k
       hf1_sum hf2_sum hlc1_sum hlc2_sum hres_sum
     have hmpos : 0 < c.m := Nat.pos_of_ne_zero hm0
@@ -1046,18 +1058,18 @@ theorem t23_surplus_of_point {W_F : ℕ} (f_coord : KerDIdx wY W_F 2 → Fld)
 
 
 
-lemma card_le_of_biPoly_pow_deg2_bound {B D_ZF : ℕ} (hB : B ≤ 24) (hDZ : D_ZF ≤ 206) :
+lemma card_le_of_biPoly_pow_deg2_bound {B D_ZF : ℕ} (hB : B ≤ 24) (hDZ : D_ZF ≤ 208) :
     max (D_ZF : ℚ) (B6410ArkLib.arklibBoundPowQ 1 B D_ZF) ≤ (4000000000000 : ℚ) := by
   have hBQ : (B : ℚ) ≤ 24 := by exact_mod_cast hB
   have hB0 : (0 : ℚ) ≤ (B : ℚ) := Nat.cast_nonneg B
-  have hDZQ : (D_ZF : ℚ) ≤ 206 := by exact_mod_cast hDZ
+  have hDZQ : (D_ZF : ℚ) ≤ 208 := by exact_mod_cast hDZ
   have hDZ0 : (0 : ℚ) ≤ (D_ZF : ℚ) := Nat.cast_nonneg D_ZF
   apply max_le
   · linarith
   · unfold B6410ArkLib.arklibBoundPowQ
     have hsub0 : B - (2 * wY + 1) = 0 := by norm_num [wY]; omega
     rw [hsub0, Nat.cast_zero]
-    have hmul : (B : ℚ) * (D_ZF : ℚ) ≤ 24 * 206 :=
+    have hmul : (B : ℚ) * (D_ZF : ℚ) ≤ 24 * 208 :=
       mul_le_mul hBQ hDZQ hDZ0 (by norm_num)
     norm_num [N, wY, A]
     ring_nf at hmul ⊢
@@ -1065,8 +1077,8 @@ lemma card_le_of_biPoly_pow_deg2_bound {B D_ZF : ℕ} (hB : B ≤ 24) (hDZ : D_Z
 
 theorem deg2_factor_card_le
     (u₀ u₁ : Idx → Fld) {W_F D_ZF : ℕ}
-    (hWF_bound : W_F ≤ 20743897)
-    (hDZ_le : D_ZF ≤ 206)
+    (hWF_bound : W_F ≤ 20742777)
+    (hDZ_le : D_ZF ≤ 208)
     (f_coord : KerDIdx wY W_F 2 → Polynomial Fld)
     (sourceIrred : Irreducible (∑ e : KerDIdx wY W_F 2, cC (f_coord e) * kerDBasisPoly e.1))
     (sourceInvariant : contactDeriv (∑ e : KerDIdx wY W_F 2, cC (f_coord e) * kerDBasisPoly e.1)=0)
@@ -1081,11 +1093,11 @@ theorem deg2_factor_card_le
     (hcard : ∀ z ∈ S, A ≤ (Az z).card)
     (hmatch : ∀ z ∈ S, ∀ i, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z * u₁ i)
     (hbad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z)) :
-    (S.card : ℚ) ≤ 1500000000000000000 := by
+    (S.card : ℚ) ≤ 10000000000000000000 := by
   classical
   have hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ cMax := by
     apply (div_le_iff₀ (by decide : (0:ℚ)<wY)).mpr
-    have hw : (W_F : ℚ) ≤ 20743897 := by exact_mod_cast hWF_bound
+    have hw : (W_F : ℚ) ≤ 20742777 := by exact_mod_cast hWF_bound
     exact hw.trans (by norm_num [cMax, wY])
   let Fpoly : ContactPoly (Polynomial Fld) := ∑ e : KerDIdx wY W_F 2, cC (f_coord e) * kerDBasisPoly e.1
   have hFne : Fpoly ≠ 0 := fun h0 => hirr.ne_zero (by change liftCRat Fpoly = 0; rw [h0, map_zero])
@@ -1274,7 +1286,7 @@ theorem deg2_factor_card_le
           invariant:=sourceInvariant, irreducible:=sourceIrred, lifted:=hirr, k:=k,
           ord:=fun i => (hk_exact i).1,
           exactOrd:=fun i => exists_twCoeff_exactTwOrd (hLoc_ne i), lower:=hWF_lo }
-        have seed : B6402MixedDegree.mixed 1 Fpoly≤208 := by
+        have seed : B6402MixedDegree.mixed 1 Fpoly≤210 := by
           apply (B6402MixedDegree.at_most_input 1 Fpoly).trans
           rw [hFdeg,one_mul]
           exact Nat.add_le_add_right (hf_wYZ.trans hDZ_le) _
@@ -1292,20 +1304,19 @@ theorem deg2_factor_card_le
             (fun z hz => (Finset.mem_filter.mp hz).2.1)
             (fun z hz => hbad z (Finset.mem_filter.mp hz).1)
           exact counted.trans (by decide +kernel)
-        rcases recovery with ⟨rr,g,lo,hi,gl,gu,prof⟩ | ⟨rr,g,lo,hi,gl,gu,prof⟩ | ⟨rr,g,lo,hi,gl,gu,prof⟩ | ⟨rr,g,lo,hi,gl,gu,prof⟩ | ⟨rr,g,lo,hi,gl,gu,prof⟩
+        rcases recovery with ⟨rr,g,lo,hi,gl,gu,prof⟩ | ⟨rr,g,lo,hi,gl,gu,prof⟩ | ⟨rr,g,lo,hi,gl,gu,prof⟩ | ⟨rr,g,lo,hi,gl,gu,prof⟩
         · exact count B6410TiltedT3.cover0 rr g lo hi gl gu prof
         · exact count B6410TiltedT3.cover1 rr g lo hi gl gu prof
         · exact count B6410TiltedT3.cover2 rr g lo hi gl gu prof
         · exact count B6410TiltedT3.cover3 rr g lo hi gl gu prof
-        · exact count B6410TiltedT3.cover4 rr g lo hi gl gu prof
     · rw [Finset.not_nonempty_iff_eq_empty.mp hemp, Finset.card_empty, Nat.cast_zero]; positivity
   have hsplitQ : (S.card : ℚ) ≤ (S_clean.card : ℚ) + (S_f1.card : ℚ) + (S_f2.card : ℚ) +
       (S_d0.card : ℚ) + (S_dh.card : ℚ) + (S_R.card : ℚ) := by exact_mod_cast hS_split
-  have hd0Q : (S_d0.card : ℚ) ≤ 206 := by exact_mod_cast (hSd0_card.trans hDZ_le)
-  have hdhQ : (S_dh.card : ℚ) ≤ 206 := by exact_mod_cast (hSdh_card.trans hDZ_le)
-  have hRQ : (S_R.card : ℚ) ≤ 49 * 206 := by exact_mod_cast (hSR_card.trans (Nat.mul_le_mul_left 49 hDZ_le))
+  have hd0Q : (S_d0.card : ℚ) ≤ 208 := by exact_mod_cast (hSd0_card.trans hDZ_le)
+  have hdhQ : (S_dh.card : ℚ) ≤ 208 := by exact_mod_cast (hSdh_card.trans hDZ_le)
+  have hRQ : (S_R.card : ℚ) ≤ 49 * 208 := by exact_mod_cast (hSR_card.trans (Nat.mul_le_mul_left 49 hDZ_le))
   dsimp only [priceLimit] at hS_clean_card; norm_num at hS_clean_card
-  have hS_cleanQ : (S_clean.card : ℚ) ≤ 1499990000000000000 := by exact_mod_cast hS_clean_card
+  have hS_cleanQ : (S_clean.card : ℚ) ≤ 9999990000000000000 := by exact_mod_cast hS_clean_card
   linarith
 
 
@@ -1314,18 +1325,18 @@ theorem quadratic
     (u₀ u₁ : Idx → Fld) (F : ContactPoly (Polynomial Fld))
     (hirr : Irreducible F) (hD : contactDeriv F = 0)
     (hdeg : F.natDegree = 2) (hsep : F.coeff 1 ≠ 0)
-    (hweight : wdeg wY F ≤ 20743897) (hheight : wYZ 1 F ≤ 206)
+    (hweight : wdeg wY F ≤ 20742777) (hheight : wYZ 1 F ≤ 208)
     (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx)
     (hP : ∀ z ∈ S, (P z).natDegree ≤ wY ∧ A ≤ (Az z).card ∧ BadOn6407 u₀ u₁ (Az z))
     (hmatch : ∀ z ∈ S, ∀ i, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z * u₁ i)
     (onF : ∀ z ∈ S, evalContact (evalZContact F z) (P z) = 0) :
-    S.card ≤ 1500000000000000000 := by
+    S.card ≤ 10000000000000000000 := by
   let W := wdeg wY F
   obtain ⟨c, eq, _⟩ :=
     (mem_kerD_iff_exists_unique_coords (wY := wY) (W := W) (s := 2) (by decide) F).mp
       ⟨hD, hdeg.le, le_rfl⟩
-  have hW : W ≤ 20743897 := hweight
-  have count := deg2_factor_card_le (D_ZF := 206) u₀ u₁ hW le_rfl c (eq ▸ hirr) (eq ▸ hD)
+  have hW : W ≤ 20742777 := hweight
+  have count := deg2_factor_card_le (D_ZF := 208) u₀ u₁ hW le_rfl c (eq ▸ hirr) (eq ▸ hD)
     (eq ▸ B6401Main.irreducible_liftCRat_of_irred hirr (by omega)) (eq ▸ hdeg)
     (eq ▸ hsep) (by rw [← eq]) (eq ▸ hheight) S P Az
     (fun z hz => (hP z hz).1) (eq ▸ onF)

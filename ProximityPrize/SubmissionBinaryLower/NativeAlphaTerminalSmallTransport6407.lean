@@ -147,7 +147,7 @@ theorem native_terminal_small_place_row_6410
   exact pr.small_cost_6410 (terminalDerivativeCharge 3 J x) nativeCharge.2.2.2.1 hchg hcases
 
 noncomputable def terminalCombinedBonus6415 (D : KerD45Data) (x : L) : ℤ :=
-  0*alphaThreeCredit D x+29*terminalSiteCredit (fun i => D.k i=1) x+
+  (-24)*alphaThreeCredit D x+29*terminalSiteCredit (fun i => D.k i=1) x+
     29*terminalSiteCredit (fun i => D.k i=0) x
 
 private theorem site_combinedBonus6415 {D : KerD45Data} {z : L} {k : TerminalSiteKind}
@@ -181,7 +181,7 @@ private theorem sum_terminalCombinedBonus6415 (D : KerD45Data) (cap : ∀ i,D.k 
     (ho : terminalMarkedSites (fun i => D.k i=1)⊆s)
     (hz : terminalMarkedSites (fun i => D.k i=0)⊆s) :
     (∑ x∈s,terminalCombinedBonus6415 D x)=
-      0*(D.n3:ℤ)+29*(D.n1:ℤ)+29*(D.n0:ℤ) := by
+      (-24)*(D.n3:ℤ)+29*(D.n1:ℤ)+29*(D.n0:ℤ) := by
   unfold terminalCombinedBonus6415
   simp only [Finset.sum_add_distrib,←Finset.mul_sum]
   rw [sum_three_credit D cap _ ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz]
@@ -323,7 +323,7 @@ theorem native_terminal_small_power_excluded
     terminal_sum_degree _ places hy,terminal_sum_degree _ places hs,sumCombined] at totalCombined
   have combined : 12*spatialDegree (ext u)≤21*spatialDegree (ext v)+
       spatialDegree source+spatialDegree (ext source)-12*spatialDegree (ext S)+
-      (0*(D.n3:ℤ)+29*(D.n1:ℤ)+29*(D.n0:ℤ)) := by linarith only [rootMass,totalCombined]
+      ((-24)*(D.n3:ℤ)+29*(D.n1:ℤ)+29*(D.n0:ℤ)) := by linarith only [rootMass,totalCombined]
   have uN : u≠0 := inv_ne_zero (mul_ne_zero (native_shifted_quotient_nonzero s p0 q r q2 r2) data.det_ne)
   rw [spatialDegree_extend _ _ uN,spatialDegree_extend _ _ data.den_ne,
     spatialDegree_extend _ _ data.S_ne] at bnd
@@ -371,13 +371,13 @@ theorem native_terminal_small_power_excluded
     push_cast at hb
     change 12*(spatialDegree u:ℚ)≤21*(spatialDegree v:ℚ)+
       (spatialDegree source:ℚ)+(spatialDegree source:ℚ)-12*(spatialDegree S:ℚ)+
-      (0*(D.n3:ℚ)+29*(D.n1:ℚ)+29*(D.n0:ℚ)) at hb
+      ((-24)*(D.n3:ℚ)+29*(D.n1:ℚ)+29*(D.n0:ℚ)) at hb
     rw [U,V,YD,SD] at hb
     change 24*(1048576+terminalCoordinates A B r 13-terminalCoordinates A B r 11-
       terminalCoordinates A B r 10)≤21*(terminalCoordinates A B r 17+terminalCoordinates A B r 19)+
       4*(terminalCoordinates A B r 15-2*terminalCoordinates A B r 19)-
       24*(terminalCoordinates A B r 10+terminalCoordinates A B r 14-524288-
-        (terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2)+58*((D.n0:ℚ)+(D.n1:ℚ))
+        (terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2)+58*((D.n0:ℚ)+(D.n1:ℚ))-48*(D.n3:ℚ)
     linarith only [hb]
 
 

@@ -109,7 +109,7 @@ private theorem model_equation_cleared {u₀ u₁ : I→K} {q : ℕ}
 theorem capturing_equation_cleared {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q) (surplus : Surplus f) :
     ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤10680 ∧
-      E.card≤2097152*(106*q) ∧ (∀ j a,((Q.coeff j).coeff a).natDegree≤1000055120*q) ∧
+      E.card≤2097152*(106*q) ∧ (∀ j a,((Q.coeff j).coeff a).natDegree≤960055120*q) ∧
       weightedSupportDegree Q wY+2*80*(regular f).card≤weight f+520*(f.WF-(wY-1)) ∧
       (∀ i,resultantOrder (primaryDepth f i) (f.k i) 520≤
         lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*80 else 0)) ∧
@@ -118,7 +118,7 @@ theorem capturing_equation_cleared {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q
         (∀ i,i∈Az ↔ P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
         A≤Az.card → three f⊆Az → BCHKSSubstitutionVanish.triEval Q z P=0 := by
   let H := mixed q f.F
-  let T := 1000000000*q
+  let T := 960000000*q
   have ht : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
   obtain ⟨Q,E,n,d,loss,sc,wt,ordQ,cap⟩ := model_equation_cleared f 520 8600 T H (by decide) ht le_rfl surplus
   refine ⟨Q,E,n,d,loss.trans (Nat.mul_le_mul_left _ height),?_,wt,ordQ,cap⟩
@@ -156,19 +156,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 private def witnessNative (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,60,2884540302,250,1852,431280,663689207,2884583285,0,0⟩ else ⟨true,60,2884540302,250,1852,431280,663689207,5769166570,0,0⟩
+  if q=1 then ⟨true,65,3606765896,200,1707,431345,663584843,3606808892,0,0⟩ else ⟨true,65,3606765896,200,1707,431345,663584843,7213617784,0,0⟩
 
 private theorem price_native {q : ℕ} (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 3000 10680 11267740919 10904920 q (1000055120*q)
-      (950000000000000000*q) (witnessNative q)=true := by
+    Binary6407NativeCaps.allowance 3000 10680 11271213419 10904920 q (960055120*q)
+      (980000000000000000*q) (witnessNative q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 def witnessBand1b (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,94,4807567169,150,1187,431945,996775523,4807610152,0,0⟩ else ⟨true,94,4807567169,150,1187,431945,996775523,9615220304,0,0⟩
+  if q=1 then ⟨true,100,4809021195,150,1118,431934,1011944606,4809064191,0,0⟩ else ⟨true,100,4809021195,150,1118,431934,1011944606,9618128382,0,0⟩
 
 theorem price_band1b {q : ℕ} (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 3000 10680 11267740919 16639480 q (1000055120*q)
-      (999000000000000000*q) (witnessBand1b q)=true := by
+    Binary6407NativeCaps.allowance 3000 10680 11271213419 16899480 q (960055120*q)
+      (980000000000000000*q) (witnessBand1b q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem order_at (k r t l : ℕ) (hk : k≤3)
@@ -177,16 +177,16 @@ private theorem order_at (k r t l : ℕ) (hk : k≤3)
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
 private theorem cleaned_weight_aux (d r t wf wfCap wpCap cA : ℕ) (hc : 1≤cA)
-    (hi : wf≤wfCap) (ht : t≤19846)
+    (hi : wf≤wfCap) (ht : t≤21119)
     (wt : d+2*80*r≤2*(cA+80*r+1050*t)-1+520*wf)
-    (room : 2*(cA+1050*19846)-1+520*wfCap≤wpCap) : d≤wpCap := by
+    (room : 2*(cA+1050*21119)-1+520*wfCap≤wpCap) : d≤wpCap := by
   omega
 
 theorem cleaned_weight {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
     {WFcap WPcap : ℕ}
-    (hi : f.WF≤WFcap) (n3 : (three f).card≤19846)
+    (hi : f.WF≤WFcap) (n3 : (three f).card≤21119)
     (wt : weightedSupportDegree Q wY+2*80*(regular f).card≤weight f+520*(f.WF-(wY-1)))
-    (room : 2*(3000*A+1050*19846)-1+520*(WFcap-(wY-1))≤WPcap) :
+    (room : 2*(3000*A+1050*21119)-1+520*(WFcap-(wY-1))≤WPcap) :
     weightedSupportDegree Q wY≤WPcap :=
   cleaned_weight_aux (weightedSupportDegree Q wY) (regular f).card (three f).card
     (f.WF-(wY-1)) (WFcap-(wY-1)) WPcap (3000*A) (by norm_num [A])
@@ -242,16 +242,16 @@ theorem cleaned_deficit {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {Q
 retained-label family using P64 cleared line-order pricing. -/
 theorem payment_of_surplus_with_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (kcap : ∀ i,f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤19846)
+    (kcap : ∀ i,f.k i≤3) (hi : f.WF≤5543000) (n3 : (three f).card≤21119)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
-    (capBudget : ℕ) (room : 2097152*(106*q)+950000000000000000*q≤capBudget)
+    (capBudget : ℕ) (room : 2097152*(106*q)+980000000000000000*q≤capBudget)
     (surplus : Surplus f) : FamilyPayment u₀ u₁ q S P Az capBudget := by
   classical
   obtain ⟨Q,E,proper,qcap,exc,upper,wt,ordQ,cap⟩ := capturing_equation_cleared hq f height surplus
-  let cost := 950000000000000000*q
-  have qw : weightedSupportDegree Q wY≤11267740919 := cleaned_weight hi n3 wt (by norm_num [A, wY])
+  let cost := 980000000000000000*q
+  have qw : weightedSupportDegree Q wY≤11271213419 := cleaned_weight hi n3 wt (by norm_num [A, wY])
   have forced (z : K) (hz : z∈S) : three f⊆Az z := by
     obtain ⟨d⟩ := native z hz
     intro i hi'
@@ -279,7 +279,7 @@ theorem payment_of_surplus_with_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
     have hg : G_val f.WF f.k (Az z)≤(20971:ℕ) := by have := gap z hzS; omega
     exact cleaned_deficit kcap (forced z hzS) wt ordQ hg
   have ticket : SliceTicket u₀ u₁ q (S\E) P Az cost :=
-    SliceTicket.lineOrder Q 3000 10680 (1000055120*q) 11267740919 10904920 (witnessNative q)
+    SliceTicket.lineOrder Q 3000 10680 (960055120*q) 11271213419 10904920 (witnessNative q)
       (price_native hq) proper qcap upper qw roots deficit
   refine ⟨E,1,fun _ => S\E,fun _ => cost,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
   · intro z hz
@@ -291,16 +291,16 @@ theorem payment_of_surplus_with_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 �
 
 theorem wide_payment6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (kcap : ∀ i,f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤19846)
+    (kcap : ∀ i,f.k i≤3) (hi : f.WF≤5543000) (n3 : (three f).card≤21119)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<32000)
-    (capBudget : ℕ) (room : 2097152*(106*q)+999000000000000000*q≤capBudget)
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<32500)
+    (capBudget : ℕ) (room : 2097152*(106*q)+980000000000000000*q≤capBudget)
     (surplus : Surplus f) : FamilyPayment u₀ u₁ q S P Az capBudget := by
   classical
   obtain ⟨Q,E,proper,qcap,exc,upper,wt,ordQ,cap⟩ := capturing_equation_cleared hq f height surplus
-  let cost := 999000000000000000*q
-  have qw : weightedSupportDegree Q wY≤11267740919 := cleaned_weight hi n3 wt (by norm_num [A, wY])
+  let cost := 980000000000000000*q
+  have qw : weightedSupportDegree Q wY≤11271213419 := cleaned_weight hi n3 wt (by norm_num [A, wY])
   have forced (z : K) (hz : z∈S) : three f⊆Az z := by
     obtain ⟨d⟩ := native z hz
     intro i hi'
@@ -323,12 +323,12 @@ theorem wide_payment6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S\E) :
       (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(3000:ℤ)*((Az z).card-(A:ℤ))≤16639480 := by
+        2*(3000:ℤ)*((Az z).card-(A:ℤ))≤16899480 := by
     have hzS := (Finset.mem_sdiff.mp hz).1
-    have hg : G_val f.WF f.k (Az z)≤(31999:ℕ) := by have := gap z hzS; omega
+    have hg : G_val f.WF f.k (Az z)≤(32499:ℕ) := by have := gap z hzS; omega
     exact cleaned_deficit kcap (forced z hzS) wt ordQ hg
   have ticket : SliceTicket u₀ u₁ q (S\E) P Az cost :=
-    SliceTicket.lineOrder Q 3000 10680 (1000055120*q) 11267740919 16639480 (witnessBand1b q)
+    SliceTicket.lineOrder Q 3000 10680 (960055120*q) 11271213419 16899480 (witnessBand1b q)
       (price_band1b hq) proper qcap upper qw roots deficit
   refine ⟨E,1,fun _ => S\E,fun _ => cost,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
   · intro z hz
@@ -339,14 +339,14 @@ theorem wide_payment6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     exact (Nat.add_le_add_right exc _).trans room
 
 private theorem paid_room {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    2097152*(106*q)+950000000000000000*q≤
+    2097152*(106*q)+980000000000000000*q≤
       5000000000000000000*q-500000000*q-escapeReserve q-2000000000*q := by
   unfold escapeReserve
   omega
 
 theorem payment_with_denominator_reserve {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (kcap : ∀ i,f.k i≤3) (hi : f.WF≤5540540) (n3 : (three f).card≤19846)
+    (kcap : ∀ i,f.k i≤3) (hi : f.WF≤5543000) (n3 : (three f).card≤21119)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)

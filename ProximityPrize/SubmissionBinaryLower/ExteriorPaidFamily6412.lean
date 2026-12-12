@@ -23,29 +23,29 @@ attribute [local irreducible] NativeExteriorFactor641112 NativeExteriorSurplus64
 
 theorem payment_of_middle_zero_package6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (geom : B6407SmallGateOrdinary.Geometry f)
-    (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<20972)
     {z : K} (hz:z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42731)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119077)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤45446)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤126717)
     (marked : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
+    (unpaid6410 : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     : FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
   by_cases large : 1000000<S.card
-  · have agree (t : K) (ht : t∈S) : 1481707≤(Az t).card := by
+  · have agree (t : K) (ht : t∈S) : 1481627≤(Az t).card := by
       obtain ⟨rep⟩:=native t ht
       exact rep.fitSet ▸ rep.D.hAz_card
     obtain ⟨Q,E,qn,qd,loss,seed,weight,root,deficit⟩ :=
-      native_priced_exterior_certificate6412 hq f window geom deriv S P Az native gap hz d low s mid clean den red stable tangent alphabet marked unpaid large agree
-    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,558,9128684553,250,230,432902,6227181839,9128820581*q,0,0⟩
-    have checked : Binary6407NativeCaps.allowance 6000 33700 35658964429 106650650 q (700158000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
+      native_priced_exterior_certificate6412 hq f window geom S P Az native gap hz d low s mid clean den red stable tangent alphabet marked unpaid unpaid6410 large agree
+    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,676,9129691186,250,195,432857,7053373284,9129827229*q,0,0⟩
+    have checked : Binary6407NativeCaps.allowance 6000 33650 35663015199 120850250 q (620158000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
     have tk : SliceTicket u₀ u₁ q (S\E) P Az (4900000000000000000*q) :=
-      SliceTicket.lineOrder Q 6000 33700 (700158000*q) 35658964429 106650650
+      SliceTicket.lineOrder Q 6000 33650 (620158000*q) 35663015199 120850250
         (wit q) checked qn qd seed weight
         (fun z h => root z (Finset.mem_sdiff.mp h).1 (Finset.mem_sdiff.mp h).2)
         (fun z h => deficit z (Finset.mem_sdiff.mp h).1)

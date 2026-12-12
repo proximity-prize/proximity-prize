@@ -84,7 +84,7 @@ theorem total_failure {x : ℕ→ℚ} {wf n₀ n₁ n₃ exc : ℤ}
 theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f) :
-    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤59538 := by
+    B6407H16Total.nativeExceptional n.D+3*n.D.n3≤63358 := by
   have e : B6407H16Total.nativeExceptional n.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -104,8 +104,8 @@ theorem native_alphabet_charge {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ 
 theorem native_plane6410 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : GeometricRepresentative native)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416044) :
-    native.D.W_F + 1 - 5 * wY + 2 * (native.D.n0 + native.D.n1) < 416044 := by
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416455) :
+    native.D.W_F + 1 - 5 * wY + 2 * (native.D.n0 + native.D.n1) < 416455 := by
   have cap (i : I) : f.k i ≤ 3 := native.orders ▸ low.orderCap i
   have hs := B6407GateOrdinary.same_counts native cap
   rw [native.weight, hs.1, hs.2.1]
@@ -117,7 +117,7 @@ the single total-degree price. -/
 theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az) (low : GeometricRepresentative n)
     (window : ResidualWindow f) (geometry : B6407SmallGateOrdinary.Geometry f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416044)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 416455)
     (S : KerD45Syzygy n.D) (p0 : S.P0≠0)
     (square : rationalDerivative (nativeBetaCoefficient n.D)=0)
     (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
@@ -279,10 +279,10 @@ theorem native_nonzero_square_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Mod
       rw [x2,x3]
       have wf : 5242874≤D.W_F := by have h := D.hWF_lo; change 5242875≤D.W_F+1 at h; omega
       have g := native_plane6410 n low plane6410
-      change D.W_F+1-5242875+2*(D.n0+D.n1)<416044 at g
+      change D.W_F+1-5242875+2*(D.n0+D.n1)<416455 at g
       have ins : D.W_F+1-5242875=D.W_F-5242874 := by omega
       rw [ins] at g
-      have gQ : (↑(D.W_F-5242874:ℕ):ℚ)+2*((D.n0:ℚ)+D.n1)<416044 := by exact_mod_cast g
+      have gQ : (↑(D.W_F-5242874:ℕ):ℚ)+2*((D.n0:ℚ)+D.n1)<416455 := by exact_mod_cast g
       rw [Nat.cast_sub wf,Nat.cast_ofNat] at gQ
       linarith only [gQ]
     · unfold Predicate20

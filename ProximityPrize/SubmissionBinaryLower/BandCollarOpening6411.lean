@@ -27,12 +27,12 @@ theorem outside {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (Az : Fins
   have h0 : (Az.filter fun i => f.k i=0)=∅ := by ext i; simp [uniform]
   rw [weight,h0,h1,h2,h3] at gap
   norm_num [wY] at gap
-  change 1481707≤Az.card at many; omega
+  change 1481627≤Az.card at many; omega
 
 theorem geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
-    (lo : 5427001≤f.WF) (hi : f.WF≤5526049) (pair : count f.k 0+count f.k 1≤56472)
+    (lo : 5422501≤f.WF) (hi : f.WF≤5528233) (pair : count f.k 0+count f.k 1≤68478)
     (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281) :
-    Geometry f ∧ DerivativeGate f ∧ f.WF-5242874+2*(count f.k 0+count f.k 1)<416044 := by
+    Geometry f ∧ DerivativeGate f ∧ f.WF-5242874+2*(count f.k 0+count f.k 1)<370000 := by
   have cap (i : I) : f.k i≤3 :=
     BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
   have part := sum_by_k (Finset.univ : Finset I) f.k cap (fun _ => 1)
@@ -45,18 +45,18 @@ theorem geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   · unfold DerivativeGate; omega
 
 theorem paid_or_geometric_representative {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (lo : 5427001≤f.WF) (hi : f.WF≤5526049)
-    (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q) (charge : B6407LabelAlphabet.charge f<59539)
-    (pair : count f.k 0+count f.k 1≤56472)
+    (f : Model u₀ u₁ q) (lo : 5422501≤f.WF) (hi : f.WF≤5528233)
+    (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q) (charge : B6407LabelAlphabet.charge f<63359)
+    (pair : count f.k 0+count f.k 1≤68478)
     (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (fit : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤31999) :
-    FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) ∨
+    (gap : ∀ z∈S,20972≤G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z)≤32499) :
+    FamilyPayment u₀ u₁ q S P Az (209600000000000000*q) ∨
       (ResidualWindow f ∧ Geometry f ∧ DerivativeGate f ∧
-       f.WF-5242874+2*(count f.k 0+count f.k 1)<416044 ∧
+       f.WF-5242874+2*(count f.k 0+count f.k 1)<370000 ∧
        (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) ∧
        ∃ z, z∈S ∧ Nonempty (NativeAt f z (P z) (Az z)) ∧ (Az z).card<1483000) := by
   classical

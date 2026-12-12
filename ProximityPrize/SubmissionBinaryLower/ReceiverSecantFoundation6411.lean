@@ -17,24 +17,24 @@ private theorem fourth_add (a b:K) : (a+b)^4 = a^4+b^4 := by
   rw [show (4:ℕ)=2*2 by decide, pow_mul, add_pow_char _ _ 2, add_pow_char _ _ 2,
     ← pow_mul, ← pow_mul]
 
-private theorem term_bound (l:K) (c a b : K[X]) (hc:c.natDegree≤4491966)
-    (ha:a.natDegree≤297666) (hb:b.natDegree≤297666) : (C l*c*a*b).natDegree≤5087298 := by
+private theorem term_bound (l:K) (c a b : K[X]) (hc:c.natDegree≤4494426)
+    (ha:a.natDegree≤300126) (hb:b.natDegree≤300126) : (C l*c*a*b).natDegree≤5094678 := by
   have t := natDegree_mul_le (p:=C l*c*a) (q:=b)
   have u := natDegree_mul_le (p:=C l*c) (q:=a)
   have v := natDegree_C_mul_le l c
   omega
 
 private theorem determinant_zero (A B C₀ a b c : K[X]) (l m n : K)
-    (degA : A.natDegree≤4491966) (degB : B.natDegree≤4491966) (degC : C₀.natDegree≤4491966)
-    (dega:a.natDegree≤297666) (degb:b.natDegree≤297666) (degc:c.natDegree≤297666)
-    (T : Finset I) (many:5087298<3*T.card)
+    (degA : A.natDegree≤4494426) (degB : B.natDegree≤4494426) (degC : C₀.natDegree≤4494426)
+    (dega:a.natDegree≤300126) (degb:b.natDegree≤300126) (degc:c.natDegree≤300126)
+    (T : Finset I) (many:5094678<3*T.card)
     (atSite:∀ i∈T, ∃ y₀ y₁ y₂:K,
       (X-C (BinaryIRSProfile.domain i))^3 ∣ A+a*C y₀ ∧
       (X-C (BinaryIRSProfile.domain i))^3 ∣ B+b*C y₁ ∧
       (X-C (BinaryIRSProfile.domain i))^3 ∣ C₀+c*C y₂ ∧ l*y₀+m*y₁+n*y₂=0) :
     C l*A*b*c+C m*B*c*a+C n*C₀*a*b=0 := by
   let Q := C l*A*b*c+C m*B*c*a+C n*C₀*a*b
-  have deg : Q.natDegree≤5087298 :=
+  have deg : Q.natDegree≤5094678 :=
     (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans
       (max_le (term_bound l A b c degA degb degc) (term_bound m B c a degB degc dega)))
         (term_bound n C₀ a b degC dega degb))
@@ -55,8 +55,8 @@ private theorem determinant_zero (A B C₀ a b c : K[X]) (l m n : K)
   have exactCount : T.card*3 ≤ Q.natDegree := by simpa using h
   omega
 
-private theorem source_degrees (D : KerD45Data) (hi : D.W_F≤5540540) :
-    (D.gj 0).natDegree≤4491966 ∧ (D.gj 2).natDegree≤297666 := by
+private theorem source_degrees (D : KerD45Data) (hi : D.W_F≤5543000) :
+    (D.gj 0).natDegree≤4494426 ∧ (D.gj 2).natDegree≤300126 := by
   have c:=D.natDegree_gj_le 0
   have a:=D.natDegree_gj_le 2
   change (D.gj 0).natDegree≤D.W_F+1-1048575 at c
@@ -101,12 +101,12 @@ theorem zero_middle_seed_secant6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u�
   change 7*d₀.D.W_F+2097152+8<8*(d₀.D.n2+d₀.D.n3)+23*1048575 at gate
   have lo := d₀.D.hWF_lo
   change 5242875≤d₀.D.W_F+1 at lo
-  have many : 5087298<3*T.card := by omega
+  have many : 5094678<3*T.card := by omega
   have hz := d₀.generic_middle_zero clean mid
   have m₁ : d₁.D.gj 1=0 := by rw [d₁.middle_specialization,hz,Polynomial.map_zero]
   have m₂ : d₂.D.gj 1=0 := by rw [d₂.middle_specialization,hz,Polynomial.map_zero]
   have b₀ := source_degrees d₀.D low.degreeHi
-  have cap : f.WF≤5540540 := d₀.weight ▸ low.degreeHi
+  have cap : f.WF≤5543000 := d₀.weight ▸ low.degreeHi
   have b₁ := source_degrees d₁.D (d₁.weight.trans_le cap)
   have b₂ := source_degrees d₂.D (d₂.weight.trans_le cap)
   apply determinant_zero _ _ _ _ _ _ _ _ _ b₀.1 b₁.1 b₂.1 b₀.2 b₁.2 b₂.2 T many

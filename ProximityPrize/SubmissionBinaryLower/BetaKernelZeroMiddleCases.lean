@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleProfile
 import ProximityPrize.SubmissionBinaryLower.MarkedThird6412
+import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleProfile
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle
 open Polynomial B6401Params B6402HardFactor B6407IntFarkas
@@ -11,10 +11,18 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 4000000
 
 def PriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
-  ((-23913956653256455561652 : ℚ) + 4330922814895838 * wf + 11926129281111996 * n0 + 5962028001004356 * n1 - 3794857713416986 * n3 + 4708424560 * E ≤ 0) ∨
-  ((-23913924207472592325738 : ℚ) + 4330922377470696 * wf + 11926132470788754 * n0 + 5962031793057234 * n1 - 3794681763687052 * n3 + 9102643680 * E ≤ 0) ∨
-  ((-47827913282598910807270 : ℚ) + 8661845625460734 * wf + 23852258550297830 * n0 + 11924055996046670 * n1 - 7589715423039108 * n3 + 9416849120 * E ≤ 0) ∨
-  ((-47827848391031184335442 : ℚ) + 8661844750610450 * wf + 23852264929651346 * n0 + 11924063580152426 * n1 - 7589363523579240 * n3 + 18205287360 * E ≤ 0)
+  ((-22962317505806677801652 : ℚ) + 4157685134895838 * wf + 11449082801111996 * n0 + 5723546321004356 * n1 - 3643063153416986 * n3 + 4708424560 * E ≤ 0) ∨
+  ((-22962285269986882725738 : ℚ) + 4157684697470696 * wf + 11449085990788754 * n0 + 5723550113057234 * n1 - 3642887203687052 * n3 + 9102643680 * E ≤ 0) ∨
+  ((-45924634987694229367270 : ℚ) + 8315370265460734 * wf + 22898165590297830 * n0 + 11447092636046670 * n1 - 7286126303039108 * n3 + 9416849120 * E ≤ 0) ∨
+  ((-45924570516054639215442 : ℚ) + 8315369390610450 * wf + 22898171969651346 * n0 + 11447100220152426 * n1 - 7285774403579240 * n3 + 18205287360 * E ≤ 0)
+
+def ExtPriceFailure (wf n0 n1 n3 E : ℚ) : Prop :=
+  ((142450933 : ℚ) - 510 * (n0 + n1 + E) + 9998 * n3 < 0) ∨
+  ((147693808 : ℚ) - wf - 510 * (n0 + n1 + E) + 9998 * n3 < 0) ∨
+  ((-901347789980303394609150 : ℚ) + 163269549431531796 * wf + 443491407052954952 * n0 + 221737859130140030 * n1 - 174574186776336824 * n3 + 438977230000 * E ≤ 0) ∨
+  ((-901340248595122969956670 : ℚ) + 163269534440117855 * wf + 443492059025959010 * n0 + 221738531464441290 * n1 - 174543341989955052 * n3 + 1131671347600 * E ≤ 0) ∨
+  ((-1802695579141190459819236 : ℚ) + 326539098714633751 * wf + 886982813702730562 * n0 + 443475718058697720 * n1 - 349148373393968102 * n3 + 877954460000 * E ≤ 0) ∨
+  ((-1802680496370829610514276 : ℚ) + 326539068731805869 * wf + 886984117648738678 * n0 + 443477062727300240 * n1 - 349086683821204558 * n3 + 2263342695200 * E ≤ 0)
 
 private lemma phys_whi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
@@ -28,8 +36,8 @@ private lemma phys_whi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
 private lemma phys_dhi {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (1048575 : ℚ) * w.point 20 ≤ 5540540 := by
-  have h1 : (d.D.W_F : ℚ) ≤ 5540540 := by exact_mod_cast low.degreeHi
+    (1048575 : ℚ) * w.point 20 ≤ 5543000 := by
+  have h1 : (d.D.W_F : ℚ) ≤ 5543000 := by exact_mod_cast low.degreeHi
   have hw := w.weight
   simp only [show wY = 1048575 from rfl, Nat.cast_ofNat] at hw
   linarith only [h1, hw]
@@ -63,8 +71,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 59538 := by
-  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 59538 := by exact_mod_cast native_charge d window low
+    (exceptional d.D : ℚ) + 6291456 * w.point 3 ≤ 63358 := by
+  have h : (exceptional d.D : ℚ) + 3 * (d.D.n3 : ℚ) ≤ 63358 := by exact_mod_cast native_charge d window low
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -72,8 +80,8 @@ private lemma phys_chg {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ s
 private lemma phys_n3 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {P : K[X]} {Az : Finset I} {d : NativeAt f z P Az} (low : LowRepresentative d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s) :
-    (2097152 : ℚ) * w.point 3 ≤ 19846 := by
-  have h : (d.D.n3 : ℚ) ≤ 19846 := by exact_mod_cast low.n3Cap
+    (2097152 : ℚ) * w.point 3 ≤ 21119 := by
+  have h : (d.D.n3 : ℚ) ≤ 21119 := by exact_mod_cast low.n3Cap
   have hn := w.n3
   simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at hn
   linarith only [h, hn]
@@ -1544,15 +1552,15 @@ private theorem branch19 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   · linarith only [hfail, hw, hn0, hn1, hn3, r_19_2 w.point ub eq, r_19_3 w.point ub eq, r_19_4 w.point ub eq, r_19_5 w.point ub eq, r_19_1 w.point ub eq, r_19_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
   · linarith only [hfail, hw, hn0, hn1, hn3, r_19_2 w.point ub eq, r_19_3 w.point ub eq, r_19_4 w.point ub eq, r_19_5 w.point ub eq, r_19_1 w.point ub eq, r_19_0 w.point ub eq, phys_whi low w, w.nonnegative 0, w.nonnegative 3, w.nonnegative 4, w.nonnegative 14, w.nonnegative 15, w.nonnegative 16]
 
-private def v21_r0_1 : SparseRow := ⟨[(1, -8388608), (6, 8388608)],0,8388608⟩
-private theorem m21_r0_1 : v21_r0_1 ∈ (rows true true 3).1.toList :=
-  List.getElem_mem (l := (rows true true 3).1.toList) (n := 1) (by decide)
+private def v21_r0_0 : SparseRow := ⟨[(0, -8388608), (5, 8388608)],0,8388608⟩
+private theorem m21_r0_0 : v21_r0_0 ∈ (rows true true 3).1.toList :=
+  List.getElem_mem (l := (rows true true 3).1.toList) (n := 0) (by decide)
 private def v21_r0_14 : SparseRow := ⟨[(11, 67108864), (17, 8388608), (10, -8388608), (20, -33554432)],-83885960,8388608⟩
 private theorem m21_r0_14 : v21_r0_14 ∈ (rows true true 3).1.toList :=
   List.getElem_mem (l := (rows true true 3).1.toList) (n := 14) (by decide)
-private def v21_r0_24 : SparseRow := ⟨[(1, 8388608), (2, 50331648), (3, 100663296), (4, 50331648), (11, -25165824), (17, -8388608)],120,8388608⟩
-private theorem m21_r0_24 : v21_r0_24 ∈ (rows true true 3).1.toList :=
-  List.getElem_mem (l := (rows true true 3).1.toList) (n := 24) (by decide)
+private def v21_r0_13 : SparseRow := ⟨[(1, 8388608), (2, 25165824), (3, 25165824), (14, -8388608), (15, -25165824), (17, -8388608)],120,8388608⟩
+private theorem m21_r0_13 : v21_r0_13 ∈ (rows true true 3).1.toList :=
+  List.getElem_mem (l := (rows true true 3).1.toList) (n := 13) (by decide)
 private def v21_r0_29 : SparseRow := ⟨[(0, -50331648), (1, -33554432), (14, -16777216), (15, -50331648), (9, -41943040), (11, -16777216)],-25165704,8388608⟩
 private theorem m21_r0_29 : v21_r0_29 ∈ (rows true true 3).1.toList :=
   List.getElem_mem (l := (rows true true 3).1.toList) (n := 29) (by decide)
@@ -1577,8 +1585,8 @@ structure MarkedMiddleInputs {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ 
   seedCase : seed=1 ∨ seed=2
   geometry : B6407SmallGateOrdinary.Geometry f
   middle : d.D.gj 1=0
-  tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42731
-  alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119077
+  tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤45446
+  alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤126717
   unpaid : ¬B6412ThirdMarked.Long.AffinePassFor f (tax d.D) true
 
 private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁ seed}
@@ -1607,6 +1615,13 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   change 3*(tax d.D:ℤ) ≤ _ at tx
   have tax1 := (Int.cast_le (R:=ℚ)).mpr tx
   push_cast at tax1
+  have tx2 := (native_three_tax d low mi.geometry mi.middle).1
+  rw [gap_native] at tx2
+  push_cast at tx2
+  change 3*(tax d.D:ℤ) ≤ _ at tx2
+  have tax2 := (Int.cast_le (R:=ℚ)).mpr tx2
+  push_cast at tax2
+  change 3*(tax d.D:ℚ) ≤ (↑(d.D.gj 2).natDegree:ℚ) + 2 * ((d.D.n0:ℚ) + d.D.n3 + ((d.D.W_F:ℚ) - 1048574 - (d.D.a1 + 3*(d.D.a2:ℚ) + 5*(d.D.a3:ℚ)) + d.D.a0 - d.D.a0) + finiteOnes d.D) at tax2
   have hld := d.D.natDegree_gj_le 2
   change (d.D.gj 2).natDegree≤d.D.W_F+1-5242875 at hld
   have hlo := d.D.hWF_lo
@@ -1618,8 +1633,8 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
       push_cast at c
       linarith only [c]
     exact bound hlo hld
-  have tbound {a b c : ℕ} (hcb : c≤b) (h : 6*a+3*(b-c)≤42731) :
-      6*(a:ℚ)+3*((b:ℚ)-c)≤42731 := by
+  have tbound {a b c : ℕ} (hcb : c≤b) (h : 6*a+3*(b-c)≤45446) :
+      6*(a:ℚ)+3*((b:ℚ)-c)≤45446 := by
     have e := (Nat.cast_le (α:=ℚ)).mpr h
     push_cast [Nat.cast_sub hcb] at e
     exact e
@@ -1629,12 +1644,12 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   have ez : (0:ℚ)≤exceptional d.D := Nat.cast_nonneg _
   have gap := phys_gap low w
   have shl := phys_shl low w
-  have r0_1 := ub _ m21_r0_1
-  norm_num [v21_r0_1,RowSatLe,evalRow,BASE_DEN,N] at r0_1
+  have r0_0 := ub _ m21_r0_0
+  norm_num [v21_r0_0,RowSatLe,evalRow,BASE_DEN,N] at r0_0
   have r0_14 := ub _ m21_r0_14
   norm_num [v21_r0_14,RowSatLe,evalRow,BASE_DEN,N] at r0_14
-  have r0_24 := ub _ m21_r0_24
-  norm_num [v21_r0_24,RowSatLe,evalRow,BASE_DEN,N] at r0_24
+  have r0_13 := ub _ m21_r0_13
+  norm_num [v21_r0_13,RowSatLe,evalRow,BASE_DEN,N] at r0_13
   have r0_29 := ub _ m21_r0_29
   norm_num [v21_r0_29,RowSatLe,evalRow,BASE_DEN,N] at r0_29
   have r0_3 := ub _ m21_r0_3
@@ -1653,7 +1668,7 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
   have n3 := w.nonnegative 3
   have n4 := w.nonnegative 4
   have n5 := w.nonnegative 5
-  simp only [w.n0,w.n1,w.n2,w.n3,w.nt,w.a0,w.a1,w.a2,w.a3,w.leading,w.weight,show N=2097152 from rfl,show wY=1048575 from rfl,Nat.cast_ofNat] at r0_1 r0_14 r0_24 r0_29 r0_3 r0_30 r0_6 r1_0 r1_1 n0 n14 n16 n3 n4 n5 gap shl
+  simp only [w.n0,w.n1,w.n2,w.n3,w.nt,w.a0,w.a1,w.a2,w.a3,w.leading,w.weight,show N=2097152 from rfl,show wY=1048575 from rfl,Nat.cast_ofNat] at r0_0 r0_14 r0_13 r0_29 r0_3 r0_30 r0_6 r1_0 r1_1 n0 n14 n16 n3 n4 n5 gap shl
   rcases marked with h | h | h | h | h
   · unfold B6412ThirdMarked.Long.affineWeight at h
     have hh := Int.add_one_le_iff.mpr h
@@ -1669,7 +1684,7 @@ private theorem branch21 {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ u₁
     have cm := B6412ThirdMarked.Long.conservative_of_encodedCorner seed mi.seedCase _ (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) h
     have cq := (Int.cast_le (R:=ℚ)).mpr cm
     push_cast at cq
-    rcases fail with hf|hf|hf|hf <;> linarith only [hf,cq,ez, lead, gap, n0, n14, n16, n3, n4, n5, r0_1, r0_14, r0_24, r0_29, r0_30, r1_0, r1_1, tax1]
+    rcases fail with hf|hf|hf|hf <;> linarith only [hf,cq,ez, lead, gap, n0, n14, n16, n3, n4, n5, r0_0, r0_14, r0_13, r0_29, r0_30, r1_0, r1_1, r0_3, shl, tax1, tax2, al]
 
 private def p_22_0 : SparseRow := ⟨[(2, 8388608), (3, 25165824), (4, 16777216), (14, 8388608), (15, 8388608), (16, 8388608), (11, -8388608)], 0, 8388608⟩
 private theorem c_22_0 : checkPick (rows true true 4) p_22_0 (1, 1) = true := by decide +kernel
@@ -1812,7 +1827,8 @@ theorem remaining_of_failure {u₀ u₁ : I → K} {seed : ℕ} {f : Model u₀ 
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d) (mi : MarkedMiddleInputs d)
     {s : KerD45Syzygy d.D} (w : Witness d.D s)
-    (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : Remaining w := by
+    (fail : PriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
+    (extFail : ExtPriceFailure d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D)) : Remaining w := by
   have branches : w.bCase = 0 ∨ w.bCase = 1 ∨ w.bCase = 2 ∨ w.bCase = 3 ∨ w.bCase = 4 ∨ w.bCase = 5 := by
     generalize w.bCase = c
     fin_cases c <;> decide
