@@ -32,7 +32,7 @@ private theorem card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
 theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (height : mixed q f.F≤40*q)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5533652) (n3 : (three f).card ≤ 23717)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5535838) (n3 : (three f).card ≤ 25000)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S, 20972 ≤ G_val f.WF f.k (Az z) ∧ G_val f.WF f.k (Az z) < 35000)
@@ -45,7 +45,7 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
   have wf : wY-1 ≤ f.WF := (by decide : wY-1 ≤ 5242874).trans window.lower
   obtain ⟨Q,E,qn,qd,loss,zcap,weight,order,root⟩ := model_capture f den red
     slopeCap ordinateCap (auxSeed q) H (by decide) hT (by decide) le_rfl wf surplus
-  have hexc : (excTwo f).card ≤ 71152 := by
+  have hexc : (excTwo f).card ≤ 75001 := by
     have hc := window.charge
     unfold B6407LabelAlphabet.charge at hc
     rw [excTwo_eq_exceptions]; omega
@@ -61,7 +61,7 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
       exact d.D.hFvan
     have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
       rw [B6407HybridP64.eval_linePow,←d.fitSet,d.fullFits,d.message,d.received]
-    have many : 1481466 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
+    have many : 1481386 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
     exact root z he (P z) (Az z) pd onF fit (fit_load (marks:=marks) d many cap hi (gap z hz).1)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-

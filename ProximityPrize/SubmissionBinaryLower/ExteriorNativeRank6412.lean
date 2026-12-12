@@ -5,7 +5,7 @@ set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6407ZeroMiddleHybrid
+open B6407ZeroMiddleHybrid B6419ExteriorBreaker
 open B6401Params (wY)
 open B6402HardFactor B6402PrimarySystem B6402MixedDegree B6407NativeLabelAssembly B6407NativePlace
 open B6407GateOrdinary (count same_counts)
@@ -84,9 +84,9 @@ private theorem counts_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁
   exact profile_count_ext (classCount f) (nativeProfile d tau) eq0 eq1 eq2 eq3 eq4 eq5
 
 private theorem cast_cap (b m boost n : ℕ)
-    (nz : 1≤2*(b*1481466+m+boost*n)) :
-    ((2*(b*1481466+m+boost*n)-1:ℕ):ℤ)=
-      2*((b:ℤ)*1481466+m+(boost:ℤ)*n)-1 := by
+    (nz : 1≤2*(b*1481386+m+boost*n)) :
+    ((2*(b*1481386+m+boost*n)-1:ℕ):ℤ)=
+      2*((b:ℤ)*1481386+m+(boost:ℤ)*n)-1 := by
   rw [Nat.cast_sub nz]
   push_cast
   rfl
@@ -124,8 +124,8 @@ private theorem class_missed {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model
     (∑ i,missed p f i)=∑ c,classCount f c*classMiss p c :=
   (reclassify_missed p f cap).trans (sum_class_nat f (classMiss p))
 
-private theorem spatialCap12_cast_positive (b m boost n : ℕ) (hb : 1≤b*1481466) :
-    ((2*(b*1481466+m+boost*n)-1:ℕ):ℤ)=2*((b:ℤ)*1481466+m+(boost:ℤ)*n)-1 := by
+private theorem spatialCap12_cast_positive (b m boost n : ℕ) (hb : 1≤b*1481386) :
+    ((2*(b*1481386+m+boost*n)-1:ℕ):ℤ)=2*((b:ℤ)*1481386+m+(boost:ℤ)*n)-1 := by
   apply cast_cap
   omega
 
@@ -143,15 +143,15 @@ private theorem width_native (tag : Bool) {u₀ u₁ : I→K} {q : ℕ} (f : Mod
   let p := selectedPlan12 tag
   let m := ∑ i,missed p f i
   let n := (three f).card
-  have base : 1≤p.base*1481466 := by cases tag <;> decide
+  have base : 1≤p.base*1481386 := by cases tag <;> decide
   have castMiss : (m:ℤ)=∑ c,(classCount f c:ℤ)*classMiss p c :=
     (congrArg Int.ofNat (class_missed p f cap)).trans (cast_sum_six (classCount f) (classMiss p))
   have th' : (n:ℤ)=(classCount f 5:ℤ) := congrArg Int.ofNat (three_count f cap)
-  let form (v cnt : ℤ) := 2*((p.base:ℤ)*1481466+v+((p.b:ℤ)+p.boost)*cnt)-1
+  let form (v cnt : ℤ) := 2*((p.base:ℤ)*1481386+v+((p.b:ℤ)+p.boost)*cnt)-1
   calc
     (spatialCap12 p f:ℤ)=form m n := by
       have h := spatialCap12_cast_positive p.base m (p.b+p.boost) n base
-      exact h.trans (congrArg (fun l : ℤ => 2*((p.base:ℤ)*1481466+m+l*n)-1)
+      exact h.trans (congrArg (fun l : ℤ => 2*((p.base:ℤ)*1481386+m+l*n)-1)
         (Nat.cast_add p.b p.boost))
     _ = planWidth12 tag (fun c => classCount f c) := congrArg₂ form castMiss th'
 
@@ -160,21 +160,21 @@ private theorem nat_rooms (tag : Bool) (W WF tau : ℕ)
     (cr : 1048575*((selectedPlan12 tag).J+(selectedPlan12 tag).s-5:ℤ)+tau*((selectedPlan12 tag).s-1:ℤ)≤(W:ℤ)-WF) :
     WF≤W ∧ 1048575*((selectedPlan12 tag).J+(selectedPlan12 tag).s)+tau*(selectedPlan12 tag).s≤W ∧
       1048575*((selectedPlan12 tag).J-4+((selectedPlan12 tag).s-1))+tau*((selectedPlan12 tag).s-1)≤W-WF := by
-  cases tag <;> norm_num [selectedPlan12,plan6412,plan6412] at sr cr ⊢ <;> omega
+  cases tag <;> norm_num [selectedPlan12,plan6412] at sr cr ⊢ <;> omega
 
 private theorem seed_rooms (tag : Bool) (q H h : ℕ) (hq : q=1 ∨ q=2)
     (hi : H≤40*q) (bound : h+5*q≤H) :
     let p := selectedPlan12 tag
     H≤q*p.seed ∧ q*(p.J+p.s)+h*p.s≤q*p.seed+1 ∧
       q*(p.J-4+(p.s-1))+h*(p.s-1)≤q*p.seed-H+1 := by
-  rcases hq with rfl|rfl <;> cases tag <;> norm_num [selectedPlan12,plan6412,plan6412] at * <;> omega
+  rcases hq with rfl|rfl <;> cases tag <;> norm_num [selectedPlan12,plan6412] at * <;> omega
 
 private theorem local_seed_rooms (tag : Bool) (q H m k : ℕ) (hq : q=1 ∨ q=2)
     (hi : H≤40*q) (mv : m≤12000) :
     let p := selectedPlan12 tag
     q*(p.s+2*m)≤q*p.seed+1 ∧ q*(p.s-1+2*(m-k))≤q*p.seed-H+1 := by
   have mm := Nat.sub_le m k
-  rcases hq with rfl|rfl <;> cases tag <;> norm_num [selectedPlan12,plan6412,plan6412] at * <;> omega
+  rcases hq with rfl|rfl <;> cases tag <;> norm_num [selectedPlan12,plan6412] at * <;> omega
 
 private theorem primary_bound (tag : Bool) {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) :
     primary (selectedPlan12 tag) f i≤12000 := by
@@ -190,18 +190,18 @@ private theorem source_eq (tag : Bool) (q h W tau : ℕ) :
     rectangleDimension 1048575 W p.s q (q*p.seed) p.J tau h 1=
       momentFormula (sourceMoments12 tag) W ((q:ℤ)*p.seed) q h tau 1 := by
   cases tag
-  · change rectangleDimension 1048575 W 3700 q (q*640000000) 16980 tau h 1 =
-      momentFormula (sourceMoments12 false) W ((q:ℤ)*640000000) q h tau 1
-    have ht : ((q*640000000:ℕ):ℤ)=(q:ℤ)*640000000 := by push_cast <;> rfl
+  · change rectangleDimension 1048575 W 3200 q (q*530000000) 18100 tau h 1 =
+      momentFormula (sourceMoments12 false) W ((q:ℤ)*530000000) q h tau 1
+    have ht : ((q*530000000:ℕ):ℤ)=(q:ℤ)*530000000 := by push_cast <;> rfl
     rw [←ht]
-    exact (rectangle_direct 1048575 W 3700 q (q*640000000) 16980 tau h 1 (by decide) (by decide)).trans
-      (congrArg (fun a => momentFormula a W (q*640000000:ℕ) q h tau 1) source6412)
-  · change rectangleDimension 1048575 W 3700 q (q*640000000) 16980 tau h 1 =
-      momentFormula (sourceMoments12 true) W ((q:ℤ)*640000000) q h tau 1
-    have ht : ((q*640000000:ℕ):ℤ)=(q:ℤ)*640000000 := by push_cast <;> rfl
+    exact (rectangle_direct 1048575 W 3200 q (q*530000000) 18100 tau h 1 (by decide) (by decide)).trans
+      (congrArg (fun a => momentFormula a W (q*530000000:ℕ) q h tau 1) source6412)
+  · change rectangleDimension 1048575 W 3200 q (q*530000000) 18100 tau h 1 =
+      momentFormula (sourceMoments12 true) W ((q:ℤ)*530000000) q h tau 1
+    have ht : ((q*530000000:ℕ):ℤ)=(q:ℤ)*530000000 := by push_cast <;> rfl
     rw [←ht]
-    exact (rectangle_direct 1048575 W 3700 q (q*640000000) 16980 tau h 1 (by decide) (by decide)).trans
-      (congrArg (fun a => momentFormula a W (q*640000000:ℕ) q h tau 1) source6412)
+    exact (rectangle_direct 1048575 W 3200 q (q*530000000) 18100 tau h 1 (by decide) (by decide)).trans
+      (congrArg (fun a => momentFormula a W (q*530000000:ℕ) q h tau 1) source6412)
 
 private theorem cofactor_eq (tag : Bool) (q H h W WF tau : ℕ)
     (hWF : WF≤W) (hH : H≤q*(selectedPlan12 tag).seed) :
@@ -209,20 +209,20 @@ private theorem cofactor_eq (tag : Bool) (q H h W WF tau : ℕ)
     rectangleDimension 1048575 (W-WF) (p.s-1) q (q*p.seed-H) (p.J-4) tau h 2=
       momentFormula (cofactorMoments12 tag) ((W:ℤ)-WF) ((q:ℤ)*p.seed-H) q h tau 2 := by
   cases tag
-  · change H≤q*640000000 at hH
-    change rectangleDimension 1048575 (W-WF) 3699 q (q*640000000-H) 16976 tau h 2 =
-      momentFormula (cofactorMoments12 false) ((W:ℤ)-WF) ((q:ℤ)*640000000-H) q h tau 2
-    have ht : (((q*640000000-H:ℕ):ℤ))=(q:ℤ)*640000000-H := by rw [Nat.cast_sub hH]; push_cast <;> rfl
+  · change H≤q*530000000 at hH
+    change rectangleDimension 1048575 (W-WF) 3199 q (q*530000000-H) 18096 tau h 2 =
+      momentFormula (cofactorMoments12 false) ((W:ℤ)-WF) ((q:ℤ)*530000000-H) q h tau 2
+    have ht : (((q*530000000-H:ℕ):ℤ))=(q:ℤ)*530000000-H := by rw [Nat.cast_sub hH]; push_cast <;> rfl
     rw [←Nat.cast_sub hWF,←ht]
-    exact (rectangle_direct 1048575 (W-WF) 3699 q (q*640000000-H) 16976 tau h 2 (by decide) (by decide)).trans
-      (congrArg (fun a => momentFormula a (W-WF:ℕ) (q*640000000-H:ℕ) q h tau 2) cofactor6412)
-  · change H≤q*640000000 at hH
-    change rectangleDimension 1048575 (W-WF) 3699 q (q*640000000-H) 16976 tau h 2 =
-      momentFormula (cofactorMoments12 true) ((W:ℤ)-WF) ((q:ℤ)*640000000-H) q h tau 2
-    have ht : (((q*640000000-H:ℕ):ℤ))=(q:ℤ)*640000000-H := by rw [Nat.cast_sub hH]; push_cast <;> rfl
+    exact (rectangle_direct 1048575 (W-WF) 3199 q (q*530000000-H) 18096 tau h 2 (by decide) (by decide)).trans
+      (congrArg (fun a => momentFormula a (W-WF:ℕ) (q*530000000-H:ℕ) q h tau 2) cofactor6412)
+  · change H≤q*530000000 at hH
+    change rectangleDimension 1048575 (W-WF) 3199 q (q*530000000-H) 18096 tau h 2 =
+      momentFormula (cofactorMoments12 true) ((W:ℤ)-WF) ((q:ℤ)*530000000-H) q h tau 2
+    have ht : (((q*530000000-H:ℕ):ℤ))=(q:ℤ)*530000000-H := by rw [Nat.cast_sub hH]; push_cast <;> rfl
     rw [←Nat.cast_sub hWF,←ht]
-    exact (rectangle_direct 1048575 (W-WF) 3699 q (q*640000000-H) 16976 tau h 2 (by decide) (by decide)).trans
-      (congrArg (fun a => momentFormula a (W-WF:ℕ) (q*640000000-H:ℕ) q h tau 2) cofactor6412)
+    exact (rectangle_direct 1048575 (W-WF) 3199 q (q*530000000-H) 18096 tau h 2 (by decide) (by decide)).trans
+      (congrArg (fun a => momentFormula a (W-WF:ℕ) (q*530000000-H:ℕ) q h tau 2) cofactor6412)
 
 private theorem fit_from_bounds
     (aRows aCols rRows eRows eCols extRows cof src : ℕ) (rs rc debt : ℤ)
@@ -231,22 +231,22 @@ private theorem fit_from_bounds
     (pos : 0 < rs-rc-2*debt-2*(extRows:ℤ)) :
     aRows+rRows+eRows+extRows+cof < src+aCols+eCols := by omega
 
-theorem surplus_of_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} (tag : Bool) (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
+theorem surplus_of_exterior_rows6419 {u₀ u₁ : I→K} {q : ℕ} (tag : Bool) (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
     (window : ResidualWindow f) {z : K} {P : K[X]} {Az : Finset I}
     (native : NativeAt f z P Az) (cap : ∀ i,f.k i≤3)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (rho : K[X]) (pass : ExteriorLowerPass6412 tag (nativeProfile native d.natDegree) rho.natDegree) :
-    NativeExteriorSurplus641112 (selectedPlan12 tag) f d rho := by
+    NativeExteriorSurplus6419 (selectedPlan12 tag) f d rho := by
   classical
   let p := selectedPlan12 tag
   let H := mixed q f.F
   let h := seedDegree d
   let tau := d.natDegree
   let r := rho.natDegree
-  let W := spatialCap12 p f+1840*r
+  let W := spatialCap12 p f+3190*r
   let T := q*p.seed
   let a := nativeProfile native tau
-  have wEq : (W:ℤ)=planWidth12 tag a.counts+1840*(r:ℤ) := by
+  have wEq : (W:ℤ)=planWidth12 tag a.counts+3190*(r:ℤ) := by
     dsimp only [W]
     push_cast
     rw [←counts_native native cap tau]
@@ -275,10 +275,10 @@ theorem surplus_of_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} (tag : Bool) 
     momentFormula (sourceMoments12 tag) WW ((q:ℤ)*p.seed) q h tt 1 -
       momentFormula (cofactorMoments12 tag) (WW-WWF) ((q:ℤ)*p.seed-H) q h tt 2 -
       2*debtFormula12 tag q H a.counts
-  let extRows := Fintype.card (ExteriorTests 920 p.J p.s (T+p.s*H) r)
+  let extRows := Fintype.card (ExteriorTests2 1595 p.J p.s (T+p.s*H) r)
   have eRows : (extRows:ℤ)=(exteriorUnits6412 tag:ℤ)*((q:ℤ)*p.seed+(p.s:ℤ)*H+1)*r := by
     dsimp only [extRows,T,p]
-    rw [exteriorTests_card6411,exteriorUnits_eq6412]
+    rw [exteriorTests2_card,exteriorUnits_eq6412]
     push_cast
     rfl
   have wf : fm (W:ℤ) f.WF tau - 2*(extRows:ℤ) = exteriorRaw6412 tag q H h a r := by
@@ -301,7 +301,7 @@ theorem surplus_of_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} (tag : Bool) 
     (momentFormula (sourceMoments12 tag) W ((q:ℤ)*p.seed) q h tau 1)
     (momentFormula (cofactorMoments12 tag) ((W:ℤ)-f.WF) ((q:ℤ)*p.seed-H) q h tau 2)
     (debtFormula12 tag q H a.counts) src cof debt' positive
-  unfold NativeExteriorSurplus641112
+  unfold NativeExteriorSurplus6419
   change
     (∑ i,Fintype.card (Seeds (primary p f i) p.s q T))+
     (∑ i : R,Fintype.card (B6402RegularSystem.Tests (primaryTest p f i.val) p.s

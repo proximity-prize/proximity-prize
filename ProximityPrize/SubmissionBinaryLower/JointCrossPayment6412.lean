@@ -13,14 +13,14 @@ local notation "E" => FractionRing K[X]
 theorem joint_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     (hq : seed=1 ∨ seed=2) (S : Finset K) (PP : K→K[X]) (fits : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (PP z) (fits z)))
-    (lo : 5405001≤f.WF) (hi : f.WF≤5533652)
+    (lo : 5397001≤f.WF) (hi : f.WF≤5535838)
     (gap : ∀ z∈S, 20972 ≤ B6401FactorBound.G_val f.WF f.k (fits z) ∧ B6401FactorBound.G_val f.WF f.k (fits z)<35000)
     {z : K} (hz : z∈S) (n : NativeAt f z (PP z) (fits z))
     (den : K[X][X]) (red : B6407GradedShear.IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (B6407ScaledShearPullback.denominator (n.D.gj 2)).natDegree=den.natDegree)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 423870)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -43,7 +43,7 @@ theorem joint_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f :
   have cross := native_second_cross_zeroJoint6412 n low window geometry derivativeGate plane6410 s p0 p q r qn
     p2 q2 r2 On R T Tn norm A B Φn extendedUnpaid lo
   obtain ⟨c0,c1,c2,c3⟩ := B6407GateOrdinary.same_counts n cap
-  have hasse : 7*n.D.W_F+2097152+8<8*(n.D.n2+n.D.n3)+23*B6401Params.wY := by
+  have hasse : 7*n.D.W_F+2097152+8<8*(n.D.n2+2*n.D.n3)+23*B6401Params.wY := by
     rw [n.weight,c2,c3]
     exact geometry.fourth
   have tax := B6411BandCollar.alpha_cross_zero_denominator A B cross bn hasse
@@ -59,8 +59,8 @@ theorem joint_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f :
     omega
   have fp := joint_cross_zero_affine_pass6412 n low window geometry derivativeGate plane6410 s p0
     p q r qn p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid cross den.natDegree tx (n.weight.symm ▸ lo) hq
-  have n3 : (B6407MixedTotal.three f).card≤23717 := by
-    change B6407GateOrdinary.count f.k 3≤23717
+  have n3 : (B6407MixedTotal.three f).card≤25000 := by
+    change B6407GateOrdinary.count f.k 3≤25000
     have h := window.charge
     unfold B6407LabelAlphabet.charge at h
     have hforced : (B6407LabelAlphabet.forced f).card=B6407GateOrdinary.count f.k 3 := rfl

@@ -134,7 +134,8 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
     (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
     (adaptCap : 22*(g:ℚ)+40*(b:ℚ)≤64*(d:ℚ)+6*y+5*((x 18-x 19)/2)+4*x 10+12*x 14+10*mass-65*x 6+27*x 5+33*x 4)
     (allowance : x 3=x 4+x 5)
-    (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3) :
+    (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3)
+    (hWall : easyFourthCuts6412.EasyFourthWallHook6419 x) :
     degree≤mass := by
   by_contra! bad
   have badQ : (mass:ℚ)<(degree:ℚ) := by exact_mod_cast bad
@@ -146,11 +147,35 @@ theorem TerminalComparisonRows.easy_fourth_degree_budget {x : ℕ→ℚ} (rows :
   have adapt : terminalEasyFourth.AdaptiveCut x := by
     unfold terminalEasyFourth.AdaptiveCut
     linarith only [hgapQ,allowance,adaptCap,cleared,links.degree_G,links.degree_D,links.degree_V,links.degree_S,links.degree_Y]
-  exact easyFourthCuts6412.exclude x rows
+  exact easyFourthCuts6412.exclude_of_wall_6419 x rows
     ⟨rows.base0,rows.base2,rows.base3,rows.base4,rows.base5,rows.base6,rows.base7,
       rows.base8,rows.base9,rows.base10,rows.base12,rows.base13,rows.base14,
-      rows.base15,rows.base16,rows.base17,oddCap,sRow,rows.base1⟩ adapt
+      rows.base15,rows.base16,rows.base17,oddCap,sRow,rows.base1⟩ adapt hWall
 
 
+
+theorem TerminalComparisonRows.easy_fourth_degree_budget_6419 {x : ℕ→ℚ} (rows : TerminalComparisonRows x)
+    {g d k cost v s y : ℤ} (links : TerminalHighDegrees x g d k cost v s y)
+    (b degree mass : ℤ)
+    (oddCap : 2*x 18+1≤x 15) (sLower : 4*x 6-2*x 5-3*x 4≤(s:ℚ))
+    (adaptCap : 22*(g:ℚ)+40*(b:ℚ)≤64*(d:ℚ)+6*y+5*((x 18-x 19)/2)+4*x 10+12*x 14+10*mass-81*x 6+27*x 5+33*x 4)
+    (allowance : x 3=x 4+x 5)
+    (cleared : (degree:ℚ)≤(v:ℚ)+4*b+s+y+4*x 3)
+    (hRT : easyFourthCuts6412.RTEnvelopeFailure6419 x) :
+    degree≤mass := by
+  by_contra! bad
+  have badQ : (mass:ℚ)<(degree:ℚ) := by exact_mod_cast bad
+  have sRow : terminalEasyFourth.Predicate17 x := by
+    unfold terminalEasyFourth.Predicate17
+    linarith only [sLower,links.degree_S]
+  have hgap : mass+1≤degree := by omega
+  have hgapQ : (mass:ℚ)+1≤(degree:ℚ) := by exact_mod_cast hgap
+  have adapt81 : easyFourthCuts6412.AdaptiveCut81 x := by
+    unfold easyFourthCuts6412.AdaptiveCut81
+    linarith only [hgapQ,allowance,adaptCap,cleared,links.degree_G,links.degree_D,links.degree_V,links.degree_S,links.degree_Y]
+  exact easyFourthCuts6412.exclude_of_rt_b3_81_6419 x rows
+    ⟨rows.base0,rows.base2,rows.base3,rows.base4,rows.base5,rows.base6,rows.base7,
+      rows.base8,rows.base9,rows.base10,rows.base12,rows.base13,rows.base14,
+      rows.base15,rows.base16,rows.base17,oddCap,sRow,rows.base1⟩ adapt81 hRT
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

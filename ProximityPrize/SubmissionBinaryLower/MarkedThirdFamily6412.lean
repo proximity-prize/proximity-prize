@@ -32,8 +32,8 @@ private theorem card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
 theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5542191) (n3 : (three f).card ≤ 23717)
-    (nFinite : (finiteOnes f marks).card ≤ 142305)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5544494) (n3 : (three f).card ≤ 25000)
+    (nFinite : (finiteOnes f marks).card ≤ 150004)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 20972)
@@ -58,7 +58,7 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
       exact d.D.hFvan
     have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
       rw [B6407HybridP64.eval_linePow,←d.fitSet,d.fullFits,d.message,d.received]
-    have many : 1481466 ≤ (Az z).card := (by decide : 1481466 ≤ B6407HybridP64.A).trans (d.fitSet ▸ d.D.hAz_card)
+    have many : 1481386 ≤ (Az z).card := (by decide : 1481386 ≤ B6407HybridP64.A).trans (d.fitSet ▸ d.D.hAz_card)
     exact root z he (P z) (Az z) pd onF fit (fit_load (marks:=marks) d many)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-
@@ -68,7 +68,7 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
     have ch : G_val f.WF f.k (Az z)=(f.WF:ℤ)-1048574-∑ i∈Az z,(2*(f.k i:ℤ)-1) :=
       B6407BetaMarked.charge_identity d cap
     have forced : three f ⊆ Az z := all_three_fits d
-    have hA : (1481466:ℤ) ≤ (B6407HybridP64.A:ℤ) := by decide
+    have hA : (1481386:ℤ) ≤ (B6407HybridP64.A:ℤ) := by decide
     have hbase : (0:ℤ) ≤ 2*(base:ℤ) := by decide
     have hdef := cleaned_deficit _ f.WF _ _ _ _ _ _ _ _
       weight wf nFinite (gap z hz) ch
@@ -91,8 +91,8 @@ theorem payment_of_native_surplus {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (
 theorem payment_or_affine_failure {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5542191) (n3 : (three f).card ≤ 23717)
-    (nFinite : (finiteOnes f marks).card ≤ 142305)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5544494) (n3 : (three f).card ≤ 25000)
+    (nFinite : (finiteOnes f marks).card ≤ 150004)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 20972) :

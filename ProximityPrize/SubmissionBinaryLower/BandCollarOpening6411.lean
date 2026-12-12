@@ -27,11 +27,26 @@ theorem outside {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (Az : Fins
   have h0 : (Az.filter fun i => f.k i=0)=∅ := by ext i; simp [uniform]
   rw [weight,h0,h1,h2,h3] at gap
   norm_num [wY] at gap
-  change 1481466≤Az.card at many; omega
+  change 1481386≤Az.card at many; omega
+
+private theorem geom_det (wf n0 n1 n2 n3 : ℕ)
+    (lo : 5397001≤wf) (part : 2097152=n0+n1+n2+n3)
+    (corr : 7*wf+8*(n0+n1)<38797281+8*n3) (_plane : wf-5242874+2*(n0+n1)<350000) :
+    3*wf-8*1048575+1<2*(n2*2+n3*5) := by
+  have h1 : 8*1048575 ≤ 3*wf := by linarith
+  zify [h1] at part corr ⊢
+  linarith
+
+private theorem geom_fourth (wf n0 n1 n2 n3 : ℕ)
+    (part : 2097152=n0+n1+n2+n3) (corr : 7*wf+8*(n0+n1)<38797281+8*n3) :
+    7*wf+2097152+8<8*(n2+2*n3)+23*1048575 := by
+  zify at part corr ⊢
+  linarith
 
 theorem geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
-    (lo : 5405001≤f.WF) (hi : f.WF≤5533652) (pair : count f.k 0+count f.k 1≤89167)
-    (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281) :
+    (lo : 5397001≤f.WF) (hi : f.WF≤5535838) (pair : count f.k 0+count f.k 1≤97035)
+    (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281+8*count f.k 3)
+    (plane : f.WF-5242874+2*(count f.k 0+count f.k 1)<350000) :
     Geometry f ∧ DerivativeGate f ∧ f.WF-5242874+2*(count f.k 0+count f.k 1)<397000 := by
   have cap (i : I) : f.k i≤3 :=
     BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
@@ -40,15 +55,16 @@ theorem geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   change 2097152=count f.k 0+count f.k 1+count f.k 2+count f.k 3 at part
   have ds := determinant_sum f.k cap
   refine ⟨⟨?_,?_,by omega,by omega,by omega,by omega⟩,?_,by omega⟩
-  · unfold DeterminantGate; rw [ds]; change 3*f.WF-8*1048575+1<2*(count f.k 2*2+count f.k 3*5); omega
-  · unfold FourthGate; change 7*f.WF+2097152+8<8*(count f.k 2+count f.k 3)+23*1048575; omega
+  · unfold DeterminantGate; rw [ds, show wY = 1048575 from rfl]; exact geom_det _ _ _ _ _ lo part corr plane
+  · unfold FourthGate; rw [show wY = 1048575 from rfl]; exact geom_fourth _ _ _ _ _ part corr
   · unfold DerivativeGate; omega
 
 theorem paid_or_geometric_representative {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (lo : 5405001≤f.WF) (hi : f.WF≤5533652)
-    (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q) (charge : B6407LabelAlphabet.charge f<71153)
-    (pair : count f.k 0+count f.k 1≤89167)
-    (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281)
+    (f : Model u₀ u₁ q) (lo : 5397001≤f.WF) (hi : f.WF≤5535838)
+    (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q) (charge : B6407LabelAlphabet.charge f<75002)
+    (pair : count f.k 0+count f.k 1≤97035)
+    (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281+8*count f.k 3)
+    (plane : f.WF-5242874+2*(count f.k 0+count f.k 1)<350000)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
@@ -66,11 +82,11 @@ theorem paid_or_geometric_representative {u₀ u₁ : I→K} {q : ℕ} (hq : q=1
     · by_cases spatial : SpatialStationary f
       · exact Or.inl (B6411BandSpatial.payment hq f (by omega) (by omega) seed spatial S P Az
           deg many fit (fun i h => (gap i h).2))
-      · obtain ⟨g,d,p⟩ := geometry f lo hi pair corr
+      · obtain ⟨g,d,p⟩ := geometry f lo hi pair corr plane
         exact Or.inr ⟨⟨by omega,by omega,by omega,seed,ht,
           outside f (Az z) (many z hz) (gap z hz).1,stat,spatial,charge⟩,g,d,p,
-          fun i h => B6411BandCollarDensity.dense _ _ _ pair (many i h) hi,z,hz,native z hz,hfit⟩
-    · exact Or.inl (B6411BandCollarDensity.nonstationary_payment hq f (by omega) hi seed stat pair S P Az deg many fit)
+          fun i h => B6411BandCollarDensity.dense _ _ _ pair (many i h) hi plane,z,hz,native z hz,hfit⟩
+    · exact Or.inl (B6411BandCollarDensity.nonstationary_payment hq f (by omega) hi seed stat pair plane S P Az deg many fit)
   · have high (z : K) (hz : z∈S) : 1483000≤(Az z).card := Nat.le_of_not_gt fun h => anylow ⟨z,hz,h⟩
     obtain ⟨E,n,parts,cost,sub,cov,tickets,tot⟩ := B6411HighFitPrice.payment hq S P Az deg high fit
     exact Or.inl ⟨E,n,parts,cost,sub,cov,tickets,by omega⟩

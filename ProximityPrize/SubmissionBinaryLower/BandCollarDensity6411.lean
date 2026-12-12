@@ -15,8 +15,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 theorem dense (k : I → ℕ) (T : Finset I) (W : ℕ)
-    (pair : B6407GateOrdinary.count k 0+B6407GateOrdinary.count k 1≤89167)
-    (many : A≤T.card) (weight : W≤5533652) :
+    (pair : B6407GateOrdinary.count k 0+B6407GateOrdinary.count k 1≤97035)
+    (many : A≤T.card) (weight : W≤5535838) (plane : W-5242874+2*(B6407GateOrdinary.count k 0+B6407GateOrdinary.count k 1)<350000) :
     2*(W:ℤ)-6*wY+2<density k T := by
   classical
   let ac := BinaryLargeGap.fittedCount k T
@@ -31,14 +31,15 @@ theorem dense (k : I → ℕ) (T : Finset I) (W : ℕ)
   have eqc {j : ℕ} (small : j<3) : nc j=B6407GateOrdinary.count k j := by
     unfold nc B6402OrderProfile.count B6407GateOrdinary.count
     apply congrArg Finset.card; ext i; simp only [Finset.mem_filter,Finset.mem_univ,true_and]; omega
-  rw [←eqc (j:=0) (by decide), ←eqc (j:=1) (by decide)] at pair
-  change 1481466≤T.card at many
+  rw [←eqc (j:=0) (by decide), ←eqc (j:=1) (by decide)] at pair plane
+  change 1481386≤T.card at many
   change 2*(W:ℤ)-6*1048575+2 < (ac 1:ℤ)+2*ac 2+4*ac 3+nc 2+2*nc 3
   have := alc 0; have := alc 1; omega
 
 theorem nonstationary_payment {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (lo : 5242874≤f.WF) (hi : f.WF≤5533652) (seed : wYZ q f.F≤1902)
-    (stat : ¬ Stationary f) (pair : B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1≤89167)
+    (lo : 5242874≤f.WF) (hi : f.WF≤5535838) (seed : wYZ q f.F≤1902)
+    (stat : ¬ Stationary f) (pair : B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1≤97035)
+    (plane : f.WF-5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1)<350000)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (fit : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) :
@@ -50,7 +51,7 @@ theorem nonstationary_payment {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
   let G := minor (2*q) r s (f.F.coeff 1)
   have roots (z : K) (hz : z∈S) : triEval G z (P z)=0 := by
     by_contra hne
-    exact (not_le_of_gt (dense f.k (Az z) f.WF pair (many z hz) hi))
+    exact (not_le_of_gt (dense f.k (Az z) f.WF pair (many z hz) hi plane))
       (mild_of_nonzero f lo r s z (P z) (Az z) (deg z hz) (fit z hz) hne)
   have height : ∀ j i,((G.coeff j).coeff i).natDegree≤3804 :=
     minor_seed (2*q) r s (f.F.coeff 1) 1902 (natDegree_Z_le_of_wYZ seed 1)

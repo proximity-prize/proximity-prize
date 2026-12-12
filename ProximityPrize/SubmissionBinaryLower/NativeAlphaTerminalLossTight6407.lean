@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointNative6407
+import ProximityPrize.SubmissionBinaryLower.SmallGateKerD6410
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace

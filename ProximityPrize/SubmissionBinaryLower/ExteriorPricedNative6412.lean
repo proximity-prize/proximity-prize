@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.ExteriorPaidInputs6412
-import ProximityPrize.SubmissionBinaryLower.ReceiverNativePackage6412
+import ProximityPrize.SubmissionBinaryLower.ExteriorBreaker6419
 import ProximityPrize.SubmissionBinaryLower.ExteriorWitnessRows6412
 import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleNative
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive
 
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params B6401FactorBound B6402HardFactor B6407Table4Common B6407NativeLabelAssembly
-open B6407NativePlace B6407ZeroMiddleHybrid B6407GradedShear B6407MixedTotal
+open B6407NativePlace B6407ZeroMiddleHybrid B6407GradedShear B6407MixedTotal B6419ExteriorBreaker
 open B6401QuotInterp B6401ContactKerD
 open scoped Classical
 set_option autoImplicit false
@@ -15,15 +15,15 @@ set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-attribute [local irreducible] NativeExteriorFactor641112 NativeExteriorSurplus641112 FamilyPayment
+attribute [local irreducible] NativeExteriorFactor6419 NativeExteriorSurplus6419 FamilyPayment
 
 open B6401ResLineOrd B6401QuotInterp B6407GradedShear
 open B6407HybridP64 (linePow)
 open P64LineOrder P64Caps.Weighted
 theorem exterior_alphabet_to_model6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤142305) :
-    (ex1 f).card+2*(ex2 f).card+6*(three f).card≤142305 := by
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤150004) :
+    (ex1 f).card+2*(ex2 f).card+6*(three f).card≤150004 := by
   have h1 : (ex1 f).card=finiteOnes d.D := by
     have b : B6407BetaMarked.finiteOnes f=ex1 f := by simp only [B6407BetaMarked.finiteOnes,ex1,ite_true]
     exact (congrArg Finset.card (b.symm.trans (native_representative_marker_sites d).1.symm))
@@ -53,35 +53,39 @@ theorem native_priced_exterior_certificate6412 {u₀ u₁ : I→K} {q : ℕ} (hq
     {z : K} (hz:z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤49385)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤142305)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤52109)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤150004)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (unpaid6410 : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
-    (unpaidRT : ¬B6418RTNative.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
-    (large : 1000000<S.card) (agreement : ∀ t∈S,1481466≤(Az t).card) :
-    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤31780 ∧
+    (unpaidRT : ¬B6419RTNative.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
+    (large : 1000000<S.card) (agreement : ∀ t∈S,1481386≤(Az t).card) :
+    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤30900 ∧
       E.card≤2097152*(40*q)+10000000000000000*q ∧
-      (∀ j a, ((Q.coeff j).coeff a).natDegree≤640148000*q) ∧ weightedSupportDegree Q wY≤33678924319 ∧
+      (∀ j a, ((Q.coeff j).coeff a).natDegree≤530128000*q) ∧ weightedSupportDegree Q wY≤32710485479 ∧
       (∀ z∈S, z∉E → BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
       (∀ z∈S, (weightedSupportDegree Q wY:ℤ)-
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(5710:ℤ)*((Az z).card-1481466)≤130245180) := by
+        2*(6140:ℤ)*((Az z).card-1481386)≤149608300) := by
   classical
   obtain ⟨rho,pn,away,supply,bad,badCard,units,factor⟩ :=
-    native_exterior_package6412 hq f window geom S P Az native hz d low mid clean den red large
+    native_exterior_package_jetcap1 hq f window geom S P Az native hz d low mid clean den red large
   let a:=nativeProfile d den.natDegree
   have k (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   have hi : f.WF≤5560000 := (d.weight ▸ low.degreeHi).trans (by decide)
   have mzero := d.generic_middle_zero clean mid
-  obtain ⟨w,rem⟩:=remaining_of_middle_zero d window low s mid unpaid unpaid6410 unpaidRT
+  obtain ⟨w,rem⟩:=remaining_of_middle_zero d window low s mid tangent alphabet unpaid unpaid6410 unpaidRT
   have rows : ExteriorProfileRows6412 a rho.natDegree w.point w.s2e := by
     dsimp only [a]
     rw [←stable]
     exact native_exterior_rows6412 d low geom mid s w rem tangent alphabet rho.natDegree supply
   have pass:=nativeRows_pass6412 false a rho.natDegree w.point w.s2e (by
     simpa only [Int.cast_sub,Int.cast_ofNat] using rows)
-  have rank:=surplus_of_exterior_rows6412 false hq f window d k den red rho pass
+  have rank:=surplus_of_exterior_rows6419 false hq f window d k den red rho pass
+  have jfac : NativeExteriorFactor6419 plan6412 f den rho := by
+    unfold NativeExteriorFactor6419
+    intro u cap tests
+    exact factor (spatialCap12 plan6412 f + 3190 * rho.natDegree) plan6412.s (q * plan6412.seed) plan6412.J 1595 u cap tests
   exact exterior_paid_inputs6412 hq f window mzero den red k hi
     (exterior_alphabet_to_model6412 d k alphabet) S P Az native agreement gap rho pn away bad badCard units
-    (factor false) rank
+    jfac rank
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive
