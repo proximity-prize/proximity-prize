@@ -24,8 +24,8 @@ namespace Research6969.FastHeight
 open _root_.Research6969
 open JointRouted (seedWeight ordWeight)
 
-def side (d u:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*u) 179672+4
-def ordinate (d r:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*r*(179672-d)+(262144-d)*179672) (179672*(179672-d))+4
+def side (d u:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*u) 179662+4
+def ordinate (d r:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*r*(179662-d)+(262144-d)*179662) (179662*(179662-d))+4
 
 theorem side_eq (d u:ℕ):seedWeight d u=side d u:=by
   unfold seedWeight side MarkedAdaptive.price
@@ -34,12 +34,12 @@ theorem side_eq (d u:ℕ):seedWeight d u=side d u:=by
   push_cast
   ring
 
-theorem ordinate_eq (d r:ℕ) (gap:d<179672):ordWeight d r=ordinate d r:=by
+theorem ordinate_eq (d r:ℕ) (gap:d<179662):ordWeight d r=ordinate d r:=by
   unfold ordWeight ordinate MarkedAdaptive.price
   rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18),FastCell.ratio]
   congr 2
-  have pos:0<179672-d:=by omega
-  have nz:((179672-d:ℕ):ℚ)≠0:=by exact_mod_cast pos.ne'
+  have pos:0<179662-d:=by omega
+  have nz:((179662-d:ℕ):ℚ)≠0:=by exact_mod_cast pos.ne'
   push_cast
   field_simp [nz]
   <;> ring
@@ -152,7 +152,7 @@ theorem Row.proves {first last} (b:Row first last) {m:Book} {GCap:ℕ} (ok:b.che
   rw [a] at offBound
   have endD:131071+M.overhead≤(d:ℤ):=by dsimp [d];omega
   have dp:0<d:=by dsimp [d];omega
-  have gap:d<179672:=by dsimp [d];omega
+  have gap:d<179662:=by dsimp [d];omega
   have tame:d<p:=by change 131071+last<2130706433;omega
   have within:S.onLabels⊆Γ:=S.onSub.trans sdiff_subset
   have laws:=OrdinaryGeometry.laws P N S gp
@@ -256,7 +256,7 @@ structure Case where
   hits:ℕ
   weight:ℕ
   seed:ℕ
-abbrev A:ℕ:=179672
+abbrev A:ℕ:=179662
 abbrev side:ℕ:=265410
 abbrev box : Fin 2→ℕ:=fun _=>side
 abbrev Case.shape (b:Case):=b.bank.shape
@@ -431,14 +431,14 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ
     by change 4184<K1.p;decide⟩
   obtain ⟨l,r,first,lh,hr,rhi,pos⟩:=PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B*(131071-l)≤b.N := by
-    change 4184*(131071-l)≤3000*179672
+    change 4184*(131071-l)≤3000*179662
     exact (Nat.mul_le_mul_left 4184 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow:b.shape.J<131071-r:=by change 900<131071-r;omega
   have fits:TerminalBanks.inside b.shape Research6969.SpreadCatalogue.shape:=by
     change 0<3000 ∧ 4184≤4184 ∧ 900≤900 ∧ 530820≤530820
     decide
-  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179672<K1.p;decide)
-    (by change 0<3000*179672;decide) rank (by change 265410+265410≤530820;decide)
+  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179662<K1.p;decide)
+    (by change 0<3000*179662;decide) rank (by change 265410+265410≤530820;decide)
     ep pos Crt word fits geo pass whole degree gp grade native physical weight seed pts velocity n many ?_
   intro y hy
   obtain ⟨z,hz,rfl⟩:=mem_image.mp hy

@@ -15,7 +15,7 @@ Provides:
 1. `isPers24B_of_kept_24K22`: every `t ≥ 1` `24K@22`-kept factor is `Pers24B` & `24K@60`-kept (hence in `T1`).
 2. `kept_p8k30_factor_shape` & `kept_p8k30_prod_w17_le` (`≤ 97`).
 3. `g230_dispatch_k200`: `PR0 \ T1 → T_24K1` at `l1 = 61` (`≤ 1,273 B * W17`, pure BVP, `S_keep.card ≤ 1,500,000`).
-4. `g230_dispatch_p30_to22` (`≤ 459 B * W17` → `T_24K22`), `g230_dispatch_p30_R3_np` (`G_230`, `≤ 1,658 B * W17`),
+4. `g230_dispatch_p30_to22` (`≤ 459 B * W17` → `T_24K22`).
    `g230_dispatch_p30_R3_ng` (`¬ G_230`, `≤ 1,273 B * W17`, zero `BadPairs`).
 5. `g230_dispatch_p60_R2` (`G_230`, `≤ 340 B * W17`), `g230_dispatch_p60_R2_ng` (`¬ G_230`, `≤ 219 B * W17`, zero `BadPairs`).
 6. `anchor66_row4_ng_bound_76` (`≤ 32 B * W17`), `anchor66_row4_g230_pers_bound_76` (`≤ 56 B * W17`),
@@ -276,90 +276,6 @@ theorem g230_dispatch_p30_to22 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K →
     hF hprop₁ hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs)
     (b1 := T.b1) (j1 := T.j1) (t1 := T.t1) ⟨hTb.2.1, hTb.2.2.2.1, hTb.2.2.2.2.2⟩ ht1 (by omega) (by omega) hTspec.2.2.1 hTspec.2.2.2 hon
   exact ⟨Γ_keep, S_keep, hks, hcard.trans (hchk.2.trans (Nat.mul_le_mul_left _ (by omega))), hS, hcov⟩
-
-theorem g230_dispatch_p30_R3_np {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polynomial K}
-    (hm : Messages6977 w_msg Γ s) (hsub : Γ_F ⊆ Γ)
-    (B_8K30 B_24K0 B_24K22 B_24K1 : Bank4Data Γ s)
-    (h30_box : B_8K30.box = ⟨10667, 4667, 1390⟩) (h30_sym : B_8K30.symCount = symCount8000)
-    (h30_need : B_8K30.layerNeed = layerNeed8000) (h30_sh : B_8K30.shift = 30)
-    (h0_box : B_24K0.box = ⟨32160, 13920, 4320⟩) (h0_sym : B_24K0.symCount = symCount24000)
-    (h0_need : B_24K0.layerNeed = layerNeed24000_6976) (h0_sh : B_24K0.shift = 0)
-    (h22_box : B_24K22.box = ⟨32160, 13920, 4320⟩) (h22_sh : B_24K22.shift = 22)
-    (h1_box : B_24K1.box = ⟨32160, 13920, 4320⟩) (h1_sh : B_24K1.shift = 1)
-    (BadPairs : Finset (Row 4 × Row 4))
-    (hBad : ∀ pq ∈ BadPairs, ∃ b_a j_a t_a : ℕ,
-      Irreducible pq.1 ∧ InBox (shape pq.1) ⟨b_a, j_a, t_a⟩ ∧ 1 ≤ (shape pq.1).t ∧
-      t_a < K1.p ∧ j_a < K1.p ∧ ¬ (j_a = 3 ∧ t_a = 1) ∧ ¬ pq.1 ∣ pq.2 ∧
-      K1_13.TrueWeightLE pq.1 2000000000 ∧ K1_13.TrueWeightLE pq.2 2000000000)
-    (hnot_g2 : ∀ γ ∈ Γ_F, γ ∉ GlobalDim2Cont Γ s BadPairs)
-    {F Q_PR : Row 4} (hF : Irreducible F) (hF_gen : Irreducible (toGen F))
-    (hQPR_pair : (F, Q_PR) ∈ BadPairs) (hQPR_box : (shape Q_PR).b ≤ 4024 ∧ (shape Q_PR).j ≤ 1679)
-    (hQPR_ord : ∀ γ ∈ Γ_F, atJet (separant F) (extend (s γ)) ≠ 0 → OrderAt Q_PR (extend (s γ)) 1)
-    (ht1 : 1 ≤ (shape F).t) (hkept30 : IsKeptFactor B_8K30 (toGen F))
-    (hnp : isPers24BShape2b (shape F).b (shape F).j (shape F).t = false)
-    (hnot22 : ¬ IsKeptFactor B_24K22 (toGen F))
-    (hon : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0) :
-    ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)),
-      Γ_keep ⊆ Γ_F ∧
-      S_keep.card ≤ 1500000 ∧
-      (Γ_F \ Γ_keep).card ≤ 1658000000000 * ((shape F).b + 7 * (shape F).j) ∧
-      (∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W) ∧
-      ∀ γ ∈ Γ_keep, ∃ W ∈ S_keep, W ≤ markIdeal (extend (s γ)) := by
-  have hsh := shape4_toGen F
-  have h3t : 3 * (shape F).t ≤ (shape F).j := by have := shape4_three_t_le_j (toGen F); rwa [hsh] at this
-  have hjt : (shape F).j - (shape F).t ≤ 2 * (shape F).b := by
-    have := shape4_j_le_two_b_add_t (toGen F); rw [hsh] at this; omega
-  have hb1 : 1 ≤ (shape F).b := by omega
-  have hsh30 := (kept_p8k30_factor_shape B_8K30 h30_box h30_sym h30_need h30_sh hF_gen.ne_zero
-    (by rwa [hsh]) hkept30).2 (by rwa [hsh])
-  rw [hsh] at hsh30
-  have hcov_t := List.all_eq_true.mp p30R3NpTiles_cover ((shape F).j - 3) (List.mem_range.mpr (by omega))
-  simp only [show (shape F).j - 3 + 3 = (shape F).j by omega] at hcov_t
-  have hcov_t2 := List.all_eq_true.mp hcov_t ((shape F).t - 1) (List.mem_range.mpr (by omega))
-  simp only [show (shape F).t - 1 + 1 = (shape F).t by omega] at hcov_t2
-  have hcov_t3 := List.all_eq_true.mp hcov_t2 ((shape F).b - max 1 (((shape F).j - (shape F).t + 1) / 2)) (List.mem_range.mpr (by omega))
-  simp only [show (shape F).b - max 1 (((shape F).j - (shape F).t + 1) / 2) + max 1 (((shape F).j - (shape F).t + 1) / 2) = (shape F).b by omega,
-    hnp, Bool.false_eq_true, ↓reduceIte] at hcov_t3
-  obtain ⟨T, hTm, hTb⟩ := List.any_eq_true.mp hcov_t3
-  simp only [decide_eq_true_eq] at hTb
-  have hchk := List.all_eq_true.mp p30R3NpTiles_all_ok T hTm
-  unfold checkP30R3NpTile at hchk; simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hchk
-  have hTspec : T.b1 ≤ 43 ∧ T.j1 ≤ 13 ∧ 1 ≤ T.t1 ∧ 3 * T.t1 ≤ T.j1 := by
-    have h1 : p30R3NpTiles.all (fun t => decide (t.b1 ≤ 43 ∧ t.j1 ≤ 13 ∧ 1 ≤ t.t1 ∧ 3 * t.t1 ≤ t.j1)) = true := by decide +kernel
-    simpa only [decide_eq_true_eq] using List.all_eq_true.mp h1 T hTm
-  obtain ⟨Q₁, hprop₁, hQb, hQj, hQord⟩ : ∃ Q₁ : Row 4, ¬ F ∣ Q₁ ∧ (shape Q₁).b ≤ 32160 ∧ (shape Q₁).j ≤ 13920 ∧
-      ∀ γ ∈ Γ, atJet (separant F) (extend (s γ)) ≠ 0 → OrderAt Q₁ (extend (s γ)) T.l1 := by
-    rcases hchk.1.2 with h23 | hw
-    · obtain ⟨Q₁, hp, hb, hj, ho⟩ := exists_cut_of_not_kept_bank B_24K22 hF_gen hnot22
-      rw [h22_box] at hb hj; dsimp only at hb hj; rw [h22_sh] at ho
-      exact ⟨Q₁, hp, hb, hj, fun γ hγ hs u hu => h23.trans (ho γ hγ hs u hu)⟩
-    · obtain ⟨Q₁, hp, hb, hj, ho⟩ := exists_cut_of_bank_weff1 B_24K0 h0_sh hF_gen hchk.1.1.1 hTb.1 hTb.2.2.1 hTb.2.2.2.2.1
-        (by simp only [h0_box, h0_sym, h0_need]; exact hw)
-      rw [h0_box] at hb hj; exact ⟨Q₁, hp, hb, hj, ho⟩
-  have hFb : (shape F).b ≤ 43 := hTb.2.1.trans hTspec.1
-  by_cases hm1 : T.m = 1
-  · have hbr := hchk.2; rw [hm1] at hbr; simp only [beq_self_eq_true, ↓reduceIte, decide_eq_true_eq] at hbr
-    obtain ⟨Γ_keep, S_keep, hks, hSc, hcard, hS, hcov⟩ := g230_bvp_out_factor_bound_76 hm hsub B_24K1
-      (c1 := (32160, 13920, 0)) (c_out := (32160, 13920, 0)) (l1 := T.l1) (lZ := 2)
-      rfl (by decide) ⟨by decide, by decide⟩ (by decide) hchk.1.1.1
-      (by rw [h1_box]) (by rw [h1_box]) ⟨by decide, by decide⟩ rfl ⟨by decide, by decide⟩ (by rw [h1_sh])
-      hF hprop₁ hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs)
-      (b1 := T.b1) (j1 := T.j1) (t1 := T.t1) ⟨hTb.2.1, hTb.2.2.2.1, hTb.2.2.2.2.2⟩ ht1 (by omega) (by omega) hTspec.2.2.1 hTspec.2.2.2 hon
-    have hSc' : S_keep.card ≤ 1500000 :=
-      hSc.trans ((Nat.add_le_add (Nat.mul_le_mul hFb hFb) (Nat.mul_le_mul_right _ hFb)).trans (by decide))
-    exact ⟨Γ_keep, S_keep, hks, hSc', hcard.trans (hbr.trans (Nat.mul_le_mul_left _ (by omega))), hS, hcov⟩
-  · have hbr := hchk.2; simp only [show (T.m == 1) = false from beq_false_of_ne hm1, Bool.false_eq_true, ↓reduceIte, decide_eq_true_eq] at hbr
-    obtain ⟨Γ_keep, S_keep, hks, hSc, hcard, hS, hcov⟩ := g230_enx_sound_factor_bound_76 hm hsub B_24K1
-      (c1 := (32160, 13920, 0)) (c_out := (32160, 13920, 0)) (l1 := T.l1) (lZ := 2) true
-      rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide) hchk.1.1.1 hchk.1.1.2
-      (by rw [h1_box]) (by rw [h1_box]) ⟨by decide, by decide⟩ rfl ⟨by decide, by decide⟩
-      (by decide) (by decide) (by rw [h1_sh]) (by decide) BadPairs hBad hnot_g2
-      hF hprop₁ hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs)
-      hQPR_pair hQPR_box hQPR_ord (fun h => absurd h (by decide))
-      (b1 := T.b1) (j1 := T.j1) (t1 := T.t1) ⟨hTb.2.1, hTb.2.2.2.1, hTb.2.2.2.2.2⟩ ht1 (by omega) (by omega) hTspec.2.2.1 hTspec.2.2.2 hon
-    have hSc' : S_keep.card ≤ 1500000 :=
-      hSc.trans ((Nat.add_le_add (Nat.mul_le_mul hFb hFb) (Nat.mul_le_mul_right _ hFb)).trans (by decide))
-    exact ⟨Γ_keep, S_keep, hks, hSc', hcard.trans (hbr.trans (Nat.mul_le_mul_left _ (by omega))), hS, hcov⟩
 
 theorem g230_dispatch_p30_R3_ng {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w_msg Γ s) (hsub : Γ_F ⊆ Γ)

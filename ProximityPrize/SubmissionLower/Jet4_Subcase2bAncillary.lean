@@ -14,7 +14,7 @@ set_option maxRecDepth 30000
 /-!
 # Complete Ancillary + Peeling + Ladder Assembly for Operation Mog-6976 (`Jet4_Subcase2bAncillary`)
 
-Closes the full `h ≤ 2350`, `A = 179,672` ancillary descent bound:
+Closes the full `h ≤ 2370`, `A = 179,662` ancillary descent bound:
 - **`Γ_anc.card ≤ 1,238,000,000,000,000`** (`1,233.695 T` exact sound sum, `+4.305 T` slack!),
 - Exports `(T1, Γ₁, T2, Γ₂, V)` satisfying ALL preconditions of
   `Jet4_Subcase2bPool24k.subcase2b_global_pool_bound_24k_caseA/B`!
@@ -1291,7 +1291,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   let B_8K30 := mkB8 30 (by decide)
   let B_8K60 := mkB8 60 (by decide)
   -- `24K@6976` banks (`sh = 0, 1, 22, 28, 60, 200`), extended cleanly to `maxOrder24000 = 93283`!
-  obtain ⟨d24_0, U24_0, r₀, Q_24K, rg24_0, hsum24_0, hd24_0, ⟨hr₀_367, hr₀_le, hQ24K_ne, hQ24K_bank, hQ24K_mem⟩,
+  obtain ⟨d24_0, U24_0, r₀, Q_24K, rg24_0, hsum24_0, hd24_0, ⟨hr₀_366, hr₀_le, hQ24K_ne, hQ24K_bank, hQ24K_mem⟩,
     hspan24_0, hrg24_0, hU24_0⟩ := row4_24000_generic_layers_76_2350_tw hhits hdeg
   let d24 (r : ℕ) : ℕ := if r ≤ maxOrder24000_6976 then d24_0 r else 0
   let U24 (r : ℕ) : Submodule GenericField GenJets := if r ≤ maxOrder24000_6976 then U24_0 r else ⊥
@@ -1385,11 +1385,10 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     have hneed_eq : NEED_SHIFT1_6976 = layerNeed24000_6976 - symCount24000 := rfl
     change NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1), d24 (r + 1)
     rw [hshift_eq, hneed_eq]; omega
-  have hsum_dsh : layerNeed24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d_sh r := by
+  have hsum_dsh : layerNeed24000 - symCount24000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000, d_sh r := by
     have hsub : Finset.Icc 1 (maxOrder24000 - 1) ⊆ Finset.Icc 1 maxOrder24000 :=
       Finset.Icc_subset_Icc_right (Nat.sub_le _ _)
-    have hlt : layerNeed24000 ≤ NEED_SHIFT1_6976 := by
-      change 699449443392357312 ≤ 724709925348046239 - 1911342284634230; norm_num
+    have hlt : layerNeed24000 - symCount24000 ≤ NEED_SHIFT1_6976 := le_rfl
     exact hlt.trans (hsum_V.trans (Finset.sum_le_sum_of_subset hsub))
   have hV_dim : ∀ r ∈ Finset.Icc 1 maxOrder24000, Module.finrank GenericField (V r) = d_sh r := fun r hr => by
     dsimp only [V, d_sh, U24, d24]; by_cases h : r + 1 ≤ maxOrder24000_6976
@@ -1555,14 +1554,14 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     have hdvdV : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ V r,
         (toGen R) ^ (r - needL24K (shape R).b (shape R).j (shape R).t) ∣ P := fun r hr P hP => by
       by_cases hr60 : r + 1 ≤ 60
-      · have h68 : 68 ≤ needL24K (shape R).b (shape R).j (shape R).t := by unfold needL24K; split_ifs <;> omega
+      · have h67 : 67 ≤ needL24K (shape R).b (shape R).j (shape R).t := by unfold needL24K; split_ifs <;> omega
         have h0 : r - needL24K (shape R).b (shape R).j (shape R).t = 0 := by omega
         rw [h0, pow_zero]; exact one_dvd P
       · by_cases hrmax : r + 1 ≤ maxOrder24000
         · have hr' : r + 1 ∈ Finset.Icc (B_24K60.shift + 1) B_24K60.maxOrder :=
             Finset.mem_Icc.mpr ⟨by change 60 + 1 ≤ r + 1; omega, hrmax⟩
           have hd := hsp.2.2.2 (r + 1) hr' P hP
-          have h68 : 68 ≤ needL24K (shape R).b (shape R).j (shape R).t := by unfold needL24K; split_ifs <;> omega
+          have h67 : 67 ≤ needL24K (shape R).b (shape R).j (shape R).t := by unfold needL24K; split_ifs <;> omega
           exact (pow_dvd_pow _ (by change r - needL24K _ _ _ ≤ r + 1 - 60; omega)).trans hd
         · have hbot : V r = ⊥ := by
             dsimp only [V, U24]; rw [ite_eq_right (by omega)]
@@ -2003,7 +2002,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   have h22_sub_aPR : Γ_24K22 ⊆ Γ_after_PR :=
     Finset.union_subset (Finset.sdiff_subset.trans (h30_sub_a30.trans h_a30_sub)) h_kp30_sub
   have h22_sub_Γ : Γ_24K22 ⊆ Γ := h22_sub_aPR.trans (h_aPR_sub.trans (h_apr0_sub.trans (haT1_sub.trans hclean_sub)))
-  have hK200_w80 : (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 80 := by omega
+  have hK200_w80 : (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 75 := by omega
   obtain ⟨Γ_bad_r3, S_r3_raw, Γ₂_r3, hbr3_sub, hSr3_card, hbr3_card, hdisj_r3, hcov_r3, hSr3_sp⟩ :=
     rung3_dispatch_76 hm h22_sub_Γ
       B_230 B_PR0 B_8K0 B_8K30 B_24K0 B_24K22_76 B_24K60 B_24K200 B_24K1
@@ -2025,6 +2024,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
       (fun F hF => let h := hPR0_rem_spec F (List.mem_of_mem_filter hF); ⟨h.1, h.2.1⟩)
       ((hPR0_pw.filter _).filter _)
       (fun F hF => of_decide_eq_true (List.mem_filter.mp hF).2)
+      (fun F hF => (hPR0_rem_spec F (List.mem_of_mem_filter hF)).2.2.1)
       hK200_w80
       (fun γ hγ => h_aPR_ne γ (h22_sub_aPR hγ))
       (fun γ hγ => hnot_T1_aT1 γ (h_apr0_sub (h_aPR_sub (h22_sub_aPR hγ))))

@@ -1543,7 +1543,7 @@ private lemma height_comap_rename_succAbove_add_one_le {k : Type*} [Field k] {n 
 /-- Steps 1–4: Given a height-2 prime `P = ZP.comap genToGeo` with `xGen` not a `q`-th power in `E = ResidueField(Loc_P)`,
     find `i₁ : Fin 4`, `f₁ ∈ P` (`pderiv i₁ f₁ ∉ P`), `j₂ : Fin 3`, `f₂ ∈ P₃` (`pderiv j₂ f₂ ∉ P₃`)
     such that the remaining 2 coordinates vanish trivially in `P`. -/
-private theorem exists_sep_pair_of_height_two {q : ℕ} [Fact q.Prime] [CharP Geom q]
+theorem exists_sep_pair_of_height_two {q : ℕ} [Fact q.Prime] [CharP Geom q]
     {ZP : Ideal GeoJets} (hZ : ZP.IsPrime) (hZht : ZP.height = 2)
     (hlen : K1_13_6.cycleLength ((ZP.comap genToGeo).map genToGeo) ZP hZ < (q : ℕ∞))
     [hP : (ZP.comap genToGeo).IsPrime] :
@@ -1630,7 +1630,7 @@ private theorem exists_sep_pair_of_height_two {q : ℕ} [Fact q.Prime] [CharP Ge
   exact ⟨i₁, f₁, j₂, f₂, hf₁P, hi₁, hf₂P, hj₂, hP₂_bot⟩
 
 /-- Step 5: Residue field `E = Frac(GenJets / P)` is `FormallySmooth` over `GenericField`. -/
-private theorem formallySmooth_residueField_of_height_two {q : ℕ} [Fact q.Prime] [CharP Geom q]
+theorem formallySmooth_residueField_of_height_two {q : ℕ} [Fact q.Prime] [CharP Geom q]
     {ZP : Ideal GeoJets} (hZ : ZP.IsPrime) (hZht : ZP.height = 2)
     (hlen : K1_13_6.cycleLength ((ZP.comap genToGeo).map genToGeo) ZP hZ < (q : ℕ∞))
     [hP : (ZP.comap genToGeo).IsPrime] :

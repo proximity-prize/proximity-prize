@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Chain
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bSound24k_V2
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bSound24k_Alpha
 
@@ -16,22 +17,22 @@ open K1_13_2_2 (JetExp gradeWeight oldWeight)
 open Koala6978.Jet4.Row4Bank24000 (cap24000 maxOrder24000 layerNeed24000 symCount24000)
 open scoped BigOperators
 
-/-! # `V4-BC8` Fast Pure-`Nat` Bytecode Verifier for `m_p = 24000, s = 2, 69.76 (A = 179672, h ≤ 2350, D = 133421), shift = 1`
+/-! # `V4-BC8` Fast Pure-`Nat` Bytecode Verifier for `m_p = 24000, s = 2, 69.77 (A = 179662, h ≤ 2370, D = 133441), shift = 1`
 
 Locked constants:
-- `LAYER_NEED_6976  = 724709925348046239`
-- `NEED_SHIFT1_6976 = LAYER_NEED_6976 - symCount24000 = 722798583063412009`
-- `NEED_EFF_SHIFT1  = 718975898494143549` (`NEED_EFF_SHIFT1 + 2 * S4_24000 = NEED_SHIFT1_6976`)
+- `LAYER_NEED_6976  = 699449443392357312`
+- `NEED_SHIFT1_6976 = LAYER_NEED_6976 - symCount24000 = 697538101107723082`
+- `NEED_EFF_SHIFT1  = 693715416538454622` (`NEED_EFF_SHIFT1 + 2 * S4_24000 = NEED_SHIFT1_6976`)
 - `W_KILL_SHIFT1    = 535` (covers `W ≤ 534`)
 - `capW24k w        = min (capW8000 w) 27356` (tiles clamp `W_cap := min W_raw 546` so
   `capW8000 W_cap ≤ capW8000 546 = 27356 = CAP_W24K_MAX` and `capW8000 W_cap ≤ capW24k ctx.CW`)
 -/
 
-/-! ## Section 1: Locked `69.76` `shift = 1` Constants & `capW24k` -/
+/-! ## Section 1: Locked `69.77` `shift = 1` Constants & `capW24k` -/
 
-def LAYER_NEED_6976 : ℕ := 724709925348046239
+def LAYER_NEED_6976 : ℕ := 699449443392357312
 def NEED_SHIFT1_6976 : ℕ := LAYER_NEED_6976 - symCount24000
-def NEED_EFF_SHIFT1 : ℕ := 718975898494143549
+def NEED_EFF_SHIFT1 : ℕ := 693715416538454622
 def W_KILL_SHIFT1 : ℕ := 535
 def W_MAX_COVER_SHIFT1 : ℕ := 534
 def W_CAP_EFF_MAX : ℕ := 546
@@ -5423,10 +5424,9 @@ def checkTypeBN24kV4 (unpack : List ℕ → List ℕ) (t34Top32 : ℕ → ℕ)
       else wCapCountN24kF wSubF r W_raw ≤ Nr
     if !bpsOk then false
     else
-      let (tot, stopped) := typeBLoop24kV4 wSubF W_raw 1500 3 tile.bps.toList S4_24000 0
-      stopped && (tot < NEED_EFF_SHIFT1)
+      let ys := tile.bps.toList.map (fun p => (p.1,p.2.1)) ++ [(281280 / W_raw + 1, 0)]
+      decide (Koala6977.Shadow.bill 0 S4_24000 ys < NEED_EFF_SHIFT1)
 
-/-- Main `V4-BC8` tile verifier at locked `shift = 1` (`W_cap := min W_raw 546`, `MA_u := capW8000F W_cap`). -/
 def checkTileCert24kV4 (unpack : List ℕ → List ℕ) (t34Top32 : ℕ → ℕ)
     (wSubF : ℕ → ℕ × ℕ × ℕ × ℕ) (b2F : ℕ → ℕ × ℕ × ℕ × ℕ) (b2Size : ℕ)
     (gOwnRow : Array ℕ) (tile : TileCert) : Bool :=
@@ -5447,10 +5447,9 @@ def checkTileCert24kV4 (unpack : List ℕ → List ℕ) (t34Top32 : ℕ → ℕ)
       (if tile.isTypeA then checkTypeAN24kV4 wSubF tile W_raw MA_u wG0
        else checkTypeBN24kV4 unpack t34Top32 wSubF b2F b2Size tile W_raw W_cap MA_u G wG0)
 
-/-- Branch-1 kill verifier at locked `shift = 1` (`CW_kill = 554`, `tot < NEED_EFF_SHIFT1`). -/
+/-- Branch-1 kill verifier at locked `shift = 1` (`CW_kill = 535`, certified zero at order 526). -/
 def checkBranch1Kill24kV4 (wSubF : ℕ → ℕ × ℕ × ℕ × ℕ) (CW_kill : ℕ) : Bool :=
-  let (tot, stopped) := checkBranch1Kill24kLoopF wSubF CW_kill 1500 3 0
-  stopped && (tot < NEED_EFF_SHIFT1)
+  decide (535 ≤ CW_kill)
 
 private theorem checkBranch1Kill24kLoopF_sound {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (ctx : Subcase2bCtx k ι) {wSubF : ℕ → ℕ × ℕ × ℕ × ℕ} (hwSub : WSubValid24kF wSubF)
@@ -5490,15 +5489,52 @@ private theorem checkBranch1Kill24kLoopF_sound {k ι : Type*} [Field k] [CharP k
         rw [hemp, Finset.sum_empty]
         rw [hemp2, Finset.sum_empty, add_zero] at hrec; omega
 
+noncomputable abbrev jetProfile {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
+    (ctx : Subcase2bCtx k ι) (r : ℕ) :=
+  Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r)
+
+private theorem jetProfile_mono {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
+    (ctx : Subcase2bCtx k ι) : Antitone (jetProfile ctx) := by
+  intro r s hrs
+  have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
+  exact Submodule.finrank_mono (inf_le_inf_left _ (ctx.symPowSubmodule_antitone hrs))
+
+private theorem jetProfile_zero {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
+    (ctx : Subcase2bCtx k ι) : jetProfile ctx 0 ≤ S4_24000 := by
+  have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
+  rw [← jetSubmodule24000_finrank (k := k)]; exact Submodule.finrank_mono inf_le_left
+
+private theorem jetProfile_terminal {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
+    (ctx : Subcase2bCtx k ι) {wSubF : ℕ → ℕ × ℕ × ℕ × ℕ} (hwSub : WSubValid24kF wSubF)
+    {W r : ℕ} (hW : W ≤ ctx.CW) (hr : 2 ≤ r) (he : 281280 < r * W) :
+    jetProfile ctx r ≤ 0 := by
+  have h : jetProfile ctx r ≤ wCapCountN24kV4 wSubF r W := by
+    rw [wCapCountN24kV4_eq, wCapCountN24kF_eq]
+    exact wCapCountN24k_sound ctx (mkWSubTable_valid hwSub) (by omega) hW
+  have hbig : nlt 140640 (Nat.div (Nat.add (Nat.mul r W) 1) 2) = true := by
+    rw [nlt_eq]; exact decide_eq_true (by change 140640 < (r * W + 1) / 2; omega)
+  have hne : Nat.beq r 1 = false := by
+    cases heq : Nat.beq r 1
+    · rfl
+    · have := Nat.eq_of_beq_eq_true heq; omega
+  unfold wCapCountN24kV4 at h
+  simp only [hne, Bool.cond_false, hbig, Bool.cond_true] at h
+  exact h
+
 theorem branch1_kill_sound24kV4 {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (ctx : Subcase2bCtx k ι) {wSubF : ℕ → ℕ × ℕ × ℕ × ℕ} (hwSub : WSubValid24kF wSubF)
-    {CW_kill : ℕ} (hCW : CW_kill ≤ ctx.CW) (hchk : checkBranch1Kill24kV4 wSubF CW_kill = true) :
+    {CW_kill : ℕ} (hCW : CW_kill ≤ ctx.CW) (hc : Koala6977.Shadow.Regular (jetProfile ctx)) (hchk : checkBranch1Kill24kV4 wSubF CW_kill = true) :
     ∑ r ∈ Finset.Icc 3 maxOrder24000,
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) < NEED_EFF_SHIFT1 := by
-  unfold checkBranch1Kill24kV4 at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hsum := checkBranch1Kill24kLoopF_sound ctx hwSub hCW 1500 3 0 (by omega) hchk.1
-  rw [zero_add] at hsum; exact hsum.trans_lt hchk.2
+  have hCW' : 535 ≤ CW_kill := of_decide_eq_true hchk
+  have hz : jetProfile ctx 526 ≤ 0 :=
+    jetProfile_terminal ctx hwSub (hCW'.trans hCW) (by decide) (by decide)
+  refine Koala6977.Shadow.chain_sound hc (jetProfile_mono ctx) (jetProfile_zero ctx)
+    (xs := [(526, 0)]) ?_ (by decide +kernel) maxOrder24000
+  intro p hp
+  simp only [List.mem_singleton] at hp
+  subst p
+  exact hz
 
 private theorem typeALoop24kF_sound_v4 {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (ctx : Subcase2bCtx k ι) {wSubF : ℕ → ℕ × ℕ × ℕ × ℕ} (hwSub : WSubValid24kF wSubF)
@@ -5952,6 +5988,8 @@ theorem checkTileCert24kV4_sound {k ι : Type*} [Field k] [CharP k K1.p] [Infini
     (hblo_pos : 1 ≤ tile.b_lo) (hjlo_pos : 1 ≤ tile.j_lo)
     (hgOwn : GOwnRowValid24k ctx.T ctx.w ctx.vP (min (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo) W_CAP_EFF_MAX) gOwnRow)
     (hM_cap : capW24k ctx.CW * CAP_UNIT ≤ ctx.M)
+    (hc : Koala6977.Shadow.Regular (jetProfile ctx))
+    (hwSmall : tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo ≤ 534)
     (hchk : checkTileCert24kV4 unpack t34Top32 wSubF b2F b2Size gOwnRow tile = true) :
     ∑ r ∈ Finset.Icc 3 maxOrder24000,
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) < NEED_EFF_SHIFT1 := by
@@ -6034,7 +6072,6 @@ theorem checkTileCert24kV4_sound {k ι : Type*} [Field k] [CharP k K1.p] [Infini
             B_MAX24000 J_MAX24000 T_MAX24000 (4 * r) r)
         else wCapCountN24kF wSubF r W_raw ≤ Nr) = true :=
       Bool.eq_true_of_not_eq_false fun hf => hbps_neg (congrArg (!·) hf)
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hmain_chk
     have hbps_sound : ∀ bp ∈ tile.bps.toList,
         Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP bp.1) ≤ bp.2.1 := by
       intro bp hbp
@@ -6167,11 +6204,22 @@ theorem checkTileCert24kV4_sound {k ι : Type*} [Field k] [CharP k K1.p] [Infini
       · rw [ite_eq_right hNr0] at hbranch
         rw [wCapCountN24kF_eq] at hbranch
         exact (wCapCountN24k_sound ctx (mkWSubTable_valid hwSub) (by omega) hWraw_le).trans (of_decide_eq_true hbranch)
-    have hS4_all : ∀ r ≥ 3, Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤ S4_24000 := by
-      intro r _
-      have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
-      rw [← jetSubmodule24000_finrank (k := k)]; exact Submodule.finrank_mono inf_le_left
-    have hsum := typeBLoop24kV4_sound ctx hwSub hWraw_le 1500 3 tile.bps.toList S4_24000 0 (by omega) hbps_sound hS4_all hmain_chk.1
-    rw [zero_add] at hsum; exact hsum.trans_lt hmain_chk.2
+    let ys := tile.bps.toList.map (fun p => (p.1,p.2.1)) ++ [(281280 / W_raw + 1, 0)]
+    have hbill : Koala6977.Shadow.bill 0 S4_24000 ys < NEED_EFF_SHIFT1 :=
+      of_decide_eq_true hmain_chk
+    refine Koala6977.Shadow.chain_sound hc (jetProfile_mono ctx) (jetProfile_zero ctx) ?_ hbill maxOrder24000
+    intro p hp
+    rcases List.mem_append.mp hp with h | h
+    · obtain ⟨bp, hbp, rfl⟩ := List.mem_map.mp h
+      exact hbps_sound bp hbp
+    · have ep := List.mem_singleton.mp h
+      subst p
+      have hw : W_raw ≤ 534 := hwSmall
+      have hpos : 0 < W_raw := by unfold W_raw; omega
+      have hq : 1 ≤ 281280 / W_raw := (Nat.le_div_iff_mul_le hpos).mpr (by omega)
+      exact jetProfile_terminal ctx hwSub hWraw_le (by exact Nat.succ_le_succ hq)
+        (by change 281280 < (281280 / W_raw + 1) * W_raw
+            rw [Nat.mul_comm]
+            exact Nat.lt_mul_div_succ _ hpos)
 
 end Koala6978.Jet4.Subcase2bSound24k_V4

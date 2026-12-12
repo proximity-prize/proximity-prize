@@ -58,7 +58,7 @@ structure Packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
   projected : Equation
   project : JointProjection.Product parents projected
   geo : ∀ q∈parents,Parent q
-  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179672 Research6969.SpreadCatalogue.shape q
+  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179662 Research6969.SpreadCatalogue.shape q
   degree_cap : projected.natDegree ≤ grade
   seed_cap : K1_14_4.seedDegree projected ≤ width
   bill : paid.card+ordCredit*projected.natDegree+seedCredit*K1_14_4.seedDegree projected≤fee
@@ -126,22 +126,22 @@ abbrev lowFee : ℕ := 21000000000000000
 abbrev seed (i : Fin 56) : ℕ := i.val+1
 def threshold (i : Fin 56) : ℕ :=
   ![308035,308026,308012,307992,307967,307936,307899,307857,307809,307755,307696,307631,307560,307484,307402,307312,307214,307110,307001,306885,306764,306637,306503,306364,306219,306068,305911,305748,305580,305405,305224,305038,304845,304647,304443,304233,304016,303794,303566,303332,303093,302847,302595,302338,302074,301805,301529,301248,300961,300668,300369,300064,299753,299436,299114,298785] i
-private def votes (i : Fin 56) : ℕ := 179672-(threshold i-1-128483)
+private def votes (i : Fin 56) : ℕ := 179662-(threshold i-1-128483)
 private def bad (i : Fin 56) : ℕ := 3*(seed i+p*seed i)
 private def upper (i : Fin 56) : ℕ :=
-  ((262144-179672)*((2*133658-1)*seed i)+179672)^2/(179672-133658)^2
+  ((262144-179662)*((2*133658-1)*seed i)+179662)^2/(179662-133658)^2
 
 private theorem receipt (i : Fin 56) :
     0<votes i ∧ bad i≤lowFee ∧ 262144*upper i≤(lowFee-bad i)*votes i := by
   fin_cases i <;> decide +kernel
 
 private theorem per_node {d : ℕ} (hd : d≤133658) (i : Fin 56) :
-    ((262144-179672)*((2*d-1)*seed i)+(179672-d))^2/(179672-d)^2≤upper i := by
+    ((262144-179662)*((2*d-1)*seed i)+(179662-d))^2/(179662-d)^2≤upper i := by
   have power:(2*d-1)*seed i≤(2*133658-1)*seed i:=Nat.mul_le_mul_right _ (by omega)
-  have top:(262144-179672)*((2*d-1)*seed i)+(179672-d)≤
-      (262144-179672)*((2*133658-1)*seed i)+179672 :=
+  have top:(262144-179662)*((2*d-1)*seed i)+(179662-d)≤
+      (262144-179662)*((2*133658-1)*seed i)+179662 :=
     Nat.add_le_add (Nat.mul_le_mul_left _ power) (Nat.sub_le ..)
-  have bottom:(179672-133658)^2≤(179672-d)^2:=Nat.pow_le_pow_left (by omega) 2
+  have bottom:(179662-133658)^2≤(179662-d)^2:=Nat.pow_le_pow_left (by omega) 2
   exact (Nat.div_le_div_right (Nat.pow_le_pow_left top 2)).trans
     (Nat.div_le_div_left bottom (by decide))
 
@@ -163,7 +163,7 @@ theorem low_quadratic_count {u del} {M : Model u del} {Γ T : Finset K}
   let h := M.overhead.toNat
   let d : ℕ := 131071+h
   let W := RawPhysicalDegree.weight (131071-h) (131071-h-1) phys.raw
-  let v := 179672-(W-(131071-h-1))
+  let v := 179662-(W-(131071-h-1))
   have hp : 0<h := by omega
   have hs : h≤131070 := by omega
   have hd : d≤133658 := by dsimp [d,h]; omega
@@ -177,13 +177,13 @@ theorem low_quadratic_count {u del} {M : Model u del} {Γ T : Finset K}
     height le_rfl (hd.trans_lt (by decide)) (hd.trans_lt (by decide)) nodes residues root
   rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)] at cnt
   change T.card*v≤bad i*v+262144*
-    (((262144-179672)*((2*d-1)*seed i)+(179672-d))^2/(179672-d)^2) at cnt
+    (((262144-179662)*((2*d-1)*seed i)+(179662-d))^2/(179662-d)^2) at cnt
   have vv : votes i≤v := by
     unfold votes v W
     dsimp [h]
     omega
   obtain ⟨pos,feeFit,paid⟩ := receipt i
-  have bill : 262144*(((262144-179672)*((2*d-1)*seed i)+(179672-d))^2/(179672-d)^2)
+  have bill : 262144*(((262144-179662)*((2*d-1)*seed i)+(179662-d))^2/(179662-d)^2)
       ≤(lowFee-bad i)*v :=
     (Nat.mul_le_mul_left _ (per_node hd i)).trans
       (paid.trans (Nat.mul_le_mul_left _ vv))

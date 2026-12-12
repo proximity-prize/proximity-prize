@@ -18,7 +18,7 @@ stays `≤ 4.5 GB` and compile time is `~10s`.
 namespace Koala6978.Jet4.Subcase2bAncLeadDefs
 
 open K1_13 (Shape)
-open Koala6978.Jet4.Row4Bank24000 (layerNeed24000 primaryBox24000)
+open Koala6978.Jet4.Row4Bank24000 (layerNeed24000 symCount24000 primaryBox24000)
 open Koala6978.Jet4.Subcase2bCore (linWeight B_A ambientMixZ ambientMix_eq_toNat
   bentGraph77 bentLift77)
 open Koala6978.Jet4.Subcase2bCertBase (CAP_UNIT capW8000 chShape g0Box g0Box_chamber chShape_chamber)
@@ -375,12 +375,12 @@ def isPers24BShape2b (b j t : ℕ) : Bool :=
     decide (b ≤ maxPersistentB24B j)
 
 def needL24K (b j t : ℕ) : ℕ :=
-  if t = 2 ∧ 8 ≤ j ∧ 4 ≤ b then 68
-  else if b = 3 ∧ j = 8 ∧ t = 2 then 160
-  else if t = 1 ∧ 5 ≤ j then 183
-  else 290
+  if t = 2 ∧ 8 ≤ j ∧ 4 ≤ b then 67
+  else if b = 3 ∧ j = 8 ∧ t = 2 then 159
+  else if t = 1 ∧ 5 ≤ j then 182
+  else 289
 
-def pow24K (b j t : ℕ) : ℕ := 366 - needL24K b j t
+def pow24K (b j t : ℕ) : ℕ := 365 - needL24K b j t
 
 /-! ### 2. `pers_ba_24k_le` via pure-`ℕ` `baFastN` split by `t ∈ {1, 2, 3}` -/
 
@@ -443,8 +443,8 @@ def boxKillBlock24K (sh db dj dt K_max : ℕ) : ℕ :=
     else acc)
     (sh * S4_24000)
 
-theorem boxKillBlock_68_chk : boxKillBlock24K 68 8 16 4 870 < layerNeed24000 := by decide +kernel
-theorem boxKillBlock_160_chk : boxKillBlock24K 160 9 24 6 580 < layerNeed24000 := by decide +kernel
+theorem boxKillBlock_67_chk : boxKillBlock24K 67 8 16 4 870 < layerNeed24000 - symCount24000 := by decide +kernel
+theorem boxKillBlock_159_chk : boxKillBlock24K 159 9 24 6 580 < layerNeed24000 - symCount24000 := by decide +kernel
 
 /-! ### 4. Fast `t2qCost` Table (`bq ≤ 21, jq ∈ 2..4`, pure-`ℕ` `baFastN`!) -/
 

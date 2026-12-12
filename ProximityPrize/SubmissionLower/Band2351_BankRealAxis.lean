@@ -257,7 +257,7 @@ open Koala6976.Band2351.BankNumbers (side choose_native_rectangle)
 open Module (finrank)
 open scoped Classical
 
-abbrev A : ℕ := 179672
+abbrev A : ℕ := 179662
 
 /-- Rectangular `PowerExclusion` case with explicit `(long, short)` rectangle dimensions
 (`long + short ≤ bank.shape.U`). -/
@@ -490,11 +490,11 @@ theorem excluded (b : Case) {lo hi h : ℕ} (hp : 0 < h) (left : lo ≤ h) (righ
     (positive_height b left right hiD.le narrow full cert)
 
 /-- Drop-in rectangular replacement for `Band2327.PowerSheets.prohibit_on` on any window
-`[firstHeight, lastHeight] ⊆ [2351, 2733]` using `SpreadCatalogue.shape` (`(2978, 4145, 900, 530820)`). -/
+`[firstHeight, lastHeight] ⊆ [2371, 2733]` using `SpreadCatalogue.shape` (`(2978, 4145, 900, 530820)`). -/
 theorem prohibit_on {firstHeight lastHeight e a off lower wt long short : ℕ} {ends : List ℕ}
     (checked : Research6969.PhysicalWindow.Cover (Positive (entry e a off lower wt long short))
       lastHeight firstHeight ends)
-    (start : 2351 ≤ firstHeight) (finish : lastHeight ≤ 2733)
+    (start : 2371 ≤ firstHeight) (finish : lastHeight ≤ 2733)
     (within : long + short ≤ 530820)
     (ep : 0 < e) (many : 2 * a - 1 < e - off) {h} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) (S : Finset Surface) (has : S.Nonempty)
@@ -535,14 +535,14 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt long short : ℕ} {
       by change 4184 < K1.p; decide⟩
   obtain ⟨l, r, first, lh, hr, rhi, pos⟩ := Research6969.PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B * (131071 - l) ≤ b.N := by
-    change 4184 * (131071 - l) ≤ 3000 * 179672
+    change 4184 * (131071 - l) ≤ 3000 * 179662
     exact (Nat.mul_le_mul_left 4184 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow : b.shape.J < 131071 - r := by change 900 < 131071 - r; omega
   have fits : TerminalBanks.inside b.shape Research6969.SpreadCatalogue.shape := by
     change 0 < 3000 ∧ 4184 ≤ 4184 ∧ 900 ≤ 900 ∧ 530820 ≤ 530820
     decide
   refine excluded b (by omega) lh hr (by omega) narrow wide
-    (by change 3000 * 179672 < K1.p; decide) (by change 0 < 3000 * 179672; decide)
+    (by change 3000 * 179662 < K1.p; decide) (by change 0 < 3000 * 179662; decide)
     rank within ep pos Crt word fits geo pass whole degree gp grade native
     physical weight seed pts velocity n many ?_
   intro y hy
@@ -575,7 +575,7 @@ private theorem pole_cap_391k : P1_7_1.groupedPoleMoment shape530k.B shape530k.J
 theorem prohibit_on_391k {firstHeight lastHeight e a off lower wt long short : ℕ} {ends : List ℕ}
     (checked : Research6969.PhysicalWindow.Cover (Positive (entry530k e a off lower wt long short))
       lastHeight firstHeight ends)
-    (start : 2351 ≤ firstHeight) (finish : lastHeight ≤ 2733)
+    (start : 2371 ≤ firstHeight) (finish : lastHeight ≤ 2733)
     (within : long + short ≤ 502000)
     (ep : 0 < e) (many : 2 * a - 1 < e - off) {h} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) (S : Finset Surface) (has : S.Nonempty)
@@ -615,14 +615,14 @@ theorem prohibit_on_391k {firstHeight lastHeight e a off lower wt long short : �
     ⟨node_cap_391k, pole_cap_391k, by change 4145 < K1.p; decide⟩
   obtain ⟨l, r, first, lh, hr, rhi, pos⟩ := Research6969.PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B * (131071 - l) ≤ b.N := by
-    change 4145 * (131071 - l) ≤ 2978 * 179672
+    change 4145 * (131071 - l) ≤ 2978 * 179662
     exact (Nat.mul_le_mul_left 4145 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow : b.shape.J < 131071 - r := by change 900 < 131071 - r; omega
   have fits : TerminalBanks.inside b.shape shape530k := by
     change 0 < 2978 ∧ 4145 ≤ 4145 ∧ 900 ≤ 900 ∧ 502000 ≤ 502000
     decide
   refine excluded b (by omega) lh hr (by omega) narrow wide
-    (by change 2978 * 179672 < K1.p; decide) (by change 0 < 2978 * 179672; decide)
+    (by change 2978 * 179662 < K1.p; decide) (by change 0 < 2978 * 179662; decide)
     rank within ep pos Crt word fits geo pass whole degree gp grade native
     physical weight seed pts velocity n many ?_
   intro y hy

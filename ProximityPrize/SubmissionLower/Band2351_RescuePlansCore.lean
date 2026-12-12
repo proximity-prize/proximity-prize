@@ -135,7 +135,7 @@ theorem avoids_helper_res0 {h : ℕ} (hi : h ≤ 2428) {D : PoleData h} (Crt : C
     (k : Fin 5) {G : Jet}
     (hav : ∃ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), ¬ G ∣ Q) :
     ∃ Q ∈ evaluated Crt word (helperBank k).shape
-      (_root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179672 h 0 - 1), ¬ G ∣ Q := by
+      (_root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179662 h 0 - 1), ¬ G ∣ Q := by
   obtain ⟨Q, hQ, hnd⟩ := hav
   refine ⟨Q, K1_14_1.evaluated_mono Crt word rfl rfl rfl le_rfl ?_ hQ, hnd⟩
   fin_cases k <;> dsimp [helperCutoff, helperBank, Helper5.bankAt, helperReserve,
@@ -145,8 +145,8 @@ theorem avoids_helper_resR {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     (k : Fin 5) {G : Jet}
     (hav : ∃ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), ¬ G ∣ Q) :
     ∃ Q ∈ evaluated Crt word (helperBank k).shape
-      (_root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179672 h (helperReserve k) - 1), ¬ G ∣ Q := by
-  have hcut : _root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179672 h (helperReserve k) - 1 =
+      (_root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179662 h (helperReserve k) - 1), ¬ G ∣ Q := by
+  have hcut : _root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179662 h (helperReserve k) - 1 =
       helperCutoff k h := by fin_cases k <;> rfl
   rw [hcut]; exact hav
 

@@ -163,19 +163,19 @@ def TFD (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
   Nat.blt
     (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
       (lp (termD U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179672) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+          (Nat.sub (Nat.mul m 179662) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
         (capL (limF J U seed) B J jet slope)))
     (Nat.mul (triF U)
-      (volA (Nat.sub (Nat.mul m 179672) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volA (Nat.sub (Nat.mul m 179662) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 theorem TFD_eq (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) (hw : hi < 131071) :
     TFD m B J U rows pole reserve jet slope weight seed lo hi =
       TFB m B J U rows pole reserve jet slope weight seed lo hi := by
   unfold TFD TFB
   have : termD U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179672) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) =
+          (Nat.sub (Nat.mul m 179662) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) =
       termB U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179672) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) :=
+          (Nat.sub (Nat.mul m 179662) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) :=
     funext fun k => termD_eq _ _ _ _ _ _ _ _ _ _ _ k (by simp only [Nat.sub_eq]; omega)
   rw [this]
 

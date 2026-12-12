@@ -190,66 +190,6 @@ theorem p30To22Tiles_cover :
           p30To22Tiles.any (fun T => decide (T.b0 ≤ b ∧ b ≤ T.b1 ∧ T.j0 ≤ j ∧ j ≤ T.j1 ∧ T.t0 ≤ t ∧ t ≤ T.t1))))) = true := by
   decide +kernel
 
-def checkP30R3NpTile (T : P8k60Tile) : Bool :=
-  let w0 := T.b0 + 7 * T.j0
-  decide (1 ≤ T.l1 ∧ T.l1 ≤ 500) &&
-  (decide (T.l1 ≤ 23) || checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 layerNeed24000_6976 1 T.l1) &&
-  (if T.m == 1 then
-     decide (g230BvpOutCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.l1 (32160, 13920, 0) 2 (32160, 13920, 0) 2 ≤ 1658000000000 * w0)
-   else
-     decide (g230EnxSoundCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.l1 (32160, 13920, 0) 2 (32160, 13920, 0) 2 true ≤ 1658000000000 * w0))
-
-def p30R3NpTiles : List P8k60Tile := [
-  ⟨36, 43, 3, 4, 1, 1, 1, 57⟩,
-  ⟨33, 39, 5, 5, 1, 1, 1, 64⟩,
-  ⟨30, 37, 6, 6, 1, 2, 1, 60⟩,
-  ⟨27, 31, 7, 7, 1, 2, 1, 58⟩,
-  ⟨32, 35, 7, 7, 1, 2, 1, 89⟩,
-  ⟨24, 28, 8, 8, 1, 2, 1, 61⟩,
-  ⟨29, 32, 8, 8, 1, 2, 1, 89⟩,
-  ⟨19, 21, 9, 9, 1, 3, 1, 59⟩,
-  ⟨22, 24, 9, 9, 1, 3, 1, 73⟩,
-  ⟨25, 29, 9, 9, 1, 3, 1, 87⟩,
-  ⟨12, 15, 10, 10, 1, 3, 1, 56⟩,
-  ⟨16, 18, 10, 10, 1, 3, 1, 72⟩,
-  ⟨19, 25, 10, 10, 1, 3, 1, 83⟩,
-  ⟨4, 8, 11, 11, 1, 3, 1, 57⟩,
-  ⟨9, 12, 11, 11, 1, 3, 1, 73⟩,
-  ⟨13, 20, 11, 11, 1, 3, 1, 85⟩,
-  ⟨4, 13, 12, 13, 1, 4, 1, 83⟩
-]
-private theorem p30R3NpTiles_ok_0 : ((p30R3NpTiles.drop 0).take 6).all checkP30R3NpTile = true := by decide +kernel
-private theorem p30R3NpTiles_ok_1 : ((p30R3NpTiles.drop 6).take 6).all checkP30R3NpTile = true := by decide +kernel
-private theorem p30R3NpTiles_ok_2 : ((p30R3NpTiles.drop 12).take 5).all checkP30R3NpTile = true := by decide +kernel
-theorem p30R3NpTiles_all_ok : p30R3NpTiles.all checkP30R3NpTile = true := by
-  rw [List.all_eq_true]; intro T hT
-  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hT
-  have hlen : p30R3NpTiles.length = 17 := rfl
-  rw [hlen] at hi
-  by_cases h0 : i < 6
-  · have hm : p30R3NpTiles[i] ∈ (p30R3NpTiles.drop 0).take 6 := by
-      rw [List.mem_iff_getElem]; refine ⟨i, by simp [hlen]; omega, by simp; rfl⟩
-    exact List.all_eq_true.mp p30R3NpTiles_ok_0 _ hm
-  by_cases h1 : i < 12
-  · have hm : p30R3NpTiles[i] ∈ (p30R3NpTiles.drop 6).take 6 := by
-      rw [List.mem_iff_getElem]; refine ⟨i - 6, by simp [hlen]; omega, by simp; congr 1; omega⟩
-    exact List.all_eq_true.mp p30R3NpTiles_ok_1 _ hm
-  have hm : p30R3NpTiles[i] ∈ (p30R3NpTiles.drop 12).take 5 := by
-    rw [List.mem_iff_getElem]; refine ⟨i - 12, by simp [hlen]; omega, by simp; congr 1; omega⟩
-  exact List.all_eq_true.mp p30R3NpTiles_ok_2 _ hm
-theorem p30R3NpTiles_cover :
-    (List.range 11).all (fun kj =>
-      let j := kj + 3
-      (List.range (j / 3)).all (fun kt =>
-        let t := kt + 1
-        let blo := max 1 ((j - t + 1) / 2)
-        let bhi := p8k30MaxB j
-        (List.range (bhi + 1 - blo)).all (fun kb =>
-          let b := kb + blo
-          if isPers24BShape2b b j t then true
-          else p30R3NpTiles.any (fun T => decide (T.b0 ≤ b ∧ b ≤ T.b1 ∧ T.j0 ≤ j ∧ j ≤ T.j1 ∧ T.t0 ≤ t ∧ t ≤ T.t1))))) = true := by
-  decide +kernel
-
 def checkP30R3NgTile (T : Pr0Tile) : Bool :=
   let w0 := T.b0 + 7 * T.j0
   decide (g230BvpOutCost T.b1 T.j1 T.t1 (308, 129, 0) 1 (32160, 13920, 0) 2 (32160, 13920, 0) 2 ≤ 1273000000000 * w0)
