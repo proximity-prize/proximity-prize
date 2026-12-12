@@ -21,22 +21,22 @@ open scoped Classical BigOperators
 abbrev lowFee : ℕ := 21000000000000000
 abbrev lowThresh : ℕ := 298914
 
-private abbrev lowVotes : ℕ := 179662 - (lowThresh - 1 - 128337)
+private abbrev lowVotes : ℕ := 179652 - (lowThresh - 1 - 128337)
 private abbrev lowBad : ℕ := 3 * (56 + p * 56)
 private abbrev lowUpper : ℕ :=
-  ((262144 - 179662) * ((2 * 133804 - 1) * 56) + 179662) ^ 2 / (179662 - 133804) ^ 2
+  ((262144 - 179652) * ((2 * 133804 - 1) * 56) + 179652) ^ 2 / (179652 - 133804) ^ 2
 
 private theorem lowReceipt :
     0 < lowVotes ∧ lowBad ≤ lowFee ∧ 262144 * lowUpper ≤ (lowFee - lowBad) * lowVotes := by
   decide +kernel
 
 private theorem lowPerNode {d : ℕ} (hd : d ≤ 133804) :
-    ((262144 - 179662) * ((2 * d - 1) * 56) + (179662 - d)) ^ 2 / (179662 - d) ^ 2 ≤ lowUpper := by
+    ((262144 - 179652) * ((2 * d - 1) * 56) + (179652 - d)) ^ 2 / (179652 - d) ^ 2 ≤ lowUpper := by
   have power : (2 * d - 1) * 56 ≤ (2 * 133804 - 1) * 56 := Nat.mul_le_mul_right _ (by omega)
-  have top : (262144 - 179662) * ((2 * d - 1) * 56) + (179662 - d) ≤
-      (262144 - 179662) * ((2 * 133804 - 1) * 56) + 179662 :=
+  have top : (262144 - 179652) * ((2 * d - 1) * 56) + (179652 - d) ≤
+      (262144 - 179652) * ((2 * 133804 - 1) * 56) + 179652 :=
     Nat.add_le_add (Nat.mul_le_mul_left _ power) (Nat.sub_le ..)
-  have bottom : (179662 - 133804) ^ 2 ≤ (179662 - d) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+  have bottom : (179652 - 133804) ^ 2 ≤ (179652 - d) ^ 2 := Nat.pow_le_pow_left (by omega) 2
   exact (Nat.div_le_div_right (Nat.pow_le_pow_left top 2)).trans (Nat.div_le_div_left bottom (by decide))
 
 theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
@@ -55,7 +55,7 @@ theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
   let h := M.overhead.toNat
   let d : ℕ := 131071 + h
   let W := RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
-  let v := 179662 - (W - (131071 - h - 1))
+  let v := 179652 - (W - (131071 - h - 1))
   have hp : 0 < h := by omega
   have hs : h ≤ 131070 := by omega
   have hd : d ≤ 133804 := by dsimp [d, h]; omega
@@ -67,14 +67,14 @@ theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
     height le_rfl (hd.trans_lt (by decide)) (hd.trans_lt (by decide)) nodes residues root
   rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)] at cnt
   change T.card * v ≤ lowBad * v + 262144 *
-    (((262144 - 179662) * ((2 * d - 1) * 56) + (179662 - d)) ^ 2 / (179662 - d) ^ 2) at cnt
+    (((262144 - 179652) * ((2 * d - 1) * 56) + (179652 - d)) ^ 2 / (179652 - d) ^ 2) at cnt
   have vv : lowVotes ≤ v := by
     unfold lowVotes v W lowThresh
     dsimp [h] at low ⊢
     unfold lowThresh at low
     omega
   obtain ⟨pos, feeFit, paid⟩ := lowReceipt
-  have bill : 262144 * (((262144 - 179662) * ((2 * d - 1) * 56) + (179662 - d)) ^ 2 / (179662 - d) ^ 2)
+  have bill : 262144 * (((262144 - 179652) * ((2 * d - 1) * 56) + (179652 - d)) ^ 2 / (179652 - d) ^ 2)
       ≤ (lowFee - lowBad) * v :=
     (Nat.mul_le_mul_left _ (lowPerNode hd)).trans (paid.trans (Nat.mul_le_mul_left _ vv))
   apply Nat.le_of_mul_le_mul_right _ (pos.trans_le vv)

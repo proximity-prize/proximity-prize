@@ -1,4 +1,8 @@
 import ProximityPrize.SubmissionLower.Z6969Pack0560
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 set_option autoImplicit false
 

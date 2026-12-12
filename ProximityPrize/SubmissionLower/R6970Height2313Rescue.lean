@@ -60,7 +60,7 @@ def initialCap (plan : Plan) : Fin 4 → ℕ :=
   pairCap plan.primeShape (plan.bank plan.first).shape
 
 def top (plan : Plan) (h : ℕ) (i : Fin plan.count) : ℕ :=
-  HelperSource.cutoffCount (plan.bank i).shape 179662 h (plan.reserve i)
+  HelperSource.cutoffCount (plan.bank i).shape 179652 h (plan.reserve i)
 
 def cutoff (plan : Plan) (h : ℕ) (i : Fin plan.count) : ℕ :=
   plan.top h i - 1
@@ -79,7 +79,7 @@ structure Ready (plan : Plan) (h : ℕ) : Prop where
   hmax : h ≤ 131070
   rank : ∀ i, P3_7_1.BankOK (plan.bank i)
   seed_small : ∀ i, (plan.bank i).shape.U < K1.p
-  wide : ∀ i, HelperSource.WidthGuard (plan.bank i) 179662 h (plan.reserve i)
+  wide : ∀ i, HelperSource.WidthGuard (plan.bank i) 179652 h (plan.reserve i)
   margin : ∀ i, plan.surplus h i
 
 theorem Ready.avoid {plan : Plan} {h : ℕ} (ready : plan.Ready h)
@@ -326,7 +326,7 @@ theorem prepare {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
   have contact (i : Fin plan.count) (γ : K) (hγ : γ∈Γ) :
       Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (plan.reserve i+1) (Q i) :=
     contact_at_mark F Crt noPole residues (inside i)
-      (FreeSource.buffered_fit (plan.bank i) 179662 _ (plan.reserve i) (ready.wide i)) γ hγ
+      (FreeSource.buffered_fit (plan.bank i) 179652 _ (plan.reserve i) (ready.wide i)) γ hγ
   obtain ⟨ini⟩ := initial_cover F irr (avoid plan.first) capsG (caps plan.first)
     (fun γ hγ => zero_of_contact (contact plan.first γ hγ))
   obtain ⟨kept, start, intro_pass, anti, passed, cap, cut⟩ :=
@@ -583,14 +583,14 @@ structure Plan.Sources (plan : Plan) (first last : ℕ) : Prop where
   reserve_fit : ∀ i, 2 * plan.reserve i ≤ (plan.bank i).shape.B
   seed_small : ∀ i, (plan.bank i).shape.U < K1.p
   narrow : ∀ i, (plan.bank i).shape.J < 131071-last
-  width : ∀ i, HelperSource.WidthGuard (plan.bank i) 179662 first (plan.reserve i)
+  width : ∀ i, HelperSource.WidthGuard (plan.bank i) 179652 first (plan.reserve i)
   covers : ∀ i, ∃ ends, Cover (Triangular (plan.request i)) last first ends
 
 theorem Plan.Sources.ready {plan : Plan} {first last h : ℕ} (S : plan.Sources first last)
     (lo : first ≤ h) (hi : h ≤ last) : plan.Ready h := by
   refine ⟨S.first_pos.trans_le lo, hi.trans S.last_safe, S.rank, S.seed_small, ?_, ?_⟩
   · intro i
-    exact HelperSource.width_at_height (plan.bank i) 179662 first h (plan.reserve i) lo
+    exact HelperSource.width_at_height (plan.bank i) 179652 first h (plan.reserve i) lo
       (hi.trans (S.last_safe.trans (by decide))) (S.reserve_fit i) (S.width i)
   · intro i
     obtain ⟨ends, cov⟩ := S.covers i
@@ -711,7 +711,7 @@ private theorem Run.terminal_cut
       apply zero_of_contact (r := 0)
       apply contact_at_mark F Crt noPole residues inside _ γ hit
       simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos multiplicity (by decide : 0 < 179662)) (by decide : 0 < 1)
+        Nat.sub_lt (Nat.mul_pos multiplicity (by decide : 0 < 179652)) (by decide : 0 < 1)
     exact proper_cut F _ (by decide) (R.parent_geom present).1 cap avoids zero
   let C (J : Ideal Ambient) : CutCover :=
     if mem : J∈lost then Classical.choose (oneCut J mem) else emptyCut
@@ -943,14 +943,14 @@ theorem regular_cut_count {u₀ deleted} {M : Model u₀ deleted} {Γ T : Finset
     (caps : RowCaps G (graphShape a u))
     (roots : ∀ z∈T, jetAt G (M.label z) (F.scalar z) = 0)
     (good : ∀ z∈T, regular G (M.label z) (F.scalar z))
-    (dp : 0 < d) (gap : d < 179662) (deg : ∀ z∈T, (F.scalar z).natDegree ≤ d) :
+    (dp : 0 < d) (gap : d < 179652) (deg : ∀ z∈T, (F.scalar z).natDegree ≤ d) :
     (T.card : ℚ) ≤ ((u * C.cost 0 + (a-1) * C.cost 1 : ℕ) : ℚ) *
-      MarkedAdaptive.price 262144 d 179662 := by
+      MarkedAdaptive.price 262144 d 179652 := by
   have bcap : cap (fun _ => 1) u (numerator G) := by
     intro i
     rw [show numerator G = -G.coeff 0 from rfl, coeff_neg]
     exact Submodule.neg_mem _ (coefficient_cap caps 0 i)
-  have possible : 179662 ≤ Fintype.card I := by
+  have possible : 179652 ≤ Fintype.card I := by
     rw [IRSProfile.card_index]
     decide
   have tame : d < p := gap.trans (by decide)
@@ -1043,7 +1043,7 @@ private theorem ceil_up (q : ℚ) : q ≤ (q.ceil.toNat : ℚ) := by
 private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ) ≤ q) : a ≤ q.ceil.toNat := by
   exact_mod_cast bound.trans (ceil_up q)
 
-def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179662
+def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179652
 def seedRate (u : ℕ) : ℕ := (incidence * u).ceil.toNat + 4
 def ordRate (a : ℕ) : ℕ := (incidence * (a - 1 : ℕ) + mu).ceil.toNat + 4
 
@@ -1430,7 +1430,7 @@ private theorem ceil_up (q : ℚ) : q ≤ (q.ceil.toNat : ℚ) := by
 private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ) ≤ q) : a ≤ q.ceil.toNat := by
   exact_mod_cast bound.trans (ceil_up q)
 
-def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179662
+def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179652
 def seedRate (u : ℕ) : ℕ := (incidence * u).ceil.toNat + 4
 def ordRate (a : ℕ) : ℕ := (incidence * (a - 1 : ℕ) + mu).ceil.toNat + 4
 
@@ -2130,7 +2130,7 @@ theorem produce {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (slope : G.natDegree = 1) (seeded : UsesSeed G)
     (caps : RowCaps G rescue.primeShape)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179662 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179652 M.overhead.toNat 10-1)) G)
     (mainDegree : a ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
     (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw)
@@ -2210,7 +2210,7 @@ theorem compensate (w c n v : ℕ) (cap : n ≤ v) :
 theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
     (F : Family M Γ) (sub : T⊆Γ) {G : Jet} (prime : Prime G) (slope : G.natDegree=1)
     {a U d : ℕ} (low : 2≤K1_14_2_2_2_1.jetDegree G) (hp : 0<U) (caps : RowCaps G (graphShape a U))
-    (physical : 131071+M.overhead≤(d:ℤ)) (dp : 0<d) (gap : d<179662) (tame : d<p)
+    (physical : 131071+M.overhead≤(d:ℤ)) (dp : 0<d) (gap : d<179652) (tame : d<p)
     {S : Finset Surface} (geo : ∀q∈S,Parent q)
     (src : Finset (Ideal Ambient)) (active : ∀J∈src,Active J)
     (origin : ∀q∈S,∃J∈src,q.asIdeal=J.comap toJet)
@@ -2232,7 +2232,7 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
     by_cases hz : (G.coeff j).coeff i = 0
     · simp [hz]
     · exact (caps j i hz).2.2
-  have fit : 179662≤Fintype.card I := by
+  have fit : 179652≤Fintype.card I := by
     rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]
     decide
   have counted := NativeSurfaceCount.regular_equation F sub proj.primitive.ne_zero
@@ -2247,7 +2247,7 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
       NativeLostCurve.seed,NativeSurfaceCount.label] using reg γ mem)
   have rounded := NativeSurfaceCount.round_price (bad:=0) (marks:=T.card) (g:=f.natDegree)
     (v:=K1_14_4.seedDegree f) (r:=H.graphDegree-1) (u:=U) (n:=Fintype.card I)
-    (a:=179662) (d:=d) (by simpa using counted)
+    (a:=179652) (d:=d) (by simpa using counted)
   simp only [Nat.zero_add] at rounded
   change T.card≤f.natDegree*JointRouted.seedWeight d U^2+
     2*K1_14_4.seedDegree f*JointRouted.seedWeight d U*JointRouted.ordWeight d (H.graphDegree-1) at rounded

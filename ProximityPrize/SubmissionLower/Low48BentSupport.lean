@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.Rescue739Pure01
+import ProximityPrize.SubmissionLower.Rescue739Pure02
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 set_option Elab.async false
 
@@ -10,7 +12,7 @@ open K1_13 (Shape)
 open K1_13_6_2_4 (Exponent)
 open scoped Pointwise
 
-abbrev Cap := Shape × ℕ
+
 
 def Add (a b : Cap) : Cap := (a.1.plus b.1, a.2 + b.2)
 
@@ -181,10 +183,10 @@ open K1_13_6_2_4 (Exponent)
 open K1_13_6_2_2_1 (support_bounds topWeight fifthWeight)
 noncomputable section
 
-def graph (p : Shape) : Cap := (⟨max p.b (p.j + 1), p.j + 1, p.t + 1⟩, 1)
 
-def lifted (p : Shape) (k : ℕ) : Cap :=
-  (⟨1 + k * (p.b - 1), 4 + k * (p.j - 2), 2 + k * p.t⟩, min (1 + k) ((2 + k * p.t) / 2))
+
+
+
 
 def Box (a : Cap) (D : GeoJets5) : Prop := ∀ m ∈ D.support, Allowed a m
 

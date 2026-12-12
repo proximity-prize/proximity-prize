@@ -4,6 +4,10 @@ import ProximityPrize.SubmissionLower.R6966ProofSpreadInterval
 import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
 import ProximityPrize.SubmissionLower.Z6969Pack0642
 
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 
 namespace Research6966.NearTerminal

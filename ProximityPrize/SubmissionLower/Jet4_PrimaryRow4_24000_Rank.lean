@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Rescue739Pure05
 import ProximityPrize.SubmissionLower.Z6970ExpandedCappedArithmetic
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Tactic.Ring
@@ -46,15 +47,15 @@ abbrev q0_24000 : ℕ := 28800
 abbrev agreement24000 : ℕ := 179662
 abbrev bankDegree24000 : ℕ := 133441
 
-/-- Antitone differentiated-degree cap for the `m_p = 24000` tapered `Row 4` bank. -/
-def cap24000 (q : ℕ) : ℕ := if q < 28800 then 13920 else (1041100 - 26 * q) / 25
+/- Antitone differentiated-degree cap for the `m_p = 24000` tapered `Row 4` bank. -/
+
 
 theorem cap24000_antitone : Antitone cap24000 := by
   intro a b hab
   unfold cap24000
   split <;> split <;> omega
 
-/-- Inverse cap: maximum `b`-degree allowed for a given differentiated count `u = m 1 + m 2 + m 3`. -/
+/- Inverse cap: maximum `b`-degree allowed for a given differentiated count `u = m 1 + m 2 + m 3`. -/
 def bMax24000 (u : ℕ) : ℕ := min 32160 (max 28799 ((1041100 - 25 * u) / 26))
 
 theorem le_bMax24000_iff {q u : ℕ} (hq : q ≤ 32160) (hu : u ≤ 13920) :
@@ -553,7 +554,7 @@ open AnchorPivot82180 (E mon poly Term sound_monomial src0 src3 src6 src7 spec0 
 open K1_13_2 K1_13_2_2 MvPolynomial
 open scoped BigOperators
 
-/-- Monomial ordering key for `J = 13920` (`M = 13921`, `M² = 193,794,241`). -/
+/- Monomial ordering key for `J = 13920` (`M = 13921`, `M² = 193,794,241`). -/
 def key (e : E) : ℕ :=
   581382723 * e.a + 387588482 * e.b + 193794242 * e.c + 13921 * e.f
 
@@ -1192,7 +1193,7 @@ theorem card_columns24000 (A D : ℕ) (hA : 0 < A) (hD : 3 < D) :
     (decode_mem24000 A D hA hD) (encode_mem24000 A D hA hD)
     (encode_decode24000 A D hA hD) (decode_encode24000 A D)
 
-/-- Tapered `Row 4` jet exponent box `jetExponents24000` (`B=32160, J=13920, T=4320, q₀=28800`). -/
+/- Tapered `Row 4` jet exponent box `jetExponents24000` (`B=32160, J=13920, T=4320, q₀=28800`). -/
 def jetExponents24000 : Set JetExp :=
   { m | m.weight gradeWeight ≤ 32160 ∧ m.weight oldWeight ≤ 13920 ∧
     m 3 ≤ 4320 ∧ m 1 + m 2 + m 3 ≤ cap24000 (m.weight gradeWeight) }
@@ -1340,7 +1341,7 @@ theorem scaled_columns24000 (A D : ℕ) (hA : 0 < A) (hD : 3 < D) (hb : D * 3216
   · exact sum_congr rfl fun q _ => by ring
   · exact sum_congr rfl fun q _ => by ring
 
-/-- Closed-form `indexMoment24000` via `TaperMoments.cumPrefix`. -/
+/- Closed-form `indexMoment24000` via `TaperMoments.cumPrefix`. -/
 theorem indexMoment24000_closed (d : ℕ) :
     indexMoment24000 d =
       24 * 13920 * cappedCount (d : ℤ) 13920 4320 -
@@ -1415,7 +1416,7 @@ theorem kMaxN_eq (a b : ℕ) : kMaxN a b = max a b := by
       · exact absurd (Nat.le_of_ble_eq_true e) h
     rw [hb, Bool.cond_false, max_eq_left (by omega)]
 
-/-- Fast raw-`Nat` `denN` matching `Low6969GateCell.denN`. -/
+/- Fast raw-`Nat` `denN` matching `Low6969GateCell.denN`. -/
 def denF (u : ℕ) : ℕ :=
   let q := Nat.div u 6
   let r := Nat.mod u 6
@@ -1475,7 +1476,7 @@ theorem spv_cappedSP (d u : ℕ) : spv (cappedSP d u) = K1_13_2.cappedCount (d :
       unfold K1_13_2.cumulative; rw [ite_eq_left]; simp only [Bool.or_eq_true, decide_eq_true_eq]; omega
     rw [hz, sub_zero]
 
-/-- Pure-`Nat` `denPrefix` for `n : ℕ` (matches `TaperMoments.denPrefix (n : ℤ)`). -/
+/- Pure-`Nat` `denPrefix` for `n : ℕ` (matches `TaperMoments.denPrefix (n : ℤ)`). -/
 def denPrefixF (n : ℕ) : ℕ :=
   let q := Nat.div n 6
   let r := Nat.mod n 6
@@ -1728,8 +1729,8 @@ theorem exact_finrank24000 (A D : ℕ) (hA : 0 < A) (hD : 3 < D) (hb : D * 32160
   exact Int.ofNat.inj hz
 
 theorem finrank_source24000_6977 :
-    Module.finrank K1_13.Geom (Source24000 179662 133441) = 3385093199535198459445912 := by
-  rw [exact_finrank24000 179662 133441 (by decide) (by decide) (by decide)]
+    Module.finrank K1_13.Geom (Source24000 179652 133395) = 3386308590520263819631700 := by
+  rw [exact_finrank24000 179652 133395 (by decide) (by decide) (by decide)]
 
 end AmbientAndMoments
 

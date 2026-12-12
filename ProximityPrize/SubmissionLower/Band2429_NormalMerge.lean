@@ -156,7 +156,7 @@ theorem normal_piece_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Fami
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
     (hjd : jetDegree G ≤ a) (hsd : seedDegree G ≤ s)
     (wide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179662 M.overhead.toNat (plan.reserve i))
+      HelperSource.WidthGuard (plan.bank i) 179652 M.overhead.toNat (plan.reserve i))
     (rows : ∀ i : Fin plan.count,
       ∃ Q ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff M.overhead.toNat i), ¬ G ∣ Q) :
     Nonempty (NormalPiece F Crt

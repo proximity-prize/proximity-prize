@@ -1718,8 +1718,8 @@ theorem exact_finrank8000 (A D : ℕ) (hA : 0 < A) (hD : 3 < D) (hb : D * 10667 
   omega
 
 theorem finrank_source8000_6977 :
-    Module.finrank K1_13.Geom (Source8000 179662 133441) = 14145275878012468987681 := by
-  rw [exact_finrank8000 179662 133441 (by decide) (by decide) (by decide)]
+    Module.finrank K1_13.Geom (Source8000 179652 133395) = 14150334827457321441763 := by
+  rw [exact_finrank8000 179652 133395 (by decide) (by decide) (by decide)]
 
 end AmbientAndMoments
 

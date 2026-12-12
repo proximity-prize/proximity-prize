@@ -11,7 +11,7 @@ set_option maxRecDepth 25000
 # Untapered 0-Pivot `m = 230` `Row 4` Bank (`Box₄(308, 129, 43)`) (`Jet4_Subcase2bBank230`)
 
 Provides the compact `Row 4` primary bank `U_230` for Operation Mog-6977 (`A = 179,662`, `D = 133,441`):
-- `m = 230`, `B = 308`, `J = 129`, `T = 43`, `cutoff230 = 230 * 179662 - 1 = 41,322,259`
+- `m = 230`, `B = 308`, `J = 129`, `T = 43`, `cutoff230 = 230 * 179652 - 1 = 41,322,259`
 - `symCount230 = 16,136,054`, `maxOrder230 = 894`
 - `dim(Source230) ≥ 273,390,036,093,856`, per-node rank `≤ 1,040,991,925`
 - `sourceRank230 = 500,248,906,656`, `layerNeed230 = 10,544,360` (`< 10,822,276 = ker / 46224`)
@@ -45,7 +45,7 @@ abbrev m230 : ℕ := 230
 abbrev B230 : ℕ := 308
 abbrev J230 : ℕ := 129
 abbrev T230 : ℕ := 43
-abbrev cutoff230 : ℕ := 41322259
+abbrev cutoff230 : ℕ := 41319959
 abbrev maxOrder230 : ℕ := 894
 abbrev symCount230 : ℕ := 16136054
 def sourceRank230 : ℕ := 500248906656
@@ -118,7 +118,7 @@ private theorem symCount230_chk :
 private theorem dim230_chk :
     (24 * 273390036093856 : ℤ) ≤
       fsum (fun s =>
-        24 * ((230 * 179662 : ℤ) - 133441 * (s : ℤ)) * flayerCard5 s 129 0 + flayerIdx24 s 129 0) 0 309 := by
+        24 * ((230 * 179652 : ℤ) - 133395 * (s : ℤ)) * flayerCard5 s 129 0 + flayerIdx24 s 129 0) 0 309 := by
   decide +kernel
 
 private theorem rank230_chk :
@@ -135,16 +135,16 @@ private def SourceEligible230 (e : SourceExponent) : Prop :=
   e.weight jetDegreeWeight ≤ 308 ∧
   e.weight jetDerivativeWeight ≤ 129 ∧
   e.weight topWeight ≤ 43 ∧
-  e.weight (differentialWeight 133441) ≤ cutoff230
+  e.weight (differentialWeight 133395) ≤ cutoff230
 
 private def sourceExponents230 : Set SourceExponent := { e | SourceEligible230 e }
 
 private theorem sourceExponents230_finite : sourceExponents230.Finite := by
-  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133441)
+  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133395)
     ?_ cutoff230).subset (fun e he => he.2.2.2)
   intro v; cases v with
   | none => decide
-  | some j => exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133441) j).ne'
+  | some j => exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133395) j).ne'
 
 private abbrev Source230 : Submodule Geom SourcePolynomial :=
   restrictSupport Geom sourceExponents230
@@ -623,8 +623,8 @@ private theorem local_rank230 (x y : Geom) :
       let grade := e.weight jetDegreeWeight
       let idx := e.weight jetDerivativeWeight
       let i : BlockIndex230 := (⟨grade, by have := he'.1; omega⟩, ⟨e none + (129 - idx), by have := he'.2.1; omega⟩)
-      have hw := weight_le_add_mul_totalJetDegree 133441 e
-      change e.weight (differentialWeight 133441) ≤ e none + 133441 * grade at hw
+      have hw := weight_le_add_mul_totalJetDegree 133395 e
+      change e.weight (differentialWeight 133395) ≤ e none + 133395 * grade at hw
       have hi : e ∈ blockExponents230 i := by
         refine ⟨⟨he'.1, he'.2.1, he'.2.2, ?_⟩, hx, rfl, ?_⟩
         · have := he'.1; unfold cutoff230; omega
@@ -667,12 +667,12 @@ private theorem local_rank230 (x y : Geom) :
   exact (h1.trans (h2.trans h3)).trans rankCharge230_le
 
 private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom Source230 := by
-  -- Bijection from `eulerSpace5 230 179662 133441 308 129 0` into `Source230` (since `e (some 4) = 0`)!
+  -- Bijection from `eulerSpace5 230 179652 133395 308 129 0` into `Source230` (since `e (some 4) = 0`)!
   let drop4 (e : Option (Fin 5) →₀ ℕ) : SourceExponent :=
     Finsupp.equivFunOnFinite.symm (fun v => match v with
       | none => e none
       | some j => e (some j.castSucc))
-  have hdrop_mem {e : Option (Fin 5) →₀ ℕ} (he : EulerEligible5 230 179662 133441 308 129 0 e) :
+  have hdrop_mem {e : Option (Fin 5) →₀ ℕ} (he : EulerEligible5 230 179652 133395 308 129 0 e) :
       drop4 e ∈ sourceExponents230 := by
     have h4 : e (some 4) = 0 := by have := he.1.2.2; omega
     have hdeg : (drop4 e).weight jetDegreeWeight = e.weight (jetDegreeWeight (d := 4)) := by
@@ -685,11 +685,11 @@ private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom S
       have h1 : (drop4 e).weight topWeight = (drop4 e) (some 3) := by
         simp [Finsupp.weight_eq_sum, Fintype.sum_option, topWeight, Pi.single_apply, smul_eq_mul]
       rw [h1]; have hj := he.1.2.1; rw [← hidx, source_index230] at hj; omega
-    have hdw : (drop4 e).weight (differentialWeight 133441) = e.weight (differentialWeight (d := 4) 133441) := by
-      have h5 := differentialWeight5_add_idx (D := 133441) (by decide) e
-      have h4' : (drop4 e).weight (differentialWeight (d := 3) 133441) + (drop4 e).weight jetDerivativeWeight =
-          (drop4 e) none + 133441 * (drop4 e).weight jetDegreeWeight := by
-        have hdw3 : differentialWeight (d := 3) 133441 = fun v => v.elim 1 (fun i => 133441 - i.val) := by
+    have hdw : (drop4 e).weight (differentialWeight 133395) = e.weight (differentialWeight (d := 4) 133395) := by
+      have h5 := differentialWeight5_add_idx (D := 133395) (by decide) e
+      have h4' : (drop4 e).weight (differentialWeight (d := 3) 133395) + (drop4 e).weight jetDerivativeWeight =
+          (drop4 e) none + 133395 * (drop4 e).weight jetDegreeWeight := by
+        have hdw3 : differentialWeight (d := 3) 133395 = fun v => v.elim 1 (fun i => 133395 - i.val) := by
           ext v; cases v <;> simp [differentialWeight]
         rw [hdw3, source_grade230, source_index230]
         simp only [Finsupp.weight_eq_sum, Fintype.sum_option, Option.elim_none,
@@ -700,18 +700,18 @@ private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom S
         have h2 : ((2 : Fin 4) : ℕ) = 2 := rfl
         have h3 : ((3 : Fin 4) : ℕ) = 3 := rfl
         rw [h0, h1, h2, h3]
-        have h133 : (133441 - 0 = 133441) ∧ (133441 - 1 = 133440) ∧ (133441 - 2 = 133439) ∧ (133441 - 3 = 133438) := by
+        have h133 : (133395 - 0 = 133395) ∧ (133395 - 1 = 133394) ∧ (133395 - 2 = 133393) ∧ (133395 - 3 = 133392) := by
           omega
         rw [h133.1, h133.2.1, h133.2.2.1, h133.2.2.2]; ring
       have hnone : (drop4 e) none = e none := by simp [drop4]
       omega
     exact ⟨hdeg.symm ▸ he.1.1, hidx.symm ▸ he.1.2.1, htop, by unfold cutoff230; have := he.2; omega⟩
-  let E5 := restrictSupport Geom {e | EulerEligible5 230 179662 133441 308 129 0 e}
+  let E5 := restrictSupport Geom {e | EulerEligible5 230 179652 133395 308 129 0 e}
   let φ : E5 →ₗ[Geom] Source230 :=
-    (basisRestrictSupport Geom {e | EulerEligible5 230 179662 133441 308 129 0 e}).constr Geom fun e =>
+    (basisRestrictSupport Geom {e | EulerEligible5 230 179652 133395 308 129 0 e}).constr Geom fun e =>
       ⟨monomial (drop4 e.val) 1, (monomial_mem_restrictSupport Geom).mpr (Or.inl (hdrop_mem e.property))⟩
   have hφ_inj : Function.Injective φ := by
-    have hdrop_inj : Set.InjOn drop4 {e | EulerEligible5 230 179662 133441 308 129 0 e} := by
+    have hdrop_inj : Set.InjOn drop4 {e | EulerEligible5 230 179652 133395 308 129 0 e} := by
       intro a ha b hb heq
       have ha4 : a (some 4) = 0 := by have := ha.1.2.2; omega
       have hb4 : b (some 4) = 0 := by have := hb.1.2.2; omega
@@ -727,7 +727,7 @@ private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom S
     suffices h0 : ∀ z : E5, φ z = 0 → z = 0 by
       intro x y hxy; exact sub_eq_zero.mp (h0 (x - y) (by rw [map_sub, hxy, sub_self]))
     intro z hz
-    set B := basisRestrictSupport Geom {e | EulerEligible5 230 179662 133441 308 129 0 e}
+    set B := basisRestrictSupport Geom {e | EulerEligible5 230 179652 133395 308 129 0 e}
     have hrep : ∑ e ∈ (B.repr z).support, (B.repr z) e • B e = z := by
       have := B.linearCombination_repr z
       rwa [Finsupp.linearCombination_apply, Finsupp.sum] at this
@@ -750,14 +750,14 @@ private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom S
       · intro hne; exact (hne he).elim
     exact Finset.sum_eq_zero fun e he => by rw [hcoeff0 e he, zero_smul]
   have : Module.Finite Geom E5 :=
-    eulerSpace5_finite 230 179662 133441 308 129 0 (by decide)
-  have hle : Module.finrank Geom (eulerSpace5 230 179662 133441 308 129 0) ≤
+    eulerSpace5_finite 230 179652 133395 308 129 0 (by decide)
+  have hle : Module.finrank Geom (eulerSpace5 230 179652 133395 308 129 0) ≤
       Module.finrank Geom Source230 := LinearMap.finrank_le_finrank_of_injective hφ_inj
-  have hge := finrank_eulerSpace5_ge 230 179662 133441 308 129 0 (by decide)
+  have hge := finrank_eulerSpace5_ge 230 179652 133395 308 129 0 (by decide)
   have heq : fsum (fun s =>
-        24 * ((230 * 179662 : ℤ) - 133441 * (s : ℤ)) * flayerCard5 s 129 0 + flayerIdx24 s 129 0) 0 309 =
+        24 * ((230 * 179652 : ℤ) - 133395 * (s : ℤ)) * flayerCard5 s 129 0 + flayerIdx24 s 129 0) 0 309 =
       ∑ s ∈ range 309,
-        (24 * ((230 * 179662 : ℤ) - 133441 * (s : ℤ)) * layerCard5 s 129 0 + layerIdx24 s 129 0) := by
+        (24 * ((230 * 179652 : ℤ) - 133395 * (s : ℤ)) * layerCard5 s 129 0 + layerIdx24 s 129 0) := by
     rw [fsum_zero_eq_sum_range]; simp only [flayerCard5_eq, flayerIdx24_eq]
   have h2 := (heq ▸ dim230_chk).trans hge
   omega
@@ -802,8 +802,8 @@ private theorem local_range_finite230 (x y : Geom) :
     refine Submodule.sum_mem _ fun e he => ?_
     by_cases hx : e none < 230
     · have he' := hR he
-      have hw := weight_le_add_mul_totalJetDegree 133441 e
-      change e.weight (differentialWeight 133441) ≤ e none + 133441 * e.weight jetDegreeWeight at hw
+      have hw := weight_le_add_mul_totalJetDegree 133395 e
+      change e.weight (differentialWeight 133395) ≤ e none + 133395 * e.weight jetDegreeWeight at hw
       exact ⟨⟨monomial e (R.coeff e), (monomial_mem_restrictSupport Geom).mpr
         (Or.inl ⟨he'.1, he'.2.1, he'.2.2, by have := he'.1; unfold cutoff230; omega⟩)⟩, rfl⟩
     · have h0 : localConstraintAt 230 0 0 (monomial e (R.coeff e)) = 0 := by
@@ -879,9 +879,9 @@ private theorem row_bounds230 (Q : Source230) :
       simp
     have hT : (m.optionElim n).weight topWeight = m 3 := by
       simp [Finsupp.weight_eq_sum, Fintype.sum_option, topWeight, Pi.single_apply, smul_eq_mul]
-    have hW : (m.optionElim n).weight (differentialWeight 133441) =
+    have hW : (m.optionElim n).weight (differentialWeight 133395) =
         n + m.sum (fun i a => (bankDegree6977 - i.val) * a) := by
-      have hdw : differentialWeight (d := 3) 133441 = fun v => v.elim 1 (fun i => 133441 - i.val) := by
+      have hdw : differentialWeight (d := 3) 133395 = fun v => v.elim 1 (fun i => 133395 - i.val) := by
         ext v; cases v <;> simp [differentialWeight]
       rw [hdw, Finsupp.weight_eq_sum, Fintype.sum_option,
         Finsupp.sum_fintype _ _ (fun _ => Nat.mul_zero _)]

@@ -30,7 +30,7 @@ open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
 
-abbrev agreement : ℕ := 179662
+abbrev agreement : ℕ := 179652
 abbrev wordDegree : ℕ := 133804
 abbrev rate := MarkedEvaluation.rate
 
@@ -56,7 +56,7 @@ private theorem root_at_node_6971 {P : Ordinate} {z : L} {S : (Polynomial K)}
   rw [commute,coe_evalRingHom,value] at eq
   exact eq.trans (h.trans eval_zero)
 
-private theorem pure_node_price_6971 {w s T} (W : Word 179662 133804 w s T)
+private theorem pure_node_price_6971 {w s T} (W : Word 179652 133804 w s T)
     (z : K → L) (inj : Set.InjOn z (T:Set K)) (P : Ordinate) (irr : Irreducible P)
     (pos : 0<P.natDegree) (pure : RetainedCompression.PureNodes w P)
     (marks : ∀ γ∈T, MarkedFiber P (z γ) (liftPoly (s γ))) :

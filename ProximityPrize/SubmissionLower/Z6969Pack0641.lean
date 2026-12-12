@@ -10,6 +10,10 @@ import ProximityPrize.SubmissionLower.Z6969Pack0632
 import ProximityPrize.SubmissionLower.Z6969Pack0534
 import ProximityPrize.SubmissionLower.Z6969Pack0590
 
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 
 -- Source: Research6969.FastHeight
@@ -18,8 +22,8 @@ set_option autoImplicit true
 namespace Research6969.FastHeight
 open JointRouted (seedWeight ordWeight)
 
-def side (d u:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*u) 179662+4
-def ordinate (d r:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*r*(179662-d)+(262144-d)*179662) (179662*(179662-d))+4
+def side (d u:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*u) 179652+4
+def ordinate (d r:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*r*(179652-d)+(262144-d)*179652) (179652*(179652-d))+4
 
 theorem side_eq (d u:ℕ):seedWeight d u=side d u:=by
   unfold seedWeight side MarkedAdaptive.price
@@ -28,12 +32,12 @@ theorem side_eq (d u:ℕ):seedWeight d u=side d u:=by
   push_cast
   ring
 
-theorem ordinate_eq (d r:ℕ) (gap:d<179662):ordWeight d r=ordinate d r:=by
+theorem ordinate_eq (d r:ℕ) (gap:d<179652):ordWeight d r=ordinate d r:=by
   unfold ordWeight ordinate MarkedAdaptive.price
   rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18),FastCell.ratio]
   congr 2
-  have pos:0<179662-d:=by omega
-  have nz:((179662-d:ℕ):ℚ)≠0:=by exact_mod_cast pos.ne'
+  have pos:0<179652-d:=by omega
+  have nz:((179652-d:ℕ):ℚ)≠0:=by exact_mod_cast pos.ne'
   push_cast
   field_simp [nz]
   <;> ring
@@ -145,7 +149,7 @@ theorem Row.proves {first last} (b:Row first last) {m:Book} {GCap:ℕ} (ok:b.che
   rw [a] at offBound
   have endD:131071+M.overhead≤(d:ℤ):=by dsimp [d];omega
   have dp:0<d:=by dsimp [d];omega
-  have gap:d<179662:=by dsimp [d];omega
+  have gap:d<179652:=by dsimp [d];omega
   have tame:d<p:=by change 131071+last<2130706433;omega
   have within:S.onLabels⊆Γ:=S.onSub.trans sdiff_subset
   have laws:=OrdinaryGeometry.laws P N S gp
@@ -248,7 +252,7 @@ structure Case where
   hits:ℕ
   weight:ℕ
   seed:ℕ
-abbrev A:ℕ:=179662
+abbrev A:ℕ:=179652
 abbrev side:ℕ:=265410
 abbrev box : Fin 2→ℕ:=fun _=>side
 abbrev Case.shape (b:Case):=b.bank.shape
@@ -422,14 +426,14 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ
     by change 4184<K1.p;decide⟩
   obtain ⟨l,r,first,lh,hr,rhi,pos⟩:=PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B*(131071-l)≤b.N := by
-    change 4184*(131071-l)≤3000*179662
+    change 4184*(131071-l)≤3000*179652
     exact (Nat.mul_le_mul_left 4184 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow:b.shape.J<131071-r:=by change 900<131071-r;omega
   have fits:TerminalBanks.inside b.shape Research6969.SpreadCatalogue.shape:=by
     change 0<3000 ∧ 4184≤4184 ∧ 900≤900 ∧ 530820≤530820
     decide
-  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179662<K1.p;decide)
-    (by change 0<3000*179662;decide) rank (by change 265410+265410≤530820;decide)
+  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179652<K1.p;decide)
+    (by change 0<3000*179652;decide) rank (by change 265410+265410≤530820;decide)
     ep pos Crt word fits geo pass whole degree gp grade native physical weight seed pts velocity n many ?_
   intro y hy
   obtain ⟨z,hz,rfl⟩:=mem_image.mp hy
@@ -600,188 +604,9 @@ end
 end Research6969.OrdinaryRoute
 end Z6969Source0870
 
--- Source: Research6969.Ordinary
-section Z6969Source0871
-set_option autoImplicit true
-namespace Research6969.Ordinary
-noncomputable section
-open Finset Polynomial
-open K1 (K p)
-open K1_14 (Equation jetAt atX)
-open K1_14_1 (PoleData CRTLift)
-open K1_14_3 (Surface SeedField ProjectedProduct Parent)
-open Lower6960.Far6969RescueGeometry (Model Family OnSurface word)
-open Research6966
-open JointLedger (Book markedDebit)
-open scoped Classical
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 10000
-
-theorem small {u del} {M:Model u del} {Γ} (F:Family M Γ) (hi:M.overhead.toNat≤2733) (paid:Finset K)
-    {parents:Finset Surface} {f:Equation} (pr:JointProjection.Product parents f)
-    (cover:∀z∈Γ,z∈paid ∨ ∃q∈parents,OnSurface F q z)
-    (m:Book) (bill:paid.card+m.ordinateCredit*f.natDegree+m.seedCredit*K1_14_4.seedDegree f≤m.fee)
-    (vCap:K1_14_4.seedDegree f≤m.seedMass) {e limit:ℕ} (grade:f.natDegree≤e) (small:e<64)
-    (guard:(2*e-1)*m.seedMass<p) (table:∀i:Fin (e+1),m.fee+markedDebit m i.val≤limit+m.ordinateCredit*i.val):
-    Γ.card≤limit:=by
-  classical
-  let S:=Γ\paid
-  have sub:S⊆Γ:=sdiff_subset
-  have words:=JointMarked.owned_count F sub hi f pr.primitive pr.separable (grade.trans_lt small) le_rfl
-    ((Nat.mul_le_mul (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 grade) _) vCap).trans_lt guard) (by
-      intro z hz
-      obtain ⟨q,hq,on⟩:=(cover z (sub hz)).resolve_left (mem_sdiff.mp hz).2
-      simpa [jetAt,Polynomial.eval_map] using on (C f) (pr.vanishes hq))
-  have count:=words.trans (JointLedger.marked_le m f.natDegree _ vCap)
-  have pay:=table ⟨f.natDegree,by omega⟩
-  change m.fee+markedDebit m f.natDegree≤limit+m.ordinateCredit*f.natDegree at pay
-  have total:Γ.card≤S.card+paid.card:=card_le_card_sdiff_add_card
-  omega
-
-theorem choose_graph {u del} {M:Model u del} {Γ} (F:Family M Γ) {D:PoleData M.overhead.toNat}
-    (Crt:CRTLift D) (lo:2490≤M.overhead.toNat) (hi:M.overhead.toNat≤2733)
-    {S:Finset Surface} {f:Equation} (pr:JointProjection.Product S f) (large:22≤f.natDegree)
-    (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt (word M) 179662 SpreadCatalogue.shape q):
-    ∃G:Pade.Row SeedField, G.primitive ∧ G.graphDegree≤TransitionClassification.maxGraph (TransitionClassification.band f.natDegree) ∧
-      Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S)
-        (TransitionClassification.content (TransitionClassification.band f.natDegree)):=by
-  rcases pr with pr|⟨_,rfl⟩
-  · have yes:S.Nonempty:=by
-      by_contra no
-      have dv:=NativeOrdinateMass.divides_of_member (D:=1) pr (fun q h=>False.elim (no ⟨q,h⟩))
-      have zero:=natDegree_le_of_dvd dv (one_ne_zero:(1:Equation)≠0)
-      simp only [natDegree_one] at zero
-      omega
-    exact TransitionClassification.graph_above_twenty_one Crt (word M) lo hi S yes geo pass pr large
-  · simp at large
-
-end
-end Research6969.Ordinary
-end Z6969Source0871
-
--- Source: Research6969.PrefixMiddlePacketView
-section Z6969Source0872
-set_option autoImplicit true
-namespace Lower6960.Prefix6969MiddleTransfer
-noncomputable section
-
-open K1_14_1 (PoleData CRTLift)
-open Far6969RescueGeometry (Model Family)
-
-def Packet.toEarlyPacket {u del} {M : Model u del} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (P : Packet F Crt) :
-    Prefix6969Early.Packet F Crt fee ordCredit seedCredit grade width :=
-  ⟨P.paid,P.parents,P.projected,P.project,P.geo,P.terminal,P.degree_cap,P.seed_cap,P.bill,P.cover⟩
-
-end
-end Lower6960.Prefix6969MiddleTransfer
-end Z6969Source0872
-
--- Source: Research6969.OrdinaryPackets
-section Z6969Source0873
-set_option autoImplicit true
-namespace Research6969.OrdinaryPackets
-noncomputable section
-open Finset Polynomial
-open K1 (p)
-open K1_14_1 (PoleData CRTLift)
-open K1_14_3 (SeedField ProjectedProduct)
-open Lower6960
-open Far6969RescueGeometry (Model Family)
-open Research6966
-open JointLedger (Book markedDebit)
-set_option maxRecDepth 9000
-set_option maxHeartbeats 1200000
-
-abbrev limit:ℕ:=280000000000000000
-abbrev middle:Book:=⟨231489655095942611,6105,131528572298280,1592972508796⟩
-abbrev near:Book:=⟨234446809804618293,6143,133994566145700,1590006772040⟩
-
-def prices (b:Book) (cap:ℕ):Bool:=GradeTable.first (fun e=>decide
-  (b.fee+markedDebit b e≤limit+b.ordinateCredit*e)) (cap+1)
-
-theorem reduce {u del} {M:Model u del} {Γ} (F:Family M Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D)
-    (lo:2490≤M.overhead.toNat) (hi:M.overhead.toNat≤2733) (b:Book) (e:ℕ)
-    (P:Prefix6969Early.Packet F Crt b.fee b.ordinateCredit b.seedCredit e b.seedMass)
-    (safe:41*b.seedMass<p) (ok:prices b 21=true) :
-    Γ.card≤limit ∨ ProjectedProduct P.parents P.projected ∧ 22≤P.projected.natDegree ∧
-      ∃G:Pade.Row SeedField,G.primitive ∧ G.graphDegree≤TransitionClassification.maxGraph (TransitionClassification.band P.projected.natDegree) ∧
-        Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets P.parents)
-          (TransitionClassification.content (TransitionClassification.band P.projected.natDegree)):=by
-  by_cases low:P.projected.natDegree≤21
-  · apply Or.inl
-    exact Ordinary.small F hi P.paid P.project P.cover b P.bill P.seed_cap low (by decide) safe
-      (fun i=>of_decide_eq_true (GradeTable.entry ok i.isLt))
-  · have large:22≤P.projected.natDegree:=by omega
-    have pick:=Ordinary.choose_graph F Crt lo hi P.project large P.geo P.terminal
-    rcases P.project with actual|⟨_,zero⟩
-    · exact Or.inr ⟨actual,large,pick⟩
-    · rw [zero,natDegree_one] at large
-      omega
 
 
-end
-end Research6969.OrdinaryPackets
-end Z6969Source0873
 
--- Source: Research6969.OrdinaryComplete
-section Z6969Source0874
-set_option autoImplicit true
-namespace Research6969.OrdinaryComplete
-noncomputable section
-open K1 (K I p)
-open K1_14 (L)
-open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
-open K1_14_3 (SeedField)
-open Lower6960
-open Far6969RescueGeometry (Model Family)
-open Research6966
-open Finset Polynomial
-open JointLedger (Book)
-open OrdinaryRoute
-open scoped Classical
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 13000
-
-def upper (cap:ℕ) (b:Fin 8):ℕ:=![22,24,27,32,40,49,63,cap] b
-
-theorem upper_band {e cap:ℕ} (room:e≤cap):e≤upper cap (TransitionClassification.band e):=by
-  unfold TransitionClassification.band
-  split_ifs <;>dsimp [upper] <;>omega
-
-def Catalogue (first last:ℕ) (m:Book) (g:ℕ):Prop:=
-  ∀(b:Fin 8) (a:ℕ),0<a→a≤TransitionClassification.maxGraph b→
-    Tail first last m g (TransitionClassification.grade b) (upper g b) (TransitionClassification.content b) a 0
-
-theorem count {first last:ℕ} {m:Book} {g:ℕ} (valid:Catalogue first last m g)
-    (small:OrdinaryPackets.prices m 21=true) (char:41*m.seedMass<p) (firstFit:2490≤first) (lastFit:last≤2733)
-    {u del} {M:Model u del} {Γ} (F:Family M Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D)
-    (P:Prefix6969Early.Packet F Crt m.fee m.ordinateCredit m.seedCredit g m.seedMass)
-    (lo:first≤M.overhead.toNat) (hi:M.overhead.toNat≤last)
-    (noPole:∀i:I,(poleProduct D).eval (algebraMap K L (K1.node i))≠0)
-    (res:∀z∈Γ,MarkResidues D (M.label z) (F.scalar z)) : Γ.card≤OrdinaryCell.target := by
-  rcases OrdinaryPackets.reduce F Crt (firstFit.trans lo) (hi.trans lastFit) m g P char small with done|⟨project,large,G,gp,cap,ctrl⟩
-  · exact done
-  let b:=TransitionClassification.band P.projected.natDegree
-  obtain ⟨N⟩:=PadeNativeQuotient.exists_native gp
-  obtain ⟨physical⟩:=HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
-    (by rw [NativeGraphMarks.slope_degree N gp];decide)
-  have nonempty:P.parents.Nonempty:=by
-    by_contra empty
-    have dvd:=NativeOrdinateMass.divides_of_member (D:=1) project (fun q h=>False.elim (empty ⟨q,h⟩))
-    have zero:=natDegree_le_of_dvd dvd (one_ne_zero:(1:K1_14.Equation)≠0)
-    simp only [natDegree_one] at zero;omega
-  let x:Context first last m g:=⟨u,del,M,Γ,F,D,Crt,P,project,nonempty,G,N,gp,physical,
-    TransitionClassification.content b,ctrl,firstFit,lastFit,lo,hi,noPole,res⟩
-  have positive:0<G.graphDegree:=by
-    unfold Pade.Row.graphDegree
-    exact (Nat.zero_lt_succ _).trans_le (le_max_left ..)
-  exact valid b G.graphDegree positive cap x ⟨TransitionClassification.lower_bound large,upper_band P.degree_cap,
-    rfl,rfl,Nat.zero_le _,by simp⟩
-
-end
-end Research6969.OrdinaryComplete
-end Z6969Source0874
 
 -- Source: Research6969.OrdAuxBanks
 section Z6969Source0875
