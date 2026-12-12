@@ -20,23 +20,23 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private abbrev wideWeight : ℕ := 12706547201
+private abbrev wideWeight : ℕ := 12706840601
 private def wideWitness (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,108,2033021092,400,1068,432144,1102065023,2033069563,0,0⟩ else ⟨true,108,2033021092,400,1068,432144,1102065023,4066139126,0,0⟩
+  ⟨true,108,2033063035,400,1068,432064,1102264031,2033111507*q,0,0⟩
 private theorem widePrice (q : ℕ) (hq : q=1 ∨ q=2) :
     Binary6407NativeCaps.allowance base priceDegree wideWeight priceGap q (priceSeed q)
       (priceBudget q) (wideWitness q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 private theorem wideCleaned {W WF nReg nThree nFinite : ℕ}
-    (wf : WF≤5540540) (three : nThree≤18550) (finite : nFinite≤81319)
+    (wf : WF≤5540540) (three : nThree≤19839) (finite : nFinite≤81319)
     (raw : W+2*regularDepth*nReg≤sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)) :
     W≤wideWeight := by
   have raw' := raw.trans (Nat.add_le_add_left
     (Nat.mul_le_mul_left slopeCap (Nat.sub_le_sub_right wf 1048574))
     (sourceWeight nReg nThree nFinite))
-  have pos : 1≤2*(base*1481787+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
-    exact (by decide : 1≤2*(base*1481787)).trans
+  have pos : 1≤2*(base*1481707+regularDepth*(nReg+nThree)+finiteDepth*nFinite) := by
+    exact (by decide : 1≤2*(base*1481707)).trans
       (Nat.mul_le_mul_left _ ((Nat.le_add_right ..).trans (Nat.le_add_right ..)))
   unfold sourceWeight at raw'
   zify [pos] at raw' three finite ⊢
@@ -56,7 +56,7 @@ private theorem wide_card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ 
 theorem payment_of_native_surplus_wide6412 {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5540540) (n3 : (three f).card ≤ 18550)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5540540) (n3 : (three f).card ≤ 19839)
     (nFinite : (finiteOnes f marks).card ≤ 81319)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
@@ -82,7 +82,7 @@ theorem payment_of_native_surplus_wide6412 {u₀ u₁ : I→K} {q : ℕ} {marks 
       exact d.D.hFvan
     have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
       rw [B6407HybridP64.eval_linePow,←d.fitSet,d.fullFits,d.message,d.received]
-    have many : 1481787 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
+    have many : 1481707 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
     exact root z he (P z) (Az z) pd onF fit (fit_load (marks:=marks) d many)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-

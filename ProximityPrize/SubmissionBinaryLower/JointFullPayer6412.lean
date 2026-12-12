@@ -33,8 +33,8 @@ private theorem card_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
 theorem payment_of_native_surplus_joint6412 {u₀ u₁ : I→K} {q : ℕ} {marks : Bool} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5523868) (n3 : (three f).card ≤ 18550)
-    (nFinite : (finiteOnes f marks).card ≤ 111301)
+    (cap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5526050) (n3 : (three f).card ≤ 19839)
+    (nFinite : (finiteOnes f marks).card ≤ 119039)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z) < 31000)
@@ -59,7 +59,7 @@ theorem payment_of_native_surplus_joint6412 {u₀ u₁ : I→K} {q : ℕ} {marks
       exact d.D.hFvan
     have fit (i : I) : i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
       rw [B6407HybridP64.eval_linePow,←d.fitSet,d.fullFits,d.message,d.received]
-    have many : 1481787 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
+    have many : 1481707 ≤ (Az z).card := d.fitSet ▸ d.D.hAz_card
     exact root z he (P z) (Az z) pd onF fit (fit_load (marks:=marks) d many)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree Q wY:ℤ)-

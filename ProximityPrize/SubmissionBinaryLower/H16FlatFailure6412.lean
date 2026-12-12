@@ -39,16 +39,16 @@ theorem exceptional_eq_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁
   omega
 
 def EncodedPass (WF n₀ n₁ n₃ nₑ : ℤ) : Prop :=
-  0≤147399839-408*(n₀+n₁+nₑ)+16480*n₃ ∧
-  0≤152642714-WF-408*(n₀+n₁+nₑ)+16480*n₃ ∧
+  0≤143919679-408*(n₀+n₁+nₑ)+16480*n₃ ∧
+  0≤149162554-WF-408*(n₀+n₁+nₑ)+16480*n₃ ∧
   (∀ qp : ℕ,qp=1 ∨ qp=2 → ∀ upper : Bool,0<encodedMargin qp upper WF n₀ n₁ n₃ nₑ)
 
 private theorem encoded_room (WF n₀ n₁ n₃ nr ne : ℕ)
     (part : n₀+n₁+n₃+nr+ne=2097152) :
-    let W := 2*(21751*1481787+204*nr+8444*n₃)-1
+    let W := 2*(21751*1481707+204*nr+8444*n₃)-1
     (wY*62150≤W ∧ wY*62145≤W-WF) ↔
-      (0≤147399839-408*((n₀:ℤ)+n₁+ne)+16480*n₃ ∧
-       0≤152642714-(WF:ℤ)-408*((n₀:ℤ)+n₁+ne)+16480*n₃) := by
+      (0≤143919679-408*((n₀:ℤ)+n₁+ne)+16480*n₃ ∧
+       0≤149162554-(WF:ℤ)-408*((n₀:ℤ)+n₁+ne)+16480*n₃) := by
   dsimp only
   change (1048575*62150≤_ ∧ 1048575*62145≤_) ↔ _
   omega

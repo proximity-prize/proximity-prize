@@ -14,7 +14,7 @@ local notation "E" => FractionRing K[X]
 theorem joint_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     (hq : seed=1 ∨ seed=2) (S : Finset K) (PP : K→K[X]) (fits : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (PP z) (fits z)))
-    (lo : 5430001≤f.WF) (hi : f.WF≤5523868)
+    (lo : 5430001≤f.WF) (hi : f.WF≤5526050)
     (gap : ∀ z∈S, B6401FactorBound.G_val f.WF f.k (fits z)<31000)
     {z : K} (hz : z∈S) (n : NativeAt f z (PP z) (fits z))
     (den : K[X][X]) (red : B6407GradedShear.IsReduced ((f.F.coeff 1).coeff 4) den)
@@ -60,8 +60,8 @@ theorem joint_companion_direct_payment6412 {u₀ u₁ : I→K} {seed : ℕ} {f :
     omega
   have fp := joint_cross_zero_affine_pass6412 n low window geometry derivativeGate plane6410 s p0
     p q r qn p2 q2 r2 On R T Tn norm A B Φn unpaid extendedUnpaid cross den.natDegree tx (n.weight.symm ▸ lo) hq
-  have n3 : (B6407MixedTotal.three f).card≤18550 := by
-    change B6407GateOrdinary.count f.k 3≤18550
+  have n3 : (B6407MixedTotal.three f).card≤19839 := by
+    change B6407GateOrdinary.count f.k 3≤19839
     have h := window.charge
     unfold B6407LabelAlphabet.charge at h
     have hforced : (B6407LabelAlphabet.forced f).card=B6407GateOrdinary.count f.k 3 := rfl

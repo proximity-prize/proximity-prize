@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.ExteriorShapes6412
+import ProximityPrize.SubmissionBinaryLower.ExteriorOddRows6412
 import ProximityPrize.SubmissionBinaryLower.ExteriorPlanDefs6412
 import ProximityPrize.SubmissionBinaryLower.ExteriorWitnessTable6411
 set_option Elab.async false
@@ -52,7 +52,7 @@ private theorem tax_bounds {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
       ((d.D.W_F:ℤ)-1048574-d.D.a1-3*d.D.a2-5*d.D.a3)+finiteOnes d.D) by unfold tax finiteOnes; linarith only [h.1])
 
 private theorem h16_of_witness {D : KerD45Data} {s : KerD45Syzygy D}
-    (w : Witness D s) (rem : Remaining w) :
+    (w : Witness D s) (rem : EvenRemaining w) :
     (((-(2097152 : ℚ)) * (w.point (0:Fin 21))) + ((4194304 : ℚ) * (w.point (1:Fin 21))) +
       ((6291456 : ℚ) * (w.point (2:Fin 21))) + ((-(2097152 : ℚ)) * (w.point (3:Fin 21))) +
       ((-(8388608 : ℚ)) * (w.point (4:Fin 21))) + ((2097152 : ℚ) * (w.point (10:Fin 21))) +
@@ -72,7 +72,7 @@ private theorem h16_of_witness {D : KerD45Data} {s : KerD45Syzygy D}
   linarith only [hQ, h0, h1, h2, h3, h4, h10, h14, h15, h16, h17, h18]
 
 private theorem h35_of_witness {D : KerD45Data} {s : KerD45Syzygy D}
-    (w : Witness D s) (rem : Remaining w) :
+    (w : Witness D s) (rem : EvenRemaining w) :
     (((3 : ℚ) * (tax D:ℚ)) ≤
       ((2097152 : ℚ) * (w.point (10:Fin 21))) +
       ((2 : ℚ) * ((w.s2e : ℚ) + (D.n0:ℚ) + ((2097152 : ℚ) * (w.point (14:Fin 21))) +
@@ -104,12 +104,12 @@ private theorem signed_supply6411 (D : KerD45Data) (r : ℕ)
     omega
   exact_mod_cast si
 
-theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+private theorem native_even_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (geom : B6407SmallGateOrdinary.Geometry f) (middle : d.D.gj 1=0)
-    (s : KerD45Syzygy d.D) (w : Witness d.D s) (rem : Remaining w)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤40013)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤111301)
+    (s : KerD45Syzygy d.D) (w : Witness d.D s) (rem : EvenRemaining w)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42725)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119039)
     (r : ℕ) (supply : tax d.D≤r+d.D.n0+finiteOnes d.D+exceptional d.D+d.D.n3+
       (d.D.W_F-wY+1-B6407P0Profile.fitLoad d.D)) :
     ExteriorProfileRows6412 (nativeProfile d (tax d.D)) r w.point w.s2e := by
@@ -117,14 +117,15 @@ theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u
   have g := actual_gap low
   obtain ⟨_,t₂⟩ := tax_bounds d low geom middle
   have finLe := finiteOnes_le d.D
-  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤40013 := by
-    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤40013 := by exact_mod_cast tangent
+  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤42725 := by
+    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤42725 := by exact_mod_cast tangent
     push_cast [Nat.cast_sub finLe] at t
     exact_mod_cast t
-  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤111301 := by exact_mod_cast alphabet
+  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤119039 := by exact_mod_cast alphabet
   simp only [ExteriorProfileRows6412,nativeProfile,Int.cast_natCast]
   change ExteriorShapes6412.NativeRows w.point d.D.W_F (tax d.D) d.D.n0 d.D.n1 d.D.n3
       (exceptional d.D) (finiteOnes d.D) ((d.D.W_F:ℚ)-5242874) w.s2e r
+  apply ExteriorShapes6412.EvenRows.toNativeRows
   constructor
   · linarith only [Nat.cast_nonneg (α:=ℚ) d.D.n0]
   · linarith only [Nat.cast_nonneg (α:=ℚ) d.D.n3]
@@ -172,5 +173,82 @@ theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u
   · rw [w.a1,w.a2,w.a3]
     simp only [show N=2097152 from rfl,Nat.cast_ofNat]
     linarith only [signed_supply6411 d.D r supply]
+  · exact w.nonnegative 18
+  · exact w.nonnegative 5
+  · exact Nat.cast_nonneg _
+  · rw [w.a0, w.a1, w.a2, w.a3]
+    simp only [show N=2097152 from rfl, Nat.cast_ofNat]
+    linarith only [g]
+
+
+private theorem native_odd_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
+    (geom : B6407SmallGateOrdinary.Geometry f) (middle : d.D.gj 1=0)
+    (s : KerD45Syzygy d.D) (w : Witness d.D s) (odd : w.rGt = true ∧ w.r4g4 = true ∧ w.bCase = 3)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42725)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119039)
+    (r : ℕ) (supply : tax d.D≤r+d.D.n0+finiteOnes d.D+exceptional d.D+d.D.n3+
+      (d.D.W_F-wY+1-B6407P0Profile.fitLoad d.D)) :
+    ExteriorProfileRows6412 (nativeProfile d (tax d.D)) r w.point w.s2e := by
+  have g := actual_gap low
+  obtain ⟨_,t₂⟩ := tax_bounds d low geom middle
+  have finLe := finiteOnes_le d.D
+  have tan : (6:ℚ)*d.D.n0+3*((d.D.n1:ℚ)-finiteOnes d.D)≤42725 := by
+    have t : (((6*d.D.n0+3*(d.D.n1-finiteOnes d.D)):ℕ):ℤ)≤42725 := by exact_mod_cast tangent
+    push_cast [Nat.cast_sub finLe] at t
+    exact_mod_cast t
+  have alph : (finiteOnes d.D:ℚ)+2*exceptional d.D+6*d.D.n3≤119039 := by exact_mod_cast alphabet
+  simp only [ExteriorProfileRows6412,nativeProfile,Int.cast_natCast]
+  change ExteriorShapes6412.NativeRows w.point d.D.W_F (tax d.D) d.D.n0 d.D.n1 d.D.n3
+      (exceptional d.D) (finiteOnes d.D) ((d.D.W_F:ℚ)-5242874) w.s2e r
+  have ub := w.upper
+  have eq := w.equal
+  rw [odd.1, odd.2.1, odd.2.2] at ub eq
+  apply OddExterior.pay _ _ _ _ _ _ _ _ _ _ _ _ w.nonnegative ub eq
+  constructor
+  · linarith only [Nat.cast_nonneg (α:=ℚ) (exceptional d.D)]
+  · have hf : (finiteOnes d.D:ℚ)≤d.D.n1 := by exact_mod_cast finLe
+    linarith only [hf]
+  · have hb : (d.D.W_F:ℚ)≤5518542+2*d.D.n3 := by exact_mod_cast low.weightHi
+    linarith only [hb]
+  · ring
+  · linarith only [tan]
+  · linarith only [alph]
+  · have ld := actual_leading d.D
+    have a0 : 0≤(d.D.a0:ℚ) := Nat.cast_nonneg _
+    linarith only [t₂,g,ld,a0]
+  · rw [w.n0]
+    norm_num [N,wY] <;> ring
+  · rw [w.n1]
+    norm_num [N,wY] <;> ring
+  · rw [w.n3]
+    norm_num [N,wY] <;> ring
+  · rw [w.weight]
+    norm_num [N,wY] <;> ring
+  · have hb : (finiteOnes d.D : ℚ) ≤ (w.e1 : ℚ) + w.erem + s.D1.natDegree := by
+      exact_mod_cast finiteOnes_le_e1_erem_D1 w
+    have h14 := w.fit1; have h16 := w.fitRemainder; have h18 := w.D1
+    simp only [show N = 2097152 from rfl, Nat.cast_ofNat] at h14 h16 h18
+    linarith only [hb,h14,h16,h18]
+  · linarith only [Nat.cast_nonneg (α:=ℚ) r]
+  · rw [w.a1,w.a2,w.a3]
+    simp only [show N=2097152 from rfl,Nat.cast_ofNat]
+    linarith only [signed_supply6411 d.D r supply]
+  · rw [w.a0, w.a1, w.a2, w.a3]
+    simp only [show N=2097152 from rfl, Nat.cast_ofNat]
+    linarith only [g]
+
+theorem native_exterior_rows6412 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
+    (geom : B6407SmallGateOrdinary.Geometry f) (middle : d.D.gj 1=0)
+    (s : KerD45Syzygy d.D) (w : Witness d.D s) (rem : Remaining w)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42725)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119039)
+    (r : ℕ) (supply : tax d.D≤r+d.D.n0+finiteOnes d.D+exceptional d.D+d.D.n3+
+      (d.D.W_F-wY+1-B6407P0Profile.fitLoad d.D)) :
+    ExteriorProfileRows6412 (nativeProfile d (tax d.D)) r w.point w.s2e := by
+  rcases rem with even | odd
+  · exact native_even_exterior_rows6412 d low geom middle s w even tangent alphabet r supply
+  · exact native_odd_exterior_rows6412 d low geom middle s w odd tangent alphabet r supply
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle.FinalFive

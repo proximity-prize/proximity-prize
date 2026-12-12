@@ -17,7 +17,7 @@ set_option maxHeartbeats 2500000
 
 theorem residue {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f) (height : mixed q f.F≤40*q)
-    (lo : 5430001≤f.WF) (hi : f.WF≤5523868) (geom : Geometry f)
+    (lo : 5430001≤f.WF) (hi : f.WF≤5526050) (geom : Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
     (failUpper : ¬∀ up : Bool, 0<B6410Band1b.encodedMargin q up f.WF (count f.k 0) (count f.k 1)

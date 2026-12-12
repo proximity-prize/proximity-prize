@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.HighFactor6410
 import ProximityPrize.SubmissionBinaryLower.B6401FactorBound
 
+import ProximityPrize.SubmissionBinaryLower.NativeLabelPayments6407
+
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6412LargeGap
@@ -82,8 +84,8 @@ def Endpoint (p : Plan) (q H : ℕ) (d : Dual) : Prop :=
   (∀ k : Fin 3,12*cost p q H k≤d.ceiling) ∧
   (∀ k : Fin 4,12*cost p q H k≤d.ceiling-d.saving+d.slope*charge k+
     (if k.val=3 then (d.third:ℤ) else 0)) ∧
-  (2097152:ℤ)*d.ceiling-1481787*(d.saving:ℤ)+
-    d.slope*((p.upper:ℤ)-1048574-p.gap)+18550*(d.third:ℤ)<12*capacity p q H
+  (2097152:ℤ)*d.ceiling-1481707*(d.saving:ℤ)+
+    d.slope*((p.upper:ℤ)-1048574-p.gap)+19839*(d.third:ℤ)<12*capacity p q H
 
 instance (p : Plan) (q H : ℕ) (d : Dual) : Decidable (Endpoint p q H d) := by
   unfold Endpoint
@@ -93,7 +95,7 @@ def Ticket (p : Plan) (q cap : ℕ) (lo hi : Dual) : Prop :=
   p.tilt≤p.m ∧ 1≤p.s ∧ 40*q≤p.time*q ∧
   q*(p.weight/(wY-1))≤p.time*q-40*q+1 ∧
   q*(p.s+2*(p.m+2*p.tilt))≤p.time*q-40*q+1 ∧
-  (p.weight:ℤ)<(2*(p.m:ℤ)+3*p.tilt)*1481787-
+  (p.weight:ℤ)<(2*(p.m:ℤ)+3*p.tilt)*1481707-
     p.tilt*((p.upper:ℤ)-1048574-p.gap) ∧
   Endpoint p q 0 lo ∧ Endpoint p q (40*q) hi ∧
   max (p.price q:ℚ) (arklibBoundPowQ q p.degree (p.price q))≤(cap:ℚ)
@@ -105,8 +107,8 @@ instance (p : Plan) (q cap : ℕ) (lo hi : Dual) : Decidable (Ticket p q cap lo 
 private theorem endpoint_budget {p : Plan} {q H : ℕ} {d : Dual}
     (valid : Endpoint p q H d) (k : I→ℕ) (small : ∀ i,k i≤3)
     (S : Finset I) (forced : ∀ i,k i=3 → i∈S)
-    (ncap : (Finset.univ.filter fun i => k i=3).card≤18550)
-    (many : 1481787≤S.card)
+    (ncap : (Finset.univ.filter fun i => k i=3).card≤19839)
+    (many : 1481707≤S.card)
     (chargeCap : (∑ i∈S,charge (k i))≤(p.upper:ℤ)-1048574-p.gap) :
     (∑ i,cost p q H (k i))<capacity p q H := by
   let c := d.ceiling
@@ -134,10 +136,10 @@ private theorem endpoint_budget {p : Plan} {q H : ℕ} {d : Dual}
   have sum := Finset.sum_le_sum (s:=Finset.univ) (fun i (_ : i∈(Finset.univ : Finset I)) => one i)
   rw [←Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_add_distrib,fitSum,thirdSum] at sum
   simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,BinaryIRSProfile.card_index] at sum
-  have fs : (1481787:ℤ)≤S.card := by exact_mod_cast many
-  have nc : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤18550 := by exact_mod_cast ncap
+  have fs : (1481707:ℤ)≤S.card := by exact_mod_cast many
+  have nc : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤19839 := by exact_mod_cast ncap
   have e := valid.2.2
-  change (2097152:ℤ)*c-1481787*s+l*((p.upper:ℤ)-1048574-p.gap)+18550*a<
+  change (2097152:ℤ)*c-1481707*s+l*((p.upper:ℤ)-1048574-p.gap)+19839*a<
     12*capacity p q H at e
   change 12*(∑ i,cost p q H (k i))≤(2097152:ℤ)*c+((S.card:ℤ)*(-s)+
     l*(∑ i∈S,charge (k i)))+((Finset.univ.filter fun i => k i=3).card:ℤ)*a at sum
@@ -175,20 +177,25 @@ private theorem height_budget {p : Plan} {q H : ℕ} (qp : 1≤q) (height : H≤
 
 /-- Apply an exact endpoint certificate to a slab of weights. A retained
 order-three seed must fit all order-three sites. -/
-theorem labels_of_ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
+theorem labels_of_ticket_priced {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (p : Plan) (cap : ℕ) (l h : Dual) (checked : Ticket p q cap l h)
     (f : Model u₀ u₁ q) (seed : mixed q f.F≤40*q)
     (low : p.lower≤f.WF) (high : f.WF≤p.upper)
-    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤18550)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤19839)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (many : ∀ z∈S,1481787≤(Az z).card)
+    (many : ∀ z∈S,1481707≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (forced : ∀ z∈S,∀ i,f.k i=3 → i∈Az z)
     (gap : ∀ z∈S,(p.gap:ℤ)≤B6401FactorBound.G_val f.WF f.k (Az z)) :
-    S.card≤cap := by
+    ∀ (paid : ℕ), (cap≤paid ∨ ∃ (upperGap : ℕ) (wit : B6407IntFarkas.CapWitness),
+      Binary6407NativeCaps.allowance (p.m-p.tilt) p.degree (p.weight+p.s*(p.upper-1048574))
+        (p.s*upperGap) q (p.price q) paid wit=true ∧
+      (∀ z∈S, B6401FactorBound.G_val f.WF f.k (Az z)≤upperGap) ∧
+      (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)) → S.card≤paid := by
+  intro paid route
   obtain ⟨dm,ps,time,gcap,lcap,load,ep0,ep1,price⟩ := checked
   by_cases empty : S.Nonempty
   · obtain ⟨z,zs⟩ := empty
@@ -234,11 +241,11 @@ theorem labels_of_ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
         sourceSize wY (p.weight-f.WF) (p.s-1) q (T-H) :=
       mid.trans_le (sub_le_sub_left cf _)
     let offset : ℤ := (f.WF:ℤ)-(wY-1:ℕ)
-    have load' : (p.weight:ℤ)<(2*(p.m:ℤ)+3*p.tilt)*1481787-p.tilt*(offset-p.gap) := by
+    have load' : (p.weight:ℤ)<(2*(p.m:ℤ)+3*p.tilt)*1481707-p.tilt*(offset-p.gap) := by
       have e : offset-p.gap≤(p.upper:ℤ)-1048574-p.gap := by unfold offset; norm_num [wY]; omega
       exact load.trans_le (sub_le_sub_left (mul_le_mul_of_nonneg_left e (by positivity)) _)
     let Gmax : ℤ := offset+2097152
-    obtain ⟨G,proper,gW,gT,_,each⟩ :=
+    obtain ⟨G,proper,gW,gT,line,each⟩ :=
       resultant_for_slot (by decide : 1<wY) ps ht dm BinaryIRSProfile.domain
         (linePow u₀ u₁ q) (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k f.fc f.F f.eq
         f.fw rfl f.slope f.invariant f.irreducible f.lifted f.ord f.exactOrd
@@ -282,11 +289,93 @@ theorem labels_of_ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       exact (each y (P y) (Az y) (deg y ys) (many y ys)
         (fun i hi => by rw [eval_linePow]; exact agree y ys i hi)
         (onF y ys) e upper').1
-    apply (Nat.cast_le (α:=ℚ)).mp
-    exact (B6410HybridP64.card_le_of_biPoly_pow u₀ u₁ q qp R p.degree (p.price q)
-      proper degree hcap S P Az deg van many agree bad).trans price
+    rcases route with ordinary|⟨upperGap,wit,checkedCap,upperBound,both⟩
+    · exact (Nat.cast_le (α:=ℚ)).mp ((B6410HybridP64.card_le_of_biPoly_pow u₀ u₁ q qp R p.degree
+        (p.price q) proper degree hcap S P Az deg van many agree bad).trans price) |>.trans ordinary
+    · have hw : weightedSupportDegree R wY≤p.weight+p.s*(f.WF-(wY-1)) := by
+        simpa only [R,Nat.one_mul] using wt₀
+      have hwz : (weightedSupportDegree R wY:ℤ)≤(p.weight:ℤ)+p.s*offset := by
+        have hl : wY-1≤f.WF := f.lower
+        dsimp only [offset]
+        have hz : (weightedSupportDegree R wY : ℤ)≤((p.weight+p.s*(f.WF-(wY-1)):ℕ):ℤ) := by exact_mod_cast hw
+        simpa only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub hl] using hz
+      have tk : B6407NativeLabelAssembly.SliceTicket u₀ u₁ q S P Az paid := by
+        apply B6407NativeLabelAssembly.SliceTicket.lineOrder R (p.m-p.tilt) p.degree (p.price q)
+          (p.weight+p.s*(p.upper-1048574)) (p.s*upperGap) wit checkedCap proper degree hcap wt van
+        intro y ys
+        have lo' : (p.gap:ℤ)≤offset-∑ i∈Az y,charge (f.k i) :=
+          (charge_gap f.WF f.k (Az y)).symm ▸ gap y ys
+        have hi' : offset-∑ i∈Az y,charge (f.k i)≤(upperGap:ℤ) :=
+          (charge_gap f.WF f.k (Az y)).symm ▸ upperBound y ys
+        have rr := residual (Az y) f.k p.m p.tilt p.s 1481707 p.weight offset p.gap upperGap
+          dm (many y ys) lo' hi' load' (fun i => (P64LineOrder.lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))
+          (fun i _=>line i)
+        simp only [Nat.cast_mul, B6407HybridP64.A, Nat.cast_ofNat]
+        simp only [Nat.cast_ofNat] at rr
+        linarith only [rr,hwz]
+      exact tk.card_le hq deg many both bad
   · rw [Finset.not_nonempty_iff_eq_empty.mp empty,Finset.card_empty]
     exact Nat.zero_le _
 
+
+theorem labels_of_ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
+    (p : Plan) (cap : ℕ) (l h : Dual) (checked : Ticket p q cap l h)
+    (f : Model u₀ u₁ q) (seed : mixed q f.F≤40*q)
+    (low : p.lower≤f.WF) (high : f.WF≤p.upper)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤19839)
+    (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+    (deg : ∀ z∈S,(P z).natDegree≤wY)
+    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
+    (many : ∀ z∈S,1481707≤(Az z).card)
+    (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
+    (forced : ∀ z∈S,∀ i,f.k i=3 → i∈Az z)
+    (gap : ∀ z∈S,(p.gap:ℤ)≤B6401FactorBound.G_val f.WF f.k (Az z)) :
+    S.card≤cap := by
+  exact labels_of_ticket_priced hq p cap l h checked f seed low high ncap S P Az deg onF many agree bad forced gap cap (Or.inl le_rfl)
+
+theorem labels_of_split {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
+    (p r : Plan) {virtual feeA feeB : ℕ} {a b c d : Dual}
+    (first : Ticket p q virtual a b) (second : Ticket r q feeB c d)
+    (witness : B6407IntFarkas.CapWitness)
+    (priced : Binary6407NativeCaps.allowance (p.m-p.tilt) p.degree (p.weight+p.s*(p.upper-1048574))
+      (p.s*(r.gap-1)) q (p.price q) feeA witness=true)
+    (sameLo : p.lower=r.lower) (sameHi : p.upper=r.upper)
+    (f : Model u₀ u₁ q) (seed : mixed q f.F≤40*q)
+    (low : p.lower≤f.WF) (high : f.WF≤p.upper)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤19839)
+    (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+    (deg : ∀ z∈S,(P z).natDegree≤wY)
+    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
+    (many : ∀ z∈S,1481707≤(Az z).card)
+    (both : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
+    (forced : ∀ z∈S,∀ i,f.k i=3 → i∈Az z)
+    (gap : ∀ z∈S,(p.gap:ℤ)≤B6401FactorBound.G_val f.WF f.k (Az z)) :
+    S.card≤feeA+feeB := by
+  classical
+  let L := S.filter (fun z => B6401FactorBound.G_val f.WF f.k (Az z)<r.gap)
+  let U := S.filter (fun z => (r.gap:ℤ)≤B6401FactorBound.G_val f.WF f.k (Az z))
+  have ls : L⊆S := Finset.filter_subset _ _
+  have us : U⊆S := Finset.filter_subset _ _
+  have lower (z : K) (hz : z∈L) : B6401FactorBound.G_val f.WF f.k (Az z)≤(r.gap-1:ℕ) := by
+    have hr := (Finset.mem_filter.mp hz).2
+    omega
+  have upper (z : K) (hz : z∈U) : (r.gap:ℤ)≤B6401FactorBound.G_val f.WF f.k (Az z) := (Finset.mem_filter.mp hz).2
+  have le := labels_of_ticket_priced hq p virtual a b first f seed low high ncap L P Az
+    (fun z hz=>deg z (ls hz)) (fun z hz=>onF z (ls hz)) (fun z hz=>many z (ls hz))
+    (fun z hz i hi=>(both z (ls hz) i).mp hi) (fun z hz=>bad z (ls hz))
+    (fun z hz=>forced z (ls hz)) (fun z hz=>gap z (ls hz)) feeA
+    (Or.inr ⟨r.gap-1,witness,priced,lower,fun z hz=>both z (ls hz)⟩)
+  have ge := labels_of_ticket hq r feeB c d second f seed (sameLo ▸ low) (sameHi ▸ high) ncap U P Az
+    (fun z hz=>deg z (us hz)) (fun z hz=>onF z (us hz)) (fun z hz=>many z (us hz))
+    (fun z hz i hi=>(both z (us hz) i).mp hi) (fun z hz=>bad z (us hz))
+    (fun z hz=>forced z (us hz)) upper
+  have cover : S⊆L∪U := by
+    intro z hz
+    by_cases h : B6401FactorBound.G_val f.WF f.k (Az z)<r.gap
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hz,h⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hz,le_of_not_gt h⟩)
+  exact (Finset.card_le_card cover).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add le ge))
 
 end ProximityPrize.SubmissionBinaryLower.B6412LargeGap

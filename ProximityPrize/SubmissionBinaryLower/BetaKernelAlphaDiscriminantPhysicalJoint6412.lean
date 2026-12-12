@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.AlphaDiscriminantThree6415
+import ProximityPrize.SubmissionBinaryLower.AlphaDiscriminantFive6415
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralRdegree6407
 import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareLow6407
@@ -238,7 +240,7 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤55650
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤59519
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -283,6 +285,24 @@ theorem native_first_discriminant_excluded {u₀ u₁ : I→K} {seed : ℕ} {f :
       (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
           exact (Int.cast_natCast _).symm) unpaid
-  exact exclude_rows x rfl nrows fail companion polar plane polarK secondPlane hdy haux
+  have edeg : e=1048576+φ+spatialDegree (nativeShiftedQuotient s q r) := by
+    dsimp only [e,E₀]
+    rw [spatialDegree_mul (nz _ qn) uN]
+    rw [show spatialDegree (planeMap q)=(q.natDegree:ℤ) from spatialDegree_algebraMap q]
+    rw [qdeg]
+  have threeN := discriminant_three_degree_6415 A p0 bn qn r p2 q2 r2 Rn norm cn low.orderCap n.primitiveFibre
+  change -spatialDegree (nativeShiftedQuotient s q r) ≤ k+3*dc+6*l+6*(D.n3:ℤ) at threeN
+  have h3I : 1048576+φ-e≤k+3*dc+6*l+6*(D.n3:ℤ) := by linarith only [threeN,edeg]
+  have three : Predicate37 x := by
+    change (1048576:ℚ)+(φ:ℚ)-(e:ℚ) ≤ (k:ℚ)+3*(dc:ℚ)+6*(l:ℚ)+6*(D.n3:ℚ)
+    exact_mod_cast h3I
+  have fiveN := discriminant_five_degree_6415 A p0 bn qn r p2 q2 r2 Rn norm cn low.orderCap n.primitiveFibre
+  change (-5)*spatialDegree (nativeShiftedQuotient s q r) ≤
+    5*k+4*dp+3*dc+22*l-27*(D.n3:ℤ) at fiveN
+  have h5I : 5*(1048576+φ-e)≤5*k+4*dp+3*dc+22*l-27*(D.n3:ℤ) := by linarith only [fiveN,edeg]
+  have five : Predicate38 x := by
+    change 5*((1048576:ℚ)+(φ:ℚ)-(e:ℚ)) ≤ 5*(k:ℚ)+4*(dp:ℚ)+3*(dc:ℚ)+22*(l:ℚ)-27*(D.n3:ℚ)
+    exact_mod_cast h5I
+  exact exclude_rows x rfl nrows fail companion polar plane polarK secondPlane hdy haux three five
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.alphaDiscriminantJoint6412

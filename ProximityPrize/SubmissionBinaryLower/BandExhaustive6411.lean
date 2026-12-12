@@ -17,7 +17,7 @@ set_option maxRecDepth 6500
 
 theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
     (lo : 5430001≤f.WF) (hi : f.WF<5872020) (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q)
-    (chg : B6407LabelAlphabet.charge f≤55650)
+    (chg : B6407LabelAlphabet.charge f≤59519)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
@@ -32,7 +32,7 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ 
   by_cases u : Upper f
   · have b := B6410Band1b.labels hq f mt lo hi u chg S P Az deg van many agree bad (fun z h => ⟨(gap z h).1,(gap z h).2.trans (by decide)⟩)
     omega
-  by_cases m : f.WF≤5523868 ∧ Mid f
+  by_cases m : f.WF≤5526050 ∧ Mid f
   · have b := B6410Band1Mid.labels hq f mt lo m.1 m.2 chg S P Az deg van many agree bad gap
     omega
   obtain ⟨E,ec,supply⟩ := retained_supply hq f (by omega) hi.le seed mt S P Az deg van many agree
@@ -45,7 +45,7 @@ theorem labels {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ 
 
 theorem scalar {u : I→K} {F₀ : ContactPoly K} (f : Model u (fun _ => 0) 1) (lift : f.F=cLiftZ F₀)
     (lo : 5430001≤f.WF) (hi : f.WF<5872020) (seed : wYZ 1 f.F≤1902) (ht : mixed 1 f.F<40)
-    (chg : B6407LabelAlphabet.charge f≤55650)
+    (chg : B6407LabelAlphabet.charge f≤59519)
     (S : Finset (K[X])) (deg : ∀ P∈S,P.natDegree≤wY)
     (onF : ∀ P∈S,evalContact F₀ P=0) (many : ∀ P∈S,A≤(fits u P).card)
     (forced : ∀ P∈S,three f⊆fits u P)
@@ -57,7 +57,7 @@ theorem scalar {u : I→K} {F₀ : ContactPoly K} (f : Model u (fun _ => 0) 1) (
   by_cases up : Upper f
   · have b := B6410Band1b.scalar f lift mt lo hi up chg S deg onF many forced (fun z h => ⟨(gap z h).1,(gap z h).2.trans (by decide)⟩)
     omega
-  by_cases m : f.WF≤5523868 ∧ Mid f
+  by_cases m : f.WF≤5526050 ∧ Mid f
   · have b := B6410Band1Mid.scalar f lift mt lo m.1 m.2 chg S deg onF many gap
     omega
   have b := B6411BandScalarNative.scalar_of_native_payment f lift (by omega) hi.le seed mt S deg onF many

@@ -17,9 +17,9 @@ set_option maxHeartbeats 2400000
 
 abbrev mG : ℕ := 19000
 abbrev sG : ℕ := 2660
-abbrev dG : ℕ := 26990
-abbrev WG : ℕ := 28301984659
-abbrev seedG (q : ℕ) : ℕ := 550000000 * q
+abbrev dG : ℕ := 26999
+abbrev WG : ℕ := 28310756199
+abbrev seedG (q : ℕ) : ℕ := 530821891 * q
 
 def ordinaryG (q k : ℕ) : ℕ :=
   ∑ j ∈ Finset.range k, (k - j) * (seedG q + 1 - q * j)
@@ -31,20 +31,20 @@ def tailFeeG (q : ℕ) : ℕ :=
   3539130 * (2 * (seedG q + 1) + 106 * q * (dG + 1))
 
 theorem select {I : Type*} [DecidableEq I] (E₀ F₀ B₀ : Finset I)
-    (big : 111302 ≤ 2*E₀.card+F₀.card+6*B₀.card) :
+    (big : 119040 ≤ 2*E₀.card+F₀.card+6*B₀.card) :
     ∃ (E F B : Finset I) (half : ℕ), E⊆E₀ ∧ F⊆F₀ ∧ B⊆B₀ ∧
       F.card=2*half ∧
-      ((E.card+half+3*B.card=55651) ∨ (E.card=0 ∧ half=0 ∧ B.card=18551)) := by
-  by_cases hB : 18551 ≤ B₀.card
+      ((E.card+half+3*B.card=59520) ∨ (E.card=0 ∧ half=0 ∧ B.card=19840)) := by
+  by_cases hB : 19840 ≤ B₀.card
   · obtain ⟨B, bs, bc⟩ := Finset.exists_subset_card_eq hB
     exact ⟨∅, ∅, B, 0, Finset.empty_subset _, Finset.empty_subset _, bs, rfl, Or.inr ⟨rfl, rfl, bc⟩⟩
   · let b := B₀.card
-    let e := min E₀.card (55651-3*b)
-    let h := 55651-3*b-e
+    let e := min E₀.card (59520-3*b)
+    let h := 59520-3*b-e
     have f : 2*h≤F₀.card := by
       unfold h e b
       omega
-    obtain ⟨E,es,ec⟩ := Finset.exists_subset_card_eq (min_le_left E₀.card (55651-3*b))
+    obtain ⟨E,es,ec⟩ := Finset.exists_subset_card_eq (min_le_left E₀.card (59520-3*b))
     obtain ⟨F,fs,fc⟩ := Finset.exists_subset_card_eq f
     refine ⟨E,F,B₀,h,es,fs,subset_rfl,fc,Or.inl ?_⟩
     rw [ec]
@@ -80,7 +80,7 @@ private theorem ord_exact (q k : ℕ) (hq : q=1 ∨ q=2) (hk : k≤40000) (val :
   omega
 
 private theorem cols_exact (q : ℕ) (hq : q=1 ∨ q=2) :
-    (colsG q : ℤ) = 210075770025787143233610*(q:ℤ)-381962192759685*(q-1) := by
+    (colsG q : ℤ) = 202876149119783563237500*(q:ℤ)-382198985662500*(q-1) := by
   have w (j : ℕ) (h : j<dG+1) : 1048575*j≤WG+1 := by unfold dG WG at *; omega
   have fit (j : ℕ) (h : j<dG+1) : q*j≤seedG q+1 := by unfold dG seedG at *; rcases hq with rfl|rfl <;> omega
   have a := sum6 (dG+1) (WG+1) 1048575 (seedG q+1) q w fit
@@ -89,19 +89,19 @@ private theorem cols_exact (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> norm_num [dG,WG,seedG] at a ⊢ <;> omega
 
 private theorem base_order (q : ℕ) (hq : q=1 ∨ q=2) :
-    (ordinaryG q mG : ℤ)=99279082013846000*(q:ℤ)-180509500*(q-1) :=
+    (ordinaryG q mG : ℤ)=95817251147310500*(q:ℤ)-180509500*(q-1) :=
   ord_exact q mG hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,seedG])
 
 private theorem middle_order (q : ℕ) (hq : q=1 ∨ q=2) :
-    (ordinaryG q 20330 : ℤ)=113664138028345170*(q:ℤ)-206664615*(q-1) :=
+    (ordinaryG q 20330 : ℤ)=109700701515432135*(q:ℤ)-206664615*(q-1) :=
   ord_exact q 20330 hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [seedG])
 
 private theorem exc_order (q : ℕ) (hq : q=1 ∨ q=2) :
-    (ordinaryG q (mG+sG) : ℤ)=129022053082876240*(q:ℤ)-234588630*(q-1) :=
+    (ordinaryG q (mG+sG) : ℤ)=124523086766575570*(q:ℤ)-234588630*(q-1) :=
   ord_exact q (mG+sG) hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,sG,seedG])
 
 private theorem forced_order (q : ℕ) (hq : q=1 ∨ q=2) :
-    (ordinaryG q (mG+3*sG) : ℤ)=200182256648579520*(q:ℤ)-363973690*(q-1) :=
+    (ordinaryG q (mG+3*sG) : ℤ)=193201929548627310*(q:ℤ)-363973690*(q-1) :=
   ord_exact q (mG+3*sG) hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,sG,seedG])
 
 private theorem original_fee (q : ℕ) :
@@ -123,7 +123,7 @@ theorem paired_cost (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> norm_num [seedG,dG,tailFeeG]
 
 theorem surplusG (q e b : ℕ) (hq : q=1 ∨ q=2) (both : e+b≤2097152)
-    (charge : e+3*b=55651 ∨ (e=0 ∧ b=18551)) :
+    (charge : e+3*b=59520 ∨ (e=0 ∧ b=19840)) :
     (2097152-e-b)*ordinaryG q mG+e*(ordinaryG q (mG+sG)+tailFeeG q)+b*ordinaryG q (mG+3*sG) < colsG q := by
   apply Int.ofNat_lt.mp
   have hsub : ((2097152-e-b:ℕ):ℤ) = (2097152:ℤ) - (e:ℤ) - (b:ℤ) := by omega
@@ -133,7 +133,7 @@ theorem surplusG (q e b : ℕ) (hq : q=1 ∨ q=2) (both : e+b≤2097152)
   rw [hsub, base_order q hq, exc_order q hq, forced_order q hq, cols_exact q hq]
   unfold tailFeeG
   rcases charge with hch | ⟨rfl, rfl⟩
-  · have hchZ : (e:ℤ) + 3*(b:ℤ) = 55651 := by exact_mod_cast hch
+  · have hchZ : (e:ℤ) + 3*(b:ℤ) = 59520 := by exact_mod_cast hch
     rcases hq with rfl|rfl <;> norm_num [seedG,dG] <;> linarith only [hchZ, hb0, he0]
   · rcases hq with rfl|rfl <;> norm_num [seedG,dG]
 
@@ -142,11 +142,11 @@ theorem source_size (q : ℕ) :
   rw [B6407GradedTailSource.column_count,colsG]
   apply Finset.sum_congr rfl
   intro j hj
-  have jcap : j≤26990 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-  have a : 1048575*j≤WG := by change 1048575*j≤28301984659; omega
+  have jcap : j≤26999 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+  have a : 1048575*j≤WG := by change 1048575*j≤28310756199; omega
   have b : q*j≤seedG q := by
     unfold seedG
-    rw [Nat.mul_comm 550000000 q]
+    rw [Nat.mul_comm 530821891 q]
     exact Nat.mul_le_mul_left q (by omega)
   rw [show WG-1048575*j+1=WG+1-1048575*j by omega,
     show seedG q-q*j+1=seedG q+1-q*j by omega]
@@ -167,7 +167,7 @@ private theorem primary_fee {I : Type*} [DecidableEq I] [Fintype I] (domain : Fi
     have jr := Finset.mem_range.mp hj
     have b : q*j≤seedG q := by
       unfold seedG
-      rw [Nat.mul_comm 550000000 q]
+      rw [Nat.mul_comm 530821891 q]
       apply Nat.mul_le_mul_left
       unfold primary tailDepth mG at jr
       split_ifs at jr <;> omega
@@ -216,7 +216,7 @@ theorem dimension {I : Type*} [DecidableEq I] [Fintype I] (domain : Fintype.card
     (q : ℕ) (hq : q=1 ∨ q=2) (E F B : Finset I)
     (ef : Disjoint E F) (eb : Disjoint E B) (fb : Disjoint F B)
     (half : ℕ) (halves : F.card=2*half)
-    (charge : (E.card+half+3*B.card=55651) ∨ (E.card=0 ∧ half=0 ∧ B.card=18551)) :
+    (charge : (E.card+half+3*B.card=59520) ∨ (E.card=0 ∧ half=0 ∧ B.card=19840)) :
     Fintype.card (OrdRows (primary E F B) q (seedG q))+
       (∑ i∈E∪F,tailCost (seedG q) dG (106*q) (degreeCap E i) (tailDepth E i)) <
         Fintype.card (B6407GradedTailSource.Columns 1048575 q WG (seedG q) dG) := by

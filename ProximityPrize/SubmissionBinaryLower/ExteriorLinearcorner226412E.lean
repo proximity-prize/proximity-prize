@@ -5,9 +5,9 @@ set_option linter.unusedSimpArgs false
 set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 1100000
-private theorem width (tag:Bool) (a:Profile) : planWidth12 tag a.counts = (2*(6000*1481787+(2097152-a.n0-a.n1-a.n3-a.e2)*1470+a.e2*200+1470*a.n3)-1) := by
+private theorem width (tag:Bool) (a:Profile) : planWidth12 tag a.counts = (2*(6000*1481707+(2097152-a.n0-a.n1-a.n3-a.e2)*1470+a.e2*200+1470*a.n3)-1) := by
   simp only [planWidth12,Fin.sum_univ_succ,Fin.sum_univ_zero]
-  change (2*((6000:ℤ)*1481787+(a.n0*0+((a.n1-a.e1)*0+(a.e1*0+((2097152-a.n0-a.n1-a.n3-a.e2)*1470+(a.e2*200+(a.n3*0+0))))))+1470*a.n3)-1) = _
+  change (2*((6000:ℤ)*1481707+(a.n0*0+((a.n1-a.e1)*0+(a.e1*0+((2097152-a.n0-a.n1-a.n3-a.e2)*1470+(a.e2*200+(a.n3*0+0))))))+1470*a.n3)-1) = _
   ring
 private theorem debt (tag:Bool) (a:Profile) :
     debtFormula12 tag 2 80 a.counts = ((a.n0)*24938686356453475+((a.n1-a.e1)*74035573579659650+(a.e1*74035573579659650+((2097152-a.n0-a.n1-a.n3-a.e2)*184466377313419480+(a.e2*130142757194061950+(a.n3*232753865517272039+0)))))) := by
@@ -23,13 +23,13 @@ private theorem cofactor (tag:Bool) (W tau:ℤ) :
       (W+2)*87401280946313779+(-998687061968873685140604179)+tau*(-12730178514492074025) := by
   change (W+2)*((1239999920+1)*70486727-2*768111489019-70*10267746525)-(1239999920+1)*805422365439673927+2*10834769659717510975919+70*213400123366851188625-tau*((1239999920+1)*10267746525-2*203514439859875-70*20276235374725) = _
   ring
-private theorem extra (tag:Bool) : exteriorDelta6412 tag 2 80 70 = 2411453918773248 := by
-  change exteriorDelta6412 false 2 80 70 = 2411453918773248
+private theorem extra (tag:Bool) : exteriorDelta6412 tag 2 80 70 = 3060466630720512 := by
+  change exteriorDelta6412 false 2 80 70 = 3060466630720512
   decide +kernel
 private theorem assembled (a:Profile) (r W src cof db ex:ℤ)
-      (wEq : W = (2*(6000*1481787+(2097152-a.n0-a.n1-a.n3-a.e2)*1470+a.e2*200+1470*a.n3)-1)) (sEq : src = (W+1)*87443009713233076+(-999393095045414837518529050)+a.tau*(-12739851046155810475)) (cEq : cof = ((W-a.wf)+2)*87401280946313779+(-998687061968873685140604179)+a.tau*(-12730178514492074025))
-      (dEq : db = ((a.n0)*24938686356453475+((a.n1-a.e1)*74035573579659650+(a.e1*74035573579659650+((2097152-a.n0-a.n1-a.n3-a.e2)*184466377313419480+(a.e2*130142757194061950+(a.n3*232753865517272039+0))))))) (eEq : ex = 2411453918773248) :
-      (-22225585582089496348364) + (-9672531663736450) * (a.tau) + (196372807171198830) * (a.n0) + (98179032724786480) * (a.n1) + (-96574976407705118) * (a.n3) + (2656172263700680) * (a.e2) + (87401280946313779) * ((a.wf-5242874)) + (2411453918773248) * (r) = src-cof-2*db+ex*r := by
+      (wEq : W = (2*(6000*1481707+(2097152-a.n0-a.n1-a.n3-a.e2)*1470+a.e2*200+1470*a.n3)-1)) (sEq : src = (W+1)*87443009713233076+(-999393095045414837518529050)+a.tau*(-12739851046155810475)) (cEq : cof = ((W-a.wf)+2)*87401280946313779+(-998687061968873685140604179)+a.tau*(-12730178514492074025))
+      (dEq : db = ((a.n0)*24938686356453475+((a.n1-a.e1)*74035573579659650+(a.e1*74035573579659650+((2097152-a.n0-a.n1-a.n3-a.e2)*184466377313419480+(a.e2*130142757194061950+(a.n3*232753865517272039+0))))))) (eEq : ex = 3060466630720512) :
+      (-22265645198332021468364) + (-9672531663736450) * (a.tau) + (196372807171198830) * (a.n0) + (98179032724786480) * (a.n1) + (-96574976407705118) * (a.n3) + (2656172263700680) * (a.e2) + (87401280946313779) * ((a.wf-5242874)) + (3060466630720512) * (r) = src-cof-2*db+ex*r := by
   subst src
   subst cof
   subst db
@@ -46,7 +46,7 @@ private theorem expanded (a:Profile) (tag:Bool) (r:ℤ) :
   have th : (1240000000:ℤ) - (80:ℕ) = 1239999920 := by decide +kernel
   simp only [exteriorRaw6412,rawMargin12,show cornerHeight 2 2 = 80 by decide,show cornerSpectral 2 2 = 70 by decide,tm,th,show (2:ℤ) * ((620000000:ℕ):ℤ) = 1240000000 by decide +kernel, show (2:ℤ)*620000000 = 1240000000 by decide +kernel,show ((2:ℕ):ℤ) = 2 by rfl,show ((70:ℕ):ℤ) = 70 by rfl]
 theorem corner22_6412eq (tag:Bool) (a:Profile) (r:ℤ) :
-    (-22225585582089496348364) + (-9672531663736450) * (a.tau) + (196372807171198830) * (a.n0) + (98179032724786480) * (a.n1) + (-96574976407705118) * (a.n3) + (2656172263700680) * (a.e2) + (87401280946313779) * ((a.wf-5242874)) + (2411453918773248) * (r) = exteriorRaw6412 tag 2 (cornerHeight 2 2) (cornerSpectral 2 2) a r := by
+    (-22265645198332021468364) + (-9672531663736450) * (a.tau) + (196372807171198830) * (a.n0) + (98179032724786480) * (a.n1) + (-96574976407705118) * (a.n3) + (2656172263700680) * (a.e2) + (87401280946313779) * ((a.wf-5242874)) + (3060466630720512) * (r) = exteriorRaw6412 tag 2 (cornerHeight 2 2) (cornerSpectral 2 2) a r := by
   exact (assembled a r _ _ _ _ _ (width tag a)
     (source tag (planWidth12 tag a.counts) a.tau)
     (cofactor tag (planWidth12 tag a.counts-a.wf) a.tau)

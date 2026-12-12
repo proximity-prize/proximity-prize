@@ -88,10 +88,10 @@ private theorem budget (q : ℕ) (hq : q=1 ∨ q=2) :
 
 
 def witness (q : ℕ) : B6407IntFarkas.CapWitness :=
-  ⟨true,8,2284162035,150,12533,420679,78807514,16207291181,0,0⟩
+  ⟨true,8,2284162035,150,12531,420601,82167602,16503878889*q,0,0⟩
 
 theorem priced (q : ℕ) (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 350 J W 849100 q (T q) (2000000000000000*q) (witness q)=true := by
+    Binary6407NativeCaps.allowance 350 J W 905100 q (T q) (2000000000000000*q) (witness q)=true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
@@ -129,7 +129,7 @@ theorem ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   have deficit (z : K) (hz : z∈S) :
       (weightedSupportDegree G wY:ℤ)-
         (∑ i∈Az z,(lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        (2*(350:ℤ))*((Az z).card-(A:ℤ))≤849100 := by
+        (2*(350:ℤ))*((Az z).card-(A:ℤ))≤905100 := by
     have load := Finset.sum_le_sum (s:=Az z) (f:=fun _ : I => (m:ℤ))
       (g:=fun i => (lineOrd G (BinaryIRSProfile.domain i) (y i):ℤ))
       (fun i _ => Int.ofNat_le.mpr (lower i))
@@ -140,9 +140,9 @@ theorem ticket {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     change (Az z).card*(3610:ℤ)≤_ at load
     change (weightedSupportDegree G wY:ℤ)-
       (∑ i∈Az z,(lineOrd G (BinaryIRSProfile.domain i) (y i):ℤ))+
-      700*((Az z).card-1481787)≤849100
+      700*((Az z).card-1481707)≤905100
     omega
-  exact SliceTicket.lineOrder G 350 J (T q) W 849100 (witness q) (priced q hq)
+  exact SliceTicket.lineOrder G 350 J (T q) W 905100 (witness q) (priced q hq)
     Gn Gd Gz Gweight roots deficit
 
 theorem payment {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)

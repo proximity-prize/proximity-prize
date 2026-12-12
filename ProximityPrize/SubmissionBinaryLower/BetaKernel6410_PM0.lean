@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.PM0FamilyWindow6415
 import ProximityPrize.SubmissionBinaryLower.BetaKernel6410_Common
 import ProximityPrize.SubmissionBinaryLower.BetaKernel6410_MatchPM0
 import ProximityPrize.SubmissionBinaryLower.BetaKernelPositiveModel0Connected
@@ -425,8 +426,8 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
     {s : KerD45Syzygy d.D} (p0 : s.P0 = 0) {p Q r : Fld[X]}
     (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
     (F : NativeRootLevel data) (level : F.j = 1)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 40013)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 111301)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 42725)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 119039)
     (denDegree : ℕ) (stable : J0Ledger.taxDegree d.D = denDegree)
     (unpaid : ¬B6414ThirdMarkedA.Long.AffinePassFor f denDegree true) : False := by
   have e : F.modeledOrder = positiveModeOrder 0 := by
@@ -436,11 +437,11 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
   have gate := (native_representative_beta_gates d low geom).2
   have m21 := native_M21_nonzero_of_middle s G.middle gate
   have sub : (nativeFiniteOneSites d.D).card ≤ d.D.n1 := finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 40013 := by
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 42725 := by
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 111301 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 119039 := by
     exact_mod_cast alphabet
   have tax := j0_native_tax d low geom s p0 G.middle
   let kd := mkKerD45KData s p0 m21
@@ -626,6 +627,7 @@ theorem native_level_one_excluded_6410 {u₀ u₁ : I → Fld} {seed : ℕ} (hq 
           (row_le_int_rev (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 89 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 90 (by decide)]; rfl) (B.exterior_geometry .largeOrder 2).1)
       · exact BetaKernel6410RowMatch.holds_of_checkExtras_at BetaKernel6410.PM0.rows BetaKernel6410RowMatch.pm0_extras BetaKernel6410RowMatch.pm0_extras_ok 718 hi 73 (by decide) _ rfl
           (row_e5m (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 41 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 43 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 44 (by decide)]; rfl) (by dsimp only [x]; rw [PositivePoint0.actual_base B hm kd 45 (by decide)]; rfl) (B.exterior_geometry .remainder 0).2.2.2.1)
-  exact BetaKernel6410.PM0.infeasible x hx hsat
+  exact BetaKernel6410.PM0Native.exclude_from_window s kd (nativeWindow low) x hx
+    (fun j => PositivePoint0.actual_table B hm kd j) cn0 cn1 cn3 hsat
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models

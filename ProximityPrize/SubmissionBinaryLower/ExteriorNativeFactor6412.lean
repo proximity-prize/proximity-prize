@@ -96,7 +96,7 @@ theorem native_exterior_factor641112 {u₀ u₁ : I→K} {q : ℕ} (p:Plan) (f:M
   · intro i j h;omega
   · intro i hi j _ _
     rw [equiv]
-    by_cases low:j ≤ p.J+3*p.s+8*i
+    by_cases low:j ≤ p.J+3*p.s+6*i
     · exact exteriorTests_low6411 jK f.F ρ mon 512 p.J u (by decide) le_rfl tests z hi low
     · rw [shift_chart_spatial6411]
       exact high (2*i) j (by omega)

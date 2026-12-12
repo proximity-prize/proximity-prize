@@ -12,7 +12,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-set_option maxRecDepth 6500
+set_option maxRecDepth 24000
 set_option maxHeartbeats 1500000
 
 private theorem rat_pos {n : ℤ} (h : 0 < (n : ℚ)) : 0 < n := by exact_mod_cast h
@@ -20,10 +20,10 @@ private theorem rat_pos {n : ℤ} (h : 0 < (n : ℚ)) : 0 < n := by exact_mod_ca
 theorem encoded_rooms_pos {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d) :
-    0 ≤ (208521319 : ℤ) - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 ∧
-    0 ≤ (213764194 : ℤ) - d.D.W_F - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 := by
+    0 ≤ (208041319 : ℤ) - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 ∧
+    0 ≤ (213284194 : ℤ) - d.D.W_F - 160 * ((d.D.n0 : ℤ) + d.D.n1 + exceptional d.D) + 1940 * d.D.n3 := by
   have hsum := d.D.n_sum_eq_N
-  have hacard : 1481787 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
+  have hacard : 1481707 ≤ d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 := by
     rw [d.D.a_sum_eq_card]; exact d.D.hAz_card
   have hshl : d.D.a0 + d.D.a1 + d.D.a2 + d.D.a3 ≤ 1482999 := by
     rw [d.D.a_sum_eq_card]; exact low.shell
@@ -32,8 +32,8 @@ theorem encoded_rooms_pos {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q
   rw [gap_native] at hgap
   have hwlo : 5242874 ≤ d.D.W_F := by have := d.D.hWF_lo; change 5242875 ≤ d.D.W_F + 1 at this; omega
   have hwhi : d.D.W_F ≤ 5540540 := low.degreeHi
-  have hn3 : d.D.n3 ≤ 18550 := low.n3Cap
-  have hchg : exceptional d.D + 3 * d.D.n3 ≤ 55650 := native_charge d window low
+  have hn3 : d.D.n3 ≤ 19839 := low.n3Cap
+  have hchg : exceptional d.D + 3 * d.D.n3 ≤ 59519 := native_charge d window low
   change d.D.n0 + d.D.n1 + d.D.n2 + d.D.n3 = 2097152 at hsum
   omega
 
@@ -77,8 +77,7 @@ theorem extFailure_of_encoded {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u�
     push_cast <;>
     linarith only [h₁, h₂, h₃, h₄]
 
-/-- When the scored D2 ticket fails, the native witness lands in one of
-the five listed branch patterns. -/
+/-- When the scored D2 ticket fails, the native witness lands in one of the listed branch patterns. -/
 theorem native_remaining {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (window : ResidualWindow f) (low : LowRepresentative d)

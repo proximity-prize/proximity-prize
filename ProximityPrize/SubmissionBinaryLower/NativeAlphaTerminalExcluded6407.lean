@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.DeepLossNative6415
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossHBridge6412
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossGBridge6412
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthNative6407
@@ -74,6 +75,8 @@ theorem native_terminal_higher_excluded
     (native_terminal_loss_H_6412 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
     (native_terminal_loss_I_6413 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
+      j large J e Jn en gPow dPow C₄ root cPow ratioPow)
+    (native_terminal_loss_j_6415 data p0 bn qn p2 q2 r2 Tn norm width cap primitive
       j large J e Jn en gPow dPow C₄ root cPow ratioPow)
 
 

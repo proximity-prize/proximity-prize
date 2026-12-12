@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Binary6407Hybrid12
 import ProximityPrize.SubmissionBinaryLower.B6407CapSound
 
 /-! Agreement-specialized ArkLib and P64 pricing for 64.10, and the high-height
-resultant ticket. Re-exports the `A = 1481787` ArkLib/P64 pricing machinery from
+resultant ticket. Re-exports the `A = 1481707` ArkLib/P64 pricing machinery from
 `Binary6407Hybrid12` and `B6407CapSound`. -/
 
 set_option Elab.async false
@@ -39,8 +39,8 @@ set_option maxRecDepth 3000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private abbrev m : ℕ := 156
-private abbrev s : ℕ := 106
+private abbrev m : ℕ := 173
+private abbrev s : ℕ := 117
 private abbrev W : ℕ := 2*m*A-1
 private abbrev minWF : ℕ := 5*wY-1
 private abbrev maxWF : ℕ := 5872020
@@ -121,7 +121,7 @@ theorem charge_window (k : I → ℕ) (S : Finset I) :
 
 private theorem ark_ceiling {q : ℕ} (hq : q=1 ∨ q=2) :
     max (seedCap q:ℚ) (B6410HybridP64.arklibBoundPowQ q B (seedCap q)) ≤
-      if q=1 then 1950000000000000 else 1950000000000000 := by
+      if q=1 then 2360000000000000 else 2360000000000000 := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 attribute [local irreducible] Polynomial.resultant in
@@ -146,7 +146,7 @@ private theorem resultant_seed_bound {L : Type} [Field L] [CharP L 2]
   exact hb.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ hu) _)
 
 private theorem ark_below_limit {q : ℕ} (hq : q=1 ∨ q=2) :
-    (if q=1 then (1950000000000000:ℚ) else 1950000000000000) < 2000000000000000 := by
+    (if q=1 then (2360000000000000:ℚ) else 2360000000000000) < 2400000000000000 := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 attribute [local irreducible] B6407HybridP64.arklibBoundPowQ Polynomial.resultant in
@@ -206,7 +206,7 @@ private theorem ark_from_uniform_budget {u₀ u₁ : I → K} {q : ℕ} (qpos : 
   exact B6410HybridP64.card_le_of_biPoly_pow u₀ u₁ q qpos R _ _ proper rb capR
     S P Az deg van many agree bad
 
-/-- A high mixed-height factor has fewer than two quadrillion bad original
+/-- A high mixed-height factor has fewer than 2.4 quadrillion bad original
 labels at the 6410 agreement threshold, uniformly over the fitted gaps. -/
 theorem high_factor {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
@@ -216,7 +216,7 @@ theorem high_factor {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card < 2000000000000000 := by
+    S.card < 2400000000000000 := by
   have qpos : 1≤q := by clear * - hq; omega
   have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
   have budget := interpolation_budget hq high lo f.k hk
@@ -310,7 +310,7 @@ theorem high_factor_raw {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (onF : ∀ z∈S,evalContact (evalZContact F z) (P z)=0)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card < 2000000000000000 := by
+    S.card < 2400000000000000 := by
   have qpos : 1≤q := by clear * - hq; omega
   have hk i := BinaryOrderCap.order_le_three (by decide) _ _ fc F eq irreducible slope degree (ord i)
   have budget := interpolation_budget hq high lo k hk
@@ -329,8 +329,8 @@ theorem high_factor_raw {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
 
 private def sparseSurplus (q H : ℕ) : ℤ :=
   sourceSize wY W s q (H+delay q)-sourceSize wY (W-minWF) (s-1) q (delay q)-
-    ((N:ℤ)-18550)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
-    18550*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
+    ((N:ℤ)-19839)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
+    19839*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
 
 private theorem sparse_scalar {q H : ℕ} (hq : q=1 ∨ q=2) (high : 40*q≤H) :
     0<sparseSurplus q H := by
@@ -352,7 +352,7 @@ private theorem local_cofactor_le2 {q j : ℕ} (hq : q=1 ∨ q=2) (hj : j≤2) :
 
 private theorem sparse_interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2)
     (high : 40*q≤H) (wf : minWF≤WF) (k : I→ℕ) (hk : ∀ i,k i≤3)
-    (count : (Finset.univ.filter fun i => k i=3).card≤18550) :
+    (count : (Finset.univ.filter fun i => k i=3).card≤19839) :
     (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q)-
       localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H)))<
       sourceSize wY W s q (H+delay q)-sourceSize wY (W-WF) (s-1) q (H+delay q-H) := by
@@ -376,11 +376,11 @@ private theorem sparse_interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2)
   rw [Finset.sum_add_distrib,←Finset.sum_filter] at total
   have card : Fintype.card I=N := by rw [BinaryIRSProfile.card_index]; rfl
   simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,card] at total
-  have count' : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤18550 := by exact_mod_cast count
-  have hmul : ((Finset.univ.filter fun i => k i=3).card:ℤ)*b ≤ 18550*b :=
+  have count' : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤19839 := by exact_mod_cast count
+  have hmul : ((Finset.univ.filter fun i => k i=3).card:ℤ)*b ≤ 19839*b :=
     mul_le_mul_of_nonneg_right count' bp
   have bound : (∑ i : I, (localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q))) ≤
-      (N:ℤ)*a + 18550*b :=
+      (N:ℤ)*a + 19839*b :=
     le_trans total (Int.add_le_add_left hmul ((N:ℤ)*a))
   have fcap : q*((W-minWF)/(wY-1))≤delay q+1 :=
     ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W minWF))).trans
@@ -389,17 +389,17 @@ private theorem sparse_interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2)
     (by decide) (Nat.sub_le_sub_left wf W) fcap
   have surplus := sparse_scalar hq high
   change 0 < sourceSize wY W s q (H+delay q) - sourceSize wY (W-minWF) (s-1) q (delay q) -
-    ((N:ℤ)-18550)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) -
-    18550*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) at surplus
+    ((N:ℤ)-19839)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) -
+    19839*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) at surplus
   dsimp only [a, b] at bound
   have hlin : (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
-      18550*(localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)) =
-      ((N:ℤ)-18550)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
-      18550*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) := by ring
+      19839*(localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)) =
+      ((N:ℤ)-19839)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      19839*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) := by ring
   rw [hlin] at bound
   have h1 := sub_le_sub_left cofactor (sourceSize wY W s q (H+delay q))
-  have h2 : ((N:ℤ)-18550)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
-      18550*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) <
+  have h2 : ((N:ℤ)-19839)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      19839*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) <
       sourceSize wY W s q (H+delay q) - sourceSize wY (W-minWF) (s-1) q (delay q) := by
     exact sub_pos.mp (by rw [← sub_sub]; exact surplus)
   exact lt_of_le_of_lt bound (lt_of_lt_of_le h2 h1)
@@ -408,13 +408,13 @@ private theorem sparse_interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2)
 theorem high_factor_of_order_three_cap {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
     (lo : 5242874≤f.WF) (hi : f.WF≤5872020) (high : 40*q≤mixed q f.F)
-    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤18550)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤19839)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card<2000000000000000 := by
+    S.card<2400000000000000 := by
   have qpos : 1≤q := by omega
   have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
   have budget := sparse_interpolation_budget hq high lo f.k hk ncap

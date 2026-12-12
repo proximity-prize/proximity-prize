@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.SmallTransportSigned6415
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointNative6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointBounds6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointBonuses6407
@@ -145,6 +146,107 @@ theorem native_terminal_small_place_row_6410
     exact hc
   exact pr.small_cost_6410 (terminalDerivativeCharge 3 J x) nativeCharge.2.2.2.1 hchg hcases
 
+noncomputable def terminalSignedBonus6415 (D : KerD45Data) (x : L) : ℤ :=
+  64*alphaThreeCredit D x+64*terminalSiteCredit (fun i => D.k i=1) x+
+    64*terminalSiteCredit (fun i => D.k i=0) x
+
+private theorem site_smallSignedBonus6415 {D : KerD45Data} {z : L} {k : TerminalSiteKind}
+    (atSite : TerminalSiteAt D z k) :
+    k.smallSignedBonus6415 = terminalSignedBonus6415 D z := by
+  have t := atSite.site_values.2.2
+  unfold terminalSignedBonus6415
+  rw [t]
+  cases atSite with
+  | exterior n =>
+    simp only [terminalSiteCredit_exterior _ _ n]
+    decide
+  | high j jj eq _ =>
+    simp only [terminalSiteCredit_at _ _ _ jj, eq, show (2:ℕ)≠0 by decide, show (2:ℕ)≠1 by decide, ite_false]
+    decide
+  | exception j jj ex =>
+    simp only [terminalSiteCredit_at _ _ _ jj, ex.1, show (2:ℕ)≠0 by decide, show (2:ℕ)≠1 by decide, ite_false]
+    decide
+  | three j jj eq =>
+    simp only [terminalSiteCredit_at _ _ _ jj, eq, show (3:ℕ)≠0 by decide, show (3:ℕ)≠1 by decide, ite_false]
+    decide
+  | one j jj eq =>
+    simp only [terminalSiteCredit_at _ _ _ jj, eq, show (1:ℕ)≠0 by decide, ite_true, ite_false]
+    decide
+  | zero j jj eq =>
+    simp only [terminalSiteCredit_at _ _ _ jj, eq, show (0:ℕ)≠1 by decide, ite_true, ite_false]
+    decide
+
+private theorem sum_terminalSignedBonus6415 (D : KerD45Data) (cap : ∀ i,D.k i≤3) (s : Finset L)
+    (ht : alphaThreeSites D⊆s)
+    (ho : terminalMarkedSites (fun i => D.k i=1)⊆s)
+    (hz : terminalMarkedSites (fun i => D.k i=0)⊆s) :
+    (∑ x∈s,terminalSignedBonus6415 D x)=
+      64*(D.n3:ℤ)+64*(D.n1:ℤ)+64*(D.n0:ℤ) := by
+  unfold terminalSignedBonus6415
+  simp only [Finset.sum_add_distrib,←Finset.mul_sum]
+  rw [sum_three_credit D cap _ ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz]
+  have one : (@Finset.filter I (fun i : I => D.k i=1) (fun _ => Classical.propDecidable _) Finset.univ).card=D.n1 := by
+    unfold KerD45Data.n1
+    apply congrArg Finset.card
+    ext j
+    simp only [Finset.mem_filter]
+  have zero : (@Finset.filter I (fun i : I => D.k i=0) (fun _ => Classical.propDecidable _) Finset.univ).card=D.n0 := by
+    unfold KerD45Data.n0
+    apply congrArg Finset.card
+    ext j
+    simp only [Finset.mem_filter]
+  rw [one,zero]
+
+theorem native_terminal_small_place_signed_6415
+    (data : A.TerminalData B r) (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (cap : ∀ i,D.k i≤3)
+    (primitive : ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
+    (j : ℕ) (level : j=3) (J : K[X]) (Jn : J≠0) (gPow : A.secondG B=J^(2^j))
+    (x : L) :
+    24*(ord x (ext (terminalCost s p q r))+ord x (ext data.S))≤40*ord x (ext (A.terminalD B))+
+      5*terminalDerivativeCharge j J x+terminalSignedBonus6415 D x := by
+  subst j
+  obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
+  obtain ⟨m,pr⟩ := data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
+  have un := native_shifted_quotient_nonzero s p0 q r q2 r2
+  rw [terminalCost_order s p q r un data.det_ne,←site_smallSignedBonus6415 atSite]
+  have nativeCharge := terminal_power_order 3 J Jn x
+  dsimp only at nativeCharge
+  rw [←gPow] at nativeCharge
+  have hcases : (data.pointNumbers x m).secondNumerator = 0 ∨
+      (data.pointNumbers x m).secondNumerator = 8 ∨
+      16 ≤ (data.pointNumbers x m).secondNumerator := by
+    have h0 := nativeCharge.1
+    have h1 := nativeCharge.2.2.2.2.2.1
+    have h2 := nativeCharge.2.2.2.2.2.2
+    change 0 ≤ (data.pointNumbers x m).secondNumerator at h0
+    change (data.pointNumbers x m).secondNumerator ≤ 0 ∨ 8 ≤ (data.pointNumbers x m).secondNumerator at h1
+    change (data.pointNumbers x m).secondNumerator ≤ 8 ∨ 16 ≤ (data.pointNumbers x m).secondNumerator at h2
+    omega
+  have hchg : (data.pointNumbers x m).secondNumerator - 8 ≤ terminalDerivativeCharge 3 J x := by
+    have hc := nativeCharge.2.2.2.2.1
+    rw [show ((2^3:ℕ):ℤ) = 8 by decide] at hc
+    exact hc
+  exact pr.small_signed_cost_6415 (terminalDerivativeCharge 3 J x) nativeCharge.2.2.2.1 hchg hcases
+
+private theorem terminal_signed_degree_bound_6415 {F : Type*} [Field F] [IsAlgClosed F]
+    (u v S : FractionRing F[X]) (places : Finset F)
+    (hu : terminalSupport u⊆places) (hv : terminalSupport v⊆places) (hs : terminalSupport S⊆places)
+    (charge bonus : F→ℤ) (source budget : ℤ)
+    (mass : 2*(∑ x∈places,charge x)≤source) (mark : (∑ x∈places,bonus x)=budget)
+    (bound : ∀ x∈places,24*(ord x u+ord x S)≤40*ord x v+5*charge x+bonus x) :
+    48*(spatialDegree u+spatialDegree S)≤80*spatialDegree v+5*source+2*budget := by
+  have h := Finset.sum_le_sum bound
+  simp only [Finset.sum_add_distrib,←Finset.mul_sum,terminal_sum_degree u places hu,
+    terminal_sum_degree v places hv,terminal_sum_degree S places hs,mark] at h
+  linarith only [mass,h]
+
 private theorem terminal_small_degree_bound_6410 {F : Type*} [Field F] [IsAlgClosed F]
     (u v Y' : FractionRing F[X]) (places : Finset F)
     (hu : terminalSupport u⊆places) (hv : terminalSupport v⊆places)
@@ -221,9 +323,15 @@ theorem native_terminal_small_power_excluded
     native_terminal_small_place_row_6410 data p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J Jn gPow x
   have bndTight := terminal_small_degree_bound_6410 (ext u) (ext v) (ext source) places hu hv hy
     (terminalDerivativeCharge j J) (terminalSmallBonus6410 D) (spatialDegree source) _ rootMass markerTight pointTight
+  have markerSigned := sum_terminalSignedBonus6415 D cap places ht ho hz
+  have pointSigned (x : L) (_ : x∈places) : 24*(ord x (ext u)+ord x (ext S))≤40*ord x (ext v)+
+      5*terminalDerivativeCharge j J x+terminalSignedBonus6415 D x :=
+    native_terminal_small_place_signed_6415 data p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J Jn gPow x
+  have signed := terminal_signed_degree_bound_6415 (ext u) (ext v) (ext S) places hu hv hs
+    (terminalDerivativeCharge j J) (terminalSignedBonus6415 D) (spatialDegree source) _ rootMass markerSigned pointSigned
   have uN : u≠0 := inv_ne_zero (mul_ne_zero (native_shifted_quotient_nonzero s p0 q r q2 r2) data.det_ne)
   rw [spatialDegree_extend _ _ uN,spatialDegree_extend _ _ data.den_ne,
-    spatialDegree_extend _ _ data.S_ne] at bnd
+    spatialDegree_extend _ _ data.S_ne] at bnd signed
   rw [spatialDegree_extend _ _ uN,spatialDegree_extend _ _ data.den_ne,
     spatialDegree_extend _ _ (A.terminalY_ne B)] at bndTight
   have coords := native_terminal_high_degrees data bn qn p0 q2 r2 width
@@ -235,7 +343,18 @@ theorem native_terminal_small_power_excluded
   change (spatialDegree v:ℚ)=_ at V
   change (spatialDegree S:ℚ)=_ at SD
   change (spatialDegree source:ℚ)=_ at YD
-  refine rows.exclude_transport_small ?_ ?_
+  refine rows.exclude_transport_small ?_ ?_ ?_
+  · change 48*(1048576+terminalCoordinates A B r 13-terminalCoordinates A B r 11+
+        terminalCoordinates A B r 14-524288-(terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2) ≤
+        40*(terminalCoordinates A B r 17+terminalCoordinates A B r 19)+
+        5*(terminalCoordinates A B r 15-2*terminalCoordinates A B r 19)+
+        128*((D.n0:ℚ)+D.n1+D.n3)
+    have hb := Int.cast_le (R:=ℚ).mpr signed
+    push_cast at hb
+    change 48*((spatialDegree u:ℚ)+(spatialDegree S:ℚ)) ≤ 80*(spatialDegree v:ℚ)+
+      5*(spatialDegree source:ℚ)+2*(64*(D.n3:ℚ)+64*(D.n1:ℚ)+64*(D.n0:ℚ)) at hb
+    rw [U,V,SD,YD] at hb
+    linarith only [hb]
   · unfold terminalTransportSmall.Predicate18
     have hb := Int.cast_le (R:=ℚ).mpr bnd
     push_cast at hb

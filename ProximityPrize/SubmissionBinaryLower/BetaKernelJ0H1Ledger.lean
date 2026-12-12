@@ -1206,10 +1206,10 @@ def J0H1RowTag.row : J0H1RowTag → BetaKernel6410.Row
     let (nc, nl, np_) := match k.val with | 0 => (304, 305, 307) | 1 => (484, 485, 487) | _ => (660, 661, 663)
     ⟨[(nc, -nodeBigAllowance k), (nl, -7), (np_, 20)], false⟩
   | .sc112 => ⟨[(0, 5), (1, -2), (2, 2), (7, 1), (11, 4)], false⟩
-  | .sc113 => ⟨[(0, -40013), (10, 3), (665, 3), (667, -3)], false⟩
+  | .sc113 => ⟨[(0, -42725), (10, 3), (665, 3), (667, -3)], false⟩
   | .sc124 => ⟨[(0, 10485745), (686, -2097152), (687, -1048576), (688, 1048576), (689, 10485760), (692, 8388608), (693, 4194304), (724, -4194304)], false⟩
   | .sc127 => ⟨[(0, 2), (1, -1), (3, 1)], false⟩
-  | .sc129 => ⟨[(0, -111301), (666, 6), (667, 1), (668, 2)], false⟩
+  | .sc129 => ⟨[(0, -119039), (666, 6), (667, 1), (668, 2)], false⟩
   | .sc225 => ⟨[(4, -16), (5, -1), (13, 8)], false⟩
   | .sc241 => ⟨[(2, -1), (3, -1), (4, 8), (5, 1), (6, 2)], true⟩
   | .sc242 => ⟨[(0, 1048576), (4, 4), (6, 1), (685, -5242880), (686, -2097152), (692, -2097152), (693, 4194304)], true⟩
@@ -1219,7 +1219,7 @@ def J0H1RowTag.row : J0H1RowTag → BetaKernel6410.Row
   | .sc268 => ⟨[(10, -1), (665, 1), (671, 1)], true⟩
   | .sc298 => ⟨[(669, 1), (724, -1048575)], true⟩
   | .sc299 => ⟨[(0, -5242874), (1, -1), (669, 1)], true⟩
-  | .sc647 => ⟨[(0, -248719579181071), (1, 1000000000), (665, 1829998264), (666, -926622551), (668, -4997645), (671, 912300550), (674, -180454273)], false⟩
+  | .sc647 => ⟨[(0, -249145956770527), (1, 1000000000), (665, 1829998264), (666, -926622551), (668, -4997645), (671, 912300550), (674, -180454273)], false⟩
   | .scTaxCap => ⟨[(0, 3984642), (1, -18), (2, -7), (665, -42), (666, 16), (667, -16), (668, -16), (671, -16), (674, 27)], false⟩
   | .wide108 => ⟨wide108Form, false⟩
   | .wide111 => ⟨wide111Form, false⟩
@@ -1903,8 +1903,8 @@ theorem J0H1RowTag.holds {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨
     (geom : B6407SmallGateOrdinary.Geometry f) (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0H1Ledger data) (p0 : S.P0 = 0) (m21 : S.M21 ≠ 0)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (B6407NativePlace.nativeFiniteOneSites d.D).card) ≤ 40013)
-    (alphabet : (B6407NativePlace.nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 111301)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (B6407NativePlace.nativeFiniteOneSites d.D).card) ≤ 42725)
+    (alphabet : (B6407NativePlace.nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 119039)
     (unpaid : ¬B6412ThirdMarked.Long.AffinePass seed (j0Weight d.D) d.D.n0 d.D.n1 d.D.n3
       (J0Ledger.exceptionalCount d.D) (J0Ledger.finiteOneCount d.D) (J0Ledger.taxDegree d.D))
     (t : J0H1RowTag) (hv : t.valid = true) :
@@ -1913,12 +1913,12 @@ theorem J0H1RowTag.holds {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 ∨
   let x := j0h1Point B kd
   have hx0 : x 0 = 1 := rfl
   have sub := BetaKernel6410Models.finiteOne_le_n1 d.D
-  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 40013 := by
-    change 6 * d.D.n0 + 3 * (d.D.n1 - J0Ledger.finiteOneCount d.D) ≤ 40013 at tangent
+  have ta : 6 * (d.D.n0 : ℤ) + 3 * ((d.D.n1 : ℤ) - J0Ledger.finiteOneCount d.D) ≤ 42725 := by
+    change 6 * d.D.n0 + 3 * (d.D.n1 - J0Ledger.finiteOneCount d.D) ≤ 42725 at tangent
     have h := Int.ofNat_le.mpr tangent
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub sub] at h
     exact h
-  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 111301 := by
+  have al : (J0Ledger.finiteOneCount d.D : ℤ) + 2 * J0Ledger.exceptionalCount d.D + 6 * d.D.n3 ≤ 119039 := by
     exact_mod_cast alphabet
   cases t with
   | nonnegExtCol i =>
@@ -2471,8 +2471,8 @@ theorem j0h1_satisfies_all {u₀ u₁ : I → Fld} {seed : ℕ} (hq : seed = 1 �
     (geom : B6407SmallGateOrdinary.Geometry f) (deriv : B6407SmallGateOrdinary.DerivativeGate f)
     {S : KerD45Syzygy d.D} {p q r : Fld[X]} {data : NativeFlatBetaData S p q r}
     (B : J0H1Ledger data) (p0 : S.P0 = 0) (m21 : S.M21 ≠ 0)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (B6407NativePlace.nativeFiniteOneSites d.D).card) ≤ 40013)
-    (alphabet : (B6407NativePlace.nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 111301)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (B6407NativePlace.nativeFiniteOneSites d.D).card) ≤ 42725)
+    (alphabet : (B6407NativePlace.nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 119039)
     (unpaid : ¬B6412ThirdMarked.Long.AffinePass seed (j0Weight d.D) d.D.n0 d.D.n1 d.D.n3
       (J0Ledger.exceptionalCount d.D) (J0Ledger.finiteOneCount d.D) (J0Ledger.taxDegree d.D)) :
     BetaKernel6410.Satisfies BetaKernel6410.J0H1.rows (j0h1Point B (mkKerD45KData S p0 m21)) := by

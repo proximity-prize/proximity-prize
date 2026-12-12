@@ -27,10 +27,10 @@ theorem outside {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (Az : Fins
   have h0 : (Az.filter fun i => f.k i=0)=∅ := by ext i; simp [uniform]
   rw [weight,h0,h1,h2,h3] at gap
   norm_num [wY] at gap
-  change 1481787≤Az.card at many; omega
+  change 1481707≤Az.card at many; omega
 
 theorem geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
-    (lo : 5430001≤f.WF) (hi : f.WF≤5523868) (pair : count f.k 0+count f.k 1≤44457)
+    (lo : 5430001≤f.WF) (hi : f.WF≤5526050) (pair : count f.k 0+count f.k 1≤56472)
     (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281) :
     Geometry f ∧ DerivativeGate f ∧ f.WF-5242874+2*(count f.k 0+count f.k 1)<370000 := by
   have cap (i : I) : f.k i≤3 :=
@@ -45,9 +45,9 @@ theorem geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   · unfold DerivativeGate; omega
 
 theorem paid_or_geometric_representative {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (lo : 5430001≤f.WF) (hi : f.WF≤5523868)
-    (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q) (charge : B6407LabelAlphabet.charge f<55651)
-    (pair : count f.k 0+count f.k 1≤44457)
+    (f : Model u₀ u₁ q) (lo : 5430001≤f.WF) (hi : f.WF≤5526050)
+    (seed : wYZ q f.F≤1902) (ht : mixed q f.F<40*q) (charge : B6407LabelAlphabet.charge f<59520)
+    (pair : count f.k 0+count f.k 1≤56472)
     (corr : 7*f.WF+8*(count f.k 0+count f.k 1)<38797281)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))

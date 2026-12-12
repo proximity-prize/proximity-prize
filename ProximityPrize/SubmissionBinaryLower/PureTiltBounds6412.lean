@@ -6,14 +6,14 @@ open B6411BandCollar B6407IntFarkas
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6500
 
-def room0 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := 330370277-512*t-640*n₀-640*n₁-640*e-896*tau
-def room1 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := 330370278-513*t-640*n₀-640*n₁-640*e-895*tau
-def height0 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -3815969520914699220+33110316910004*t+317607657347388*n₀+64392186460604*n₁+202948085814788*n₃+14588555840*e-28898851879296*tau
-def height1 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -3795422793922889110+33014053709159*t+317316245974198*n₀+64267487118774*n₁+203118965478288*n₃+23607747840*e-28903040916736*tau
-def height2 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -3808856635511131990+33017057903079*t+317325237513398*n₀+64276478657974*n₁+203118965478288*n₃+32599287040*e-28894648792576*tau
-def height3 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -7631938989556478426+66220633360025*t+635215310283126*n₀+128784372026870*n₁+405896168811020*n₃+29177111680*e-57797703357184*tau
-def height4 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -7590845535572858206+66028106958335*t+634632487536746*n₀+128534973343210*n₁+406237928138020*n₃+47215495680*e-57806081432064*tau
-def height5 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -7617713218749343966+66034115346175*t+634650470615146*n₀+128552956421610*n₁+406237928138020*n₃+65198574080*e-57789297183744*tau
+def room0 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := 332016867-512*t-640*n₀-640*n₁-640*e-896*tau
+def room1 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := 332016868-513*t-640*n₀-640*n₁-640*e-895*tau
+def height0 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -4116086279657641534+33055098306000*t+317607643946428*n₀+64392173059644*n₁+202855920079108*n₃+14575154880*e-28898852682112*tau
+def height1 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -4095590062250252174+32958867262560*t+317316232550838*n₀+64267473695414*n₁+203026759601808*n₃+23594324480*e-28903041719552*tau
+def height2 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -4109047037242450254+32961871456480*t+317325224090038*n₀+64276465234614*n₁+203026759601808*n₃+32585863680*e-28894649595392*tau
+def height3 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -8232172502873574114+66110196152784*t+635215283481206*n₀+128784345224950*n₁+405711837340940*n₃+29150309760*e-57797704962816*tau
+def height4 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -8191180068058795394+65917734065904*t+634632460690026*n₀+128534946496490*n₁+406053516386340*n₃+47188648960*e-57806083037696*tau
+def height5 (t n₀ n₁ n₃ e tau : ℤ) : ℤ := -8218094018043191554+65923742453744*t+634650443768426*n₀+128552929574890*n₁+406053516386340*n₃+65171727360*e-57789298789376*tau
 
 def encodedPass (q : ℕ) (wf n₀ n₁ n₃ e tau : ℤ) : Prop :=
   let t := wf-5242874
@@ -23,9 +23,9 @@ def encodedPass (q : ℕ) (wf n₀ n₁ n₃ e tau : ℤ) : Prop :=
     0<(if q=1 then height2 t n₀ n₁ n₃ e tau else height5 t n₀ n₁ n₃ e tau)
 
 private theorem valid0 {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : 0≤room0 (wf-5242874) n₀ n₁ n₃ e tau := by
   by_contra! h
@@ -42,9 +42,9 @@ private theorem valid0 {wf n₀ n₁ n₃ e tau g : ℤ}
     linarith only [wflo, wfhi, z0, z1, z3, gu, charge, fit, tax, u, f]
 
 private theorem valid1 {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : 0≤room1 (wf-5242874) n₀ n₁ n₃ e tau := by
   by_contra! h
@@ -61,9 +61,9 @@ private theorem valid1 {wf n₀ n₁ n₃ e tau g : ℤ}
     linarith only [wflo, wfhi, z0, z1, z3, gu, charge, fit, tax, u, f]
 
 private theorem valid2 {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : 0<height0 (wf-5242874) n₀ n₁ n₃ e tau := by
   by_contra! h
@@ -79,9 +79,9 @@ private theorem valid2 {wf n₀ n₁ n₃ e tau g : ℤ}
     linarith only [wflo, wfhi, z0, z1, z3, gu, charge, fit, tax, u, h]
 
 private theorem valid3 {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : 0<height1 (wf-5242874) n₀ n₁ n₃ e tau := by
   by_contra! h
@@ -97,9 +97,9 @@ private theorem valid3 {wf n₀ n₁ n₃ e tau g : ℤ}
     linarith only [wflo, wfhi, z0, z1, z3, gu, charge, fit, tax, u, h]
 
 private theorem valid4 {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : 0<height2 (wf-5242874) n₀ n₁ n₃ e tau := by
   by_contra! h
@@ -115,9 +115,9 @@ private theorem valid4 {wf n₀ n₁ n₃ e tau g : ℤ}
     linarith only [wflo, wfhi, z0, z1, z3, gu, charge, fit, tax, u, h]
 
 private theorem valid5 {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : 0<height3 (wf-5242874) n₀ n₁ n₃ e tau := by
   by_contra! h
@@ -133,9 +133,9 @@ private theorem valid5 {wf n₀ n₁ n₃ e tau g : ℤ}
     linarith only [wflo, wfhi, z0, z1, z3, gu, charge, fit, tax, u, h]
 
 private theorem valid6 {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : 0<height4 (wf-5242874) n₀ n₁ n₃ e tau := by
   by_contra! h
@@ -151,9 +151,9 @@ private theorem valid6 {wf n₀ n₁ n₃ e tau g : ℤ}
     linarith only [wflo, wfhi, z0, z1, z3, gu, charge, fit, tax, u, h]
 
 private theorem valid7 {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : 0<height5 (wf-5242874) n₀ n₁ n₃ e tau := by
   by_contra! h
@@ -169,9 +169,9 @@ private theorem valid7 {wf n₀ n₁ n₃ e tau g : ℤ}
     linarith only [wflo, wfhi, z0, z1, z3, gu, charge, fit, tax, u, h]
 
 theorem pass_of_tax {q : ℕ} (hq : q=1 ∨ q=2) {wf n₀ n₁ n₃ e tau g : ℤ}
-    (wflo : 5430001≤wf) (wfhi : wf≤5523868) (z0 : 0≤n₀)
+    (wflo : 5430001≤wf) (wfhi : wf≤5526050) (z0 : 0≤n₀)
     (z1 : 0≤n₁) (z3 : 0≤n₃) (gu : g≤30999)
-    (charge : e+3*n₃≤55650) (fit : 3*1481787+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
+    (charge : e+3*n₃≤59519) (fit : 3*1481707+1048574+g-wf≤4*n₀+2*n₁-2*n₃) (tax : 15*tau≤14*wf-52428740-11*2097152+21*n₀+20*n₁-8*n₃+10*e+5*g)
     (upper : upper0 wf n₀ n₁ n₃ e≤0 ∨ upper1 wf n₀ n₁ n₃ e≤0 ∨ upper2 wf n₀ n₁ n₃ e≤0 ∨ upper3 wf n₀ n₁ n₃ e≤0)
     : encodedPass q wf n₀ n₁ n₃ e tau := by
   rcases hq with rfl|rfl

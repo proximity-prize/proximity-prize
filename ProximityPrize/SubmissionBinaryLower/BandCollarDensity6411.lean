@@ -15,8 +15,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 theorem dense (k : I → ℕ) (T : Finset I) (W : ℕ)
-    (pair : B6407GateOrdinary.count k 0+B6407GateOrdinary.count k 1≤44457)
-    (many : A≤T.card) (weight : W≤5523868) :
+    (pair : B6407GateOrdinary.count k 0+B6407GateOrdinary.count k 1≤56472)
+    (many : A≤T.card) (weight : W≤5526050) :
     2*(W:ℤ)-6*wY+2<density k T := by
   classical
   let ac := BinaryLargeGap.fittedCount k T
@@ -32,13 +32,13 @@ theorem dense (k : I → ℕ) (T : Finset I) (W : ℕ)
     unfold nc B6402OrderProfile.count B6407GateOrdinary.count
     apply congrArg Finset.card; ext i; simp only [Finset.mem_filter,Finset.mem_univ,true_and]; omega
   rw [←eqc (j:=0) (by decide), ←eqc (j:=1) (by decide)] at pair
-  change 1481787≤T.card at many
+  change 1481707≤T.card at many
   change 2*(W:ℤ)-6*1048575+2 < (ac 1:ℤ)+2*ac 2+4*ac 3+nc 2+2*nc 3
   have := alc 0; have := alc 1; omega
 
 theorem nonstationary_payment {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
-    (lo : 5242874≤f.WF) (hi : f.WF≤5523868) (seed : wYZ q f.F≤1902)
-    (stat : ¬ Stationary f) (pair : B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1≤44457)
+    (lo : 5242874≤f.WF) (hi : f.WF≤5526050) (seed : wYZ q f.F≤1902)
+    (stat : ¬ Stationary f) (pair : B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1≤56472)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (fit : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) :

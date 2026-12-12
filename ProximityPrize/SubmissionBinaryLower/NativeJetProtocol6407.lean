@@ -80,7 +80,7 @@ def RemainingLabels6410 : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     5242874≤f.WF → f.WF≤5540540 → wYZ q f.F≤1902 → B6402MixedDegree.mixed q f.F<40*q →
     B6407UniformProtocol.Outside f → B6407StationaryQuartic.Stationary f →
-    ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<55651 →
+    ¬ B6407SpatialStationary.SpatialStationary f → B6407LabelAlphabet.charge f<59520 →
     ∀ (S : Finset K) (P : K → K[X]) (Az : K → Finset I),
       (∀ z∈S,(P z).natDegree≤wY) →
       (∀ z∈S,evalContact (evalZContact f.F z) (P z)=0) →

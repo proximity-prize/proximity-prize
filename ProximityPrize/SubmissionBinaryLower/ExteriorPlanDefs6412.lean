@@ -42,7 +42,7 @@ abbrev plan6412 : Plan := ⟨7470,3950,1470,17850,0,620000000,0,0,200⟩
 abbrev selectedPlan12 (_ : Bool) : Plan := plan6412
 def planWidth12 (tag : Bool) (n : Fin 6→ℤ) : ℤ :=
   let p := selectedPlan12 tag
-  2*(p.base*1481787+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
+  2*(p.base*1481707+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
 
 def sourceMoments12 (_ : Bool) : Fin 8→ℕ := ![70520376,768654471525,10275547775,805991723219211150,10844900053526690986425,213610747023690267275,203715306452775,20296778669025]
 
@@ -64,12 +64,12 @@ def rawMargin12 (tag : Bool) (q H h : ℕ) (a : Profile) : ℤ :=
   momentFormula (sourceMoments12 tag) W T q h a.tau 1-
     momentFormula (cofactorMoments12 tag) (W-a.wf) (T-H) q h a.tau 2-2*debtFormula12 tag q H a.counts
 
-def exteriorUnits6412 (_ : Bool) : ℕ := 16253440
+def exteriorUnits6412 (_ : Bool) : ℕ := 15991808
 
 theorem exteriorUnits_eq6412 (tag : Bool) :
-    (∑ i : Fin 512, ((selectedPlan12 tag).J+3*(selectedPlan12 tag).s+8*i.val+1)) = exteriorUnits6412 tag := by
-  have total (a : ℕ) : (∑ i : Fin 512, (a+8*i.val+1)) = 512*(a+1)+8*(512*511/2) := by
-    have eq (i : Fin 512) : a+8*i.val+1 = (a+1)+8*i.val := by omega
+    (∑ i : Fin 512, ((selectedPlan12 tag).J+3*(selectedPlan12 tag).s+6*i.val+1)) = exteriorUnits6412 tag := by
+  have total (a : ℕ) : (∑ i : Fin 512, (a+6*i.val+1)) = 512*(a+1)+6*(512*511/2) := by
+    have eq (i : Fin 512) : a+6*i.val+1 = (a+1)+6*i.val := by omega
     simp only [eq,Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
       nsmul_eq_mul]
     rw [Finset.sum_fin_eq_sum_range]

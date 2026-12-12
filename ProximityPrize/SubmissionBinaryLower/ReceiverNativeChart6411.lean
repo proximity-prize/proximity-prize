@@ -72,8 +72,13 @@ theorem mapped_source_exterior_high6411 (e:K→+*L) (x:L) (F:ContactPoly (Polyno
       · simp [mid]
       · simp [three]
       · exact van.1
+  have firstFour : ((f.coeff 1).coeff 4).coeff 1=0 := by
+    simp only [f, coeff_map, Polynomial.coe_mapRingHom, φ]
+    change (taylor (C x) (((F.coeff 1).coeff 4).map (Polynomial.mapRingHom e))).coeff 1=0
+    rw [taylor_coeff_one,derivative_map]
+    exact van.2.1
   obtain ⟨A,B,E⟩:=native_jet_inputs (f.coeff 0) (f.coeff 1) (φ d) (φ d.derivative)
-    ((top 0).trans f0) ((top 1).trans f1) ((chart_zero e x d).trans van.2.2) fa fb
+    ((top 0).trans f0) ((top 1).trans f1) ((chart_zero e x d).trans van.2.2) fa fb firstFour
   obtain ⟨ci,cs,cw,ct⟩:=source_bounds (show 0<w by omega) u
   obtain ⟨v,ve⟩:=gradedSource_complete red.1 red.2.1 w W s q T J hw (source q T u) ci cw cs ct cap
   have bound := native_graded_jet_cap6411 φ f d w W s q T J (by omega) v (natDegree_map_le.trans lin) A B E

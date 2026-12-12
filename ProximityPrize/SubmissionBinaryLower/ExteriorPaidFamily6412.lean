@@ -29,22 +29,22 @@ theorem payment_of_middle_zero_package6412 {u₀ u₁ : I→K} {q : ℕ} (hq : q
     {z : K} (hz:z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D=den.natDegree)
-    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤40013)
-    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤111301)
+    (tangent : 6*d.D.n0+3*(d.D.n1-finiteOnes d.D)≤42725)
+    (alphabet : finiteOnes d.D+2*exceptional d.D+6*d.D.n3≤119039)
     (unpaid : ¬B6407H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     (unpaid6410 : ¬B6410H16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (exceptional d.D))
     : FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
   by_cases large : 1000000<S.card
-  · have agree (t : K) (ht : t∈S) : 1481787≤(Az t).card := by
+  · have agree (t : K) (ht : t∈S) : 1481707≤(Az t).card := by
       obtain ⟨rep⟩:=native t ht
       exact rep.fitSet ▸ rep.D.hAz_card
     obtain ⟨Q,E,qn,qd,loss,seed,weight,root,deficit⟩ :=
       native_priced_exterior_certificate6412 hq f window geom S P Az native gap hz d low s mid clean den red stable tangent alphabet unpaid unpaid6410 large agree
-    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,487,582287979,3919,717,432495,6142551342,4093636127*q,0,0⟩
-    have checked : Binary6407NativeCaps.allowance 6000 33650 35656114189 105095450 q (620158000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
+    let wit (q:ℕ) : B6407IntFarkas.CapWitness := ⟨true,560,702149720,3250,604,432528,6232122378,4153350151*q,0,0⟩
+    have checked : Binary6407NativeCaps.allowance 6000 33650 35656114189 106643050 q (620158000*q) (4900000000000000000*q) (wit q)=true := by rcases hq with rfl|rfl <;> decide +kernel
     have tk : SliceTicket u₀ u₁ q (S\E) P Az (4900000000000000000*q) :=
-      SliceTicket.lineOrder Q 6000 33650 (620158000*q) 35656114189 105095450
+      SliceTicket.lineOrder Q 6000 33650 (620158000*q) 35656114189 106643050
         (wit q) checked qn qd seed weight
         (fun z h => root z (Finset.mem_sdiff.mp h).1 (Finset.mem_sdiff.mp h).2)
         (fun z h => deficit z (Finset.mem_sdiff.mp h).1)

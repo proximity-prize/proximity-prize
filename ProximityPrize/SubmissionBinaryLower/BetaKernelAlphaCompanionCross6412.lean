@@ -195,7 +195,7 @@ theorem native_second_cross_zero6412 {u₀ u₁ : I→K} {seed : ℕ} {f : Model
   have base2 : alphaNonzeroCross6412.Predicate2 x := by change (0:ℚ)≤D.n3; positivity
   have base3 : alphaNonzeroCross6412.Predicate3 x := by change (0:ℚ)≤B6407H16Total.nativeExceptional D; positivity
   have base4 : alphaNonzeroCross6412.Predicate4 x := by
-    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤55650
+    change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤59519
     exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
   have base5 : alphaNonzeroCross6412.Predicate5 x := by
     change (D.W_F:ℚ)=(t:ℚ)+5242874

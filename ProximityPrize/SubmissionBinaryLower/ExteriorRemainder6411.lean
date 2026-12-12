@@ -10,7 +10,7 @@ variable {K : Type} [Field K] [CharP K 2]
 variable {w W s q T : ℕ}
 
 abbrev ExteriorTests (b J s cap deg : ℕ) :=
-  Σ h : Fin b, Fin (J+3*s+8*h.val+1) × Fin (cap+1) × Fin deg
+  Σ h : Fin b, Fin (J+3*s+6*h.val+1) × Fin (cap+1) × Fin deg
 
 noncomputable def nativeResMap6411 (F : ContactPoly (Polynomial K)) :
     Global K w W s q T →ₗ[K] BiPoly (Polynomial K) where
@@ -31,7 +31,7 @@ noncomputable def exteriorTests6411 (F : ContactPoly (Polynomial K)) (rho : K[X]
 
 theorem exteriorTests_dvd6411 (F : ContactPoly (Polynomial K)) (rho : K[X]) (hm : rho.Monic)
     (b J cap : ℕ) (u : Global K w W s q T) (hu : exteriorTests6411 F rho b J cap u=0)
-    {h j l : ℕ} (hh : h<b) (hj : j≤J+3*s+8*h) (hl : l≤cap) :
+    {h j l : ℕ} (hh : h<b) (hj : j≤J+3*s+6*h) (hl : l≤cap) :
     rho ∣ hasseDeriv (2*h) ((Polynomial.Bivariate.swap ((resultant F (source q T u) 1 s).coeff j)).coeff l) := by
   by_cases one : rho=1
   · rw [one]; exact one_dvd _
@@ -45,7 +45,7 @@ theorem exteriorTests_dvd6411 (F : ContactPoly (Polynomial K)) (rho : K[X]) (hm 
 theorem exteriorTests_root6411 {L : Type*} [Field L] (e : K →+* L)
     (F : ContactPoly (Polynomial K)) (rho : K[X]) (hm : rho.Monic) (b J cap : ℕ)
     (u : Global K w W s q T) (hu : exteriorTests6411 F rho b J cap u=0)
-    {h j l : ℕ} (hh : h<b) (hj : j≤J+3*s+8*h) (hl : l≤cap)
+    {h j l : ℕ} (hh : h<b) (hj : j≤J+3*s+6*h) (hl : l≤cap)
     {x : L} (hx : (rho.map e).eval x=0) :
     (taylor x ((((Polynomial.Bivariate.swap ((resultant F (source q T u) 1 s).coeff j)).coeff l)).map e)).coeff (2*h)=0 := by
   obtain ⟨v,hv⟩ := exteriorTests_dvd6411 F rho hm b J cap u hu hh hj hl
@@ -53,7 +53,7 @@ theorem exteriorTests_root6411 {L : Type*} [Field L] (e : K →+* L)
 
 theorem exteriorTests_card6411 (b J s cap deg : ℕ) :
     Fintype.card (ExteriorTests b J s cap deg) =
-    (∑ h : Fin b, (J+3*s+8*h.val+1))*(cap+1)*deg := by
+    (∑ h : Fin b, (J+3*s+6*h.val+1))*(cap+1)*deg := by
   simp only [ExteriorTests,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
   simp only [Finset.sum_mul,Nat.mul_assoc]
 

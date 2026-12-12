@@ -37,18 +37,18 @@ theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ}
     (F : NativeRootLevel data) (hpos : 1 ≤ F.j)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : J0Ledger.taxDegree d.D = den.natDegree)
-    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 40013)
-    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 111301)
+    (tangent : 6 * d.D.n0 + 3 * (d.D.n1 - (nativeFiniteOneSites d.D).card) ≤ 42725)
+    (alphabet : (nativeFiniteOneSites d.D).card + 2 * B6407H16Total.nativeExceptional d.D + 6 * d.D.n3 ≤ 119039)
     (unpaidLong : ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true) :
     FamilyPayment u₀ u₁ seed seeds P Az
       (5000000000000000000 * seed - 500000000 * seed - escapeReserve seed - denominatorReserve seed) := by
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   have hi : f.WF ≤ 5540540 := d.weight ▸ low.degreeHi
-  have n3 : (three f).card ≤ 18550 := by
-    change count f.k 3 ≤ 18550
+  have n3 : (three f).card ≤ 19839 := by
+    change count f.k 3 ≤ 19839
     rw [← (same_counts d cap).2.2.2]
     exact low.n3Cap
-  have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 111301 := by
+  have nF : (B6407BetaMarked.finiteOnes f true).card ≤ 119039 := by
     have ff := congrArg Finset.card (native_representative_marker_sites d).1
     change (nativeFiniteOneSites d.D).card = (B6407BetaMarked.finiteOnes f true).card at ff
     omega
@@ -62,8 +62,11 @@ theorem native_positive_levels_payment_6410 {u₀ u₁ : I → Fld} {seed : ℕ}
   · rcases B6413ThirdMarkedB.Long.payment_or_affine_failure (marks := true) hq f window den red
         cap hi n3 nF seeds P Az native gap with paid | unpaidB
     · exact paid
-    · exact (native_pm1_excluded_6410 hq d low geom deriv p0 data G F j2 tangent alphabet
-        den.natDegree stable unpaidB).elim
+    · rcases B6414ThirdMarkedA.Long.payment_or_affine_failure (marks := true) hq f window den red
+          cap hi n3 nF seeds P Az native gap with paid | unpaidA
+      · exact paid
+      · exact (native_pm1_excluded_6410 hq d low geom deriv p0 data G F j2 tangent alphabet
+          den.natDegree stable unpaidA unpaidB).elim
   by_cases j3 : F.j = 3
   · exact (native_pm2_excluded_6410 hq d low geom deriv p0 data G F j3 tangent alphabet
       den.natDegree stable unpaidLong).elim
