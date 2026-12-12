@@ -13,7 +13,7 @@ namespace Koala6978.Jet4.Subcase2bAncillaryDefs
 
 open Koala6978.Jet4.Row4Bank8000 (symCount8000 layerNeed8000)
 open Koala6978.Jet4.Row4Bank24000 (symCount24000)
-open Koala6978.Jet4.Row4Bank24000_6976 (layerNeed24000_6976)
+
 open Koala6978.Jet4.Descent (pr714LayerNeed77)
 open Koala6978.Jet4.Subcase2bBoxUb (checkFactorFailBox4Weff)
 open Koala6978.Jet4.Subcase2bAncLeadDefs (isPers24BShape2b)
@@ -124,7 +124,7 @@ def checkPersNotPr0Tile (T : PersNotPr0Tile) : Bool :=
        decide (g230EnxSoundCost T.b1 T.j1 T.t1 (10667, 4667, 0) T.r2l (32160, 13920, 0) 23 (32160, 13920, 0) 23 true ≤ 219000000000 * w0))
   let ok3 :=
     decide (1 ≤ T.r3l ∧ T.r3l ≤ 500) &&
-    (decide (T.r3l ≤ 61) || checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 layerNeed24000_6976 1 T.r3l) &&
+    (decide (T.r3l ≤ 61) || checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 699449443392357312 1 T.r3l) &&
     (if T.r3m == 1 then
        decide (g230BvpOutCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.r3l (32160, 13920, 0) 2 (32160, 13920, 0) 2 ≤ 1408000000000 * w0)
      else

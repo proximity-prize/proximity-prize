@@ -13,7 +13,6 @@ set_option maxHeartbeats 20000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescueTables
-open B2351
 
 theorem caseI2_all_ok (part : List ℕ) (hpart : part ∈ allPartitions)
     (hmask dmask w4f d4f : ℕ)

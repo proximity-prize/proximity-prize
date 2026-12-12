@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Jet4_BinaryCalc
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bTables24k
 
 set_option autoImplicit false
@@ -331,5 +332,26 @@ theorem tiles_21_ok : (tiles_21.toList.all checkTileWrap24k) = true := by
   have hsp : tiles_21.toList = [t0] ++ [t1] ++ [t2] ++ [t3] ++ [t4] ++ [t5] ++ [t6] ++ [t7] ++ [t8] ++ [t9] ++ [t10] ++ [t11] ++ [t12] ++ [t13,t14] ++ [t15,t16,t17] ++ [t18,t19,t20,t21,t22,t23,t24,t25] ++ [t26,t27,t28,t29,t30,t31,t32] := rfl
   rw [hsp]; simp only [List.all_append, Bool.and_eq_true]
   exact ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨c0, c1⟩, c2⟩, c3⟩, c4⟩, c5⟩, c6⟩, c7⟩, c8⟩, c9⟩, c10⟩, c11⟩, c12⟩, c13⟩, c14⟩, c15⟩, c16⟩
+
+open Koala6977.BinaryLayers
+private theorem bc0 : ([(t0,482),(t1,412),(t2,442),(t3,442)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc4 : ([(t4,442),(t5,442),(t6,412),(t7,442)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc8 : ([(t8,442),(t9,442),(t10,412),(t11,388)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc12 : ([(t12,442),(t13,412),(t14,481),(t15,442)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc16 : ([(t16,412),(t17,482),(t18,442),(t19,482)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc20 : ([(t20,442),(t21,388),(t22,68),(t23,53)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc24 : ([(t24,381),(t25,404),(t26,171),(t27,210)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc28 : ([(t28,344),(t29,430),(t30,315),(t31,397)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc32 : ([(t32,409)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+theorem tiles_21_cuts : ∀ t ∈ tiles_21.toList, ∃ s, checkCut wSubTree24k t s = true := by
+  let xs : List (TileCert × ℕ) := [(t0,482),(t1,412),(t2,442),(t3,442)] ++ [(t4,442),(t5,442),(t6,412),(t7,442)] ++ [(t8,442),(t9,442),(t10,412),(t11,388)] ++ [(t12,442),(t13,412),(t14,481),(t15,442)] ++ [(t16,412),(t17,482),(t18,442),(t19,482)] ++ [(t20,442),(t21,388),(t22,68),(t23,53)] ++ [(t24,381),(t25,404),(t26,171),(t27,210)] ++ [(t28,344),(t29,430),(t30,315),(t31,397)] ++ [(t32,409)]
+  have hx : xs.all (fun p => checkCut wSubTree24k p.1 p.2) = true := by
+    simp only [xs,List.all_append,Bool.and_eq_true]
+    exact ⟨⟨⟨⟨⟨⟨⟨⟨bc0, bc4⟩, bc8⟩, bc12⟩, bc16⟩, bc20⟩, bc24⟩, bc28⟩, bc32⟩
+  have eq : tiles_21.toList = xs.map Prod.fst := rfl
+  rw [eq]
+  intro t ht
+  obtain ⟨⟨t',s⟩,hm,rfl⟩ := List.mem_map.mp ht
+  exact ⟨s,List.all_eq_true.mp hx _ hm⟩
 
 end Koala6978.Jet4.Subcase2bCert24k_21

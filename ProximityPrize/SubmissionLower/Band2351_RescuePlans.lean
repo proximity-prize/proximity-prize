@@ -12,16 +12,15 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescuePlans
-open B2351
 open Polynomial Finset
 open K1 (I K p)
 open K1_14 (Jet L Shape jetAt)
 open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
 open K1_14_2_2_2_1 (jetDegree seedDegree)
-open _root_.Lower6960 B2351.Lower6960 B2351.Research6969 Research6966
+open _root_.Lower6960 Research6969 Research6966
 open Koala6976.Band2351.RescueSpecsCore (NormalSpec EarlySpec early_card_of_spec normal_piece_of_spec)
 open Koala6976.Band2351.NormalMerge (NormalPiece)
-open B2351.Lower6960.Far6969RescueGeometry (Model Family word)
+open Lower6960.Far6969RescueGeometry (Model Family word)
 open scoped Classical
 
 abbrev numEarly : ℕ := 5331
@@ -954,14 +953,14 @@ noncomputable section
 theorem early_card_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (idx : ℕ) (hlt : idx < numEarly)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1) (hjd2 : 2 ≤ jetDegree G)
     (hjd : jetDegree G ≤ (earlyAt idx).a) (hsd : seedDegree G ≤ (earlyAt idx).s)
     (hrows : ∀ sid ∈ (earlyAt idx).ids,
       ∃ Q ∈ evaluated Crt (word M) (stageOfId sid).1.shape
-        (_root_.Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179672 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
+        (_root_.Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179662 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
     (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)).card ≤ (earlyAt idx).totalCap := by
   apply early_card_of_spec F Crt (earlyAt idx).toSpec (earlyAt_ok idx hlt) lo hi noPole residues
     prime slope hjd2 hjd hsd
@@ -972,14 +971,14 @@ theorem early_card_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Famil
 theorem normal_piece_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (idx : ℕ) (hlt : idx < numNorm)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
     (hjd : jetDegree G ≤ (normAt idx).a) (hsd : seedDegree G ≤ (normAt idx).s)
     (hrows : ∀ sid ∈ (normAt idx).ids,
       ∃ Q ∈ evaluated Crt (word M) (stageOfId sid).1.shape
-        (_root_.Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179672 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
+        (_root_.Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179662 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
     Nonempty (NormalPiece F Crt
       (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0))
       (normAt idx).fee (normAt idx).eStop (normAt idx).vStop) := by

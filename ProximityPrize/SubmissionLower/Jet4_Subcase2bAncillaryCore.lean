@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Jet4_SplitW
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bAncillaryDefsC
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bAncAux
 
@@ -11,7 +12,7 @@ set_option maxRecDepth 30000
 
 Provides all modular helper theorems consumed by `Jet4_Subcase2bAncillary`:
 1. `minPrimes_card_le_mul_b`: Bézout card bound `(intersectionIdeal f Q).minimalPrimesFinset.card ≤ b(f) * b(Q)`.
-2. `w17_extract_24K22_with_200_6976`: exact `∑ W17(fs) + ∑ W17(K_200) ≤ 580` extraction at `layerNeed24000_6976`.
+2. `w17_extract_24K22_with_200_6976`: exact `∑ W17(fs) + ∑ W17(K_200) ≤ 580` extraction at `699449443392357312`.
 3. `isKeptFactor_prod`, `kept_g230_prod_w17_le` (`≤ 229`), `kept_pr0_prod_w17_le` (`≤ 75`),
    `kept_p8k60_prod_w17_le` (`≤ 146`), and `isPers24B_of_kept_24K1` + `exists_Q_of_not_kept_24K1`.
 4. `g230_bvp_out_factor_bound_76` (pure BVP matching `g230BvpOutCost`, returning `S_keep` card bound).
@@ -33,7 +34,7 @@ open Koala6978.Jet4.Descent (Messages6977 pr714LayerNeed77)
 open Koala6978.Jet4.Case2C (BJHCap Chamber3 bjhLiftedCap)
 open Koala6978.Jet4.Row4Bank8000 (symCount8000 layerNeed8000)
 open Koala6978.Jet4.Row4Bank24000 (symCount24000 jetColumns24000)
-open Koala6978.Jet4.Row4Bank24000_6976 (layerNeed24000_6976)
+
 open Koala6978.Jet4.Subcase2bCore (shape4 shape4_mul_eq linWeight MemSymbolicPower
   r7_symbolic_power_weight_bound_K1p)
 open Koala6978.Jet4.Subcase2bSound (shape4_three_t_le_j shape4_j_le_two_b_add_t)
@@ -196,281 +197,12 @@ private theorem inBox_of_supp_eq_core {Γ : Finset K} {s : K → Polynomial K}
     rw [MvPolynomial.degreeOf_eq_sup]
     exact Finset.sup_le fun m hm => (B.hcols_box m (B.hsupp r hr P hPU (hsupp ▸ hm))).2.2
 
-/-! ### Section 2: `24K@22 + shift-200` `W17` Extraction at `layerNeed24000_6976` (`≤ 580`) -/
-
-private theorem foldl_range_add_core (g : ℕ → ℕ) (a0 : ℕ) :
-    ∀ n, (List.range n).foldl (fun acc i => acc + g i) a0 = a0 + ∑ i ∈ Finset.range n, g i
-  | 0 => by simp
-  | n + 1 => by
-    rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil,
-      foldl_range_add_core g a0 n, Finset.sum_range_succ, Nat.add_assoc]
-
-private theorem finrank_le_sub_w17RectCandJ_core {cols : Finset JetExp} {Q0 J T sym L j0 : ℕ}
-    (hcard : cols.card = sym)
-    (hsub_rect : ∀ b0 j0' t0, b0 ≤ Q0 → j0' ≤ J → t0 ≤ T →
-      Koala6978.Jet4.Subcase2bBoxUb.box4Finset b0 j0' t0 ⊆ cols)
-    {V : Submodule GenericField GenJets}
-    (hV_le : V ≤ MvPolynomial.restrictSupport GenericField (cols : Set JetExp))
-    (hno_small : ∀ f : GenJets, f ≠ 0 → f ∈ V → L ≤ linWeight 1 7 0 (shape4 f)) :
-    Module.finrank GenericField ↥V ≤ sym - Koala6978.Jet4.Subcase2bBudgets.w17RectCandJ Q0 J T L j0 := by
-  have _ : Module.Finite GenericField (MvPolynomial.restrictSupport GenericField (cols : Set JetExp)) :=
-    MvPolynomial.restrictSupport_finite cols.finite_toSet
-  have htriv : Module.finrank GenericField ↥V ≤ sym := by
-    calc Module.finrank GenericField ↥V
-        ≤ Module.finrank GenericField (MvPolynomial.restrictSupport GenericField (cols : Set JetExp)) :=
-          Submodule.finrank_mono hV_le
-      _ = cols.card := MvPolynomial.finrank_restrictSupport_finset (K := GenericField) cols
-      _ = sym := hcard
-  unfold Koala6978.Jet4.Subcase2bBudgets.w17RectCandJ; dsimp only
-  split_ifs with h1 h2
-  · simpa using htriv
-  · have hle := Koala6978.Jet4.Subcase2bSing.finrank_sub_le_box4_rect hV_le h2
-      (hsub_rect (min Q0 (L - 1 - 7 * min J (min Q0 j0))) (min J (min Q0 j0))
-        (min T (min J (min Q0 j0) / 3)) (min_le_left _ _) (min_le_left _ _) (min_le_left _ _))
-      (by omega) hno_small
-    rwa [hcard] at hle
-  · simpa using htriv
-
-private theorem finrank_le_sub_w17RectLb_core {cols : Finset JetExp} {Q0 J T sym L : ℕ}
-    (hcard : cols.card = sym) (hJQ0 : J ≤ Q0)
-    (hsub_rect : ∀ b0 j0' t0, b0 ≤ Q0 → j0' ≤ J → t0 ≤ T →
-      Koala6978.Jet4.Subcase2bBoxUb.box4Finset b0 j0' t0 ⊆ cols)
-    {V : Submodule GenericField GenJets}
-    (hV_le : V ≤ MvPolynomial.restrictSupport GenericField (cols : Set JetExp))
-    (hno_small : ∀ f : GenJets, f ≠ 0 → f ∈ V → L ≤ linWeight 1 7 0 (shape4 f)) :
-    Module.finrank GenericField ↥V ≤ sym - min sym (w17RectLb Q0 J T L) := by
-  have _ : Module.Finite GenericField (MvPolynomial.restrictSupport GenericField (cols : Set JetExp)) :=
-    MvPolynomial.restrictSupport_finite cols.finite_toSet
-  have htriv : Module.finrank GenericField ↥V ≤ sym := by
-    calc Module.finrank GenericField ↥V
-        ≤ Module.finrank GenericField (MvPolynomial.restrictSupport GenericField (cols : Set JetExp)) :=
-          Submodule.finrank_mono hV_le
-      _ = cols.card := MvPolynomial.finrank_restrictSupport_finset (K := GenericField) cols
-      _ = sym := hcard
-  suffices hraw : Module.finrank GenericField ↥V ≤ sym - w17RectLb Q0 J T L by omega
-  unfold w17RectLb; dsimp only
-  by_cases h0 : (L == 0) = true
-  · rw [ite_eq_left h0]; simpa using htriv
-  · rw [ite_eq_right h0]
-    by_cases hfull : Q0 + 7 * J < L
-    · rw [ite_eq_left hfull]
-      have hle := Koala6978.Jet4.Subcase2bSing.finrank_sub_le_box4_rect hV_le hJQ0
-        (hsub_rect Q0 J T le_rfl le_rfl le_rfl) (by omega) hno_small
-      rwa [hcard] at hle
-    · rw [ite_eq_right hfull]
-      have hcand (j0 : ℕ) := finrank_le_sub_w17RectCandJ_core hcard hsub_rect hV_le hno_small (j0 := j0)
-      have hmax : ∀ a b : ℕ, Module.finrank GenericField ↥V ≤ sym - a →
-          Module.finrank GenericField ↥V ≤ sym - b → Module.finrank GenericField ↥V ≤ sym - max a b := by
-        intro a b ha hb; by_cases h : a ≤ b
-        · rwa [max_eq_right h]
-        · rwa [max_eq_left (by omega)]
-      refine hmax _ _
-        (hmax _ _ (hmax _ _ (hmax _ _ (hcand _) (hcand _)) (hmax _ _ (hcand _) (hcand _)))
-                  (hmax _ _ (hmax _ _ (hcand _) (hcand _)) (hmax _ _ (hcand _) (hcand _))))
-        (hmax _ _ (hmax _ _ (hmax _ _ (hcand _) (hcand _)) (hmax _ _ (hcand _) (hcand _)))
-                  (hmax _ _ (hcand _) ?_))
-      split_ifs
-      · exact hcand _
-      · simpa using htriv
-
-private theorem w17_kill_24K22_with_200_6976_sound {wr3 w200 R : ℕ}
-    (hw200_hi : w200 ≤ 80) (hsum_ge : 581 ≤ wr3 + w200)
-    (V : ℕ → Submodule GenericField GenJets)
-    (hV_le : ∀ r, V r ≤ MvPolynomial.restrictSupport GenericField (jetColumns24000 : Set JetExp))
-    (hV_need : layerNeed24000_6976 ≤ ∑ r ∈ Finset.Icc 1 R, Module.finrank GenericField ↥(V r))
-    (hno_small : ∀ r, 24 ≤ r → ∀ f : GenJets, f ≠ 0 → f ∈ V r →
-      w17L24K22With200_6976 wr3 w200 r ≤ linWeight 1 7 0 (shape4 f)) : False := by
-  let cols := jetColumns24000
-  let sym := symCount24000
-  have hcard : cols.card = sym := Koala6978.Jet4.Row4Bank24000.jetColumns24000_card
-  have _ : Module.Finite GenericField (MvPolynomial.restrictSupport GenericField (cols : Set JetExp)) :=
-    MvPolynomial.restrictSupport_finite cols.finite_toSet
-  have htriv (r : ℕ) : Module.finrank GenericField ↥(V r) ≤ sym := by
-    calc Module.finrank GenericField ↥(V r)
-        ≤ Module.finrank GenericField (MvPolynomial.restrictSupport GenericField (cols : Set JetExp)) :=
-          Submodule.finrank_mono (hV_le r)
-      _ = cols.card := MvPolynomial.finrank_restrictSupport_finset (K := GenericField) cols
-      _ = sym := hcard
-  have hsub_rect : ∀ b0 j0' t0, b0 ≤ 28799 → j0' ≤ 13920 → t0 ≤ 4320 →
-      Koala6978.Jet4.Subcase2bBoxUb.box4Finset b0 j0' t0 ⊆ cols :=
-    fun _ _ _ hb hj ht => box4Finset_subset_jetColumns24000 hb hj ht
-  let m := w200 / 2
-  have hm40 : m ≤ 40 := by omega
-  have hw200_le : 2 * m ≤ w200 := by omega
-  have hwr3_le : 580 - 2 * m ≤ wr3 := by omega
-  have hchk := checkW17Kill24K22With200_6976_ok hm40
-  unfold checkW17Kill24K22With200_6976 at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hchk_cut : 129600 < w17L24K22With200_6976 (580 - 2 * m) (2 * m) 511 := hchk.1
-  have hchk_blk : w17Kill24K22With200Block_6976 (580 - 2 * m) (2 * m) 510 < layerNeed24000_6976 := hchk.2
-  clear hchk
-  set w200' := 2 * m
-  set wr3' := 580 - 2 * m
-  have hL_mono : ∀ r₁ r₂, r₁ ≤ r₂ → w17L24K22With200_6976 wr3' w200' r₁ ≤ w17L24K22With200_6976 wr3 w200 r₂ := by
-    intro r₁ r₂ hr
-    unfold w17L24K22With200_6976
-    split_ifs with h1 h2 h3 h4 h5
-    · exact Nat.zero_le _
-    · exact Nat.zero_le _
-    · exact Nat.zero_le _
-    · omega
-    · exact Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul (by omega) hwr3_le) 1)
-    · have hmul := Nat.mul_le_mul (by omega : r₁ - 22 ≤ r₂ - 22) hwr3_le
-      exact Nat.div_le_div_right (by omega)
-    · omega
-    · omega
-    · have hmul1 := Nat.mul_le_mul (by omega : r₁ - 22 ≤ r₂ - 22) hwr3_le
-      have hmul2 : 2 * (r₁ - 200) * w200' ≤ 2 * (r₂ - 200) * w200 :=
-        Nat.mul_le_mul (Nat.mul_le_mul_left 2 (by omega)) hw200_le
-      exact Nat.div_le_div_right (by omega)
-  have hzero_of_L : ∀ r, 24 ≤ r → 129600 < w17L24K22With200_6976 wr3' w200' r →
-      Module.finrank GenericField ↥(V r) = 0 := fun r hr24 hLgt => by
-    have hbot : V r = ⊥ := by
-      rw [eq_bot_iff]; intro f hfV; by_contra hf0
-      have hLf := (hL_mono r r le_rfl).trans (hno_small r hr24 f hf0 hfV)
-      have hfj := hV_le r hfV
-      have hcols_box : ∀ u ∈ cols, u.weight gradeWeight ≤ 32160 ∧ u.weight oldWeight ≤ 13920 := fun u hu => by
-        have hx := Koala6978.Jet4.Row4Bank24000.jetExponents24000_finite.mem_toFinset.mp hu
-        exact ⟨hx.1, hx.2.1⟩
-      have hfb : (shape4 f).b ≤ 32160 := by
-        simp only [shape4, MvPolynomial.totalDegree]
-        refine Finset.sup_le fun u hu => ?_
-        have h1 := (hcols_box u (Finset.mem_coe.mp ((MvPolynomial.mem_restrictSupport_iff GenericField).mp hfj hu))).1
-        have hwg : u.weight gradeWeight = u.sum fun _ e => e := by
-          rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (fun _ => by simp),
-            Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_four, Fin.sum_univ_four]; simp [gradeWeight]
-        exact hwg ▸ h1
-      have hfj' : (shape4 f).j ≤ 13920 := by
-        simp only [shape4, MvPolynomial.weightedTotalDegree]
-        refine Finset.sup_le fun u hu => ?_
-        have h1 := (hcols_box u (Finset.mem_coe.mp ((MvPolynomial.mem_restrictSupport_iff GenericField).mp hfj hu))).2
-        have hwo : u.weight oldWeight = Finsupp.weight (fun i : Fin 4 => i.val) u := by
-          rw [Finsupp.weight_apply, Finsupp.weight_apply, Finsupp.sum_fintype _ _ (fun _ => by simp),
-            Finsupp.sum_fintype _ _ (fun _ => by simp), Fin.sum_univ_four, Fin.sum_univ_four]; simp [oldWeight]
-        exact hwo ▸ h1
-      have hlw : linWeight 1 7 0 (shape4 f) ≤ 129600 := by
-        unfold linWeight; simp only [one_mul, zero_mul, add_zero]; omega
-      exact absurd (lt_of_lt_of_le hLgt hLf) (not_lt.mpr hlw)
-    rw [hbot]; exact finrank_bot _ _
-  have hsub1 : Finset.Icc 1 R ⊆ Finset.Icc 1 23 ∪ Finset.Icc 24 510 ∪ Finset.Icc 511 R := by
-    intro r hr; simp only [Finset.mem_Icc, Finset.mem_union] at hr ⊢; omega
-  have hsum1 := (Finset.sum_le_sum_of_subset (f := fun r => Module.finrank GenericField ↥(V r)) hsub1).trans
-    ((Koala6978.Jet4.Subcase2b.finset_sum_union_le_nat _ _ _).trans
-      (Nat.add_le_add_right (Koala6978.Jet4.Subcase2b.finset_sum_union_le_nat _ _ _) _))
-  have hlo : ∑ r ∈ Finset.Icc 1 23, Module.finrank GenericField ↥(V r) ≤ 23 * sym := by
-    calc _ ≤ ∑ _ ∈ Finset.Icc 1 23, sym := Finset.sum_le_sum fun r _ => htriv r
-      _ = 23 * sym := by simp
-  have hhi : ∑ r ∈ Finset.Icc 511 R, Module.finrank GenericField ↥(V r) = 0 :=
-    Finset.sum_eq_zero fun r hr => hzero_of_L r (by have := (Finset.mem_Icc.mp hr).1; omega)
-      (lt_of_lt_of_le hchk_cut (by
-        have hr511 : 511 ≤ r := (Finset.mem_Icc.mp hr).1
-        unfold w17L24K22With200_6976
-        have h1 : ¬ (511 ≤ 23) := by decide
-        have h2 : ¬ (511 ≤ 200) := by decide
-        have h3 : ¬ (r ≤ 23) := by omega
-        have h4 : ¬ (r ≤ 200) := by omega
-        simp only [h1, h2, h3, h4, ↓reduceIte]
-        have hm1 : (511 - 22) * wr3' ≤ (r - 22) * wr3' := Nat.mul_le_mul_right _ (by omega)
-        have hm2 : 2 * (511 - 200) * w200' ≤ 2 * (r - 200) * w200' :=
-          Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 2 (by omega))
-        exact Nat.div_le_div_right (by omega)))
-  let blkTerm (k : ℕ) : ℕ :=
-    let lo := k * 2
-    let hi := min (lo + 2) (510 - 23)
-    if lo < hi then
-      let r_lo := 23 + lo + 1
-      let L_lo := w17L24K22With200_6976 wr3' w200' r_lo
-      if 129600 < L_lo then 0
-      else (hi - lo) * (sym - min sym (w17RectLb 28799 13920 4320 L_lo))
-    else 0
-  have hblk_cov : ∀ n ≤ 260,
-      ∑ r ∈ Finset.Icc 24 (23 + min (n * 2) (510 - 23)), Module.finrank GenericField ↥(V r) ≤
-        ∑ k ∈ Finset.range n, blkTerm k := by
-    intro n; induction n with
-    | zero => intro _; simp
-    | succ n ih =>
-      intro hn
-      rw [Finset.sum_range_succ]
-      set lo := n * 2
-      set hi := min (lo + 2) (510 - 23)
-      have hmin_eq : min ((n + 1) * 2) (510 - 23) = hi := by dsimp only [hi, lo]; congr 1; ring
-      rw [hmin_eq]
-      have hsub_n : Finset.Icc 24 (23 + hi) ⊆
-          Finset.Icc 24 (23 + min lo (510 - 23)) ∪ Finset.Icc (23 + lo + 1) (23 + hi) := by
-        intro r hr; simp only [Finset.mem_Icc, Finset.mem_union] at hr ⊢; omega
-      have hsp := (Finset.sum_le_sum_of_subset (f := fun r => Module.finrank GenericField ↥(V r)) hsub_n).trans
-        (Koala6978.Jet4.Subcase2b.finset_sum_union_le_nat _ _ _)
-      have hpiece : ∑ r ∈ Finset.Icc (23 + lo + 1) (23 + hi), Module.finrank GenericField ↥(V r) ≤ blkTerm n := by
-        dsimp only [blkTerm]
-        change ∑ r ∈ Finset.Icc (23 + lo + 1) (23 + hi), Module.finrank GenericField ↥(V r) ≤
-          if lo < hi then
-            if 129600 < w17L24K22With200_6976 wr3' w200' (23 + lo + 1) then 0
-            else (hi - lo) * (sym - min sym (w17RectLb 28799 13920 4320 (w17L24K22With200_6976 wr3' w200' (23 + lo + 1))))
-          else 0
-        split_ifs with hlt hcut
-        · refine le_of_eq (Finset.sum_eq_zero fun r hr => ?_)
-          have hrf := Finset.mem_Icc.mp hr
-          have hLmono_self : w17L24K22With200_6976 wr3' w200' (23 + lo + 1) ≤
-              w17L24K22With200_6976 wr3' w200' r := by
-            unfold w17L24K22With200_6976
-            have ha : ¬ (23 + lo + 1 ≤ 23) := by omega
-            have hb : ¬ (r ≤ 23) := by omega
-            simp only [ha, hb, ↓reduceIte]
-            split_ifs with h200a h200b
-            · exact Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right _ (by omega)) 1)
-            · have hm1 := Nat.mul_le_mul_right wr3' (by omega : 23 + lo + 1 - 22 ≤ r - 22)
-              exact Nat.div_le_div_right (by omega)
-            · omega
-            · have hm1 := Nat.mul_le_mul_right wr3' (by omega : 23 + lo + 1 - 22 ≤ r - 22)
-              have hm2 : 2 * (23 + lo + 1 - 200) * w200' ≤ 2 * (r - 200) * w200' :=
-                Nat.mul_le_mul_right w200' (Nat.mul_le_mul_left 2 (by omega))
-              exact Nat.div_le_div_right (by omega)
-          exact hzero_of_L r (by omega) (lt_of_lt_of_le hcut hLmono_self)
-        · calc _ ≤ ∑ _ ∈ Finset.Icc (23 + lo + 1) (23 + hi),
-                  (sym - min sym (w17RectLb 28799 13920 4320 (w17L24K22With200_6976 wr3' w200' (23 + lo + 1)))) := by
-                refine Finset.sum_le_sum fun r hr => ?_
-                have hrf := Finset.mem_Icc.mp hr
-                exact finrank_le_sub_w17RectLb_core hcard (by decide) hsub_rect (hV_le r)
-                  (fun f hf0 hfV => (hL_mono (23 + lo + 1) r hrf.1).trans (hno_small r (by omega) f hf0 hfV))
-            _ = (Finset.Icc (23 + lo + 1) (23 + hi)).card * _ := by rw [Finset.sum_const, smul_eq_mul]
-            _ = (hi - lo) * _ := by rw [Nat.card_Icc]; congr 1; omega
-        · rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]
-      exact hsp.trans (Nat.add_le_add (ih (by omega)) hpiece)
-  have hmid : ∑ r ∈ Finset.Icc 24 510, Module.finrank GenericField ↥(V r) ≤ ∑ k ∈ Finset.range 260, blkTerm k := by
-    have h := hblk_cov 260 le_rfl
-    have heq : 23 + min (260 * 2) (510 - 23) = 510 := by decide
-    rwa [heq] at h
-  have hfold : w17Kill24K22With200Block_6976 wr3' w200' 510 = 23 * sym + ∑ k ∈ Finset.range 260, blkTerm k := by
-    unfold w17Kill24K22With200Block_6976
-    have hfn : (fun acc k =>
-      let lo := k * 2
-      let hi := min (lo + 2) (510 - 23)
-      if lo < hi then
-        let r_lo := 23 + lo + 1
-        let L_lo := w17L24K22With200_6976 wr3' w200' r_lo
-        if 129600 < L_lo then acc
-        else
-          let lb := w17RectLb 28799 13920 4320 L_lo
-          acc + (hi - lo) * (symCount24000 - min symCount24000 lb)
-      else acc) = (fun acc k => acc + blkTerm k) := by
-      funext acc k; dsimp only [blkTerm, sym]; split_ifs <;> simp
-    exact (congrArg (fun fn => (List.range 260).foldl fn (23 * sym)) hfn).trans (foldl_range_add_core blkTerm (23 * sym) 260)
-  have htot_le : ∑ r ∈ Finset.Icc 1 R, Module.finrank GenericField ↥(V r) ≤
-      w17Kill24K22With200Block_6976 wr3' w200' 510 := by
-    rw [hfold]
-    calc ∑ r ∈ Finset.Icc 1 R, Module.finrank GenericField ↥(V r)
-        ≤ (∑ r ∈ Finset.Icc 1 23, Module.finrank GenericField ↥(V r)) +
-          (∑ r ∈ Finset.Icc 24 510, Module.finrank GenericField ↥(V r)) +
-          (∑ r ∈ Finset.Icc 511 R, Module.finrank GenericField ↥(V r)) := hsum1
-      _ = (∑ r ∈ Finset.Icc 1 23, Module.finrank GenericField ↥(V r)) +
-          (∑ r ∈ Finset.Icc 24 510, Module.finrank GenericField ↥(V r)) := by rw [hhi, add_zero]
-      _ ≤ 23 * sym + ∑ k ∈ Finset.range 260, blkTerm k := Nat.add_le_add hlo hmid
-  exact absurd (lt_of_le_of_lt (hV_need.trans htot_le) hchk_blk) (lt_irrefl _)
+/-! ### Section 2: `24K@22 + shift-200` `W17` Extraction at `699449443392357312` (`≤ 580`) -/
 
 theorem w17_extract_24K22_with_200_6976 {Γ : Finset K} {s : K → Polynomial K}
     (B_24K22 B_24K200 : Bank4Data Γ s)
     (h22_cols : B_24K22.cols = jetColumns24000)
-    (h22_need : B_24K22.layerNeed = layerNeed24000_6976)
+    (h22_need : B_24K22.layerNeed = 699449443392357312)
     (h22_sh : B_24K22.shift = 22)
     (h200_sh : B_24K200.shift = 200)
     (h_same_U : ∀ r, B_24K22.U r = B_24K200.U r)
@@ -482,11 +214,11 @@ theorem w17_extract_24K22_with_200_6976 {Γ : Finset K} {s : K → Polynomial K}
     (hK_pw : K_200.Pairwise fun A B => ¬ Associated (toGen A) (toGen B))
     (hK_kept : ∀ F ∈ K_200, IsKeptFactor B_24K200 (toGen F))
     (hK_disj : ∀ F ∈ K_200, ∀ ZP ∈ T, toGeneric F ∉ ZP)
-    (hW200_hi : (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 80) :
+    (hW200_hi : (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 75) :
     ∃ fs : List (Row 4),
       (∀ F ∈ fs, Irreducible F ∧ Irreducible (toGen F)) ∧
-      (fs.map fun F => linWeight 1 7 0 (shape F)).sum +
-        (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 580 ∧
+      (fs.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 502 ∧
+      ((fs.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 450 ∨ (∀ r ∈ Finset.Icc 1 B_24K22.maxOrder, 596 < r → B_24K22.d r = 0)) ∧
       ∀ ZP ∈ T, ∃ F ∈ fs, toGeneric F ∈ ZP := by
   classical
   have _ : CharP Geom K1.p := charP_of_injective_ringHom K1_13.embed.injective K1.p
@@ -494,149 +226,17 @@ theorem w17_extract_24K22_with_200_6976 {Γ : Finset K} {s : K → Polynomial K}
     charP_of_injective_ringHom (Polynomial.C_injective (R := Geom)) K1.p
   have _ : CharP GenericField K1.p :=
     charP_of_injective_ringHom (IsFractionRing.injective (Polynomial Geom) GenericField) K1.p
-  let W_200 := (K_200.map fun F => linWeight 1 7 0 (shape F)).sum
-  let K_gen := K_200.map toGen
-  have hK_gen_irr : ∀ p ∈ K_gen, Irreducible p := fun p hp => by
-    obtain ⟨F, hF, rfl⟩ := List.mem_map.mp hp; exact (hK_irr F hF).2
-  have hK_gen_pw : K_gen.Pairwise fun A B => ¬ Associated A B := List.pairwise_map.mpr hK_pw
-  have hK_prod_dvd : ∀ k, ∀ f, (∀ F ∈ K_200, (toGen F) ^ k ∣ f) → (K_gen.map (fun p => p ^ k)).prod ∣ f := by
-    intro k f hdvd
-    have haux : ∀ l : List GenJets, (∀ p ∈ l, Irreducible p) → l.Pairwise (fun A B => ¬ Associated A B) →
-        (∀ p ∈ l, p ^ k ∣ f) → (l.map (fun p => p ^ k)).prod ∣ f := by
-      intro l; induction l with
-      | nil => intro _ _ _; simp
-      | cons a tl ih =>
-        intro hi hpw hd
-        rw [List.pairwise_cons] at hpw
-        rw [List.map_cons, List.prod_cons]
-        have ha : Irreducible a := hi a List.mem_cons_self
-        have hda : a ^ k ∣ f := hd a List.mem_cons_self
-        have hdtl : (tl.map (fun p => p ^ k)).prod ∣ f :=
-          ih (fun p hp => hi p (List.mem_cons_of_mem _ hp)) hpw.2 (fun p hp => hd p (List.mem_cons_of_mem _ hp))
-        have hcop : IsRelPrime (a ^ k) (tl.map (fun p => p ^ k)).prod := by
-          have hrel_list : ∀ ls : List GenJets, (∀ q ∈ ls, IsRelPrime a q) → IsRelPrime a ls.prod := by
-            intro ls; induction ls with
-            | nil => intro _; exact isRelPrime_one_right
-            | cons x xs ihx =>
-              intro h; rw [List.prod_cons]
-              exact (h x List.mem_cons_self).mul_right (ihx fun y hy => h y (List.mem_cons_of_mem _ hy))
-          refine IsRelPrime.pow_left (hrel_list _ fun q hq => ?_)
-          obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hq
-          exact IsRelPrime.pow_right (ha.isRelPrime_iff_not_dvd.mpr fun hab =>
-            hpw.1 b hb (associated_of_dvd_dvd hab (ha.dvd_symm (hi b (List.mem_cons_of_mem _ hb)) hab)))
-        exact hcop.mul_dvd hda hdtl
-    exact haux K_gen hK_gen_irr hK_gen_pw (fun p hp => by obtain ⟨F, hF, rfl⟩ := List.mem_map.mp hp; exact hdvd F hF)
   have hshape4_one : shape4 (1 : GenJets) = ⟨0, 0, 0⟩ := by
     have h1 : (1 : GenJets) = toGen (1 : Row 4) := (map_one toGen).symm
     rw [h1, shape4_toGen]; simp [shape, K1_13.indexDegree]
-  have hK_prod_w : ∀ k, (K_gen.map (fun p => p ^ k)).prod ≠ 0 ∧
-      linWeight 1 7 0 (shape4 (K_gen.map (fun p => p ^ k)).prod) = k * W_200 := fun k => by
-    have haux : ∀ l : List (Row 4), (∀ F ∈ l, Irreducible (toGen F)) →
-        ((l.map toGen).map (fun p => p ^ k)).prod ≠ 0 ∧
-        linWeight 1 7 0 (shape4 ((l.map toGen).map (fun p => p ^ k)).prod) =
-          k * (l.map fun F => linWeight 1 7 0 (shape F)).sum := by
-      intro l; induction l with
-      | nil => intro _; simp [hshape4_one, linWeight]
-      | cons F tl ih =>
-        intro hi
-        have hF_irr := hi F List.mem_cons_self
-        have htl := ih (fun G hG => hi G (List.mem_cons_of_mem _ hG))
-        rw [List.map_cons, List.map_cons, List.prod_cons, List.map_cons, List.sum_cons]
-        refine ⟨mul_ne_zero (pow_ne_zero k hF_irr.ne_zero) htl.1, ?_⟩
-        have hmul := shape4_mul_eq (pow_ne_zero k hF_irr.ne_zero) htl.1
-        have hpow : ∀ n, (shape4 ((toGen F) ^ n)).b = n * (shape4 (toGen F)).b ∧
-            (shape4 ((toGen F) ^ n)).j = n * (shape4 (toGen F)).j := by
-          intro n; induction n with
-          | zero => simp [hshape4_one]
-          | succ m ihm =>
-            rw [pow_succ]; have hm := shape4_mul_eq (pow_ne_zero m hF_irr.ne_zero) hF_irr.ne_zero
-            rw [hm.1, hm.2.1, ihm.1, ihm.2]; constructor <;> ring
-        have hp := hpow k; have hshF := shape4_toGen F
-        unfold linWeight at htl ⊢; rw [hmul.1, hmul.2.1, hp.1, hp.2, hshF]; linarith
-    exact haux K_200 (fun F hF => (hK_irr F hF).2)
-  have hK_prod_notMem : ∀ k, ∀ ZP ∈ T, (K_gen.map (fun p => p ^ k)).prod ∉ ZP.comap genToGeo := by
-    intro k ZP hZP hmem
-    have hZp : (ZP.comap genToGeo).IsPrime := by have _ := (hT ZP hZP).1; exact Ideal.IsPrime.comap genToGeo
-    have haux : ∀ l : List (Row 4), (∀ F ∈ l, toGeneric F ∉ ZP) →
-        ((l.map toGen).map (fun p => p ^ k)).prod ∉ ZP.comap genToGeo := by
-      intro l; induction l with
-      | nil => intro _; simp only [List.map_nil, List.prod_nil]; exact hZp.one_notMem
-      | cons F tl ih =>
-        intro hnot hm
-        rw [List.map_cons, List.map_cons, List.prod_cons] at hm
-        rcases hZp.mem_or_mem hm with hF | htl
-        · exact hnot F List.mem_cons_self (by simpa [genToGeo_toGen_core] using hZp.mem_of_pow_mem k hF)
-        · exact ih (fun G hG => hnot G (List.mem_cons_of_mem _ hG)) htl
-    exact haux K_200 (fun F hF => hK_disj F hF ZP hZP) hmem
-  let V : ℕ → Submodule GenericField GenJets := fun r =>
-    if r ∈ Finset.Icc 1 B_24K22.maxOrder then B_24K22.U r else ⊥
-  have hV_le : ∀ r, V r ≤ MvPolynomial.restrictSupport GenericField (jetColumns24000 : Set JetExp) := fun r f hf => by
-    dsimp only [V] at hf; split_ifs at hf with hr
-    · rw [MvPolynomial.mem_restrictSupport_iff, ← h22_cols]; exact B_24K22.hsupp r hr f hf
-    · simp only [Submodule.mem_bot] at hf; subst hf; exact Submodule.zero_mem _
-  have hV_need : layerNeed24000_6976 ≤
-      ∑ r ∈ Finset.Icc 1 B_24K22.maxOrder, Module.finrank GenericField ↥(V r) := by
-    rw [← h22_need]
-    refine B_24K22.hsum.trans (le_of_eq (Finset.sum_congr rfl fun r hr => ?_))
-    have hVr : V r = B_24K22.U r := ite_eq_left hr
-    rw [hVr, B_24K22.hfin r hr]
-  have hex_g : ∃ g : GenJets, g ≠ 0 ∧ g ∈ (⨅ ZP ∈ T, ZP.comap genToGeo) ∧
-      linWeight 1 7 0 (shape4 g) + W_200 ≤ 580 := by
-    by_contra hno; push Not at hno
-    let C_W := 581 - W_200
-    have hmin : ∀ g ∈ (⨅ ZP ∈ T, ZP.comap genToGeo), g ≠ 0 → C_W ≤ linWeight 1 7 0 (shape4 g) := by
-      intro g hg hg0; have := hno g hg0 hg; omega
-    refine w17_kill_24K22_with_200_6976_sound hW200_hi (show 581 ≤ C_W + W_200 by dsimp only [C_W]; omega) V hV_le hV_need ?_
-    intro r hr24 f hf0 hfV
-    dsimp only [V] at hfV; split_ifs at hfV with hr
-    · have hr22 : r ∈ Finset.Icc (B_24K22.shift + 1) B_24K22.maxOrder :=
-        Finset.mem_Icc.mpr ⟨by omega, (Finset.mem_Icc.mp hr).2⟩
-      let k200 := r - 200
-      obtain ⟨q, hq⟩ := hK_prod_dvd k200 f (fun F hF => by
-        by_cases hr200 : 201 ≤ r
-        · have hr200_mem : r ∈ Finset.Icc (B_24K200.shift + 1) B_24K200.maxOrder :=
-            Finset.mem_Icc.mpr ⟨by omega, h_same_max ▸ (Finset.mem_Icc.mp hr).2⟩
-          have h := hK_kept F hF r hr200_mem f (h_same_U r ▸ hfV)
-          rwa [h200_sh] at h
-        · have h0 : k200 = 0 := by omega
-          rw [h0, pow_zero]; exact one_dvd f)
-      have hq0 : q ≠ 0 := fun h0 => hf0 (by rw [hq, h0, mul_zero])
-      have hP := hK_prod_w k200
-      have hmul := shape4_mul_eq hP.1 hq0
-      have hr7 := r7_symbolic_power_weight_bound_K1p (k := GenericField) T
-        (fun ZP => ZP.comap genToGeo)
-        (fun ZP hZP => by have _ := (hT ZP hZP).1; exact Ideal.IsPrime.comap genToGeo)
-        (fun ZP hZP => by rw [height_comap_genToGeo_eq (hT ZP hZP).1, (hT ZP hZP).2.1])
-        (W_b := 1) (W_j := 7) (W_t := 0) (C_W := C_W) (r := r - 22)
-        hmin hq0
-        (fun ZP hZP => by
-          have _ : ZP.IsPrime := (hT ZP hZP).1
-          have _ : (ZP.comap genToGeo).IsPrime := Ideal.IsPrime.comap genToGeo
-          have hht2 : (ZP.comap genToGeo).height = 2 := by
-            rw [height_comap_genToGeo_eq (hT ZP hZP).1, (hT ZP hZP).2.1]
-          have hsym_f := (hT ZP hZP).2.2 r hr22 f hfV
-          rw [h22_sh] at hsym_f
-          have hord_f : r - 22 ≤ Koala6978.Jet4.Subcase2b.orderAtPrimeGen (ZP.comap genToGeo) f :=
-            orderAtPrimeGen_ge_of_mem_symPow _ (r - 22) f hf0 (hsym_f inferInstance)
-          have hord_mul : Koala6978.Jet4.Subcase2b.orderAtPrimeGen (ZP.comap genToGeo) f =
-              Koala6978.Jet4.Subcase2b.orderAtPrimeGen (ZP.comap genToGeo) (K_gen.map (fun p => p ^ k200)).prod +
-              Koala6978.Jet4.Subcase2b.orderAtPrimeGen (ZP.comap genToGeo) q := by
-            rw [hq]; exact orderAtPrimeGen_mul _ hht2 hP.1 hq0
-          have hord_P : Koala6978.Jet4.Subcase2b.orderAtPrimeGen (ZP.comap genToGeo) (K_gen.map (fun p => p ^ k200)).prod = 0 :=
-            Koala6978.Jet4.Subcase2b.orderAtPrimeGen_zero_of_not_mem _ (hK_prod_notMem k200 ZP hZP)
-          exact Ideal.pow_le_pow_right (by omega) (orderAtPrimeGen_mem_symPow (ZP.comap genToGeo) q))
-      have hlw_eq : linWeight 1 7 0 (shape4 f) = k200 * W_200 + linWeight 1 7 0 (shape4 q) := by
-        rw [hq]; unfold linWeight at hP ⊢; rw [hmul.1, hmul.2.1]; omega
-      rw [hlw_eq]
-      unfold w17L24K22With200_6976
-      have ha : ¬ (r ≤ 23) := by omega
-      simp only [ha, ↓reduceIte]
-      split_ifs with h200
-      · exact (Nat.div_le_div_right (by omega : (r - 22) * C_W + 1 ≤ (r - 22) * C_W + 1)).trans (by omega)
-      · have hrew : 2 * (r - 200) * W_200 = 2 * (k200 * W_200) := by dsimp only [k200]; ring
-        rw [hrew]; omega
-    · simp only [Submodule.mem_bot] at hfV; exact absurd hfV hf0
-  obtain ⟨g, hg0, hg_mem, hgW⟩ := hex_g
+  have hsplit := Koala6977.BinaryLayers.w17_split B_24K22 h22_cols
+    (by rw [h22_need]) h22_sh T hT
+  obtain ⟨g, hg0, hg_mem, hgW, hchoice⟩ : ∃ g : GenJets, g ≠ 0 ∧
+      g ∈ (⨅ ZP ∈ T, ZP.comap genToGeo) ∧ linWeight 1 7 0 (shape4 g) ≤ 502 ∧
+      (linWeight 1 7 0 (shape4 g) ≤ 450 ∨ (∀ r ∈ Finset.Icc 1 B_24K22.maxOrder, 596 < r → B_24K22.d r = 0)) := by
+    rcases hsplit with ⟨g,hg,hm,hw⟩ | ⟨⟨g,hg,hm,hw⟩,hz⟩
+    · exact ⟨g,hg,hm,hw.trans (by decide),Or.inl hw⟩
+    · exact ⟨g,hg,hm,hw,Or.inr hz⟩
   let facsM := UniqueFactorizationMonoid.factors g
   have hfac_irr : ∀ q ∈ facsM, Irreducible q := fun q hq => UniqueFactorizationMonoid.irreducible_of_factor q hq
   have hprod_ass : Associated facsM.prod g := UniqueFactorizationMonoid.factors_prod hg0
@@ -683,7 +283,7 @@ theorem w17_extract_24K22_with_200_6976 {Γ : Finset K} {s : K → Polynomial K}
     have h2 : facsM.toList.prod = facsM.prod := by rw [← Multiset.prod_coe, Multiset.coe_toList]
     have hsh_ass : shape4 facsM.prod = shape4 g := Koala6978.Jet4.Subcase2bRoute.shape4_of_associated hprod_ass
     rw [h2, hsh_ass] at h1; exact h1.symm
-  refine ⟨fs, hfs_irr, by rw [hfs_sum, hsum_w]; exact hgW, fun ZP hZP => ?_⟩
+  refine ⟨fs, hfs_irr, by rw [hfs_sum, hsum_w]; exact hgW, by rw [hfs_sum, hsum_w]; exact hchoice, fun ZP hZP => ?_⟩
   have hZp : (ZP.comap genToGeo).IsPrime := by have _ := (hT ZP hZP).1; exact Ideal.IsPrime.comap genToGeo
   have hgZ : g ∈ ZP.comap genToGeo := Ideal.mem_iInf.mp (Ideal.mem_iInf.mp hg_mem ZP) hZP
   obtain ⟨u, hu⟩ := hprod_ass
@@ -919,19 +519,19 @@ theorem kept_p8k60_prod_w17_le {Γ : Finset K} {s : K → Polynomial K} (B : Ban
     rw [hsum_eq]; exact hres
 
 private theorem k24_1_j10_kill :
-    checkFactorFailBox4 32160 13920 4320 1 10 1 symCount24000 layerNeed24000_6976 1 = true := by decide +kernel
+    checkFactorFailBox4 32160 13920 4320 4 10 1 symCount24000 699449443392357312 1 = true := by decide +kernel
 
 private theorem k24_1_maxB_ok :
     (List.range 7).all (fun k =>
       let j := k + 3
       checkFactorFailBox4 32160 13920 4320
-        (Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B j + 1) j 1 symCount24000 layerNeed24000_6976 1) = true := by
+        (Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B j + 1) j 1 symCount24000 699449443392357312 1) = true := by
   decide +kernel
 
 theorem isPers24B_of_kept_24K1 {Γ : Finset K} {s : K → Polynomial K}
     (B_24K1 B_24K60 : Bank4Data Γ s)
     (h1_box : B_24K1.box = ⟨32160, 13920, 4320⟩) (h1_sym : B_24K1.symCount = symCount24000)
-    (h1_need : B_24K1.layerNeed = layerNeed24000_6976) (h1_sh : B_24K1.shift = 1)
+    (h1_need : B_24K1.layerNeed = 699449443392357312) (h1_sh : B_24K1.shift = 1)
     (h60_sh : B_24K60.shift = 60) (h_same_U : ∀ r, B_24K60.U r = B_24K1.U r)
     (h_same_max : B_24K60.maxOrder = B_24K1.maxOrder)
     {F : Row 4} (hF : Irreducible (toGen F)) (ht1 : 1 ≤ (shape F).t)
@@ -945,8 +545,8 @@ theorem isPers24B_of_kept_24K1 {Γ : Finset K} {s : K → Polynomial K}
   have hb1 : 1 ≤ (shape F).b := by omega
   have hj9 : (shape F).j ≤ 9 := by
     by_contra hgt; push Not at hgt
-    exact not_isKeptFactor_of_box4Ub_lt B_24K1 (toGen F) hF.ne_zero (b := 1) (j := 10) (t := 1)
-      (by rw [hsh]; exact hb1) (by rw [hsh]; omega) (by rw [hsh]; exact ht1)
+    exact not_isKeptFactor_of_box4Ub_lt B_24K1 (toGen F) hF.ne_zero (b := 4) (j := 10) (t := 1)
+      (by rw [hsh]; omega) (by rw [hsh]; omega) (by rw [hsh]; exact ht1)
       (by simp only [h1_box, h1_sym, h1_need, h1_sh]; exact k24_1_j10_kill) hkept1
   have hb_le : (shape F).b ≤ Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B (shape F).j := by
     by_contra hgt; push Not at hgt
@@ -2119,7 +1719,7 @@ theorem g230_dispatch_pnp_R3 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → P
     (hm : Messages6977 w_msg Γ s) (hsub : Γ_F ⊆ Γ)
     (B_24K0 B_24K60 B_24K1 : Bank4Data Γ s)
     (h0_box : B_24K0.box = ⟨32160, 13920, 4320⟩) (h0_sym : B_24K0.symCount = symCount24000)
-    (h0_need : B_24K0.layerNeed = layerNeed24000_6976) (h0_sh : B_24K0.shift = 0)
+    (h0_need : B_24K0.layerNeed = 699449443392357312) (h0_sh : B_24K0.shift = 0)
     (h60_box : B_24K60.box = ⟨32160, 13920, 4320⟩) (h60_sh : B_24K60.shift = 60)
     (h1_box : B_24K1.box = ⟨32160, 13920, 4320⟩) (h1_sh : B_24K1.shift = 1)
     (BadPairs : Finset (Row 4 × Row 4))

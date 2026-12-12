@@ -5,12 +5,12 @@ set_option Elab.async false
 set_option maxHeartbeats 1200000
 
 /-!
-# Compact Order-2 Bank (`m = 78, B = 107, J = 29, U = 1790`) for `2 ≤ a ≤ 7, 1 ≤ s ≤ 30` on `[2351, 2428]`
+# Compact Order-2 Bank (`m = 78, B = 107, J = 29, U = 1790`) for `2 ≤ a ≤ 7, 1 ≤ s ≤ 30` on `[2371, 2428]`
 
 Combines `caseA_zero_card_le_78` (`jacDet G ≠ 0`) and `caseB_zero_card_le_gen` (`jacDet G = 0`)
 into a single uniform one-shot bound `T.card ≤ smallCap a s` for every prime linear seed `G`
 with `jetDegree G = a` (`2 ≤ a ≤ 7`), `seedDegree G ≤ s` (`1 ≤ s ≤ 30`), and
-`2351 ≤ M.overhead.toNat ≤ 2428`.
+`2371 ≤ M.overhead.toNat ≤ 2428`.
 -/
 
 namespace Koala6976.Band2351.Order2Small
@@ -24,7 +24,7 @@ open Research6969
 open Koala6971.Order2 (jacDet)
 
 /-- Exact integer cap on `{γ ∈ Γ | jetAt G (M.label γ) (F.scalar γ) = 0}.card`
-for `2 ≤ a ≤ 7`, `1 ≤ s ≤ 30` across `[2351, 2428]` using the compact `(78, 107, 29, 1790)`
+for `2 ≤ a ≤ 7`, `1 ≤ s ≤ 30` across `[2371, 2428]` using the compact `(78, 107, 29, 1790)`
 Order-2 bank. -/
 def smallCap (a s : ℕ) : ℕ :=
   match a with
@@ -319,11 +319,11 @@ private theorem caseB_rat_lt_smallCap_succ {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a 
   push_cast at hrat ⊢
   linarith
 
-/-- **MAIN COMPACT ORDER-2 THEOREM (`2 ≤ a ≤ 7, 1 ≤ s ≤ 30` ON `[2351, 2428]`):** -/
+/-- **MAIN COMPACT ORDER-2 THEOREM (`2 ≤ a ≤ 7, 1 ≤ s ≤ 30` ON `[2371, 2428]`):** -/
 theorem seed_zero_card_le_78 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
     (F : P1.FamilyAt 179662 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (hlo : 2351 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2428)
+    (hlo : 2371 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2428)
     (hnoPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (hres : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 ≤ s) (hs30 : s ≤ 30)

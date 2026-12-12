@@ -3835,7 +3835,10 @@ theorem rung_mode2_split_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Po
     (hcov : ∀ γ ∈ Γ_F, ∃ ZP ∈ T_in, toGeneric F ∈ ZP ∧ ZP ≤ markIdeal (extend (s γ)))
     {M we : ℕ} (hM : 1 ≤ M) (hwe : 1 ≤ we)
     (hchk : checkFactorFailBox4Weff B_in.box.b B_in.box.j B_in.box.t b0 j0 t0 B_in.symCount
-      (B_in.layerNeed - B_in.shift * B_in.symCount) M we = true) :
+      (B_in.layerNeed - B_in.shift * B_in.symCount) M we = true ∨
+      ((∀ r ∈ Finset.Icc 1 B_in.maxOrder, 596 < r → B_in.d r = 0) ∧
+      Koala6978.Jet4.Subcase2bBoxUb.cutCheck (596 - B_in.shift) B_in.box.b B_in.box.j B_in.box.t b0 j0 t0 B_in.symCount
+      (B_in.layerNeed - B_in.shift * B_in.symCount) M we = true)) :
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (gOf : Ideal GeoJets → Row 4),
       Γ_keep ⊆ Γ_F ∧ S_keep ⊆ T_in ∧
       (Γ_F \ Γ_keep).card ≤ rungZeroAncLeafCost b1 j1 t1 2 bk_in M we c_out (B_out.shift + 1) ∧
@@ -3859,14 +3862,20 @@ theorem rung_mode2_split_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Po
   have hF_on : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0 := fun γ hγ => by
     obtain ⟨ZP, _, hFZ, hZle⟩ := hcov γ hγ; exact K1_13_6_1.mem_markIdeal.mp (hZle hFZ)
   have hwe_le : we ≤ 400 := by
-    have h1 := mul_pred_lt_of_checkFactorFailBox4Weff hchk
+    have h1 : (we - 1) * B_in.symCount < B_in.layerNeed - B_in.shift * B_in.symCount := by
+      rcases hchk with h | ⟨_,h⟩
+      · exact mul_pred_lt_of_checkFactorFailBox4Weff h
+      · unfold Koala6978.Jet4.Subcase2bBoxUb.cutCheck at h
+        simp only [show M ≠ 0 by omega, show we ≠ 0 by omega, decide_false, Bool.or_false,
+          Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at h
+        exact lt_of_le_of_lt (Nat.le_add_right _ _) h.2
     have h2 : (we - 1) * B_in.symCount < 400 * B_in.symCount := lt_of_lt_of_le h1 hBin_need_lt
     have h3 : we - 1 < 400 := (Nat.mul_lt_mul_right hBin_sym_pos).mp h2
     omega
   have hF_sh4 : b0 ≤ (shape4 (toGen F)).b ∧ j0 ≤ (shape4 (toGen F)).j ∧ t0 ≤ (shape4 (toGen F)).t := by
     rw [Koala6978.Jet4.Subcase2b.shape4_toGen F]; exact hF_lo
   obtain ⟨r, k, Q_in, hr, _, hQ0, hQbox, hF_not_Q_gen, hF_not_Q, _, _, _, hQ_kept⟩ :=
-    exists_bank_cut_Weff B_in F hF_gen hM hwe hF_sh4.1 hF_sh4.2.1 hF_sh4.2.2 hchk
+    Koala6978.Jet4.Subcase2bSing.exists_bank_cut_split B_in F hF_gen hM hwe hF_sh4.1 hF_sh4.2.1 hF_sh4.2.2 hchk
   let ordF (ZP : Ideal GeoJets) : ℕ := if h : ZP.IsPrime then @orderAtPrime ZP h (toGeneric F) else 0
   have hordF_eq (ZP : Ideal GeoJets) (hZp : ZP.IsPrime) : ordF ZP = @orderAtPrime ZP hZp (toGeneric F) :=
     dite_eq_left hZp

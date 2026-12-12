@@ -374,13 +374,16 @@ def isPers24BShape2b (b j t : ℕ) : Bool :=
   decide (1 ≤ t) && decide (t ≤ 3) && decide (3 * t ≤ j) && decide (j ≤ 10) &&
     decide (b ≤ maxPersistentB24B j)
 
+/-- A common cutoff for all order-two factors with index at least eight
+lets us count them together. On the wider order-one shapes the same
+cutoff gives the extra powers needed for the degree estimates. -/
 def needL24K (b j t : ℕ) : ℕ :=
-  if t = 2 ∧ 8 ≤ j ∧ 4 ≤ b then 68
-  else if b = 3 ∧ j = 8 ∧ t = 2 then 160
-  else if t = 1 ∧ 5 ≤ j then 183
-  else 290
+  if t = 2 ∧ 8 ≤ j then 110
+  else if t = 1 ∧ 5 ≤ j then
+    if 27 ≤ b ∨ 10 ≤ j then 110 else 183
+  else 289
 
-def pow24K (b j t : ℕ) : ℕ := 366 - needL24K b j t
+def pow24K (b j t : ℕ) : ℕ := 365 - needL24K b j t
 
 /-! ### 2. `pers_ba_24k_le` via pure-`ℕ` `baFastN` split by `t ∈ {1, 2, 3}` -/
 
@@ -443,8 +446,10 @@ def boxKillBlock24K (sh db dj dt K_max : ℕ) : ℕ :=
     else acc)
     (sh * S4_24000)
 
-theorem boxKillBlock_68_chk : boxKillBlock24K 68 8 16 4 870 < layerNeed24000 := by decide +kernel
-theorem boxKillBlock_160_chk : boxKillBlock24K 160 9 24 6 580 < layerNeed24000 := by decide +kernel
+/-- After deleting the first layer, at most one full column set has been lost. -/
+abbrev shiftedNeed24K : ℕ := layerNeed24000 - S4_24000
+
+theorem boxKillBlock_110_chk : boxKillBlock24K 110 6 16 4 870 < shiftedNeed24K := by decide +kernel
 
 /-! ### 4. Fast `t2qCost` Table (`bq ≤ 21, jq ∈ 2..4`, pure-`ℕ` `baFastN`!) -/
 
@@ -490,22 +495,18 @@ private theorem checkT2qMonoB_ok : checkT2qMonoB = true := by decide +kernel
 private theorem checkT2qMonoJ_ok : checkT2qMonoJ = true := by decide +kernel
 private theorem checkT2qSuper_ok : checkT2qSuper = true := by decide +kernel
 
-private theorem t2qCostFast_21_2_le : t2qCostFast 21 2 ≤ 12600000000000 := by decide +kernel
-private theorem t2qCostFast_16_3_le : t2qCostFast 16 3 ≤ 12600000000000 := by decide +kernel
-private theorem t2qCostFast_9_4_le : t2qCostFast 9 4 ≤ 12600000000000 := by decide +kernel
-private theorem t2qCostFast_p382_pair : 2 * t2qCostFast 1 2 ≤ 2600000000000 := by decide +kernel
+private theorem t2qCostFast_21_2_le : t2qCostFast 21 2 ≤ 12438000000000 := by decide +kernel
+private theorem t2qCostFast_16_3_le : t2qCostFast 16 3 ≤ 12438000000000 := by decide +kernel
+private theorem t2qCostFast_9_4_le : t2qCostFast 9 4 ≤ 12438000000000 := by decide +kernel
 
-theorem t2qCostFormula_21_2_le : t2qCostFormula 21 2 ≤ 12600000000000 := by
+theorem t2qCostFormula_21_2_le : t2qCostFormula 21 2 ≤ 12438000000000 := by
   rw [t2qCostFormula_eq_fast]; exact t2qCostFast_21_2_le
 
-theorem t2qCostFormula_16_3_le : t2qCostFormula 16 3 ≤ 12600000000000 := by
+theorem t2qCostFormula_16_3_le : t2qCostFormula 16 3 ≤ 12438000000000 := by
   rw [t2qCostFormula_eq_fast]; exact t2qCostFast_16_3_le
 
-theorem t2qCostFormula_9_4_le : t2qCostFormula 9 4 ≤ 12600000000000 := by
+theorem t2qCostFormula_9_4_le : t2qCostFormula 9 4 ≤ 12438000000000 := by
   rw [t2qCostFormula_eq_fast]; exact t2qCostFast_9_4_le
-
-theorem t2qCostFormula_p382_pair : 2 * t2qCostFormula 1 2 ≤ 2600000000000 := by
-  rw [t2qCostFormula_eq_fast]; exact t2qCostFast_p382_pair
 
 theorem t2qCostFormula_mono_b21 {b₁ b₂ j : ℕ} (hb1 : 1 ≤ b₁) (hb : b₁ ≤ b₂) (hb2 : b₂ ≤ 21)
     (hj2 : 2 ≤ j) (hj4 : j ≤ 4) : t2qCostFormula b₁ j ≤ t2qCostFormula b₂ j := by
@@ -556,7 +557,7 @@ theorem t2qCostFormula_superadd21 {b₁ b₂ : ℕ} (hb1 : 1 ≤ b₁) (hb2 : 1 
 
 theorem t2qCostFormula_top_le {bR jR : ℕ} (hj8 : 8 ≤ jR) (hj10 : jR ≤ 10)
     (hb3 : 3 ≤ bR) (hbM : bR ≤ maxPersistentB24B jR) :
-    t2qCostFormula (bR - 2) (jR - 6) ≤ 12600000000000 := by
+    t2qCostFormula (bR - 2) (jR - 6) ≤ 12438000000000 := by
   have h8 : maxPersistentB24B 8 = 23 := by decide
   have h9 : maxPersistentB24B 9 = 18 := by decide
   have h10 : maxPersistentB24B 10 = 11 := by decide

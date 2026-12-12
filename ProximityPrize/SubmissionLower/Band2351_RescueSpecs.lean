@@ -8,13 +8,12 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
 
 namespace Koala6976.Band2351.RescueSpecs
-open B2351
 
 open K1 (I K)
 open K1_14 (L jetAt)
 open K1_14_1 (PoleData CRTLift MarkResidues nodeL poleProduct)
-open _root_.Lower6960 B2351.Lower6960 B2351.Research6969
-open B2351.Lower6960.Far6969RescueGeometry (Model Family)
+open _root_.Lower6960 Research6969
+open Lower6960.Far6969RescueGeometry (Model Family)
 open Koala6976.Band2351.WideShrink (Profile Rows reprice_packet)
 open Koala6976.Band2351.NormalMerge (NormalPiece packet_of_profile_and_piece)
 
@@ -62,7 +61,7 @@ open scoped Classical
 theorem count_of_bookId {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (R : Rows prof F Crt) (bk : BookId)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -93,7 +92,7 @@ theorem count_of_bookId {prof : Profile} {u del} {M : Model u del} {Γ : Finset 
 theorem count_of_fitsAnyBook {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (R : Rows prof F Crt)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))

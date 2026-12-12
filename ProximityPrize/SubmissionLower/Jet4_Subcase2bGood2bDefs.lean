@@ -19,7 +19,7 @@ open Koala6978.Jet4.Subcase2bBudgets (bjhMixFast cdivNat bvpTerm enxTerm mainSha
 open Koala6978.Jet4.Subcase2bAncillaryDefs (pr0Sh0MaxB p8k30MaxB g230Sh0MaxB)
 open Koala6978.Jet4.Subcase2bPers24BDefs (maxPersistentB24B)
 open Koala6978.Jet4.Subcase2bBoxUb (checkFactorFailBox4Weff)
-open Koala6978.Jet4.Row4Bank24000_6976 (layerNeed24000_6976)
+
 open Koala6978.Jet4.Subcase2bPers24BDefs (maxPersistentB24B)
 open Koala6978.Jet4.Row4Bank8000 (symCount8000 layerNeed8000)
 open Koala6978.Jet4.Row4Bank24000 (symCount24000)
@@ -130,10 +130,10 @@ def checkG230pGood2bTile (T : Good2bTile) : Bool :=
     decide (T.l1 = 61) &&
     decide (enxGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) 61 (32160, 13920, 0) 2 ≤ 1470000000000 * (T.b0 + 7 * T.j0))
   else if T.m == 2 then
-    checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 layerNeed24000_6976 1 T.l1 &&
+    checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 699449443392357312 1 T.l1 &&
     decide (bvpGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.l1 (32160, 13920, 0) 2 4024 false false ≤ 1470000000000 * (T.b0 + 7 * T.j0))
   else if T.m == 3 then
-    checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 layerNeed24000_6976 1 T.l1 &&
+    checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 699449443392357312 1 T.l1 &&
     decide (enxGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.l1 (32160, 13920, 0) 2 ≤ 1470000000000 * (T.b0 + 7 * T.j0))
   else if T.m == 6 then
     checkFactorFailBox4Weff 4024 1679 500 T.b0 T.j0 T.t0 427286700047 pr714LayerNeed77 1 T.l1 &&
@@ -147,22 +147,22 @@ def checkP30npGood2bTile (T : Good2bTile) : Bool :=
   decide (T.b1 ≤ 44 ∧ T.j1 ≤ 13 ∧ 1 ≤ T.t1 ∧ 3 * T.t1 ≤ T.j1 ∧ 1 ≤ T.l1 ∧ T.l1 ≤ 400) &&
   if T.m == 0 then
     decide (T.l1 = 23) &&
-    decide (bvpGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) 23 (32160, 13920, 0) 2 4024 false false ≤ 1335000000000 * (T.b0 + 7 * T.j0))
+    decide (bvpGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) 23 (32160, 13920, 0) 2 4024 false false ≤ 1522000000000 * (T.b0 + 7 * T.j0))
   else if T.m == 1 then
     decide (T.l1 = 23) &&
-    decide (enxGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) 23 (32160, 13920, 0) 2 ≤ 1335000000000 * (T.b0 + 7 * T.j0))
+    decide (enxGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) 23 (32160, 13920, 0) 2 ≤ 1522000000000 * (T.b0 + 7 * T.j0))
   else if T.m == 2 then
-    checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 layerNeed24000_6976 1 T.l1 &&
-    decide (bvpGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.l1 (32160, 13920, 0) 2 4024 false false ≤ 1335000000000 * (T.b0 + 7 * T.j0))
+    checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 699449443392357312 1 T.l1 &&
+    decide (bvpGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.l1 (32160, 13920, 0) 2 4024 false false ≤ 1522000000000 * (T.b0 + 7 * T.j0))
   else if T.m == 3 then
-    checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 layerNeed24000_6976 1 T.l1 &&
-    decide (enxGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.l1 (32160, 13920, 0) 2 ≤ 1335000000000 * (T.b0 + 7 * T.j0))
+    checkFactorFailBox4Weff 32160 13920 4320 T.b0 T.j0 T.t0 symCount24000 699449443392357312 1 T.l1 &&
+    decide (enxGood2bCost T.b1 T.j1 T.t1 (32160, 13920, 0) T.l1 (32160, 13920, 0) 2 ≤ 1522000000000 * (T.b0 + 7 * T.j0))
   else if T.m == 6 then
     checkFactorFailBox4Weff 4024 1679 500 T.b0 T.j0 T.t0 427286700047 pr714LayerNeed77 1 T.l1 &&
-    decide (bvpGood2bCost T.b1 T.j1 T.t1 (4024, 1679, 0) T.l1 (32160, 13920, 0) 2 4024 false false ≤ 1335000000000 * (T.b0 + 7 * T.j0))
+    decide (bvpGood2bCost T.b1 T.j1 T.t1 (4024, 1679, 0) T.l1 (32160, 13920, 0) 2 4024 false false ≤ 1522000000000 * (T.b0 + 7 * T.j0))
   else if T.m == 7 then
     checkFactorFailBox4Weff 4024 1679 500 T.b0 T.j0 T.t0 427286700047 pr714LayerNeed77 1 T.l1 &&
-    decide (enxGood2bCost T.b1 T.j1 T.t1 (4024, 1679, 0) T.l1 (32160, 13920, 0) 2 ≤ 1335000000000 * (T.b0 + 7 * T.j0))
+    decide (enxGood2bCost T.b1 T.j1 T.t1 (4024, 1679, 0) T.l1 (32160, 13920, 0) 2 ≤ 1522000000000 * (T.b0 + 7 * T.j0))
   else false
 
 def checkG230Not30Good2bTile (T : Good2bTile) : Bool :=
@@ -342,46 +342,52 @@ def g230pGood2bTiles : List Good2bTile := [
   ⟨17, 17, 9, 9, 3, 3, 0, 61⟩,
   ⟨18, 18, 9, 9, 3, 3, 0, 61⟩
 ]
-
-private theorem g230pGood2bTiles_ok_c0 : ((g230pGood2bTiles.drop 0).take 8).all checkG230pGood2bTile = true := by decide +kernel
-private theorem g230pGood2bTiles_ok_c8 : ((g230pGood2bTiles.drop 8).take 8).all checkG230pGood2bTile = true := by decide +kernel
-private theorem g230pGood2bTiles_ok_c16 : ((g230pGood2bTiles.drop 16).take 8).all checkG230pGood2bTile = true := by decide +kernel
-private theorem g230pGood2bTiles_ok_c24 : ((g230pGood2bTiles.drop 24).take 8).all checkG230pGood2bTile = true := by decide +kernel
-private theorem g230pGood2bTiles_ok_c32 : ((g230pGood2bTiles.drop 32).take 8).all checkG230pGood2bTile = true := by decide +kernel
+private theorem g230pGood2bTiles_ok_c0 : ((g230pGood2bTiles.drop 0).take 6).all checkG230pGood2bTile = true := by decide +kernel
+private theorem g230pGood2bTiles_ok_c6 : ((g230pGood2bTiles.drop 6).take 6).all checkG230pGood2bTile = true := by decide +kernel
+private theorem g230pGood2bTiles_ok_c12 : ((g230pGood2bTiles.drop 12).take 6).all checkG230pGood2bTile = true := by decide +kernel
+private theorem g230pGood2bTiles_ok_c18 : ((g230pGood2bTiles.drop 18).take 6).all checkG230pGood2bTile = true := by decide +kernel
+private theorem g230pGood2bTiles_ok_c24 : ((g230pGood2bTiles.drop 24).take 6).all checkG230pGood2bTile = true := by decide +kernel
+private theorem g230pGood2bTiles_ok_c30 : ((g230pGood2bTiles.drop 30).take 6).all checkG230pGood2bTile = true := by decide +kernel
 theorem g230pGood2bTiles_ok : g230pGood2bTiles.all checkG230pGood2bTile = true := by
   have h0 : (g230pGood2bTiles.drop 0).all checkG230pGood2bTile = true := by
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 0), List.all_append, g230pGood2bTiles_ok_c0, Bool.true_and, List.drop_drop, show 8 + 0 = 8 by rfl]
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 8), List.all_append, g230pGood2bTiles_ok_c8, Bool.true_and, List.drop_drop, show 8 + 8 = 16 by rfl]
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 16), List.all_append, g230pGood2bTiles_ok_c16, Bool.true_and, List.drop_drop, show 8 + 16 = 24 by rfl]
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 24), List.all_append, g230pGood2bTiles_ok_c24, Bool.true_and, List.drop_drop, show 8 + 24 = 32 by rfl]
-    rw [← List.take_append_drop 8 (g230pGood2bTiles.drop 32), List.all_append, g230pGood2bTiles_ok_c32, Bool.true_and]
+    rw [← List.take_append_drop 6 (g230pGood2bTiles.drop 0), List.all_append, g230pGood2bTiles_ok_c0, Bool.true_and, List.drop_drop, show 6 + 0 = 6 by rfl]
+    rw [← List.take_append_drop 6 (g230pGood2bTiles.drop 6), List.all_append, g230pGood2bTiles_ok_c6, Bool.true_and, List.drop_drop, show 6 + 6 = 12 by rfl]
+    rw [← List.take_append_drop 6 (g230pGood2bTiles.drop 12), List.all_append, g230pGood2bTiles_ok_c12, Bool.true_and, List.drop_drop, show 6 + 12 = 18 by rfl]
+    rw [← List.take_append_drop 6 (g230pGood2bTiles.drop 18), List.all_append, g230pGood2bTiles_ok_c18, Bool.true_and, List.drop_drop, show 6 + 18 = 24 by rfl]
+    rw [← List.take_append_drop 6 (g230pGood2bTiles.drop 24), List.all_append, g230pGood2bTiles_ok_c24, Bool.true_and, List.drop_drop, show 6 + 24 = 30 by rfl]
+    rw [← List.take_append_drop 6 (g230pGood2bTiles.drop 30), List.all_append, g230pGood2bTiles_ok_c30, Bool.true_and, List.drop_drop, show 6 + 30 = 36 by rfl]
     decide +kernel
   simpa using h0
 
+
+
 def p30npGood2bTiles : List Good2bTile := [
-  ⟨36, 43, 3, 4, 1, 1, 2, 57⟩,
-  ⟨33, 39, 5, 5, 1, 1, 2, 64⟩,
-  ⟨30, 32, 6, 6, 1, 1, 2, 60⟩,
-  ⟨27, 32, 7, 7, 1, 1, 2, 58⟩,
-  ⟨33, 37, 6, 7, 1, 1, 2, 80⟩,
+  ⟨36, 43, 3, 4, 1, 1, 2, 44⟩,
+  ⟨33, 39, 5, 5, 1, 1, 2, 51⟩,
+  ⟨30, 32, 6, 6, 1, 1, 2, 46⟩,
+  ⟨27, 28, 7, 7, 1, 1, 2, 45⟩,
+  ⟨29, 29, 7, 7, 1, 1, 2, 58⟩,
+  ⟨30, 32, 7, 7, 1, 1, 2, 64⟩,
+  ⟨33, 37, 6, 7, 1, 1, 2, 67⟩,
   ⟨30, 32, 6, 6, 2, 2, 7, 4⟩,
   ⟨27, 32, 7, 7, 2, 2, 7, 4⟩,
   ⟨33, 37, 6, 7, 2, 2, 7, 6⟩,
   ⟨24, 32, 8, 8, 1, 1, 7, 4⟩,
   ⟨24, 26, 8, 8, 2, 2, 7, 4⟩,
-  ⟨27, 28, 8, 8, 2, 2, 2, 78⟩,
-  ⟨29, 32, 8, 8, 2, 2, 2, 89⟩,
+  ⟨27, 27, 8, 8, 2, 2, 2, 65⟩,
+  ⟨28, 28, 8, 8, 2, 2, 2, 70⟩,
+  ⟨29, 32, 8, 8, 2, 2, 2, 75⟩,
   ⟨5, 11, 11, 11, 1, 2, 7, 5⟩,
   ⟨12, 17, 10, 11, 1, 1, 7, 4⟩,
   ⟨12, 17, 10, 10, 2, 2, 7, 4⟩,
   ⟨12, 17, 11, 11, 2, 2, 6, 7⟩,
-  ⟨5, 13, 12, 12, 1, 2, 2, 86⟩,
+  ⟨5, 13, 12, 12, 1, 2, 2, 72⟩,
   ⟨18, 23, 9, 10, 1, 1, 7, 4⟩,
   ⟨19, 21, 9, 9, 2, 2, 7, 4⟩,
   ⟨22, 23, 9, 9, 2, 2, 6, 6⟩,
   ⟨18, 23, 10, 10, 2, 2, 6, 7⟩,
   ⟨24, 29, 9, 10, 1, 2, 7, 7⟩,
-  ⟨18, 20, 11, 11, 1, 2, 2, 101⟩,
+  ⟨18, 20, 11, 11, 1, 2, 2, 88⟩,
   ⟨4, 10, 11, 11, 3, 3, 7, 4⟩,
   ⟨12, 16, 10, 10, 3, 3, 7, 4⟩,
   ⟨11, 16, 11, 11, 3, 3, 6, 7⟩,
@@ -389,22 +395,27 @@ def p30npGood2bTiles : List Good2bTile := [
   ⟨22, 23, 9, 9, 3, 3, 6, 6⟩,
   ⟨17, 23, 10, 10, 3, 3, 7, 6⟩,
   ⟨24, 29, 9, 10, 3, 3, 7, 7⟩,
-  ⟨17, 20, 11, 11, 3, 3, 2, 98⟩,
+  ⟨17, 20, 11, 11, 3, 3, 2, 85⟩,
   ⟨4, 13, 12, 13, 3, 4, 7, 7⟩
 ]
-
-private theorem p30npGood2bTiles_ok_c0 : ((p30npGood2bTiles.drop 0).take 8).all checkP30npGood2bTile = true := by decide +kernel
-private theorem p30npGood2bTiles_ok_c8 : ((p30npGood2bTiles.drop 8).take 8).all checkP30npGood2bTile = true := by decide +kernel
-private theorem p30npGood2bTiles_ok_c16 : ((p30npGood2bTiles.drop 16).take 8).all checkP30npGood2bTile = true := by decide +kernel
-private theorem p30npGood2bTiles_ok_c24 : ((p30npGood2bTiles.drop 24).take 8).all checkP30npGood2bTile = true := by decide +kernel
+private theorem p30npGood2bTiles_ok_c0 : ((p30npGood2bTiles.drop 0).take 6).all checkP30npGood2bTile = true := by decide +kernel
+private theorem p30npGood2bTiles_ok_c6 : ((p30npGood2bTiles.drop 6).take 6).all checkP30npGood2bTile = true := by decide +kernel
+private theorem p30npGood2bTiles_ok_c12 : ((p30npGood2bTiles.drop 12).take 6).all checkP30npGood2bTile = true := by decide +kernel
+private theorem p30npGood2bTiles_ok_c18 : ((p30npGood2bTiles.drop 18).take 6).all checkP30npGood2bTile = true := by decide +kernel
+private theorem p30npGood2bTiles_ok_c24 : ((p30npGood2bTiles.drop 24).take 6).all checkP30npGood2bTile = true := by decide +kernel
+private theorem p30npGood2bTiles_ok_c30 : ((p30npGood2bTiles.drop 30).take 6).all checkP30npGood2bTile = true := by decide +kernel
 theorem p30npGood2bTiles_ok : p30npGood2bTiles.all checkP30npGood2bTile = true := by
   have h0 : (p30npGood2bTiles.drop 0).all checkP30npGood2bTile = true := by
-    rw [← List.take_append_drop 8 (p30npGood2bTiles.drop 0), List.all_append, p30npGood2bTiles_ok_c0, Bool.true_and, List.drop_drop, show 8 + 0 = 8 by rfl]
-    rw [← List.take_append_drop 8 (p30npGood2bTiles.drop 8), List.all_append, p30npGood2bTiles_ok_c8, Bool.true_and, List.drop_drop, show 8 + 8 = 16 by rfl]
-    rw [← List.take_append_drop 8 (p30npGood2bTiles.drop 16), List.all_append, p30npGood2bTiles_ok_c16, Bool.true_and, List.drop_drop, show 8 + 16 = 24 by rfl]
-    rw [← List.take_append_drop 8 (p30npGood2bTiles.drop 24), List.all_append, p30npGood2bTiles_ok_c24, Bool.true_and]
+    rw [← List.take_append_drop 6 (p30npGood2bTiles.drop 0), List.all_append, p30npGood2bTiles_ok_c0, Bool.true_and, List.drop_drop, show 6 + 0 = 6 by rfl]
+    rw [← List.take_append_drop 6 (p30npGood2bTiles.drop 6), List.all_append, p30npGood2bTiles_ok_c6, Bool.true_and, List.drop_drop, show 6 + 6 = 12 by rfl]
+    rw [← List.take_append_drop 6 (p30npGood2bTiles.drop 12), List.all_append, p30npGood2bTiles_ok_c12, Bool.true_and, List.drop_drop, show 6 + 12 = 18 by rfl]
+    rw [← List.take_append_drop 6 (p30npGood2bTiles.drop 18), List.all_append, p30npGood2bTiles_ok_c18, Bool.true_and, List.drop_drop, show 6 + 18 = 24 by rfl]
+    rw [← List.take_append_drop 6 (p30npGood2bTiles.drop 24), List.all_append, p30npGood2bTiles_ok_c24, Bool.true_and, List.drop_drop, show 6 + 24 = 30 by rfl]
+    rw [← List.take_append_drop 6 (p30npGood2bTiles.drop 30), List.all_append, p30npGood2bTiles_ok_c30, Bool.true_and, List.drop_drop, show 6 + 30 = 36 by rfl]
     decide +kernel
   simpa using h0
+
+
 
 
 theorem pr0Good2bTiles_cover :

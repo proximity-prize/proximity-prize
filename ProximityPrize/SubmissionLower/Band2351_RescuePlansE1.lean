@@ -6,7 +6,6 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescuePlansE1
-open B2351
 open Koala6976.Band2351.RescuePlans (StageId EarlyEntry dummyEarly)
 
 def eBatch_0 : List EarlyEntry := [

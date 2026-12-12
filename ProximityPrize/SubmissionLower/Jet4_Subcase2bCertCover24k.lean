@@ -1,37 +1,5 @@
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bTables24k
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_0
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_1
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_2
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_3
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_4
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_5
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_6
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_7
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_8
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_9
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_10
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_11
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_12
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_13
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_14
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_15
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_16
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_17
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_18
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_19
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_20
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_21
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_22
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_23
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_24
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_25
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_26
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_27
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_28
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_29
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_30
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_31
-
+import ProximityPrize.SubmissionLower.Jet4_BinaryProof
+import ProximityPrize.SubmissionLower.Jet4_BinaryCatalog
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 16000000
@@ -42,6 +10,7 @@ namespace Koala6978.Jet4.Subcase2bCertCover24k
 open Koala6978.Jet4.Subcase2bCore Koala6978.Jet4.Subcase2bCertBase Koala6978.Jet4.Subcase2bCertBase24k
 open Koala6978.Jet4.Subcase2bSound Koala6978.Jet4.Subcase2bSound24k Koala6978.Jet4.Subcase2bSound24k_V2 Koala6978.Jet4.Subcase2bSound24k_V4 Koala6978.Jet4.Subcase2bTables24k
 open K1_13 (Shape InBox)
+open Koala6977.BinaryLayers
 open Koala6978.Jet4.Row4Bank24000 (maxOrder24000)
 
 theorem branch1_kill_535 : checkBranch1Kill24kV4 wSubTree24k 535 = true := by decide +kernel
@@ -151,11 +120,22 @@ theorem subcase2b_nonpers_cap_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [
           B_A g0_box (chShape (shape4 f₁)) (chShape (shape4 f₂)))
     (ht1 : 1 ≤ (shape4 ctx.g0).t)
     (hnotpers : isPersPR714Shape (shape4 ctx.g0).b (shape4 ctx.g0).j (shape4 ctx.g0).t = false)
-    (hM : capW24k ctx.CW * CAP_UNIT ≤ ctx.M) :
-    ∑ r ∈ Finset.Icc 3 maxOrder24000,
-      Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) < NEED_EFF_SHIFT1 := by
+    (hM : capW24k ctx.CW * CAP_UNIT ≤ ctx.M)
+    (hQ : Ratio S4_24000 maxOrder24000 (dim ctx.T ctx.P ctx.hP)) :
+    ∑ r ∈ Finset.Icc 1 maxOrder24000,
+      Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) < budget := by
   by_cases hkill : 535 ≤ ctx.CW
-  · exact branch1_kill_sound24kV4 ctx wSubTree24k_valid hkill branch1_kill_535
+  · have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
+    have hz : dim ctx.T ctx.P ctx.hP 526 ≤ 0 := by
+      have h := wCapCountN24k_sound ctx (mkWSubTable_valid wSubTree24k_valid) (r := 526) (by decide) hkill
+      rw [← wCapCountN24kF_eq] at h
+      exact h.trans (by decide)
+    refine total_lt hQ (fun r => ?_) (by decide) (by decide) hz (tail := 0) ?_ (by decide)
+    · rw [← jetSubmodule24000_finrank (k := k)]
+      exact Submodule.finrank_mono inf_le_left
+    · exact le_of_eq (Finset.sum_eq_zero fun r hr =>
+        Nat.eq_zero_of_le_zero ((Submodule.finrank_mono (inf_le_inf_left _
+          (ctx.symPowSubmodule_antitone (Finset.mem_Icc.mp hr).1))).trans hz))
   · set b := (shape4 ctx.g0).b
     set j := (shape4 ctx.g0).j
     set t := (shape4 ctx.g0).t
@@ -185,8 +165,9 @@ theorem subcase2b_nonpers_cap_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [
     have hWlo_le : W_lo ≤ ctx.CW := (min_le_left _ _).trans (by omega)
     have hWlo_max : W_lo ≤ 554 := (min_le_right _ _).trans (by decide)
     have hgOwn := globalOwnW24k_valid ctx hbent_sub hWlo1 hWlo_le hWlo_max
-    exact checkTileCert24kV4_sound ctx wSubTree24k_valid b2Tree24k_valid b2Tree24k_bounds
-      hblo hbhi hjlo hjhi htlo hthi hblo1 hjlo1 hgOwn hM htile_ok
+    obtain ⟨s,hcut⟩ := allCuts tile htile_mem
+    exact (checkTileCert24kV4_both ctx wSubTree24k_valid b2Tree24k_valid b2Tree24k_bounds
+      hblo hbhi hjlo hjhi htlo hthi hblo1 hjlo1 hgOwn hM htile_ok).2 s hcut hQ
 
 theorem subcase2b_kill_nonpers_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (ctx : Subcase2bCtx k ι)
@@ -200,10 +181,12 @@ theorem subcase2b_kill_nonpers_24k_6976 {k ι : Type*} [Field k] [CharP k K1.p] 
     (ht1 : 1 ≤ (shape4 ctx.g0).t)
     (hnotpers : isPersPR714Shape (shape4 ctx.g0).b (shape4 ctx.g0).j (shape4 ctx.g0).t = false)
     (hM : capW24k ctx.CW * CAP_UNIT ≤ ctx.M)
+    (hQ : Ratio S4_24000 maxOrder24000 (dim ctx.T ctx.P ctx.hP))
     {N : ℕ} (hN : N ≤ maxOrder24000) :
     ∑ r ∈ Finset.Icc 1 N,
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) <
-      NEED_SHIFT1_6976 :=
-  sum_Icc1_le_of_sum_Icc1_lt_shift1 ctx hN (subcase2b_nonpers_cap_24k_6976 ctx hbent_sub ht1 hnotpers hM)
+      budget :=
+  (Finset.sum_le_sum_of_subset (Finset.Icc_subset_Icc_right hN)).trans_lt
+    (subcase2b_nonpers_cap_24k_6976 ctx hbent_sub ht1 hnotpers hM hQ)
 
 end Koala6978.Jet4.Subcase2bCertCover24k

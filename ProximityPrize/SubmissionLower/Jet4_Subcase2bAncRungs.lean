@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Jet4_HighTight
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bBudgetsR1
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bBudgetsR2
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bBudgetsR3_76
@@ -6,7 +7,7 @@ import ProximityPrize.SubmissionLower.Jet4_Subcase2bGood2bDispatch
 
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 8000000
 set_option maxRecDepth 30000
 
 /-!
@@ -20,7 +21,7 @@ Exports the three self-contained rung bounds called by `Jet4_Subcase2bAncillary`
 3. `rung3_dispatch_76` (`T_24K22 → T_24K1`):
    Returns pairwise-disjoint `(Γ_bad, S_keep, Γ₂)` with `S_keep.card ≤ 20,000,000`,
    `GoodSurface2b hm W (Γ₂ W)` on EVERY `W ∈ S_keep` with `2 ≤ (Γ₂ W).card`, and
-   `Γ_bad.card + 1,180 B * W17(K_200) ≤ 684.400 T + 290 B * W17(G230_p_30) + 155 B * W17(P30_G230_np) + 280 B * W17(P30_nonG230)`.
+   `Γ_bad.card + 870 B * W17(K_200) ≤ 684.400 T + 290 B * W17(G230_p_30) + 155 B * W17(P30_G230_np) + 290 B * W17(P30_nonG230)`.
 -/
 
 namespace Koala6978.Jet4.Subcase2bAncRungs
@@ -1098,6 +1099,36 @@ theorem rung2_dispatch_76 {w_msg : I → K} {Γ Γ_R2 : Finset K} {s : K → Pol
 
 /-! ### Section 5: Sequential `GoodSurface2b` Peeling & Rung 3 Dispatcher (`T_24K22 → T_24K1`) -/
 
+private theorem splitTiles (H : Prop) [Decidable H] (b j t : ℕ)
+    (hb : 1 ≤ b) (ht : 1 ≤ t) (h3 : 3 * t ≤ j) (hj : j - t ≤ 2 * b) (hw : b + 7 * j ≤ 502) :
+    ∃ tb0 tb1 tj0 tj1 tt0 tt1 mode M we : ℕ,
+      tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ tt0 ≤ t ∧ t ≤ tt1 ∧
+      tb1 ≤ 580 ∧ tj1 ≤ 82 ∧ 3 * tt1 ≤ tj1 ∧ 1 ≤ tb0 ∧ 3 ≤ tj0 ∧ 1 ≤ tt0 ∧
+      ((mode = 0 ∧ tj1 ≤ 10 ∧ tt1 ≤ 3 ∧ tb1 ≤ Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B tj1) ∨
+       (mode = 2 ∧ 1 ≤ M ∧ 1 ≤ we ∧
+        (Koala6978.Jet4.Subcase2bBoxUb.checkFactorFailBox4Weff 32160 13920 4320 tb0 tj0 tt0 1911342284634230
+            (layerNeed24000_6976 - 22 * 1911342284634230) M we = true ∨ (H ∧ Koala6978.Jet4.Subcase2bBoxUb.cutCheck 574 32160 13920 4320 tb0 tj0 tt0 1911342284634230
+            (layerNeed24000_6976 - 22 * 1911342284634230) M we = true)) ∧
+        rungZeroAncLeafCost tb1 tj1 tt1 2 2 M we (32160, 13920, 0) 2 ≤
+          (if H then 1180000000000 else 1367000000000) * (b + 7 * j))) := by
+  by_cases hh : H
+  · rw [if_pos hh]
+    obtain ⟨a,d,e,f,g,k,m,q,w,h1,h2,h3a,h4,h5,h6,h7,h8,h9,h10,h11,h12,hl⟩ :=
+      Koala6978.Jet4.HighTight.checkRungR3Tree76_sound Koala6978.Jet4.HighTight.treeR3_zeroAnc_76 1 580 3 82 1 27 b j t
+        Koala6978.Jet4.HighTight.treeR3_zeroAnc_76_ok hb (by omega) (by omega) (by omega) ht (by omega) hb le_rfl h3 hj (by omega)
+    refine ⟨a,d,e,f,g,k,m,q,w,h1,h2,h3a,h4,h5,h6,h7,h8,h9,h10,h11,h12,?_⟩
+    rcases hl with h | ⟨hm,hq,hw',hc,hr⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨hm,hq,hw',Or.inr ⟨hh,hc⟩,hr⟩
+  · rw [if_neg hh]
+    obtain ⟨a,d,e,f,g,k,m,q,w,h1,h2,h3a,h4,h5,h6,h7,h8,h9,h10,h11,h12,hl⟩ :=
+      checkRungR3Tree76_sound treeR3_zeroAnc_76 1 580 3 82 1 27 b j t
+        treeR3_zeroAnc_76_ok hb (by omega) (by omega) (by omega) ht (by omega) hb le_rfl h3 hj (by omega)
+    refine ⟨a,d,e,f,g,k,m,q,w,h1,h2,h3a,h4,h5,h6,h7,h8,h9,h10,h11,h12,?_⟩
+    rcases hl with h | ⟨hm,hq,hw',hc,hr⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨hm,hq,hw',Or.inl hc,hr⟩
+
 private theorem maxPersistentB24B_antitone :
     ∀ j tj1 : ℕ, 3 ≤ j → j ≤ tj1 → tj1 ≤ 10 →
       Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B tj1 ≤
@@ -1456,7 +1487,7 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
     (hK200_irr : ∀ F ∈ K_200, Irreducible F ∧ Irreducible (toGen F))
     (hK200_pw : K_200.Pairwise fun A B => ¬ Associated (toGen A) (toGen B))
     (hK200_kept : ∀ F ∈ K_200, IsKeptFactor B_24K200 (toGen F))
-    (hK200_w : (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 80)
+    (hK200_w : (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 75)
     (hnot_K200 : ∀ γ ∈ Γ_24K22, ∀ F ∈ K_200, atJet F (extend (s γ)) ≠ 0)
     (hnot_T1 : ∀ γ ∈ Γ_24K22, ∀ F : Row 4, Irreducible F → Irreducible (toGen F) →
       1 ≤ (shape F).t → isPers24BShape2b (shape F).b (shape F).j (shape F).t = true →
@@ -1481,7 +1512,7 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
     ∃ (Γ_bad : Finset K) (S_keep : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K),
       Γ_bad ⊆ Γ_24K22 ∧
       S_keep.card ≤ 20000000 ∧
-      Γ_bad.card + 1180000000000 * (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤
+      Γ_bad.card + 870000000000 * (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤
         684400000000000 +
         290000000000 * (∑ G ∈ G230_p_30, linWeight 1 7 0 (shape G)) +
         155000000000 * (∑ G ∈ P30_G230_np, linWeight 1 7 0 (shape G)) +
@@ -1521,21 +1552,18 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
   have hK200_disj : ∀ F ∈ K_200, ∀ ZP ∈ T_R3_all, toGeneric F ∉ ZP := fun F hF ZP hZP hFZ => by
     obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hZP
     exact hnot_K200 γ hγ F hF (K1_13_6_1.mem_markIdeal.mp ((hZP_in γ hγ).2.2.2 hFZ))
-  obtain ⟨fs, hfs_irr, hfs_sum, hfs_cov⟩ := w17_extract_24K22_with_200_6976 B_24K22_76 B_24K200
+  obtain ⟨fs, hfs_irr, hfs_sum, hchoice, hfs_cov⟩ := w17_extract_24K22_with_200_6976 B_24K22_76 B_24K200
     h22_cols h22_need h22_sh h200_sh h200_same_U h200_same_max T_R3_all hT_all_spec
     K_200 hK200_irr hK200_pw hK200_kept hK200_disj hK200_w
   let fs_nd := dedupAssoc fs
   have hnd_sub := dedupAssoc_subset fs
   have hnd_pw := dedupAssoc_pairwise fs
   have hnd_irr : ∀ F ∈ fs_nd, Irreducible F ∧ Irreducible (toGen F) := fun F hF => hfs_irr F (hnd_sub F hF)
-  have hnd_sum : (fs_nd.map fun F => linWeight 1 7 0 (shape F)).sum +
-      (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 580 := by
-    have h1 : (fs_nd.map fun F => linWeight 1 7 0 (shape F)).sum ≤
-        (fs.map fun F => linWeight 1 7 0 (shape F)).sum :=
-      dedupAssoc_sum_le fs (fun F => linWeight 1 7 0 (shape F))
-    change (fs.map fun F => linWeight 1 7 0 (shape F)).sum +
-      (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 580 at hfs_sum
-    omega
+  let H := ∀ r ∈ Finset.Icc 1 B_24K22_76.maxOrder, 596 < r → B_24K22_76.d r = 0
+  have hnd_sum : (fs_nd.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 502 :=
+    (dedupAssoc_sum_le fs (fun F => linWeight 1 7 0 (shape F))).trans hfs_sum
+  have hlow : ¬ H → (fs_nd.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 450 := fun hn =>
+    (dedupAssoc_sum_le fs (fun F => linWeight 1 7 0 (shape F))).trans (hchoice.resolve_right hn)
   -- Split `fs_nd` into Phase 1 (`t = 0`, `G230`, `isPers24BShape2b`) and Phase 2 (strictly `mode = 2`)!
   let isP1 : Row 4 → Bool := fun F =>
     decide ((shape F).t = 0 ∨ IsKeptFactor B_230 (toGen F) ∨
@@ -1554,7 +1582,7 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
   let costP1 : Row 4 → ℕ := fun F =>
     1180000000000 * linWeight 1 7 0 (shape F) +
     (if isG230p30 F then 290000000000 * linWeight 1 7 0 (shape F) else 0) +
-    (if isP30np F then 155000000000 * linWeight 1 7 0 (shape F) else 0) +
+    (if isP30np F then 342000000000 * linWeight 1 7 0 (shape F) else 0) +
     (if isP30ng F then 290000000000 * linWeight 1 7 0 (shape F) else 0)
   let scardF : Row 4 → ℕ := fun F => 32740 * linWeight 1 7 0 (shape F)
   -- Phase 1: peel `fs_p1` sequentially on `Γ_24K22`!
@@ -1818,7 +1846,7 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
           (K1_13_6_1.mem_markIdeal.mp ((hZP_in γ (hrem_sub hγ)).2.2.2 hF'Z))
     exact ⟨ZP_of γ, Finset.mem_image_of_mem ZP_of hγ,
       ⟨F', List.mem_filter.mpr ⟨hF'nd, by rw [hnotp1]; rfl⟩, hF'Z⟩, (hZP_in γ (hrem_sub hγ)).2.2.2⟩
-  let costP2 : Row 4 → ℕ := fun F => 1180000000000 * linWeight 1 7 0 (shape F)
+  let costP2 : Row 4 → ℕ := fun F => (if H then 1180000000000 else 1367000000000) * linWeight 1 7 0 (shape F)
   obtain ⟨Γ_bad2, S_p2, Γ₂_p2, hbad2_sub, hSp2_sub, hSp2_card, hbad2_card, hdisj_p2, hcov_p2_eq, hSp2_spec⟩ :=
     seq_peel_mode2 hm B_24K1 fs_p2 Γ_rem (hrem_sub.trans hsub) T_p2 hcov_p2 costP2 scardF (by
       intro F hFp2 Γ_cur T_cur hcur_sub hTcur_sub hTF hcov_cur
@@ -1841,7 +1869,7 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
         have := shape4_j_le_two_b_add_t (toGen F); rw [hsh] at this; omega
       have hb1 : 1 ≤ (shape F).b := by omega
       have hw_eq : linWeight 1 7 0 (shape F) = (shape F).b + 7 * (shape F).j := by unfold linWeight; simp
-      have hFW : (shape F).b + 7 * (shape F).j ≤ 580 := by
+      have hFW : (shape F).b + 7 * (shape F).j ≤ 502 := by
         have h1 : linWeight 1 7 0 (shape F) ≤ (fs_nd.map fun G => linWeight 1 7 0 (shape G)).sum :=
           List.le_sum_of_mem (List.mem_map.mpr ⟨F, hFnd, rfl⟩)
         rw [hw_eq] at h1; omega
@@ -1849,14 +1877,13 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
       have hcur_Γ : Γ_cur ⊆ Γ := hcur_22.trans hsub
       obtain ⟨tb0, tb1, tj0, tj1, tt0, tt1, mode, M, we,
         hb0', hb1', hj0', hj1', ht0', ht1'', htb1_580, htj1_82, h3tt1, htb0_1, htj0_3, htt0_1, hleaf⟩ :=
-        checkRungR3Tree76_sound treeR3_zeroAnc_76 1 559 3 82 1 27
-          (shape F).b (shape F).j (shape F).t treeR3_zeroAnc_76_ok
-          hb1 (by omega) (by omega) (by omega) ht1 (by omega) hb1 le_rfl h3t hjt hFW
+        splitTiles H _ _ _ hb1 ht1 h3t hjt hFW
       -- Since `isPers24BShape2b = false`, `mode = 0` is impossible by `maxPersistentB24B_antitone`!
       have hmode2 : mode = 2 ∧ 1 ≤ M ∧ 1 ≤ we ∧
-          Koala6978.Jet4.Subcase2bBoxUb.checkFactorFailBox4Weff 32160 13920 4320 tb0 tj0 tt0 1911342284634230
-            (layerNeed24000_6976 - 22 * 1911342284634230) M we = true ∧
-          rungZeroAncLeafCost tb1 tj1 tt1 2 2 M we (32160, 13920, 0) 2 ≤ 1180000000000 * ((shape F).b + 7 * (shape F).j) := by
+          (Koala6978.Jet4.Subcase2bBoxUb.checkFactorFailBox4Weff 32160 13920 4320 tb0 tj0 tt0 1911342284634230
+            (layerNeed24000_6976 - 22 * 1911342284634230) M we = true ∨ (H ∧ Koala6978.Jet4.Subcase2bBoxUb.cutCheck 574 32160 13920 4320 tb0 tj0 tt0 1911342284634230
+            (layerNeed24000_6976 - 22 * 1911342284634230) M we = true)) ∧
+          rungZeroAncLeafCost tb1 tj1 tt1 2 2 M we (32160, 13920, 0) 2 ≤ (if H then 1180000000000 else 1367000000000) * ((shape F).b + 7 * (shape F).j) := by
         rcases hleaf with ⟨_, hj10, htt3, hmb⟩ | h2
         · exfalso
           have hmb' := hmb.trans (maxPersistentB24B_antitone (shape F).j tj1 (by omega) hj1' hj10)
@@ -2059,7 +2086,7 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
       dsimp only [scardF]; rw [list_map_mul_sum, list_map_mul_sum, ← Nat.mul_add, hw_split]
     have h3 : 32740 * 580 ≤ 20000000 := by norm_num
     omega
-  have hbad_card : Γ_bad.card + 1180000000000 * (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤
+  have hbad_card : Γ_bad.card + 870000000000 * (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤
       684400000000000 +
       290000000000 * (∑ G ∈ G230_p_30, linWeight 1 7 0 (shape G)) +
       155000000000 * (∑ G ∈ P30_G230_np, linWeight 1 7 0 (shape G)) +
@@ -2069,14 +2096,14 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
     have hp1_eq : (fs_p1.map costP1).sum =
         1180000000000 * (fs_p1.map fun F => linWeight 1 7 0 (shape F)).sum +
         290000000000 * ((fs_p1.filter isG230p30).map fun F => linWeight 1 7 0 (shape F)).sum +
-        155000000000 * ((fs_p1.filter isP30np).map fun F => linWeight 1 7 0 (shape F)).sum +
+        342000000000 * ((fs_p1.filter isP30np).map fun F => linWeight 1 7 0 (shape F)).sum +
         290000000000 * ((fs_p1.filter isP30ng).map fun F => linWeight 1 7 0 (shape F)).sum := by
       dsimp only [costP1]
       rw [list_map_add_sum, list_map_add_sum, list_map_add_sum, list_map_mul_sum,
         list_sum_filter_ite, list_sum_filter_ite, list_sum_filter_ite,
         list_map_mul_sum, list_map_mul_sum, list_map_mul_sum]
     have hp2_eq : (fs_p2.map costP2).sum =
-        1180000000000 * (fs_p2.map fun F => linWeight 1 7 0 (shape F)).sum := by
+        (if H then 1180000000000 else 1367000000000) * (fs_p2.map fun F => linWeight 1 7 0 (shape F)).sum := by
       dsimp only [costP2]; rw [list_map_mul_sum]
     have hpw_p1 : fs_p1.Pairwise fun A B => ¬ Associated (toGen A) (toGen B) := hnd_pw.filter isP1
     have h1_le : ((fs_p1.filter isG230p30).map fun F => linWeight 1 7 0 (shape F)).sum ≤
@@ -2112,15 +2139,23 @@ theorem rung3_dispatch_76 {w_msg : I → K} {Γ Γ_24K22 : Finset K} {s : K → 
             simpa [isP30ng] using hf.2
           have hir := hnd_irr F (List.mem_filter.mp hf.1).1
           exact hP30_ng_cov F hir.1 hir.2 hsp.1 hsp.2.1 hsp.2.2.1 hsp.2.2.2)
-    have h1180 : 1180000000000 * (fs_nd.map fun F => linWeight 1 7 0 (shape F)).sum +
-        1180000000000 * (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 684400000000000 := by
-      have hmul := Nat.mul_le_mul_left 1180000000000 hnd_sum
-      have : 1180000000000 * 580 = 684400000000000 := by norm_num
-      omega
+    have hnp97 := Koala6978.Jet4.Subcase2bAncillaryCore2.kept_p8k30_prod_w17_le
+      B_8K30 h30_box h30_sym h30_need h30_sh (fs_p1.filter isP30np)
+      (fun F hF => (hnd_irr F (List.mem_filter.mp (List.mem_filter.mp hF).1).1).2)
+      (hpw_p1.filter isP30np) (fun F hF => by
+        have ht := (List.mem_filter.mp hF).2
+        simp only [isP30np, decide_eq_true_eq] at ht
+        exact ht.2.2.1)
+    have hnp1 := list_sum_filter_add_not fs_p1 isP30np (fun F => linWeight 1 7 0 (shape F))
     have hm1 := Nat.mul_le_mul_left 290000000000 h1_le
     have hm2 := Nat.mul_le_mul_left 155000000000 h2_le
     have hm3 := Nat.mul_le_mul_left 290000000000 h3_le
-    omega
+    by_cases hh : H
+    · rw [if_pos hh] at hp2_eq
+      omega
+    · rw [if_neg hh] at hp2_eq
+      have := hlow hh
+      omega
   refine ⟨Γ_bad, S_keep, Γ₂, Finset.union_subset hbad1_sub (hbad2_sub.trans hrem_sub),
     hS_card, hbad_card, ?_, hcov_all, ?_⟩
   · intro W₁ h1 W₂ h2 hne

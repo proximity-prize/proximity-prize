@@ -1706,7 +1706,7 @@ theorem g230_dispatch_p30_R3_np_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ (shape F).b * (shape F).b + (shape F).b * 32160 ∧
-      (Γ_F \ Γ_keep).card ≤ 1335000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 1522000000000 * ((shape F).b + 7 * (shape F).j) ∧
       (S_keep : Set (Ideal GeoJets)).PairwiseDisjoint Γ₂ ∧
       Γ_keep = S_keep.biUnion Γ₂ ∧
       ∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W ∧ toGeneric F ∈ W ∧

@@ -6,7 +6,6 @@ set_option maxHeartbeats 12000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescueTables
-open B2351
 
 /-!
 # Witness-Guided Kernel Replay Certificates for Case I-2 (`Band2351_CaseI2Cert`)
@@ -162,11 +161,20 @@ def mkCompactSets (part : List ℕ) (hmask dmask w4f d4f : ℕ) : List (List Fas
       [⟨lc, toBoxPair lc⟩]
     else s.map (fun x => ⟨x, toBoxPair x⟩))
 
+/-- Keep the cursor aligned with the stored partition witnesses. A combo
+that becomes cheap only after repricing must still consume its witness.
+The actual box check is required independently. -/
+private def pacedProfiles (part : List ℕ) (ps : List FastProf) : List FastProf :=
+  ps.map fun fp =>
+    let n := (part.filter fun sm => !(Nat.beq (Nat.land sm (Nat.sub 31 fp.km)) 0)).length
+    {fp with pc := Nat.add fp.pc (Nat.sub 1000000000000000 (Nat.mul 80000000000000 (Nat.add n (Nat.div fp.affFee 3706453212357114))))}
+
 def checkOneComboI2Cert (part : List ℕ) (bprofs : List FastProf)
     (hmask dmask w4f d4f : ℕ) (certs : List I2Cert) : Option (List I2Cert) :=
   let setsE := partSetsExp part hmask dmask w4f d4f
   if !(setsE.all (fun s => !s.isEmpty)) then none
-  else if checkBBoxFast 3 bprofs part (mkCompactSets part hmask dmask w4f d4f) then some certs
+  else if checkBBoxFast 3 bprofs part (mkCompactSets part hmask dmask w4f d4f) &&
+      checkBBoxFast 3 (pacedProfiles part bprofs) part (mkCompactSets part hmask dmask w4f d4f) then some certs
   else
     match certs with
     | [] => none
@@ -438,7 +446,8 @@ private def cacheFastSets (w4f d4f i : ℕ) : List GroupCache → List (List Fas
 def checkOneComboCached (part : List ℕ) (cache : List GroupCache) (bprofs : List FastProf)
     (w4f d4f : ℕ) (certs : List I2Cert) : Option (List I2Cert) :=
   bif !(cacheAllNe w4f d4f 0 cache) then none
-  else bif checkBBoxGoF 3 bprofs part (cacheCompSets w4f d4f 0 cache) (cacheCompSums w4f d4f 0 cache) then some certs
+  else bif checkBBoxGoF 3 bprofs part (cacheCompSets w4f d4f 0 cache) (cacheCompSums w4f d4f 0 cache) &&
+      checkBBoxGoF 3 (pacedProfiles part bprofs) part (cacheCompSets w4f d4f 0 cache) (cacheCompSums w4f d4f 0 cache) then some certs
   else
     match certs with
     | [] => none
@@ -888,7 +897,7 @@ theorem comboI2CertOk_of_checkOneComboI2Cert {part : List ℕ} {bprofs : List Fa
   · simp only [hne, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at h
     by_cases hbb : checkBBoxFast 3 bprofs part (mkCompactSets part hmask dmask w4f d4f) = true
     · exact ⟨hne, Or.inl hbb⟩
-    · simp only [hbb, Bool.false_eq_true, ↓reduceIte] at h
+    · simp only [Bool.eq_false_iff.mpr hbb, Bool.false_and, Bool.false_eq_true, ↓reduceIte] at h
       cases certs with
       | nil => cases h
       | cons c rest =>
@@ -1389,12 +1398,14 @@ private theorem checkOneComboCached_eq (part : List ℕ) (bprofs : List FastProf
   dsimp only
   rw [cacheAllNe_eq, cacheCompSets_eq,
     checkBBoxGoF_eq 3 bprofs part _ _ (cacheCompSums_eq' part hmask dmask w4f d4f),
+    checkBBoxGoF_eq 3 (pacedProfiles part bprofs) part _ _ (cacheCompSums_eq' part hmask dmask w4f d4f),
     cacheFastSets_eq]
   cases ((partSetsExp part hmask dmask w4f d4f).all (fun s => !s.isEmpty)) with
   | false => rfl
   | true =>
     simp only [Bool.not_true, Bool.cond_false, Bool.false_eq_true, ↓reduceIte]
-    cases checkBBoxFast 3 bprofs part (mkCompactSets part hmask dmask w4f d4f) with
+    cases (checkBBoxFast 3 bprofs part (mkCompactSets part hmask dmask w4f d4f) &&
+        checkBBoxFast 3 (pacedProfiles part bprofs) part (mkCompactSets part hmask dmask w4f d4f)) with
     | true => rfl
     | false =>
       simp only [Bool.cond_false, Bool.false_eq_true, ↓reduceIte]

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Band2351_ZPack0641
+import ProximityPrize.SubmissionLower.Z6969Pack0641
 import ProximityPrize.SubmissionLower.Band2351_BankRealAxis
 import ProximityPrize.SubmissionLower.Band2351_SpreadWide
 
@@ -7,7 +7,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 /-!
-# `Band2351_OrdCore` — Parametric Ordinary-Claim Engine for `[2351, 2428]`
+# `Band2351_OrdCore` — Parametric Ordinary-Claim Engine for `[2371, 2428]`
 
 Supports BOTH triangular (`Research6969.OrdinaryBounds.Source`) and oriented rectangular
 (`Band2351_BankRealAxis.BankRealAxis.avoiding`) avoiding sources, plus oriented rectangular
@@ -16,9 +16,8 @@ Supports BOTH triangular (`Research6969.OrdinaryBounds.Source`) and oriented rec
 -/
 
 namespace Koala6976.Band2351.OrdinaryBounds
-open B2351
 noncomputable section
-open Research6966 B2351.Research6969 Finset Polynomial
+open Research6966 Research6969 Finset Polynomial
 open K1_14 (L FX Equation SeedBound)
 open K1_14_1 (PoleData CRTLift evaluated evaluated_shape)
 open K1_14_2_2_2_1 (seedDegree)
@@ -102,20 +101,20 @@ private theorem rect_bounds {row : Request} {short first last h u : ℕ} {ends :
     (lower : 2 * row.seed - 1 ≤ seedDegree N.poly)
     (uhi : ∀ j, SeedBound (N.poly.coeff j) u)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179672 SpreadWide.shape q) :
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadWide.shape q) :
     (row.reserve + 1) * H.natDegree ≤ row.shape.B + (G.graphDegree - 1) * row.shape.J ∧
     (row.reserve + 1) * K1_14_4.seedDegree H ≤ row.shape.U + row.shape.J * u := by
   obtain ⟨l, r, lh, hr, rlast, ok⟩ := PhysicalWindow.covered cert lo hi
   have narrow_r : row.shape.J < 131071 - r := fits.narrow.trans_le (Nat.sub_le_sub_left rlast _)
   have hpos := PhysicalWindow.rectangle_positive row short hp lh hr narrow_r
     (fits.slope ▸ Nat.zero_lt_one) ok
-  have hw := _root_.Lower6960.HelperSource.width_at_height row.bank 179672 first h row.reserve lo (by omega)
+  have hw := _root_.Lower6960.HelperSource.width_at_height row.bank 179662 first h row.reserve lo (by omega)
     fits.push fits.wide
   change row.shape.B * (131071 - h) < row.top h at hw
   have nz_h : 0 < row.top h := (Nat.zero_le _).trans_lt hw
-  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179672 := by
-    change 0 < row.shape.m * 179672 - 2 * h * row.reserve at nz_h
-    change row.shape.m * 179672 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179672
+  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179662 := by
+    change 0 < row.shape.m * 179662 - 2 * h * row.reserve at nz_h
+    change row.shape.m * 179662 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179662
     omega
   have half : row.seed ≤ ((2 * row.seed - 1) + 1) / 2 := by omega
   have sum_mono :
@@ -198,7 +197,7 @@ theorem sound {first last : ℕ} (ts : List (Source first last)) {a lo wt h : �
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (hp : 0 < h) (hl : h ≤ 131070)
     (earlier : first ≤ h) (later : h ≤ last)
     {S : Finset Surface} (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179672 SpreadWide.shape q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadWide.shape q)
     {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive) (deg : G.graphDegree = a)
     {H : Equation} (on : NativeWitnessBank.witnessed N S H) (low : lo ≤ seedDegree N.poly)
     (up : ∀ v, high = some v → seedDegree N.poly ≤ v)
@@ -252,7 +251,6 @@ end
 end Koala6976.Band2351.OrdinaryBounds
 
 namespace Koala6976.Band2351.OrdinaryCell
-open B2351
 noncomputable section
 open K1 (K I p)
 open K1_14 (Jet Equation L FX atX jetAt)
@@ -260,8 +258,8 @@ open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
 open K1_14_2_2_2_1 (seedDegree)
 open K1_14_3 (Parent Surface SeedField ProjectedProduct)
 open _root_.Lower6960
-open B2351.Research6969
-open B2351.Lower6960.Far6969RescueGeometry (Model Family OnSurface word)
+open Research6969
+open Lower6960.Far6969RescueGeometry (Model Family OnSurface word)
 open Research6966
 open PadeNativeQuotient (Native)
 open JointLedger (Book)
@@ -414,7 +412,7 @@ theorem proves {first last} (b : Row first last) {m : Book} {GCap : ℕ} (ok : b
   rw [a] at offBound
   have endD : 131071 + M.overhead ≤ (d : ℤ) := by dsimp [d]; omega
   have dp : 0 < d := by dsimp [d]; omega
-  have gap : d < 179672 := by dsimp [d]; omega
+  have gap : d < 179662 := by dsimp [d]; omega
   have tame : d < p := by change 131071 + last < 2130706433; omega
   have within : S.onLabels ⊆ Γ := S.onSub.trans sdiff_subset
   have laws := laws391 P N S gp
@@ -495,7 +493,6 @@ end
 end Koala6976.Band2351.OrdinaryCell
 
 namespace Koala6976.Band2351.OrdinaryRoute
-open B2351
 noncomputable section
 open K1 (K I p)
 open K1_14 (Jet Equation FX L)
@@ -503,8 +500,8 @@ open K1_14_1 (CRTLift PoleData MarkResidues poleProduct)
 open K1_14_2_2_2_1 (seedDegree)
 open K1_14_3 (Surface SeedField ProjectedProduct)
 open _root_.Lower6960
-open B2351.Research6969
-open B2351.Lower6960.Far6969RescueGeometry (Model Family word)
+open Research6969
+open Lower6960.Far6969RescueGeometry (Model Family word)
 open Research6966
 open JointLedger (Book)
 open Finset Polynomial
@@ -529,7 +526,7 @@ structure Context (first last : ℕ) (m : Book) (g : ℕ) where
   physical : HelperPhysicalModel.Model crt native.poly
   content : ℕ
   control : Pade.Controls (graph.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets packet.parents) content
-  starts : 2351 ≤ first
+  starts : 2371 ≤ first
   stops : last ≤ 2733
   lowHeight : first ≤ model.overhead.toNat
   highHeight : model.overhead.toNat ≤ last
@@ -654,15 +651,14 @@ end
 end Koala6976.Band2351.OrdinaryRoute
 
 namespace Koala6976.Band2351.OrdinaryComplete
-open B2351
 noncomputable section
 open K1 (K I p)
 open K1_14 (L)
 open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
 open K1_14_3 (SeedField)
 open _root_.Lower6960
-open B2351.Research6969
-open B2351.Lower6960.Far6969RescueGeometry (Model Family)
+open Research6969
+open Lower6960.Far6969RescueGeometry (Model Family)
 open Research6966
 open Finset Polynomial
 open JointLedger (Book)
@@ -690,27 +686,27 @@ def Catalogue (first last : ℕ) (m : Book) (g : ℕ) : Prop :=
 
 /-- Fast `Nat.ble`-based price check against `Band2351` budget `274,812,220,161,490,044` for all `i ≤ e`. -/
 
-private theorem ordinary_small {u del} {M : B2351.Lower6960.Far6969RescueGeometry.Model u del} {Γ : Finset K1.K}
-    (F : B2351.Lower6960.Far6969RescueGeometry.Family M Γ) (hi : M.overhead.toNat ≤ 2733) (paid : Finset K1.K)
-    {parents : Finset K1_14_3.Surface} {f : K1_14.Equation} (pr : B2351.Research6969.JointProjection.Product parents f)
-    (cover : ∀ z ∈ Γ, z ∈ paid ∨ ∃ q ∈ parents, B2351.Lower6960.Far6969RescueGeometry.OnSurface F q z)
-    (m : B2351.Research6969.JointLedger.Book)
+private theorem ordinary_small {u del} {M : Lower6960.Far6969RescueGeometry.Model u del} {Γ : Finset K1.K}
+    (F : Lower6960.Far6969RescueGeometry.Family M Γ) (hi : M.overhead.toNat ≤ 2733) (paid : Finset K1.K)
+    {parents : Finset K1_14_3.Surface} {f : K1_14.Equation} (pr : Research6969.JointProjection.Product parents f)
+    (cover : ∀ z ∈ Γ, z ∈ paid ∨ ∃ q ∈ parents, Lower6960.Far6969RescueGeometry.OnSurface F q z)
+    (m : Research6969.JointLedger.Book)
     (bill : paid.card + m.ordinateCredit * f.natDegree + m.seedCredit * K1_14_4.seedDegree f ≤ m.fee)
     (vCap : K1_14_4.seedDegree f ≤ m.seedMass) {e limit : ℕ} (grade : f.natDegree ≤ e) (small : e < 64)
     (guard : (2 * e - 1) * m.seedMass < K1.p)
-    (table : ∀ i : Fin (e + 1), m.fee + B2351.Research6969.JointLedger.markedDebit m i.val ≤ limit + m.ordinateCredit * i.val) :
+    (table : ∀ i : Fin (e + 1), m.fee + Research6969.JointLedger.markedDebit m i.val ≤ limit + m.ordinateCredit * i.val) :
     Γ.card ≤ limit := by
   classical
   let S := Γ \ paid
   have sub : S ⊆ Γ := Finset.sdiff_subset
-  have words := B2351.Research6969.JointMarked.owned_count F sub hi f pr.primitive pr.separable (grade.trans_lt small) le_rfl
+  have words := Research6969.JointMarked.owned_count F sub hi f pr.primitive pr.separable (grade.trans_lt small) le_rfl
     ((Nat.mul_le_mul (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 grade) _) vCap).trans_lt guard) (by
       intro z hz
       obtain ⟨q, hq, on⟩ := (cover z (sub hz)).resolve_left (Finset.mem_sdiff.mp hz).2
       simpa [K1_14.jetAt, Polynomial.eval_map] using on (Polynomial.C f) (pr.vanishes hq))
-  have count := words.trans (B2351.Research6969.JointLedger.marked_le m f.natDegree _ vCap)
+  have count := words.trans (Research6969.JointLedger.marked_le m f.natDegree _ vCap)
   have pay := table ⟨f.natDegree, by omega⟩
-  change m.fee + B2351.Research6969.JointLedger.markedDebit m f.natDegree ≤ limit + m.ordinateCredit * f.natDegree at pay
+  change m.fee + Research6969.JointLedger.markedDebit m f.natDegree ≤ limit + m.ordinateCredit * f.natDegree at pay
   have total : Γ.card ≤ S.card + paid.card := Finset.card_le_card_sdiff_add_card
   omega
 
@@ -738,11 +734,11 @@ private theorem prices2351_spec {m : Book} {e : ℕ} (h : prices2351 m e = true)
       rw [heq]
       exact Nat.le_of_ble_eq_true h.2
 
-theorem count {m : Book} {g : ℕ} (valid : Catalogue 2351 2428 m g)
+theorem count {m : Book} {g : ℕ} (valid : Catalogue 2371 2428 m g)
     (small : prices2351 m 24 = true) (char : 47 * m.seedMass < p)
     {u del} {M : Model u del} {Γ} (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (P : Koala6976.Band2351.Packet530k.Packet F Crt m.fee m.ordinateCredit m.seedCredit g m.seedMass)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2371 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
     (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z)) : Γ.card ≤ OrdinaryCell.target := by
   have hiAll : M.overhead.toNat ≤ 2733 := by omega
@@ -761,13 +757,13 @@ theorem count {m : Book} {g : ℕ} (valid : Catalogue 2351 2428 m g)
     have zero := natDegree_le_of_dvd dvd (one_ne_zero : (1 : K1_14.Equation) ≠ 0)
     simp only [natDegree_one] at zero; omega
   obtain ⟨G, gp, cap, ctrl⟩ :=
-    Koala6976.Band2351.Classification.graph_above_twenty_four Crt (B2351.Lower6960.Far6969RescueGeometry.word M)
+    Koala6976.Band2351.Classification.graph_above_twenty_four Crt (Lower6960.Far6969RescueGeometry.word M)
       lo hi P.parents nonempty P.geo P.terminal project large
   obtain ⟨N⟩ := PadeNativeQuotient.exists_native gp
   obtain ⟨physical⟩ := HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
     (by rw [NativeGraphMarks.slope_degree N gp]; decide)
   let b := band P.projected.natDegree
-  let x : Context 2351 2428 m g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
+  let x : Context 2371 2428 m g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
     content b, ctrl, le_rfl, by decide, lo, hi, noPole, res⟩
   have positive : 0 < G.graphDegree := by
     unfold Pade.Row.graphDegree

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Jet4_Cutoff77
 import ProximityPrize.SubmissionLower.Jet4_Subcase2b5D
 import ProximityPrize.SubmissionLower.Jet4_Subcase2b5DCutA
 import ProximityPrize.SubmissionLower.Jet4_Subcase2b5DCutB
@@ -495,12 +496,15 @@ theorem orderAtPrime_div_pow_of_keptSurface {Γ : Finset K} {s : K → Polynomia
     1. For every mark `γ ∈ Γ` with `¬ OrderAt F (extend (s γ)) 2`, `OrderAt Q' (extend (s γ)) (B.shift + we)`.
     2. For every kept height-2 surface `ZP` of `B` with `1 ≤ orderAtPrime ZP (toGeneric F) ≤ M`,
        `toGeneric Q' ∈ ZP` AND `we ≤ orderAtPrime ZP (toGeneric F) * orderAtPrime ZP (toGeneric Q')`! -/
-theorem exists_bank_cut_Weff {Γ : Finset K} {s : K → Polynomial K}
+theorem exists_bank_cut_split {Γ : Finset K} {s : K → Polynomial K}
     (B : Bank4Data Γ s) (F : Row 4) (hF_irr : Irreducible (toGen F))
     {b j t M we : ℕ} (hM : 1 ≤ M) (hwe : 1 ≤ we)
     (hb : b ≤ (shape4 (toGen F)).b) (hj : j ≤ (shape4 (toGen F)).j) (ht : t ≤ (shape4 (toGen F)).t)
     (hchk : checkFactorFailBox4Weff B.box.b B.box.j B.box.t b j t B.symCount
-      (B.layerNeed - B.shift * B.symCount) M we = true) :
+      (B.layerNeed - B.shift * B.symCount) M we = true ∨
+      ((∀ r ∈ Finset.Icc 1 B.maxOrder, 596 < r → B.d r = 0) ∧
+      Koala6978.Jet4.Subcase2bBoxUb.cutCheck (596 - B.shift) B.box.b B.box.j B.box.t b j t B.symCount
+      (B.layerNeed - B.shift * B.symCount) M we = true)) :
     ∃ (r k : ℕ) (Q' : Row 4),
       r ∈ Finset.Icc (B.shift + 1) B.maxOrder ∧ rReq M we k ≤ r - B.shift ∧
       Q' ≠ 0 ∧ InBox (shape Q') B.box ∧ ¬ toGen F ∣ toGen Q' ∧ ¬ F ∣ Q' ∧
@@ -513,8 +517,17 @@ theorem exists_bank_cut_Weff {Γ : Finset K} {s : K → Polynomial K}
   classical
   have hF0 : F ≠ 0 := fun h0 => hF_irr.ne_zero (by rw [h0, map_zero])
   let Bsh := shiftBank4Data B
-  obtain ⟨r', hr', k0, hrReq_le, P, hPU, hnot_dvd⟩ :=
-    exists_layer_avoid_rReq Bsh (toGen F) hF_irr.ne_zero hb hj ht hchk
+  obtain ⟨r', hr', k0, hrReq_le, P, hPU, hnot_dvd⟩ :
+      ∃ r ∈ Finset.Icc 1 Bsh.maxOrder, ∃ k : ℕ, rReq M we k ≤ r ∧
+        ∃ P ∈ Bsh.U r, ¬ (toGen F ^ (k + 1) ∣ P) := by
+    rcases hchk with h | ⟨hz,h⟩
+    · exact exists_layer_avoid_rReq Bsh (toGen F) hF_irr.ne_zero hb hj ht h
+    · refine Koala6978.Jet4.Subcase2bBoxUb.cutAvoid (596 - B.shift) Bsh (toGen F)
+        hF_irr.ne_zero hb hj ht ?_ h
+      intro r hr hgt
+      change r ∈ Finset.Icc 1 (B.maxOrder - B.shift) at hr
+      rw [Finset.mem_Icc] at hr
+      exact hz (B.shift + r) (Finset.mem_Icc.mpr ⟨by omega,by omega⟩) (by omega)
   have hr'_1 := (Finset.mem_Icc.mp hr').1
   have hr'_2 := (Finset.mem_Icc.mp hr').2
   let r := B.shift + r'
@@ -634,6 +647,23 @@ theorem exists_bank_cut_Weff {Γ : Finset K} {s : K → Polynomial K}
       have hml := Nat.mod_lt (we + m - 1) (by omega : 0 < m)
       omega
     exact ⟨hQ'_in, hmul_ge.trans (Nat.mul_le_mul_left m hceil_le)⟩
+
+theorem exists_bank_cut_Weff {Γ : Finset K} {s : K → Polynomial K}
+    (B : Bank4Data Γ s) (F : Row 4) (hF_irr : Irreducible (toGen F))
+    {b j t M we : ℕ} (hM : 1 ≤ M) (hwe : 1 ≤ we)
+    (hb : b ≤ (shape4 (toGen F)).b) (hj : j ≤ (shape4 (toGen F)).j) (ht : t ≤ (shape4 (toGen F)).t)
+    (hchk : checkFactorFailBox4Weff B.box.b B.box.j B.box.t b j t B.symCount
+      (B.layerNeed - B.shift * B.symCount) M we = true) :
+    ∃ (r k : ℕ) (Q' : Row 4),
+      r ∈ Finset.Icc (B.shift + 1) B.maxOrder ∧ rReq M we k ≤ r - B.shift ∧
+      Q' ≠ 0 ∧ InBox (shape Q') B.box ∧ ¬ toGen F ∣ toGen Q' ∧ ¬ F ∣ Q' ∧
+      (∀ γ ∈ Γ, ¬ OrderAt F (extend (s γ)) 2 → OrderAt Q' (extend (s γ)) (B.shift + we)) ∧
+      (∀ γ ∈ Γ, OrderAt (F ^ k * Q') (extend (s γ)) r) ∧
+      (∃ u : GenericField, u ≠ 0 ∧ u • toGen (F ^ k * Q') ∈ B.U r) ∧
+      (∀ (ZP : Ideal GeoJets) [ZP.IsPrime], ZP.height = 2 → IsKeptSurface B ZP →
+        1 ≤ orderAtPrime ZP (toGeneric F) → orderAtPrime ZP (toGeneric F) ≤ M →
+        toGeneric Q' ∈ ZP ∧ we ≤ orderAtPrime ZP (toGeneric F) * orderAtPrime ZP (toGeneric Q')) := by
+  exact exists_bank_cut_split B F hF_irr hM hwe hb hj ht (Or.inl hchk)
 
 /-- Direct `¬ IsKeptFactor B (toGen F)` cut extraction (`M = 1`, regular marks have `OrderAt Q' (B.shift + 1)`). -/
 theorem exists_bank_cut_of_not_kept {Γ : Finset K} {s : K → Polynomial K}

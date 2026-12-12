@@ -6,7 +6,6 @@ set_option maxHeartbeats 12000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescueTables
-open B2351
 
 /-!
 # Fast Kernel-Replay Case I-2 Engine (`Band2351_CaseI2Fast`)

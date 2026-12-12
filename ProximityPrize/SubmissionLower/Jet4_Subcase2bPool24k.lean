@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Jet4_BinaryGeom
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bRoute
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCertCover24k
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24
@@ -61,6 +62,7 @@ open Koala6978.Jet4.Subcase2b (GenJets genToGeo toGen GoodSurface2b orderAtPrime
 open Koala6978.Jet4.Subcase2bRoute (orderAtPrimeGen_mul_span_irred height_span_irred_le_one
   shape4_of_associated)
 open scoped BigOperators
+open Koala6977.BinaryLayers (budget total_lt dim jet_ratio minor_of_good det Ratio)
 
 private instance instInfiniteGenericField24k : Infinite GenericField :=
   Infinite.of_injective (algebraMap (Polynomial Geom) GenericField)
@@ -68,7 +70,7 @@ private instance instInfiniteGenericField24k : Infinite GenericField :=
 
 private theorem capW8000_534_le : capW8000 534 ≤ 27356 := by decide
 private theorem layerNeed24000_shift1_le_6976 :
-    layerNeed24000 - 1 * symCount24000 ≤ NEED_SHIFT1_6976 := by decide
+    layerNeed24000 - 1 * symCount24000 ≤ budget := by decide
 
 private theorem isPers_eq_24k (b j t : ℕ) :
     isPersPR714Shape b j t = isPersPR714Shape2b b j t := by
@@ -196,15 +198,17 @@ private theorem checkBranch1Kill24kLoopF_antitone_le {wSubF : ℕ → ℕ × ℕ
         omega
 
 /-- Branch 1 kill on `U_24000` (`shift = 1`, 69.76): if every nonzero `g ∈ ⋂_{i ∈ T} P i` has
-    `535 ≤ linWeight 1 5 9 (shape4 g)`, then `∑_{r ∈ Icc 1 (M-1)} finrank < NEED_SHIFT1_6976`. -/
-theorem branch1_kill_of_minW24k_shift1 {k ι : Type*} [Field k] [CharP k K1.p]
+    `535 ≤ linWeight 1 5 9 (shape4 g)`, then `∑_{r ∈ Icc 1 (M-1)} finrank < budget`. -/
+theorem branch1_kill_of_minW24k_shift1 {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
     (T : Finset ι) (P : ι → Ideal (MvPolynomial (Fin 4) k))
     (hP : ∀ i ∈ T, (P i).IsPrime) (hht : ∀ i ∈ T, (P i).height ≤ 2)
+    (hminor : ∀ i ∈ T, ∃ (f g : MvPolynomial (Fin 4) k) (j l : Fin 4), f ∈ P i ∧ g ∈ P i ∧
+      det (MvPolynomial.pderiv j) (MvPolynomial.pderiv l) f g ∉ P i)
     (hmin : ∀ g : MvPolynomial (Fin 4) k, g ≠ 0 → (∀ i ∈ T, g ∈ P i) →
       535 ≤ linWeight 1 5 9 (shape4 g)) :
     ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r) <
-      NEED_SHIFT1_6976 := by
+      budget := by
   have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
   let f : ℕ → ℕ := fun r => Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule T P hP r)
   have hanti : ∀ a b, a ≤ b → f b ≤ f a := fun a b hab => by
@@ -220,21 +224,13 @@ theorem branch1_kill_of_minW24k_shift1 {k ι : Type*} [Field k] [CharP k K1.p]
       (fun g hg hg0 => hmin g hg0 (fun i hi => Ideal.mem_iInf.mp (Ideal.mem_iInf.mp hg i) hi))
       hq0 hqmem.2
     omega
-  have hchk := branch1_kill_535
-  unfold checkBranch1Kill24kV4 at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hsum3 := checkBranch1Kill24kLoopF_antitone_le f hanti hcap 1500 3 0 (by omega) hchk.1
-  rw [zero_add] at hsum3
-  have hlt3 : ∑ r ∈ Finset.Icc 3 maxOrder24000, f r < NEED_EFF_SHIFT1 := hsum3.trans_lt hchk.2
-  have h1 : f 1 ≤ S4_24000 := (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
-  have h2 : f 2 ≤ S4_24000 := (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
-  have hsp : Finset.Icc 1 maxOrder24000 = insert 1 (insert 2 (Finset.Icc 3 maxOrder24000)) := by
-    ext r; simp only [Finset.mem_Icc, Finset.mem_insert]; dsimp only [maxOrder24000]; omega
-  have hlt1 : ∑ r ∈ Finset.Icc 1 maxOrder24000, f r < NEED_SHIFT1_6976 := by
-    rw [hsp, Finset.sum_insert (by simp), Finset.sum_insert (by simp)]
-    have hneed : NEED_EFF_SHIFT1 + 2 * S4_24000 = NEED_SHIFT1_6976 := by decide
-    omega
-  exact (Finset.sum_le_sum_of_subset (Finset.Icc_subset_Icc_right (Nat.sub_le _ _))).trans_lt hlt1
+  have hz : f 526 ≤ 0 := (hcap 526 (by decide)).trans (by decide)
+  have hq : Ratio S4_24000 (maxOrder24000 - 1) f := fun _ _ hrs hs =>
+    jet_ratio T P hP hht hminor hrs (hs.trans (Nat.sub_le _ _))
+  refine total_lt hq (fun r => ?_) (by decide) (by decide) hz (tail := 0) ?_ (by decide)
+  · exact (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
+  · exact le_of_eq (Finset.sum_eq_zero fun r hr =>
+      Nat.eq_zero_of_le_zero ((hanti _ _ (Finset.mem_Icc.mp hr).1).trans hz))
 
 /-- Monotonicity of `jetSubmodule24000 ⊓ symPowSubmodule` under subsetting `T' ⊆ T`. -/
 private theorem hlayers24k_mono_subset {k ι : Type*} [Field k]
@@ -273,7 +269,7 @@ theorem subcase2b_nonpers_cap_24k_mixed
       (∑ i ∈ T.filter (fun i => R ∈ Sum.elim (fun F => Ideal.span ({F} : Set GenJets))
           (fun ZP => ZP.comap genToGeo) i), (Sum.elim Γ₁ Γ₂ i).card) ≤
         capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT)
-    (hlayers_T2 : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
+    (hlayers_T2 : budget ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank GenericField ↥(jetSubmodule24000 GenericField ⊓
         symPowSubmodule T2 (fun ZP => ZP.comap genToGeo)
           (fun ZP hZP => by haveI := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP) r)) :
@@ -485,6 +481,8 @@ theorem subcase2b_nonpers_cap_24k_mixed
             have hM24k : capW24k ctx.CW * CAP_UNIT ≤ ctx.M :=
               (Nat.mul_le_mul_right _ (min_le_left _ _)).trans hM
             have hlt_lay := subcase2b_kill_nonpers_24k_6976 ctx hbent_sub ht1 hnotpers hM24k
+              (fun _ _ hrs hs => jet_ratio ctx.T ctx.P ctx.hP ctx.hht
+                (fun i hi => minor_of_good (hgood i (hT'2_sub hi))) hrs hs)
               (Nat.sub_le maxOrder24000 1)
             have hge_lay := hlayers24k_mono_subset hT'2_sub (fun ZP => ZP.comap genToGeo) hP2_full hlayers_T2
             exact absurd hlt_lay (not_lt.mpr hge_lay)
@@ -568,7 +566,7 @@ private theorem mixed_pool_24k_core
           toGen R_row ∈ Sum.elim (fun F => Ideal.span ({F} : Set GenJets))
             (fun ZP => ZP.comap genToGeo) i →
           ∀ γ ∈ Sum.elim Γ₁ Γ₂ i, K1_13.OnFactor R_row (extend (s γ)))
-    (hlayers_T2 : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
+    (hlayers_T2 : budget ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank GenericField ↥(jetSubmodule24000 GenericField ⊓
         symPowSubmodule T2 (fun ZP => ZP.comap genToGeo)
           (fun ZP hZP => by haveI := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP) r)) :
@@ -934,7 +932,7 @@ theorem subcase2b_global_pool_bound_24k_caseA
       (∀ m ∈ R_row.support, (R_row.coeff m).natDegree ≤ 538956000) ∧
         ∀ ZP ∈ T2, toGen R_row ∈ ZP.comap genToGeo →
           ∀ γ ∈ Γ₂ ZP, K1_13.OnFactor R_row (extend (s γ)))
-    (hlayers_T2 : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
+    (hlayers_T2 : budget ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank GenericField ↥(jetSubmodule24000 GenericField ⊓
         symPowSubmodule T2 (fun ZP => ZP.comap genToGeo)
           (fun ZP hZP => by haveI := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP) r)) :
@@ -1003,7 +1001,7 @@ theorem subcase2b_global_pool_bound_24k_caseA
           · exact hgmem ZP hZP
         have := hno g hg0 hmemT; omega
       have hlt := branch1_kill_of_minW24k_shift1 T2 (fun ZP => ZP.comap genToGeo) hP2
-        (fun ZP hZ => (hht2 ZP hZ).le) hmin
+        (fun ZP hZ => (hht2 ZP hZ).le) (fun i hi => minor_of_good (hgood i hi)) hmin
       omega
     rw [hsum_eq]
     have hcap := subcase2b_nonpers_cap_24k_mixed hm T1 Γ₁ (by simp [T1]) (by simp [T1])
@@ -1045,8 +1043,12 @@ theorem subcase2b_global_pool_bound_24k_caseA
           · simp [T1] at h0
           · exact (hht2 ZP hZP).le
         have hlt := branch1_kill_of_minW24k_shift1 (T.filter fun i => ∀ R ∈ badR, R ∉ P i) P
-          (fun i hi => hP i (Finset.filter_subset _ _ hi)) hht_good hmin535
-        have hge : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
+          (fun i hi => hP i (Finset.filter_subset _ _ hi)) hht_good (by
+            intro i hi
+            rcases Finset.mem_disjSum.mp (Finset.filter_subset _ _ hi) with ⟨_, h0, _⟩ | ⟨ZP, hZP, rfl⟩
+            · simp [T1] at h0
+            · exact minor_of_good (hgood ZP hZP)) hmin535
+        have hge : budget ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
             Module.finrank GenericField ↥(jetSubmodule24000 GenericField ⊓
               symPowSubmodule (T.filter fun i => ∀ R ∈ badR, R ∉ P i) P
                 (fun i hi => hP i (Finset.filter_subset _ _ hi)) r) := by
@@ -1141,7 +1143,7 @@ theorem subcase2b_global_pool_bound_24k_caseB
     (hV_T1 : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), ∀ F ∈ T1, ∀ f ∈ V r, F ^ (r - 59) ∣ f)
     (hV_T2 : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), V r ≤ symPowSubmodule T2 (fun ZP => ZP.comap genToGeo)
       (fun ZP hZP => by haveI := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP) r)
-    (hlayers_mixed : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
+    (hlayers_mixed : budget ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank GenericField ↥(V r)) :
     (T1.map fun F => (Γ₁ F).card).sum + (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27356 * CAP_UNIT := by
   classical
@@ -1149,7 +1151,7 @@ theorem subcase2b_global_pool_bound_24k_caseB
     haveI := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP
   have hht2 : ∀ ZP ∈ T2, (ZP.comap genToGeo).height = 2 := fun ZP hZP =>
     (height_comap_genToGeo_eq (hgood ZP hZP).hZ_prime).trans (hgood ZP hZP).hZ_ht
-  have hlayers_T2 : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
+  have hlayers_T2 : budget ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank GenericField ↥(jetSubmodule24000 GenericField ⊓
         symPowSubmodule T2 (fun ZP => ZP.comap genToGeo) hP2 r) := by
     refine hlayers_mixed.trans (Finset.sum_le_sum fun r hr => ?_)
@@ -1299,7 +1301,7 @@ theorem subcase2b_global_pool_bound_24k_caseB
             rw [Finset.sum_disjSum]; simp [T1e, Γe]
           rw [heq] at hcap; omega
         have hlt := branch1_kill_of_minW24k_shift1 T2 (fun ZP => ZP.comap genToGeo) hP2
-          (fun ZP hZ => (hht2 ZP hZ).le) hmin535
+          (fun ZP hZ => (hht2 ZP hZ).le) (fun i hi => minor_of_good (hgood i hi)) hmin535
         omega)
     simpa only [List.not_mem_nil, IsEmpty.forall_iff, implies_true, Finset.filter_true,
       List.map_nil, List.sum_nil, add_zero] using h0
@@ -1333,7 +1335,8 @@ theorem subcase2b_global_pool_bound_24k_caseB
           have hlt := branch1_kill_of_minW24k_shift1
             (T2.filter fun ZP => ∀ R ∈ badR2, R ∉ ZP.comap genToGeo) (fun ZP => ZP.comap genToGeo)
             (fun ZP hZ => hP2 ZP (Finset.filter_subset _ _ hZ))
-            (fun ZP hZ => (hht2 ZP (Finset.filter_subset _ _ hZ)).le) hmin535
+            (fun ZP hZ => (hht2 ZP (Finset.filter_subset _ _ hZ)).le)
+            (fun i hi => minor_of_good (hgood i (Finset.filter_subset _ _ hi))) hmin535
           have hge := hlayers24k_mono_subset
             (Finset.filter_subset (fun ZP => ∀ R ∈ badR2, R ∉ ZP.comap genToGeo) T2)
             (fun ZP => ZP.comap genToGeo) hP2 hlayers_T2

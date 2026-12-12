@@ -6,7 +6,6 @@ set_option maxHeartbeats 12000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescueTables
-open B2351
 
 theorem heavy_all_ok_2a :
     ((List.range 8).map (· + 16)).all (fun am =>

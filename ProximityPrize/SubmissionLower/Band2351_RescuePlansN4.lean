@@ -6,7 +6,6 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescuePlansN4
-open B2351
 open Koala6976.Band2351.RescuePlans (StageId NormalEntry dummyNorm)
 
 def nBatch_204 : List NormalEntry := [

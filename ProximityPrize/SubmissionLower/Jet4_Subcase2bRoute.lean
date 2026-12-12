@@ -1543,10 +1543,11 @@ private lemma height_comap_rename_succAbove_add_one_le {k : Type*} [Field k] {n 
 /-- Steps 1–4: Given a height-2 prime `P = ZP.comap genToGeo` with `xGen` not a `q`-th power in `E = ResidueField(Loc_P)`,
     find `i₁ : Fin 4`, `f₁ ∈ P` (`pderiv i₁ f₁ ∉ P`), `j₂ : Fin 3`, `f₂ ∈ P₃` (`pderiv j₂ f₂ ∉ P₃`)
     such that the remaining 2 coordinates vanish trivially in `P`. -/
-private theorem exists_sep_pair_of_height_two {q : ℕ} [Fact q.Prime] [CharP Geom q]
+theorem exists_sep_pair_of_nonpower {q : ℕ} [Fact q.Prime] [CharP Geom q]
     {ZP : Ideal GeoJets} (hZ : ZP.IsPrime) (hZht : ZP.height = 2)
-    (hlen : K1_13_6.cycleLength ((ZP.comap genToGeo).map genToGeo) ZP hZ < (q : ℕ∞))
-    [hP : (ZP.comap genToGeo).IsPrime] :
+    [hP : (ZP.comap genToGeo).IsPrime]
+    (hnp : ∀ u : IsLocalRing.ResidueField (Localization.AtPrime (ZP.comap genToGeo)),
+      u ^ q ≠ algebraMap GenericField _ (algebraMap (Polynomial Geom) GenericField Polynomial.X)) :
     let P : Ideal GenJets := ZP.comap genToGeo
     ∃ (i₁ : Fin 4) (f₁ : GenJets) (j₂ : Fin 3) (f₂ : MvPolynomial (Fin 3) GenericField),
       f₁ ∈ P ∧ MvPolynomial.pderiv i₁ f₁ ∉ P ∧
@@ -1560,8 +1561,6 @@ private theorem exists_sep_pair_of_height_two {q : ℕ} [Fact q.Prime] [CharP Ge
   have hPht : P.height = 2 := (height_comap_genToGeo_eq hZ).trans hZht
   let L := Localization.AtPrime P
   let E := IsLocalRing.ResidueField L
-  have hnp : ∀ u : E, u ^ q ≠ algebraMap GenericField E xGen :=
-    xGen_not_pPow_of_length_lt_p_aux (q := q) hZ hlen
   let ev : GenJets →ₐ[GenericField] E :=
     { toRingHom := (IsLocalRing.residue L).comp (algebraMap GenJets L)
       commutes' := fun c => rfl }
@@ -1638,7 +1637,8 @@ private theorem formallySmooth_residueField_of_height_two {q : ℕ} [Fact q.Prim
       (IsLocalRing.ResidueField (Localization.AtPrime (ZP.comap genToGeo))) := by
   classical
   obtain ⟨i₁, f₁, j₂, f₂, hf₁P, hi₁, hf₂P, hj₂, hP₂_bot⟩ :=
-    exists_sep_pair_of_height_two (q := q) hZ hZht hlen
+    exists_sep_pair_of_nonpower (q := q) hZ hZht
+      (xGen_not_pPow_of_length_lt_p_aux (q := q) hZ hlen)
   let P : Ideal GenJets := ZP.comap genToGeo
   let L := Localization.AtPrime P
   let E := IsLocalRing.ResidueField L

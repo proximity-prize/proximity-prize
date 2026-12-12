@@ -50,7 +50,7 @@ theorem jet4_descent_bound_2350
     by_cases hT1_e : T1 = []
     · subst hT1_e
       simp only [List.map_nil, List.sum_nil, zero_add]
-      have hlayers_T2 : Koala6978.Jet4.Subcase2bSound24k_V4.NEED_SHIFT1_6976 ≤
+      have hlayers_T2 : Koala6978.Jet4.Subcase2bAncLeadDefs.shiftedNeed24K ≤
           ∑ r ∈ Finset.Icc 1 (Koala6978.Jet4.Row4Bank24000.maxOrder24000 - 1),
             Module.finrank K1_13_6.GenericField
               ↥(Koala6978.Jet4.Subcase2bSound24k.jetSubmodule24000 K1_13_6.GenericField ⊓

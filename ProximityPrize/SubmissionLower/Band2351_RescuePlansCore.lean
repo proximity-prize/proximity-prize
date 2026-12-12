@@ -16,18 +16,17 @@ Compact 8-constructor `StageId` (`h0, hR, h1p, w4, d4, wd, dd, solo (Fin 77)`),
 -/
 
 namespace Koala6976.Band2351.RescuePlans
-open B2351
 
 open Polynomial Finset
 open K1 (I K p)
 open K1_14 (Jet L Shape jetAt)
 open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open _root_.Lower6960 B2351.Lower6960 B2351.Research6969 Research6966
+open _root_.Lower6960 Research6969 Research6966
 open Koala6976.Band2351.Helper5 (helperBank helperReserve helperCutoff)
 open Koala6976.Band2351.HelperForbid2 (auxBank1 aux1Reserve aux1Cutoff)
 open Koala6976.Band2351.RescueSpecsCore (NormalSpec EarlySpec early_card_of_spec normal_piece_of_spec)
 open Koala6976.Band2351.NormalMerge (NormalPiece)
-open B2351.Lower6960.Far6969RescueGeometry (Model Family word)
+open Lower6960.Far6969RescueGeometry (Model Family word)
 
 inductive StageId where
   | h0 (k : Fin 5)
@@ -135,7 +134,7 @@ theorem avoids_helper_res0 {h : ℕ} (hi : h ≤ 2428) {D : PoleData h} (Crt : C
     (k : Fin 5) {G : Jet}
     (hav : ∃ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), ¬ G ∣ Q) :
     ∃ Q ∈ evaluated Crt word (helperBank k).shape
-      (_root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179672 h 0 - 1), ¬ G ∣ Q := by
+      (_root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179662 h 0 - 1), ¬ G ∣ Q := by
   obtain ⟨Q, hQ, hnd⟩ := hav
   refine ⟨Q, K1_14_1.evaluated_mono Crt word rfl rfl rfl le_rfl ?_ hQ, hnd⟩
   fin_cases k <;> dsimp [helperCutoff, helperBank, Helper5.bankAt, helperReserve,
@@ -145,8 +144,8 @@ theorem avoids_helper_resR {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     (k : Fin 5) {G : Jet}
     (hav : ∃ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), ¬ G ∣ Q) :
     ∃ Q ∈ evaluated Crt word (helperBank k).shape
-      (_root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179672 h (helperReserve k) - 1), ¬ G ∣ Q := by
-  have hcut : _root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179672 h (helperReserve k) - 1 =
+      (_root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179662 h (helperReserve k) - 1), ¬ G ∣ Q := by
+  have hcut : _root_.Lower6960.HelperSource.cutoffCount (helperBank k).shape 179662 h (helperReserve k) - 1 =
       helperCutoff k h := by fin_cases k <;> rfl
   rw [hcut]; exact hav
 
@@ -162,14 +161,19 @@ structure EarlyEntry where
   c1 : ℕ
   eStop : ℕ
   vStop : ℕ
-  totalCap : ℕ
+  baseTotal : ℕ
   τNum : ℕ
   τDen : ℕ
   scaleNum : ℕ
   scaleDen : ℕ
 
+/-- The first wide bank has smaller seed degree at height 2371. Spend part of
+the resulting prefix savings on the increased curve tariffs. Each entry is
+still checked against the actual tariffs by EarlySpec.ok or NormalSpec.ok. -/
+def EarlyEntry.totalCap (e : EarlyEntry) : ℕ := e.baseTotal + 80000000000000
+
 def EarlyEntry.toSpec (e : EarlyEntry) : EarlySpec :=
-  ⟨e.ids.map stageOfId, e.a, e.s, e.stop, e.fee, e.lossCap, e.ptCap, e.c0, e.c1,
+  ⟨e.ids.map stageOfId, e.a, e.s, e.stop, e.fee + 40000000000000, e.lossCap + 30000000000000, e.ptCap, e.c0, e.c1,
    e.eStop, e.vStop, e.totalCap, e.τNum, e.τDen, e.scaleNum, e.scaleDen⟩
 
 def EarlyEntry.ok (e : EarlyEntry) : Bool := e.toSpec.ok
@@ -180,7 +184,7 @@ structure NormalEntry where
   ids : List StageId
   a : ℕ
   s : ℕ
-  fee : ℕ
+  baseFee : ℕ
   lossCap : ℕ
   ptCap : ℕ
   eStop : ℕ
@@ -190,8 +194,10 @@ structure NormalEntry where
   scaleNum : ℕ
   scaleDen : ℕ
 
+def NormalEntry.fee (e : NormalEntry) : ℕ := e.baseFee + 40000000000000
+
 def NormalEntry.toSpec (e : NormalEntry) : NormalSpec :=
-  ⟨e.ids.map stageOfId, e.a, e.s, e.fee, e.lossCap, e.ptCap, e.eStop, e.vStop,
+  ⟨e.ids.map stageOfId, e.a, e.s, e.fee, e.lossCap + 30000000000000, e.ptCap, e.eStop, e.vStop,
    e.τNum, e.τDen, e.scaleNum, e.scaleDen⟩
 
 def NormalEntry.ok (e : NormalEntry) : Bool := e.toSpec.ok

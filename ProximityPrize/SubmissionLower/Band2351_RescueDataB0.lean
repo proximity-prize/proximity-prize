@@ -8,7 +8,6 @@ set_option maxHeartbeats 12000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescueTables
-open B2351
 
 def heavyIvls (am wm dm : ℕ) (hh1p idp : Bool) : List ChoiceRec :=
   let key := (((am * 3 + wm) * 3 + dm) * 2 + (if hh1p then 1 else 0)) * 2 + (if idp then 1 else 0)

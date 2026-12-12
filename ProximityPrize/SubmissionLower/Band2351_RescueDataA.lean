@@ -6,10 +6,9 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 30000
 
 namespace Koala6976.Band2351.RescueTables
-open B2351
 
 open Koala6976.Band2351.RescueSpecs (fitsAnyBook)
-open _root_.B2351.Lower6960.Prefix6969Early (lowFee)
+open _root_.Lower6960.Prefix6969Early (lowFee)
 
 /-! ### 1. O(1) Light Tables (`lightPerA` & `lightComp`) + Soundness -/
 
@@ -67,10 +66,12 @@ structure CaseIIRec where
   pid : ProfId
   k : ℕ
   idx : ℕ
-  f : ℕ
+  baseFee : ℕ
   e : ℕ
   v : ℕ
   deriving DecidableEq
+
+def CaseIIRec.f (x : CaseIIRec) : ℕ := x.baseFee + 80000000000000
 
 def caseIIEntries : List CaseIIRec := [
   ⟨2, 1, 14, .p_31_0_0_0_0, 2, 14, 14628618080047324, 0, 0⟩,

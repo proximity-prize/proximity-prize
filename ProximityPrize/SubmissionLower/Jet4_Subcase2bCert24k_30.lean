@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Jet4_BinaryCalc
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bTables24k
 
 set_option autoImplicit false
@@ -171,7 +172,8 @@ private noncomputable def t19 := mB 24 46 67 70 17 19 8615 0 74528350504891200 2
 private noncomputable def t20 := mB 20 33 56 61 15 16 6251 0 55231601090546880 173121900242832000 110446042289550240 383010501339301440 1163885697960287040 #[4770127,3470961,2698976,3444554,6222514,3820440,5397411,3740756,3055273,2621219,2356552,2299085,11898502,83289487] #[pS 38 1911257945569171 4,pS 54 1911153442986625 8,pS 75 1910657008947906 28,pS 105 1907949587377580 53,pS 140 1898169510392720 104,pS 180 1875746624529750 154,pS 216 1840002857023873 213,pS 246 1777417315591246 272,p1 266 1488142213538998 940 D[avO QL Q dD aL aS ad J f1 yw bcs e cO al y6 sr DF jZ eX bv md hG et FC ad fW hG Rw aH cH dZ eh au bfj hO bn z hK mr bP J iH aSz o ec BN azi H s i0 cj Po b8 bg q5 eW jT Kr cd N ee iL gs GJ fv rW l cn aa gf bn],pS 346 1364081849261370 568,p1 366 705513789204026 1275 D[bAE ap rh ae d_ E_ bi Ru V bk s5 dS kh Q md hY asZ FX a' eQ c p8 ez T' ba Aj R hl aes aa6 bn l He aD b9 N H6 l bBW aV jD ba a4L e0 m9 k w ve af aBO bg jo bb3 G v aUo w m' v fU c bsD hV qc cb v acN aS ah3 y pv aI gs hU alB],p1 442 202042889339923 1275 D[bzl aG aO aqr f apO Xz aV auI a bw nD SA ff sZ aj cO K a7l pp bdy cT sF gI s H5 cT y4 v_ Xf S G' b_ aia bC IK cf d dm dc n cN aL Ev S Po cb aQ cM kW d tQ gI fX aO Fu aO iV ah n0 E ov Q ne bU cT jV hZ w kh IK b2 B cH ahX K Fu a9 Mh be cx a1 dF nE],pS 535 45466134334204 1257,pZ 615]
 private noncomputable def t21 := mB 63 77 50 55 15 16 6758 0 45763327673789760 139159620349666560 130446053270936160 427778960801853120 1287076157062153920 #[4531081,3240522,2529448,3440550,5303177,3576789,5152803,3475193,2833159,2449400,2247888,2232371,11609791,81268512] #[pS 54 1911153442986625 8,pS 75 1910577279016087 29,pS 105 1907866792826845 54,pS 140 1898169510392720 104,pS 180 1874277089991845 157,pS 216 1824225448775831 230,pS 246 1783181574254633 264,pS 266 1721969555998679 307,pS 286 1658338212388481 349,pS 306 1562273262579310 426,pS 326 1438887712159762 501,pS 346 1277170047518318 622,p1 366 577344219741890 1240 D[akA ah M wp bf boE am auI A A s5 uU aM n0 uK a6 bz aw n dJ bd p8 bv fB p8 bv D2 j de aR ct oZ fT aC bv Ck i c i9 a9 dg aq dQ pI pX cN bd mk bw bdu aiC iM d bM ve hG bJ aRC u lN A8 bu0 bM p dO pd agY bo aDJ bi nw KM aO cj bJ fU ei ad S bL a2 Cn gK aX aV bg_ Cw aV],pS 442 446930785263183 1071,pS 482 158154223571254 1197,pZ 535]
 private noncomputable def t22 := mA 179 194 21 26 5 6 4535 0 8233289399950080 27238458861100800 108490711497672960 459297112910784000 1382968520054853120 #[4479119,3088097,2984121,3904152,5363930,3751976,6172713,3663579,3024860,2934715,2795849,2554134,14109052,98763333]
-private noncomputable def t23 := mA 13 19 10 11 1 2 348 0 823332173716800 3310475112576000 2761591231390560 14674132175202240 45703353708457920 #[13240825,12127122,10716992,11746983,19609810,12454882,17737707,12127122,11239772,10128147,8694920,6776924,35686006,154220269]
+private noncomputable def t23r0 := mA 13 19 10 11 1 1 348 0 325905125813760 2487147815116800 917679560806080 9871390676020800 32633036903413440 #[13240825,12127122,10716992,11746983,19609810,12454882,17737707,12127122,11239772,10128147,8694920,6776924,35686006,154220269]
+private noncomputable def t23r1 := mA 13 19 10 11 2 2 348 0 823332173716800 3310475112576000 2761591231390560 14674132175202240 45703353708457920 #[13240825,12127122,10716992,11746983,19609810,12454882,18216121,12127122,11239772,10128147,8694920,6776924,37132860,245112666]
 private noncomputable def t24 := mA 12 26 27 32 3 4 2374 0 8233294019548800 43293358870243200 14219583490505280 87804546100370880 300600591924306240 #[6490857,5569530,5273280,5803957,9085264,5731969,9165978,5615583,5387916,5136666,4766234,4165449,20336878,136075946]
 private noncomputable def t25 := mA 49 55 27 29 5 6 3466 0 9879946817979840 34802786972119680 33018913171308960 146406640155004800 449545813501374720 #[5461329,4238060,4063655,4830657,6763477,4745905,7913958,4638044,4131666,3981727,3754632,3370199,17861482,125030347]
 private noncomputable def t26 := mA 179 194 27 32 7 8 5533 0 13584922736330880 43293358870243200 149554186829244480 581046716263247040 1748217330112242240 #[4047845,2625397,2558079,3528301,5753855,3354148,5521426,3277041,2584588,2525699,2433296,2267389,12620394,88342732]
@@ -183,7 +185,7 @@ private noncomputable def t31 := mB 227 242 27 32 3 4 5262 0 8233294019548800 43
 private noncomputable def t32 := mA 32 44 39 44 3 4 3312 0 12349940259388800 86518084333783680 20394552850265280 163550731894555200 589588722794900160 #[5035981,4400936,3937406,4445183,6148511,4524989,7220439,4524989,4400936,3989247,3937406,3937406,16306204,114143398]
 noncomputable def tiles_30 : Array TileCert := #[
   t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,
-  t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30,t31,
+  t16,t17,t18,t19,t20,t21,t22,t23r0,t23r1,t24,t25,t26,t27,t28,t29,t30,t31,
   t32
 ]
 
@@ -211,7 +213,8 @@ def tileBoxes_30 : Array (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) := #[
   (20,33,56,61,15,16),
   (63,77,50,55,15,16),
   (179,194,21,26,5,6),
-  (13,19,10,11,1,2),
+  (13,19,10,11,1,1),
+  (13,19,10,11,2,2),
   (12,26,27,32,3,4),
   (49,55,27,29,5,6),
   (179,194,27,32,7,8),
@@ -338,12 +341,33 @@ private theorem c12 : ([t12].all checkTileWrap24k) = true := by decide +kernel
 private theorem c13 : ([t13].all checkTileWrap24k) = true := by decide +kernel
 private theorem c14 : ([t14,t15].all checkTileWrap24k) = true := by decide +kernel
 private theorem c15 : ([t16,t17,t18].all checkTileWrap24k) = true := by decide +kernel
-private theorem c16 : ([t19,t20,t21,t22,t23,t24,t25,t26].all checkTileWrap24k) = true := by decide +kernel
+private theorem c16 : ([t19,t20,t21,t22,t23r0,t23r1,t24,t25,t26].all checkTileWrap24k) = true := by decide +kernel
 private theorem c17 : ([t27,t28,t29,t30,t31,t32].all checkTileWrap24k) = true := by decide +kernel
 
 theorem tiles_30_ok : (tiles_30.toList.all checkTileWrap24k) = true := by
-  have hsp : tiles_30.toList = [t0] ++ [t1] ++ [t2] ++ [t3] ++ [t4] ++ [t5] ++ [t6] ++ [t7] ++ [t8] ++ [t9] ++ [t10] ++ [t11] ++ [t12] ++ [t13] ++ [t14,t15] ++ [t16,t17,t18] ++ [t19,t20,t21,t22,t23,t24,t25,t26] ++ [t27,t28,t29,t30,t31,t32] := rfl
+  have hsp : tiles_30.toList = [t0] ++ [t1] ++ [t2] ++ [t3] ++ [t4] ++ [t5] ++ [t6] ++ [t7] ++ [t8] ++ [t9] ++ [t10] ++ [t11] ++ [t12] ++ [t13] ++ [t14,t15] ++ [t16,t17,t18] ++ [t19,t20,t21,t22,t23r0,t23r1,t24,t25,t26] ++ [t27,t28,t29,t30,t31,t32] := rfl
   rw [hsp]; simp only [List.all_append, Bool.and_eq_true]
   exact ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨c0, c1⟩, c2⟩, c3⟩, c4⟩, c5⟩, c6⟩, c7⟩, c8⟩, c9⟩, c10⟩, c11⟩, c12⟩, c13⟩, c14⟩, c15⟩, c16⟩, c17⟩
+
+open Koala6977.BinaryLayers
+private theorem bc0 : ([(t0,442),(t1,412),(t2,388),(t3,442)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc4 : ([(t4,442),(t5,442),(t6,442),(t7,412)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc8 : ([(t8,442),(t9,482),(t10,412),(t11,346)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc12 : ([(t12,480),(t13,412),(t14,442),(t15,442)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc16 : ([(t16,442),(t17,442),(t18,442),(t19,442)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc20 : ([(t20,442),(t21,366),(t22,401),(t23r0,73)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc24 : ([(t23r1,68),(t24,371),(t25,363),(t26,413)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc28 : ([(t27,416),(t28,420),(t29,382),(t30,405)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+private theorem bc32 : ([(t31,490),(t32,411)] : List (TileCert × ℕ)).all (fun p => checkCut wSubTree24k p.1 p.2) = true := by decide +kernel
+theorem tiles_30_cuts : ∀ t ∈ tiles_30.toList, ∃ s, checkCut wSubTree24k t s = true := by
+  let xs : List (TileCert × ℕ) := [(t0,442),(t1,412),(t2,388),(t3,442)] ++ [(t4,442),(t5,442),(t6,442),(t7,412)] ++ [(t8,442),(t9,482),(t10,412),(t11,346)] ++ [(t12,480),(t13,412),(t14,442),(t15,442)] ++ [(t16,442),(t17,442),(t18,442),(t19,442)] ++ [(t20,442),(t21,366),(t22,401),(t23r0,73)] ++ [(t23r1,68),(t24,371),(t25,363),(t26,413)] ++ [(t27,416),(t28,420),(t29,382),(t30,405)] ++ [(t31,490),(t32,411)]
+  have hx : xs.all (fun p => checkCut wSubTree24k p.1 p.2) = true := by
+    simp only [xs,List.all_append,Bool.and_eq_true]
+    exact ⟨⟨⟨⟨⟨⟨⟨⟨bc0, bc4⟩, bc8⟩, bc12⟩, bc16⟩, bc20⟩, bc24⟩, bc28⟩, bc32⟩
+  have eq : tiles_30.toList = xs.map Prod.fst := rfl
+  rw [eq]
+  intro t ht
+  obtain ⟨⟨t',s⟩,hm,rfl⟩ := List.mem_map.mp ht
+  exact ⟨s,List.all_eq_true.mp hx _ hm⟩
 
 end Koala6978.Jet4.Subcase2bCert24k_30
