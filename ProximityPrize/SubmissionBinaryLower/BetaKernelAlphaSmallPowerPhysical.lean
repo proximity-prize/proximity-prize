@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.BandGeometryRep6411
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaSmallPowerRows
 import ProximityPrize.SubmissionBinaryLower.BetaKernelFlatWronskianPhysical
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallFinite6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaK1Contact6419
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDegrees6407
-import ProximityPrize.SubmissionBinaryLower.BandCaseBreaker6418PTH16Ext
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.alphaSmallPower
@@ -30,25 +29,11 @@ private theorem price_failure {x : ℕ→ℚ} {w n₀ n₁ n₃ e : ℤ}
   have p := flatWronskian.price_failure wf a b c ex no
   exact p
 
-private theorem pt_price_failure_6418 {x : ℕ→ℚ} {wf n₀ n₁ n₃ e : ℤ}
-    (w : x 2=wf) (a : x 4=n₀) (b : x 5=n₁) (c : x 6=n₃) (d : x 7=e)
-    (no : ¬B6418PTH16Ext.EncodedPass wf n₀ n₁ n₃ e) : PTPriceFailure6418 x := by
-  by_contra h; apply no; unfold PTPriceFailure6418 at h; push_neg at h
-  obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩ := h
-  unfold PT6418_R1 at h₁; unfold PT6418_R2 at h₂; unfold PT6418_Q1T at h₃
-  unfold PT6418_Q1F at h₄; unfold PT6418_Q2T at h₅; unfold PT6418_Q2F at h₆
-  rw [w, a, b, c, d] at h₁ h₂ h₃ h₄ h₅ h₆
-  refine ⟨(Int.cast_nonneg_iff (R := ℚ)).mp (by push_cast; linarith only [h₁]),
-    (Int.cast_nonneg_iff (R := ℚ)).mp (by push_cast; linarith only [h₂]), ?_⟩
-  intro q hq upper; apply (Int.cast_pos (R := ℚ)).mp
-  rcases hq with rfl | rfl <;> cases upper <;>
-    norm_num [B6418PTH16Ext.encodedMargin] <;> push_cast <;> linarith only [h₃, h₄, h₅, h₆]
-
-theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
+theorem native_small_power_excluded {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 423870)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -62,10 +47,6 @@ theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f :
     (j : ℕ) (js : j≤2) (J e₁ : K[X]) (Jn : J≠0) (e₁n : e₁≠0)
     (diff : (J*e₁).derivative≠0) (gPower : A.secondG B=J^(2^j)) (dPower : B.den=e₁^(2^j))
     (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
-      (B6407H16Total.nativeExceptional n.D))
-    (unpaidFlat : ¬B6412FlatH16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
-      (B6407H16Total.nativeExceptional n.D))
-    (unpaidPT : ¬B6418PTH16Ext.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) : False := by
   let D := n.D
   let t : ℤ := (D.W_F:ℤ)-5242874
@@ -110,8 +91,8 @@ theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f :
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<421270 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<421270 at width6410
+  have widthI : t+2*l<423870 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<423870 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -152,9 +133,13 @@ theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f :
   have ⟨Rn,Rlo⟩ := native_R_degree_lower_tight s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
   have Rlo' : 1572864≤3*ρ+3*k+a+9*l := Rlo
   have pn : A.P≠0 := A.cross_ne_of_secondPhi_zero B Φzero (A.phi_ne r p0 p2 q2 r2 norm)
-  have fin : 4*(1048576+φ-e)≤4*k+2*dp+d₁+20*l-16*(D.n3:ℤ) :=
-    native_alpha_small_power_degree A B p0 bn qn r p2 q2 r2 Rn Tn Φzero norm width
+  have fin6419 : 4*(1048576+φ-e)≤4*k+2*dp+d₁+20*(D.n0:ℤ)+18*(D.n1:ℤ)-16*(D.n3:ℤ) :=
+    native_alpha_small_power_degree_6419 A B p0 bn qn r p2 q2 r2 Rn Tn Φzero norm width
       low.orderCap n.primitiveFibre j js J e₁ Jn e₁n diff gPower dPower
+  have fin : 4*(1048576+φ-e)≤4*k+2*dp+d₁+20*l-16*(D.n3:ℤ) := by
+    have h1 : (0:ℤ)≤D.n1 := Int.natCast_nonneg _
+    change 4*(1048576+φ-e)≤4*k+2*dp+d₁+20*((D.n0+D.n1:ℕ):ℤ)-16*(D.n3:ℤ)
+    push_cast; linarith only [fin6419, h1]
   have Pcap : 2*dp≤a+h-d₁-1 := by
     have hh := A.first_cross_degree bn pn
     change 2*dp≤((D.gj 2).natDegree:ℤ)+((D.gj 1).natDegree:ℤ)-2097152-d₁-1 at hh
@@ -218,7 +203,7 @@ theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f :
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤71152
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤75001
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -226,7 +211,7 @@ theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f :
       ring
     · change (l:ℚ)=(D.n0:ℚ)+D.n1
       simp [l]
-    · change (t:ℚ)+2*(l:ℚ)<421270
+    · change (t:ℚ)+2*(l:ℚ)<423870
       exact_mod_cast widthI
     · change (a:ℚ)≤(t:ℚ)
       exact_mod_cast aCap
@@ -258,38 +243,48 @@ theorem native_small_power_excluded_pt6418 {u₀ u₁ : I→K} {seed : ℕ} {f :
       (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
           exact (Int.cast_natCast _).symm) unpaid
-  by_cases hlo : 5405001 ≤ D.W_F
-  · exact exclude_rows_joint6418 x rfl nrows (by change (5405001 : ℚ) ≤ (D.W_F : ℚ); exact_mod_cast hlo)
-      fail companion polar plane
-  · have failFlat : flatWronskianNative6412.FlatPriceFailure x :=
-      flatWronskianNative6412.flat_price_failure (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3)
-        (e:=B6407H16Total.nativeExceptional D)
-        (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-        (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-        (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-        (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-        (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
-            exact (Int.cast_natCast _).symm) unpaidFlat
-    have failPT : PTPriceFailure6418 x :=
-      pt_price_failure_6418 (wf:=D.W_F) (n₀:=D.n0) (n₁:=D.n1) (n₃:=D.n3)
-        (e:=B6407H16Total.nativeExceptional D)
-        (by change (D.W_F:ℚ)=((D.W_F:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-        (by change (D.n0:ℚ)=((D.n0:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-        (by change (D.n1:ℚ)=((D.n1:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-        (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
-        (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
-            exact (Int.cast_natCast _).symm) unpaidPT
-    have ht0 : (0 : ℚ) ≤ x 1 := by change (0 : ℚ) ≤ (t : ℚ); unfold t; exact_mod_cast (show (0 : ℤ) ≤ (D.W_F : ℤ) - 5242874 by omega)
-    have hn1 : (0 : ℚ) ≤ x 5 := by change (0 : ℚ) ≤ (D.n1 : ℚ); positivity
-    have hhi : x 2 ≤ (5405000 : ℚ) := by change (D.W_F : ℚ) ≤ 5405000; exact_mod_cast (show D.W_F ≤ 5405000 by omega)
-    exact exclude_rows_pt6418 x rfl nrows ht0 hn1 hhi fail failFlat failPT companion polar plane
+  have finQ : 2*(1048576+x 13-x 11)≤2*x 10+x 19+x 15/2+10*x 4+9*x 5-8*x 6 := by
+    change 2*(1048576+(φ:ℚ)-(e:ℚ))≤2*(k:ℚ)+(dp:ℚ)+(d₁:ℚ)/2+10*(D.n0:ℚ)+9*(D.n1:ℚ)-8*(D.n3:ℚ)
+    have z' := Int.cast_le (R:=ℚ).mpr fin6419
+    push_cast at z'
+    linarith only [z']
+  have hn1 : (0:ℚ)≤x 5 := by change (0:ℚ)≤D.n1; positivity
+  have hw0Q : (5242874:ℚ)≤x 2 := by change (5242874:ℚ)≤D.W_F; exact_mod_cast w0
+  have r0 := nrows.row0; have r1 := nrows.row1; have r2 := nrows.row2; have r3 := nrows.row3
+  have r4 := nrows.row4; have r5 := nrows.row5; have r6 := nrows.row6; have r7 := nrows.row7
+  have r8 := nrows.row8; have r9 := nrows.row9; have r10 := nrows.row10; have r11 := nrows.row11
+  have r12 := nrows.row12; have r13 := nrows.row13; have r14 := nrows.row14
+  unfold Predicate0 at r0; unfold Predicate1 at r1; unfold Predicate2 at r2; unfold Predicate3 at r3
+  unfold Predicate4 at r4; unfold Predicate5 at r5; unfold Predicate6 at r6; unfold Predicate7 at r7
+  unfold Predicate8 at r8; unfold Predicate9 at r9; unfold Predicate10 at r10; unfold Predicate11 at r11
+  unfold Predicate12 at r12; unfold Predicate13 at r13; unfold Predicate14 at r14
+  unfold PriceFailure at fail; unfold CompanionUpper at companion; unfold PolarUpper at polar; unfold FirstPlaneUpper at plane
+  rcases fail with p | p | p | p | p | p
+  · unfold Predicate16 at p; linarith only [r0, r1, r2, r3, r4, r5, r6, hn1, hw0Q, p]
+  · unfold Predicate23 at p; linarith only [r0, r1, r2, r3, r4, r5, r6, hn1, hw0Q, p]
+  · unfold Predicate24 at p
+    rcases companion with hc | hc <;> rcases polar with hp | hp <;> rcases plane with hf | hf <;>
+      (dsimp only [Predicate17, Predicate22] at hc; dsimp only [Predicate18, Predicate21] at hp; dsimp only [Predicate19, Predicate20] at hf;
+       linarith only [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, finQ, hn1, hw0Q, p, hc, hp, hf])
+  · unfold Predicate25 at p
+    rcases companion with hc | hc <;> rcases polar with hp | hp <;> rcases plane with hf | hf <;>
+      (dsimp only [Predicate17, Predicate22] at hc; dsimp only [Predicate18, Predicate21] at hp; dsimp only [Predicate19, Predicate20] at hf;
+       linarith only [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, finQ, hn1, hw0Q, p, hc, hp, hf])
+  · unfold Predicate26 at p
+    rcases companion with hc | hc <;> rcases polar with hp | hp <;> rcases plane with hf | hf <;>
+      (dsimp only [Predicate17, Predicate22] at hc; dsimp only [Predicate18, Predicate21] at hp; dsimp only [Predicate19, Predicate20] at hf;
+       linarith only [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, finQ, hn1, hw0Q, p, hc, hp, hf])
+  · unfold Predicate27 at p
+    rcases companion with hc | hc <;> rcases polar with hp | hp <;> rcases plane with hf | hf <;>
+      (dsimp only [Predicate17, Predicate22] at hc; dsimp only [Predicate18, Predicate21] at hp; dsimp only [Predicate19, Predicate20] at hf;
+       linarith only [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, finQ, hn1, hw0Q, p, hc, hp, hf])
 
 
-theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
+theorem native_small_power_excluded_joint6419 {u₀ u₁ : I→K} {seed : ℕ} {f : Model u₀ u₁ seed}
     {z : K} {Pz : K[X]} {Az : Finset I} (n : NativeAt f z Pz Az)
     (low : GeometricRepresentative n) (window : ResidualWindow f)
     (geometry : B6407SmallGateOrdinary.Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270)
+    (plane6410 : f.WF - 5242874 + 2 * (B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 423870)
     (s : KerD45Syzygy n.D) (p0 : s.P0≠0)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(n.D.gj 2*n.D.gj 0).derivative)
@@ -302,7 +297,7 @@ theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {
     (Φzero : A.secondPhi B=0)
     (j : ℕ) (js : j≤2) (J e₁ : K[X]) (Jn : J≠0) (e₁n : e₁≠0)
     (diff : (J*e₁).derivative≠0) (gPower : A.secondG B=J^(2^j)) (dPower : B.den=e₁^(2^j))
-    (lo : 5405001 ≤ n.D.W_F)
+    (lo : 5399000 ≤ n.D.W_F)
     (unpaid : ¬B6407H16Total.EncodedPass n.D.W_F n.D.n0 n.D.n1 n.D.n3
       (B6407H16Total.nativeExceptional n.D)) : False := by
   let D := n.D
@@ -348,8 +343,8 @@ theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {
   have w : (wY:ℤ)=1048575 := by decide
   have ⟨_,width⟩ := native_representative_beta_gates n low geometry
   have width6410 := nonzeroSquare.native_plane6410 n low plane6410
-  have widthI : t+2*l<421270 := by
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<421270 at width6410
+  have widthI : t+2*l<423870 := by
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<423870 at width6410
     unfold t l
     omega
   have gateI : 3*t+4*l<1048576 := by
@@ -390,9 +385,13 @@ theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {
   have ⟨Rn,Rlo⟩ := native_R_degree_lower_tight s p0 bn p q r qn p2 q2 r2 R T Tn norm low.orderCap gateI
   have Rlo' : 1572864≤3*ρ+3*k+a+9*l := Rlo
   have pn : A.P≠0 := A.cross_ne_of_secondPhi_zero B Φzero (A.phi_ne r p0 p2 q2 r2 norm)
-  have fin : 4*(1048576+φ-e)≤4*k+2*dp+d₁+20*l-16*(D.n3:ℤ) :=
-    native_alpha_small_power_degree A B p0 bn qn r p2 q2 r2 Rn Tn Φzero norm width
+  have fin6419 : 4*(1048576+φ-e)≤4*k+2*dp+d₁+20*(D.n0:ℤ)+18*(D.n1:ℤ)-16*(D.n3:ℤ) :=
+    native_alpha_small_power_degree_6419 A B p0 bn qn r p2 q2 r2 Rn Tn Φzero norm width
       low.orderCap n.primitiveFibre j js J e₁ Jn e₁n diff gPower dPower
+  have fin : 4*(1048576+φ-e)≤4*k+2*dp+d₁+20*l-16*(D.n3:ℤ) := by
+    have h1 : (0:ℤ)≤D.n1 := Int.natCast_nonneg _
+    change 4*(1048576+φ-e)≤4*k+2*dp+d₁+20*((D.n0+D.n1:ℕ):ℤ)-16*(D.n3:ℤ)
+    push_cast; linarith only [fin6419, h1]
   have Pcap : 2*dp≤a+h-d₁-1 := by
     have hh := A.first_cross_degree bn pn
     change 2*dp≤((D.gj 2).natDegree:ℤ)+((D.gj 1).natDegree:ℤ)-2097152-d₁-1 at hh
@@ -456,7 +455,7 @@ theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {
       positivity
     · change (0:ℚ)≤B6407H16Total.nativeExceptional D
       positivity
-    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤71152
+    · change (B6407H16Total.nativeExceptional D:ℚ)+3*D.n3≤75001
       exact_mod_cast nonzeroSquare.native_alphabet_charge n low window
     · change (D.W_F:ℚ)=(t:ℚ)+5242874
       unfold t
@@ -464,7 +463,7 @@ theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {
       ring
     · change (l:ℚ)=(D.n0:ℚ)+D.n1
       simp [l]
-    · change (t:ℚ)+2*(l:ℚ)<421270
+    · change (t:ℚ)+2*(l:ℚ)<423870
       exact_mod_cast widthI
     · change (a:ℚ)≤(t:ℚ)
       exact_mod_cast aCap
@@ -496,8 +495,8 @@ theorem native_small_power_excluded_joint6418 {u₀ u₁ : I→K} {seed : ℕ} {
       (by change (D.n3:ℚ)=((D.n3:ℤ):ℚ); exact (Int.cast_natCast _).symm)
       (by change (B6407H16Total.nativeExceptional D:ℚ)=((B6407H16Total.nativeExceptional D:ℤ):ℚ)
           exact (Int.cast_natCast _).symm) unpaid
-  have hlo : JointLo x := by change (5405001 : ℚ) ≤ (D.W_F : ℚ); exact_mod_cast lo
-  exact exclude_rows_joint6418 x rfl nrows hlo fail companion polar plane
+  have hlo : JointLo x := by change (5399000 : ℚ) ≤ (D.W_F : ℚ); exact_mod_cast lo
+  exact exclude_rows_joint6419 x rfl nrows hlo fail companion polar plane
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.alphaSmallPower

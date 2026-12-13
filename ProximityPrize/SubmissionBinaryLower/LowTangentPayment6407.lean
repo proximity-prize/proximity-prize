@@ -33,7 +33,7 @@ noncomputable def regularOnes {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
   Finset.univ.filter (fun i => f.k i=1 ∧ ¬exceptional f i)
 
 def TangentCeiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
-  6*(zeroSites f).card+3*(regularOnes f).card≤49385
+  6*(zeroSites f).card+3*(regularOnes f).card≤52109
 
 private theorem complement_card {ι : Type*} [Fintype ι] [DecidableEq ι] (s : Finset ι) :
     Fintype.card {i : ι // i∉s}+s.card=Fintype.card ι := by
@@ -42,10 +42,10 @@ private theorem complement_card {ι : Type*} [Fintype ι] [DecidableEq ι] (s : 
   exact h
 
 private def witnessLT (q : ℕ) : B6407IntFarkas.CapWitness :=
-  if q=1 then ⟨true,552,8849254428,300,238,432653,6730012124,8849412665,0,0⟩ else ⟨true,552,8849254428,300,238,432653,6730012124,17698825330,0,0⟩
+  if q=1 then ⟨true,581,8848807035,300,228,432583,7100860998,8848965264,0,0⟩ else ⟨true,581,8848807035,300,228,432583,7100860998,17697930528,0,0⟩
 
 private theorem p64_priced (q : ℕ) (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 14000 ordinate spatial 115233999 q (seed q)
+    Binary6407NativeCaps.allowance 14000 ordinate spatial 121589999 q (seed q)
       (4990000000000000000*q) (witnessLT q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
@@ -298,7 +298,7 @@ theorem payment_of_large_tangent_charge {u₀ u₁ : I→K} {q : ℕ} (f : Model
     (many : ¬TangentCeiling f) :
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) := by
   classical
-  have hbig : 49386≤6*(zeroSites f).card+3*(regularOnes f).card := by
+  have hbig : 52110≤6*(zeroSites f).card+3*(regularOnes f).card := by
     unfold TangentCeiling at many
     omega
   obtain ⟨c₀,hc₀,c₁,hc₁,hch,hsumc⟩ := B6410TangentPrice.select_counts (zeroSites f).card (regularOnes f).card hbig
@@ -357,7 +357,7 @@ theorem payment_of_large_tangent_charge {u₀ u₁ : I→K} {q : ℕ} (f : Model
   have deficit (z : K) (hz : z∈S) :
       (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)-
         (∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(14000:ℤ)*((Az z).card-1481466)≤115233999 := by
+        2*(14000:ℤ)*((Az z).card-1481386)≤121589999 := by
     have lo_each (i : I) (_ : i∈Az z) :
         (28000:ℤ)-(if i∈zeros then (14000:ℤ) else 0)-(if i∈ones then (7000:ℤ) else 0) ≤
           (P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
@@ -394,14 +394,14 @@ theorem payment_of_large_tangent_charge {u₀ u₁ : I→K} {q : ℕ} (f : Model
     have hole : ((Az z).filter (fun i => i∈ones)).card ≤ c₁ := by
       rw [←hocard]
       exact Finset.card_le_card fun i hi => (Finset.mem_filter.mp hi).2
-    have hwt : (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)≤(41481047999:ℤ) := by exact_mod_cast gwt
+    have hwt : (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)≤(41478807999:ℤ) := by exact_mod_cast gwt
     have hzZ : (((Az z).filter (fun i => i∈zeros)).card:ℤ) ≤ (c₀:ℤ) := by exact_mod_cast hzle
     have hoZ : (((Az z).filter (fun i => i∈ones)).card:ℤ) ≤ (c₁:ℤ) := by exact_mod_cast hole
-    have hscZ : 2*(c₀:ℤ)+(c₁:ℤ)≤(16462:ℤ) := by exact_mod_cast hsumc
+    have hscZ : 2*(c₀:ℤ)+(c₁:ℤ)≤(17370:ℤ) := by exact_mod_cast hsumc
     linarith only [hsum, hwt, hzZ, hoZ, hscZ]
   let c := 4990000000000000000*q
   have ticket : SliceTicket u₀ u₁ q S P Az c :=
-    SliceTicket.lineOrder G 14000 ordinate (seed q) spatial 115233999 (witnessLT q)
+    SliceTicket.lineOrder G 14000 ordinate (seed q) spatial 121589999 (witnessLT q)
       (p64_priced q hq) gn gd sz gwt root deficit
   refine ⟨∅,1,fun _ => S,fun _ => c,fun _ => le_rfl,?_,fun _ => ticket,?_⟩
   · exact fun z hz => Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)
@@ -423,7 +423,7 @@ theorem payment_or_ceiling {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
 theorem native_ceiling {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
     (small : TangentCeiling f) :
-    6*d.D.n0+3*(d.D.n1-(B6407NativePlace.nativeFiniteOneSites d.D).card)≤49385 := by
+    6*d.D.n0+3*(d.D.n1-(B6407NativePlace.nativeFiniteOneSites d.D).card)≤52109 := by
   have cap (i : I) : f.k i≤3 := d.orders ▸ low.orderCap i
   obtain ⟨n0,n1,_,_⟩ := B6407GateOrdinary.same_counts d cap
   rw [n0,n1,(B6407NativePlace.native_representative_marker_sites d).1]

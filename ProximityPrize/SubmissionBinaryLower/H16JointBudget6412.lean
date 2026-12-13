@@ -33,17 +33,17 @@ private theorem cardinal_surplus (P A R C V lc lv : ℕ)
 
 theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (height : mixed q f.F≤106*q)
-    (sourceRoom : wY*39400≤weight f) (cofactorRoom : wY*39395≤weight f-f.WF)
-    (budget : let T := 682000000*q
+    (sourceRoom : wY*39390≤weight f) (cofactorRoom : wY*39385≤weight f-f.WF)
+    (budget : let T := 620000000*q
               let H := mixed q f.F
-      (linearDimension wY (weight f-f.WF) 3799 q (T-H) 39395 2 : ℤ)+
+      (linearDimension wY (weight f-f.WF) 3799 q (T-H) 39385 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
-            (regular f).card*(B6407TotalDegree.feeRows 13871 3800 265 39400)*(T+3800*H+1)) <
-        (linearDimension wY (weight f) 3800 q T 39400 1 : ℤ)) :
+            (regular f).card*(B6407TotalDegree.feeRows 13871 3800 265 39390)*(T+3800*H+1)) <
+        (linearDimension wY (weight f) 3800 q T 39390 1 : ℤ)) :
     Surplus f := by
   classical
   let H := mixed q f.F
-  let T := 682000000*q
+  let T := 620000000*q
   have hT : H≤T := height.trans (Nat.mul_le_mul_right q (by decide))
   have depth (i : I) : primaryDepth f i≤18471 := by
     unfold primaryDepth
@@ -63,24 +63,24 @@ theorem surplus_of_linear_budget {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2
     unfold localCost
     zify [hT] at a b
     omega
-  have low := (linearDimension_bounds wY (weight f) 3800 q T 39400 (by decide) sourceRoom).1
-  have high := (linearDimension_bounds wY (weight f-f.WF) 3799 q (T-H) 39395 (by decide) cofactorRoom).2
+  have low := (linearDimension_bounds wY (weight f) 3800 q T 39390 (by decide) sourceRoom).1
+  have high := (linearDimension_bounds wY (weight f-f.WF) 3799 q (T-H) 39385 (by decide) cofactorRoom).2
   dsimp only at budget
-  change (linearDimension wY (weight f-f.WF) 3799 q (T-H) 39395 2 : ℤ)+
+  change (linearDimension wY (weight f-f.WF) 3799 q (T-H) 39385 2 : ℤ)+
           2*((∑ i,localCost q T H (primaryDepth f i) (f.k i))+
-            (regular f).card*(B6407TotalDegree.feeRows 13871 3800 265 39400)*(T+3800*H+1)) <
-        (linearDimension wY (weight f) 3800 q T 39400 1 : ℤ) at budget
+            (regular f).card*(B6407TotalDegree.feeRows 13871 3800 265 39390)*(T+3800*H+1)) <
+        (linearDimension wY (weight f) 3800 q T 39390 1 : ℤ) at budget
   simp only [local_eq] at budget
   rw [sum_int_sub] at budget
   unfold Surplus
   change (∑ i,Fintype.card (Seeds (primaryDepth f i) 3800 q T))+
-    (regular f).card*Fintype.card (B6402RegularSystem.Tests 13871 3800 265 39400 (T+3800*H))+
-    Fintype.card (TotalSlots wY (weight f-f.WF) 3799 q (T-H) 39395) <
-    Fintype.card (TotalSlots wY (weight f) 3800 q T 39400)+
+    (regular f).card*Fintype.card (B6402RegularSystem.Tests 13871 3800 265 39390 (T+3800*H))+
+    Fintype.card (TotalSlots wY (weight f-f.WF) 3799 q (T-H) 39385) <
+    Fintype.card (TotalSlots wY (weight f) 3800 q T 39390)+
     ∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 3799 q (T-H))
-  rw [B6402RegularSystem.card_tests 13871 3800 265 39400 _ (by decide) (by decide)]
+  rw [B6402RegularSystem.card_tests 13871 3800 265 39390 _ (by decide) (by decide)]
   apply cardinal_surplus _ _ _ _ _ _ _ low high
-  change _+2*(_- _+(((regular f).card*(feeRows 13871 3800 265 39400*(T+3800*H+1)):ℕ):ℤ)) < _
+  change _+2*(_- _+(((regular f).card*(feeRows 13871 3800 265 39390*(T+3800*H+1)):ℕ):ℤ)) < _
   push_cast
   rw [←mul_assoc ((regular f).card:ℤ)]
   push_cast at budget

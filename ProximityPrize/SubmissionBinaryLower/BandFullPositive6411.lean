@@ -6,10 +6,10 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralTzero6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelFlatWronskianPhysical
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaSmallPowerPhysical
-import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreaker6418
+import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreaker6419
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaCompanionCrossJoint6412
 import ProximityPrize.SubmissionBinaryLower.BetaKernelAlphaTerminalPhysical
-import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerTerminal6418
+import ProximityPrize.SubmissionBinaryLower.JointTerminalClose6419
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6411FullBandNative
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -27,7 +27,7 @@ set_option maxRecDepth 6500
 
 theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (lo : 5405001≤f.WF) (hi : f.WF≤5533652)
+    (lo : 5397001≤f.WF) (hi : f.WF≤5535838)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (failMid : ¬∀ up : Bool, 0<B6410Band1Mid.encodedMargin q up f.WF (count f.k 0) (count f.k 1)
        (count f.k 3) (B6407LabelAlphabet.exceptions f).card)
@@ -46,7 +46,7 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (jointUnpaid : ¬B6412JointH16Total.EncodedPass d.D.W_F d.D.n0 d.D.n1 d.D.n3 (B6407H16Total.nativeExceptional d.D)) :
     FamilyPayment u₀ u₁ q S P Az (130000000000000000*q) := by
   classical
-  have plane416 : f.WF-5242874+2*(count f.k 0+count f.k 1)<421270 := Nat.lt_trans plane6410 (by decide)
+  have plane416 : f.WF-5242874+2*(count f.k 0+count f.k 1)<423870 := Nat.lt_trans plane6410 (by decide)
   let low : GeometricRepresentative d := ⟨by
     rw [d.weight,d.orders,d.fitSet]; have := (gap z hz).1; omega,
     d.weight.symm ▸ window.weightCap, by
@@ -84,19 +84,67 @@ theorem payment_of_p0_nonzero {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       p Q r qn p2 q2 r2 On qd flat R T Tn normal unpaid scope6412
   obtain ⟨A,Ysf,first⟩ := native_alpha_discriminant_split s p Q p2 q2 On flat qd R T normal
   rcases first with ⟨Cn,_⟩ | ⟨B,Czero,shape⟩
-  · exact (AlphaDiscBreaker6418.joint_first_discriminant_excluded_6418 d low window geom gate plane416 s pn
+  · exact (AlphaDiscBreaker6419.joint_first_discriminant_excluded_6419 d low window geom gate plane416 s pn
       p Q r qn p2 q2 r2 On R T Tn normal A Cn jointUnpaid lo).elim
   · by_cases phi : A.secondPhi B=0
     · obtain ⟨j,J,e,jHi,Jn,en,cop,gd,ed,diff⟩ := A.second_exact_level B bn width
       by_cases small : j≤2
-      · exact (BetaKernel.Table.alphaSmallPower.native_small_power_excluded_joint6418 d low window geom gate plane416
-          s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi j small J e Jn en diff gd ed
-          (by rw [d.weight]; exact lo) unpaid).elim
+      · exact (BetaKernel.Table.alphaSmallPower.native_small_power_excluded d low window geom gate plane416
+          s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi j small J e Jn en diff gd ed unpaid).elim
       · obtain ⟨data⟩ := A.native_terminal_data B pn bn r p2 q2 r2 Tn phi normal width
         have rows := BetaKernel.Table.native_terminal_comparison_rows d low window geom plane416 s pn p Q r qn
           p2 q2 r2 On R T Tn normal A B data unpaid gate scope6412
-        exact (BetaKernel.Table.native_terminal_higher_excluded_6418 data pn bn qn p2 q2 r2 Tn normal
-          width low.orderCap d.primitiveFibre rows j (by omega) J e Jn en gd ed diff).elim
+        have hFit : 5513704 - (d.D.W_F : ℤ) ≤ 4 * (d.D.n0 : ℤ) + 2 * (d.D.n1 : ℤ) - 2 * (d.D.n3 : ℤ) := by
+          have capf : ∀ i, f.k i ≤ 3 := fun i => d.orders ▸ low.orderCap i
+          obtain ⟨c0, c1, _, c3⟩ := B6407GateOrdinary.same_counts d capf
+          have a := d.D.a_sum_eq_card
+          have n := d.D.hAz_card
+          have paid3 := B6407GateOrdinary.forced_a3 d capf
+          have g := gap_native d.D
+          rw [d.weight, d.orders, d.fitSet] at g
+          obtain ⟨a0, a1, _, _⟩ := d.D.a_le_n
+          rw [c0] at a0; rw [c1] at a1; rw [c3] at paid3
+          have hg := (gap z hz).1
+          push_cast at g; change 1481386 ≤ d.D.Az.card at n; rw [d.weight, c0, c1, c3]; omega
+        have hJoint : 3 * BetaKernel.Table.terminalCoordinates A B r 1 +
+              4 * BetaKernel.Table.terminalCoordinates A B r 3 ≤ 1048575 ∧
+            5513704 - BetaKernel.Table.terminalCoordinates A B r 2 ≤
+              4 * BetaKernel.Table.terminalCoordinates A B r 4 +
+              2 * BetaKernel.Table.terminalCoordinates A B r 5 -
+              2 * BetaKernel.Table.terminalCoordinates A B r 6 ∧
+            BetaKernel.Table.terminalCoordinates A B r 2 ≤ 5535838 ∧
+            5397001 ≤ BetaKernel.Table.terminalCoordinates A B r 2 ∧
+            BetaKernel.Table.flatWronskianJoint6412.PriceFailure (BetaKernel.Table.terminalCoordinates A B r) := by
+          have hwf : BetaKernel.Table.terminalCoordinates A B r 2 = (D.W_F : ℤ) := by
+            change (D.W_F : ℚ) = ((D.W_F : ℤ) : ℚ); exact (Int.cast_natCast _).symm
+          have ha : BetaKernel.Table.terminalCoordinates A B r 4 = (D.n0 : ℤ) := by
+            change (D.n0 : ℚ) = ((D.n0 : ℤ) : ℚ); exact (Int.cast_natCast _).symm
+          have hb : BetaKernel.Table.terminalCoordinates A B r 5 = (D.n1 : ℤ) := by
+            change (D.n1 : ℚ) = ((D.n1 : ℤ) : ℚ); exact (Int.cast_natCast _).symm
+          have hc : BetaKernel.Table.terminalCoordinates A B r 6 = (D.n3 : ℤ) := by
+            change (D.n3 : ℚ) = ((D.n3 : ℤ) : ℚ); exact (Int.cast_natCast _).symm
+          have he : BetaKernel.Table.terminalCoordinates A B r 7 = (B6407H16Total.nativeExceptional D : ℤ) := by
+            change (B6407H16Total.nativeExceptional D : ℚ) = ((B6407H16Total.nativeExceptional D : ℤ) : ℚ)
+            exact (Int.cast_natCast _).symm
+          have hgateQ : 3 * BetaKernel.Table.terminalCoordinates A B r 1 +
+              4 * BetaKernel.Table.terminalCoordinates A B r 3 ≤ 1048575 := by
+            have hb5 := rows.base5; have hb6 := rows.base6
+            unfold BetaKernel.Table.terminalSmall.Predicate5 at hb5
+            unfold BetaKernel.Table.terminalSmall.Predicate6 at hb6
+            have hwfQ : BetaKernel.Table.terminalCoordinates A B r 2 = (D.W_F : ℚ) := rfl
+            have haQ : BetaKernel.Table.terminalCoordinates A B r 4 = (D.n0 : ℚ) := rfl
+            have hbQ : BetaKernel.Table.terminalCoordinates A B r 5 = (D.n1 : ℚ) := rfl
+            have hgI : 3 * ((D.W_F : ℚ) - 5242874) + 4 * ((D.n0 : ℚ) + (D.n1 : ℚ)) ≤ 1048575 := by
+              have : 3 * ((D.W_F : ℤ) - 5242874) + 4 * ((D.n0 : ℤ) + (D.n1 : ℤ)) ≤ 1048575 := by omega
+              exact_mod_cast this
+            linarith only [hb5, hb6, hwfQ, haQ, hbQ, hgI]
+          refine ⟨hgateQ, ?_, ?_, ?_,
+            BetaKernel.Table.flatWronskianJoint6412.price_failure_extended hwf ha hb hc he jointUnpaid⟩
+          · rw [hwf, ha, hb, hc]; exact_mod_cast hFit
+          · rw [hwf]; exact_mod_cast (d.weight ▸ hi : D.W_F ≤ 5535838)
+          · rw [hwf]; exact_mod_cast (d.weight ▸ lo : 5397001 ≤ D.W_F)
+        exact (BetaKernel.Table.native_terminal_higher_joint_6419 data pn bn qn p2 q2 r2 Tn normal
+          width low.orderCap d.primitiveFibre rows hJoint j (by omega) J e Jn en gd ed diff).elim
     · exact BetaKernel.Table.joint_companion_direct_payment6412 hq S P Az native lo hi
         (fun z hz => ⟨(gap z hz).1, by have hg := (gap z hz).2; omega⟩) hz d den red stable low window geom gate plane416
         s pn p Q r qn p2 q2 r2 On R T Tn normal A B phi unpaid jointUnpaid

@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.H16TotalDecision6407
 import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
 import ProximityPrize.SubmissionBinaryLower.H16TotalNativeFailure6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelTableEndpoints
-import ProximityPrize.SubmissionBinaryLower.BetaKernelAll
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
@@ -26,9 +25,9 @@ local notation "I" => BinaryIRSProfile.Index
 (Empty: all nonzero-P₀ branches are discharged directly before reaching this placeholder.) -/
 def NonzeroSupportedRealization {D : KerD45Data} (_s : KerD45Syzygy D) : Prop := False
 
-/-- Native row realization in one of the corrected zero-P₀ models. -/
-def CorrectedBetaRealization : Prop :=
-  ∃ (m : BetaKernel.Model) (i : Fin 14) (x : ℕ → ℚ), x 0 = 1 ∧ BetaKernel.Satisfies m i x
+/-- Native row realization in one of the corrected zero-P₀ models.
+(Empty: all flat zero-P₀ branches are discharged directly by `BetaDirect6430`.) -/
+def CorrectedBetaRealization : Prop := False
 
 
 

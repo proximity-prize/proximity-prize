@@ -89,11 +89,11 @@ private theorem native_adaptive_band_cap6412 (data : A.TerminalData B r) (cap : 
       64*ord z (ext (A.terminalD B))+6*ord z (ext (A.terminalY B))+5*ord z (ext (planeMap B.den))+
       4*ord z (ext (nativeDeterminantValue p q r))+12*ord z (ext R)+
       10*((4*adaptiveFourthNumber (ord z (terminalFourthCleared data)) (terminalContactOrder data z):ℕ):ℤ)+
-      (33*squarePolarAllowance D z-6*orderOneCredit D z-65*alphaThreeCredit D z)) :
+      (33*squarePolarAllowance D z-6*orderOneCredit D z-81*alphaThreeCredit D z)) :
     let mass : ℤ := ((∑ z∈adaptiveSites6412 A B r,4*adaptiveFourthNumber (ord z (terminalFourthCleared data)) (terminalContactOrder data z):ℕ):ℤ)
     22*(spatialDegree (planeMap (A.secondG B)):ℚ)+40*((ratModel (ext (A.terminalV B))).denom.natDegree:ℚ)≤
       64*(spatialDegree (A.terminalD B):ℚ)+6*(spatialDegree (A.terminalY B):ℚ)+5*(B.den.natDegree:ℚ)+4*(spatialDegree (nativeDeterminantValue p q r):ℚ)+12*(spatialDegree R:ℚ)+
-      10*(mass:ℚ)-65*D.n3+27*D.n1+33*D.n0 := by
+      10*(mass:ℚ)-81*D.n3+27*D.n1+33*D.n0 := by
   let v := ext (A.terminalV B)
   let u := ext (A.terminalD B)
   let y := ext (A.terminalY B)
@@ -119,7 +119,7 @@ private theorem native_adaptive_band_cap6412 (data : A.TerminalData B r) (cap : 
   have tri := sum_three_credit D cap sites st
   have each (z : L) (_ : z∈sites) : 22*ord z g+40*max 0 (-ord z v)≤
       64*ord z u+6*ord z y+5*ord z xden+4*ord z ddet+12*ord z rV+10*((4*adaptiveFourthNumber (ord z (terminalFourthCleared data)) (terminalContactOrder data z):ℕ):ℤ)+
-      (33*squarePolarAllowance D z-6*orderOneCredit D z-65*alphaThreeCredit D z) := row z
+      (33*squarePolarAllowance D z-6*orderOneCredit D z-81*alphaThreeCredit D z) := row z
   have total := Finset.sum_le_sum each
   simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,←Nat.cast_sum,
     terminal_pole_mass v sites sv,terminal_sum_degree u sites su,terminal_sum_degree g sites sg,
@@ -132,7 +132,7 @@ private theorem native_adaptive_band_cap6412 (data : A.TerminalData B r) (cap : 
     show rV=ext R by rfl,spatialDegree_extend _ _ data.R_ne] at total
   have h : 22*spatialDegree (planeMap (A.secondG B))+40*((ratModel v).denom.natDegree:ℤ)≤
       64*spatialDegree (A.terminalD B)+6*spatialDegree (A.terminalY B)+5*(B.den.natDegree:ℤ)+4*spatialDegree (nativeDeterminantValue p q r)+12*spatialDegree R+
-      10*((∑ z∈sites,4*adaptiveFourthNumber (ord z (terminalFourthCleared data)) (terminalContactOrder data z):ℕ):ℤ)-65*(D.n3:ℤ)+27*(D.n1:ℤ)+33*(D.n0:ℤ) := by
+      10*((∑ z∈sites,4*adaptiveFourthNumber (ord z (terminalFourthCleared data)) (terminalContactOrder data z):ℕ):ℤ)-81*(D.n3:ℤ)+27*(D.n1:ℤ)+33*(D.n0:ℤ) := by
     push_cast at low
     rw [←Finset.mul_sum]
     simp only [spatialDegree_algebraMap] at total ⊢
@@ -180,7 +180,8 @@ theorem native_terminal_easy_fourth_of_adaptive6412 (data : A.TerminalData B r)
       64*ord z (ext (A.terminalD B))+6*ord z (ext (A.terminalY B))+5*ord z (ext (planeMap B.den))+
       4*ord z (ext (nativeDeterminantValue p q r))+12*ord z (ext R)+
       10*((4*adaptiveFourthNumber (ord z (terminalFourthCleared data)) (terminalContactOrder data z):ℕ):ℤ)+
-      (33*squarePolarAllowance D z-6*orderOneCredit D z-65*alphaThreeCredit D z)) :
+      (33*squarePolarAllowance D z-6*orderOneCredit D z-81*alphaThreeCredit D z))
+    (hRT : easyFourthCuts6412.RTEnvelopeFailure6419 (terminalCoordinates A B r)) :
     ∃ C₄ : EL,C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B) := by
   let v := ext (A.terminalV B)
   let w := terminalFourthCleared data
@@ -208,12 +209,12 @@ theorem native_terminal_easy_fourth_of_adaptive6412 (data : A.TerminalData B r)
   rw [denEq] at hcomb
   have hclr := native_fourth_cleared_cap data
   have budget : spatialDegree w≤mass := by
-    apply rows.easy_fourth_degree_budget box ((ratModel v).denom.natDegree:ℤ) (spatialDegree w) mass b₁ b₂
+    apply rows.easy_fourth_degree_budget_6419 box ((ratModel v).denom.natDegree:ℤ) (spatialDegree w) mass b₁ b₂
     · change 22*(spatialDegree (planeMap (A.secondG B)):ℚ)+40*(((ratModel v).denom.natDegree:ℤ):ℚ)≤
         64*(spatialDegree (A.terminalD B):ℚ)+6*(spatialDegree (A.terminalY B):ℚ)+
         5*(((terminalCoordinates A B r) 18-(terminalCoordinates A B r) 19)/2)+
         4*(spatialDegree (nativeDeterminantValue p q r):ℚ)+12*(spatialDegree R:ℚ)+
-        10*(mass:ℚ)-65*D.n3+27*D.n1+33*D.n0
+        10*(mass:ℚ)-81*D.n3+27*D.n1+33*D.n0
       dsimp only [mass,v,sites,w]
       simpa only [Int.cast_natCast] using hcomb
     · change ((D.n0+D.n1:ℕ):ℚ)=(D.n0:ℚ)+(D.n1:ℚ)
@@ -222,9 +223,9 @@ theorem native_terminal_easy_fourth_of_adaptive6412 (data : A.TerminalData B r)
         4*(((ratModel v).denom.natDegree:ℤ):ℚ)+(spatialDegree data.S:ℚ)+
         (spatialDegree (A.terminalY B):ℚ)+4*(((D.n0+D.n1:ℕ):ℤ):ℚ)
       simpa only [Int.cast_natCast] using hclr
+    · exact hRT
   exact native_adaptive_fourth6412 data p0 bn qn p2 q2 r2 Tn norm cap primitive j level e en sites budget
 
-#print axioms native_terminal_easy_fourth_of_adaptive6412
 theorem native_terminal_easy_fourth (data : A.TerminalData B r)
     (rows : TerminalComparisonRows (terminalCoordinates A B r))
     (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
@@ -239,15 +240,15 @@ theorem native_terminal_easy_fourth (data : A.TerminalData B r)
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
     (j : ℕ) (level : 4≤j) (J e : K[X]) (Jn : J≠0)
     (gn : A.secondG B=J^(2^j)) (en : B.den=e^(2^j))
-    (localRows : TerminalFourthPlaceRows data) :
+    (localRows : TerminalFourthPlaceRows data)
+    (hRT : easyFourthCuts6412.RTEnvelopeFailure6419 (terminalCoordinates A B r)) :
     ∃ C₄ : EL,C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B) := by
   apply native_terminal_easy_fourth_of_adaptive6412 data rows p0 bn qn p2 q2 r2 Tn norm width cap primitive
-    j level J e Jn gn en
+    j level J e Jn gn en _ hRT
   intro z
   have h := native_adaptive_point_rows6412 adaptive_point_arithmetic6412 data p0 bn qn p2 q2 r2 Tn norm
     width cap primitive j level J e Jn gn en localRows z
   dsimp only at h
   linarith only [h]
-#print axioms native_terminal_easy_fourth
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

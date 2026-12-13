@@ -18,9 +18,9 @@ set_option maxHeartbeats 1600000
 set_option maxRecDepth 6500
 
 theorem labels_or_failed {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (lo : 5242874≤f.WF) (hi : f.WF≤5542191)
+    (f : Model u₀ u₁ q) (lo : 5242874≤f.WF) (hi : f.WF≤5544494)
     (seed : wYZ q f.F≤1902) (ht : mixed q f.F≤106*q)
-    (kcap : ∀ i, f.k i≤3) (n3 : (three f).card≤23717)
+    (kcap : ∀ i, f.k i≤3) (n3 : (three f).card≤25000)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S, evalContact (evalZContact f.F z) (P z)=0)
@@ -56,8 +56,8 @@ theorem labels_or_failed {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
 
 theorem scalar_or_failed {u : I→K} {F₀ : ContactPoly K}
     (f : Model u (fun _=>0) 1) (lift : f.F=cLiftZ F₀)
-    (lo : 5242874≤f.WF) (hi : f.WF≤5542191) (seed : wYZ 1 f.F≤1902) (ht : mixed 1 f.F≤106*1)
-    (kcap : ∀ i, f.k i≤3) (n3 : (three f).card≤23717)
+    (lo : 5242874≤f.WF) (hi : f.WF≤5544494) (seed : wYZ 1 f.F≤1902) (ht : mixed 1 f.F≤106*1)
+    (kcap : ∀ i, f.k i≤3) (n3 : (three f).card≤25000)
     (S : Finset (K[X])) (deg : ∀ P∈S,P.natDegree≤wY)
     (onF : ∀ P∈S,evalContact F₀ P=0) (many : ∀ P∈S,A≤(fits u P).card)
     (high : (S.filter (fun P => 35000≤G_val f.WF f.k (fits u P))).card≤200000000000) :

@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativeCorrectedAfterAlphaTerminal6407
-import ProximityPrize.SubmissionBinaryLower.BetaKernel6410Models
+import ProximityPrize.SubmissionBinaryLower.BetaDirectPayers6430
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
@@ -13,12 +13,10 @@ set_option maxRecDepth 6700
 theorem native_positive_beta_coverage : CorrectedCoverageAfterAlphaTerminal := by
   intro u₀ u₁ q hq f window gates gate plane6410 S P Az native gap density z hz d low s R T normal
     wronskians den red stable clean middle unpaid unpaid6410
-  intro p0 bn p Q r qn p2 q2 r2 data diff tangent alphabet unpaidLong
-  obtain ⟨F⟩ := native_root_level_exists data
-  have pos := F.positive_of_flat diff
+  intro p0 bn p Q r qn p2 q2 r2 data _diff tangent alphabet _unpaidLong
   let G : PlaceInputs d.D p Q r := ⟨bn,qn,p2,q2,r2⟩
-  exact Or.inl (BetaKernel6410Models.native_positive_levels_payment_6410 hq f window gates gate S P Az native gap
-    d low s p0 data G F pos den red (stable z hz d) tangent alphabet unpaidLong)
+  exact Or.inl (BetaDirect6430.beta_direct_payment_6419_of_tangent_alphabet hq f window gates S P Az native gap
+    d low s p0 data G den red (stable z hz d) tangent alphabet)
 
 theorem native_jet_pricing : JetStabilizedPricing :=
   pricing_after_jet_payment (coverage_after_zero_middle (coverage_after_field_split

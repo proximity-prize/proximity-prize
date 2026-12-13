@@ -32,7 +32,7 @@ both the mixed tangent and grouped finite-alphabet pricing branches. -/
 def CorrectedCoverageAfterJetPricing : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 421270) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 423870) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<20972) →
@@ -53,16 +53,16 @@ def CorrectedCoverageAfterJetPricing : Prop :=
           (s.P0 ≠ 0 → FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             NonzeroSupportedRealization s) ∧
           (s.P0 = 0 → (d.D.gj 1=0 ∨ rationalDerivative (nativeBetaCoefficient d.D)≠0) →
-            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤49385 →
-            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤142305 →
+            6*d.D.n0+3*(d.D.n1-(nativeFiniteOneSites d.D).card)≤52109 →
+            (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤150004 →
             ¬B6412ThirdMarked.Long.AffinePassFor f den.natDegree true →
             FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             CorrectedBetaRealization)
 
 private theorem grouped_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (low : LowRepresentative d)
-    (small : B6407GroupedAlphabet.twiceCharge f≤142305) :
-    (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤142305 := by
+    (small : B6407GroupedAlphabet.twiceCharge f≤150004) :
+    (nativeFiniteOneSites d.D).card+2*(B6407H16Total.nativeExceptional d.D)+6*d.D.n3≤150004 := by
   have e : B6407H16Total.nativeExceptional d.D=(B6407LabelAlphabet.exceptions f).card := by
     unfold B6407H16Total.nativeExceptional B6407LabelAlphabet.exceptions
     apply congrArg Finset.card
@@ -96,23 +96,23 @@ theorem pricing_after_jet_payment (core : CorrectedCoverageAfterJetPricing) : Je
   by_cases zero : s.P0=0
   · rcases payment_or_ceiling f hq window S P Az native d clean s zero R T normal with paid|ceiling
     · exact paid
-    have ng := grouped_native d low grouped
+    have ng := grouped_native d low (by omega)
     have nt := native_ceiling d low ceiling
     by_cases pure : d.D.gj 1=0 ∨ rationalDerivative (nativeBetaCoefficient d.D)≠0
-    · have hi : f.WF≤5542191 := d.weight ▸ low.degreeHi
-      have n3 : (three f).card≤23717 := by
-        change B6407GateOrdinary.count f.k 3≤23717
+    · have hi : f.WF≤5544494 := d.weight ▸ low.degreeHi
+      have n3 : (three f).card≤25000 := by
+        change B6407GateOrdinary.count f.k 3≤25000
         rw [←(B6407GateOrdinary.same_counts d cap).2.2.2]
         exact low.n3Cap
-      have nF : (finiteOnes f true).card≤142305 := by
+      have nF : (finiteOnes f true).card≤150004 := by
         unfold B6407GroupedAlphabet.twiceCharge at grouped
         omega
       rcases B6412ThirdMarked.Long.payment_or_affine_failure (marks:=true) hq f window den red
           cap hi n3 nF S P Az native gap with paid | unpaidMarked
       · exact paid
-      · rcases result.2 zero pure nt ng unpaidMarked with paid | ⟨model,branch,x,hx,rows⟩
+      · rcases result.2 zero pure nt ng unpaidMarked with paid | absurd
         · exact paid
-        · exact (BetaKernel.infeasible model branch x hx rows).elim
+        · exact absurd.elim
     · have bn : d.D.gj 1≠0 := fun z => pure (Or.inl z)
       have zeroDerivative : rationalDerivative (nativeBetaCoefficient d.D)=0 :=
         Classical.not_not.mp (fun nz => pure (Or.inr nz))

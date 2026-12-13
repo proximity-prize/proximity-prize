@@ -29,8 +29,9 @@ theorem adaptiveEasyThree6412 (a h o g g1 yy zz m k P loss R th e2 wp zd yd kr p
     (hs48 : (((a + zz) + (4 * sc)) ≥ 18))
     (hs23 : ((min (g + zd) (g1 + yd)) ≤ wp))
     (hs6 : (zd ≥ 0))
-    (hblockzero : ((((((4 * (max 0 (-V))) + 0) + V) + sc) + zz) ≤ (bb + 3))) :
-    (((22 * g1) + (40 * (max 0 (-V)))) ≤ (((((((((64 * x) + (6 * zz)) + (5 * zd)) + (4 * k)) + (12 * R)) + (10 * bb)) - 65) + 0) + 0)) := by
+    (hblockzero : ((((((4 * (max 0 (-V))) + 0) + V) + sc) + zz) ≤ (bb + 3)))
+    (hcredit : 2 * ((m + 1) / 2) + 4 ≤ k) :
+    (((22 * g1) + (40 * (max 0 (-V)))) ≤ (((((((((64 * x) + (6 * zz)) + (5 * zd)) + (4 * k)) + (12 * R)) + (10 * bb)) - 81) + 0) + 0)) := by
   simp only [mul_zero, zero_mul, add_zero, zero_add, sub_zero, min_le_iff] at *
   try subst a
   try subst o

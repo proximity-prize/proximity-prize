@@ -1,0 +1,15 @@
+import ProximityPrize.SubmissionBinaryLower.HighWeight6410L5
+
+set_option Elab.async false
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
+
+namespace ProximityPrize.SubmissionBinaryLower.B6410HighWeight
+
+open B6401ContactKerD B6402LocalMoments
+
+theorem local_20188_1569 : rankKerD 20188 1569=615468694694 ∧ localMoment 20188 1569=8609222348414632 :=
+  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+
+end ProximityPrize.SubmissionBinaryLower.B6410HighWeight

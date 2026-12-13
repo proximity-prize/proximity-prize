@@ -323,8 +323,13 @@ theorem low_representative_zero_middle_simple_root_budget
   have wf : 5*wY≤n.D.W_F+1 := n.D.hWF_lo
   have room : 2097152+wY≤n.D.W_F+2 :=
     (by decide : 2097152+wY≤5*wY).trans (wf.trans (Nat.le_succ _))
-  have high := (native_representative_beta_gates n low geometry).1
-  have budget := zero_middle_high_gate n.D.W_F (n.D.n2+n.D.n3) wY 2097152 wf room high
+  have width := (native_representative_beta_gates n low geometry).2
+  have part := n.D.n_sum_eq_N
+  change n.D.n0+n.D.n1+n.D.n2+n.D.n3=2097152 at part
+  change n.D.W_F+1-5*1048575+2*(n.D.n0+n.D.n1)<433774 at width
+  have budget : 2*(n.D.W_F+1-5*wY)+2097152+(n.D.W_F+1-wY)<4*(n.D.n2+n.D.n3) := by
+    change 2*(n.D.W_F+1-5*1048575)+2097152+(n.D.W_F+1-1048575)<4*(n.D.n2+n.D.n3)
+    omega
   rw [← card] at budget
   obtain ⟨κ,rel,kill⟩ := native_operator_zero n.D mid budget
   exact zero_middle_mixed_simple_root_budget n.D mid low.orderCap κ rel kill

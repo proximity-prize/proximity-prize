@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.EasyAdaptiveContacts6412
 import ProximityPrize.SubmissionBinaryLower.BandFourthPhysical6411
+import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerTerminalLocal6419
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 
@@ -62,11 +63,12 @@ def adaptiveW6412 (k : TerminalSiteKind) (n : TerminalPointNumbers) : ℤ :=
   4*n.poleV+4*k.lowAllowance+n.terminalVOrder+n.resultantDirection+n.finalSource
 
 def AdaptivePointArithmetic6412 : Prop := ∀ (k : TerminalSiteKind) (n : TerminalPointNumbers) (block : ℤ),
-  TerminalPointRows k n → n.secondNumerator%16=0 → n.secondDenominator%16=0 →
+  TerminalPointRows k n → (k = .three → 2 * n.halfPole + 4 ≤ n.determinant) →
+  n.secondNumerator%16=0 → n.secondDenominator%16=0 →
   n.bandDenominator k → n.bandCombined k → n.bandBlock k≤block → 0≤block → block%4=0 →
   adaptiveW6412 k n≤block+3 → n.bandContact k≤block+3 →
   22*n.secondNumerator+40*n.poleV ≤ 64*n.terminalDenominator+6*n.finalSource+5*n.secondDenominator+
-    4*n.determinant+12*n.firstDirection+10*block+33*k.lowAllowance-6*k.bandOne-65*k.threeCredit
+    4*n.determinant+12*n.firstDirection+10*block+33*k.lowAllowance-6*k.bandOne-81*k.threeCredit
 
 private theorem cover_orders6412 (w t : ℤ) :
     w≤(4*adaptiveFourthNumber w t:ℕ)+3 ∧ t≤(4*adaptiveFourthNumber w t:ℕ)+3 := by
@@ -93,11 +95,11 @@ theorem native_adaptive_point_rows6412
       22*ord x (ext (planeMap (A.secondG B)))+40*max 0 (-ord x (ext (A.terminalV B)))≤
       64*ord x (ext (A.terminalD B))+6*ord x (ext (A.terminalY B))+5*ord x (ext (planeMap B.den))+
       4*ord x (ext (nativeDeterminantValue p q r))+12*ord x (ext R)+10*(block:ℤ)+
-      33*squarePolarAllowance D x-6*orderOneCredit D x-65*alphaThreeCredit D x := by
+      33*squarePolarAllowance D x-6*orderOneCredit D x-81*alphaThreeCredit D x := by
   intro x
   dsimp only
   obtain ⟨kind,atSite⟩ := exists_terminalSiteAt D cap x
-  obtain ⟨m,pr⟩ := data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
+  obtain ⟨m,pr,hcredit⟩ := data.point_rows_with_credit p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
   let n := data.pointNumbers x m
   have g16 : n.secondNumerator%16=0 := by
     have t := terminal_power_multiple j 4 level J Jn x
@@ -167,7 +169,7 @@ theorem native_adaptive_point_rows6412
   have pos : 0≤newBlock := by unfold newBlock; positivity
   have div : newBlock%4=0 := by unfold newBlock; omega
   rw [hv.2.1,one,hv.2.2]
-  exact arith kind n newBlock pr g16 d16 hn hm old pos div cw ct
+  exact arith kind n newBlock pr hcredit g16 d16 hn hm old pos div cw ct
 
 #print axioms native_adaptive_point_rows6412
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table

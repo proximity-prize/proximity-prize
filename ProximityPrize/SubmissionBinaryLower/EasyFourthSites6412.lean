@@ -16,7 +16,7 @@ set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 open ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 theorem adaptive_point_arithmetic6412 : AdaptivePointArithmetic6412 := by
-  intro k n bb pr g16 d16 den comb old pos div wz qt
+  intro k n bb pr hcredit g16 d16 den comb old pos div wz qt
   cases k
   case exterior =>
     have siteResult := @adaptiveEasyExt6412 n.leading n.middle n.firstCoefficient n.firstNumerator n.secondNumerator n.initialSource n.finalSource n.effectivePole n.determinant n.crossOrder n.shiftedLoss n.firstDirection n.wronskianOrder n.secondCoefficient n.crossPolynomial n.secondDenominator n.firstDenominator n.determinantRoot n.polarOrder n.shiftedRoot n.firstCompanion n.terminalDenominator n.terminalVOrder n.resultantDirection bb
@@ -480,6 +480,9 @@ theorem adaptive_point_arithmetic6412 : AdaptivePointArithmetic6412 := by
         have hh := wz
         clear * - hh
         first | exact hh | ((try simp only [adaptiveW6412, TerminalPointNumbers.poleV, TerminalSiteKind.isNode, TerminalSiteKind.lowAllowance, TerminalSiteKind.bandOne, TerminalSiteKind.threeCredit, TerminalPointNumbers.halfPole, TerminalPointNumbers.middlePayment, add_zero, zero_add, sub_zero, zero_mul, mul_zero] at hh ⊢) <;> first | exact hh | omega | (split_ifs at * <;> omega)))
+      (by
+        have hh := hcredit rfl
+        simpa only [TerminalPointNumbers.halfPole] using hh)
     simp only [TerminalPointNumbers.poleV, TerminalSiteKind.isNode, TerminalSiteKind.lowAllowance, TerminalSiteKind.bandOne, TerminalSiteKind.threeCredit, TerminalPointNumbers.halfPole, TerminalPointNumbers.middlePayment] at siteResult ⊢
     linarith only [siteResult]
   case one =>
