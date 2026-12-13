@@ -43,8 +43,8 @@ abbrev B24000 : ℕ := 32160
 abbrev J24000 : ℕ := 13920
 abbrev T24000 : ℕ := 4320
 abbrev q0_24000 : ℕ := 28800
-abbrev agreement24000 : ℕ := 179652
-abbrev bankDegree24000 : ℕ := 133421
+abbrev agreement24000 : ℕ := 179633
+abbrev bankDegree24000 : ℕ := 133404
 
 /-- Antitone differentiated-degree cap for the `m_p = 24000` tapered `Row 4` bank. -/
 def cap24000 (q : ℕ) : ℕ := if q < 28800 then 13920 else (1041100 - 26 * q) / 25
@@ -66,18 +66,18 @@ def SourceEligible24000 (e : SourceExponent) : Prop :=
   e.weight jetDegreeWeight ≤ 32160 ∧
   e.weight jetDerivativeWeight ≤ 13920 ∧
   e.weight topWeight ≤ 4320 ∧
-  e.weight (differentialWeight 133421) ≤ 24000 * 179652 - 1
+  e.weight (differentialWeight 133404) ≤ 24000 * 179633 - 1
 
 def sourceExponents24000 : Set SourceExponent := { e | SourceEligible24000 e }
 
 theorem sourceExponents24000_finite : sourceExponents24000.Finite := by
-  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133421)
-    ?_ (24000 * 179652 - 1)).subset (fun e he => he.2.2.2)
+  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133404)
+    ?_ (24000 * 179633 - 1)).subset (fun e he => he.2.2.2)
   intro v
   cases v with
   | none => decide
   | some j =>
-    exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133421) j).ne'
+    exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133404) j).ne'
 
 abbrev BlockIndex24000 := Fin 32161 × Fin 37920
 
@@ -512,8 +512,8 @@ theorem rank_le_of_blocks24000 {cap : ℕ → ℕ} (hc : Antitone cap) (x y : Ge
     have hb : grade ≤ 32160 := he'.1
     have hj : idx ≤ 13920 := he'.2.1
     let i : BlockIndex24000 := (⟨grade, by omega⟩, ⟨e none + (13920 - idx), by omega⟩)
-    have hw := weight_le_add_mul_totalJetDegree 133421 e
-    change e.weight (differentialWeight 133421) ≤ e none + 133421 * grade at hw
+    have hw := weight_le_add_mul_totalJetDegree 133404 e
+    change e.weight (differentialWeight 133404) ≤ e none + 133404 * grade at hw
     have hold : SourceEligible24000 e := ⟨hb, hj, he'.2.2.1, by omega⟩
     have hi : e ∈ blockExponents24000 (cap i.1.val) i := by
       refine ⟨⟨hold, hx, rfl, ?_⟩, ?_⟩
@@ -1728,8 +1728,8 @@ theorem exact_finrank24000 (A D : ℕ) (hA : 0 < A) (hD : 3 < D) (hb : D * 32160
   exact Int.ofNat.inj hz
 
 theorem finrank_source24000_6977 :
-    Module.finrank K1_13.Geom (Source24000 179652 133421) = 3385362352662267798761472 := by
-  rw [exact_finrank24000 179652 133421 (by decide) (by decide) (by decide)]
+    Module.finrank K1_13.Geom (Source24000 179633 133404) = 3385109474564548911219698 := by
+  rw [exact_finrank24000 179633 133404 (by decide) (by decide) (by decide)]
 
 end AmbientAndMoments
 

@@ -9,12 +9,12 @@ set_option maxRecDepth 25000
 /-!
 # Order-4 (`JetVariable 4`) 0-Pivot Primary Bank (`m_p = 1000`) for Operation Mog-6978
 
-Untapered `m_p = 1000` Euler bank on `Box₅(1350, 720, 180)` at `A = 179652`, `D = 133458`:
+Untapered `m_p = 1000` Euler bank on `Box₅(1350, 720, 180)` at `A = 179633`, `D = 133404`:
 - `bank4SymCount = |Box₅(1350, 720, 180)| = 505,355,661,711`
 - `dim(primarySpace1000) ≥ 35,450,368,251,058,798,862`
 - Per-node rank `≤ 132,444,875,770,063` (via 6-line closed-form split `aCut1000`, verified in 14 fast `decide +kernel` chunks!)
 - Kernel dimension `sourceRank ≥ 730,738,737,191,403,790`
-- Layer width `layerWidth4 = 179652 - 133458 + 4 = 46198`
+- Layer width `layerWidth4 = 179633 - 133404 + 4 = 46233`
 - `bank4LayerNeed = 15,817,540,525,378` (`= 31.30 * bank4SymCount ≥ 28 * bank4SymCount`)
 - Exports frozen Module Group 1 interface:
   `bank4SymCount`, `bank4LayerNeed`, `bank4_layer_sum`, `bank4_support`.
@@ -1401,9 +1401,9 @@ private theorem sym_0_720 :
     fsum (fun s => sumCum4 s 720 (min s 180 + 1)) 0 720 = 201866096150 := by decide +kernel
 
 private theorem dim_0_720 :
-    (548361731912020772592 : ℤ) ≤
+    (548313284048944772592 : ℤ) ≤
       fsum (fun s =>
-        24 * ((1000 * 179652 : ℤ) - 133458 * (s : ℤ)) * sumCum4 s 720 (min s 180 + 1) +
+        24 * ((1000 * 179633 : ℤ) - 133404 * (s : ℤ)) * sumCum4 s 720 (min s 180 + 1) +
         (24 * 720 * sumCum4 s 720 (min s 180 + 1) - sumPrefLin s 720 (-4) 0 (min s 180 + 1))) 0 720 := by
   decide +kernel
 
@@ -1443,12 +1443,12 @@ private theorem sym_plateau_eq :
 
 private theorem dim_plateau_eq :
     ∑ s ∈ Finset.Ico (720 : ℕ) 1351,
-      (24 * ((1000 * 179652 : ℤ) - 133458 * (s : ℤ)) * layerCard5 s 720 180 + layerIdx24 s 720 180) =
-      302447106113390400096 := by
+      (24 * ((1000 * 179633 : ℤ) - 133404 * (s : ℤ)) * layerCard5 s 720 180 + layerIdx24 s 720 180) =
+      302715803635155487056 := by
   have hconst : ∀ s ∈ Finset.Ico (720 : ℕ) 1351,
-      24 * ((1000 * 179652 : ℤ) - 133458 * (s : ℤ)) * layerCard5 s 720 180 + layerIdx24 s 720 180 =
-      (24 * (1000 * 179652 : ℤ) * 480966031 + 6641976120336) -
-        (24 * 133458 * 480966031) * (s : ℤ) := by
+      24 * ((1000 * 179633 : ℤ) - 133404 * (s : ℤ)) * layerCard5 s 720 180 + layerIdx24 s 720 180 =
+      (24 * (1000 * 179633 : ℤ) * 480966031 + 6641976120336) -
+        (24 * 133404 * 480966031) * (s : ℤ) := by
     intro s hs
     have hge := (Finset.mem_Ico.mp hs).1
     rw [layerCard5_plateau hge, layerCard5_eq_sumCum4]
@@ -1480,14 +1480,14 @@ private theorem sym_total_eq :
   decide
 
 private theorem dim_total_ge :
-    (24 * 35450368251058798862 : ℤ) ≤
+    (24 * 35450937682517675291 : ℤ) ≤
       ∑ s ∈ Finset.range 1351,
-        (24 * ((1000 * 179652 : ℤ) - 133458 * (s : ℤ)) * layerCard5 s 720 180 + layerIdx24 s 720 180) := by
+        (24 * ((1000 * 179633 : ℤ) - 133404 * (s : ℤ)) * layerCard5 s 720 180 + layerIdx24 s 720 180) := by
   rw [← Finset.sum_range_add_sum_Ico _ (by decide : 720 ≤ 1351), dim_plateau_eq]
   have hhead : ∑ s ∈ Finset.range 720,
-      (24 * ((1000 * 179652 : ℤ) - 133458 * (s : ℤ)) * layerCard5 s 720 180 + layerIdx24 s 720 180) =
+      (24 * ((1000 * 179633 : ℤ) - 133404 * (s : ℤ)) * layerCard5 s 720 180 + layerIdx24 s 720 180) =
       fsum (fun s =>
-        24 * ((1000 * 179652 : ℤ) - 133458 * (s : ℤ)) * sumCum4 s 720 (min s 180 + 1) +
+        24 * ((1000 * 179633 : ℤ) - 133404 * (s : ℤ)) * sumCum4 s 720 (min s 180 + 1) +
         (24 * 720 * sumCum4 s 720 (min s 180 + 1) - sumPrefLin s 720 (-4) 0 (min s 180 + 1))) 0 720 := by
     rw [fsum_zero_eq_sum_range]
     apply Finset.sum_congr rfl; intro s _
@@ -1518,13 +1518,13 @@ private theorem rk_total_le :
   rw [hsp]
   linarith [rk_c0, rk_c1, rk_c2, rk_c3, rk_c4, rk_c5]
 
-private def primaryCutoff4 : ℕ := 1000 * 179652 - 1
-private def layerWidth4 : ℕ := 46198
-private def sourceRank4 : ℕ := 730738737191403790
+private def primaryCutoff4 : ℕ := 1000 * 179633 - 1
+private def layerWidth4 : ℕ := 46233
+private def sourceRank4 : ℕ := 731308168650280219
 private def requiredOrder4 (T : ℕ) : ℕ := 1 + (primaryCutoff4 - T) / layerWidth4
 
 private theorem primary_kernel_room :
-    262144 * 132444875770063 + sourceRank4 ≤ 35450368251058798862 := by
+    262144 * 132444875770063 + sourceRank4 ≤ 35450937682517675291 := by
   decide
 
 private theorem primary_ceil_gt :
@@ -1841,14 +1841,14 @@ private theorem coeff_natDegree_linear_pow_le {W d : ℕ} {a b : Polynomial K1_1
       _ = (k + 1) * d + j * W := by ring
 
 private theorem line_degree5 (P : Row5) (S U : Polynomial K1_13.Geom) (T : ℕ)
-    (hw : TrueWeightLE5 133458 P T) (hS : S.natDegree ≤ 133458) (hU : U.natDegree ≤ 179652 + 4) (j : ℕ) :
+    (hw : TrueWeightLE5 133404 P T) (hS : S.natDegree ≤ 133404) (hU : U.natDegree ≤ 179633 + 4) (j : ℕ) :
     ((line5 P S U).coeff j).natDegree ≤ T + layerWidth4 * j := by
   classical
   rw [line5, MvPolynomial.eval₂_eq, Polynomial.finsetSum_coeff]
   refine (Polynomial.natDegree_sum_le _ _).trans (Finset.sup_le fun m hm => ?_)
   have hprod : ∀ (s : Finset (Fin 5)) (j : ℕ),
       ((∏ i ∈ s, (Polynomial.C (K1_13.jet S i) + Polynomial.C (K1_13.jet U i) * Polynomial.X) ^ m i).coeff j).natDegree ≤
-        (∑ i ∈ s, m i * (133458 - i.val)) + j * layerWidth4 := by
+        (∑ i ∈ s, m i * (133404 - i.val)) + j * layerWidth4 := by
     intro s
     induction s using Finset.induction_on with
     | empty =>
@@ -1856,10 +1856,10 @@ private theorem line_degree5 (P : Row5) (S U : Polynomial K1_13.Geom) (T : ℕ)
     | insert a s ha ih =>
       intro j
       rw [Finset.prod_insert ha, Finset.sum_insert ha]
-      have hSa : (K1_13.jet S a).natDegree ≤ 133458 - a.val :=
+      have hSa : (K1_13.jet S a).natDegree ≤ 133404 - a.val :=
         (Polynomial.natDegree_hasseDeriv_le S a.val).trans (Nat.sub_le_sub_right hS a.val)
-      have hUa : (K1_13.jet U a).natDegree ≤ (133458 - a.val) + layerWidth4 := by
-        have h1 : (K1_13.jet U a).natDegree ≤ (179652 + 4) - a.val :=
+      have hUa : (K1_13.jet U a).natDegree ≤ (133404 - a.val) + layerWidth4 := by
+        have h1 : (K1_13.jet U a).natDegree ≤ (179633 + 4) - a.val :=
           (Polynomial.natDegree_hasseDeriv_le U a.val).trans (Nat.sub_le_sub_right hU a.val)
         have ha4 : a.val < 5 := a.isLt
         dsimp only [layerWidth4]
@@ -1880,7 +1880,7 @@ private theorem line_degree5 (P : Row5) (S U : Polynomial K1_13.Geom) (T : ℕ)
   rw [hprod_eq, h2]
   refine Polynomial.natDegree_mul_le.trans ?_
   have hw' := hw m hm
-  have hsum_eq : ∑ i : Fin 5, m i * (133458 - i.val) = m.sum (fun i a => (133458 - i.val) * a) := by
+  have hsum_eq : ∑ i : Fin 5, m i * (133404 - i.val) = m.sum (fun i a => (133404 - i.val) * a) := by
     rw [Finsupp.sum_fintype _ _ (fun _ => by simp)]
     apply Finset.sum_congr rfl
     intro i _; ring
@@ -1894,8 +1894,8 @@ private def Contact4 (w : K1.I → K1.K) (P : Row5) : Prop :=
     (Polynomial.X - Polynomial.C (K1_13.embed (K1.node i))) ^ 1000 ∣ K1_13.atJet P S
 
 private theorem order_of_contact4 (w : K1.I → K1.K) (P : Row5) {T : ℕ} (hT : T ≤ primaryCutoff4)
-    (hw : TrueWeightLE5 133458 P T) (hc : Contact4 w P) {S : Polynomial K1_13.Geom}
-    (hS : S.natDegree ≤ 133458) {H : Finset K1.I} (hH : 179652 ≤ H.card)
+    (hw : TrueWeightLE5 133404 P T) (hc : Contact4 w P) {S : Polynomial K1_13.Geom}
+    (hS : S.natDegree ≤ 133404) {H : Finset K1.I} (hH : 179633 ≤ H.card)
     (hits : ∀ i ∈ H, S.eval (K1_13.embed (K1.node i)) = K1_13.embed (w i)) :
     K1_13.OrderAt P S (requiredOrder4 T) := by
   obtain ⟨A, hAH, hA⟩ := Finset.exists_subset_card_eq hH
@@ -1904,7 +1904,7 @@ private theorem order_of_contact4 (w : K1.I → K1.K) (P : Row5) {T : ℕ} (hT :
   intro V hV j hj
   let L := locator x A
   let U := L * V
-  have hU : U.natDegree ≤ 179652 + 4 :=
+  have hU : U.natDegree ≤ 179633 + 4 :=
     Polynomial.natDegree_mul_le.trans
       (by rw [locator_natDegree, hA]; exact Nat.add_le_add_left hV _)
   let Q := line5 P S U
@@ -1937,11 +1937,11 @@ private theorem order_of_contact4 (w : K1.I → K1.K) (P : Row5) {T : ℕ} (hT :
 /-! ### Part 3: Cutoff Vanishing (`T ≤ 133453999 ⇒ P = 0` when `Γ.Nonempty`) -/
 
 private def jetWeight4 (m : JetExp5) : ℕ :=
-  m.sum (fun i a => (133458 - i.val) * a)
+  m.sum (fun i a => (133404 - i.val) * a)
 
 private theorem shiftJet_preserves_weight5 (P : Row5) (S : Polynomial K1_13.Geom) (T J : ℕ)
-    (hw : TrueWeightLE5 133458 P T) (hJ : K1_13.indexDegree P ≤ J) (hS : S.natDegree ≤ 133458) :
-    TrueWeightLE5 133458 (K1_13.shiftJet P S) T ∧ K1_13.indexDegree (K1_13.shiftJet P S) ≤ J := by
+    (hw : TrueWeightLE5 133404 P T) (hJ : K1_13.indexDegree P ≤ J) (hS : S.natDegree ≤ 133404) :
+    TrueWeightLE5 133404 (K1_13.shiftJet P S) T ∧ K1_13.indexDegree (K1_13.shiftJet P S) ≤ J := by
   classical
   let Ok (t j : ℕ) (Q : Row5) : Prop :=
     ∀ m ∈ Q.support, (Q.coeff m).natDegree + jetWeight4 m ≤ t ∧ m.sum (fun i a => i.val * a) ≤ j
@@ -2032,7 +2032,7 @@ private theorem shiftJet_preserves_weight5 (P : Row5) (S : Polynomial K1_13.Geom
     | succ k ih =>
       rw [pow_succ, Nat.succ_mul, Nat.succ_mul]
       exact hOk_mul ih hA
-  have hOk_var (i : Fin 5) : Ok (133458 - i.val) i.val (MvPolynomial.X i + MvPolynomial.C (K1_13.jet S i)) := by
+  have hOk_var (i : Fin 5) : Ok (133404 - i.val) i.val (MvPolynomial.X i + MvPolynomial.C (K1_13.jet S i)) := by
     apply hOk_add
     · intro m hm
       rw [MvPolynomial.support_X, Finset.mem_singleton] at hm
@@ -2048,7 +2048,7 @@ private theorem shiftJet_preserves_weight5 (P : Row5) (S : Polynomial K1_13.Geom
     rw [K1_13.shiftJet, MvPolynomial.eval₂_eq]
     refine hOk_sum P.support _ fun m hm => ?_
     have hprod : ∀ s : Finset (Fin 5),
-        Ok (∑ i ∈ s, m i * (133458 - i.val)) (∑ i ∈ s, m i * i.val)
+        Ok (∑ i ∈ s, m i * (133404 - i.val)) (∑ i ∈ s, m i * i.val)
           (∏ i ∈ s, (MvPolynomial.X i + MvPolynomial.C (K1_13.jet S i)) ^ m i) := by
       intro s
       induction s using Finset.induction_on with
@@ -2071,7 +2071,7 @@ private theorem shiftJet_preserves_weight5 (P : Row5) (S : Polynomial K1_13.Geom
       Finset.prod_subset (Finset.subset_univ m.support) fun i _ hi => by
         simp [Finsupp.notMem_support_iff.mp hi]
     rw [hprod_eq]
-    have hwt_m : ∑ i : Fin 5, m i * (133458 - i.val) = m.sum (fun i a => (133458 - i.val) * a) := by
+    have hwt_m : ∑ i : Fin 5, m i * (133404 - i.val) = m.sum (fun i a => (133404 - i.val) * a) := by
       rw [Finsupp.sum_fintype _ _ (fun _ => by simp)]
       exact Finset.sum_congr rfl fun i _ => by ring
     have hidx_m : ∑ i : Fin 5, m i * i.val = m.sum (fun i a => i.val * a) := by
@@ -2118,8 +2118,8 @@ private theorem shiftJet_eq_zero_iff (P : Row5) (S : Polynomial K1_13.Geom) :
   · intro h; subst h; simp [K1_13.shiftJet]
 
 private theorem eq_zero_of_high_order5 (P : Row5) (S : Polynomial K1_13.Geom) {T : ℕ}
-    (hT : T ≤ 133453999) (hw : TrueWeightLE5 133458 P T) (hJ : K1_13.indexDegree P ≤ 720)
-    (hS : S.natDegree ≤ 133458) (hord : K1_13.OrderAt P S 1001) : P = 0 := by
+    (hT : T ≤ 133453999) (hw : TrueWeightLE5 133404 P T) (hJ : K1_13.indexDegree P ≤ 720)
+    (hS : S.natDegree ≤ 133404) (hord : K1_13.OrderAt P S 1001) : P = 0 := by
   rw [← shiftJet_eq_zero_iff P S]
   obtain ⟨hw', hJ'⟩ := shiftJet_preserves_weight5 P S T 720 hw hJ hS
   rw [← MvPolynomial.support_eq_empty, Finset.eq_empty_iff_forall_notMem]
@@ -2127,26 +2127,26 @@ private theorem eq_zero_of_high_order5 (P : Row5) (S : Polynomial K1_13.Geom) {T
   have hdeg : 1001 ≤ m.degree := hord m hm
   have hwt := hw' m hm
   have hidx : m.sum (fun i a => i.val * a) ≤ 720 := (Finset.le_sup hm).trans hJ'
-  have hrel : m.sum (fun i a => (133458 - i.val) * a) + m.sum (fun i a => i.val * a) =
-      133458 * m.degree := by
+  have hrel : m.sum (fun i a => (133404 - i.val) * a) + m.sum (fun i a => i.val * a) =
+      133404 * m.degree := by
     rw [Finsupp.degree_apply, Finsupp.sum_fintype _ _ (fun _ => by simp),
         Finsupp.sum_fintype _ _ (fun _ => by simp), ← Finset.sum_add_distrib, Finset.mul_sum]
-    have hsup : ∑ i ∈ m.support, 133458 * m i = ∑ i : Fin 5, 133458 * m i :=
+    have hsup : ∑ i ∈ m.support, 133404 * m i = ∑ i : Fin 5, 133404 * m i :=
       Finset.sum_subset (Finset.subset_univ m.support) fun i _ hi => by
         simp [Finsupp.notMem_support_iff.mp hi]
     rw [hsup]
     apply Finset.sum_congr rfl
     intro i _
-    have hi : i.val ≤ 133458 := by have := i.isLt; omega
+    have hi : i.val ≤ 133404 := by have := i.isLt; omega
     calc
-      (133458 - i.val) * m i + i.val * m i = ((133458 - i.val) + i.val) * m i := (Nat.add_mul _ _ _).symm
-      _ = 133458 * m i := by rw [Nat.sub_add_cancel hi]
+      (133404 - i.val) * m i + i.val * m i = ((133404 - i.val) + i.val) * m i := (Nat.add_mul _ _ _).symm
+      _ = 133404 * m i := by rw [Nat.sub_add_cancel hi]
   omega
 
 /-! ### Part 4: `BankRow4`, `symbol_families4`, and `independent_fraction5` -/
 
 private def BankRow4 (w : K1.I → K1.K) (T : ℕ) (P : Row5) : Prop :=
-  (∀ m ∈ P.support, m ∈ Box5Support 1350 720 180) ∧ TrueWeightLE5 133458 P T ∧ Contact4 w P
+  (∀ m ∈ P.support, m ∈ Box5Support 1350 720 180) ∧ TrueWeightLE5 133404 P T ∧ Contact4 w P
 
 private theorem bankRow4_iff {w : K1.I → K1.K} {T : ℕ} {P : Row5} :
     BankRow4 w T P ↔
@@ -2298,7 +2298,7 @@ private theorem zero_cutoff_kernel4 (w : K1.I → K1.K) (x : K1_13.Geom) :
   intro P hP
   change symbolAt5 x P.val = 0 at hP
   obtain ⟨Q, hQ⟩ := divide_specialization5 P.val x hP
-  have hp : TrueWeightLE5 133458 P.val 0 := P.property.2.1
+  have hp : TrueWeightLE5 133404 P.val 0 := P.property.2.1
   apply Subtype.ext
   change P.val = 0
   rw [← hQ]
@@ -2363,10 +2363,10 @@ private theorem kernel_finrank4 (w : K1.I → K1.K) (x : K1_13.Geom)
   exact (LinearEquiv.ofBijective L hL).finrank_eq.symm
 
 private abbrev primarySpace1000 : Submodule K1_13.Geom SourcePoly5 :=
-  eulerSpace5 1000 179652 133458 1350 720 180
+  eulerSpace5 1000 179633 133404 1350 720 180
 
 private instance instFinitePrimarySpace1000 : Module.Finite K1_13.Geom primarySpace1000 :=
-  eulerSpace5_finite 1000 179652 133458 1350 720 180 (by decide)
+  eulerSpace5_finite 1000 179633 133404 1350 720 180 (by decide)
 
 private def primaryRow1000 (w : K1.I → K1.K) (i : K1.I) :
     primarySpace1000 →ₗ[K1_13.Geom] Local5 :=
@@ -2375,14 +2375,14 @@ private def primaryRow1000 (w : K1.I → K1.K) (i : K1.I) :
 private theorem primary_finrank_ge (w : K1.I → K1.K) :
     sourceRank4 ≤ Module.finrank K1_13.Geom (bankSub4 w primaryCutoff4) := by
   classical
-  have hdim : 35450368251058798862 ≤ Module.finrank K1_13.Geom primarySpace1000 := by
-    have h1 := finrank_eulerSpace5_ge 1000 179652 133458 1350 720 180 (by decide)
+  have hdim : 35450937682517675291 ≤ Module.finrank K1_13.Geom primarySpace1000 := by
+    have h1 := finrank_eulerSpace5_ge 1000 179633 133404 1350 720 180 (by decide)
     have h2 := dim_total_ge.trans h1
     dsimp only [primarySpace1000]
     omega
   have hrk (i : K1.I) : Module.finrank K1_13.Geom (LinearMap.range (primaryRow1000 w i)) ≤
       132444875770063 := by
-    have h1 := euler_node_rank_le_5 1000 179652 133458 1350 720 180 (by decide) aCut1000
+    have h1 := euler_node_rank_le_5 1000 179633 133404 1350 720 180 (by decide) aCut1000
       (K1_13.embed (K1.node i)) (K1_13.embed (w i))
     have h2 : 24 * (Module.finrank K1_13.Geom (LinearMap.range (primaryRow1000 w i)) : ℤ) ≤
         24 * 132444875770063 := h1.trans rk_total_le
@@ -2429,10 +2429,10 @@ private theorem primary_finrank_ge (w : K1.I → K1.K) :
     have hcf (m : JetExp5) (k : ℕ) :
         Q.val.val.coeff (m.optionElim k) = (P.coeff m).coeff k :=
       (MvPolynomial.optionEquivRight_coeff_coeff Q.val.val m k).symm
-    have hbox : (∀ m ∈ P.support, m ∈ Box5Support 1350 720 180) ∧ TrueWeightLE5 133458 P primaryCutoff4 := by
+    have hbox : (∀ m ∈ P.support, m ∈ Box5Support 1350 720 180) ∧ TrueWeightLE5 133404 P primaryCutoff4 := by
       have hall (m : JetExp5) (hm : m ∈ P.support) :
           m ∈ Box5Support 1350 720 180 ∧
-          (P.coeff m).natDegree + m.sum (fun i a => (133458 - i.val) * a) ≤ primaryCutoff4 := by
+          (P.coeff m).natDegree + m.sum (fun i a => (133404 - i.val) * a) ≤ primaryCutoff4 := by
         have hne : P.coeff m ≠ 0 := MvPolynomial.mem_support_iff.mp hm
         let d := (P.coeff m).natDegree
         have hdc : (P.coeff m).coeff d ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hne
@@ -2445,9 +2445,9 @@ private theorem primary_finrank_ge (w : K1.I → K1.K) :
         have hidx_eq : m.sum (fun i a => i.val * a) = u.weight (jetDerivativeWeight (d := 4)) := by
           rw [source_jetDerivative5]; simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
         have h4_eq : m 4 = u (some 4) := by simp [u]
-        have hwt_eq : u.weight (differentialWeight (d := 4) 133458) =
-            d + m.sum (fun i a => (133458 - i.val) * a) := by
-          have hdw : differentialWeight (d := 4) 133458 = fun v => v.elim 1 (fun i => 133458 - i.val) := by
+        have hwt_eq : u.weight (differentialWeight (d := 4) 133404) =
+            d + m.sum (fun i a => (133404 - i.val) * a) := by
+          have hdw : differentialWeight (d := 4) 133404 = fun v => v.elim 1 (fun i => 133404 - i.val) := by
             ext v; cases v <;> simp [differentialWeight]
           rw [hdw]
           simp only [Finsupp.weight_eq_sum, Fintype.sum_option, Option.elim_none, Option.elim_some,
@@ -2457,7 +2457,7 @@ private theorem primary_finrank_ge (w : K1.I → K1.K) :
           simp only [hnone, hsome]
           rw [Finsupp.sum_fintype _ _ (fun _ => by simp)]
           congr 1; apply Finset.sum_congr rfl; intro i _; ring
-        have hlt : u.weight (differentialWeight (d := 4) 133458) < 1000 * 179652 := helig.2
+        have hlt : u.weight (differentialWeight (d := 4) 133404) < 1000 * 179633 := helig.2
         refine ⟨⟨hdeg_eq ▸ helig.1.1, hidx_eq ▸ helig.1.2.1, h4_eq ▸ helig.1.2.2⟩, ?_⟩
         dsimp only [primaryCutoff4]; omega
       exact ⟨fun m hm => (hall m hm).1, fun m hm => (hall m hm).2⟩

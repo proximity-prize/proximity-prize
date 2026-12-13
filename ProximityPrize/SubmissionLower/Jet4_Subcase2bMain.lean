@@ -39,7 +39,7 @@ theorem jet4_descent_bound_2350
     (E : Low6969Fat.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
       K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873) :
-    Γ.card ≤ 274798000000000000 := by
+    Γ.card ≤ 274791000000000000 := by
   classical
   obtain ⟨Γ_anc, T1, Γ₁, T2, Γ₂, V, hAnc_card, hcov,
     hT1_irred, hT1_pw, hT1_pers, hT1_ub,

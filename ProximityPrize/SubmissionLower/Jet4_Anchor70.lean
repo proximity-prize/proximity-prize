@@ -6,9 +6,9 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 25000
 
 /-!
-# Order-4 (`JetVariable 4`) 0-Pivot Anchor for Operation Mog-6978 (`h ≤ 2387`)
+# Order-4 (`JetVariable 4`) 0-Pivot Anchor for Operation Mog-6978 (`h ≤ 2333`)
 
-Untapered `m_anc = 70` Euler anchor on `Box₅(93, 47, 10)` at `A = 179652`, `D = 133458`:
+Untapered `m_anc = 70` Euler anchor on `Box₅(93, 47, 10)` at `A = 179633`, `D = 133404`:
 - `dim(anchorSpace70) ≥ 4,946,253,713,811`
 - Per-node rank `≤ 18,840,929`, so `262144 * 18,840,929 = 4,939,036,491,776 < 4,946,253,713,811`
   (slack `= +7,217,222,035`, zero pivots, zero taper).
@@ -34,7 +34,7 @@ private def aCut70 (s : ℕ) : ℕ := aCut70List.getD s 0
 
 private def anchorDimCheck24 : ℤ :=
   fsum (fun s =>
-    24 * ((70 * 179652 : ℤ) - 133458 * (s : ℤ)) * flayerCard5 s 47 10 + flayerIdx24 s 47 10) 0 94
+    24 * ((70 * 179633 : ℤ) - 133404 * (s : ℤ)) * flayerCard5 s 47 10 + flayerIdx24 s 47 10) 0 94
 
 private def anchorRankCheck24 : ℤ :=
   fsum (fun s => frowSum24 70 47 10 (min s 47) s (aCut70 s)) 0 94
@@ -58,23 +58,23 @@ open NodeRank
 open scoped BigOperators
 
 private abbrev anchorSpace70 : Submodule K1_13.Geom SourcePoly5 :=
-  eulerSpace5 70 179652 133458 93 47 10
+  eulerSpace5 70 179633 133404 93 47 10
 
 private instance instFiniteAnchorSpace70 : Module.Finite K1_13.Geom anchorSpace70 :=
-  eulerSpace5_finite 70 179652 133458 93 47 10 (by decide)
+  eulerSpace5_finite 70 179633 133404 93 47 10 (by decide)
 
 private theorem finrank_anchorSpace70_ge :
     4946253713811 ≤ Module.finrank K1_13.Geom anchorSpace70 := by
-  have h1 := finrank_eulerSpace5_ge 70 179652 133458 93 47 10 (by decide)
+  have h1 := finrank_eulerSpace5_ge 70 179633 133404 93 47 10 (by decide)
   have heq : anchorDimCheck24 =
       ∑ s ∈ Finset.range 94,
-        (24 * ((70 * 179652 : ℤ) - 133458 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) := by
+        (24 * ((70 * 179633 : ℤ) - 133404 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) := by
     unfold anchorDimCheck24
     rw [fsum_zero_eq_sum_range]
     simp only [flayerCard5_eq, flayerIdx24_eq]
   have h2 : (24 * 4946253713811 : ℤ) ≤
       ∑ s ∈ Finset.range 94,
-        (24 * ((70 * 179652 : ℤ) - 133458 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) :=
+        (24 * ((70 * 179633 : ℤ) - 133404 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) :=
     heq ▸ anchorDimCheck24_ge
   have h3 : (24 * 4946253713811 : ℤ) ≤ 24 * (Module.finrank K1_13.Geom anchorSpace70 : ℤ) :=
     h2.trans h1
@@ -86,7 +86,7 @@ private def anchorRow70 (w : K1.I → K1.K) (i : K1.I) :
 
 private theorem anchorRow70_rank (w : K1.I → K1.K) (i : K1.I) :
     Module.finrank K1_13.Geom (LinearMap.range (anchorRow70 w i)) ≤ 18840929 := by
-  have h1 := euler_node_rank_le_5 70 179652 133458 93 47 10 (by decide) aCut70
+  have h1 := euler_node_rank_le_5 70 179633 133404 93 47 10 (by decide) aCut70
     (K1_13.embed (K1.node i)) (K1_13.embed (w i))
   have heq : anchorRankCheck24 =
       ∑ s ∈ Finset.range 94, rowSum24 70 47 10 (min s 47) s (aCut70 s) := by
@@ -114,7 +114,7 @@ private theorem coeff_flatten5 (P : Row5) (m : Fin 5 →₀ ℕ) (i : ℕ) :
       (P.coeff m).coeff i := by
   rw [← MvPolynomial.optionEquivRight_coeff_coeff, AlgEquiv.apply_symm_apply]
 
-/-- Exact `m_anc = 70` (`B_f = 93, J_f = 47, T₄ = 10`) anchor existence for `h ≤ 2387`. -/
+/-- Exact `m_anc = 70` (`B_f = 93, J_f = 47, T₄ = 10`) anchor existence for `h ≤ 2333`. -/
 theorem anchor70_exists {w Γ s} (hm : Messages6978 w Γ s) :
     ∃ P : Row5, P ≠ 0 ∧ P.totalDegree ≤ 93 ∧ K1_13.indexDegree P ≤ 47 ∧
       P.degreeOf 4 ≤ 10 ∧ ∀ γ ∈ Γ, K1_13.atJet P (K1_13.extend (s γ)) = 0 := by
@@ -164,21 +164,21 @@ theorem anchor70_exists {w Γ s} (hm : Messages6978 w Γ s) :
   intro γ hγ
   rw [atJet_unflatten5]
   obtain ⟨T, hTcard, hThits⟩ := hm.hits γ hγ
-  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133458 :=
+  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133404 :=
     Polynomial.natDegree_map_le.trans (hm.degree γ hγ)
-  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 70 * 179652 := by
+  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 70 * 179633 := by
     have h1 := natDegree_differentialSpecialization_le Q.val (K1_13.extend (s γ)) hSdeg
-    have h2 : differentialWeightedDegree 133458 Q.val ≤ 70 * 179652 - 1 := by
+    have h2 : differentialWeightedDegree 133404 Q.val ≤ 70 * 179633 - 1 := by
       rw [differentialWeightedDegree, MvPolynomial.weightedTotalDegree, Finset.sup_le_iff]
       intro u hu
-      have hlt : u.weight (differentialWeight (d := 4) 133458) < 70 * 179652 := (Q.property hu).2
+      have hlt : u.weight (differentialWeight (d := 4) 133404) < 70 * 179633 := (Q.property hu).2
       omega
     exact (h1.trans h2).trans_lt (by decide)
   have heval (i : K1.I) (hi : i ∈ T) :
       (K1_13.extend (s γ)).eval (K1_13.embed (K1.node i)) = K1_13.embed (w i) := by
     rw [K1_13.extend, Polynomial.eval_map, Polynomial.eval₂_hom, hThits i hi]
   exact eq_zero_of_natDegree_lt_mul_of_pow_X_sub_C_dvd_at_injOn
-    (fun i => K1_13.embed (K1.node i)) T 70 179652
+    (fun i => K1_13.embed (K1.node i)) T 70 179633
     ((RingHom.injective K1_13.embed).comp K1.node.injective).injOn hTcard
     (fun i hi => X_sub_C_pow_dvd_differentialSpecialization_of_contact
       Q.val (K1_13.extend (s γ)) (K1_13.embed (K1.node i)) (K1_13.embed (w i))

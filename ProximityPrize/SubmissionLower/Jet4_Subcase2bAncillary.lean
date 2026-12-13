@@ -1192,7 +1192,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     ∃ (Γ_anc : Finset K) (T1 : List GenJets) (Γ₁ : GenJets → Finset K)
       (T2 : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K)
       (V : ℕ → Submodule GenericField GenJets),
-      Γ_anc.card ≤ 1238000000000000 ∧
+      Γ_anc.card ≤ 1231000000000000 ∧
       Γ ⊆ Γ_anc ∪ T1.toFinset.biUnion Γ₁ ∪ T2.biUnion Γ₂ ∧
       (∀ F ∈ T1, Irreducible F) ∧
       T1.Pairwise (fun F₁ F₂ => ¬ Associated F₁ F₂) ∧
@@ -2185,14 +2185,14 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   let Γ_anc : Finset K :=
     Γ_lead ∪ Γ_g2 ∪ Γ_bad_pr0 ∪ Γ_bad_k200 ∪ Γ_bad_p30 ∪ Γ_bad_p60t1 ∪ Γ_bad_p60t0 ∪
     Γ_anc66 ∪ Γ_R1 ∪ Γ_R2 ∪ Γ_bad_r3 ∪ Γ_one
-  -- Linear combination bound on `G230` + `P8k30` Finsets (`≤ 92.021 T`):
+  -- Linear combination bound on `G230` + `P8k30` Finsets (`≤ 81.978 T`):
   have hG230_P30_bound :
       26000000000 * (∑ G ∈ G230_p, linWeight 1 7 0 (shape G)) +
       158000000000 * (∑ G ∈ G230_np, linWeight 1 7 0 (shape G)) +
       121000000000 * (∑ G ∈ P60_G230, linWeight 1 7 0 (shape G)) +
       290000000000 * (∑ G ∈ G230_p_30, linWeight 1 7 0 (shape G)) +
       155000000000 * (∑ G ∈ P30_G230_np, linWeight 1 7 0 (shape G)) +
-      290000000000 * (∑ G ∈ P30_nonG230, linWeight 1 7 0 (shape G)) ≤ 92021000000000 := by
+      290000000000 * (∑ G ∈ P30_nonG230, linWeight 1 7 0 (shape G)) ≤ 81978000000000 := by
     let wF : Row 4 → ℕ := fun G => linWeight 1 7 0 (shape G)
     let G_all : Finset (Row 4) := G230_t1.toFinset
     let G_30 : Finset (Row 4) := G_all.filter fun G => IsKeptFactor B_8K30 (toGen G)
@@ -2235,16 +2235,26 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
       ext x; simp [G230_p_30, G_all]
     have hEq_np30 : P30_G230_np = G_all.filter (fun G => IsKeptFactor B_8K30 (toGen G) ∧ isPers24BShape2b (shape G).b (shape G).j (shape G).t = false) := by
       ext x; simp [P30_G230_np, G_all]
+    have hp60_le : ∑ G ∈ P60_G230, wF G ≤ 146 := by
+      let l60 := G230_t1.filter fun F => decide (IsKeptFactor B_8K60 (toGen F) ∧ ¬ IsKeptFactor B_8K30 (toGen F))
+      have hnd : l60.Nodup := hnd230.filter _
+      change ∑ G ∈ l60.toFinset, wF G ≤ 146
+      rw [sum_toFinset_eq_list_map_sum_of_nodup hnd]
+      exact kept_p8k60_prod_w17_le B_8K60 rfl rfl rfl rfl l60
+        (fun F hF => (h230_sp F (List.mem_of_mem_filter (List.mem_of_mem_filter hF))).2.1)
+        ((h230_pw.filter _).filter _)
+        (fun F hF => (of_decide_eq_true (List.mem_filter.mp hF).2).1)
+    have hmul146 := Nat.mul_le_mul_left 121000000000 hp60_le
     have hpt :
         26000000000 * (∑ G ∈ G230_p, wF G) + 158000000000 * (∑ G ∈ G230_np, wF G) +
-        121000000000 * (∑ G ∈ P60_G230, wF G) + 290000000000 * (∑ G ∈ G230_p_30, wF G) +
+        290000000000 * (∑ G ∈ G230_p_30, wF G) +
         155000000000 * (∑ G ∈ P30_G230_np, wF G) ≤
-        290000000000 * (∑ G ∈ G_30, wF G) + 279000000000 * (∑ G ∈ G_all, wF G) := by
-      rw [hEq_p, hEq_np, hEq_p60, hEq_p30, hEq_np30,
-        Finset.sum_filter, Finset.sum_filter, Finset.sum_filter, Finset.sum_filter, Finset.sum_filter,
-        Finset.sum_filter, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
+        290000000000 * (∑ G ∈ G_30, wF G) + 158000000000 * (∑ G ∈ G_all, wF G) := by
+      rw [hEq_p, hEq_np, hEq_p30, hEq_np30,
+        Finset.sum_filter, Finset.sum_filter, Finset.sum_filter, Finset.sum_filter,
+        Finset.sum_filter, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
         Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
-        ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+        ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       refine Finset.sum_le_sum fun G _ => ?_
       by_cases h30 : IsKeptFactor B_8K30 (toGen G) <;>
         cases hp : isPers24BShape2b (shape G).b (shape G).j (shape G).t <;>
@@ -2252,13 +2262,13 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         simp only [h30, h60, not_true_eq_false, not_false_eq_true, and_self, and_false, false_and,
           Bool.false_eq_true, Bool.true_eq_false, ↓reduceIte, mul_zero, add_zero, zero_add] <;> omega
     have hmul97 := Nat.mul_le_mul_left 290000000000 hG30_P30_le
-    have hmul229 := Nat.mul_le_mul_left 279000000000 hGall_le
-    have hnum : 290000000000 * 97 + 279000000000 * 229 = 92021000000000 := by norm_num
+    have hmul229 := Nat.mul_le_mul_left 158000000000 hGall_le
+    have hnum : 290000000000 * 97 + 158000000000 * 229 + 121000000000 * 146 = 81978000000000 := by norm_num
     change 26000000000 * (∑ G ∈ G230_p, wF G) + 158000000000 * (∑ G ∈ G230_np, wF G) +
       121000000000 * (∑ G ∈ P60_G230, wF G) + 290000000000 * (∑ G ∈ G230_p_30, wF G) +
-      155000000000 * (∑ G ∈ P30_G230_np, wF G) + 290000000000 * (∑ G ∈ P30_nonG230, wF G) ≤ 92021000000000
+      155000000000 * (∑ G ∈ P30_G230_np, wF G) + 290000000000 * (∑ G ∈ P30_nonG230, wF G) ≤ 81978000000000
     omega
-  have hAnc_card : Γ_anc.card ≤ 1238000000000000 := by
+  have hAnc_card : Γ_anc.card ≤ 1231000000000000 := by
     have hu1 : Γ_anc.card ≤ Γ_lead.card + Γ_g2.card + Γ_bad_pr0.card + Γ_bad_k200.card +
         Γ_bad_p30.card + Γ_bad_p60t1.card + Γ_bad_p60t0.card + Γ_anc66.card +
         Γ_R1.card + Γ_R2.card + Γ_bad_r3.card + Γ_one.card := by

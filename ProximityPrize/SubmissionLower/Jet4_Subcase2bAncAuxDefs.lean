@@ -496,7 +496,7 @@ def row2ElimCost (B J : ℕ) : ℕ :=
   let tot := 1 + 267339 * (B2 - 1)
   let top := min tot (267339 * (max J 1 - 1) + 133671)
   let mb := B2 * top + J * (tot - top)
-  cdivNat (82492 * mb + 46231 * (B2 * B2)) 46231
+  cdivNat (82511 * mb + 46229 * (B2 * B2)) 46229
 
 def row3R3Cost (b j : ℕ) : ℕ :=
   let pb := max b (j + 1)

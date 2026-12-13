@@ -1273,7 +1273,7 @@ theorem continued_bound_tw {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
   let h1 := chart (taylorLength + 1) p
   let h4 := chart (taylorLength + 4) p
   have hdegΓ : ∀ γ ∈ Γ, (s γ).natDegree < taylorLength := fun γ hγ =>
-    (hm.degree γ hγ).trans_lt (by decide : 133458 < taylorLength)
+    (hm.degree γ hγ).trans_lt (by decide : 133404 < taylorLength)
   have hinjPt : Set.InjOn (markPoint s) (Γ : Set K) :=
     P0_9_6_3.markPoint_inj hm.distinct hdegΓ
   have hmemDeg : (toGeneric (membershipTest f)).totalDegree ≤ h1.b := by

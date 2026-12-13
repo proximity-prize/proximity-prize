@@ -6,7 +6,7 @@ set_option maxHeartbeats 400000
 set_option maxRecDepth 25000
 
 /-!
-Primary rank at agreement 179652 and degree 133421.
+Primary rank at agreement 179633 and degree 133404.
 The wrapper preserves the explicit-basis module's legacy names.
 -/
 
@@ -26,12 +26,12 @@ open P0_9_2 (weight_eq_sum map_independent_family pointContact)
 open Koala6978.Jet4.Row4Bank24000
 open scoped BigOperators
 
-abbrev agreement6976 : ℕ := 179652
-abbrev bankDegree6976_2350 : ℕ := 133421
+abbrev agreement6976 : ℕ := 179633
+abbrev bankDegree6976_2350 : ℕ := 133404
 abbrev cutoff24000_6976 : ℕ := 24000 * agreement6976 - 1
 abbrev layerWidth24000_6976 : ℕ := agreement6976 - bankDegree6976_2350 + 3
 abbrev maxOrder24000_6976 : ℕ := 93283
-abbrev sourceRank24000_6976 : ℕ := 32603288590424100319232
+abbrev sourceRank24000_6976 : ℕ := 32350410492705212777458
 abbrev layerNeed24000_6976 : ℕ := 699449443392357312
 
 def BankRow24000_6976 (w : I → K) (T : ℕ) (P : Row 4) : Prop :=

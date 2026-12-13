@@ -100,7 +100,7 @@ theorem bkk_4cut_bvp_5D_gen_sub_dim2 {w : K1.I → K1.K} {Γ : Finset K1.K} {s :
                (useBvp = true ∧ ∃ gC : Row 4,
                  toGeneric gC ∈ C4 ∧ toGeneric (separant gC) ∉ C4 ∧
                  (∀ m ∈ (toAlg5 (toGenericField5 (flowRow4To5 gC))).support, Allowed3 c2 m) ∧
-                 (∀ x y : K1.K, ∀ m ∈ (bvpPoly 133422 gC 133437 x y).support, Allowed3 c4b m) ∧
+                 (∀ x y : K1.K, ∀ m ∈ (bvpPoly 133405 gC 133437 x y).support, Allowed3 c4b m) ∧
                  (∀ m ∈ (oldEmbedding (toGeneric (separant gC))).support, Allowed3 c_sep m) ∧
                  (∀ γ ∈ Γ_W W, C4 ≤ markIdeal (extend (s γ)) → atJet gC (extend (s γ)) = 0) ∧
                  (hasSep = false → ∀ γ ∈ Γ_W W, C4 ≤ markIdeal (extend (s γ)) → atJet (separant gC) (extend (s γ)) ≠ 0)) ∨
@@ -488,17 +488,17 @@ theorem bkk_4cut_bvp_5D_gen_sub_dim2 {w : K1.I → K1.K} {Γ : Finset K1.K} {s :
               change ((Int.toNat ⌊md_b⌋ : ℕ) : ℚ) ≤ md_b
               rw [show ((Int.toNat ⌊md_b⌋ : ℕ) : ℚ) = ((Int.toNat ⌊md_b⌋ : ℤ) : ℚ) by norm_cast, h1]
               exact Int.floor_le md_b
-            let persistent : Finset I := Finset.univ.filter fun i => bvpPoly 133422 gC 133437 (K1.node i) (w i) ∈ C5
+            let persistent : Finset I := Finset.univ.filter fun i => bvpPoly 133405 gC 133437 (K1.node i) (w i) ∈ C5
             have hnc : K1_13_5.NodeCapacity w Δ s d_nat := by
               refine ⟨persistent, fun i hi γ hγ => ?_, fun i hi => ?_⟩
-              · have hmem : bvpPoly 133422 gC 133437 (K1.node i) (w i) ∈ C5 := (Finset.mem_filter.mp hi).2
+              · have hmem : bvpPoly 133405 gC 133437 (K1.node i) (w i) ∈ C5 := (Finset.mem_filter.mp hi).2
                 have hγf := Finset.mem_filter.mp hγ
                 have hγr := Finset.mem_filter.mp hγf.1
                 have hγ4 := Finset.mem_filter.mp hγr.1
-                have h0 : evalAlg5 (extend (s γ)) (bvpPoly 133422 gC 133437 (K1.node i) (w i)) = 0 := hγf.2 hmem
+                have h0 : evalAlg5 (extend (s γ)) (bvpPoly 133405 gC 133437 (K1.node i) (w i)) = 0 := hγf.2 hmem
                 exact (evalAlg5_bvpPoly_iff ((hm.degree γ (hΓW_sub W.1 (Finset.mem_filter.mp W.2).1 hγ4.1)).trans_lt (by norm_num [Koala6978.Jet4.Descent.bankDegree6977]))
                   (hgC_on γ hγ4.1 hγ4.2) hγr.2 (K1.node i) (w i)).mp h0
-              · have hnot : bvpPoly 133422 gC 133437 (K1.node i) (w i) ∉ C5 := fun hm' =>
+              · have hnot : bvpPoly 133405 gC 133437 (K1.node i) (w i) ∉ C5 := fun hm' =>
                   hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i, hm'⟩)
                 let U := (Δ.filter fun γ => (s γ).eval (K1.node i) = w i).image fun γ => jetPoint5Alg (extend (s γ))
                 have hUcard : U.card = (Δ.filter fun γ => (s γ).eval (K1.node i) = w i).card :=
@@ -506,7 +506,7 @@ theorem bkk_4cut_bvp_5D_gen_sub_dim2 {w : K1.I → K1.K} {Γ : Finset K1.K} {s :
                     (fun γ hγ => hΓW_sub W.1 (Finset.mem_filter.mp W.2).1 (Finset.mem_filter.mp (Finset.mem_filter.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1).1).1))
                 have hpb := point_bound6_cut_5d (caps := ![c0, c1, c2, c3, c4b]) (hcoords_of c4b) hC5min.isPrime hC5dim U
                   (fun z hz => by obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz; exact (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).2)
-                  (bvpPoly 133422 gC 133437 (K1.node i) (w i)) (hbvp_all _ _) hnot
+                  (bvpPoly 133405 gC 133437 (K1.node i) (w i)) (hbvp_all _ _) hnot
                   (fun z hz => by
                     obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
                     have hγf := Finset.mem_filter.mp hγ
@@ -875,7 +875,7 @@ theorem bkk_4cut_bvp_5D_gen_sub {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K
                (useBvp = true ∧ ∃ gC : Row 4,
                  toGeneric gC ∈ C4 ∧ toGeneric (separant gC) ∉ C4 ∧
                  (∀ m ∈ (toAlg5 (toGenericField5 (flowRow4To5 gC))).support, Allowed3 c2 m) ∧
-                 (∀ x y : K1.K, ∀ m ∈ (bvpPoly 133422 gC 133437 x y).support, Allowed3 c4b m) ∧
+                 (∀ x y : K1.K, ∀ m ∈ (bvpPoly 133405 gC 133437 x y).support, Allowed3 c4b m) ∧
                  (∀ m ∈ (oldEmbedding (toGeneric (separant gC))).support, Allowed3 c_sep m) ∧
                  (∀ γ ∈ Γ_W W, C4 ≤ markIdeal (extend (s γ)) → atJet gC (extend (s γ)) = 0) ∧
                  (hasSep = false → ∀ γ ∈ Γ_W W, C4 ≤ markIdeal (extend (s γ)) → atJet (separant gC) (extend (s γ)) ≠ 0)) ∨
@@ -949,7 +949,7 @@ theorem bkk_4cut_bvp_5D_gen {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K →
                (useBvp = true ∧ ∃ gC : Row 4,
                  toGeneric gC ∈ C4 ∧ toGeneric (separant gC) ∉ C4 ∧
                  (∀ m ∈ (toAlg5 (toGenericField5 (flowRow4To5 gC))).support, Allowed3 c2 m) ∧
-                 (∀ x y : K1.K, ∀ m ∈ (bvpPoly 133422 gC 133437 x y).support, Allowed3 c4b m) ∧
+                 (∀ x y : K1.K, ∀ m ∈ (bvpPoly 133405 gC 133437 x y).support, Allowed3 c4b m) ∧
                  (∀ m ∈ (oldEmbedding (toGeneric (separant gC))).support, Allowed3 c_sep m) ∧
                  (∀ γ ∈ Γ, C4 ≤ markIdeal (extend (s γ)) → atJet gC (extend (s γ)) = 0) ∧
                  (hasSep = false → ∀ γ ∈ Γ, C4 ≤ markIdeal (extend (s γ)) → atJet (separant gC) (extend (s γ)) ≠ 0)) ∨

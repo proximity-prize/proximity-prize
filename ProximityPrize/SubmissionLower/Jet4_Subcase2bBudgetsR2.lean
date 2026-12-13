@@ -1775,14 +1775,14 @@ private theorem treeR2_zeroAnc_c196_ok :
   decide +kernel
 
 private def treeR2_zeroAnc_c197 : RungNoAncTree :=
-  (.splitB 143 (.splitJ 88 (.leaf 1 1 4 72) (.leaf 1 1 3 78)) (.splitT 3 (.splitB 161 (.leaf 1 1 4 74) (.leaf 1 1 4 75)) (.splitB 161 (.leaf 1 1 4 74) (.leaf 1 1 4 75))))
+  (.splitB 143 (.splitJ 88 (.splitB 126 (.leaf 1 1 4 72) (.leaf 1 1 4 72)) (.splitB 126 (.leaf 1 1 3 78) (.leaf 1 1 3 78))) (.splitT 3 (.splitB 161 (.splitB 152 (.leaf 1 1 4 74) (.leaf 1 1 4 74)) (.splitB 170 (.leaf 1 1 4 75) (.leaf 1 1 4 75))) (.splitB 161 (.splitB 152 (.leaf 1 1 4 74) (.leaf 1 1 4 74)) (.splitB 170 (.leaf 1 1 4 75) (.leaf 1 1 4 75)))))
 
 private theorem treeR2_zeroAnc_c197_ok :
     checkRungZeroAncTree 766 219000000000 1 30 (32160, 13920, 0) 23 false 109 178 84 93 1 5 treeR2_zeroAnc_c197 = true := by
   decide +kernel
 
 private def treeR2_zeroAnc_c198 : RungNoAncTree :=
-  (.splitB 143 (.splitJ 88 (.leaf 1 1 4 72) (.leaf 1 1 3 78)) (.splitB 161 (.leaf 1 1 4 74) (.leaf 1 1 4 75)))
+  (.splitB 143 (.splitJ 88 (.splitB 126 (.leaf 1 1 4 72) (.leaf 1 1 4 72)) (.splitB 126 (.leaf 1 1 3 78) (.leaf 1 1 3 78))) (.splitB 161 (.splitB 152 (.leaf 1 1 4 74) (.leaf 1 1 4 74)) (.splitB 170 (.leaf 1 1 4 75) (.leaf 1 1 4 75))))
 
 private theorem treeR2_zeroAnc_c198_ok :
     checkRungZeroAncTree 766 219000000000 1 30 (32160, 13920, 0) 23 false 109 178 84 93 6 9 treeR2_zeroAnc_c198 = true := by

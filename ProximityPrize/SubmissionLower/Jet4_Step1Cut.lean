@@ -20,7 +20,7 @@ Module Group 4, File 1 (`Koala6978.Jet4.Descent`).
 Provides:
 1. `anchor70_exists_xdeg`: `m_anc = 70` anchor in `Row5` with explicit `x`-degree cap
    `(P.coeff m).natDegree ≤ 12575640` (reusing `Jet4_NodeRank`, zero Group 1 edits).
-2. `PR714_78` bank wrapper from unmodified `ExpandedWidePrimary6970.primary_family 179652 133458`,
+2. `PR714_78` bank wrapper from unmodified `ExpandedWidePrimary6970.primary_family 179633 133404`,
    yielding `exists_pr714_cut41` (`OrderAt ≥ 41`, `Box₄(4024, 1679, 500)`, `deg_x ≤ 538955999`)
    and `exists_bank4_cut32` (`bank4ContactSpace Γ s 32 ≠ ⊥`).
 3. Algebraic-closure bridges (`GeoJets5Alg`, `GeoJets4Alg`), unconditional non-divisibility
@@ -51,7 +51,7 @@ private def aCut70' (s : ℕ) : ℕ := aCut70List'.getD s 0
 
 private def anchorDimCheck24' : ℤ :=
   fsum (fun s =>
-    24 * ((70 * 179652 : ℤ) - 133458 * (s : ℤ)) * flayerCard5 s 47 10 + flayerIdx24 s 47 10) 0 94
+    24 * ((70 * 179633 : ℤ) - 133404 * (s : ℤ)) * flayerCard5 s 47 10 + flayerIdx24 s 47 10) 0 94
 
 private def anchorRankCheck24' : ℤ :=
   fsum (fun s => frowSum24 70 47 10 (min s 47) s (aCut70' s)) 0 94
@@ -77,23 +77,23 @@ open Koala6978.Jet4 Koala6978.Jet4.NodeRank
 open scoped BigOperators
 
 private abbrev anchorSpace70' : Submodule K1_13.Geom SourcePoly5 :=
-  eulerSpace5 70 179652 133458 93 47 10
+  eulerSpace5 70 179633 133404 93 47 10
 
 private instance instFiniteAnchorSpace70' : Module.Finite K1_13.Geom anchorSpace70' :=
-  eulerSpace5_finite 70 179652 133458 93 47 10 (by decide)
+  eulerSpace5_finite 70 179633 133404 93 47 10 (by decide)
 
 private theorem finrank_anchorSpace70'_ge :
     4946253713811 ≤ Module.finrank K1_13.Geom anchorSpace70' := by
-  have h1 := finrank_eulerSpace5_ge 70 179652 133458 93 47 10 (by decide)
+  have h1 := finrank_eulerSpace5_ge 70 179633 133404 93 47 10 (by decide)
   have heq : anchorDimCheck24' =
       ∑ s ∈ Finset.range 94,
-        (24 * ((70 * 179652 : ℤ) - 133458 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) := by
+        (24 * ((70 * 179633 : ℤ) - 133404 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) := by
     unfold anchorDimCheck24'
     rw [fsum_zero_eq_sum_range]
     simp only [flayerCard5_eq, flayerIdx24_eq]
   have h2 : (24 * 4946253713811 : ℤ) ≤
       ∑ s ∈ Finset.range 94,
-        (24 * ((70 * 179652 : ℤ) - 133458 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) :=
+        (24 * ((70 * 179633 : ℤ) - 133404 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) :=
     heq ▸ anchorDimCheck24'_ge
   have h3 : (24 * 4946253713811 : ℤ) ≤ 24 * (Module.finrank K1_13.Geom anchorSpace70' : ℤ) :=
     h2.trans h1
@@ -105,7 +105,7 @@ private def anchorRow70' (w : K1.I → K1.K) (i : K1.I) :
 
 private theorem anchorRow70'_rank (w : K1.I → K1.K) (i : K1.I) :
     Module.finrank K1_13.Geom (LinearMap.range (anchorRow70' w i)) ≤ 18840929 := by
-  have h1 := euler_node_rank_le_5 70 179652 133458 93 47 10 (by decide) aCut70'
+  have h1 := euler_node_rank_le_5 70 179633 133404 93 47 10 (by decide) aCut70'
     (K1_13.embed (K1.node i)) (K1_13.embed (w i))
   have heq : anchorRankCheck24' =
       ∑ s ∈ Finset.range 94, rowSum24 70 47 10 (min s 47) s (aCut70' s) := by
@@ -162,7 +162,7 @@ theorem anchor70_exists_xdeg {w Γ s} (hm : Messages6978 w Γ s) :
       rw [hcf]
       exact hdc
     have helig : BoxEligible5 93 47 10 u := (Q.property hu).1
-    have hwt : u.weight (differentialWeight (d := 4) 133458) < 70 * 179652 := (Q.property hu).2
+    have hwt : u.weight (differentialWeight (d := 4) 133404) < 70 * 179633 := (Q.property hu).2
     have hdeg_eq : m.sum (fun _ a => a) = u.weight (jetDegreeWeight (d := 4)) := by
       rw [source_jetDegree5]
       simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
@@ -170,15 +170,15 @@ theorem anchor70_exists_xdeg {w Γ s} (hm : Messages6978 w Γ s) :
       rw [source_jetDerivative5]
       simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
     have h4_eq : m 4 = u (some 4) := by simp [u]
-    have hd_le : d ≤ u.weight (differentialWeight (d := 4) 133458) := by
+    have hd_le : d ≤ u.weight (differentialWeight (d := 4) 133404) := by
       have hnone : u none = d := by simp [u]
-      have hsingle : u none * differentialWeight (d := 4) 133458 none ≤
-          u.weight (differentialWeight (d := 4) 133458) := by
+      have hsingle : u none * differentialWeight (d := 4) 133404 none ≤
+          u.weight (differentialWeight (d := 4) 133404) := by
         rw [Finsupp.weight_apply, Finsupp.sum_fintype]
-        · exact Finset.single_le_sum (f := fun x => u x * differentialWeight (d := 4) 133458 x)
+        · exact Finset.single_le_sum (f := fun x => u x * differentialWeight (d := 4) 133404 x)
             (fun _ _ => Nat.zero_le _) (Finset.mem_univ none)
         · intro x; simp
-      have hdw : differentialWeight (d := 4) 133458 none = 1 := rfl
+      have hdw : differentialWeight (d := 4) 133404 none = 1 := rfl
       rw [hnone, hdw, mul_one] at hsingle
       exact hsingle
     refine ⟨hdeg_eq ▸ helig.1, hidx_eq ▸ helig.2.1, h4_eq ▸ helig.2.2, ?_⟩
@@ -198,21 +198,21 @@ theorem anchor70_exists_xdeg {w Γ s} (hm : Messages6978 w Γ s) :
   intro γ hγ
   rw [atJet_unflatten5]
   obtain ⟨T, hTcard, hThits⟩ := hm.hits γ hγ
-  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133458 :=
+  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133404 :=
     Polynomial.natDegree_map_le.trans (hm.degree γ hγ)
-  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 70 * 179652 := by
+  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 70 * 179633 := by
     have h1 := natDegree_differentialSpecialization_le Q.val (K1_13.extend (s γ)) hSdeg
-    have h2 : differentialWeightedDegree 133458 Q.val ≤ 70 * 179652 - 1 := by
+    have h2 : differentialWeightedDegree 133404 Q.val ≤ 70 * 179633 - 1 := by
       rw [differentialWeightedDegree, MvPolynomial.weightedTotalDegree, Finset.sup_le_iff]
       intro u hu
-      have hlt : u.weight (differentialWeight (d := 4) 133458) < 70 * 179652 := (Q.property hu).2
+      have hlt : u.weight (differentialWeight (d := 4) 133404) < 70 * 179633 := (Q.property hu).2
       omega
     exact (h1.trans h2).trans_lt (by decide)
   have heval (i : K1.I) (hi : i ∈ T) :
       (K1_13.extend (s γ)).eval (K1_13.embed (K1.node i)) = K1_13.embed (w i) := by
     rw [K1_13.extend, Polynomial.eval_map, Polynomial.eval₂_hom, hThits i hi]
   exact eq_zero_of_natDegree_lt_mul_of_pow_X_sub_C_dvd_at_injOn
-    (fun i => K1_13.embed (K1.node i)) T 70 179652
+    (fun i => K1_13.embed (K1.node i)) T 70 179633
     ((RingHom.injective K1_13.embed).comp K1.node.injective).injOn hTcard
     (fun i hi => X_sub_C_pow_dvd_differentialSpecialization_of_contact
       Q.val (K1_13.extend (s γ)) (K1_13.embed (K1.node i)) (K1_13.embed (w i))
@@ -262,19 +262,19 @@ theorem pr714_primary_rank_78 (w : I → K) : PR714PrimaryRank78 w :=
   ExpandedWidePrimary6970.primary_family agreement6978 bankDegree6978
     (by decide) (by decide) (by decide) w le_rfl
 
-theorem pr714_sourceRank_ge : 802968942976777742 ≤ pr714SourceRank78 := by
+theorem pr714_sourceRank_ge : 833424116371451738 ≤ pr714SourceRank78 := by
   have hr : (∑ i : ExpandedTaper6970.BlockIndex, ExpandedTaper6970.debit i) ≤ 358677469259814 :=
     ExpandedTaper6970.rank_budget_of_certificates
       ExpandedPlateauSum6970.certified_plateau ExpandedTaper6970.exact_remainder_le
   let R := ExpandedWidePrimary6970.rankCharge
   have hR : R ≤ 358677469259814 := by simpa only [R, ExpandedWidePrimary6970.rankCharge_eq] using hr
-  change 802968942976777742 ≤
-    (3000 * 179652 * 427286700047 + 528262870825850 - 133458 * 1015009542543574) - 262144 * R
+  change 833424116371451738 ≤
+    (3000 * 179633 * 427286700047 + 528262870825850 - 133404 * 1015009542543574) - 262144 * R
   omega
 
 theorem pr714_ceil_gt : pr714Width78 * (pr714LayerNeed78 - 1) < pr714SourceRank78 := by
   have h := pr714_sourceRank_ge
-  change 46197 * (17381408813923 - 1) < pr714SourceRank78
+  change 46232 * (17381408813923 - 1) < pr714SourceRank78
   omega
 
 private def Bounded78 (Q : Polynomial (Polynomial Geom)) (b : ℕ) : Prop :=
@@ -765,20 +765,20 @@ theorem exists_pr714_cut41 {w Γ s} (hm : Messages6978 w Γ s) :
     have hc := hu.fintype_card_le_finrank
     rw [Fintype.card_fin, hfr] at hc
     exact hc
-  -- Threshold: T ≤ 537108119 gives PR714RequiredOrder78 T ≥ 41
-  have hex : ∃ T ∈ Finset.range (pr714Cutoff78 + 1), T ≤ 537108119 ∧ 0 < r T := by
+  -- Threshold: T ≤ 537049719 gives PR714RequiredOrder78 T ≥ 41
+  have hex : ∃ T ∈ Finset.range (pr714Cutoff78 + 1), T ≤ 537049719 ∧ 0 < r T := by
     by_contra hnone
     push Not at hnone
     have hsplit : ∑ T ∈ Finset.range (pr714Cutoff78 + 1), r T ≤
-        ∑ T ∈ Finset.Ico 537108120 (pr714Cutoff78 + 1), pr714SymCount := by
+        ∑ T ∈ Finset.Ico 537049720 (pr714Cutoff78 + 1), pr714SymCount := by
       have hsub : (Finset.range (pr714Cutoff78 + 1)).filter (fun T => 0 < r T) ⊆
-          Finset.Ico 537108120 (pr714Cutoff78 + 1) := by
+          Finset.Ico 537049720 (pr714Cutoff78 + 1) := by
         intro T hT
         rw [Finset.mem_filter] at hT
         rw [Finset.mem_Ico]
         have hlt := Finset.mem_range.mp hT.1
         have hnot := hnone T hT.1
-        have hgt : 537108119 < T := by
+        have hgt : 537049719 < T := by
           by_contra hle; exact Nat.not_lt_of_ge (hnot (Nat.le_of_not_lt hle)) hT.2
         exact ⟨by omega, hlt⟩
       calc
@@ -792,11 +792,11 @@ theorem exists_pr714_cut41 {w Γ s} (hm : Messages6978 w Γ s) :
         _ ≤ ∑ T ∈ (Finset.range (pr714Cutoff78 + 1)).filter (fun T => 0 < r T), pr714SymCount :=
               Finset.sum_le_sum fun T hT =>
                 hr_le T (Nat.le_of_lt_succ (Finset.mem_range.mp (Finset.mem_filter.mp hT).1))
-        _ ≤ ∑ T ∈ Finset.Ico 537108120 (pr714Cutoff78 + 1), pr714SymCount :=
+        _ ≤ ∑ T ∈ Finset.Ico 537049720 (pr714Cutoff78 + 1), pr714SymCount :=
               Finset.sum_le_sum_of_subset hsub
     simp only [Finset.sum_const, Nat.card_Ico, smul_eq_mul] at hsplit
     have hlow := pr714_sourceRank_ge
-    have hlt : (pr714Cutoff78 + 1 - 537108120) * pr714SymCount < 802968942976777742 := by decide
+    have hlt : (pr714Cutoff78 + 1 - 537049720) * pr714SymCount < 833424116371451738 := by decide
     omega
   obtain ⟨T, hTrange, hTsmall, hrpos⟩ := hex
   have hTle : T ≤ pr714Cutoff78 := Nat.le_of_lt_succ (Finset.mem_range.mp hTrange)

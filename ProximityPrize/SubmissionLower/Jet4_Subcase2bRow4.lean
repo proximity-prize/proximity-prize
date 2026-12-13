@@ -2803,23 +2803,23 @@ theorem row4_8000_basis_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polyn
         (hmem i).2.2.2⟩⟩
   exact ⟨d, rg, hsum, fun r => (hle r).trans_eq jetColumns8000_card, hrest⟩
 
-/-- Convert `GenBankRow77` (`D = 133421`) to `K1_13.TrueWeightLE` (`D = 133671`, `+250 * b`). -/
+/-- Convert `GenBankRow77` (`D = 133404`) to `K1_13.TrueWeightLE` (`D = 133671`, `+267 * b`). -/
 theorem trueWeight_of_genBankRow {w : I → K} {m : ℕ} {box : Shape} {cols : Finset JetExp} {T : ℕ}
     {P : Row 4} (h : GenBankRow77 w m box cols T P) :
-    K1_13.TrueWeightLE P (T + 250 * box.b) := by
+    K1_13.TrueWeightLE P (T + 267 * box.b) := by
   intro e he
   have hw := h.2.1 e he
   have htot : e.sum (fun _ a => a) ≤ box.b := (MvPolynomial.le_totalDegree he).trans h.1.1
   have hdiff : e.sum (fun i a => (133671 - i.val) * a) ≤
-      e.sum (fun i a => (bankDegree6977 - i.val) * a) + 250 * e.sum (fun _ a => a) := by
+      e.sum (fun i a => (bankDegree6977 - i.val) * a) + 267 * e.sum (fun _ a => a) := by
     rw [Finsupp.sum_fintype _ _ (fun _ => by simp), Finsupp.sum_fintype _ _ (fun _ => by simp),
       Finsupp.sum_fintype _ _ (fun _ => by simp), Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_le_sum fun i _ => ?_
     have hi : i.val < 4 := i.isLt
-    change (133671 - i.val) * e i ≤ (133421 - i.val) * e i + 250 * e i
+    change (133671 - i.val) * e i ≤ (133404 - i.val) * e i + 267 * e i
     rw [← Nat.add_mul]
     exact Nat.mul_le_mul_right _ (by omega)
-  have hmul : 250 * e.sum (fun _ a => a) ≤ 250 * box.b := Nat.mul_le_mul_left 250 htot
+  have hmul : 267 * e.sum (fun _ a => a) ≤ 267 * box.b := Nat.mul_le_mul_left 267 htot
   omega
 
 /-- `hasseDeriv α` preserves `K1_13.TrueWeightLE _ B`! -/
@@ -2869,20 +2869,20 @@ theorem exists_pr43_row {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
   have hQ0 : Q ≠ 0 := fun h0 => by
     have hne := hli.ne_zero i0
     exact hne (by simp only [Q] at h0; rw [h0, map_zero])
-  have hT_le : pr714Cutoff77 - (r - 1) * pr714Width77 ≤ 538956000 := by
+  have hT_le : pr714Cutoff77 - (r - 1) * pr714Width77 ≤ 538899000 := by
     have hr1 : 43 ≤ r := (Finset.mem_Icc.mp hr43).1
     have hm1 : 42 * pr714Width77 ≤ (r - 1) * pr714Width77 := Nat.mul_le_mul_right _ (by omega)
-    have hnum : pr714Cutoff77 - 42 * pr714Width77 ≤ 538956000 := by
+    have hnum : pr714Cutoff77 - 42 * pr714Width77 ≤ 538899000 := by
       norm_num [pr714Cutoff77, pr714Width77, agreement6977, bankDegree6977]
     exact (Nat.sub_le_sub_left hm1 _).trans hnum
   have htw : K1_13.TrueWeightLE Q 540000000 := by
     have h1 := trueWeight_of_genBankRow (hbr i0)
     intro e he
     have h2 := h1 e he
-    have hnum : 538956000 + 250 * ExpandedPrimary6970.primaryBox.b ≤ 540000000 := by
+    have hnum : 538899000 + 267 * ExpandedPrimary6970.primaryBox.b ≤ 540000000 := by
       norm_num [ExpandedPrimary6970.primaryBox]
     dsimp only [Q] at *; omega
-  refine ⟨Q, hQ0, (hbr i0).1, fun e he => ((Nat.le_add_right _ _).trans ((hbr i0).2.1 e he)).trans hT_le,
+  refine ⟨Q, hQ0, (hbr i0).1, fun e he => ((Nat.le_add_right _ _).trans ((hbr i0).2.1 e he)).trans (hT_le.trans (by decide : (538899000 : ℕ) ≤ 538956000)),
     htw, fun γ hγ => ?_⟩
   have h43 : 43 ≤ r := (Finset.mem_Icc.mp hr43).1
   intro m hm
