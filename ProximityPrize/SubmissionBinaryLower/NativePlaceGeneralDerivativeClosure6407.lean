@@ -25,8 +25,8 @@ private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   rw [z,natDegree_zero] at h
   omega)
 
-private theorem differentiated_degree_contradiction (t l a φ d k ε r b : ℤ)
-    (strict : 3*t+4*l<1048576) (finite : 1048576+φ≤b+d+4*l)
+private theorem differentiated_degree_contradiction (t l a φ d k ε r b v : ℤ)
+    (strict : 3*t+4*l<1048576+v) (finite : 1048576+v+φ≤b+d+4*l)
     (acap : a≤t) (φcap : φ≤t) (dcap : d≤t+φ) (kcap : k+ε+5≤2*t) (ε0 : 0≤ε)
     (degree : b≤φ+t-4 ∨ b≤2*φ+2*ε-2)
     (polar : b≤k ∨ (b≤2*a+4*r ∧ 2*r+d≤k-1)) : False := by
@@ -101,8 +101,8 @@ theorem native_differentiated_branch_excluded {D : KerD45Data} (S : KerD45Syzygy
     (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (R T : E) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
-    (gate : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576)
+    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
+    (gate : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+(D.n3:ℤ))
     (ds : nativeDifferentiatedProduct D q≠0) : False := by
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
@@ -119,7 +119,7 @@ theorem native_differentiated_branch_excluded {D : KerD45Data} (S : KerD45Syzygy
   have kN : k≠0 := native_determinant_nonzero S p q r p2 q2 r2
   have uN : U≠0 := native_shifted_quotient_nonzero S p0 q r q2 r2
   have EN : E₀≠0 := mul_ne_zero (nz _ qn) uN
-  have Efinite : 1048576+φ≤spatialDegree E₀+d+4*l :=
+  have Efinite : 1048576+(D.n3:ℤ)+φ≤spatialDegree E₀+d+4*l :=
     native_differentiated_pole_degree S p0 bn p q r qn p2 q2 r2 R T norm ds cap width
   have dcap : d≤t+φ := native_differentiated_degree_upper bn q q2 ds
   have A := D.natDegree_gj_le 2
@@ -173,7 +173,7 @@ theorem native_differentiated_branch_excluded {D : KerD45Data} (S : KerD45Syzygy
         refine ⟨?_,native_differentiated_polar_cap S p q r p2 q2 r2 R T norm ds Rn⟩
         exact h
   exact differentiated_degree_contradiction t l a φ d (spatialDegree k) ε (spatialDegree R)
-    (spatialDegree E₀) gate Efinite acap phicap dcap kcap (le_max_left _ _) Emax polar
+    (spatialDegree E₀) (D.n3:ℤ) gate Efinite acap phicap dcap kcap (le_max_left _ _) Emax polar
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

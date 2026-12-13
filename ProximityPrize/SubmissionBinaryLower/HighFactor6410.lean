@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Binary6407Hybrid12
 import ProximityPrize.SubmissionBinaryLower.B6407CapSound
 
 /-! Agreement-specialized ArkLib and P64 pricing for 64.10, and the high-height
-resultant ticket. Re-exports the `A = 1480023` ArkLib/P64 pricing machinery from
+resultant ticket. Re-exports the `A = 1479542` ArkLib/P64 pricing machinery from
 `Binary6407Hybrid12` and `B6407CapSound`. -/
 
 set_option Elab.async false
@@ -39,8 +39,8 @@ set_option maxRecDepth 3000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private abbrev m : ℕ := 2700
-private abbrev s : ℕ := 1944
+private abbrev m : ℕ := 6000
+private abbrev s : ℕ := 4220
 private abbrev W : ℕ := 2*m*A-1
 private abbrev minWF : ℕ := 5*wY-1
 private abbrev maxWF : ℕ := 5872020
@@ -74,20 +74,20 @@ private def surplus (q H : ℕ) : ℤ :=
   sourceSize wY W s q (H+delay q) - sourceSize wY (W-minWF) (s-1) q (delay q)
     - (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
 
-private theorem scalar {q H : ℕ} (hq : q=1 ∨ q=2) (hH : 110*q+1≤H) : 0<surplus q H := by
-  have start : 0<surplus q (110*q+1) := by
+private theorem scalar {q H : ℕ} (hq : q=1 ∨ q=2) (hH : 111*q+1≤H) : 0<surplus q H := by
+  have start : 0<surplus q (111*q+1) := by
     rcases hq with rfl | rfl <;> decide +kernel
   let slope : ℤ := (varsKerDExact wY W s:ℤ)-(N:ℤ)*rankKerD m s
   have slope_nonneg : 0≤slope := by decide +kernel
-  have step : surplus q H = surplus q (110*q+1)+slope*((H:ℤ)-(110*q+1:ℕ)) := by
+  have step : surplus q H = surplus q (111*q+1)+slope*((H:ℤ)-(111*q+1:ℕ)) := by
     unfold surplus slope sourceSize localSize
     push_cast
     ring
   rw [step]
-  have h : (0:ℤ)≤(H:ℤ)-(110*q+1:ℕ) := sub_nonneg.mpr (by exact_mod_cast hH)
+  have h : (0:ℤ)≤(H:ℤ)-(111*q+1:ℕ) := sub_nonneg.mpr (by exact_mod_cast hH)
   exact add_pos_of_pos_of_nonneg start (mul_nonneg slope_nonneg h)
 
-private theorem interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2) (high : 110*q+1≤H)
+private theorem interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2) (high : 111*q+1≤H)
     (wf : minWF≤WF) (k : I → ℕ) (hk : ∀ i,k i≤3) :
     (∑ i, (localSize (mult m 0 (k i)) s q (H+delay q) -
       localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H))) <
@@ -121,7 +121,7 @@ theorem charge_window (k : I → ℕ) (S : Finset I) :
 
 private theorem ark_ceiling {q : ℕ} (hq : q=1 ∨ q=2) :
     max (seedCap q:ℚ) (B6410HybridP64.arklibBoundPowQ q B (seedCap q)) ≤
-      if q=1 then 640000000000000000 else 640000000000000000 := by
+      if q=1 then 3000000000000000000 else 3000000000000000000 := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 attribute [local irreducible] Polynomial.resultant in
@@ -146,7 +146,7 @@ private theorem resultant_seed_bound {L : Type} [Field L] [CharP L 2]
   exact hb.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ hu) _)
 
 private theorem ark_below_limit {q : ℕ} (hq : q=1 ∨ q=2) :
-    (if q=1 then (640000000000000000:ℚ) else 640000000000000000) < 641000000000000000 := by
+    (if q=1 then (3000000000000000000:ℚ) else 3000000000000000000) < 3001000000000000000 := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 attribute [local irreducible] B6407HybridP64.arklibBoundPowQ Polynomial.resultant in
@@ -210,13 +210,13 @@ private theorem ark_from_uniform_budget {u₀ u₁ : I → K} {q : ℕ} (qpos : 
 labels at the 6410 agreement threshold, uniformly over the fitted gaps. -/
 theorem high_factor {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
-    (lo : 5242874≤f.WF) (hi : f.WF≤5872020) (high : 110*q+1≤mixed q f.F)
+    (lo : 5242874≤f.WF) (hi : f.WF≤5872020) (high : 111*q+1≤mixed q f.F)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card < 641000000000000000 := by
+    S.card < 3001000000000000000 := by
   have qpos : 1≤q := by clear * - hq; omega
   have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
   have budget := interpolation_budget hq high lo f.k hk
@@ -304,13 +304,13 @@ theorem high_factor_raw {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
     (k : I → ℕ)
     (ord : ∀ i,twOrdGE (B6402PrimarySystem.localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) fc) (k i))
     (exactOrd : ∀ i,∃ a b,a+b=k i ∧ twCoeff (B6402PrimarySystem.localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) fc) a b≠0)
-    (seed : wYZ q F≤1902) (lo : 5242874≤WF) (hi : WF≤5872020) (high : 110*q+1≤mixed q F)
+    (seed : wYZ q F≤1902) (lo : 5242874≤WF) (hi : WF≤5872020) (high : 111*q+1≤mixed q F)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (onF : ∀ z∈S,evalContact (evalZContact F z) (P z)=0)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card < 641000000000000000 := by
+    S.card < 3001000000000000000 := by
   have qpos : 1≤q := by clear * - hq; omega
   have hk i := BinaryOrderCap.order_le_three (by decide) _ _ fc F eq irreducible slope degree (ord i)
   have budget := interpolation_budget hq high lo k hk
@@ -329,16 +329,16 @@ theorem high_factor_raw {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
 
 private def sparseSurplus (q H : ℕ) : ℤ :=
   sourceSize wY W s q (H+delay q)-sourceSize wY (W-minWF) (s-1) q (delay q)-
-    ((N:ℤ)-46495)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
-    46495*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
+    ((N:ℤ)-53964)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
+    53964*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
 
-private theorem sparse_scalar {q H : ℕ} (hq : q=1 ∨ q=2) (high : 41*q≤H) :
+private theorem sparse_scalar {q H : ℕ} (hq : q=1 ∨ q=2) (high : 42*q≤H) :
     0<sparseSurplus q H := by
-  have start : 0<sparseSurplus q (41*q) := by
+  have start : 0<sparseSurplus q (42*q) := by
     rcases hq with rfl|rfl <;> decide +kernel
   let slope : ℤ := (varsKerDExact wY W s:ℤ)-(N:ℤ)*rankKerD m s
   have nonnegative : 0≤slope := by decide +kernel
-  have changeH : sparseSurplus q H=sparseSurplus q (41*q)+slope*((H:ℤ)-(41*q:ℕ)) := by
+  have changeH : sparseSurplus q H=sparseSurplus q (42*q)+slope*((H:ℤ)-(42*q:ℕ)) := by
     unfold sparseSurplus slope sourceSize localSize
     push_cast
     ring
@@ -351,8 +351,8 @@ private theorem local_cofactor_le2 {q j : ℕ} (hq : q=1 ∨ q=2) (hj : j≤2) :
   rcases hq with rfl|rfl <;> interval_cases j <;> decide +kernel
 
 private theorem sparse_interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2)
-    (high : 41*q≤H) (wf : minWF≤WF) (k : I→ℕ) (hk : ∀ i,k i≤3)
-    (count : (Finset.univ.filter fun i => k i=3).card≤46495) :
+    (high : 42*q≤H) (wf : minWF≤WF) (k : I→ℕ) (hk : ∀ i,k i≤3)
+    (count : (Finset.univ.filter fun i => k i=3).card≤53964) :
     (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q)-
       localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H)))<
       sourceSize wY W s q (H+delay q)-sourceSize wY (W-WF) (s-1) q (H+delay q-H) := by
@@ -376,11 +376,11 @@ private theorem sparse_interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2)
   rw [Finset.sum_add_distrib,←Finset.sum_filter] at total
   have card : Fintype.card I=N := by rw [BinaryIRSProfile.card_index]; rfl
   simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,card] at total
-  have count' : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤46495 := by exact_mod_cast count
-  have hmul : ((Finset.univ.filter fun i => k i=3).card:ℤ)*b ≤ 46495*b :=
+  have count' : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤53964 := by exact_mod_cast count
+  have hmul : ((Finset.univ.filter fun i => k i=3).card:ℤ)*b ≤ 53964*b :=
     mul_le_mul_of_nonneg_right count' bp
   have bound : (∑ i : I, (localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q))) ≤
-      (N:ℤ)*a + 46495*b :=
+      (N:ℤ)*a + 53964*b :=
     le_trans total (Int.add_le_add_left hmul ((N:ℤ)*a))
   have fcap : q*((W-minWF)/(wY-1))≤delay q+1 :=
     ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W minWF))).trans
@@ -389,17 +389,17 @@ private theorem sparse_interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2)
     (by decide) (Nat.sub_le_sub_left wf W) fcap
   have surplus := sparse_scalar hq high
   change 0 < sourceSize wY W s q (H+delay q) - sourceSize wY (W-minWF) (s-1) q (delay q) -
-    ((N:ℤ)-46495)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) -
-    46495*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) at surplus
+    ((N:ℤ)-53964)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) -
+    53964*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) at surplus
   dsimp only [a, b] at bound
   have hlin : (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
-      46495*(localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)) =
-      ((N:ℤ)-46495)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
-      46495*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) := by ring
+      53964*(localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)) =
+      ((N:ℤ)-53964)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      53964*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) := by ring
   rw [hlin] at bound
   have h1 := sub_le_sub_left cofactor (sourceSize wY W s q (H+delay q))
-  have h2 : ((N:ℤ)-46495)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
-      46495*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) <
+  have h2 : ((N:ℤ)-53964)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      53964*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) <
       sourceSize wY W s q (H+delay q) - sourceSize wY (W-minWF) (s-1) q (delay q) := by
     exact sub_pos.mp (by rw [← sub_sub]; exact surplus)
   exact lt_of_le_of_lt bound (lt_of_lt_of_le h2 h1)
@@ -407,17 +407,421 @@ private theorem sparse_interpolation_budget {q H WF : ℕ} (hq : q=1 ∨ q=2)
 /-- Sharper height cut after the grouped alphabet bound caps order-three sites. -/
 theorem high_factor_of_order_three_cap {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
-    (lo : 5242874≤f.WF) (hi : f.WF≤5872020) (high : 41*q≤mixed q f.F)
-    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤46495)
+    (lo : 5242874≤f.WF) (hi : f.WF≤5872020) (high : 42*q≤mixed q f.F)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤53964)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card<641000000000000000 := by
+    S.card<3001000000000000000 := by
   have qpos : 1≤q := by omega
   have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
   have budget := sparse_interpolation_budget hq high lo f.k hk ncap
+  have wc : q*(W/(wY-1))≤delay q+1 :=
+    (Nat.mul_le_mul_left q (le_max_left _ _)).trans (Nat.le_succ _)
+  have mc : q*(s+2*m)≤delay q+1 :=
+    (Nat.mul_le_mul_left q (le_max_right _ _)).trans (Nat.le_succ _)
+  apply (Nat.cast_lt (α:=ℚ)).mp
+  refine lt_of_le_of_lt ?_ (ark_below_limit hq)
+  refine le_trans ?_ (ark_ceiling hq)
+  exact ark_from_uniform_budget qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
+    (by decide +kernel) budget S P Az deg many agree onF bad
+
+private def sparseSurplus_far37 (q H : ℕ) : ℤ :=
+  sourceSize wY W s q (H+delay q)-sourceSize wY (W-(5288874 : ℕ)) (s-1) q (delay q)-
+    ((N:ℤ)-53964)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
+    53964*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
+
+private theorem sparse_scalar_far37 {q H : ℕ} (hq : q=1 ∨ q=2) (high : 41*q≤H) :
+    0<sparseSurplus_far37 q H := by
+  have start : 0<sparseSurplus_far37 q (41*q) := by
+    rcases hq with rfl|rfl <;> decide +kernel
+  let slope : ℤ := (varsKerDExact wY W s:ℤ)-(N:ℤ)*rankKerD m s
+  have nonnegative : 0≤slope := by decide +kernel
+  have changeH : sparseSurplus_far37 q H=sparseSurplus_far37 q (41*q)+slope*((H:ℤ)-(41*q:ℕ)) := by
+    unfold sparseSurplus_far37 slope sourceSize localSize
+    push_cast
+    ring
+  rw [changeH]
+  exact add_pos_of_pos_of_nonneg start
+    (mul_nonneg nonnegative (sub_nonneg.mpr (by exact_mod_cast high)))
+
+private theorem local_cofactor_le2_far37 {q j : ℕ} (hq : q=1 ∨ q=2) (hj : j≤2) :
+    localSize (m-2) (s-1) q (delay q) ≤ localSize (m-j) (s-1) q (delay q) := by
+  rcases hq with rfl|rfl <;> interval_cases j <;> decide +kernel
+
+private theorem sparse_interpolation_budget_far37 {q H WF : ℕ} (hq : q=1 ∨ q=2)
+    (high : 41*q≤H) (wf : (5288874 : ℕ)≤WF) (k : I→ℕ) (hk : ∀ i,k i≤3)
+    (count : (Finset.univ.filter fun i => k i=3).card≤53964) :
+    (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q)-
+      localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H)))<
+      sourceSize wY W s q (H+delay q)-sourceSize wY (W-WF) (s-1) q (H+delay q-H) := by
+  have ht : H+delay q-H=delay q := by omega
+  have mi (i : I) : mult m 0 (k i)=m := by simp [mult]
+  simp only [ht,mi]
+  let a := localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)
+  let b := localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)
+  have bp : 0≤b := sub_nonneg.mpr (local_cofactor hq (by decide : 2≤3))
+  have site (i : I) :
+      localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q)≤a+(if k i=3 then b else 0) := by
+    have cap := hk i
+    by_cases k3 : k i=3
+    · simp only [k3, ↓reduceIte]
+      dsimp only [a, b]
+      ring_nf; exact le_rfl
+    · simp only [k3, ↓reduceIte, add_zero]
+      apply sub_le_sub_left
+      exact local_cofactor_le2_far37 hq (by omega)
+  have total := Finset.sum_le_sum (s:=Finset.univ) (fun i (_ : i∈(Finset.univ : Finset I)) => site i)
+  rw [Finset.sum_add_distrib,←Finset.sum_filter] at total
+  have card : Fintype.card I=N := by rw [BinaryIRSProfile.card_index]; rfl
+  simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,card] at total
+  have count' : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤53964 := by exact_mod_cast count
+  have hmul : ((Finset.univ.filter fun i => k i=3).card:ℤ)*b ≤ 53964*b :=
+    mul_le_mul_of_nonneg_right count' bp
+  have bound : (∑ i : I, (localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q))) ≤
+      (N:ℤ)*a + 53964*b :=
+    le_trans total (Int.add_le_add_left hmul ((N:ℤ)*a))
+  have fcap : q*((W-(5288874 : ℕ))/(wY-1))≤delay q+1 :=
+    ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W (5288874 : ℕ)))).trans
+      (Nat.mul_le_mul_left q (le_max_left _ _))).trans (Nat.le_succ _)
+  have cofactor := source_mono (w:=wY) (xWt:=W-WF) (yWt:=W-(5288874 : ℕ)) (d:=s-1) (q:=q) (T:=delay q)
+    (by decide) (Nat.sub_le_sub_left wf W) fcap
+  have surplus := sparse_scalar_far37 hq high
+  change 0 < sourceSize wY W s q (H+delay q) - sourceSize wY (W-(5288874 : ℕ)) (s-1) q (delay q) -
+    ((N:ℤ)-53964)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) -
+    53964*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) at surplus
+  dsimp only [a, b] at bound
+  have hlin : (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      53964*(localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)) =
+      ((N:ℤ)-53964)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      53964*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) := by ring
+  rw [hlin] at bound
+  have h1 := sub_le_sub_left cofactor (sourceSize wY W s q (H+delay q))
+  have h2 : ((N:ℤ)-53964)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      53964*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) <
+      sourceSize wY W s q (H+delay q) - sourceSize wY (W-(5288874 : ℕ)) (s-1) q (delay q) := by
+    exact sub_pos.mp (by rw [← sub_sub]; exact surplus)
+  exact lt_of_le_of_lt bound (lt_of_lt_of_le h2 h1)
+
+/-- Sharper height cut after the grouped alphabet bound caps order-three sites. -/
+theorem high_factor_of_order_three_cap_far37 {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
+    (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
+    (lo : 5288874≤f.WF) (hi : f.WF≤5872020) (high : 41*q≤mixed q f.F)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤53964)
+    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
+    (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
+    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
+    S.card<3001000000000000000 := by
+  have qpos : 1≤q := by omega
+  have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
+  have budget := sparse_interpolation_budget_far37 hq high lo f.k hk ncap
+  have wc : q*(W/(wY-1))≤delay q+1 :=
+    (Nat.mul_le_mul_left q (le_max_left _ _)).trans (Nat.le_succ _)
+  have mc : q*(s+2*m)≤delay q+1 :=
+    (Nat.mul_le_mul_left q (le_max_right _ _)).trans (Nat.le_succ _)
+  apply (Nat.cast_lt (α:=ℚ)).mp
+  refine lt_of_le_of_lt ?_ (ark_below_limit hq)
+  refine le_trans ?_ (ark_ceiling hq)
+  exact ark_from_uniform_budget qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
+    (by decide +kernel) budget S P Az deg many agree onF bad
+
+private def sparseSurplus_middle41 (q H : ℕ) : ℤ :=
+  sourceSize wY W s q (H+delay q)-sourceSize wY (W-(5274874 : ℕ)) (s-1) q (delay q)-
+    ((N:ℤ)-46000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
+    46000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
+
+private theorem sparse_scalar_middle41 {q H : ℕ} (hq : q=1 ∨ q=2) (high : 41*q≤H) :
+    0<sparseSurplus_middle41 q H := by
+  have start : 0<sparseSurplus_middle41 q (41*q) := by
+    rcases hq with rfl|rfl <;> decide +kernel
+  let slope : ℤ := (varsKerDExact wY W s:ℤ)-(N:ℤ)*rankKerD m s
+  have nonnegative : 0≤slope := by decide +kernel
+  have changeH : sparseSurplus_middle41 q H=sparseSurplus_middle41 q (41*q)+slope*((H:ℤ)-(41*q:ℕ)) := by
+    unfold sparseSurplus_middle41 slope sourceSize localSize
+    push_cast
+    ring
+  rw [changeH]
+  exact add_pos_of_pos_of_nonneg start
+    (mul_nonneg nonnegative (sub_nonneg.mpr (by exact_mod_cast high)))
+
+private theorem local_cofactor_le2_middle41 {q j : ℕ} (hq : q=1 ∨ q=2) (hj : j≤2) :
+    localSize (m-2) (s-1) q (delay q) ≤ localSize (m-j) (s-1) q (delay q) := by
+  rcases hq with rfl|rfl <;> interval_cases j <;> decide +kernel
+
+private theorem sparse_interpolation_budget_middle41 {q H WF : ℕ} (hq : q=1 ∨ q=2)
+    (high : 41*q≤H) (wf : (5274874 : ℕ)≤WF) (k : I→ℕ) (hk : ∀ i,k i≤3)
+    (count : (Finset.univ.filter fun i => k i=3).card≤46000) :
+    (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q)-
+      localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H)))<
+      sourceSize wY W s q (H+delay q)-sourceSize wY (W-WF) (s-1) q (H+delay q-H) := by
+  have ht : H+delay q-H=delay q := by omega
+  have mi (i : I) : mult m 0 (k i)=m := by simp [mult]
+  simp only [ht,mi]
+  let a := localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)
+  let b := localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)
+  have bp : 0≤b := sub_nonneg.mpr (local_cofactor hq (by decide : 2≤3))
+  have site (i : I) :
+      localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q)≤a+(if k i=3 then b else 0) := by
+    have cap := hk i
+    by_cases k3 : k i=3
+    · simp only [k3, ↓reduceIte]
+      dsimp only [a, b]
+      ring_nf; exact le_rfl
+    · simp only [k3, ↓reduceIte, add_zero]
+      apply sub_le_sub_left
+      exact local_cofactor_le2_middle41 hq (by omega)
+  have total := Finset.sum_le_sum (s:=Finset.univ) (fun i (_ : i∈(Finset.univ : Finset I)) => site i)
+  rw [Finset.sum_add_distrib,←Finset.sum_filter] at total
+  have card : Fintype.card I=N := by rw [BinaryIRSProfile.card_index]; rfl
+  simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,card] at total
+  have count' : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤46000 := by exact_mod_cast count
+  have hmul : ((Finset.univ.filter fun i => k i=3).card:ℤ)*b ≤ 46000*b :=
+    mul_le_mul_of_nonneg_right count' bp
+  have bound : (∑ i : I, (localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q))) ≤
+      (N:ℤ)*a + 46000*b :=
+    le_trans total (Int.add_le_add_left hmul ((N:ℤ)*a))
+  have fcap : q*((W-(5274874 : ℕ))/(wY-1))≤delay q+1 :=
+    ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W (5274874 : ℕ)))).trans
+      (Nat.mul_le_mul_left q (le_max_left _ _))).trans (Nat.le_succ _)
+  have cofactor := source_mono (w:=wY) (xWt:=W-WF) (yWt:=W-(5274874 : ℕ)) (d:=s-1) (q:=q) (T:=delay q)
+    (by decide) (Nat.sub_le_sub_left wf W) fcap
+  have surplus := sparse_scalar_middle41 hq high
+  change 0 < sourceSize wY W s q (H+delay q) - sourceSize wY (W-(5274874 : ℕ)) (s-1) q (delay q) -
+    ((N:ℤ)-46000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) -
+    46000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) at surplus
+  dsimp only [a, b] at bound
+  have hlin : (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      46000*(localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)) =
+      ((N:ℤ)-46000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      46000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) := by ring
+  rw [hlin] at bound
+  have h1 := sub_le_sub_left cofactor (sourceSize wY W s q (H+delay q))
+  have h2 : ((N:ℤ)-46000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      46000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) <
+      sourceSize wY W s q (H+delay q) - sourceSize wY (W-(5274874 : ℕ)) (s-1) q (delay q) := by
+    exact sub_pos.mp (by rw [← sub_sub]; exact surplus)
+  exact lt_of_le_of_lt bound (lt_of_lt_of_le h2 h1)
+
+/-- Sharper height cut after the grouped alphabet bound caps order-three sites. -/
+theorem high_factor_of_order_three_cap_middle41 {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
+    (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
+    (lo : 5274874≤f.WF) (hi : f.WF≤5872020) (high : 41*q≤mixed q f.F)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤46000)
+    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
+    (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
+    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
+    S.card<3001000000000000000 := by
+  have qpos : 1≤q := by omega
+  have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
+  have budget := sparse_interpolation_budget_middle41 hq high lo f.k hk ncap
+  have wc : q*(W/(wY-1))≤delay q+1 :=
+    (Nat.mul_le_mul_left q (le_max_left _ _)).trans (Nat.le_succ _)
+  have mc : q*(s+2*m)≤delay q+1 :=
+    (Nat.mul_le_mul_left q (le_max_right _ _)).trans (Nat.le_succ _)
+  apply (Nat.cast_lt (α:=ℚ)).mp
+  refine lt_of_le_of_lt ?_ (ark_below_limit hq)
+  refine le_trans ?_ (ark_ceiling hq)
+  exact ark_from_uniform_budget qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
+    (by decide +kernel) budget S P Az deg many agree onF bad
+
+private def sparseSurplus_lower42 (q H : ℕ) : ℤ :=
+  sourceSize wY W s q (H+delay q)-sourceSize wY (W-(5250874 : ℕ)) (s-1) q (delay q)-
+    ((N:ℤ)-32000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
+    32000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
+
+private theorem sparse_scalar_lower42 {q H : ℕ} (hq : q=1 ∨ q=2) (high : 41*q≤H) :
+    0<sparseSurplus_lower42 q H := by
+  have start : 0<sparseSurplus_lower42 q (41*q) := by
+    rcases hq with rfl|rfl <;> decide +kernel
+  let slope : ℤ := (varsKerDExact wY W s:ℤ)-(N:ℤ)*rankKerD m s
+  have nonnegative : 0≤slope := by decide +kernel
+  have changeH : sparseSurplus_lower42 q H=sparseSurplus_lower42 q (41*q)+slope*((H:ℤ)-(41*q:ℕ)) := by
+    unfold sparseSurplus_lower42 slope sourceSize localSize
+    push_cast
+    ring
+  rw [changeH]
+  exact add_pos_of_pos_of_nonneg start
+    (mul_nonneg nonnegative (sub_nonneg.mpr (by exact_mod_cast high)))
+
+private theorem local_cofactor_le2_lower42 {q j : ℕ} (hq : q=1 ∨ q=2) (hj : j≤2) :
+    localSize (m-2) (s-1) q (delay q) ≤ localSize (m-j) (s-1) q (delay q) := by
+  rcases hq with rfl|rfl <;> interval_cases j <;> decide +kernel
+
+private theorem sparse_interpolation_budget_lower42 {q H WF : ℕ} (hq : q=1 ∨ q=2)
+    (high : 41*q≤H) (wf : (5250874 : ℕ)≤WF) (k : I→ℕ) (hk : ∀ i,k i≤3)
+    (count : (Finset.univ.filter fun i => k i=3).card≤32000) :
+    (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q)-
+      localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H)))<
+      sourceSize wY W s q (H+delay q)-sourceSize wY (W-WF) (s-1) q (H+delay q-H) := by
+  have ht : H+delay q-H=delay q := by omega
+  have mi (i : I) : mult m 0 (k i)=m := by simp [mult]
+  simp only [ht,mi]
+  let a := localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)
+  let b := localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)
+  have bp : 0≤b := sub_nonneg.mpr (local_cofactor hq (by decide : 2≤3))
+  have site (i : I) :
+      localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q)≤a+(if k i=3 then b else 0) := by
+    have cap := hk i
+    by_cases k3 : k i=3
+    · simp only [k3, ↓reduceIte]
+      dsimp only [a, b]
+      ring_nf; exact le_rfl
+    · simp only [k3, ↓reduceIte, add_zero]
+      apply sub_le_sub_left
+      exact local_cofactor_le2_lower42 hq (by omega)
+  have total := Finset.sum_le_sum (s:=Finset.univ) (fun i (_ : i∈(Finset.univ : Finset I)) => site i)
+  rw [Finset.sum_add_distrib,←Finset.sum_filter] at total
+  have card : Fintype.card I=N := by rw [BinaryIRSProfile.card_index]; rfl
+  simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,card] at total
+  have count' : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤32000 := by exact_mod_cast count
+  have hmul : ((Finset.univ.filter fun i => k i=3).card:ℤ)*b ≤ 32000*b :=
+    mul_le_mul_of_nonneg_right count' bp
+  have bound : (∑ i : I, (localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q))) ≤
+      (N:ℤ)*a + 32000*b :=
+    le_trans total (Int.add_le_add_left hmul ((N:ℤ)*a))
+  have fcap : q*((W-(5250874 : ℕ))/(wY-1))≤delay q+1 :=
+    ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W (5250874 : ℕ)))).trans
+      (Nat.mul_le_mul_left q (le_max_left _ _))).trans (Nat.le_succ _)
+  have cofactor := source_mono (w:=wY) (xWt:=W-WF) (yWt:=W-(5250874 : ℕ)) (d:=s-1) (q:=q) (T:=delay q)
+    (by decide) (Nat.sub_le_sub_left wf W) fcap
+  have surplus := sparse_scalar_lower42 hq high
+  change 0 < sourceSize wY W s q (H+delay q) - sourceSize wY (W-(5250874 : ℕ)) (s-1) q (delay q) -
+    ((N:ℤ)-32000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) -
+    32000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) at surplus
+  dsimp only [a, b] at bound
+  have hlin : (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      32000*(localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)) =
+      ((N:ℤ)-32000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      32000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) := by ring
+  rw [hlin] at bound
+  have h1 := sub_le_sub_left cofactor (sourceSize wY W s q (H+delay q))
+  have h2 : ((N:ℤ)-32000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      32000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) <
+      sourceSize wY W s q (H+delay q) - sourceSize wY (W-(5250874 : ℕ)) (s-1) q (delay q) := by
+    exact sub_pos.mp (by rw [← sub_sub]; exact surplus)
+  exact lt_of_le_of_lt bound (lt_of_lt_of_le h2 h1)
+
+/-- Sharper height cut after the grouped alphabet bound caps order-three sites. -/
+theorem high_factor_of_order_three_cap_lower42 {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
+    (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
+    (lo : 5250874≤f.WF) (hi : f.WF≤5872020) (high : 41*q≤mixed q f.F)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤32000)
+    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
+    (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
+    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
+    S.card<3001000000000000000 := by
+  have qpos : 1≤q := by omega
+  have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
+  have budget := sparse_interpolation_budget_lower42 hq high lo f.k hk ncap
+  have wc : q*(W/(wY-1))≤delay q+1 :=
+    (Nat.mul_le_mul_left q (le_max_left _ _)).trans (Nat.le_succ _)
+  have mc : q*(s+2*m)≤delay q+1 :=
+    (Nat.mul_le_mul_left q (le_max_right _ _)).trans (Nat.le_succ _)
+  apply (Nat.cast_lt (α:=ℚ)).mp
+  refine lt_of_le_of_lt ?_ (ark_below_limit hq)
+  refine le_trans ?_ (ark_ceiling hq)
+  exact ark_from_uniform_budget qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
+    (by decide +kernel) budget S P Az deg many agree onF bad
+
+private def sparseSurplus_near37 (q H : ℕ) : ℤ :=
+  sourceSize wY W s q (H+delay q)-sourceSize wY (W-minWF) (s-1) q (delay q)-
+    ((N:ℤ)-8000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
+    8000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
+
+private theorem sparse_scalar_near37 {q H : ℕ} (hq : q=1 ∨ q=2) (high : 41*q≤H) :
+    0<sparseSurplus_near37 q H := by
+  have start : 0<sparseSurplus_near37 q (41*q) := by
+    rcases hq with rfl|rfl <;> decide +kernel
+  let slope : ℤ := (varsKerDExact wY W s:ℤ)-(N:ℤ)*rankKerD m s
+  have nonnegative : 0≤slope := by decide +kernel
+  have changeH : sparseSurplus_near37 q H=sparseSurplus_near37 q (41*q)+slope*((H:ℤ)-(41*q:ℕ)) := by
+    unfold sparseSurplus_near37 slope sourceSize localSize
+    push_cast
+    ring
+  rw [changeH]
+  exact add_pos_of_pos_of_nonneg start
+    (mul_nonneg nonnegative (sub_nonneg.mpr (by exact_mod_cast high)))
+
+private theorem local_cofactor_le2_near37 {q j : ℕ} (hq : q=1 ∨ q=2) (hj : j≤2) :
+    localSize (m-2) (s-1) q (delay q) ≤ localSize (m-j) (s-1) q (delay q) := by
+  rcases hq with rfl|rfl <;> interval_cases j <;> decide +kernel
+
+private theorem sparse_interpolation_budget_near37 {q H WF : ℕ} (hq : q=1 ∨ q=2)
+    (high : 41*q≤H) (wf : minWF≤WF) (k : I→ℕ) (hk : ∀ i,k i≤3)
+    (count : (Finset.univ.filter fun i => k i=3).card≤8000) :
+    (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q)-
+      localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H)))<
+      sourceSize wY W s q (H+delay q)-sourceSize wY (W-WF) (s-1) q (H+delay q-H) := by
+  have ht : H+delay q-H=delay q := by omega
+  have mi (i : I) : mult m 0 (k i)=m := by simp [mult]
+  simp only [ht,mi]
+  let a := localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)
+  let b := localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)
+  have bp : 0≤b := sub_nonneg.mpr (local_cofactor hq (by decide : 2≤3))
+  have site (i : I) :
+      localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q)≤a+(if k i=3 then b else 0) := by
+    have cap := hk i
+    by_cases k3 : k i=3
+    · simp only [k3, ↓reduceIte]
+      dsimp only [a, b]
+      ring_nf; exact le_rfl
+    · simp only [k3, ↓reduceIte, add_zero]
+      apply sub_le_sub_left
+      exact local_cofactor_le2_near37 hq (by omega)
+  have total := Finset.sum_le_sum (s:=Finset.univ) (fun i (_ : i∈(Finset.univ : Finset I)) => site i)
+  rw [Finset.sum_add_distrib,←Finset.sum_filter] at total
+  have card : Fintype.card I=N := by rw [BinaryIRSProfile.card_index]; rfl
+  simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,card] at total
+  have count' : ((Finset.univ.filter fun i => k i=3).card:ℤ)≤8000 := by exact_mod_cast count
+  have hmul : ((Finset.univ.filter fun i => k i=3).card:ℤ)*b ≤ 8000*b :=
+    mul_le_mul_of_nonneg_right count' bp
+  have bound : (∑ i : I, (localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q))) ≤
+      (N:ℤ)*a + 8000*b :=
+    le_trans total (Int.add_le_add_left hmul ((N:ℤ)*a))
+  have fcap : q*((W-minWF)/(wY-1))≤delay q+1 :=
+    ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W minWF))).trans
+      (Nat.mul_le_mul_left q (le_max_left _ _))).trans (Nat.le_succ _)
+  have cofactor := source_mono (w:=wY) (xWt:=W-WF) (yWt:=W-minWF) (d:=s-1) (q:=q) (T:=delay q)
+    (by decide) (Nat.sub_le_sub_left wf W) fcap
+  have surplus := sparse_scalar_near37 hq high
+  change 0 < sourceSize wY W s q (H+delay q) - sourceSize wY (W-minWF) (s-1) q (delay q) -
+    ((N:ℤ)-8000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) -
+    8000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) at surplus
+  dsimp only [a, b] at bound
+  have hlin : (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      8000*(localSize (m-2) (s-1) q (delay q)-localSize (m-3) (s-1) q (delay q)) =
+      ((N:ℤ)-8000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      8000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) := by ring
+  rw [hlin] at bound
+  have h1 := sub_le_sub_left cofactor (sourceSize wY W s q (H+delay q))
+  have h2 : ((N:ℤ)-8000)*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)) +
+      8000*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q)) <
+      sourceSize wY W s q (H+delay q) - sourceSize wY (W-minWF) (s-1) q (delay q) := by
+    exact sub_pos.mp (by rw [← sub_sub]; exact surplus)
+  exact lt_of_le_of_lt bound (lt_of_lt_of_le h2 h1)
+
+/-- Sharper height cut after the grouped alphabet bound caps order-three sites. -/
+theorem high_factor_of_order_three_cap_near37 {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)
+    (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
+    (lo : 5242874≤f.WF) (hi : f.WF≤5872020) (high : 41*q≤mixed q f.F)
+    (ncap : (Finset.univ.filter fun i => f.k i=3).card≤8000)
+    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (deg : ∀ z∈S,(P z).natDegree≤wY) (many : ∀ z∈S,A≤(Az z).card)
+    (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
+    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
+    S.card<3001000000000000000 := by
+  have qpos : 1≤q := by omega
+  have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
+  have budget := sparse_interpolation_budget_near37 hq high lo f.k hk ncap
   have wc : q*(W/(wY-1))≤delay q+1 :=
     (Nat.mul_le_mul_left q (le_max_left _ _)).trans (Nat.le_succ _)
   have mc : q*(s+2*m)≤delay q+1 :=

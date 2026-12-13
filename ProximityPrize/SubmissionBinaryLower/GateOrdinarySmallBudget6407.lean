@@ -93,7 +93,7 @@ private theorem budget (q : ℕ) (hq : q=1 ∨ q=2) :
 
 private theorem price (q : ℕ) (hq : q=1 ∨ q=2) :
     max ((T q:ℕ):ℚ) (B6407HybridP64.arklibBoundPowQ q J (T q))≤
-      ((q*638000000000000000:ℕ):ℚ) := by
+      ((q*639000000000000000:ℕ):ℚ) := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 /-- Price an entire high-agreement family without using a factor or a representative. -/
@@ -102,7 +102,7 @@ theorem card_le {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (pd : ∀ z∈S,(P z).natDegree≤wY) (pa : ∀ z∈S,threshold≤(Az z).card)
     (fits : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card≤q*638000000000000000 := by
+    S.card≤q*639000000000000000 := by
   classical
   have qpos : 1≤q := by omega
   have qw : q*J≤T q := by unfold T J; omega
@@ -336,7 +336,7 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     (failed : margin q wf n₀ n₁ n₃≤0) :
     (3*wf+1+4*(n₀+n₁)<4*2097152+8*1048575+6*n₃) ∧
     (7*wf+2097152+8+8*(n₀+n₁)<8*2097152+23*1048575) ∧
-    ((wf-5242874)+2*(n₀+n₁)<445000) ∧
+    ((wf-5242874)+2*(n₀+n₁)<457000) ∧
     ((wf-5242874)+(n₀+n₁)<524288) ∧
     (5*(wf-5242874)+6*(n₀+n₁)<2*1048576) := by
   have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
@@ -352,7 +352,7 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     by_contra! h
     have h' : (8*2097152+23*1048575:ℤ)≤7*wf+2097152+8+8*((n₀:ℤ)+n₁) := by exact_mod_cast h
     rcases hq with rfl|rfl <;> simp [margin] at failed <;> linarith only [low,high,th,h',z0,z3,failed]
-  have plane : (wf-5242874)+2*(n₀+n₁)<445000 := by
+  have plane : (wf-5242874)+2*(n₀+n₁)<457000 := by
     by_contra! h
     have hs : 5676648≤wf+2*(n₀+n₁) := by omega
     have h' : (5676648:ℤ)≤wf+2*((n₀:ℤ)+n₁) := by exact_mod_cast hs
@@ -367,7 +367,7 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
 theorem plane6408_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
     (failed : margin q wf n₀ n₁ n₃≤0) :
-    (wf-5242874)+2*(n₀+n₁)<440400 := by
+    (wf-5242874)+2*(n₀+n₁)<457000 := by
   have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
   have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
   have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3

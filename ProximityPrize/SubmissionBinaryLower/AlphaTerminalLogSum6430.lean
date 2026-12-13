@@ -79,15 +79,10 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
   have lh : h*spatialDegree log ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (by dsimp [h]; positivity) ((terminal_log_degree fN df).trans (by decide))
   have hpoint (x : L) (_ : x ∈ sites) :
-      0 ≤ AstraLog6430.gain (squarePolarAllowance D x) (orderOneCredit D x) (alphaThreeCredit D x)
+      0 ≤ AstraLog6430.gain l (squarePolarAllowance D x) (orderOneCredit D x) (alphaThreeCredit D x)
         (ord x k) (2*ord x d+ord x y) (ord x y) (ord x g-ord x rv) (ord x g) (h*ord x log) :=
     pointwise_gain data input j l j3 hl J e Jn en gPow dPow f df hf x
   have sum := Finset.sum_le_sum hpoint
-  simp only [AstraLog6430.gain, Finset.sum_const_zero, Finset.sum_sub_distrib,
-    Finset.sum_add_distrib, ← Finset.mul_sum,
-    terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
-    terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
-    sum_three_credit D input.cap sites sv, sum_one_credit D sites sb] at sum
   have av := sum_allowance_le D sites
   obtain ⟨hg, hk, hy, hr, hd⟩ := wall1_global_degrees data input.bn input.qn input.q2 input.width
   change spatialDegree g = _ at hg
@@ -95,17 +90,40 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
   change spatialDegree y = _ at hy
   change spatialDegree rv = _ at hr
   change 2*spatialDegree d = _ at hd
-  have iSum : 18*(524288 + (B.den.natDegree:ℤ))-8*spatialDegree R-
-      8*spatialDegree (nativeDeterminantValue p q r)-
-      16*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-      6*(alphaY (C A.eta) B.num B.den).natDegree-50*(D.n0:ℤ)-42*(D.n1:ℤ)+36*(D.n3:ℤ) ≤ 0 := by
-    push_cast at av
-    linarith only [sum, av, lh, hg, hk, hy, hr, hd]
-  have qSum := Int.cast_le (R := ℚ).mpr iSum
-  push_cast at qSum
-  rw [denominator_coordinate (A := A) (B := B) (r := r),
-    source_coordinate (A := A) (B := B) (r := r),
-    u_coordinate (A := A) (B := B) (r := r)] at qSum
-  exact qSum
+  by_cases hl0 : l=0
+  · simp only [AstraLog6430.gain, if_pos hl0, Finset.sum_const_zero, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib, ← Finset.mul_sum,
+      terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
+      terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
+      sum_three_credit D input.cap sites sv, sum_one_credit D sites sb] at sum
+    have iSum : 60*(524288 + (B.den.natDegree:ℤ))-28*spatialDegree R-
+        28*spatialDegree (nativeDeterminantValue p q r)-
+        50*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+        18*(alphaY (C A.eta) B.num B.den).natDegree-250*(D.n0:ℤ)-120*(D.n1:ℤ)+126*(D.n3:ℤ) ≤ 0 := by
+      push_cast at av
+      linarith only [sum, av, lh, hg, hk, hy, hr, hd]
+    have qSum := Int.cast_le (R := ℚ).mpr iSum
+    push_cast at qSum
+    rw [denominator_coordinate (A := A) (B := B) (r := r),
+      source_coordinate (A := A) (B := B) (r := r),
+      u_coordinate (A := A) (B := B) (r := r)] at qSum
+    exact Or.inl qSum
+  · simp only [AstraLog6430.gain, if_neg hl0, Finset.sum_const_zero, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib, ← Finset.mul_sum,
+      terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
+      terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
+      sum_three_credit D input.cap sites sv, sum_one_credit D sites sb] at sum
+    have iSum : 42*(524288 + (B.den.natDegree:ℤ))-18*spatialDegree R-
+        21*spatialDegree (nativeDeterminantValue p q r)-
+        32*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+        12*(alphaY (C A.eta) B.num B.den).natDegree-122*(D.n0:ℤ)-98*(D.n1:ℤ)+86*(D.n3:ℤ) ≤ 0 := by
+      push_cast at av
+      linarith only [sum, av, lh, hg, hk, hy, hr, hd]
+    have qSum := Int.cast_le (R := ℚ).mpr iSum
+    push_cast at qSum
+    rw [denominator_coordinate (A := A) (B := B) (r := r),
+      source_coordinate (A := A) (B := B) (r := r),
+      u_coordinate (A := A) (B := B) (r := r)] at qSum
+    exact Or.inr qSum
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

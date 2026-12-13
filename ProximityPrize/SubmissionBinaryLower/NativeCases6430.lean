@@ -27,7 +27,7 @@ set_option maxRecDepth 5700
 def PureSquarePricing : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → Geometry f → DerivativeGate f →
-    (f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 440399) →
+    (f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 456999) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<60001) →
@@ -39,7 +39,7 @@ def PureSquarePricing : Prop :=
           FamilyPayment u₀ u₁ q S P Az (coreBudget6430 q)
 
 theorem native_cases6430 (pureCase : PureSquarePricing) : JetStabilizedPricing := by
-  intro u₀ u₁ q hq f window gates derivativeGate plane S P Az native gap density z hz d low s
+  intro u₀ u₁ q hq f window gates derivativeGate plane S P Az native gap gap55 gap49 density z hz d low s
     R T normal wronskians den red stable clean middle
   have same := stable z hz d
   by_cases middle0 : d.D.gj 1=0
@@ -47,16 +47,16 @@ theorem native_cases6430 (pureCase : PureSquarePricing) : JetStabilizedPricing :
       R T normal den red same
   by_cases pn : s.P0=0
   · obtain ⟨p,Q,r,qn,p2,q2,r2,branches⟩ :=
-      low_representative_square_or_flat_beta d low gates (by omega) (gap z hz) window s pn middle0
+      low_representative_square_or_flat_beta d low gates (by omega) (gap z hz) window (fun h => gap49 h z hz) s pn middle0
     rcases branches with ⟨u,hu⟩|flatCase
     · exact pureCase hq f window gates derivativeGate plane S P Az native gap z hz d low s pn middle0
         (by rw [hu,rationalDerivative_square]) den red same
     · obtain ⟨data⟩ := flatCase
-      exact payment_of_flat_beta6430 hq window derivativeGate plane native gap d low s pn data
+      exact payment_of_flat_beta6430 hq window derivativeGate plane gates.middle38 native gap d low s pn data
         ⟨middle0,qn,p2,q2,r2⟩ den red same
   obtain ⟨high,width⟩ := native_representative_beta_gates d low gates
   obtain ⟨p,Q,r,qn,p2,q2,r2⟩ := wronskians middle0
-  have pay := payment_of_cross6430 hq window derivativeGate plane native gap d low den red same
+  have pay := payment_of_cross6430 hq window derivativeGate (Nat.le_of_lt_succ gates.plane6408) gates.middle38 native gap gap55 d low den red same clean
   by_cases square : rationalDerivative (nativeBetaCoefficient d.D)=0
   · obtain ⟨data⟩ := native_nonzero_square_data s pn high p Q r p2 q2 r2 square
     rcases Square6430.nonzero_square_objective data pn middle0 qn p2 q2 r2
@@ -76,10 +76,24 @@ theorem native_cases6430 (pureCase : PureSquarePricing) : JetStabilizedPricing :
     change (rationalOdd (nativeBetaCoefficient D))^2=0
     rw [zero,zero_pow (by decide : (2:ℕ)≠0)]
   have loD : 5242874≤D.W_F := by rw [show D.W_F = f.WF from d.weight]; exact window.lower
-  have gateI : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576 := by
+  have gateI : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+(D.n3:ℤ) := by
     have bound := native_pure_square_derivative_gate d low derivativeGate
-    have asI : ((3*(D.W_F-5242874)+4*(D.n0+D.n1):ℕ):ℤ)<1048576 := by exact_mod_cast bound
+    have asI : ((3*(D.W_F-5242874)+4*(D.n0+D.n1):ℕ):ℤ)<1048576+(D.n3:ℤ) := by exact_mod_cast bound
     simpa only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub loD,Nat.cast_ofNat] using asI
+  have short39 : 1000*((D.W_F:ℤ)-5242874)+1314*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 296700000+1186*(D.n3:ℤ) := by
+    have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
+    have hs := B6407GateOrdinary.same_counts d cap
+    have b := gates.short39
+    unfold D
+    rw [d.weight,hs.1,hs.2.1,hs.2.2.2]
+    omega
+  have tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 297570000+1142*(D.n3:ℤ) := by
+    have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
+    have hs := B6407GateOrdinary.same_counts d cap
+    have b := gates.tight42
+    unfold D
+    rw [d.weight,hs.1,hs.2.1,hs.2.2.2]
+    omega
   have Tn : T≠0 := by
     intro zero
     have eq := normal
@@ -97,6 +111,6 @@ theorem native_cases6430 (pureCase : PureSquarePricing) : JetStabilizedPricing :
   · exact FirstDiscriminant6430.first_objective6430 A pn qn r p2 q2 r2 Tn normal gateI Cn
       low.orderCap d.primitiveFibre width On
   · exact second_objective_6430 A B r
-      ⟨pn,middle0,qn,p2,q2,r2,Tn,normal,width,low.orderCap,d.primitiveFibre⟩ On gateI
+      ⟨pn,middle0,qn,p2,q2,r2,Tn,normal,width,low.orderCap,d.primitiveFibre⟩ On gateI short39 tight42
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

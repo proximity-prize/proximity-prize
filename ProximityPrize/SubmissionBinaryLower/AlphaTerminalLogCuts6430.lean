@@ -6,16 +6,16 @@ namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open BetaKernel.Table B6430Wall1R
 
 set_option autoImplicit false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 18000000
 
 def leadingObjective (x : ℕ → ℚ) (z : ℚ) : ℚ :=
-  (1000000*x 1 + 2486888*x 4 + 1243344*x 5 - 1104112*x 6 - 63522*z)/1000000
+  (1000000*x 1 + 2486883*x 4 + 1243340*x 5 - 1104113*x 6 - 63521*z)/1000000
 
 def directObjective (x : ℕ → ℚ) (z : ℚ) : ℚ :=
-  (1000000*x 1 + 2550967*x 4 + 1275392*x 5 - 1189521*x 6 - 59482*z)/1000000
+  (1000000*x 1 + 2501797*x 4 + 1250812*x 5 - 1061749*x 6 - 56232*z)/1000000
 
 def terminalPrices (x : ℕ → ℚ) (z : ℚ) : Prop :=
-  276901 ≤ directObjective x z ∨ 274215 ≤ leadingObjective x z
+  281129 ≤ directObjective x z ∨ 278117 ≤ leadingObjective x z
 
 def qDegree (x : ℕ → ℚ) : ℚ := 524288+(x 18-x 19)/2
 def uDegree (x : ℕ → ℚ) : ℚ := x 17+x 15-x 19
@@ -25,10 +25,12 @@ def sRow (x : ℕ → ℚ) : Prop :=
   4*x 6-2*x 5-3*x 4 ≤ x 10+x 14-qDegree x
 
 def logRow (x : ℕ → ℚ) : Prop :=
-  18*qDegree x-8*x 14-8*x 10-16*uDegree x+6*yDegree x-50*x 4-42*x 5+36*x 6 ≤ 0
+  60*qDegree x-28*x 14-28*x 10-50*uDegree x+18*yDegree x-250*x 4-120*x 5+126*x 6 ≤ 0 ∨
+  42*qDegree x-18*x 14-21*x 10-32*uDegree x+12*yDegree x-122*x 4-98*x 5+86*x 6 ≤ 0
 
 def smallRow (x : ℕ → ℚ) : Prop :=
-  4*(1048576+x 13-x 11-x 10) ≤ 2*x 17+x 15+20*(x 4+x 5)-4*x 5-16*x 6
+  8*(1048576+x 13-x 11-x 10)+(x 15-2*x 19) ≤
+    2*(2*x 17+x 15+20*(x 4+x 5)-4*x 5-16*x 6)+2*(x 18-x 19)
 
 def wall1RowI (x : ℕ → ℚ) : Prop :=
   4*(111*524288-57*x 14+66*(qDegree x-524288)-52*x 10-95*uDegree x-
@@ -38,12 +40,12 @@ def wall1Correction (x : ℕ → ℚ) : Prop :=
   qDegree x + 2*yDegree x ≤ x 10/2 + uDegree x + x 14 + 2*x 6 + 2*(x 4 + x 5)
 
 def wall1RowII (x : ℕ → ℚ) : Prop :=
-  9*524288 - 3*x 14 + 5*(qDegree x-524288) ≤
-    2*x 10 + 12*uDegree x - 6*yDegree x + 10*(x 4+x 5) - 18*x 6
+  20*524288 - 2*x 14 + 8*(qDegree x-524288) ≤
+    6*x 10 + 23*uDegree x - 11*yDegree x + 42*(x 4+x 5) - 44*x 6
 
 def wall1RowIII (x : ℕ → ℚ) : Prop :=
-  40*524288-40*x 14+28*(qDegree x-524288)-20*x 10-30*uDegree x+
-    7*yDegree x-104*(x 4+x 5)+88*x 6 ≤ 0
+  80*524288-80*x 14+60*(qDegree x-524288)-40*x 10-60*uDegree x+
+    15*yDegree x-200*(x 4+x 5)+176*x 6+16*x 5 ≤ 0
 
 def wall1Fourth (x : ℕ → ℚ) : Prop :=
   40*524288-40*x 14+28*(qDegree x-524288)-20*x 10-30*uDegree x+
@@ -83,26 +85,7 @@ structure DegreeRows (x : ℕ → ℚ) : Prop where
   polar : terminalSmall.PolarUpper x
   s : sRow x
 
-theorem derivative_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
-    (hz : z ≤ x 8) (log : logRow x) :
-    274215 ≤ leadingObjective x z := by
-  obtain ⟨n0, n1, n3, p8, p9, p10, p11, _, _, p14, p15, _, p17, odd, _, _, _, s⟩ := row
-  unfold terminalSmall.Predicate0 at n0
-  unfold terminalSmall.Predicate1 at n1
-  unfold terminalSmall.Predicate2 at n3
-  unfold terminalSmall.Predicate8 at p8
-  unfold terminalSmall.Predicate9 at p9
-  unfold terminalSmall.Predicate10 at p10
-  unfold terminalSmall.Predicate11 at p11
-  unfold terminalSmall.Predicate14 at p14
-  unfold terminalSmall.Predicate15 at p15
-  unfold terminalSmall.Predicate17 at p17
-  unfold logRow qDegree uDegree yDegree at log
-  unfold sRow qDegree at s
-  unfold leadingObjective
-  linarith only [log,s,p8,p9,p10,p11,p14,p15,p17,n0,n1,n3,odd,hz]
-
-private theorem cut_disjunction {x : ℕ → ℚ} (row : DegreeRows x) :
+theorem cut_disjunction {x : ℕ → ℚ} (row : DegreeRows x) :
     x 11-x 13-x 1+7/2-x 12/2 ≤ 0 ∨
       (terminalSmall.Predicate33 x ∧ terminalSmall.Predicate35 x ∧
         4*(x 17+x 14-x 16)-4*x 1+2*x 13+x 12+11 ≤ 0) := by
@@ -128,12 +111,13 @@ private theorem cut_disjunction {x : ℕ → ℚ} (row : DegreeRows x) :
       · unfold terminalSmall.Predicate24 at f
         linarith only [p10, f]
 
-/-- The five complementary certificates use the same geometric projection. -/
-theorem complementary_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
+
+theorem derivative_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (cases : smallRow x ∨ (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x) ∨ wall1RowII x ∨
-      (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x) ∨ (wall1Fourth x ∧ tsA x)) :
-    terminalPrices x z := by
+    (short39 : 1000*x 1+1314*(2*x 4+x 5) ≤ 296700000+1186*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 297570000+1142*x 6)
+    (log : logRow x) :
+    278117 ≤ leadingObjective x z := by
   have disj := cut_disjunction row
   obtain ⟨n0, n1, n3, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, odd, _, _, _, s⟩ := row
   unfold terminalSmall.Predicate0 at n0
@@ -143,62 +127,19 @@ theorem complementary_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
   unfold terminalSmall.Predicate9 at p9
   unfold terminalSmall.Predicate10 at p10
   unfold terminalSmall.Predicate11 at p11
-  unfold terminalSmall.Predicate12 at p12
-  unfold terminalSmall.Predicate13 at p13
   unfold terminalSmall.Predicate14 at p14
   unfold terminalSmall.Predicate15 at p15
-  unfold terminalSmall.Predicate16 at p16
   unfold terminalSmall.Predicate17 at p17
+  unfold logRow qDegree uDegree yDegree at log
   unfold sRow qDegree at s
-  have r : 524288+4*x 6-x 14-x 10-3*(x 4+x 5) ≤ 0 := by linarith only [s, p14, n1]
-  have hzt : z ≤ x 1 := hz.trans p9
-  unfold terminalPrices directObjective leadingObjective
-  rcases cases with sm | ⟨ri,cor,le,ar⟩ | rii | ⟨riii, le, mass⟩ | ⟨riii, ta⟩
-  · right
-    unfold smallRow at sm
-    rcases disj with cc | ⟨c, p, bb⟩
-    · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,sm,hz,hzt]
-    · unfold terminalSmall.Predicate33 at c
-      unfold terminalSmall.Predicate35 at p
-      linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,sm,hz,hzt]
-  · right
-    unfold wall1RowI qDegree uDegree yDegree at ri
-    unfold wall1Correction qDegree uDegree yDegree at cor
-    unfold lossE at le
-    unfold WallRows_x36 WallRows6436 at ar
-    simp only [Window6436.row] at ar
-    rcases disj with cc | ⟨c, p, bb⟩
-    · rcases ar with ⟨hd,h⟩ | ⟨hd,hq,h⟩ | ⟨hd,hq,h⟩
-      · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,ri,cor,le,hz,hzt,hd,h]
-      · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,ri,cor,le,hz,hzt,hd,hq,h]
-      · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,ri,cor,le,hz,hzt,hd,hq,h]
-    · unfold terminalSmall.Predicate33 at c
-      unfold terminalSmall.Predicate35 at p
-      rcases ar with ⟨hd,h⟩ | ⟨hd,hq,h⟩ | ⟨hd,hq,h⟩
-      · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,ri,cor,le,hz,hzt,hd,h]
-      · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,ri,cor,le,hz,hzt,hd,hq,h]
-      · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,ri,cor,le,hz,hzt,hd,hq,h]
-  · right
-    unfold wall1RowII qDegree uDegree yDegree at rii
-    rcases disj with cc | ⟨_, _, bb⟩
-    · linarith only [n0,n1,p9,p10,p11,p13,p14,p15,p16,p17,s,odd,rii,hz,cc]
-    · linarith only [n0,n1,p8,p9,p10,p11,p13,p14,p15,s,rii,hz,bb]
-  · right
-    unfold wall1RowIII qDegree uDegree yDegree at riii
-    unfold wall1Correction qDegree uDegree yDegree at mass
-    unfold lossEven72 qDegree uDegree yDegree at le
-    rcases disj with cc | ⟨c, p, bb⟩
-    · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,riii,le,mass,hz,hzt]
-    · unfold terminalSmall.Predicate33 at c
-      unfold terminalSmall.Predicate35 at p
-      linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,riii,le,mass,hz,hzt]
-  · left
-    unfold wall1Fourth qDegree uDegree yDegree at riii
-    unfold tsA at ta
-    rcases disj with cc | ⟨c, p, bb⟩
-    · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,riii,ta,hz,hzt]
-    · unfold terminalSmall.Predicate33 at c
-      unfold terminalSmall.Predicate35 at p
-      linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,riii,ta,hz,hzt]
+  unfold leadingObjective
+  unfold terminalSmall.Predicate12 at p12
+  unfold terminalSmall.Predicate13 at p13
+  unfold terminalSmall.Predicate16 at p16
+  rcases disj with cc | ⟨c, p, bb⟩
+  · rcases log with log|log <;> linarith only [log,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  · unfold terminalSmall.Predicate33 at c
+    unfold terminalSmall.Predicate35 at p
+    rcases log with log|log <;> linarith only [log,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

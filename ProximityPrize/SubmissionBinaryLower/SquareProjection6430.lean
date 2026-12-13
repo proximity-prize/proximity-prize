@@ -42,14 +42,14 @@ private theorem sum_extension (u : E) (un : u≠0) (s : Finset L) (h : support (
 
 
 def BetaObjective (D : KerD45Data) : Prop :=
-    260261000000 < 1000000*((D.W_F:ℤ)-5242874)+2075927*(D.n0:ℤ)+1037751*(D.n1:ℤ)-
-      1036757*(D.n3:ℤ)-143887*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
+    260245299464 < 1000000*((D.W_F:ℤ)-5242874)+1967524*(D.n0:ℤ)+983506*(D.n1:ℤ)-
+      989055*(D.n3:ℤ)-164466*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 
 private theorem project (t k e l n m v z : ℤ) (hn : 0≤n) (hm : 0≤m) (hv : 0≤v)
-    (hw : t+2*(n+m)<440400) (hl : l=n+m) (first : 6*v≤k+e+4*l)
+    (hw : t+2*(n+m)<457000) (hl : l=n+m) (first : 6*v≤k+e+4*l)
     (second : 5*v+z≤k+e+5*l) (upper : k+e≤4*t-1048576)
-    (third : 6*v≤e+2*t+2*l) (cap : e≤6*t+4*l-2097152 ∨ e≤2*t-1048576) :
-    260261000000 < 1000000*t+2075927*n+1037751*m-1036757*v-143887*z := by
+    (third : 6*v≤e+2*t+2*l) (cap : k+e≤6*t+2*l-2097152 ∨ e≤2*t-1048576) :
+    260245299464 < 1000000*t+1967524*n+983506*m-989055*v-164466*z := by
   rcases cap with c|c <;> linarith
 
 private theorem upper {D : KerD45Data} (S : KerD45Syzygy D)
@@ -60,7 +60,7 @@ private theorem upper {D : KerD45Data} (S : KerD45Syzygy D)
     (k l : ℤ) (kl : -2*l≤k)
     (kcap : k+max 0 (spatialDegree (planeValue S)-wY)+5≤2*((D.W_F:ℤ)-5242874)) :
     k+spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤4*((D.W_F:ℤ)-5242874)-1048576 ∧
-    (spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤6*((D.W_F:ℤ)-5242874)+4*l-2097152 ∨
+    (k+spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤6*((D.W_F:ℤ)-5242874)+2*l-2097152 ∨
      spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤2*((D.W_F:ℤ)-5242874)-1048576) := by
   let v := planeValue S
   let p := planeMap r+planeMap q*v^2
@@ -99,7 +99,7 @@ theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : 
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<440400) :
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000) :
     CrossObjective6430 D ∨ BetaObjective D := by
   let a := planeMap (D.gj 2)
   let k := nativeDeterminantValue p q r
@@ -151,7 +151,7 @@ theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : 
     unfold t; linarith only [hk]
   have ep : ε≤1048576 := by
     have hk : -2*((D.n0+D.n1:ℕ):ℤ)≤spatialDegree k := native_determinant_degree_lower s p q r p2 q2 r2
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<440400 at width
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<457000 at width
     unfold t at kc
     clear * - kc hk width; omega
   have qc : (q.natDegree:ℤ)≤t := by

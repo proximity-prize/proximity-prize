@@ -90,7 +90,7 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
 theorem locator_height_le_6422 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
     (j : ℕ) (a e : K[X]) (gd : A.secondG B = a ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j)) :
     j ≤ 19 := by
   have dg := (A.second_G_degree B bn width).2
@@ -152,7 +152,7 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 theorem terminal_locator_height_6422 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (r : K[X]) (bn : D.gj 1 ≠ 0)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 457000)
     (j : ℕ) (a e : K[X]) (gd : A.secondG B = a ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j)) :
     2 * terminalCoordinates A B r 18 + 2 * (2:ℚ)^j ≤ terminalCoordinates A B r 15 := by
   have hj := A.locator_height_le_6422 B bn width j a e gd ed

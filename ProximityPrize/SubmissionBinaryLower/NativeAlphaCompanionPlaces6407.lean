@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.CrossPolar41
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionWitness6430
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionCuts6430
 import ProximityPrize.SubmissionBinaryLower.HighThreeProfile6407
@@ -76,7 +77,7 @@ private theorem slope_eval_shifted {D : KerD45Data} (s : KerD45Syzygy D) (y : K)
   exact (quartic_translate_unchanged _ _ _ _ _).symm
 
 /-- The genuine local integer row data for the second-layer companion. -/
-theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
+theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
@@ -85,7 +86,7 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -104,6 +105,10 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
       AlphaCompanionOrderRows (ord x (ext A.layer.next)) g a h y m k (ord x (ext A.Q))
         (-ord x (ext (nativeShiftedQuotient s q r))) ρ (ord x (ext T)) θ g₁ z
         (ord x (ext B.next)) pole piBound (ord x (ext (planeMap B.den))) i e ∧
+      ord x (ext A.layer.next)+g-a-ρ-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ ord x (ext A.Q) ∧
+      (-piBound-1+e ≤ 4*ρ) ∧
+      (0 < g → m+i-e≤a+2*ord x (ext A.Q)) ∧
+      ord x (ext (planeMap Ndom)) = e ∧
       (A.P≠0 → g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ ord x (ext A.P)) ∧
       (e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) ∧
       (orderOneCredit D x=1 → a=0 → m+1 ≤ k+2*i) := by
@@ -235,6 +240,11 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     rw [mul_div_assoc b P Q₀]
     simpa only [b,V,P,Q₀,γ,M,R₀,g,map_add,map_mul,map_div₀] using e
   have pay := alpha_leading_payer_order x aN Q₀n gn γN fN Rne Qn γ0 ad e i m sh pO' aD
+  -- The complete shifted order also pays the leading term at high nodes.
+  have hard := alpha_leading_payer_order x aN Q₀n gn γN fN Rne Qn γ0 ad i i (m+2*(e-i))
+      le_rfl (pO'.imp_right (by intro hp; clear * - hp; omega)) aD
+  rw [show (m+2*(e-i)+1)/2=(m+1)/2+(e-i) by omega,
+      show ord x Q₀-((m+1)/2+(e-i))-ord x a = ord x Q₀-(m+1)/2-ord x a-e+i by ring] at hard
   have payB (Pn : A.P≠0) :=
     alpha_middle_payer_order x bN Q₀n MN gn γN Rne ((_root_.map_ne_zero ext).mpr Pn) γ0 bd e i m me
       pO' bD
@@ -243,8 +253,74 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     unfold α h
     linarith only [abO]
   change 2*((m+1)/2)-2*i+4*alphaThreeCredit D x ≤ ord x (ext (nativeDeterminantValue p q r)) at kC
-  refine ⟨e,m,piBound,⟨site,a0,bh,factor,qOrd,m0,mθ,?_,uC,bo _ yp,bo _ y1p,z0 _,f₂Ord,q₁Ord,
-    polar.2,polar.1,pay,rfl,To,cb⟩,payB,?_,?_⟩
+  have parity37 : 0 < m → α+e-i < m → (α+e-i-m)%2=0 := by
+    intro pos low
+    obtain ⟨vn,vo⟩ := positive pos
+    change V≠0 at vn
+    change ord x V=e-i-m at vo
+    change rationalDerivative (a*V)=0 ∨ 0 ≤ ord x (rationalDerivative (a*V)) at aD
+    have eq : ord x (a*V)=α+e-i-m := by rw [ord_mul x aN vn,vo]; unfold α; ring
+    by_contra bad
+    have odd : (α+e-i-m)%2=1 := by clear * - bad; omega
+    have v := rational_derivative_odd_order x (mul_ne_zero aN vn) (by rw [eq]; exact odd)
+    rcases aD with h|h
+    · exact v.1 h
+    · rw [v.2,eq] at h
+      clear * - low h
+      omega
+  have right41 := right_quartic_order41 x M R₀ T₀ MN Rne Tne e piBound me
+    (by clear * - site; omega) Wn Wl To
+  have sharp41 : 0<ord x g → m+i-e≤α+2*ord x (ext A.Q) := by
+    intro gp
+    let d := ext (planeMap A.layer.den)
+    have dn : d≠0 := (_root_.map_ne_zero ext).mpr (nz _ A.layer.den_ne)
+    have loc : M*d^4=γ^4*yf+g^4 := by
+      have l : Ndom*A.layer.den^4=(C A.gamma)^4*A.Y+A.G^4 := A.layer.locator
+      simpa only [M,d,γ,yf,g,map_mul,map_add,map_pow] using congrArg (fun w => ext (planeMap w)) l
+    have d0 := z0 A.layer.den
+    have mpos := z0 Ndom
+    have unit : ord x d=0 := polar_den_unit41 x M γ yf d g MN γN yn dn gn loc mpos γ0 d0 (bo _ yp) gp
+    have dq : rationalDerivative (M*f₁)= (ext A.Q)^2 := by
+      dsimp only [M,f₁,NativeAlphaData.Q]
+      rw [←map_mul,rationalDerivative_extend,←map_pow]
+      rfl
+    have mf0 : 0≤ord x M+ord x f₁ := by
+      have hy : ord x yf=0 ∨ ord x yf=1 := bo _ yp
+      have hb : 0≤ord x b := z0 _
+      have hm : 0≤ord x M := mpos
+      change 0≤ord x a at a0
+      clear * - abO hy hb hm a0
+      omega
+    by_cases mp : 0<m
+    · obtain ⟨vn,vo⟩ := positive mp
+      change V≠0 at vn
+      change ord x V=e-i-m at vo
+      have da : 0≤ord x (rationalDerivative (a*V)) := by
+        rcases aD with h|h
+        · change rationalDerivative (a*V)=0 at h
+          rw [h,general_ord_zero]
+        exact h
+      rw [Hform] at Hnorm
+      have h := polar_second_order41 x a b cY M γ R₀ T₀ Q₀ P V g yf d f₁ (ext A.Q)
+        aN MN fN dn Qn ab loc qR Hnorm line dq a0 mpos γ0.ge (z0 _) (z0 _) d0 mf0 da vn
+      rw [unit,vo] at h
+      unfold α
+      clear * - h
+      omega
+    · have hq : 0≤2*ord x (ext A.Q) := by
+        have h : 0≤ord x (rationalDerivative (M*f₁)) := by
+          by_cases h : rationalDerivative (M*f₁)=0
+          · rw [h,general_ord_zero]
+          have low := rational_derivative_lower_order x (mul_ne_zero MN fN) h
+          rw [ord_mul _ MN fN] at low
+          clear * - low mf0
+          omega
+        rw [dq,ord_pow _ Qn] at h
+        exact h
+      clear * - mp sh a0 hq
+      omega
+  refine ⟨e,m,piBound,⟨site,parity37,a0,bh,factor,qOrd,m0,mθ,?_,uC,bo _ yp,bo _ y1p,z0 _,f₂Ord,q₁Ord,
+    polar.2,polar.1,pay,rfl,To,cb⟩,hard,right41,sharp41,me,payB,?_,?_⟩
   · linarith only [kC]
   · intro en
     have order : ord x M=1 := me.trans en
@@ -254,6 +330,42 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
       (fun z => gn (by dsimp only [g]; rw [z,map_zero,map_zero])) loc₀ order,
       node_source_order x A.gamma A.gamma_ne B.den _ _ y1p g₁n loc₁ order⟩
   · exact one_determinant6430 s p q r qn p2 q2 r2 R T norm x y e m me m0 mθ positive
+
+theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
+    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
+    (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
+    (cap : ∀ i,D.k i ≤ 3)
+    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
+    ∃ (e m piBound : ℤ),
+      let a := ord x (ext (planeMap (D.gj 2)))
+      let h := ord x (ext (planeMap (D.gj 1)))-e
+      let g := ord x (ext (planeMap A.G))
+      let g₁ := ord x (ext (planeMap (A.secondG B)))
+      let z := ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
+      let y := ord x (ext (planeMap A.Y))
+      let i := squarePolarAllowance D x
+      let θ := ord x (ext (planeMap q))
+      let ρ := ord x (ext R)
+      let k := ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x
+      let pole := max 0 (-ord x (ext (A.secondPhi B)))
+      AlphaCompanionOrderRows (ord x (ext A.layer.next)) g a h y m k (ord x (ext A.Q))
+        (-ord x (ext (nativeShiftedQuotient s q r))) ρ (ord x (ext T)) θ g₁ z
+        (ord x (ext B.next)) pole piBound (ord x (ext (planeMap B.den))) i e ∧
+      ord x (ext (planeMap Ndom)) = e ∧
+      (A.P≠0 → g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ ord x (ext A.P)) ∧
+      (e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) ∧
+      (orderOneCredit D x=1 → a=0 → m+1 ≤ k+2*i) := by
+  obtain ⟨e,m,piBound,rows,_,_,_,rest⟩ := native_alpha_companion_order_rows40 A B p0 bn qn r
+    p2 q2 r2 Rn Tn Φn norm width cap primitive x
+  exact ⟨e,m,piBound,rows,rest⟩
 
 /-- The exceptional odd leading order cannot realize determinant order zero. -/
 theorem tiny_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
@@ -303,7 +415,7 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -319,7 +431,7 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
       let a := ord x (ext (planeMap (D.gj 2)))
       let b := orderOneCredit D x;
       -3*u+18*pole+max (4*b) (b+3*(a%2)) ≤ 18*k+4*a+6*ord x (ext B.next)+60*i-72*c) := by
-  obtain ⟨e,m,piBound,data,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
+  obtain ⟨e,m,piBound,data,_,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
     Rn Tn Φn norm width cap primitive x
   have phin := (_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
   have ueq := congrArg ext (A.shifted_eq r p2 q2 r2 norm)
@@ -386,7 +498,7 @@ theorem native_alpha_nonzero_phi_places {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :

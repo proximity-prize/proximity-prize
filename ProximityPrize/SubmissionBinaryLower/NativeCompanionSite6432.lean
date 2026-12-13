@@ -1,3 +1,11 @@
+import ProximityPrize.SubmissionBinaryLower.CrossRoot42
+import ProximityPrize.SubmissionBinaryLower.CrossRoot41
+import ProximityPrize.SubmissionBinaryLower.CrossFlat41
+import ProximityPrize.SubmissionBinaryLower.CrossTilt41
+import ProximityPrize.SubmissionBinaryLower.CrossZero41
+import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceOddClassify6407
+import ProximityPrize.SubmissionBinaryLower.H16TotalNativeFailure6407
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionNormalized6432
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionBaseScalar6432
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionEvenScalar6432
@@ -13,11 +21,14 @@ set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 
-def score (t : Route) (k l pole₀ a d o z i b zd v : ℤ) : ℤ :=
+def score (flag : Bool) (t : Route) (k l pole₀ a d o z i b zd v Ex rho : ℤ) : ℤ :=
   match t with
-  | .even => 18*k-24*pole₀+4*a+6*d+o-z+57*i
-  | .product => 117*k-120*pole₀+38*a+51*d-18*z+390*i-20*b+18*v
-  | .quotient => 8*k-12*pole₀+3*a+6*d+o-2*z+31*i-4*b+8*zd+4*v
+  | .even => if flag then 9*k-4*pole₀+3*a+2*d-z+34*i-6*b+8*v else 42*k-48*pole₀+12*a+16*d-5*z+136*i-3*b+8*v
+  | .fourth => if flag then 28*k-37*pole₀+7*a+12*d-3*z+90*i-4*b+rho+2*Ex else 13*k-17*pole₀+5*a+5*d-5*z+44*i-4*b+rho
+  | .root41 => if flag then 8*k-11*pole₀+2*a+5*d+29*i-4*b+2*zd+v else 5*k-7*pole₀+2*a+3*d-2*z+18*i-b+2*zd+v
+  | .tilt41 => if flag then 4*k-2*l+a+13*i+zd+2*v else 13*k-17*pole₀+5*a+5*d-5*z+44*i-4*b+rho
+  | .product => if flag then 6*k+3*a-z+20*i-2*b+4*v else 24*k-24*pole₀+6*a+8*d-z+80*i-5*b+4*v
+  | .quotient => if flag then k-2*pole₀+a+2*d-z+6*i-2*b+4*zd+2*v else 109*k-6*l-146*pole₀+34*a+68*d+9*o-19*z+403*i-40*b+76*zd+38*v
   | .logarithm => k-l+d+5*i-b+zd+v
 
 section
@@ -29,24 +40,70 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     (at_node : e=1 → y=(if 0 < g then 1 else 0) ∧ j=(if 0 < g₂ then 1 else 0))
     (rel : l ≤ 2*pole₀-o) (par : l%2=y) (z0 : 0 ≤ pole₀)
     (boost : b=1 → a=0 → m+1 ≤ k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → pole₀=1 → 2 ≤ k) (H : ℤ) (hn : 0 ≤ H) :
-    0  ≤  15*k-20*pole₀+3*a+6*d+2*o-a%2+50*i-2*b ∧
-    ∀ (t : Route) (v J W : ℤ), 2*J=o-l+2*zd-2*a → 2*W=k+4*H-2*a →
-      t.point (g-zd) J W R T v → 0  ≤  score t k l pole₀ a d o (a%2) i b zd v := by
-  refine ⟨rowBase p bs g0 gg yy at_node rel par z0 boost tiny, ?_⟩
-  intro t v J W je we pt
+    (tiny : i=0 → m=0 → a=3 → h=1 → pole₀=1 → 2 ≤ k) (H : ℤ) (hn : 0 ≤ H)
+    (Ex : ℤ) (ex : 0 ≤ Ex) (site : e=1 → i=0 → 0<a → 1 ≤ Ex) (tp : 0 ≤ T+k+3*i)
+    (ro : -π₀-1+e ≤ 4*R)
+    (hc : H+i≤1) (hex : H≤Ex)
+    (one : b=1 → a=1 → k= -2 → 0≤R)
+    (sharp : o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ Q) :
+    0  ≤  15*k-20*pole₀+3*a+6*d+2*o-a%2+50*i-2*b ∧ a%2 ≤ o-d+i ∧
+    ∀ (flag : Bool) (t : Route) (v J W : ℤ), 2*J=o-l+2*zd-2*a → 2*W=k+4*H-2*a →
+      t.point (g-zd) J W R T v → 0  ≤  score flag t k l pole₀ a d o (a%2) i b zd v Ex R := by
+  have cheap : a%2 ≤ o-d+i := by
+    have hh := p.middle
+    have ha := p.leading
+    have hf := p.factor
+    have ho := p.second_factor
+    have hs := p.source
+    have hi := p.site
+    clear * - hh ha hf ho hs hi yy
+    by_cases hz : 0 < a <;> omega
+  refine ⟨rowBase p bs g0 gg yy at_node rel par z0 boost tiny, cheap, ?_⟩
+  intro flag t v J W je we pt
   cases t with
   | even =>
-    change W%2=0 at pt
-    exact rowEven p bs g0 gg yy at_node rel par z0 boost tiny (by clear * - we pt; omega)
+    obtain ⟨we0,rt,U,eq,u⟩ := pt
+    have even : (k+2*a)%4=0 := by clear * - we we0; omega
+    have prior := rowEven p bs g0 gg yy at_node rel par z0 boost tiny even
+    have debt := noDebt40 p g0 gg yy (fun e => (at_node e).1) prior even sharp
+    cases flag
+    · exact even40 p yy bs prior debt even tp boost U v eq u
+    · exact even41 p yy bs g0 even tp prior debt boost (fun e => (at_node e).1) ro U eq u
+  | fourth =>
+    obtain ⟨we0,_,flat,_,_,angle⟩ := pt
+    have even : (k+2*a)%4=0 := by clear * - we we0; omega
+    cases flag
+    · exact fourth40 p g0 gg yy bs even tp rel par z0 boost tiny (fun e => (at_node e).1) one flat sharp
+    · exact flat41 p g0 gg yy bs even tp rel par z0 boost tiny (fun e => (at_node e).1) one flat sharp ro H Ex ex (by clear * - angle we; omega)
+        ⟨hn,hex,hc⟩ site
+  | root41 =>
+    obtain ⟨we0,flat,go,pay⟩ := pt
+    have even : (k+2*a)%4=0 := by clear * - we we0; omega
+    cases flag
+    · exact root42 p g0 gg yy bs even tp rel par z0 boost tiny (fun e => (at_node e).1) one flat sharp ro go pay
+    · exact root41 p g0 gg yy bs even tp rel par z0 boost tiny (fun e => (at_node e).1) one flat sharp ro go pay
+  | tilt41 =>
+    obtain ⟨we0,flat,go,ξ,ψ,xe,ye,lc,lv⟩ := pt
+    have even : (k+2*a)%4=0 := by clear * - we we0; omega
+    cases flag
+    · exact fourth40 p g0 gg yy bs even tp rel par z0 boost tiny (fun e => (at_node e).1) one flat sharp
+    · have hθ := p.wronskian
+      exact tilt41 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc
+        (by clear * - xe we; omega) (by clear * - ye je hθ; omega) lc lv
   | product =>
-    have hprod := rowProduct p bs g0 gg yy at_node rel par z0 boost tiny v pt
-    have aux := rowAux6436 p bs g0 gg yy at_node rel par z0 boost tiny
-    simp only [score]
-    linarith only [hprod,aux]
+    have ke : k%2=0 := by clear * - we; omega
+    have prior := cutProduct37 p bs g0 gg yy at_node rel par z0 boost tiny ke v pt
+    cases flag
+    · exact cutProduct38 p bs g0 gg yy boost tiny ke v pt tp prior
+    · exact product41 p yy bs ke tp boost (fun e => (at_node e).1) ro pt
   | quotient =>
-    exact rowQuotient p bs g0 gg yy at_node rel par z0 boost tiny
-      (by clear * - we; omega) v pt.1 pt.2
+    have even : k%2=0 := by clear * - we; omega
+    have b1 := rowQuotient p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
+    have b2 := cutQuotient37 p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
+    cases flag
+    · simp only [score,Bool.false_eq_true,ite_false]
+      linarith only [b1,b2]
+    · exact shortBound41 p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
   | logarithm =>
     have dw : W-W%2-J-g+zd ≤ v := by
       have h : W-W%2-J-(g-zd) ≤ v := pt.2.1
@@ -78,6 +135,53 @@ private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
 
 attribute [local irreducible] Ndom
 
+
+noncomputable def exSites37 (D : KerD45Data) : Finset L :=
+  (nativeExceptionalTwoSites D).map
+    ⟨fun i => jK (BinaryIRSProfile.domain i),(jK).injective.comp BinaryIRSProfile.domain.injective⟩
+
+noncomputable def exCredit37 (D : KerD45Data) (x : L) : ℤ :=
+  if x∈exSites37 D then 1 else 0
+
+theorem exSum37 (D : KerD45Data) (s : Finset L) :
+    (∑ x∈s,exCredit37 D x) ≤ (B6407H16Total.nativeExceptional D:ℤ) := by
+  unfold exCredit37
+  rw [←Finset.sum_filter, Finset.sum_const,nsmul_eq_mul,mul_one]
+  have sub : s.filter (·∈exSites37 D) ⊆ exSites37 D := fun _ h => (Finset.mem_filter.mp h).2
+  have n := Finset.card_le_card sub
+  have sz : (exSites37 D).card = B6407H16Total.nativeExceptional D := by
+    unfold exSites37 B6407H16Total.nativeExceptional
+    rw [Finset.card_map,nativeExceptionalTwoSites_fibre]
+  exact Int.ofNat_le.mpr (le_trans n (le_of_eq sz))
+
+private theorem highRoot37 {D : KerD45Data} (cap : ∀ i,D.k i ≤ 3) (x : L)
+    (me : ord x (ext (planeMap Ndom))=1) (ix : squarePolarAllowance D x=0)
+    (lead : 0 < ord x (ext (planeMap (D.gj 2)))) :
+    1 ≤ exCredit37 D x + alphaThreeCredit D x := by
+  have node : ∃ j : I, x=jK (BinaryIRSProfile.domain j) := by
+    by_contra h
+    have m := square_polar_order_locator_exterior x h
+    exact one_ne_zero (me.symm.trans m)
+  obtain ⟨j,hj⟩ := node
+  have hi : 2 ≤ D.k j := by
+    by_contra! h
+    have e : x∈squarePolarLowNodes D :=
+      Finset.mem_map.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,hj.symm⟩
+    rw [squarePolarAllowance,if_pos e] at ix
+    exact one_ne_zero ix
+  have nz : 0 ≤ exCredit37 D x := by unfold exCredit37; split <;> decide
+  rw [alphaThreeCredit_at D j x hj]
+  by_cases three : D.k j=3
+  · rw [if_pos three]; omega
+  have two : D.k j=2 := by have := cap j; omega
+  rw [hj,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at lead
+  have root : (D.gj 2).eval (BinaryIRSProfile.domain j)=0 :=
+    (rootMultiplicity_pos D.g2_ne_zero).mp (by exact_mod_cast lead)
+  have ex : x∈exSites37 D := Finset.mem_map.mpr
+    ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,two,root⟩,hj.symm⟩
+  rw [exCredit37,if_pos ex,if_neg three]
+  decide
+
 theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -87,7 +191,7 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -103,12 +207,12 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     let g := ord x (ext (planeMap A.G))
     (A.P≠0 → 0 ≤ 6*k-4*l-2*pole₀+a+11*d-4*o-a%2+28*i-6*b+3*ord x (ext A.P)) ∧
     (A.P=0 →
-      0 ≤ 15*k-20*pole₀+3*a+6*d+2*o-a%2+50*i-2*b ∧
-      ∀ (t : Route) (v J W : ℤ), 2*J=o-l+2*zd-2*a →
+      0 ≤ 15*k-20*pole₀+3*a+6*d+2*o-a%2+50*i-2*b ∧ a%2 ≤ o-d+i ∧
+      ∀ (flag : Bool) (t : Route) (v J W : ℤ), 2*J=o-l+2*zd-2*a →
         2*W=ord x (ext (nativeDeterminantValue p q r))-2*a →
         t.point (g-zd) J W (ord x (ext R)) (ord x (ext T)) v →
-        0 ≤ score t k l pole₀ a d o (a%2) i b zd v) := by
-  obtain ⟨e,m,piBound,data,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
+        0 ≤ score flag t k l pole₀ a d o (a%2) i b zd v (exCredit37 D x+alphaThreeCredit D x) (ord x (ext R))) := by
+  obtain ⟨e,m,piBound,data,sharp,right41,_,me,pay,node,boost⟩ := native_alpha_companion_order_rows40 A B p0 bn qn r p2 q2 r2
     Rn Tn Φn norm width cap primitive x
   have phin := (_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
   have ueq := congrArg ext (A.shifted_eq r p2 q2 r2 norm)
@@ -158,6 +262,13 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     have rel : -ord x (ext (nativeShiftedQuotient s q r)) ≤
         2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next) := by omega
     have h0 : 0 ≤ alphaThreeCredit D x := by unfold alphaThreeCredit; split <;> decide
+    have te : ord x (ext T)+(ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)+
+        3*squarePolarAllowance D x ≥ 0 := by
+      have low := native_general_T_place_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
+      change max 0 (-ord x (ext T))+4*alphaThreeCredit D x ≤
+        ord x (ext (nativeDeterminantValue p q r))+3*squarePolarAllowance D x at low
+      clear * - low
+      omega
     have comb := combine data bs g0 gEq yEq node rel (par.trans yEq.symm) (le_max_left _ _) boost
       (by
         intro i0 m0 a3 h1 z1
@@ -166,9 +277,24 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
         have wr := data.wronskian
         have pol := data.polar_lower
         apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;> omega)
-      _ h0
-    refine ⟨comb.1, ?_⟩
-    intro t v J W je we pt
-    exact comb.2 t v J W je (by rw [sub_add_cancel]; exact we) pt
+      _ h0 (exCredit37 D x+alphaThreeCredit D x)
+      (add_nonneg (by unfold exCredit37; split <;> decide) h0)
+      (fun he hi ha => highRoot37 cap x (me.trans he) hi ha)
+      (by clear * - te; omega) right41
+      (by
+        unfold squarePolarAllowance
+        split
+        · rename_i low
+          obtain ⟨j,hj,hx⟩ := Finset.mem_map.mp low
+          have l := (Finset.mem_filter.mp hj).2
+          rw [alphaThreeCredit_at D j x hx.symm,if_neg (by omega)]
+          decide
+        · unfold alphaThreeCredit; split <;> decide)
+      (by have z : 0 ≤ exCredit37 D x := by unfold exCredit37; split <;> decide
+          exact le_add_of_nonneg_left z)
+      (one_regular39 A qn r p2 q2 r2 Rn x) sharp
+    refine ⟨comb.1, comb.2.1, ?_⟩
+    intro flag t v J W je we pt
+    exact comb.2.2 flag t v J W je (by rw [sub_add_cancel]; exact we) pt
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

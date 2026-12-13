@@ -78,7 +78,8 @@ theorem local_wall1_I_mass {kind : TerminalSiteKind} {n : TerminalPointNumbers}
 
 theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n)
-    (j : ℕ) (hj : 4 ≤ j) (b Λ c : ℤ) :
+    (j : ℕ) (hj : 4 ≤ j) (b Λ c : ℤ)
+    (hs : 4*kind.threeCredit-3*kind.lowAllowance ≤ n.resultantDirection) :
     let H : ℤ := ((2 ^ j : ℕ) : ℤ)
     let r := 2 * n.terminalDenominator + n.finalSource
     let w := n.secondNumerator - n.firstDirection
@@ -96,7 +97,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       b = 0 ∧ ∃ ν : ℤ, 0 < ν ∧
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ (G = H → 2 * H ≤ Λ) ∧ (G = H → 4 ≤ ν → 6 * H ≤ Λ)) →
-    18*v - 10*δ ≤ 4*K + 12*r - 3*w - 6*G - 7*e + 4*c + Λ := by
+    44*v - 42*δ ≤ 12*K + 23*r - 2*w - 18*G - 14*e + 12*c + 3*Λ := by
   intro H r w δ v G K e hg hz hc hb hlo hev hno near
   obtain ⟨hH,hd,_,hsize⟩ := H_properties j hj
   have q := wall_point pr H b hH hd hg hz hb
@@ -128,9 +129,17 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have hp : 0 < G := by omega
   have hz0 : n.secondDenominator = 0 := by rcases pr.coprime_second with h|h <;> omega
   rw [hz0,zero_add] at hb
+  have so : 4*v-3*δ ≤ 2*K-w := by
+    linarith only [hs,pr.S_eq,pr.det_eq]
+  have sv : v=1 → e=1 := by
+    intro hv
+    have nd : kind.isNode=1 := by
+      change kind.threeCredit=1 at hv
+      cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hv ⊢
+    exact (pr.originY1 nd).trans (if_pos hp)
   have close : 0 < n.leading + 2 * G - w - r →
       0 < G + n.firstDenominator - n.crossPolynomial → (v = 1 → 2 ≤ r) →
-      18*v - 10*δ ≤ 4*K + 12*r - 3*w - 6*G - 7*e + 4*c + Λ := by
+      44*v - 42*δ ≤ 12*K + 23*r - 2*w - 18*G - 14*e + 12*c + 3*Λ := by
     intro lf ls vr
     obtain ⟨hb0, ν, hn, hmin, hl, hl2, hl6⟩ := near hp lf ls
     have kr : K = r-w := by rw [hb0,mul_zero] at hb; omega
@@ -142,7 +151,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have hν : H * ν ≤ Λ + H := by
       have hle : ν ≤ ν - ν%2 + 1 := by omega
       nlinarith only [hle,hH,hl]
-    apply q.near hgH hc0 (fun hu => (h2 hu).1) hpos kr vr (by omega) hl2
+    apply q.near hd so sv hgH hc0 (fun hu => (h2 hu).1) hpos kr vr (by omega) hl2
     · rcases min_cases (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial)
         with ⟨h,_⟩|⟨h,_⟩ <;> rw [h] at hmin <;> omega
     · intro gj
@@ -153,11 +162,18 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
         with ⟨h,_⟩|⟨h,_⟩ <;> rw [h] at hmin <;> omega
   by_cases hw : w ≤ r
   · by_cases hr : G ≤ r
-    · have hsh := q.hshift
-      have hv := q.hv
+    · have hv := q.hv
       have he := q.he
       have hi := q.hi
-      omega
+      have k := q.hK
+      by_cases fr : 2*G≤w+r
+      · linarith only [fr,hr,so,hi.1,hv.2,he.2,hlo,hc0,hgH,hH]
+      by_cases hcg : G ≤ n.crossPolynomial
+      · have gr := (wall1_caseB_ge pr hp hcg).2.1
+        linarith only [gr,so,k,hi.1,hv.2,he.2,hlo,hc0,hgH,hH]
+      obtain ⟨_,_,_,ls,vr⟩ := wall1_caseB_lt pr hp (lt_of_not_ge hcg)
+      have := q.ha
+      exact close (by omega) ls vr
     · have hc' : n.crossPolynomial < G := by
         by_contra! h
         have h3 := (wall1_caseB_ge pr hp h).2.1
@@ -168,7 +184,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       exact close (by omega) ls vr
   obtain ⟨_,_,_,_,hmain⟩ := wall1_caseC_dichotomy pr (by omega) (by omega)
   rcases hmain with ⟨we,_,w1,w2,w5,_⟩|⟨_,hv,_,_,_,lf,ls⟩
-  · apply q.main hsize hc0 h2 hpos (by omega) we w1 w2 w5 ((wall1_basic pr).2.2.2.2.2.2.2.2.2 hp) hlo
+  · apply q.main so hsize hc0 h2 hpos (by omega) we w1 w2 w5 ((wall1_basic pr).2.2.2.2.2.2.2.2.2 hp) hlo
     intro gh
     by_cases hb1 : b ≤ 1
     · left

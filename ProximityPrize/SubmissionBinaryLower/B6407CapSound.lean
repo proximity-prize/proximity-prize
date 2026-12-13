@@ -77,10 +77,10 @@ private lemma checkSideP64_card_le
           (1 + (2 * (wY : ℚ) - 1) * (2 * (w.h0 : ℚ) - 1) + 2 * ((w.h0 - (2 * wY + 1) : ℕ) : ℚ))) / (tDen : ℚ) by
       rw [add_div, mul_div_cancel_right₀ _ hne, mul_div_right_comm]]
     rw [div_le_iff₀ htDenQ]; linarith
-  have hCd_c7Q : ((2 * N_eff * N * 6 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) ≤ (w.Cd : ℚ) := by
-    have hQ : ((2 * N_eff * N * 6 + N * w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (w.M0 : ℚ) := by exact_mod_cast hCd_c7
-    rw [show ((2 * N_eff * N * 6 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) =
-        (((2 * N_eff * N * 6 : ℕ) : ℚ) + (N : ℚ) * (w.M0 : ℚ)) / (w.M0 : ℚ) by
+  have hCd_c7Q : ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) ≤ (w.Cd : ℚ) := by
+    have hQ : ((2 * N_eff * N * 4 + N * w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (w.M0 : ℚ) := by exact_mod_cast hCd_c7
+    rw [show ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) =
+        (((2 * N_eff * N * 4 : ℕ) : ℚ) + (N : ℚ) * (w.M0 : ℚ)) / (w.M0 : ℚ) by
       rw [add_div, mul_div_cancel_right₀ _ hM0Q.ne']]
     rw [div_le_iff₀ hM0Q]; push_cast at hQ ⊢; linarith
   have hCd_c6Q : ((16 * N_eff * N : ℕ) : ℚ) / (10000 ^ 2 : ℚ) + (N : ℚ) ≤ (w.Cd : ℚ) := by

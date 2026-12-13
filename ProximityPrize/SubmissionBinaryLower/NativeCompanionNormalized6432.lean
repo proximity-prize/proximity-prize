@@ -62,6 +62,37 @@ theorem nu_low {D : KerD45Data} {s : KerD45Syzygy D}
   have c := g_degree (by decide : (0:ℤ)≤2) lo spl hi n
   omega
 
+theorem nu_split39 {D : KerD45Data} {s : KerD45Syzygy D}
+    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
+    : ∃ h : G, deg (ext (planeMap A.nu)+h^4) < 4 := by
+  obtain ⟨l,m,_,bound,_,split⟩ := native_locator_power_split 4 (by decide)
+  change l.natDegree<16 at bound
+  change Ndom=l+m^16 at split
+  let P := (C A.gamma)^4 * ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
+  have sd : P.natDegree ≤ 2 := by
+    have r := muldeg (C A.gamma ^ 4)
+      ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
+    have h := adddeg (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
+    have e := muldeg ((C A.eta)^2) ((Polynomial.X:K[X])^2)
+    simp only [natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at r h e
+    exact r.trans (h.trans (max_le (by decide) e))
+  have form : (A.nu+m^4)^4=l+P := by
+    have h : Ndom=A.nu^4+P := A.loc
+    rw [show (A.nu+m^4)^4=A.nu^4+(m^4)^4 from add_pow_char_pow _ _ 2 2,←pow_mul]
+    rw [split] at h
+    linear_combination -h+((m^16)-P)*CharTwo.two_eq_zero (R:=K[X])
+  have sm : (A.nu+m^4).natDegree < 4 := by
+    have dc := natDegree_add_le l P
+    rw [← form,natDegree_pow] at dc
+    omega
+  refine ⟨ext (planeMap m),?_⟩
+  rw [←map_pow,←map_add,←map_pow,←map_add]
+  by_cases z : A.nu+m^4=0
+  · rw [z,map_zero,map_zero]
+    simp [spatialDegree]
+  rw [spatialDegree_extend jK _ (nz _ z),spatialDegree_algebraMap]
+  exact_mod_cast sm
+
 private theorem g_low {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -108,8 +139,8 @@ theorem normalized
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (Pzero : A.P=0) :
     ∃ (t : Route) (v : G), v≠0 ∧
-      deg v ≤ t.cap (NativeAlphaData.bound4 D s-2097152)
-        ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) ∧
+      deg v ≤ t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
+        ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R) ∧
       ∀ x : L,
         let o := ord x (ext A.layer.next)
         let l := -ord x (ext (nativeShiftedQuotient s q r))
@@ -162,9 +193,40 @@ theorem normalized
     rw [spatialDegree_extend jK _ zero]
     exact rd.resolve_left zero
   have eq : ext w = (ext (c*R))^2 + ext g*ext J := by unfold w; simp only [map_add,map_pow,map_mul]
+  have cn : c≠0 := nz _ (C_ne_zero.mpr A.gamma_ne)
+  obtain ⟨u0,cn0,dd,nn,_,_,_⟩ := A.cross_zero_proportional B Pzero
+  have mult (p : K[X]) : (C u0*p).natDegree=p.natDegree := by
+    by_cases h : p = 0
+    · rw [h,mul_zero]
+    rw [natDegree_mul (C_ne_zero.mpr cn0) h,natDegree_C,zero_add]
+  have gu : ext g+ext (planeMap A.nu)≠0 →
+      deg (ext g+ext (planeMap A.nu))≤
+        (max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree := by
+    rw [←map_add,nn,dd,mult,mult]
+    have form : g+planeMap A.nu=planeMap (C A.gamma*A.layer.num)/planeMap A.layer.den := by
+      unfold g e d
+      simp only [NativeAlphaData.G,alphaG,map_add,map_mul]
+      field_simp [show planeMap A.layer.den≠0 from dn]
+      linear_combination (planeMap A.nu*planeMap A.layer.den)*CharTwo.two_eq_zero (R:=E)
+    rw [form]
+    intro n
+    have vn := (_root_.map_ne_zero ext).mp n
+    have nl : planeMap (C A.gamma*A.layer.num) ≠ 0 :=
+      fun z => vn (by rw [z,zero_div])
+    rw [spatialDegree_extend jK _ vn,spatialDegree_div nl dn,
+        spatialDegree_algebraMap,spatialDegree_algebraMap]
+    have m := muldeg (C A.gamma) A.layer.num
+    rw [natDegree_C,zero_add] at m
+    omega
+  have rord (x : L) : ord x (ext (c*R))=ord x (ext R) := by
+    rw [map_mul,ord_mul x (ne _ cn) (ne _ Rn)]
+    unfold c
+    rw [extended_constant_order,zero_add]
   obtain ⟨t,v,vn,cap,pt⟩ := geometry (ext R) (ext T) (ext (planeMap A.nu)) (ext g)
     (ext J) (ext (c*R)) (ext w) _ _ (ne _ Rn) (ne _ Tn) (ne _ gn) (ne _ jn) (ne _ wn)
-    eq (ext_deriv (nu_low A)) (ext_deriv (g_low A B Pzero)) tl rl
+    eq (ext_deriv (nu_low A)) (ext_deriv (g_low A B Pzero)) tl rl (nu_split39 A) gu
+      (by rw [dd,mult]; omega) (ne _ (mul_ne_zero cn Rn)) rord
+  rw [spatialDegree_extend jK _ Tn,spatialDegree_extend jK _ Rn] at cap
   refine ⟨t,v,vn,cap,?_⟩
   intro x
   obtain ⟨u,un,hd,_⟩ := A.cross_zero_proportional B Pzero

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.DegreeOne40
 import ProximityPrize.SubmissionBinaryLower.NativeDenominatorProtocol6407
 import ProximityPrize.SubmissionBinaryLower.LowTangentJets6407
 import ProximityPrize.SubmissionBinaryLower.GatePayments6430
@@ -26,10 +27,14 @@ seeds with stable native reduced denominator degree. -/
 def JetStabilizedPricing : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) ≤ 440399) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) ≤ 456999) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<60001) →
+      (321000 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1 →
+        ∀ z∈S,G_val f.WF f.k (Az z)<55001) →
+    (420000 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1 →
+        ∀ z∈S,G_val f.WF f.k (Az z)<49001) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
         ∀ s : KerD45Syzygy d.D, ∀ R T : FractionRing K[X],
@@ -41,7 +46,7 @@ def JetStabilizedPricing : Prop :=
           ∀ den : K[X][X], IsReduced ((f.F.coeff 1).coeff 4) den →
           (∀ z∈S,∀ d : NativeAt f z (P z) (Az z),
             (denominator (d.D.gj 2)).natDegree=den.natDegree) →
-          LowerJetsStable f z → MiddleStable f z →
+          CubicJetsStable f z → MiddleStable f z →
           FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q)
 
 private theorem widen {u₀ u₁ : I→K} {q : ℕ} {S E : Finset K}
@@ -92,7 +97,7 @@ theorem dense_after_gates_6430 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
   have ns := d.D.n_sum_eq_N
   have az := d.D.a_sum_eq_card
   have many := d.D.hAz_card
-  change 1480023 ≤ d.D.Az.card at many
+  change 1479542 ≤ d.D.Az.card at many
   change d.D.n0 + d.D.n1 + d.D.n2 + d.D.n3 = 2097152 at ns
   push_cast at gap
   norm_num [wY]
@@ -102,11 +107,15 @@ theorem native_small_payment_6430 (core : JetStabilizedPricing)
     {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
     (lower : 5242874 ≤ f.WF) (upper : f.WF < 5872020)
     (seed : wYZ q f.F ≤ 1902) (height : B6402MixedDegree.mixed q f.F < 41*q)
-    (charge : B6407LabelAlphabet.charge f < 139488)
+    (charge : B6407LabelAlphabet.charge f < 161895)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001) :
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001)
+    (gap55 : 321000 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1 →
+      ∀ z∈S,G_val f.WF f.k (Az z)<55001)
+    (gap49 : 420000 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1 →
+      ∀ z∈S,G_val f.WF f.k (Az z)<49001) :
     FamilyPayment u₀ u₁ q S P Az (5000000000000000000*q-500000000*q) := by
   classical
   rcases gates_or_payment_6430 hq f lower upper seed height charge S P Az native gap with paid|⟨window,geometry,derivativeGate,plane⟩
@@ -125,7 +134,7 @@ theorem native_small_payment_6430 (core : JetStabilizedPricing)
   have WFhi : f.WF≤5600000 := window.weightCap
   have hht106 : B6402MixedDegree.mixed q f.F < 106 * q := window.height.trans_le (by omega)
   obtain ⟨den,ED,red,denLoss,stays⟩ := stable_denominator_small f WFhi hht106
-  obtain ⟨EJ,jetLoss,cleanJet⟩ := stable_lower_jets f hht106.le
+  obtain ⟨EJ,jetLoss,cleanJet⟩ := stable_cubic_jets f hht106.le
   obtain ⟨EM,midLoss,cleanMid⟩ := stable_middle f hht106.le
   let E := EE∪(ED∪(EJ∪EM))
   have loss : E.card≤escapeReserve q+denominatorReserve q := by
@@ -160,13 +169,15 @@ theorem native_small_payment_6430 (core : JetStabilizedPricing)
         rw [r.weight,cs.2.2.1,cs.2.2.2]
         exact geometry.fourth
       obtain ⟨R,T,normal⟩ := B6407NativePlace.native_fourth_normal_form_of_profile s ft₄
-      have affineLoad : r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<445000 := by
+      have affineLoad : r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<457000 := by
         rw [r.weight,cs.1,cs.2.1]
         have pl := geometry.plane
         norm_num [wY]
         omega
       exact core hq f window geometry derivativeGate plane U P Az (fun z hz => native z (back z hz))
         (fun z hz => gap z (back z hz))
+        (fun wide z hz => gap55 wide z (back z hz))
+        (fun wide z hz => gap49 wide z (back z hz))
         (fun z hz => dense z (back z hz)) z h r rLow s R T normal
         (fun bn => B6407NativePlace.native_wronskian_square_roots bn affineLoad)
         den red (fun z hz d => stays z

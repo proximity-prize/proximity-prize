@@ -31,6 +31,60 @@ private theorem high_degree (A : NativeAlphaData s p q R T) : 524288 ≤ A.nu.na
   rw [←form,locator_degree,natDegree_pow] at d
   omega
 
+theorem companion_T_degree39 (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (Rn : R ≠ 0) (Tn : T ≠ 0) (phi : A.secondPhi B≠0)
+    (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (large : bound4 D s-2097152 < 4*spatialDegree R) :
+    spatialDegree T+524288 ≤ spatialDegree R ∧ 4*spatialDegree R ≤ bound4 D s := by
+  have pair := A.quartic_infinity Tn normal
+  have ts : spatialDegree T+524288 ≤ spatialDegree R := by
+    have h := high_degree A
+    have nu : A.nu ≠ 0 := fun z => by rw [z,natDegree_zero] at h; omega
+    have nn : planeMap A.nu ≠ 0 :=
+      fun z => nu ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
+    by_contra bad
+    have hi : spatialDegree R < spatialDegree (planeMap A.nu*T) := by
+      rw [spatialDegree_mul nn Tn,spatialDegree_algebraMap]
+      omega
+    obtain ⟨un,eq⟩ := spatialDegree_add_of_lt Rn (mul_ne_zero nn Tn) hi
+    have low := pair.2.resolve_left un
+    omega
+  have exactHigh : A.nu.natDegree=524288 := by
+    have hb := high_degree A
+    let L := ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
+    have right : ((C A.gamma)^4*L).natDegree ≤ 2 := by
+      have t : L.natDegree ≤ 2 := by
+        have a := natDegree_add_le (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
+        have b := natDegree_mul_le (p:=(C A.eta)^2) (q:=(Polynomial.X:K[X])^2)
+        simp only [natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at a b
+        exact a.trans (max_le (by decide) b)
+      have d := natDegree_mul_le (p:=(C A.gamma)^4) (q:=L)
+      rw [natDegree_pow,natDegree_C,mul_zero,zero_add] at d
+      exact d.trans t
+    have form : Ndom=A.nu^4+(C A.gamma)^4*L := A.loc
+    have hi : ((C A.gamma)^4*L).natDegree < (A.nu^4).natDegree := by rw [natDegree_pow]; omega
+    have d := natDegree_add_eq_left_of_natDegree_lt hi
+    rw [←form,locator_degree,natDegree_pow] at d
+    omega
+  have nn : planeMap A.nu ≠ 0 := by
+    intro z
+    have nu : A.nu=0 := (IsFractionRing.injective K[X] E) (by simpa [planeMap] using z)
+    rw [nu,natDegree_zero] at exactHigh
+    omega
+  have lo : spatialDegree R ≤ spatialDegree T+524288 := by
+    by_contra! h
+    have hi : spatialDegree (planeMap A.nu*T) < spatialDegree R := by
+      rw [spatialDegree_mul nn Tn,spatialDegree_algebraMap,exactHigh]
+      omega
+    obtain ⟨un,eq⟩ := spatialDegree_add_of_lt (mul_ne_zero nn Tn) Rn hi
+    rw [add_comm] at un eq
+    have low := pair.2.resolve_left un
+    omega
+  have tb := pair.1
+  omega
+
 /-- Treat the denominator and numerator contributions separately in the second
 companion. The latter is controlled by the signed degree of R. -/
 theorem split_infinity_6434 (A : NativeAlphaData s p q R T)

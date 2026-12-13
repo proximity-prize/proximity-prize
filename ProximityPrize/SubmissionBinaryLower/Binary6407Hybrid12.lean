@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.P64StripOrders41
 import ProximityPrize.SubmissionBinaryLower.Binary6407FarkasVerifier
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
@@ -22,7 +23,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -30,7 +31,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -59,12 +60,12 @@ lemma fullLines_subset_eq {R : Tri} (hirr : Irreducible R) (hpos : 1 ≤ R.natDe
     (hmatch : ∀ z ∈ Vs, ∀ i, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z ^ q₀ * u₁ i)
     (hbad : ∀ z ∈ Vs, BadOn6407 u₀ u₁ (Az z))
     (m_j B_j H_j count_j : ℕ)
-    (hcert : ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1877152 828575 1260023 m_j B_j H_j)
-    (hcnt : ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1877152 828575 1260023 B_j H_j ≤ count_j)
-    (hB_j : B_j ≤ 2 * 828575 + 1)
-    (hlight : 220000 ≤ (P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
-              (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card ≤ 219999) :
-    Vs.card ≤ 220000 * d + count_j := by
+    (hcert : ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1871598 823021 1253988 m_j B_j H_j)
+    (hcnt : ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1871598 823021 1253988 B_j H_j ≤ count_j)
+    (hB_j : B_j ≤ 2 * 823021 + 1)
+    (hlight : 225554 ≤ (P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
+              (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card ≤ 225553) :
+    Vs.card ≤ 225554 * d + count_j := by
   classical
   have h1d : yzd R 1 ≤ d := by
     unfold P64Caps.YZ.yzSupportDegree
@@ -104,12 +105,12 @@ lemma fullLines_subset_eq {R : Tri} (hirr : Irreducible R) (hpos : 1 ≤ R.natDe
       exact (card_filter_not_mem_le_of_full BinaryIRSProfile.domain (linePow u₀ u₁ q₀) hirr hpos i
         hfull Vs P Az hcurve (fun z hz h => (hmatch z hz i).mpr (by rwa [eval_linePow] at h))).trans h1d
     have hfilt : (Vs.filter fun z => Λs ⊆ Az z).card ≤ count_j := by
-      have hn' : (Finset.univ \ Λs).card = 1877152 := by
+      have hn' : (Finset.univ \ Λs).card = 1871598 := by
         rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
           BinaryIRSProfile.card_index, hΛcard]
       rcases hq₀ with rfl | rfl
       · have hsh := P64Shorten.card_filter_subset_le BinaryIRSProfile.domain u₀ u₁ Λs wY A
-          1877152 828575 1260023 m_j B_j H_j hn' (by norm_num [wY, hΛcard]) (by norm_num [A, hΛcard])
+          1871598 823021 1253988 m_j B_j H_j hn' (by norm_num [wY, hΛcard]) (by norm_num [A, hΛcard])
           hcert (by norm_num) (by norm_num) (by norm_num) hB_j Vs P Az hP hcard
           (fun z hz i hi => by simpa using (hmatch z hz i).mp hi) hbad
         exact_mod_cast hsh.trans hcnt
@@ -127,7 +128,7 @@ lemma fullLines_subset_eq {R : Tri} (hirr : Irreducible R) (hpos : 1 ≤ R.natDe
           obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hw
           exact ⟨by simpa [sq, hsqrt_sq] using hz, by simp [sq, sqrtF_sq]⟩
         have hsh := P64Shorten.card_filter_subset_le BinaryIRSProfile.domain u₀ u₁ Λs wY A
-          1877152 828575 1260023 m_j B_j H_j hn' (by norm_num [wY, hΛcard]) (by norm_num [A, hΛcard])
+          1871598 823021 1253988 m_j B_j H_j hn' (by norm_num [wY, hΛcard]) (by norm_num [A, hΛcard])
           hcert (by norm_num) (by norm_num) (by norm_num) hB_j Vs' P' Az'
           (fun w hw => hP _ (hmem_sq w hw).1)
           (fun w hw => hcard _ (hmem_sq w hw).1)
@@ -152,8 +153,8 @@ lemma fullLines_subset_eq {R : Tri} (hirr : Irreducible R) (hpos : 1 ≤ R.natDe
       _ ≤ (∑ i ∈ Λs, (Vs.filter fun z => i ∉ Az z).card) + count_j :=
             Nat.add_le_add Finset.card_biUnion_le hfilt
       _ ≤ (∑ _i ∈ Λs, d) + count_j := Nat.add_le_add_right (Finset.sum_le_sum hline) _
-      _ = 220000 * d + count_j := by rw [Finset.sum_const, smul_eq_mul, hΛcard]
-  · -- Few lines: |lam| ≤ 219999 ⇒ |Az z \ lam| ≥ A - 219999 = 1260024, total ≤ N * d ⇒ |Vs| ≤ 2 * d
+      _ = 225554 * d + count_j := by rw [Finset.sum_const, smul_eq_mul, hΛcard]
+  · -- Few lines: |lam| ≤ 225553 ⇒ |Az z \ lam| ≥ A - 225553 = 1253989, total ≤ N * d ⇒ |Vs| ≤ 2 * d
     have hO := sum_card_sdiff_le_of_degree BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R hirr.ne_zero d
       (fun i => lineEval_degree R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i) q₀ d hRyz
         (linePow_natDegree_le u₀ u₁ q₀ i))
@@ -161,13 +162,13 @@ lemma fullLines_subset_eq {R : Tri} (hirr : Irreducible R) (hpos : 1 ≤ R.natDe
     have hcompl : (Finset.univ \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card ≤ N := by
       have : Fintype.card Idx = N := BinaryIRSProfile.card_index
       rw [← this]; exact Finset.card_le_univ _
-    have hlow : ∀ z ∈ Vs, 1260024 ≤ (Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card := by
+    have hlow : ∀ z ∈ Vs, 1253989 ≤ (Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card := by
       intro z hz
       have h1 := Finset.le_card_sdiff (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R) (Az z)
       have h2 := hcard z hz
       dsimp only [A] at h2
       omega
-    have hsum : Vs.card * 1260024 ≤ ∑ z ∈ Vs, (Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card := by
+    have hsum : Vs.card * 1253989 ≤ ∑ z ∈ Vs, (Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card := by
       rw [← smul_eq_mul, ← Finset.sum_const]
       exact Finset.sum_le_sum hlow
     have hN : N = 2097152 := rfl
@@ -190,7 +191,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -198,7 +199,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -296,7 +297,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -304,7 +305,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -533,7 +534,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -541,7 +542,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -574,31 +575,31 @@ theorem tight_single_line_missing (R : Tri) (hirr : Irreducible R) (hh : 1 ≤ R
     (hmiss : ∀ z ∈ S, (P z).eval (BinaryIRSProfile.domain i) ≠ (y i).eval z)
     (hτ : ∀ z ∈ S, 2 * (τ z : ℤ) * normalDefect R BinaryIRSProfile.domain y (Aset z) w wY ≤ C) :
     ∑ z ∈ S, τ z * lineOrd R (BinaryIRSProfile.domain i) (y i) ^ 2 ≤
-      C * R.natDegree ^ 2 * (4 * d + 1) := by
+      C * R.natDegree ^ 2 * (2 * d + 1) := by
   classical
   let h := R.natDegree
   let μ := lineOrd R (BinaryIRSProfile.domain i) (y i)
-  change ∑ z ∈ S, τ z * μ ^ 2 ≤ C * h ^ 2 * (4 * d + 1)
+  change ∑ z ∈ S, τ z * μ ^ 2 ≤ C * h ^ 2 * (2 * d + 1)
   by_cases hμ0 : μ = 0
   · simp [hμ0]
   have hμpos : 0 < μ := Nat.pos_of_ne_zero hμ0
   have hμh : μ ≤ h := lineOrd_le_natDegree_of_irreducible hirr hh (BinaryIRSProfile.domain i) (y i)
   have hqd : q * μ ≤ d := (Nat.mul_le_mul_left q hμh).trans hqh
   obtain ⟨ν, R'', _, hR0, hu⟩ := P64C7Slice.exists_slice R hirr hh (BinaryIRSProfile.domain i) (y i)
-  let E := P64C7Parameters.negativeParameter h d μ
-  have hc := P64C7Bessel.weighted_orders_le R hirr wY w q d (2 * h - μ) E (2 * h) (C * μ) ν
+  let E := P64Strip41.missingE h d μ
+  have hc := P64Strip41.weighted_orders_le R hirr wY w q d (2 * h - μ) E (2 * h) (C * μ) ν
     hRw hRyz BinaryIRSProfile.domain y i hy R'' hR0 hu hμh hqd (by omega) (Nat.succ_pos _)
-    (Nat.mul_pos hC hμpos) (by omega) (P64C7Parameters.negative_leading h q d μ (by omega) hμpos hμh)
+    (Nat.mul_pos hC hμpos) (by omega) (P64Strip41.leading h d μ (by omega) hμpos hμh)
     S P Aset (fun z => τ z * μ ^ 2) hP hcurve hderiv hμ hmatch hmiss (fun z hz => ?_)
-  · have hμE : μ * E ≤ 4 * h * d + h := by
-      have he := Nat.mul_div_le (4 * h * d) μ
-      unfold E P64C7Parameters.negativeParameter
+  · have hμE : μ * E ≤ 2 * h * d + h := by
+      have he := Nat.mul_div_le (2 * h * d) μ
+      unfold E P64Strip41.missingE
       rw [Nat.mul_add, Nat.mul_one]
       omega
     calc ∑ z ∈ S, τ z * μ ^ 2 ≤ h * (C * μ) * E := hc
       _ = C * h * (μ * E) := by ring
-      _ ≤ C * h * (4 * h * d + h) := Nat.mul_le_mul_left _ hμE
-      _ = C * h ^ 2 * (4 * d + 1) := by ring
+      _ ≤ C * h * (2 * h * d + h) := Nat.mul_le_mul_left _ hμE
+      _ = C * h ^ 2 * (2 * d + 1) := by ring
   · have he : ((2 * h : ℕ) : ℤ) - (2 * h - μ : ℕ) = μ := by
       rw [Nat.cast_sub (by omega : μ ≤ 2 * h)]; omega
     rw [he]
@@ -683,11 +684,11 @@ theorem tight_weighted_mass_le (R : Tri) (hirr : Irreducible R) (hh : 1 ≤ R.na
     (hτ : ∀ z ∈ S, 2 * (τ z : ℤ) * normalDefect R BinaryIRSProfile.domain y (Aset z) w wY ≤ C) :
     ∑ z ∈ S, τ z * P64C7Aggregate.mass R.natDegree
         (fun i => lineOrd R (BinaryIRSProfile.domain i) (y i)) (Aset z) ≤
-      C * R.natDegree ^ 2 * N * (6 * d + 2 * q * R.natDegree + 2) := by
+      C * R.natDegree ^ 2 * N * (4 * d + 2 * q * R.natDegree + 2) := by
   classical
   let μ : Idx → ℕ := fun i => lineOrd R (BinaryIRSProfile.domain i) (y i)
   have hline : ∀ i, (∑ z ∈ S, τ z * (if i ∈ Aset z then (R.natDegree - μ i) ^ 2 else μ i ^ 2)) ≤
-      C * R.natDegree ^ 2 * (6 * d + 2 * q * R.natDegree + 2) := by
+      C * R.natDegree ^ 2 * (4 * d + 2 * q * R.natDegree + 2) := by
     intro i
     let Sm := S.filter fun z => i ∈ Aset z
     let Su := S.filter fun z => i ∉ Aset z
@@ -714,9 +715,9 @@ theorem tight_weighted_mass_le (R : Tri) (hirr : Irreducible R) (hh : 1 ≤ R.na
     rw [he]; dsimp only [μ]; nlinarith only [hm, hu]
   simp only [P64C7Aggregate.mass, Finset.mul_sum]
   rw [Finset.sum_comm]
-  calc _ ≤ ∑ _ : Idx, C * R.natDegree ^ 2 * (6 * d + 2 * q * R.natDegree + 2) :=
+  calc _ ≤ ∑ _ : Idx, C * R.natDegree ^ 2 * (4 * d + 2 * q * R.natDegree + 2) :=
         Finset.sum_le_sum (fun i _ => hline i)
-    _ = C * R.natDegree ^ 2 * N * (6 * d + 2 * q * R.natDegree + 2) := by
+    _ = C * R.natDegree ^ 2 * N * (4 * d + 2 * q * R.natDegree + 2) := by
         rw [Finset.sum_const, Finset.card_univ, BinaryIRSProfile.card_index, smul_eq_mul]
         change 2097152 * _ = _; dsimp only [N]; ring
 end B6407HybridP64
@@ -736,7 +737,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -744,7 +745,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -841,7 +842,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -849,7 +850,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -889,7 +890,7 @@ theorem tight_c7_separable (R : Tri) (hirr : Irreducible R) (hh : 1 ≤ R.natDeg
     (hNbound : ∀ z ∈ S,
       normalDefect R BinaryIRSProfile.domain y (Aset z) w wY ≤ ((Aset z).card : ℤ) - wY ∨
       normalDefect R BinaryIRSProfile.domain y (Aset z) w wY ≤ N_eff) :
-    M₀ * S.card ≤ 2 * N_eff * N * (6 * d + 2 * q * R.natDegree + 2) +
+    M₀ * S.card ≤ 2 * N_eff * N * (4 * d + 2 * q * R.natDegree + 2) +
       M₀ * (N * d + 2 * R.natDegree * d) := by
   classical
   let good := S.filter fun z => Aset z ⊆ lam BinaryIRSProfile.domain y R ∧ derivativeAlong R (P z) z ≠ 0
@@ -908,7 +909,7 @@ theorem tight_c7_separable (R : Tri) (hirr : Irreducible R) (hh : 1 ≤ R.natDeg
       exact ⟨Finset.mem_univ _, le_antisymm (lineOrd_le_natDegree_of_irreducible hirr hh _ _) (hn i hi)⟩
     have := (Finset.card_le_card hsub).trans_lt hfull
     have := hcard z (Finset.mem_filter.mp hz).1; omega
-  have hgood : M₀ * good.card ≤ 2 * N_eff * N * (6 * d + 2 * q * R.natDegree + 2) := by
+  have hgood : M₀ * good.card ≤ 2 * N_eff * N * (4 * d + 2 * q * R.natDegree + 2) := by
     let h := R.natDegree
     let μ : Idx → ℕ := fun i => lineOrd R (BinaryIRSProfile.domain i) (y i)
     let Nz : Fld → ℕ := fun z => (normalDefect R BinaryIRSProfile.domain y (Aset z) w wY).toNat
@@ -951,7 +952,7 @@ theorem tight_c7_separable (R : Tri) (hirr : Irreducible R) (hh : 1 ≤ R.natDeg
     have hs := Finset.sum_le_sum hpoint
     simp only [Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum] at hs
     have htot : (C * h ^ 2) * (M₀ * good.card) ≤
-        (C * h ^ 2) * (2 * N_eff * N * (6 * d + 2 * q * h + 2)) := by
+        (C * h ^ 2) * (2 * N_eff * N * (4 * d + 2 * q * h + 2)) := by
       nlinarith only [hc, hs]
     exact Nat.le_of_mul_le_mul_left htot (Nat.mul_pos hC (pow_pos (by dsimp [h]; omega) 2))
   have hmissing : missing.card ≤ N * d := card_missing_le R hirr.ne_zero q d N hRyz
@@ -987,7 +988,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -995,7 +996,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -1189,7 +1190,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -1197,7 +1198,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -1245,7 +1246,7 @@ theorem card_le_of_factor_frob_c7
     (hCd_ark : (2 * (h₀ : ℚ) - 1) + (((N - wY : ℕ) : ℚ) / ((A - wY : ℕ) : ℚ)) *
       (1 + (2 * (wY : ℚ) - 1) * (2 * (h₀ : ℚ) - 1) + 2 * ((h₀ - (2 * wY + 1) : ℕ) : ℚ)) ≤ C_per_d)
     (hCd_1 : (1 : ℚ) ≤ C_per_d)
-    (hCd_c7 : ((2 * N_eff * N * 6 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ) ≤ C_per_d)
+    (hCd_c7 : ((2 * N_eff * N * 4 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ) ≤ C_per_d)
     (hCh_ark : (q₀ : ℚ) * ((((N - wY : ℕ) : ℚ) / ((A - wY : ℕ) : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) ≤ C_per_h)
     (hCh_c7 : ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (M₀ : ℚ) ≤ C_per_h) :
     (S.card : ℚ) ≤ C_per_d * (d : ℚ) + 4 * (h_orig : ℚ) * (d : ℚ) + C_per_h * (h_orig : ℚ) := by
@@ -1405,17 +1406,17 @@ theorem card_le_of_factor_frob_c7
           S P Aset hP hcurve hcard (fun z hz i => by rw [eval_linePow]; exact hmatch z hz i) hNbound
         have hM0Q : (0 : ℚ) < (M₀ : ℚ) := by exact_mod_cast hM0pos
         have hcQ : (M₀ : ℚ) * (S.card : ℚ) ≤
-            (2 * N_eff * N : ℕ) * (6 * (d : ℚ) + 2 * (q : ℚ) * (R.natDegree : ℚ) + 2) +
+            (2 * N_eff * N : ℕ) * (4 * (d : ℚ) + 2 * (q : ℚ) * (R.natDegree : ℚ) + 2) +
             (M₀ : ℚ) * ((N : ℚ) * (d : ℚ) + 2 * (R.natDegree : ℚ) * (d : ℚ)) := by
           have hc' : ((M₀ * S.card : ℕ) : ℚ) ≤
-              ((2 * N_eff * N * (6 * d + 2 * q * R.natDegree + 2) + M₀ * (N * d + 2 * R.natDegree * d) : ℕ) : ℚ) := by
+              ((2 * N_eff * N * (4 * d + 2 * q * R.natDegree + 2) + M₀ * (N * d + 2 * R.natDegree * d) : ℕ) : ℚ) := by
             exact_mod_cast hc
           push_cast at hc' ⊢; linarith only [hc']
         have hqh_q : (q : ℚ) * (R.natDegree : ℚ) = (q₀ : ℚ) * (h_orig : ℚ) := by exact_mod_cast hqh_eq
         have h1_le_h : (1 : ℚ) ≤ (h_orig : ℚ) := by exact_mod_cast (le_trans hh hRle)
         have hRle_q : (R.natDegree : ℚ) ≤ (h_orig : ℚ) := by exact_mod_cast hRle
         have hdiv : (S.card : ℚ) ≤
-            (((2 * N_eff * N * 6 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ)) * (d : ℚ) +
+            (((2 * N_eff * N * 4 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ)) * (d : ℚ) +
             2 * (R.natDegree : ℚ) * (d : ℚ) +
             (((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (M₀ : ℚ)) * (h_orig : ℚ) := by
           refine le_of_mul_le_mul_left ?_ hM0Q
@@ -1445,7 +1446,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -1453,7 +1454,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -1660,7 +1661,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -1668,7 +1669,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -1733,7 +1734,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -1741,7 +1742,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -1849,7 +1850,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480023`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479542`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -1857,7 +1858,7 @@ Key improvements over P64's standalone C7 bound:
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
    `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
    valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
    invariant under Frobenius descent!
 -/
 
@@ -1894,11 +1895,11 @@ theorem hybrid_p64_card_le
     (hΦgap : ∀ z ∈ S,
       (wd Φ wY : ℤ) - (∑ i ∈ Az z, (lineOrd Φ (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i) : ℤ)) +
         (2 * m : ℤ) * ((Az z).card - (A : ℤ)) ≤ Δ_max)
-    -- Shortening Johnson cert at A = 1480023 (λ* = 220000)
+    -- Shortening Johnson cert at A = 1479542 (λ* = 225554)
     (m_j B_j H_j count_j : ℕ)
-    (hcert : ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1877152 828575 1260023 m_j B_j H_j)
-    (hcnt : ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1877152 828575 1260023 B_j H_j ≤ count_j)
-    (hB_j : B_j ≤ 2 * 828575 + 1)
+    (hcert : ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1871598 823021 1253988 m_j B_j H_j)
+    (hcnt : ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1871598 823021 1253988 B_j H_j ≤ count_j)
+    (hB_j : B_j ≤ 2 * 823021 + 1)
     -- Hybrid P64 tuning parameters (checked by norm_num / exact arithmetic!)
     (h₀ q_aux slack P₀ M₀ N_eff : ℕ)
     (hh₀ : 1 ≤ h₀) (hq_aux : 1 ≤ q_aux) (hM0pos : 0 < M₀)
@@ -1916,7 +1917,7 @@ theorem hybrid_p64_card_le
     (hCd_ark : (2 * (h₀ : ℚ) - 1) + (((N - wY : ℕ) : ℚ) / ((A - wY : ℕ) : ℚ)) *
       (1 + (2 * (wY : ℚ) - 1) * (2 * (h₀ : ℚ) - 1) + 2 * ((h₀ - (2 * wY + 1) : ℕ) : ℚ)) ≤ C_per_d)
     (hCd_light : (208984 : ℚ) ≤ C_per_d)
-    (hCd_c7 : ((2 * N_eff * N * 6 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ) ≤ C_per_d)
+    (hCd_c7 : ((2 * N_eff * N * 4 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ) ≤ C_per_d)
     (hCd_c6 : ((16 * N_eff * N : ℕ) : ℚ) / (10000 ^ 2 : ℚ) + (N : ℚ) ≤ C_per_d)
     (hCh_aux : (q₀ : ℚ) * ((q_aux : ℚ) + (4 * W_Φ / wY : ℕ)) ≤ C_per_h)
     (hCh_light : (count_j : ℚ) / ((h₀ + 1 : ℕ) : ℚ) ≤ C_per_h)
@@ -2018,13 +2019,13 @@ theorem hybrid_p64_card_le
     · -- High-degree factor: R.natDegree ≥ h₀ + 1!
       have hbig : h₀ + 1 ≤ R.natDegree := by omega
       -- First check afLight (Section 2):
-      by_cases hlight : 220000 ≤ (P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
-          (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card ≤ 219999
+      by_cases hlight : 225554 ≤ (P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
+          (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card ≤ 225553
       · have hl := fullLines_subset_eq hirr hRpos q₀ (yzd R q₀) hq₀ hRyz u₀ u₁ Vs P Az
           (fun z hz => hP z (hVsS z hz)) hVsR (fun z hz => hcard z (hVsS z hz))
           (fun z hz => hmatch z (hVsS z hz)) (fun z hz => hbad z (hVsS z hz))
           m_j B_j H_j count_j hcert hcnt hB_j hlight
-        have hlQ : (Vs.card : ℚ) ≤ 220000 * (yzd R q₀ : ℚ) + (count_j : ℚ) := by exact_mod_cast hl
+        have hlQ : (Vs.card : ℚ) ≤ 225554 * (yzd R q₀ : ℚ) + (count_j : ℚ) := by exact_mod_cast hl
         have hcnt_le : (count_j : ℚ) ≤ C_per_h * (R.natDegree : ℚ) := by
           have h1 : ((h₀ + 1 : ℕ) : ℚ) ≤ (R.natDegree : ℚ) := by exact_mod_cast hbig
           have hpos : (0 : ℚ) < ((h₀ + 1 : ℕ) : ℚ) := by positivity
@@ -2032,8 +2033,8 @@ theorem hybrid_p64_card_le
           have hCh_nn : (0 : ℚ) ≤ C_per_h := le_trans (by positivity) hCh_light
           nlinarith only [h1, h2, hCh_nn]
         have : (0 : ℚ) ≤ (M_B : ℚ) * (yzd R q₀ : ℚ) := by positivity
-        have shortPrice : (220000 : ℚ) ≤ C_per_d :=
-          le_trans (by decide : (220000 : ℚ) ≤ (N : ℚ))
+        have shortPrice : (225554 : ℚ) ≤ C_per_d :=
+          le_trans (by decide : (225554 : ℚ) ≤ (N : ℚ))
             ((le_add_of_nonneg_left (by positivity)).trans hCd_c7)
         nlinarith only [hlQ, shortPrice, hcnt_le, this, show (0 : ℚ) ≤ (yzd R q₀ : ℚ) by positivity]
       · push_neg at hlight

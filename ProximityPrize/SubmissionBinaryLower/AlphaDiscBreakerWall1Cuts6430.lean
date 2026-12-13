@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.ThirdGlobal6438
 import ProximityPrize.SubmissionBinaryLower.AlphaWallHeight6436
 import ProximityPrize.SubmissionBinaryLower.AlphaWallGlobal6434
 import ProximityPrize.SubmissionBinaryLower.BetaKernelTerminalSmallRows
@@ -198,7 +199,7 @@ theorem native_terminal_wall1_lossEven72_global_6430
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 457000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -301,7 +302,7 @@ theorem native_terminal_wall1_complete_global_6430
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 457000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -338,7 +339,7 @@ theorem native_terminal_wall1_complete_global_6436
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 457000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -354,14 +355,14 @@ theorem native_terminal_wall1_complete_global_6436
     let nLow : ℚ := ((D.n0 + D.n1 : ℕ) : ℤ)
     let nThree : ℚ := (D.n3 : ℤ)
     (Wall1RowI6434 degR zDen degK degU degY nLow nThree ∧
-      WallRows6436 degR zDen degK degU degY nLow ((D.n1 : ℤ) : ℚ) nThree) ∨
+      WallRows6436 (B6407LowTangent.nativeDegreeOne D) degR zDen degK degU degY nLow ((D.n1 : ℤ) : ℚ) nThree) ∨
     Wall1RowII6434 degR zDen degK degU degY nLow nThree ∨
-    (Wall1RowIII6430 degR zDen degK degU degY nLow nThree ∧
+    (Wall1RowIII6438 degR zDen degK degU degY nLow nThree ((D.n1 : ℤ) : ℚ) ∧
       Wall1RowLossEven72_6430 degR zDen degK degU degY nLow nThree ∧
       Wall1RowMass6435 degR zDen degK degU degY nLow nThree) := by
   by_cases hdr : rationalDerivative root = 0
   · exact Or.inr (Or.inr ⟨
-      native_terminal_wall1_III_global_6430 data p0 bn qn p2 q2 r2 Tn norm
+      native_terminal_wall1_III_global_6438 data p0 bn qn p2 q2 r2 Tn norm
         width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr,
       native_terminal_wall1_lossEven72_global_6430 data p0 bn qn p2 q2 r2 Tn norm
         width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr,
@@ -398,6 +399,9 @@ def Wall1RowII_x (x : ℕ → ℚ) : Prop :=
   Wall1RowII6430 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4 + x 5) (x 6)
 
 /-- `Wall1RowIII6430` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
+def Wall1RowIII_x38 (x : ℕ → ℚ) : Prop :=
+  Wall1RowIII6438 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4 + x 5) (x 6) (x 5)
+
 def Wall1RowIII_x (x : ℕ → ℚ) : Prop :=
   Wall1RowIII6430 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4 + x 5) (x 6)
 

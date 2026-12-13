@@ -153,7 +153,7 @@ theorem not_irred_kerD2_coeff1_zero {F0 : ContactPoly K}
   rcases hirr.isUnit_or_isUnit (by rw [← hH0_sq, sq] : F0 = H0 * H0) with hu | hu <;>
     exact absurd (Polynomial.natDegree_eq_zero_of_isUnit hu) (by omega)
 
-private theorem scalar_wYZ1_le_194 {W s : ℕ} (hW : W ≤ 20720321)
+private theorem scalar_wYZ1_le_194 {W s : ℕ} (hW : W ≤ 20713587)
     (F₀ : ContactPoly K) (hD : contactDeriv F₀ = 0) (hdeg : F₀.natDegree ≤ s) (hw : wdeg wY F₀ ≤ W) :
     wYZ 1 (cLiftZ F₀) ≤ 194 := by
   obtain ⟨f_coord, hF0_eq, _⟩ :=
@@ -166,14 +166,14 @@ private theorem scalar_wYZ1_le_194 {W s : ℕ} (hW : W ≤ 20720321)
   intro e _
   have grade := B6402Moments.global_grade_le wY W s (by decide) e
   unfold B6402SeedCoordinates.grade at grade
-  have room : W / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20720321 / (wY - 1) ≤ 194)
+  have room : W / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20713587 / (wY - 1) ≤ 194)
   simp only [fc, Polynomial.natDegree_C, zero_add, one_mul]
   clear * - grade room
   omega
 
 theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 3) (hW : wdeg wY F₀ ≤ 20720321)
+    (hdeg : F₀.natDegree = 3) (hW : wdeg wY F₀ ≤ 20713587)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0) :
     T.card ≤ 5_000_000_016 := by
@@ -196,7 +196,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
   have hlo : (3 + 2 * b) * wY - 3 ≤ W := by
     dsimp only [f3] at hY hdb
     rw [hw] at hweight hY ⊢; rw [hdb] at hY; omega
-  have hb8 : b ≤ 8 := by change W ≤ 20720321 at hW; rw [hw] at hlo; omega
+  have hb8 : b ≤ 8 := by change W ≤ 20713587 at hW; rw [hw] at hlo; omega
   have hdeg3 : f3.natDegree ≤ 16 := by omega
   let Tf3 := T.filter fun P => f3.eval P = 0
   let clean := T.filter fun P => f3.eval P ≠ 0
@@ -215,7 +215,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
       have hirrF : Irreducible F := B6402ScalarLift.irreducible F₀ hirr
       have hDF : F.natDegree = 3 := (cLiftZ_natDegree F₀).trans hdeg
       have hWF : wdeg wY F = W := cLiftZ_wdeg
-      have hZ : wYZ 1 F ≤ 275 := (scalar_wYZ1_le_194 hW F₀ hD hdeg.le le_rfl).trans (by decide)
+      have hZ : wYZ 1 F ≤ 305 := (scalar_wYZ1_le_194 hW F₀ hD hdeg.le le_rfl).trans (by decide)
       let L (i : I) := ∑ e, locC (fc e) *
         kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u (fun _ => 0) 1 i) e.1
       have hL (i : I) : L i ≠ 0 := B6401PointSurplus.localShift_ne_zero _ _ fc (hF ▸ hirrF.ne_zero)
@@ -262,7 +262,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
       rw [← hN] at hsur
       obtain ⟨G, hGne, _, hGdeg, hGW, _, hGZ, hndvd, hGvan, _⟩ :=
         B6401QuotBridge.exists_quotient_contact_interpolant_wtd_any
-          (dy := 1) (d := 3) (D_ZF := 275) (W_F := W)
+          (dy := 1) (d := 3) (D_ZF := 305) (W_F := W)
           (m := t.m) (W := t.weight) (s := t.s) (D_Z' := t.height)
           BinaryIRSProfile.domain (linePow u (fun _ => 0) 1) (by decide) hdeg_t hH_t
           (by simpa using hwidth_t) (B6407HybridP64.linePow_natDegree_le u (fun _ => 0) 1)
@@ -278,7 +278,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
         apply Nat.div_le_div_right
         exact hΦW.trans (Nat.add_le_add_left (Nat.mul_le_mul_left t.s (Nat.sub_le_sub_right hcu _)) _)
       have hHZ : ∀ j a, ((Φ.coeff j).coeff a).natDegree ≤ t.resultantHeight :=
-        degZ_resultant_le F G 3 t.s 275 t.height (natDegree_Z_le_of_wYZ hZ) hGZ
+        degZ_resultant_le F G 3 t.s 305 t.height (natDegree_Z_le_of_wYZ hZ) hGZ
       have hH_le : t.resultantHeight ≤ B6410CubicCase.quotCap := by
         exact_mod_cast (le_max_left (t.resultantHeight : ℚ) _).trans hcap_t
       have hdeg_le : t.degree c.upper ≤ 5_000_000_000 := by
@@ -303,7 +303,7 @@ theorem cubic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
         have onG : evalContact (evalZContact G z) P = 0 := by
           apply hGvan A
             (by unfold B6410CubicCase.Ticket.weight B6410CubicCase.A A
-                have hpos : 1 ≤ 2 * 1480023 * t.m := Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm_pos)
+                have hpos : 1 ≤ 2 * 1479542 * t.m := Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm_pos)
                 omega)
             z P (hT P hPT).1 (fits u P) (hT P hPT).2.1
           · intro i hi; rw [eval_linePow]; simpa using (Finset.mem_filter.mp hi).2
@@ -404,7 +404,7 @@ theorem htw_lift_const {W_F d : ℕ} (u : I → K) (fc : KerDIdx wY W_F d → K)
 
 theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 2) (hW : wdeg wY F₀ ≤ 20720321)
+    (hdeg : F₀.natDegree = 2) (hW : wdeg wY F₀ ≤ 20713587)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0) :
     T.card ≤ 1_500_000_000_050 := by
@@ -412,7 +412,7 @@ theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
   let W_F := wdeg wY F₀
   have hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ B6410CertsT1T2.cMax := by
     rw [div_le_iff₀ (by decide : (0 : ℚ) < wY)]
-    have h : (W_F : ℚ) ≤ 20720321 := by exact_mod_cast hW
+    have h : (W_F : ℚ) ≤ 20713587 := by exact_mod_cast hW
     norm_num [wY, B6410CertsT1T2.cMax]; linarith
   by_cases hf1 : F₀.coeff 1 = 0
   · exact False.elim (not_irred_kerD2_coeff1_zero hirr hD hdeg hf1)
@@ -519,28 +519,40 @@ theorem quadratic_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
               (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.1)
               (fun P hP => (hT P (Finset.mem_filter.mp hP).1).2.2)
               (fun P hP => (Finset.mem_filter.mp hP).2.1)
-          have seedRoom : mixed 1 model.F ≤ 277 := seed.trans (by decide)
+          have seedRoom : mixed 1 model.F ≤ 307 := seed.trans (by decide)
           have tiny : TF_cl.card ≤ 99950 := by
-            rcases recovery with ⟨d2, dg, d1, ds, mode, l, uq, rr, g, cover, lo, hi, gl, gu, prof⟩ |
+            rcases recovery with ⟨d2, dg, d1, ds, mode, l, uq, cover, rr, g, lo, hi, gl, gu, prof⟩ |
               ⟨lo, hi, prof⟩
             · obtain ⟨p, ok, price, rfl, rfl, rfl, rfl, rfl, low, high⟩ := cover _ lo hi
               exact count (by rw [BF64.card_ext3]; exact price.2.2) price.2.1
                 (B6410TiltedT3.from_plan model seedRoom p ok rr (fits u P₀) g low high gl gu prof)
-            · rcases le_total ((W_F : ℚ) / wY) (49 / 20) with h | h
-              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.T2a.t2Priced.2.2)
-                  B6410TiltedT3.T2a.t2Priced.2.1
-                  (B6410TiltedT3.T2a.from_t2_recovery model seedRoom (fits u P₀) lo h prof)
-              rcases le_total ((W_F : ℚ) / wY) (507 / 200) with j | j
-              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.T2b.t2Priced.2.2)
-                  B6410TiltedT3.T2b.t2Priced.2.1
-                  (B6410TiltedT3.T2b.from_t2_recovery model seedRoom (fits u P₀) h j prof)
-              rcases le_total ((W_F : ℚ) / wY) (131 / 50) with jj | jj
-              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.T2c.t2Priced.2.2)
-                  B6410TiltedT3.T2c.t2Priced.2.1
-                  (B6410TiltedT3.T2c.from_t2_recovery model seedRoom (fits u P₀) j jj prof)
-              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.T2d.t2Priced.2.2)
-                  B6410TiltedT3.T2d.t2Priced.2.1
-                  (B6410TiltedT3.T2d.from_t2_recovery model seedRoom (fits u P₀) jj hi prof)
+            · rcases le_total ((W_F : ℚ) / wY) (12 / 5) with cut0 | cut0
+              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.Sector0.t2Priced.2.2)
+                  B6410TiltedT3.Sector0.t2Priced.2.1
+                  (B6410TiltedT3.Sector0.from_t2_recovery model seedRoom (fits u P₀) lo cut0 prof)
+              rcases le_total ((W_F : ℚ) / wY) (49 / 20) with cut1 | cut1
+              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.Sector1.t2Priced.2.2)
+                  B6410TiltedT3.Sector1.t2Priced.2.1
+                  (B6410TiltedT3.Sector1.from_t2_recovery model seedRoom (fits u P₀) cut0 cut1 prof)
+              rcases le_total ((W_F : ℚ) / wY) (5 / 2) with cut2 | cut2
+              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.Sector2.t2Priced.2.2)
+                  B6410TiltedT3.Sector2.t2Priced.2.1
+                  (B6410TiltedT3.Sector2.from_t2_recovery model seedRoom (fits u P₀) cut1 cut2 prof)
+              rcases le_total ((W_F : ℚ) / wY) (51 / 20) with cut3 | cut3
+              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.Sector3.t2Priced.2.2)
+                  B6410TiltedT3.Sector3.t2Priced.2.1
+                  (B6410TiltedT3.Sector3.from_t2_recovery model seedRoom (fits u P₀) cut2 cut3 prof)
+              rcases le_total ((W_F : ℚ) / wY) (13 / 5) with cut4 | cut4
+              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.Sector4.t2Priced.2.2)
+                  B6410TiltedT3.Sector4.t2Priced.2.1
+                  (B6410TiltedT3.Sector4.from_t2_recovery model seedRoom (fits u P₀) cut3 cut4 prof)
+              rcases le_total ((W_F : ℚ) / wY) (53 / 20) with cut5 | cut5
+              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.Sector5.t2Priced.2.2)
+                  B6410TiltedT3.Sector5.t2Priced.2.1
+                  (B6410TiltedT3.Sector5.from_t2_recovery model seedRoom (fits u P₀) cut4 cut5 prof)
+              · exact count (by rw [BF64.card_ext3]; exact B6410TiltedT3.Sector6.t2Priced.2.2)
+                  B6410TiltedT3.Sector6.t2Priced.2.1
+                  (B6410TiltedT3.Sector6.from_t2_recovery model seedRoom (fits u P₀) cut5 hi prof)
           exact tiny.trans (by decide)
       · rw [Finset.not_nonempty_iff_eq_empty.mp hemp, Finset.card_empty]; omega
     omega

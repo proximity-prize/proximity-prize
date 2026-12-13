@@ -1,0 +1,109 @@
+import ProximityPrize.SubmissionBinaryLower.JetFinite39
+namespace ProximityPrize.SubmissionBinaryLower.FifthJet
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 1500000
+open Polynomial B6407NativePlace
+noncomputable section
+namespace Native
+open Trial
+variable {F : Type*} [Field F] [CharP F 2]
+local notation "E" => FractionRing F[X]
+local notation "φ" => algebraMap F[X] E
+variable {d : Hasse (FractionRing F[X])}
+variable (N : Native (F:=F) d)
+include N
+
+theorem global_jet39 (p : Place E)
+    (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
+    (infty : ∀ a : F[X], p.ord (φ a) = -(a.natDegree:ℤ))
+    (s : Coeff E) (J e : F[X]) (hJ : φ J ≠ 0) (he : φ e ≠ 0)
+    (hg : g s (φ J / φ e) ≠ 0) (P : ℤ)
+    (hz : 2*(e.natDegree:ℤ) ≤ P) (deg : e.natDegree ≤ J.natDegree)
+    (cap : ∀ i : ℕ, ((e*hasseDeriv i J + J*hasseDeriv i e).natDegree:ℤ) ≤ P) :
+    let A := φ ((J*e).derivative)
+    let u := φ J / φ e
+    p.lb (psiV s u A) (-10*P+min 0 (p.ord (u/g s u)-4*p.ord u)) ∧ p.lb (auxV s u A) (-6*P) := by
+  have xn : φ (X : F[X]) ≠ 0 :=
+    (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr X_ne_zero
+  have xt : p.ord (φ X) = -1 := by rw [infty,natDegree_X]; norm_num
+  have q (i : ℕ) : p.lb (φ e*φ (hasseDeriv i J)+φ J*φ (hasseDeriv i e)) (-P) := by
+    right
+    rw [← map_mul,← map_mul,← map_add,infty]
+    exact neg_le_neg (cap i)
+  dsimp only
+  rw [← N.Wronskian J e]
+  have uo : p.ord (φ J / φ e) ≤0 := by rw [p.div hJ he,infty,infty]; omega
+  apply global39 s (φ J / φ e) d (φ J) (φ e) p (N.x_coordinate src) xn xt
+    (mul_div_cancel₀ _ he) (div_ne_zero hJ he) hg uo hz (by omega)
+  · exact Or.inr (infty e).ge
+  · rw [N.map1,N.map1]
+    exact q 1
+  · rw [N.map2,N.map2]
+    exact q 2
+  · rw [N.map3,N.map3]
+    exact q 3
+  · rw [N.map4,N.map4]
+    exact q 4
+
+
+theorem finite_jet39 (p : Place E)
+    (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
+    (x : F) (place : ∀ a : F[X], p.ord (φ a) = (a.rootMultiplicity x : ℤ))
+    (s : Coeff E) (J e : F[X]) (hJ : φ J ≠ 0) (he : φ e ≠ 0)
+    (ha : φ ((J*e).derivative) ≠ 0)
+    (du : d.d1 (φ J / φ e)≠0) (ns : ∀ z : E, z^2≠φ J / φ e)
+    (hg : g s (φ J / φ e) ≠ 0) (cop : p.ord (φ J)=1 → p.ord (φ e)=0)
+    (f : E) (fn : f≠0) (fp : f+1≠0) (hf : g s (φ J / φ e)=φ J / φ e/f) :
+    let A := φ ((J*e).derivative)
+    let u := φ J / φ e
+    let m := p.ord (φ J)
+    (psiV s u A≠0 → Trial.Local .psi m (p.ord f) (p.ord (f+1)) (p.ord (psiV s u A)-6*p.ord (φ e)) ∧
+      (m=0 → 0<p.ord (φ e) → min 0 (p.ord f)≤p.ord (psiV s u A)-6*p.ord (φ e))) ∧
+    (raw s u=0 → auxV s u A≠0 → Trial.Local .aux m (p.ord f) (p.ord (f+1)) (p.ord (auxV s u A))) ∧
+    (alt s u=0 → m=1 → p.ord f≠6) := by
+  dsimp only
+  by_cases hm : p.ord (φ J)=1
+  · obtain ⟨av,us,_⟩ := (N.finite_jet_cap p src x place s J e hJ he ha hg).2.2.2.2.2.2 hm (cop hm)
+    have r := simple_all p s (φ J / φ e) (div_ne_zero hJ he) us hg ha av fn fp hf ns
+    rw [hm,cop hm,mul_zero,sub_zero]
+    exact ⟨fun hv => ⟨r.1 hv,fun h => by omega⟩,r.2.1,fun v _ => r.2.2 v⟩
+  classical
+  have xn : φ (X-C x) ≠ 0 :=
+    (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr (X_sub_C_ne_zero _)
+  have xt : p.ord (φ (X-C x)) = 1 := by
+    rw [place,rootMultiplicity_X_sub_C]; simp
+  have regular (a : F[X]) : 0 ≤ p.ord (φ a) := by rw [place]; exact Int.natCast_nonneg _
+  have den : p.lb (φ e) 0 := Or.inr (regular _)
+  have jd := p.regular_jets d (N.translated_coordinate src x) xn xt (φ J) (Or.inr (regular _))
+  have ed := p.regular_jets d (N.translated_coordinate src x) xn xt (φ e) den
+  have base : p.lb (φ J) 0 := Or.inr (regular _)
+  have q {x y : E} (hx : p.lb x 0) (hy : p.lb y 0) :
+      p.lb (φ e*x+φ J*y) 0 := ((den.mul hx).weaken (by decide)).add ((base.mul hy).weaken (by decide))
+  obtain ⟨b,c,r⟩ := p.coeff_lb d den ed.1 ed.2.1 ed.2.2.1 (q jd.1 ed.1)
+    (q jd.2.1 ed.2.1) (q jd.2.2.1 ed.2.2.1) (q jd.2.2.2 ed.2.2.2)
+  have az : p.lb (φ e*d.d1 (φ J)+φ J*d.d1 (φ e)) (p.ord (φ ((J*e).derivative))) := by
+    rw [N.Wronskian]
+    exact Or.inr (le_refl _)
+  have mt := p.mul hJ he
+  rw [← map_mul] at mt
+  have hd := (p.jet_bounds d (N.translated_coordinate src x) xn (Or.inl xt)
+      (φ (J*e)) (p.ord (φ (J*e))) (Or.inr (le_refl _))).1
+  rw [N.map1,hasseDeriv_one] at hd
+  have low := hd.resolve_left ha
+  have z0 := regular e
+  have am : p.ord (φ J)-1 ≤ p.ord (φ ((J*e).derivative)) := by omega
+  have fh : φ J / φ e / g s (φ J / φ e)=f := by
+    rw [hf]
+    exact div_div_cancel₀ (div_ne_zero hJ he)
+  rw [←N.Wronskian] at ha am
+  have a0 := regular ((J*e).derivative)
+  rw [←N.Wronskian] at a0
+  have m := finite39 s (φ J / φ e) d (φ J) (φ e) p (N.translated_coordinate src x) xn xt
+    (mul_div_cancel₀ _ he) (div_ne_zero hJ he) du hg fh ns ha (regular J) z0 rfl
+    (p.div hJ he) a0 am (b.weaken (by decide)) (c.weaken (by decide)) (r.weaken (by decide)) hm (p.ord (f+1))
+  rw [N.Wronskian] at m
+  exact ⟨m.1,fun _ => m.2,fun _ h => False.elim (hm h)⟩
+end Native
+end
+end ProximityPrize.SubmissionBinaryLower.FifthJet

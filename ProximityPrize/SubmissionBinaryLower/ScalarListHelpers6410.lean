@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.DegreeOne40
 import ProximityPrize.SubmissionBinaryLower.ScalarAlpha6412
 import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 
@@ -367,12 +368,14 @@ theorem small_gap_scalar_6430 (core : JetStabilizedPricing)
     {u : I → K} {F₀ : ContactPoly K} (f : Model u (fun _ => 0) 1)
     (lift : f.F = cLiftZ F₀)
     (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
-    (charge : B6407LabelAlphabet.charge f < 139488)
+    (charge : B6407LabelAlphabet.charge f < 161895)
     (S : Finset (K[X]))
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
     (roots : ∀ P ∈ S, evalContact F₀ P = 0)
     (gap : ∀ P ∈ S, G_val f.WF f.k (fits u P) < 60001)
+    (gap55 : 321000 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1 → ∀ P ∈ S, G_val f.WF f.k (fits u P) < 55001)
+    (gap49 : 420000 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1 → ∀ P ∈ S, G_val f.WF f.k (fits u P) < 49001)
     (shell : ∀ P ∈ S, LowFits6410 u P) :
     S.card ≤ 5_000_000_000_000 := by
   classical
@@ -431,7 +434,7 @@ theorem small_gap_scalar_6430 (core : JetStabilizedPricing)
       escape_equation_of_large f seed hi (Sz \ E_ret) hS1big P_map Az D geometry.determinant
         (fun z hz => hgapz z (Finset.mem_sdiff.mp hz).1)
     obtain ⟨den, ED, red, hED_card, stays⟩ := stable_denominator_small f window.weightCap ht106
-    obtain ⟨EJ, hEJ_card, cleanJet⟩ := B6407LowTangent.stable_lower_jets f ht106.le
+    obtain ⟨EJ, hEJ_card, cleanJet⟩ := B6407LowTangent.stable_cubic_jets f ht106.le
     obtain ⟨EM, hEM_card, cleanMid⟩ := stable_middle f ht106.le
     let E_bad : Finset K := E_ret ∪ (ED ∪ (EJ ∪ (EM ∪ E₀)))
     have hEbad_card : E_bad.card ≤ 2_100_000_000 := by
@@ -517,12 +520,14 @@ theorem small_gap_scalar_6430 (core : JetStabilizedPricing)
     have ft₄ : 7 * r.D.W_F + 2097152 + 8 < 8 * (r.D.n2 + 2 * r.D.n3) + 23 * wY := by
       rw [r.weight, cs.2.2.1, cs.2.2.2]; exact geometry.fourth
     obtain ⟨R, T_nf, normal⟩ := B6407NativePlace.native_fourth_normal_form_of_profile s ft₄
-    have affineLoad : r.D.W_F + 1 - 5 * wY + 2 * (r.D.n0 + r.D.n1) < 445000 := by
+    have affineLoad : r.D.W_F + 1 - 5 * wY + 2 * (r.D.n0 + r.D.n1) < 457000 := by
       rw [r.weight, cs.1, cs.2.1]; have pl := geometry.plane; norm_num [wY]; omega
     have paidU : FamilyPayment u (fun _ => 0) 1 U P_map Az capJet :=
       core (Or.inl rfl) f window geometry derivativeGate plane
         U P_map Az (fun z hz => hsupply z (hU_sub_S1 hz))
         (fun z hz => hgapz z (Finset.mem_sdiff.mp (hU_sub_S1 hz)).1)
+        (fun wide z hz => gap55 wide _ (hmemS z (Finset.mem_sdiff.mp (hU_sub_S1 hz)).1))
+        (fun wide z hz => gap49 wide _ (hmemS z (Finset.mem_sdiff.mp (hU_sub_S1 hz)).1))
         (fun z hz => dense z (hU_sub_S1 hz))
         z2 hz2U r rLow s R T_nf normal
         (fun bn => B6407NativePlace.native_wronskian_square_roots bn affineLoad)

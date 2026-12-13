@@ -32,7 +32,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 attribute [local irreducible] rankKerD localMoment
 
-/-! ### Part 4: Surplus, Capture, and Priced Certificate at `A = 1480023` -/
+/-! ### Part 4: Surplus, Capture, and Priced Certificate at `A = 1479542` -/
 
 noncomputable def spatialCap6430 {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
   2 * (plan6430.base * A6430 + (∑ i, missed plan6430 f i) +
@@ -44,13 +44,13 @@ def NativeExteriorSurplus6430 {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u�
   let J := plan6430.J
   let T := q * plan6430.seed
   let H := mixed q f.F
-  let W := spatialCap6430 f + 2580 * rho.natDegree
+  let W := spatialCap6430 f + 2136 * rho.natDegree
   let R := ↥(regularSites f)
   let E := ↥(exceptionalSites f)
   (∑ i, Fintype.card (Seeds (primary plan6430 f i) S q T)) +
     (∑ i : R, Fintype.card (B6402RegularSystem.Tests (primaryTest plan6430 f i.val) S (missed plan6430 f i.val) J (T + S * H))) +
     Fintype.card (ExceptionalRows E S (J + S) T H (fun e => missed plan6430 f e.val)) +
-    Fintype.card (ExteriorTests2 1290 J S (T + S * H) rho.natDegree) +
+    Fintype.card (ExteriorTests2 1068 J S (T + S * H) rho.natDegree) +
     Fintype.card (GradedSlots wY (W - f.WF) (S - 1) q (T - H) (J - 4) d.natDegree (seedDegree d)) <
   Fintype.card (GradedSlots wY W S q T J d.natDegree (seedDegree d)) +
     (∑ i, Fintype.card (Seeds (primary plan6430 f i - f.k i) (S - 1) q (T - H))) +
@@ -58,10 +58,10 @@ def NativeExteriorSurplus6430 {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u�
 
 def NativeExteriorFactor6430 {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q)
     (d : K[X][X]) (rho : K[X]) : Prop :=
-  ∀ u : Global K wY (spatialCap6430 f + 2 * 1290 * rho.natDegree) plan6430.s q (q * plan6430.seed),
+  ∀ u : Global K wY (spatialCap6430 f + 2 * 1068 * rho.natDegree) plan6430.s q (q * plan6430.seed),
     (changedOrdinate (shearRatio d) (source q (q * plan6430.seed) u)).natDegree ≤ plan6430.J →
-    exteriorTests2 f.F rho 1290 plan6430.J (q * plan6430.seed + plan6430.s * mixed q f.F) u = 0 →
-    spatialEmbed6411 (rho ^ (2 * 1290)) ∣ resultant f.F (source q (q * plan6430.seed) u) 1 plan6430.s
+    exteriorTests2 f.F rho 1068 plan6430.J (q * plan6430.seed + plan6430.s * mixed q f.F) u = 0 →
+    spatialEmbed6411 (rho ^ (2 * 1068)) ∣ resultant f.F (source q (q * plan6430.seed) u) 1 plan6430.s
 
 private theorem moments_line6430 (M : Fin 8 → ℕ) (q H h W T tau a k : ℤ) :
     36 * q * momentFormula M W (T - k * H) q h tau a =
@@ -189,10 +189,10 @@ theorem surplus_of_exterior_pass6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1
   let h := seedDegree d
   let tau := d.natDegree
   let r := rho.natDegree
-  let W := spatialCap6430 f + 2580 * r
+  let W := spatialCap6430 f + 2136 * r
   let T := q * p.seed
   let a := nativeProfile native tau
-  have wEq : (W : ℤ) = planWidth6430 a.counts + 2580 * (r : ℤ) := by
+  have wEq : (W : ℤ) = planWidth6430 a.counts + 2136 * (r : ℤ) := by
     dsimp only [W]
     push_cast
     rw [← counts_native6430 native cap tau, width_native6430 f cap]
@@ -218,21 +218,21 @@ theorem surplus_of_exterior_pass6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1
   have cof := (rectangle_bounds 1048575 (W - f.WF) (p.s - 1) q (T - H) (p.J - 4) tau h (by decide) cr cs).2
   have hsrcEq : rectangleDimension 1048575 W p.s q T p.J tau h 1 =
       momentFormula sourceMoments6430 W ((q : ℤ) * p.seed) q h tau 1 := by
-    change rectangleDimension 1048575 W 2580 q (q * 380000000) 8870 tau h 1 =
-      momentFormula sourceMoments6430 W ((q : ℤ) * 380000000) q h tau 1
-    have ht : ((q * 380000000 : ℕ) : ℤ) = (q : ℤ) * 380000000 := by push_cast; rfl
+    change rectangleDimension 1048575 W 2136 q (q * 449140000) 7142 tau h 1 =
+      momentFormula sourceMoments6430 W ((q : ℤ) * 449140000) q h tau 1
+    have ht : ((q * 449140000 : ℕ) : ℤ) = (q : ℤ) * 449140000 := by push_cast; rfl
     rw [← ht]
-    exact (rectangle_moment_formula 1048575 W 2580 q (q * 380000000) 8870 tau h 1 (by decide) (by decide)).trans
-      (congrArg (fun m => momentFormula m W (q * 380000000 : ℕ) q h tau 1) source6430_receipt)
+    exact (rectangle_moment_formula 1048575 W 2136 q (q * 449140000) 7142 tau h 1 (by decide) (by decide)).trans
+      (congrArg (fun m => momentFormula m W (q * 449140000 : ℕ) q h tau 1) source6430_receipt)
   have hcofEq : rectangleDimension 1048575 (W - f.WF) (p.s - 1) q (T - H) (p.J - 4) tau h 2 =
       momentFormula cofactorMoments6430 ((W : ℤ) - f.WF) ((q : ℤ) * p.seed - H) q h tau 2 := by
-    change rectangleDimension 1048575 (W - f.WF) 2579 q (q * 380000000 - H) 8866 tau h 2 =
-      momentFormula cofactorMoments6430 ((W : ℤ) - f.WF) ((q : ℤ) * 380000000 - H) q h tau 2
-    have ht : ((q * 380000000 - H : ℕ) : ℤ) = (q : ℤ) * 380000000 - H := by
+    change rectangleDimension 1048575 (W - f.WF) 2135 q (q * 449140000 - H) 7138 tau h 2 =
+      momentFormula cofactorMoments6430 ((W : ℤ) - f.WF) ((q : ℤ) * 449140000 - H) q h tau 2
+    have ht : ((q * 449140000 - H : ℕ) : ℤ) = (q : ℤ) * 449140000 - H := by
       rw [Nat.cast_sub hT, Nat.cast_mul, Nat.cast_ofNat]
     rw [← Nat.cast_sub wle, ← ht]
-    exact (rectangle_moment_formula 1048575 (W - f.WF) 2579 q (q * 380000000 - H) 8866 tau h 2 (by decide) (by decide)).trans
-      (congrArg (fun m => momentFormula m (W - f.WF : ℕ) (q * 380000000 - H : ℕ) q h tau 2) cofactor6430_receipt)
+    exact (rectangle_moment_formula 1048575 (W - f.WF) 2135 q (q * 449140000 - H) 7138 tau h 2 (by decide) (by decide)).trans
+      (congrArg (fun m => momentFormula m (W - f.WF : ℕ) (q * 449140000 - H : ℕ) q h tau 2) cofactor6430_receipt)
   rw [hsrcEq] at src
   rw [hcofEq] at cof
   have hprim : ∀ i : I, primary p f i ≤ 5500 := by
@@ -244,7 +244,7 @@ theorem surplus_of_exterior_pass6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1
     le_of_eq ((debt_formula_eq6430 q H (classCount f)).trans
       (congrArg (debtFormula6430 q H) (counts_native6430 native cap tau)))
   have debt' := le_trans debt de
-  let extRows := Fintype.card (ExteriorTests2 1290 p.J p.s (T + p.s * H) r)
+  let extRows := Fintype.card (ExteriorTests2 1068 p.J p.s (T + p.s * H) r)
   have eRows : (extRows : ℤ) = (exteriorUnits6430 : ℤ) * ((q : ℤ) * p.seed + (p.s : ℤ) * H + 1) * r := by
     dsimp only [extRows, T, p]
     rw [exteriorTests2_card, exteriorUnits_eq6430]
@@ -259,9 +259,9 @@ theorem surplus_of_exterior_pass6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1
       momentFormula cofactorMoments6430 ((W : ℤ) - f.WF) ((q : ℤ) * p.seed - H) q h tau 2 -
       2 * debtFormula6430 q H a.counts - 2 * (extRows : ℤ) := hwfEq.symm ▸ pos
   dsimp only [NativeExteriorSurplus6430]
-  rw [gradedCount_card wY (spatialCap6430 f + 2580 * rho.natDegree - f.WF) (plan6430.s - 1) q
+  rw [gradedCount_card wY (spatialCap6430 f + 2136 * rho.natDegree - f.WF) (plan6430.s - 1) q
       (q * plan6430.seed - mixed q f.F) (plan6430.J - 4) d.natDegree (seedDegree d) (by decide : 1 < wY),
-    gradedCount_card wY (spatialCap6430 f + 2580 * rho.natDegree) plan6430.s q
+    gradedCount_card wY (spatialCap6430 f + 2136 * rho.natDegree) plan6430.s q
       (q * plan6430.seed) plan6430.J d.natDegree (seedDegree d) (by decide : 1 < wY)]
   dsimp only [p, T, H, h, tau, r, W, extRows, plan6430] at src cof debt' hpos' ⊢
   dsimp only [wY]

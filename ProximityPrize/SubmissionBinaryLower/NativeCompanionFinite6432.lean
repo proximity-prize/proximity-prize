@@ -41,7 +41,7 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
@@ -58,13 +58,13 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
     let u : ℤ := max B.num.natDegree B.den.natDegree
     (A.P≠0 → 0 ≤ 6*k-4*l-2*pole+a+11*d-4*o-z+28*i-6*b+3*spatialDegree A.P) ∧
     (A.P=0 →
-      0 ≤ 15*k-20*pole+3*a+6*d+2*o-z+50*i-2*b ∧
-      ∃ t : Route, 0 ≤ score t k l pole a d o z i b y
-        (t.cap (NativeAlphaData.bound4 D s-2097152) (u-y))) := by
+      0 ≤ 15*k-20*pole+3*a+6*d+2*o-z+50*i-2*b ∧ z ≤ o-d+i ∧
+      ∃ t : Route, ∀ flag : Bool, 0 ≤ score flag t k l pole a d o z i b y
+        (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) ((B6407H16Total.nativeExceptional D:ℤ)+D.n3) (spatialDegree R)) := by
   obtain ⟨t,v,hv⟩ :
     ∃ (t : Route) (v : G), A.P=0 → v≠0 ∧
-      spatialDegree v ≤ t.cap (NativeAlphaData.bound4 D s-2097152)
-        ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) ∧
+      spatialDegree v ≤ t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
+        ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R) ∧
       ∀ x : L,
         let o := ord x (ext A.layer.next)
         let l := -ord x (ext (nativeShiftedQuotient s q r))
@@ -88,7 +88,7 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
   let lead := ((D.gj 2).map jK).roots.toFinset
   let S₃ := (pΦ∪alphaThreeSites D)∪((orderOneSites D∪lead)∪support (ext A.layer.next))
   let den := planeMap B.den
-  let S₄ := support (ext den)∪support v
+  let S₄ := support (ext den)∪(support v∪support (ext R))
   let set := (S₁∪S₂)∪(S₃∪S₄)
   have ck : support (ext k)⊆set :=
     Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_left)
@@ -103,7 +103,9 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
   have c₃ : S₃⊆set := Finset.subset_union_left.trans Finset.subset_union_right
   have c₄ : S₄⊆set := Finset.subset_union_right.trans Finset.subset_union_right
   have cd : support (ext den)⊆set := Finset.subset_union_left.trans c₄
-  have cv : support v⊆set := Finset.subset_union_right.trans c₄
+  have cv : support v⊆set := Finset.subset_union_left.trans (Finset.subset_union_right.trans c₄)
+  have cr : support (ext R)⊆set := Finset.subset_union_right.trans (Finset.subset_union_right.trans c₄)
+  have rs := sum_extension R Rn set cr
   have ct : pΦ⊆set := Finset.subset_union_left.trans (Finset.subset_union_left.trans c₃)
   have cc : alphaThreeSites D⊆set := Finset.subset_union_right.trans (Finset.subset_union_left.trans c₃)
   have co : orderOneSites D∪lead⊆set := Finset.subset_union_left.trans (Finset.subset_union_right.trans c₃)
@@ -173,7 +175,15 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
         3*((D.gj 2).natDegree:ℤ)+6*spatialDegree B.next+2*spatialDegree A.layer.next-
         z+50*((D.n0+D.n1:ℕ):ℤ)-2*(D.n1:ℤ)
       linarith only [total,slots]
-    · refine ⟨t,?_⟩
+    · refine ⟨?_,?_⟩
+      · have row (x : L) (_ : x∈set) :
+            odd x ≤ ord x (ext A.layer.next) - ord x (ext B.next) + squarePolarAllowance D x :=
+          ((point x).2 hp).2.1
+        have total := Finset.sum_le_sum row
+        rw [osum,Finset.sum_add_distrib,Finset.sum_sub_distrib,ls,fs] at total
+        linarith only [total,slots]
+      refine ⟨t,?_⟩
+      intro flag
       obtain ⟨_,bound,vpoint⟩ := hv hp
       have dv : (∑ x∈set,ord x v) = spatialDegree v :=
         sum_ord_eq_intDegree v set (Finset.subset_union_left.trans cv) (Finset.subset_union_right.trans cv)
@@ -183,21 +193,23 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
         rw [spatialDegree_algebraMap,(A.second_phi_cross_zero B hp Φn).1] at hs
         exact hs
       have row (x : L) (_ : x∈set) :
-          0 ≤ score t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+          0 ≤ score flag t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
             (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x)
-            (ord x (ext den)) (ord x v) := by
+            (ord x (ext den)) (ord x v) (exCredit37 D x+alphaThreeCredit D x) (ord x (ext R)) := by
         obtain ⟨J,W,je,we,pt⟩ := vpoint x
         rw [pn]
-        exact ((point x).2 hp).2 t _ J W je we pt
+        exact ((point x).2 hp).2.2 flag t _ J W je we pt
       have total := Finset.sum_nonneg row
-      change 0 ≤ score t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
+      change 0 ≤ score flag t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
         (D.gj 2).natDegree (spatialDegree B.next) (spatialDegree A.layer.next) z
         ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (A.layer.den.natDegree:ℤ)
-        (t.cap (NativeAlphaData.bound4 D s-2097152)
-          ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree))
-      cases t <;>
-        simp only [score,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
-          ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv] at total ⊢ <;>
-        linarith only [total,slots,bound]
+        (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
+          ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R))
+        ((B6407H16Total.nativeExceptional D:ℤ)+D.n3) (spatialDegree R)
+      have ex := exSum37 D set
+      cases t <;> cases flag <;>
+        simp only [score,Bool.false_eq_true,ite_true,ite_false,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
+          ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs] at total ⊢ <;>
+        linarith only [total,slots,bound,ex]
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
