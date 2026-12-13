@@ -101,4 +101,3 @@ theorem chain_sound {u : ℕ → ℕ} (hu : Regular u) (hm : Antitone u)
 
 #print axioms chain_sound
 end Koala6977.Shadow
-

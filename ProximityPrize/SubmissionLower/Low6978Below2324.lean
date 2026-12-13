@@ -8,10 +8,10 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 12000
 
 /-!
-Low-height window of 69.78 at agreement 179652 and 1 ≤ h ≤ 2350.
+Low-height window of 69.77 at agreement 179643 and 1 ≤ h ≤ 2342.
 -/
 
-namespace Koala6978.LowBelow2350
+namespace Koala6978.LowBelow2324
 
 noncomputable section
 
@@ -71,7 +71,7 @@ private theorem exists_shifted_77 {cap u del Γ A n} (M : P1.ModelAt cap u del)
 
 /-- Trim the pole to `M.overhead.toNat` without changing any marked residue. -/
 private theorem exists_pole_77 {cap u del Γ A} (M : P1.ModelAt cap u del) (F : P1.FamilyAt A M Γ)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2350) :
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2342) :
     ∃ P : K1_13.PoleData Γ F.scalar, P.H.natDegree = M.overhead.toNat := by
   have hmax : M.overhead.toNat ≤ (extend M.E).natDegree := by
     rw [Polynomial.natDegree_map]
@@ -92,17 +92,17 @@ private theorem exists_pole_77 {cap u del Γ A} (M : P1.ModelAt cap u del) (F : 
   exact exists_shifted_77 M F 0 (dvd_zero _) (by omega : 1 ≤ M.overhead.toNat)
     (by omega) (by simpa only [extend, natDegree_map] using hmax) degree
 
-/-- Low-height window bound `1 ≤ M.overhead ≤ 2350` (polymorphic in `{cap}`). -/
-theorem below_2350 {cap u del} (M : P1.ModelAt cap u del) (Γ : Finset P3.K)
-    (F : P1.FamilyAt 179652 M Γ) (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2350) :
+/-- Low-height window bound `1 ≤ M.overhead ≤ 2342` (polymorphic in `{cap}`). -/
+theorem below_2324 {cap u del} (M : P1.ModelAt cap u del) (Γ : Finset P3.K)
+    (F : P1.FamilyAt 179643 M Γ) (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2342) :
     Γ.card ≤ Koala6978.Closing.lowBudget78 := by
   classical
-  have hdeg2350 : ∀ γ ∈ Γ, (F.scalar γ).natDegree ≤ Koala6978.Jet4.Row4Bank24000_6976.bankDegree6976_2350 := by
+  have hdeg2370 : ∀ γ ∈ Γ, (F.scalar γ).natDegree ≤ Koala6978.Jet4.Row4Bank24000_6976.bankDegree6976_2350 := by
     intro γ hγ
     rcases (F.mark γ hγ).scalar_degree with h0 | hdeg
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ 131071 + M.overhead at hdeg
-      change (F.scalar γ).natDegree ≤ 133421
+      change (F.scalar γ).natDegree ≤ 133413
       omega
   have hhits77 : ∀ γ ∈ Γ, ∃ H : Finset I,
       Koala6978.Jet4.Row4Bank24000_6976.agreement6976 ≤ H.card ∧
@@ -110,11 +110,11 @@ theorem below_2350 {cap u del} (M : P1.ModelAt cap u del) (Γ : Finset P3.K)
     ⟨(F.mark γ hγ).bad.support, (F.mark γ hγ).bad.agreement, (F.mark γ hγ).scalar_hits⟩
   have hm : Messages6977 M.word Γ F.scalar := {
     distinct := F.distinct
-    degree := fun γ hγ => (hdeg2350 γ hγ).trans (by decide : 133421 ≤ 133421)
+    degree := fun γ hγ => (hdeg2370 γ hγ).trans (by decide : 133413 ≤ 133413)
     hits := hhits77
   }
   obtain ⟨P, hPdeg⟩ := exists_pole_77 M F lo hi
-  have hP2387 : P.H.natDegree ≤ 2387 := by omega
+  have hP2387 : P.H.natDegree ≤ 2342 := by omega
   obtain ⟨book, E, hbook, hE⟩ :=
     Koala6978.Jet4.Case2C.layer_equations_2387 hm.to6978 P hP2387
   let Γ' := Γ \ book
@@ -126,12 +126,16 @@ theorem below_2350 {cap u del} (M : P1.ModelAt cap u del) (Γ : Finset P3.K)
     · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hγ, hb⟩)
   have hmain := jet4_descent_bound_2350 (hm.mono hsub)
     (fun γ hγ => hhits77 γ (hsub hγ))
-    (fun γ hγ => hdeg2350 γ (hsub hγ))
+    (fun γ hγ => hdeg2370 γ (hsub hγ))
     E (fun γ hγ => hE γ (Finset.mem_sdiff.mp hγ).1 (Finset.mem_sdiff.mp hγ).2)
   have hcard : Γ.card ≤ Γ'.card + book.card :=
     (Finset.card_le_card hcov).trans (Finset.card_union_le Γ' book)
-  change Γ.card ≤ 274798147300660833
+  change Γ.card ≤ 274798067926008693
   omega
 
+/-- Low window for the 69.77 closing theorem. -/
+theorem lowWindow2324 : Koala6978.Closing.WindowBound 1 2342 Koala6978.Closing.lowBudget78 :=
+  fun _ _ M Γ F hlo hhi => below_2324 M Γ F hlo hhi
+
 end
-end Koala6978.LowBelow2350
+end Koala6978.LowBelow2324

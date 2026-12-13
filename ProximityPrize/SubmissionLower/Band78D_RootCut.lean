@@ -208,7 +208,7 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     exact contact_at_mark R.family Crt noPole
       (fun δ hd => residues δ (mem_filter.mp hd).1) inside
       (by simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179652)) (by decide : 0 < 1)) γ hγ
+        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179643)) (by decide : 0 < 1)) γ hγ
 
 end
 

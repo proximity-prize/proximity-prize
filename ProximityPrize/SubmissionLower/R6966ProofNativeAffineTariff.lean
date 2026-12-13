@@ -4,6 +4,10 @@ import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional
 import ProximityPrize.SubmissionLower.R6960RescueGeometryBills
 import ProximityPrize.SubmissionLower.R6966ProofWordSurfacePrice
 
+
+set_option Elab.async false
+
+
 section ZMerged_R6966ProofAffineMarkRows
 set_option Elab.async false
 

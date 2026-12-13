@@ -305,7 +305,7 @@ theorem m0Good2bTiles_ok : m0Good2bTiles.all checkM0Good2bTile = true := by
     decide +kernel
   simpa using h0
 
--- Recomputed for A = 179652. Each interval fixes j and t.
+-- Recomputed for A = 179643. Each interval fixes j and t.
 def g230pGood2bTiles : List Good2bTile := [
   ⟨1, 34, 3, 3, 1, 1, 0, 61⟩,
   ⟨35, 38, 3, 3, 1, 1, 0, 61⟩,
@@ -344,7 +344,7 @@ def g230pGood2bTiles : List Good2bTile := [
 theorem g230pGood2bTiles_ok : g230pGood2bTiles.all checkG230pGood2bTile = true := by
   decide +kernel
 
--- Recomputed for A = 179652. Each interval fixes j and t.
+-- Recomputed for A = 179643. Each interval fixes j and t.
 def p30npGood2bTiles : List Good2bTile := [
   ⟨39, 43, 3, 3, 1, 1, 2, 66⟩,
   ⟨36, 41, 4, 4, 1, 1, 2, 58⟩,

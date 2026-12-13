@@ -381,7 +381,7 @@ theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M
     (P : Fin 25 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ (freeShape i).U / 2)
     (k : Fin 5) (U : ℕ) (hU : U ≤ (helperBank k).shape.U) {G : Jet}
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2369 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2446)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hshr : Common (KoalaRect.rectEvaluated Crt (word M) (Helper5.bankAt k U).shape
@@ -407,7 +407,7 @@ theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M
   refine ⟨⟨V, out, ?_, free_ax_of_prepared out nz pax, fun ax => by
     rw [hUeq]; exact axisRowMap_deg0_of_rect Crt (word M) out.helper_mem ax⟩, hout⟩
   intro γ hγ H hH
-  have hfit : helperCutoff k M.overhead.toNat + 2 * M.overhead.toNat * helperReserve k < s.m * 179652 := by
+  have hfit : helperCutoff k M.overhead.toNat + 2 * M.overhead.toNat * helperReserve k < s.m * 179643 := by
     rw [hm]; exact helper_cutoff_fit k lo (hi.trans (by decide))
   exact contact_at_mark F Crt noPole residues (hle hH) hfit γ hγ
 
@@ -417,7 +417,7 @@ theorem HelperSlot.ofShrunkBank {u deleted} {M : Model u deleted} {Γ} {F : Fami
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ (freeShape i).U / 2)
     (k : Fin 5) (s : Shape) (rBank cut : ℕ) {G : Jet}
     (hr : helperReserve k ≤ rBank)
-    (hfit : cut + 2 * M.overhead.toNat * rBank < s.m * 179652)
+    (hfit : cut + 2 * M.overhead.toNat * rBank < s.m * 179643)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hshr : Common (KoalaRect.rectEvaluated Crt (word M) s cut (squareBox s.U)) G ∧
@@ -441,16 +441,16 @@ theorem HelperSlot.ofPencil {u deleted} {M : Model u deleted} {Γ} {F : Family M
     (P : Fin 25 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ (freeShape i).U / 2)
     (k : Fin 5) {G Q : Jet} {sQ : Shape} {cutQ rQ : ℕ}
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2369 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2446)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (known : Common (Helper5.helperSub Crt (word M) k) G)
     (hQmem : Q ∈ KoalaRect.rectEvaluated Crt (word M) sQ cutQ (squareBox sQ.U))
     (hQavoid : ¬ G ∣ Q) (hrQ : helperReserve k ≤ rQ)
-    (hQfit : cutQ + 2 * M.overhead.toNat * rQ < sQ.m * 179652) :
+    (hQfit : cutQ + 2 * M.overhead.toNat * rQ < sQ.m * 179643) :
     ∃ sl : HelperSlot F P (Koala6978.Band78.Pencil.maxShape (helperBank k).shape sQ) (helperReserve k),
       sl.out.exception = 1 := by
-  have hiAll : M.overhead.toNat ≤ 33911 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33929 := hi.trans (by decide)
   let V := Helper5.helperSub Crt (word M) k
   have hleV : V ≤ evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat) :=
     KoalaRect.rectEvaluated_le Crt (word M) _ _ _
@@ -513,7 +513,7 @@ def Rows.ofSlots (prof : Profile) (valid : prof.Valid)
 /-- Free-bank contact directly from `WideData.free_rows`. -/
 theorem free_rows_with_contact {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2369 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2446)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ P : Fin 25 → Jet,
@@ -534,12 +534,12 @@ theorem HelperSlot.ofRawUnit {u deleted} {M : Model u deleted} {Γ} {F : Family 
     (P : Fin 25 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ (freeShape i).U / 2)
     (k : Fin 5)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2369 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2446)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hno : ∀ Q : Jet, ¬ Common (Helper5.helperSub Crt (word M) k) Q) :
     ∃ sl : HelperSlot F P (helperBank k).shape (helperReserve k), sl.out.exception = 1 := by
-  have hiAll : M.overhead.toNat ≤ 33911 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33929 := hi.trans (by decide)
   let V := Helper5.helperSub Crt (word M) k
   have hle : V ≤ evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat) :=
     KoalaRect.rectEvaluated_le Crt (word M) _ _ _
@@ -561,12 +561,12 @@ theorem HelperSlot.ofRawKnown {u deleted} {M : Model u deleted} {Γ} {F : Family
     (P : Fin 25 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ (freeShape i).U / 2)
     (k : Fin 5) {G : Jet}
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2369 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2446)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (known : Common (Helper5.helperSub Crt (word M) k) G) :
     ∃ sl : HelperSlot F P (helperBank k).shape (helperReserve k), sl.out.exception = G := by
-  have hiAll : M.overhead.toNat ≤ 33911 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33929 := hi.trans (by decide)
   let V := Helper5.helperSub Crt (word M) k
   have hle : V ≤ evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat) :=
     KoalaRect.rectEvaluated_le Crt (word M) _ _ _
@@ -584,7 +584,7 @@ theorem HelperSlot.ofNeighbor {u deleted} {M : Model u deleted} {Γ} {F : Family
     (P : Fin 25 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ (freeShape i).U / 2)
     (k k' : Fin 5) (hr : helperReserve k ≤ helperReserve k') {G : Jet}
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2369 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2446)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (known : Common (Helper5.helperSub Crt (word M) k) G)
@@ -1071,7 +1071,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179652)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179643)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R)
@@ -1395,8 +1395,8 @@ private def checkCurveRangeNear (a h : ℕ) : ℕ → Bool
     let g1 := Nat.add g 1
     (Nat.ble 2130706434 (Nat.mul a g1) ||
       Nat.ble (Nat.mul (Nat.sub 2130706434 (Nat.mul a g1))
-        (Nat.sub (Nat.mul 1615172773279346 g1) 807580608806788))
-        (Nat.mul (Nat.mul h 2072869689) 2130706434)) &&
+        (Nat.sub (Nat.mul 6457782117803828 g1) 3228867951961753))
+        (Nat.mul (Nat.mul h 8286213018) 2130706434)) &&
     checkCurveRangeNear a h g
 
 def checkRateOKListNear : List ℕ → List ℕ → ℕ → Bool
@@ -1407,9 +1407,9 @@ def checkRateOKListNear : List ℕ → List ℕ → ℕ → Bool
 
 private theorem curveUnit_near_eq_nat (g : ℕ) (hg : 0 < g) :
     Band.near.curveUnit g =
-      (((1615172773279346 * g - 807580608806788 : ℕ) : ℚ) / (2072869689 : ℚ)) := by
-  have h0 : Band.near.curveUnit 0 = -(807580608806788 : ℚ) / 2072869689 := by decide +kernel
-  have h1 : Band.near.curveUnit 1 = (807592164472558 : ℚ) / 2072869689 := by decide +kernel
+      (((6457782117803828 * g - 3228867951961753 : ℕ) : ℚ) / (8286213018 : ℚ)) := by
+  have h0 : Band.near.curveUnit 0 = -(3228867951961753 : ℚ) / 8286213018 := by decide +kernel
+  have h1 : Band.near.curveUnit 1 = (3228914165842075 : ℚ) / 8286213018 := by decide +kernel
   have hlin : Band.near.curveUnit g =
       (g : ℚ) * (Band.near.curveUnit 1 - Band.near.curveUnit 0) + Band.near.curveUnit 0 := by
     change Research6970.Height2313.Lower6960.Prefix6969Rates.curveUnit g =
@@ -1418,7 +1418,7 @@ private theorem curveUnit_near_eq_nat (g : ℕ) (hg : 0 < g) :
       Research6970.Height2313.Lower6960.Prefix6969Rates.curveUnit 0
     unfold Research6970.Height2313.Lower6960.Prefix6969Rates.curveUnit
     push_cast; ring
-  have hsub : 807580608806788 ≤ 1615172773279346 * g := by omega
+  have hsub : 3228867951961753 ≤ 6457782117803828 * g := by omega
   rw [hlin, h0, h1, Nat.cast_sub hsub, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_ofNat]
   ring
 
@@ -1457,23 +1457,23 @@ private theorem checkCurveRangeNear_sound (a h : ℕ) :
             rw [sub_nonneg, div_le_one (by norm_num : (0 : ℚ) < 2130706434)]
             exact hq
           rw [max_eq_right hpos]
-          have hnat : (2130706434 - a * (m + 1)) * (1615172773279346 * (m + 1) - 807580608806788) ≤
-              h * 2072869689 * 2130706434 := by
+          have hnat : (2130706434 - a * (m + 1)) * (6457782117803828 * (m + 1) - 3228867951961753) ≤
+              h * 8286213018 * 2130706434 := by
             have := Nat.le_of_ble_eq_true hle_nat
             simpa [Nat.add_eq, Nat.sub_eq, Nat.mul_eq] using this
           have hq : ((2130706434 : ℚ) - (a : ℚ) * ((m + 1 : ℕ) : ℚ)) *
-              (((1615172773279346 * (m + 1) - 807580608806788 : ℕ) : ℚ)) ≤
-              (h : ℚ) * (2072869689 : ℚ) * (2130706434 : ℚ) := by
-            have hq0 : (((2130706434 - a * (m + 1)) * (1615172773279346 * (m + 1) - 807580608806788) : ℕ) : ℚ) ≤
-                ((h * 2072869689 * 2130706434 : ℕ) : ℚ) := by exact_mod_cast hnat
+              (((6457782117803828 * (m + 1) - 3228867951961753 : ℕ) : ℚ)) ≤
+              (h : ℚ) * (8286213018 : ℚ) * (2130706434 : ℚ) := by
+            have hq0 : (((2130706434 - a * (m + 1)) * (6457782117803828 * (m + 1) - 3228867951961753) : ℕ) : ℚ) ≤
+                ((h * 8286213018 * 2130706434 : ℕ) : ℚ) := by exact_mod_cast hnat
             rw [Nat.cast_mul, Nat.cast_sub hlt', Nat.cast_mul] at hq0
             simpa only [Nat.cast_mul, Nat.cast_ofNat] using hq0
           have hmul : (1 - (a : ℚ) * ((m + 1 : ℕ) : ℚ) / (2130706434 : ℚ)) *
-              (((1615172773279346 * (m + 1) - 807580608806788 : ℕ) : ℚ) / (2072869689 : ℚ)) =
+              (((6457782117803828 * (m + 1) - 3228867951961753 : ℕ) : ℚ) / (8286213018 : ℚ)) =
               ((2130706434 : ℚ) - (a : ℚ) * ((m + 1 : ℕ) : ℚ)) *
-              (((1615172773279346 * (m + 1) - 807580608806788 : ℕ) : ℚ)) / ((2072869689 : ℚ) * (2130706434 : ℚ)) := by
+              (((6457782117803828 * (m + 1) - 3228867951961753 : ℕ) : ℚ)) / ((8286213018 : ℚ) * (2130706434 : ℚ)) := by
             ring
-          rw [hmul, div_le_iff₀ (by norm_num : (0 : ℚ) < 2072869689 * 2130706434)]
+          rw [hmul, div_le_iff₀ (by norm_num : (0 : ℚ) < 8286213018 * 2130706434)]
           linarith
     · exact ih hchk.2 g hg (Nat.lt_succ_iff.mp hlt)
 

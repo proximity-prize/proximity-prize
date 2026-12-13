@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Z6969Pack0795
 
 set_option Elab.async false
-/-! Rank-three `(19, 19)` bank (`total ≤ 43`, `jet_quotient = 3985`) for agreement 179,652 (`69.78` bits). -/
+/-! Rank-three `(19, 19)` bank (`total ≤ 43`, `jet_quotient = 3985`) for agreement 179,643 (`69.79` bits). -/
 
 set_option autoImplicit true
 section

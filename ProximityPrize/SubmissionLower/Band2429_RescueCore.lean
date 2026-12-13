@@ -12,7 +12,7 @@ set_option maxRecDepth 24000
 
 Bridges ANY avoiding stage rows (`Q i ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff h i)`,
 `¬ G ∣ Q i`) directly into `Prefix6969Rescue.Run` → `MiddleInvoice.early_event` → `Prefix6969Early.graph_exit`
-on `Band.middle` (`d = 133804`, `M.overhead ≤ 2580 ≤ 2580`), giving a standalone cardinality bound
+on `Band.middle` (`d = 133824`, `M.overhead ≤ 2599 ≤ 2599`), giving a standalone cardinality bound
 `T(G).card ≤ cap` that composes cleanly across `|P| = 1..5` and all `Band2429_WideProfiles`!
 -/
 
@@ -50,13 +50,13 @@ theorem graphShape_caps {G : Jet} {a s : ℕ}
   have hsu : ((G.coeff j).coeff i).totalDegree ≤ s := (K1_14_2_2_2_1.seedDegree_le G s).mp hsd j i
   exact ⟨hjb, hjle, hsu⟩
 
-/-- Transfer an avoiding row `Q ∈ evaluated Crt word bank.shape (cutoffCount bank.shape 179652 h r₀ - 1)`
+/-- Transfer an avoiding row `Q ∈ evaluated Crt word bank.shape (cutoffCount bank.shape 179643 h r₀ - 1)`
 to any smaller reserve `r ≤ r₀` via `K1_14_1.evaluated_mono`. -/
 theorem row_of_larger_reserve {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (bank : P1_7.Bank) {r r₀ : ℕ} (hr : r ≤ r₀) {G Q : Jet}
-    (hmem : Q ∈ evaluated Crt word bank.shape (HelperSource.cutoffCount bank.shape 179652 h r₀ - 1))
+    (hmem : Q ∈ evaluated Crt word bank.shape (HelperSource.cutoffCount bank.shape 179643 h r₀ - 1))
     (havoid : ¬ G ∣ Q) :
-    ∃ Q' ∈ evaluated Crt word bank.shape (HelperSource.cutoffCount bank.shape 179652 h r - 1),
+    ∃ Q' ∈ evaluated Crt word bank.shape (HelperSource.cutoffCount bank.shape 179643 h r - 1),
       ¬ G ∣ Q' := by
   refine ⟨Q, evaluated_mono Crt word rfl rfl rfl le_rfl ?_ hmem, havoid⟩
   unfold HelperSource.cutoffCount
@@ -69,7 +69,7 @@ theorem row_of_helper {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I →
     (k : Fin 5) {r : ℕ} (hr : r ≤ helperReserve k) {G : Jet}
     (havoid : ∃ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), ¬ G ∣ Q) :
     ∃ Q ∈ evaluated Crt word (helperBank k).shape
-        (HelperSource.cutoffCount (helperBank k).shape 179652 h r - 1), ¬ G ∣ Q := by
+        (HelperSource.cutoffCount (helperBank k).shape 179643 h r - 1), ¬ G ∣ Q := by
   obtain ⟨Q, hmem, hav⟩ := havoid
   exact row_of_larger_reserve Crt word (helperBank k) hr hmem hav
 
@@ -80,7 +80,7 @@ theorem run_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (irr : Irreducible G) (capsG : RowCaps G plan.primeShape)
     (wide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179652 M.overhead.toNat (plan.reserve i))
+      HelperSource.WidthGuard (plan.bank i) 179643 M.overhead.toNat (plan.reserve i))
     (rows : ∀ i : Fin plan.count,
       ∃ Q ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff M.overhead.toNat i), ¬ G ∣ Q) :
     Nonempty (Research6970.Height2313.Lower6960.Prefix6969Rescue.Run F Crt G plan) := by
@@ -90,22 +90,22 @@ theorem run_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
   have contact (i : Fin plan.count) (γ : K) (hγ : γ ∈ Γ) :
       Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (plan.reserve i + 1) (Q i) :=
     contact_at_mark F Crt noPole residues (inside i)
-      (FreeSource.buffered_fit (plan.bank i) 179652 _ (plan.reserve i) (wide i)) γ hγ
+      (FreeSource.buffered_fit (plan.bank i) 179643 _ (plan.reserve i) (wide i)) γ hγ
   obtain ⟨ini⟩ := Research6970.Height2313.Lower6960.Prefix6969Rescue.initial_cover F irr (avoid plan.first) capsG (caps plan.first)
     (fun γ hγ => zero_of_contact (contact plan.first γ hγ))
   obtain ⟨kept, start, intro_pass, anti, passed, cap, cut⟩ :=
     Research6970.Height2313.Lower6960.Prefix6969Rescue.history_from_initial irr capsG Q ini avoid caps contact
   exact ⟨⟨Q, inside, avoid, ini, kept, start, intro_pass, anti, passed, cap, cut⟩⟩
 
-/-- Fast closed-form Nat upper bound for `EarlyPrice.fee + graph_exit_extra` on `Band.middle` (`d = 133804`). -/
+/-- Fast closed-form Nat upper bound for `EarlyPrice.fee + graph_exit_extra` on `Band.middle` (`d = 133824`). -/
 def earlyTotalCap (x : REarlyPrice) (eStop vStop : ℕ) : ℕ :=
-  let sw := (2 * 262144 * 133804 * x.seed + 179652 - 1) / 179652 + 4
-  let ow := ((2 * 262144 * 133804 * (x.degree - 1) * (179652 - 133804) +
-      (262144 - 133804) * 179652) + 179652 * (179652 - 133804) - 1) /
-      (179652 * (179652 - 133804)) + 4
+  let sw := (2 * 262144 * 133824 * x.seed + 179643 - 1) / 179643 + 4
+  let ow := ((2 * 262144 * 133824 * (x.degree - 1) * (179643 - 133824) +
+      (262144 - 133824) * 179643) + 179643 * (179643 - 133824) - 1) /
+      (179643 * (179643 - 133824)) + 4
   x.fee + (sw ^ 2 - x.credit 0) * eStop + (2 * sw * ow - x.credit 1) * vStop
 
-/-- **Standalone Single-Prime Rescue Cardinality Bound (`Band.middle`, `M.overhead ≤ 2580`)**:
+/-- **Standalone Single-Prime Rescue Cardinality Bound (`Band.middle`, `M.overhead ≤ 2599`)**:
 Given ANY `plan`, `x : EarlyPrice`, `cert : x.Valid plan .middle`, avoiding stage rows for `G`,
 and integer caps `eStop, vStop` on `plan.history x.stop`, proves directly:
 `(Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)).card ≤ totalCap`. -/
@@ -117,13 +117,13 @@ theorem rescue_card_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Famil
     (heStop : plan.history x.stop 0 < (eStop + 1 : ℚ))
     (hvStop : plan.history x.stop 1 < (vStop + 1 : ℚ))
     (hTotal : earlyTotalCap x eStop vStop ≤ totalCap)
-    (hi : M.overhead.toNat ≤ 2580)
+    (hi : M.overhead.toNat ≤ 2599)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1) (hjd2 : 2 ≤ jetDegree G)
     (hjd : jetDegree G ≤ x.degree) (hsd : seedDegree G ≤ x.seed)
     (wide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179652 M.overhead.toNat (plan.reserve i))
+      HelperSource.WidthGuard (plan.bank i) 179643 M.overhead.toNat (plan.reserve i))
     (rows : ∀ i : Fin plan.count,
       ∃ Q ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff M.overhead.toNat i), ¬ G ∣ Q) :
     (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)).card ≤ totalCap := by
@@ -152,7 +152,7 @@ theorem rescue_card_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Famil
       · exact mem_union_left _ hp
       · exact mem_union_right _ (mem_sdiff.mpr ⟨hγ, hp⟩)
     exact (card_le_card hsub).trans (card_union_le _ _)
-  have hphys : (131071 : ℤ) + M.overhead ≤ (133804 : ℤ) := by omega
+  have hphys : (131071 : ℤ) + M.overhead ≤ (133824 : ℤ) := by omega
   have hmass0 : mass B.final 0 ≤ eStop := by
     have hm := R.live_mass x.stop cert.fits 0
     rw [← event.final] at hm
@@ -190,27 +190,27 @@ theorem rescue_card_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Famil
     x.credit hmass0 hmass1
   have hbill := event.count
   change Pset.card + (∑ k : Fin 4, x.credit k * mass B.final k) ≤ x.fee at hbill
-  have hsw := JointRouted.seedWeight_eq 133804 x.seed
-  have how := JointRouted.ordWeight_eq 133804 (x.degree - 1) (by decide)
+  have hsw := JointRouted.seedWeight_eq 133824 x.seed
+  have how := JointRouted.ordWeight_eq 133824 (x.degree - 1) (by decide)
   rw [hsw, how] at hexit
   change Sset.card ≤ _ at hexit
   dsimp only [earlyTotalCap] at hTotal
   change T.card ≤ totalCap
   omega
 
-/-- WidthGuard monotonicity in height: checking at `h = 2429` covers all `h ∈ [2429, 2580]`
+/-- WidthGuard monotonicity in height: checking at `h = 2447` covers all `h ∈ [2447, 2599]`
 (actually `cutoffCount = m * A - 2 * h * r` decreases with `h`, while `B * (131071 - h)` ALSO decreases;
-so check `B * (131071 - 2429) ≤ m * 179652 - 2 * 2580 * r` directly!). -/
+so check `B * (131071 - 2447) ≤ m * 179643 - 2 * 2599 * r` directly!). -/
 theorem widthGuard_of_endpoints (bank : P1_7.Bank) (r h : ℕ)
-    (lo : 2429 ≤ h) (hi : h ≤ 2580)
-    (hcheck : bank.shape.B * (131071 - 2429) < bank.shape.m * 179652 - 2 * 2580 * r) :
-    _root_.Lower6960.HelperSource.WidthGuard bank 179652 h r := by
+    (lo : 2447 ≤ h) (hi : h ≤ 2599)
+    (hcheck : bank.shape.B * (131071 - 2447) < bank.shape.m * 179643 - 2 * 2599 * r) :
+    _root_.Lower6960.HelperSource.WidthGuard bank 179643 h r := by
   unfold _root_.Lower6960.HelperSource.WidthGuard _root_.Lower6960.HelperSource.cutoffCount
-  have h1 : bank.shape.B * (131071 - h) ≤ bank.shape.B * (131071 - 2429) :=
+  have h1 : bank.shape.B * (131071 - h) ≤ bank.shape.B * (131071 - 2447) :=
     Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lo _)
-  have h2 : 2 * h * r ≤ 2 * 2580 * r :=
+  have h2 : 2 * h * r ≤ 2 * 2599 * r :=
     Nat.mul_le_mul_right r (Nat.mul_le_mul_left 2 hi)
-  have h3 : bank.shape.m * 179652 - 2 * 2580 * r ≤ bank.shape.m * 179652 - 2 * h * r :=
+  have h3 : bank.shape.m * 179643 - 2 * 2599 * r ≤ bank.shape.m * 179643 - 2 * h * r :=
     Nat.sub_le_sub_left h2 _
   exact (h1.trans_lt hcheck).trans_le h3
 

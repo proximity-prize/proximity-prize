@@ -218,7 +218,7 @@ theorem profValid : ∀ pid : ProfId, (profOf pid).Valid
 
 theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (hi : M.overhead.toNat ≤ 2428)
+    (R : Rows (profOf pid) F Crt) (hi : M.overhead.toNat ≤ 2446)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {feeP eP vP : ℕ}
@@ -322,7 +322,7 @@ theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
 
 theorem count_of_fitsAnyBookS2_pid (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (R : Rows (profOf pid) F Crt) (lo : 2369 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2446)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -332,7 +332,7 @@ theorem count_of_fitsAnyBookS2_pid (pid : ProfId) {u del} {M : Model u del} {Γ 
         jetAt (R.slot k).out.exception (M.label γ) (F.scalar γ) = 0)) feeP eP vP)
     (hfit : let (pc, dc, wc, oC, sC) := profParams pid
       fitsAnyBookS2 booksS2 pc dc wc oC sC feeP eP vP = true) :
-    Γ.card ≤ 274800650880719608 :=
+    Γ.card ≤ 274800590682425365 :=
   count_of_fitsAnyBookS2 F Crt lo hi noPoleProd residues (split_cert pid R hi noPoleBlock residues P) hfit
 
 end

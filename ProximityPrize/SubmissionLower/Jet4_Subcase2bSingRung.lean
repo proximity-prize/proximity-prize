@@ -1143,7 +1143,7 @@ private theorem atJet_lowerFlow_eq_zero_r {q : Row 3} {S : Polynomial Geom}
     rw [hpd]; simp [atJet]
   exact eval_lowerFlow (f := f_aux) haux0 haux_reg ((eval_liftLower q S).symm.trans hq)
 
-/-- Helper: monotonic `bvpPoly_allowed3` keeping `{M k}` opaque to prevent unfolding `Finset.range 133422`. -/
+/-- Helper: monotonic `bvpPoly_allowed3` keeping `{M k}` opaque to prevent unfolding `Finset.range 133414`. -/
 private theorem bvpPoly_allowed3_mono_r {p : Shape} {g : Row 4} {c : BJHCap}
     (hp : K1_13_7_1.Chamber p) (ht : 1 ≤ p.t) (hG : InBox (shape g) p)
     {M k : ℕ} (hk : M ≤ k + 5)
@@ -1374,7 +1374,7 @@ theorem rung_bvp_core_77 {w_msg : I → K} {Γ Γ_lo : Finset K} {s : K → Poly
                     hs.2.1.trans (by dsimp only [c0, jf, p_f]; omega), hs.2.2⟩
                 right; left; refine ⟨rfl, separant^[k] F, hskC, hsk1_not,
                   flow_allowed3_of_box hg_box (by dsimp only [c2_s, bf, jf, p_f, pb]; omega) (by dsimp only [c2_s, jf, p_f]; omega),
-                  fun x y => bvpPoly_allowed3_mono_r hp_f ht1_ge hg_box (by omega : 133422 ≤ 133437 + 5)
+                  fun x y => bvpPoly_allowed3_mono_r hp_f ht1_ge hg_box (by omega : 133414 ≤ 133437 + 5)
                     (le_max_left _ _) (le_max_left _ _) (le_max_left _ _) x y,
                   hsep_s1,
                   fun γ _ hC4M => K1_13_6_1.mem_markIdeal.mp (hC4M hskC),
@@ -1389,7 +1389,7 @@ theorem rung_bvp_core_77 {w_msg : I → K} {Γ Γ_lo : Finset K} {s : K → Poly
                       hs.2.1.trans (by dsimp only [c0, jf, p_s2]; omega), hs.2.2⟩
                   right; left; refine ⟨rfl, lowerFlow q_C, hlfC, hsep_lf_not,
                     flow_allowed3_of_box hlf_box (by dsimp only [c2_s, bf, jf, p_s2, pb]; omega) (by dsimp only [c2_s, jf, p_s2]; omega),
-                    fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133422 ≤ 133437 + 5)
+                    fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133414 ≤ 133437 + 5)
                       (le_max_right _ _) (le_max_right _ _) (le_max_right _ _) x y,
                     hsep_s2,
                     fun γ _ hC4M => K1_13_6_1.mem_markIdeal.mp (hC4M hlfC),
@@ -1412,7 +1412,7 @@ theorem rung_bvp_core_77 {w_msg : I → K} {Γ Γ_lo : Finset K} {s : K → Poly
                 hs.2.1.trans (by dsimp only [c0, jf]; omega), hs.2.2⟩
             right; left; refine ⟨rfl, F, hFC4, hsepC,
               flow_allowed3_of_box hF_p (by dsimp only [c2_s, bf, jf, p_f, pb]; omega) (by dsimp only [c2_s, jf, p_f]; omega),
-              fun x y => bvpPoly_allowed3_mono_r hp_f ht1_ge hF_p (by omega : 133422 ≤ 133437 + 5)
+              fun x y => bvpPoly_allowed3_mono_r hp_f ht1_ge hF_p (by omega : 133414 ≤ 133437 + 5)
                 (le_max_left _ _) (le_max_left _ _) (le_max_left _ _) x y,
               hsep_F,
               fun γ _ hC4M => K1_13_6_1.mem_markIdeal.mp (hC4M hFC4),
@@ -1563,7 +1563,7 @@ theorem rung_zsep_77 {w_msg : I → K} {Γ Γ_sep : Finset K} {s : K → Polynom
                 hs.2.1.trans (by dsimp only [c0, jf, p_f]; omega), hs.2.2⟩
             right; left; refine ⟨rfl, separant^[k] F, hskC, hsk1_not,
               flow_allowed3_of_box hg_box (by dsimp only [c2_s, bf, jf, p_f, pb]; omega) (by dsimp only [c2_s, jf, p_f]; omega),
-              fun x y => bvpPoly_allowed3_mono_r hp_f ht1_ge hg_box (by omega : 133422 ≤ 133437 + 5)
+              fun x y => bvpPoly_allowed3_mono_r hp_f ht1_ge hg_box (by omega : 133414 ≤ 133437 + 5)
                 (le_max_left _ _) (le_max_left _ _) (le_max_left _ _) x y,
               hsep_s1,
               fun γ _ hC4M => K1_13_6_1.mem_markIdeal.mp (hC4M hskC),
@@ -1578,7 +1578,7 @@ theorem rung_zsep_77 {w_msg : I → K} {Γ Γ_sep : Finset K} {s : K → Polynom
                   hs.2.1.trans (by dsimp only [c0, jf, p_s2]; omega), hs.2.2⟩
               right; left; refine ⟨rfl, lowerFlow q_C, hlfC, hsep_lf_not,
                 flow_allowed3_of_box hlf_box (by dsimp only [c2_s, bf, jf, p_s2, pb]; omega) (by dsimp only [c2_s, jf, p_s2]; omega),
-                fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133422 ≤ 133437 + 5)
+                fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133414 ≤ 133437 + 5)
                   (le_max_right _ _) (le_max_right _ _) (le_max_right _ _) x y,
                 hsep_s2,
                 fun γ _ hC4M => K1_13_6_1.mem_markIdeal.mp (hC4M hlfC),
@@ -1600,7 +1600,7 @@ theorem rung_zsep_77 {w_msg : I → K} {Γ Γ_sep : Finset K} {s : K → Polynom
               hs.2.1.trans (by dsimp only [c0, jf]; omega), hs.2.2⟩
           right; left; refine ⟨rfl, F, hFC4, hsepC,
             flow_allowed3_of_box hF_p (by dsimp only [c2_s, bf, jf, p_f, pb]; omega) (by dsimp only [c2_s, jf, p_f]; omega),
-            fun x y => bvpPoly_allowed3_mono_r hp_f ht1_ge hF_p (by omega : 133422 ≤ 133437 + 5)
+            fun x y => bvpPoly_allowed3_mono_r hp_f ht1_ge hF_p (by omega : 133414 ≤ 133437 + 5)
               (le_max_left _ _) (le_max_left _ _) (le_max_left _ _) x y,
             hsep_F,
             fun γ _ hC4M => K1_13_6_1.mem_markIdeal.mp (hC4M hFC4),
@@ -3710,9 +3710,9 @@ private theorem pure_sing_bound_77_sub {w_msg : I → K} {Γ Γ_sing : Finset K}
                 have h1 := shape_iter_separant_le hf_box k
                 exact ⟨h1.1.trans (by dsimp only [p_s1, pb]; omega), h1.2.1.trans (by dsimp only [p_s1]; omega),
                   h1.2.2.trans (by dsimp only [p_s1]; omega)⟩
-              have hbvp_s1 : ∀ x y m, m ∈ (bvpPoly 133422 (separant^[k] f) 133437 x y).support → Allowed3 c4_j m := by
+              have hbvp_s1 : ∀ x y m, m ∈ (bvpPoly 133414 (separant^[k] f) 133437 x y).support → Allowed3 c4_j m := by
                 have hc4_eq : c4_s1 = bjhLiftedCap p_s1 133437 := if_pos ht1_2
-                exact fun x y => bvpPoly_allowed3_mono_r hp_s1 (by dsimp only [p_s1]; omega) hg_box (by omega : 133422 ≤ 133437 + 5)
+                exact fun x y => bvpPoly_allowed3_mono_r hp_s1 (by dsimp only [p_s1]; omega) hg_box (by omega : 133414 ≤ 133437 + 5)
                   (hc4_eq ▸ le_max_left _ _) (hc4_eq ▸ le_max_left _ _) (hc4_eq ▸ le_max_left _ _) x y
               have hsep_s1 : ∀ m ∈ (oldEmbedding (toGeneric (separant (separant^[k] f)))).support, Allowed3 c0 m := by
                 have hs := shape_separant_le hg_box
@@ -3727,8 +3727,8 @@ private theorem pure_sing_bound_77_sub {w_msg : I → K} {Γ Γ_sing : Finset K}
                 have h1 := shape_lowerFlow_le hb1 (by omega : 2 ≤ j1) hqb hqj
                 exact ⟨h1.1.trans (by dsimp only [p_s2, pb]; omega), h1.2.1, h1.2.2⟩
               by_cases hlfC : toGeneric (lowerFlow q_C) ∈ C4
-              · have hbvp_s2 : ∀ x y m, m ∈ (bvpPoly 133422 (lowerFlow q_C) 133437 x y).support → Allowed3 c4_j m :=
-                  fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133422 ≤ 133437 + 5)
+              · have hbvp_s2 : ∀ x y m, m ∈ (bvpPoly 133414 (lowerFlow q_C) 133437 x y).support → Allowed3 c4_j m :=
+                  fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133414 ≤ 133437 + 5)
                     (le_max_right _ _) (le_max_right _ _) (le_max_right _ _) x y
                 have hsep_s2 : ∀ m ∈ (oldEmbedding (toGeneric (separant (lowerFlow q_C)))).support, Allowed3 c0 m := by
                   have hs := shape_separant_le hlf_box

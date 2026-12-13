@@ -47,10 +47,10 @@ open K1_13_5 (NodeCapacity)
 open Koala6978.Jet4 (Messages6978)
 open scoped BigOperators
 
-abbrev agreement6977 : ℕ := 179652
-abbrev bankDegree6977 : ℕ := 133421
-abbrev errors6977 : ℕ := 82492
-abbrev incidenceGap6977 : ℕ := 46231
+abbrev agreement6977 : ℕ := 179643
+abbrev bankDegree6977 : ℕ := 133413
+abbrev errors6977 : ℕ := 82501
+abbrev incidenceGap6977 : ℕ := 46230
 
 abbrev pr714Cutoff77 : ℕ := 3000 * agreement6977 - 1
 abbrev pr714Width77 : ℕ := agreement6977 - bankDegree6977 + 3
@@ -67,10 +67,10 @@ structure Messages6977 (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : 
 /-- Exact 1-line monotonicity lift `Messages6977 → Messages6978`, reusing all 13 `Jet4_*` modules verbatim. -/
 theorem Messages6977.to6978 {w Γ s} (h : Messages6977 w Γ s) : Messages6978 w Γ s where
   distinct := h.distinct
-  degree γ hγ := (h.degree γ hγ).trans (by decide : bankDegree6977 ≤ 133458)
+  degree γ hγ := (h.degree γ hγ).trans (by decide : bankDegree6977 ≤ 133413)
   hits γ hγ := by
     obtain ⟨T, hT, hval⟩ := h.hits γ hγ
-    exact ⟨T, (by decide : 179652 ≤ agreement6977).trans hT, hval⟩
+    exact ⟨T, (by decide : 179643 ≤ agreement6977).trans hT, hval⟩
 
 theorem Messages6977.mono {w Γ Δ s} (h : Messages6977 w Γ s) (hsub : Δ ⊆ Γ) :
     Messages6977 w Δ s where
@@ -98,7 +98,7 @@ private theorem agree_pair_le_77 {w Γ s} (h : Messages6977 w Γ s)
   exact hroots.trans hdeg
 
 /-- Sharp `69.77` Johnson / second-moment incidence bound:
-    `46231 * Γ.card ≤ 82492 * d + 46231`. -/
+    `46230 * Γ.card ≤ 82501 * d + 46230`. -/
 theorem nodeCapacity_count_77 {w Γ s d} (h : Messages6977 w Γ s)
     (hc : NodeCapacity w Γ s d) :
     incidenceGap6977 * Γ.card ≤ errors6977 * d + incidenceGap6977 := by
@@ -172,45 +172,45 @@ theorem nodeCapacity_count_77 {w Γ s d} (h : Messages6977 w Γ s)
       _ = Fintype.card U * d := by simp
   let l : ℤ := Γ.card
   let x : ℤ := a
-  have hb : (b : ℤ) = x - 46231 := by
+  have hb : (b : ℤ) = x - 46230 := by
     dsimp [b, x, a]
-    push_cast [Nat.cast_sub hpN, Nat.cast_sub (hpN.trans (by decide : 133421 ≤ 179652))]
+    push_cast [Nat.cast_sub hpN, Nat.cast_sub (hpN.trans (by decide : 133413 ≤ 179643))]
     ring
-  have hu : (Fintype.card U : ℤ) = x + 82492 := by
+  have hu : (Fintype.card U : ℤ) = x + 82501 := by
     rw [hU]
     dsimp [x, a]
-    push_cast [Nat.cast_sub (hpN.trans (by decide : 133421 ≤ 262144)),
-      Nat.cast_sub (hpN.trans (by decide : 133421 ≤ 179652))]
+    push_cast [Nat.cast_sub (hpN.trans (by decide : 133413 ≤ 262144)),
+      Nat.cast_sub (hpN.trans (by decide : 133413 ≤ 179643))]
     ring
-  have hinc' : l * x ≤ (x + 82492) * (d : ℤ) := by
+  have hinc' : l * x ≤ (x + 82501) * (d : ℤ) := by
     rw [← hu]; dsimp only [l, x]; exact_mod_cast hincNat
-  have hinc : (l - (d : ℤ)) * x ≤ 82492 * d := by nlinarith only [hinc']
+  have hinc : (l - (d : ℤ)) * x ≤ 82501 * d := by nlinarith only [hinc']
   by_contra! hbadNat
-  have hbad : 82492 * (d : ℤ) < (l - 1) * 46231 := by
-    have hc : 82492 * (d : ℤ) + 46231 < 46231 * l := by dsimp only [l]; exact_mod_cast hbadNat
+  have hbad : 82501 * (d : ℤ) < (l - 1) * 46230 := by
+    have hc : 82501 * (d : ℤ) + 46230 < 46230 * l := by dsimp only [l]; exact_mod_cast hbadNat
     linarith only [hc]
   have hd0 : (0 : ℤ) ≤ d := Int.natCast_nonneg _
   have hl0 : (0 : ℤ) < l := by dsimp [l]; exact_mod_cast (show 0 < Γ.card by omega)
   have hk : 0 < l - (d : ℤ) := by linarith only [hbad, hd0]
-  have hcoef : 36261 * (d : ℤ) < (l - (d : ℤ)) * 46231 := by linarith only [hbad]
-  have hden : 0 < 82492 * 46231 - 36261 * x := by
-    have hle := mul_le_mul_of_nonneg_left hinc (by decide : (0 : ℤ) ≤ 36261)
-    have hlt := mul_lt_mul_of_pos_right hcoef (by decide : (0 : ℤ) < 82492)
-    have hpos : 0 < (l - (d : ℤ)) * (82492 * 46231 - 36261 * x) := by nlinarith only [hle, hlt]
+  have hcoef : 36271 * (d : ℤ) < (l - (d : ℤ)) * 46230 := by linarith only [hbad]
+  have hden : 0 < 82501 * 46230 - 36271 * x := by
+    have hle := mul_le_mul_of_nonneg_left hinc (by decide : (0 : ℤ) ≤ 36271)
+    have hlt := mul_lt_mul_of_pos_right hcoef (by decide : (0 : ℤ) < 82501)
+    have hpos : 0 < (l - (d : ℤ)) * (82501 * 46230 - 36271 * x) := by nlinarith only [hle, hlt]
     exact pos_of_mul_pos_right hpos hk.le
   have hdenNat : Fintype.card U * b < a * a := by
     have hi : (Fintype.card U : ℤ) * (b : ℤ) < x * x := by rw [hu, hb]; nlinarith only [hden]
     dsimp only [x] at hi; exact_mod_cast hi
-  have hba : b ≤ a := Nat.sub_le_sub_right (by decide : 133421 ≤ 179652) _
+  have hba : b ≤ a := Nat.sub_le_sub_right (by decide : 133413 ≤ 179643) _
   have hj := Finset.card_mul_sq_sub_card_mul_le_of_inter_card_le Γ supports a b hsize hpair
   have hjInt : l * ((a * a - Fintype.card U * b : ℕ) : ℤ) ≤
       (Fintype.card U : ℤ) * ((a - b : ℕ) : ℤ) := by dsimp only [l]; exact_mod_cast hj
   push_cast [Nat.cast_sub hba, Nat.cast_sub hdenNat.le] at hjInt
   rw [hu, hb] at hjInt
-  have hj' : (l - 1) * 82492 * 46231 ≤ (36261 * l + 46231) * x := by nlinarith only [hjInt]
+  have hj' : (l - 1) * 82501 * 46230 ≤ (36271 * l + 46230) * x := by nlinarith only [hjInt]
   have hle := mul_le_mul_of_nonneg_left hj' hk.le
-  have hle' := mul_le_mul_of_nonneg_left hinc (show 0 ≤ 36261 * l + 46231 by linarith only [hl0])
-  have hpos := mul_lt_mul_of_pos_left hbad (show 0 < 82492 * l by linarith only [hl0])
+  have hle' := mul_le_mul_of_nonneg_left hinc (show 0 ≤ 36271 * l + 46230 by linarith only [hl0])
+  have hpos := mul_lt_mul_of_pos_left hbad (show 0 < 82501 * l by linarith only [hl0])
   nlinarith only [hle, hle', hpos]
 
 /-! ### PR #714 Unmodified Bank at `69.77` (`A = 179,662`, `D = 133,441`, `N₄ = 18,021,865,398,957`) -/
@@ -233,19 +233,19 @@ theorem pr714_primary_rank_77 (w : I → K) : PR714PrimaryRank77 w :=
   ExpandedWidePrimary6970.primary_family agreement6977 bankDegree6977
     (by decide) (by decide) (by decide) w le_rfl
 
-theorem pr714_sourceRank_77_ge : 840524296050889980 ≤ pr714SourceRank77 := by
+theorem pr714_sourceRank_77_ge : 837107631489969572 ≤ pr714SourceRank77 := by
   have hr : (∑ i : ExpandedTaper6970.BlockIndex, ExpandedTaper6970.debit i) ≤ 358677469259814 :=
     ExpandedTaper6970.rank_budget_of_certificates
       ExpandedPlateauSum6970.certified_plateau ExpandedTaper6970.exact_remainder_le
   let R := ExpandedWidePrimary6970.rankCharge
   have hR : R ≤ 358677469259814 := by simpa only [R, ExpandedWidePrimary6970.rankCharge_eq] using hr
-  change 840524296050889980 ≤
-    (3000 * 179652 * 427286700047 + 528262870825850 - 133421 * 1015009542543574) - 262144 * R
+  change 837107631489969572 ≤
+    (3000 * 179643 * 427286700047 + 528262870825850 - 133413 * 1015009542543574) - 262144 * R
   omega
 
 theorem pr714_ceil_gt_77 : pr714Width77 * (pr714LayerNeed77 - 1) < pr714SourceRank77 := by
   have h := pr714_sourceRank_77_ge
-  change 46234 * (18021865398957 - 1) < pr714SourceRank77
+  change 46233 * (18021865398957 - 1) < pr714SourceRank77
   omega
 
 /-- Exact `w = 2b + 10j + 28t` linear weight on `JetExp = Fin 4 →₀ ℕ`. -/
@@ -2839,7 +2839,7 @@ private theorem atJet_eq_zero_of_orderAt {n : ℕ} {P : K1_13.Row n} {S : Polyno
 /-- **Main Section 3 Export (`bkk_4cut_5D_bound`):**
     5D BKK 4-cut bound for all marks on `f = 0` (`t(f) ≥ 1`, regular) outside a kept set `S_keep`
     of deep height-2 surfaces of `intersectionIdeal f Q₁`, using `Jet4_Case2C.properCut6` +
-    `divisorBound6` + `valueCut5 133422 (flowRow4To5 f)` + `nodeCapacity_count_77`! -/
+    `divisorBound6` + `valueCut5 133414 (flowRow4To5 f)` + `nodeCapacity_count_77`! -/
 theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w Γ s)
     (f : Row 4) (hf : Irreducible f) (ht : 0 < (shape f).t)
@@ -2861,13 +2861,13 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     let jf' := max jf 4
     let db := max bf' (jf' + 1)
     let dj := jf' + 1
-    let vcJ := max (4 * 133422) (133422 * (2 * dj - 7))
-    let vcB := max (1 + 2 * 133422 * (db - 1)) vcJ
+    let vcJ := max (4 * 133414) (133414 * (2 * dj - 7))
+    let vcB := max (1 + 2 * 133414 * (db - 1)) vcJ
     let c0 : BJHCap := (bf', jf', 0)
     let c1 : BJHCap := (4024, 1679, 0)
     let c2 : BJHCap := (db, dj, 1)
     let c3 : BJHCap := (4024, 1679, 0)
-    let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, (vcB, vcJ, 133422)]
+    let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, (vcB, vcJ, 133414)]
     let capsZero : Fin 5 → BJHCap := ![c0, c1, c2, c3, (4024, 1679, 0)]
     let capsCnt  : Fin 5 → BJHCap := ![c0, c1, c2, c3, (4, 4, 1)]
     let denom := max 1 (l₁ - 1)
@@ -2881,13 +2881,13 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
   let jf' := max jf 4
   let db := max bf' (jf' + 1)
   let dj := jf' + 1
-  let vcJ := max (4 * 133422) (133422 * (2 * dj - 7))
-  let vcB := max (1 + 2 * 133422 * (db - 1)) vcJ
+  let vcJ := max (4 * 133414) (133414 * (2 * dj - 7))
+  let vcB := max (1 + 2 * 133414 * (db - 1)) vcJ
   let c0 : BJHCap := (bf', jf', 0)
   let c1 : BJHCap := (4024, 1679, 0)
   let c2 : BJHCap := (db, dj, 1)
   let c3 : BJHCap := (4024, 1679, 0)
-  let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, (vcB, vcJ, 133422)]
+  let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, (vcB, vcJ, 133414)]
   let capsZero : Fin 5 → BJHCap := ![c0, c1, c2, c3, (4024, 1679, 0)]
   let capsCnt  : Fin 5 → BJHCap := ![c0, c1, c2, c3, (4, 4, 1)]
   let denom := max 1 (l₁ - 1)
@@ -2906,7 +2906,7 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     · exact hch_base.2.1
     · exact hch_base.2.2.1
     · exact hch_base.2.2.2
-    · exact ⟨by change 4 * 133422 ≤ vcJ; exact le_max_left _ _,
+    · exact ⟨by change 4 * 133414 ≤ vcJ; exact le_max_left _ _,
         by change vcJ ≤ vcB; exact le_max_right _ _⟩
   have hchZero : ∀ i, Chamber3 (capsZero i) := fun i => by
     fin_cases i
@@ -3277,7 +3277,7 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
           rw [h0]; exact T.2.2.zero_mem)
   -- And for any `T ∈ MainTriples`:
   --   1. `1 ≤ mixedDegree6 (capFamily6 capsCnt) C {4}` (since `hit C` is nonempty!)
-  --   2. `46231 * (hit C).card ≤ 82492 * (mixedDegree6 (capFamily6 capsMain) C {4}) + 46231` via `nodeCapacity_count_77` + `valueCut5 133422`!
+  --   2. `46230 * (hit C).card ≤ 82501 * (mixedDegree6 (capFamily6 capsMain) C {4}) + 46230` via `nodeCapacity_count_77` + `valueCut5 133414`!
   --   3. `denom ≤ rZ ZP * wCurve ZP C`!
   have hMain_bound (T : Σ ZP : {x // x ∈ Surfaces}, Σ _ : Ideal GeoJets5Alg, Ideal GeoJets5Alg)
       (hT : T ∈ MainTriples) :
@@ -3358,28 +3358,28 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
           rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_five] at hle
           simp only [Finsupp.add_apply, Finsupp.single_eq_same] at hle
           omega
-        let D : GeoJets5Alg := toAlg5 (valueCut5 133422 (flowRow4To5 f) (node i) (w i))
-        have hDeval' : ∀ S : Polynomial K, S.natDegree < 133422 →
+        let D : GeoJets5Alg := toAlg5 (valueCut5 133414 (flowRow4To5 f) (node i) (w i))
+        have hDeval' : ∀ S : Polynomial K, S.natDegree < 133414 →
             atJet (flowRow4To5 f) (extend S) = 0 → RegularAt5 (flowRow4To5 f) (extend S) →
             (evalAlg5 (extend S) D = 0 ↔ S.eval (node i) = w i) := by
           intro S hS hvan hrg
           have h1 : evalAlg5 (extend S) D =
-              genericToAlg (evalGeneric5 (extend S) (valueCut5 133422 (flowRow4To5 f) (node i) (w i))) :=
+              genericToAlg (evalGeneric5 (extend S) (valueCut5 133414 (flowRow4To5 f) (node i) (w i))) :=
             evalAlg5_toAlg5 _ _
           rw [h1, map_eq_zero_iff _ genericToAlg_injective]
-          exact evalGeneric5_valueCut5_iff (by decide : 133422 ≤ K1.p) (flowRow4To5 f)
+          exact evalGeneric5_valueCut5_iff (by decide : 133414 ≤ K1.p) (flowRow4To5 f)
             (node i) (w i) S hS hvan hrg
         have hDall : ∀ m ∈ D.support, Allowed3 (capsMain 4) m := by
           intro m hm'
           have hdb1 : 1 ≤ db := by simp only [db, bf']; omega
           have hdj4 : 4 ≤ dj := by simp only [dj, jf']; omega
-          have hallow := allowed3_valueCut5 (L := 133422) (by decide) hdb1 hdj4
+          have hallow := allowed3_valueCut5 (L := 133414) (by decide) hdb1 hdj4
             (allowed3Row5_mono (a := (bf', jf' + 1, 1)) (b := (db, dj, 1))
               (le_max_left _ _) le_rfl le_rfl (allowed3Row5_flowRow4To5 hf_box))
             (node i) (w i) m hm'
-          exact allowed3_mono (a := (1 + 2 * 133422 * (db - 1), max 4 (133422 * (2 * dj - 7)), 133422))
-            (b := (vcB, vcJ, 133422)) (le_max_left _ _) (by
-              exact max_le ((by decide : 4 ≤ 4 * 133422).trans (le_max_left _ _)) (le_max_right _ _))
+          exact allowed3_mono (a := (1 + 2 * 133414 * (db - 1), max 4 (133414 * (2 * dj - 7)), 133414))
+            (b := (vcB, vcJ, 133414)) (le_max_left _ _) (by
+              exact max_le ((by decide : 4 ≤ 4 * 133414).trans (le_max_left _ _)) (le_max_right _ _))
             le_rfl hallow
         have hDnot : D ∉ T.2.2 := by
           intro hmem
@@ -3396,7 +3396,7 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
           exact (hDeval' (s γ) (Nat.lt_succ_of_le (hm.degree γ hγΓ))
             (by rw [atJet_flowRow4To5, hon γ hγΓ, Polynomial.derivative_zero])
             (regularAt5_flowRow4To5 (hreg γ hγΓ))).mpr hγf.2
-        have hpb := point_bound6_cut (hcoords_of (vcB, vcJ, 133422)) hCp hCdim pts
+        have hpb := point_bound6_cut (hcoords_of (vcB, vcJ, 133414)) hCp hCdim pts
           (fun z hz => by
             obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
             exact (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).2)
@@ -3487,7 +3487,7 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun T hT _ =>
           mul_nonneg (by positivity)
             (mixedDegree6_nonneg _ (h0_of _) _ _ (by rw [Finset.card_singleton]; exact (hT_dim T hT).2.le))
-      have hm1 := (hsubM (vcB, vcJ, 133422)).trans (hsum_all (vcB, vcJ, 133422) (hchMain 4))
+      have hm1 := (hsubM (vcB, vcJ, 133414)).trans (hsum_all (vcB, vcJ, 133414) (hchMain 4))
       have hm2 := (hsubM (4, 4, 1)).trans (hsum_all (4, 4, 1) (hchCnt 4))
       have herr_nn : (0 : ℚ) ≤ errors6977 := Nat.cast_nonneg _
       have hgap_nn : (0 : ℚ) ≤ incidenceGap6977 := Nat.cast_nonneg _
