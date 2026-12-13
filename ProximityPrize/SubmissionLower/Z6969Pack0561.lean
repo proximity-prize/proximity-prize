@@ -4,6 +4,10 @@ import Mathlib.RingTheory.TensorProduct.Quotient
 import ProximityPrize.SubmissionLower.Z6969Pack0534
 import ProximityPrize.SubmissionLower.Fast056
 
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 
 -- Source: Research6969.CurveSliceTransport
@@ -292,8 +296,8 @@ open K1_14_2_3 (rootImage seedLength yLength)
 open K1_14_2_4 (SourceRing linearIdeal)
 open NativeCurveSlices (source index)
 open Research6966
-open Research6966.NonlinearMarkRows (Eqn evaluate)
-open Research6966.NonlinearMarkDegrees (cap)
+open _root_.Research6966.NonlinearMarkRows (Eqn evaluate)
+open _root_.Research6966.NonlinearMarkDegrees (cap)
 open MvPolynomial Finset
 open scoped Classical Differential
 attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
@@ -459,8 +463,8 @@ open K1_14 (FX atX)
 open K1_14_2 (Ambient OnJet)
 open K1_14_2_2 (CutCover)
 open K1_14_2_3 (seedLength yLength union_card_le)
-open Research6966.NonlinearMarkRows (Eqn evaluate)
-open Research6966.NonlinearMarkDegrees (cap)
+open _root_.Research6966.NonlinearMarkRows (Eqn evaluate)
+open _root_.Research6966.NonlinearMarkDegrees (cap)
 open Finset
 open scoped Classical Differential
 attribute [local instance] Research6966.GenericPhysicalCentre.physical Research6966.GenericPhysicalCentre.seeds

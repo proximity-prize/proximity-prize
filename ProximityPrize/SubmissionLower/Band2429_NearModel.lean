@@ -9,9 +9,9 @@ set_option maxHeartbeats 12000000
 set_option maxRecDepth 30000
 
 /-!
-# Complete 3-Profile / 9-Book Closure on `[2429, 2580]` (`Band2429_NearModel`)
+# Complete 3-Profile / 9-Book Closure on `[2449, 2600]` (`Band2429_NearModel`)
 
-Closes ALL 152 heights `2429 ≤ M.overhead ≤ 2580` (`A = 179,662`, `H = 33,911`) using:
+Closes ALL 152 heights `2449 ≤ M.overhead ≤ 2600` (`A = 179,643`, `H = 33,929`) using:
 - 3 profiles (`p0_raw`, `p1_t234`, `p2_tAll`) with pure `T1` (`a ≥ 2, s ≥ 1`) helper shrinking
 - 9 merge books (`Band2429_Books`)
 - Pure-`Nat` `QPos` single-pass `earlyHalfFastOk` + `normalHalfFastOk` + `NormalPiece` merging!
@@ -57,71 +57,71 @@ def smaxMask (smask a : ℕ) : ℕ :=
   min (c 0) (min (c 1) (min (c 2) (min (c 3) (c 4))))
 
 def boxE : ℕ → ℕ → ℕ
-  |  1, 0 => 21596652528931830 |  1, 1 => 13879241911881357 |  1, 2 => 13958762714867120 |  1, 3 => 13899143797116362
-  |  2, 0 => 21510138122397662 |  2, 1 => 13945293929521472 |  2, 2 => 13891623648742096 |  2, 3 => 13816538964308137
-  |  3, 0 => 21919807917272602 |  3, 1 => 13999597376151231 |  3, 2 => 13853842621307603 |  3, 3 => 13859951013596081
-  |  4, 0 => 21511527294895835 |  4, 1 => 13946184767083098 |  4, 2 => 13892489739625416 |  4, 3 => 13817841995985745
-  |  5, 0 => 21629234445417129 |  5, 1 => 13912570322888255 |  5, 2 => 13987083098537581 |  5, 3 => 13929129749238777
-  |  6, 0 => 21655263900142156 |  6, 1 => 13922373139480746 |  6, 2 => 13643582769271192 |  6, 3 => 13950028471662837
-  |  7, 0 => 21874346664293468 |  7, 1 => 13794785384683009 |  7, 2 => 13630253385337106 |  7, 3 => 13945041800501864
-  |  8, 0 => 21526009537081286 |  8, 1 => 13959156382063956 |  8, 2 => 13905002600956960 |  8, 3 => 13831186103543967
-  |  9, 0 => 21643716687602581 |  9, 1 => 13927480961395163 |  9, 2 => 13999595959869125 |  9, 3 => 13942473856796999
-  | 10, 0 => 21557202281068413 | 10, 1 => 13987634662049131 | 10, 2 => 13932456893744100 | 10, 3 => 13859869023988773
-  | 11, 0 => 21966872075943353 | 11, 1 => 13900560164882242 | 11, 2 => 13890772137832854 | 11, 3 => 13908190063109887
-  | 12, 0 => 21654947459419131 | 12, 1 => 13923355525274895 | 12, 2 => 13642963411332745 | 12, 3 => 13949894469778201
-  | 13, 0 => 21772654609940426 | 13, 1 => 13876080545481792 | 13, 2 => 13735848926419225 | 13, 3 => 13925672780730265
-  | 14, 0 => 21907493875212107 | 14, 1 => 13774734107442048 | 14, 2 => 13898161011915558 | 14, 3 => 13675886911578031
-  | 15, 0 => 27291379009323421 | 15, 1 => 23124831681726377 | 15, 2 => 20982352653784467 | 15, 3 => 21293276906929918
-  | 16, 0 => 21397064885555360 | 16, 1 => 13847461986251777 | 16, 2 => 13963689697536111 | 16, 3 => 13881447182654003
-  | 17, 0 => 21495742294838630 | 17, 1 => 13983826395647632 | 17, 2 => 13886429567548179 | 17, 3 => 13992734935907036
-  | 18, 0 => 21423808939665648 | 18, 1 => 13879137692484570 | 18, 2 => 13990790183017963 | 18, 3 => 13910130103098810
-  | 19, 0 => 21769370820348418 | 19, 1 => 13948724771026860 | 19, 2 => 13944581979061323 | 19, 3 => 13964535497362356
-  | 20, 0 => 21424883234467438 | 20, 1 => 13880790397258675 | 20, 2 => 13992257544482929 | 20, 3 => 13911433134776418
-  | 21, 0 => 21523560643750708 | 21, 1 => 13840312621508967 | 21, 2 => 13909805428440936 | 21, 3 => 13884920667260239
-  | 22, 0 => 21547988385896750 | 22, 1 => 13864738960558497 | 22, 2 => 13925871068367912 | 22, 3 => 13922086171306486
-  | 23, 0 => 21991974221298419 | 23, 1 => 13874406170169817 | 23, 2 => 13843418605445619 | 23, 3 => 13921740581889721
-  | 24, 0 => 22970396358241514 | 24, 1 => 13973858861288700 | 24, 2 => 13887026039715110 | 24, 3 => 13903801315280499
-  | 25, 0 => 23095710530000129 | 25, 1 => 13994880900185536 | 25, 2 => 13970588364828731 | 25, 3 => 13645051521305723
-  | 26, 0 => 22997496843723366 | 26, 1 => 13914202464057517 | 26, 2 => 13910515167238530 | 26, 3 => 13931655391758318
-  | 27, 0 => 23424344620321633 | 27, 1 => 13984843323360800 | 27, 2 => 13951586990743599 | 27, 3 => 13970687434889482
-  | 28, 0 => 44339653168382208 | 28, 1 => 13829092866113182 | 28, 2 => 13773711241644611 | 28, 3 => 13970656835041217
-  | 29, 0 => 44426879399578986 | 29, 1 => 13924856653509281 | 29, 2 => 13852717711566187 | 29, 3 => 13874067269900570
-  | 30, 0 => 80973374794959893 | 30, 1 => 13655842839971436 | 30, 2 => 15979422342514282 | 30, 3 => 13917435198915644
-  | 31, 0 => 85927442913866852 | 31, 1 => 0 | 31, 2 => 0 | 31, 3 => 0
+  |  1, 0 => 21489235822755846 |  1, 1 => 13746464250589285 |  1, 2 => 13878491003130283 |  1, 3 => 13797195158740108
+  |  2, 0 => 21426648405934204 |  2, 1 => 13873853774341830 |  2, 2 => 13823404673296398 |  2, 3 => 13737292167332300
+  |  3, 0 => 21735787641439575 |  3, 1 => 13854955871378323 |  3, 2 => 13721692883318411 |  3, 3 => 13707392200361661
+  |  4, 0 => 21427751728377697 |  4, 1 => 13874830760358774 |  4, 2 => 13824063237545229 |  4, 3 => 13738340036079414
+  |  5, 0 => 21516375906358834 |  5, 1 => 13775702039153020 |  5, 2 => 13900491262228384 |  5, 3 => 13822417962825461
+  |  6, 0 => 21547570109800707 |  6, 1 => 13805357520929862 |  6, 2 => 13561332164230320 |  6, 3 => 13849614295962672
+  |  7, 0 => 21695535301937843 |  7, 1 => 13343896567587713 |  7, 2 => 13547004194143820 |  7, 3 => 13881555875621524
+  |  8, 0 => 21445828026084865 |  8, 1 => 13894111769794014 |  8, 2 => 13842862620341199 |  8, 3 => 13754284077762824
+  |  9, 0 => 21532865913228032 |  9, 1 => 13788878431131307 |  9, 2 => 13917976838328620 |  9, 3 => 13836855393994704
+  | 10, 0 => 21471864787244360 | 10, 1 => 13916202961642758 | 10, 2 => 13864246071974975 | 10, 3 => 13778459013101064
+  | 11, 0 => 21776447763111623 | 11, 1 => 13889919279637904 | 11, 2 => 13753374534621295 | 11, 3 => 13744030314465846
+  | 12, 0 => 21565550164599597 | 12, 1 => 13811393299646723 | 12, 2 => 13575750891449622 | 12, 3 => 13863809425828918
+  | 13, 0 => 21649348128624704 | 13, 1 => 13777354382250886 | 13, 2 => 13644706426760180 | 13, 3 => 13823037121831687
+  | 14, 0 => 21796194043080765 | 14, 1 => 13678132780993227 | 14, 2 => 13786267551741849 | 14, 3 => 13537684873369723
+  | 15, 0 => 26565931933774427 | 15, 1 => 23102288931668146 | 15, 2 => 20897022179864845 | 15, 3 => 20800380604039082
+  | 16, 0 => 21338237660190968 | 16, 1 => 13752399144180951 | 16, 2 => 13880124978605912 | 16, 3 => 13806727058742696
+  | 17, 0 => 21417621649170364 | 17, 1 => 13851019375088558 | 17, 2 => 13815722712920769 | 17, 3 => 13890804985488743
+  | 18, 0 => 21360162366425160 | 18, 1 => 13780228862861088 | 18, 2 => 13904440850461268 | 18, 3 => 13830901994080936
+  | 19, 0 => 21636646036651592 | 19, 1 => 13941501260458203 | 19, 2 => 13828869297756367 | 19, 3 => 13797450721303907
+  | 20, 0 => 21360991872999758 | 20, 1 => 13781636932744686 | 20, 2 => 13905726349950945 | 20, 3 => 13831949862828049
+  | 21, 0 => 21440375861979155 | 21, 1 => 13749570277616720 | 21, 2 => 13835224053680587 | 21, 3 => 13785339994929451
+  | 22, 0 => 21461740413845542 | 22, 1 => 13773248898727039 | 22, 2 => 13852631085139925 | 22, 3 => 13815309181095379
+  | 23, 0 => 21583037974312372 | 23, 1 => 13421222672432253 | 23, 2 => 13484888862463190 | 23, 3 => 13686408586760592
+  | 24, 0 => 22902471675864498 | 24, 1 => 13888047563623366 | 24, 2 => 13835992351553335 | 24, 3 => 13835520662675019
+  | 25, 0 => 22996228465204220 | 25, 1 => 13975967349155142 | 25, 2 => 13903291859880718 | 25, 3 => 13525588301015513
+  | 26, 0 => 22926787547719854 | 26, 1 => 13913408067837265 | 26, 2 => 13854602165543075 | 26, 3 => 13858251797073702
+  | 27, 0 => 23245977547019298 | 27, 1 => 13846679028714561 | 27, 2 => 13837694951868319 | 27, 3 => 13767722336969381
+  | 28, 0 => 44310175012330497 | 28, 1 => 13758913693765714 | 28, 2 => 13719806221380694 | 28, 3 => 13887527743196549
+  | 29, 0 => 44381065196923112 | 29, 1 => 13829826566407447 | 29, 2 => 13779247705259172 | 29, 3 => 13775134527466258
+  | 30, 0 => 80674585375485828 | 30, 1 => 13546726611213263 | 30, 2 => 15847054626263410 | 30, 3 => 13826930915198545
+  | 31, 0 => 85494566417388665 | 31, 1 => 0 | 31, 2 => 0 | 31, 3 => 0
   | _, _ => 0
 
 def boxNLo : ℕ → ℕ → ℕ × ℕ × ℕ
-  |  1, 0 => (14027955799738219, 102, 1252) |  1, 1 => (10639848620080472, 72, 953) |  1, 2 => (9597519021893035, 52, 1252) |  1, 3 => (8880076623279819, 52, 953)
-  |  2, 0 => (13905046488764066, 102, 1274) |  2, 1 => (10516939076310959, 72, 968) |  2, 2 => (9553357921505637, 52, 1274) |  2, 3 => (8824241430318589, 52, 968)
-  |  3, 0 => (14485391731791697, 102, 1252) |  3, 1 => (11097284979054990, 72, 953) |  3, 2 => (10129027471240998, 52, 1252) |  3, 3 => (9411585072627782, 52, 953)
-  |  4, 0 => (13907199117084508, 102, 1274) |  4, 1 => (10519091704631401, 72, 968) |  4, 2 => (9555830057932975, 52, 1274) |  4, 3 => (8826713566745927, 52, 968)
-  |  5, 0 => (14074560184968262, 102, 1252) |  5, 1 => (10686453005310515, 72, 953) |  5, 2 => (9656204245071517, 52, 1252) |  5, 3 => (8938761846458301, 52, 953)
-  |  6, 0 => (14112248420338962, 102, 1274) |  6, 1 => (10724141007885856, 72, 968) |  6, 2 => (9822613273688850, 52, 1274) |  6, 3 => (9093496782501802, 52, 968)
-  |  7, 0 => (17237457705130015, 102, 1252) |  7, 1 => (14101883408218895, 72, 953) |  7, 2 => (13345359686450180, 52, 1252) |  7, 3 => (12627917287836965, 52, 953)
-  |  8, 0 => (13927928193390968, 102, 1274) |  8, 1 => (10539820780937861, 72, 968) |  8, 2 => (9582521793498836, 52, 1274) |  8, 3 => (8853405302311788, 52, 968)
-  |  9, 0 => (14095289261274722, 102, 1252) |  9, 1 => (10707182081616975, 72, 953) |  9, 2 => (9682163222922101, 52, 1252) |  9, 3 => (8964720824308885, 52, 953)
-  | 10, 0 => (13972379950300569, 102, 1274) | 10, 1 => (10584272537847462, 72, 968) | 10, 2 => (9640411737576043, 52, 1274) | 10, 3 => (8911295246388995, 52, 968)
-  | 11, 0 => (14552725193328200, 102, 1252) | 11, 1 => (11164618440591493, 72, 953) | 11, 2 => (10213671672270064, 52, 1252) | 11, 3 => (9496229273656849, 52, 953)
-  | 12, 0 => (14112537814868543, 102, 1274) | 12, 1 => (10724430402415436, 72, 968) | 12, 2 => (9821124377387908, 52, 1274) | 12, 3 => (9092007886200860, 52, 968)
-  | 13, 0 => (14279898882752297, 102, 1252) | 13, 1 => (10891791703094550, 72, 953) | 13, 2 => (9914161968462986, 52, 1252) | 13, 3 => (9196719569849770, 52, 953)
-  | 14, 0 => (14793185410310270, 102, 1274) | 14, 1 => (11444053981702534, 72, 968) | 14, 2 => (10704796894611481, 52, 1274) | 14, 3 => (9975680403424433, 52, 968)
-  | 15, 0 => (39032060001085189, 102, 1252) | 15, 1 => (36303321697254516, 72, 953) | 15, 2 => (35732604876139971, 52, 1252) | 15, 3 => (34954563143166914, 52, 953)
-  | 16, 0 => (16882589546650337, 126, 1549) | 16, 1 => (10617983347762896, 72, 968) | 16, 2 => (10444705023708749, 52, 1379) | 16, 3 => (9034081005849238, 52, 968)
-  | 17, 0 => (17049950614534091, 126, 1523) | 17, 1 => (10785344648442011, 72, 953) | 17, 2 => (10434329492767503, 52, 1367) | 17, 3 => (9062258676672660, 52, 953)
-  | 18, 0 => (16927041303559938, 126, 1549) | 18, 1 => (10662435104672498, 72, 968) | 18, 2 => (10405860178505248, 52, 1379) | 18, 3 => (9011565210237228, 52, 968)
-  | 19, 0 => (17507386546587569, 126, 1523) | 19, 1 => (11242781007416528, 72, 953) | 19, 2 => (10965837942115466, 52, 1367) | 19, 3 => (9593767126020624, 52, 953)
-  | 20, 0 => (16929193931880380, 126, 1549) | 20, 1 => (10664587732992939, 72, 968) | 20, 2 => (10408332314932587, 52, 1379) | 20, 3 => (9014037346664566, 52, 968)
-  | 21, 0 => (17096554999764134, 126, 1523) | 21, 1 => (10831949033672054, 72, 953) | 21, 2 => (10493014715945985, 52, 1367) | 21, 3 => (9120943899851143, 52, 953)
-  | 22, 0 => (17134243235134835, 126, 1549) | 22, 1 => (10869637036247394, 72, 968) | 22, 2 => (10675115530688461, 52, 1379) | 22, 3 => (9280820562420441, 52, 968)
-  | 23, 0 => (20259452519925887, 126, 1523) | 23, 1 => (14284065461611736, 72, 953) | 23, 2 => (14182170157324648, 52, 1367) | 23, 3 => (12810099341229806, 52, 953)
-  | 24, 0 => (26639549792205490, 202, 2466) | 24, 1 => (11170714908369194, 72, 968) | 24, 2 => (11832865414006754, 52, 1379) | 24, 3 => (9660588258406515, 52, 968)
-  | 25, 0 => (26806910860089244, 202, 2423) | 25, 1 => (11338076209048308, 72, 953) | 25, 2 => (11902916863982218, 52, 1367) | 25, 3 => (9749988902804784, 52, 953)
-  | 26, 0 => (26684001549115091, 202, 2466) | 26, 1 => (11215166665278795, 72, 968) | 26, 2 => (11890755358083960, 52, 1379) | 26, 3 => (9718478202483721, 52, 968)
-  | 27, 0 => (27264346792142722, 202, 2423) | 27, 1 => (11795512568022826, 72, 953) | 27, 2 => (12434425313330182, 52, 1367) | 27, 3 => (10281497352152748, 52, 953)
-  | 28, 0 => (43452662339840848, 244, 2958) | 28, 1 => (12636681211942570, 72, 968) | 28, 2 => (14913076727320899, 52, 1379) | 28, 3 => (11168307633664469, 52, 968)
-  | 29, 0 => (42920938703057588, 244, 2956) | 29, 1 => (12690780853599228, 72, 953) | 29, 2 => (14911958814682372, 52, 1367) | 29, 3 => (11216809576332557, 52, 953)
-  | 30, 0 => (47815898978596080, 212, 2958) | 30, 1 => (17914630082948079, 72, 968) | 30, 2 => (25665070065713075, 52, 1379) | 30, 3 => (16524058590991804, 52, 968)
-  | 31, 0 => (47815898978596080, 212, 2940) | 31, 1 => (0, 0, 0) | 31, 2 => (0, 0, 0) | 31, 3 => (0, 0, 0)
+  |  1, 0 => (13847448958132576, 102, 1252) |  1, 1 => (10459335847806044, 72, 953) |  1, 2 => (9384080220566154, 52, 1252) |  1, 3 => (8666585281636264, 52, 953)
+  |  2, 0 => (13764832505231406, 102, 1274) |  2, 1 => (10376719162109514, 72, 968) |  2, 2 => (9376894723592060, 52, 1274) |  2, 3 => (8647724538904763, 52, 968)
+  |  3, 0 => (14183109020049857, 102, 1252) |  3, 1 => (10794996336644365, 72, 953) |  3, 2 => (9773716734663235, 52, 1252) |  3, 3 => (9056221795733346, 52, 953)
+  |  4, 0 => (13766567992480562, 102, 1274) |  4, 1 => (10378454649358670, 72, 968) |  4, 2 => (9380404267744335, 52, 1274) |  4, 3 => (8651234083057039, 52, 968)
+  |  5, 0 => (13886636649214453, 102, 1252) |  5, 1 => (10498523538887921, 72, 953) |  5, 2 => (9431044378800900, 52, 1252) |  5, 3 => (8713549439871011, 52, 953)
+  |  6, 0 => (13939146915537176, 102, 1274) |  6, 1 => (10551033572415284, 72, 968) |  6, 2 => (9599030603367418, 52, 1274) |  6, 3 => (8869860418680122, 52, 968)
+  |  7, 0 => (16222109379700233, 102, 1252) |  7, 1 => (12897644861700803, 72, 953) |  7, 2 => (12141216175174761, 52, 1252) |  7, 3 => (11423721236244872, 52, 953)
+  |  8, 0 => (13792199234334576, 102, 1274) |  8, 1 => (10404085891212684, 72, 968) |  8, 2 => (9417681527140609, 52, 1274) |  8, 3 => (8688511342453313, 52, 968)
+  |  9, 0 => (13910108667893118, 102, 1252) |  9, 1 => (10521995557566586, 72, 953) |  9, 2 => (9466851028235330, 52, 1252) |  9, 3 => (8749356089305441, 52, 953)
+  | 10, 0 => (13829651438167297, 102, 1274) | 10, 1 => (10441538095045405, 72, 968) | 10, 2 => (9463965901363185, 52, 1274) | 10, 3 => (8734795716675889, 52, 968)
+  | 11, 0 => (14241726075845456, 102, 1252) | 11, 1 => (10853613392439964, 72, 953) | 11, 2 => (9851893903012397, 52, 1252) | 11, 3 => (9134398964082507, 52, 953)
+  | 12, 0 => (13964249578694543, 102, 1274) | 12, 1 => (10576136235572651, 72, 968) | 12, 2 => (9645751496399496, 52, 1274) | 12, 3 => (8916581311712200, 52, 968)
+  | 13, 0 => (14077743030538060, 102, 1252) | 13, 1 => (10689629920211528, 72, 953) | 13, 2 => (9683306114141246, 52, 1252) | 13, 3 => (8965811175211356, 52, 953)
+  | 14, 0 => (14594766101232989, 102, 1274) | 14, 1 => (11220549945775294, 72, 968) | 14, 2 => (10481390164708755, 52, 1274) | 14, 3 => (9752219980021459, 52, 968)
+  | 15, 0 => (31943526979029471, 102, 1252) | 15, 1 => (29158749607291968, 72, 953) | 15, 2 => (28588133066409756, 52, 1252) | 15, 3 => (27810038776281665, 52, 953)
+  | 16, 0 => (16749429999091646, 126, 1549) | 16, 1 => (10484792049461263, 72, 968) | 16, 2 => (10275473719487076, 52, 1379) | 16, 3 => (8864747108604070, 52, 968)
+  | 17, 0 => (16869498655825537, 126, 1523) | 17, 1 => (10604860938990515, 72, 953) | 17, 2 => (10220972912620365, 52, 1367) | 17, 3 => (8848803667644977, 52, 953)
+  | 18, 0 => (16786882202924367, 126, 1549) | 18, 1 => (10522244253293985, 72, 968) | 18, 2 => (10229481156876430, 52, 1379) | 18, 3 => (8835085677656388, 52, 968)
+  | 19, 0 => (17205158717742819, 126, 1523) | 19, 1 => (10940521427828836, 72, 953) | 19, 2 => (10610609426717447, 52, 1367) | 19, 3 => (9238440181742059, 52, 953)
+  | 20, 0 => (16788617690173523, 126, 1549) | 20, 1 => (10523979740543141, 72, 968) | 20, 2 => (10232990701028705, 52, 1379) | 20, 3 => (8838595221808664, 52, 968)
+  | 21, 0 => (16908686346907415, 126, 1523) | 21, 1 => (10644048630072392, 72, 953) | 21, 2 => (10267937070855112, 52, 1367) | 21, 3 => (8895767825879724, 52, 953)
+  | 22, 0 => (16961196613230138, 126, 1549) | 22, 1 => (10696558663599755, 72, 968) | 22, 2 => (10451617036651788, 52, 1379) | 22, 3 => (9057221557431747, 52, 968)
+  | 23, 0 => (19242204160389112, 126, 1523) | 23, 1 => (13077952819658764, 72, 953) | 23, 2 => (12976198439178221, 52, 1367) | 23, 3 => (11604029194202833, 52, 953)
+  | 24, 0 => (26504057384098319, 202, 2466) | 24, 1 => (11035106039705469, 72, 968) | 24, 2 => (11668386077220906, 52, 1379) | 24, 3 => (9495855275898170, 52, 968)
+  | 25, 0 => (26621966817656861, 202, 2423) | 25, 1 => (11153015706059371, 72, 953) | 25, 2 => (11687957340774612, 52, 1367) | 25, 3 => (9534780771278537, 52, 953)
+  | 26, 0 => (26541509587931040, 202, 2466) | 26, 1 => (11072558243538191, 72, 968) | 26, 2 => (11714670451443482, 52, 1379) | 26, 3 => (9542139650120746, 52, 968)
+  | 27, 0 => (26953584225609199, 202, 2423) | 27, 1 => (11484633540932749, 72, 953) | 27, 2 => (12073000215551679, 52, 1367) | 27, 3 => (9919823646055604, 52, 953)
+  | 28, 0 => (40176577896981086, 244, 2958) | 28, 1 => (12461625101154062, 72, 968) | 28, 2 => (14738631354494391, 52, 1379) | 28, 3 => (10993295135400227, 52, 968)
+  | 29, 0 => (40176577896981086, 244, 2956) | 29, 1 => (12460232821703481, 72, 953) | 29, 2 => (14682009325411265, 52, 1367) | 29, 3 => (10986304039362809, 52, 953)
+  | 30, 0 => (40176577896981086, 212, 2958) | 30, 1 => (17692416481453913, 72, 968) | 30, 2 => (25444558488714242, 52, 1379) | 30, 3 => (16298498398282846, 52, 968)
+  | 31, 0 => (40176577896981086, 212, 2940) | 31, 1 => (0, 0, 0) | 31, 2 => (0, 0, 0) | 31, 3 => (0, 0, 0)
   | _, _ => (0, 0, 0)
 
 def boxNHi : ℕ → ℕ → ℕ × ℕ × ℕ
@@ -152,10 +152,10 @@ def boxNHi : ℕ → ℕ → ℕ × ℕ × ℕ
   | 25, 0 => (0, 0, 0) | 25, 1 => (0, 0, 0) | 25, 2 => (0, 0, 0) | 25, 3 => (0, 0, 0)
   | 26, 0 => (0, 0, 0) | 26, 1 => (0, 0, 0) | 26, 2 => (0, 0, 0) | 26, 3 => (0, 0, 0)
   | 27, 0 => (0, 0, 0) | 27, 1 => (0, 0, 0) | 27, 2 => (0, 0, 0) | 27, 3 => (0, 0, 0)
-  | 28, 0 => (33583598572175404, 244, 4349) | 28, 1 => (0, 0, 0) | 28, 2 => (0, 0, 0) | 28, 3 => (0, 0, 0)
-  | 29, 0 => (33691232745960297, 244, 4274) | 29, 1 => (0, 0, 0) | 29, 2 => (0, 0, 0) | 29, 3 => (0, 0, 0)
-  | 30, 0 => (48837123593071488, 212, 4012) | 30, 1 => (0, 0, 0) | 30, 2 => (0, 0, 0) | 30, 3 => (0, 0, 0)
-  | 31, 0 => (48428987748103632, 212, 4012) | 31, 1 => (0, 0, 0) | 31, 2 => (0, 0, 0) | 31, 3 => (0, 0, 0)
+  | 28, 0 => (33496846286090278, 244, 4349) | 28, 1 => (0, 0, 0) | 28, 2 => (0, 0, 0) | 28, 3 => (0, 0, 0)
+  | 29, 0 => (33575786031090323, 244, 4274) | 29, 1 => (0, 0, 0) | 29, 2 => (0, 0, 0) | 29, 3 => (0, 0, 0)
+  | 30, 0 => (45316297397811923, 212, 4012) | 30, 1 => (0, 0, 0) | 30, 2 => (0, 0, 0) | 30, 3 => (0, 0, 0)
+  | 31, 0 => (44244078644038570, 212, 4012) | 31, 1 => (0, 0, 0) | 31, 2 => (0, 0, 0) | 31, 3 => (0, 0, 0)
   | _, _ => (0, 0, 0)
 
 def helperPairStages (amask pm : ℕ) : List (P1_7.Bank × ℕ) :=
@@ -176,129 +176,6 @@ def soloStages (a s : ℕ) : List (P1_7.Bank × ℕ) :=
   else if a == 4 then
     if 12 ≤ s then stages_a4_12 else stages_a4_1
   else stages_a5_1
-
-
-section SimF2
-open Koala6978.Band2429.RescueSpecs (qStepAcc nStepAcc qMin nMax SimState simStepSh simRun stageBank stageRes stageValid simInit simPtBill qCeil qFloor fastSeedRate fastOrdRate fastInitCap fastFixedTail planHeaderOk QPos)
-open Research6970.Height2313.Lower6960.Prefix6969Rescue (graphShape)
-
-/-! ### Raw-`Nat` simulation (kernel-fast copies of `simRun` / `earlyHalfFastOk` / `normalHalfFastOk`)
-
-`weight` / `pairCap` are `![…] k` vectors indexed by `Fin` literals, and the step function
-destructures eight tuples with `match`; under `decide +kernel` both are expensive. The copies
-below use direct field arithmetic, projections and `Nat.rec`, and are proven equal to the
-originals (`earlyHalfFastOkF2_eq`, `normalHalfFastOkF2_eq`). -/
-
-@[inline] def pairCapF (s t : Shape) (k : ℕ) : ℕ :=
-  match k with
-  | 0 => Nat.sub (Nat.add (Nat.mul s.B t.J) (Nat.mul t.B s.J)) (Nat.mul s.J t.J)
-  | 1 => Nat.add (Nat.mul s.U t.J) (Nat.mul t.U s.J)
-  | 2 => Nat.add (Nat.mul s.U t.B) (Nat.mul t.U s.B)
-  | _ => Nat.mul s.U t.U
-
-def simStepShF2 (stages : List (P1_7.Bank × ℕ)) (a s sr orr i : ℕ) (sh : Shape)
-    (st : SimState) : SimState :=
-  let w01 := Nat.sub sh.B sh.J
-  let x0 := qStepAcc st.r0 (Nat.add (Nat.mul sr sh.U) (Nat.mul orr 0)) st.h0 st.lossAcc
-  let x1 := qStepAcc st.r1 (Nat.add (Nat.mul sr w01) (Nat.mul orr sh.U)) st.h1 x0.2
-  let x2 := qStepAcc st.r2 (Nat.add (Nat.mul sr sh.J) (Nat.mul orr 0)) st.h2 x1.2
-  let x3 := qStepAcc st.r3 (Nat.add (Nat.mul sr 0) (Nat.mul orr sh.J)) st.h3 x2.2
-  let y0 := nStepAcc st.c0 sh.U st.h0 x3.2
-  let y1 := nStepAcc st.c1 w01 st.h1 y0.2
-  let y2 := nStepAcc st.c2 sh.J st.h2 y1.2
-  let y3 := nStepAcc st.c3 0 st.h3 y2.2
-  let hasNext := Nat.blt (Nat.add i 1) stages.length
-  let gsh := graphShape a s
-  let nsh := (stageBank stages (Nat.add i 1)).shape
-  let nd := Nat.add (stageRes stages (Nat.add i 1)) 1
-  { h0 := cond hasNext (qMin st.h0 (pairCapF gsh nsh 0, nd)) st.h0,
-    h1 := cond hasNext (qMin st.h1 (pairCapF gsh nsh 1, nd)) st.h1,
-    h2 := cond hasNext (qMin st.h2 (pairCapF gsh nsh 2, nd)) st.h2,
-    h3 := cond hasNext (qMin st.h3 (pairCapF gsh nsh 3, nd)) st.h3,
-    r0 := x0.1, r1 := x1.1, r2 := x2.1, r3 := x3.1,
-    c0 := y0.1, c1 := y1.1, c2 := y2.1, c3 := y3.1,
-    p0 := nMax st.p0 0, p1 := nMax st.p1 0, p2 := nMax st.p2 sh.U, p3 := nMax st.p3 sh.B,
-    lossAcc := y3.2 }
-
-theorem simStepShF2_eq (stages : List (P1_7.Bank × ℕ)) (a s sr orr i : ℕ) (sh : Shape)
-    (st : SimState) : simStepShF2 stages a s sr orr i sh st = simStepSh stages a s sr orr i sh st := rfl
-
-def simRunF2 (stages : List (P1_7.Bank × ℕ)) (a s sr orr : ℕ) (isNormal : Bool)
-    (init : SimState) (n : ℕ) : SimState :=
-  Nat.rec (motive := fun _ => SimState) init
-    (fun k st => simStepShF2 stages a s sr orr k
-      (cond (Nat.blt (Nat.add k 1) stages.length) (stageBank stages (Nat.add k 1)).shape
-        (cond isNormal ⟨3000, 4184, 900, 530820⟩ ⟨0, 0, 0, 0⟩)) st) n
-
-theorem simRunF2_eq (stages : List (P1_7.Bank × ℕ)) (a s sr orr : ℕ) (isNormal : Bool)
-    (init : SimState) : ∀ n, simRunF2 stages a s sr orr isNormal init n = simRun stages a s sr orr isNormal init n := by
-  intro n
-  induction n with
-  | zero => rfl
-  | succ k ih =>
-    show simStepShF2 stages a s sr orr k _ (simRunF2 stages a s sr orr isNormal init k) = _
-    rw [ih, simStepShF2_eq]
-    rfl
-
-private theorem ite_bool_eq_cond' (c : Bool) (x : Bool) : (if c = true then x else false) = (bif c then x else false) := by
-  cases c <;> rfl
-
-def earlyHalfFastOkF2 (stages : List (P1_7.Bank × ℕ)) (a s cap : ℕ) : Bool :=
-  let g := graphShape a s
-  let b0 := (stageBank stages 0).shape
-  let i0 := pairCapF g b0 0; let i1 := pairCapF g b0 1; let i2 := pairCapF g b0 2; let i3 := pairCapF g b0 3
-  bif (Nat.blt 0 stages.length && Nat.beq (stageRes stages 0) 0 && stages.all stageValid &&
-      Nat.ble 2 a && Nat.ble a 7 && Nat.blt 0 s && Nat.ble s 56 &&
-      Nat.blt (Nat.mul (Nat.sub (Nat.mul 2 a) 1) s) K1.p &&
-      Nat.blt i0 K1.p && Nat.blt i1 K1.p && Nat.blt i2 K1.p && Nat.blt i3 K1.p &&
-      Nat.blt (Nat.add i2 2) K1.p) && Nat.ble 2 stages.length then
-    let sr := fastSeedRate s
-    let orr := fastOrdRate a
-    let st := simRunF2 stages a s sr orr false (simInit i0 i1 i2 i3 1 2 1 1) (Nat.sub stages.length 1)
-    let fee := Nat.add (Nat.add (qCeil st.lossAcc) (simPtBill i0 i1 i2 i3 st))
-      ((K1.p + 1) * i2 + i3 + i0 + (2 * a - 1) * ((K1.p + 1) * s))
-    let tot := Nat.add (Nat.add fee (Nat.mul (Nat.sub (Nat.mul sr sr) (qFloor st.r0)) (qFloor st.h0)))
-      (Nat.mul (Nat.sub (Nat.mul (Nat.mul 2 sr) orr) (qFloor st.r1)) (qFloor st.h1))
-    Nat.ble tot cap
-  else false
-
-theorem earlyHalfFastOkF2_eq (stages : List (P1_7.Bank × ℕ)) (a s cap : ℕ) :
-    earlyHalfFastOkF2 stages a s cap = earlyHalfFastOk stages a s cap := by
-  unfold earlyHalfFastOkF2 earlyHalfFastOk
-  rw [ite_bool_eq_cond']
-  simp only [simRunF2_eq]
-  rfl
-
-def normalHalfFastOkF2 (stages : List (P1_7.Bank × ℕ)) (a s baseOC baseSC effCap eCap vCap : ℕ) : Bool :=
-  let g := graphShape a s
-  let b0 := (stageBank stages 0).shape
-  let i0 := pairCapF g b0 0; let i1 := pairCapF g b0 1; let i2 := pairCapF g b0 2; let i3 := pairCapF g b0 3
-  bif (Nat.blt 0 stages.length && Nat.beq (stageRes stages 0) 0 && stages.all stageValid &&
-      Nat.ble 2 a && Nat.ble a 7 && Nat.blt 0 s && Nat.ble s 56 &&
-      Nat.blt (Nat.mul (Nat.sub (Nat.mul 2 a) 1) s) K1.p &&
-      Nat.blt i0 K1.p && Nat.blt i1 K1.p && Nat.blt i2 K1.p && Nat.blt i3 K1.p &&
-      Nat.blt (Nat.add i2 2) K1.p) && Nat.ble 2 stages.length then
-    let sr := fastSeedRate s
-    let orr := fastOrdRate a
-    let st := simRunF2 stages a s sr orr true (simInit i0 i1 i2 i3 1 2 1 1) stages.length
-    let fee := Nat.add (Nat.add (qCeil st.lossAcc) (simPtBill i0 i1 i2 i3 st))
-      ((K1.p + 1) * i2 + i3 + i0 + (2 * a - 1) * ((K1.p + 1) * s))
-    let eS := qFloor st.h0
-    let vS := qFloor st.h1
-    let eff := Nat.add (Nat.add fee (Nat.mul baseOC eS)) (Nat.mul baseSC vS)
-    Nat.ble eff effCap && Nat.ble eS eCap && Nat.ble vS vCap
-  else false
-
-theorem normalHalfFastOkF2_eq (stages : List (P1_7.Bank × ℕ)) (a s baseOC baseSC effCap eCap vCap : ℕ) :
-    normalHalfFastOkF2 stages a s baseOC baseSC effCap eCap vCap =
-      normalHalfFastOk stages a s baseOC baseSC effCap eCap vCap := by
-  unfold normalHalfFastOkF2 normalHalfFastOk
-  rw [ite_bool_eq_cond']
-  simp only [simRunF2_eq]
-  rfl
-
-end SimF2
-
 
 /-- Check that `(smask, pm, a, s)` is covered by EITHER `boxE`, `boxNLo`, or `boxNHi`! -/
 def checkOneAS (smask pm a s : ℕ) : Bool :=
@@ -329,92 +206,9 @@ def checkOneAS (smask pm a s : ℕ) : Bool :=
       (Nat.blt 0 effH && normalHalfFastOk solo a s baseOC baseSC effH eH vH)
   hpE || hpNL || hpNH || soloOk
 
-def checkOneASF2 (smask pm a s : ℕ) : Bool :=
-  let capE := boxE smask pm
-  let (effL, eL, vL) := boxNLo smask pm
-  let (effH, eH, vH) := boxNHi smask pm
-  let amask := 31 ^^^ smask
-  let hp := helperPairStages amask pm
-  let hpLen := Nat.ble 2 hp.length
-  let hpE := hpLen && earlyHalfFastOkF2 hp a s capE
-  let hpNL := hpLen && Nat.blt 0 effL && normalHalfFastOkF2 hp a s baseOC baseSC effL eL vL
-  let hpNH := hpLen && Nat.blt 0 effH && normalHalfFastOkF2 hp a s baseOC baseSC effH eH vH
-  let solo := soloStages a s
-  let soloOk :=
-    if a == 2 && Nat.ble s 30 then
-      Nat.ble (seedCap s) capE ||
-      (Nat.ble 30 s && (
-        (Nat.ble lowFee capE && earlyHalfFastOkF2 solo 2 s capE) ||
-        (Nat.blt 0 effL && Nat.ble lowFee effL && normalHalfFastOkF2 solo 2 s baseOC baseSC effL eL vL) ||
-        (Nat.blt 0 effH && Nat.ble lowFee effH && normalHalfFastOkF2 solo 2 s baseOC baseSC effH eH vH)))
-    else if a == 2 then
-      (Nat.ble lowFee capE && earlyHalfFastOkF2 solo 2 s capE) ||
-      (Nat.blt 0 effL && Nat.ble lowFee effL && normalHalfFastOkF2 solo 2 s baseOC baseSC effL eL vL) ||
-      (Nat.blt 0 effH && Nat.ble lowFee effH && normalHalfFastOkF2 solo 2 s baseOC baseSC effH eH vH)
-    else
-      earlyHalfFastOkF2 solo a s capE ||
-      (Nat.blt 0 effL && normalHalfFastOkF2 solo a s baseOC baseSC effL eL vL) ||
-      (Nat.blt 0 effH && normalHalfFastOkF2 solo a s baseOC baseSC effH eH vH)
-  hpE || hpNL || hpNH || soloOk
-
-theorem checkOneASF2_eq (smask pm a s : ℕ) : checkOneASF2 smask pm a s = checkOneAS smask pm a s := by
-  unfold checkOneASF2 checkOneAS
-  simp only [earlyHalfFastOkF2_eq, normalHalfFastOkF2_eq]
-
-/-- `checkOneAS` with its most frequently successful disjunct (`hpNL`, first true in ~96% of
-calls) tried first. On a miss the fallback re-evaluates the identical `hpNL` term, which the
-kernel's whnf cache answers for free, so this costs ~1 simulation per call instead of ~1.55. -/
-def checkOneASFast (smask pm a s : ℕ) : Bool :=
-  let (effL, eL, vL) := boxNLo smask pm
-  let hp := helperPairStages (31 ^^^ smask) pm
-  (Nat.ble 2 hp.length && Nat.blt 0 effL && normalHalfFastOkF2 hp a s baseOC baseSC effL eL vL) ||
-    checkOneASF2 smask pm a s
-
-theorem checkOneAS_of_fast {smask pm a s : ℕ} (h : checkOneASFast smask pm a s = true) :
-    checkOneAS smask pm a s = true := by
-  unfold checkOneASFast at h
-  simp only [normalHalfFastOkF2_eq, checkOneASF2_eq] at h
-  rcases hb : boxNLo smask pm with ⟨effL, eL, vL⟩
-  rcases hbH : boxNHi smask pm with ⟨effH, eH, vH⟩
-  simp only [hb, Bool.or_eq_true] at h
-  rcases h with hnl | hc
-  · unfold checkOneAS
-    simp only [hb, hbH, Bool.or_eq_true]
-    exact Or.inl (Or.inl (Or.inr hnl))
-  · exact hc
-
-/-- Bitmask over `s` of where the cheap `hpE` simulation succeeds, keyed by `((pm*32+smask)*8+a)` (generated offline; only used as a hint, soundness never depends on it). -/
-def hintE29 (key : ℕ) : ℕ :=
-  (bif Nat.blt key 525 then (bif Nat.blt key 270 then (bif Nat.blt key 127 then (bif Nat.blt key 68 then (bif Nat.blt key 38 then (bif Nat.blt key 23 then (bif Nat.blt key 15 then (bif Nat.blt key 12 then (bif Nat.blt key 11 then (bif Nat.beq key 10 then 34359738366 else 0) else (bif Nat.beq key 11 then 67108862 else 0)) else (bif Nat.blt key 13 then (bif Nat.beq key 12 then 2097150 else 0) else (bif Nat.blt key 14 then (bif Nat.beq key 13 then 131070 else 0) else (bif Nat.beq key 14 then 32766 else 0)))) else (bif Nat.blt key 20 then (bif Nat.blt key 18 then (bif Nat.beq key 15 then 30 else 0) else (bif Nat.blt key 19 then (bif Nat.beq key 18 then 34359738366 else 0) else (bif Nat.beq key 19 then 67108862 else 0))) else (bif Nat.blt key 21 then (bif Nat.beq key 20 then 2097150 else 0) else (bif Nat.blt key 22 then (bif Nat.beq key 21 then 131070 else 0) else (bif Nat.beq key 22 then 32766 else 0))))) else (bif Nat.blt key 30 then (bif Nat.blt key 27 then (bif Nat.blt key 26 then (bif Nat.beq key 23 then 14 else 0) else (bif Nat.beq key 26 then 34359738366 else 0)) else (bif Nat.blt key 28 then (bif Nat.beq key 27 then 67108862 else 0) else (bif Nat.blt key 29 then (bif Nat.beq key 28 then 2097150 else 0) else (bif Nat.beq key 29 then 131070 else 0)))) else (bif Nat.blt key 35 then (bif Nat.blt key 31 then (bif Nat.beq key 30 then 32766 else 0) else (bif Nat.blt key 34 then (bif Nat.beq key 31 then 14 else 0) else (bif Nat.beq key 34 then 34359738366 else 0))) else (bif Nat.blt key 36 then (bif Nat.beq key 35 then 67108862 else 0) else (bif Nat.blt key 37 then (bif Nat.beq key 36 then 2097150 else 0) else (bif Nat.beq key 37 then 131070 else 0)))))) else (bif Nat.blt key 53 then (bif Nat.blt key 45 then (bif Nat.blt key 42 then (bif Nat.blt key 39 then (bif Nat.beq key 38 then 32766 else 0) else (bif Nat.beq key 39 then 14 else 0)) else (bif Nat.blt key 43 then (bif Nat.beq key 42 then 34359738366 else 0) else (bif Nat.blt key 44 then (bif Nat.beq key 43 then 67108862 else 0) else (bif Nat.beq key 44 then 2097150 else 0)))) else (bif Nat.blt key 50 then (bif Nat.blt key 46 then (bif Nat.beq key 45 then 131070 else 0) else (bif Nat.blt key 47 then (bif Nat.beq key 46 then 32766 else 0) else (bif Nat.beq key 47 then 14 else 0))) else (bif Nat.blt key 51 then (bif Nat.beq key 50 then 34359738366 else 0) else (bif Nat.blt key 52 then (bif Nat.beq key 51 then 67108862 else 0) else (bif Nat.beq key 52 then 2097150 else 0))))) else (bif Nat.blt key 60 then (bif Nat.blt key 55 then (bif Nat.blt key 54 then (bif Nat.beq key 53 then 131070 else 0) else (bif Nat.beq key 54 then 32766 else 0)) else (bif Nat.blt key 58 then (bif Nat.beq key 55 then 14 else 0) else (bif Nat.blt key 59 then (bif Nat.beq key 58 then 8589934590 else 0) else (bif Nat.beq key 59 then 33554430 else 0)))) else (bif Nat.blt key 63 then (bif Nat.blt key 61 then (bif Nat.beq key 60 then 1048574 else 0) else (bif Nat.blt key 62 then (bif Nat.beq key 61 then 65534 else 0) else (bif Nat.beq key 62 then 16382 else 0))) else (bif Nat.blt key 66 then (bif Nat.beq key 63 then 14 else 0) else (bif Nat.blt key 67 then (bif Nat.beq key 66 then 34359738366 else 0) else (bif Nat.beq key 67 then 67108862 else 0))))))) else (bif Nat.blt key 98 then (bif Nat.blt key 83 then (bif Nat.blt key 75 then (bif Nat.blt key 70 then (bif Nat.blt key 69 then (bif Nat.beq key 68 then 2097150 else 0) else (bif Nat.beq key 69 then 131070 else 0)) else (bif Nat.blt key 71 then (bif Nat.beq key 70 then 32766 else 0) else (bif Nat.blt key 74 then (bif Nat.beq key 71 then 14 else 0) else (bif Nat.beq key 74 then 34359738366 else 0)))) else (bif Nat.blt key 78 then (bif Nat.blt key 76 then (bif Nat.beq key 75 then 67108862 else 0) else (bif Nat.blt key 77 then (bif Nat.beq key 76 then 2097150 else 0) else (bif Nat.beq key 77 then 131070 else 0))) else (bif Nat.blt key 79 then (bif Nat.beq key 78 then 32766 else 0) else (bif Nat.blt key 82 then (bif Nat.beq key 79 then 14 else 0) else (bif Nat.beq key 82 then 34359738366 else 0))))) else (bif Nat.blt key 90 then (bif Nat.blt key 85 then (bif Nat.blt key 84 then (bif Nat.beq key 83 then 67108862 else 0) else (bif Nat.beq key 84 then 2097150 else 0)) else (bif Nat.blt key 86 then (bif Nat.beq key 85 then 131070 else 0) else (bif Nat.blt key 87 then (bif Nat.beq key 86 then 32766 else 0) else (bif Nat.beq key 87 then 14 else 0)))) else (bif Nat.blt key 93 then (bif Nat.blt key 91 then (bif Nat.beq key 90 then 34359738366 else 0) else (bif Nat.blt key 92 then (bif Nat.beq key 91 then 67108862 else 0) else (bif Nat.beq key 92 then 2097150 else 0))) else (bif Nat.blt key 94 then (bif Nat.beq key 93 then 131070 else 0) else (bif Nat.blt key 95 then (bif Nat.beq key 94 then 32766 else 0) else (bif Nat.beq key 95 then 14 else 0)))))) else (bif Nat.blt key 111 then (bif Nat.blt key 103 then (bif Nat.blt key 100 then (bif Nat.blt key 99 then (bif Nat.beq key 98 then 34359738366 else 0) else (bif Nat.beq key 99 then 67108862 else 0)) else (bif Nat.blt key 101 then (bif Nat.beq key 100 then 2097150 else 0) else (bif Nat.blt key 102 then (bif Nat.beq key 101 then 131070 else 0) else (bif Nat.beq key 102 then 32766 else 0)))) else (bif Nat.blt key 108 then (bif Nat.blt key 106 then (bif Nat.beq key 103 then 14 else 0) else (bif Nat.blt key 107 then (bif Nat.beq key 106 then 34359738366 else 0) else (bif Nat.beq key 107 then 67108862 else 0))) else (bif Nat.blt key 109 then (bif Nat.beq key 108 then 2097150 else 0) else (bif Nat.blt key 110 then (bif Nat.beq key 109 then 131070 else 0) else (bif Nat.beq key 110 then 32766 else 0))))) else (bif Nat.blt key 119 then (bif Nat.blt key 116 then (bif Nat.blt key 114 then (bif Nat.beq key 111 then 14 else 0) else (bif Nat.blt key 115 then (bif Nat.beq key 114 then 17179869182 else 0) else (bif Nat.beq key 115 then 67108862 else 0))) else (bif Nat.blt key 117 then (bif Nat.beq key 116 then 1048574 else 0) else (bif Nat.blt key 118 then (bif Nat.beq key 117 then 131070 else 0) else (bif Nat.beq key 118 then 32766 else 0)))) else (bif Nat.blt key 124 then (bif Nat.blt key 122 then (bif Nat.beq key 119 then 14 else 0) else (bif Nat.blt key 123 then (bif Nat.beq key 122 then 1073741822 else 0) else (bif Nat.beq key 123 then 4194302 else 0))) else (bif Nat.blt key 125 then (bif Nat.beq key 124 then 131070 else 0) else (bif Nat.blt key 126 then (bif Nat.beq key 125 then 16382 else 0) else (bif Nat.beq key 126 then 2046 else 0)))))))) else (bif Nat.blt key 187 then (bif Nat.blt key 157 then (bif Nat.blt key 142 then (bif Nat.blt key 134 then (bif Nat.blt key 131 then (bif Nat.blt key 130 then (bif Nat.beq key 127 then 14 else 0) else (bif Nat.beq key 130 then 2147483646 else 0)) else (bif Nat.blt key 132 then (bif Nat.beq key 131 then 8388606 else 0) else (bif Nat.blt key 133 then (bif Nat.beq key 132 then 262142 else 0) else (bif Nat.beq key 133 then 32766 else 0)))) else (bif Nat.blt key 139 then (bif Nat.blt key 135 then (bif Nat.beq key 134 then 8190 else 0) else (bif Nat.blt key 138 then (bif Nat.beq key 135 then 6 else 0) else (bif Nat.beq key 138 then 2147483646 else 0))) else (bif Nat.blt key 140 then (bif Nat.beq key 139 then 8388606 else 0) else (bif Nat.blt key 141 then (bif Nat.beq key 140 then 262142 else 0) else (bif Nat.beq key 141 then 32766 else 0))))) else (bif Nat.blt key 149 then (bif Nat.blt key 146 then (bif Nat.blt key 143 then (bif Nat.beq key 142 then 8190 else 0) else (bif Nat.beq key 143 then 6 else 0)) else (bif Nat.blt key 147 then (bif Nat.beq key 146 then 2147483646 else 0) else (bif Nat.blt key 148 then (bif Nat.beq key 147 then 8388606 else 0) else (bif Nat.beq key 148 then 262142 else 0)))) else (bif Nat.blt key 154 then (bif Nat.blt key 150 then (bif Nat.beq key 149 then 32766 else 0) else (bif Nat.blt key 151 then (bif Nat.beq key 150 then 8190 else 0) else (bif Nat.beq key 151 then 6 else 0))) else (bif Nat.blt key 155 then (bif Nat.beq key 154 then 2147483646 else 0) else (bif Nat.blt key 156 then (bif Nat.beq key 155 then 8388606 else 0) else (bif Nat.beq key 156 then 262142 else 0)))))) else (bif Nat.blt key 172 then (bif Nat.blt key 164 then (bif Nat.blt key 159 then (bif Nat.blt key 158 then (bif Nat.beq key 157 then 32766 else 0) else (bif Nat.beq key 158 then 8190 else 0)) else (bif Nat.blt key 162 then (bif Nat.beq key 159 then 6 else 0) else (bif Nat.blt key 163 then (bif Nat.beq key 162 then 2147483646 else 0) else (bif Nat.beq key 163 then 8388606 else 0)))) else (bif Nat.blt key 167 then (bif Nat.blt key 165 then (bif Nat.beq key 164 then 262142 else 0) else (bif Nat.blt key 166 then (bif Nat.beq key 165 then 32766 else 0) else (bif Nat.beq key 166 then 8190 else 0))) else (bif Nat.blt key 170 then (bif Nat.beq key 167 then 6 else 0) else (bif Nat.blt key 171 then (bif Nat.beq key 170 then 2147483646 else 0) else (bif Nat.beq key 171 then 8388606 else 0))))) else (bif Nat.blt key 179 then (bif Nat.blt key 174 then (bif Nat.blt key 173 then (bif Nat.beq key 172 then 262142 else 0) else (bif Nat.beq key 173 then 32766 else 0)) else (bif Nat.blt key 175 then (bif Nat.beq key 174 then 8190 else 0) else (bif Nat.blt key 178 then (bif Nat.beq key 175 then 6 else 0) else (bif Nat.beq key 178 then 2147483646 else 0)))) else (bif Nat.blt key 182 then (bif Nat.blt key 180 then (bif Nat.beq key 179 then 8388606 else 0) else (bif Nat.blt key 181 then (bif Nat.beq key 180 then 262142 else 0) else (bif Nat.beq key 181 then 32766 else 0))) else (bif Nat.blt key 183 then (bif Nat.beq key 182 then 8190 else 0) else (bif Nat.blt key 186 then (bif Nat.beq key 183 then 6 else 0) else (bif Nat.beq key 186 then 1073741822 else 0))))))) else (bif Nat.blt key 215 then (bif Nat.blt key 202 then (bif Nat.blt key 194 then (bif Nat.blt key 189 then (bif Nat.blt key 188 then (bif Nat.beq key 187 then 4194302 else 0) else (bif Nat.beq key 188 then 131070 else 0)) else (bif Nat.blt key 190 then (bif Nat.beq key 189 then 16382 else 0) else (bif Nat.blt key 191 then (bif Nat.beq key 190 then 4094 else 0) else (bif Nat.beq key 191 then 6 else 0)))) else (bif Nat.blt key 197 then (bif Nat.blt key 195 then (bif Nat.beq key 194 then 16777214 else 0) else (bif Nat.blt key 196 then (bif Nat.beq key 195 then 131070 else 0) else (bif Nat.beq key 196 then 16382 else 0))) else (bif Nat.blt key 198 then (bif Nat.beq key 197 then 2046 else 0) else (bif Nat.blt key 199 then (bif Nat.beq key 198 then 1022 else 0) else (bif Nat.beq key 199 then 6 else 0))))) else (bif Nat.blt key 207 then (bif Nat.blt key 204 then (bif Nat.blt key 203 then (bif Nat.beq key 202 then 16777214 else 0) else (bif Nat.beq key 203 then 131070 else 0)) else (bif Nat.blt key 205 then (bif Nat.beq key 204 then 16382 else 0) else (bif Nat.blt key 206 then (bif Nat.beq key 205 then 2046 else 0) else (bif Nat.beq key 206 then 1022 else 0)))) else (bif Nat.blt key 212 then (bif Nat.blt key 210 then (bif Nat.beq key 207 then 6 else 0) else (bif Nat.blt key 211 then (bif Nat.beq key 210 then 16777214 else 0) else (bif Nat.beq key 211 then 131070 else 0))) else (bif Nat.blt key 213 then (bif Nat.beq key 212 then 16382 else 0) else (bif Nat.blt key 214 then (bif Nat.beq key 213 then 2046 else 0) else (bif Nat.beq key 214 then 1022 else 0)))))) else (bif Nat.blt key 230 then (bif Nat.blt key 222 then (bif Nat.blt key 219 then (bif Nat.blt key 218 then (bif Nat.beq key 215 then 6 else 0) else (bif Nat.beq key 218 then 16777214 else 0)) else (bif Nat.blt key 220 then (bif Nat.beq key 219 then 131070 else 0) else (bif Nat.blt key 221 then (bif Nat.beq key 220 then 16382 else 0) else (bif Nat.beq key 221 then 2046 else 0)))) else (bif Nat.blt key 227 then (bif Nat.blt key 223 then (bif Nat.beq key 222 then 1022 else 0) else (bif Nat.blt key 226 then (bif Nat.beq key 223 then 6 else 0) else (bif Nat.beq key 226 then 67108862 else 0))) else (bif Nat.blt key 228 then (bif Nat.beq key 227 then 524286 else 0) else (bif Nat.blt key 229 then (bif Nat.beq key 228 then 32766 else 0) else (bif Nat.beq key 229 then 4094 else 0))))) else (bif Nat.blt key 238 then (bif Nat.blt key 235 then (bif Nat.blt key 231 then (bif Nat.beq key 230 then 1022 else 0) else (bif Nat.blt key 234 then (bif Nat.beq key 231 then 6 else 0) else (bif Nat.beq key 234 then 67108862 else 0))) else (bif Nat.blt key 236 then (bif Nat.beq key 235 then 524286 else 0) else (bif Nat.blt key 237 then (bif Nat.beq key 236 then 32766 else 0) else (bif Nat.beq key 237 then 4094 else 0)))) else (bif Nat.blt key 267 then (bif Nat.blt key 239 then (bif Nat.beq key 238 then 1022 else 0) else (bif Nat.blt key 266 then (bif Nat.beq key 239 then 6 else 0) else (bif Nat.beq key 266 then 2147483646 else 0))) else (bif Nat.blt key 268 then (bif Nat.beq key 267 then 8388606 else 0) else (bif Nat.blt key 269 then (bif Nat.beq key 268 then 262142 else 0) else (bif Nat.beq key 269 then 32766 else 0))))))))) else (bif Nat.blt key 389 then (bif Nat.blt key 330 then (bif Nat.blt key 300 then (bif Nat.blt key 285 then (bif Nat.blt key 277 then (bif Nat.blt key 274 then (bif Nat.blt key 271 then (bif Nat.beq key 270 then 8190 else 0) else (bif Nat.beq key 271 then 30 else 0)) else (bif Nat.blt key 275 then (bif Nat.beq key 274 then 4294967294 else 0) else (bif Nat.blt key 276 then (bif Nat.beq key 275 then 8388606 else 0) else (bif Nat.beq key 276 then 262142 else 0)))) else (bif Nat.blt key 282 then (bif Nat.blt key 278 then (bif Nat.beq key 277 then 32766 else 0) else (bif Nat.blt key 279 then (bif Nat.beq key 278 then 8190 else 0) else (bif Nat.beq key 279 then 14 else 0))) else (bif Nat.blt key 283 then (bif Nat.beq key 282 then 2147483646 else 0) else (bif Nat.blt key 284 then (bif Nat.beq key 283 then 8388606 else 0) else (bif Nat.beq key 284 then 262142 else 0))))) else (bif Nat.blt key 292 then (bif Nat.blt key 287 then (bif Nat.blt key 286 then (bif Nat.beq key 285 then 32766 else 0) else (bif Nat.beq key 286 then 4094 else 0)) else (bif Nat.blt key 290 then (bif Nat.beq key 287 then 14 else 0) else (bif Nat.blt key 291 then (bif Nat.beq key 290 then 4294967294 else 0) else (bif Nat.beq key 291 then 8388606 else 0)))) else (bif Nat.blt key 295 then (bif Nat.blt key 293 then (bif Nat.beq key 292 then 262142 else 0) else (bif Nat.blt key 294 then (bif Nat.beq key 293 then 32766 else 0) else (bif Nat.beq key 294 then 8190 else 0))) else (bif Nat.blt key 298 then (bif Nat.beq key 295 then 14 else 0) else (bif Nat.blt key 299 then (bif Nat.beq key 298 then 2147483646 else 0) else (bif Nat.beq key 299 then 8388606 else 0)))))) else (bif Nat.blt key 315 then (bif Nat.blt key 307 then (bif Nat.blt key 302 then (bif Nat.blt key 301 then (bif Nat.beq key 300 then 262142 else 0) else (bif Nat.beq key 301 then 32766 else 0)) else (bif Nat.blt key 303 then (bif Nat.beq key 302 then 8190 else 0) else (bif Nat.blt key 306 then (bif Nat.beq key 303 then 14 else 0) else (bif Nat.beq key 306 then 2147483646 else 0)))) else (bif Nat.blt key 310 then (bif Nat.blt key 308 then (bif Nat.beq key 307 then 8388606 else 0) else (bif Nat.blt key 309 then (bif Nat.beq key 308 then 262142 else 0) else (bif Nat.beq key 309 then 32766 else 0))) else (bif Nat.blt key 311 then (bif Nat.beq key 310 then 8190 else 0) else (bif Nat.blt key 314 then (bif Nat.beq key 311 then 14 else 0) else (bif Nat.beq key 314 then 536870910 else 0))))) else (bif Nat.blt key 322 then (bif Nat.blt key 317 then (bif Nat.blt key 316 then (bif Nat.beq key 315 then 2097150 else 0) else (bif Nat.beq key 316 then 65534 else 0)) else (bif Nat.blt key 318 then (bif Nat.beq key 317 then 8190 else 0) else (bif Nat.blt key 319 then (bif Nat.beq key 318 then 2046 else 0) else (bif Nat.beq key 319 then 14 else 0)))) else (bif Nat.blt key 325 then (bif Nat.blt key 323 then (bif Nat.beq key 322 then 4294967294 else 0) else (bif Nat.blt key 324 then (bif Nat.beq key 323 then 8388606 else 0) else (bif Nat.beq key 324 then 262142 else 0))) else (bif Nat.blt key 326 then (bif Nat.beq key 325 then 32766 else 0) else (bif Nat.blt key 327 then (bif Nat.beq key 326 then 8190 else 0) else (bif Nat.beq key 327 then 14 else 0))))))) else (bif Nat.blt key 358 then (bif Nat.blt key 343 then (bif Nat.blt key 335 then (bif Nat.blt key 332 then (bif Nat.blt key 331 then (bif Nat.beq key 330 then 2147483646 else 0) else (bif Nat.beq key 331 then 8388606 else 0)) else (bif Nat.blt key 333 then (bif Nat.beq key 332 then 262142 else 0) else (bif Nat.blt key 334 then (bif Nat.beq key 333 then 32766 else 0) else (bif Nat.beq key 334 then 8190 else 0)))) else (bif Nat.blt key 340 then (bif Nat.blt key 338 then (bif Nat.beq key 335 then 14 else 0) else (bif Nat.blt key 339 then (bif Nat.beq key 338 then 4294967294 else 0) else (bif Nat.beq key 339 then 8388606 else 0))) else (bif Nat.blt key 341 then (bif Nat.beq key 340 then 262142 else 0) else (bif Nat.blt key 342 then (bif Nat.beq key 341 then 32766 else 0) else (bif Nat.beq key 342 then 8190 else 0))))) else (bif Nat.blt key 350 then (bif Nat.blt key 347 then (bif Nat.blt key 346 then (bif Nat.beq key 343 then 14 else 0) else (bif Nat.beq key 346 then 2147483646 else 0)) else (bif Nat.blt key 348 then (bif Nat.beq key 347 then 8388606 else 0) else (bif Nat.blt key 349 then (bif Nat.beq key 348 then 262142 else 0) else (bif Nat.beq key 349 then 32766 else 0)))) else (bif Nat.blt key 355 then (bif Nat.blt key 351 then (bif Nat.beq key 350 then 4094 else 0) else (bif Nat.blt key 354 then (bif Nat.beq key 351 then 14 else 0) else (bif Nat.beq key 354 then 2147483646 else 0))) else (bif Nat.blt key 356 then (bif Nat.beq key 355 then 8388606 else 0) else (bif Nat.blt key 357 then (bif Nat.beq key 356 then 262142 else 0) else (bif Nat.beq key 357 then 32766 else 0)))))) else (bif Nat.blt key 373 then (bif Nat.blt key 365 then (bif Nat.blt key 362 then (bif Nat.blt key 359 then (bif Nat.beq key 358 then 8190 else 0) else (bif Nat.beq key 359 then 14 else 0)) else (bif Nat.blt key 363 then (bif Nat.beq key 362 then 2147483646 else 0) else (bif Nat.blt key 364 then (bif Nat.beq key 363 then 8388606 else 0) else (bif Nat.beq key 364 then 262142 else 0)))) else (bif Nat.blt key 370 then (bif Nat.blt key 366 then (bif Nat.beq key 365 then 32766 else 0) else (bif Nat.blt key 367 then (bif Nat.beq key 366 then 4094 else 0) else (bif Nat.beq key 367 then 14 else 0))) else (bif Nat.blt key 371 then (bif Nat.beq key 370 then 2147483646 else 0) else (bif Nat.blt key 372 then (bif Nat.beq key 371 then 4194302 else 0) else (bif Nat.beq key 372 then 131070 else 0))))) else (bif Nat.blt key 381 then (bif Nat.blt key 378 then (bif Nat.blt key 374 then (bif Nat.beq key 373 then 16382 else 0) else (bif Nat.blt key 375 then (bif Nat.beq key 374 then 4094 else 0) else (bif Nat.beq key 375 then 14 else 0))) else (bif Nat.blt key 379 then (bif Nat.beq key 378 then 2147483646 else 0) else (bif Nat.blt key 380 then (bif Nat.beq key 379 then 4194302 else 0) else (bif Nat.beq key 380 then 131070 else 0)))) else (bif Nat.blt key 386 then (bif Nat.blt key 382 then (bif Nat.beq key 381 then 8190 else 0) else (bif Nat.blt key 383 then (bif Nat.beq key 382 then 2046 else 0) else (bif Nat.beq key 383 then 14 else 0))) else (bif Nat.blt key 387 then (bif Nat.beq key 386 then 2147483646 else 0) else (bif Nat.blt key 388 then (bif Nat.beq key 387 then 8388606 else 0) else (bif Nat.beq key 388 then 262142 else 0)))))))) else (bif Nat.blt key 450 then (bif Nat.blt key 419 then (bif Nat.blt key 404 then (bif Nat.blt key 396 then (bif Nat.blt key 391 then (bif Nat.blt key 390 then (bif Nat.beq key 389 then 32766 else 0) else (bif Nat.beq key 390 then 8190 else 0)) else (bif Nat.blt key 394 then (bif Nat.beq key 391 then 6 else 0) else (bif Nat.blt key 395 then (bif Nat.beq key 394 then 2147483646 else 0) else (bif Nat.beq key 395 then 8388606 else 0)))) else (bif Nat.blt key 399 then (bif Nat.blt key 397 then (bif Nat.beq key 396 then 262142 else 0) else (bif Nat.blt key 398 then (bif Nat.beq key 397 then 32766 else 0) else (bif Nat.beq key 398 then 8190 else 0))) else (bif Nat.blt key 402 then (bif Nat.beq key 399 then 6 else 0) else (bif Nat.blt key 403 then (bif Nat.beq key 402 then 2147483646 else 0) else (bif Nat.beq key 403 then 8388606 else 0))))) else (bif Nat.blt key 411 then (bif Nat.blt key 406 then (bif Nat.blt key 405 then (bif Nat.beq key 404 then 262142 else 0) else (bif Nat.beq key 405 then 32766 else 0)) else (bif Nat.blt key 407 then (bif Nat.beq key 406 then 8190 else 0) else (bif Nat.blt key 410 then (bif Nat.beq key 407 then 6 else 0) else (bif Nat.beq key 410 then 2147483646 else 0)))) else (bif Nat.blt key 414 then (bif Nat.blt key 412 then (bif Nat.beq key 411 then 8388606 else 0) else (bif Nat.blt key 413 then (bif Nat.beq key 412 then 262142 else 0) else (bif Nat.beq key 413 then 32766 else 0))) else (bif Nat.blt key 415 then (bif Nat.beq key 414 then 4094 else 0) else (bif Nat.blt key 418 then (bif Nat.beq key 415 then 6 else 0) else (bif Nat.beq key 418 then 2147483646 else 0)))))) else (bif Nat.blt key 434 then (bif Nat.blt key 426 then (bif Nat.blt key 421 then (bif Nat.blt key 420 then (bif Nat.beq key 419 then 8388606 else 0) else (bif Nat.beq key 420 then 262142 else 0)) else (bif Nat.blt key 422 then (bif Nat.beq key 421 then 32766 else 0) else (bif Nat.blt key 423 then (bif Nat.beq key 422 then 8190 else 0) else (bif Nat.beq key 423 then 6 else 0)))) else (bif Nat.blt key 429 then (bif Nat.blt key 427 then (bif Nat.beq key 426 then 2147483646 else 0) else (bif Nat.blt key 428 then (bif Nat.beq key 427 then 8388606 else 0) else (bif Nat.beq key 428 then 262142 else 0))) else (bif Nat.blt key 430 then (bif Nat.beq key 429 then 32766 else 0) else (bif Nat.blt key 431 then (bif Nat.beq key 430 then 4094 else 0) else (bif Nat.beq key 431 then 6 else 0))))) else (bif Nat.blt key 442 then (bif Nat.blt key 437 then (bif Nat.blt key 435 then (bif Nat.beq key 434 then 2147483646 else 0) else (bif Nat.blt key 436 then (bif Nat.beq key 435 then 8388606 else 0) else (bif Nat.beq key 436 then 262142 else 0))) else (bif Nat.blt key 438 then (bif Nat.beq key 437 then 32766 else 0) else (bif Nat.blt key 439 then (bif Nat.beq key 438 then 4094 else 0) else (bif Nat.beq key 439 then 6 else 0)))) else (bif Nat.blt key 445 then (bif Nat.blt key 443 then (bif Nat.beq key 442 then 536870910 else 0) else (bif Nat.blt key 444 then (bif Nat.beq key 443 then 2097150 else 0) else (bif Nat.beq key 444 then 65534 else 0))) else (bif Nat.blt key 446 then (bif Nat.beq key 445 then 8190 else 0) else (bif Nat.blt key 447 then (bif Nat.beq key 446 then 2046 else 0) else (bif Nat.beq key 447 then 6 else 0))))))) else (bif Nat.blt key 478 then (bif Nat.blt key 463 then (bif Nat.blt key 455 then (bif Nat.blt key 452 then (bif Nat.blt key 451 then (bif Nat.beq key 450 then 2147483646 else 0) else (bif Nat.beq key 451 then 8388606 else 0)) else (bif Nat.blt key 453 then (bif Nat.beq key 452 then 262142 else 0) else (bif Nat.blt key 454 then (bif Nat.beq key 453 then 32766 else 0) else (bif Nat.beq key 454 then 4094 else 0)))) else (bif Nat.blt key 460 then (bif Nat.blt key 458 then (bif Nat.beq key 455 then 6 else 0) else (bif Nat.blt key 459 then (bif Nat.beq key 458 then 2147483646 else 0) else (bif Nat.beq key 459 then 4194302 else 0))) else (bif Nat.blt key 461 then (bif Nat.beq key 460 then 262142 else 0) else (bif Nat.blt key 462 then (bif Nat.beq key 461 then 32766 else 0) else (bif Nat.beq key 462 then 4094 else 0))))) else (bif Nat.blt key 470 then (bif Nat.blt key 467 then (bif Nat.blt key 466 then (bif Nat.beq key 463 then 6 else 0) else (bif Nat.beq key 466 then 2147483646 else 0)) else (bif Nat.blt key 468 then (bif Nat.beq key 467 then 4194302 else 0) else (bif Nat.blt key 469 then (bif Nat.beq key 468 then 262142 else 0) else (bif Nat.beq key 469 then 32766 else 0)))) else (bif Nat.blt key 475 then (bif Nat.blt key 471 then (bif Nat.beq key 470 then 4094 else 0) else (bif Nat.blt key 474 then (bif Nat.beq key 471 then 6 else 0) else (bif Nat.beq key 474 then 2147483646 else 0))) else (bif Nat.blt key 476 then (bif Nat.beq key 475 then 4194302 else 0) else (bif Nat.blt key 477 then (bif Nat.beq key 476 then 131070 else 0) else (bif Nat.beq key 477 then 16382 else 0)))))) else (bif Nat.blt key 493 then (bif Nat.blt key 485 then (bif Nat.blt key 482 then (bif Nat.blt key 479 then (bif Nat.beq key 478 then 4094 else 0) else (bif Nat.beq key 479 then 6 else 0)) else (bif Nat.blt key 483 then (bif Nat.beq key 482 then 1073741822 else 0) else (bif Nat.blt key 484 then (bif Nat.beq key 483 then 4194302 else 0) else (bif Nat.beq key 484 then 131070 else 0)))) else (bif Nat.blt key 490 then (bif Nat.blt key 486 then (bif Nat.beq key 485 then 16382 else 0) else (bif Nat.blt key 487 then (bif Nat.beq key 486 then 4094 else 0) else (bif Nat.beq key 487 then 6 else 0))) else (bif Nat.blt key 491 then (bif Nat.beq key 490 then 1073741822 else 0) else (bif Nat.blt key 492 then (bif Nat.beq key 491 then 4194302 else 0) else (bif Nat.beq key 492 then 131070 else 0))))) else (bif Nat.blt key 501 then (bif Nat.blt key 498 then (bif Nat.blt key 494 then (bif Nat.beq key 493 then 16382 else 0) else (bif Nat.blt key 495 then (bif Nat.beq key 494 then 4094 else 0) else (bif Nat.beq key 495 then 6 else 0))) else (bif Nat.blt key 499 then (bif Nat.beq key 498 then 134217726 else 0) else (bif Nat.blt key 500 then (bif Nat.beq key 499 then 524286 else 0) else (bif Nat.beq key 500 then 32766 else 0)))) else (bif Nat.blt key 522 then (bif Nat.blt key 502 then (bif Nat.beq key 501 then 4094 else 0) else (bif Nat.blt key 503 then (bif Nat.beq key 502 then 1022 else 0) else (bif Nat.beq key 503 then 6 else 0))) else (bif Nat.blt key 523 then (bif Nat.beq key 522 then 2147483646 else 0) else (bif Nat.blt key 524 then (bif Nat.beq key 523 then 2097150 else 0) else (bif Nat.beq key 524 then 65534 else 0)))))))))) else (bif Nat.blt key 779 then (bif Nat.blt key 644 then (bif Nat.blt key 583 then (bif Nat.blt key 555 then (bif Nat.blt key 540 then (bif Nat.blt key 532 then (bif Nat.blt key 527 then (bif Nat.blt key 526 then (bif Nat.beq key 525 then 8190 else 0) else (bif Nat.beq key 526 then 2046 else 0)) else (bif Nat.blt key 530 then (bif Nat.beq key 527 then 30 else 0) else (bif Nat.blt key 531 then (bif Nat.beq key 530 then 2147483646 else 0) else (bif Nat.beq key 531 then 2097150 else 0)))) else (bif Nat.blt key 535 then (bif Nat.blt key 533 then (bif Nat.beq key 532 then 65534 else 0) else (bif Nat.blt key 534 then (bif Nat.beq key 533 then 8190 else 0) else (bif Nat.beq key 534 then 2046 else 0))) else (bif Nat.blt key 538 then (bif Nat.beq key 535 then 14 else 0) else (bif Nat.blt key 539 then (bif Nat.beq key 538 then 1073741822 else 0) else (bif Nat.beq key 539 then 2097150 else 0))))) else (bif Nat.blt key 547 then (bif Nat.blt key 542 then (bif Nat.blt key 541 then (bif Nat.beq key 540 then 65534 else 0) else (bif Nat.beq key 541 then 8190 else 0)) else (bif Nat.blt key 543 then (bif Nat.beq key 542 then 2046 else 0) else (bif Nat.blt key 546 then (bif Nat.beq key 543 then 14 else 0) else (bif Nat.beq key 546 then 2147483646 else 0)))) else (bif Nat.blt key 550 then (bif Nat.blt key 548 then (bif Nat.beq key 547 then 2097150 else 0) else (bif Nat.blt key 549 then (bif Nat.beq key 548 then 65534 else 0) else (bif Nat.beq key 549 then 8190 else 0))) else (bif Nat.blt key 551 then (bif Nat.beq key 550 then 2046 else 0) else (bif Nat.blt key 554 then (bif Nat.beq key 551 then 14 else 0) else (bif Nat.beq key 554 then 2147483646 else 0)))))) else (bif Nat.blt key 570 then (bif Nat.blt key 562 then (bif Nat.blt key 557 then (bif Nat.blt key 556 then (bif Nat.beq key 555 then 2097150 else 0) else (bif Nat.beq key 556 then 65534 else 0)) else (bif Nat.blt key 558 then (bif Nat.beq key 557 then 8190 else 0) else (bif Nat.blt key 559 then (bif Nat.beq key 558 then 2046 else 0) else (bif Nat.beq key 559 then 14 else 0)))) else (bif Nat.blt key 565 then (bif Nat.blt key 563 then (bif Nat.beq key 562 then 1073741822 else 0) else (bif Nat.blt key 564 then (bif Nat.beq key 563 then 2097150 else 0) else (bif Nat.beq key 564 then 65534 else 0))) else (bif Nat.blt key 566 then (bif Nat.beq key 565 then 8190 else 0) else (bif Nat.blt key 567 then (bif Nat.beq key 566 then 2046 else 0) else (bif Nat.beq key 567 then 14 else 0))))) else (bif Nat.blt key 575 then (bif Nat.blt key 572 then (bif Nat.blt key 571 then (bif Nat.beq key 570 then 268435454 else 0) else (bif Nat.beq key 571 then 524286 else 0)) else (bif Nat.blt key 573 then (bif Nat.beq key 572 then 16382 else 0) else (bif Nat.blt key 574 then (bif Nat.beq key 573 then 4094 else 0) else (bif Nat.beq key 574 then 1022 else 0)))) else (bif Nat.blt key 580 then (bif Nat.blt key 578 then (bif Nat.beq key 575 then 14 else 0) else (bif Nat.blt key 579 then (bif Nat.beq key 578 then 2147483646 else 0) else (bif Nat.beq key 579 then 2097150 else 0))) else (bif Nat.blt key 581 then (bif Nat.beq key 580 then 65534 else 0) else (bif Nat.blt key 582 then (bif Nat.beq key 581 then 8190 else 0) else (bif Nat.beq key 582 then 2046 else 0))))))) else (bif Nat.blt key 613 then (bif Nat.blt key 598 then (bif Nat.blt key 590 then (bif Nat.blt key 587 then (bif Nat.blt key 586 then (bif Nat.beq key 583 then 14 else 0) else (bif Nat.beq key 586 then 2147483646 else 0)) else (bif Nat.blt key 588 then (bif Nat.beq key 587 then 2097150 else 0) else (bif Nat.blt key 589 then (bif Nat.beq key 588 then 65534 else 0) else (bif Nat.beq key 589 then 8190 else 0)))) else (bif Nat.blt key 595 then (bif Nat.blt key 591 then (bif Nat.beq key 590 then 2046 else 0) else (bif Nat.blt key 594 then (bif Nat.beq key 591 then 14 else 0) else (bif Nat.beq key 594 then 2147483646 else 0))) else (bif Nat.blt key 596 then (bif Nat.beq key 595 then 2097150 else 0) else (bif Nat.blt key 597 then (bif Nat.beq key 596 then 65534 else 0) else (bif Nat.beq key 597 then 8190 else 0))))) else (bif Nat.blt key 605 then (bif Nat.blt key 602 then (bif Nat.blt key 599 then (bif Nat.beq key 598 then 2046 else 0) else (bif Nat.beq key 599 then 14 else 0)) else (bif Nat.blt key 603 then (bif Nat.beq key 602 then 1073741822 else 0) else (bif Nat.blt key 604 then (bif Nat.beq key 603 then 2097150 else 0) else (bif Nat.beq key 604 then 65534 else 0)))) else (bif Nat.blt key 610 then (bif Nat.blt key 606 then (bif Nat.beq key 605 then 8190 else 0) else (bif Nat.blt key 607 then (bif Nat.beq key 606 then 2046 else 0) else (bif Nat.beq key 607 then 14 else 0))) else (bif Nat.blt key 611 then (bif Nat.beq key 610 then 1073741822 else 0) else (bif Nat.blt key 612 then (bif Nat.beq key 611 then 2097150 else 0) else (bif Nat.beq key 612 then 65534 else 0)))))) else (bif Nat.blt key 628 then (bif Nat.blt key 620 then (bif Nat.blt key 615 then (bif Nat.blt key 614 then (bif Nat.beq key 613 then 8190 else 0) else (bif Nat.beq key 614 then 2046 else 0)) else (bif Nat.blt key 618 then (bif Nat.beq key 615 then 14 else 0) else (bif Nat.blt key 619 then (bif Nat.beq key 618 then 1073741822 else 0) else (bif Nat.beq key 619 then 2097150 else 0)))) else (bif Nat.blt key 623 then (bif Nat.blt key 621 then (bif Nat.beq key 620 then 65534 else 0) else (bif Nat.blt key 622 then (bif Nat.beq key 621 then 8190 else 0) else (bif Nat.beq key 622 then 2046 else 0))) else (bif Nat.blt key 626 then (bif Nat.beq key 623 then 14 else 0) else (bif Nat.blt key 627 then (bif Nat.beq key 626 then 1073741822 else 0) else (bif Nat.beq key 627 then 1048574 else 0))))) else (bif Nat.blt key 636 then (bif Nat.blt key 631 then (bif Nat.blt key 629 then (bif Nat.beq key 628 then 65534 else 0) else (bif Nat.blt key 630 then (bif Nat.beq key 629 then 8190 else 0) else (bif Nat.beq key 630 then 2046 else 0))) else (bif Nat.blt key 634 then (bif Nat.beq key 631 then 14 else 0) else (bif Nat.blt key 635 then (bif Nat.beq key 634 then 268435454 else 0) else (bif Nat.beq key 635 then 524286 else 0)))) else (bif Nat.blt key 639 then (bif Nat.blt key 637 then (bif Nat.beq key 636 then 16382 else 0) else (bif Nat.blt key 638 then (bif Nat.beq key 637 then 2046 else 0) else (bif Nat.beq key 638 then 254 else 0))) else (bif Nat.blt key 642 then (bif Nat.beq key 639 then 14 else 0) else (bif Nat.blt key 643 then (bif Nat.beq key 642 then 268435454 else 0) else (bif Nat.beq key 643 then 524286 else 0)))))))) else (bif Nat.blt key 702 then (bif Nat.blt key 674 then (bif Nat.blt key 659 then (bif Nat.blt key 651 then (bif Nat.blt key 646 then (bif Nat.blt key 645 then (bif Nat.beq key 644 then 16382 else 0) else (bif Nat.beq key 645 then 2046 else 0)) else (bif Nat.blt key 647 then (bif Nat.beq key 646 then 1022 else 0) else (bif Nat.blt key 650 then (bif Nat.beq key 647 then 6 else 0) else (bif Nat.beq key 650 then 268435454 else 0)))) else (bif Nat.blt key 654 then (bif Nat.blt key 652 then (bif Nat.beq key 651 then 524286 else 0) else (bif Nat.blt key 653 then (bif Nat.beq key 652 then 16382 else 0) else (bif Nat.beq key 653 then 2046 else 0))) else (bif Nat.blt key 655 then (bif Nat.beq key 654 then 510 else 0) else (bif Nat.blt key 658 then (bif Nat.beq key 655 then 6 else 0) else (bif Nat.beq key 658 then 268435454 else 0))))) else (bif Nat.blt key 666 then (bif Nat.blt key 661 then (bif Nat.blt key 660 then (bif Nat.beq key 659 then 524286 else 0) else (bif Nat.beq key 660 then 16382 else 0)) else (bif Nat.blt key 662 then (bif Nat.beq key 661 then 2046 else 0) else (bif Nat.blt key 663 then (bif Nat.beq key 662 then 1022 else 0) else (bif Nat.beq key 663 then 6 else 0)))) else (bif Nat.blt key 669 then (bif Nat.blt key 667 then (bif Nat.beq key 666 then 268435454 else 0) else (bif Nat.blt key 668 then (bif Nat.beq key 667 then 262142 else 0) else (bif Nat.beq key 668 then 16382 else 0))) else (bif Nat.blt key 670 then (bif Nat.beq key 669 then 2046 else 0) else (bif Nat.blt key 671 then (bif Nat.beq key 670 then 510 else 0) else (bif Nat.beq key 671 then 6 else 0)))))) else (bif Nat.blt key 687 then (bif Nat.blt key 679 then (bif Nat.blt key 676 then (bif Nat.blt key 675 then (bif Nat.beq key 674 then 268435454 else 0) else (bif Nat.beq key 675 then 524286 else 0)) else (bif Nat.blt key 677 then (bif Nat.beq key 676 then 16382 else 0) else (bif Nat.blt key 678 then (bif Nat.beq key 677 then 2046 else 0) else (bif Nat.beq key 678 then 1022 else 0)))) else (bif Nat.blt key 684 then (bif Nat.blt key 682 then (bif Nat.beq key 679 then 6 else 0) else (bif Nat.blt key 683 then (bif Nat.beq key 682 then 268435454 else 0) else (bif Nat.beq key 683 then 524286 else 0))) else (bif Nat.blt key 685 then (bif Nat.beq key 684 then 16382 else 0) else (bif Nat.blt key 686 then (bif Nat.beq key 685 then 2046 else 0) else (bif Nat.beq key 686 then 510 else 0))))) else (bif Nat.blt key 694 then (bif Nat.blt key 691 then (bif Nat.blt key 690 then (bif Nat.beq key 687 then 6 else 0) else (bif Nat.beq key 690 then 268435454 else 0)) else (bif Nat.blt key 692 then (bif Nat.beq key 691 then 524286 else 0) else (bif Nat.blt key 693 then (bif Nat.beq key 692 then 16382 else 0) else (bif Nat.beq key 693 then 2046 else 0)))) else (bif Nat.blt key 699 then (bif Nat.blt key 695 then (bif Nat.beq key 694 then 510 else 0) else (bif Nat.blt key 698 then (bif Nat.beq key 695 then 6 else 0) else (bif Nat.beq key 698 then 67108862 else 0))) else (bif Nat.blt key 700 then (bif Nat.beq key 699 then 131070 else 0) else (bif Nat.blt key 701 then (bif Nat.beq key 700 then 8190 else 0) else (bif Nat.beq key 701 then 1022 else 0))))))) else (bif Nat.blt key 732 then (bif Nat.blt key 717 then (bif Nat.blt key 709 then (bif Nat.blt key 706 then (bif Nat.blt key 703 then (bif Nat.beq key 702 then 254 else 0) else (bif Nat.beq key 703 then 6 else 0)) else (bif Nat.blt key 707 then (bif Nat.beq key 706 then 134217726 else 0) else (bif Nat.blt key 708 then (bif Nat.beq key 707 then 131070 else 0) else (bif Nat.beq key 708 then 4094 else 0)))) else (bif Nat.blt key 714 then (bif Nat.blt key 710 then (bif Nat.beq key 709 then 1022 else 0) else (bif Nat.blt key 711 then (bif Nat.beq key 710 then 254 else 0) else (bif Nat.beq key 711 then 6 else 0))) else (bif Nat.blt key 715 then (bif Nat.beq key 714 then 134217726 else 0) else (bif Nat.blt key 716 then (bif Nat.beq key 715 then 131070 else 0) else (bif Nat.beq key 716 then 4094 else 0))))) else (bif Nat.blt key 724 then (bif Nat.blt key 719 then (bif Nat.blt key 718 then (bif Nat.beq key 717 then 1022 else 0) else (bif Nat.beq key 718 then 254 else 0)) else (bif Nat.blt key 722 then (bif Nat.beq key 719 then 6 else 0) else (bif Nat.blt key 723 then (bif Nat.beq key 722 then 134217726 else 0) else (bif Nat.beq key 723 then 131070 else 0)))) else (bif Nat.blt key 727 then (bif Nat.blt key 725 then (bif Nat.beq key 724 then 4094 else 0) else (bif Nat.blt key 726 then (bif Nat.beq key 725 then 1022 else 0) else (bif Nat.beq key 726 then 254 else 0))) else (bif Nat.blt key 730 then (bif Nat.beq key 727 then 6 else 0) else (bif Nat.blt key 731 then (bif Nat.beq key 730 then 67108862 else 0) else (bif Nat.beq key 731 then 131070 else 0)))))) else (bif Nat.blt key 747 then (bif Nat.blt key 739 then (bif Nat.blt key 734 then (bif Nat.blt key 733 then (bif Nat.beq key 732 then 4094 else 0) else (bif Nat.beq key 733 then 510 else 0)) else (bif Nat.blt key 735 then (bif Nat.beq key 734 then 254 else 0) else (bif Nat.blt key 738 then (bif Nat.beq key 735 then 6 else 0) else (bif Nat.beq key 738 then 33554430 else 0)))) else (bif Nat.blt key 742 then (bif Nat.blt key 740 then (bif Nat.beq key 739 then 65534 else 0) else (bif Nat.blt key 741 then (bif Nat.beq key 740 then 2046 else 0) else (bif Nat.beq key 741 then 510 else 0))) else (bif Nat.blt key 743 then (bif Nat.beq key 742 then 126 else 0) else (bif Nat.blt key 746 then (bif Nat.beq key 743 then 6 else 0) else (bif Nat.beq key 746 then 33554430 else 0))))) else (bif Nat.blt key 755 then (bif Nat.blt key 750 then (bif Nat.blt key 748 then (bif Nat.beq key 747 then 65534 else 0) else (bif Nat.blt key 749 then (bif Nat.beq key 748 then 2046 else 0) else (bif Nat.beq key 749 then 510 else 0))) else (bif Nat.blt key 751 then (bif Nat.beq key 750 then 126 else 0) else (bif Nat.blt key 754 then (bif Nat.beq key 751 then 6 else 0) else (bif Nat.beq key 754 then 8388606 else 0)))) else (bif Nat.blt key 758 then (bif Nat.blt key 756 then (bif Nat.beq key 755 then 16382 else 0) else (bif Nat.blt key 757 then (bif Nat.beq key 756 then 1022 else 0) else (bif Nat.beq key 757 then 126 else 0))) else (bif Nat.blt key 759 then (bif Nat.beq key 758 then 62 else 0) else (bif Nat.blt key 778 then (bif Nat.beq key 759 then 6 else 0) else (bif Nat.beq key 778 then 17179869182 else 0))))))))) else (bif Nat.blt key 898 then (bif Nat.blt key 837 then (bif Nat.blt key 807 then (bif Nat.blt key 794 then (bif Nat.blt key 786 then (bif Nat.blt key 781 then (bif Nat.blt key 780 then (bif Nat.beq key 779 then 16777214 else 0) else (bif Nat.beq key 780 then 524286 else 0)) else (bif Nat.blt key 782 then (bif Nat.beq key 781 then 32766 else 0) else (bif Nat.blt key 783 then (bif Nat.beq key 782 then 8190 else 0) else (bif Nat.beq key 783 then 30 else 0)))) else (bif Nat.blt key 789 then (bif Nat.blt key 787 then (bif Nat.beq key 786 then 17179869182 else 0) else (bif Nat.blt key 788 then (bif Nat.beq key 787 then 16777214 else 0) else (bif Nat.beq key 788 then 524286 else 0))) else (bif Nat.blt key 790 then (bif Nat.beq key 789 then 32766 else 0) else (bif Nat.blt key 791 then (bif Nat.beq key 790 then 8190 else 0) else (bif Nat.beq key 791 then 14 else 0))))) else (bif Nat.blt key 799 then (bif Nat.blt key 796 then (bif Nat.blt key 795 then (bif Nat.beq key 794 then 8589934590 else 0) else (bif Nat.beq key 795 then 16777214 else 0)) else (bif Nat.blt key 797 then (bif Nat.beq key 796 then 262142 else 0) else (bif Nat.blt key 798 then (bif Nat.beq key 797 then 32766 else 0) else (bif Nat.beq key 798 then 8190 else 0)))) else (bif Nat.blt key 804 then (bif Nat.blt key 802 then (bif Nat.beq key 799 then 14 else 0) else (bif Nat.blt key 803 then (bif Nat.beq key 802 then 17179869182 else 0) else (bif Nat.beq key 803 then 16777214 else 0))) else (bif Nat.blt key 805 then (bif Nat.beq key 804 then 524286 else 0) else (bif Nat.blt key 806 then (bif Nat.beq key 805 then 32766 else 0) else (bif Nat.beq key 806 then 8190 else 0)))))) else (bif Nat.blt key 822 then (bif Nat.blt key 814 then (bif Nat.blt key 811 then (bif Nat.blt key 810 then (bif Nat.beq key 807 then 14 else 0) else (bif Nat.beq key 810 then 17179869182 else 0)) else (bif Nat.blt key 812 then (bif Nat.beq key 811 then 16777214 else 0) else (bif Nat.blt key 813 then (bif Nat.beq key 812 then 524286 else 0) else (bif Nat.beq key 813 then 32766 else 0)))) else (bif Nat.blt key 819 then (bif Nat.blt key 815 then (bif Nat.beq key 814 then 8190 else 0) else (bif Nat.blt key 818 then (bif Nat.beq key 815 then 14 else 0) else (bif Nat.beq key 818 then 17179869182 else 0))) else (bif Nat.blt key 820 then (bif Nat.beq key 819 then 16777214 else 0) else (bif Nat.blt key 821 then (bif Nat.beq key 820 then 524286 else 0) else (bif Nat.beq key 821 then 32766 else 0))))) else (bif Nat.blt key 829 then (bif Nat.blt key 826 then (bif Nat.blt key 823 then (bif Nat.beq key 822 then 8190 else 0) else (bif Nat.beq key 823 then 14 else 0)) else (bif Nat.blt key 827 then (bif Nat.beq key 826 then 2147483646 else 0) else (bif Nat.blt key 828 then (bif Nat.beq key 827 then 4194302 else 0) else (bif Nat.beq key 828 then 131070 else 0)))) else (bif Nat.blt key 834 then (bif Nat.blt key 830 then (bif Nat.beq key 829 then 16382 else 0) else (bif Nat.blt key 831 then (bif Nat.beq key 830 then 4094 else 0) else (bif Nat.beq key 831 then 14 else 0))) else (bif Nat.blt key 835 then (bif Nat.beq key 834 then 17179869182 else 0) else (bif Nat.blt key 836 then (bif Nat.beq key 835 then 16777214 else 0) else (bif Nat.beq key 836 then 524286 else 0))))))) else (bif Nat.blt key 867 then (bif Nat.blt key 852 then (bif Nat.blt key 844 then (bif Nat.blt key 839 then (bif Nat.blt key 838 then (bif Nat.beq key 837 then 32766 else 0) else (bif Nat.beq key 838 then 8190 else 0)) else (bif Nat.blt key 842 then (bif Nat.beq key 839 then 14 else 0) else (bif Nat.blt key 843 then (bif Nat.beq key 842 then 17179869182 else 0) else (bif Nat.beq key 843 then 16777214 else 0)))) else (bif Nat.blt key 847 then (bif Nat.blt key 845 then (bif Nat.beq key 844 then 524286 else 0) else (bif Nat.blt key 846 then (bif Nat.beq key 845 then 32766 else 0) else (bif Nat.beq key 846 then 8190 else 0))) else (bif Nat.blt key 850 then (bif Nat.beq key 847 then 14 else 0) else (bif Nat.blt key 851 then (bif Nat.beq key 850 then 17179869182 else 0) else (bif Nat.beq key 851 then 16777214 else 0))))) else (bif Nat.blt key 859 then (bif Nat.blt key 854 then (bif Nat.blt key 853 then (bif Nat.beq key 852 then 524286 else 0) else (bif Nat.beq key 853 then 32766 else 0)) else (bif Nat.blt key 855 then (bif Nat.beq key 854 then 8190 else 0) else (bif Nat.blt key 858 then (bif Nat.beq key 855 then 14 else 0) else (bif Nat.beq key 858 then 8589934590 else 0)))) else (bif Nat.blt key 862 then (bif Nat.blt key 860 then (bif Nat.beq key 859 then 16777214 else 0) else (bif Nat.blt key 861 then (bif Nat.beq key 860 then 262142 else 0) else (bif Nat.beq key 861 then 32766 else 0))) else (bif Nat.blt key 863 then (bif Nat.beq key 862 then 8190 else 0) else (bif Nat.blt key 866 then (bif Nat.beq key 863 then 14 else 0) else (bif Nat.beq key 866 then 17179869182 else 0)))))) else (bif Nat.blt key 882 then (bif Nat.blt key 874 then (bif Nat.blt key 869 then (bif Nat.blt key 868 then (bif Nat.beq key 867 then 16777214 else 0) else (bif Nat.beq key 868 then 524286 else 0)) else (bif Nat.blt key 870 then (bif Nat.beq key 869 then 32766 else 0) else (bif Nat.blt key 871 then (bif Nat.beq key 870 then 8190 else 0) else (bif Nat.beq key 871 then 14 else 0)))) else (bif Nat.blt key 877 then (bif Nat.blt key 875 then (bif Nat.beq key 874 then 17179869182 else 0) else (bif Nat.blt key 876 then (bif Nat.beq key 875 then 16777214 else 0) else (bif Nat.beq key 876 then 262142 else 0))) else (bif Nat.blt key 878 then (bif Nat.beq key 877 then 32766 else 0) else (bif Nat.blt key 879 then (bif Nat.beq key 878 then 8190 else 0) else (bif Nat.beq key 879 then 14 else 0))))) else (bif Nat.blt key 890 then (bif Nat.blt key 885 then (bif Nat.blt key 883 then (bif Nat.beq key 882 then 8589934590 else 0) else (bif Nat.blt key 884 then (bif Nat.beq key 883 then 8388606 else 0) else (bif Nat.beq key 884 then 262142 else 0))) else (bif Nat.blt key 886 then (bif Nat.beq key 885 then 32766 else 0) else (bif Nat.blt key 887 then (bif Nat.beq key 886 then 4094 else 0) else (bif Nat.beq key 887 then 14 else 0)))) else (bif Nat.blt key 893 then (bif Nat.blt key 891 then (bif Nat.beq key 890 then 1073741822 else 0) else (bif Nat.blt key 892 then (bif Nat.beq key 891 then 2097150 else 0) else (bif Nat.beq key 892 then 65534 else 0))) else (bif Nat.blt key 894 then (bif Nat.beq key 893 then 4094 else 0) else (bif Nat.blt key 895 then (bif Nat.beq key 894 then 1022 else 0) else (bif Nat.beq key 895 then 14 else 0)))))))) else (bif Nat.blt key 957 then (bif Nat.blt key 926 then (bif Nat.blt key 911 then (bif Nat.blt key 903 then (bif Nat.blt key 900 then (bif Nat.blt key 899 then (bif Nat.beq key 898 then 17179869182 else 0) else (bif Nat.beq key 899 then 16777214 else 0)) else (bif Nat.blt key 901 then (bif Nat.beq key 900 then 524286 else 0) else (bif Nat.blt key 902 then (bif Nat.beq key 901 then 32766 else 0) else (bif Nat.beq key 902 then 8190 else 0)))) else (bif Nat.blt key 908 then (bif Nat.blt key 906 then (bif Nat.beq key 903 then 6 else 0) else (bif Nat.blt key 907 then (bif Nat.beq key 906 then 17179869182 else 0) else (bif Nat.beq key 907 then 16777214 else 0))) else (bif Nat.blt key 909 then (bif Nat.beq key 908 then 524286 else 0) else (bif Nat.blt key 910 then (bif Nat.beq key 909 then 32766 else 0) else (bif Nat.beq key 910 then 8190 else 0))))) else (bif Nat.blt key 918 then (bif Nat.blt key 915 then (bif Nat.blt key 914 then (bif Nat.beq key 911 then 6 else 0) else (bif Nat.beq key 914 then 17179869182 else 0)) else (bif Nat.blt key 916 then (bif Nat.beq key 915 then 16777214 else 0) else (bif Nat.blt key 917 then (bif Nat.beq key 916 then 524286 else 0) else (bif Nat.beq key 917 then 32766 else 0)))) else (bif Nat.blt key 923 then (bif Nat.blt key 919 then (bif Nat.beq key 918 then 8190 else 0) else (bif Nat.blt key 922 then (bif Nat.beq key 919 then 6 else 0) else (bif Nat.beq key 922 then 8589934590 else 0))) else (bif Nat.blt key 924 then (bif Nat.beq key 923 then 16777214 else 0) else (bif Nat.blt key 925 then (bif Nat.beq key 924 then 262142 else 0) else (bif Nat.beq key 925 then 32766 else 0)))))) else (bif Nat.blt key 941 then (bif Nat.blt key 933 then (bif Nat.blt key 930 then (bif Nat.blt key 927 then (bif Nat.beq key 926 then 8190 else 0) else (bif Nat.beq key 927 then 6 else 0)) else (bif Nat.blt key 931 then (bif Nat.beq key 930 then 17179869182 else 0) else (bif Nat.blt key 932 then (bif Nat.beq key 931 then 16777214 else 0) else (bif Nat.beq key 932 then 524286 else 0)))) else (bif Nat.blt key 938 then (bif Nat.blt key 934 then (bif Nat.beq key 933 then 32766 else 0) else (bif Nat.blt key 935 then (bif Nat.beq key 934 then 8190 else 0) else (bif Nat.beq key 935 then 6 else 0))) else (bif Nat.blt key 939 then (bif Nat.beq key 938 then 17179869182 else 0) else (bif Nat.blt key 940 then (bif Nat.beq key 939 then 16777214 else 0) else (bif Nat.beq key 940 then 262142 else 0))))) else (bif Nat.blt key 949 then (bif Nat.blt key 946 then (bif Nat.blt key 942 then (bif Nat.beq key 941 then 32766 else 0) else (bif Nat.blt key 943 then (bif Nat.beq key 942 then 8190 else 0) else (bif Nat.beq key 943 then 6 else 0))) else (bif Nat.blt key 947 then (bif Nat.beq key 946 then 17179869182 else 0) else (bif Nat.blt key 948 then (bif Nat.beq key 947 then 16777214 else 0) else (bif Nat.beq key 948 then 262142 else 0)))) else (bif Nat.blt key 954 then (bif Nat.blt key 950 then (bif Nat.beq key 949 then 32766 else 0) else (bif Nat.blt key 951 then (bif Nat.beq key 950 then 8190 else 0) else (bif Nat.beq key 951 then 6 else 0))) else (bif Nat.blt key 955 then (bif Nat.beq key 954 then 2147483646 else 0) else (bif Nat.blt key 956 then (bif Nat.beq key 955 then 4194302 else 0) else (bif Nat.beq key 956 then 131070 else 0))))))) else (bif Nat.blt key 987 then (bif Nat.blt key 972 then (bif Nat.blt key 964 then (bif Nat.blt key 959 then (bif Nat.blt key 958 then (bif Nat.beq key 957 then 16382 else 0) else (bif Nat.beq key 958 then 2046 else 0)) else (bif Nat.blt key 962 then (bif Nat.beq key 959 then 6 else 0) else (bif Nat.blt key 963 then (bif Nat.beq key 962 then 8589934590 else 0) else (bif Nat.beq key 963 then 16777214 else 0)))) else (bif Nat.blt key 967 then (bif Nat.blt key 965 then (bif Nat.beq key 964 then 262142 else 0) else (bif Nat.blt key 966 then (bif Nat.beq key 965 then 32766 else 0) else (bif Nat.beq key 966 then 8190 else 0))) else (bif Nat.blt key 970 then (bif Nat.beq key 967 then 6 else 0) else (bif Nat.blt key 971 then (bif Nat.beq key 970 then 8589934590 else 0) else (bif Nat.beq key 971 then 8388606 else 0))))) else (bif Nat.blt key 979 then (bif Nat.blt key 974 then (bif Nat.blt key 973 then (bif Nat.beq key 972 then 262142 else 0) else (bif Nat.beq key 973 then 32766 else 0)) else (bif Nat.blt key 975 then (bif Nat.beq key 974 then 4094 else 0) else (bif Nat.blt key 978 then (bif Nat.beq key 975 then 6 else 0) else (bif Nat.beq key 978 then 8589934590 else 0)))) else (bif Nat.blt key 982 then (bif Nat.blt key 980 then (bif Nat.beq key 979 then 16777214 else 0) else (bif Nat.blt key 981 then (bif Nat.beq key 980 then 262142 else 0) else (bif Nat.beq key 981 then 32766 else 0))) else (bif Nat.blt key 983 then (bif Nat.beq key 982 then 8190 else 0) else (bif Nat.blt key 986 then (bif Nat.beq key 983 then 6 else 0) else (bif Nat.beq key 986 then 8589934590 else 0)))))) else (bif Nat.blt key 1002 then (bif Nat.blt key 994 then (bif Nat.blt key 989 then (bif Nat.blt key 988 then (bif Nat.beq key 987 then 8388606 else 0) else (bif Nat.beq key 988 then 262142 else 0)) else (bif Nat.blt key 990 then (bif Nat.beq key 989 then 32766 else 0) else (bif Nat.blt key 991 then (bif Nat.beq key 990 then 4094 else 0) else (bif Nat.beq key 991 then 6 else 0)))) else (bif Nat.blt key 997 then (bif Nat.blt key 995 then (bif Nat.beq key 994 then 4294967294 else 0) else (bif Nat.blt key 996 then (bif Nat.beq key 995 then 8388606 else 0) else (bif Nat.beq key 996 then 262142 else 0))) else (bif Nat.blt key 998 then (bif Nat.beq key 997 then 16382 else 0) else (bif Nat.blt key 999 then (bif Nat.beq key 998 then 4094 else 0) else (bif Nat.beq key 999 then 6 else 0))))) else (bif Nat.blt key 1010 then (bif Nat.blt key 1005 then (bif Nat.blt key 1003 then (bif Nat.beq key 1002 then 4294967294 else 0) else (bif Nat.blt key 1004 then (bif Nat.beq key 1003 then 8388606 else 0) else (bif Nat.beq key 1004 then 131070 else 0))) else (bif Nat.blt key 1006 then (bif Nat.beq key 1005 then 16382 else 0) else (bif Nat.blt key 1007 then (bif Nat.beq key 1006 then 4094 else 0) else (bif Nat.beq key 1007 then 6 else 0)))) else (bif Nat.blt key 1013 then (bif Nat.blt key 1011 then (bif Nat.beq key 1010 then 536870910 else 0) else (bif Nat.blt key 1012 then (bif Nat.beq key 1011 then 1048574 else 0) else (bif Nat.beq key 1012 then 32766 else 0))) else (bif Nat.blt key 1014 then (bif Nat.beq key 1013 then 4094 else 0) else (bif Nat.blt key 1015 then (bif Nat.beq key 1014 then 1022 else 0) else (bif Nat.beq key 1015 then 6 else 0)))))))))))
-
-/-- `checkOneAS` that runs exactly one simulation when the hint is right: the cheap `hpE`
-disjunct where `hintE29` says it succeeds, otherwise `checkOneASFast` (`hpNL` first). On a
-wrong hint it falls back to the unchanged `checkOneAS`, so soundness never depends on the table. -/
-def checkOneASH (smask pm a s : ℕ) : Bool :=
-  let hp := helperPairStages (31 ^^^ smask) pm
-  bif Nat.testBit (hintE29 (Nat.add (Nat.mul (Nat.add (Nat.mul pm 32) smask) 8) a)) s then
-    (Nat.ble 2 hp.length && earlyHalfFastOkF2 hp a s (boxE smask pm)) || checkOneASF2 smask pm a s
-  else checkOneASFast smask pm a s
-
-theorem checkOneAS_of_hint {smask pm a s : ℕ} (h : checkOneASH smask pm a s = true) :
-    checkOneAS smask pm a s = true := by
-  unfold checkOneASH at h
-  simp only [earlyHalfFastOkF2_eq, checkOneASF2_eq] at h
-  cases hb : Nat.testBit (hintE29 (Nat.add (Nat.mul (Nat.add (Nat.mul pm 32) smask) 8) a)) s
-  · rw [hb] at h; exact checkOneAS_of_fast h
-  · rw [hb] at h
-    simp only [Bool.cond_true, Bool.or_eq_true] at h
-    rcases h with he | hc
-    · rcases hbL : boxNLo smask pm with ⟨effL, eL, vL⟩
-      rcases hbH : boxNHi smask pm with ⟨effH, eH, vH⟩
-      unfold checkOneAS
-      simp only [hbL, hbH, Bool.or_eq_true]
-      exact Or.inl (Or.inl (Or.inl he))
-    · exact hc
-
 private def checkRangeS (smask pm a : ℕ) : ℕ → Bool
   | 0 => true
-  | s + 1 => checkOneASH smask pm a (s + 1) && checkRangeS smask pm a s
+  | s + 1 => checkOneAS smask pm a (s + 1) && checkRangeS smask pm a s
 
 private def checkOneBox (smask pm : ℕ) : Bool :=
   if smask == 31 && pm != 0 then true
@@ -461,7 +255,7 @@ private theorem checkOneAS_of_boxes {smask pm a s : ℕ}
       intro h t ht1 htk
       simp only [checkRangeS, Bool.and_eq_true] at h
       by_cases heq : t = k + 1
-      · subst heq; exact checkOneAS_of_hint h.1
+      · subst heq; exact h.1
       · exact ih h.2 t ht1 (by omega)
   exact go (smaxMask smask a) hrng s hs1 hs
 
@@ -672,7 +466,7 @@ private inductive HelperKind {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word 
       (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7)
       (sd1 : 1 ≤ seedDegree G) (sd56 : seedDegree G ≤ 56)
       (sdLt : seedDegree G < forbidCutoff k (jetDegree G))
-      (wtConst : jetDegree G * 128491 - 1 ≤
+      (wtConst : jetDegree G * 128471 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
 
 private def HelperKind.ex {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {word : K1.I → L} {k : Fin 5} :
@@ -686,12 +480,12 @@ private def HelperKind.isNonaff {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {wo
   | .nonaff .. => True
   | _ => False
 
-private def classifyHelper {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580) {D : PoleData h}
+private def classifyHelper {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5) : HelperKind Crt word k :=
   if hex : ∃ G : Jet, Common (evaluated Crt word (helperBank k).shape (helperCutoff k h)) G then
     let G := Classical.choose hex
     let com := Classical.choose_spec hex
-    have hiAll : h ≤ 33911 := hi.trans (by decide)
+    have hiAll : h ≤ 33929 := hi.trans (by decide)
     have hcaps := helper_common_caps k Crt word lo hiAll com.1 com.2.2.1 com.2.1 com.2.2.2
     have hprime : Prime G := Prefix6969MiddleTransfer.prime_of_irred com.1
     if hjd1 : jetDegree G = 1 then
@@ -700,12 +494,12 @@ private def classifyHelper {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580) {D : Po
       have h1 : 1 ≤ jetDegree G := hcaps.2.1
       let phys : HelperPhysicalModel.Model Crt G :=
         Classical.choice (HelperPhysicalModel.exists_model Crt com.1 com.2.1)
-      have hwt : jetDegree G * 128491 - 1 ≤
+      have hwt : jetDegree G * 128471 - 1 ≤
           RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
         have h1' := HelperWeightCap.weight_lower phys com.1.ne_zero (131071 - h) (by omega)
         rw [hcaps.1] at h1'
-        have h2 : 128491 * jetDegree G ≤ (131071 - h) * jetDegree G := Nat.mul_le_mul_right _ (by omega)
-        have h3 : jetDegree G * 128491 = 128491 * jetDegree G := Nat.mul_comm _ _
+        have h2 : 128471 * jetDegree G ≤ (131071 - h) * jetDegree G := Nat.mul_le_mul_right _ (by omega)
+        have h3 : jetDegree G * 128471 = 128471 * jetDegree G := Nat.mul_comm _ _
         omega
       .nonaff G phys com hprime hcaps.1 (by omega) hcaps.2.2.1 hcaps.2.2.2.1 hcaps.2.2.2.2
         (seed_lt_forbidCutoff k lo hi Crt word phys com.1 hcaps.1 com.2.2.1 (by omega) hcaps.2.2.1 com.2.2.2) hwt
@@ -727,13 +521,13 @@ private theorem isRelPrime_of_not_associated {G₁ G₂ : Jet}
     · exact p1.not_isUnit h1u
     · exact hna ⟨hq2u.unit, hq2.symm⟩
 
-private theorem avoids_helper_of_not_associated {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
+private theorem avoids_helper_of_not_associated {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5)
     (hk : HelperKind Crt word k) {G : Jet} (primeG : Prime G) (slG : G.natDegree = 1)
     (usG : UsesSeed G) (hna : ¬ Associated G hk.ex) :
     ∃ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), ¬ G ∣ Q := by
   by_contra hall; push Not at hall
-  have hiAll : h ≤ 33911 := hi.trans (by decide)
+  have hiAll : h ≤ 33929 := hi.trans (by decide)
   cases hk with
   | unit hno => exact hno G ⟨primeG.irreducible, by omega, usG, hall⟩
   | aff H com primeH _ _ _ =>
@@ -756,22 +550,22 @@ private theorem exists_atMostOne_fail {α : Type*} (P : α → Prop)
       exact hne ((List.Nodup.getElem_inj_iff hnd).mp heq)
     exact (hpair _ _ hne_val).resolve_right hi0
 
-private theorem avoids_solo {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
+private theorem avoids_solo {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (irr : Irreducible G) (sl : G.natDegree = 1) (us : UsesSeed G)
     (ha2 : 2 ≤ jetDegree G) (hs1 : 1 ≤ seedDegree G)
-    (hwt : jetDegree G * 128491 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
+    (hwt : jetDegree G * 128471 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (hquad : jetDegree G = 2 → lowThresh ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (h2s : jetDegree G = 2 → 30 ≤ seedDegree G) :
     ∀ st ∈ soloStages (jetDegree G) (seedDegree G),
-      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179662 h st.2 - 1), ¬ G ∣ Q := by
+      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179643 h st.2 - 1), ¬ G ∣ Q := by
   intro st hst
   set a := jetDegree G; set s := seedDegree G
   unfold soloStages at hst
   by_cases ha2e : a = 2
   · simp only [ha2e, beq_self_eq_true, ↓reduceIte] at hst
-    have hw2 : 299148 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := hquad ha2e
+    have hw2 : 299103 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := hquad ha2e
     by_cases hs31 : 31 ≤ s
     · simp only [hs31, ↓reduceIte] at hst
       simp only [stages_a2_31, List.mem_cons, List.not_mem_nil, or_false] at hst
@@ -797,7 +591,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
     by_cases ha3e : a = 3
     · simp only [ha3e, beq_self_eq_true, ↓reduceIte] at hst
       have ha : 3 ≤ a := by omega
-      have hw3 : 385472 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
+      have hw3 : 385412 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
       by_cases hs26 : 26 ≤ s
       · simp only [hs26, ↓reduceIte] at hst
         simp only [stages_a3_26, List.mem_cons, List.not_mem_nil, or_false] at hst
@@ -954,7 +748,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
       by_cases ha4e : a = 4
       · simp only [ha4e, beq_self_eq_true, ↓reduceIte] at hst
         have ha : 4 ≤ a := by omega
-        have hw4 : 513963 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
+        have hw4 : 513883 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
         by_cases hs12 : 12 ≤ s
         · simp only [hs12, ↓reduceIte] at hst
           simp only [stages_a4_12, List.mem_cons, List.not_mem_nil, or_false] at hst
@@ -977,7 +771,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
       · have ha4b : (a == 4) = false := beq_false_of_ne ha4e
         simp only [ha4b, Bool.false_eq_true, ↓reduceIte] at hst
         have ha : 5 ≤ a := by omega
-        have hw5 : 642454 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
+        have hw5 : 642354 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
         simp only [stages_a5_1, List.mem_cons, List.not_mem_nil, or_false] at hst
         rcases hst with rfl | rfl | rfl | rfl | rfl | rfl
         · exact avoids_a5_1_s0 lo hi Crt word phys irr sl us ha hw5 hs1
@@ -989,14 +783,14 @@ private theorem avoids_solo {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
 
 private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
     (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2429 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2580)
+    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (sl : G.natDegree = 1) (us : UsesSeed G)
     (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7)
     (sd1 : 1 ≤ seedDegree G) (sd56 : seedDegree G ≤ 56)
-    (wtConst : jetDegree G * 128491 - 1 ≤
+    (wtConst : jetDegree G * 128471 - 1 ≤
       RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     (smask pm : ℕ) (hsm1 : 1 ≤ smask) (hsm31 : smask ≤ 31) (hpm : pm ≤ 3)
     (h31 : smask = 31 → pm = 0)
@@ -1014,7 +808,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
   dsimp only at hchk
   have hrows_hp : ∀ st ∈ helperPairStages (31 ^^^ smask) pm,
       ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
+        (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
     intro st hst
     unfold helperPairStages at hst
     simp only [List.mem_append] at hst
@@ -1023,7 +817,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
           (fun k => ((31 ^^^ smask) &&& (1 <<< k.val)) != 0)).map
           (fun k => (helperBank k, helperReserve k)),
           ∃ Q ∈ evaluated Crt (word M) st'.1.shape
-            (HelperSource.cutoffCount st'.1.shape 179662 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
+            (HelperSource.cutoffCount st'.1.shape 179643 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
         intro st' hst'
         obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hst'
         exact havH k (List.mem_filter.mp hk).2
@@ -1052,7 +846,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
   have ofEarly : ∀ (stages : List (P1_7.Bank × ℕ)),
       earlyHalfFastOk stages a s (boxE smask pm) = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hok hr
     obtain ⟨hspOk, hle⟩ := earlyHalfFastOk_spec stages a s (boxE smask pm) hok
@@ -1061,7 +855,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
       0 < (boxNLo smask pm).1 →
       normalHalfFastOk stages a s baseOC baseSC (boxNLo smask pm).1 (boxNLo smask pm).2.1 (boxNLo smask pm).2.2 = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hpos hok hr
     obtain ⟨hspOk, heff, he, hv⟩ := normalHalfFastOk_spec stages a s baseOC baseSC _ _ _ hok
@@ -1071,7 +865,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
       0 < (boxNHi smask pm).1 →
       normalHalfFastOk stages a s baseOC baseSC (boxNHi smask pm).1 (boxNHi smask pm).2.1 (boxNHi smask pm).2.2 = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hpos hok hr
     obtain ⟨hspOk, heff, he, hv⟩ := normalHalfFastOk_spec stages a s baseOC baseSC _ _ _ hok
@@ -1112,7 +906,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
           have hseq : soloStages (jetDegree G) (seedDegree G) = soloStages 2 s :=
             congrArg (fun x => soloStages x s) ha2
           have hrows2 : ∀ st ∈ soloStages 2 s, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-              (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q :=
+              (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q :=
             fun st hst => hrows st (hseq.symm ▸ hst)
           rcases hq with (⟨_, hokE⟩ | ⟨⟨hposL, _⟩, hokL⟩) | ⟨⟨hposH, _⟩, hokH⟩
           · exact ofEarly (soloStages 2 s) (by rw [ha2]; exact hokE) hrows2
@@ -1144,7 +938,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
       · exact ofNormL _ hposL hokL hrows
       · exact ofNormH _ hposH hokH hrows
 
-/-! ### 4. Main Unconditional Count Theorem on `[2429, 2580]` -/
+/-! ### 4. Main Unconditional Count Theorem on `[2449, 2600]` -/
 
 private theorem mkRGS5 (na : Fin 5 → Prop) (eqv : Fin 5 → Fin 5 → Prop)
     (hrefl : ∀ i, eqv i i) (hsym : ∀ i j, eqv i j → eqv j i)
@@ -1367,12 +1161,12 @@ private theorem rgs_has_class (r : Fin 5 → Fin 6) (hr : isRGS (r 0) (r 1) (r 2
   · exact ⟨3, h⟩
   · exact ⟨4, h⟩
 
-/-- **UNCONDITIONAL `[2429, 2580]` COUNT THEOREM (`Band2429.NearModel.count`)**:
-Closes all 152 heights `2429 ≤ M.overhead ≤ 2580` (`A = 179,662`, `H = 33,911`) with
+/-- **UNCONDITIONAL `[2449, 2600]` COUNT THEOREM (`Band2429.NearModel.count`)**:
+Closes all 152 heights `2449 ≤ M.overhead ≤ 2600` (`A = 179,643`, `H = 33,929`) with
 `Γ.card ≤ 274,798,000,000,000,000`! -/
 theorem count {u del} {M : Model u del} {Γ : Finset K}
     (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2429 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2580)
+    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)) :

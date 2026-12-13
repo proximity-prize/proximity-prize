@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Rescue739Pure00
 import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.Algebra.GCDMonoid.FinsetLemmas
 import Mathlib.Analysis.CStarAlgebra.CStarMatrix
@@ -214,11 +215,11 @@ def TrueWeightLE {n : ℕ} (P : Row n) (D : ℕ) : Prop :=
     m.sum (fun i a => (133671 - i.val) * a) ≤ D
 def indexDegree {n : ℕ} (P : Row n) : ℕ :=
   P.support.sup (fun m => m.sum (fun i a => i.val * a))
-structure Shape where
-  b : ℕ
-  j : ℕ
-  t : ℕ
-  deriving DecidableEq
+
+
+
+
+
 def shape (P : Row 4) : Shape := ⟨P.totalDegree, indexDegree P, P.degreeOf 3⟩
 def InBox (x y : Shape) : Prop := x.b ≤ y.b ∧ x.j ≤ y.j ∧ x.t ≤ y.t
 def Fits {n : ℕ} (a : Fin n → Shape) : Prop :=
@@ -288,7 +289,7 @@ def difference (h : Shape → ℤ) (a x : Shape) := h (x.plus a) - h x
 def mixed32 (p q r s : Shape) : ℕ :=
   (difference (difference (difference (difference volume32 p) q) r) s ⟨0,0,0⟩).toNat
 def ceilDiv (a b : ℕ) := (a + b - 1) / b
-abbrev taylorLength : ℕ := 133672
+
 def chart (L : ℕ) (p : Shape) : Shape :=
   let i := 2*L*(p.j - 3) + L + 3
   ⟨max (1 + 2*L*(p.b - 1)) i, i, min (2*L*(p.t - 1) + L + 1) (i / 3)⟩

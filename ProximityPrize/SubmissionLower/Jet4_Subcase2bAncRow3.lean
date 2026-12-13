@@ -252,8 +252,8 @@ private theorem row2_card_le_row2ElimCost {B J : ℕ} (hB2 : 2 ≤ B) (hBp : B <
     by_cases hJ0 : J = 0
     · subst hJ0; rfl
     · rw [max_eq_left (by omega : 1 ≤ J)]; rfl
-  have hgap : incidenceGap6977 = 46221 := by decide
-  have herr : errors6977 = 82482 := by decide
+  have hgap : incidenceGap6977 = 46228 := by decide
+  have herr : errors6977 = 82501 := by decide
   rw [hgap, herr, hmb] at h1
   unfold row2ElimCost cdivNat; dsimp only
   rw [max_eq_right hB2]

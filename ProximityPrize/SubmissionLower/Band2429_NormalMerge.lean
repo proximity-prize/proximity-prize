@@ -134,7 +134,7 @@ def union {u del} {M : Model u del} {Γ : Finset K} {F : Family M Γ}
 end NormalPiece
 
 /-- Build a `NormalPiece` for `T(G)` directly from `MiddleInvoice.normal_event` on ANY `RPlan`
-and ANY `a ≥ 2, s ≥ 1` (`Band.middle`, `M.overhead ≤ 2580`)! -/
+and ANY `a ≥ 2, s ≥ 1` (`Band.middle`, `M.overhead ≤ 2600`)! -/
 theorem normal_piece_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (plan : RPlan) (a s fee eStop vStop : ℕ) (τ scale : ℚ)
@@ -150,13 +150,13 @@ theorem normal_piece_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Fami
         plan plan.count plan.normalShape a s τ scale k)
     (heStop : plan.history (plan.count - 1) 0 < (eStop + 1 : ℚ))
     (hvStop : plan.history (plan.count - 1) 1 < (vStop + 1 : ℚ))
-    (hi : M.overhead.toNat ≤ 2580)
+    (hi : M.overhead.toNat ≤ 2600)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
     (hjd : jetDegree G ≤ a) (hsd : seedDegree G ≤ s)
     (wide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179662 M.overhead.toNat (plan.reserve i))
+      HelperSource.WidthGuard (plan.bank i) 179643 M.overhead.toNat (plan.reserve i))
     (rows : ∀ i : Fin plan.count,
       ∃ Q ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff M.overhead.toNat i), ¬ G ∣ Q) :
     Nonempty (NormalPiece F Crt
@@ -172,7 +172,7 @@ theorem normal_piece_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Fami
     graphShape_caps slope hjd hsd
   have planCaps : RowCaps G plan.primeShape := hshape.symm ▸ geomCaps
   obtain ⟨R⟩ := run_of_rows FT Crt plan noPole hsubRes prime.irreducible planCaps wide rows
-  have hiNear : M.overhead.toNat ≤ 2733 := hi.trans (by decide)
+  have hiNear : M.overhead.toNat ≤ 2753 := hi.trans (by decide)
   obtain ⟨event⟩ := Research6970.Height2313.Lower6960.Prefix6969Rescue.MiddleInvoice.normal_event
     R ha hs prime slope geomCaps hchar hiNear hroots ht0 ht1 hrank (fun _ => 0)
     noPole hsubRes hfee hcredit
@@ -221,7 +221,7 @@ with ANY `NormalPiece` covering the helper zero-locus `Γ \ R.marks` directly in
 `Prefix6969Early.Packet`! -/
 theorem packet_of_profile_and_piece {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2580)
+    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2600)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {feeP eP vP : ℕ}

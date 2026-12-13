@@ -366,7 +366,7 @@ theorem bjhMixFast_eq (c0 c1 c2 c3 c4 : BJHCap) :
 def cdivNat (a d : ℕ) : ℕ := (a + d - 1) / d
 
 def bvpTerm (c0 c1 c2 c3 c4 : BJHCap) (w : ℕ) : ℕ :=
-  cdivNat (82482 * bjhMixFast c0 c1 c2 c3 c4 + 46221 * bjhMixFast c0 c1 c2 c3 (4, 4, 1)) (13824 * w * 46221)
+  cdivNat (82501 * bjhMixFast c0 c1 c2 c3 c4 + 46228 * bjhMixFast c0 c1 c2 c3 (4, 4, 1)) (13824 * w * 46228)
 
 def enxTerm (c0 c1 c2 c3 c4 : BJHCap) (w : ℕ) : ℕ :=
   cdivNat (bjhMixFast c0 c1 c2 c3 c4) (13824 * w)
@@ -512,8 +512,8 @@ def case2aRegCost (b j h : ℕ) : ℕ :=
   let cPR : BJHCap := (4024, 1679, 0)
   let c8K : BJHCap := (10667, 4667, 0)
   let c4 := c4ValCut5 bf jf h
-  let setB := cdivNat (82482 * bjhMixFast c0 cPR c8K c8K c4 + 46221 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
-    (13824 * 43 * 48 * 48 * 46221)
+  let setB := cdivNat (82501 * bjhMixFast c0 cPR c8K c8K c4 + 46228 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
+    (13824 * 43 * 48 * 48 * 46228)
   let setA1 := cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 42)
   let setA2 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 47)
   let setA3 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 48 * 47)
@@ -1424,8 +1424,8 @@ def case2aRegCost60 (b j h : ℕ) : ℕ :=
   let cPR : BJHCap := (4024, 1679, 0)
   let c8K : BJHCap := (10667, 4667, 0)
   let c4 := c4ValCut5 bf jf h
-  let setB := cdivNat (82482 * bjhMixFast c0 cPR c8K c8K c4 + 46221 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
-    (13824 * 43 * 61 * 61 * 46221)
+  let setB := cdivNat (82501 * bjhMixFast c0 cPR c8K c8K c4 + 46228 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
+    (13824 * 43 * 61 * 61 * 46228)
   let setA1 := cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 42)
   let setA2 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 60)
   let setA3 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 61 * 60)

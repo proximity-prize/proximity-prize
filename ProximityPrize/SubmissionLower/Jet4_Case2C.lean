@@ -46,6 +46,7 @@ theorem section_capacity_78 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     (hsection : ∀ i : I, (∃ γ ∈ Γ, (s γ).eval (node i) ≠ w i) →
       (Γ.filter fun γ => (s γ).eval (node i) = w i).card ≤ d) :
     46194 * Γ.card ≤ 82492 * d + 46194 := by
+  apply Koala6978.Jet4.incidence79_to_78
   classical
   by_cases hm : Γ.card ≤ 1
   · omega
@@ -55,27 +56,27 @@ theorem section_capacity_78 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
   have common_le (γ : K) (hγ : γ ∈ Γ) : common ⊆ hits γ := by
     intro i hi
     exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hi).2 γ hγ⟩
-  have hit_count (γ : K) (hγ : γ ∈ Γ) : 179652 ≤ (hits γ).card := by
+  have hit_count (γ : K) (hγ : γ ∈ Γ) : 179643 ≤ (hits γ).card := by
     obtain ⟨T, hT, ht⟩ := h.hits γ hγ
     exact hT.trans (card_le_card fun i hi => mem_filter.mpr ⟨mem_univ _, ht i hi⟩)
   have pair_count (a : K) (ha : a ∈ Γ) (b : K) (hb : b ∈ Γ) (hab : a ≠ b) :
-      (hits a ∩ hits b).card ≤ 133458 := by
+      (hits a ∩ hits b).card ≤ 133415 := by
     let P := s a - s b
     have hp : P ≠ 0 := sub_ne_zero.mpr fun eq => hab (h.distinct ha hb eq)
     refine (FrobeniusLocator.Strata.root_nodes_card_le node IRSProfile.domain.injective
-      P hp _ ?_).trans ((natDegree_sub_le _ _).trans (max_le (h.degree a ha) (h.degree b hb)))
+      P hp _ ?_).trans ((natDegree_sub_le _ _).trans (max_le (h.degree79 a ha) (h.degree79 b hb)))
     intro i hi
     rw [eval_sub, (mem_filter.mp (mem_inter.mp hi).1).2, (mem_filter.mp (mem_inter.mp hi).2).2,
       sub_self]
   obtain ⟨a, ha, b, hb, hab⟩ := one_lt_card.mp (by omega : 1 < Γ.card)
-  have hcommon : common.card ≤ 133458 :=
+  have hcommon : common.card ≤ 133415 :=
     (card_le_card (subset_inter (common_le a ha) (common_le b hb))).trans
       (pair_count a ha b hb hab)
-  let x := 179652 - common.card
-  let t := 133458 - common.card
-  have ht : t = x - 46194 := by dsimp [t, x]; omega
-  have hx : 46194 ≤ x := by dsimp [x]; omega
-  have hnodes : nodes.card = x + 82492 := by
+  let x := 179643 - common.card
+  let t := 133415 - common.card
+  have ht : t = x - 46228 := by dsimp [t, x]; omega
+  have hx : 46228 ≤ x := by dsimp [x]; omega
+  have hnodes : nodes.card = x + 82501 := by
     rw [card_sdiff_of_subset (subset_univ common), card_univ, IRSProfile.card_index]
     dsimp [x]
     omega
@@ -121,7 +122,7 @@ theorem section_capacity_78 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     (fun γ hγ => ⟨into_nodes γ hγ, (hT γ hγ).2⟩) overlap occ_le
   rw [hnodes, ht] at sec
   rw [hnodes] at first
-  exact incidence_arithmetic 82492 _ _ 46194 _ (by omega) (by decide) hx (by decide) sec first
+  exact incidence_arithmetic 82501 _ _ 46228 _ (by omega) (by decide) hx (by decide) sec first
 
 theorem curve_capacity_78 {w Γ s d} (h : Messages6978 w Γ s) (hc : CurveSections Γ s d) :
     46194 * Γ.card ≤ 82492 * d + 46194 :=
