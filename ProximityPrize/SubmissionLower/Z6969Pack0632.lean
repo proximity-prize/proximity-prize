@@ -428,7 +428,7 @@ def data : NearCase 5 26 40 642419 :=
    Lower6960.Prefix6969RescueData.RepricedHelperCases1.plan, Lower6960.Prefix6969RescueData.RepricedHelperCases1.price, Lower6960.Prefix6969RescueData.RepricedHelperCases1.sources, Lower6960.Prefix6969RescueData.RepricedHelperCases1.priced,
    rfl,rfl,rfl,rfl,terminalExit,exit_checked⟩
 
-theorem fee_exact : data.fee = 233206686769834436 := by
+theorem fee_exact : data.fee = 233213843165666681 := by
   rw [NearCase.fee.eq_1 data, Lower6960.Prefix6969Early.extra_eq data.exit Lower6960.Prefix6969Main.Band.near data.rp (by decide)]
   decide +kernel
 
@@ -590,7 +590,7 @@ open Research6966
 open scoped Classical
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 12000
-abbrev agreement : ℕ:=179662
+abbrev agreement : ℕ:=179652
 def grade (b:Fin 8):ℕ:=![22,23,25,28,33,41,50,64] b
 def content (b:Fin 8):ℕ:=![9,9,9,9,9,9,10,12] b
 def maxGraph (b:Fin 8):ℕ:=![6,6,5,4,4,3,3,2] b
@@ -719,8 +719,8 @@ abbrev bank : P1_7.Bank := src1205.bank
 abbrev helperCutoff (h : ℕ) : ℕ := src1205.top h - 1
 
 theorem width {h : ℕ} (lo : 2490 ≤ h) (hi : h ≤ 2587) :
-    HelperSource.WidthGuard bank 179662 h 10 :=
-  HelperSource.width_at_height bank 179662 2490 h 10 lo (hi.trans (by decide))
+    HelperSource.WidthGuard bank 179652 h 10 :=
+  HelperSource.width_at_height bank 179652 2490 h 10 lo (hi.trans (by decide))
     (by decide) (by unfold HelperSource.WidthGuard; decide +kernel)
 
 theorem nonzero {h : ℕ} (lo : 2490 ≤ h) (hi : h ≤ 2587)
@@ -790,7 +790,7 @@ open P1_7_4 (Mass)
 abbrev count : ℕ := 18
 abbrev firstHeight : ℕ := 2490
 abbrev lastHeight : ℕ := 2587
-abbrev agreement : ℕ := 179662
+abbrev agreement : ℕ := 179652
 
 def reserve (i : Fin count) : ℕ := ![0, 1, 2, 3, 4, 5, 7, 10, 16, 21, 20, 30, 41, 41, 76, 76, 76, 76] i
 def bank (i : Fin count) : P1_7.Bank :=
@@ -994,8 +994,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (cutoff_fit lo hi i) γ mem
     · intro H hm
       have wh := Prefix6969SeedOneHelper.width lo hi
-      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179662 :=
-        FreeSource.buffered_fit helperBank 179662 _ 10 wh
+      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179652 :=
+        FreeSource.buffered_fit helperBank 179652 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -1368,17 +1368,17 @@ open HighCore82258_3 (envelope_caps)
 open Lower6960.Far6969RescueGeometry (proper_cut)
 open scoped Classical BigOperators
 
-def terminalCutoff : ℕ := terminalShape.m*179662-1
+def terminalCutoff : ℕ := terminalShape.m*179652-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179662-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179652-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179662-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179652-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1390,7 +1390,7 @@ theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L
   exact ⟨b.trans sb,v.trans sj,u.trans su⟩
 
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179662-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179652-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -1510,7 +1510,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179662)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179652)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
@@ -1843,8 +1843,8 @@ open scoped Classical BigOperators
 abbrev degreeRates := suppliedDegreeRates
 abbrev heightRates := suppliedHeightRates
 
-def lambda : ℚ := ((262144 : ℚ) / 179662) * endpointDegree
-def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179662 - endpointDegree : ℕ)
+def lambda : ℚ := ((262144 : ℚ) / 179652) * endpointDegree
+def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179652 - endpointDegree : ℕ)
 def tau : ℚ := 1 / 2
 
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0
@@ -2220,7 +2220,7 @@ theorem seed_small (i : Fin 11) : (bank i).shape.U < K1.p := by
 theorem narrow (i : Fin 11) : (bank i).shape.J < 131071 - 2587 := by
   fin_cases i <;> decide +kernel
 
-theorem width_first (i : Fin 11) : WidthGuard (bank i) 179662 2490 (reserve i) := by
+theorem width_first (i : Fin 11) : WidthGuard (bank i) 179652 2490 (reserve i) := by
   unfold WidthGuard
   fin_cases i <;> decide +kernel
 
@@ -2264,7 +2264,7 @@ theorem covers (i : Fin 11) : ∃ ends, Cover (Triangular (request i)) 2587 2490
 theorem ready {h : ℕ} (lo : 2490 ≤ h) (hi : h ≤ 2587) : plan.Ready h := by
   refine ⟨by omega, hi.trans (by decide), rank_ok, seed_small, ?_, ?_⟩
   · intro i
-    exact Lower6960.HelperSource.width_at_height (bank i) 179662 2490 h (reserve i)
+    exact Lower6960.HelperSource.width_at_height (bank i) 179652 2490 h (reserve i)
       lo (hi.trans (by decide)) (reserve_fit i) (width_first i)
   · intro i
     obtain ⟨_, cover⟩ := covers i
@@ -2491,8 +2491,8 @@ structure Pair {u del} {M:Model u del} {Γ} (F:Family M Γ) {D:PoleData M.overhe
   bSrc:Finset (Ideal Ambient)
   mainActive:∀Q∈aSrc,Active Q
   rescueActive:∀Q∈bSrc,Active Q
-  mainGeo:∀q∈main,Parent q ∧ TerminalBanks.Pass Crt (word M) 179662 SpreadCatalogue.shape q ∧ H∉q.asIdeal
-  rescueGeo:∀q∈rescue,Parent q ∧ TerminalBanks.Pass Crt (word M) 179662 SpreadCatalogue.shape q ∧ H∈q.asIdeal
+  mainGeo:∀q∈main,Parent q ∧ TerminalBanks.Pass Crt (word M) 179652 SpreadCatalogue.shape q ∧ H∉q.asIdeal
+  rescueGeo:∀q∈rescue,Parent q ∧ TerminalBanks.Pass Crt (word M) 179652 SpreadCatalogue.shape q ∧ H∈q.asIdeal
   mainOrigin:∀q∈main,∃Q∈aSrc,q.asIdeal=Q.comap toJet
   rescueOrigin:∀q∈rescue,∃Q∈bSrc,q.asIdeal=Q.comap toJet
   wm:Fin 4→ℕ
@@ -2540,7 +2540,7 @@ theorem of_seed_one {u del} {M:Model u del} {Γ} (F:Family M Γ)
   have cr:mass B.final 0≤386:=Nat.le_of_lt_succ (by exact_mod_cast rgrade.trans_lt (by norm_num:(2706:ℚ)/7<387))
   classical
   let keep:=S.filter fun q=>H∉q.asIdeal
-  have relevant q (h:q∈keep):Parent q ∧ TerminalBanks.Pass Crt (word M) 179662 SpreadCatalogue.shape q ∧ H∉q.asIdeal:=
+  have relevant q (h:q∈keep):Parent q ∧ TerminalBanks.Pass Crt (word M) 179652 SpreadCatalogue.shape q ∧ H∉q.asIdeal:=
     ⟨(mg q (mem_filter.mp h).1).1,(mg q (mem_filter.mp h).1).2,(mem_filter.mp h).2⟩
   refine ⟨⟨paid,keep,T,J.final,B.final,ma,ra,relevant,fun q h=>⟨(rg q h).1,(rg q h).2.1,(rg q h).2.2.1⟩,
     fun q h=>mo q (mem_filter.mp h).1,
@@ -2558,7 +2558,7 @@ theorem Pair.reduce {u del} {M:Model u del} {Γ} {F:Family M Γ} {D:PoleData M.o
     (lo:2490≤M.overhead.toNat) (hi:M.overhead.toNat≤2733) {d U limit:ℕ}
     (prime:Prime H) (slope:H.natDegree=1) (nonlin:2≤jetDegree H) (pos:0<U)
     (width:∀ j i,((H.coeff j).coeff i).totalDegree≤U)
-    (dp:0<d) (phys:131071+M.overhead≤(d:ℤ)) (gap:d<179662) (tame:d<p)
+    (dp:0<d) (phys:131071+M.overhead≤(d:ℤ)) (gap:d<179652) (tame:d<p)
     (mg:41*m.seedMass<p) (rg:41*r.seedMass<p)
     (table:∀ i j:Fin 22,i.val+j.val≤21→JointLedger.Pass m r (JointRouted.seedWeight d U)
       (JointRouted.ordWeight d (jetDegree H-1)) limit i.val j.val) :
@@ -2593,7 +2593,7 @@ theorem Pair.reduce {u del} {M:Model u del} {Γ} {F:Family M Γ} {D:PoleData M.o
         have small:=natDegree_le_of_dvd unit (one_ne_zero: (1:Equation)≠0)
         simp only [natDegree_one] at small
         omega
-      have pass q (hq:q∈P.main∪P.rescue):TerminalBanks.Pass Crt (word M) 179662 SpreadCatalogue.shape q:=
+      have pass q (hq:q∈P.main∪P.rescue):TerminalBanks.Pass Crt (word M) 179652 SpreadCatalogue.shape q:=
         (mem_union.mp hq).elim (fun h=>(P.mainGeo q h).2.1) (fun h=>(P.rescueGeo q h).2.1)
       obtain ⟨G,gp,degree,control⟩:=TransitionClassification.graph_above_twenty_one Crt (word M) lo hi _ live geom pass proj (by omega)
       exact ⟨f,G,proj,by omega,gp,degree,control⟩

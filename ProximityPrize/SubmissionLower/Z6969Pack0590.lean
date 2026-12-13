@@ -29,7 +29,7 @@ open P1_7_4 (Mass)
 abbrev count : ℕ := 21
 abbrev firstHeight : ℕ := 2588
 abbrev lastHeight : ℕ := 2733
-abbrev agreement : ℕ := 179662
+abbrev agreement : ℕ := 179652
 
 def reserve (i : Fin count) : ℕ := ![0, 1, 2, 3, 5, 8, 10, 8, 10, 20, 14, 21, 21, 36, 41, 41, 65, 76, 76, 76, 76] i
 def bank (i : Fin count) : P1_7.Bank :=
@@ -229,8 +229,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (cutoff_fit lo hi i) γ mem
     · intro H hm
       have wh := Prefix6969MiddleHelper.helper_width lo hiAll
-      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179662 :=
-        FreeSource.buffered_fit helperBank 179662 _ 10 wh
+      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179652 :=
+        FreeSource.buffered_fit helperBank 179652 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -603,17 +603,17 @@ open HighCore82258_3 (envelope_caps)
 open Lower6960.Far6969RescueGeometry (proper_cut)
 open scoped Classical BigOperators
 
-def terminalCutoff : ℕ := terminalShape.m*179662-1
+def terminalCutoff : ℕ := terminalShape.m*179652-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179662-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179652-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179662-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179652-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -625,7 +625,7 @@ theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L
   exact ⟨b.trans sb,v.trans sj,u.trans su⟩
 
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179662-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179652-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -745,7 +745,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179662)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179652)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
@@ -1078,8 +1078,8 @@ open scoped Classical BigOperators
 abbrev degreeRates := suppliedDegreeRates
 abbrev heightRates := suppliedHeightRates
 
-def lambda : ℚ := ((262144 : ℚ) / 179662) * endpointDegree
-def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179662 - endpointDegree : ℕ)
+def lambda : ℚ := ((262144 : ℚ) / 179652) * endpointDegree
+def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179652 - endpointDegree : ℕ)
 def tau : ℚ := 1 / 2
 
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0
@@ -1480,7 +1480,7 @@ structure Packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
   projected : Equation
   project : JointProjection.Product parents projected
   geo : ∀ q∈parents,Parent q
-  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179662 Research6969.SpreadCatalogue.shape q
+  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179652 Research6969.SpreadCatalogue.shape q
   degree_cap : projected.natDegree ≤ grade
   seed_cap : K1_14_4.seedDegree projected ≤ width
   bill : paid.card+ordCredit*projected.natDegree+seedCredit*K1_14_4.seedDegree projected≤fee
@@ -1620,7 +1620,7 @@ open Research6969 Research6966
 open scoped Classical BigOperators Differential
 
 abbrev affineFee : ℕ :=
-  p*61+(3*(133804*61)^2*(262144-133804)^3)/(179662-133804)^3
+  p*61+(3*(133804*61)^2*(262144-133804)^3)/(179652-133804)^3
 
 private theorem affine_roots {u deleted} {M : Model u deleted} {Γ T : Finset K}
     (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2733)
@@ -1875,22 +1875,22 @@ abbrev lowFee : ℕ := 21000000000000000
 abbrev seed (i : Fin 56) : ℕ := i.val+1
 def threshold (i : Fin 56) : ℕ :=
   ![308035,308026,308012,307992,307967,307936,307899,307857,307809,307755,307696,307631,307560,307484,307402,307312,307214,307110,307001,306885,306764,306637,306503,306364,306219,306068,305911,305748,305580,305405,305224,305038,304845,304647,304443,304233,304016,303794,303566,303332,303093,302847,302595,302338,302074,301805,301529,301248,300961,300668,300369,300064,299753,299436,299114,298785] i
-private def votes (i : Fin 56) : ℕ := 179662-(threshold i-1-128483)
+private def votes (i : Fin 56) : ℕ := 179652-(threshold i-1-128483)
 private def bad (i : Fin 56) : ℕ := 3*(seed i+p*seed i)
 private def upper (i : Fin 56) : ℕ :=
-  ((262144-179662)*((2*133658-1)*seed i)+179662)^2/(179662-133658)^2
+  ((262144-179652)*((2*133658-1)*seed i)+179652)^2/(179652-133658)^2
 
 private theorem receipt (i : Fin 56) :
     0<votes i ∧ bad i≤lowFee ∧ 262144*upper i≤(lowFee-bad i)*votes i := by
   fin_cases i <;> decide +kernel
 
 private theorem per_node {d : ℕ} (hd : d≤133658) (i : Fin 56) :
-    ((262144-179662)*((2*d-1)*seed i)+(179662-d))^2/(179662-d)^2≤upper i := by
+    ((262144-179652)*((2*d-1)*seed i)+(179652-d))^2/(179652-d)^2≤upper i := by
   have power:(2*d-1)*seed i≤(2*133658-1)*seed i:=Nat.mul_le_mul_right _ (by omega)
-  have top:(262144-179662)*((2*d-1)*seed i)+(179662-d)≤
-      (262144-179662)*((2*133658-1)*seed i)+179662 :=
+  have top:(262144-179652)*((2*d-1)*seed i)+(179652-d)≤
+      (262144-179652)*((2*133658-1)*seed i)+179652 :=
     Nat.add_le_add (Nat.mul_le_mul_left _ power) (Nat.sub_le ..)
-  have bottom:(179662-133658)^2≤(179662-d)^2:=Nat.pow_le_pow_left (by omega) 2
+  have bottom:(179652-133658)^2≤(179652-d)^2:=Nat.pow_le_pow_left (by omega) 2
   exact (Nat.div_le_div_right (Nat.pow_le_pow_left top 2)).trans
     (Nat.div_le_div_left bottom (by decide))
 
@@ -1912,7 +1912,7 @@ theorem low_quadratic_count {u del} {M : Model u del} {Γ T : Finset K}
   let h := M.overhead.toNat
   let d : ℕ := 131071+h
   let W := RawPhysicalDegree.weight (131071-h) (131071-h-1) phys.raw
-  let v := 179662-(W-(131071-h-1))
+  let v := 179652-(W-(131071-h-1))
   have hp : 0<h := by omega
   have hs : h≤131070 := by omega
   have hd : d≤133658 := by dsimp [d,h]; omega
@@ -1926,13 +1926,13 @@ theorem low_quadratic_count {u del} {M : Model u del} {Γ T : Finset K}
     height le_rfl (hd.trans_lt (by decide)) (hd.trans_lt (by decide)) nodes residues root
   rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)] at cnt
   change T.card*v≤bad i*v+262144*
-    (((262144-179662)*((2*d-1)*seed i)+(179662-d))^2/(179662-d)^2) at cnt
+    (((262144-179652)*((2*d-1)*seed i)+(179652-d))^2/(179652-d)^2) at cnt
   have vv : votes i≤v := by
     unfold votes v W
     dsimp [h]
     omega
   obtain ⟨pos,feeFit,paid⟩ := receipt i
-  have bill : 262144*(((262144-179662)*((2*d-1)*seed i)+(179662-d))^2/(179662-d)^2)
+  have bill : 262144*(((262144-179652)*((2*d-1)*seed i)+(179652-d))^2/(179652-d)^2)
       ≤(lowFee-bad i)*v :=
     (Nat.mul_le_mul_left _ (per_node hd i)).trans
       (paid.trans (Nat.mul_le_mul_left _ vv))

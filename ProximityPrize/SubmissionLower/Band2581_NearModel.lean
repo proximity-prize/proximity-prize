@@ -11,7 +11,7 @@ set_option maxRecDepth 30000
 /-!
 # Complete 1-Book / 1-Profile / 100%-Early Closure on `[2581, 2733]` (`Band2581_NearModel`)
 
-Closes ALL heights `2581 ≤ M.overhead ≤ 2733` (`A = 179,662`, `H = 33,911`) using:
+Closes ALL heights `2581 ≤ M.overhead ≤ 2733` (`A = 179,652`, `H = 33,911`) using:
 - 1 single profile (`Band2581_WideProfile.p0_raw`, `prefixCap = 76.17 Q, degCap = 260, widCap = 2950`)
 - 1 single merge book (`Band2581_Books.count_b2950`, `fee = 215.0 Q`, `1` `OrdSource`)
 - 100% pure Early single-prime rescue (`Order2_6978Upper`, `Band2581_LowWeight`, 7 solo ladders,
@@ -481,7 +481,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2581 ≤ h) (hi : h ≤ 2733)
     (hquad : jetDegree G = 2 → lowThresh ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (h2s : jetDegree G = 2 → 31 ≤ seedDegree G) :
     ∀ st ∈ soloStages (jetDegree G) (seedDegree G),
-      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179662 h st.2 - 1), ¬ G ∣ Q := by
+      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179652 h st.2 - 1), ¬ G ∣ Q := by
   intro st hst
   set a := jetDegree G; set s := seedDegree G
   unfold soloStages at hst
@@ -596,7 +596,7 @@ private theorem prime_card_le_boxCap {u del} {M : Model u del} {Γ : Finset K}
     obtain ⟨hspOk, hle'⟩ := earlyHalfFastOk_spec _ _ _ _ hfast
     have hrows : ∀ st ∈ helperPairStages (31 ^^^ smask) pm,
         ∃ Q ∈ evaluated Crt (word M) st.1.shape
-          (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
+          (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
       intro st hst
       unfold helperPairStages at hst
       simp only [List.mem_append] at hst
@@ -605,7 +605,7 @@ private theorem prime_card_le_boxCap {u del} {M : Model u del} {Γ : Finset K}
             (fun k => ((31 ^^^ smask) &&& (1 <<< k.val)) != 0)).map
             (fun k => (helperBank k, helperReserve k)),
             ∃ Q ∈ evaluated Crt (word M) st'.1.shape
-              (HelperSource.cutoffCount st'.1.shape 179662 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
+              (HelperSource.cutoffCount st'.1.shape 179652 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
           intro st' hst'
           obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hst'
           have hk' := (List.mem_filter.mp hk).2
@@ -651,7 +651,7 @@ private theorem prime_card_le_boxCap {u del} {M : Model u del} {Γ : Finset K}
               (fun _ => by omega) (fun _ => by omega)
             have hrows' : ∀ st ∈ (mkEarlyHalf (soloStages 2 s) 2 s).stages,
                 ∃ Q ∈ evaluated Crt (word M) st.1.shape
-                  (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
+                  (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
               simpa only [mkEarlyHalf, ← ha2] using hrows
             have ha2' : jetDegree G ≤ (mkEarlyHalf (soloStages 2 s) 2 s).a := by
               change a ≤ 2; omega

@@ -4,7 +4,7 @@ set_option Elab.async false
 set_option maxHeartbeats 1200000
 
 /-!
-# Order-2 One-Shot Seed 1..30 Rescue on `[2429, 2733]` (`69.78`, `A = 179662`, `H = 33911`)
+# Order-2 One-Shot Seed 1..30 Rescue on `[2429, 2733]` (`69.78`, `A = 179652`, `H = 33911`)
 
 Combines Case A (`jacDet G ≠ 0`, `Koala6978.Order2Upper.caseA_zero_card_le_30`) and
 Case B (`jacDet G = 0`, `Koala6978.Order2Upper.caseB_zero_card_le_30`) into a single
@@ -27,7 +27,7 @@ open scoped Classical BigOperators
 
 /-- Exact one-shot integer cap on `{γ ∈ Γ | jetAt G (M.label γ) (F.scalar γ) = 0}.card`
 for `s = 1..30` across `[2429, 2733]`, computed from `max (Case A) (tight Case B)` at
-`d = 133804, a = 179662, n = 262144, U = 1650`. -/
+`d = 133804, a = 179652, n = 262144, U = 1650`. -/
 def seedCap : ℕ → ℕ
   | 1  =>   580956573118268
   | 2  =>  1317443115952796
@@ -69,7 +69,7 @@ private theorem cap_nat_of_rat_lt {n k : ℕ} {q : ℚ}
 private theorem caseA_rat_lt_seedCap_succ {s : ℕ} (hs1 : 1 ≤ s) (hs30 : s ≤ 30) :
     ((3 * ((p + 1) * s) : ℕ) : ℚ) +
       (((318 * s ^ 2 + 2 * (1650 + 96 * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179662 ^ 2 <
+        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 <
       (seedCap s : ℚ) + 1 := by
   rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
   change ((3 * ((2130706433 + 1) * s) : ℕ) : ℚ) + _ < _
@@ -78,7 +78,7 @@ private theorem caseA_rat_lt_seedCap_succ {s : ℕ} (hs1 : 1 ≤ s) (hs30 : s �
 private theorem caseB_rat_lt_seedCap_succ {s : ℕ} (hs1 : 1 ≤ s) (hs30 : s ≤ 30) :
     ((9 * ((p + 1) * s) + 3 * s : ℕ) : ℚ) +
       (((16 * s ^ 3 + 14 * s ^ 2 + 2 * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179662 ^ 2 <
+        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 <
       (seedCap s : ℚ) + 1 := by
   rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
   change ((9 * ((2130706433 + 1) * s) + 3 * s : ℕ) : ℚ) + _ < _
@@ -89,7 +89,7 @@ For any prime linear seed `G` with `jetDegree G = 2`, `seedDegree G ≤ s` (`1 �
 and any family `F` at overhead `2429 ≤ M.overhead.toNat ≤ 2733` with CRT pole data `Crt`,
 any subset `T ⊆ Γ` on which `jetAt G` vanishes satisfies `T.card ≤ seedCap s`. -/
 theorem seed_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179662 M Γ) (sub : T ⊆ Γ)
+    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (hlo : 2429 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2733)
     (hnoPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)

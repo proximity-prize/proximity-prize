@@ -46,7 +46,7 @@ def run {first last:ℕ} (a l wt:ℕ) (high:Option ℕ):List (Source first last)
 
 theorem sound {first last:ℕ} (ts:List (Source first last)) {a lo wt h:ℕ} {high:Option ℕ} {D:PoleData h}
     (Crt:CRTLift D) (word:K1.I→L) (hp:0<h) (hl:h≤131070) (earlier:first≤h) (later:h≤last)
-    {S:Finset Surface} (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    {S:Finset Surface} (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (deg:G.graphDegree=a)
     {H:Equation} (on:NativeWitnessBank.witnessed N S H) (low:lo≤seedDegree N.poly)
     (up:∀v,high=some v→seedDegree N.poly≤v)
@@ -248,7 +248,7 @@ def Test.totalCap (t:Test) (u:ℕ):ℕ:=(t.source.shape.U+t.source.shape.J*u)/(t
 
 theorem Test.bounds (t:Test) {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
     (lo:2490≤h) (hi:h≤2587) {S:Finset Surface} (geo:∀q∈S,Parent q)
-    (pass:∀q∈S,TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    (pass:∀q∈S,TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (actual:G.graphDegree=t.source.jet)
     {H:Equation} (on:NativeWitnessBank.witnessed N S H) (low:t.seedFloor≤seedDegree N.poly)
     (positive:0<seedDegree N.poly) (phys:HelperPhysicalModel.Model Crt N.poly)
@@ -591,7 +591,7 @@ open scoped Classical
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 12000
 
-def fee (d w:ℕ):ℕ:=p*w+(3*(d*w)^2*(262144-d)^3)/(179662-d)^3
+def fee (d w:ℕ):ℕ:=p*w+(3*(d*w)^2*(262144-d)^3)/(179652-d)^3
 
 private theorem debit_mono (b:Book):Monotone (markedDebit b):=by
   intro i j le
@@ -625,7 +625,7 @@ private theorem off_bound {u del} {M:Model u del} {Γ S:Finset K} (F:Family M Γ
 off-graph projection then consumes only its own native seed credit. -/
 theorem price {u del} {M:Model u del} {Γ} {F:Family M Γ} {D:PoleData M.overhead.toNat}
     {Crt:CRTLift D} {H:Jet} {m r} (P:Pair F Crt H m r) (hi:M.overhead.toNat≤2733)
-    {d w c:ℕ} (wp:0<w) (char:w<p) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p)
+    {d w c:ℕ} (wp:0<w) (char:w<p) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179652) (tame:d<p)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (linear:G.graphDegree=1)
     (width:K1_14_2_2_2_1.seedDegree N.poly≤w)
     {f:Equation} (pr:ProjectedProduct (P.main∪P.rescue) f) (large:c<f.natDegree)
@@ -733,7 +733,7 @@ theorem marked {f:Equation} (pr:ProjectedProduct (owning N.poly parents) f) (hi:
 
 theorem affine {d w:ℕ} (gp:G.primitive) (linear:G.graphDegree=1) (wp:0<w)
     (char:w<p) (width:K1_14_2_2_2_1.seedDegree N.poly≤w)
-    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p) :
+    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179652) (tame:d<p) :
     (group F N parents).card≤WholeAffine.fee d w:=by
   have bounds:∀j i,(N.poly.coeff j).coeff i∈MvPolynomial.restrictWeightAtMost (fun _=>1) w:=by
     intro j i
@@ -746,11 +746,11 @@ theorem affine {d w:ℕ} (gp:G.primitive) (linear:G.graphDegree=1) (wp:0<w)
 
 theorem surface {d w:ℕ} (gp:G.primitive) (large:2≤G.graphDegree) (wp:0<w)
     (char:(2*G.graphDegree-1)*w<p) (width:K1_14_2_2_2_1.seedDegree N.poly≤w)
-    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p)
+    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179652) (tame:d<p)
     {f:Equation} (pr:ProjectedProduct (owning N.poly parents) f):
     (group F N parents).card≤(2*G.graphDegree-1)*((p+1)*w)+f.natDegree*JointRouted.seedWeight d w^2+
       2*K1_14_4.seedDegree f*JointRouted.seedWeight d w*JointRouted.ordWeight d (G.graphDegree-1):=by
-  have fit:179662≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  have fit:179652≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
   have c:=NativeSurfaceCount.price_owned F (filter_subset _ _) pr N gp large wp
     ((K1_14_2_2_2_1.seedDegree_le ..).mp width) ((K1_14_4.seedDegree_le_iff ..).mp le_rfl)
     char phys dp gap fit tame (owners F N parents)
@@ -758,7 +758,7 @@ theorem surface {d w:ℕ} (gp:G.primitive) (large:2≤G.graphDegree) (wp:0<w)
 
 theorem seedless {d:ℕ} (gp:G.primitive) (large:2≤G.graphDegree)
     (width:K1_14_2_2_2_1.seedDegree N.poly=0)
-    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p) {f:Equation}
+    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179652) (tame:d<p) {f:Equation}
     (pr:ProjectedProduct (owning N.poly parents) f) :
     (group F N parents).card≤f.natDegree*JointRouted.seedWeight d 0^2+
       2*K1_14_4.seedDegree f*JointRouted.seedWeight d 0*JointRouted.ordWeight d (G.graphDegree-1) := by
@@ -796,15 +796,15 @@ theorem seedless {d:ℕ} (gp:G.primitive) (large:2≤G.graphDegree)
   have wordCount:=ZeroSeeds.line F (filter_subset _ _) (by omega:0<G.graphDegree-1) dp gap tame (den N) (rhs N) dy
     (ny.trans (by omega)) (fun i=>Nat.eq_zero_of_le_zero (seed 1 i)) (fun i=>by simpa [rhs] using Nat.eq_zero_of_le_zero (seed 0 i))
     degree (fun z hz=>⟨law z hz,regular z hz⟩)
-  let R:=MarkedAdaptive.price (Fintype.card I) d 179662
+  let R:=MarkedAdaptive.price (Fintype.card I) d 179652
   have bound:R*(G.graphDegree-1:ℕ)≤(JointRouted.ordWeight d (G.graphDegree-1):ℚ):=by
     unfold JointRouted.ordWeight
-    have extra:(0:ℚ)≤((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ):=by positivity
-    have ceil:=Nat.le_ceil (R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ))
+    have extra:(0:ℚ)≤((Fintype.card I-d:ℕ):ℚ)/(179652-d:ℕ):=by positivity
+    have ceil:=Nat.le_ceil (R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179652-d:ℕ))
     push_cast
     linarith
   have wg:(T.card:ℚ)≤(JointRouted.ordWeight d (G.graphDegree-1):ℚ):=wordCount.trans
-    (by simpa only [R,mul_comm (MarkedAdaptive.price (Fintype.card I) d 179662)] using bound)
+    (by simpa only [R,mul_comm (MarkedAdaptive.price (Fintype.card I) d 179652)] using bound)
   have n:T.card≤JointRouted.ordWeight d (G.graphDegree-1):=by exact_mod_cast wg
   exact n.trans ((Nat.le_mul_of_pos_left _ (show 0<2*K1_14_4.seedDegree f*4 by positivity)).trans (Nat.le_add_left ..))
 
@@ -846,7 +846,7 @@ def run (a lo wt:ℕ) (high:Option ℕ) : List Test→Cap→Cap
 
 theorem sound (ts:List Test) {a lo wt h:ℕ} {high:Option ℕ} {D:PoleData h}
     (Crt:CRTLift D) (word:K1.I→L) (floor:2490≤h) (ceil:h≤2587) {S:Finset Surface}
-    (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (deg:G.graphDegree=a)
     {H:Equation} (on:NativeWitnessBank.witnessed N S H) (low:lo≤seedDegree N.poly)
     (up:∀ v,high=some v→seedDegree N.poly≤v)
@@ -957,7 +957,7 @@ theorem Row.proves (b:Row) {m r:Book} (ok:b.check m r)
   classical
   let S:=P.main∪P.rescue
   have geo q (hq:q∈S):Parent q:=(mem_union.mp hq).elim (fun h=>(P.mainGeo q h).1) (fun h=>(P.rescueGeo q h).1)
-  have pass q (hq:q∈S):TerminalBanks.Pass Crt (word M) 179662 SpreadCatalogue.shape q:=
+  have pass q (hq:q∈S):TerminalBanks.Pass Crt (word M) 179652 SpreadCatalogue.shape q:=
     (mem_union.mp hq).elim (fun h=>(P.mainGeo q h).2.1) (fun h=>(P.rescueGeo q h).2.1)
   obtain ⟨gc,offSmall,guardM,guardR,pay⟩:=ok
   obtain ⟨onEq,offEq,seen,off,offCap,total⟩:=NearTerminal.partition geo pr b.content (gc.trans_le minGrade) N gp control
@@ -988,7 +988,7 @@ theorem Row.proves (b:Row) {m r:Book} (ok:b.check m r)
   have budget:=WholeGraph.count P N data (hi.trans (by decide)) small guards.1 guards.2 lower gcap vcap
   have dh:131071+M.overhead≤(d:ℤ):=by change 131071+M.overhead≤(133658:ℤ);omega
   have ds:0<d:=by decide
-  have gap:d<179662:=by decide
+  have gap:d<179652:=by decide
   have tp:d<p:=by decide
   let t:=UnionTariffs.group F N S
   have close (k y z:ℤ) (cp:(t.card:ℤ)≤k+y*onEq.natDegree+z*K1_14_4.seedDegree onEq)
@@ -1052,8 +1052,8 @@ theorem ratio (n d:ℕ) : ceilRatio n d=⌈(n:ℚ)/d⌉₊:=by
   rw [←Int.ceil_toNat,Rat.ceil_natCast_div_natCast]
   rfl
 
-def side (u:ℕ):ℕ:=ceilRatio (2*262144*133658*u) 179662+4
-def ordinate (r:ℕ):ℕ:=ceilRatio (2*262144*133658*r*(179662-133658)+(262144-133658)*179662) (179662*(179662-133658))+4
+def side (u:ℕ):ℕ:=ceilRatio (2*262144*133658*u) 179652+4
+def ordinate (r:ℕ):ℕ:=ceilRatio (2*262144*133658*r*(179652-133658)+(262144-133658)*179652) (179652*(179652-133658))+4
 
 theorem side_eq (u:ℕ):seedWeight CertifiedCell.d u=side u:=by
   unfold seedWeight side MarkedAdaptive.price

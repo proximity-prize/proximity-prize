@@ -1241,7 +1241,7 @@ end Z6969Source0577
 namespace Research6969.TransitionArithmetic
 open Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open Lower6960.HelperSource (gain surplus gain_eq_compressed)
-abbrev agreement : ℕ := 179662
+abbrev agreement : ℕ := 179652
 def value (q:Request) (h:ℕ) : ℤ :=
   (fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 0-
     fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 1:ℕ) -
@@ -1282,7 +1282,7 @@ open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
 abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 33911 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179662 M Γ
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179652 M Γ
 def word {u deleted} (M : Model u deleted) : I→L := fun i => algebraMap K L (M.word i)
 def OnMark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (A : Ideal Ambient) (γ : K) : Prop := OnJet A (M.label γ) (F.scalar γ)
@@ -1301,7 +1301,7 @@ theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {s : Shape} {W r : ℕ} {P : Jet} (inside : P∈evaluated Crt (word M) s W)
-    (width : W+2*M.overhead.toNat*r<s.m*179662)
+    (width : W+2*M.overhead.toNat*r<s.m*179652)
     (γ : K) (hγ : γ∈Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
   let B := F.mark γ hγ
@@ -1584,17 +1584,17 @@ open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
 def terminalShape : Shape := ⟨4500,6286,1329,748778⟩
-def terminalCutoff : ℕ := terminalShape.m*179662-1
+def terminalCutoff : ℕ := terminalShape.m*179652-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179662-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179652-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179662-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179652-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1674,7 +1674,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179662)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179652)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut {J : Ideal Ambient} {P : Jet} {z : K} {S : (Polynomial K)}
     (on : OnJet J z S) (zero : jetAt P z S=0) :
     ∃ Q∈cutComponents J P,OnJet Q z S := by
@@ -1765,7 +1765,7 @@ def OnSurface {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (q : Surface) (γ : K) : Prop :=
   ∀ P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179662-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179652-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -2020,7 +2020,7 @@ open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
 
-private abbrev agreement : ℕ := 179662
+private abbrev agreement : ℕ := 179652
 private abbrev blockLength : ℕ := 262144
 abbrev endpointDegree : ℕ := 133658
 
@@ -2120,7 +2120,7 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133658
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((179662 : ℚ) - d)
+    change (262144 : ℚ) - d ≤ 17 * ((179652 : ℚ) - d)
     have hQ : (d : ℚ) ≤ 133658 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by
@@ -2713,7 +2713,7 @@ structure Request where
   weight : ℕ
   seed : ℕ
 
-abbrev agreement : ℕ := 179662
+abbrev agreement : ℕ := 179652
 abbrev Request.shape (b:Request) := b.bank.shape
 abbrev Request.top (b:Request) (h:ℕ) := cutoff b.shape agreement h b.reserve
 abbrev Request.limit (b:Request) (width:ℕ) := slotLimit b.shape width b.seed
@@ -3210,14 +3210,14 @@ theorem rank1 (u : ℕ) : P3_7_1.BankOK (bank1 u) :=
   P3_7_1.checked (bank1 u) (m:=104) (B:=144) (J:=32) (N:=35837181952) (M:=12729182) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole1
 theorem free1_0 : TransitionSources.Free 2490 0 (bank1 1559) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank1 1559)) 2490 = 31503728412000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank1 1559)) 2491 = 31876850909280 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank1 1559)) 2490 = 26113160829600 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank1 1559)) 2491 = 26486283326880 := by decide +kernel
   refine ⟨rank1 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free1_1 : TransitionSources.Free 2588 0 (bank1 1128) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank1 1128)) 2588 = 15123211788792 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank1 1128)) 2589 = 15310753135476 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank1 1128)) 2588 = 12299116285992 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank1 1128)) 2589 = 12486657632676 := by decide +kernel
   refine ⟨rank1 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3226,14 +3226,14 @@ theorem rank2 (u : ℕ) : P3_7_1.BankOK (bank2 u) :=
   P3_7_1.checked (bank2 u) (m:=106) (B:=147) (J:=32) (N:=37385666560) (M:=13594640) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole2
 theorem free2_0 : TransitionSources.Free 2490 0 (bank2 1529) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2490 = 31241904276870 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2491 = 31614350262840 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2490 = 25833982984470 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2491 = 26206428970440 := by decide +kernel
   refine ⟨rank2 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free2_1 : TransitionSources.Free 2588 0 (bank2 1121) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1121)) 2588 = 15398872790466 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1121)) 2589 = 15591083818860 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1121)) 2588 = 12489922138386 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1121)) 2589 = 12682133166780 := by decide +kernel
   refine ⟨rank2 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3242,20 +3242,20 @@ theorem rank3 (u : ℕ) : P3_7_1.BankOK (bank3 u) :=
   P3_7_1.checked (bank3 u) (m:=107) (B:=148) (J:=33) (N:=39047397376) (M:=14217978) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole3
 theorem free3_0 : TransitionSources.Free 2490 0 (bank3 1490) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1490)) 2490 = 30700622238804 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1490)) 2491 = 31068546533808 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1490)) 2490 = 25339014418704 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1490)) 2491 = 25706938713708 := by decide +kernel
   refine ⟨rank3 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free3_1 : TransitionSources.Free 2588 0 (bank3 1102) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1102)) 2588 = 15433192412640 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1102)) 2589 = 15626434531572 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1102)) 2588 = 12498293393040 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1102)) 2589 = 12691535511972 := by decide +kernel
   refine ⟨rank3 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free3_2 : TransitionSources.Free 2588 0 (bank3 1490) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1490)) 2588 = 66757203149196 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1490)) 2589 = 67125127444200 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1490)) 2588 = 61395595329096 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank3 1490)) 2589 = 61763519624100 := by decide +kernel
   refine ⟨rank3 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3264,14 +3264,14 @@ theorem rank4 (u : ℕ) : P3_7_1.BankOK (bank4 u) :=
   P3_7_1.checked (bank4 u) (m:=108) (B:=150) (J:=33) (N:=39862927360) (M:=14840297) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole4
 theorem free4_0 : TransitionSources.Free 2490 0 (bank4 1470) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank4 1470)) 2490 = 30566321415444 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank4 1470)) 2491 = 30933059340966 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank4 1470)) 2490 = 25219256656404 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank4 1470)) 2491 = 25585994581926 := by decide +kernel
   refine ⟨rank4 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free4_1 : TransitionSources.Free 2588 0 (bank4 1096) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank4 1096)) 2588 = 15586352810072 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank4 1096)) 2589 = 15782086834152 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank4 1096)) 2588 = 12611921603552 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank4 1096)) 2589 = 12807655627632 := by decide +kernel
   refine ⟨rank4 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3280,14 +3280,14 @@ theorem rank5 (u : ℕ) : P3_7_1.BankOK (bank5 u) :=
   P3_7_1.checked (bank5 u) (m:=109) (B:=151) (J:=33) (N:=40687370240) (M:=15158299) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole5
 theorem free5_0 : TransitionSources.Free 2490 0 (bank5 1462) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank5 1462)) 2490 = 30376614221184 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank5 1462)) 2491 = 30743706965510 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank5 1462)) 2490 = 24998870308104 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank5 1462)) 2491 = 25365963052430 := by decide +kernel
   refine ⟨rank5 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free5_1 : TransitionSources.Free 2588 0 (bank5 1094) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank5 1094)) 2588 = 15582839560260 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank5 1094)) 2589 = 15780185937450 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank5 1094)) 2588 = 12569560262460 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank5 1094)) 2589 = 12766906639650 := by decide +kernel
   refine ⟨rank5 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3296,14 +3296,14 @@ theorem rank6 (u : ℕ) : P3_7_1.BankOK (bank6 u) :=
   P3_7_1.checked (bank6 u) (m:=111) (B:=154) (J:=34) (N:=43306188800) (M:=16508386) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole6
 theorem free6_0 : TransitionSources.Free 2490 0 (bank6 1414) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank6 1414)) 2490 = 30078555214200 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank6 1414)) 2491 = 30443764829420 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank6 1414)) 2490 = 24707497648200 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank6 1414)) 2491 = 25072707263420 := by decide +kernel
   refine ⟨rank6 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free6_1 : TransitionSources.Free 2588 0 (bank6 1073) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank6 1073)) 2588 = 15855401656236 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank6 1073)) 2589 = 16057305577608 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 0 (bank6 1073)) 2588 = 12760457198736 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 0 (bank6 1073)) 2589 = 12962361120108 := by decide +kernel
   refine ⟨rank6 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3316,14 +3316,14 @@ theorem rank8 (u : ℕ) : P3_7_1.BankOK (bank8 u) :=
   P3_7_1.checked (bank8 u) (m:=114) (B:=158) (J:=35) (N:=46942126080) (M:=18313194) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole8
 theorem free8_0 : TransitionSources.Free 2490 1 (bank8 1694) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2490 = 45847030284360 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2491 = 46410010425180 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2490 = 37500050786760 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2491 = 38063030927580 := by decide +kernel
   refine ⟨rank8 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free8_1 : TransitionSources.Free 2588 1 (bank8 1238) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1238)) 2588 = 22411611177984 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1238)) 2589 = 22700287983492 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1238)) 2588 = 17950667009184 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1238)) 2589 = 18239343814692 := by decide +kernel
   refine ⟨rank8 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3332,14 +3332,14 @@ theorem rank9 (u : ℕ) : P3_7_1.BankOK (bank9 u) :=
   P3_7_1.checked (bank9 u) (m:=117) (B:=162) (J:=36) (N:=50775982080) (M:=20261980) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole9
 theorem free9_0 : TransitionSources.Free 2490 1 (bank9 1624) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank9 1624)) 2490 = 44727727351125 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank9 1624)) 2491 = 45282819198500 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank9 1624)) 2490 = 36434959669875 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank9 1624)) 2491 = 36990051517250 := by decide +kernel
   refine ⟨rank9 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free9_1 : TransitionSources.Free 2588 1 (bank9 1210) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank9 1210)) 2588 = 22726449424294 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank9 1210)) 2589 = 23022300001260 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank9 1210)) 2588 = 18119935848994 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank9 1210)) 2589 = 18415786425960 := by decide +kernel
   refine ⟨rank9 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3348,20 +3348,20 @@ theorem rank10 (u : ℕ) : P3_7_1.BankOK (bank10 u) :=
   P3_7_1.checked (bank10 u) (m:=119) (B:=165) (J:=36) (N:=52725547008) (M:=21484793) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole10
 theorem free10_0 : TransitionSources.Free 2490 1 (bank10 1603) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1603)) 2490 = 44753656684890 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1603)) 2491 = 45312882938476 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1603)) 2490 = 36365629952490 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1603)) 2491 = 36924856206076 := by decide +kernel
   refine ⟨rank10 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free10_1 : TransitionSources.Free 2588 1 (bank10 1206) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1206)) 2588 = 23185089998276 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1206)) 2589 = 23488986268778 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1206)) 2588 = 18434422777956 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1206)) 2589 = 18738319048458 := by decide +kernel
   refine ⟨rank10 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free10_2 : TransitionSources.Free 2588 1 (bank10 1603) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1603)) 2588 = 99557829536318 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1603)) 2589 = 100117055789904 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1603)) 2588 = 91169802803918 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank10 1603)) 2589 = 91729029057504 := by decide +kernel
   refine ⟨rank10 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3370,14 +3370,14 @@ theorem rank11 (u : ℕ) : P3_7_1.BankOK (bank11 u) :=
   P3_7_1.checked (bank11 u) (m:=119) (B:=165) (J:=37) (N:=53801910272) (M:=21934618) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole11
 theorem free11_0 : TransitionSources.Free 2490 1 (bank11 1580) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank11 1580)) 2490 = 44653092449697 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank11 1580)) 2491 = 45209976123825 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank11 1580)) 2490 = 36311846408247 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank11 1580)) 2491 = 36868730082375 := by decide +kernel
   refine ⟨rank11 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free11_1 : TransitionSources.Free 2588 1 (bank11 1192) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank11 1192)) 2588 = 23292556439575 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank11 1192)) 2589 = 23596875077871 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank11 1192)) 2588 = 18542077980625 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank11 1192)) 2589 = 18846396618921 := by decide +kernel
   refine ⟨rank11 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3386,14 +3386,14 @@ theorem rank12 (u : ℕ) : P3_7_1.BankOK (bank12 u) :=
   P3_7_1.checked (bank12 u) (m:=120) (B:=166) (J:=37) (N:=54812999680) (M:=22362213) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole12
 theorem free12_0 : TransitionSources.Free 2490 1 (bank12 1569) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank12 1569)) 2490 = 44304764529940 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank12 1569)) 2491 = 44859792393180 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank12 1569)) 2490 = 35953790403940 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank12 1569)) 2491 = 36508818267180 := by decide +kernel
   refine ⟨rank12 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free12_1 : TransitionSources.Free 2588 1 (bank12 1187) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank12 1187)) 2588 = 23087567534328 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank12 1187)) 2589 = 23392508953176 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank12 1187)) 2588 = 18305016688728 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank12 1187)) 2589 = 18609958107576 := by decide +kernel
   refine ⟨rank12 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3402,14 +3402,14 @@ theorem rank13 (u : ℕ) : P3_7_1.BankOK (bank13 u) :=
   P3_7_1.checked (bank13 u) (m:=121) (B:=168) (J:=37) (N:=55834050560) (M:=23234370) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole13
 theorem free13_0 : TransitionSources.Free 2490 1 (bank13 1553) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank13 1553)) 2490 = 44246672761830 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank13 1553)) 2491 = 44802227831760 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank13 1553)) 2490 = 35885698644180 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank13 1553)) 2491 = 36441253714110 := by decide +kernel
   refine ⟨rank13 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free13_1 : TransitionSources.Free 2588 1 (bank13 1183) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank13 1183)) 2588 = 23421192820320 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank13 1183)) 2589 = 23730665384640 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 1 (bank13 1183)) 2588 = 18566681435520 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 1 (bank13 1183)) 2589 = 18876153999840 := by decide +kernel
   refine ⟨rank13 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3418,14 +3418,14 @@ theorem rank14 (u : ℕ) : P3_7_1.BankOK (bank14 u) :=
   P3_7_1.checked (bank14 u) (m:=124) (B:=172) (J:=38) (N:=60131901440) (M:=25559185) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole14
 theorem free14_0 : TransitionSources.Free 2490 2 (bank14 1831) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2490 = 64992363909852 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2491 = 65817276015224 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2490 = 52487903621532 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2491 = 53312815726904 := by decide +kernel
   refine ⟨rank14 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free14_1 : TransitionSources.Free 2588 2 (bank14 1349) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1349)) 2588 = 32242800350925 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1349)) 2589 = 32672685568500 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1349)) 2588 = 25451293628925 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1349)) 2589 = 25881178846500 := by decide +kernel
   refine ⟨rank14 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3438,20 +3438,20 @@ theorem rank16 (u : ℕ) : P3_7_1.BankOK (bank16 u) :=
   P3_7_1.checked (bank16 u) (m:=126) (B:=175) (J:=39) (N:=63517491200) (M:=27547813) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole16
 theorem free16_0 : TransitionSources.Free 2490 2 (bank16 1778) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1778)) 2490 = 64623427166940 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1778)) 2491 = 65445441823086 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1778)) 2490 = 52134911210940 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1778)) 2491 = 52956925867086 := by decide +kernel
   refine ⟨rank16 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free16_1 : TransitionSources.Free 2588 2 (bank16 1326) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1326)) 2588 = 32747121366264 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1326)) 2589 = 33186015328802 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1326)) 2588 = 25797136153464 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1326)) 2589 = 26236030116002 := by decide +kernel
   refine ⟨rank16 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free16_2 : TransitionSources.Free 2588 2 (bank16 1778) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1778)) 2588 = 145180863469248 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1778)) 2589 = 146002878125394 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1778)) 2588 = 132692347513248 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank16 1778)) 2589 = 133514362169394 := by decide +kernel
   refine ⟨rank16 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3460,14 +3460,14 @@ theorem rank17 (u : ℕ) : P3_7_1.BankOK (bank17 u) :=
   P3_7_1.checked (bank17 u) (m:=127) (B:=176) (J:=39) (N:=64644710400) (M:=28054113) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole17
 theorem free17_0 : TransitionSources.Free 2490 2 (bank17 1760) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank17 1760)) 2490 = 63483087472620 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank17 1760)) 2491 = 64296466136994 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank17 1760)) 2490 = 51070008031620 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank17 1760)) 2491 = 51883386695994 := by decide +kernel
   refine ⟨rank17 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free17_1 : TransitionSources.Free 2588 2 (bank17 1319) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank17 1319)) 2588 = 32497477626240 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank17 1319)) 2589 = 32936033573520 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank17 1319)) 2588 = 25521725766240 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank17 1319)) 2589 = 25960281713520 := by decide +kernel
   refine ⟨rank17 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3489,14 +3489,14 @@ theorem rank18 (u : ℕ) : P3_7_1.BankOK (bank18 u) :=
   P3_7_1.checked (bank18 u) (m:=130) (B:=180) (J:=40) (N:=69377720320) (M:=30727249) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole18
 theorem free18_0 : TransitionSources.Free 2490 2 (bank18 1703) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank18 1703)) 2490 = 62789535669720 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank18 1703)) 2491 = 63601192902288 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank18 1703)) 2490 = 50323824411720 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank18 1703)) 2491 = 51135481644288 := by decide +kernel
   refine ⟨rank18 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free18_1 : TransitionSources.Free 2588 2 (bank18 1295) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank18 1295)) 2588 = 33024012736464 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank18 1295)) 2589 = 33474549203712 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank18 1295)) 2588 = 25811807663664 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank18 1295)) 2589 = 26262344130912 := by decide +kernel
   refine ⟨rank18 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3505,14 +3505,14 @@ theorem rank19 (u : ℕ) : P3_7_1.BankOK (bank19 u) :=
   P3_7_1.checked (bank19 u) (m:=133) (B:=184) (J:=41) (N:=74336174080) (M:=33586892) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole19
 theorem free19_0 : TransitionSources.Free 2490 2 (bank19 1656) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank19 1656)) 2490 = 62534119158774 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank19 1656)) 2491 = 63351022498458 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank19 1656)) 2490 = 49911662951364 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank19 1656)) 2491 = 50728566291048 := by decide +kernel
   refine ⟨rank19 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free19_1 : TransitionSources.Free 2588 2 (bank19 1276) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank19 1276)) 2588 = 33823543557266 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank19 1276)) 2589 = 34289155446270 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 2 (bank19 1276)) 2588 = 26325316470356 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 2 (bank19 1276)) 2589 = 26790928359360 := by decide +kernel
   refine ⟨rank19 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3521,14 +3521,14 @@ theorem rank20 (u : ℕ) : P3_7_1.BankOK (bank20 u) :=
   P3_7_1.checked (bank20 u) (m:=134) (B:=186) (J:=41) (N:=75585814528) (M:=34768135) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole20
 theorem free20_0 : TransitionSources.Free 2490 3 (bank20 1970) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank20 1970)) 2490 = 90164739182580 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank20 1970)) 2491 = 91343337961914 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank20 1970)) 2490 = 71953820050860 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank20 1970)) 2491 = 73132418830194 := by decide +kernel
   refine ⟨rank20 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free20_1 : TransitionSources.Free 2588 3 (bank20 1460) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank20 1460)) 2588 = 45026803588932 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank20 1460)) 2589 = 45648223917606 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank20 1460)) 2588 = 35019065764512 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank20 1460)) 2589 = 35640486093186 := by decide +kernel
   refine ⟨rank20 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3537,14 +3537,14 @@ theorem rank21 (u : ℕ) : P3_7_1.BankOK (bank21 u) :=
   P3_7_1.checked (bank21 u) (m:=135) (B:=187) (J:=41) (N:=76846465024) (M:=35369225) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole21
 theorem free21_0 : TransitionSources.Free 2490 3 (bank21 1963) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2490 = 89979660427110 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2491 = 91161727794490 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2490 = 71653481909610 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2491 = 72835549276990 := by decide +kernel
   refine ⟨rank21 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free21_1 : TransitionSources.Free 2588 3 (bank21 1459) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1459)) 2588 = 45205231987250 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1459)) 2589 = 45832085356830 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1459)) 2588 = 35076129944750 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1459)) 2589 = 35702983314330 := by decide +kernel
   refine ⟨rank21 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3553,14 +3553,14 @@ theorem rank22 (u : ℕ) : P3_7_1.BankOK (bank22 u) :=
   P3_7_1.checked (bank22 u) (m:=135) (B:=187) (J:=42) (N:=78229012480) (M:=36021740) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole22
 theorem free22_0 : TransitionSources.Free 2490 3 (bank22 1937) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank22 1937)) 2490 = 89814264597516 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank22 1937)) 2491 = 90990670319733 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank22 1937)) 2490 = 71599637631666 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank22 1937)) 2491 = 72776043353883 := by decide +kernel
   refine ⟨rank22 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free22_1 : TransitionSources.Free 2588 3 (bank22 1443) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank22 1443)) 2588 = 45294516798820 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank22 1443)) 2589 = 45921234498530 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank22 1443)) 2588 = 35180498387320 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank22 1443)) 2589 = 35807216087030 := by decide +kernel
   refine ⟨rank22 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3569,14 +3569,14 @@ theorem rank23 (u : ℕ) : P3_7_1.BankOK (bank23 u) :=
   P3_7_1.checked (bank23 u) (m:=137) (B:=190) (J:=42) (N:=80832888832) (M:=37902732) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole23
 theorem free23_0 : TransitionSources.Free 2490 3 (bank23 1898) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank23 1898)) 2490 = 88184257118460 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank23 1898)) 2491 = 89346496080024 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank23 1898)) 2490 = 70117237583460 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank23 1898)) 2491 = 71279476545024 := by decide +kernel
   refine ⟨rank23 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free23_1 : TransitionSources.Free 2588 3 (bank23 1429) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank23 1429)) 2588 = 45361491940050 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank23 1429)) 2589 = 45993896374140 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank23 1429)) 2588 = 35114801414550 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank23 1429)) 2589 = 35747205848640 := by decide +kernel
   refine ⟨rank23 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3585,20 +3585,20 @@ theorem rank24 (u : ℕ) : P3_7_1.BankOK (bank24 u) :=
   P3_7_1.checked (bank24 u) (m:=140) (B:=194) (J:=43) (N:=86317203456) (M:=41244492) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole24
 theorem free24_0 : TransitionSources.Free 2490 3 (bank24 1838) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1838)) 2490 = 86803959990480 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1838)) 2491 = 87960444667464 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1838)) 2490 = 68721823302480 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1838)) 2491 = 69878307979464 := by decide +kernel
   refine ⟨rank24 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free24_1 : TransitionSources.Free 2588 3 (bank24 1404) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1404)) 2588 = 46093808400540 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1404)) 2589 = 46741624468600 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1404)) 2588 = 35537505566540 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1404)) 2589 = 36185321634600 := by decide +kernel
   refine ⟨rank24 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free24_2 : TransitionSources.Free 2588 3 (bank24 1838) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1838)) 2588 = 200139458334912 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1838)) 2589 = 201295943011896 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1838)) 2588 = 182057321646912 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 3 (bank24 1838)) 2589 = 183213806323896 := by decide +kernel
   refine ⟨rank24 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3607,14 +3607,14 @@ theorem rank25 (u : ℕ) : P3_7_1.BankOK (bank25 u) :=
   P3_7_1.checked (bank25 u) (m:=143) (B:=198) (J:=44) (N:=92044001280) (M:=44802338) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole25
 theorem free25_0 : TransitionSources.Free 2490 4 (bank25 2129) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank25 2129)) 2490 = 122429096226225 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank25 2129)) 2491 = 124073447528370 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank25 2129)) 2490 = 96579433851975 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank25 2129)) 2491 = 98223785154120 := by decide +kernel
   refine ⟨rank25 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free25_1 : TransitionSources.Free 2588 4 (bank25 1577) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank25 1577)) 2588 = 60877457884911 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank25 1577)) 2589 = 61743484256868 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank25 1577)) 2588 = 46687505086461 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank25 1577)) 2589 = 47553531458418 := by decide +kernel
   refine ⟨rank25 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3623,14 +3623,14 @@ theorem rank26 (u : ℕ) : P3_7_1.BankOK (bank26 u) :=
   P3_7_1.checked (bank26 u) (m:=145) (B:=201) (J:=44) (N:=94934138880) (M:=47009993) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole26
 theorem free26_0 : TransitionSources.Free 2490 4 (bank26 2102) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank26 2102)) 2490 = 122112483727680 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank26 2102)) 2491 = 123761092458702 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank26 2102)) 2490 = 96128362507680 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank26 2102)) 2491 = 97776971238702 := by decide +kernel
   refine ⟨rank26 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free26_1 : TransitionSources.Free 2588 4 (bank26 1570) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank26 1570)) 2588 = 61675716381662 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank26 1570)) 2589 = 62558524504986 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank26 1570)) 2588 = 47172919911662 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank26 1570)) 2589 = 48055728034986 := by decide +kernel
   refine ⟨rank26 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3643,14 +3643,14 @@ theorem rank28 (u : ℕ) : P3_7_1.BankOK (bank28 u) :=
   P3_7_1.checked (bank28 u) (m:=148) (B:=205) (J:=46) (N:=102693601280) (M:=51790020) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole28
 theorem free28_0 : TransitionSources.Free 2490 4 (bank28 2005) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank28 2005)) 2490 = 119046867311781 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank28 2005)) 2491 = 120665664772563 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank28 2005)) 2490 = 93422156752701 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank28 2005)) 2491 = 95040954213483 := by decide +kernel
   refine ⟨rank28 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free28_1 : TransitionSources.Free 2588 4 (bank28 1523) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank28 1523)) 2588 = 62187980819370 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank28 1523)) 2589 = 63084548091510 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank28 1523)) 2588 = 47395688585370 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank28 1523)) 2589 = 48292255857510 := by decide +kernel
   refine ⟨rank28 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3659,14 +3659,14 @@ theorem rank29 (u : ℕ) : P3_7_1.BankOK (bank29 u) :=
   P3_7_1.checked (bank29 u) (m:=150) (B:=208) (J:=46) (N:=105810755584) (M:=54254747) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole29
 theorem free29_0 : TransitionSources.Free 2490 4 (bank29 1976) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank29 1976)) 2490 = 118298643815901 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank29 1976)) 2491 = 119913144367836 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank29 1976)) 2490 = 92659411226901 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank29 1976)) 2491 = 94273911778836 := by decide +kernel
   refine ⟨rank29 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free29_1 : TransitionSources.Free 2588 4 (bank29 1513) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank29 1513)) 2588 = 62672310984017 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank29 1513)) 2589 = 63580842798156 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank29 1513)) 2588 = 47633601369017 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank29 1513)) 2589 = 48542133183156 := by decide +kernel
   refine ⟨rank29 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3675,26 +3675,26 @@ theorem rank30 (u : ℕ) : P3_7_1.BankOK (bank30 u) :=
   P3_7_1.checked (bank30 u) (m:=151) (B:=209) (J:=47) (N:=109114818560) (M:=56002200) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole30
 theorem free30_0 : TransitionSources.Free 2490 4 (bank30 1953) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank30 1953)) 2490 = 118557704325000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank30 1953)) 2491 = 120180977163080 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank30 1953)) 2490 = 92738768011800 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank30 1953)) 2491 = 94362040849880 := by decide +kernel
   refine ⟨rank30 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free30_1 : TransitionSources.Free 2490 5 (bank30 2315) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank30 2315)) 2490 = 166528167261840 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank30 2315)) 2491 = 168808424026224 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank30 2315)) 2490 = 130259498595120 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank30 2315)) 2491 = 132539755359504 := by decide +kernel
   refine ⟨rank30 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free30_2 : TransitionSources.Free 2588 4 (bank30 1501) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank30 1501)) 2588 = 63412092007512 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank30 1501)) 2589 = 64332484972056 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank30 1501)) 2588 = 48154150754952 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank30 1501)) 2589 = 49074543719496 := by decide +kernel
   refine ⟨rank30 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free30_3 : TransitionSources.Free 2588 5 (bank30 1706) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank30 1706)) 2588 = 81837589756656 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank30 1706)) 2589 = 83026249265088 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank30 1706)) 2588 = 62132046486096 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank30 1706)) 2589 = 63320705994528 := by decide +kernel
   refine ⟨rank30 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3703,26 +3703,26 @@ theorem rank31 (u : ℕ) : P3_7_1.BankOK (bank31 u) :=
   P3_7_1.checked (bank31 u) (m:=153) (B:=212) (J:=47) (N:=112361209856) (M:=58616088) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole31
 theorem free31_0 : TransitionSources.Free 2490 4 (bank31 1925) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank31 1925)) 2490 = 117531090926496 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank31 1925)) 2491 = 119149274725200 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank31 1925)) 2490 = 91705522793616 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank31 1925)) 2491 = 93323706592320 := by decide +kernel
   refine ⟨rank31 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free31_1 : TransitionSources.Free 2490 5 (bank31 2263) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank31 2263)) 2490 = 162166461419520 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank31 2263)) 2491 = 164402179495296 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank31 2263)) 2490 = 126483859437120 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank31 2263)) 2491 = 128719577512896 := by decide +kernel
   refine ⟨rank31 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free31_2 : TransitionSources.Free 2588 4 (bank31 1491) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank31 1491)) 2588 = 63770874360832 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank31 1491)) 2589 = 64702702877280 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank31 1491)) 2588 = 48270559588192 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank31 1491)) 2589 = 49202388104640 := by decide +kernel
   refine ⟨rank31 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free31_3 : TransitionSources.Free 2588 5 (bank31 1686) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank31 1686)) 2588 = 81338045099584 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank31 1686)) 2589 = 82529201546736 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank31 1686)) 2588 = 61522801682944 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank31 1686)) 2589 = 62713958130096 := by decide +kernel
   refine ⟨rank31 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3731,14 +3731,14 @@ theorem rank32 (u : ℕ) : P3_7_1.BankOK (bank32 u) :=
   P3_7_1.checked (bank32 u) (m:=155) (B:=215) (J:=47) (N:=115657932800) (M:=61311840) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole32
 theorem free32_0 : TransitionSources.Free 2490 5 (bank32 2243) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2490 = 163228090869360 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2491 = 165484065212400 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2490 = 127152548289360 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2491 = 129408522632400 := by decide +kernel
   refine ⟨rank32 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free32_1 : TransitionSources.Free 2588 5 (bank32 1683) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank32 1683)) 2588 = 83158591059760 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank32 1683)) 2589 = 84377763679920 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank32 1683)) 2588 = 62838967119760 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank32 1683)) 2589 = 64058139739920 := by decide +kernel
   refine ⟨rank32 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3747,32 +3747,32 @@ theorem rank33 (u : ℕ) : P3_7_1.BankOK (bank33 u) :=
   P3_7_1.checked (bank33 u) (m:=156) (B:=216) (J:=48) (N:=119176429568) (M:=63235028) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole33
 theorem free33_0 : TransitionSources.Free 2490 4 (bank33 1882) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank33 1882)) 2490 = 117425510241144 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank33 1882)) 2491 = 119057441324920 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank33 1882)) 2490 = 91256987286024 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank33 1882)) 2491 = 92888918369800 := by decide +kernel
   refine ⟨rank33 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free33_1 : TransitionSources.Free 2490 5 (bank33 2191) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank33 2191)) 2490 = 159133841296512 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank33 2191)) 2491 = 161345159719120 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank33 2191)) 2490 = 123674784994752 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank33 2191)) 2491 = 125886103417360 := by decide +kernel
   refine ⟨rank33 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free33_2 : TransitionSources.Free 2588 4 (bank33 1472) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank33 1472)) 2588 = 64828129414812 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank33 1472)) 2589 = 65786370787008 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 4 (bank33 1472)) 2588 = 48812344709892 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 4 (bank33 1472)) 2589 = 49770586082088 := by decide +kernel
   refine ⟨rank33 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free33_3 : TransitionSources.Free 2588 5 (bank33 1655) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank33 1655)) 2588 = 82064553684336 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank33 1655)) 2589 = 83275642770120 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank33 1655)) 2588 = 61823606456016 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank33 1655)) 2589 = 63034695541800 := by decide +kernel
   refine ⟨rank33 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free33_4 : TransitionSources.Free 2588 5 (bank33 2191) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank33 2191)) 2588 = 375843046712096 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank33 2191)) 2589 = 378054365134704 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank33 2191)) 2588 = 340383990410336 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank33 2191)) 2589 = 342595308832944 := by decide +kernel
   refine ⟨rank33 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3781,14 +3781,14 @@ theorem rank34 (u : ℕ) : P3_7_1.BankOK (bank34 u) :=
   P3_7_1.checked (bank34 u) (m:=159) (B:=220) (J:=49) (N:=126261657600) (M:=68121522) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole34
 theorem free34_0 : TransitionSources.Free 2490 5 (bank34 2131) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank34 2131)) 2490 = 157584394110780 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank34 2131)) 2491 = 159789736362672 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank34 2131)) 2490 = 122064002639280 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank34 2131)) 2491 = 124269344891172 := by decide +kernel
   refine ⟨rank34 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free34_1 : TransitionSources.Free 2588 5 (bank34 1629) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank34 1629)) 2588 = 83209003333890 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank34 1629)) 2589 = 84445994899420 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank34 1629)) 2588 = 62443557820140 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank34 1629)) 2589 = 63680549385670 := by decide +kernel
   refine ⟨rank34 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3797,14 +3797,14 @@ theorem rank35 (u : ℕ) : P3_7_1.BankOK (bank35 u) :=
   P3_7_1.checked (bank35 u) (m:=163) (B:=226) (J:=50) (N:=135467106304) (M:=75401397) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole35
 theorem free35_0 : TransitionSources.Free 2490 5 (bank35 2061) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank35 2061)) 2490 = 156536512104336 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank35 2061)) 2491 = 158744626290376 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank35 2061)) 2490 = 120820164320556 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank35 2061)) 2491 = 123028278506596 := by decide +kernel
   refine ⟨rank35 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free35_1 : TransitionSources.Free 2588 5 (bank35 1600) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank35 1600)) 2588 = 85225098925368 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank35 1600)) 2589 = 86502482970930 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank35 1600)) 2588 = 63690687909108 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank35 1600)) 2589 = 64968071954670 := by decide +kernel
   refine ⟨rank35 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3826,14 +3826,14 @@ theorem rank36 (u : ℕ) : P3_7_1.BankOK (bank36 u) :=
   P3_7_1.checked (bank36 u) (m:=164) (B:=227) (J:=50) (N:=137325445120) (M:=76474675) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole36
 theorem free36_0 : TransitionSources.Free 2490 5 (bank36 2062) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank36 2062)) 2490 = 157493952435756 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank36 2062)) 2491 = 159723492620474 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank36 2062)) 2490 = 121345560093036 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank36 2062)) 2491 = 123575100277754 := by decide +kernel
   refine ⟨rank36 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free36_1 : TransitionSources.Free 2588 5 (bank36 1602) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank36 1602)) 2588 = 85626458165920 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank36 1602)) 2589 = 86918123339208 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank36 1602)) 2588 = 63798256740400 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank36 1602)) 2589 = 65089921913688 := by decide +kernel
   refine ⟨rank36 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3842,14 +3842,14 @@ theorem rank37 (u : ℕ) : P3_7_1.BankOK (bank37 u) :=
   P3_7_1.checked (bank37 u) (m:=164) (B:=227) (J:=51) (N:=139361517568) (M:=77637159) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole37
 theorem free37_0 : TransitionSources.Free 2490 5 (bank37 2039) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank37 2039)) 2490 = 157016995740360 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank37 2039)) 2491 = 159236425837560 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank37 2039)) 2490 = 121065629796360 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank37 2039)) 2491 = 123285059893560 := by decide +kernel
   refine ⟨rank37 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free37_1 : TransitionSources.Free 2588 5 (bank37 1587) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank37 1587)) 2588 = 85652742096524 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank37 1587)) 2589 = 86943198654036 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank37 1587)) 2588 = 63864779609324 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank37 1587)) 2589 = 65155236166836 := by decide +kernel
   refine ⟨rank37 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3858,14 +3858,14 @@ theorem rank38 (u : ℕ) : P3_7_1.BankOK (bank38 u) :=
   P3_7_1.checked (bank38 u) (m:=166) (B:=230) (J:=51) (N:=143178334208) (M:=80971087) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole38
 theorem free38_0 : TransitionSources.Free 2490 6 (bank38 2327) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank38 2327)) 2490 = 208426905381264 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank38 2327)) 2491 = 211387220962080 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank38 2327)) 2490 = 160337907526704 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank38 2327)) 2491 = 163298223107520 := by decide +kernel
   refine ⟨rank38 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free38_1 : TransitionSources.Free 2588 6 (bank38 1764) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank38 1764)) 2588 = 107786611698180 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank38 1764)) 2589 = 109419365913830 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank38 1764)) 2588 = 80140842931980 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank38 1764)) 2589 = 81773597147630 := by decide +kernel
   refine ⟨rank38 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3874,14 +3874,14 @@ theorem rank39 (u : ℕ) : P3_7_1.BankOK (bank39 u) :=
   P3_7_1.checked (bank39 u) (m:=168) (B:=233) (J:=52) (N:=149189820416) (M:=85660533) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole39
 theorem free39_0 : TransitionSources.Free 2490 5 (bank39 1983) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank39 1983)) 2490 = 157495870487200 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank39 1983)) 2491 = 159737814655296 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank39 1983)) 2490 = 121027137968800 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank39 1983)) 2491 = 123269082136896 := by decide +kernel
   refine ⟨rank39 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free39_1 : TransitionSources.Free 2588 5 (bank39 1564) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank39 1564)) 2588 = 88269720754635 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank39 1564)) 2589 = 89608300772310 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 5 (bank39 1564)) 2588 = 65575013228235 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 5 (bank39 1564)) 2589 = 66913593245910 := by decide +kernel
   refine ⟨rank39 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3890,14 +3890,14 @@ theorem rank40 (u : ℕ) : P3_7_1.BankOK (bank40 u) :=
   P3_7_1.checked (bank40 u) (m:=171) (B:=237) (J:=53) (N:=157407510528) (M:=91783289) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole40
 theorem free40_0 : TransitionSources.Free 2490 6 (bank40 2218) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank40 2218)) 2490 = 205299263865570 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank40 2218)) 2491 = 208244456206528 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank40 2218)) 2490 = 157195337843670 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank40 2218)) 2491 = 160140530184628 := by decide +kernel
   refine ⟨rank40 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free40_1 : TransitionSources.Free 2588 6 (bank40 1714) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank40 1714)) 2588 = 110107407532850 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank40 1714)) 2589 = 111795417497400 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank40 1714)) 2588 = 81369730865150 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank40 1714)) 2589 = 83057740829700 := by decide +kernel
   refine ⟨rank40 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3906,14 +3906,14 @@ theorem rank41 (u : ℕ) : P3_7_1.BankOK (bank41 u) :=
   P3_7_1.checked (bank41 u) (m:=174) (B:=241) (J:=53) (N:=163628974080) (M:=96837455) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole41
 theorem free41_0 : TransitionSources.Free 2490 8 (bank41 2989) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2490 = 381306596022105 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2491 = 386825345014615 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2490 = 290765053675005 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2491 = 296283802667515 := by decide +kernel
   refine ⟨rank41 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free41_1 : TransitionSources.Free 2588 8 (bank41 2155) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2155)) 2588 = 178198064507078 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2155)) 2589 = 180951434720826 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2155)) 2588 = 131115599905598 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2155)) 2589 = 133868970119346 := by decide +kernel
   refine ⟨rank41 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3922,44 +3922,44 @@ theorem rank42 (u : ℕ) : P3_7_1.BankOK (bank42 u) :=
   P3_7_1.checked (bank42 u) (m:=174) (B:=241) (J:=54) (N:=165921423360) (M:=98228328) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole42
 theorem free42_0 : TransitionSources.Free 2490 6 (bank42 2171) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank42 2171)) 2490 = 205096831772250 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank42 2171)) 2491 = 208058251957578 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank42 2171)) 2490 = 156541161983250 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank42 2171)) 2491 = 159502582168578 := by decide +kernel
   refine ⟨rank42 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free42_1 : TransitionSources.Free 2490 7 (bank42 2497) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank42 2497)) 2490 = 270784682794065 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank42 2497)) 2491 = 274701358966947 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank42 2497)) 2490 = 206563382843565 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank42 2497)) 2491 = 210480059016447 := by decide +kernel
   refine ⟨rank42 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free42_2 : TransitionSources.Free 2490 10 (bank42 4552) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2490 = 899393494188915 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2491 = 912402660816867 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2490 = 686083561523415 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2491 = 699092728151367 := by decide +kernel
   refine ⟨rank42 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free42_3 : TransitionSources.Free 2588 6 (bank42 1693) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank42 1693)) 2588 = 111874620800943 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank42 1693)) 2589 = 113603036179479 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank42 1693)) 2588 = 82335095593443 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank42 1693)) 2589 = 84063510971979 := by decide +kernel
   refine ⟨rank42 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free42_4 : TransitionSources.Free 2588 7 (bank42 1886) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank42 1886)) 2588 = 139024416951024 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank42 1886)) 2589 = 141169063070112 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank42 1886)) 2588 = 102372702687024 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank42 1886)) 2589 = 104517348806112 := by decide +kernel
   refine ⟨rank42 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free42_5 : TransitionSources.Free 2588 7 (bank42 2497) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank42 2497)) 2588 = 654618947736501 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank42 2497)) 2589 = 658535623909383 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank42 2497)) 2588 = 590397647786001 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank42 2497)) 2589 = 594314323958883 := by decide +kernel
   refine ⟨rank42 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free42_6 : TransitionSources.Free 2588 10 (bank42 2862) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank42 2862)) 2588 = 319658283184856 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank42 2862)) 2589 = 324594173012648 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank42 2862)) 2588 = 235302519076856 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank42 2862)) 2589 = 240238408904648 := by decide +kernel
   refine ⟨rank42 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3968,14 +3968,14 @@ theorem rank43 (u : ℕ) : P3_7_1.BankOK (bank43 u) :=
   P3_7_1.checked (bank43 u) (m:=176) (B:=244) (J:=54) (N:=170203545600) (M:=102199273) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole43
 theorem free43_0 : TransitionSources.Free 2490 6 (bank43 2152) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank43 2152)) 2490 = 205130153047215 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank43 2152)) 2491 = 208107583572812 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank43 2152)) 2490 = 156198308872815 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank43 2152)) 2491 = 159175739398412 := by decide +kernel
   refine ⟨rank43 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free43_1 : TransitionSources.Free 2588 6 (bank43 1688) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank43 1688)) 2588 = 113390671080753 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank43 1688)) 2589 = 115148906617734 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 6 (bank43 1688)) 2588 = 83273220288753 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 6 (bank43 1688)) 2589 = 85031455825734 := by decide +kernel
   refine ⟨rank43 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -3984,14 +3984,14 @@ theorem rank44 (u : ℕ) : P3_7_1.BankOK (bank44 u) :=
   P3_7_1.checked (bank44 u) (m:=178) (B:=247) (J:=55) (N:=176946151424) (M:=107778015) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole44
 theorem free44_0 : TransitionSources.Free 2490 7 (bank44 2409) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank44 2409)) 2490 = 266550720751380 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank44 2409)) 2491 = 270431460215960 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank44 2409)) 2490 = 202694842794180 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank44 2409)) 2491 = 206575582258760 := by decide +kernel
   refine ⟨rank44 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free44_1 : TransitionSources.Free 2588 7 (bank44 1848) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank44 1848)) 2588 = 140799952266940 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank44 1848)) 2589 = 142991806364670 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank44 1848)) 2588 = 103207966548940 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank44 1848)) 2589 = 105399820646670 := by decide +kernel
   refine ⟨rank44 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4000,14 +4000,14 @@ theorem rank45 (u : ℕ) : P3_7_1.BankOK (bank45 u) :=
   P3_7_1.checked (bank45 u) (m:=183) (B:=254) (J:=57) (N:=193292926976) (M:=121131076) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole45
 theorem free45_0 : TransitionSources.Free 2490 7 (bank45 2316) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank45 2316)) 2490 = 266252430431526 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank45 2316)) 2491 = 270158427298410 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank45 2316)) 2490 = 201693435675396 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank45 2316)) 2491 = 205599432542280 := by decide +kernel
   refine ⟨rank45 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free45_1 : TransitionSources.Free 2588 7 (bank45 1806) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank45 1806)) 2588 = 145543494849168 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank45 1806)) 2589 = 147823192446072 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank45 1806)) 2588 = 106272321924288 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank45 1806)) 2589 = 108552019521192 := by decide +kernel
   refine ⟨rank45 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4016,14 +4016,14 @@ theorem rank46 (u : ℕ) : P3_7_1.BankOK (bank46 u) :=
   P3_7_1.checked (bank46 u) (m:=189) (B:=262) (J:=58) (N:=210421678080) (M:=135575420) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole46
 theorem free46_0 : TransitionSources.Free 2490 7 (bank46 2247) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank46 2247)) 2490 = 265802194608424 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank46 2247)) 2491 = 269760352612288 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank46 2247)) 2490 = 199841466662584 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank46 2247)) 2491 = 203799624666448 := by decide +kernel
   refine ⟨rank46 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free46_1 : TransitionSources.Free 2588 7 (bank46 1778) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank46 1778)) 2588 = 149103347316180 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank46 1778)) 2589 = 151481906643360 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 7 (bank46 1778)) 2588 = 107789501160780 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 7 (bank46 1778)) 2589 = 110168060487960 := by decide +kernel
   refine ⟨rank46 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4032,14 +4032,14 @@ theorem rank47 (u : ℕ) : P3_7_1.BankOK (bank47 u) :=
   P3_7_1.checked (bank47 u) (m:=190) (B:=263) (J:=59) (N:=215642275840) (M:=139044661) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole47
 theorem free47_0 : TransitionSources.Free 2490 10 (bank47 3362) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank47 3362)) 2490 = 606066432213600 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank47 3362)) 2491 = 615128293178154 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank47 3362)) 2490 = 454849453335600 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank47 3362)) 2491 = 463911314300154 := by decide +kernel
   refine ⟨rank47 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free47_1 : TransitionSources.Free 2588 10 (bank47 2413) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank47 2413)) 2588 = 279831956013946 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank47 2413)) 2589 = 284312276593338 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank47 2413)) 2588 = 201907800648946 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank47 2413)) 2589 = 206388121228338 := by decide +kernel
   refine ⟨rank47 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4048,14 +4048,14 @@ theorem rank48 (u : ℕ) : P3_7_1.BankOK (bank48 u) :=
   P3_7_1.checked (bank48 u) (m:=192) (B:=266) (J:=59) (N:=220738355200) (M:=144192301) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole48
 theorem free48_0 : TransitionSources.Free 2490 8 (bank48 2482) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2490 = 336282884453100 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2491 = 341328881444174 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2490 = 251907763493100 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2491 = 256953760484174 := by decide +kernel
   refine ⟨rank48 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free48_1 : TransitionSources.Free 2588 8 (bank48 1930) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank48 1930)) 2588 = 182256684968704 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank48 1930)) 2589 = 185185101382482 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank48 1930)) 2588 = 131220818408704 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank48 1930)) 2589 = 134149234822482 := by decide +kernel
   refine ⟨rank48 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4064,14 +4064,14 @@ theorem rank49 (u : ℕ) : P3_7_1.BankOK (bank49 u) :=
   P3_7_1.checked (bank49 u) (m:=193) (B:=268) (J:=59) (N:=223309987840) (M:=147695211) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole49
 theorem free49_0 : TransitionSources.Free 2490 9 (bank49 2815) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank49 2815)) 2490 = 439223759124480 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank49 2815)) 2491 = 445808512055808 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank49 2815)) 2490 = 329220999866880 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank49 2815)) 2491 = 335805752798208 := by decide +kernel
   refine ⟨rank49 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free49_1 : TransitionSources.Free 2588 9 (bank49 2130) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank49 2130)) 2588 = 225005120173784 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank49 2130)) 2589 = 228623348606982 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank49 2130)) 2588 = 162003062845184 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank49 2130)) 2589 = 165621291278382 := by decide +kernel
   refine ⟨rank49 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4080,14 +4080,14 @@ theorem rank50 (u : ℕ) : P3_7_1.BankOK (bank50 u) :=
   P3_7_1.checked (bank50 u) (m:=193) (B:=268) (J:=60) (N:=226125676544) (M:=149605064) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole50
 theorem free50_0 : TransitionSources.Free 2490 8 (bank50 2450) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank50 2450)) 2490 = 338323621773204 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank50 2450)) 2491 = 343388418722628 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank50 2450)) 2490 = 253772606595984 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank50 2450)) 2491 = 258837403545408 := by decide +kernel
   refine ⟨rank50 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free50_1 : TransitionSources.Free 2588 8 (bank50 1914) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank50 1914)) 2588 = 185430016449340 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank50 1914)) 2589 = 188396927266860 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 8 (bank50 1914)) 2588 = 133809858111440 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 8 (bank50 1914)) 2589 = 136776768928960 := by decide +kernel
   refine ⟨rank50 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4096,14 +4096,14 @@ theorem rank51 (u : ℕ) : P3_7_1.BankOK (bank51 u) :=
   P3_7_1.checked (bank51 u) (m:=194) (B:=269) (J:=59) (N:=225897349120) (M:=149468191) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole51
 theorem free51_0 : TransitionSources.Free 2490 9 (bank51 2810) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank51 2810)) 2490 = 439460856932400 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank51 2810)) 2491 = 446070331036638 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank51 2810)) 2490 = 328820332075200 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank51 2810)) 2491 = 335429806179438 := by decide +kernel
   refine ⟨rank51 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free51_1 : TransitionSources.Free 2588 9 (bank51 2130) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank51 2130)) 2588 = 226208374875604 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank51 2130)) 2589 = 229853257856802 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank51 2130)) 2588 = 162615462422404 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank51 2130)) 2589 = 166260345403602 := by decide +kernel
   refine ⟨rank51 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4112,20 +4112,20 @@ theorem rank52 (u : ℕ) : P3_7_1.BankOK (bank52 u) :=
   P3_7_1.checked (bank52 u) (m:=204) (B:=283) (J:=63) (N:=265373614080) (M:=184912224) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole52
 theorem free52_0 : TransitionSources.Free 2490 10 (bank52 2900) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2900)) 2490 = 537160322583840 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2900)) 2491 = 545377667891232 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2900)) 2490 = 398393173777440 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2900)) 2491 = 406610519084832 := by decide +kernel
   refine ⟨rank52 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free52_1 : TransitionSources.Free 2588 10 (bank52 2212) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2212)) 2588 = 279146770011168 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2212)) 2589 = 283735135236384 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2212)) 2588 = 198385979988768 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2212)) 2589 = 202974345213984 := by decide +kernel
   refine ⟨rank52 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free52_2 : TransitionSources.Free 2588 10 (bank52 2900) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2900)) 2588 = 1342460162708256 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2900)) 2589 = 1350677508015648 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2900)) 2588 = 1203693013901856 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank52 2900)) 2589 = 1211910359209248 := by decide +kernel
   refine ⟨rank52 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4134,14 +4134,14 @@ theorem rank53 (u : ℕ) : P3_7_1.BankOK (bank53 u) :=
   P3_7_1.checked (bank53 u) (m:=205) (B:=284) (J:=64) (N:=271454044160) (M:=189280842) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole53
 theorem free53_0 : TransitionSources.Free 2490 10 (bank53 2871) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank53 2871)) 2490 = 536337934447520 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank53 2871)) 2491 = 544566249546232 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank53 2871)) 2490 = 397253731904520 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank53 2871)) 2491 = 405482047003232 := by decide +kernel
   refine ⟨rank53 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free53_1 : TransitionSources.Free 2588 10 (bank53 2196) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank53 2196)) 2588 = 280108716543396 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank53 2196)) 2589 = 284728891862558 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank53 2196)) 2588 = 198710387781646 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank53 2196)) 2589 = 203330563100808 := by decide +kernel
   refine ⟨rank53 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4163,14 +4163,14 @@ theorem rank54 (u : ℕ) : P3_7_1.BankOK (bank54 u) :=
   P3_7_1.checked (bank54 u) (m:=212) (B:=294) (J:=65) (N:=295979712512) (M:=214017359) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole54
 theorem free54_0 : TransitionSources.Free 2490 10 (bank54 2755) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank54 2755)) 2490 = 527738457295608 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank54 2755)) 2491 = 535942038377980 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank54 2755)) 2490 = 388199623861608 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank54 2755)) 2491 = 396403204943980 := by decide +kernel
   refine ⟨rank54 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free54_1 : TransitionSources.Free 2588 10 (bank54 2149) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank54 2149)) 2588 = 287022832628000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank54 2149)) 2589 = 291813607639050 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank54 2149)) 2588 = 202093447703000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank54 2149)) 2589 = 206884222714050 := by decide +kernel
   refine ⟨rank54 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4179,14 +4179,14 @@ theorem rank55 (u : ℕ) : P3_7_1.BankOK (bank55 u) :=
   P3_7_1.checked (bank55 u) (m:=215) (B:=298) (J:=67) (N:=312397004800) (M:=228740750) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole55
 theorem free55_0 : TransitionSources.Free 2490 9 (bank55 2427) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank55 2427)) 2490 = 431142498911040 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank55 2427)) 2491 = 437858985499320 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank55 2427)) 2490 = 316681350334440 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank55 2427)) 2491 = 323397836922720 := by decide +kernel
   refine ⟨rank55 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free55_1 : TransitionSources.Free 2588 9 (bank55 1948) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank55 1948)) 2588 = 246957752969000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank55 1948)) 2589 = 251110173480000 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 9 (bank55 1948)) 2588 = 173196488541500 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 9 (bank55 1948)) 2589 = 177348909052500 := by decide +kernel
   refine ⟨rank55 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4195,14 +4195,14 @@ theorem rank56 (u : ℕ) : P3_7_1.BankOK (bank56 u) :=
   P3_7_1.checked (bank56 u) (m:=222) (B:=308) (J:=69) (N:=343008870400) (M:=260075583) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole56
 theorem free56_0 : TransitionSources.Free 2490 10 (bank56 2591) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank56 2591)) 2490 = 531307608785280 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank56 2591)) 2491 = 539677956728448 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank56 2591)) 2490 = 387956557730880 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank56 2591)) 2491 = 396326905674048 := by decide +kernel
   refine ⟨rank56 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free56_1 : TransitionSources.Free 2588 10 (bank56 2069) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank56 2069)) 2588 = 301147604978040 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank56 2069)) 2589 = 306269807814720 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank56 2069)) 2588 = 209712322287540 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank56 2069)) 2589 = 214834525124220 := by decide +kernel
   refine ⟨rank56 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4211,14 +4211,14 @@ theorem rank57 (u : ℕ) : P3_7_1.BankOK (bank57 u) :=
   P3_7_1.checked (bank57 u) (m:=224) (B:=311) (J:=70) (N:=353725317120) (M:=271261163) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole57
 theorem free57_0 : TransitionSources.Free 2490 11 (bank57 2831) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 11 (bank57 2831)) 2490 = 653982610784160 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 11 (bank57 2831)) 2491 = 664299478572024 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 11 (bank57 2831)) 2490 = 477258435349920 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 11 (bank57 2831)) 2491 = 487575303137784 := by decide +kernel
   refine ⟨rank57 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free57_1 : TransitionSources.Free 2588 11 (bank57 2225) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 11 (bank57 2225)) 2588 = 360246809347278 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 11 (bank57 2225)) 2589 = 366363089974959 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 11 (bank57 2225)) 2588 = 251052119901198 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 11 (bank57 2225)) 2589 = 257168400528879 := by decide +kernel
   refine ⟨rank57 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4227,14 +4227,14 @@ theorem rank58 (u : ℕ) : P3_7_1.BankOK (bank58 u) :=
   P3_7_1.checked (bank58 u) (m:=225) (B:=312) (J:=70) (N:=357261639680) (M:=274069426) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole58
 theorem free58_0 : TransitionSources.Free 2490 10 (bank58 2557) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank58 2557)) 2490 = 534327934498137 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank58 2557)) 2491 = 542793357063674 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank58 2557)) 2490 = 388974100007637 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank58 2557)) 2491 = 397439522573174 := by decide +kernel
   refine ⟨rank58 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free58_1 : TransitionSources.Free 2588 10 (bank58 2054) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank58 2054)) 2588 = 307344823324260 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank58 2054)) 2589 = 312587437790820 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank58 2054)) 2588 = 213525865654260 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank58 2054)) 2589 = 218768480120820 := by decide +kernel
   refine ⟨rank58 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4251,14 +4251,14 @@ theorem rank61 (u : ℕ) : P3_7_1.BankOK (bank61 u) :=
   P3_7_1.checked (bank61 u) (m:=227) (B:=315) (J:=71) (N:=368270376960) (M:=285699863) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole61
 theorem free61_0 : TransitionSources.Free 2490 10 (bank61 2536) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2490 = 542914969137432 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2491 = 551509635058210 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2490 = 395319403908672 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2491 = 403914069829450 := by decide +kernel
   refine ⟨rank61 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free61_1 : TransitionSources.Free 2588 10 (bank61 2044) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2044)) 2588 = 313878601540580 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2044)) 2589 = 319236987256710 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2044)) 2588 = 217969424328380 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2044)) 2589 = 223327810044510 := by decide +kernel
   refine ⟨rank61 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4267,14 +4267,14 @@ theorem rank62 (u : ℕ) : P3_7_1.BankOK (bank62 u) :=
   P3_7_1.checked (bank62 u) (m:=237) (B:=328) (J:=74) (N:=418217984000) (M:=335760609) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole62
 theorem free62_0 : TransitionSources.Free 2490 14 (bank62 3617) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank62 3617)) 2490 = 1212726328936065 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank62 3617)) 2491 = 1232333032686066 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank62 3617)) 2490 = 872929273723065 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank62 3617)) 2491 = 892535977473066 := by decide +kernel
   refine ⟨rank62 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free62_1 : TransitionSources.Free 2588 14 (bank62 2724) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank62 2724)) 2588 = 609547613707975 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank62 2724)) 2589 = 620219538584550 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank62 2724)) 2588 = 416770788682975 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank62 2724)) 2589 = 427442713559550 := by decide +kernel
   refine ⟨rank62 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4283,14 +4283,14 @@ theorem rank63 (u : ℕ) : P3_7_1.BankOK (bank63 u) :=
   P3_7_1.checked (bank63 u) (m:=239) (B:=332) (J:=74) (N:=426141286400) (M:=349077659) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole63
 theorem free63_0 : TransitionSources.Free 2490 12 (bank63 2899) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 12 (bank63 2899)) 2490 = 798689999753250 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 12 (bank63 2899)) 2491 = 811579422967300 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 12 (bank63 2899)) 2490 = 575504175653250 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 12 (bank63 2899)) 2491 = 588393598867300 := by decide +kernel
   refine ⟨rank63 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free63_1 : TransitionSources.Free 2588 12 (bank63 2304) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 12 (bank63 2304)) 2588 = 448499730276755 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 12 (bank63 2304)) 2589 = 456313299967890 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 12 (bank63 2304)) 2588 = 307489340706755 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 12 (bank63 2304)) 2589 = 315302910397890 := by decide +kernel
   refine ⟨rank63 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4299,14 +4299,14 @@ theorem rank64 (u : ℕ) : P3_7_1.BankOK (bank64 u) :=
   P3_7_1.checked (bank64 u) (m:=243) (B:=337) (J:=74) (N:=442223820800) (M:=366224034) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole64
 theorem free64_0 : TransitionSources.Free 2490 14 (bank64 3514) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank64 3514)) 2490 = 1197894853935450 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank64 3514)) 2491 = 1217392081710930 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank64 3514)) 2490 = 858911609002950 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank64 3514)) 2491 = 878408836778430 := by decide +kernel
   refine ⟨rank64 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free64_1 : TransitionSources.Free 2588 14 (bank64 2688) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank64 2688)) 2588 = 621971039388649 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank64 2688)) 2589 = 632919814288047 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank64 2688)) 2588 = 423568549027399 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank64 2688)) 2589 = 434517323926797 := by decide +kernel
   refine ⟨rank64 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4315,20 +4315,20 @@ theorem rank65 (u : ℕ) : P3_7_1.BankOK (bank65 u) :=
   P3_7_1.checked (bank65 u) (m:=252) (B:=350) (J:=78) (N:=498909577216) (M:=430562752) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole65
 theorem free65_0 : TransitionSources.Free 2490 15 (bank65 3612) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank65 3612)) 2490 = 1413468970950552 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank65 3612)) 2491 = 1436694829605296 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank65 3612)) 2490 = 1007952648015192 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank65 3612)) 2491 = 1031178506669936 := by decide +kernel
   refine ⟨rank65 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free65_1 : TransitionSources.Free 2588 15 (bank65 2772) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank65 2772)) 2588 = 737213342565544 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank65 2772)) 2589 = 750341030061408 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank65 2772)) 2588 = 498317519348584 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank65 2772)) 2589 = 511445206844448 := by decide +kernel
   refine ⟨rank65 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free65_2 : TransitionSources.Free 2588 15 (bank65 3612) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank65 3612)) 2588 = 3689603119115464 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank65 3612)) 2589 = 3712828977770208 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank65 3612)) 2588 = 3284086796180104 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank65 3612)) 2589 = 3307312654834848 := by decide +kernel
   refine ⟨rank65 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4337,14 +4337,14 @@ theorem rank66 (u : ℕ) : P3_7_1.BankOK (bank66 u) :=
   P3_7_1.checked (bank66 u) (m:=256) (B:=355) (J:=79) (N:=521718988800) (M:=455042366) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole66
 theorem free66_0 : TransitionSources.Free 2490 15 (bank66 3528) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank66 3528)) 2490 = 1388398234906080 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank66 3528)) 2491 = 1411430736413252 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank66 3528)) 2490 = 984659856154080 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank66 3528)) 2491 = 1007692357661252 := by decide +kernel
   refine ⟨rank66 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free66_1 : TransitionSources.Free 2588 15 (bank66 2733) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank66 2733)) 2588 = 738017365505656 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank66 2733)) 2589 = 751282171581168 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank66 2733)) 2588 = 495674905601656 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank66 2733)) 2589 = 508939711677168 := by decide +kernel
   refine ⟨rank66 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4353,14 +4353,14 @@ theorem rank67 (u : ℕ) : P3_7_1.BankOK (bank67 u) :=
   P3_7_1.checked (bank67 u) (m:=256) (B:=355) (J:=80) (N:=526651490304) (M:=459454565) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole67
 theorem free67_0 : TransitionSources.Free 2490 16 (bank67 3891) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank67 3891)) 2490 = 1714015965100404 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank67 3891)) 2491 = 1742363884106888 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank67 3891)) 2490 = 1217607354059124 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank67 3891)) 2491 = 1245955273065608 := by decide +kernel
   refine ⟨rank67 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free67_1 : TransitionSources.Free 2588 16 (bank67 2944) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank67 2944)) 2588 = 868560616268870 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank67 2944)) 2589 = 884134688995050 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank67 2944)) 2588 = 584310852275270 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank67 2944)) 2589 = 599884925001450 := by decide +kernel
   refine ⟨rank67 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4369,14 +4369,14 @@ theorem rank68 (u : ℕ) : P3_7_1.BankOK (bank68 u) :=
   P3_7_1.checked (bank68 u) (m:=259) (B:=359) (J:=80) (N:=540538306560) (M:=476279615) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole68
 theorem free68_0 : TransitionSources.Free 2490 14 (bank68 3168) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank68 3168)) 2490 = 1153724485341000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank68 3168)) 2491 = 1172922660237230 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank68 3168)) 2490 = 816525493869000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank68 3168)) 2491 = 835723668765230 := by decide +kernel
   refine ⟨rank68 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free68_1 : TransitionSources.Free 2588 14 (bank68 2518) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank68 2518)) 2588 = 644580625498040 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank68 2518)) 2589 = 656219909769270 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank68 2518)) 2588 = 431505146266040 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank68 2518)) 2589 = 443144430537270 := by decide +kernel
   refine ⟨rank68 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4385,14 +4385,14 @@ theorem rank69 (u : ℕ) : P3_7_1.BankOK (bank69 u) :=
   P3_7_1.checked (bank69 u) (m:=260) (B:=360) (J:=82) (N:=555371724800) (M:=489737381) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole69
 theorem free69_0 : TransitionSources.Free 2490 18 (bank69 4787) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank69 4787)) 2490 = 2716558966523934 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank69 4787)) 2491 = 2761687512128412 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank69 4787)) 2490 = 1924841180027934 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank69 4787)) 2491 = 1969969725632412 := by decide +kernel
   refine ⟨rank69 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free69_1 : TransitionSources.Free 2588 18 (bank69 3442) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank69 3442)) 2588 = 1240722455943278 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank69 3442)) 2589 = 1263112732932666 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank69 3442)) 2588 = 831300066567278 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank69 3442)) 2589 = 853690343556666 := by decide +kernel
   refine ⟨rank69 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4401,14 +4401,14 @@ theorem rank70 (u : ℕ) : P3_7_1.BankOK (bank70 u) :=
   P3_7_1.checked (bank70 u) (m:=260) (B:=361) (J:=79) (N:=540090040320) (M:=480182166) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole70
 theorem free70_0 : TransitionSources.Free 2490 15 (bank70 3511) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank70 3511)) 2490 = 1420636649027040 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank70 3511)) 2491 = 1444228536940416 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank70 3511)) 2490 = 1006831666787040 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank70 3511)) 2491 = 1030423554700416 := by decide +kernel
   refine ⟨rank70 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free70_1 : TransitionSources.Free 2588 15 (bank70 2735) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank70 2735)) 2588 = 763450751179584 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank70 2735)) 2589 = 777189611809152 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank70 2735)) 2588 = 512288741899584 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank70 2735)) 2589 = 526027602529152 := by decide +kernel
   refine ⟨rank70 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4417,14 +4417,14 @@ theorem rank71 (u : ℕ) : P3_7_1.BankOK (bank71 u) :=
   P3_7_1.checked (bank71 u) (m:=262) (B:=363) (J:=82) (N:=564966981632) (M:=502963348) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole71
 theorem free71_0 : TransitionSources.Free 2490 12 (bank71 2671) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 12 (bank71 2671)) 2490 = 854411362677552 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 12 (bank71 2671)) 2491 = 868679888664008 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 12 (bank71 2671)) 2490 = 603576831831312 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 12 (bank71 2671)) 2491 = 617845357817768 := by decide +kernel
   refine ⟨rank71 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free71_1 : TransitionSources.Free 2588 12 (bank71 2198) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 12 (bank71 2198)) 2588 = 512862337838448 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 12 (bank71 2198)) 2589 = 522135680054844 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 12 (bank71 2198)) 2588 = 342959817776448 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 12 (bank71 2198)) 2589 = 352233159992844 := by decide +kernel
   refine ⟨rank71 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4446,14 +4446,14 @@ theorem rank72 (u : ℕ) : P3_7_1.BankOK (bank72 u) :=
   P3_7_1.checked (bank72 u) (m:=266) (B:=369) (J:=83) (N:=589745881088) (M:=535097333) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole72
 theorem free72_0 : TransitionSources.Free 2490 13 (bank72 2841) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank72 2841)) 2490 = 1005030888620850 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank72 2841)) 2491 = 1021871907271474 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank72 2841)) 2490 = 708501846824730 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank72 2841)) 2491 = 725342865475354 := by decide +kernel
   refine ⟨rank72 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free72_1 : TransitionSources.Free 2588 13 (bank72 2320) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank72 2320)) 2588 = 593180617327958 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank72 2320)) 2589 = 603958654279464 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank72 2320)) 2588 = 395390924140718 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank72 2320)) 2589 = 406168961092224 := by decide +kernel
   refine ⟨rank72 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4462,14 +4462,14 @@ theorem rank73 (u : ℕ) : P3_7_1.BankOK (bank73 u) :=
   P3_7_1.checked (bank73 u) (m:=269) (B:=373) (J:=83) (N:=604708536320) (M:=553942033) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole73
 theorem free73_0 : TransitionSources.Free 2490 20 (bank73 5660) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2490 = 4043258009595090 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2491 = 4111454041658064 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2490 = 2839175522070390 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2491 = 2907371554133364 := by decide +kernel
   refine ⟨rank73 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free73_1 : TransitionSources.Free 2588 20 (bank73 3927) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank73 3927)) 2588 = 1717587125639256 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank73 3927)) 2589 = 1749091106137608 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank73 3927)) 2588 = 1137829155214056 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank73 3927)) 2589 = 1169333135712408 := by decide +kernel
   refine ⟨rank73 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4478,38 +4478,38 @@ theorem rank74 (u : ℕ) : P3_7_1.BankOK (bank74 u) :=
   P3_7_1.checked (bank74 u) (m:=269) (B:=373) (J:=84) (N:=610154577920) (M:=559058208) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole74
 theorem free74_0 : TransitionSources.Free 2490 13 (bank74 2818) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank74 2818)) 2490 = 1017708148165590 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank74 2818)) 2491 = 1034813079131436 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank74 2818)) 2490 = 715974684643590 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank74 2818)) 2491 = 733079615609436 := by decide +kernel
   refine ⟨rank74 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free74_1 : TransitionSources.Free 2490 16 (bank74 3583) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank74 3583)) 2490 = 1643216245251840 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank74 3583)) 2491 = 1670861701264896 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank74 3583)) 2490 = 1155534550275840 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank74 3583)) 2491 = 1183180006288896 := by decide +kernel
   refine ⟨rank74 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free74_2 : TransitionSources.Free 2490 21 (bank74 6544) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2490 = 5476963273499025 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2491 = 5569145644068930 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2490 = 3850797014936025 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2491 = 3942979385505930 := by decide +kernel
   refine ⟨rank74 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free74_3 : TransitionSources.Free 2588 13 (bank74 2309) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank74 2309)) 2588 = 602592861704295 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank74 2309)) 2589 = 613613202339060 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank74 2309)) 2588 = 399968705585295 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank74 2309)) 2589 = 410989046220060 := by decide +kernel
   refine ⟨rank74 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free74_4 : TransitionSources.Free 2588 16 (bank74 2799) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank74 2799)) 2588 = 884857071250600 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank74 2799)) 2589 = 901047181120800 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank74 2799)) 2588 = 587176538730600 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank74 2799)) 2589 = 603366648600800 := by decide +kernel
   refine ⟨rank74 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free74_5 : TransitionSources.Free 2588 21 (bank74 4330) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank74 4330)) 2588 = 2115747383538822 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank74 4330)) 2589 = 2154477673845576 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank74 4330)) 2588 = 1403622886976022 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank74 4330)) 2589 = 1442353177282776 := by decide +kernel
   refine ⟨rank74 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4518,14 +4518,14 @@ theorem rank75 (u : ℕ) : P3_7_1.BankOK (bank75 u) :=
   P3_7_1.checked (bank75 u) (m:=272) (B:=377) (J:=84) (N:=625462476800) (M:=578534598) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole75
 theorem free75_0 : TransitionSources.Free 2490 20 (bank75 5459) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank75 5459)) 2490 = 3866136351099750 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank75 5459)) 2491 = 3931608319597140 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank75 5459)) 2490 = 2707994033403750 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank75 5459)) 2491 = 2773466001901140 := by decide +kernel
   refine ⟨rank75 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free75_1 : TransitionSources.Free 2588 20 (bank75 3842) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank75 3842)) 2588 = 1686813678877446 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank75 3842)) 2589 = 1717934310839628 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank75 3842)) 2588 = 1113026453610246 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank75 3842)) 2589 = 1144147085572428 := by decide +kernel
   refine ⟨rank75 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4534,14 +4534,14 @@ theorem rank76 (u : ℕ) : P3_7_1.BankOK (bank76 u) :=
   P3_7_1.checked (bank76 u) (m:=272) (B:=377) (J:=85) (N:=631028580352) (M:=583814440) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole76
 theorem free76_0 : TransitionSources.Free 2490 18 (bank76 4276) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank76 4276)) 2490 = 2405666031838251 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank76 4276)) 2491 = 2446293014513621 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank76 4276)) 2490 = 1687690052637771 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank76 4276)) 2491 = 1728317035313141 := by decide +kernel
   refine ⟨rank76 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free76_1 : TransitionSources.Free 2588 18 (bank76 3214) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank76 3214)) 2588 = 1197528421597240 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank76 3214)) 2589 = 1219554389169240 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank76 3214)) 2588 = 791807968842040 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank76 3214)) 2589 = 813833936414040 := by decide +kernel
   refine ⟨rank76 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4550,14 +4550,14 @@ theorem rank77 (u : ℕ) : P3_7_1.BankOK (bank77 u) :=
   P3_7_1.checked (bank77 u) (m:=275) (B:=382) (J:=83) (N:=635228389376) (M:=597984703) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole77
 theorem free77_0 : TransitionSources.Free 2490 20 (bank77 5503) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank77 5503)) 2490 = 4012368817290240 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank77 5503)) 2491 = 4080052264368896 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank77 5503)) 2490 = 2817257275050240 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank77 5503)) 2491 = 2884940722128896 := by decide +kernel
   refine ⟨rank77 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free77_1 : TransitionSources.Free 2588 20 (bank77 3883) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank77 3883)) 2588 = 1763743464582928 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank77 3883)) 2589 = 1796083257467784 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank77 3883)) 2588 = 1168570854627928 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank77 3883)) 2589 = 1200910647512784 := by decide +kernel
   refine ⟨rank77 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4578,14 +4578,14 @@ theorem rank81 (u : ℕ) : P3_7_1.BankOK (bank81 u) :=
   P3_7_1.checked (bank81 u) (m:=276) (B:=383) (J:=83) (N:=640392101888) (M:=603020643) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole81
 theorem free81_0 : TransitionSources.Free 2490 20 (bank81 5502) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank81 5502)) 2490 = 4025676926490972 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank81 5502)) 2491 = 4093715498974754 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank81 5502)) 2490 = 2823144249959772 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank81 5502)) 2491 = 2891182822443554 := by decide +kernel
   refine ⟨rank81 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free81_1 : TransitionSources.Free 2588 20 (bank81 3885) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank81 3885)) 2588 = 1769458064084134 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank81 3885)) 2589 = 1802012021071278 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank81 3885)) 2588 = 1169754975990934 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank81 3885)) 2589 = 1202308932978078 := by decide +kernel
   refine ⟨rank81 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4594,14 +4594,14 @@ theorem rank82 (u : ℕ) : P3_7_1.BankOK (bank82 u) :=
   P3_7_1.checked (bank82 u) (m:=277) (B:=384) (J:=86) (N:=663023779840) (M:=624925184) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole82
 theorem free82_0 : TransitionSources.Free 2490 14 (bank82 2965) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank82 2965)) 2490 = 1202312132872665 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank82 2965)) 2491 = 1222769916889090 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank82 2965)) 2490 = 839665353339285 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank82 2965)) 2491 = 860123137355710 := by decide +kernel
   refine ⟨rank82 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free82_1 : TransitionSources.Free 2588 14 (bank82 2422) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank82 2422)) 2588 = 706164023774012 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank82 2422)) 2589 = 719263664167056 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank82 2422)) 2588 = 464127357933932 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank82 2422)) 2589 = 477226998326976 := by decide +kernel
   refine ⟨rank82 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4610,32 +4610,32 @@ theorem rank83 (u : ℕ) : P3_7_1.BankOK (bank83 u) :=
   P3_7_1.checked (bank83 u) (m:=281) (B:=390) (J:=87) (N:=690560696320) (M:=662678389) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole83
 theorem free83_0 : TransitionSources.Free 2490 13 (bank83 2752) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank83 2752)) 2490 = 1077430137335004 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank83 2752)) 2491 = 1095786523864634 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank83 2752)) 2490 = 751680491181204 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank83 2752)) 2491 = 770036877710834 := by decide +kernel
   refine ⟨rank83 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free83_1 : TransitionSources.Free 2490 21 (bank83 5597) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank83 5597)) 2490 = 4445913933316584 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank83 5597)) 2491 = 4521796417011204 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank83 5597)) 2490 = 3099256393706784 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank83 5597)) 2491 = 3175138877401404 := by decide +kernel
   refine ⟨rank83 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free83_2 : TransitionSources.Free 2588 13 (bank83 2285) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank83 2285)) 2588 = 653804846527392 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank83 2285)) 2589 = 665948919743388 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 13 (bank83 2285)) 2588 = 429180826205592 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 13 (bank83 2285)) 2589 = 441324899421588 := by decide +kernel
   refine ⟨rank83 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free83_3 : TransitionSources.Free 2588 21 (bank83 3955) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank83 3955)) 2588 = 1955099299082752 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank83 3955)) 2589 = 1991460037361928 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank83 3955)) 2588 = 1282531394691952 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank83 3955)) 2589 = 1318892132971128 := by decide +kernel
   refine ⟨rank83 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free83_4 : TransitionSources.Free 2588 21 (bank83 5597) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank83 5597)) 2588 = 11882397335389344 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank83 5597)) 2589 = 11958279819083964 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank83 5597)) 2588 = 10535739795779544 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank83 5597)) 2589 = 10611622279474164 := by decide +kernel
   refine ⟨rank83 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4644,14 +4644,14 @@ theorem rank84 (u : ℕ) : P3_7_1.BankOK (bank84 u) :=
   P3_7_1.checked (bank84 u) (m:=282) (B:=391) (J:=87) (N:=696062574592) (M:=668148909) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole84
 theorem free84_0 : TransitionSources.Free 2490 21 (bank84 5564) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank84 5564)) 2490 = 4401173002923480 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank84 5564)) 2491 = 4476534845017830 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank84 5564)) 2490 = 3061764850718280 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank84 5564)) 2491 = 3137126692812630 := by decide +kernel
   refine ⟨rank84 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free84_1 : TransitionSources.Free 2588 21 (bank84 3942) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank84 3942)) 2588 = 1943830068000840 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank84 3942)) 2589 = 1980130750425362 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank84 3942)) 2588 = 1271367289679880 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank84 3942)) 2589 = 1307667972104402 := by decide +kernel
   refine ⟨rank84 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4660,14 +4660,14 @@ theorem rank85 (u : ℕ) : P3_7_1.BankOK (bank85 u) :=
   P3_7_1.checked (bank85 u) (m:=285) (B:=395) (J:=89) (N:=724956610560) (M:=702503867) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole85
 theorem free85_0 : TransitionSources.Free 2490 14 (bank85 2903) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2490 = 1246668715466460 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2491 = 1268047264665324 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2490 = 866369480381460 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2491 = 887748029580324 := by decide +kernel
   refine ⟨rank85 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free85_1 : TransitionSources.Free 2588 14 (bank85 2394) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2394)) 2588 = 747258215407210 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2394)) 2589 = 761210740528680 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2394)) 2588 = 488570959109710 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2394)) 2589 = 502523484231180 := by decide +kernel
   refine ⟨rank85 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4676,26 +4676,26 @@ theorem rank86 (u : ℕ) : P3_7_1.BankOK (bank86 u) :=
   P3_7_1.checked (bank86 u) (m:=287) (B:=398) (J:=89) (N:=736375603200) (M:=719781707) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole86
 theorem free86_0 : TransitionSources.Free 2490 18 (bank86 3897) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank86 3897)) 2490 = 2270091252989010 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank86 3897)) 2491 = 2309163070655768 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank86 3897)) 2490 = 1574257133669160 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank86 3897)) 2491 = 1613328951335918 := by decide +kernel
   refine ⟨rank86 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free86_1 : TransitionSources.Free 2490 20 (bank86 4712) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank86 4712)) 2490 = 3319725023860410 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank86 4712)) 2491 = 3376841243824038 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank86 4712)) 2490 = 2302545362124060 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank86 4712)) 2491 = 2359661582087688 := by decide +kernel
   refine ⟨rank86 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free86_2 : TransitionSources.Free 2588 18 (bank86 3038) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank86 3038)) 2588 = 1213067279676552 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank86 3038)) 2589 = 1235853951439806 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank86 3038)) 2588 = 790092051168552 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank86 3038)) 2589 = 812878722931806 := by decide +kernel
   refine ⟨rank86 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free86_3 : TransitionSources.Free 2588 20 (bank86 3512) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank86 3512)) 2588 = 1623006204660354 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank86 3512)) 2589 = 1653454854478782 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank86 3512)) 2588 = 1057821295994004 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank86 3512)) 2589 = 1088269945812432 := by decide +kernel
   refine ⟨rank86 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4704,26 +4704,26 @@ theorem rank87 (u : ℕ) : P3_7_1.BankOK (bank87 u) :=
   P3_7_1.checked (bank87 u) (m:=287) (B:=398) (J:=90) (N:=742561677312) (M:=725984075) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole87
 theorem free87_0 : TransitionSources.Free 2490 18 (bank87 3887) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank87 3887)) 2490 = 2289565998748368 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank87 3887)) 2491 = 2328860953670400 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank87 3887)) 2490 = 1590592427845488 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank87 3887)) 2491 = 1629887382767520 := by decide +kernel
   refine ⟨rank87 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free87_1 : TransitionSources.Free 2490 20 (bank87 4698) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank87 4698)) 2490 = 3343935027712200 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank87 4698)) 2491 = 3401330164147250 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank87 4698)) 2490 = 2322995876935200 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank87 4698)) 2491 = 2380391013370250 := by decide +kernel
   refine ⟨rank87 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free87_2 : TransitionSources.Free 2588 18 (bank87 3031) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank87 3031)) 2588 = 1226794989780632 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank87 3031)) 2589 = 1249724689386288 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank87 3031)) 2588 = 801688081423592 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank87 3031)) 2589 = 824617781029248 := by decide +kernel
   refine ⟨rank87 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free87_3 : TransitionSources.Free 2588 20 (bank87 3502) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank87 3502)) 2588 = 1634963763354296 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank87 3502)) 2589 = 1665568399781022 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank87 3502)) 2588 = 1067548792424216 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank87 3502)) 2589 = 1098153428850942 := by decide +kernel
   refine ⟨rank87 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4732,14 +4732,14 @@ theorem rank88 (u : ℕ) : P3_7_1.BankOK (bank88 u) :=
   P3_7_1.checked (bank88 u) (m:=295) (B:=409) (J:=92) (N:=802732113920) (M:=805907535) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole88
 theorem free88_0 : TransitionSources.Free 2490 14 (bank88 2848) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank88 2848)) 2490 = 1310358442845375 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank88 2848)) 2491 = 1333048255497420 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank88 2848)) 2490 = 904930514940375 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank88 2848)) 2491 = 927620327592420 := by decide +kernel
   refine ⟨rank88 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free88_1 : TransitionSources.Free 2588 14 (bank88 2372) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank88 2372)) 2588 = 798647184669495 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank88 2372)) 2589 = 813750810008598 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 14 (bank88 2372)) 2588 = 517356852856095 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 14 (bank88 2372)) 2589 = 532460478195198 := by decide +kernel
   refine ⟨rank88 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4748,38 +4748,38 @@ theorem rank89 (u : ℕ) : P3_7_1.BankOK (bank89 u) :=
   P3_7_1.checked (bank89 u) (m:=296) (B:=411) (J:=92) (N:=808826961920) (M:=818632570) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole89
 theorem free89_0 : TransitionSources.Free 2490 18 (bank89 3732) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank89 3732)) 2490 = 2269216399525230 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank89 3732)) 2491 = 2308537364942454 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank89 3732)) 2490 = 1567020881887950 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank89 3732)) 2491 = 1606341847305174 := by decide +kernel
   refine ⟨rank89 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free89_1 : TransitionSources.Free 2490 21 (bank89 4866) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank89 4866)) 2490 = 3858743381858580 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank89 4866)) 2491 = 3925579035170328 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank89 4866)) 2490 = 2665201494589140 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank89 4866)) 2491 = 2732037147900888 := by decide +kernel
   refine ⟨rank89 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free89_2 : TransitionSources.Free 2490 25 (bank89 8176) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank89 8176)) 2490 = 10887285079731450 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank89 8176)) 2491 = 11075925076832486 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank89 8176)) 2490 = 7518550044314010 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank89 8176)) 2491 = 7707190041415046 := by decide +kernel
   refine ⟨rank89 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free89_3 : TransitionSources.Free 2588 18 (bank89 2959) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank89 2959)) 2588 = 1253353776802960 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank89 2959)) 2589 = 1277074696381680 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank89 2959)) 2588 = 811828198748560 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank89 2959)) 2589 = 835549118327280 := by decide +kernel
   refine ⟨rank89 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free89_4 : TransitionSources.Free 2588 21 (bank89 3630) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank89 3630)) 2588 = 1887267446312448 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank89 3630)) 2589 = 1922960194017204 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank89 3630)) 2588 = 1222916071450368 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank89 3630)) 2589 = 1258608819155124 := by decide +kernel
   refine ⟨rank89 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free89_5 : TransitionSources.Free 2588 25 (bank89 5201) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank89 5201)) 2588 = 3870518008193478 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank89 5201)) 2589 = 3943771040038014 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank89 5201)) 2588 = 2507034394096038 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank89 5201)) 2589 = 2580287425940574 := by decide +kernel
   refine ⟨rank89 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4801,14 +4801,14 @@ theorem rank90 (u : ℕ) : P3_7_1.BankOK (bank90 u) :=
   P3_7_1.checked (bank90 u) (m:=300) (B:=416) (J:=94) (N:=846999060480) (M:=865230227) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole90
 theorem free90_0 : TransitionSources.Free 2490 18 (bank90 3666) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank90 3666)) 2490 = 2275996395651730 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank90 3666)) 2491 = 2315625503729102 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank90 3666)) 2490 = 1566815830551730 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank90 3666)) 2491 = 1606444938629102 := by decide +kernel
   refine ⟨rank90 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free90_1 : TransitionSources.Free 2588 18 (bank90 2925) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank90 2925)) 2588 = 1274832173231463 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank90 2925)) 2589 = 1299042421610164 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank90 2925)) 2588 = 823274077781463 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank90 2925)) 2589 = 847484326160164 := by decide +kernel
   refine ⟨rank90 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4817,14 +4817,14 @@ theorem rank91 (u : ℕ) : P3_7_1.BankOK (bank91 u) :=
   P3_7_1.checked (bank91 u) (m:=302) (B:=419) (J:=95) (N:=866513846272) (M:=892659430) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole91
 theorem free91_0 : TransitionSources.Free 2490 20 (bank91 4262) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank91 4262)) 2490 = 3155082688183608 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank91 4262)) 2491 = 3209945526375588 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank91 4262)) 2490 = 2173544986020408 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank91 4262)) 2491 = 2228407824212388 := by decide +kernel
   refine ⟨rank91 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free91_1 : TransitionSources.Free 2588 20 (bank91 3297) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank91 3297)) 2588 = 1658029460090128 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank91 3297)) 2589 = 1689535083451608 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank91 3297)) 2588 = 1070530064334928 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank91 3297)) 2589 = 1102035687696408 := by decide +kernel
   refine ⟨rank91 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4833,14 +4833,14 @@ theorem rank92 (u : ℕ) : P3_7_1.BankOK (bank92 u) :=
   P3_7_1.checked (bank92 u) (m:=310) (B:=430) (J:=95) (N:=918657433600) (M:=970134630) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole92
 theorem free92_0 : TransitionSources.Free 2490 23 (bank92 5432) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 23 (bank92 5432)) 2490 = 5314760350329960 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 23 (bank92 5432)) 2491 = 5408426279498844 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 23 (bank92 5432)) 2490 = 3630040710984360 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 23 (bank92 5432)) 2491 = 3723706640153244 := by decide +kernel
   refine ⟨rank92 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free92_1 : TransitionSources.Free 2588 23 (bank92 3992) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 23 (bank92 3992)) 2588 = 2516202082114512 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 23 (bank92 3992)) 2589 = 2564746582183236 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 23 (bank92 3992)) 2588 = 1606130254992912 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 23 (bank92 3992)) 2589 = 1654674755061636 := by decide +kernel
   refine ⟨rank92 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4849,14 +4849,14 @@ theorem rank93 (u : ℕ) : P3_7_1.BankOK (bank93 u) :=
   P3_7_1.checked (bank93 u) (m:=313) (B:=433) (J:=97) (N:=953437126656) (M:=1008070710) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole93
 theorem free93_0 : TransitionSources.Free 2490 15 (bank93 2947) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank93 2947)) 2490 = 1607675830709058 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank93 2947)) 2491 = 1636170896315010 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank93 2947)) 2490 = 1093671176218038 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank93 2947)) 2491 = 1122166241823990 := by decide +kernel
   refine ⟨rank93 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free93_1 : TransitionSources.Free 2588 15 (bank93 2467) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank93 2467)) 2588 = 988124039932434 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank93 2467)) 2589 = 1007286694003026 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 15 (bank93 2467)) 2588 = 627851596303014 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 15 (bank93 2467)) 2589 = 647014250373606 := by decide +kernel
   refine ⟨rank93 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4865,14 +4865,14 @@ theorem rank94 (u : ℕ) : P3_7_1.BankOK (bank94 u) :=
   P3_7_1.checked (bank94 u) (m:=313) (B:=434) (J:=97) (N:=953437126656) (M:=1015567563) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole94
 theorem free94_0 : TransitionSources.Free 2490 30 (bank94 16634) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank94 16634)) 2490 = 51462564566079360 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank94 16634)) 2491 = 52373288945218770 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank94 16634)) 2490 = 35058116131230060 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank94 16634)) 2491 = 35968840510369470 := by decide +kernel
   refine ⟨rank94 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free94_1 : TransitionSources.Free 2588 30 (bank94 7943) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank94 7943)) 2588 = 10276642865321688 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank94 7943)) 2589 = 10475919106575504 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank94 7943)) 2588 = 6535338395046288 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank94 7943)) 2589 = 6734614636300104 := by decide +kernel
   refine ⟨rank94 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4881,14 +4881,14 @@ theorem rank95 (u : ℕ) : P3_7_1.BankOK (bank95 u) :=
   P3_7_1.checked (bank95 u) (m:=313) (B:=434) (J:=98) (N:=960795770880) (M:=1023606650) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole95
 theorem free95_0 : TransitionSources.Free 2490 16 (bank95 3103) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank95 3103)) 2490 = 1814239017824640 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank95 3103)) 2491 = 1846269450277120 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank95 3103)) 2490 = 1237844079637440 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank95 3103)) 2491 = 1269874512089920 := by decide +kernel
   refine ⟨rank95 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free95_1 : TransitionSources.Free 2588 16 (bank95 2576) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank95 2576)) 2588 = 1096955068310904 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank95 2576)) 2589 = 1118138517557028 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 16 (bank95 2576)) 2588 = 699640789896444 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 16 (bank95 2576)) 2589 = 720824239142568 := by decide +kernel
   refine ⟨rank95 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4897,14 +4897,14 @@ theorem rank96 (u : ℕ) : P3_7_1.BankOK (bank96 u) :=
   P3_7_1.checked (bank96 u) (m:=314) (B:=435) (J:=98) (N:=967673118720) (M:=1031203184) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole96
 theorem free96_0 : TransitionSources.Free 2490 17 (bank96 3290) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank96 3290)) 2490 = 2043374991203700 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank96 3290)) 2491 = 2079537154988106 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank96 3290)) 2490 = 1391696299503180 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank96 3290)) 2491 = 1427858463287586 := by decide +kernel
   refine ⟨rank96 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free96_1 : TransitionSources.Free 2588 17 (bank96 2705) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank96 2705)) 2588 = 1211078071653648 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank96 2705)) 2589 = 1234536549795549 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank96 2705)) 2588 = 770460451903428 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank96 2705)) 2589 = 793918930045329 := by decide +kernel
   refine ⟨rank96 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4913,14 +4913,14 @@ theorem rank97 (u : ℕ) : P3_7_1.BankOK (bank97 u) :=
   P3_7_1.checked (bank97 u) (m:=316) (B:=438) (J:=99) (N:=989003776000) (M:=1062483026) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole97
 theorem free97_0 : TransitionSources.Free 2490 17 (bank97 3273) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank97 3273)) 2490 = 2069947586119980 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank97 3273)) 2491 = 2106566613783232 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank97 3273)) 2490 = 1410083444769980 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank97 3273)) 2491 = 1446702472433232 := by decide +kernel
   refine ⟨rank97 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free97_1 : TransitionSources.Free 2588 17 (bank97 2697) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank97 2697)) 2588 = 1233377837754452 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank97 2697)) 2589 = 1257238693169256 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank97 2697)) 2588 = 785242306772452 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank97 2697)) 2589 = 809103162187256 := by decide +kernel
   refine ⟨rank97 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4929,14 +4929,14 @@ theorem rank98 (u : ℕ) : P3_7_1.BankOK (bank98 u) :=
   P3_7_1.checked (bank98 u) (m:=319) (B:=442) (J:=100) (N:=1017758351360) (M:=1102455756) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole98
 theorem free98_0 : TransitionSources.Free 2490 17 (bank98 3253) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank98 3253)) 2490 = 2091875191787565 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank98 3253)) 2491 = 2129037511284552 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank98 3253)) 2490 = 1421306684844615 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank98 3253)) 2491 = 1458469004341602 := by decide +kernel
   refine ⟨rank98 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free98_1 : TransitionSources.Free 2588 17 (bank98 2688) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank98 2688)) 2588 = 1252312444004911 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank98 2688)) 2589 = 1276662458658798 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank98 2688)) 2588 = 794362833712561 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank98 2688)) 2589 = 818712848366448 := by decide +kernel
   refine ⟨rank98 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4945,14 +4945,14 @@ theorem rank99 (u : ℕ) : P3_7_1.BankOK (bank99 u) :=
   P3_7_1.checked (bank99 u) (m:=322) (B:=446) (J:=101) (N:=1047064739840) (M:=1143545315) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole99
 theorem free99_0 : TransitionSources.Free 2490 17 (bank99 3235) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank99 3235)) 2490 = 2117301602090496 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank99 3235)) 2491 = 2155051199958016 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank99 3235)) 2490 = 1435244945540136 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank99 3235)) 2491 = 1472994543407656 := by decide +kernel
   refine ⟨rank99 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free99_1 : TransitionSources.Free 2588 17 (bank99 2680) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank99 2680)) 2588 = 1272086464136936 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank99 2680)) 2589 = 1296948095832606 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 17 (bank99 2680)) 2588 = 803893560389276 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 17 (bank99 2680)) 2589 = 828755192084946 := by decide +kernel
   refine ⟨rank99 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -4973,26 +4973,26 @@ theorem rank103 (u : ℕ) : P3_7_1.BankOK (bank103 u) :=
   P3_7_1.checked (bank103 u) (m:=330) (B:=458) (J:=103) (N:=1122512142336) (M:=1264296353) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole103
 theorem free103_0 : TransitionSources.Free 2490 18 (bank103 3373) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank103 3373)) 2490 = 2454604004257440 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank103 3373)) 2491 = 2498589162997396 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank103 3373)) 2490 = 1658327773507440 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank103 3373)) 2491 = 1702312932247396 := by decide +kernel
   refine ⟨rank103 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free103_1 : TransitionSources.Free 2490 25 (bank103 5586) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank103 5586)) 2490 = 6733507494949012 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank103 5586)) 2491 = 6854102089074910 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank103 5586)) 2490 = 4550375646337012 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank103 5586)) 2491 = 4670970240462910 := by decide +kernel
   refine ⟨rank103 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free103_2 : TransitionSources.Free 2588 18 (bank103 2789) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank103 2789)) 2588 = 1466912946729960 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank103 2789)) 2589 = 1495770375333420 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank103 2789)) 2588 = 922399089699960 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank103 2789)) 2589 = 951256518303420 := by decide +kernel
   refine ⟨rank103 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free103_3 : TransitionSources.Free 2588 25 (bank103 4148) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank103 4148)) 2588 = 3244590104110128 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank103 4148)) 2589 = 3308399941259934 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank103 4148)) 2588 = 2040562543660128 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank103 4148)) 2589 = 2104372380809934 := by decide +kernel
   refine ⟨rank103 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5001,14 +5001,14 @@ theorem rank104 (u : ℕ) : P3_7_1.BankOK (bank104 u) :=
   P3_7_1.checked (bank104 u) (m:=332) (B:=460) (J:=104) (N:=1146054246400) (M:=1291682639) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole104
 theorem free104_0 : TransitionSources.Free 2490 18 (bank104 3359) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank104 3359)) 2490 = 2466615636626400 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank104 3359)) 2491 = 2511010577953920 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank104 3359)) 2490 = 1661555199074400 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank104 3359)) 2491 = 1705950140401920 := by decide +kernel
   refine ⟨rank104 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free104_1 : TransitionSources.Free 2588 18 (bank104 2782) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank104 2782)) 2588 = 1482963165579368 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank104 2782)) 2589 = 1512187380011814 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank104 2782)) 2588 = 930627442932968 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank104 2782)) 2589 = 959851657365414 := by decide +kernel
   refine ⟨rank104 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5017,14 +5017,14 @@ theorem rank105 (u : ℕ) : P3_7_1.BankOK (bank105 u) :=
   P3_7_1.checked (bank105 u) (m:=342) (B:=474) (J:=107) (N:=1251092201472) (M:=1453763546) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole105
 theorem free105_0 : TransitionSources.Free 2490 18 (bank105 3304) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank105 3304)) 2490 = 2577864490141380 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank105 3304)) 2491 = 2624608490478400 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank105 3304)) 2490 = 1727330335956780 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank105 3304)) 2491 = 1774074336293800 := by decide +kernel
   refine ⟨rank105 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free105_1 : TransitionSources.Free 2588 18 (bank105 2759) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank105 2759)) 2588 = 1569090675076080 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank105 2759)) 2589 = 1600368486149520 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank105 2759)) 2588 = 975901887332880 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank105 2759)) 2589 = 1007179698406320 := by decide +kernel
   refine ⟨rank105 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5033,14 +5033,14 @@ theorem rank106 (u : ℕ) : P3_7_1.BankOK (bank106 u) :=
   P3_7_1.checked (bank106 u) (m:=344) (B:=477) (J:=107) (N:=1267512901632) (M:=1483537364) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole106
 theorem free106_0 : TransitionSources.Free 2490 19 (bank106 3476) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 19 (bank106 3476)) 2490 = 2880759901111326 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 19 (bank106 3476)) 2491 = 2933121553310130 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 19 (bank106 3476)) 2490 = 1927164461820606 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 19 (bank106 3476)) 2491 = 1979526114019410 := by decide +kernel
   refine ⟨rank106 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free106_1 : TransitionSources.Free 2588 19 (bank106 2882) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 19 (bank106 2882)) 2588 = 1727914453939740 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 19 (bank106 2882)) 2589 = 1762454887320636 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 19 (bank106 2882)) 2588 = 1072267881131100 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 19 (bank106 2882)) 2589 = 1106808314511996 := by decide +kernel
   refine ⟨rank106 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5049,8 +5049,8 @@ theorem rank107 (u : ℕ) : P3_7_1.BankOK (bank107 u) :=
   P3_7_1.checked (bank107 u) (m:=348) (B:=482) (J:=108) (N:=1309818224640) (M:=1545109193) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole107
 theorem free107_1 : TransitionSources.Free 2588 18 (bank107 3286) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank107 3286)) 2588 = 7358732263563548 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank107 3286)) 2589 = 7406906861246082 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 18 (bank107 3286)) 2588 = 6479376627707708 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 18 (bank107 3286)) 2589 = 6527551225390242 := by decide +kernel
   refine ⟨rank107 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5072,26 +5072,26 @@ theorem rank108 (u : ℕ) : P3_7_1.BankOK (bank108 u) :=
   P3_7_1.checked (bank108 u) (m:=348) (B:=483) (J:=108) (N:=1309818224640) (M:=1555432583) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole108
 theorem free108_0 : TransitionSources.Free 2490 21 (bank108 3859) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank108 3859)) 2490 = 3663382162947900 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank108 3859)) 2491 = 3730080140840140 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank108 3859)) 2490 = 2447948366799900 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank108 3859)) 2491 = 2514646344692140 := by decide +kernel
   refine ⟨rank108 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free108_1 : TransitionSources.Free 2490 30 (bank108 8100) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank108 8100)) 2490 = 16120698557370870 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank108 8100)) 2491 = 16414428951625544 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank108 8100)) 2490 = 10767971818923270 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank108 8100)) 2491 = 11061702213177944 := by decide +kernel
   refine ⟨rank108 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free108_2 : TransitionSources.Free 2588 21 (bank108 3149) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank108 3149)) 2588 = 2129491236905550 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank108 3149)) 2589 = 2172109865565150 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank108 3149)) 2588 = 1320016761935550 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank108 3149)) 2589 = 1362635390595150 := by decide +kernel
   refine ⟨rank108 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free108_3 : TransitionSources.Free 2588 30 (bank108 5498) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank108 5498)) 2588 = 6474771335673108 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank108 5498)) 2589 = 6604629367415274 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank108 5498)) 2588 = 4008217431573108 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank108 5498)) 2589 = 4138075463315274 := by decide +kernel
   refine ⟨rank108 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5100,14 +5100,14 @@ theorem rank109 (u : ℕ) : P3_7_1.BankOK (bank109 u) :=
   P3_7_1.checked (bank109 u) (m:=349) (B:=484) (J:=109) (N:=1327400222720) (M:=1576951631) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole109
 theorem free109_0 : TransitionSources.Free 2490 20 (bank109 3631) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank109 3631)) 2490 = 3279392921276880 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank109 3631)) 2491 = 3339195733348336 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank109 3631)) 2490 = 2189026396121280 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank109 3631)) 2491 = 2248829208192736 := by decide +kernel
   refine ⟨rank109 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free109_1 : TransitionSources.Free 2588 20 (bank109 2996) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank109 2996)) 2588 = 1948108929633378 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank109 2996)) 2589 = 1987178768859204 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank109 2996)) 2588 = 1205637675951528 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank109 2996)) 2589 = 1244707515177354 := by decide +kernel
   refine ⟨rank109 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5116,14 +5116,14 @@ theorem rank110 (u : ℕ) : P3_7_1.BankOK (bank110 u) :=
   P3_7_1.checked (bank110 u) (m:=354) (B:=491) (J:=109) (N:=1370293534720) (M:=1651411016) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole110
 theorem free110_0 : TransitionSources.Free 2490 21 (bank110 3824) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank110 3824)) 2490 = 3715902777416625 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank110 3824)) 2491 = 3784120355886975 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank110 3824)) 2490 = 2469322033354125 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank110 3824)) 2491 = 2537539611824475 := by decide +kernel
   refine ⟨rank110 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free110_1 : TransitionSources.Free 2588 21 (bank110 3137) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank110 3137)) 2588 = 2184568666221807 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank110 3137)) 2589 = 2228623661929881 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank110 3137)) 2588 = 1345517850734307 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank110 3137)) 2589 = 1389572846442381 := by decide +kernel
   refine ⟨rank110 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5132,14 +5132,14 @@ theorem rank111 (u : ℕ) : P3_7_1.BankOK (bank111 u) :=
   P3_7_1.checked (bank111 u) (m:=357) (B:=495) (J:=111) (N:=1415598571520) (M:=1718934918) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole111
 theorem free111_0 : TransitionSources.Free 2490 20 (bank111 3583) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank111 3583)) 2490 = 3362043461253120 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank111 3583)) 2491 = 3423908641284096 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank111 3583)) 2490 = 2230531063326720 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank111 3583)) 2491 = 2292396243357696 := by decide +kernel
   refine ⟨rank111 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free111_1 : TransitionSources.Free 2588 20 (bank111 2977) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank111 2977)) 2588 = 2028659613256680 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank111 2977)) 2589 = 2069644393897632 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank111 2977)) 2588 = 1247396441377560 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank111 2977)) 2589 = 1288381222018512 := by decide +kernel
   refine ⟨rank111 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5148,14 +5148,14 @@ theorem rank112 (u : ℕ) : P3_7_1.BankOK (bank112 u) :=
   P3_7_1.checked (bank112 u) (m:=365) (B:=506) (J:=113) (N:=1507599056896) (M:=1870272531) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole112
 theorem free112_0 : TransitionSources.Free 2490 20 (bank112 3547) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank112 3547)) 2490 = 3472460311030812 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank112 3547)) 2491 = 3536805977267736 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank112 3547)) 2490 = 2292269779756512 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank112 3547)) 2491 = 2356615445993436 := by decide +kernel
   refine ⟨rank112 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free112_1 : TransitionSources.Free 2588 20 (bank112 2964) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank112 2964)) 2588 = 2114169850842650 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank112 2964)) 2589 = 2157287181458070 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank112 2964)) 2588 = 1289920981952900 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank112 2964)) 2589 = 1333038312568320 := by decide +kernel
   refine ⟨rank112 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5164,14 +5164,14 @@ theorem rank113 (u : ℕ) : P3_7_1.BankOK (bank113 u) :=
   P3_7_1.checked (bank113 u) (m:=365) (B:=506) (J:=114) (N:=1517607976960) (M:=1883005203) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole113
 theorem free113_0 : TransitionSources.Free 2490 21 (bank113 3716) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank113 3716)) 2490 = 3847931029721520 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank113 3716)) 2491 = 3919137124558698 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank113 3716)) 2490 = 2542736726809020 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank113 3716)) 2491 = 2613942821646198 := by decide +kernel
   refine ⟨rank113 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free113_1 : TransitionSources.Free 2588 21 (bank113 3080) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank113 3080)) 2588 = 2301962530323612 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank113 3080)) 2589 = 2348903693536686 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank113 3080)) 2588 = 1405158491186112 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank113 3080)) 2589 = 1452099654399186 := by decide +kernel
   refine ⟨rank113 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5180,14 +5180,14 @@ theorem rank114 (u : ℕ) : P3_7_1.BankOK (bank114 u) :=
   P3_7_1.checked (bank114 u) (m:=367) (B:=509) (J:=114) (N:=1536268697600) (M:=1919120263) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole114
 theorem free114_0 : TransitionSources.Free 2490 21 (bank114 3710) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank114 3710)) 2490 = 3876686801916780 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank114 3710)) 2491 = 3948479953217274 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank114 3710)) 2490 = 2559852797158380 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank114 3710)) 2491 = 2631645948458874 := by decide +kernel
   refine ⟨rank114 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free114_1 : TransitionSources.Free 2588 21 (bank114 3080) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank114 3080)) 2588 = 2328000060075807 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank114 3080)) 2589 = 2375481989471331 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank114 3080)) 2588 = 1420270572644157 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank114 3080)) 2589 = 1467752502039681 := by decide +kernel
   refine ⟨rank114 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5196,14 +5196,14 @@ theorem rank115 (u : ℕ) : P3_7_1.BankOK (bank115 u) :=
   P3_7_1.checked (bank115 u) (m:=368) (B:=510) (J:=115) (N:=1555815727104) (M:=1944295055) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole115
 theorem free115_0 : TransitionSources.Free 2490 20 (bank115 3521) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank115 3521)) 2490 = 3526252182441756 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank115 3521)) 2491 = 3591705253067376 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank115 3521)) 2490 = 2325218745351516 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank115 3521)) 2491 = 2390671815977136 := by decide +kernel
   refine ⟨rank115 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free115_1 : TransitionSources.Free 2588 20 (bank115 2949) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank115 2949)) 2588 = 2154192312684700 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank115 2949)) 2589 = 2198251644538200 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank115 2949)) 2588 = 1311547931716700 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank115 2949)) 2589 = 1355607263570200 := by decide +kernel
   refine ⟨rank115 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5212,26 +5212,26 @@ theorem rank116 (u : ℕ) : P3_7_1.BankOK (bank116 u) :=
   P3_7_1.checked (bank116 u) (m:=378) (B:=524) (J:=118) (N:=1684225392640) (M:=2163592004) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole116
 theorem free116_0 : TransitionSources.Free 2490 20 (bank116 3482) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank116 3482)) 2490 = 3705151202939214 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank116 3482)) 2491 = 3774273526914156 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank116 3482)) 2490 = 2433329291076894 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank116 3482)) 2491 = 2502451615051836 := by decide +kernel
   refine ⟨rank116 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free116_1 : TransitionSources.Free 2490 21 (bank116 3644) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2490 = 4048897590766665 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2491 = 4124594899874610 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2490 = 2656033060026465 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2491 = 2731730369134410 := by decide +kernel
   refine ⟨rank116 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free116_2 : TransitionSources.Free 2588 20 (bank116 2935) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank116 2935)) 2588 = 2284330081112828 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank116 2935)) 2589 = 2331454095605376 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 20 (bank116 2935)) 2588 = 1380566825874908 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 20 (bank116 2935)) 2589 = 1427690840367456 := by decide +kernel
   refine ⟨rank116 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free116_3 : TransitionSources.Free 2588 21 (bank116 3050) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3050)) 2588 = 2468236134994434 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3050)) 2589 = 2519123962706064 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3050)) 2588 = 1492299953479314 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3050)) 2589 = 1543187781190944 := by decide +kernel
   refine ⟨rank116 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5240,14 +5240,14 @@ theorem rank117 (u : ℕ) : P3_7_1.BankOK (bank117 u) :=
   P3_7_1.checked (bank117 u) (m:=380) (B:=526) (J:=119) (N:=1715056148480) (M:=2204525073) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole117
 theorem free117_0 : TransitionSources.Free 2490 41 (bank117 49199) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2490 = 746609497242912000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2491 = 760615428197896800 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2490 = 488588235414912000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2491 = 502594166369896800 := by decide +kernel
   refine ⟨rank117 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free117_1 : TransitionSources.Free 2588 41 (bank117 13588) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank117 13588)) 2588 = 49443670209091728 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank117 13588)) 2589 = 50468818097143134 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank117 13588)) 2588 = 29759214188191728 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank117 13588)) 2589 = 30784362076243134 := by decide +kernel
   refine ⟨rank117 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5256,14 +5256,14 @@ theorem rank118 (u : ℕ) : P3_7_1.BankOK (bank118 u) :=
   P3_7_1.checked (bank118 u) (m:=380) (B:=527) (J:=118) (N:=1704221474816) (M:=2203657519) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole118
 theorem free118_0 : TransitionSources.Free 2490 21 (bank118 3641) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank118 3641)) 2490 = 4081374794567280 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank118 3641)) 2491 = 4157789021712837 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank118 3641)) 2490 = 2674444705301880 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank118 3641)) 2491 = 2750858932447437 := by decide +kernel
   refine ⟨rank118 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free118_1 : TransitionSources.Free 2588 21 (bank118 3051) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank118 3051)) 2588 = 2487514977333876 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank118 3051)) 2589 = 2539000928668078 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank118 3051)) 2588 = 1499451745113476 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank118 3051)) 2589 = 1550937696447678 := by decide +kernel
   refine ⟨rank118 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5272,14 +5272,14 @@ theorem rank119 (u : ℕ) : P3_7_1.BankOK (bank119 u) :=
   P3_7_1.checked (bank119 u) (m:=382) (B:=529) (J:=120) (N:=1746249449472) (M:=2259708309) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole119
 theorem free119_0 : TransitionSources.Free 2490 41 (bank119 41691) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank119 41691)) 2490 = 546669231837627234 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank119 41691)) 2491 = 556920012604645648 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank119 41691)) 2490 = 357855980715162034 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank119 41691)) 2491 = 368106761482180448 := by decide +kernel
   refine ⟨rank119 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free119_1 : TransitionSources.Free 2588 41 (bank119 12995) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank119 12995)) 2588 = 46116230715945954 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank119 12995)) 2589 = 47071884938687316 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank119 12995)) 2588 = 27769046687185554 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank119 12995)) 2589 = 28724700909926916 := by decide +kernel
   refine ⟨rank119 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5288,14 +5288,14 @@ theorem rank120 (u : ℕ) : P3_7_1.BankOK (bank120 u) :=
   P3_7_1.checked (bank120 u) (m:=384) (B:=532) (J:=120) (N:=1766771916800) (M:=2301165208) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole120
 theorem free120_0 : TransitionSources.Free 2490 41 (bank120 36262) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank120 36262)) 2490 = 416898641785130856 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank120 36262)) 2491 = 424736438864916680 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank120 36262)) 2490 = 272392210532031336 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank120 36262)) 2491 = 280230007611817160 := by decide +kernel
   refine ⟨rank120 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free120_1 : TransitionSources.Free 2588 41 (bank120 12477) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank120 12477)) 2588 = 42835420050785118 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank120 12477)) 2589 = 43725821020085282 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank120 12477)) 2588 = 25724533738824798 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank120 12477)) 2589 = 26614934708124962 := by decide +kernel
   refine ⟨rank120 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5304,14 +5304,14 @@ theorem rank121 (u : ℕ) : P3_7_1.BankOK (bank121 u) :=
   P3_7_1.checked (bank121 u) (m:=386) (B:=535) (J:=121) (N:=1798595411968) (M:=2358160566) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole121
 theorem free121_0 : TransitionSources.Free 2490 41 (bank121 32187) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank121 32187)) 2490 = 334870820881436034 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank121 32187)) 2491 = 341163663960728206 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank121 32187)) 2490 = 218867842876291674 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank121 32187)) 2491 = 225160685955583846 := by decide +kernel
   refine ⟨rank121 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free121_1 : TransitionSources.Free 2588 41 (bank121 11999) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank121 11999)) 2588 = 40401047236026000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank121 11999)) 2589 = 41240221719750000 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank121 11999)) 2588 = 24277286581266000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank121 11999)) 2589 = 25116461064990000 := by decide +kernel
   refine ⟨rank121 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5320,20 +5320,20 @@ theorem rank122 (u : ℕ) : P3_7_1.BankOK (bank122 u) :=
   P3_7_1.checked (bank122 u) (m:=387) (B:=535) (J:=123) (N:=1831412432896) (M:=2388083183) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole122
 theorem free122_0 : TransitionSources.Free 2490 40 (bank122 24063) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank122 24063)) 2490 = 191062920356979200 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank122 24063)) 2491 = 194643212070304256 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank122 24063)) 2490 = 125131481117734400 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank122 24063)) 2491 = 128711772831059456 := by decide +kernel
   refine ⟨rank122 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free122_1 : TransitionSources.Free 2588 40 (bank122 10626) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank122 10626)) 2588 = 32349578120693084 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank122 10626)) 2589 = 33019513422994970 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank122 10626)) 2588 = 19490758696146404 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank122 10626)) 2589 = 20160693998448290 := by decide +kernel
   refine ⟨rank122 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free122_2 : TransitionSources.Free 2588 40 (bank122 24063) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank122 24063)) 2588 = 541931508262834688 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank122 24063)) 2589 = 545511799976159744 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank122 24063)) 2588 = 476000069023589888 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank122 24063)) 2589 = 479580360736914944 := by decide +kernel
   refine ⟨rank122 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5342,14 +5342,14 @@ theorem rank123 (u : ℕ) : P3_7_1.BankOK (bank123 u) :=
   P3_7_1.checked (bank123 u) (m:=387) (B:=536) (J:=120) (N:=1797793513472) (M:=2357242900) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole123
 theorem free123_0 : TransitionSources.Free 2490 21 (bank123 3616) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank123 3616)) 2490 = 4196115961923990 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank123 3616)) 2491 = 4275259414057916 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank123 3616)) 2490 = 2734605966141120 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank123 3616)) 2491 = 2813749418275046 := by decide +kernel
   refine ⟨rank123 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free123_1 : TransitionSources.Free 2588 21 (bank123 3043) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank123 3043)) 2588 = 2583620754933940 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank123 3043)) 2589 = 2637404936440320 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank123 3043)) 2588 = 1548438869326840 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank123 3043)) 2589 = 1602223050833220 := by decide +kernel
   refine ⟨rank123 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5358,14 +5358,14 @@ theorem rank124 (u : ℕ) : P3_7_1.BankOK (bank124 u) :=
   P3_7_1.checked (bank124 u) (m:=387) (B:=537) (J:=123) (N:=1831412432896) (M:=2416913989) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole124
 theorem free124_0 : TransitionSources.Free 2490 40 (bank124 22589) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank124 22589)) 2490 = 170592328575087030 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank124 22589)) 2491 = 173768429085716970 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank124 22589)) 2490 = 112245501221114130 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank124 22589)) 2491 = 115421601731744070 := by decide +kernel
   refine ⟨rank124 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free124_1 : TransitionSources.Free 2588 40 (bank124 10359) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank124 10359)) 2588 = 31186848347075400 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank124 10359)) 2589 = 31827779898279960 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank124 10359)) 2588 = 18914519370931800 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank124 10359)) 2589 = 19555450922136360 := by decide +kernel
   refine ⟨rank124 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5374,14 +5374,14 @@ theorem rank125 (u : ℕ) : P3_7_1.BankOK (bank125 u) :=
   P3_7_1.checked (bank125 u) (m:=388) (B:=538) (J:=122) (N:=1830787219456) (M:=2416196542) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole125
 theorem free125_0 : TransitionSources.Free 2490 41 (bank125 29117) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank125 29117)) 2490 = 279463728048037308 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank125 29117)) 2491 = 284711410104864840 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank125 29117)) 2490 = 182753426798182188 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank125 29117)) 2491 = 188001108855009720 := by decide +kernel
   refine ⟨rank125 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free125_1 : TransitionSources.Free 2588 41 (bank125 11583) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank125 11583)) 2588 = 38395119704659072 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank125 11583)) 2589 = 39191997334826496 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank125 11583)) 2588 = 23088146394028672 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank125 11583)) 2589 = 23885024024196096 := by decide +kernel
   refine ⟨rank125 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5403,14 +5403,14 @@ theorem rank126 (u : ℕ) : P3_7_1.BankOK (bank126 u) :=
   P3_7_1.checked (bank126 u) (m:=390) (B:=541) (J:=122) (N:=1851971338240) (M:=2459779870) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole126
 theorem free126_0 : TransitionSources.Free 2490 41 (bank126 26574) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank126 26574)) 2490 = 234671765225456400 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank126 26574)) 2491 = 239089029784113500 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank126 26574)) 2490 = 153192390514436400 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank126 26574)) 2491 = 157609655073093500 := by decide +kernel
   refine ⟨rank126 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free126_1 : TransitionSources.Free 2588 41 (bank126 11206) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank126 11206)) 2588 = 36216207806857036 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank126 11206)) 2589 = 36969937802931504 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank126 11206)) 2588 = 21725076443457436 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank126 11206)) 2589 = 22478806439531904 := by decide +kernel
   refine ⟨rank126 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5419,14 +5419,14 @@ theorem rank127 (u : ℕ) : P3_7_1.BankOK (bank127 u) :=
   P3_7_1.checked (bank127 u) (m:=391) (B:=542) (J:=122) (N:=1862611763200) (M:=2474425808) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole127
 theorem free127_0 : TransitionSources.Free 2490 21 (bank127 3592) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank127 3592)) 2490 = 4301870793132318 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank127 3592)) 2491 = 4382922267854536 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank127 3592)) 2490 = 2805172713642858 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank127 3592)) 2491 = 2886224188365076 := by decide +kernel
   refine ⟨rank127 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free127_1 : TransitionSources.Free 2588 21 (bank127 3031) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank127 3031)) 2588 = 2658576795017912 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank127 3031)) 2589 = 2713954746747408 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank127 3031)) 2588 = 1592715924906632 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank127 3031)) 2589 = 1648093876636128 := by decide +kernel
   refine ⟨rank127 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5435,14 +5435,14 @@ theorem rank128 (u : ℕ) : P3_7_1.BankOK (bank128 u) :=
   P3_7_1.checked (bank128 u) (m:=391) (B:=542) (J:=123) (N:=1874060115968) (M:=2490027179) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole128
 theorem free128_0 : TransitionSources.Free 2490 41 (bank128 25826) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank128 25826)) 2490 = 224199970515488940 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank128 25826)) 2491 = 228420899115268242 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank128 25826)) 2490 = 146337267072645060 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank128 25826)) 2491 = 150558195672424362 := by decide +kernel
   refine ⟨rank128 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free128_1 : TransitionSources.Free 2588 41 (bank128 11074) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank128 11074)) 2588 = 35768307970259000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank128 11074)) 2589 = 36512999386926750 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank128 11074)) 2588 = 21450009199418000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank128 11074)) 2589 = 22194700616085750 := by decide +kernel
   refine ⟨rank128 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5451,14 +5451,14 @@ theorem rank129 (u : ℕ) : P3_7_1.BankOK (bank129 u) :=
   P3_7_1.checked (bank129 u) (m:=392) (B:=544) (J:=123) (N:=1884803301376) (M:=2519689529) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole129
 theorem free129_0 : TransitionSources.Free 2490 41 (bank129 24535) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank129 24535)) 2490 = 203964830607248880 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank129 24535)) 2491 = 207801224213787520 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank129 24535)) 2490 = 133219226275302000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank129 24535)) 2491 = 137055619881840640 := by decide +kernel
   refine ⟨rank129 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free129_1 : TransitionSources.Free 2588 41 (bank129 10859) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank129 10859)) 2588 = 34676906073011880 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank129 10859)) 2589 = 35398021628985840 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank129 10859)) 2588 = 20816566390485480 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank129 10859)) 2589 = 21537681946459440 := by decide +kernel
   refine ⟨rank129 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5467,14 +5467,14 @@ theorem rank130 (u : ℕ) : P3_7_1.BankOK (bank130 u) :=
   P3_7_1.checked (bank130 u) (m:=395) (B:=547) (J:=124) (N:=1928921088000) (M:=2580674858) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole130
 theorem free130_0 : TransitionSources.Free 2490 41 (bank130 22726) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank130 22726)) 2490 = 177083213434120320 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank130 22726)) 2491 = 180435893026118788 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank130 22726)) 2490 = 115108187825170320 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank130 22726)) 2491 = 118460867417168788 := by decide +kernel
   refine ⟨rank130 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free130_1 : TransitionSources.Free 2588 41 (bank130 10521) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank130 10521)) 2588 = 32913059325111574 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank130 10521)) 2589 = 33602561076956322 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank130 10521)) 2588 = 19628374661474074 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank130 10521)) 2589 = 20317876413318822 := by decide +kernel
   refine ⟨rank130 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5483,14 +5483,14 @@ theorem rank131 (u : ℕ) : P3_7_1.BankOK (bank131 u) :=
   P3_7_1.checked (bank131 u) (m:=397) (B:=550) (J:=124) (N:=1950842880000) (M:=2626456108) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole131
 theorem free131_0 : TransitionSources.Free 2490 41 (bank131 21237) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank131 21237)) 2490 = 155859981449431455 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank131 21237)) 2491 = 158818118827386172 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank131 21237)) 2490 = 101129777740490205 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank131 21237)) 2491 = 104087915118444922 := by decide +kernel
   refine ⟨rank131 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free131_1 : TransitionSources.Free 2588 41 (bank131 10228) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank131 10228)) 2588 = 31329893308410043 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank131 10228)) 2589 = 31988287339536954 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 41 (bank131 10228)) 2588 = 18633271148966293 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 41 (bank131 10228)) 2589 = 19291665180093204 := by decide +kernel
   refine ⟨rank131 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5499,14 +5499,14 @@ theorem rank132 (u : ℕ) : P3_7_1.BankOK (bank132 u) :=
   P3_7_1.checked (bank132 u) (m:=399) (B:=553) (J:=124) (N:=1972895744000) (M:=2672787483) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole132
 theorem free132_0 : TransitionSources.Free 2490 36 (bank132 9317) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2490 = 30278424524745255 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2491 = 30853903846901442 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2490 = 19624489749660255 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2491 = 20199969071816442 := by decide +kernel
   refine ⟨rank132 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free132_1 : TransitionSources.Free 2588 36 (bank132 6342) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 36 (bank132 6342)) 2588 = 12152551153234756 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 36 (bank132 6342)) 2589 = 12408409838617918 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 36 (bank132 6342)) 2588 = 7215405934774756 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 36 (bank132 6342)) 2589 = 7471264620157918 := by decide +kernel
   refine ⟨rank132 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5527,14 +5527,14 @@ theorem rank136 (u : ℕ) : P3_7_1.BankOK (bank136 u) :=
   P3_7_1.checked (bank136 u) (m:=409) (B:=566) (J:=127) (N:=2123022467072) (M:=2933627832) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole136
 theorem free136_0 : TransitionSources.Free 2490 40 (bank136 13749) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank136 13749)) 2490 = 69879710599160000 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank136 13749)) 2491 = 71221058646100000 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank136 13749)) 2490 = 44960186901960000 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank136 13749)) 2491 = 46301534948900000 := by decide +kernel
   refine ⟨rank136 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free136_1 : TransitionSources.Free 2588 40 (bank136 8209) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank136 8209)) 2588 = 21557083656090240 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank136 8209)) 2589 = 22015914459718560 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 40 (bank136 8209)) 2588 = 12672400061360640 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 40 (bank136 8209)) 2589 = 13131230864988960 := by decide +kernel
   refine ⟨rank136 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5543,14 +5543,14 @@ theorem rank137 (u : ℕ) : P3_7_1.BankOK (bank137 u) :=
   P3_7_1.checked (bank137 u) (m:=411) (B:=570) (J:=128) (N:=2159008022528) (M:=3018995326) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole137
 theorem free137_0 : TransitionSources.Free 2490 21 (bank137 3540) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank137 3540)) 2490 = 4750534559569209 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank137 3540)) 2491 = 4841384251504212 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank137 3540)) 2490 = 3064820226636579 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank137 3540)) 2491 = 3155669918571582 := by decide +kernel
   refine ⟨rank137 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free137_1 : TransitionSources.Free 2588 21 (bank137 3019) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank137 3019)) 2588 = 2990511580791070 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank137 3019)) 2589 = 3053914967440380 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 21 (bank137 3019)) 2588 = 1764295057166770 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 21 (bank137 3019)) 2589 = 1827698443816080 := by decide +kernel
   refine ⟨rank137 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5559,14 +5559,14 @@ theorem rank138 (u : ℕ) : P3_7_1.BankOK (bank138 u) :=
   P3_7_1.checked (bank138 u) (m:=416) (B:=577) (J:=130) (N:=2244209803264) (M:=3177562648) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole138
 theorem free138_0 : TransitionSources.Free 2490 23 (bank138 3813) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 23 (bank138 3813)) 2490 = 5716440718474335 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 23 (bank138 3813)) 2491 = 5825972628963191 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 23 (bank138 3813)) 2490 = 3682551815755935 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 23 (bank138 3813)) 2491 = 3792083726244791 := by decide +kernel
   refine ⟨rank138 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free138_1 : TransitionSources.Free 2588 23 (bank138 3222) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 23 (bank138 3222)) 2588 = 3536058805356220 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 23 (bank138 3222)) 2589 = 3611106285015372 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 23 (bank138 3222)) 2588 = 2083588259063740 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 23 (bank138 3222)) 2589 = 2158635738722892 := by decide +kernel
   refine ⟨rank138 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5575,14 +5575,14 @@ theorem rank139 (u : ℕ) : P3_7_1.BankOK (bank139 u) :=
   P3_7_1.checked (bank139 u) (m:=455) (B:=630) (J:=142) (N:=2930701762560) (M:=4512018338) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole139
 theorem free139_0 : TransitionSources.Free 2490 30 (bank139 4862) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank139 4862)) 2490 = 11662655619170664 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank139 4862)) 2491 = 11892460855904940 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank139 4862)) 2490 = 7353389634146664 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank139 4862)) 2491 = 7583194870880940 := by decide +kernel
   refine ⟨rank139 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free139_1 : TransitionSources.Free 2588 30 (bank139 4010) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank139 4010)) 2588 = 6847591499362488 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank139 4010)) 2589 = 6997593352171716 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 30 (bank139 4010)) 2588 = 3915894707338488 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 30 (bank139 4010)) 2589 = 4065896560147716 := by decide +kernel
   refine ⟨rank139 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -5591,14 +5591,14 @@ theorem rank140 (u : ℕ) : P3_7_1.BankOK (bank140 u) :=
   P3_7_1.checked (bank140 u) (m:=455) (B:=631) (J:=142) (N:=2930701762560) (M:=4535089958) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole140
 theorem free140_0 : TransitionSources.Free 2490 25 (bank140 3997) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank140 3997)) 2490 = 7944655943442714 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank140 3997)) 2491 = 8100451532441833 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank140 3997)) 2490 = 5026728466328064 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank140 3997)) 2491 = 5182524055327183 := by decide +kernel
   refine ⟨rank140 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free140_1 : TransitionSources.Free 2588 25 (bank140 3403) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank140 3403)) 2588 = 4959418678821968 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank140 3403)) 2589 = 5067777772391874 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 25 (bank140 3403)) 2588 = 2844045627530468 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 25 (bank140 3403)) 2589 = 2952404721100374 := by decide +kernel
   refine ⟨rank140 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide

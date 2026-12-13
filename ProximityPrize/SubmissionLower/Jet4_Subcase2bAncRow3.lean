@@ -252,8 +252,8 @@ private theorem row2_card_le_row2ElimCost {B J : ℕ} (hB2 : 2 ≤ B) (hBp : B <
     by_cases hJ0 : J = 0
     · subst hJ0; rfl
     · rw [max_eq_left (by omega : 1 ≤ J)]; rfl
-  have hgap : incidenceGap6977 = 46221 := by decide
-  have herr : errors6977 = 82482 := by decide
+  have hgap : incidenceGap6977 = 46231 := by decide
+  have herr : errors6977 = 82492 := by decide
   rw [hgap, herr, hmb] at h1
   unfold row2ElimCost cdivNat; dsimp only
   rw [max_eq_right hB2]
@@ -1363,9 +1363,9 @@ theorem row3_oneshot_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → 
         refine ⟨lZ, hlZ, hcl_C4, Or.inl ⟨by simp, ?_⟩⟩
         by_cases hsepC : toGeneric (separant (partialFlow F)) ∉ C4
         · right; left
-          have hbvp_all (x y : K) : ∀ m ∈ (Koala6978.Jet4.Subcase2bRoute.bvpPoly 133442 (partialFlow F) 133437 x y).support,
+          have hbvp_all (x y : K) : ∀ m ∈ (Koala6978.Jet4.Subcase2bRoute.bvpPoly 133422 (partialFlow F) 133437 x y).support,
               Allowed3 c4b m :=
-            Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_pf le_rfl hpf_box (by decide : 133442 ≤ 133437 + 5) x y
+            Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_pf le_rfl hpf_box (by decide : 133422 ≤ 133437 + 5) x y
           have hsep_all : ∀ m ∈ (oldEmbedding (toGeneric (separant (partialFlow F)))).support, Allowed3 c0 m := by
             rw [hpf_eq]
             exact row4_allowed3_of_box (hsep_box_row3 f3 (by omega) (by omega))
@@ -1387,9 +1387,9 @@ theorem row3_oneshot_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → 
               exact ⟨h1.1.trans (le_max_left _ _), h1.2.1, h1.2.2⟩
             by_cases hlfC : toGeneric (lowerFlow q_C) ∈ C4
             · right; left
-              have hbvp_all (x y : K) : ∀ m ∈ (Koala6978.Jet4.Subcase2bRoute.bvpPoly 133442 (lowerFlow q_C) 133437 x y).support,
+              have hbvp_all (x y : K) : ∀ m ∈ (Koala6978.Jet4.Subcase2bRoute.bvpPoly 133422 (lowerFlow q_C) 133437 x y).support,
                   Allowed3 c4b m :=
-                Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_pf le_rfl hlf_box (by decide : 133442 ≤ 133437 + 5) x y
+                Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_pf le_rfl hlf_box (by decide : 133422 ≤ 133437 + 5) x y
               have hsep_all : ∀ m ∈ (oldEmbedding (toGeneric (separant (lowerFlow q_C)))).support, Allowed3 c0 m :=
                 row4_allowed3_of_box (hsep_box_row3 q_C (hqb.trans (by omega)) (hqj.trans (by omega)))
               exact ⟨rfl, lowerFlow q_C, hlfC, hsep_lf_not,
@@ -1918,7 +1918,7 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
             hWleC4 (hWm.le (Ideal.subset_span (Or.inl rfl))), hsep_notC4,
             flow_allowed3_of_box hH_box (by omega) (by omega),
             fun x y => Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_H le_rfl hH_box
-              (by decide : 133442 ≤ 133437 + 5) x y,
+              (by decide : 133422 ≤ 133437 + 5) x y,
             row4_allowed3_of_box (⟨(shape_separant_le hH_box).1.trans (by dsimp only [bf, pb]; omega),
               (shape_separant_le hH_box).2.1.trans (by dsimp only [jf]; omega), (shape_separant_le hH_box).2.2⟩ :
               InBox (shape (separant H)) ⟨bf, jf, 0⟩),

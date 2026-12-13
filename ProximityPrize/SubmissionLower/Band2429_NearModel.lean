@@ -11,7 +11,7 @@ set_option maxRecDepth 30000
 /-!
 # Complete 3-Profile / 9-Book Closure on `[2429, 2580]` (`Band2429_NearModel`)
 
-Closes ALL 152 heights `2429 ≤ M.overhead ≤ 2580` (`A = 179,662`, `H = 33,911`) using:
+Closes ALL 152 heights `2429 ≤ M.overhead ≤ 2580` (`A = 179,652`, `H = 33,911`) using:
 - 3 profiles (`p0_raw`, `p1_t234`, `p2_tAll`) with pure `T1` (`a ≥ 2, s ≥ 1`) helper shrinking
 - 9 merge books (`Band2429_Books`)
 - Pure-`Nat` `QPos` single-pass `earlyHalfFastOk` + `normalHalfFastOk` + `NormalPiece` merging!
@@ -765,7 +765,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
     (hquad : jetDegree G = 2 → lowThresh ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (h2s : jetDegree G = 2 → 30 ≤ seedDegree G) :
     ∀ st ∈ soloStages (jetDegree G) (seedDegree G),
-      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179662 h st.2 - 1), ¬ G ∣ Q := by
+      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179652 h st.2 - 1), ¬ G ∣ Q := by
   intro st hst
   set a := jetDegree G; set s := seedDegree G
   unfold soloStages at hst
@@ -1014,7 +1014,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
   dsimp only at hchk
   have hrows_hp : ∀ st ∈ helperPairStages (31 ^^^ smask) pm,
       ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
+        (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
     intro st hst
     unfold helperPairStages at hst
     simp only [List.mem_append] at hst
@@ -1023,7 +1023,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
           (fun k => ((31 ^^^ smask) &&& (1 <<< k.val)) != 0)).map
           (fun k => (helperBank k, helperReserve k)),
           ∃ Q ∈ evaluated Crt (word M) st'.1.shape
-            (HelperSource.cutoffCount st'.1.shape 179662 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
+            (HelperSource.cutoffCount st'.1.shape 179652 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
         intro st' hst'
         obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hst'
         exact havH k (List.mem_filter.mp hk).2
@@ -1052,7 +1052,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
   have ofEarly : ∀ (stages : List (P1_7.Bank × ℕ)),
       earlyHalfFastOk stages a s (boxE smask pm) = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hok hr
     obtain ⟨hspOk, hle⟩ := earlyHalfFastOk_spec stages a s (boxE smask pm) hok
@@ -1061,7 +1061,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
       0 < (boxNLo smask pm).1 →
       normalHalfFastOk stages a s baseOC baseSC (boxNLo smask pm).1 (boxNLo smask pm).2.1 (boxNLo smask pm).2.2 = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hpos hok hr
     obtain ⟨hspOk, heff, he, hv⟩ := normalHalfFastOk_spec stages a s baseOC baseSC _ _ _ hok
@@ -1071,7 +1071,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
       0 < (boxNHi smask pm).1 →
       normalHalfFastOk stages a s baseOC baseSC (boxNHi smask pm).1 (boxNHi smask pm).2.1 (boxNHi smask pm).2.2 = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hpos hok hr
     obtain ⟨hspOk, heff, he, hv⟩ := normalHalfFastOk_spec stages a s baseOC baseSC _ _ _ hok
@@ -1112,7 +1112,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
           have hseq : soloStages (jetDegree G) (seedDegree G) = soloStages 2 s :=
             congrArg (fun x => soloStages x s) ha2
           have hrows2 : ∀ st ∈ soloStages 2 s, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-              (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q :=
+              (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q :=
             fun st hst => hrows st (hseq.symm ▸ hst)
           rcases hq with (⟨_, hokE⟩ | ⟨⟨hposL, _⟩, hokL⟩) | ⟨⟨hposH, _⟩, hokH⟩
           · exact ofEarly (soloStages 2 s) (by rw [ha2]; exact hokE) hrows2
@@ -1368,7 +1368,7 @@ private theorem rgs_has_class (r : Fin 5 → Fin 6) (hr : isRGS (r 0) (r 1) (r 2
   · exact ⟨4, h⟩
 
 /-- **UNCONDITIONAL `[2429, 2580]` COUNT THEOREM (`Band2429.NearModel.count`)**:
-Closes all 152 heights `2429 ≤ M.overhead ≤ 2580` (`A = 179,662`, `H = 33,911`) with
+Closes all 152 heights `2429 ≤ M.overhead ≤ 2580` (`A = 179,652`, `H = 33,911`) with
 `Γ.card ≤ 274,798,000,000,000,000`! -/
 theorem count {u del} {M : Model u del} {Γ : Finset K}
     (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)

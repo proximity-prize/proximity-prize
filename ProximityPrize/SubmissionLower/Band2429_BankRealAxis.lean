@@ -252,7 +252,7 @@ open Koala6978.Band2429.BankNumbers (side choose_native_rectangle)
 open Module (finrank)
 open scoped Classical
 
-abbrev A : ℕ := 179662
+abbrev A : ℕ := 179652
 
 /-- Rectangular `PowerExclusion` case with explicit `(long, short)` rectangle dimensions
 (`long + short ≤ bank.shape.U`). -/
@@ -521,14 +521,14 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt long short : ℕ} {
       by change 4184 < K1.p; decide⟩
   obtain ⟨l, r, first, lh, hr, rhi, pos⟩ := Research6969.PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B * (131071 - l) ≤ b.N := by
-    change 4184 * (131071 - l) ≤ 3000 * 179662
+    change 4184 * (131071 - l) ≤ 3000 * 179652
     exact (Nat.mul_le_mul_left 4184 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow : b.shape.J < 131071 - r := by change 900 < 131071 - r; omega
   have fits : TerminalBanks.inside b.shape Research6969.SpreadCatalogue.shape := by
     change 0 < 3000 ∧ 4184 ≤ 4184 ∧ 900 ≤ 900 ∧ 530820 ≤ 530820
     decide
   refine excluded b (by omega) lh hr (by omega) narrow wide
-    (by change 3000 * 179662 < K1.p; decide) (by change 0 < 3000 * 179662; decide)
+    (by change 3000 * 179652 < K1.p; decide) (by change 0 < 3000 * 179652; decide)
     rank within ep pos Crt word fits geo pass whole degree gp grade native
     physical weight seed pts velocity n many ?_
   intro y hy

@@ -99,20 +99,20 @@ private theorem rect_bounds {row : Request} {short first last h u : ℕ} {ends :
     (lower : 2 * row.seed - 1 ≤ seedDegree N.poly)
     (uhi : ∀ j, SeedBound (N.poly.coeff j) u)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q) :
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q) :
     (row.reserve + 1) * H.natDegree ≤ row.shape.B + (G.graphDegree - 1) * row.shape.J ∧
     (row.reserve + 1) * K1_14_4.seedDegree H ≤ row.shape.U + row.shape.J * u := by
   obtain ⟨l, r, lh, hr, rlast, ok⟩ := PhysicalWindow.covered cert lo hi
   have narrow_r : row.shape.J < 131071 - r := fits.narrow.trans_le (Nat.sub_le_sub_left rlast _)
   have hpos := PhysicalWindow.rectangle_positive row short hp lh hr narrow_r
     (fits.slope ▸ Nat.zero_lt_one) ok
-  have hw := Lower6960.HelperSource.width_at_height row.bank 179662 first h row.reserve lo (by omega)
+  have hw := Lower6960.HelperSource.width_at_height row.bank 179652 first h row.reserve lo (by omega)
     fits.push fits.wide
   change row.shape.B * (131071 - h) < row.top h at hw
   have nz_h : 0 < row.top h := (Nat.zero_le _).trans_lt hw
-  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179662 := by
-    change 0 < row.shape.m * 179662 - 2 * h * row.reserve at nz_h
-    change row.shape.m * 179662 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179662
+  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179652 := by
+    change 0 < row.shape.m * 179652 - 2 * h * row.reserve at nz_h
+    change row.shape.m * 179652 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179652
     omega
   have half : row.seed ≤ ((2 * row.seed - 1) + 1) / 2 := by omega
   have sum_mono :
@@ -195,7 +195,7 @@ theorem sound {first last : ℕ} (ts : List (Source first last)) {a lo wt h : �
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (hp : 0 < h) (hl : h ≤ 131070)
     (earlier : first ≤ h) (later : h ≤ last)
     {S : Finset Surface} (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179662 SpreadCatalogue.shape q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179652 SpreadCatalogue.shape q)
     {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive) (deg : G.graphDegree = a)
     {H : Equation} (on : NativeWitnessBank.witnessed N S H) (low : lo ≤ seedDegree N.poly)
     (up : ∀ v, high = some v → seedDegree N.poly ≤ v)
@@ -350,7 +350,7 @@ theorem proves {first last} (b : Row first last) {m : Book} {GCap : ℕ} (ok : b
   rw [a] at offBound
   have endD : 131071 + M.overhead ≤ (d : ℤ) := by dsimp [d]; omega
   have dp : 0 < d := by dsimp [d]; omega
-  have gap : d < 179662 := by dsimp [d]; omega
+  have gap : d < 179652 := by dsimp [d]; omega
   have tame : d < p := by change 131071 + last < 2130706433; omega
   have within : S.onLabels ⊆ Γ := S.onSub.trans sdiff_subset
   have laws := OrdinaryGeometry.laws P N S gp

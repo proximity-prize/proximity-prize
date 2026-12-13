@@ -261,14 +261,14 @@ theorem rank216 (u : ℕ) : P3_7_1.BankOK (bank216 u) :=
   P3_7_1.checked (bank216 u) (m:=967) (B:=1342) (J:=302) (N:=27995979907072) (M:=92143933560) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole216
 theorem free216_0 : TransitionSources.Free 2490 76 (bank216 10294) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank216 10294)) 2490 = 412390634705916480 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank216 10294)) 2491 = 421811787911441040 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank216 10294)) 2490 = 227289002992289280 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank216 10294)) 2491 = 236710156197813840 := by decide +kernel
   refine ⟨rank216 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free216_1 : TransitionSources.Free 2588 76 (bank216 8567) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank216 8567)) 2588 = 239717451039375456 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank216 8567)) 2589 = 245978175971388672 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 76 (bank216 8567)) 2588 = 111506546855231136 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 76 (bank216 8567)) 2589 = 117767271787244352 := by decide +kernel
   refine ⟨rank216 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -329,14 +329,14 @@ theorem rank230 (u : ℕ) : P3_7_1.BankOK (bank230 u) :=
   P3_7_1.checked (bank230 u) (m:=1258) (B:=1749) (J:=391) (N:=61347730554880) (M:=264101254943) rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) pole230
 theorem free230_0 : TransitionSources.Free 2490 105 (bank230 14067) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 105 (bank230 14067)) 2490 = 1625832536343050888 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 105 (bank230 14067)) 2491 = 1664119736261001120 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 105 (bank230 14067)) 2490 = 867214737262235368 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 105 (bank230 14067)) 2491 = 905501937180185600 := by decide +kernel
   refine ⟨rank230 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
 theorem free230_1 : TransitionSources.Free 2588 105 (bank230 11634) := by
-  have left : TransitionArithmetic.value (TransitionSources.request 105 (bank230 11634)) 2588 = 928203420447606160 := by decide +kernel
-  have right : TransitionArithmetic.value (TransitionSources.request 105 (bank230 11634)) 2589 = 953330189548530950 := by decide +kernel
+  have left : TransitionArithmetic.value (TransitionSources.request 105 (bank230 11634)) 2588 = 409286850122944560 := by decide +kernel
+  have right : TransitionArithmetic.value (TransitionSources.request 105 (bank230 11634)) 2589 = 434413619223869350 := by decide +kernel
   refine ⟨rank230 _,by decide,by decide,by unfold Lower6960.HelperSource.WidthGuard; decide +kernel,?_,?_⟩
   · rw [left]; decide
   · rw [left,right]; decide
@@ -2414,22 +2414,22 @@ set_option autoImplicit false
 
 namespace Research6969.JointRouted
 
-theorem ordWeight_eq (d r : ℕ) (hd : d < 179662) :
+theorem ordWeight_eq (d r : ℕ) (hd : d < 179652) :
     ordWeight d r =
-      (((2 * 262144 * d * r * (179662 - d) + (262144 - d) * 179662 : ℕ)) + 179662 * (179662 - d) - 1) /
-        (179662 * (179662 - d)) + 4 := by
+      (((2 * 262144 * d * r * (179652 - d) + (262144 - d) * 179652 : ℕ)) + 179652 * (179652 - d) - 1) /
+        (179652 * (179652 - d)) + 4 := by
   unfold ordWeight
   rw [show Fintype.card K1.I = 262144 from Fintype.card_fin (2^18)]
   unfold Research6969.MarkedAdaptive.price
-  have hy : ((179662 - d : ℕ) : ℚ) ≠ 0 := by
-    have : 0 < 179662 - d := by omega
+  have hy : ((179652 - d : ℕ) : ℚ) ≠ 0 := by
+    have : 0 < 179652 - d := by omega
     exact_mod_cast this.ne'
-  have : (2 * ((262144 : ℕ) : ℚ) * d / (179662 : ℕ) * r + ((262144 - d : ℕ) : ℚ) / ((179662 - d : ℕ) : ℚ)) =
-      ((2 * 262144 * d * r * (179662 - d) + (262144 - d) * 179662 : ℕ) : ℚ) / ((179662 * (179662 - d) : ℕ) : ℚ) := by
+  have : (2 * ((262144 : ℕ) : ℚ) * d / (179652 : ℕ) * r + ((262144 - d : ℕ) : ℚ) / ((179652 - d : ℕ) : ℚ)) =
+      ((2 * 262144 * d * r * (179652 - d) + (262144 - d) * 179652 : ℕ) : ℚ) / ((179652 * (179652 - d) : ℕ) : ℚ) := by
     push_cast
     field_simp
     ring
-  have hpos : 0 < 179662 * (179662 - d) := Nat.mul_pos (by norm_num) (by omega)
+  have hpos : 0 < 179652 * (179652 - d) := Nat.mul_pos (by norm_num) (by omega)
   rw [this, natCeil_div _ _ hpos]
 
 end Research6969.JointRouted
@@ -2441,16 +2441,16 @@ open Research6969
 lemma (instead of unfolding `Exit.extra` and letting the kernel evaluate `Nat.ceil` over
 `Fintype.card K1.I`) avoids a 14 s kernel evaluation per use. -/
 theorem extra_eq (x : Exit) (band : Prefix6969Main.Band) (rp : Prefix6969Rescue.EarlyPrice)
-    (hd : 131071 + band.last < 179662) :
+    (hd : 131071 + band.last < 179652) :
     x.extra band rp =
       if x.marked then
         (JointLedger.coefficient x.rDegree - rp.credit 1) * x.rWidth + 2 * x.rDegree ^ 2
       else
-        (((2 * 262144 * (131071 + band.last) * rp.seed + 179662 - 1) / 179662 + 4) ^ 2 - rp.credit 0) * x.rDegree +
-          (2 * ((2 * 262144 * (131071 + band.last) * rp.seed + 179662 - 1) / 179662 + 4) *
-              ((((2 * 262144 * (131071 + band.last) * (rp.degree - 1) * (179662 - (131071 + band.last)) +
-                  (262144 - (131071 + band.last)) * 179662 : ℕ)) + 179662 * (179662 - (131071 + band.last)) - 1) /
-                (179662 * (179662 - (131071 + band.last))) + 4) - rp.credit 1) * x.rWidth := by
+        (((2 * 262144 * (131071 + band.last) * rp.seed + 179652 - 1) / 179652 + 4) ^ 2 - rp.credit 0) * x.rDegree +
+          (2 * ((2 * 262144 * (131071 + band.last) * rp.seed + 179652 - 1) / 179652 + 4) *
+              ((((2 * 262144 * (131071 + band.last) * (rp.degree - 1) * (179652 - (131071 + band.last)) +
+                  (262144 - (131071 + band.last)) * 179652 : ℕ)) + 179652 * (179652 - (131071 + band.last)) - 1) /
+                (179652 * (179652 - (131071 + band.last))) + 4) - rp.credit 1) * x.rWidth := by
   unfold Exit.extra
   dsimp only
   rw [JointRouted.seedWeight_eq, JointRouted.ordWeight_eq _ _ hd]
