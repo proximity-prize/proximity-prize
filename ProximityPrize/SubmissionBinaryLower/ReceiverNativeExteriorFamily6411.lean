@@ -41,7 +41,7 @@ theorem NativeAt.constant_specialization6411 {u₀ u₁ : I→K} {q : ℕ} {f : 
 
 /-- One actual anchor supplies a base-field polynomial with uniformly fixed leading, generic
 shear and free-slope chart data at its roots. -/
-theorem native_exterior_family6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+theorem native_exterior_family6430 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     (hq : q=1 ∨ q=2) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁ : K} (h₀:z₀∈S) (h₁:z₁∈S)
     (sep : z₀≠z₁) (low : LowRepresentative (native z₀ h₀))
@@ -52,8 +52,7 @@ theorem native_exterior_family6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀
     let D:=(native z₀ h₀).D
     ∃ ρ:K[X],ρ.Monic ∧ ρ.natDegree ≤ (D.gj 2).natDegree ∧
       (∀ x:L,(ρ.map jK).rootMultiplicity x ≤ 1) ∧
-      (denominator (D.gj 2)).natDegree ≤ ρ.natDegree+D.n0+(nativeFiniteOneSites D).card+
-        B6407H16Total.nativeExceptional D+D.n3+(D.W_F-wY+1-B6407P0Profile.fitLoad D) ∧
+      ExteriorLoss6430 D ρ.natDegree ∧
       ∀ x:L,(ρ.map jK).eval x=0 →
         (∀ i:I,jK (BinaryIRSProfile.domain i)≠x) ∧ ((D.gj 0).map jK).eval x≠0 ∧
         ((((f.F.coeff 1).coeff 0).map (Polynomial.mapRingHom jK)).eval (C x))≠0 ∧
@@ -105,5 +104,29 @@ theorem native_exterior_family6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀
     exact cx eq.symm
   exact ⟨away,cx,nz,van⟩
 
+theorem native_exterior_family6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+    (native : ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁ : K} (h₀:z₀∈S) (h₁:z₁∈S)
+    (sep : z₀≠z₁) (low : LowRepresentative (native z₀ h₀))
+    (geom : B6407SmallGateOrdinary.Geometry f) (clean : MiddleStable f z₀)
+    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)<S.card)
+    (many : mixed q f.F + (f.WF-5242874)/3 < S.card)
+    (d : K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d) :
+    let D:=(native z₀ h₀).D
+    ∃ ρ:K[X],ρ.Monic ∧ ρ.natDegree ≤ (D.gj 2).natDegree ∧
+      (∀ x:L,(ρ.map jK).rootMultiplicity x ≤ 1) ∧
+      (denominator (D.gj 2)).natDegree ≤ ρ.natDegree+D.n0+(nativeFiniteOneSites D).card+
+        B6407H16Total.nativeExceptional D+D.n3+(D.W_F-wY+1-B6407P0Profile.fitLoad D) ∧
+      ∀ x:L,(ρ.map jK).eval x=0 →
+        (∀ i:I,jK (BinaryIRSProfile.domain i)≠x) ∧ ((D.gj 0).map jK).eval x≠0 ∧
+        ((((f.F.coeff 1).coeff 0).map (Polynomial.mapRingHom jK)).eval (C x))≠0 ∧
+        ((((f.F.coeff 1).coeff 4).map (Polynomial.mapRingHom jK)).eval (C x))=0 ∧
+        (((f.F.coeff 1).coeff 4).derivative.map (Polynomial.mapRingHom jK)).eval (C x)=0 ∧
+        (d.map (Polynomial.mapRingHom jK)).eval (C x)=0 := by
+  obtain ⟨ρ,mon,bounded,simple,count,good⟩ :=
+    native_exterior_family6430 hq S P Az native h₀ h₁ sep low geom clean mid large many d red
+  exact ⟨ρ,mon,bounded,simple,count.weaken,good⟩
+
+#print axioms native_exterior_family6430
 #print axioms native_exterior_family6411
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionWitness6430
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionCuts6430
+import ProximityPrize.SubmissionBinaryLower.HighThreeProfile6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPlaneGeometry6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondQuarticOrder6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDeep6407
@@ -102,7 +105,8 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
         (-ord x (ext (nativeShiftedQuotient s q r))) ρ (ord x (ext T)) θ g₁ z
         (ord x (ext B.next)) pole piBound (ord x (ext (planeMap B.den))) i e ∧
       (A.P≠0 → g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ ord x (ext A.P)) ∧
-      (e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) := by
+      (e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) ∧
+      (orderOneCredit D x=1 → a=0 → m+1 ≤ k+2*i) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let Q₀ := ext (planeMap q)
@@ -240,7 +244,7 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     linarith only [abO]
   change 2*((m+1)/2)-2*i+4*alphaThreeCredit D x ≤ ord x (ext (nativeDeterminantValue p q r)) at kC
   refine ⟨e,m,piBound,⟨site,a0,bh,factor,qOrd,m0,mθ,?_,uC,bo _ yp,bo _ y1p,z0 _,f₂Ord,q₁Ord,
-    polar.2,polar.1,pay,rfl,To,cb⟩,payB,?_⟩
+    polar.2,polar.1,pay,rfl,To,cb⟩,payB,?_,?_⟩
   · linarith only [kC]
   · intro en
     have order : ord x M=1 := me.trans en
@@ -249,6 +253,129 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     exact ⟨node_source_order x A.gamma A.gamma_ne A.layer.den A.Y A.G yp
       (fun z => gn (by dsimp only [g]; rw [z,map_zero,map_zero])) loc₀ order,
       node_source_order x A.gamma A.gamma_ne B.den _ _ y1p g₁n loc₁ order⟩
+  · exact one_determinant6430 s p q r qn p2 q2 r2 R T norm x y e m me m0 mθ positive
+
+/-- The exceptional odd leading order cannot realize determinant order zero. -/
+private theorem tiny_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
+    (p0 : s.P0≠0) (p q r : K[X]) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (R T : E) (Rn : R≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L)
+    (a : ord x (ext (planeMap (D.gj 2)))=3)
+    (th : 2 ≤ ord x (ext (planeMap q)))
+    (uo : 0 ≤ ord x (ext (nativeShiftedQuotient s q r)))
+    (ro : 0 ≤ 3+2*ord x (ext R)) :
+    2 ≤ ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x := by
+  have cc : alphaThreeCredit D x=0 := by
+    unfold alphaThreeCredit
+    apply if_neg
+    intro h
+    obtain ⟨j,hj,hx⟩ := Finset.mem_map.mp h
+    have ix : x=jK (BinaryIRSProfile.domain j) := hx.symm
+    have three : D.k j=3 := (Finset.mem_filter.mp hj).2
+    have lead := (B6407HighThreeProfile.order_three_fibre j three (primitive j)).2.2.2
+    rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective,lead] at a
+    omega
+  have kn := (_root_.map_ne_zero ext).mpr (native_determinant_nonzero s p q r p2 q2 r2)
+  have un := (_root_.map_ne_zero ext).mpr (native_shifted_quotient_nonzero s p0 q r q2 r2)
+  have zn := (_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr locator_structure.2.1))
+  have an := (_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
+  have rn := (_root_.map_ne_zero ext).mpr Rn
+  have qn' := (_root_.map_ne_zero ext).mpr (nz _ qn)
+  have eq := congrArg ext (native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm)
+  simp only [map_add,map_mul,map_pow] at eq
+  have h := (ord_triangle_of_add x kn
+    (mul_ne_zero (mul_ne_zero zn (pow_ne_zero 2 an)) (pow_ne_zero 4 rn))
+    (mul_ne_zero qn' un) eq.symm).2.2
+  rw [ord_mul x qn' un,ord_mul x (mul_ne_zero zn (pow_ne_zero 2 an)) (pow_ne_zero 4 rn),
+    ord_mul x zn (pow_ne_zero 2 an),ord_pow x an,ord_pow x rn,extended_constant_order] at h
+  omega
+
+theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D}
+    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
+    (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (cap : ∀ i,D.k i ≤ 3)
+    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
+    let k := ord x (ext (nativeDeterminantValue p q r))
+    let u := ord x (ext (nativeShiftedQuotient s q r))
+    let pole := max 0 (-ord x (ext (A.secondPhi B)))
+    let i := squarePolarAllowance D x
+    let c := alphaThreeCredit D x
+    (A.P≠0 → -2*u+2*pole ≤ 4*k+ord x (ext A.P)+ord x (ext B.next)+14*i-16*c) ∧
+    (let a := ord x (ext (planeMap (D.gj 2)));
+     -u+2*pole+ord x (ext A.layer.next)-2*ord x (ext B.next) ≤ 3*k+10*i-12*c+a-a%2) ∧
+    (A.P=0 →
+      let a := ord x (ext (planeMap (D.gj 2)))
+      let b := orderOneCredit D x;
+      -3*u+18*pole+max (4*b) (b+3*(a%2)) ≤ 18*k+4*a+6*ord x (ext B.next)+60*i-72*c) := by
+  obtain ⟨e,m,piBound,data,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
+    Rn Tn Φn norm width cap primitive x
+  have phin := (_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
+  have ueq := congrArg ext (A.shifted_eq r p2 q2 r2 norm)
+  rw [map_mul,map_pow] at ueq
+  have uord := congrArg (ord x) ueq
+  rw [ord_mul x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) (pow_ne_zero 2 phin),ord_pow x phin] at uord
+  refine ⟨?_,?_,?_⟩
+  · intro Pn
+    have cross := A.cross_eq B
+    have Wn : ext (planeMap (A.cross B))≠0 := by
+      intro z
+      have aux := congrArg ext cross
+      simp only [map_mul,map_pow,z,zero_pow (by decide : (2:ℕ)≠0),mul_zero] at aux
+      exact (_root_.map_ne_zero ext).mpr Pn aux
+    have order : ord x (ext A.P)=ord x (ext B.next)+2*ord x (ext (planeMap (A.cross B))) := by
+      have h := congrArg ext cross
+      simp only [map_mul,map_pow] at h
+      rw [h,ord_mul x ((_root_.map_ne_zero ext).mpr B.next_ne) (pow_ne_zero _ Wn),ord_pow x Wn]
+      rfl
+    have pos : 0 ≤ ord x (ext (planeMap (A.cross B))) := by rw [extended_polynomial_order]; positivity
+    have h := data.nonzero_cross _ _ pos order (pay Pn)
+    try dsimp only
+    linarith only [h]
+  · have fact := data.second_factor
+    have src := data.second_source
+    have h := data.nonzero_cross_add6430 (by omega)
+    try dsimp only
+    linarith only [fact,h]
+  · intro Pzero
+    obtain ⟨u,un,_,_,Gprop,Yprop,phiProp⟩ := A.cross_zero_proportional B Pzero
+    have uN := (_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr un))
+    have u0 : ord x (ext (planeMap (C u)))=0 := extended_constant_order x u
+    have Gn : ext (planeMap A.G)≠0 := (_root_.map_ne_zero ext).mpr (nz _
+      (fun z => qn ((IsFractionRing.injective K[X] E) (by
+        have h : planeMap q=A.layer.next*(planeMap A.G)^2 := A.layer.wronskian
+        rw [h,z,map_zero,zero_pow (by decide : (2:ℕ)≠0),mul_zero]))))
+    have Yn : ext (planeMap A.Y)≠0 := (_root_.map_ne_zero ext).mpr (nz _ (alphaY_separable A.layer.coprime).ne_zero)
+    have gEq : ord x (ext (planeMap A.G))=ord x (ext (planeMap (A.secondG B))) := by
+      rw [Gprop,map_mul,map_mul,ord_mul x uN Gn,u0,zero_add]
+    have yEq : ord x (ext (planeMap A.Y))=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))) := by
+      rw [Yprop,map_mul,map_mul,map_pow,map_pow,ord_mul x (pow_ne_zero _ uN) Yn,ord_pow x uN,u0,mul_zero,zero_add]
+    have phiEq : ord x (ext (A.secondPhi B))=ord x (ext A.phi) := by
+      rw [phiProp,map_mul,ord_mul x uN phin,u0,zero_add]
+    have rel : -ord x (ext (nativeShiftedQuotient s q r)) ≤
+        2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next) := by omega
+    have g0 : 0 ≤ ord x (ext (planeMap A.G)) := by rw [extended_polynomial_order]; positivity
+    have h := data.zero_cross_add6430 (orderOneCredit D x) (one_allowance6430 D x) g0 gEq yEq node rel boost
+      (by
+        intro i0 m0 a3 h1 z1
+        have f := data.factor
+        have so := data.source
+        have wr := data.wronskian
+        have pol := data.polar_lower
+        apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;> omega)
+    try dsimp only
+    linarith only [h]
 
 theorem native_alpha_nonzero_phi_places {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
@@ -270,40 +397,13 @@ theorem native_alpha_nonzero_phi_places {D : KerD45Data} {s : KerD45Syzygy D}
     let c := alphaThreeCredit D x
     (A.P≠0 → -2*u+2*pole ≤ 4*k+ord x (ext A.P)+ord x (ext B.next)+14*i-16*c) ∧
     (A.P=0 → -3*u+18*pole ≤ 18*k+4*ord x (ext (planeMap (D.gj 2)))+6*ord x (ext B.next)+60*i-72*c) := by
-  obtain ⟨e,m,piBound,data,pay,node⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
-    Rn Tn Φn norm width cap primitive x
-  constructor
-  · intro Pn
-    have cross := A.cross_eq B
-    have Wn : ext (planeMap (A.cross B))≠0 := by
-      intro z
-      have aux := congrArg ext cross
-      simp only [map_mul,map_pow,z,zero_pow (by decide : (2:ℕ)≠0),mul_zero] at aux
-      exact (_root_.map_ne_zero ext).mpr Pn aux
-    have order : ord x (ext A.P)=ord x (ext B.next)+2*ord x (ext (planeMap (A.cross B))) := by
-      have h := congrArg ext cross
-      simp only [map_mul,map_pow] at h
-      rw [h,ord_mul x ((_root_.map_ne_zero ext).mpr B.next_ne) (pow_ne_zero _ Wn),ord_pow x Wn]
-      rfl
-    have pos : 0 ≤ ord x (ext (planeMap (A.cross B))) := by rw [extended_polynomial_order]; positivity
-    have h := data.nonzero_cross _ _ pos order (pay Pn)
-    try dsimp only
-    linarith only [h]
-  · intro Pzero
-    obtain ⟨u,un,_,_,Gprop,Yprop,_⟩ := A.cross_zero_proportional B Pzero
-    have uN := (_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr un))
-    have u0 : ord x (ext (planeMap (C u)))=0 := extended_constant_order x u
-    have Gn : ext (planeMap A.G)≠0 := (_root_.map_ne_zero ext).mpr (nz _
-      (fun z => qn ((IsFractionRing.injective K[X] E) (by
-        have h : planeMap q=A.layer.next*(planeMap A.G)^2 := A.layer.wronskian
-        rw [h,z,map_zero,zero_pow (by decide : (2:ℕ)≠0),mul_zero]))))
-    have Yn : ext (planeMap A.Y)≠0 := (_root_.map_ne_zero ext).mpr (nz _ (alphaY_separable A.layer.coprime).ne_zero)
-    have gEq : ord x (ext (planeMap A.G))=ord x (ext (planeMap (A.secondG B))) := by
-      rw [Gprop,map_mul,map_mul,ord_mul x uN Gn,u0,zero_add]
-    have yEq : ord x (ext (planeMap A.Y))=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))) := by
-      rw [Yprop,map_mul,map_mul,map_pow,map_pow,ord_mul x (pow_ne_zero _ uN) Yn,ord_pow x uN,u0,mul_zero,zero_add]
-    have h := data.zero_cross gEq yEq node
-    try dsimp only
-    linarith only [h]
+  have h := native_alpha_nonzero_phi_places6430 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x
+  refine ⟨h.1,?_⟩
+  intro hz
+  have row := h.2.2 hz
+  have b := (one_allowance6430 D x).1
+  dsimp only at row
+  exact le_trans (le_add_of_nonneg_right ((mul_nonneg (by decide : (0:ℤ) ≤ 4) b).trans
+    (le_max_left _ _))) row
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

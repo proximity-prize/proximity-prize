@@ -87,8 +87,7 @@ private theorem deg_simple_of_subset {F:Type*} [Field F] [IsAlgClosed F] (r a:F[
 /-- Complete external-root rank supply in units of base-field coefficients. -/
 theorem native_exterior_rho6411 (D:KerD45Data) (mid:D.gj 1=0) :
     ∃ ρ:K[X],ρ.Monic ∧ ρ.natDegree ≤ (D.gj 2).natDegree ∧ (∀ x:L,(ρ.map jK).rootMultiplicity x ≤ 1) ∧
-      (denominator (D.gj 2)).natDegree ≤ ρ.natDegree+D.n0+(nativeFiniteOneSites D).card+
-        B6407H16Total.nativeExceptional D+D.n3+(D.W_F-B6401Params.wY+1-B6407P0Profile.fitLoad D) ∧
+      ExteriorLoss6430 D ρ.natDegree ∧
       ∀ x:L,(ρ.map jK).eval x=0 → ((D.gj 2).map jK).rootMultiplicity x%2=1 ∧
         (∀ i:I,jK (BinaryIRSProfile.domain i)≠x) ∧ ((D.gj 0).map jK).eval x≠0 := by
   classical
@@ -119,7 +118,8 @@ theorem native_exterior_rho6411 (D:KerD45Data) (mid:D.gj 1=0) :
     exact sub_ne_zero.mpr (Ne.symm (far i))
   have le:= (Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans (Polynomial.card_roots' _))
   rw [natDegree_map] at le
-  refine ⟨ρ,mon,bound,simple,by omega,?_⟩
+  obtain ⟨B,budget,tax,common⟩ := count
+  refine ⟨ρ,mon,bound,simple,⟨B,budget,by omega,common⟩,?_⟩
   intro x hx
   obtain ⟨o,n⟩:=(eq x).mp hx
   rw [Polynomial.map_mul,eval_mul] at n

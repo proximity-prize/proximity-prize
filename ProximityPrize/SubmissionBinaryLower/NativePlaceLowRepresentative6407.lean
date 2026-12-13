@@ -24,7 +24,7 @@ local notation "E" => FractionRing K[X]
 theorem native_representative_beta_gates {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : GeometricRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f) :
-    7*native.D.W_F+2097152+8<8*(native.D.n2+native.D.n3)+23*wY ∧
+    7*native.D.W_F+2097152+8<8*(native.D.n2+2*native.D.n3)+23*wY ∧
       native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<433774 := by
   have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i
   have hs := B6407GateOrdinary.same_counts native cap
@@ -43,7 +43,7 @@ theorem low_representative_odd_degree_bound {u₀ u₁ : I→K} {q : ℕ} {f : M
     (low : LowRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f)
     (S : KerD45Syzygy native.D) (p0 : S.P0=0) (bn : native.D.gj 1≠0) :
     let D := native.D
-    let slack := min 20971
+    let slack := min 60000
       (G_val D.W_F D.k D.Az-((D.Az.filter (fun i => D.k i=0)).card : ℤ)).toNat
     27*((denominator (D.gj 2)).natDegree : ℤ) ≤
       2*(9*(D.W_F : ℤ)-25*(wY : ℤ)+5-11*2097152+11*D.n0+10*D.n1-18*D.n3)+
@@ -53,9 +53,9 @@ theorem low_representative_odd_degree_bound {u₀ u₁ : I→K} {q : ℕ} {f : M
   obtain ⟨highGate,planeGate⟩ := native_representative_beta_gates native low geometry
   let g := (G_val D.W_F D.k D.Az-((D.Az.filter (fun i => D.k i=0)).card : ℤ)).toNat
   have sx : D.W_F-wY+1-fitLoad D≤g := fit_slack_le_signed_gap D
-  have gy : g≤20971 := by
+  have gy : g≤60000 := by
     have hi := low.gapHi
-    change G_val D.W_F D.k D.Az≤20971 at hi
+    change G_val D.W_F D.k D.Az≤60000 at hi
     unfold g
     omega
   exact native_zero_P0_profile_odd_bound S p0 bn low.orderCap (fun i _ => native.primitiveFibre i)

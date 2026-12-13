@@ -93,7 +93,7 @@ private theorem budget (q : ℕ) (hq : q=1 ∨ q=2) :
 
 private theorem price (q : ℕ) (hq : q=1 ∨ q=2) :
     max ((T q:ℕ):ℚ) (B6407HybridP64.arklibBoundPowQ q J (T q))≤
-      ((q*637000000000000000:ℕ):ℚ) := by
+      ((q*638000000000000000:ℕ):ℚ) := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 /-- Price an entire high-agreement family without using a factor or a representative. -/
@@ -102,7 +102,7 @@ theorem card_le {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (pd : ∀ z∈S,(P z).natDegree≤wY) (pa : ∀ z∈S,threshold≤(Az z).card)
     (fits : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card≤q*637000000000000000 := by
+    S.card≤q*638000000000000000 := by
   classical
   have qpos : 1≤q := by omega
   have qw : q*J≤T q := by unfold T J; omega

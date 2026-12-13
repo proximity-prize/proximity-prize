@@ -328,4 +328,48 @@ theorem NativePureSquareData.finite_degree_bound {D : KerD45Data} {S : KerD45Syz
   omega
 
 
+/-- Integrality makes the allowance nine too small to fund a pole at a simple
+    site. Only a zero site can fund one pole of the determinant square root. -/
+theorem NativePureSquareData.root_degree_lower6430 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
+    (data : NativePureSquareData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
+    (r2 : r^2=(D.gj 1*D.gj 0).derivative) (small : ∀ i, D.k i≤3)
+    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
+    -(D.n0:ℤ)≤spatialDegree data.rootK := by
+  let K₀ := extend jK data.rootK
+  let dom := (Finset.univ : Finset I).map nativeDomainEmbedding
+  let support := (ratModel K₀).num.roots.toFinset∪(ratModel K₀).denom.roots.toFinset
+  let all := dom∪support
+  have original (i : I) : -(if D.k i=0 then (1:ℤ) else 0) ≤ ord (nativeDomainEmbedding i) K₀ := by
+    have e := native_pure_square_original_charge data bn qn p2 q2 r2 i (small i) (primitive i)
+    change _ ≤ ord (jK (BinaryIRSProfile.domain i)) (extend jK data.rootK)
+    rw [ord_extend jK _ _ data.rootK_ne]
+    dsimp only at e
+    unfold pureSquareSiteAllowance at e
+    split_ifs at e ⊢ <;> omega
+  have sumOrig : -(D.n0:ℤ)≤∑ x∈dom,ord x K₀ := by
+    have iden : (∑ i : I, -(if D.k i=0 then (1:ℤ) else 0))= -(D.n0:ℤ) := by
+      simp only [Finset.sum_neg_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
+        Finset.sum_const,nsmul_eq_mul,mul_one]
+      unfold n0
+      ring
+    unfold dom
+    rw [Finset.sum_map,←iden]
+    exact Finset.sum_le_sum (fun i _ => original i)
+  have sumExtra : 0≤∑ x∈all\dom,ord x K₀ := by
+    apply Finset.sum_nonneg
+    intro x hx
+    have h (i : I) : jK (BinaryIRSProfile.domain i)≠x := fun he =>
+      (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,he⟩)
+    have ec := native_pure_square_exterior_charge data bn qn r2 x h
+    unfold K₀
+    omega
+  have deg := sum_ord_eq_intDegree K₀ all (Finset.subset_union_left.trans Finset.subset_union_right)
+      (Finset.subset_union_right.trans Finset.subset_union_right)
+  change (∑ x∈all,ord x K₀)=spatialDegree K₀ at deg
+  rw [←spatialDegree_extend jK _ data.rootK_ne,←deg,
+    ←Finset.sum_sdiff (show dom⊆all from Finset.subset_union_left)]
+  exact le_add_of_nonneg_of_le sumExtra sumOrig
+
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

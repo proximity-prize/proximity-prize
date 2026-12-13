@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.LabelAlphabet6407
 import ProximityPrize.SubmissionBinaryLower.GateOrdinarySmallBudget6407
-import ProximityPrize.SubmissionBinaryLower.AffineFamily6407
 import ProximityPrize.SubmissionBinaryLower.TangentGenericSupply6407
 set_option Elab.async false
 

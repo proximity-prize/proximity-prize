@@ -1,0 +1,40 @@
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionProjection6430
+import ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open AlphaTerminalLog6430
+open B6407ScaledShearPullback (denominator)
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 6000
+local notation "K" => BinaryIRSProfile.Field
+local notation "E" => FractionRing K[X]
+
+def CrossObjective6430 (D : KerD45Data) : Prop :=
+  273144*10000 ≤ 10000*((D.W_F:ℤ)-5242874)+25547*(D.n0:ℤ)+12777*(D.n1:ℤ)-
+      11410*(D.n3:ℤ)-593*((denominator (D.gj 2)).natDegree:ℤ)
+
+/-- The two branches use the same reduced denominator, including its cost at infinity. -/
+theorem second_objective_6430 {D : KerD45Data} {s : KerD45Syzygy D}
+    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (r : K[X]) (input : NativeInputs A r)
+    (On : rationalOdd (nativeBetaCoefficient D) ≠ 0)
+    (gate : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576) :
+    CrossObjective6430 D := by
+  by_cases h : A.secondPhi B = 0
+  · have obj := terminal_leading_objective input h
+    unfold leadingObjective at obj
+    simp only [terminalCoordinates] at obj
+    unfold CrossObjective6430
+    apply (Int.cast_le (R:=ℚ)).mp
+    push_cast at obj ⊢
+    linarith only [obj]
+  · exact native_companion_bound6430 s input.p0 p q r input.qn input.p2 input.q2 input.r2
+      On R T input.Tn input.norm A B h input.width gate input.cap input.primitive
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

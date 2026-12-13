@@ -1,14 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.ScalarAlpha6412
-import ProximityPrize.SubmissionBinaryLower.BetaKernelProtocol6407
-import ProximityPrize.SubmissionBinaryLower.ScalarListCore6410
-import ProximityPrize.SubmissionBinaryLower.ScalarListDeg23_6410
-import ProximityPrize.SubmissionBinaryLower.UniformProtocol6407
-import ProximityPrize.SubmissionBinaryLower.SpatialVariation6407
-import ProximityPrize.SubmissionBinaryLower.StrictDensity6407
-import ProximityPrize.SubmissionBinaryLower.GradedTail6410
-import ProximityPrize.SubmissionBinaryLower.Band1bComplement6410
-import ProximityPrize.SubmissionBinaryLower.HighWeight6410
-import ProximityPrize.SubmissionBinaryLower.SmallGateKerD6410
+import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
+
+/-! The constant-family scalar escape and seed-block arguments from the 64.19
+scalar-list proof, using the 64.30 gate and representative interfaces. -/
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6410ScalarListHelpers
@@ -28,7 +22,7 @@ open B6407TerminalResultant (planeMap planeValue)
 open BCHKSSubstitutionVanish B6407TangentInterpolation
 open B6407LabelFibre
 open B6407GradedTailBox (InBox)
-open B6407MixedTotal (three)
+open B6412ScalarAlphabet (scalar_mixed_le_five scalar_wYZ_le_192)
 open scoped Classical BigOperators
 
 set_option autoImplicit false
@@ -38,67 +32,6 @@ set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
-/-! ### Part 5: Scalar helpers, Grouped Alphabet (`≤ 12769`), Escape & `strict_scalar_6410` -/
-
-theorem scalar_mixed_le_five {u : I → K} {F₀ : ContactPoly K}
-    (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) :
-    mixed 1 f.F ≤ 5 := by
-  have zero : wYZ 0 f.F = 0 := by rw [lift]; exact B6402ScalarLift.constant_height F₀
-  have coeff : ∀ k j i, (((f.F.coeff k).coeff j).coeff i).natDegree ≤ 0 :=
-    natDegree_Z_le_of_wYZ zero.le
-  rw [mixed_le_iff]
-  intro k j i hne
-  have hkj : f.F.coeff k ≠ 0 := fun h0 => hne (by simp [h0])
-  have hk : k ≤ 1 := (Polynomial.le_natDegree_of_ne_zero hkj).trans f.slope.le
-  have hja : (f.F.coeff k).coeff j ≠ 0 := fun h0 => hne (by simp [h0])
-  have hj : j ≤ 5 := (Polynomial.le_natDegree_of_ne_zero hja).trans (f.degree k)
-  have hdeg0 := coeff k j i
-  have h4 : k = 1 → j ≤ 4 := by
-    intro hk1; subst hk1
-    exact (Polynomial.le_natDegree_of_ne_zero hja).trans f.quartic.le
-  rcases (show k = 0 ∨ k = 1 by omega) with rfl | rfl
-  · omega
-  · have := h4 rfl; omega
-
-theorem scalar_wYZ_le_192 {u : I → K} {F₀ : ContactPoly K}
-    (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) :
-    wYZ 1 f.F ≤ 192 := by
-  have h5 := scalar_mixed_le_five f lift
-  rw [wYZ_le_iff]
-  intro k j i hne
-  have h := (mixed_le_iff 1 5 f.F).mp h5 k j i hne
-  omega
-
-private theorem stationary_of_cLiftZ {u : I → K} {F₀ : ContactPoly K}
-    (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀) :
-    B6407StationaryQuartic.Stationary f := by
-  have zero : wYZ 0 f.F = 0 := by rw [lift]; exact B6402ScalarLift.constant_height F₀
-  have hconst : ∀ j a, (((f.F.coeff 1).coeff j).coeff a).natDegree = 0 := fun j a =>
-    Nat.eq_zero_of_le_zero (natDegree_Z_le_of_wYZ zero.le 1 j a)
-  have hsp1 (j : ℕ) : B6407SeedResidue.spatial 2 1 ((f.F.coeff 1).coeff j) = 0 := by
-    apply AddMonoidAlgebra.ext; apply Finsupp.ext; intro a
-    change (B6407SeedResidue.spatial 2 1 ((f.F.coeff 1).coeff j)).coeff a = (0 : Polynomial K[X]).coeff a
-    rw [B6407SeedResidue.coeff_spatial, Polynomial.coeff_zero]
-    apply AddMonoidAlgebra.ext; apply Finsupp.ext; intro m
-    change (B6407SeedResidue.residue 2 1 (((f.F.coeff 1).coeff j).coeff a)).coeff m = (0 : K[X]).coeff m
-    rw [B6407SeedResidue.coeff_residue, Polynomial.coeff_zero]
-    split_ifs with hm
-    · have hm_pos : 0 < m := by omega
-      exact Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hconst j a]; exact hm_pos)
-    · rfl
-  intro r s
-  change B6407QuarticResidue.minor 2 r.val s.val (f.F.coeff 1) = 0
-  unfold B6407QuarticResidue.minor B6407QuarticResidue.minorCoeff B6407QuarticResidue.quadratic
-  fin_cases r <;> fin_cases s <;> simp [hsp1]
-
-theorem grouped_alphabet_scalar_6410 {u : I → K} {F₀ : ContactPoly K}
-    (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀)
-    (big : 142306 ≤ B6410GroupedAlphabet.twiceCharge f)
-    (S : Finset (K[X])) (deg : ∀ P ∈ S, P.natDegree ≤ wY)
-    (many : ∀ P ∈ S, A ≤ (fits u P).card)
-    (roots : ∀ P ∈ S, evalContact F₀ P = 0) :
-    S.card ≤ 31942 := B6412ScalarAlphabet.grouped_alphabet_scalar_6412 f lift big S deg many roots
 
 private lemma syzygy_prop_of_minor_ne_zero' {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
     {P1 C1 B1 P2 C2 B2 p1 c1 b1 p2 c2 b2 : R}
@@ -196,7 +129,7 @@ private theorem escape_equation_of_large {u₀ u₁ : I → K} {q : ℕ}
     (S : Finset K) (hSbig : 5706 < S.card) (P : K → K[X]) (Az : K → Finset I)
     (d : ∀ z ∈ S, NativeAt f z (P z) (Az z))
     (detLoad : 3 * f.WF - 8 * wY + 1 < 2 * (∑ i : I, KerD45Data.detOrd (f.k i)))
-    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 20972) :
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 60001) :
     ∃ (Q : BiPoly (Polynomial K)) (E₀ : Finset K),
       Q ≠ 0 ∧ Q.natDegree ≤ 1 ∧ (∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 3804) ∧
       E₀.card ≤ 3804 ∧
@@ -310,25 +243,6 @@ private theorem escape_equation_of_large {u₀ u₁ : I → K} {q : ℕ}
   have e : p.comp (X ^ 2) * P z + b.comp (X ^ 2) + X * c.comp (X ^ 2) = 0 := by
     rw [← (d z hz).message]; exact zero
   linear_combination (pZ.map (evalRingHom z)).comp (X ^ 2) * e - b2 - X * c2
-
-theorem scalar_order_three_fits {u : I → K} {F₀ : ContactPoly K} (f : Model u (fun _ => 0) 1)
-    (lift : f.F = cLiftZ F₀) (i : I) (h3 : f.k i = 3)
-    (P : K[X]) (root : evalContact F₀ P = 0) : P.eval (BinaryIRSProfile.domain i) = u i := by
-  have hex : exceptional f i := order_three_exceptional f i h3
-  have hne : leading f i ≠ 0 := leading_ne f i hex
-  have hdeg : (leading f i).natDegree ≤ 106 * 1 :=
-    leading_seed_cap f ((scalar_mixed_le_five f lift).trans (by decide)) i
-  have hlt : (leading f i).roots.toFinset.card < Fintype.card K := by
-    rw [BF64.card_ext3]
-    exact ((Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans hdeg)).trans_lt (by norm_num)
-  obtain ⟨z, hz⟩ : ∃ z : K, z ∉ (leading f i).roots.toFinset := by
-    by_contra hall; push Not at hall
-    have := Finset.card_le_card (show (Finset.univ : Finset K) ⊆ (leading f i).roots.toFinset from fun x _ => hall x)
-    rw [Finset.card_univ] at this; omega
-  have hsafe : (leading f i).eval z ≠ 0 := fun h0 =>
-    hz (Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hne).mpr h0))
-  have hvan : evalContact (evalZContact f.F z) P = 0 := by rw [lift, evalZContact_cLiftZ]; exact root
-  simpa using order_three_fits f i h3 z hsafe P hvan
 
 def LowFits6410 (u : I → K) (P : K[X]) : Prop := (fits u P).card < 1483000
 
@@ -449,45 +363,22 @@ theorem high_list_johnson (u : I → K) (S : Finset (K[X]))
   dsimp [L] at hfin
   exact_mod_cast hfin
 
-theorem strict_scalar_6410 :
-    B6407Density.StrictScalarOnAt 5_000_000_000_000 LowFits6410 := by
+theorem small_gap_scalar_6430 (core : JetStabilizedPricing)
+    {u : I → K} {F₀ : ContactPoly K} (f : Model u (fun _ => 0) 1)
+    (lift : f.F = cLiftZ F₀)
+    (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
+    (charge : B6407LabelAlphabet.charge f < 117999)
+    (S : Finset (K[X]))
+    (deg : ∀ P ∈ S, P.natDegree ≤ wY)
+    (many : ∀ P ∈ S, A ≤ (fits u P).card)
+    (roots : ∀ P ∈ S, evalContact F₀ P = 0)
+    (gap : ∀ P ∈ S, G_val f.WF f.k (fits u P) < 60001)
+    (shell : ∀ P ∈ S, LowFits6410 u P) :
+    S.card ≤ 5_000_000_000_000 := by
   classical
-  intro u F₀ f lift lo hiRat res S deg many roots gap dense shell
-  by_cases profile : f.WF = 5504986 ∧ ∀ i, f.k i = 2
-  · rw [B6407UniformFamily.scalar_empty_at_weight F₀ f lift profile.2 profile.1 res S deg many roots,
-      Finset.card_empty]; omega
-  by_cases spatial : B6407SpatialStationary.SpatialStationary f
-  · rw [B6407SpatialStationary.spatial_scalar_empty u F₀ f lift lo hiRat res spatial S deg many roots gap,
-      Finset.card_empty]; omega
-  by_cases bigCharge : 142306 ≤ B6410GroupedAlphabet.twiceCharge f
-  · exact (grouped_alphabet_scalar_6410 f lift bigCharge S deg many roots).trans (by decide)
-  have hcharge_lt : B6407LabelAlphabet.charge f < 71153 := by
-    unfold B6407LabelAlphabet.charge
-    unfold B6410GroupedAlphabet.twiceCharge at bigCharge
-    omega
-  have hi : f.WF < 5872020 := by
-    have hwQ : (0 : ℚ) < (wY : ℚ) := by norm_num [wY]
-    have hmul : (f.WF : ℚ) * 5 < 28 * (wY : ℚ) := by
-      have := (div_lt_div_iff₀ hwQ (by norm_num : (0 : ℚ) < 5)).mp hiRat; linarith
-    have hnat : f.WF * 5 < 28 * wY := by exact_mod_cast hmul
-    have hw : wY = 1048575 := rfl; omega
-  by_cases hhighW : 5542192 ≤ f.WF
-  · have kcap (i : I) : f.k i ≤ 3 :=
-      BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-    have hlowCharge : B6407LabelAlphabet.charge f ≤ 71152 := by omega
-    have hforced (P : K[X]) (hP : P ∈ S) : three f ⊆ fits u P := by
-      intro i hi3
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
-        scalar_order_three_fits f lift i (Finset.mem_filter.mp hi3).2 P (roots P hP)⟩
-    have hht106 : mixed 1 f.F ≤ 106 * 1 := (scalar_mixed_le_five f lift).trans (by decide)
-    exact (B6410HighWeight.scalar f lift kcap (B6410Band1b.mixed_lower f) hht106
-      hlowCharge hhighW hi.le S deg roots many hforced).trans (by decide)
-  have hwf_cap : f.WF ≤ 5542191 := by omega
   have seed : wYZ 1 f.F ≤ 1902 := (scalar_wYZ_le_192 f lift).trans (by decide)
-  have ht : mixed 1 f.F < 40 * 1 := (scalar_mixed_le_five f lift).trans_lt (by norm_num)
+  have ht : mixed 1 f.F < 41 * 1 := (scalar_mixed_le_five f lift).trans_lt (by decide)
   have ht106 : mixed 1 f.F < 106 * 1 := ht.trans_le (by decide)
-  have window : ResidualWindow f :=
-    ⟨lo, hi, hwf_cap, seed, ht, profile, stationary_of_cLiftZ f lift, spatial, hcharge_lt⟩
   by_contra hbig
   obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq (show 5_000_000_000_001 ≤ S.card by omega)
   let M : ℕ := 6_000_000_000_000_000_000
@@ -504,9 +395,7 @@ theorem strict_scalar_6410 :
   have hpa (z : K) (hz : z ∈ Sz) : A ≤ (Az z).card := many _ (hmemS z hz)
   have hagree (z : K) (_ : z ∈ Sz) (i : I) :
       i ∈ Az z ↔ (P_map z).eval (BinaryIRSProfile.domain i) = u i + z ^ 1 * 0 := by simp [Az, fits]
-  have hgapz (z : K) (hz : z ∈ Sz) : G_val f.WF f.k (Az z) < 20972 := gap _ (hmemS z hz)
-  have hdensez (z : K) (hz : z ∈ Sz) : 2 * (f.WF : ℤ) - 6 * wY + 2 < B6407Density.density f.k (Az z) :=
-    dense _ (hmemS z hz)
+  have hgapz (z : K) (hz : z ∈ Sz) : G_val f.WF f.k (Az z) < 60001 := gap _ (hmemS z hz)
   have hlowfit (z : K) (hz : z ∈ Sz) : (Az z).card < 1483000 :=
     shell _ (hmemS z hz)
   obtain ⟨E_ret, hEret_card, hsupply⟩ :=
@@ -522,28 +411,26 @@ theorem strict_scalar_6410 :
     have h1 : (B P).card ≤ (B1 P).card + E_ret.card := Finset.card_le_card_sdiff_add_card
     have h2 := hBcard P hP
     unfold bud6410 M at *; omega
-  obtain ⟨P1, hP1⟩ := Finset.card_pos.mp (by omega : 0 < T.card)
-  obtain ⟨z1, hz1B1⟩ := Finset.card_pos.mp (by have := hB1size P1 hP1; omega : 0 < (B1 P1).card)
-  have hz1S1 : z1 ∈ Sz \ E_ret := hS1eq ▸ Finset.mem_biUnion.mpr ⟨P1, hP1, hz1B1⟩
-  have hz1Sz : z1 ∈ Sz := (Finset.mem_sdiff.mp hz1S1).1
-  let d1 : NativeAt f z1 (P_map z1) (Az z1) := Classical.choice (hsupply z1 hz1S1)
-  have low1 : LowRepresentative d1 :=
-    make_low_representative window d1 (hlowfit z1 hz1Sz) (hgapz z1 hz1Sz) (hdensez z1 hz1Sz)
-  rcases B6410SmallGate.strong_gates_or_payment_6410 (Or.inl rfl) f window (Sz \ E_ret) P_map Az
-      hsupply (fun z hz => hgapz z (Finset.mem_sdiff.mp hz).1) z1 d1 low1 with paid | ⟨geometry, derivativeGate, plane6410⟩
+  have lowGap (z : K) (hz : z ∈ Sz \ E_ret) : G_val f.WF f.k (Az z) < 60001 :=
+    hgapz z (Finset.mem_sdiff.mp hz).1
+  rcases gates_or_payment_6430 (Or.inl rfl) f lo hi seed ht charge
+      (Sz \ E_ret) P_map Az hsupply lowGap with paid | ⟨window, geometry, derivativeGate, plane⟩
   · rw [← hS1eq] at paid
     have hbudK : bud6410 < Fintype.card K := by rw [BF64.card_ext3]; unfold bud6410; norm_num
     have hbound := scalar_card_of_family_payment hbudK T B1 hB1size P_map
       (fun P hP z hz => hBconst P hP z (Finset.mem_sdiff.mp hz).1) Az paid
     unfold bud6410 at hbound; omega
   · let D (z : K) (hz : z ∈ Sz \ E_ret) := Classical.choice (hsupply z hz)
+    obtain ⟨P1, hP1⟩ := Finset.card_pos.mp (by omega : 0 < T.card)
+    have dense (z : K) (hz : z ∈ Sz \ E_ret) :=
+      dense_after_gates_6430 (D z hz) derivativeGate (lowGap z hz)
     have hS1big : 5706 < (Sz \ E_ret).card := by
       have hsub : B1 P1 ⊆ Sz \ E_ret := by rw [← hS1eq]; exact Finset.subset_biUnion_of_mem B1 hP1
       have := hB1size P1 hP1; have := Finset.card_le_card hsub; unfold bud6410 at *; omega
     obtain ⟨Q_esc, E₀, hQesc_ne, hQesc_deg, hQesc_H, hE0_card, hEsc_van⟩ :=
       escape_equation_of_large f seed hi (Sz \ E_ret) hS1big P_map Az D geometry.determinant
         (fun z hz => hgapz z (Finset.mem_sdiff.mp hz).1)
-    obtain ⟨den, ED, red, hED_card, stays⟩ := stable_denominator_small f hwf_cap ht106
+    obtain ⟨den, ED, red, hED_card, stays⟩ := stable_denominator_small f window.weightCap ht106
     obtain ⟨EJ, hEJ_card, cleanJet⟩ := B6407LowTangent.stable_lower_jets f ht106.le
     obtain ⟨EM, hEM_card, cleanMid⟩ := stable_middle f ht106.le
     let E_bad : Finset K := E_ret ∪ (ED ∪ (EJ ∪ (EM ∪ E₀)))
@@ -616,7 +503,7 @@ theorem strict_scalar_6410 :
     have hz2S1 : z2 ∈ Sz \ E_ret := hU_sub_S1 hz2U
     have hz2Sz : z2 ∈ Sz := (Finset.mem_sdiff.mp hz2S1).1
     let r := D z2 hz2S1
-    have rLow := make_low_representative window r (hlowfit z2 hz2Sz) (hgapz z2 hz2Sz) (hdensez z2 hz2Sz)
+    have rLow := make_low_representative window r (hlowfit z2 hz2Sz) (lowGap z2 hz2S1) (dense z2 hz2S1)
     have dt : 3 * r.D.W_F - 8 * wY + 1 < 2 * (∑ i : I, KerD45Data.detOrd (r.D.k i)) := by
       rw [r.weight, r.orders]; exact geometry.determinant
     have ft : 2 * r.D.W_F - 6 * wY + 2 < ∑ i ∈ r.D.Az, 2 * r.D.k i :=
@@ -627,16 +514,16 @@ theorem strict_scalar_6410 :
     obtain ⟨s⟩ := (native_plane_or_escape r.D dt ft).resolve_left hnoEsc
     have cap (i : I) : f.k i ≤ 3 := r.orders ▸ rLow.orderCap i
     have cs := B6407GateOrdinary.same_counts r cap
-    have ft₄ : 7 * r.D.W_F + 2097152 + 8 < 8 * (r.D.n2 + r.D.n3) + 23 * wY := by
+    have ft₄ : 7 * r.D.W_F + 2097152 + 8 < 8 * (r.D.n2 + 2 * r.D.n3) + 23 * wY := by
       rw [r.weight, cs.2.2.1, cs.2.2.2]; exact geometry.fourth
     obtain ⟨R, T_nf, normal⟩ := B6407NativePlace.native_fourth_normal_form_of_profile s ft₄
     have affineLoad : r.D.W_F + 1 - 5 * wY + 2 * (r.D.n0 + r.D.n1) < 433774 := by
       rw [r.weight, cs.1, cs.2.1]; have pl := geometry.plane; norm_num [wY]; omega
     have paidU : FamilyPayment u (fun _ => 0) 1 U P_map Az capJet :=
-      B6407NativeLabelAssembly.native_jet_pricing (Or.inl rfl) f window geometry derivativeGate plane6410
+      core (Or.inl rfl) f window geometry derivativeGate plane
         U P_map Az (fun z hz => hsupply z (hU_sub_S1 hz))
         (fun z hz => hgapz z (Finset.mem_sdiff.mp (hU_sub_S1 hz)).1)
-        (fun z hz => hdensez z (Finset.mem_sdiff.mp (hU_sub_S1 hz)).1)
+        (fun z hz => dense z (hU_sub_S1 hz))
         z2 hz2U r rLow s R T_nf normal
         (fun bn => B6407NativePlace.native_wronskian_square_roots bn affineLoad)
         den red (fun z hz d => stays z (hU_not_ED z hz) (P_map z) (Az z) d)

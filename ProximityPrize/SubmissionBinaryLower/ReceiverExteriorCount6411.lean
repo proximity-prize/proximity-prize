@@ -20,12 +20,26 @@ private theorem mapsGCD (p q:K[X]) (x:L) (a:(p.map jK).eval x=0) (b:(q.map jK).e
   rw [EuclideanDomain.gcd_eq_gcd_ab]
   simp [a,b]
 
+/-- The same exterior common roots are charged to both the locator and the resultant. -/
+def ExteriorLoss6430 (D : KerD45Data) (r : ℕ) : Prop :=
+  ∃ B : Finset L,
+    B.card ≤ D.W_F-wY+1-fitLoad D ∧
+    (denominator (D.gj 2)).natDegree ≤ r+D.n0+(nativeFiniteOneSites D).card+
+        B6407H16Total.nativeExceptional D+D.n3+B.card ∧
+    ∀ x ∈ B, (∀ i:I,jK (BinaryIRSProfile.domain i)≠x) ∧
+      ((D.gj 2).map jK).eval x=0 ∧ ((D.gj 0).map jK).eval x=0
+
+theorem ExteriorLoss6430.weaken {D : KerD45Data} {r : ℕ} (h : ExteriorLoss6430 D r) :
+    (denominator (D.gj 2)).natDegree ≤ r+D.n0+(nativeFiniteOneSites D).card+
+        B6407H16Total.nativeExceptional D+D.n3+(D.W_F-wY+1-fitLoad D) := by
+  obtain ⟨_,budget,count,_⟩ := h
+  omega
+
 /-- All but the explicit domain and fit slack charges of the native logarithmic denominator
 give distinct exterior odd poles, each with nonzero free slope constant. -/
 theorem odd_exterior_supply6411 (D : KerD45Data) (mid : D.gj 1=0) :
     ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree≤E.card+D.n0+(nativeFiniteOneSites D).card+
-          B6407H16Total.nativeExceptional D+D.n3+(D.W_F-wY+1-fitLoad D) ∧
+      ExteriorLoss6430 D E.card ∧
       ∀ x∈E,((D.gj 2).map jK).rootMultiplicity x%2=1 ∧
           (∀ i:I,jK (BinaryIRSProfile.domain i)≠x) ∧ ((D.gj 0).map jK).eval x≠0 := by
   classical
@@ -102,7 +116,12 @@ theorem odd_exterior_supply6411 (D : KerD45Data) (mid : D.gj 1=0) :
   have h := Finset.card_union_le (Good∪Bad) (Occ.map node)
   rw [Finset.card_map] at h
   have h' := Finset.card_union_le Good Bad
-  refine ⟨Good,by omega,?_⟩
+  refine ⟨Good,⟨Bad,badPrice,by omega,?_⟩,?_⟩
+  · intro x hx
+    obtain ⟨mm,cx⟩ := Finset.mem_filter.mp hx
+    obtain ⟨ho,hd⟩ := Finset.mem_sdiff.mp mm
+    have odd := (Finset.mem_filter.mp ho).2
+    exact ⟨away x hd,(rootMultiplicity_pos an).mp (by omega),cx⟩
   intro x hx
   obtain ⟨hh,hc⟩ := Finset.mem_filter.mp hx
   obtain ⟨ho,hd⟩ := Finset.mem_sdiff.mp hh

@@ -1,12 +1,12 @@
-import ProximityPrize.SubmissionBinaryLower.H16JointUnion6412
-import ProximityPrize.SubmissionBinaryLower.BandExhaustive6411
 import ProximityPrize.SubmissionBinaryLower.ScalarListHelpers6410
-import ProximityPrize.SubmissionBinaryLower.ScalarComplete6410
-import ProximityPrize.SubmissionBinaryLower.LargeGap6412BankComplete
-import ProximityPrize.SubmissionBinaryLower.Band1Mid6410
-import ProximityPrize.SubmissionBinaryLower.Band1bComplement6410
+import ProximityPrize.SubmissionBinaryLower.ScalarListDeg23_6410
+import ProximityPrize.SubmissionBinaryLower.ScalarFirst6430
+import ProximityPrize.SubmissionBinaryLower.LargeScalar6430
 import ProximityPrize.SubmissionBinaryLower.ProtocolBridge6410
 import ProximityPrize.SubmissionBinaryLower.P64Incidence
+
+/-! Scalar list assembly based on the 64.19 scalar proof. The quartic branch
+uses the 64.30 alphabet and gap payments, with jet pricing as an argument. -/
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6410ScalarListComplete
@@ -36,10 +36,10 @@ private theorem fits_eq (u : I → K) (P : K[X]) [DecidablePred fun i : I => P.e
 
 /-! ### Part 1: Hard linear scalar factor (`d = 1`, hard quartic, `LowFits6410`) -/
 
-private theorem hard_quartic_scalar_model {u : I → K} {F₀ : ContactPoly K}
+private theorem hard_quartic_scalar_model (core : B6407NativeLabelAssembly.JetStabilizedPricing)
+    {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀)
     (lo : 5242874 ≤ f.WF) (hiRat : (f.WF : ℚ) / (wY : ℚ) < 28 / 5)
-    (res : Polynomial.resultant (F₀.coeff 0) (F₀.coeff 1) 5 4 ≠ 0)
     (S : Finset (K[X]))
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
@@ -47,95 +47,44 @@ private theorem hard_quartic_scalar_model {u : I → K} {F₀ : ContactPoly K}
     (shell : ∀ P ∈ S, LowFits6410 u P) :
     S.card ≤ 6_000_000_000_000 := by
   classical
-  by_cases bigCharge : 142306 ≤ B6410GroupedAlphabet.twiceCharge f
-  · exact (grouped_alphabet_scalar_6410 f lift bigCharge S deg many roots).trans (by decide)
-  have hch_le : B6407LabelAlphabet.charge f ≤ 71152 := by
-    unfold B6407LabelAlphabet.charge
-    unfold B6410GroupedAlphabet.twiceCharge at bigCharge
-    omega
-  have hncap_filter : (Finset.univ.filter fun i => f.k i = 3).card ≤ 23717 := by
-    change (B6407LabelAlphabet.forced f).card ≤ 23717
-    unfold B6410GroupedAlphabet.twiceCharge at bigCharge
+  by_cases bigCharge : 235998 ≤ B6410GroupedAlphabet.twiceCharge f
+  · exact (B6412ScalarAlphabet.grouped_alphabet_scalar_6412 f lift bigCharge S deg many roots).trans (by decide)
+  have charge : B6407LabelAlphabet.charge f < 117999 := by
+    unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
     omega
   have hi : f.WF < 5872020 := by
-    have hwQ : (0 : ℚ) < (wY : ℚ) := by norm_num [wY]
-    have hmul : (f.WF : ℚ) * 5 < 28 * (wY : ℚ) := by
-      have := (div_lt_div_iff₀ hwQ (by norm_num : (0 : ℚ) < 5)).mp hiRat; linarith
+    have hw : (0 : ℚ) < (wY : ℚ) := by norm_num [wY]
+    have hmul : (f.WF : ℚ) * 5 < 28 * (wY : ℚ) :=
+      (div_lt_div_iff₀ hw (by norm_num : (0 : ℚ) < 5)).mp hiRat
     have hnat : f.WF * 5 < 28 * wY := by exact_mod_cast hmul
-    have hw : wY = 1048575 := rfl; omega
-  have hht106 : mixed 1 f.F ≤ 106 * 1 := (scalar_mixed_le_five f lift).trans (by decide)
-  have hseed192 : wYZ 1 f.F ≤ 192 := scalar_wYZ_le_192 f lift
-  have hforced_all (P : K[X]) (hP : P ∈ S) (i : I) (hi3 : f.k i = 3) : i ∈ fits u P :=
-    Finset.mem_filter.mpr ⟨Finset.mem_univ _, scalar_order_three_fits f lift i hi3 P (roots P hP)⟩
-  have hforced_sub (P : K[X]) (hP : P ∈ S) : three f ⊆ fits u P :=
-    fun i hi3 => hforced_all P hP i (Finset.mem_filter.mp hi3).2
-  let Sb2 := S.filter fun P => 35000 ≤ G_val f.WF f.k (fits u P)
-  let Sb1 := S.filter fun P => 20972 ≤ G_val f.WF f.k (fits u P) ∧ G_val f.WF f.k (fits u P) ≤ 34999
-  let Slo := S.filter fun P => G_val f.WF f.k (fits u P) < 20972
-  have hb2small : Sb2.card ≤ 6118 :=
-    B6412GapBank.band2OriginalScalar f lift ((scalar_mixed_le_five f lift).trans (by decide)) lo hi.le hncap_filter Sb2 (fits u)
+    norm_num [wY] at hnat
+    omega
+  let large := S.filter fun P => 60001 ≤ G_val f.WF f.k (fits u P)
+  let small := S.filter fun P => G_val f.WF f.k (fits u P) < 60001
+  have largeBound : large.card ≤ 5948 :=
+    B6430Large.scalar_card_le_ordinate f lift lo hi large
       (fun P hP => deg P (Finset.mem_filter.mp hP).1)
-      (fun P hP => roots P (Finset.mem_filter.mp hP).1)
       (fun P hP => many P (Finset.mem_filter.mp hP).1)
-      (fun P _ i hi => (Finset.mem_filter.mp hi).2)
-      (fun P hP => hforced_all P (Finset.mem_filter.mp hP).1)
+      (fun P hP => roots P (Finset.mem_filter.mp hP).1)
       (fun P hP => (Finset.mem_filter.mp hP).2)
-  have hb2 : Sb2.card ≤ 200_000_000_000 := hb2small.trans (by decide)
-  by_cases already : S.card≤6000000000000
-  · exact already
-  have jointFail (hw : f.WF≤5542191) : B6412JointH16Total.Failed f ∧ B6407H16Total.Failed f := by
-    constructor
-    · have kcap (i : I) : f.k i≤3 :=
-        BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-      rcases B6412JointH16Union.scalar_or_failed f lift lo hw (hseed192.trans (by decide)) hht106
-        kcap (by simpa only [three] using hncap_filter) S deg roots many hb2 with paid|fail
-      · exact (already paid).elim
-      · exact fail
-    · have kcap (i : I) : f.k i≤3 :=
-        BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-      rcases B6412OldJointUnion.scalar_or_failed f lift lo hw (hseed192.trans (by decide)) hht106
-        kcap (by simpa only [three] using hncap_filter) S deg roots many hb2 with paid|fail
-      · exact (already paid).elim
-      · exact fail
-  have hb1 : Sb1.card ≤ 200_000_000_000 := by
-    by_cases hw1 : f.WF ≤ 5405000
-    · have b := B6412GapBank.band1OriginalScalar f lift ((scalar_mixed_le_five f lift).trans (by decide)) lo hw1 hncap_filter Sb1 (fits u)
-        (fun P hP => deg P (Finset.mem_filter.mp hP).1)
-        (fun P hP => roots P (Finset.mem_filter.mp hP).1)
-        (fun P hP => many P (Finset.mem_filter.mp hP).1)
-        (fun P _ i hi => (Finset.mem_filter.mp hi).2)
-        (fun P hP => hforced_all P (Finset.mem_filter.mp hP).1)
-        (fun P hP => (Finset.mem_filter.mp hP).2.1)
-      exact b.trans (by decide)
-    · exact B6411FullBandNative.scalar f lift (by omega) hi (by omega)
-        ((scalar_mixed_le_five f lift).trans_lt (by decide)) hch_le Sb1
-        (fun P hP => deg P (Finset.mem_filter.mp hP).1)
-        (fun P hP => roots P (Finset.mem_filter.mp hP).1)
-        (fun P hP => many P (Finset.mem_filter.mp hP).1)
-        (fun P hP => hforced_sub P (Finset.mem_filter.mp hP).1)
-        (fun P hP => (Finset.mem_filter.mp hP).2) jointFail
-  have hlo_card : Slo.card ≤ 5_000_000_000_000 :=
-    B6407Density.scalar_reductionOn_at (cap := 5_000_000_000_000) (by decide) strict_scalar_6410
-      u F₀ f lift lo hiRat res Slo
+  have smallBound : small.card ≤ 5_000_000_000_000 :=
+    small_gap_scalar_6430 core f lift lo hi charge small
       (fun P hP => deg P (Finset.mem_filter.mp hP).1)
       (fun P hP => many P (Finset.mem_filter.mp hP).1)
       (fun P hP => roots P (Finset.mem_filter.mp hP).1)
       (fun P hP => (Finset.mem_filter.mp hP).2)
       (fun P hP => shell P (Finset.mem_filter.mp hP).1)
-  have hcov : S ⊆ Sb2 ∪ (Sb1 ∪ Slo) := by
+  have cover : S ⊆ large ∪ small := by
     intro P hP
-    by_cases hg2 : 35000 ≤ G_val f.WF f.k (fits u P)
-    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hP, hg2⟩)
-    · by_cases hg1 : 20972 ≤ G_val f.WF f.k (fits u P)
-      · exact Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hP, hg1, by omega⟩))
-      · exact Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hP, by omega⟩))
-  have htot := (Finset.card_le_card hcov).trans ((Finset.card_union_le _ _).trans
-    (Nat.add_le_add hb2 ((Finset.card_union_le _ _).trans (Nat.add_le_add hb1 hlo_card))))
-  omega
+    rcases lt_or_ge (G_val f.WF f.k (fits u P)) 60001 with gap | gap
+    · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hP, gap⟩)
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hP, gap⟩)
+  exact (Finset.card_le_card cover).trans
+    ((Finset.card_union_le _ _).trans ((Nat.add_le_add largeBound smallBound).trans (by decide)))
 
-private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
+private theorem linear_scalar_6410 (core : B6407NativeLabelAssembly.JetStabilizedPricing) (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 1) (hW : wdeg wY F₀ ≤ 20740523)
+    (hdeg : F₀.natDegree = 1) (hW : wdeg wY F₀ ≤ 20727055)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0)
     (shell : ∀ P ∈ T, LowFits6410 u P) :
@@ -144,7 +93,7 @@ private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
   let W_F := wdeg wY F₀
   have hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ B6410CertsT1T2.cMax := by
     rw [div_le_iff₀ (by decide : (0 : ℚ) < wY)]
-    have h : (W_F : ℚ) ≤ 20740523 := by exact_mod_cast hW
+    have h : (W_F : ℚ) ≤ 20727055 := by exact_mod_cast hW
     norm_num [wY, B6410CertsT1T2.cMax]; linarith
   obtain ⟨f_coord, hF0_eq, _⟩ :=
     (mem_kerD_iff_exists_unique_coords (wY := wY) (W := W_F) (s := 1) (by norm_num [wY]) F₀).mp ⟨hD, le_of_eq hdeg, le_rfl⟩
@@ -197,9 +146,6 @@ private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
       have h1 := wdegBi_ge_natDegree_mul wY (F₀.coeff 1) hf1_ne
       rw [hd1_4] at h1
       have hw : wY = 1048575 := rfl; rw [hw] at hw1 h1; omega
-    have hRes54 : Polynomial.resultant (F₀.coeff 0) (F₀.coeff 1) 5 4 ≠ 0 := by
-      have hres := hRes_ne_fn (by omega); rw [hd1_4] at hres
-      exact B6401FactorBound.resultant_54_ne_zero hd0_5 hd1_4 hf1_ne hres
     let fc : KerDIdx wY W_F 1 → K[X] := fun e => Polynomial.C (f_coord e)
     let F : ContactPoly K[X] := cLiftZ F₀
     have hF_eq : F = ∑ e, cC (fc e) * kerDBasisPoly e.1 := by rw [← cLiftZ_sum_kerDBasisPoly, ← hF0_eq]
@@ -233,7 +179,7 @@ private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
         intro e _
         have grade := B6402Moments.global_grade_le wY W_F 1 (by decide) e
         unfold B6402SeedCoordinates.grade at grade
-        have room : W_F / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20740523 / (wY - 1) ≤ 194)
+        have room : W_F / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20727055 / (wY - 1) ≤ 194)
         simp only [fc, Polynomial.natDegree_C, zero_add, one_mul]
         clear * - grade room; omega
       exact h2.trans (by decide)
@@ -251,7 +197,7 @@ private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
       exactOrd := fun i => (hloc_eq i).symm ▸
         (htw_lift i (k i)).2 (B6401PointSurplus.exists_twCoeff_exactTwOrd (hLoc_ne i)),
       lower := (by decide : wY - 1 ≤ 5242874).trans hWF_5lo }
-    exact hard_quartic_scalar_model f rfl hWF_5lo hWF_28 hRes54 T
+    exact hard_quartic_scalar_model core f rfl hWF_5lo hWF_28 T
       (fun P hP => (hT P hP).1) (fun P hP => (hT P hP).2.1) (fun P hP => (hT P hP).2.2) shell
   · by_cases hemp : T.Nonempty
     · obtain ⟨P₀, hP₀⟩ := hemp
@@ -276,7 +222,7 @@ private theorem linear_scalar_6410 (u : I → K) (F₀ : ContactPoly K)
 
 private theorem card_roots_contactDeriv_ne_zero {F₀ : ContactPoly K}
     (hirr : Irreducible F₀) (hd1 : 1 ≤ F₀.natDegree) (hd3 : F₀.natDegree ≤ 3)
-    (hW : wdeg wY F₀ ≤ 20740523) (hDne : contactDeriv F₀ ≠ 0)
+    (hW : wdeg wY F₀ ≤ 20727055) (hDne : contactDeriv F₀ ≠ 0)
     (T : Finset (K[X])) (hT : ∀ P ∈ T, evalContact F₀ P = 0) :
     T.card ≤ 140 := by
   classical
@@ -338,9 +284,9 @@ private theorem card_roots_contactDeriv_ne_zero {F₀ : ContactPoly K}
         unfold evalContact ψ; rw [← Polynomial.map_map, Polynomial.eval_map_apply]
       simpa [hDP] using hcomm
   have hRel_deg : R_el.natDegree ≤ 140 := by
-    have hW_D : wdeg wY (contactDeriv F₀) ≤ 20740523 := by
+    have hW_D : wdeg wY (contactDeriv F₀) ≤ 20727055 := by
       have h1 := wdeg_contactDeriv_add_one_le wY hwY1 F₀ hDne; omega
-    have hdeg_coeff : ∀ (Q : ContactPoly K), wdeg wY Q ≤ 20740523 → ∀ k, (Q.coeff k).natDegree ≤ 19 := by
+    have hdeg_coeff : ∀ (Q : ContactPoly K), wdeg wY Q ≤ 20727055 → ∀ k, (Q.coeff k).natDegree ≤ 19 := by
       intro Q hWQ k
       by_cases hk : Q.coeff k = 0
       · simp [hk]
@@ -370,12 +316,12 @@ private theorem card_roots_contactDeriv_ne_zero {F₀ : ContactPoly K}
       _ ≤ 140 := by omega
   exact (card_roots_biPoly_le hRel_ne T hRel_eval).trans hRel_deg
 
-private theorem low_scalar_list_6410 (u : I → K) (T : Finset (K[X]))
+private theorem low_scalar_list_6410 (core : B6407NativeLabelAssembly.JetStabilizedPricing) (u : I → K) (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card)
     (shell : ∀ P ∈ T, LowFits6410 u P) :
     T.card ≤ 18_000_000_000_019 := by
   classical
-  obtain ⟨Q0, hQ0_ne, hQ0_deriv, hQ0_deg, hQ0_wdeg, interpolate⟩ := B6410ScalarComplete.scalar_first u
+  obtain ⟨Q0, hQ0_ne, hQ0_deriv, hQ0_deg, hQ0_wdeg, interpolate⟩ := B6430ScalarFirst.scalar_first u
   have hQ0_van : ∀ P ∈ T, evalContact Q0 P = 0 := fun P hP =>
     interpolate P ⟨(hT P hP).1, by rw [← fits_eq u P]; exact (hT P hP).2⟩
   let facs := UniqueFactorizationMonoid.normalizedFactors Q0
@@ -405,7 +351,7 @@ private theorem low_scalar_list_6410 (u : I → K) (T : Finset (K[X]))
     have hdvd0 : Polynomial.C G0 ∣ Q0 := ⟨facs1.prod * (uQ : ContactPoly K), by rw [← hQ0_fac, hfacs0_eq]; ring⟩
     rcases hdvd0 with ⟨R0, hR0⟩
     have hR0_ne : R0 ≠ 0 := fun h0 => hQ0_ne (by rw [hR0, h0, mul_zero])
-    have hwG : wdeg wY (Polynomial.C G0) ≤ B6410ScalarComplete.weight := by
+    have hwG : wdeg wY (Polynomial.C G0) ≤ B6430ScalarFirst.weight := by
       have h1 := wdeg_mul wY (Polynomial.C_ne_zero.mpr hG0_ne) hR0_ne; rw [← hR0] at h1; omega
     have hlead : G0.coeff G0.natDegree ≠ 0 := by
       rw [Polynomial.coeff_natDegree]; exact Polynomial.leadingCoeff_ne_zero.mpr hG0_ne
@@ -413,8 +359,8 @@ private theorem low_scalar_list_6410 (u : I → K) (T : Finset (K[X]))
     have hmon : (((Polynomial.C G0 : ContactPoly K).coeff 0).coeff G0.natDegree).coeff i ≠ 0 := by
       simpa only [Polynomial.coeff_C_zero, i, Polynomial.coeff_natDegree] using
         Polynomial.leadingCoeff_ne_zero.mpr hlead
-    have hle := (wdeg_le_iff wY B6410ScalarComplete.weight (Polynomial.C G0)).mp hwG 0 G0.natDegree i hmon
-    change i + G0.natDegree * 1048575 + 0 * (1048575 - 1) ≤ 20740523 at hle; omega
+    have hle := (wdeg_le_iff wY B6430ScalarFirst.weight (Polynomial.C G0)).mp hwG 0 G0.natDegree i hmon
+    change i + G0.natDegree * 1048575 + 0 * (1048575 - 1) ≤ 20727055 at hle; omega
   have hdegrees : ∑ F ∈ facs1.toFinset, F.natDegree ≤ 3 := by
     have hsum : ∀ m : Multiset (ContactPoly K), (∀ F ∈ m, Irreducible F) →
         (∑ F ∈ m.toFinset, F.natDegree) ≤ m.prod.natDegree := by
@@ -477,9 +423,9 @@ private theorem low_scalar_list_6410 (u : I → K) (T : Finset (K[X]))
     have hQ'_ne : Q' ≠ 0 := fun h0 => hQ0_ne (by rw [hQ', h0, mul_zero])
     have hd3 : F0.natDegree ≤ 3 := by
       have h := Polynomial.natDegree_mul hirr.ne_zero hQ'_ne; rw [← hQ'] at h; omega
-    have hWF : wdeg wY F0 ≤ 20740523 := by
+    have hWF : wdeg wY F0 ≤ 20727055 := by
       have h := wdeg_mul wY hirr.ne_zero hQ'_ne; rw [← hQ'] at h
-      change wdeg wY Q0 ≤ 20740523 at hQ0_wdeg; omega
+      change wdeg wY Q0 ≤ 20727055 at hQ0_wdeg; omega
     let U := T.filter fun P => evalContact F0 P = 0
     have hU : ∀ P ∈ U, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F0 P = 0 := fun P hP =>
       ⟨(hT P (Finset.mem_filter.mp hP).1).1, (hT P (Finset.mem_filter.mp hP).1).2, (Finset.mem_filter.mp hP).2⟩
@@ -491,7 +437,7 @@ private theorem low_scalar_list_6410 (u : I → K) (T : Finset (K[X]))
     · push Not at hDF
       rcases (show F0.natDegree = 1 ∨ F0.natDegree = 2 ∨ F0.natDegree = 3 by omega) with hd | hd | hd
       · rw [hd, mul_one]
-        exact linear_scalar_6410 u F0 hirr hDF hd hWF U hU (fun P hP => shell P (Finset.mem_filter.mp hP).1)
+        exact linear_scalar_6410 core u F0 hirr hDF hd hWF U hU (fun P hP => shell P (Finset.mem_filter.mp hP).1)
       · rw [hd]
         exact (quadratic_scalar_6410 u F0 hirr hDF hd hWF U hU).trans (by decide)
       · rw [hd]
@@ -508,7 +454,8 @@ private theorem low_scalar_list_6410 (u : I → K) (T : Finset (K[X]))
   exact (Finset.card_le_card hT_cover).trans
     ((Finset.card_union_le _ _).trans ((Nat.add_le_add hconst hpositive).trans (by norm_num)))
 
-theorem scalar_list_6410 : B6410Protocol.ScalarListBound 25_000_000_000_000 := by
+theorem scalar_list_at_1480504 (core : B6407NativeLabelAssembly.JetStabilizedPricing) :
+    B6430ScalarFirst.ScalarListBound 25_000_000_000_000 := by
   intro u S agrees
   classical
   let low := S.filter fun P => LowFits6410 u P
@@ -516,7 +463,7 @@ theorem scalar_list_6410 : B6410Protocol.ScalarListBound 25_000_000_000_000 := b
   have upper : high.card ≤ 3402 := high_list_johnson u high
     (fun P hP => (agrees P (Finset.mem_filter.mp hP).1).1)
     (fun P hP => Nat.le_of_not_gt (Finset.mem_filter.mp hP).2)
-  have lower : low.card ≤ 18_000_000_000_019 := low_scalar_list_6410 u low
+  have lower : low.card ≤ 18_000_000_000_019 := low_scalar_list_6410 core u low
     (fun P hP => ⟨(agrees P (Finset.mem_filter.mp hP).1).1, by
       rw [fits_eq u P]; exact (agrees P (Finset.mem_filter.mp hP).1).2⟩)
     (fun P hP => (Finset.mem_filter.mp hP).2)
@@ -527,5 +474,14 @@ theorem scalar_list_6410 : B6410Protocol.ScalarListBound 25_000_000_000_000 := b
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hP, h⟩)
   have tot := (Finset.card_le_card cover).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add lower upper))
   omega
+
+/-- The scalar-list bound consumed by the protocol bridge. -/
+theorem scalar_list_6410 (core : B6407NativeLabelAssembly.JetStabilizedPricing) :
+    B6410Protocol.ScalarListBound 25_000_000_000_000 := by
+  intro u S agrees
+  apply scalar_list_at_1480504 core u S
+  intro P hP
+  exact ⟨(agrees P hP).1,
+    (show B6430ScalarFirst.agreement ≤ B6410Radius.agreement by decide).trans (agrees P hP).2⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6410ScalarListComplete
