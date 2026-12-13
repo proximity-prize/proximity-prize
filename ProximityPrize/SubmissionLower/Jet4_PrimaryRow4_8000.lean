@@ -213,8 +213,8 @@ private theorem local_range_finite8000 (x y : Geom) :
     refine Submodule.sum_mem _ fun e he => ?_
     by_cases hx : e none < 8000
     · obtain ⟨hg, hj, ht, _⟩ := hR he
-      have hw := weight_le_add_mul_totalJetDegree 133421 e
-      change e.weight (differentialWeight 133421) ≤ e none + 133421 * e.weight jetDegreeWeight at hw
+      have hw := weight_le_add_mul_totalJetDegree 133415 e
+      change e.weight (differentialWeight 133415) ≤ e none + 133415 * e.weight jetDegreeWeight at hw
       have hOld : SourceEligible8000 e := ⟨hg, hj, ht, by omega⟩
       have hMono : monomial e (R.coeff e) ∈ SourceSpace8000 :=
         (MvPolynomial.monomial_mem_restrictSupport Geom).mpr (Or.inl hOld)
@@ -255,7 +255,7 @@ private theorem word_rank8000 (A D : ℕ) (hD : 3 < D) (w : I → K) :
       exact (sumConstant8000 (ι := I) rankCharge8000).trans
         (congrArg (fun n : ℕ => n * rankCharge8000) hc)
 
-def sourceRank8000 : ℕ := 133956468237113425837
+def sourceRank8000 : ℕ := 133144116132140609239
 
 def BankRow8000 (w : I → K) (T : ℕ) (P : Row 4) : Prop :=
   InBox (shape P) primaryBox8000 ∧ TrueWeightLE8000 bankDegree6977 P T ∧
@@ -276,7 +276,7 @@ theorem row4_8000_primary_rank_77 (w : I → K) :
   have hker : sourceRank8000 ≤ Module.finrank Geom (LinearMap.ker (wordMap8000 agreement6977 bankDegree6977 w)) := by
     unfold sourceRank8000
     change _ ≤ _ at hr
-    change Module.finrank Geom (Source8000 agreement6977 bankDegree6977) = 14146394133340405039021 at hcols
+    change Module.finrank Geom (Source8000 agreement6977 bankDegree6977) = 14145581781235432222423 at hcols
     omega
   refine map_independent_family (V := LinearMap.ker (wordMap8000 agreement6977 bankDegree6977 w))
     (W := Row 4) (n := sourceRank8000) lift hinj (BankRow8000 w cutoff8000) ?_ hker
@@ -976,7 +976,6 @@ theorem row4_8000_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Pol
         Nat.mul_div_cancel _ (by decide : 0 < layerWidth8000), Nat.div_eq_of_lt hu₀_lt, add_zero]
       have hr1 := (Finset.mem_Icc.mp hr).1; omega
     rwa [hreq] at hord
-
 
 end
 

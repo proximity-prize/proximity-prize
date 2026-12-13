@@ -8,7 +8,7 @@ set_option maxRecDepth 24000
 
 Pure `Init` (zero Mathlib import) kernel replay verifier and complete soundness proof
 for 6-tuple Shave-S2 books `(bf, bg, bmw, mWidY, boc, bsc)` and `I2Cert` witness trees
-(`.L w`, `.E ws`, `.S idx mask l r`). Shared across all near-band windows `[2325, 2428]`.
+(`.L w`, `.E ws`, `.S idx mask l r`). Shared across all near-band windows `[2314, 2448]`.
 -/
 
 namespace Koala6978.Band78.CaseI2Core

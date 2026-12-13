@@ -624,9 +624,9 @@ private theorem pure_sing_bound_77_assign {w_msg : I → K} {Γ Γ_sing : Finset
                 have h1 := shape_iter_separant_le hf_box k
                 exact ⟨h1.1.trans (by dsimp only [p_s1, pb]; omega), h1.2.1.trans (by dsimp only [p_s1]; omega),
                   h1.2.2.trans (by dsimp only [p_s1]; omega)⟩
-              have hbvp_s1 : ∀ x y m, m ∈ (bvpPoly 133422 (separant^[k] f) 133437 x y).support → Allowed3 c4_j m := by
+              have hbvp_s1 : ∀ x y m, m ∈ (bvpPoly 133442 (separant^[k] f) 133437 x y).support → Allowed3 c4_j m := by
                 have hc4_eq : c4_s1 = bjhLiftedCap p_s1 133437 := ite_eq_left ht1_2
-                exact fun x y => bvpPoly_allowed3_mono_r hp_s1 (by dsimp only [p_s1]; omega) hg_box (by omega : 133422 ≤ 133437 + 5)
+                exact fun x y => bvpPoly_allowed3_mono_r hp_s1 (by dsimp only [p_s1]; omega) hg_box (by omega : 133442 ≤ 133437 + 5)
                   (hc4_eq ▸ le_max_left _ _) (hc4_eq ▸ le_max_left _ _) (hc4_eq ▸ le_max_left _ _) x y
               have hsep_s1 : ∀ m ∈ (oldEmbedding (toGeneric (separant (separant^[k] f)))).support, Allowed3 c0 m := by
                 have hs := shape_separant_le hg_box
@@ -641,8 +641,8 @@ private theorem pure_sing_bound_77_assign {w_msg : I → K} {Γ Γ_sing : Finset
                 have h1 := shape_lowerFlow_le hb1 (by omega : 2 ≤ j1) hqb hqj
                 exact ⟨h1.1.trans (by dsimp only [p_s2, pb]; omega), h1.2.1, h1.2.2⟩
               by_cases hlfC : toGeneric (lowerFlow q_C) ∈ C4
-              · have hbvp_s2 : ∀ x y m, m ∈ (bvpPoly 133422 (lowerFlow q_C) 133437 x y).support → Allowed3 c4_j m :=
-                  fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133422 ≤ 133437 + 5)
+              · have hbvp_s2 : ∀ x y m, m ∈ (bvpPoly 133442 (lowerFlow q_C) 133437 x y).support → Allowed3 c4_j m :=
+                  fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133442 ≤ 133437 + 5)
                     (le_max_right _ _) (le_max_right _ _) (le_max_right _ _) x y
                 have hsep_s2 : ∀ m ∈ (oldEmbedding (toGeneric (separant (lowerFlow q_C)))).support, Allowed3 c0 m := by
                   have hs := shape_separant_le hlf_box

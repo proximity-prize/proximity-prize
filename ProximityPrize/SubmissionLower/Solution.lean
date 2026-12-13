@@ -1,5 +1,6 @@
-import ProximityPrize.SubmissionLower.Low6978Below2350
-import ProximityPrize.SubmissionLower.Band78D_Count
+import ProximityPrize.SubmissionLower.MasterBridge6978
+import ProximityPrize.SubmissionLower.Low6978Below2324
+import ProximityPrize.SubmissionLower.Band78A1_Count
 import ProximityPrize.SubmissionLower.Band2429_Count
 import ProximityPrize.SubmissionLower.Band2581_Count
 
@@ -7,32 +8,40 @@ set_option autoImplicit false
 set_option Elab.async false
 
 /-!
-KoalaBear lower bound at agreement 179652.
-The low window adapts the shadow filtration from proximity-prize PR 770
-to degree 133421. The transition from 2351 through 2428 uses Band78D
-from PR 769. Both build on earlier KoalaBear work including PRs 755 and 766.
-PR 777 also guided changes to the descent and rank arguments.
-Some inherited names and comments in the Jet4 modules refer to the
-original 69.77 construction. Here below_2350 is applied at agreement
-179652, with degree at most 133421 and overhead at most 2350.
--/
-namespace ProximityPrize.Benchmark
-open Koala6978.Closing
+# IRS Reduction Threshold Lower Bound: `69.79` Bits (`ProtocolClaim 6979 1843 5856`)
 
-theorem candidate : ProtocolClaim 6978 45 143 := by
-  apply protocol_of_positive_cover
-  intro u D M Γ family pos upper
-  by_cases a : M.overhead ≤ 2350
-  · refine ⟨1, pos, ?_⟩
-    rw [windowBudget_1_eq]
-    exact Koala6978.LowBelow2350.below_2350 M Γ family pos a
-  by_cases b : M.overhead ≤ 2428
-  · refine ⟨2351, by omega, ?_⟩
-    exact (Koala6978.Band78D.count_window M Γ family (by change 2351 ≤ M.overhead; omega) b).trans (by decide)
-  by_cases c : M.overhead ≤ 2580
-  · refine ⟨2429, by omega, ?_⟩
-    exact (Koala6978.Band2429.count_window M Γ family (by change 2429 ≤ M.overhead; omega) c).trans (by decide)
-  refine ⟨2581, by omega, ?_⟩
-  exact (Koala6978.Band2581.count_window M Γ family (by change 2581 ≤ M.overhead; omega) upper).trans (by decide)
+Lean 4 candidate for `ProximityPrize.Benchmark.ProtocolClaim 6979 1843 5856`
+(`A = 179,643`, `H = 33,929`, `radius = 1843/5856`) covering all `33,929` positive-overhead
+heights across 5 windows:
+- `[1, 2344]`: `Koala6978.LowBelow2324.lowWindow2324` (`Jet4` row-4 descent)
+- `[2345, 2448]`: `Koala6978.Band78A1.count_window` (one band from the start height to the top of the old `D` window)
+- `[2449, 2600]`: `Koala6978.Band2429.count_window`
+- `[2601, 2753]`: `Koala6978.Band2581.count_window`
+- `[2754, 33929]`: `Koala6978.Closing.far_window_33911` (`Far6978Geometry`)
+-/
+
+namespace ProximityPrize.Benchmark
+
+private theorem wb_2325 : 274800565113948169 ≤ Koala6978.Closing.windowBudget 2345 := by
+  unfold Koala6978.Closing.windowBudget Koala6978.Closing.anchorReserve; decide
+
+private theorem wb_2429 : 274800654603618355 ≤ Koala6978.Closing.windowBudget 2449 := by
+  unfold Koala6978.Closing.windowBudget Koala6978.Closing.anchorReserve; decide
+
+private theorem wb_2581 : 274800816537307263 ≤ Koala6978.Closing.windowBudget 2601 := by
+  unfold Koala6978.Closing.windowBudget Koala6978.Closing.anchorReserve; decide
+
+theorem candidate : ProtocolClaim 6979 1843 5856 := by
+  apply Koala6978.Closing.protocol_of_positive_cover
+  intro u D M Γ hFam h1 h2753
+  by_cases h2324 : M.overhead ≤ 2344
+  · exact ⟨1, h1, Koala6978.Closing.windowBudget_1_eq.symm ▸
+      Koala6978.LowBelow2324.lowWindow2324 u D M Γ hFam h1 h2324⟩
+  · have hM : M.overhead = P1.ModelAt.overhead M := rfl
+    by_cases h2428 : M.overhead ≤ 2448
+    · exact ⟨2345, by omega, (Koala6978.Band78A1.count_window M Γ hFam (by omega) (by omega)).trans wb_2325⟩
+    · by_cases h2580 : M.overhead ≤ 2600
+      · exact ⟨2449, by omega, (Koala6978.Band2429.count_window M Γ hFam (by omega) (by omega)).trans wb_2429⟩
+      · exact ⟨2601, by omega, (Koala6978.Band2581.count_window M Γ hFam (by omega) (by omega)).trans wb_2581⟩
 
 end ProximityPrize.Benchmark
