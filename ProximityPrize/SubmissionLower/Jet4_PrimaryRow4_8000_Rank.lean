@@ -43,8 +43,8 @@ abbrev B8000 : ℕ := 10667
 abbrev J8000 : ℕ := 4667
 abbrev T8000 : ℕ := 1390
 abbrev q0_8000 : ℕ := 9200
-abbrev agreement8000 : ℕ := 179652
-abbrev bankDegree8000 : ℕ := 133421
+abbrev agreement8000 : ℕ := 179633
+abbrev bankDegree8000 : ℕ := 133433
 
 /-- Antitone differentiated-degree cap for the `m_p = 8000` tapered `Row 4` bank. -/
 def cap8000 (q : ℕ) : ℕ := if q < 9200 then 4667 else (350050 - 26 * q) / 25
@@ -66,18 +66,18 @@ def SourceEligible8000 (e : SourceExponent) : Prop :=
   e.weight jetDegreeWeight ≤ 10667 ∧
   e.weight jetDerivativeWeight ≤ 4667 ∧
   e.weight topWeight ≤ 1390 ∧
-  e.weight (differentialWeight 133421) ≤ 8000 * 179652 - 1
+  e.weight (differentialWeight 133433) ≤ 8000 * 179633 - 1
 
 def sourceExponents8000 : Set SourceExponent := { e | SourceEligible8000 e }
 
 theorem sourceExponents8000_finite : sourceExponents8000.Finite := by
-  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133421)
-    ?_ (8000 * 179652 - 1)).subset (fun e he => he.2.2.2)
+  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133433)
+    ?_ (8000 * 179633 - 1)).subset (fun e he => he.2.2.2)
   intro v
   cases v with
   | none => decide
   | some j =>
-    exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133421) j).ne'
+    exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133433) j).ne'
 
 abbrev BlockIndex8000 := Fin 10668 × Fin 12667
 
@@ -512,8 +512,8 @@ theorem rank_le_of_blocks8000 {cap : ℕ → ℕ} (hc : Antitone cap) (x y : Geo
     have hb : grade ≤ 10667 := he'.1
     have hj : idx ≤ 4667 := he'.2.1
     let i : BlockIndex8000 := (⟨grade, by omega⟩, ⟨e none + (4667 - idx), by omega⟩)
-    have hw := weight_le_add_mul_totalJetDegree 133421 e
-    change e.weight (differentialWeight 133421) ≤ e none + 133421 * grade at hw
+    have hw := weight_le_add_mul_totalJetDegree 133433 e
+    change e.weight (differentialWeight 133433) ≤ e none + 133433 * grade at hw
     have hold : SourceEligible8000 e := ⟨hb, hj, he'.2.2.1, by omega⟩
     have hi : e ∈ blockExponents8000 (cap i.1.val) i := by
       refine ⟨⟨hold, hx, rfl, ?_⟩, ?_⟩
@@ -1718,8 +1718,8 @@ theorem exact_finrank8000 (A D : ℕ) (hA : 0 < A) (hD : 3 < D) (hb : D * 10667 
   omega
 
 theorem finrank_source8000_6977 :
-    Module.finrank K1_13.Geom (Source8000 179652 133421) = 14146394133340405039021 := by
-  rw [exact_finrank8000 179652 133421 (by decide) (by decide) (by decide)]
+    Module.finrank K1_13.Geom (Source8000 179633 133433) = 14140940560546336608217 := by
+  rw [exact_finrank8000 179633 133433 (by decide) (by decide) (by decide)]
 
 end AmbientAndMoments
 

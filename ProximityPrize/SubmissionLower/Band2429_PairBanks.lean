@@ -40,24 +40,24 @@ theorem bankP4_ok (u : ℕ) : P3_7_1.BankOK (bankP4 u) :=
   bank_ok 10000 13900 3200 u 31399029558476800 1073404255105596
     (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 
-def reqW4 : PhysicalWindow.Request := ⟨bankP4 220000, 411, 4, 2, 513962, 2⟩
-def reqD4 : PhysicalWindow.Request := ⟨bankP4 600000, 564, 4, 2, 513962, 2⟩
+def reqW4 : PhysicalWindow.Request := ⟨bankP4 220000, 411, 4, 2, 513634, 2⟩
+def reqD4 : PhysicalWindow.Request := ⟨bankP4 600000, 564, 4, 2, 513634, 2⟩
 
-theorem cov_W4 : PhysicalWindow.Cover (PhysicalWindow.Triangular reqW4) 2580 2429 [2442, 2482, 2580] :=
+theorem cov_W4 : PhysicalWindow.Cover (PhysicalWindow.Triangular reqW4) 2662 2507 [2520, 2560, 2662] :=
   Opt6972FastCover.triangleCover (by decide +kernel)
 
-theorem cov_D4 : PhysicalWindow.Cover (PhysicalWindow.Triangular reqD4) 2580 2429 [2442, 2482, 2580] :=
+theorem cov_D4 : PhysicalWindow.Cover (PhysicalWindow.Triangular reqD4) 2662 2507 [2520, 2560, 2662] :=
   Opt6972FastCover.triangleCover (by decide +kernel)
 
 theorem avoiding_either (req : PhysicalWindow.Request) (ends : List ℕ)
     (hr : P3_7_1.BankOK req.bank)
     (hsl : req.slope = 2)
-    (hJ : req.shape.J < 131071 - 2580)
+    (hJ : req.shape.J < 131071 - 2662)
     (hU : req.shape.U < K1.p)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179652 2429 req.reserve)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179613 2507 req.reserve)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hcov : PhysicalWindow.Cover (PhysicalWindow.Triangular req) 2580 2429 ends)
-    {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
+    (hcov : PhysicalWindow.Cover (PhysicalWindow.Triangular req) 2662 2507 ends)
+    {h : ℕ} (lo : 2507 ≤ h) (hi : h ≤ 2662)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂)
@@ -76,7 +76,7 @@ theorem avoiding_either (req : PhysicalWindow.Request) (ends : List ℕ)
   obtain ⟨a, b, ha, hb, hble, htri⟩ := PhysicalWindow.covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179652 2429 h req.reserve
+  have hwide := Lower6960.HelperSource.width_at_height req.bank 179613 2507 h req.reserve
     lo (hi.trans (by decide)) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hpos := PhysicalWindow.triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri
@@ -100,17 +100,17 @@ theorem avoiding_either (req : PhysicalWindow.Request) (ends : List ℕ)
         rw [RectangularHelperShift.all_axes]; exact all₂
 
 private theorem raw_wt_ge_of_jet {h : ℕ} {D : PoleData h} {Crt : CRTLift D}
-    {G : Jet} (M : HelperPhysicalModel.Model Crt G) (irr : Irreducible G) (hi : h ≤ 2580)
+    {G : Jet} (M : HelperPhysicalModel.Model Crt G) (irr : Irreducible G) (hi : h ≤ 2662)
     (sl : G.natDegree = 1) (ha : 2 ≤ jetDegree G) :
-    2 * (131071 - 2580) - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw := by
+    2 * (131071 - 2662) - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw := by
   have h1 := HelperWeightCap.weight_lower M irr.ne_zero (131071 - h) (by omega)
   rw [sl] at h1
-  have hmono : (131071 - 2580) * jetDegree G ≤ (131071 - h) * jetDegree G :=
+  have hmono : (131071 - 2662) * jetDegree G ≤ (131071 - h) * jetDegree G :=
     Nat.mul_le_mul_right _ (by omega)
-  have h2 : (131071 - 2580) * 2 ≤ (131071 - 2580) * jetDegree G := Nat.mul_le_mul_left _ ha
+  have h2 : (131071 - 2662) * 2 ≤ (131071 - 2662) * jetDegree G := Nat.mul_le_mul_left _ ha
   omega
 
-theorem avoiding_W4 {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
+theorem avoiding_W4 {h : ℕ} (lo : 2507 ≤ h) (hi : h ≤ 2662)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -120,17 +120,17 @@ theorem avoiding_W4 {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
     (s₁ : 1 ≤ seedDegree G₁) (s₂ : 1 ≤ seedDegree G₂) :
     (∃ Q ∈ evaluated Crt word reqW4.shape (reqW4.top h - 1), ¬ G₁ ∣ Q) ∨
     (∃ Q ∈ evaluated Crt word reqW4.shape (reqW4.top h - 1), ¬ G₂ ∣ Q) :=
-  avoiding_either reqW4 [2442, 2482, 2580] (bankP4_ok 220000) rfl (by decide) (by decide)
+  avoiding_either reqW4 [2520, 2560, 2662] (bankP4_ok 220000) rfl (by decide) (by decide)
     (by unfold Lower6960.HelperSource.WidthGuard reqW4; decide +kernel) (by decide) cov_W4
     lo hi Crt word M₁ M₂ irr₁ irr₂ cop sl₁ sl₂ us₁ us₂
     (by change 4 ≤ jetDegree G₁ + jetDegree G₂; omega)
     (by
       have w1 := raw_wt_ge_of_jet M₁ irr₁ hi sl₁ j₁
       have w2 := raw_wt_ge_of_jet M₂ irr₂ hi sl₂ j₂
-      change 513962 ≤ _; omega)
+      change 513634 ≤ _; omega)
     (by change 2 ≤ seedDegree G₁ + seedDegree G₂; omega)
 
-theorem avoiding_D4 {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
+theorem avoiding_D4 {h : ℕ} (lo : 2507 ≤ h) (hi : h ≤ 2662)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -140,14 +140,14 @@ theorem avoiding_D4 {h : ℕ} (lo : 2429 ≤ h) (hi : h ≤ 2580)
     (s₁ : 1 ≤ seedDegree G₁) (s₂ : 1 ≤ seedDegree G₂) :
     (∃ Q ∈ evaluated Crt word reqD4.shape (reqD4.top h - 1), ¬ G₁ ∣ Q) ∨
     (∃ Q ∈ evaluated Crt word reqD4.shape (reqD4.top h - 1), ¬ G₂ ∣ Q) :=
-  avoiding_either reqD4 [2442, 2482, 2580] (bankP4_ok 600000) rfl (by decide) (by decide)
+  avoiding_either reqD4 [2520, 2560, 2662] (bankP4_ok 600000) rfl (by decide) (by decide)
     (by unfold Lower6960.HelperSource.WidthGuard reqD4; decide +kernel) (by decide) cov_D4
     lo hi Crt word M₁ M₂ irr₁ irr₂ cop sl₁ sl₂ us₁ us₂
     (by change 4 ≤ jetDegree G₁ + jetDegree G₂; omega)
     (by
       have w1 := raw_wt_ge_of_jet M₁ irr₁ hi sl₁ j₁
       have w2 := raw_wt_ge_of_jet M₂ irr₂ hi sl₂ j₂
-      change 513962 ≤ _; omega)
+      change 513634 ≤ _; omega)
     (by change 2 ≤ seedDegree G₁ + seedDegree G₂; omega)
 
 end

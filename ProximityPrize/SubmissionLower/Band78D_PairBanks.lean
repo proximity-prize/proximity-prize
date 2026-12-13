@@ -19,18 +19,18 @@ open PhysicalWindow PhysicalWindow.Compact
 open Koala6978.Band78D.Banks
 open scoped Classical
 
-def reqW4 : Request := ⟨bankR_22000_30536_6776 530750, 836, 4, 2, 514570, 2⟩
+def reqW4 : Request := ⟨bankR_22000_30536_6776 530750, 836, 4, 2, 514258, 2⟩
 abbrev reqD4 : Request := reqW4
-theorem tri_W4 : Cover (Triangular reqW4) 2428 2351 [2351, 2354, 2363, 2390, 2428] := triangleCover (by decide +kernel)
-theorem tri_D4 : Cover (Triangular reqD4) 2428 2351 [2351, 2354, 2363, 2390, 2428] := triangleCover (by decide +kernel)
+theorem tri_W4 : Cover (Triangular reqW4) 2506 2427 [2427, 2430, 2439, 2466, 2506] := triangleCover (by decide +kernel)
+theorem tri_D4 : Cover (Triangular reqD4) 2506 2427 [2427, 2430, 2439, 2466, 2506] := triangleCover (by decide +kernel)
 
 theorem avoiding_either_cover (req : Request) (ends : List ℕ)
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 2)
-    (hJ : req.shape.J < 131071 - 2428) (hU : req.shape.U < K1.p)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179652 2351 req.reserve)
+    (hJ : req.shape.J < 131071 - 2506) (hU : req.shape.U < K1.p)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179613 2427 req.reserve)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hcov : Cover (Triangular req) 2428 2351 ends)
-    {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+    (hcov : Cover (Triangular req) 2506 2427 ends)
+    {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -48,7 +48,7 @@ theorem avoiding_either_cover (req : Request) (ends : List ℕ)
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
   have hwide : req.shape.B * (131071 - h) < req.top h :=
-    Lower6960.HelperSource.width_at_height req.bank 179652 2351 h req.reserve lo (by omega) hres hw
+    Lower6960.HelperSource.width_at_height req.bank 179613 2427 h req.reserve lo (by omega) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hpos := triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri
   have dg : req.jet ≤ jetDegree (G₁ * G₂) := by rw [jetDegree_mul irr₁.ne_zero irr₂.ne_zero]; exact hdeg
@@ -75,26 +75,26 @@ def PairEdge5 (a₁ s₁ a₂ s₂ : ℕ) : Prop :=
   (4 ≤ a₁ + a₂ ∧ 50 ≤ s₁ + s₂) ∨ (5 ≤ a₁ + a₂ ∧ 45 ≤ s₁ + s₂) ∨ (6 ≤ a₁ + a₂ ∧ 40 ≤ s₁ + s₂) ∨
   (7 ≤ a₁ + a₂ ∧ 21 ≤ s₁ + s₂) ∨ (8 ≤ a₁ + a₂ ∧ 19 ≤ s₁ + s₂) ∨ (9 ≤ a₁ + a₂ ∧ 2 ≤ s₁ + s₂)
 
-private def reqWD_4 : Request := ⟨bankWDeep, resWDeep, 4, 2, 514570, 50⟩
-private theorem covWD_4 : Cover (Triangular reqWD_4) 2428 2351 [2360, 2390, 2428] := triangleCover (by decide +kernel)
-private def reqWD_5 : Request := ⟨bankWDeep, resWDeep, 5, 2, 643213, 45⟩
-private theorem covWD_5 : Cover (Triangular reqWD_5) 2428 2351 [2374, 2428] := triangleCover (by decide +kernel)
-private def reqWD_6 : Request := ⟨bankWDeep, resWDeep, 6, 2, 771856, 40⟩
-private theorem covWD_6 : Cover (Triangular reqWD_6) 2428 2351 [2392, 2428] := triangleCover (by decide +kernel)
-private def reqWD_7 : Request := ⟨bankWDeep, resWDeep, 7, 2, 900499, 21⟩
-private theorem covWD_7 : Cover (Triangular reqWD_7) 2428 2351 [2351, 2354, 2363, 2390, 2428] := triangleCover (by decide +kernel)
-private def reqWD_8 : Request := ⟨bankWDeep, resWDeep, 8, 2, 1029142, 19⟩
-private theorem covWD_8 : Cover (Triangular reqWD_8) 2428 2351 [2393, 2428] := triangleCover (by decide +kernel)
-private def reqWD_9 : Request := ⟨bankWDeep, resWDeep, 9, 2, 1157785, 2⟩
-private theorem covWD_9 : Cover (Triangular reqWD_9) 2428 2351 [2379, 2428] := triangleCover (by decide +kernel)
+private def reqWD_4 : Request := ⟨bankWDeep, resWDeep, 4, 2, 514258, 50⟩
+private theorem covWD_4 : Cover (Triangular reqWD_4) 2506 2427 [2436, 2466, 2506] := triangleCover (by decide +kernel)
+private def reqWD_5 : Request := ⟨bankWDeep, resWDeep, 5, 2, 642823, 45⟩
+private theorem covWD_5 : Cover (Triangular reqWD_5) 2506 2427 [2451, 2506] := triangleCover (by decide +kernel)
+private def reqWD_6 : Request := ⟨bankWDeep, resWDeep, 6, 2, 771388, 40⟩
+private theorem covWD_6 : Cover (Triangular reqWD_6) 2506 2427 [2469, 2506] := triangleCover (by decide +kernel)
+private def reqWD_7 : Request := ⟨bankWDeep, resWDeep, 7, 2, 899953, 21⟩
+private theorem covWD_7 : Cover (Triangular reqWD_7) 2506 2427 [2427, 2430, 2439, 2466, 2506] := triangleCover (by decide +kernel)
+private def reqWD_8 : Request := ⟨bankWDeep, resWDeep, 8, 2, 1028518, 19⟩
+private theorem covWD_8 : Cover (Triangular reqWD_8) 2506 2427 [2470, 2506] := triangleCover (by decide +kernel)
+private def reqWD_9 : Request := ⟨bankWDeep, resWDeep, 9, 2, 1157083, 2⟩
+private theorem covWD_9 : Cover (Triangular reqWD_9) 2506 2427 [2456, 2506] := triangleCover (by decide +kernel)
 
-theorem avoiding_W4 {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoiding_W4 {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
     (s₁ : 0 < G₁.natDegree) (s₂ : 0 < G₂.natDegree) (u₁ : UsesSeed G₁) (u₂ : UsesSeed G₂)
     (hdeg : 4 ≤ jetDegree G₁ + jetDegree G₂)
-    (hwt : 514570 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw +
+    (hwt : 514258 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw +
       RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
     (hseed : 2 ≤ seedDegree G₁ + seedDegree G₂) :
     (∃ Q ∈ evaluated Crt word reqW4.shape (reqW4.top h - 1), ¬ G₁ ∣ Q) ∨
@@ -103,13 +103,13 @@ theorem avoiding_W4 {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
     (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) tri_W4
     lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hdeg hwt hseed
 
-theorem avoiding_D4 {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoiding_D4 {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
     (s₁ : 0 < G₁.natDegree) (s₂ : 0 < G₂.natDegree) (u₁ : UsesSeed G₁) (u₂ : UsesSeed G₂)
     (hdeg : 4 ≤ jetDegree G₁ + jetDegree G₂)
-    (hwt : 514570 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw +
+    (hwt : 514258 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw +
       RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
     (hseed : 2 ≤ seedDegree G₁ + seedDegree G₂) :
     (∃ Q ∈ evaluated Crt word reqD4.shape (reqD4.top h - 1), ¬ G₁ ∣ Q) ∨
@@ -125,21 +125,21 @@ private theorem pair_wt_le_gen (C : ℕ) (hC : 1 ≤ C) {a₁ a₂ w₁ w₂ k :
   omega
 
 private theorem pair_wt_le {a₁ a₂ w₁ w₂ k : ℕ} (ha₁ : 1 ≤ a₁) (ha₂ : 1 ≤ a₂)
-    (hw₁ : a₁ * 128643 - 1 ≤ w₁) (hw₂ : a₂ * 128643 - 1 ≤ w₂) (hk : k ≤ a₁ + a₂) :
-    k * 128643 - 2 ≤ w₁ + w₂ :=
-  pair_wt_le_gen 128643 (by decide) ha₁ ha₂ hw₁ hw₂ hk
+    (hw₁ : a₁ * 128565 - 1 ≤ w₁) (hw₂ : a₂ * 128565 - 1 ≤ w₂) (hk : k ≤ a₁ + a₂) :
+    k * 128565 - 2 ≤ w₁ + w₂ :=
+  pair_wt_le_gen 128565 (by decide) ha₁ ha₂ hw₁ hw₂ hk
 
-theorem avoiding_WDeep {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoiding_WDeep {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
     (s₁ : 0 < G₁.natDegree) (s₂ : 0 < G₂.natDegree) (u₁ : UsesSeed G₁) (u₂ : UsesSeed G₂)
-    (hw₁ : jetDegree G₁ * 128643 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw)
-    (hw₂ : jetDegree G₂ * 128643 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
+    (hw₁ : jetDegree G₁ * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw)
+    (hw₂ : jetDegree G₂ * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
     (ha₁ : 1 ≤ jetDegree G₁) (ha₂ : 1 ≤ jetDegree G₂)
     (hedge : PairEdge5 (jetDegree G₁) (seedDegree G₁) (jetDegree G₂) (seedDegree G₂)) :
-    (∃ Q ∈ evaluated Crt word bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179652 h resWDeep - 1), ¬ G₁ ∣ Q) ∨
-    (∃ Q ∈ evaluated Crt word bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179652 h resWDeep - 1), ¬ G₂ ∣ Q) := by
+    (∃ Q ∈ evaluated Crt word bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179613 h resWDeep - 1), ¬ G₁ ∣ Q) ∨
+    (∃ Q ∈ evaluated Crt word bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179613 h resWDeep - 1), ¬ G₂ ∣ Q) := by
   rcases hedge with ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩
   · exact avoiding_either_cover reqWD_4 _ (bankR_22000_30536_6776_ok 414047) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWD_4 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
   · exact avoiding_either_cover reqWD_5 _ (bankR_22000_30536_6776_ok 414047) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWD_5 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
@@ -148,17 +148,17 @@ theorem avoiding_WDeep {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
   · exact avoiding_either_cover reqWD_8 _ (bankR_22000_30536_6776_ok 414047) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWD_8 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
   · exact avoiding_either_cover reqWD_9 _ (bankR_22000_30536_6776_ok 414047) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWD_9 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
 
-theorem avoiding_DDeep {h : ℕ} (lo : 2351 ≤ h) (hi : h ≤ 2428)
+theorem avoiding_DDeep {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
     (s₁ : 0 < G₁.natDegree) (s₂ : 0 < G₂.natDegree) (u₁ : UsesSeed G₁) (u₂ : UsesSeed G₂)
-    (hw₁ : jetDegree G₁ * 128643 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw)
-    (hw₂ : jetDegree G₂ * 128643 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
+    (hw₁ : jetDegree G₁ * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw)
+    (hw₂ : jetDegree G₂ * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
     (ha₁ : 1 ≤ jetDegree G₁) (ha₂ : 1 ≤ jetDegree G₂)
     (hedge : PairEdge5 (jetDegree G₁) (seedDegree G₁) (jetDegree G₂) (seedDegree G₂)) :
-    (∃ Q ∈ evaluated Crt word bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179652 h resDDeep - 1), ¬ G₁ ∣ Q) ∨
-    (∃ Q ∈ evaluated Crt word bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179652 h resDDeep - 1), ¬ G₂ ∣ Q) :=
+    (∃ Q ∈ evaluated Crt word bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179613 h resDDeep - 1), ¬ G₁ ∣ Q) ∨
+    (∃ Q ∈ evaluated Crt word bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179613 h resDDeep - 1), ¬ G₂ ∣ Q) :=
   avoiding_WDeep lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hw₁ hw₂ ha₁ ha₂ hedge
 
 end

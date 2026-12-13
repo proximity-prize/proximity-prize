@@ -1188,19 +1188,19 @@ theorem row4_24000_basis_layers_77 {w : I → K} {Γ : Finset K} {s : K → Poly
 
 /-! ### Exact `decide +kernel` Shape Bounds for `G_230 = gcd(U_230(1))` and `Pers_PR22` -/
 
-theorem chk_u230_fail_b87 : box4Ub (308 - 87) 129 43 < 10544360 := by decide
-theorem chk_u230_fail_j18 : box4Ub (308 - 6) (129 - 18) 43 < 10544360 := by decide
+theorem chk_u230_fail_b87 : box4Ub (308 - 87) 129 43 < 10538935 := by decide
+theorem chk_u230_fail_j18 : box4Ub (308 - 6) (129 - 18) 43 < 10538935 := by decide
 
 /-- Per-`j` upper bound on `b` for any `G` dividing `U_230(1)` (`j ∈ 0..17`). -/
 def g230MaxB (j : ℕ) : ℕ :=
   match j with
   | 0 => 86 | 1 => 83 | 2 => 79 | 3 => 76 | 4 => 72 | 5 => 68
-  | 6 => 64 | 7 => 60 | 8 => 56 | 9 => 52 | 10 => 47 | 11 => 43
-  | 12 => 38 | 13 => 33 | 14 => 28 | 15 => 22 | 16 => 16 | 17 => 11
+  | 6 => 65 | 7 => 61 | 8 => 56 | 9 => 52 | 10 => 47 | 11 => 43
+  | 12 => 38 | 13 => 33 | 14 => 28 | 15 => 22 | 16 => 17 | 17 => 11
   | _ => 0
 
 theorem chk_u230_maxB :
-    ∀ j ∈ Finset.range 18, box4Ub (308 - (g230MaxB j + 1)) (129 - j) 43 < 10544360 := by
+    ∀ j ∈ Finset.range 18, box4Ub (308 - (g230MaxB j + 1)) (129 - j) 43 < 10538935 := by
   decide +kernel
 
 theorem chk_u230_w17 :
@@ -1208,12 +1208,12 @@ theorem chk_u230_w17 :
   decide
 
 /-- **Global `G_230` Shape Cap (`gcd_u230_shape_bound`):**
-    If `G ≠ 0` divides every `P ∈ B.U 1` in the `U_230` bank (`box = ⟨308, 129, 43⟩`, `B.d 1 ≥ 10544360`),
+    If `G ≠ 0` divides every `P ∈ B.U 1` in the `U_230` bank (`box = ⟨308, 129, 43⟩`, `B.d 1 ≥ 10538935`),
     then `(shape4 G).b ≤ 86 ∧ (shape4 G).j ≤ 17 ∧ (shape4 G).t ≤ 5 ∧ (shape4 G).b ≤ g230MaxB (shape4 G).j ∧
     (shape4 G).b + 7 * (shape4 G).j ≤ 130`. -/
 theorem gcd_u230_shape_bound {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
     (B : Bank4Data Γ s) (hbox : B.box = ⟨308, 129, 43⟩)
-    (h1 : 1 ∈ Finset.Icc 1 B.maxOrder) (hd1 : 10544360 ≤ B.d 1)
+    (h1 : 1 ∈ Finset.Icc 1 B.maxOrder) (hd1 : 10538935 ≤ B.d 1)
     (G : GenJets) (hG0 : G ≠ 0) (hdvd : ∀ P ∈ B.U 1, G ∣ P) :
     (shape4 G).b ≤ 86 ∧ (shape4 G).j ≤ 17 ∧ (shape4 G).t ≤ 5 ∧
       (shape4 G).b ≤ g230MaxB (shape4 G).j ∧ (shape4 G).b + 7 * (shape4 G).j ≤ 130 := by
@@ -1221,7 +1221,7 @@ theorem gcd_u230_shape_bound {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
   have h3t := shape4_three_t_le_j G
   have h2b := shape4_j_le_two_b_add_t G
   have hfail {b0 j0 t0 : ℕ} (hb0 : b0 ≤ (shape4 G).b) (hj0 : j0 ≤ (shape4 G).j) (ht0 : t0 ≤ (shape4 G).t)
-      (hlt : box4Ub (308 - b0) (129 - j0) (43 - t0) < 10544360) : False := by
+      (hlt : box4Ub (308 - b0) (129 - j0) (43 - t0) < 10538935) : False := by
     have hcap := (bank_layer_dim_le_of_dvd B G hG0 hb0 hj0 ht0 h1 hdvd1).2
     rw [hbox] at hcap; dsimp only at hcap
     simp only [one_mul] at hcap
@@ -1242,32 +1242,6 @@ theorem gcd_u230_shape_bound {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
   have hw17 : (shape4 G).b + 7 * (shape4 G).j ≤ 130 := by
     have hle := chk_u230_w17 (shape4 G).j (Finset.mem_range.mpr (by omega)); omega
   exact ⟨hb86, hj17, ht5, hb_max, hw17⟩
-
-theorem chk_pr22_fail_81_0_0 :
-    checkFactorFailBox4 4024 1679 500 81 0 0 427286700047 pr714LayerNeed77 22 = true := by decide +kernel
-
-theorem chk_pr22_fail_7_21_0 :
-    checkFactorFailBox4 4024 1679 500 7 21 0 427286700047 pr714LayerNeed77 22 = true := by decide +kernel
-
-/-- **Exact `Pers_PR22` Shape Cap:** Any nonzero `F : GenJets` (including the full product of all
-    coprime `Pers_PR22` factors) kept in `U_PR @ 22` has `b ≤ 80 ∧ j ≤ 20 ∧ t ≤ 6`. -/
-theorem kept_pr22_shape {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (B : Bank4Data Γ s) (hbox : B.box = ⟨4024, 1679, 500⟩) (hsym : B.symCount = 427286700047)
-    (hneed : B.layerNeed = pr714LayerNeed77) (hsh : B.shift = 22)
-    (F : GenJets) (hF0 : F ≠ 0) (hkept : IsKeptFactor B F) :
-    (shape4 F).b ≤ 80 ∧ (shape4 F).j ≤ 20 ∧ (shape4 F).t ≤ 6 := by
-  have h3t := shape4_three_t_le_j F
-  have h2b := shape4_j_le_two_b_add_t F
-  have hfail {b j t : ℕ} (hb : b ≤ (shape4 F).b) (hj : j ≤ (shape4 F).j) (ht : t ≤ (shape4 F).t)
-      (hc : checkFactorFailBox4 4024 1679 500 b j t 427286700047 pr714LayerNeed77 22 = true) : False :=
-    not_isKeptFactor_of_box4Ub_lt B F hF0 hb hj ht (by rw [hbox, hsym, hneed, hsh]; exact hc) hkept
-  have hb80 : (shape4 F).b ≤ 80 := by
-    by_contra hgt; push Not at hgt
-    exact hfail (b := 81) (j := 0) (t := 0) (by omega) (Nat.zero_le _) (Nat.zero_le _) chk_pr22_fail_81_0_0
-  have hj20 : (shape4 F).j ≤ 20 := by
-    by_contra hgt; push Not at hgt
-    exact hfail (b := 7) (j := 21) (t := 0) (by omega) (by omega) (Nat.zero_le _) chk_pr22_fail_7_21_0
-  exact ⟨hb80, hj20, by omega⟩
 
 end ForcedL1
 

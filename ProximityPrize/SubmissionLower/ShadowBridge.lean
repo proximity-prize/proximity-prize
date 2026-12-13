@@ -48,4 +48,3 @@ theorem tightest_B (u : ℕ → ℤ)
 #print axioms curved_of_shadow
 #print axioms tightest_B
 end Koala6977.Shadow
-
