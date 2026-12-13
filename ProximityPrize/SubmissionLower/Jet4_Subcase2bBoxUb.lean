@@ -1243,32 +1243,6 @@ theorem gcd_u230_shape_bound {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
     have hle := chk_u230_w17 (shape4 G).j (Finset.mem_range.mpr (by omega)); omega
   exact ⟨hb86, hj17, ht5, hb_max, hw17⟩
 
-theorem chk_pr22_fail_81_0_0 :
-    checkFactorFailBox4 4024 1679 500 81 0 0 427286700047 pr714LayerNeed77 22 = true := by decide +kernel
-
-theorem chk_pr22_fail_7_21_0 :
-    checkFactorFailBox4 4024 1679 500 7 21 0 427286700047 pr714LayerNeed77 22 = true := by decide +kernel
-
-/-- **Exact `Pers_PR22` Shape Cap:** Any nonzero `F : GenJets` (including the full product of all
-    coprime `Pers_PR22` factors) kept in `U_PR @ 22` has `b ≤ 80 ∧ j ≤ 20 ∧ t ≤ 6`. -/
-theorem kept_pr22_shape {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (B : Bank4Data Γ s) (hbox : B.box = ⟨4024, 1679, 500⟩) (hsym : B.symCount = 427286700047)
-    (hneed : B.layerNeed = pr714LayerNeed77) (hsh : B.shift = 22)
-    (F : GenJets) (hF0 : F ≠ 0) (hkept : IsKeptFactor B F) :
-    (shape4 F).b ≤ 80 ∧ (shape4 F).j ≤ 20 ∧ (shape4 F).t ≤ 6 := by
-  have h3t := shape4_three_t_le_j F
-  have h2b := shape4_j_le_two_b_add_t F
-  have hfail {b j t : ℕ} (hb : b ≤ (shape4 F).b) (hj : j ≤ (shape4 F).j) (ht : t ≤ (shape4 F).t)
-      (hc : checkFactorFailBox4 4024 1679 500 b j t 427286700047 pr714LayerNeed77 22 = true) : False :=
-    not_isKeptFactor_of_box4Ub_lt B F hF0 hb hj ht (by rw [hbox, hsym, hneed, hsh]; exact hc) hkept
-  have hb80 : (shape4 F).b ≤ 80 := by
-    by_contra hgt; push Not at hgt
-    exact hfail (b := 81) (j := 0) (t := 0) (by omega) (Nat.zero_le _) (Nat.zero_le _) chk_pr22_fail_81_0_0
-  have hj20 : (shape4 F).j ≤ 20 := by
-    by_contra hgt; push Not at hgt
-    exact hfail (b := 7) (j := 21) (t := 0) (by omega) (by omega) (Nat.zero_le _) chk_pr22_fail_7_21_0
-  exact ⟨hb80, hj20, by omega⟩
-
 end ForcedL1
 
 end

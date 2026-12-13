@@ -7,8 +7,8 @@ set_option maxHeartbeats 6000000
 set_option autoImplicit true
 set_option linter.constructorNameAsVariable false
 
-/-! Core rank-witness & Hall-cut infrastructure for the locked 69.78 order-two scalar source
-(`m = 66, B = 90, J = 28, C = 12`, taper `cut(q) = 28 - (q - 81)/2`). -/
+/-! Core rank-witness & Hall-cut infrastructure for the locked 69.81 order-two scalar source
+(`m = 68, B = 93, J = 29, C = 12`, taper `cut(q) = 29 - (q - 82)/2`). -/
 
 namespace Koala6978.ScalarCore
 open CJ1 (Block total total_eq_sum entryZ fastChoose right_witness)
@@ -16,35 +16,35 @@ open CJ0 (Jet blockRows blockCols blockMatrix ShapeOK mem_fullBox fullBox)
 open Finset
 open scoped BigOperators
 
-def fullSource : CJ0.Source := ⟨66, 90, 28, 12, CJ0.fullBox 90 28 12⟩
-def cut (q : ℕ) := 28 - (q - 81) / 2
+def fullSource : CJ0.Source := ⟨68, 93, 29, 12, CJ0.fullBox 93 29 12⟩
+def cut (q : ℕ) := 29 - (q - 82) / 2
 def source : CJ0.Source := {fullSource with
   E := fullSource.E.filter fun j => j.b + j.c ≤ cut j.q}
 
 theorem rank_le_full (q u : ℕ) :
-    (blockMatrix source q ((u : ℤ) - 28)).rank ≤
-      (blockMatrix fullSource q ((u : ℤ) - 28)).rank := by
-  let incl (x : ↥(blockCols source q ((u : ℤ) - 28))) :
-      ↥(blockCols fullSource q ((u : ℤ) - 28)) :=
+    (blockMatrix source q ((u : ℤ) - 29)).rank ≤
+      (blockMatrix fullSource q ((u : ℤ) - 29)).rank := by
+  let incl (x : ↥(blockCols source q ((u : ℤ) - 29))) :
+      ↥(blockCols fullSource q ((u : ℤ) - 29)) :=
     ⟨x.val, Finset.mem_filter.mpr
       ⟨(Finset.mem_filter.mp (Finset.mem_filter.mp x.property).1).1, (Finset.mem_filter.mp x.property).2⟩⟩
-  have he : blockMatrix source q ((u : ℤ) - 28) =
-      (blockMatrix fullSource q ((u : ℤ) - 28)).submatrix id incl := rfl
+  have he : blockMatrix source q ((u : ℤ) - 29) =
+      (blockMatrix fullSource q ((u : ℤ) - 29)).submatrix id incl := rfl
   rw [he]
   exact Matrix.rank_submatrix_le _ _ _
 
-def rowLo (q u h : ℕ) := u + 2*q + h + 1 - 94
-def rowHi (q u h : ℕ) := min (q + 1 - h) (u + 2*q + h + 1 - 28)
+def rowLo (q u h : ℕ) := u + 2*q + h + 1 - 97
+def rowHi (q u h : ℕ) := min (q + 1 - h) (u + 2*q + h + 1 - 29)
 def rowLen (q u h : ℕ) := rowHi q u h - rowLo q u h
-def colLo (u b : ℕ) := (29 - (u + b)) / 2
-def colHiFull (q b : ℕ) := min 13 (min (q - b + 1) ((28 - b) / 2 + 1))
+def colLo (u b : ℕ) := (30 - (u + b)) / 2
+def colHiFull (q b : ℕ) := min 13 (min (q - b + 1) ((29 - b) / 2 + 1))
 def colLenFull (q u b : ℕ) := colHiFull q b - colLo u b
-def colHiCut (q b : ℕ) := min (cut q + 1 - b) (min 13 (min (q - b + 1) ((28 - b) / 2 + 1)))
+def colHiCut (q b : ℕ) := min (cut q + 1 - b) (min 13 (min (q - b + 1) ((29 - b) / 2 + 1)))
 def colLenCut (q u b : ℕ) := colHiCut q b - colLo u b
 
 abbrev Row (q u : ℕ) := (h : Fin (q + 1)) × Fin (rowLen q u h)
-abbrev ColFull (q u : ℕ) := (b : Fin (min q 28 + 1)) × Fin (colLenFull q u b)
-abbrev ColCut (q u : ℕ) := (b : Fin (min q 28 + 1)) × Fin (colLenCut q u b)
+abbrev ColFull (q u : ℕ) := (b : Fin (min q 29 + 1)) × Fin (colLenFull q u b)
+abbrev ColCut (q u : ℕ) := (b : Fin (min q 29 + 1)) × Fin (colLenCut q u b)
 
 def rowAt (q u h i : ℕ) : CJ0.Jet :=
   let d := rowLo q u h + i
@@ -62,11 +62,11 @@ def packetCut (q u : ℕ) : Matrix (Row q u) (ColCut q u) (ZMod CJ0.p) :=
   fun r s => CJ0.blockEntry (rowJet q u r) (colJetCut q u s)
 
 def rows (q u : ℕ) := total (rowLen q u) (q + 1)
-def colsFull (q u : ℕ) := total (colLenFull q u) (min q 28 + 1)
-def colsCut (q u : ℕ) := total (colLenCut q u) (min q 28 + 1)
+def colsFull (q u : ℕ) := total (colLenFull q u) (min q 29 + 1)
+def colsCut (q u : ℕ) := total (colLenCut q u) (min q 29 + 1)
 def nominalCut (q u : ℕ) := min (rows q u) (colsCut q u)
 
-def outer (onRows : Bool) (q : ℕ) := if onRows then q + 1 else min q 28 + 1
+def outer (onRows : Bool) (q : ℕ) := if onRows then q + 1 else min q 29 + 1
 def fiber (onRows : Bool) (q u : ℕ) := if onRows then rowLen q u else colLenFull q u
 abbrev Axis (onRows : Bool) (q u : ℕ) :=
   (i : Fin (outer onRows q)) × Fin (fiber onRows q u i)
@@ -86,7 +86,7 @@ def VectorDots (q u : ℕ) (z : Block) (j : ℕ) : Prop :=
     ∀ k < fiber (!z.bank.onRows) q u i, dot q u z j i k % (CJ0.p : ℤ) = 0
 
 private theorem row_bounds (q u c d h : ℕ)
-    (hr : (⟨c, d, h⟩ : Jet) ∈ blockRows 66 q ((u : ℤ) - 28)) :
+    (hr : (⟨c, d, h⟩ : Jet) ∈ blockRows 68 q ((u : ℤ) - 29)) :
     h < q + 1 ∧ rowLo q u h ≤ d ∧ d < rowHi q u h ∧ q - (h + d) = c := by
   simp only [blockRows, Finset.mem_filter, Finset.mem_sigma, Finset.mem_range,
     Finset.mem_singleton, Jet.v, Jet.b, Jet.c, Jet.a, Nat.cast_add, Nat.cast_mul,
@@ -95,9 +95,9 @@ private theorem row_bounds (q u c d h : ℕ)
   omega
 
 private theorem col_bounds_full (q u c b a : ℕ)
-    (hs : (⟨c, b, a⟩ : Jet) ∈ blockCols fullSource q ((u : ℤ) - 28)) :
-    b < min q 28 + 1 ∧ colLo u b ≤ c ∧ c < colHiFull q b ∧ q - (b + c) = a := by
-  change (⟨c, b, a⟩ : Jet) ∈ (CJ0.fullBox 90 28 12).filter _ at hs
+    (hs : (⟨c, b, a⟩ : Jet) ∈ blockCols fullSource q ((u : ℤ) - 29)) :
+    b < min q 29 + 1 ∧ colLo u b ≤ c ∧ c < colHiFull q b ∧ q - (b + c) = a := by
+  change (⟨c, b, a⟩ : Jet) ∈ (CJ0.fullBox 93 29 12).filter _ at hs
   rw [Finset.mem_filter, CJ0.mem_fullBox (by decide) (by decide)] at hs
   simp only [Jet.q, Jet.v, Jet.a, Jet.b, Jet.c, Nat.cast_add, Nat.cast_mul,
     Nat.cast_ofNat] at hs
@@ -105,11 +105,11 @@ private theorem col_bounds_full (q u c b a : ℕ)
   omega
 
 private theorem col_bounds_cut (q u c b a : ℕ)
-    (hs : (⟨c, b, a⟩ : Jet) ∈ blockCols source q ((u : ℤ) - 28)) :
-    b < min q 28 + 1 ∧ colLo u b ≤ c ∧ c < colHiCut q b ∧ q - (b + c) = a := by
+    (hs : (⟨c, b, a⟩ : Jet) ∈ blockCols source q ((u : ℤ) - 29)) :
+    b < min q 29 + 1 ∧ colLo u b ≤ c ∧ c < colHiCut q b ∧ q - (b + c) = a := by
   obtain ⟨hE, hq, hpos⟩ := Finset.mem_filter.mp hs
   obtain ⟨hbase, hcut⟩ := Finset.mem_filter.mp hE
-  change (⟨c, b, a⟩ : Jet) ∈ CJ0.fullBox 90 28 12 at hbase
+  change (⟨c, b, a⟩ : Jet) ∈ CJ0.fullBox 93 29 12 at hbase
   rw [CJ0.mem_fullBox (by decide) (by decide)] at hbase
   rw [hq] at hcut
   simp only [Jet.q, Jet.v, Jet.a, Jet.b, Jet.c, Nat.cast_add, Nat.cast_mul,
@@ -118,7 +118,7 @@ private theorem col_bounds_cut (q u c b a : ℕ)
   omega
 
 private def rowIndex (q u : ℕ) :
-    ↥(blockRows 66 q ((u : ℤ) - 28)) → Row q u
+    ↥(blockRows 68 q ((u : ℤ) - 29)) → Row q u
   | ⟨⟨c, d, h⟩, hr⟩ =>
     let H := row_bounds q u c d h hr
     ⟨⟨h, H.1⟩, ⟨d - rowLo q u h, by
@@ -127,7 +127,7 @@ private def rowIndex (q u : ℕ) :
       omega⟩⟩
 
 private def colIndexFull (q u : ℕ) :
-    ↥(blockCols fullSource q ((u : ℤ) - 28)) → ColFull q u
+    ↥(blockCols fullSource q ((u : ℤ) - 29)) → ColFull q u
   | ⟨⟨c, b, a⟩, hs⟩ =>
     let H := col_bounds_full q u c b a hs
     ⟨⟨b, H.1⟩, ⟨c - colLo u b, by
@@ -136,7 +136,7 @@ private def colIndexFull (q u : ℕ) :
       omega⟩⟩
 
 private def colIndexCut (q u : ℕ) :
-    ↥(blockCols source q ((u : ℤ) - 28)) → ColCut q u
+    ↥(blockCols source q ((u : ℤ) - 29)) → ColCut q u
   | ⟨⟨c, b, a⟩, hs⟩ =>
     let H := col_bounds_cut q u c b a hs
     ⟨⟨b, H.1⟩, ⟨c - colLo u b, by
@@ -144,21 +144,21 @@ private def colIndexCut (q u : ℕ) :
       obtain ⟨_, hlo, hhi, _⟩ := H
       omega⟩⟩
 
-private theorem rowJet_index (q u : ℕ) (r : ↥(blockRows 66 q ((u : ℤ) - 28))) :
+private theorem rowJet_index (q u : ℕ) (r : ↥(blockRows 68 q ((u : ℤ) - 29))) :
     rowJet q u (rowIndex q u r) = r.val := by
   rcases r with ⟨⟨c, d, h⟩, hr⟩
   obtain ⟨_, hlo, _, hc⟩ := row_bounds q u c d h hr
   change (⟨q - (h + (rowLo q u h + (d - rowLo q u h))), rowLo q u h + (d - rowLo q u h), h⟩ : Jet) = _
   rw [Nat.add_sub_of_le hlo, hc]
 
-private theorem colJet_index_full (q u : ℕ) (s : ↥(blockCols fullSource q ((u : ℤ) - 28))) :
+private theorem colJet_index_full (q u : ℕ) (s : ↥(blockCols fullSource q ((u : ℤ) - 29))) :
     colJetFull q u (colIndexFull q u s) = s.val := by
   rcases s with ⟨⟨c, b, a⟩, hs⟩
   obtain ⟨_, hlo, _, ha⟩ := col_bounds_full q u c b a hs
   change (⟨colLo u b + (c - colLo u b), b, q - (b + (colLo u b + (c - colLo u b)))⟩ : Jet) = _
   rw [Nat.add_sub_of_le hlo, ha]
 
-private theorem colJet_index_cut (q u : ℕ) (s : ↥(blockCols source q ((u : ℤ) - 28))) :
+private theorem colJet_index_cut (q u : ℕ) (s : ↥(blockCols source q ((u : ℤ) - 29))) :
     colJetCut q u (colIndexCut q u s) = s.val := by
   rcases s with ⟨⟨c, b, a⟩, hs⟩
   obtain ⟨_, hlo, _, ha⟩ := col_bounds_cut q u c b a hs
@@ -166,8 +166,8 @@ private theorem colJet_index_cut (q u : ℕ) (s : ↥(blockCols source q ((u : �
   rw [Nat.add_sub_of_le hlo, ha]
 
 theorem block_rank_le_full (q u : ℕ) :
-    (blockMatrix fullSource q ((u : ℤ) - 28)).rank ≤ (packetFull q u).rank := by
-  have he : blockMatrix fullSource q ((u : ℤ) - 28) =
+    (blockMatrix fullSource q ((u : ℤ) - 29)).rank ≤ (packetFull q u).rank := by
+  have he : blockMatrix fullSource q ((u : ℤ) - 29) =
       (packetFull q u).submatrix (rowIndex q u) (colIndexFull q u) := by
     ext r s
     change CJ0.blockEntry r.val s.val =
@@ -177,8 +177,8 @@ theorem block_rank_le_full (q u : ℕ) :
   exact Matrix.rank_submatrix_le _ _ _
 
 theorem block_rank_le_cut (q u : ℕ) :
-    (blockMatrix source q ((u : ℤ) - 28)).rank ≤ (packetCut q u).rank := by
-  have he : blockMatrix source q ((u : ℤ) - 28) =
+    (blockMatrix source q ((u : ℤ) - 29)).rank ≤ (packetCut q u).rank := by
+  have he : blockMatrix source q ((u : ℤ) - 29) =
       (packetCut q u).submatrix (rowIndex q u) (colIndexCut q u) := by
     ext r s
     change CJ0.blockEntry r.val s.val =
@@ -211,7 +211,7 @@ def cutRowLen (q u t h : ℕ) :=
 def cutColLen (q u t b : ℕ) :=
   min (colLenCut q u b) (t - colLo u b)
 def cutRows (q u t : ℕ) := total (cutRowLen q u t) (q + 1)
-def cutCols (q u t : ℕ) := total (cutColLen q u t) (min q 28 + 1)
+def cutCols (q u t : ℕ) := total (cutColLen q u t) (min q 29 + 1)
 
 private theorem card_sigma_fin {n : ℕ} (f : ℕ → ℕ) :
     Fintype.card ((i : Fin n) × Fin (f i)) = total f n := by
@@ -244,7 +244,7 @@ private theorem card_cut_cols (q u t : ℕ) :
     Fintype.card {s : ColCut q u // (colJetCut q u s).c < t} ≤ cutCols q u t := by
   rw [cutCols, ← card_sigma_fin]
   let f (s : {s : ColCut q u // (colJetCut q u s).c < t}) :
-      (i : Fin (min q 28 + 1)) × Fin (cutColLen q u t i) :=
+      (i : Fin (min q 29 + 1)) × Fin (cutColLen q u t i) :=
     ⟨s.val.fst, ⟨s.val.snd, by
       apply lt_min s.val.snd.isLt
       have hs := s.property
@@ -377,7 +377,7 @@ def vectorOK (q u : ℕ) (z : Block) (j : ℕ) (bands : List Band) : Bool :=
     bands.all (checkBand side (pack side q xs))
 theorem cell {q u : ℕ} {z : Block} (bands : List Band) (guard : Guard q u z)
     (cert : (List.range z.free.length).all (fun j => vectorOK q u z j bands) = true) :
-    (CJ0.blockMatrix source q ((u : ℤ) - 28)).rank ≤ z.cap := by
+    (CJ0.blockMatrix source q ((u : ℤ) - 29)).rank ≤ z.cap := by
   apply (rank_le_full q u).trans
   apply (block_rank_le_full _ _).trans
   apply rank_of_dots guard
@@ -390,13 +390,13 @@ def bands (xs : List (ℕ × ℕ × ℕ)) : List Band :=
 end Fast
 
 theorem full_shape : ShapeOK fullSource := by
-  have hmem := mem_fullBox (B := 90) (J := 28) (C := 12) (by decide) (by decide)
+  have hmem := mem_fullBox (B := 93) (J := 29) (C := 12) (by decide) (by decide)
   refine ⟨by decide, by decide, by decide, by decide, by decide, fun j hj => (hmem j).mp hj, ?_⟩
   intro j hj _
   obtain ⟨hq, hv, hc⟩ := (hmem j).mp hj
   apply (hmem _).mpr
   refine ⟨?_, hv, hc⟩
-  change j.a - 1 + j.b + j.c ≤ 90
+  change j.a - 1 + j.b + j.c ≤ 93
   unfold Jet.q at hq
   omega
 
@@ -413,13 +413,13 @@ theorem native_shape : ShapeOK source := by
     unfold cut at *
     omega
 
-private def runLength (c b : ℕ) := min 90 (138 - 2*(b + c)) - (b + c) + 1
-private def bRange (c : ℕ) := range (28 - 2*c + 1)
+private def runLength (c b : ℕ) := min 93 (141 - 2*(b + c)) - (b + c) + 1
+private def bRange (c : ℕ) := range (29 - 2*c + 1)
 private theorem explicit_box : source.E = (range 13).sigma fun c =>
       (bRange c).sigma fun b => range (runLength c b) := by
   ext x
   obtain ⟨c, b, a⟩ := x
-  change (⟨c, b, a⟩ : CJ0.Jet) ∈ ((CJ0.fullBox 90 28 12).filter
+  change (⟨c, b, a⟩ : CJ0.Jet) ∈ ((CJ0.fullBox 93 29 12).filter
        fun j => j.b + j.c ≤ cut j.q) ↔ _
   rw [mem_filter, mem_fullBox (by decide) (by decide)]
   simp only [mem_sigma, mem_range, bRange, runLength, cut, Jet.q, Jet.v, Jet.a, Jet.b, Jet.c]
@@ -438,23 +438,23 @@ private theorem box_total : (∑ j ∈ source.E, j.q) = ∑ c ∈ range 13, tota
 private theorem box_index : (∑ j ∈ source.E, j.v) = ∑ c ∈ range 13, indexRow c := by
   simp only [explicit_box, sum_sigma, indexRow, bRange, runLength, Jet.v, Jet.b, Jet.c,
     sum_const, card_range, smul_eq_mul]
-private theorem row0 : countRow 0 = 2213 ∧ totalRow 0 = 113351 ∧ indexRow 0 = 28692 := by decide +kernel
-private theorem row1 : countRow 1 = 2067 ∧ totalRow 1 = 106231 ∧ indexRow 1 = 29219 := by decide +kernel
-private theorem row2 : countRow 2 = 1919 ∧ totalRow 2 = 98917 ∧ indexRow 2 = 29334 := by decide +kernel
-private theorem row3 : countRow 3 = 1769 ∧ totalRow 3 = 91407 ∧ indexRow 3 = 29039 := by decide +kernel
-private theorem row4 : countRow 4 = 1617 ∧ totalRow 4 = 83699 ∧ indexRow 4 = 28336 := by decide +kernel
-private theorem row5 : countRow 5 = 1463 ∧ totalRow 5 = 75791 ∧ indexRow 5 = 27227 := by decide +kernel
-private theorem row6 : countRow 6 = 1309 ∧ totalRow 6 = 67864 ∧ indexRow 6 = 25772 := by decide +kernel
-private theorem row7 : countRow 7 = 1155 ∧ totalRow 7 = 59920 ∧ indexRow 7 = 23975 := by decide +kernel
-private theorem row8 : countRow 8 = 1001 ∧ totalRow 8 = 51961 ∧ indexRow 8 = 21840 := by decide +kernel
-private theorem row9 : countRow 9 = 847 ∧ totalRow 9 = 43989 ∧ indexRow 9 = 19371 := by decide +kernel
-private theorem row10 : countRow 10 = 693 ∧ totalRow 10 = 36006 ∧ indexRow 10 = 16572 := by decide +kernel
-private theorem row11 : countRow 11 = 539 ∧ totalRow 11 = 28014 ∧ indexRow 11 = 13447 := by decide +kernel
-private theorem row12 : countRow 12 = 385 ∧ totalRow 12 = 20015 ∧ indexRow 12 = 10000 := by decide +kernel
+private theorem row0 : countRow 0 = 2355 ∧ totalRow 0 = 124375 ∧ indexRow 0 = 31505 := by decide +kernel
+private theorem row1 : countRow 1 = 2206 ∧ totalRow 1 = 116924 ∧ indexRow 1 = 32116 := by decide +kernel
+private theorem row2 : countRow 2 = 2055 ∧ totalRow 2 = 109276 ∧ indexRow 2 = 32303 := by decide +kernel
+private theorem row3 : countRow 3 = 1902 ∧ totalRow 3 = 101429 ∧ indexRow 3 = 32068 := by decide +kernel
+private theorem row4 : countRow 4 = 1747 ∧ totalRow 4 = 93381 ∧ indexRow 4 = 31413 := by decide +kernel
+private theorem row5 : countRow 5 = 1590 ∧ totalRow 5 = 85130 ∧ indexRow 5 = 30340 := by decide +kernel
+private theorem row6 : countRow 6 = 1431 ∧ totalRow 6 = 76674 ∧ indexRow 6 = 28851 := by decide +kernel
+private theorem row7 : countRow 7 = 1272 ∧ totalRow 7 = 68200 ∧ indexRow 7 = 27008 := by decide +kernel
+private theorem row8 : countRow 8 = 1113 ∧ totalRow 8 = 59710 ∧ indexRow 8 = 24815 := by decide +kernel
+private theorem row9 : countRow 9 = 954 ∧ totalRow 9 = 51206 ∧ indexRow 9 = 22276 := by decide +kernel
+private theorem row10 : countRow 10 = 795 ∧ totalRow 10 = 42690 ∧ indexRow 10 = 19395 := by decide +kernel
+private theorem row11 : countRow 11 = 636 ∧ totalRow 11 = 34164 ∧ indexRow 11 = 16176 := by decide +kernel
+private theorem row12 : countRow 12 = 477 ∧ totalRow 12 = 25630 ∧ indexRow 12 = 12623 := by decide +kernel
 private theorem sum_rows (f : ℕ → ℕ) : (∑ i ∈ range 13, f i) =
     f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 := by
   simp only [sum_range_succ, sum_range_zero, zero_add]
-theorem moments : source.E.card = 16977 ∧ (∑ j ∈ source.E, j.q) = 877165 ∧ (∑ j ∈ source.E, j.v) = 302824 := by
+theorem moments : source.E.card = 18533 ∧ (∑ j ∈ source.E, j.q) = 988789 ∧ (∑ j ∈ source.E, j.v) = 340889 := by
   refine ⟨?_, ?_, ?_⟩
   · rw [box_count, sum_rows, row0.1, row1.1, row2.1, row3.1, row4.1, row5.1, row6.1, row7.1, row8.1, row9.1, row10.1, row11.1, row12.1]
   · rw [box_total, sum_rows, row0.2.1, row1.2.1, row2.2.1, row3.2.1, row4.2.1, row5.2.1, row6.2.1, row7.2.1, row8.2.1, row9.2.1, row10.2.1, row11.2.1, row12.2.1]

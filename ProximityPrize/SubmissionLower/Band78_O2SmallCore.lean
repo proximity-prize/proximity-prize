@@ -8,9 +8,9 @@ set_option maxRecDepth 24000
 /-!
 # Shared 4-Bank ExactPeelRankD2 Order-2 Small-Seed Closure (`Band78_O2SmallCore`)
 
-Shared across all near-band windows `[lo, hi] ⊆ [2325, 2428]` at `A = 179652`.
+Shared across all near-band windows `[lo, hi] ⊆ [2381, 2486]` at `A = 179623`.
 Combines the 4 parametric Case A banks `(56, 77, 21)`, `(60, 82, 23)`, `(68, 93, 25)`,
-`(78, 107, 29)` (`Band78_O2SmallSubst`) with Case B (`Band78_O2SmallDegen` at `D = 133499`)
+`(78, 107, 29)` (`Band78_O2SmallSubst`) with Case B (`Band78_O2SmallDegen` at `D = 133557`)
 into a single computable checker `checkAll4` + `seed_zero_card_le_4bank`.
 -/
 
@@ -69,7 +69,7 @@ private theorem linear_supply_on_interval {lo hi t : ℕ} (hlo : lo ≤ t) (hhi 
 def supplyAt (t U slots sord sdeg pm jbc peel m : ℕ) : Bool :=
   let tr := triangle U
   Nat.blt (3 * t * tr * jbc)
-    (tr * (slots * (m * 179652) + sord - sdeg * (131071 - t)) -
+    (tr * (slots * (m * 179623) + sord - sdeg * (131071 - t)) -
       (tr * (262144 * peel) + 2 * t * (U + 1) * pm))
 
 def checkSupply56 (lo hi U : ℕ) : Bool :=
@@ -92,18 +92,18 @@ def checkCaseA (hi B J U : ℕ) (cap : ℕ → ℕ → ℕ) (a s : ℕ) : Bool :
   let numR := 2 * 262144 * (131071 + hi)
   let Kdeg := J + J / 2
   Nat.blt
-    (((2 * a - 1) * (2130706434 * s)) * (179652 * 179652) +
+    (((2 * a - 1) * (2130706434 * s)) * (179623 * 179623) +
       ((B + Kdeg * (a - 1)) * s ^ 2 + 2 * (U + Kdeg * s) * (a - 1) * s) * (numR * numR))
-    ((cap a s + 1) * (179652 * 179652))
+    ((cap a s + 1) * (179623 * 179623))
 
 def checkCaseB2428 (cap : ℕ → ℕ → ℕ) (a s : ℕ) : Bool :=
-  let numR := 69991923712
+  let numR := 70022332416
   Nat.blt
     (((2 * a - 1) * (2130706434 * s) + (2 * a - 1) * s + 2 * (2 * a * s) ^ 2 + 2 * a ^ 2) *
-        (179652 * 179652) +
-      ((2 * a * s) ^ 2 + a ^ 2) * (numR * 179652) +
+        (179623 * 179623) +
+      ((2 * a * s) ^ 2 + a ^ 2) * (numR * 179623) +
       (((a - 1) * (3 * a + 6) + a) * s ^ 2 + 2 * (a - 1) * s + a ^ 3) * (numR * numR))
-    ((cap a s + 1) * (179652 * 179652))
+    ((cap a s + 1) * (179623 * 179623))
 
 def checkAll4 (lo hi U56 U60 U68 U78 : ℕ) (cap : ℕ → ℕ → ℕ) : Bool :=
   checkSupply56 lo hi U56 && checkSupply60 lo hi U60 &&
@@ -124,34 +124,34 @@ private theorem supply_forall_of_endpoints {lo hi U slots sord sdeg pm jbc peel 
     (hR : supplyAt hi U slots sord sdeg pm jbc peel m = true) :
     ∀ t, lo ≤ t → t ≤ hi →
       3 * t * triangle U * jbc <
-        triangle U * (slots * (m * 179652) + sord - sdeg * (131071 - t)) -
+        triangle U * (slots * (m * 179623) + sord - sdeg * (131071 - t)) -
           (triangle U * (262144 * peel) + 2 * t * (U + 1) * pm) := by
   intro t hlo hhi
   have hLn := Nat.blt_eq.mp hL
   have hRn := Nat.blt_eq.mp hR
   have h1 : (3 * triangle U * jbc + 2 * (U + 1) * pm) * lo + 0 <
-      triangle U * (slots * (m * 179652) + sord) - (triangle U * sdeg) * (131071 - lo) -
+      triangle U * (slots * (m * 179623) + sord) - (triangle U * sdeg) * (131071 - lo) -
         triangle U * (262144 * peel) := by
-    have hmulL : triangle U * (slots * (m * 179652) + sord - sdeg * (131071 - lo)) =
-        triangle U * (slots * (m * 179652) + sord) - (triangle U * sdeg) * (131071 - lo) := by
+    have hmulL : triangle U * (slots * (m * 179623) + sord - sdeg * (131071 - lo)) =
+        triangle U * (slots * (m * 179623) + sord) - (triangle U * sdeg) * (131071 - lo) := by
       rw [Nat.mul_sub, Nat.mul_assoc]
     rw [hmulL] at hLn
     have hrew : (3 * triangle U * jbc + 2 * (U + 1) * pm) * lo + 0 =
         3 * lo * triangle U * jbc + 2 * lo * (U + 1) * pm := by ring
     rw [hrew]; omega
   have h2 : (3 * triangle U * jbc + 2 * (U + 1) * pm) * hi + 0 <
-      triangle U * (slots * (m * 179652) + sord) - (triangle U * sdeg) * (131071 - hi) -
+      triangle U * (slots * (m * 179623) + sord) - (triangle U * sdeg) * (131071 - hi) -
         triangle U * (262144 * peel) := by
-    have hmulR : triangle U * (slots * (m * 179652) + sord - sdeg * (131071 - hi)) =
-        triangle U * (slots * (m * 179652) + sord) - (triangle U * sdeg) * (131071 - hi) := by
+    have hmulR : triangle U * (slots * (m * 179623) + sord - sdeg * (131071 - hi)) =
+        triangle U * (slots * (m * 179623) + sord) - (triangle U * sdeg) * (131071 - hi) := by
       rw [Nat.mul_sub, Nat.mul_assoc]
     rw [hmulR] at hRn
     have hrew : (3 * triangle U * jbc + 2 * (U + 1) * pm) * hi + 0 =
         3 * hi * triangle U * jbc + 2 * hi * (U + 1) * pm := by ring
     rw [hrew]; omega
   have ht := linear_supply_on_interval hlo hhi _ 0 _ _ _ h1 h2 hhiD
-  have hmulT : triangle U * (slots * (m * 179652) + sord - sdeg * (131071 - t)) =
-      triangle U * (slots * (m * 179652) + sord) - (triangle U * sdeg) * (131071 - t) := by
+  have hmulT : triangle U * (slots * (m * 179623) + sord - sdeg * (131071 - t)) =
+      triangle U * (slots * (m * 179623) + sord) - (triangle U * sdeg) * (131071 - t) := by
     rw [Nat.mul_sub, Nat.mul_assoc]
   rw [hmulT]
   have hrew : (3 * triangle U * jbc + 2 * (U + 1) * pm) * t + 0 =
@@ -160,14 +160,14 @@ private theorem supply_forall_of_endpoints {lo hi U slots sord sdeg pm jbc peel 
   omega
 
 private theorem price_eq_hi (hi : ℕ) :
-    MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179652 =
-      ((2 * 262144 * (131071 + hi) : ℕ) : ℚ) / (179652 : ℚ) := by
+    MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179623 =
+      ((2 * 262144 * (131071 + hi) : ℕ) : ℚ) / (179623 : ℚ) := by
   rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
   unfold MarkedAdaptive.price
   push_cast; ring
 
 private theorem price_eq_133499 :
-    MarkedAdaptive.price (Fintype.card I) 133499 179652 = (69991923712 : ℚ) / (179652 : ℚ) := by
+    MarkedAdaptive.price (Fintype.card I) 133557 179623 = (70022332416 : ℚ) / (179623 : ℚ) := by
   rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
   unfold MarkedAdaptive.price
   norm_num
@@ -183,19 +183,19 @@ private theorem caseA_rat_lt {hi B J U a s : ℕ} {cap : ℕ → ℕ → ℕ}
     (((2 * a - 1) * ((p + 1) * s) : ℕ) : ℚ) +
       ((((B + (J + J / 2) * (a - 1)) * s ^ 2 +
           2 * (U + (J + J / 2) * s) * (a - 1) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179652 ^ 2 <
+        MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179623 ^ 2 <
       ((cap a s + 1 : ℕ) : ℚ) := by
   unfold checkCaseA at hblt
   dsimp only at hblt
   have hnat := Nat.blt_eq.mp hblt
-  have hrat : ((((2 * a - 1) * (2130706434 * s)) * (179652 * 179652) +
+  have hrat : ((((2 * a - 1) * (2130706434 * s)) * (179623 * 179623) +
       ((B + (J + J / 2) * (a - 1)) * s ^ 2 + 2 * (U + (J + J / 2) * s) * (a - 1) * s) *
         ((2 * 262144 * (131071 + hi)) * (2 * 262144 * (131071 + hi))) : ℕ) : ℚ) <
-      (((cap a s + 1) * (179652 * 179652) : ℕ) : ℚ) := by exact_mod_cast hnat
+      (((cap a s + 1) * (179623 * 179623) : ℕ) : ℚ) := by exact_mod_cast hnat
   rw [price_eq_hi]
   have hp : p + 1 = 2130706434 := by decide
   rw [hp]
-  have hd : (0 : ℚ) < (179652 : ℚ) * 179652 := by norm_num
+  have hd : (0 : ℚ) < (179623 : ℚ) * 179623 := by norm_num
   rw [← mul_lt_mul_iff_left₀ hd]
   push_cast at hrat ⊢
   linarith
@@ -204,34 +204,34 @@ private theorem caseB_rat_lt {a s : ℕ} {cap : ℕ → ℕ → ℕ}
     (hblt : checkCaseB2428 cap a s = true) :
     (((2 * a - 1) * ((p + 1) * s) + (2 * a - 1) * s + 2 * (2 * a * s) ^ 2 + 2 * a ^ 2 : ℕ) : ℚ) +
       ((((2 * a * s) ^ 2 + a ^ 2 : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133499 179652 +
+        MarkedAdaptive.price (Fintype.card I) 133557 179623 +
       (((((a - 1) * (3 * a + 6) + a) * s ^ 2 + 2 * (a - 1) * s + a ^ 3 : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133499 179652 ^ 2 <
+        MarkedAdaptive.price (Fintype.card I) 133557 179623 ^ 2 <
       ((cap a s + 1 : ℕ) : ℚ) := by
   unfold checkCaseB2428 at hblt
   dsimp only at hblt
   have hnat := Nat.blt_eq.mp hblt
   have hrat : ((((2 * a - 1) * (2130706434 * s) + (2 * a - 1) * s + 2 * (2 * a * s) ^ 2 + 2 * a ^ 2) *
-        (179652 * 179652) +
-      ((2 * a * s) ^ 2 + a ^ 2) * (69991923712 * 179652) +
+        (179623 * 179623) +
+      ((2 * a * s) ^ 2 + a ^ 2) * (70022332416 * 179623) +
       (((a - 1) * (3 * a + 6) + a) * s ^ 2 + 2 * (a - 1) * s + a ^ 3) *
-        (69991923712 * 69991923712) : ℕ) : ℚ) <
-      (((cap a s + 1) * (179652 * 179652) : ℕ) : ℚ) := by exact_mod_cast hnat
+        (70022332416 * 70022332416) : ℕ) : ℚ) <
+      (((cap a s + 1) * (179623 * 179623) : ℕ) : ℚ) := by exact_mod_cast hnat
   rw [price_eq_133499]
   have hp : p + 1 = 2130706434 := by decide
   rw [hp]
-  have hd : (0 : ℚ) < (179652 : ℚ) * 179652 := by norm_num
+  have hd : (0 : ℚ) < (179623 : ℚ) * 179623 := by norm_num
   rw [← mul_lt_mul_iff_left₀ hd]
   push_cast at hrat ⊢
   linarith
 
-/-- **Universal 4-Bank Order-2 Small-Seed Bound on `[lo, hi] ⊆ [2325, 2428]`**:
+/-- **Universal 4-Bank Order-2 Small-Seed Bound on `[lo, hi] ⊆ [2381, 2486]`**:
 verified in one `decide +kernel` call to `checkAll4 lo hi U56 U60 U68 U78 cap = true`. -/
 theorem seed_zero_card_le_4bank {lo hi U56 U60 U68 U78 : ℕ} {cap : ℕ → ℕ → ℕ}
-    (hlo0 : 2325 ≤ lo) (hhi0 : hi ≤ 2428)
+    (hlo0 : 2381 ≤ lo) (hhi0 : hi ≤ 2486)
     (hcheck : checkAll4 lo hi U56 U60 U68 U78 cap = true)
-    {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
+    {u del} {M : P1.ModelAt 33969 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (hlo : lo ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ hi)
     (hnoPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)

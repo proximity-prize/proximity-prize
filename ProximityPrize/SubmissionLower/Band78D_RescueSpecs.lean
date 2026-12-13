@@ -31,12 +31,14 @@ open _root_.Band78D
 open scoped Classical
 
 def booksS2 : List BookS2 := [
-  ⟨156677341024773607, 950, 15200, 7600, 36000000000000, 1450000000000⟩
+  ⟨157250761106276164, 950, 15200, 7600, 36000000000000, 1450000000000⟩,
+  ⟨162330366444902023, 950, 8185, 6088, 41175892380000, 1474040371575⟩,
+  ⟨157785507391625397, 950, 10329, 7521, 36000000000000, 1474040371575⟩
 ]
 
 theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2428)
+    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2486)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Fin 4 → ℕ} {newLoss newPrefix : ℕ} (cell : C18.RootCert prof rc newLoss)
@@ -79,13 +81,13 @@ theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset 
 
 theorem count_of_fitsAnyBookS2 {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2351 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2428)
+    (lo : 2407 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2486)
     (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z))
     {pc dc wc oC sC fP eP vP : ℕ}
     (hP : Nonempty (Packet F Crt terminalShape (pc + fP + oC * eP + sC * vP) oC sC (dc + eP) (wc + vP) (wc / 2 + vP)))
     (hfit : fitsAnyBookS2 booksS2 pc dc wc oC sC fP eP vP = true) :
-    Γ.card ≤ 274800650880719608 := by
+    Γ.card ≤ 274794872567713034 := by
   obtain ⟨P⟩ := hP
   unfold fitsAnyBookS2 booksS2 at hfit
   rw [List.any_eq_true] at hfit
@@ -94,8 +96,10 @@ theorem count_of_fitsAnyBookS2 {u del} {M : Model u del} {Γ : Finset K} (F : Fa
   simp only [Bool.and_eq_true, Nat.ble_eq, Nat.add_eq, Nat.mul_eq, Nat.sub_eq] at hbk
   obtain ⟨⟨⟨hbg, hbmw⟩, hax⟩, hbf⟩ := hbk
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
-  subst hmem
-  exact count_0 F Crt (reprice P hbg hbmw hax (by dsimp only [book_0] at hbf ⊢; omega)) lo hi noPole res
+  rcases hmem with rfl | rfl | rfl
+  · exact count_0 F Crt (reprice P hbg hbmw hax (by dsimp only [book_0] at hbf ⊢; omega)) lo hi noPole res
+  · exact count_2 F Crt (reprice P hbg hbmw hax (by dsimp only [book_2] at hbf ⊢; omega)) lo hi noPole res
+  · exact count_1 F Crt (reprice P hbg hbmw hax (by dsimp only [book_1] at hbf ⊢; omega)) lo hi noPole res
 
 end
 end Koala6978.Band78D.RescueSpecs
