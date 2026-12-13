@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionNormalized6432
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionBaseScalar6432
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionEvenScalar6432
-import ProximityPrize.SubmissionBinaryLower.NativeCompanionProductScalar6432
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionProductSharpen6437
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionQuotientScalar6432
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionLogScalar6432
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionNonzeroScalar6432
@@ -15,9 +15,9 @@ set_option maxRecDepth 6500
 
 def score (t : Route) (k l pole₀ a d o z i b zd v : ℤ) : ℤ :=
   match t with
-  | .even => 18*k-24*pole₀+4*a+6*d+o-z+57*i
-  | .product => 117*k-120*pole₀+38*a+51*d-18*z+390*i-20*b+18*v
-  | .quotient => 8*k-12*pole₀+3*a+6*d+o-2*z+31*i-4*b+8*zd+4*v
+  | .even => 15*k-20*pole₀+4*a+7*d-2*z+48*i
+  | .product => 51*k-56*pole₀+16*a+22*d-8*z+170*i-8*b+6*v
+  | .quotient => 22*k-32*pole₀+7*a+14*d+3*o-4*z+81*i-6*b+16*zd+8*v
   | .logarithm => k-l+d+5*i-b+zd+v
 
 section
@@ -40,10 +40,7 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     change W%2=0 at pt
     exact rowEven p bs g0 gg yy at_node rel par z0 boost tiny (by clear * - we pt; omega)
   | product =>
-    have hprod := rowProduct p bs g0 gg yy at_node rel par z0 boost tiny v pt
-    have aux := rowAux6436 p bs g0 gg yy at_node rel par z0 boost tiny
-    simp only [score]
-    linarith only [hprod,aux]
+    exact rowProduct6437 p bs g0 gg yy at_node rel par z0 boost tiny v pt
   | quotient =>
     exact rowQuotient p bs g0 gg yy at_node rel par z0 boost tiny
       (by clear * - we; omega) v pt.1 pt.2

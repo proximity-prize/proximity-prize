@@ -26,7 +26,7 @@ seeds with stable native reduced denominator degree. -/
 def JetStabilizedPricing : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) ≤ 440399) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) ≤ 442799) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<60001) →
@@ -92,7 +92,7 @@ theorem dense_after_gates_6430 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
   have ns := d.D.n_sum_eq_N
   have az := d.D.a_sum_eq_card
   have many := d.D.hAz_card
-  change 1480023 ≤ d.D.Az.card at many
+  change 1479943 ≤ d.D.Az.card at many
   change d.D.n0 + d.D.n1 + d.D.n2 + d.D.n3 = 2097152 at ns
   push_cast at gap
   norm_num [wY]
@@ -101,8 +101,8 @@ theorem dense_after_gates_6430 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
 theorem native_small_payment_6430 (core : JetStabilizedPricing)
     {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
     (lower : 5242874 ≤ f.WF) (upper : f.WF < 5872020)
-    (seed : wYZ q f.F ≤ 1902) (height : B6402MixedDegree.mixed q f.F < 41*q)
-    (charge : B6407LabelAlphabet.charge f < 139488)
+    (seed : wYZ q f.F ≤ 1902) (height : B6402MixedDegree.mixed q f.F ≤ 41*q)
+    (charge : B6407LabelAlphabet.charge f < 143208)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
@@ -123,7 +123,7 @@ theorem native_small_payment_6430 (core : JetStabilizedPricing)
     rwa [(D z hz).fitSet]
   obtain ⟨EE,escapeLoss,avoids⟩ := remove_escapes_of_low_gap hq f window.seed window.upper S P Az D geometry.determinant gap pd agree bad
   have WFhi : f.WF≤5600000 := window.weightCap
-  have hht106 : B6402MixedDegree.mixed q f.F < 106 * q := window.height.trans_le (by omega)
+  have hht106 : B6402MixedDegree.mixed q f.F < 106 * q := lt_of_le_of_lt window.height (by omega)
   obtain ⟨den,ED,red,denLoss,stays⟩ := stable_denominator_small f WFhi hht106
   obtain ⟨EJ,jetLoss,cleanJet⟩ := stable_lower_jets f hht106.le
   obtain ⟨EM,midLoss,cleanMid⟩ := stable_middle f hht106.le

@@ -14,7 +14,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 
-theorem protocol_6410 : ProtocolClaim 6436 78992600 268435456 := by
+theorem protocol_6410 : ProtocolClaim 6437 79002858 268435456 := by
   have core : B6407NativeLabelAssembly.JetStabilizedPricing := B6407NativeLabelAssembly.native_pricing6430
   have hquad : B6410FactorCases.QuadraticCount 5_000_000_000_000_000_000 := by
     intro u₀ u₁ F hirr hD hdeg hf1 hW hZ S P Az hP hmatch hvan

@@ -570,7 +570,7 @@ theorem native_exterior_package_jetcap1 {u₀ u₁ : I → K} {q : ℕ} (hq : q 
     ∃ (rho : K[X]), rho ≠ 0 ∧ (∀ i : I, rho.eval (BinaryIRSProfile.domain i) ≠ 0) ∧
       ((denominator (d.D.gj 2)).natDegree ≤ rho.natDegree + d.D.n0 + (nativeFiniteOneSites d.D).card +
         B6407H16Total.nativeExceptional d.D + d.D.n3 + (d.D.W_F - wY + 1 - B6407P0Profile.fitLoad d.D)) ∧
-      ∃ (bad : Finset K), bad.card ≤ 10000000000000000 * q ∧
+      ∃ (bad : Finset K), bad.card ≤ 14642166 * q ∧
         (∀ t ∈ S, t ∉ bad → IsCoprime rho (((evalZContact f.F t).coeff 1).eval (P t))) ∧
         (∀ W s T J depthE : ℕ,
           ∀ u : Global K wY W s q T,
@@ -599,9 +599,9 @@ theorem native_exterior_package_jetcap1 {u₀ u₁ : I → K} {q : ℕ} (hq : q 
   change (d.D.gj 2).natDegree ≤ d.D.W_F + 1 - 5242875 at dmax
   rw [d.weight] at dmax
   have dr : r.natDegree ≤ 357126 := by omega
-  have cm : r.natDegree * mixed q f.F ≤ 357126 * (41 * q) := Nat.mul_le_mul dr ht.le
-  have reserve : 357126 * (41 * q) ≤ 10000000000000000 * q := by
-    rw [← Nat.mul_assoc]; exact Nat.mul_le_mul_right q (by decide)
+  have cm : r.natDegree * mixed q f.F ≤ 357126 * (41 * q) := Nat.mul_le_mul dr ht
+  have reserve : 357126 * (41 * q) ≤ 14642166 * q := by
+    rw [← Nat.mul_assoc]
   refine ⟨r, mon.ne_zero, ?_, count, bad, price.trans (cm.trans reserve), units, ?_⟩
   · intro i zeros
     have mapped : (r.map jK).eval (jK (BinaryIRSProfile.domain i)) = 0 := by rw [eval_map_apply, zeros, map_zero]

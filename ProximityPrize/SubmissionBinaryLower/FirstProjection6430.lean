@@ -141,7 +141,7 @@ private theorem first_project {t l n0 n1 n3 z a h k e eps phi rho d1 dy dp fo dc
     (hcomp : e ≤ phi + t - 4 ∨ e ≤ 2 * phi + 2 * eps - 2)
     (hpol : e ≤ k ∨ e ≤ 2 * a + 4 * rho)
     (hfp : 2 * (dp + rho) ≤ 2 * dy + t - 4 ∨ 4 * (dp + rho) ≤ 4 * dy + 2 * (h + t - phi) - eps - 7) :
-    274215*1000000 ≤ 1000000*t+2486888*n0+1243344*n1-1104112*n3-63522*z := by
+    274866*1000000 ≤ 1000000*t+2486888*n0+1243344*n1-1104112*n3-63522*z := by
   rcases hcomp with hc | hc <;> rcases hpol with hp | hp <;> rcases hfp with hf | hf <;> linarith
 
 theorem first_objective6430 {D : KerD45Data} {s : KerD45Syzygy D}
@@ -159,6 +159,7 @@ theorem first_objective6430 {D : KerD45Data} {s : KerD45Syzygy D}
     (On : rationalOdd (nativeBetaCoefficient D) ≠ 0) :
     CrossObjective6430 D := by
   right
+  left
   let t : ℤ := (D.W_F : ℤ) - 5242874
   let l : ℤ := (D.n0 + D.n1 : ℕ)
   let a : ℤ := (D.gj 2).natDegree

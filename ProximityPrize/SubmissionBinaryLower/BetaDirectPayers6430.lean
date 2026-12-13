@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.NativeGap6437
+import ProximityPrize.SubmissionBinaryLower.BetaDirectFar6437
 import ProximityPrize.SubmissionBinaryLower.BetaDirectHigh6436
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430
@@ -34,11 +36,11 @@ theorem beta_direct_close_6430 {u₀ u₁ : I → Fld} {q : ℕ} (hq : q = 1 ∨
     (f : Model u₀ u₁ q)
     (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5600000) (height : mixed q f.F ≤ 41 * q)
     (cap : ∀ i, f.k i ≤ 3)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 440399)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 442799)
     (deriv : 3*(f.WF - 5242874) + 4*(count f.k 0 + count f.k 1) < 1048576)
-    (h01 : count f.k 0 + count f.k 1 ≤ 220200)
-    (hEn3 : exceptionalCount f + (three f).card ≤ 139488)
-    (hn3 : (three f).card ≤ 46495)
+    (h01 : count f.k 0 + count f.k 1 ≤ 221400)
+    (hEn3 : exceptionalCount f + 3*(three f).card ≤ 143207)
+    (hn3 : (three f).card ≤ 47735)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (S : Finset Fld) (P : Fld → Fld[X]) (Az : Fld → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
@@ -60,27 +62,40 @@ theorem beta_direct_close_6430 {u₀ u₁ : I → Fld} {q : ℕ} (hq : q = 1 ∨
   have hthree_eq : (three f).card = count f.k 3 := rfl
   rcases beta_direct_dichotomy data G p0 m21 capD (fun i _ => d.primitiveFibre i) with hle2 | h4dvd
   · rw [hwt, hn0_eq, hn1_eq, hn3_eq, stable] at hle2
-    have hpass : PayerHle2.AffinePassFor f den.natDegree false :=
-      PayerHle2.affinePass_of_H_eq_1_ineq q hq (by omega) (by omega)
-        (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-        (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-        (by exact_mod_cast h01) (by rw [← hthree_eq]; exact_mod_cast hEn3) htau_le hle2
-    exact PayerHle2.payment_6430_of_surplus hq f wfLo wfHi height den red cap hn3 S P Az native gap
-      (PayerHle2.surplus_of_affine hq f wfLo height cap den red hpass)
+    by_cases near : (f.WF:ℤ) - 5242874 + 4*(count f.k 0:ℤ) + 2*(count f.k 1:ℤ) ≤ 288029
+    · have better : ∀ z ∈ S, G_val f.WF f.k (Az z) < 42501 := by
+        intro z hz
+        obtain ⟨r⟩ := native z hz
+        have g := native_gap_count6437 r cap
+        omega
+      have hpass : PayerHle2.AffinePassFor f den.natDegree false :=
+        PayerHle2.affinePass_of_H_eq_1_ineq q hq (by omega) (by omega)
+          (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+          (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+          (by exact_mod_cast h01) (by omega) htau_le (by omega) (by omega) (by omega) hle2
+      exact PayerHle2.payment_6430_of_surplus hq f wfLo wfHi height den red cap hn3 S P Az native better
+        (PayerHle2.surplus_of_affine hq f wfLo height cap den red hpass)
+    · have hpass : PayerFar37.AffinePassFor f den.natDegree false :=
+        PayerFar37.affinePass_of_H_eq_1_ineq q hq (by omega) (by omega)
+          (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+          (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+          (by exact_mod_cast h01) (by omega) htau_le (by omega) (by omega) (by omega) hle2
+      exact PayerFar37.payment_6430_of_surplus hq f wfLo wfHi height den red cap hn3 S P Az native gap
+        (PayerFar37.surplus_of_affine hq f wfLo height cap den red hpass)
   · rw [hwt, hn0_eq, hn1_eq, hn3_eq, stable] at h4dvd
     rcases h4dvd with two | ⟨four,mass⟩
     · have hpass : Payer4dvdH.AffinePassFor f den.natDegree false :=
         Payer4dvdH.affinePass_of_H_eq_2_ineq q hq (by omega) (by omega)
           (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
           (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-          (by exact_mod_cast h01) (by rw [← hthree_eq]; exact_mod_cast hEn3) htau_le two
+          (by exact_mod_cast h01) (by omega) htau_le two
       exact Payer4dvdH.payment_6430_of_surplus hq f wfLo wfHi height den red cap hn3 S P Az native gap
         (Payer4dvdH.surplus_of_affine hq f wfLo height cap den red hpass)
     · have hpass : PayerFour36.AffinePassFor f den.natDegree false :=
         PayerFour36.affinePass_of_4_dvd_H_ineq q hq (by omega) (by omega)
           (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
           (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-          (by exact_mod_cast h01) (by rw [← hthree_eq]; exact_mod_cast hEn3) htau_le (by omega) (by omega) four mass
+          (by exact_mod_cast h01) (by omega) htau_le (by omega) (by omega) four mass
       exact PayerFour36.payment_6430_of_surplus hq f wfLo wfHi height den red cap hn3 S P Az native gap
         (PayerFour36.surplus_of_affine hq f wfLo height cap den red hpass)
 

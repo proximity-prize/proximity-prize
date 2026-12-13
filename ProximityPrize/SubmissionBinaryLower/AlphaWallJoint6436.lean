@@ -40,12 +40,13 @@ theorem extended_constant_zero_6436 (x : L) (P : K[X]) (d : P.natDegree=0) :
   omega
 
 theorem joint_sites_6436 (J Y₂ : K[X]) (j : ℕ) (Jn : J ≠ 0) (Ys : Y₂.Separable)
-    (cut : ∃ c : K, J - C c * Y₂ ≠ 0 ∧ (J - C c * Y₂).natDegree ≤ 512)
+    (cut : ∃ P : K[X], P ≠ 0 ∧ P.natDegree ≤ 256 ∧
+      ∀ x : L, (J.map jK).eval x = 0 → (Y₂.map jK).eval x = 0 → (P.map jK).eval x = 0)
     (sites : Finset L) :
     (∑ x ∈ sites, if 0 < ord x (ext (planeMap (J ^ (2^j)))) then
-      ord x (ext (planeMap Y₂)) else 0) ≤ (512:ℤ) := by
-  obtain ⟨c,hn,hd⟩ := cut
-  let U := (J - C c * Y₂).map jK
+      ord x (ext (planeMap Y₂)) else 0) ≤ (256:ℤ) := by
+  obtain ⟨P,hn,hd,van⟩ := cut
+  let U := P.map jK
   have um : U ≠ 0 := (Polynomial.map_ne_zero_iff (jK).injective).mpr hn
   apply le_trans (b := ∑ x ∈ sites, ((U.rootMultiplicity x):ℤ))
   · apply Finset.sum_le_sum
@@ -64,9 +65,7 @@ theorem joint_sites_6436 (J Y₂ : K[X]) (j : ℕ) (Jn : J ≠ 0) (Ys : Y₂.Sep
         by_cases hy : 0 < (Y₂.map jK).rootMultiplicity x
         · have yz : (Y₂.map jK).eval x = 0 :=
             (rootMultiplicity_pos (Ys.map (f:=jK)).ne_zero).mp hy
-          have uz : U.eval x = 0 := by
-            simp only [U,Polynomial.map_sub,Polynomial.map_mul,eval_sub,eval_mul,jz,yz,
-              mul_zero,sub_zero]
+          have uz : U.eval x = 0 := van x jz yz
           have up := (rootMultiplicity_pos um).mpr (show U.IsRoot x from uz)
           have yp := rootMultiplicity_le_one_of_separable (Ys.map (f:=jK)) x
           omega

@@ -32,7 +32,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 attribute [local irreducible] rankKerD localMoment
 
-/-! ### Part 4: Surplus, Capture, and Priced Certificate at `A = 1480023` -/
+/-! ### Part 4: Surplus, Capture, and Priced Certificate at `A = 1479943` -/
 
 noncomputable def spatialCap6430 {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
   2 * (plan6430.base * A6430 + (∑ i, missed plan6430 f i) +
@@ -218,21 +218,21 @@ theorem surplus_of_exterior_pass6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1
   have cof := (rectangle_bounds 1048575 (W - f.WF) (p.s - 1) q (T - H) (p.J - 4) tau h (by decide) cr cs).2
   have hsrcEq : rectangleDimension 1048575 W p.s q T p.J tau h 1 =
       momentFormula sourceMoments6430 W ((q : ℤ) * p.seed) q h tau 1 := by
-    change rectangleDimension 1048575 W 2580 q (q * 380000000) 8870 tau h 1 =
-      momentFormula sourceMoments6430 W ((q : ℤ) * 380000000) q h tau 1
-    have ht : ((q * 380000000 : ℕ) : ℤ) = (q : ℤ) * 380000000 := by push_cast; rfl
+    change rectangleDimension 1048575 W 2580 q (q * 435700000) 8870 tau h 1 =
+      momentFormula sourceMoments6430 W ((q : ℤ) * 435700000) q h tau 1
+    have ht : ((q * 435700000 : ℕ) : ℤ) = (q : ℤ) * 435700000 := by push_cast; rfl
     rw [← ht]
-    exact (rectangle_moment_formula 1048575 W 2580 q (q * 380000000) 8870 tau h 1 (by decide) (by decide)).trans
-      (congrArg (fun m => momentFormula m W (q * 380000000 : ℕ) q h tau 1) source6430_receipt)
+    exact (rectangle_moment_formula 1048575 W 2580 q (q * 435700000) 8870 tau h 1 (by decide) (by decide)).trans
+      (congrArg (fun m => momentFormula m W (q * 435700000 : ℕ) q h tau 1) source6430_receipt)
   have hcofEq : rectangleDimension 1048575 (W - f.WF) (p.s - 1) q (T - H) (p.J - 4) tau h 2 =
       momentFormula cofactorMoments6430 ((W : ℤ) - f.WF) ((q : ℤ) * p.seed - H) q h tau 2 := by
-    change rectangleDimension 1048575 (W - f.WF) 2579 q (q * 380000000 - H) 8866 tau h 2 =
-      momentFormula cofactorMoments6430 ((W : ℤ) - f.WF) ((q : ℤ) * 380000000 - H) q h tau 2
-    have ht : ((q * 380000000 - H : ℕ) : ℤ) = (q : ℤ) * 380000000 - H := by
+    change rectangleDimension 1048575 (W - f.WF) 2579 q (q * 435700000 - H) 8866 tau h 2 =
+      momentFormula cofactorMoments6430 ((W : ℤ) - f.WF) ((q : ℤ) * 435700000 - H) q h tau 2
+    have ht : ((q * 435700000 - H : ℕ) : ℤ) = (q : ℤ) * 435700000 - H := by
       rw [Nat.cast_sub hT, Nat.cast_mul, Nat.cast_ofNat]
     rw [← Nat.cast_sub wle, ← ht]
-    exact (rectangle_moment_formula 1048575 (W - f.WF) 2579 q (q * 380000000 - H) 8866 tau h 2 (by decide) (by decide)).trans
-      (congrArg (fun m => momentFormula m (W - f.WF : ℕ) (q * 380000000 - H : ℕ) q h tau 2) cofactor6430_receipt)
+    exact (rectangle_moment_formula 1048575 (W - f.WF) 2579 q (q * 435700000 - H) 8866 tau h 2 (by decide) (by decide)).trans
+      (congrArg (fun m => momentFormula m (W - f.WF : ℕ) (q * 435700000 - H : ℕ) q h tau 2) cofactor6430_receipt)
   rw [hsrcEq] at src
   rw [hcofEq] at cof
   have hprim : ∀ i : I, primary p f i ≤ 5500 := by

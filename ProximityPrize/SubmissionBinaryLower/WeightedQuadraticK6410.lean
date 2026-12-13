@@ -22,8 +22,8 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-def A : ℕ := 1480023
-def W0 : ℕ := 20720321
+def A : ℕ := 1479943
+def W0 : ℕ := 20719201
 def heightCap : ℕ := 194
 
 /-- The lifted multiplicity with a configurable knee. At the two smallest

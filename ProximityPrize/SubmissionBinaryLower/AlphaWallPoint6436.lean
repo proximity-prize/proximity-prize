@@ -3,6 +3,8 @@ import ProximityPrize.SubmissionBinaryLower.AlphaWallArithmetic6436
 import ProximityPrize.SubmissionBinaryLower.AlphaWallMainLow6436
 import ProximityPrize.SubmissionBinaryLower.AlphaWallMainHigh6436
 import ProximityPrize.SubmissionBinaryLower.AlphaWallMainSpecial6436
+import ProximityPrize.SubmissionBinaryLower.AlphaWallMainSharp6436
+import ProximityPrize.SubmissionBinaryLower.AlphaWallMainFallback6436
 
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
@@ -51,9 +53,12 @@ private theorem cost_main6436 (H b L h t : ℤ)
     (hH : 16 ≤ H) (hb : H*b = 4*t)
     (hL0 : b%2 = 0 → 0 ≤ L) (hh4 : 4 ∣ b → -1 ≤ h)
     (hh1 : 0 < b → b%4 = 1 → 0 ≤ h) :
-    4*t ≤ 3*H ∨ (4*t = 4*H ∧ 0 ≤ L ∧ -H ≤ H*h) ∨
+    4*t ≤ 2*H ∨ 4*t = 3*H ∨ (4*t = 4*H ∧ 0 ≤ L ∧ -H ≤ H*h) ∨
       (4*t = 5*H ∧ 0 ≤ H*h) ∨ (4*t = 6*H ∧ 0 ≤ L) ∨ 7*H ≤ 4*t := by
-  have hs : b ≤ 3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7 ≤ b := by omega
+  by_cases sm : b ≤ 2
+  · exact Or.inl (by nlinarith only [hH,hb,sm])
+  right
+  have hs : b = 3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7 ≤ b := by omega
   rcases hs with hb'|rfl|rfl|rfl|hb'
   · exact Or.inl (by nlinarith only [hH,hb,hb'])
   · exact Or.inr (Or.inl ⟨by linarith only [hb], hL0 (by decide),
@@ -107,7 +112,7 @@ theorem local_wall1_I_6436 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       b = 0 ∧ ∃ ν : ℤ, 0 < ν ∧
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h)) →
-    0 ≤ t.score K r w G e c Λ (H*h) n.secondDenominator v δ bc (if 0<G then e else 0) := by
+    0 ≤ t.score K r w G e c Λ (H*h) n.secondDenominator v δ bc (if 0<G then e else 0) n.leading := by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp hnear
   obtain ⟨hH,h16,_,_⟩ := H_properties j hj
   obtain ⟨hc0,hGcase,hG2⟩ := charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
@@ -141,9 +146,35 @@ theorem local_wall1_I_6436 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     linarith only [so,pr.S_eq,pr.det_eq]
   rcases hGcase with h0|hg
   · obtain ⟨_,_,src0,hw,hn,hv3⟩ := wall1_caseA_bounds pr h0
+    have src3 : v=1 → e=0 := by
+      intro hv
+      have node : kind.isNode=1 := by
+        clear * - hv
+        cases kind <;> simp [v,TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hv ⊢
+      have oi := pr.originY1 node
+      change n.secondNumerator = 0 at h0
+      rw [h0] at oi
+      simpa using oi
+    have hex : δ=0 → e=1 → w≠r := by
+      intro iz eo eq
+      have hp := he1 iz eo
+      have hl := pr.loss
+      have hph := pr.phi_eq
+      have hs := pr.shift_cap
+      have hx := pr.middle_plane
+      have hf := pr.second_factor
+      have hm := pr.middle_lower
+      have hw := pr.wronskian
+      have ho := pr.source_lower
+      have hg := pr.first_numerator_nonneg
+      have hc := pr.cross_formula
+      unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at hx
+      clear * - iz eo eq hp hl hph hs hx hf hm hw ho hg hc hr h0
+      dsimp only [δ,e,w,r,G] at *
+      omega
     rw [h0] at q ⊢
     rw [if_neg (by omega : ¬ (0:ℤ)<0)]
-    exact q.zero6436 range bc0 bci so' src0 hz hsp (by omega) hw hn hv3
+    exact q.zero6436 range bc0 bci so' src0 hz hsp (by omega) hw hn hv3 src3 hex
       (cost_zero6436 H b Λ h _ _ hH hz hzdiv (by linarith only [hb]) hL hL0 hh (hh0 h0) (hp h0))
   have gp : 0 < G := by omega
   have zz : n.secondDenominator=0 := by rcases pr.coprime_second with h|h <;> omega
@@ -200,8 +231,10 @@ theorem local_wall1_I_6436 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have hw' : r < w := by omega
     cases t
     · exact q.main6436_low range bc0 bci so' he' hz hm hw' hwr h2r h5 ht
-    · exact q.main6436_high range bc0 bci so' he' hz hm hw' hwr h2r h5 ht
+    · exact q.main6436_high range bc0 bci so' (by omega) he' hz hm hw' hwr h2r h5 ht
     · exact q.main6436_special range bc0 bci so' he' hz hm hw' hwr h2r h5 ht
+    · exact q.main6436_sharp range bc0 bci so' he' hz hm hw' hwr h2r h5 ht
+    · exact q.main6436_fallback range bc0 bci so' he' hz hm hw' hwr h2r h5 ht
   have := bad.2.2.2.2.2.1
   omega
 

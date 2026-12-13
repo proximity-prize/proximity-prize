@@ -30,8 +30,8 @@ private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
 def score (route : Case) (k l pole₀ a d o z i b P V : ℤ) : ℤ :=
   match route with
   | .product => 2*k-8*d+5*o+8*i+2*P+2*V
-  | .flat => k-l-d+o-z+5*i+P
-  | .logarithm => 14*k-6*l-8*pole₀+3*a+4*d-2*o-z+50*i-4*b+2*V
+  | .flat => k-l+d-z+5*i+P
+  | .logarithm => 18*k-8*l-10*pole₀+4*a+6*d-3*o-z+65*i-6*b+3*V
 
 theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
@@ -126,7 +126,7 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
         unfold squarePolarAllowance; split <;> omega
       clear * - fact f0 nn src pe low
       omega
-    exact flat data te ps pe (pay Pn) lower pt.1 pt.2
+    exact flat data te ps pe (pay Pn) lower pt.1 pt.2 par
   | logarithm => exact logarithm data g0 g1 ke te bs boost par lower pt.1 pt.2.1 pt.2.2
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

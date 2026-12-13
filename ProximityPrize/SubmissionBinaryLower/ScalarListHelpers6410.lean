@@ -367,7 +367,7 @@ theorem small_gap_scalar_6430 (core : JetStabilizedPricing)
     {u : I → K} {F₀ : ContactPoly K} (f : Model u (fun _ => 0) 1)
     (lift : f.F = cLiftZ F₀)
     (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
-    (charge : B6407LabelAlphabet.charge f < 139488)
+    (charge : B6407LabelAlphabet.charge f < 143208)
     (S : Finset (K[X]))
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
@@ -413,7 +413,7 @@ theorem small_gap_scalar_6430 (core : JetStabilizedPricing)
     unfold bud6410 M at *; omega
   have lowGap (z : K) (hz : z ∈ Sz \ E_ret) : G_val f.WF f.k (Az z) < 60001 :=
     hgapz z (Finset.mem_sdiff.mp hz).1
-  rcases gates_or_payment_6430 (Or.inl rfl) f lo hi seed ht charge
+  rcases gates_or_payment_6430 (Or.inl rfl) f lo hi seed ht.le charge
       (Sz \ E_ret) P_map Az hsupply lowGap with paid | ⟨window, geometry, derivativeGate, plane⟩
   · rw [← hS1eq] at paid
     have hbudK : bud6410 < Fintype.card K := by rw [BF64.card_ext3]; unfold bud6410; norm_num

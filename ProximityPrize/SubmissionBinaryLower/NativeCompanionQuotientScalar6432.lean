@@ -131,7 +131,7 @@ theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
     (boost : b=1 → a=0 → m+1≤k+2*i)
     (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤k)
     (ke : k%2=0) (v : ℤ) (prod : (R+T)%2=0) (gd : g-zd-(g-zd)%2 ≤ v) :
-    0 ≤ 8*k-12*Z+3*a+6*d+o-2*(a%2)+31*i-4*b+8*zd+4*v := by
+    0 ≤ 22*k-32*Z+7*a+14*d+3*o-4*(a%2)+81*i-6*b+16*zd+8*v := by
 
   have sharp := shortBound p bs g0 gg yy at_node rel par z0 boost tiny ke v prod gd
   subst G j
@@ -186,7 +186,9 @@ theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
   rcases cc with eq|eq|eq
   · rw [eq] at lower
     clear * - lower hi hy ha fee hm kk bs weak ho ke boost
-    omega
+    by_cases pos : 0<d
+    · omega
+    by_cases y0 : y=0 <;> by_cases i0 : i=0 <;> omega
   · have he : i≤e ∧ e≤1 := by have := p.site; omega
     have tl : -m-i ≤ T := by clear * - eq he hi ft; omega
     by_cases pos : 0<Z
@@ -216,7 +218,7 @@ theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
             omega
           · omega
         suffices bound : 0≤6*k-8*Z+a+4*d+y+19*i by
-          linarith only [sharp,bound,ho]
+          linarith only [sharp,bound,ho,bs.1]
         by_cases heavy : θ-m < (m+1)/2
         · obtain ⟨pp,f⟩ := hard heavy
           clear * - pp f ke ho fee hθ ha hi hy kk zy

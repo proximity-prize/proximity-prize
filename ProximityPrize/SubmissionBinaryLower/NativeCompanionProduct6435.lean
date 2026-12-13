@@ -39,8 +39,8 @@ theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
     (pn : 0≤P+d) (pe : (P+d)%2=0)
     (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P)
     (lower : l+o+2*min R T≤0)
-    (rt : (R+T)%2=0) (qt : (θ+T-a)%2=0) :
-    0 ≤ k-l-d+o-a%2+5*i+P := by
+    (rt : (R+T)%2=0) (qt : (θ+T-a)%2=0) (par : l%2=j) :
+    0 ≤ k-l+d-a%2+5*i+P := by
   have h := cross_budget p payer
   have hm := p.plane
   have mt := p.plane_upper
@@ -59,7 +59,7 @@ theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
   by_cases light : l≤2*i
   · by_contra fail
     have low : i=0 ∧ k=0 ∧ l=0 ∧ a%2=1 ∧ j=0 ∧ P+d=0 := by
-      clear * - fail light hm hk an pn hd hi hj
+      clear * - fail light hm hk an pn hd hi hj par
       omega
     have pos : 1≤T ∧ 1≤R := by omega
     omega
@@ -68,7 +68,7 @@ theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
     by_cases easy : m<θ
     · omega
     specialize pol (by omega)
-    clear * - strong pol hm mt hk hd hj hi h pe pn an
-    omega
+    clear * - strong pol hm mt hk hd hj hi h pe pn an par
+    by_cases aa : a%2=1 <;> by_cases ii : i=0 <;> omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

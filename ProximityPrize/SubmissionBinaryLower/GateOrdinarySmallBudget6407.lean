@@ -367,7 +367,7 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
 theorem plane6408_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
     (failed : margin q wf n₀ n₁ n₃≤0) :
-    (wf-5242874)+2*(n₀+n₁)<440400 := by
+    (wf-5242874)+2*(n₀+n₁)<442800 := by
   have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
   have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
   have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3

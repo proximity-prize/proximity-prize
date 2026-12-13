@@ -29,6 +29,9 @@ structure AlphaCompanionOrderRows (o g a h y m k Q loss R T θ g₁ z d₂ Z piB
   fourth : -(piBound+1) ≤ 4*T
   second_companion : 0 < Z →
     Z ≤ max (-(zd+R)) (-(g₁+T)) ∧ 4*Z ≤ max (piBound-4*zd) (-z-4*T)
+  leading_sharp : o+g-a-R-(max 0 (θ-(m+1)/2-a-(e-i))+1)/2 ≤ Q
+  leading_parity : a+e-i-m < 0 → (a+e-i-m)%2 = 0
+  middle_parity : h+i-m < 0 → (h+i-m)%2 = 0
 
 namespace AlphaCompanionOrderRows
 

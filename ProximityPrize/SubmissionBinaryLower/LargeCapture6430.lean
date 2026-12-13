@@ -45,13 +45,13 @@ structure Capture {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) (Q : B
   roots : ∀ (z : K) (P : K[X]) (Az : Finset I), P.natDegree ≤ wY →
     evalContact (evalZContact f.F z) P = 0 →
     (∀ i, i ∈ Az ↔ P.eval (BinaryIRSProfile.domain i) = (linePow u₀ u₁ q i).eval z) →
-    1480023 ≤ Az.card → (∀ i, f.k i = 3 → i ∈ Az) →
+    1479943 ≤ Az.card → (∀ i, f.k i = 3 → i ∈ Az) →
     60001 ≤ G_val f.WF f.k Az → triEval Q z P = 0
 
 private theorem captureLow {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020) (band : f.WF < 5692875)
     (height : mixed q f.F ≤ 41 * q)
-    (profile : 305770 + 2 * orderCount f.k 3 ≤
+    (profile : 305530 + 2 * orderCount f.k 3 ≤
       f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1) :
     ∃ Q, Capture f Q := by
   let H := mixed q f.F
@@ -129,7 +129,7 @@ private theorem captureLow {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2
 private theorem captureHigh {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020) (band : 5692875 ≤ f.WF)
     (height : mixed q f.F ≤ 41 * q)
-    (profile : 305770 + 2 * orderCount f.k 3 ≤
+    (profile : 305530 + 2 * orderCount f.k 3 ≤
       f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1) :
     ∃ Q, Capture f Q := by
   let H := mixed q f.F
@@ -207,7 +207,7 @@ private theorem captureHigh {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 
 theorem capture {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
     (height : mixed q f.F ≤ 41 * q)
-    (profile : 305770 + 2 * orderCount f.k 3 ≤
+    (profile : 305530 + 2 * orderCount f.k 3 ≤
       f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1) :
     ∃ Q, Capture f Q := by
   rcases lt_or_ge f.WF 5692875 with h | h

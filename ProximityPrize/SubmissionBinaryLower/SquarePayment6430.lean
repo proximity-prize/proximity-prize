@@ -29,8 +29,8 @@ private theorem square_pass (q : ℕ) (hq : q = 1 ∨ q = 2)
     {t n₀ n₁ n₃ E f tau : ℤ}
     (ht0 : 0 ≤ t) (hthi : t ≤ 357126)
     (hn0 : 0 ≤ n₀) (hn1 : 0 ≤ n₁) (hn3 : 0 ≤ n₃) (hE : 0 ≤ E) (htau0 : 0 ≤ tau)
-    (h01 : n₀ + n₁ ≤ 220200) (hEn3 : E + n₃ ≤ 139488) (htau_le : tau ≤ t)
-    (hineq : 260261000000 < 1000000*t+2075927*n₀+1037751*n₁-1036757*n₃-143887*tau) :
+    (h01 : n₀ + n₁ ≤ 221400) (hEn3 : E + n₃ ≤ 143208) (htau_le : tau ≤ t)
+    (hineq : 260657000000 < 1000000*t+2075927*n₀+1037751*n₁-1036757*n₃-143887*tau) :
     AffinePass q t n₀ n₁ n₃ E f tau := by
   by_contra hfail
   rw [affine_failure q hq] at hfail
@@ -50,7 +50,7 @@ variable {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 variable {S : Finset K} {P : K→K[X]} {Az : K→Finset I} {z : K}
 
 theorem payment_of_square_beta6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 440399)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 442799)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001)
     (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
@@ -67,7 +67,7 @@ theorem payment_of_square_beta6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f
   have upper := window.weightCap
   unfold Square6430.BetaObjective at row
   rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at row
-  have height := window.height.le
+  have height := window.height
   have ht := window.lower
   have eq : (three f).card = count f.k 3 := rfl
   have hpass : AffinePassFor f den.natDegree false :=

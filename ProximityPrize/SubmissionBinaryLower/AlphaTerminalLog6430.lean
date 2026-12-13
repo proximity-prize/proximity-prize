@@ -32,7 +32,7 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (f : EL) (hf : rho data = f^(2^(j-2))) :
     let x := terminalCoordinates A B r
-    (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x) := by
+    (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ)) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x) := by
   obtain ⟨C₄, cp, rp⟩ := rho_power_normalized data j j4 e dPow f hf
   obtain ⟨p0, bn, qn, p2, q2, r2, Tn, norm, width, cap, primitive⟩ := input
   have hw := native_terminal_wall1_complete_global_6436 data p0 bn qn p2 q2 r2 Tn norm width
@@ -43,9 +43,9 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
   rw [denominator_coordinate (A := A) (B := B) (r := r),
     source_coordinate (A := A) (B := B) (r := r),
     u_coordinate (A := A) (B := B) (r := r)] at hw
-  change (Wall1RowI_x34 x ∧ WallRows_x36 x) ∨ Wall1RowII_x34 x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x ∧ Wall1RowMass_x35 x) at hw
+  change (Wall1RowI_x34 x ∧ WallRows_x36 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ)) ∨ Wall1RowII_x34 x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x ∧ Wall1RowMass_x35 x) at hw
   have qeq : qDegree x-524288 = (x 18-x 19)/2 := by unfold qDegree; ring
-  change (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x)
+  change (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ)) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x)
   rcases hw with ⟨hI, ar⟩ | hII | ⟨hIII, h72, mass⟩
   · left
     unfold Wall1RowI_x34 Wall1RowI6434 at hI
@@ -73,7 +73,7 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
     rw [qeq]
     exact ⟨by linarith only [hIII], by linarith only [h72], mass⟩
 
-/-- The native terminal case yields one of the 64.36 leading objectives at the exact maximal level. -/
+/-- The native terminal case yields one of the 64.37 leading objectives at the exact maximal level. -/
 theorem terminal_leading_objective (input : NativeInputs A r) (zero : A.secondPhi B = 0) :
     terminalPrices (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) := by
@@ -110,6 +110,6 @@ theorem terminal_leading_objective (input : NativeInputs A r) (zero : A.secondPh
     · exact complementary_cut rows hz (Or.inr (Or.inl h))
     · exact complementary_cut rows hz (Or.inr (Or.inr (Or.inl h)))
     · exact complementary_cut rows hz (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  · exact Or.inr (derivative_cut rows hz (derivative_global data input j l j3 hl J e Jn en gPow dPow f fd hf))
+  · exact Or.inr (Or.inr (Or.inl (derivative_cut rows hz (derivative_global data input j l j3 hl J e Jn en gPow dPow f fd hf))))
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

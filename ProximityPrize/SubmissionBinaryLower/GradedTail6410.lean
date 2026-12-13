@@ -15,11 +15,11 @@ set_option autoImplicit false
 set_option maxRecDepth 6200
 set_option maxHeartbeats 2400000
 
-abbrev mG : ℕ := 12600
-abbrev sG : ℕ := 1796
-abbrev dG : ℕ := 18023
-abbrev WG : ℕ := 18898810247
-abbrev seedG (q : ℕ) : ℕ := 341339120 * q
+abbrev mG : ℕ := 11874
+abbrev sG : ℕ := 1700
+abbrev dG : ℕ := 16990
+abbrev WG : ℕ := 17816296781
+abbrev seedG (q : ℕ) : ℕ := 351163543 * q
 
 def ordinaryG (q k : ℕ) : ℕ :=
   ∑ j ∈ Finset.range k, (k - j) * (seedG q + 1 - q * j)
@@ -28,23 +28,23 @@ def colsG (q : ℕ) : ℕ :=
   ∑ j ∈ Finset.range (dG + 1), (WG + 1 - 1048575 * j) * (seedG q + 1 - q * j)
 
 def tailFeeG (q : ℕ) : ℕ :=
-  1613706 * (2 * (seedG q + 1) + 110 * q * (dG + 1))
+  1445850 * (2 * (seedG q + 1) + 110 * q * (dG + 1))
 
 theorem select {I : Type*} [DecidableEq I] (E₀ F₀ B₀ : Finset I)
-    (big : 278976 ≤ 2*E₀.card+F₀.card+6*B₀.card) :
+    (big : 286416 ≤ 2*E₀.card+F₀.card+6*B₀.card) :
     ∃ (E F B : Finset I) (half : ℕ), E⊆E₀ ∧ F⊆F₀ ∧ B⊆B₀ ∧
       F.card=2*half ∧
-      ((E.card+half+3*B.card=139488) ∨ (E.card=0 ∧ half=0 ∧ B.card=46496)) := by
-  by_cases hB : 46496 ≤ B₀.card
+      ((E.card+half+3*B.card=143208) ∨ (E.card=0 ∧ half=0 ∧ B.card=47736)) := by
+  by_cases hB : 47736 ≤ B₀.card
   · obtain ⟨B, bs, bc⟩ := Finset.exists_subset_card_eq hB
     exact ⟨∅, ∅, B, 0, Finset.empty_subset _, Finset.empty_subset _, bs, rfl, Or.inr ⟨rfl, rfl, bc⟩⟩
   · let b := B₀.card
-    let e := min E₀.card (139488-3*b)
-    let h := 139488-3*b-e
+    let e := min E₀.card (143208-3*b)
+    let h := 143208-3*b-e
     have f : 2*h≤F₀.card := by
       unfold h e b
       omega
-    obtain ⟨E,es,ec⟩ := Finset.exists_subset_card_eq (min_le_left E₀.card (139488-3*b))
+    obtain ⟨E,es,ec⟩ := Finset.exists_subset_card_eq (min_le_left E₀.card (143208-3*b))
     obtain ⟨F,fs,fc⟩ := Finset.exists_subset_card_eq f
     refine ⟨E,F,B₀,h,es,fs,subset_rfl,fc,Or.inl ?_⟩
     rw [ec]
@@ -52,17 +52,17 @@ theorem select {I : Type*} [DecidableEq I] (E₀ F₀ B₀ : Finset I)
     omega
 
 def tailDepth {I : Type*} [DecidableEq I] (E : Finset I) (i : I) : ℕ :=
-  if i∈E then 1796 else 898
+  if i∈E then 1700 else 850
 
 def degreeCap {I : Type*} [DecidableEq I] (E : Finset I) (i : I) : ℕ :=
   if i∈E then 2 else 4
 
 def primary {I : Type*} [DecidableEq I] (E F B : Finset I) (i : I) : ℕ :=
-  mG+(if i∈E∪F then tailDepth E i else 0)+(if i∈B then 5388 else 0)
+  mG+(if i∈E∪F then tailDepth E i else 0)+(if i∈B then 5100 else 0)
 
-private theorem full_sum : (∑ l : Fin 1796, (1796-l.val))=1613706 := by decide +kernel
+private theorem full_sum : (∑ l : Fin 1700, (1700-l.val))=1445850 := by decide +kernel
 
-private theorem half_sum : (∑ l : Fin 898, (898-l.val))=403651 := by decide +kernel
+private theorem half_sum : (∑ l : Fin 850, (850-l.val))=361675 := by decide +kernel
 
 private theorem ord_exact (q k : ℕ) (hq : q=1 ∨ q=2) (hk : k≤40000) (val : ℤ)
     (hval : 6 * val = 6 * (k:ℤ) * (k:ℤ) * ((seedG q + 1:ℕ):ℤ) -
@@ -80,7 +80,7 @@ private theorem ord_exact (q k : ℕ) (hq : q=1 ∨ q=2) (hk : k≤40000) (val :
   omega
 
 private theorem cols_exact (q : ℕ) (hq : q=1 ∨ q=2) :
-    (colsG q : ℤ) = 58135572348292130527344*(q:ℤ)-170319169278252*(q-1) := by
+    (colsG q : ℤ) = 53153682899102283962763*(q:ℤ)-151366908799587*(q-1) := by
   have w (j : ℕ) (h : j<dG+1) : 1048575*j≤WG+1 := by unfold dG WG at *; omega
   have fit (j : ℕ) (h : j<dG+1) : q*j≤seedG q+1 := by unfold dG seedG at *; rcases hq with rfl|rfl <;> omega
   have a := sum6 (dG+1) (WG+1) 1048575 (seedG q+1) q w fit
@@ -89,28 +89,28 @@ private theorem cols_exact (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> norm_num [dG,WG,seedG] at a ⊢ <;> omega
 
 private theorem base_order (q : ℕ) (hq : q=1 ∨ q=2) :
-    (ordinaryG q mG : ℤ)=27097316465444400*(q:ℤ)-79386300*(q-1) :=
+    (ordinaryG q mG : ℤ)=24757409260724375*(q:ℤ)-70501875*(q-1) :=
   ord_exact q mG hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,seedG])
 
 private theorem middle_order (q : ℕ) (hq : q=1 ∨ q=2) :
-    (ordinaryG q 13498 : ℤ)=31097205744989122*(q:ℤ)-91104751*(q-1) :=
-  ord_exact q 13498 hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [seedG])
+    (ordinaryG q 12724 : ℤ)=28428610555354350*(q:ℤ)-80956450*(q-1) :=
+  ord_exact q 12724 hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [seedG])
 
 private theorem exc_order (q : ℕ) (hq : q=1 ∨ q=2) :
-    (ordinaryG q (mG+sG) : ℤ)=35372341372223536*(q:ℤ)-103629606*(q-1) :=
+    (ordinaryG q (mG+sG) : ℤ)=32353518317434325*(q:ℤ)-92133525*(q-1) :=
   ord_exact q (mG+sG) hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,sG,seedG])
 
 private theorem forced_order (q : ℕ) (hq : q=1 ∨ q=2) :
-    (ordinaryG q (mG+3*sG) : ℤ)=55225332875042272*(q:ℤ)-161793066*(q-1) :=
+    (ordinaryG q (mG+3*sG) : ℤ)=50590201757754225*(q:ℤ)-144066825*(q-1) :=
   ord_exact q (mG+3*sG) hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,sG,seedG])
 
 private theorem original_fee (q : ℕ) :
-    tailCost (seedG q) dG (110*q) 2 1796=tailFeeG q := by
+    tailCost (seedG q) dG (110*q) 2 1700=tailFeeG q := by
   unfold tailCost tailFeeG
   rw [full_sum]
 
 theorem paired_cost (q : ℕ) (hq : q=1 ∨ q=2) :
-    2*(ordinaryG q 13498+tailCost (seedG q) dG (110*q) 4 898) ≤
+    2*(ordinaryG q 12724+tailCost (seedG q) dG (110*q) 4 850) ≤
       ordinaryG q (mG+sG)+tailFeeG q+ordinaryG q mG := by
   have base := base_order q hq
   have exception := exc_order q hq
@@ -123,7 +123,7 @@ theorem paired_cost (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> norm_num [seedG,dG,tailFeeG]
 
 theorem surplusG (q e b : ℕ) (hq : q=1 ∨ q=2) (both : e+b≤2097152)
-    (charge : e+3*b=139488 ∨ (e=0 ∧ b=46496)) :
+    (charge : e+3*b=143208 ∨ (e=0 ∧ b=47736)) :
     (2097152-e-b)*ordinaryG q mG+e*(ordinaryG q (mG+sG)+tailFeeG q)+b*ordinaryG q (mG+3*sG) < colsG q := by
   apply Int.ofNat_lt.mp
   have hsub : ((2097152-e-b:ℕ):ℤ) = (2097152:ℤ) - (e:ℤ) - (b:ℤ) := by omega
@@ -133,7 +133,7 @@ theorem surplusG (q e b : ℕ) (hq : q=1 ∨ q=2) (both : e+b≤2097152)
   rw [hsub, base_order q hq, exc_order q hq, forced_order q hq, cols_exact q hq]
   unfold tailFeeG
   rcases charge with hch | ⟨rfl, rfl⟩
-  · have hchZ : (e:ℤ) + 3*(b:ℤ) = 139488 := by exact_mod_cast hch
+  · have hchZ : (e:ℤ) + 3*(b:ℤ) = 143208 := by exact_mod_cast hch
     rcases hq with rfl|rfl <;> norm_num [seedG,dG] <;> linarith only [hchZ, hb0, he0]
   · rcases hq with rfl|rfl <;> norm_num [seedG,dG]
 
@@ -142,11 +142,11 @@ theorem source_size (q : ℕ) :
   rw [B6407GradedTailSource.column_count,colsG]
   apply Finset.sum_congr rfl
   intro j hj
-  have jcap : j≤18023 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-  have a : 1048575*j≤WG := by change 1048575*j≤18898810247; omega
+  have jcap : j≤16990 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+  have a : 1048575*j≤WG := by change 1048575*j≤17816296781; omega
   have b : q*j≤seedG q := by
     unfold seedG
-    rw [Nat.mul_comm 341339120 q]
+    rw [Nat.mul_comm 351163543 q]
     exact Nat.mul_le_mul_left q (by omega)
   rw [show WG-1048575*j+1=WG+1-1048575*j by omega,
     show seedG q-q*j+1=seedG q+1-q*j by omega]
@@ -155,7 +155,7 @@ private theorem primary_fee {I : Type*} [DecidableEq I] [Fintype I] (domain : Fi
     (q : ℕ) (E F B : Finset I) (ef : Disjoint E F) (eb : Disjoint E B) (fb : Disjoint F B) :
     Fintype.card (OrdRows (primary E F B) q (seedG q))=
       (2097152-E.card-F.card-B.card)*ordinaryG q mG+E.card*ordinaryG q (mG+sG)+
-        F.card*ordinaryG q 13498+B.card*ordinaryG q (mG+3*sG) := by
+        F.card*ordinaryG q 12724+B.card*ordinaryG q (mG+3*sG) := by
   have te : Disjoint (E∪F) B := Finset.disjoint_union_left.mpr ⟨eb,fb⟩
   rw [ord_row_count]
   have row (i : I) :
@@ -167,7 +167,7 @@ private theorem primary_fee {I : Type*} [DecidableEq I] [Fintype I] (domain : Fi
     have jr := Finset.mem_range.mp hj
     have b : q*j≤seedG q := by
       unfold seedG
-      rw [Nat.mul_comm 341339120 q]
+      rw [Nat.mul_comm 351163543 q]
       apply Nat.mul_le_mul_left
       unfold primary tailDepth mG at jr
       split_ifs at jr <;> omega
@@ -196,8 +196,8 @@ private theorem primary_fee {I : Type*} [DecidableEq I] [Fintype I] (domain : Fi
     intro i hi
     have nb : i∉B := fun hb => Finset.disjoint_left.mp eb hi hb
     simp [primary,tailDepth,hi,nb,sG]
-  have af : (∑ i∈F,ordinaryG q (primary E F B i))=F.card*ordinaryG q 13498 := by
-    rw [show F.card*ordinaryG q 13498=∑ _i∈F,ordinaryG q 13498 by simp [nsmul_eq_mul]]
+  have af : (∑ i∈F,ordinaryG q (primary E F B i))=F.card*ordinaryG q 12724 := by
+    rw [show F.card*ordinaryG q 12724=∑ _i∈F,ordinaryG q 12724 by simp [nsmul_eq_mul]]
     apply Finset.sum_congr rfl
     intro i hi
     have ne : i∉E := fun he => Finset.disjoint_left.mp ef he hi
@@ -216,7 +216,7 @@ theorem dimension {I : Type*} [DecidableEq I] [Fintype I] (domain : Fintype.card
     (q : ℕ) (hq : q=1 ∨ q=2) (E F B : Finset I)
     (ef : Disjoint E F) (eb : Disjoint E B) (fb : Disjoint F B)
     (half : ℕ) (halves : F.card=2*half)
-    (charge : (E.card+half+3*B.card=139488) ∨ (E.card=0 ∧ half=0 ∧ B.card=46496)) :
+    (charge : (E.card+half+3*B.card=143208) ∨ (E.card=0 ∧ half=0 ∧ B.card=47736)) :
     Fintype.card (OrdRows (primary E F B) q (seedG q))+
       (∑ i∈E∪F,tailCost (seedG q) dG (110*q) (degreeCap E i) (tailDepth E i)) <
         Fintype.card (B6407GradedTailSource.Columns 1048575 q WG (seedG q) dG) := by
@@ -228,9 +228,9 @@ theorem dimension {I : Type*} [DecidableEq I] [Fintype I] (domain : Fintype.card
     intro i hi
     simpa [degreeCap,tailDepth,hi] using original_fee q
   have af : (∑ i∈F,tailCost (seedG q) dG (110*q) (degreeCap E i) (tailDepth E i))=
-      F.card*tailCost (seedG q) dG (110*q) 4 898 := by
-    rw [show F.card*tailCost (seedG q) dG (110*q) 4 898=
-      ∑ _i∈F,tailCost (seedG q) dG (110*q) 4 898 by simp [nsmul_eq_mul]]
+      F.card*tailCost (seedG q) dG (110*q) 4 850 := by
+    rw [show F.card*tailCost (seedG q) dG (110*q) 4 850=
+      ∑ _i∈F,tailCost (seedG q) dG (110*q) 4 850 by simp [nsmul_eq_mul]]
     apply Finset.sum_congr rfl
     intro i hi
     have ne : i∉E := fun he => Finset.disjoint_left.mp ef he hi
@@ -266,7 +266,7 @@ open scoped BigOperators Classical
 
 set_option autoImplicit false
 set_option maxHeartbeats 5400000
-set_option maxRecDepth 6300
+set_option maxRecDepth 5937
 
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -278,14 +278,14 @@ noncomputable def twiceCharge {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁
 abbrev ticketPrice (q : ℕ) : ℕ := 4999000000000000000*q
 
 private def witnessGT (q : ℕ) : B6407IntFarkas.CapWitness :=
-  ⟨true,1168,6047599166,200,120,431328,14643880777,(if q=1 then 9761189084 else 14641783625),0,0⟩
+  ⟨true,1136,5701149656,200,123,431245,14234299685,(if q=1 then 9488135022 else 14232202533),0,0⟩
 
 private theorem priced (q : ℕ) (hq : q=1 ∨ q=2) :
-    Binary6407NativeCaps.allowance 6300 dG WG 250520448 q (seedG q) (ticketPrice q) (witnessGT q)=true := by
+    Binary6407NativeCaps.allowance 5937 dG WG 243453600 q (seedG q) (ticketPrice q) (witnessGT q)=true := by
   rcases hq with rfl|rfl <;> decide +kernel
 
 theorem labels_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (f : Model u₀ u₁ q) (height : mixed q f.F≤110*q) (big : 278976≤twiceCharge f)
+    (f : Model u₀ u₁ q) (height : mixed q f.F≤110*q) (big : 286416≤twiceCharge f)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (deg : ∀ z∈S,(P z).natDegree≤wY)
     (van : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
@@ -329,7 +329,7 @@ theorem labels_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     · simpa [degreeCap,e,two i e] using tdegree ⟨i,hi⟩
     · have ff : i∈F := (Finset.mem_union.mp hi).resolve_left e
       simpa [degreeCap,e,(one i ff).1] using tdegree ⟨i,hi⟩
-  have seedRoom : q*dG≤seedG q := Nat.mul_le_mul_left q (by decide : dG≤341339120) |>.trans_eq (Nat.mul_comm q 341339120)
+  have seedRoom : q*dG≤seedG q := Nat.mul_le_mul_left q (by decide : dG≤351163543) |>.trans_eq (Nat.mul_comm q 351163543)
   have width (i : I) (_ : i∈tails) : degreeCap E i*tailDepth E i≤dG := by
     unfold degreeCap tailDepth
     split_ifs <;> decide
@@ -344,12 +344,12 @@ theorem labels_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   let sites := tails∪B
   let Sbad := sites.biUnion fun i => S.filter fun z => (leading f i).eval z=0
   let good := S\Sbad
-  have Sbad_count : Sbad.card≤278976*(110*q) := by
+  have Sbad_count : Sbad.card≤286416*(110*q) := by
     have site (i : I) (hi : i∈sites) : exceptional f i :=
       (Finset.mem_union.mp hi).elim (tex i) (bex i)
     have bound := seed_union_bound f height sites site S
     have c := (Finset.card_union_le tails B).trans (Nat.add_le_add_right (Finset.card_union_le E F) _)
-    have d : sites.card≤278976 := c.trans (by rcases charge with h | ⟨he, hh, hb⟩ <;> omega)
+    have d : sites.card≤286416 := c.trans (by rcases charge with h | ⟨he, hh, hb⟩ <;> omega)
     exact bound.trans (Nat.mul_le_mul_right _ d)
   have back {z : K} (h : z∈good) : z∈S := (Finset.mem_sdiff.mp h).1
   have safe (z : K) (h : z∈good) (i : I) (hi : i∈sites) : (leading f i).eval z≠0 := by
@@ -359,14 +359,14 @@ theorem labels_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z := by
     rw [eval_linePow]
     exact agree z hz i
-  have tailLoad : 1796*139488 ≤ (∑ i∈tails,tailDepth E i)+5388*B.card := by
-    change 1796*139488 ≤ (∑ i∈E∪F,tailDepth E i)+5388*B.card
+  have tailLoad : 1700*143208 ≤ (∑ i∈tails,tailDepth E i)+5100*B.card := by
+    change 1700*143208 ≤ (∑ i∈E∪F,tailDepth E i)+5100*B.card
     rw [Finset.sum_union ef]
-    have ee : (∑ i∈E,tailDepth E i)=1796*E.card := by
-      rw [show 1796*E.card=∑ _i∈E,1796 by simp [nsmul_eq_mul,Nat.mul_comm]]
+    have ee : (∑ i∈E,tailDepth E i)=1700*E.card := by
+      rw [show 1700*E.card=∑ _i∈E,1700 by simp [nsmul_eq_mul,Nat.mul_comm]]
       exact Finset.sum_congr rfl fun i h => by simp [tailDepth,h]
-    have ff : (∑ i∈F,tailDepth E i)=898*F.card := by
-      rw [show 898*F.card=∑ _i∈F,898 by simp [nsmul_eq_mul,Nat.mul_comm]]
+    have ff : (∑ i∈F,tailDepth E i)=850*F.card := by
+      rw [show 850*F.card=∑ _i∈F,850 by simp [nsmul_eq_mul,Nat.mul_comm]]
       apply Finset.sum_congr rfl
       intro i hi
       have n : i∉E := fun h => Finset.disjoint_left.mp ef h hi
@@ -387,33 +387,33 @@ theorem labels_of_large_charge {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       rcases (twitness ⟨i,hi⟩ z (safe z hz i (Finset.mem_union_left _ hi))).2 (P z) (van z (back hz)) with matchFit|bad
       · exact False.elim (no ((fit z (back hz) i).mpr (by rw [eval_linePow]; exact matchFit)))
       · exact bad
-    have load : WG<mG*(Az z).card+(∑ i∈tails,tailDepth E i)+5388*B.card := by
+    have load : WG<mG*(Az z).card+(∑ i∈tails,tailDepth E i)+5100*B.card := by
       have n : A≤(Az z).card := many z (back hz)
       rw [add_assoc]
-      exact (by decide : WG<mG*A+1796*139488).trans_le
+      exact (by decide : WG<mG*A+1700*143208).trans_le
         (Nat.add_le_add (Nat.mul_le_mul_left mG n) tailLoad)
     exact capture BinaryIRSProfile.domain (linePow u₀ u₁ q) G z (P z)
-      mG 5388 WG (Az z) tails B bfit Tfun (tailDepth E)
+      mG 5100 WG (Az z) tails B bfit Tfun (tailDepth E)
       (fun i hi => (fit z (back hz) i).mp hi) Gord Gjet miss (Gspace z (P z) (deg z (back hz))) load
   have deficit (z : K) (hz : z∈good) :
       (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)-
         (∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-        2*(6300:ℤ)*((Az z).card-1480023)≤250520448 := by
-    have lo_each (i : I) (_ : i∈Az z) : (12600:ℤ)≤(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
+        2*(5937:ℤ)*((Az z).card-1479943)≤243453600 := by
+    have lo_each (i : I) (_ : i∈Az z) : (11874:ℤ)≤(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
       have h1 : mG≤primary E F B i := by unfold primary; omega
       have h2 := (P64LineOrder.ordGE_iff Gn (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (primary E F B i)).mp (Gord i)
       exact_mod_cast h1.trans h2
-    have hsum : (Az z).card*(12600:ℤ)≤∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
-      calc (Az z).card*(12600:ℤ)=∑ _i∈Az z,(12600:ℤ) := by simp
+    have hsum : (Az z).card*(11874:ℤ)≤∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ) := by
+      calc (Az z).card*(11874:ℤ)=∑ _i∈Az z,(11874:ℤ) := by simp
         _ ≤ _ := Finset.sum_le_sum lo_each
-    have hwt : (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)≤(18898810247:ℤ) := by exact_mod_cast Gwt
+    have hwt : (P64Caps.Weighted.weightedSupportDegree G wY:ℤ)≤(17816296781:ℤ) := by exact_mod_cast Gwt
     linarith only [hsum,hwt]
   have covered : S⊆good∪Sbad := by
     intro z hz
     by_cases hb : z∈Sbad
     · exact Finset.mem_union_right _ hb
     · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hz,hb⟩)
-  have pay := B6407CapSound.priced_labels u₀ u₁ 6300 dG (seedG q) WG 250520448 q
+  have pay := B6407CapSound.priced_labels u₀ u₁ 5937 dG (seedG q) WG 243453600 q
     (ticketPrice q) (witnessGT q) hq (priced q hq) G Gn Gwt Gd Gz good P Az
     (fun z hz => deg z (back hz)) roots (fun z hz => many z (back hz))
     (fun z hz => agree z (back hz)) (fun z hz => bad z (back hz)) deficit
@@ -431,8 +431,8 @@ theorem labels_or_small {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
     (many : ∀ z∈S,A≤(Az z).card)
     (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card≤5000000000000000000*q ∨ twiceCharge f≤278975 := by
-  by_cases large : 278976≤twiceCharge f
+    S.card≤5000000000000000000*q ∨ twiceCharge f≤286415 := by
+  by_cases large : 286416≤twiceCharge f
   · exact Or.inl (labels_of_large_charge hq f height large S P Az deg van many agree bad)
   · exact Or.inr (by omega)
 

@@ -354,7 +354,8 @@ theorem native_terminal_wall1_complete_global_6436
     let nLow : ℚ := ((D.n0 + D.n1 : ℕ) : ℤ)
     let nThree : ℚ := (D.n3 : ℤ)
     (Wall1RowI6434 degR zDen degK degU degY nLow nThree ∧
-      WallRows6436 degR zDen degK degU degY nLow ((D.n1 : ℤ) : ℚ) nThree) ∨
+      WallRows6436 degR zDen degK degU degY nLow ((D.n1 : ℤ) : ℚ) nThree
+        (((D.gj 2).natDegree : ℚ) - ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ))) ∨
     Wall1RowII6434 degR zDen degK degU degY nLow nThree ∨
     (Wall1RowIII6430 degR zDen degK degU degY nLow nThree ∧
       Wall1RowLossEven72_6430 degR zDen degK degU degY nLow nThree ∧

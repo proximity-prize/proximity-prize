@@ -45,9 +45,9 @@ theorem native_companion_bound6430 {D : KerD45Data}
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-  276901*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2550967*(D.n0:ℤ)+1275392*(D.n1:ℤ)-
+  277593*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2550967*(D.n0:ℤ)+1275392*(D.n1:ℤ)-
       1189521*(D.n3:ℤ)-59482*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
-  274215*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486888*(D.n0:ℤ)+1243344*(D.n1:ℤ)-
+  274866*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486888*(D.n0:ℤ)+1243344*(D.n1:ℤ)-
       1104112*(D.n3:ℤ)-63522*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) := by
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
@@ -182,8 +182,8 @@ theorem native_companion_bound6430 {D : KerD45Data}
       | even => exact Or.inl row
       | product =>
         right; left
-        change 0 ≤ 117*(k-4*(D.n3:ℤ))-120*pole+38*a+51*d₂-18*z+390*l-20*(D.n1:ℤ)+
-          18*((NativeAlphaData.bound4 D s-2097152)/2) at row
+        change 0 ≤ 51*(k-4*(D.n3:ℤ))-56*pole+16*a+22*d₂-8*z+170*l-8*(D.n1:ℤ)+
+          6*((NativeAlphaData.bound4 D s-2097152)/2) at row
         have lo : 2*((NativeAlphaData.bound4 D s-2097152)/2) ≤
             NativeAlphaData.bound4 D s-2097152 := by omega
         linarith only [row,lo]
@@ -235,8 +235,8 @@ theorem native_companion_bound6430 {D : KerD45Data}
         right
         right
         rw [loss]
-        change 0 ≤ 14*(k-4*(D.n3:ℤ))-6*(-spatialDegree (nativeShiftedQuotient s q r))-
-          8*pole+3*a+4*d₂-2*d₁-z+50*l-4*(D.n1:ℤ)+2*0 at paid
+        change 0 ≤ 18*(k-4*(D.n3:ℤ))-8*(-spatialDegree (nativeShiftedQuotient s q r))-
+          10*pole+4*a+6*d₂-3*d₁-z+65*l-6*(D.n1:ℤ)+3*0 at paid
         rwa [mul_zero,add_zero] at paid
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

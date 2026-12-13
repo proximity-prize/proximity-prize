@@ -4,10 +4,81 @@ set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 
 set_option autoImplicit false
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 6000000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
+
+private theorem evenSlope6437
+    (ai : 0≤a) (di : -1≤d) (dg : 0≤d+i) (ae : a ≤ 4*d+4) (ii : 0≤i) (ie : i≤e) (ee : e≤1)
+    (mm : 0≤m) (det : m≤k+2*i) (parity : (k+2*a)%4=0)
+    (lead : a+e-i-m < 0 → (a+e-i-m)%2=0)
+    (room : Z ≤ m+i-g) (slack : 3*m ≤ 12*g+4*d+2*(1-e)+2*(m+i-g-Z)) :
+    0 ≤ 15*k-20*Z+4*a+7*d-2*(a%2)+48*i := by
+  have ap : a%2 ≤ a := by omega
+  have bound :
+      45*(k+2*i-m)+d+10*e-10-6*i+3*(4*a-2*(a%2))+50*(m+i-g-Z)
+      ≤ 3*(15*k-20*Z+4*a+7*d-2*(a%2)+48*i) := by
+    linarith only [slack]
+  by_contra! bad
+  have deficit : 45*(k+2*i-m)+d+10*e-10-6*i+3*(4*a-2*(a%2))+50*(m+i-g-Z)<0 :=
+    lt_of_le_of_lt bound (by linarith only [bad])
+  have dx : k+2*i=m ∧ Z=m+i-g ∧ a≤1 := by
+    clear * - deficit det room ai ii ie di ap
+    omega
+  have az : a=0 := by
+    by_contra hn
+    have ae : a=1 ∧ e=0 ∧ i=0 := by
+      clear * - dx deficit dg ii ie ee ai hn ae
+      obtain rfl : a=1 := by omega
+      have dn : 0≤d := by omega
+      omega
+    have neg : a+e-i-m < 0 := by clear * - ae dx parity mm; omega
+    have h := lead neg
+    clear * - ae dx h parity
+    omega
+  have paid : 3*m+2*i ≤ 12*g+4*d := by
+    clear * - slack dx parity az ii ie
+    omega
+  linarith only [paid,dg,ii,dx.1,dx.2.1,az,show a%2=0 by simp [az],bad]
+
+private theorem evenPolar6437
+    (ai : 0≤a) (di : -1≤d) (ii : 0≤i) (ie : i≤e) (ee : e≤1)
+    (mm : 0≤m) (det : m≤k+2*i) (parity : (k+2*a)%4=0)
+    (lead : a+e-i-m < 0 → (a+e-i-m)%2=0)
+    (room : Z ≤ m+i-g) (hi : 4*Z ≤ 4*m+4*i-e+1-y)
+    (ag : a ≤ 4*d+3*y+i) (yy : 0≤y ∧ y≤1) (gg : 0≤g)
+    (th : θ=2*d+y+2*g)
+    (polar : θ-m<(m+1)/2 → θ-m-i-a=2*R)
+    (sharp : 2*d+y+g-a-R-(max 0 (θ-(m+1)/2-a-(e-i))+1)/2 ≤ d+2*g) :
+    0 ≤ 15*k-20*Z+4*a+7*d-2*(a%2)+48*i := by
+  have dg : 0≤d+i := by clear * - ai ag yy ii; omega
+  have solve := evenSlope6437 ai di dg (by linarith only [ag,yy.2,ie,ee]) ii ie ee mm det parity lead room
+  by_cases heavy : θ-m<(m+1)/2
+  · have hs : y+m+i-a ≤ 4*g+2*((max 0 (θ-(m+1)/2-a-(e-i))+1)/2) := by
+      linarith only [sharp,th,polar heavy]
+    by_cases lp : θ-(m+1)/2-a-(e-i) ≤ 0
+    · rw [max_eq_left lp,show ((0:ℤ)+1)/2=0 by decide] at hs
+      have good : 0 ≤ 2*y+2*i+3*d-2*(a%2) := by
+        clear * - ag yy ai ii di ee ie
+        by_cases neg : d<0
+        · have hz : a=0 := by omega
+          rw [hz]
+          omega
+        · by_cases pos : 0<d
+          · omega
+          by_cases zero : a=0
+          · omega
+          have ys : 1≤y+i := by omega
+          omega
+      linarith only [ag,good,hs,room,det]
+    · apply solve
+      rw [max_eq_right (by omega : 0 ≤ θ-(m+1)/2-a-(e-i))] at hs
+      clear * - th hs room
+      omega
+  · apply solve
+    clear * - heavy th hi room yy gg ee
+    omega
 
 theorem rowEven (p : Rows) (bs : 0≤b ∧ b≤i)
     (g0 : 0≤g) (gg : g=G) (yy : y=j)
@@ -16,85 +87,61 @@ theorem rowEven (p : Rows) (bs : 0≤b ∧ b≤i)
     (boost : b=1 → a=0 → m+1≤k+2*i)
     (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤k)
     (even : (k+2*a)%4=0) :
-    0 ≤ 18*k-24*Z+4*a+6*d+o-a%2+57*i := by
-
+    0 ≤ 15*k-20*Z+4*a+7*d-2*(a%2)+48*i := by
   subst G j
-  have hm := p.plane
-  have hu := p.plane_upper
-  have kd := p.determinant
-  have hl := p.companion
-  have ha := p.leading
-  have hh := p.middle
-  have hy : 0≤y ∧ y≤1 := by have := p.source; omega
-  have hi : 0≤i ∧ i≤1 := by have := p.site; omega
-  have ho := p.second_factor
-  have hf := p.factor
-  have hθ := p.wronskian
-
-  have low : 2*m≤2*k+4*i := by clear * - kd; omega
-  have hard (heavy : θ-m < (m+1)/2) :
-      θ-m-i-a=2*R ∧ (y+m+i-a≤4*g ∨ m+i+(m+1)/2-2*d-1≤6*g) := by
-    have pol := p.polar heavy
-    refine ⟨pol, ?_⟩
-    have hq := p.second_wronskian
-    have lead := p.leading_odd
-    clear * - hq lead pol hθ ho
-    by_cases pos : 0 < θ-(m+1)/2-a
-    · right
-      have c : 2*((max 0 (θ-(m+1)/2-a)+1)/2) ≤ θ-(m+1)/2-a+1 := by
-        clear * - pos; omega
-      omega
-    · left
-      have c : (max 0 (θ-(m+1)/2-a)+1)/2 = 0 := by clear * - pos; omega
-      rw [c] at lead
-      omega
-
-  have fac : a+h=4*d+3*y := by clear * - hf ho; omega
-  have fee : a ≤ 4*d+3*y+i := by clear * - fac hh; omega
-  have dd : -2*i ≤ 2*d := by clear * - fee ha hi hy; omega
-  have kk : m-2*i ≤ k := by clear * - kd; omega
-  have pl := p.polar_lower
-  have rl : -m-2*i-2*a ≤ 4*R := by clear * - pl hu hm; omega
-  have split (z : 0 < Z) :
-      4*(Z-i) ≤ a-i+1-y ∨ (Z-i ≤ m ∧ (Z ≤ -R ∨ Z-i ≤ m-g)) ∨
-      4*(Z-i) ≤ 2*m+a-h-2*i+1-y := by
+  have s0 : 0≤i ∧ i≤e ∧ e≤1 := by have hx := p.site; clear * - hx; omega
+  obtain ⟨ii,ie,ee⟩ := s0
+  have ai := p.leading
+  have mm := p.plane
+  have det : m≤k+2*i := by have hk := p.determinant; clear * - hk; omega
+  have yy : 0≤y ∧ y≤1 := by have hx := p.source; clear * - hx; omega
+  have ag : a ≤ 4*d+3*y+i := by linarith only [p.factor,p.second_factor,p.middle]
+  have dg : 0≤d+i := by clear * - ai ag yy ii; omega
+  have di : -1≤d := by linarith only [dg,ie,ee]
+  have rem : a%2≤a := by clear * - ai; omega
+  have th : θ=2*d+y+2*g := by rw [p.wronskian,p.second_factor]
+  by_cases zi : 0 < Z
+  case neg =>
+    have zn : Z ≤ 0 := le_of_not_gt zi
+    linarith only [det,mm,ii,dg,ai,rem,zn]
+  have hz := p.denominator
+  have ht := p.fourth
+  obtain ⟨pr,pq⟩ := p.second_companion zi
+  have za : 4*Z ≤ π₀+1-y := by clear * - pq yy hz ht; omega
+  have shape : π₀ ≤ 2*m+a+3*i ∨ π₀=4*m+4*i-e := by
     have hp := p.quartic
-    have hz := p.denominator
-    have hs := p.site
-    have ft := p.fourth
-    obtain ⟨u,v⟩ := p.second_companion z
-    have z4 : 4*Z ≤ π₀+1-y := by omega
-    have cc : π₀=a+3*i ∨ π₀=4*m+4*i-e ∨ π₀=2*m+a+2*i-h := by omega
-    rcases cc with eq|eq|eq
-    · left; omega
-    · have ht : -m-i ≤ T := by omega
-      right; left; omega
-    · right; right; omega
+    have hh := p.middle
+    clear * - hp hh mm
+    omega
+  rcases shape with cap | cap
+  · have up : 4*Z ≤ 2*m+a+3*i+1-y := by linarith only [cap,za]
+    by_cases large : 2 ≤ k+2*i
+    · have rt : a%2 ≤ 1 := by omega
+      linarith only [rt,up,det,ag,di,ii,yy.1,large]
+    · have zero : k+2*i=0 ∧ m=0 ∧ a%2=i := by
+        clear * - even ii ie ee large det mm
+        omega
+      have ac : 4*Z-3*i ≤ a := by clear * - zero up yy; omega
+      have dc : Z-i ≤ d := by clear * - ag ac yy; omega
+      linarith only [ac,dc,zero.1,zero.2.2,zi,ie,ee]
+  · rw [cap] at za
+    have zm : Z ≤ m+i := by clear * - za yy ii ie; omega
+    have split : Z ≤ -R ∨ Z ≤ -T-g := by clear * - pr hz; omega
+    rcases split with zr | zt
+    · have rel : 4*Z ≤ m+2*i+2*a := by
+        have hl := p.polar_lower
+        have hu := p.plane_upper
+        clear * - zr hl hu mm
+        omega
+      by_cases dc : d<0
+      · have ac : a=0 := by clear * - ag ai dc ie ee yy; omega
+        linarith only [show a%2=0 by simp [ac],ac,rel,dg,ii,mm,det]
+      · have rt : 2*(a%2) ≤ 15*(k+2*i-m)+m+2*i := by
+          clear * - det even mm zi zm ii
+          omega
+        linarith only [rt,show 0≤d from le_of_not_gt dc,rel,zm]
+    · have room : Z ≤ m+i-g := by clear * - ht cap ii ie zt; omega
+      exact evenPolar6437 ai di ii ie ee mm det even p.leading_parity room za ag yy g0 th
+        p.polar (by rw [← p.second_factor, ← p.second_wronskian]; exact p.leading_sharp)
 
-
-  by_cases pos : 0<Z
-  · rcases split pos with aa|⟨hz,hr|hg⟩|cc
-    · clear * - aa hm kk fee ha hy hi even tiny fac ho
-      grind (splits := 15) -ring
-    · clear * - hz hr hm kk fee ha hy hi even rl hu ho
-      grind (splits := 15) -ring
-    · by_cases heavy : θ-m < (m+1)/2
-      · obtain ⟨pp,u|u⟩ := hard heavy
-        · clear * - hg pp u kk hu hθ ho ha g0 hi hy even
-          grind (splits := 15) -ring
-        · clear * - hg pp u kk hu hθ ho ha g0 hi hy even
-          grind (splits := 15) -ring
-      · have ni : i=1 → y=1 → 0<g := by
-          intro i1 y1
-          have e1 : e=1 := by have := p.site; omega
-          have node := (at_node e1).1
-          split at node <;> omega
-        clear * - hg heavy kk hθ ho fee ha hi hy g0 even hm pos ni kd
-        grind (splits := 25) -ring
-    · clear * - cc hm kk fac hh fee ha hy hi even ho
-      have bound : 2*Z ≤ m + 2*d + y - h + i := by omega
-      have low : 0 ≤ 6*k+13*i+y-a%2 := by
-        by_cases h : k+2*i=0 <;> omega
-      omega
-  · clear * - pos hm kk ha dd hi even ho hy; omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

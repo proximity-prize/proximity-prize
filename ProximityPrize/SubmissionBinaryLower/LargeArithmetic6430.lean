@@ -25,13 +25,13 @@ local notation "I" => BinaryIRSProfile.Index
 def depth (k : ℕ) : ℕ :=
   if k = 0 then 1968 else if k = 1 then 1734 else if k = 2 then 1500 else 1765
 
-def sourceWeight (t v : ℕ) : ℕ := 4511619179 + 998 * v - 234 * t
+def sourceWeight (t v : ℕ) : ℕ := 4511323019 + 998 * v - 234 * t
 
 noncomputable def orderCount (k : I → ℕ) (j : ℕ) : ℕ :=
   (Finset.univ.filter fun i => k i = j).card
 
 theorem sourceWeight_cast (t v : ℕ) (ht : t ≤ 629145) :
-    (sourceWeight t v : ℤ) = 4511619179 - 234 * (t : ℤ) + 998 * (v : ℤ) := by
+    (sourceWeight t v : ℤ) = 4511323019 - 234 * (t : ℤ) + 998 * (v : ℤ) := by
   unfold sourceWeight
   rw [Nat.cast_sub (by omega)]
   push_cast
@@ -196,7 +196,7 @@ private def margin (q H : ℕ) (W WF n₀ n₁ v : ℤ) : ℤ :=
 private theorem endpoint_positive (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool)
     (t n₀ n₁ v : ℕ) (gap : 320000 + 0 * v ≤ t + 4 * n₀ + 2 * n₁) :
     0 < margin q ((if upper then 41 else 0) * q)
-      (4511619179 - 234 * (t : ℤ) + 998 * (v : ℤ)) ((t : ℤ) + 5242874) n₀ n₁ v := by
+      (4511323019 - 234 * (t : ℤ) + 998 * (v : ℤ)) ((t : ℤ) + 5242874) n₀ n₁ v := by
   have hg : 320000 + 0 * (v : ℤ) ≤ (t : ℤ) + 4 * (n₀ : ℤ) + 2 * (n₁ : ℤ) := by
     exact_mod_cast gap
   have hn₀ : 0 ≤ (n₀ : ℤ) := by positivity
@@ -262,7 +262,7 @@ private theorem cofactor_linear (W WF q T H : ℕ) (hWF : WF ≤ W) (hT : H ≤ 
 columns than the local tests and the possible multiples of the model. -/
 theorem slot_surplus (q H WF : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 41 * q)
     (lo : 5242874 ≤ WF) (hi : WF < 5872020) (band : 5692875 ≤ WF) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (gap : 305770 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1) :
+    (gap : 305530 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1) :
     let W := sourceWeight (WF - 5242874) (orderCount k 3)
     let T := 3200000 * q
     (∑ i, Fintype.card (Seeds (depth (k i)) 456 q T)) +
@@ -376,10 +376,10 @@ private def margin (q H : ℕ) (W WF n₀ n₁ v : ℤ) : ℤ :=
   sourceDimension q T W - cofactorDimension q T H W WF - 2 * groupedCost q T H n₀ n₁ v
 
 private theorem endpoint_positive (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool)
-    (t n₀ n₁ v : ℕ) (gap : 305770 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
+    (t n₀ n₁ v : ℕ) (gap : 305530 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
     0 < margin q ((if upper then 41 else 0) * q)
-      (4511619179 - 234 * (t : ℤ) + 998 * (v : ℤ)) ((t : ℤ) + 5242874) n₀ n₁ v := by
-  have hg : 305770 + 2 * (v : ℤ) ≤ (t : ℤ) + 4 * (n₀ : ℤ) + 2 * (n₁ : ℤ) := by
+      (4511323019 - 234 * (t : ℤ) + 998 * (v : ℤ)) ((t : ℤ) + 5242874) n₀ n₁ v := by
+  have hg : 305530 + 2 * (v : ℤ) ≤ (t : ℤ) + 4 * (n₀ : ℤ) + 2 * (n₁ : ℤ) := by
     exact_mod_cast gap
   have hn₀ : 0 ≤ (n₀ : ℤ) := by positivity
   have hn₁ : 0 ≤ (n₁ : ℤ) := by positivity
@@ -393,7 +393,7 @@ private theorem endpoint_positive (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool
     linarith only [hg, hn₀, hn₁, hv]
 
 private theorem margin_positive (q H : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 41 * q)
-    (t n₀ n₁ v : ℕ) (ht : t ≤ 629145) (gap : 305770 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
+    (t n₀ n₁ v : ℕ) (ht : t ≤ 629145) (gap : 305530 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
     0 < margin q H (sourceWeight t v) (t + 5242874 : ℕ) n₀ n₁ v := by
   let M := fun H => margin q H (sourceWeight t v) (t + 5242874 : ℕ) n₀ n₁ v
   have p0 : 0 < M 0 := by
@@ -444,7 +444,7 @@ private theorem cofactor_linear (W WF q T H : ℕ) (hWF : WF ≤ W) (hT : H ≤ 
 columns than the local tests and the possible multiples of the model. -/
 theorem slot_surplus (q H WF : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 41 * q)
     (lo : 5242874 ≤ WF) (hi : WF < 5692875) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (gap : 305770 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1) :
+    (gap : 305530 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1) :
     let W := sourceWeight (WF - 5242874) (orderCount k 3)
     let T := 3200000 * q
     (∑ i, Fintype.card (Seeds (depth (k i)) 456 q T)) +

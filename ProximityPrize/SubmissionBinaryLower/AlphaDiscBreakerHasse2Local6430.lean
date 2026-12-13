@@ -1156,7 +1156,7 @@ theorem spatialDegree_hasseR_le (J E P Q : F[X])
     (Jn : J ≠ 0) (Pn : P ≠ 0) (Rn : hasseR J E P Q ≠ 0) :
     spatialDegree (hasseR J E P Q) ≤
       max ((hasseD 1 J E).natDegree : ℤ) ((hasseD 2 J E).natDegree : ℤ) +
-        (P.natDegree : ℤ) + (Q.natDegree : ℤ) := by
+        (P.natDegree : ℤ) + (Q.natDegree : ℤ) - 1 := by
   have hnum_ne : hasseRNum J E P Q ≠ 0 := (hasseR_ne_zero_iff J E P Q Jn Pn).mp Rn
   have hdeg : spatialDegree (hasseR J E P Q) =
       ((hasseRNum J E P Q).natDegree : ℤ) - ((J.natDegree : ℤ) + (P.natDegree : ℤ)) := by
@@ -1166,25 +1166,44 @@ theorem spatialDegree_hasseR_le (J E P Q : F[X])
     push_cast; ring
   rw [hdeg]
   let dD := max (hasseD 1 J E).natDegree (hasseD 2 J E).natDegree
-  have hT_deg : (hasseT P Q).natDegree ≤ P.natDegree + Q.natDegree := by
+  have hpos : 0 < P.natDegree + Q.natDegree := by
+    by_contra! h
+    have hdP : hasseDeriv 2 P = 0 := hasseDeriv_eq_zero_of_lt_natDegree _ _ (by omega)
+    have hdQ : hasseDeriv 2 Q = 0 := hasseDeriv_eq_zero_of_lt_natDegree _ _ (by omega)
+    have hd : (P * Q).derivative = 0 := by
+      have hz : (P * Q).natDegree = 0 := Nat.eq_zero_of_le_zero (natDegree_mul_le.trans h)
+      rw [eq_C_of_natDegree_eq_zero hz, derivative_C]
+    apply hnum_ne
+    simp only [hasseRNum, hasseW, hasseT, hdP, hdQ, hd, zero_mul, mul_zero, zero_add]
+  have hT_deg : (hasseT P Q).natDegree ≤ P.natDegree + Q.natDegree - 1 := by
     unfold hasseT
     refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
-    · exact natDegree_mul_le.trans (Nat.add_le_add_right (natDegree_hasseDeriv_le 2 P) _)
-    · exact natDegree_mul_le.trans (Nat.add_le_add_left (natDegree_hasseDeriv_le 2 Q) _)
-  have hW_deg : (hasseW P Q).natDegree ≤ P.natDegree + Q.natDegree := by
+    · by_cases hp : P.natDegree < 2
+      · rw [hasseDeriv_eq_zero_of_lt_natDegree _ _ hp, zero_mul, natDegree_zero]
+        exact Nat.zero_le _
+      refine natDegree_mul_le.trans ?_
+      have h := natDegree_hasseDeriv_le_sub 2 P
+      omega
+    · by_cases hq : Q.natDegree < 2
+      · rw [hasseDeriv_eq_zero_of_lt_natDegree _ _ hq, mul_zero, natDegree_zero]
+        exact Nat.zero_le _
+      refine natDegree_mul_le.trans ?_
+      have h := natDegree_hasseDeriv_le_sub 2 Q
+      omega
+  have hW_deg : (hasseW P Q).natDegree ≤ P.natDegree + Q.natDegree - 1 := by
     unfold hasseW
-    exact (natDegree_derivative_le _).trans ((Nat.sub_le _ 1).trans natDegree_mul_le)
+    exact (natDegree_derivative_le _).trans (Nat.sub_le_sub_right natDegree_mul_le 1)
   have hJP_deg : (J * P).natDegree ≤ J.natDegree + P.natDegree := natDegree_mul_le
   have hJP'_deg : (J.derivative * P + J * P.derivative).natDegree ≤ J.natDegree + P.natDegree := by
     rw [← derivative_mul]
     exact (natDegree_derivative_le _).trans ((Nat.sub_le _ 1).trans natDegree_mul_le)
-  have hnum_deg : (hasseRNum J E P Q).natDegree ≤ dD + (P.natDegree + Q.natDegree) + (J.natDegree + P.natDegree) := by
+  have hnum_deg : (hasseRNum J E P Q).natDegree ≤ dD + (P.natDegree + Q.natDegree - 1) + (J.natDegree + P.natDegree) := by
     unfold hasseRNum
     refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
     · refine natDegree_mul_le.trans ?_
       have h1 : (hasseD 1 J E).natDegree ≤ dD := le_max_left _ _
       have h2 : (hasseT P Q * J * P + hasseW P Q * (J.derivative * P + J * P.derivative)).natDegree ≤
-          (P.natDegree + Q.natDegree) + (J.natDegree + P.natDegree) := by
+          (P.natDegree + Q.natDegree - 1) + (J.natDegree + P.natDegree) := by
         refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
         · rw [mul_assoc]
           exact natDegree_mul_le.trans (Nat.add_le_add hT_deg hJP_deg)
@@ -1196,12 +1215,10 @@ theorem spatialDegree_hasseR_le (J E P Q : F[X])
         rw [mul_assoc (hasseD 2 J E * hasseW P Q)]
         exact natDegree_mul_le.trans (Nat.add_le_add_right natDegree_mul_le _)
       omega
-  have hcast : ((hasseRNum J E P Q).natDegree : ℤ) ≤
-      (dD : ℤ) + ((P.natDegree : ℤ) + (Q.natDegree : ℤ)) + ((J.natDegree : ℤ) + (P.natDegree : ℤ)) := by
-    exact_mod_cast hnum_deg
   have hdD_cast : (dD : ℤ) = max ((hasseD 1 J E).natDegree : ℤ) ((hasseD 2 J E).natDegree : ℤ) := by
     dsimp only [dD]; push_cast; rfl
-  linarith only [hcast, hdD_cast]
+  rw [← hdD_cast]
+  omega
 
 omit [CharP F 2] in
 theorem hasseR_sum_h_le [IsAlgClosed F] (J E P Q : F[X])
@@ -1211,7 +1228,7 @@ theorem hasseR_sum_h_le [IsAlgClosed F] (J E P Q : F[X])
     (hP_sub : P.roots.toFinset ⊆ S) (hQ_sub : Q.roots.toFinset ⊆ S) :
     (∑ x ∈ S, (ord x (hasseR J E P Q) -
         |(P.rootMultiplicity x : ℤ) - (Q.rootMultiplicity x : ℤ)|)) ≤
-      max ((hasseD 1 J E).natDegree : ℤ) ((hasseD 2 J E).natDegree : ℤ) := by
+      max ((hasseD 1 J E).natDegree : ℤ) ((hasseD 2 J E).natDegree : ℤ) - 1 := by
   rw [Finset.sum_sub_distrib, terminal_sum_degree _ S hR_sub]
   have hsum_abs :
       (∑ x ∈ S, |(P.rootMultiplicity x : ℤ) - (Q.rootMultiplicity x : ℤ)|) =
@@ -1417,7 +1434,7 @@ theorem hasseD_map (i : ℕ) (J e : K[X]) :
 
 /-- Global divisor sum for `hasseR` over `AlgebraicClosure K`:
 When `hasseR (J.map jK) (e.map jK) P Q ≠ 0`, `4 * H * ∑ h ≤ 8 * Z + Y`. -/
-theorem native_hasseR_global_divisor_cap (A : NativeAlphaData s p q R T)
+theorem native_hasseR_global_divisor_cap6437 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (j : ℕ) (J e : K[X]) (Jn : J ≠ 0)
     (gd : A.secondG B = J ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j))
@@ -1429,7 +1446,7 @@ theorem native_hasseR_global_divisor_cap (A : NativeAlphaData s p q R T)
     4 * ((2 ^ j : ℕ) : ℤ) *
       (∑ x ∈ sites, (ord x (hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom) -
         |ord x root|)) ≤
-      8 * (B.den.natDegree : ℤ) + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) := by
+      8 * (B.den.natDegree : ℤ) + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) - 4 * ((2 ^ j : ℕ) : ℤ) := by
   let JL := J.map jK
   let eL := e.map jK
   let P := (ratModel root).num
@@ -1461,7 +1478,24 @@ theorem native_hasseR_global_divisor_cap (A : NativeAlphaData s p q R T)
     rcases le_total ((hasseD 1 J e).natDegree : ℤ) ((hasseD 2 J e).natDegree : ℤ) with h | h
     · rw [max_eq_right h, mul_assoc]; exact_mod_cast hcap2
     · rw [max_eq_left h, mul_assoc]; exact_mod_cast hcap1
-  exact hmul.trans hmax
+  rw [mul_sub, mul_one] at hmul
+  exact hmul.trans (sub_le_sub hmax le_rfl)
+
+theorem native_hasseR_global_divisor_cap (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (j : ℕ) (J e : K[X]) (Jn : J ≠ 0)
+    (gd : A.secondG B = J ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j))
+    (root : EL) (rn : root ≠ 0)
+    (hRn : hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom ≠ 0)
+    (sites : Finset L)
+    (hR_sub : terminalSupport (hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom) ⊆ sites)
+    (hroot_sub : terminalSupport root ⊆ sites) :
+    4 * ((2 ^ j : ℕ) : ℤ) *
+      (∑ x ∈ sites, (ord x (hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom) -
+        |ord x root|)) ≤
+      8 * (B.den.natDegree : ℤ) + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) := by
+  have h := native_hasseR_global_divisor_cap6437 A B j J e Jn gd ed root rn hRn sites hR_sub hroot_sub
+  exact h.trans (sub_le_self _ (by positivity))
 
 end NativeSpecializations
 

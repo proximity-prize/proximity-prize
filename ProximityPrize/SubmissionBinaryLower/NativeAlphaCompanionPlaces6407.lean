@@ -28,6 +28,29 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
 
+private theorem adjustedPole (x : L) {a V : G} (an : a≠0)
+    {m e i : ℤ} (pos : 0<m → V≠0 ∧ ord x V=e-i-m)
+    (t z : ℤ) (lo : 0≤t) (idx : t+2*z=ord x a+(e-i))
+    (reg : rationalDerivative (a*V)=0 ∨ 2*z≤ord x (rationalDerivative (a*V))) :
+    t-m < 0 → (t-m)%2=0 := by
+  intro neg
+  obtain ⟨n,eq⟩ := pos (by clear * - lo neg; omega)
+  have val : ord x (a*V) = t-m+2*z := by
+    rw [ord_mul x an n,eq]
+    clear * - idx
+    omega
+  by_contra ne
+  have odd : ord x (a*V)%2 = 1 := by clear * - ne val; omega
+  obtain ⟨dn,ordD⟩ := rational_derivative_odd_order x (mul_ne_zero an n) odd
+  have ge := reg.resolve_left dn
+  clear * - ge val neg ordD
+  omega
+
+private theorem shift_half (m e i : ℤ) : (m+2*(e-i)+1)/2 = (m+1)/2+(e-i) := by omega
+
+private theorem shift_pay (t a m e i : ℤ) :
+    t-(m+2*(e-i)+1)/2-a=t-(m+1)/2-a-(e-i) := by omega
+
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 
@@ -235,6 +258,12 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     rw [mul_div_assoc b P Q₀]
     simpa only [b,V,P,Q₀,γ,M,R₀,g,map_add,map_mul,map_div₀] using e
   have pay := alpha_leading_payer_order x aN Q₀n gn γN fN Rne Qn γ0 ad e i m sh pO' aD
+  have po₁ : P=0 ∨ (m+2*(e-i)+1)/2+(0-0) ≤ ord x P := by
+    rw [shift_half, sub_self, add_zero]
+    exact pO'
+  have sharp := alpha_leading_payer_order x aN Q₀n gn γN fN Rne Qn γ0 ad
+    0 0 (m+2*(e-i)) le_rfl po₁ aD
+  rw [shift_pay] at sharp
   have payB (Pn : A.P≠0) :=
     alpha_middle_payer_order x bN Q₀n MN gn γN Rne ((_root_.map_ne_zero ext).mpr Pn) γ0 bd e i m me
       pO' bD
@@ -242,9 +271,13 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     rw [me] at abO
     unfold α h
     linarith only [abO]
+  have leadPair := adjustedPole (V:=V) x aN positive (α+e-i) 0
+    (by clear * - a0 sh; omega) (by unfold α; ring) (by simpa only [mul_zero] using aD)
+  have middlePair := adjustedPole (V:=V) x bN positive (h+i) (e-i)
+    (by have lo : -i ≤ h := bh; clear * - lo; omega) (by unfold h; ring) bD
   change 2*((m+1)/2)-2*i+4*alphaThreeCredit D x ≤ ord x (ext (nativeDeterminantValue p q r)) at kC
   refine ⟨e,m,piBound,⟨site,a0,bh,factor,qOrd,m0,mθ,?_,uC,bo _ yp,bo _ y1p,z0 _,f₂Ord,q₁Ord,
-    polar.2,polar.1,pay,rfl,To,cb⟩,payB,?_,?_⟩
+    polar.2,polar.1,pay,rfl,To,cb,sharp,leadPair,middlePair⟩,payB,?_,?_⟩
   · linarith only [kC]
   · intro en
     have order : ord x M=1 := me.trans en

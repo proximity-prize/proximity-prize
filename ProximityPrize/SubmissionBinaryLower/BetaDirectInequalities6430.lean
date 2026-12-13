@@ -995,35 +995,55 @@ theorem beta_direct_4_dvd_H {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X
   have h := beta_direct_4_dvd_H_sharp data G p0 m21 cap prim F h4
   omega
 
-private theorem four_local {k : ℕ} {a ρ τ : ℤ} (hk : k ≤ 3)
+private theorem four_local {k : ℕ} {a ρ τ y : ℤ} (hk : k ≤ 3)
     (ha : 0 ≤ a) (ht : 0 ≤ τ) (hd : 4 ∣ τ)
     (hL : 0 ≤ betaNodeL k a ρ τ)
     (h0 : k = 0 → 1 ≤ betaNodeL k a ρ τ)
     (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
-    (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ) :
-    17 * (a % 2) ≤ 4 * betaD a ρ τ + 2 * τ + a + 5 * betaNodeIndicator k := by
+    (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
+    (hy : 0 ≤ y)
+    (hy1 : k = 1 → 0 < τ → 1 ≤ y)
+    (hy2 : 0 < τ → betaD a ρ τ = 0 → a % 2 = 1 → 1 ≤ y ∨ 19 ≤ a) :
+    400 * (a % 2) ≤ 163 * betaD a ρ τ + 24 * τ + 16 * a + 160 * y + 180 * betaNodeIndicator k := by
   unfold betaNodeL betaD at *
-  by_cases hτ : τ = 0
-  · by_cases hh : a % 2 = 1
-    · have hpos := ho hτ hh
-      interval_cases k <;> norm_num [betaNodeIndicator] at hL h0 h3 hpos ⊢
-      · omega
-      · have hge : 4 ≤ 8 * a + 20 * ρ - 8 * τ + 8 := by omega
+  have odd : a % 2 = 0 ∨ a % 2 = 1 := by omega
+  interval_cases k
+  · specialize h0 rfl
+    norm_num [betaNodeIndicator] at h0 ⊢
+    rcases odd with ho | ho <;> omega
+  · specialize hy1 rfl
+    norm_num [betaNodeIndicator] at hL ho ⊢
+    have low : -8 ≤ 8 * a + 20 * ρ - 8 * τ := by omega
+    rcases odd with even | odd
+    · omega
+    by_cases hτ : τ = 0
+    · specialize ho hτ odd
+      have : -4 ≤ 8 * a + 20 * ρ - 8 * τ := by omega
+      omega
+    · specialize hy1 (by omega)
+      omega
+  · norm_num [betaNodeIndicator] at hL ho ⊢
+    rcases odd with even | odd
+    · omega
+    by_cases eq : 8 * a + 20 * ρ - 8 * τ = 0
+    · have pos : 0 < τ := by
+        by_contra hn
+        specialize ho (by omega) odd
         omega
-      · have hge : 4 ≤ 8 * a + 20 * ρ - 8 * τ := by omega
-        omega
-      · by_cases he : a = 1 <;> omega
-    · interval_cases k <;> norm_num [betaNodeIndicator] at hL h0 h3 ho ⊢ <;> omega
-  by_cases hτ4 : τ = 4
-  · subst τ
-    interval_cases k <;> norm_num [betaNodeIndicator] at hL h0 h3 ho ⊢
-    · omega
-    · omega
-    · by_cases hh : 9 ≤ a
+      rcases hy2 pos eq odd with h | h
+      · by_cases h4 : τ = 4
+        · have : 9 ≤ a := by omega
+          omega
+        by_cases h8 : τ = 8
+        · have : 3 ≤ a := by omega
+          omega
+        · omega
       · omega
-      interval_cases a <;> omega
-    · omega
-  interval_cases k <;> norm_num [betaNodeIndicator] at hL h0 h3 ho ⊢ <;> omega
+    · have : 4 ≤ 8 * a + 20 * ρ - 8 * τ := by omega
+      omega
+  · specialize h3 rfl
+    norm_num [betaNodeIndicator] at h3 ⊢
+    omega
 
 theorem beta_four_order_mass {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (data : NativeFlatBetaData S p q r) (G : PlaceInputs D p q r)
@@ -1032,8 +1052,8 @@ theorem beta_four_order_mass {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
     (prim : ∀ i, D.k i = 3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
     (F : NativeRootLevel data) (h4 : 4 ∣ F.order) :
-    30 * 262144 + 17 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
-      33 * betaWeight D + 65 * (D.n0 : ℤ) + 40 * (D.n1 : ℤ) - 50 * (D.n3 : ℤ) := by
+    1280 * 262144 + 400 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
+      1320 * betaWeight D + 2340 * (D.n0 : ℤ) + 1440 * (D.n1 : ℤ) - 1800 * (D.n3 : ℤ) := by
   let s := betaPlaceSet data
   let nodes : Finset L := (Finset.univ : Finset I).map nativeDomainEmbedding
   let ext : Finset L := s \ nodes
@@ -1044,11 +1064,11 @@ theorem beta_four_order_mass {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
   have hs_union : nodes ∪ ext = s := Finset.union_sdiff_of_subset hnodes_sub
   have hdisj : Disjoint nodes ext := Finset.disjoint_sdiff
   have hnode_pt (i : I) :
-      17 * (leadingOrder D (nativeDomainEmbedding i) % 2) ≤
-        4 * betaD (leadingOrder D (nativeDomainEmbedding i))
+      400 * (leadingOrder D (nativeDomainEmbedding i) % 2) ≤
+        163 * betaD (leadingOrder D (nativeDomainEmbedding i))
           (ROrder data (nativeDomainEmbedding i)) (tauOrder data (nativeDomainEmbedding i)) +
-        2 * tauOrder data (nativeDomainEmbedding i) + leadingOrder D (nativeDomainEmbedding i) +
-        5 * betaNodeIndicator (D.k i) := by
+        24 * tauOrder data (nativeDomainEmbedding i) + 16 * leadingOrder D (nativeDomainEmbedding i) +
+        160 * sourceOrder data (nativeDomainEmbedding i) + 180 * betaNodeIndicator (D.k i) := by
     obtain ⟨liftY, _, _, _, row, hH3, hpole3⟩ :=
       native_beta_node_orders_k3 data i ((cap i).trans (by decide))
         G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
@@ -1060,11 +1080,14 @@ theorem beta_four_order_mass {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
     have h4Z : (4 : ℤ) ∣ (F.order : ℤ) := by exact_mod_cast h4
     have hd := h4Z.trans (F.order_divides (nativeDomainEmbedding i))
     rw [node_tau_mapped] at hd
-    rw [node_leading_mapped, node_rOrder_mapped, node_tau_mapped]
-    exact four_local (cap i) row.leading_nonnegative row.numerator_order hd hL h0 h3 ho
+    rw [node_leading_mapped, node_rOrder_mapped, node_tau_mapped, node_source_mapped]
+    refine four_local (cap i) row.leading_nonnegative row.numerator_order hd hL h0 h3 ho ?_ ?_ ?_
+    · rw [row.source_order]; split <;> omega
+    · intro _ ht; unfold nodeTau at ht; rw [row.source_order, if_pos ht]
+    · intro ht _ _; left; unfold nodeTau at ht; rw [row.source_order, if_pos ht]
   have hext_pt (x : L) (hx : x ∈ ext) :
-      17 * (leadingOrder D x % 2) ≤ 4 * betaD (leadingOrder D x) (ROrder data x)
-        (tauOrder data x) + 2 * tauOrder data x + leadingOrder D x := by
+      400 * (leadingOrder D x % 2) ≤ 163 * betaD (leadingOrder D x) (ROrder data x)
+        (tauOrder data x) + 24 * tauOrder data x + 16 * leadingOrder D x + 160 * sourceOrder data x := by
     have hout : Outside x := by
       intro i hi
       exact (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i, Finset.mem_univ _, hi⟩)
@@ -1078,19 +1101,20 @@ theorem beta_four_order_mass {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
       have ht0 : (data.d.map jK).rootMultiplicity x = 0 := by
         unfold tauOrder at ht; exact_mod_cast ht
       exact hpole ht0 hr
-    obtain ⟨hD, ho, _⟩ := local_exterior_lower row hpole'
+    obtain ⟨hD, ho, hstrong⟩ := local_exterior_lower row hpole'
     have hl := four_local (k := 2) (a := leadingOrder D x) (ρ := ROrder data x)
       (τ := tauOrder data x) (by decide) row.leading_nonnegative row.numerator_nonnegative hdvd
       (by simp [betaNodeL, betaNodeIndicator]; exact hD) (by simp) (by simp)
       (by simp [betaNodeL, betaNodeIndicator]; exact ho)
-    simpa [betaNodeIndicator] using hl
+      row.source_order.1 (by simp) (fun hp hz odd => Or.inr ((hstrong hp hz odd).2.2 hdvd))
+    simpa [betaNodeIndicator, sourceOrder] using hl
   have hsum_nodes := Finset.sum_le_sum (s := (Finset.univ : Finset I)) (fun i _ => hnode_pt i)
   have hsum_ext := Finset.sum_le_sum (s := ext) hext_pt
   have hsum_all :
-      (∑ x ∈ s, 17 * (leadingOrder D x % 2)) ≤
-        (∑ x ∈ s, (4 * betaD (leadingOrder D x) (ROrder data x) (tauOrder data x) +
-          2 * tauOrder data x + leadingOrder D x)) +
-        5 * (∑ i : I, betaNodeIndicator (D.k i)) := by
+      (∑ x ∈ s, 400 * (leadingOrder D x % 2)) ≤
+        (∑ x ∈ s, (163 * betaD (leadingOrder D x) (ROrder data x) (tauOrder data x) +
+          24 * tauOrder data x + 16 * leadingOrder D x + 160 * sourceOrder data x)) +
+        180 * (∑ i : I, betaNodeIndicator (D.k i)) := by
     rw [← hs_union, Finset.sum_union hdisj, Finset.sum_union hdisj,
       Finset.sum_map, Finset.sum_map]
     simp only [betaNodeL, mul_add, Finset.sum_add_distrib, ← Finset.mul_sum] at hsum_nodes hsum_ext ⊢
@@ -1103,7 +1127,7 @@ theorem beta_four_order_mass {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
   rw [hsa, hsr, hsτ, hso, hind] at hsum_all
   have hy := data.degree_source
   have he : 8 * (data.e.natDegree : ℤ) ≤ (data.source.natDegree : ℤ) := by omega
-  linarith only [hsum_all, hU, hα, he]
+  linarith only [hsum_all, hsy, hU, hα, he]
 
 def weightedBeta (j a ρ τ yₙ : ℤ) : ℤ :=
   if j = 1 then 490 * a - 498 * τ + 1203 * ρ + 57 * yₙ +
@@ -1240,8 +1264,8 @@ theorem beta_direct_dichotomy {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld
       640 * betaWeight D + 1079 * (D.n0 : ℤ) + 664 * (D.n1 : ℤ) - 830 * (D.n3 : ℤ)) ∨
       ((144 * 262144 + 19 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
       145 * betaWeight D + 288 + 234 * (D.n0 : ℤ) + 144 * (D.n1 : ℤ) - 180 * (D.n3 : ℤ)) ∧
-       (30 * 262144 + 17 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
-      33 * betaWeight D + 65 * (D.n0 : ℤ) + 40 * (D.n1 : ℤ) - 50 * (D.n3 : ℤ)))) := by
+       (1280 * 262144 + 400 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
+      1320 * betaWeight D + 2340 * (D.n0 : ℤ) + 1440 * (D.n1 : ℤ) - 1800 * (D.n3 : ℤ)))) := by
   obtain ⟨F⟩ := native_root_level_exists data
   by_cases hj : F.j ≤ 1
   · have hH2 : F.order ≤ 2 := by

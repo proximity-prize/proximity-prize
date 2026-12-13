@@ -25,7 +25,7 @@ local notation "I" => BinaryIRSProfile.Index
 /-- Large-gap payment for retained native labels at agreement 1,480,023. -/
 theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
-    (height : mixed q f.F < 41 * q) (charge : B6407LabelAlphabet.charge f < 139488)
+    (height : mixed q f.F ≤ 41 * q) (charge : B6407LabelAlphabet.charge f < 143208)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
     (bad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z))
@@ -48,12 +48,12 @@ theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     have forced (z : K) (hz : z ∈ S) (i : I) (h : f.k i = 3) : i ∈ Az z := by
       rw [← (d z hz).fitSet]
       exact (d z hz).forcedFits i ((d z hz).orders ▸ h)
-    have hv : orderCount f.k 3 ≤ 46495 := by
-      change (B6407LabelAlphabet.exceptions f).card + 3 * orderCount f.k 3 < 139488 at charge
+    have hv : orderCount f.k 3 ≤ 47735 := by
+      change (B6407LabelAlphabet.exceptions f).card + 3 * orderCount f.k 3 < 143208 at charge
       omega
     have cap := model_order_cap f
     have profile := profile_room f.WF lo f.k cap (Az z₀) (many z₀ hz₀) (forced z₀ hz₀) (gap z₀ hz₀)
-    obtain ⟨Q, cert⟩ := capture hq f lo hi height.le profile
+    obtain ⟨Q, cert⟩ := capture hq f lo hi height profile
     have van (z : K) (hz : z ∈ S) : triEval Q z (P z) = 0 :=
       cert.roots z (P z) (Az z) (deg z hz) (onF z hz)
         (fun i => by rw [eval_linePow]; exact agree z hz i) (many z hz) (forced z hz) (gap z hz)
@@ -63,7 +63,7 @@ theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
           2 * (1851 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 1550412990 :=
       deficit f.WF _ lo hi f.k (Az z) _ cert.spatial (fit_order f.k cap (Az z) (forced z hz) _ cert.order)
     have ticket : SliceTicket u₀ u₁ q S P Az (200000000000000000 * q) :=
-      .lineOrder Q 1851 6014 (3218696 * q) 6610292179 1550412990 priceWitness
+      .lineOrder Q 1851 6014 (3218696 * q) 6611236533 1550412990 priceWitness
         (allowance_receipt q hq) cert.nonzero cert.degree cert.seed
         (weight_cap f.WF _ _ hi hv cert.spatial) van defBound
     exact ticket.card_le hq deg many agree bad

@@ -73,11 +73,11 @@ theorem cofactor_moments : affineMoments 1048575 2367 18643 21011 = ![44139670, 
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 662, 8684649603, 220, 194, 431254, 8334631179, 8684763485 * q, 0, 0⟩
+  ⟨true, 666, 8685640984, 220, 193, 431175, 8336587439, 8685754879 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 6388 28119 29853657240 142358974 q (599397088 * q)
-      (4996317346183380063 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 6388 28119 29857091720 142366414 q (599297088 * q)
+      (4996656340462961460 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem local_6388_2368 : rankKerD 6388 2368 = 80960816738 ∧ localMoment 6388 2368 = 412928342971060 :=

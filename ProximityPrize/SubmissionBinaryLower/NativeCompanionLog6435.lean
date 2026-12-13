@@ -193,7 +193,7 @@ theorem logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
     (par : l%2=j) (low : l+o+2*min R T≤0) (flat : (R+T)%2=0)
     (simple : -((θ+T-a)%2) ≤ V)
     (ord : min (k/2-a-(k/2-a)%2) (θ+R-a-g-(θ+R-a-g)%2) - (θ+T-a) ≤ V) :
-    0 ≤ 14*k-6*l-8*Z+3*a+4*d-2*o-a%2+50*i-4*b+2*V := by
+    0 ≤ 18*k-8*l-10*Z+4*a+6*d-3*o-a%2+65*i-6*b+3*V := by
   have first := initial_logarithm p g0 gp ke te bs boost par low flat simple ord
   suffices 0 ≤ 6*k-2*l-4*Z+a-a%2+20*i by linarith only [this,first]
   have ha := p.leading

@@ -318,11 +318,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def loss (p : Plan) : ℕ :=
-  varsKerDExact wY p.W 8*(p.W/(wY-1)) + N*rankKerD (40+(p.knee-1)*p.d) 8*(277+8+2*(40+(p.knee-1)*p.d))
+  varsKerDExact wY p.W 8*(p.W/(wY-1)) + N*rankKerD (40+(p.knee-1)*p.d) 8*(281+8+2*(40+(p.knee-1)*p.d))
 
 def degree (p : Plan) : ℕ := (2*p.W+8*(p.WFhi-2*(wY-1)))/wY
 
-def height (p : Plan) : ℕ := 2*p.T+8*277
+def height (p : Plan) : ℕ := 2*p.T+8*281
 
 structure Valid (p : Plan) : Prop where
   span : p.lo<p.hi
@@ -333,8 +333,8 @@ structure Valid (p : Plan) : Prop where
   positive : 0<p.delta
   upper : p.hi*wY≤p.WFhi
   space : p.WFhi≤p.W
-  globalCap : p.W/(wY-1)+277≤p.T
-  localCap : 8+2*(40+(p.knee-1)*p.d)+277≤p.T
+  globalCap : p.W/(wY-1)+281≤p.T
+  localCap : 8+2*(40+(p.knee-1)*p.d)+281≤p.T
   cost : (loss p:ℚ)≤p.delta*N*1600*p.T
   load : p.W+p.d*(p.WFhi-(wY-1))<(2*40+(2*p.knee-3)*p.d)*A
   points : checkPoints p=true
@@ -357,17 +357,17 @@ private theorem local_cost (m s : ℕ) : localMoment m s≤rankKerD m s*(s+2*m) 
 private theorem rank_aux (μ k : ℕ) : rankKerD (μ-k) 6≤rankKerD μ 8 :=
   (rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide))
 
-private theorem fee (d knee k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤277) :
+private theorem fee (d knee k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤281) :
     localSize (mult 40 d knee k) 8 1 T-localSize (mult 40 d knee k-k) 6 1 (T-H) ≤
-      (rankFee d knee k:ℤ)*(T+1)+(rankKerD (40+(knee-1)*d) 8:ℤ)*((277+8+2*(40+(knee-1)*d):ℕ):ℤ) := by
+      (rankFee d knee k:ℤ)*(T+1)+(rankKerD (40+(knee-1)*d) 8:ℤ)*((281+8+2*(40+(knee-1)*d):ℕ):ℤ) := by
   let μ := mult 40 d knee k
   let a := rankKerD (μ-k) 6
   have μmax : μ≤40+(knee-1)*d := mult_le 40 d knee k hd
   have A : a≤rankKerD (40+(knee-1)*d) 8 :=
     (rank_aux μ k).trans (rankKerD_mono_left _ μmax)
   have L := local_cost (μ-k) 6
-  have LL : localMoment (μ-k) 6+a*H≤rankKerD (40+(knee-1)*d) 8*(277+8+2*(40+(knee-1)*d)) := by
-    have h₁ : 6+2*(μ-k)+H≤277+8+2*(40+(knee-1)*d) := by omega
+  have LL : localMoment (μ-k) 6+a*H≤rankKerD (40+(knee-1)*d) 8*(281+8+2*(40+(knee-1)*d)) := by
+    have h₁ : 6+2*(μ-k)+H≤281+8+2*(40+(knee-1)*d) := by omega
     have h₂ := Nat.mul_le_mul A h₁
     rw [Nat.mul_add] at h₂
     exact (Nat.add_le_add_right L _).trans h₂
@@ -375,7 +375,7 @@ private theorem fee (d knee k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤27
     rw [rankFee_eq]
     exact Nat.cast_sub (rank_aux μ k)
   have LC : (localMoment (μ-k) 6:ℤ)+a*H≤
-      (rankKerD (40+(knee-1)*d) 8:ℤ)*((277+8+2*(40+(knee-1)*d):ℕ):ℤ) := by exact_mod_cast LL
+      (rankKerD (40+(knee-1)*d) 8:ℤ)*((281+8+2*(40+(knee-1)*d):ℕ):ℤ) := by exact_mod_cast LL
   have nn : (0:ℤ)≤localMoment μ 8 := Int.natCast_nonneg _
   change localSize μ 8 1 T-localSize (μ-k) 6 1 (T-H)≤_
   unfold localSize
@@ -385,7 +385,7 @@ private theorem fee (d knee k T H : ℕ) (hd : d≤40) (ht : H≤T) (hh : H≤27
   nlinarith only [LC,nn]
 
 theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : Valid p)
-    (WF H : ℕ) (ht : H≤p.T) (hh : H≤277) (k : E → ℕ)
+    (WF H : ℕ) (ht : H≤p.T) (hh : H≤281) (k : E → ℕ)
     (surplus : p.delta+(∑ i,(rankFee p.d p.knee (k i):ℚ))/((N:ℚ)*1600) <
       ((varsKerDExact wY p.W 8:ℚ)-varsKerDExact wY (p.W-WF) 6)/((N:ℚ)*1600)) :
     (∑ i,(localSize (mult 40 p.d p.knee (k i)) 8 1 p.T -
@@ -402,7 +402,7 @@ theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : V
   simp only [Finset.sum_add_distrib,←Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at lc
   have localQ : (∑ i,((localSize (mult 40 p.d p.knee (k i)) 8 1 p.T -
       localSize (mult 40 p.d p.knee (k i)-k i) 6 1 (p.T-H)):ℤ):ℚ) ≤
-      (∑ i,(rankFee p.d p.knee (k i):ℚ))*(p.T+1)+(N:ℚ)*(rankKerD (40+(p.knee-1)*p.d) 8:ℚ)*((277+8+2*(40+(p.knee-1)*p.d):ℕ):ℚ) := by
+      (∑ i,(rankFee p.d p.knee (k i):ℚ))*(p.T+1)+(N:ℚ)*(rankKerD (40+(p.knee-1)*p.d) 8:ℚ)*((281+8+2*(40+(p.knee-1)*p.d):ℕ):ℚ) := by
     have hq := (Int.cast_le (R:=ℚ)).mpr lc
     push_cast at hq ⊢
     nlinarith only [hq]
@@ -427,7 +427,7 @@ theorem graded {E : Type*} [Fintype E] (n : Fintype.card E=N) (p : Plan) (ok : V
   push_cast at localQ ⊢
   nlinarith only [strict,slack,lossOK,localQ,gc,cof,cm]
 
-theorem from_plan {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤277)
+theorem from_plan {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤281)
     (p : Plan) (ok : Valid p) (r : I → ℕ) (S : Finset I) (g : ℚ)
     (lo : p.lo≤(f.WF:ℚ)/wY) (hi : (f.WF:ℚ)/wY≤p.hi) (gl : (p.dg:ℚ)≤g) (gu : g≤top p.d2 p.dg p.d1 ((f.WF:ℚ)/wY))
     (geom : Profile p.d2 p.dg p.d1 p.ds p.mode f.k r S ((f.WF:ℚ)/wY) g) :
@@ -478,7 +478,7 @@ theorem join {d2 dg d1 ds mode : ℕ} {l p u : ℚ}
   · exact right c mid high
 
 theorem labels_of_cover {d2 dg d1 ds mode : ℕ} {l u : ℚ} (cover : Covers d2 dg d1 ds mode l u)
-    {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤277)
+    {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F≤281)
     (r : I → ℕ) (fits : Finset I) (g : ℚ)
     (lo : l≤(f.WF:ℚ)/wY) (hi : (f.WF:ℚ)/wY≤u)
     (gl : (dg:ℚ)≤g) (gu : g≤top d2 dg d1 ((f.WF:ℚ)/wY))
@@ -500,154 +500,154 @@ theorem labels_of_cover {d2 dg d1 ds mode : ℕ} {l u : ℚ} (cover : Covers d2 
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 24000
 
-def plan0_0 : Plan := ⟨8388598/1048575, 22998741/2796200, 2, 5, 6, 6, 7, 8, 0, 123970253, 8624528, 171802648, 10000000000, 45098571428800, (4534650541639/144118506743398400), ⟨908482143, 153125000, 295982143, 0, 1790752619, 1790752619, 0, 17857143⟩⟩
+def plan0_0 : Plan := ⟨8388598/1048575, 22998741/2796200, 2, 5, 6, 6, 7, 8, 0, 123962733, 8624528, 171770776, 10000000000, 45098571428800, (914604076987/28818354114396160), ⟨908482143, 153125000, 295982143, 0, 1790752619, 1790752619, 0, 17857143⟩⟩
 theorem plan0_0_valid : Valid plan0_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan0_0_cover : Covers 6 6 7 8 0 (8388598/1048575) (22998741/2796200) :=
   cover_leaf plan0_0 plan0_0_valid (by unfold Priced; decide +kernel)
 
-def plan0_1 : Plan := ⟨22998741/2796200, 35441831/4194300, 2, 11, 6, 6, 7, 8, 0, 159018945, 8860458, 138754118, 10000000000, 70830000025600, (16036664040481/232790780857548800), ⟨250000000, 0, 250000000, 0, 266051136, 266051136, 0, 31250000⟩⟩
+def plan0_1 : Plan := ⟨22998741/2796200, 35441831/4194300, 2, 11, 6, 6, 7, 8, 0, 159009505, 8860458, 138728373, 10000000000, 70830000025600, (16157992449217/232747587914956800), ⟨250000000, 0, 250000000, 0, 266051136, 266051136, 0, 31250000⟩⟩
 theorem plan0_1_valid : Valid plan0_1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan0_1_cover : Covers 6 6 7 8 0 (22998741/2796200) (35441831/4194300) :=
   cover_leaf plan0_1 plan0_1_valid (by unfold Priced; decide +kernel)
 
-def plan0_2 : Plan := ⟨35441831/4194300, 72771101/8388600, 2, 11, 6, 6, 7, 8, 0, 158547085, 9096388, 138362707, 10000000000, 70830000025600, (2287745717083/33162014595481600), ⟨0, 0, 0, 0, 16051136, 266051136, 0, 31250000⟩⟩
+def plan0_2 : Plan := ⟨35441831/4194300, 72771101/8388600, 2, 11, 6, 6, 7, 8, 0, 158537645, 9096388, 138337035, 10000000000, 70830000025600, (16135548428317/232091031699456000), ⟨0, 0, 0, 0, 16051136, 266051136, 0, 31250000⟩⟩
 theorem plan0_2_valid : Valid plan0_2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan0_2_cover : Covers 6 6 7 8 0 (35441831/4194300) (72771101/8388600) :=
   cover_leaf plan0_2 plan0_2_valid (by unfold Priced; decide +kernel)
 
-def plan0_3L : Plan := ⟨72771101/8388600, 147429641/16777200, 2, 9, 6, 6, 7, 8, 0, 146470971, 9214353, 147517606, 10000000000, 61612857369600, (26749177849121/494986947932979200), ⟨0, 0, 0, 0, 228993056, 443278770, 0, 26785714⟩⟩
+def plan0_3L : Plan := ⟨72771101/8388600, 147429641/16777200, 2, 9, 6, 6, 7, 8, 0, 146462171, 9214353, 147490236, 10000000000, 61612857369600, (26959862537921/494895109452595200), ⟨0, 0, 0, 0, 228993056, 443278770, 0, 26785714⟩⟩
 theorem plan0_3L_valid : Valid plan0_3L := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan0_3L_cover : Covers 6 6 7 8 0 (72771101/8388600) (147429641/16777200) :=
   cover_leaf plan0_3L plan0_3L_valid (by unfold Priced; decide +kernel)
 
-def plan0_3R : Plan := ⟨147429641/16777200, 89/10, 2, 9, 6, 6, 7, 8, 0, 146235041, 9332318, 147075271, 10000000000, 61612857369600, (26730189966791/493502717965107200), ⟨0, 0, 0, 0, 228993056, 443278770, 0, 26785714⟩⟩
+def plan0_3R : Plan := ⟨147429641/16777200, 89/10, 2, 9, 6, 6, 7, 8, 0, 146226241, 9332318, 147047984, 10000000000, 61612857369600, (26940874655591/493411157986508800), ⟨0, 0, 0, 0, 228993056, 443278770, 0, 26785714⟩⟩
 theorem plan0_3R_valid : Valid plan0_3R := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan0_3R_cover : Covers 6 6 7 8 0 (147429641/16777200) (89/10) :=
   cover_leaf plan0_3R plan0_3R_valid (by unfold Priced; decide +kernel)
 
-def plan1_0 : Plan := ⟨11534323/1048575, 279/25, 2, 5, 8, 4, 10, 11, 0, 117815115, 11702097, 165428816, 10000000000, 46480333364800, (551045190877/17346468616601600), ⟨426250000, 0, 71041667, 0, 2356250000, 2427291667, 0, 6458333⟩⟩
+def plan1_0 : Plan := ⟨11534323/1048575, 279/25, 2, 5, 8, 4, 10, 11, 0, 117807595, 11702097, 165398125, 10000000000, 46480333364800, (555842783349/17343250432000000), ⟨426250000, 0, 71041667, 0, 2356250000, 2427291667, 0, 6458333⟩⟩
 theorem plan1_0_valid : Valid plan1_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan1_0_cover : Covers 8 4 10 11 0 (11534323/1048575) (279/25) :=
   cover_leaf plan1_0 plan1_0_valid (by unfold Priced; decide +kernel)
 
-def plan2_0 : Plan := ⟨10485748/1048575, 209/20, 1, 6, 8, 8, 9, 10, 1, 121813011, 10957609, 164320407, 10000000000, 45215428040000, (3981855501293/137841948072345600), ⟨2387823934, 228920351, 1014301829, 0, 1044387005, 722723133, 0, 46371761⟩⟩
+def plan2_0 : Plan := ⟨10485748/1048575, 209/20, 1, 7, 8, 8, 9, 10, 1, 124765777, 10957609, 161052660, 10000000000, 47413333310400, (94176218639/3002239182438400), ⟨2822916666, 286458334, 1104166667, 0, 1080562712, 705562712, 0, 44270834⟩⟩
 theorem plan2_0_valid : Valid plan2_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan2_0_cover : Covers 8 8 9 10 1 (10485748/1048575) (209/20) :=
   cover_leaf plan2_0 plan2_0_valid (by unfold Priced; decide +kernel)
 
-def plan2_1L : Plan := ⟨209/20, 23145371/2182400, 2, 9, 8, 8, 9, 10, 1, 142658421, 11120628, 144475983, 10000000000, 61784286038400, (3290992535629/60597619340083200), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
+def plan2_1L : Plan := ⟨209/20, 23145371/2182400, 2, 9, 8, 8, 9, 10, 1, 142649621, 11120628, 144449177, 10000000000, 61784286038400, (3317331902429/60586376088780800), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
 theorem plan2_1L_valid : Valid plan2_1L := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan2_1L_cover : Covers 8 8 9 10 1 (209/20) (23145371/2182400) :=
   cover_leaf plan2_1L plan2_1L_valid (by unfold Priced; decide +kernel)
 
-def plan2_1R : Plan := ⟨23145371/2182400, 1439693231/134217600, 2, 9, 8, 8, 9, 10, 1, 142404469, 11247604, 144051674, 10000000000, 61784286038400, (2626932362499/48335720997191680), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
+def plan2_1R : Plan := ⟨23145371/2182400, 1439693231/134217600, 2, 9, 8, 8, 9, 10, 1, 142395669, 11247604, 144024948, 10000000000, 61784286038400, (294222765451/5369639248855040), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
 theorem plan2_1R_valid : Valid plan2_1R := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan2_1R_cover : Covers 8 8 9 10 1 (23145371/2182400) (1439693231/134217600) :=
   cover_leaf plan2_1R plan2_1R_valid (by unfold Priced; decide +kernel)
 
-def plan2_2L : Plan := ⟨1439693231/134217600, 264717481/24403200, 2, 9, 8, 8, 9, 10, 1, 142150517, 11374580, 144051674, 10000000000, 61784286038400, (525001125735/9667144199438336), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
+def plan2_2L : Plan := ⟨1439693231/134217600, 264717481/24403200, 2, 9, 8, 8, 9, 10, 1, 142141717, 11374580, 144024948, 10000000000, 61784286038400, (58801736783/1073927849771008), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
 theorem plan2_2L_valid : Valid plan2_2L := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan2_2L_cover : Covers 8 8 9 10 1 (1439693231/134217600) (264717481/24403200) :=
   cover_leaf plan2_2L plan2_2L_valid (by unfold Priced; decide +kernel)
 
-def plan2_2R : Plan := ⟨264717481/24403200, 24536651/2236960, 2, 9, 8, 8, 9, 10, 1, 141896565, 11501556, 143629850, 10000000000, 61784286038400, (2623078894851/48194180349952000), ⟨0, 0, 0, 0, 129017857, 396875000, 0, 26785714⟩⟩
+def plan2_2R : Plan := ⟨264717481/24403200, 11, 2, 9, 8, 8, 9, 10, 1, 141822227, 11534325, 143603202, 10000000000, 61784285696000, (176243612307/3212349250994176), ⟨0, 0, 0, 0, 129017858, 396875001, 0, 26785715⟩⟩
 theorem plan2_2R_valid : Valid plan2_2R := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
-theorem plan2_2R_cover : Covers 8 8 9 10 1 (264717481/24403200) (24536651/2236960) :=
+theorem plan2_2R_cover : Covers 8 8 9 10 1 (264717481/24403200) (11) :=
   cover_leaf plan2_2R plan2_2R_valid (by unfold Priced; decide +kernel)
 
-def plan2_3 : Plan := ⟨24536651/2236960, 200277797/16777200, 0, 5, 8, 8, 9, 10, 1, 118401839, 12517363, 161082545, 10000000000, 41006666662400, (98720304003/4222682267648000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
+def plan2_3 : Plan := ⟨11, 200277797/16777200, 0, 5, 8, 8, 9, 10, 1, 118395439, 12517363, 161052660, 10000000000, 41006666662400, (33180802609/1407299616768000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
 theorem plan2_3_valid : Valid plan2_3 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
-theorem plan2_3_cover : Covers 8 8 9 10 1 (24536651/2236960) (200277797/16777200) :=
+theorem plan2_3_cover : Covers 8 8 9 10 1 (11) (200277797/16777200) :=
   cover_leaf plan2_3 plan2_3_valid (by unfold Priced; decide +kernel)
 
-def plan2_4 : Plan := ⟨200277797/16777200, 38797271/2796200, 0, 5, 8, 8, 9, 10, 1, 118401839, 14548977, 153519932, 10000000000, 41006666662400, (98720304003/4024432905420800), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
+def plan2_4 : Plan := ⟨200277797/16777200, 38797271/2796200, 0, 5, 8, 8, 9, 10, 1, 118395439, 14548977, 153491450, 10000000000, 41006666662400, (99542407827/4023686266880000), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
 theorem plan2_4_valid : Valid plan2_4 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan2_4_cover : Covers 8 8 9 10 1 (200277797/16777200) (38797271/2796200) :=
   cover_leaf plan2_4 plan2_4_valid (by unfold Priced; decide +kernel)
 
-def plan2_5 : Plan := ⟨38797271/2796200, 74448821/4194300, 0, 5, 8, 8, 9, 10, 1, 118401839, 18612206, 139941752, 10000000000, 41006666662400, (98720304003/3668489063628800), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
+def plan2_5 : Plan := ⟨38797271/2796200, 74448821/4194300, 0, 5, 8, 8, 9, 10, 1, 118395439, 18612206, 139915787, 10000000000, 41006666662400, (99542407827/3667808406732800), ⟨0, 0, 0, 0, 0, 776041667, 0, 77604167⟩⟩
 theorem plan2_5_valid : Valid plan2_5 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan2_5_cover : Covers 8 8 9 10 1 (38797271/2796200) (74448821/4194300) :=
   cover_leaf plan2_5 plan2_5_valid (by unfold Priced; decide +kernel)
 
-def plan3_0 : Plan := ⟨9437173/1048575, 46/5, 1, 6, 6, 6, 8, 9, 0, 123123730, 9646890, 168266379, 10000000000, 43983999995200, (1068660009423/37640551813611520), ⟨0, 0, 0, 0, 192500000, 1279163550, 526875000, 58541667⟩⟩
+def plan3_0 : Plan := ⟨9437173/1048575, 46/5, 1, 6, 6, 6, 8, 9, 0, 123116610, 9646890, 168235162, 10000000000, 43983999995200, (16164208356297/564503530333798400), ⟨0, 0, 0, 0, 192500000, 1279163550, 526875000, 58541667⟩⟩
 theorem plan3_0_valid : Valid plan3_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan3_0_cover : Covers 6 6 8 9 0 (9437173/1048575) (46/5) :=
   cover_leaf plan3_0 plan3_0_valid (by unfold Priced; decide +kernel)
 
-def plan4_0 : Plan := ⟨10485748/1048575, 101/10, 2, 5, 8, 4, 8, 10, 0, 120038093, 10590608, 167691105, 10000000000, 46337142854400, (2967535680181/93779662995456000), ⟨1417857143, 153125000, 222321429, 0, 1828350188, 0, 1828350188, 6919643⟩⟩
+def plan4_0 : Plan := ⟨10485748/1048575, 101/10, 2, 5, 8, 4, 8, 10, 0, 120030573, 10590608, 167659995, 10000000000, 46337142854400, (598624092241/18752453004492800), ⟨1417857143, 153125000, 222321429, 0, 1828350188, 0, 1828350188, 6919643⟩⟩
 theorem plan4_0_valid : Valid plan4_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan4_0_cover : Covers 8 4 8 10 0 (10485748/1048575) (101/10) :=
   cover_leaf plan4_0 plan4_0_valid (by unfold Priced; decide +kernel)
 
-def plan5_0 : Plan := ⟨10485748/1048575, 101/10, 2, 5, 8, 4, 9, 10, 0, 120038093, 10590608, 167691105, 10000000000, 46337142854400, (2967535680181/93779662995456000), ⟨1417857143, 153125000, 222321429, 0, 1828350188, 1828350188, 0, 6919643⟩⟩
+def plan5_0 : Plan := ⟨10485748/1048575, 101/10, 2, 5, 8, 4, 9, 10, 0, 120030573, 10590608, 167659995, 10000000000, 46337142854400, (598624092241/18752453004492800), ⟨1417857143, 153125000, 222321429, 0, 1828350188, 1828350188, 0, 6919643⟩⟩
 theorem plan5_0_valid : Valid plan5_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan5_0_cover : Covers 8 4 9 10 0 (10485748/1048575) (101/10) :=
   cover_leaf plan5_0 plan5_0_valid (by unfold Priced; decide +kernel)
 
-def plan6_0 : Plan := ⟨9437173/1048575, 91/10, 2, 5, 6, 4, 8, 9, 0, 122135243, 9542033, 170016127, 10000000000, 45762307704000, (4494108517169/142619864308121600), ⟨692307692, 0, 173076923, 0, 1889287688, 1889287688, 0, 19230769⟩⟩
+def plan6_0 : Plan := ⟨9437173/1048575, 91/10, 2, 5, 6, 4, 8, 9, 0, 122127723, 9542033, 169984586, 10000000000, 45762307704000, (906496411309/28518681159925760), ⟨692307692, 0, 173076923, 0, 1889287688, 1889287688, 0, 19230769⟩⟩
 theorem plan6_0_valid : Valid plan6_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem plan6_0_cover : Covers 6 4 8 9 0 (9437173/1048575) (91/10) :=
   cover_leaf plan6_0 plan6_0_valid (by unfold Priced; decide +kernel)
 
-def new336_0 : Plan := ⟨8388598/1048575, 41/5, 2, 9, 6, 4, 6, 8, 0, 147703047, 8598315, 148410306, 10000000000, 62070000000000, (122232354713/2263556145807360), ⟨1515625000, 153125000, 403125000, 0, 228993056, 1, 478993056, 31250001⟩⟩
+def new336_0 : Plan := ⟨8388598/1048575, 41/5, 2, 9, 6, 4, 6, 8, 0, 147694247, 8598315, 148382771, 10000000000, 62070000000000, (1355089604323/24894497997455360), ⟨1515625000, 153125000, 403125000, 0, 228993056, 1, 478993056, 31250001⟩⟩
 theorem new336_0_valid : Valid new336_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new336_0_cover : Covers 6 4 6 8 0 (8388598/1048575) (41/5) :=
   cover_leaf new336_0 new336_0_valid (by unfold Priced; decide +kernel)
 
-def new342_0 : Plan := ⟨8388598/1048575, 41/5, 2, 9, 6, 4, 7, 8, 0, 147703047, 8598315, 148410306, 10000000000, 62070000000000, (122232354713/2263556145807360), ⟨1515625000, 153125000, 403125001, 0, 228993056, 2124290024, 0, 31250000⟩⟩
+def new342_0 : Plan := ⟨8388598/1048575, 41/5, 2, 9, 6, 4, 7, 8, 0, 147694247, 8598315, 148382771, 10000000000, 62070000000000, (1355089604323/24894497997455360), ⟨1515625000, 153125000, 403125001, 0, 228993056, 2124290024, 0, 31250000⟩⟩
 theorem new342_0_valid : Valid new342_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new342_0_cover : Covers 6 4 7 8 0 (8388598/1048575) (41/5) :=
   cover_leaf new342_0 new342_0_valid (by unfold Priced; decide +kernel)
 
-def new349_0L : Plan := ⟨91/10, 46/5, 2, 9, 6, 4, 8, 9, 0, 145605897, 9646890, 146635581, 10000000000, 62608461534400, (887954593731/16400912104816640), ⟨1038461538, 0, 259615385, 0, 495151099, 495151099, 0, 28846154⟩⟩
+def new349_0L : Plan := ⟨91/10, 46/5, 2, 9, 6, 4, 8, 9, 0, 145597097, 9646890, 146608375, 10000000000, 62608461534400, (2684933245353/49193607495680000), ⟨1038461538, 0, 259615385, 0, 495151099, 495151099, 0, 28846154⟩⟩
 theorem new349_0L_valid : Valid new349_0L := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new349_0L_cover : Covers 6 4 8 9 0 (91/10) (46/5) :=
   cover_leaf new349_0L new349_0L_valid (by unfold Priced; decide +kernel)
 
-def new349_0R : Plan := ⟨46/5, 93/10, 2, 9, 6, 4, 8, 9, 0, 145396181, 9751748, 146635581, 10000000000, 62608461534400, (887399894911/16400912104816640), ⟨1038461538, 0, 259615385, 0, 495151099, 495151099, 0, 28846154⟩⟩
+def new349_0R : Plan := ⟨46/5, 93/10, 2, 9, 6, 4, 8, 9, 0, 145387381, 9751748, 146608375, 10000000000, 62608461534400, (2683269148893/49193607495680000), ⟨1038461538, 0, 259615385, 0, 495151099, 495151099, 0, 28846154⟩⟩
 theorem new349_0R_valid : Valid new349_0R := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -656,28 +656,28 @@ theorem new349_0R_cover : Covers 6 4 8 9 0 (46/5) (93/10) :=
 
 theorem new349_0_cover : Covers 6 4 8 9 0 (91/10) (93/10) := join new349_0L_cover new349_0R_cover
 
-def new453_0 : Plan := ⟨101/10, 103/10, 2, 9, 8, 4, 8, 10, 0, 143299031, 10800323, 144902798, 10000000000, 63370419929600, (1648580965117/30388319263129600), ⟨1864285715, 153125001, 311607143, 0, 404595589, 0, 563077732, 15848215⟩⟩
+def new453_0 : Plan := ⟨101/10, 103/10, 2, 7, 8, 4, 8, 10, 0, 131450687, 10800323, 154946356, 10000000000, 54531428563200, (21989411098693/519913696604979200), ⟨1641071428, 153125001, 266964286, 0, 785430195, 0, 785430195, 11383929⟩⟩
 theorem new453_0_valid : Valid new453_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new453_0_cover : Covers 8 4 8 10 0 (101/10) (103/10) :=
   cover_leaf new453_0 new453_0_valid (by unfold Priced; decide +kernel)
 
-def new459_0 : Plan := ⟨101/10, 103/10, 2, 9, 8, 4, 9, 10, 0, 143299031, 10800323, 144902798, 10000000000, 63370419929600, (1648580965117/30388319263129600), ⟨1864285715, 153125000, 311607143, 0, 404595589, 563077732, 0, 15848215⟩⟩
+def new459_0 : Plan := ⟨101/10, 103/10, 2, 7, 8, 4, 9, 10, 0, 131450687, 10800323, 154946356, 10000000000, 54531428563200, (21989411098693/519913696604979200), ⟨1641071428, 153125001, 266964286, 0, 785430195, 785430195, 0, 11383929⟩⟩
 theorem new459_0_valid : Valid new459_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new459_0_cover : Covers 8 4 9 10 0 (101/10) (103/10) :=
   cover_leaf new459_0 new459_0_valid (by unfold Priced; decide +kernel)
 
-def new459_1_0 : Plan := ⟨103/10, 207/20, 2, 9, 8, 4, 9, 10, 0, 143194173, 10852752, 144902798, 10000000000, 63492935888000, (659230419053/12155327705251840), ⟨1864285715, 153125000, 311607143, 0, 402256945, 563077732, 0, 15848215⟩⟩
+def new459_1_0 : Plan := ⟨103/10, 207/20, 2, 9, 8, 4, 9, 10, 0, 143185373, 10852752, 144875914, 10000000000, 63492935888000, (664498292413/12153072511877120), ⟨1864285715, 153125000, 311607143, 0, 402256945, 563077732, 0, 15848215⟩⟩
 theorem new459_1_0_valid : Valid new459_1_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new459_1_0_cover : Covers 8 4 9 10 0 (103/10) (207/20) :=
   cover_leaf new459_1_0 new459_1_0_valid (by unfold Priced; decide +kernel)
 
-def new459_1_1 : Plan := ⟨207/20, 52/5, 2, 9, 8, 4, 9, 10, 0, 143089317, 10905180, 144475983, 10000000000, 63492935888000, (3295142279557/60597619340083200), ⟨1864285715, 153125000, 311607143, 0, 402256945, 563077732, 0, 15848215⟩⟩
+def new459_1_1 : Plan := ⟨207/20, 52/5, 2, 9, 8, 4, 9, 10, 0, 143080517, 10905180, 144449177, 10000000000, 63492935888000, (3321481646357/60586376088780800), ⟨1864285715, 153125000, 311607143, 0, 402256945, 563077732, 0, 15848215⟩⟩
 theorem new459_1_1_valid : Valid new459_1_1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -686,28 +686,28 @@ theorem new459_1_1_cover : Covers 8 4 9 10 0 (207/20) (52/5) :=
 
 theorem new459_1_cover : Covers 8 4 9 10 0 (103/10) (52/5) := join new459_1_0_cover new459_1_1_cover
 
-def new459_2 : Plan := ⟨52/5, 21/2, 2, 9, 8, 4, 9, 10, 0, 142879601, 11010038, 144475983, 10000000000, 63370419929600, (3293122609619/60597619340083200), ⟨1864285715, 153125000, 311607143, 0, 404595589, 563077732, 0, 15848215⟩⟩
+def new459_2 : Plan := ⟨52/5, 21/2, 2, 9, 8, 4, 9, 10, 0, 142870801, 11010038, 144449177, 10000000000, 63370419929600, (3319461976419/60586376088780800), ⟨1864285715, 153125000, 311607143, 0, 404595589, 563077732, 0, 15848215⟩⟩
 theorem new459_2_valid : Valid new459_2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new459_2_cover : Covers 8 4 9 10 0 (52/5) (21/2) :=
   cover_leaf new459_2 new459_2_valid (by unfold Priced; decide +kernel)
 
-def new465_0 : Plan := ⟨279/25, 113/10, 2, 9, 8, 4, 10, 11, 0, 141201881, 11848898, 143210490, 10000000000, 63693666656000, (6534943791449/120133666209792000), ⟨976250000, 0, 162708334, 0, 417741936, 580450269, 0, 14791667⟩⟩
+def new465_0 : Plan := ⟨279/25, 113/10, 2, 9, 8, 4, 10, 11, 0, 141193081, 11848898, 143183919, 10000000000, 63693666656000, (6587627523449/120111376839475200), ⟨976250000, 0, 162708334, 0, 417741936, 580450269, 0, 14791667⟩⟩
 theorem new465_0_valid : Valid new465_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new465_0_cover : Covers 8 4 10 11 0 (279/25) (113/10) :=
   cover_leaf new465_0 new465_0_valid (by unfold Priced; decide +kernel)
 
-def new623_0_0 : Plan := ⟨12582898/1048575, 25375513/2097150, 2, 9, 10, 6, 10, 12, 0, 139524163, 12687757, 141966974, 10000000000, 63898749974400, (25977354247061/476362117532876800), ⟨433593750, 0, 86718750, 0, 516015625, 40625001, 572265625, 8072917⟩⟩
+def new623_0_0 : Plan := ⟨12582898/1048575, 25375513/2097150, 2, 9, 10, 6, 10, 12, 0, 139515363, 12687757, 141940634, 10000000000, 63898749974400, (2380736304751/43297612287180800), ⟨433593750, 0, 86718750, 0, 516015625, 40625001, 572265625, 8072917⟩⟩
 theorem new623_0_0_valid : Valid new623_0_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new623_0_0_cover : Covers 10 6 10 12 0 (12582898/1048575) (25375513/2097150) :=
   cover_leaf new623_0_0 new623_0_0_valid (by unfold Priced; decide +kernel)
 
-def new623_0_1 : Plan := ⟨25375513/2097150, 61/5, 2, 9, 10, 6, 10, 12, 0, 139314447, 12792615, 141557254, 10000000000, 63898749974400, (6481135151199/118746831336243200), ⟨433593750, 0, 86718750, 0, 516015625, 40625001, 572265625, 8072917⟩⟩
+def new623_0_1 : Plan := ⟨25375513/2097150, 61/5, 2, 9, 10, 6, 10, 12, 0, 139305647, 12792615, 141530990, 10000000000, 63898749974400, (6533823806799/118724799496192000), ⟨433593750, 0, 86718750, 0, 516015625, 40625001, 572265625, 8072917⟩⟩
 theorem new623_0_1_valid : Valid new623_0_1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -716,35 +716,35 @@ theorem new623_0_1_cover : Covers 10 6 10 12 0 (25375513/2097150) (61/5) :=
 
 theorem new623_0_cover : Covers 10 6 10 12 0 (12582898/1048575) (61/5) := join new623_0_0_cover new623_0_1_cover
 
-def new629_0 : Plan := ⟨12582898/1048575, 61/5, 2, 9, 10, 6, 11, 12, 0, 139314447, 12792615, 141557254, 10000000000, 64159999993600, (6481135151199/118746831336243200), ⟨1607291666, 153125000, 198958334, 0, 2185765077, 2185765077, 0, 3819445⟩⟩
+def new629_0 : Plan := ⟨12582898/1048575, 61/5, 2, 9, 10, 6, 11, 12, 0, 139305647, 12792615, 141530990, 10000000000, 64159999993600, (6533823806799/118724799496192000), ⟨1607291666, 153125000, 198958334, 0, 2185765077, 2185765077, 0, 3819445⟩⟩
 theorem new629_0_valid : Valid new629_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new629_0_cover : Covers 10 6 11 12 0 (12582898/1048575) (61/5) :=
   cover_leaf new629_0 new629_0_valid (by unfold Priced; decide +kernel)
 
-def new653_0 : Plan := ⟨12582898/1048575, 61/5, 2, 9, 10, 8, 10, 12, 1, 139314447, 12792615, 141557254, 10000000000, 63476363571200, (6481135151199/118746831336243200), ⟨611837122, 47064394, 141193182, 0, 457215910, 0, 578238637, 10085228⟩⟩
+def new653_0 : Plan := ⟨12582898/1048575, 61/5, 2, 9, 10, 8, 10, 12, 1, 139305647, 12792615, 141530990, 10000000000, 63476363571200, (6533823806799/118724799496192000), ⟨611837122, 47064394, 141193182, 0, 457215910, 0, 578238637, 10085228⟩⟩
 theorem new653_0_valid : Valid new653_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new653_0_cover : Covers 10 8 10 12 1 (12582898/1048575) (61/5) :=
   cover_leaf new653_0 new653_0_valid (by unfold Priced; decide +kernel)
 
-def new658_0 : Plan := ⟨12582898/1048575, 61/5, 2, 9, 10, 8, 11, 12, 1, 139314447, 12792615, 141557254, 10000000000, 63656666636800, (6481135151199/118746831336243200), ⟨226041667, 0, 75347223, 0, 502291667, 2268734469, 0, 8072917⟩⟩
+def new658_0 : Plan := ⟨12582898/1048575, 61/5, 2, 9, 10, 8, 11, 12, 1, 139305647, 12792615, 141530990, 10000000000, 63656666636800, (6533823806799/118724799496192000), ⟨226041667, 0, 75347223, 0, 502291667, 2268734469, 0, 8072917⟩⟩
 theorem new658_0_valid : Valid new658_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new658_0_cover : Covers 10 8 11 12 1 (12582898/1048575) (61/5) :=
   cover_leaf new658_0 new658_0_valid (by unfold Priced; decide +kernel)
 
-def new677_0_0 : Plan := ⟨12582898/1048575, 101711767/8388600, 2, 9, 10, 10, 11, 12, 1, 139471735, 12713971, 141557254, 10000000000, 63538571411200, (25973494733627/474987325344972800), ⟨167857143, 27976191, 0, 0, 511517858, 594553572, 0, 6919643⟩⟩
+def new677_0_0 : Plan := ⟨12582898/1048575, 101711767/8388600, 2, 9, 10, 10, 11, 12, 1, 139462935, 12713971, 141530990, 10000000000, 63538571411200, (26184239838827/474899197984768000), ⟨167857143, 27976191, 0, 0, 511517858, 594553572, 0, 6919643⟩⟩
 theorem new677_0_0_valid : Valid new677_0_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new677_0_0_cover : Covers 10 10 11 12 1 (12582898/1048575) (101711767/8388600) :=
   cover_leaf new677_0_0 new677_0_0_valid (by unfold Priced; decide +kernel)
 
-def new677_0_1 : Plan := ⟨101711767/8388600, 123/10, 2, 9, 10, 10, 11, 12, 1, 139104731, 12897473, 141557254, 10000000000, 63031000000000, (6477332266113/118746831336243200), ⟨88749999, 0, 88750000, 0, 496750000, 541125001, 0, 11093750⟩⟩
+def new677_0_1 : Plan := ⟨101711767/8388600, 123/10, 2, 9, 10, 10, 11, 12, 1, 139095931, 12897473, 141530990, 10000000000, 63031000000000, (6530020921713/118724799496192000), ⟨88749999, 0, 88750000, 0, 496750000, 541125001, 0, 11093750⟩⟩
 theorem new677_0_1_valid : Valid new677_0_1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -753,21 +753,21 @@ theorem new677_0_1_cover : Covers 10 10 11 12 1 (101711767/8388600) (123/10) :=
 
 theorem new677_0_cover : Covers 10 10 11 12 1 (12582898/1048575) (123/10) := join new677_0_0_cover new677_0_1_cover
 
-def new501_0 : Plan := ⟨11534323/1048575, 56/5, 2, 9, 8, 6, 10, 11, 0, 141411597, 11744040, 143210490, 10000000000, 63400703688000, (6538864012637/120133666209792000), ⟨574264706, 1, 143566177, 0, 416856061, 2247727524, 1, 13051471⟩⟩
+def new501_0 : Plan := ⟨11534323/1048575, 56/5, 2, 9, 8, 6, 10, 11, 0, 141402797, 11744040, 143183919, 10000000000, 63400703688000, (6591547744637/120111376839475200), ⟨574264706, 1, 143566177, 0, 416856061, 2247727524, 1, 13051471⟩⟩
 theorem new501_0_valid : Valid new501_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new501_0_cover : Covers 8 6 10 11 0 (11534323/1048575) (56/5) :=
   cover_leaf new501_0 new501_0_valid (by unfold Priced; decide +kernel)
 
-def new501_1L : Plan := ⟨56/5, 113/10, 2, 9, 8, 6, 10, 11, 0, 141201881, 11848898, 143210490, 10000000000, 63356764696000, (6534943791449/120133666209792000), ⟨574264705, 0, 143566177, 0, 561308112, 561308112, 0, 13051471⟩⟩
+def new501_1L : Plan := ⟨56/5, 113/10, 2, 9, 8, 6, 10, 11, 0, 141193081, 11848898, 143183919, 10000000000, 63356764696000, (6587627523449/120111376839475200), ⟨574264705, 0, 143566177, 0, 561308112, 561308112, 0, 13051471⟩⟩
 theorem new501_1L_valid : Valid new501_1L := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new501_1L_cover : Covers 8 6 10 11 0 (56/5) (113/10) :=
   cover_leaf new501_1L new501_1L_valid (by unfold Priced; decide +kernel)
 
-def new501_1R : Plan := ⟨113/10, 57/5, 2, 9, 8, 6, 10, 11, 0, 140992167, 11953755, 142793571, 10000000000, 63356764696000, (6531023607647/119783929203916800), ⟨574264705, 0, 143566177, 0, 561308112, 561308112, 0, 13051471⟩⟩
+def new501_1R : Plan := ⟨113/10, 57/5, 2, 9, 8, 6, 10, 11, 0, 140983367, 11953755, 142767078, 10000000000, 63356764696000, (6583707339647/119761705264742400), ⟨574264705, 0, 143566177, 0, 561308112, 561308112, 0, 13051471⟩⟩
 theorem new501_1R_valid : Valid new501_1R := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -776,14 +776,14 @@ theorem new501_1R_cover : Covers 8 6 10 11 0 (113/10) (57/5) :=
 
 theorem new501_1_cover : Covers 8 6 10 11 0 (56/5) (57/5) := join new501_1L_cover new501_1R_cover
 
-def new501_2_0 : Plan := ⟨57/5, 49472441/4329600, 2, 9, 8, 6, 10, 11, 0, 140936463, 11981607, 142793571, 10000000000, 63570168504000, (261199293311/4791357168156672), ⟨1497665029, 151492276, 233128512, 0, 473870021, 363195864, 218433989, 9796349⟩⟩
+def new501_2_0 : Plan := ⟨57/5, 49472441/4329600, 2, 9, 8, 6, 10, 11, 0, 140927663, 11981607, 142767078, 10000000000, 63356764696000, (263306642591/4790468210589696), ⟨574264705, 0, 143566177, 0, 561308112, 561308112, 0, 13051471⟩⟩
 theorem new501_2_0_valid : Valid new501_2_0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem new501_2_0_cover : Covers 8 6 10 11 0 (57/5) (49472441/4329600) :=
   cover_leaf new501_2_0 new501_2_0_valid (by unfold Priced; decide +kernel)
 
-def new501_2_1 : Plan := ⟨49472441/4329600, 24793721/2164800, 2, 9, 8, 6, 10, 11, 0, 140880759, 12009459, 142793571, 10000000000, 63356764696000, (6528941057903/119783929203916800), ⟨574264705, 0, 143566177, 0, 561308112, 561308112, 0, 13051471⟩⟩
+def new501_2_1 : Plan := ⟨49472441/4329600, 24793721/2164800, 2, 9, 8, 6, 10, 11, 0, 140871959, 12009459, 142767078, 10000000000, 63356764696000, (6581624789903/119761705264742400), ⟨574264705, 0, 143566177, 0, 561308112, 561308112, 0, 13051471⟩⟩
 theorem new501_2_1_valid : Valid new501_2_1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -812,14 +812,14 @@ theorem recoveryCover653 : Covers 10 8 10 12 1 (12582898/1048575) (61/5) := new6
 theorem recoveryCover658 : Covers 10 8 11 12 1 (12582898/1048575) (61/5) := new658_0_cover
 theorem recoveryCover677 : Covers 10 10 11 12 1 (12582898/1048575) (123/10) := new677_0_cover
 
-def tilt6436_3 : Plan := ⟨10485748/1048575, 101/10, 2, 9, 8, 6, 8, 10, 1, 143718461, 10590608, 145332143, 10000000000, 62915624985600, (26449563016357/487653750970777600), ⟨1529492187, 194726563, 250195313, 0, 2117991620, 83203126, 460156250, 13867188⟩⟩
+def tilt6436_3 : Plan := ⟨10485748/1048575, 101/10, 2, 9, 8, 6, 8, 10, 1, 143709661, 10590608, 145305179, 10000000000, 62915624985600, (26660268143157/487563274800332800), ⟨1529492187, 194726563, 250195313, 0, 2117991620, 83203126, 460156250, 13867188⟩⟩
 theorem tilt6436_3_valid : Valid tilt6436_3 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
 theorem tilt6436_3_cover : Covers 8 6 8 10 1 (10485748/1048575) (101/10) :=
   cover_leaf tilt6436_3 tilt6436_3_valid (by unfold Priced; decide +kernel)
 
-def tilt6436_9 : Plan := ⟨10485748/1048575, 101/10, 2, 9, 8, 6, 9, 10, 1, 143718461, 10590608, 145332143, 10000000000, 63048749979200, (26449563016357/487653750970777600), ⟨1487890625, 153125001, 291796876, 0, 2159593182, 2159593182, 0, 13867188⟩⟩
+def tilt6436_9 : Plan := ⟨10485748/1048575, 101/10, 2, 9, 8, 6, 9, 10, 1, 143709661, 10590608, 145305179, 10000000000, 63048749979200, (26660268143157/487563274800332800), ⟨1487890625, 153125001, 291796876, 0, 2159593182, 2159593182, 0, 13867188⟩⟩
 theorem tilt6436_9_valid : Valid tilt6436_9 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape; decide +kernel) | (unfold Corners; decide +kernel)
@@ -1051,7 +1051,7 @@ def t2Objective (c : ℚ) : ℚ :=
   (1 : ℚ) / 10000 + (675600040000 : ℚ) / (2500 * 100000000) +
     t2RawLinear c / ((N : ℚ) * 100000000)
 
-def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 171601843 2 50 8 c
+def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 171592403 2 50 8 c
 
 private theorem t2Endpoints_ok :
     t2Objective (117 / 50) < t2Quotient (117 / 50) ∧ t2Objective (49 / 20) < t2Quotient (49 / 20) := by
@@ -1102,7 +1102,7 @@ private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.
   have aff : t2Objective c = (1 - t) * t2Objective (117 / 50) + t * t2Objective (49 / 20) := by
     rw [cl]; unfold t2Objective t2RawLinear; ring
   have sec : (1 - t) * t2Quotient (117 / 50) + t * t2Quotient (49 / 20) ≤ t2Quotient c :=
-    B6402ProfileSecant.vquotLbQ_ge_secant 171601843 2 50 8 (by decide) lo hi (by norm_num)
+    B6402ProfileSecant.vquotLbQ_ge_secant 171592403 2 50 8 (by decide) lo hi (by norm_num)
   have objLt : t2Objective c < t2Quotient c := by
     rw [aff]
     exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
@@ -1110,15 +1110,15 @@ private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.
   linarith only [objLt, un]
 
 private def t2Loss : ℕ :=
-  varsKerDExact wY 171601843 8 * (171601843 / (wY - 1)) + N * rankKerD 60 8 * (277 + 8 + 2 * 60)
+  varsKerDExact wY 171592403 8 * (171592403 / (wY - 1)) + N * rankKerD 60 8 * (281 + 8 + 2 * 60)
 
 private theorem t2Loss_ok :
     (t2Loss : ℚ) ≤ ((1 : ℚ) / 10000) * N * 2500 * 100000000 := by
   decide +kernel
 
-private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
+private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 281) :
     localSize (mult 50 2 6 k) 8 1 T - localSize (mult 50 2 6 k - k) 6 1 (T - H) ≤
-      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
   let μ := mult 50 2 6 k
   let a := rankKerD (μ - k) 6
   have μmax : μ ≤ 60 := mult_le 50 2 6 k (by decide)
@@ -1126,15 +1126,15 @@ private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
     ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide))).trans
       (rankKerD_mono_left _ μmax)
   have L := local_cost (μ - k) 6
-  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 60 8 * (277 + 8 + 2 * 60) := by
-    have h₁ : 6 + 2 * (μ - k) + H ≤ 277 + 8 + 2 * 60 := by omega
+  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 60 8 * (281 + 8 + 2 * 60) := by
+    have h₁ : 6 + 2 * (μ - k) + H ≤ 281 + 8 + 2 * 60 := by omega
     have h₂ := Nat.mul_le_mul hA h₁
     rw [Nat.mul_add] at h₂
     exact (Nat.add_le_add_right L _).trans h₂
   have rf : (t2RankFee k : ℤ) = (rankKerD μ 8 : ℤ) - a := by
     rw [t2RankFee_eq]
     exact Nat.cast_sub ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide)))
-  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
     exact_mod_cast LL
   have nn : (0 : ℤ) ≤ localMoment μ 8 := Int.natCast_nonneg _
   change localSize μ 8 1 T - localSize (μ - k) 6 1 (T - H) ≤ _
@@ -1144,15 +1144,15 @@ private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
   simp only [Nat.cast_one, one_mul]
   nlinarith only [LC, nn]
 
-def t2Degree : ℕ := (2 * 171601843 + 8 * (2569009 - 2 * (wY - 1))) / wY
-def t2Height : ℕ := 2 * 100000000 + 8 * 277
+def t2Degree : ℕ := (2 * 171592403 + 8 * (2569009 - 2 * (wY - 1))) / wY
+def t2Height : ℕ := 2 * 100000000 + 8 * 281
 
 theorem t2Priced :
     max (t2Height : ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height) ≤ 1000000000000000000 ∧
     t2Degree ≤ 99950 ∧ t2Height < 2 ^ 192 := by
   decide +kernel
 
-theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (S : Finset I) (lo : (117 : ℚ) / 50 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 49 / 20)
     (geom : T2Profile f.k S ((f.WF : ℚ) / wY)) :
     ∃ R : BiPoly (Polynomial K), R ≠ 0 ∧ R.natDegree ≤ t2Degree ∧
@@ -1167,48 +1167,48 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
     rw [div_mul_cancel₀ _ pos.ne'] at h
     exact h.trans (by norm_num [wY])
   have wf : f.WF ≤ 2569009 := by exact_mod_cast wfQ
-  have ww : f.WF ≤ 171601843 := wf.trans (by decide)
+  have ww : f.WF ≤ 171592403 := wf.trans (by decide)
   have n : Fintype.card I = N := by rw [BinaryIRSProfile.card_index]; rfl
   have span := t2_spatial n f.k S ((f.WF : ℚ) / wY) lo hi geom
-  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 171601843 2 50 8 f.WF (by decide) ww
+  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 171592403 2 50 8 f.WF (by decide) ww
     (show (f.WF : ℚ) / wY * wY ≤ f.WF by rw [div_mul_cancel₀ _ pos.ne'])
   have hs : (1 : ℚ) / 10000 + (∑ i, (t2RankFee (f.k i) : ℚ)) / ((N : ℚ) * 2500) <
-      ((varsKerDExact wY 171601843 8 : ℚ) - varsKerDExact wY (171601843 - f.WF) 6) / ((N : ℚ) * 2500) := by
-    change _ ≤ ((varsKerDExact wY 171601843 8 : ℚ) - varsKerDExact wY (171601843 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
+      ((varsKerDExact wY 171592403 8 : ℚ) - varsKerDExact wY (171592403 - f.WF) 6) / ((N : ℚ) * 2500) := by
+    change _ ≤ ((varsKerDExact wY 171592403 8 : ℚ) - varsKerDExact wY (171592403 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
     rw [show (N : ℚ) * 50 * 50 = (N : ℚ) * 2500 by ring] at hQ
     exact span.trans_le hQ
   have ht : mixed 1 f.F ≤ 100000000 := seed.trans (by decide)
   have budget :
       (∑ i, (localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - mixed 1 f.F))) <
-      sourceSize wY 171601843 8 1 100000000 - sourceSize wY (171601843 - f.WF) 6 1 (100000000 - mixed 1 f.F) := by
+      sourceSize wY 171592403 8 1 100000000 - sourceSize wY (171592403 - f.WF) 6 1 (100000000 - mixed 1 f.F) := by
     let H := mixed 1 f.F
-    let V : ℤ := (varsKerDExact wY 171601843 8 : ℤ) - varsKerDExact wY (171601843 - f.WF) 6
+    let V : ℤ := (varsKerDExact wY 171592403 8 : ℤ) - varsKerDExact wY (171592403 - f.WF) 6
     have lc : (∑ i, (localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - H))) ≤
-        (∑ i, (t2RankFee (f.k i) : ℤ)) * (100000000 + 1) + (N : ℤ) * (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+        (∑ i, (t2RankFee (f.k i) : ℤ)) * (100000000 + 1) + (N : ℤ) * (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
       have each := Finset.sum_le_sum (s := Finset.univ) (fun i _ => t2_fee (f.k i) 100000000 H ht seed)
       simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Finset.card_univ, n, nsmul_eq_mul] at each
       exact each
     have localQ : (∑ i, ((localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - H) : ℤ) : ℚ)) ≤
         (∑ i, (t2RankFee (f.k i) : ℚ)) * (100000000 + 1) +
-        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((277 + 8 + 2 * 60 : ℕ) : ℚ) := by
+        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((281 + 8 + 2 * 60 : ℕ) : ℚ) := by
       have hq := (Int.cast_le (R := ℚ)).mpr lc
       push_cast at hq ⊢; nlinarith only [hq]
-    have gc : (gMoment wY 171601843 8 : ℚ) ≤ (varsKerDExact wY 171601843 8 : ℚ) * (171601843 / (wY - 1) : ℕ) := by
-      exact_mod_cast global_cost 171601843 8
-    have cof : (varsKerDExact wY (171601843 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) ≤
-        (varsKerDExact wY (171601843 - f.WF) 6 : ℚ) * (100000000 + 1) := by
+    have gc : (gMoment wY 171592403 8 : ℚ) ≤ (varsKerDExact wY 171592403 8 : ℚ) * (171592403 / (wY - 1) : ℕ) := by
+      exact_mod_cast global_cost 171592403 8
+    have cof : (varsKerDExact wY (171592403 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) ≤
+        (varsKerDExact wY (171592403 - f.WF) 6 : ℚ) * (100000000 + 1) := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       have hH : (0 : ℚ) ≤ H := by positivity
       linarith
-    have cm : (0 : ℚ) ≤ (gMoment wY (171601843 - f.WF) 6 : ℚ) := by positivity
+    have cm : (0 : ℚ) ≤ (gMoment wY (171592403 - f.WF) 6 : ℚ) := by positivity
     have slack : (t2Loss : ℚ) < ((1 : ℚ) / 10000) * N * 2500 * (100000000 + 1) := by
       have hpos : (0 : ℚ) < ((1 : ℚ) / 10000) * N * 2500 := by norm_num [N]
       linarith only [t2Loss_ok, hpos]
-    have lossOK : (varsKerDExact wY 171601843 8 : ℚ) * (171601843 / (wY - 1) : ℕ) +
-        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((277 + 8 + 2 * 60 : ℕ) : ℚ) = (t2Loss : ℚ) := by
+    have lossOK : (varsKerDExact wY 171592403 8 : ℚ) * (171592403 / (wY - 1) : ℕ) +
+        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((281 + 8 + 2 * 60 : ℕ) : ℚ) = (t2Loss : ℚ) := by
       unfold t2Loss; push_cast; rfl
     have strict : ((1 : ℚ) / 10000) * N * 2500 * (100000000 + 1) +
         (∑ i, (t2RankFee (f.k i) : ℚ)) * (100000000 + 1) < (V : ℚ) * (100000000 + 1) := by
@@ -1218,11 +1218,11 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
       have tp : (0 : ℚ) < 100000000 + 1 := by positivity
       have fin := mul_lt_mul_of_pos_right step tp
       dsimp only [V]; push_cast at fin ⊢; nlinarith only [fin]
-    have sc : ((sourceSize wY 171601843 8 1 100000000 -
-        sourceSize wY (171601843 - f.WF) 6 1 (100000000 - H) : ℤ) : ℚ) =
-        (varsKerDExact wY 171601843 8 : ℚ) * (100000000 + 1) - gMoment wY 171601843 8 -
-        ((varsKerDExact wY (171601843 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) -
-          gMoment wY (171601843 - f.WF) 6) := by
+    have sc : ((sourceSize wY 171592403 8 1 100000000 -
+        sourceSize wY (171592403 - f.WF) 6 1 (100000000 - H) : ℤ) : ℚ) =
+        (varsKerDExact wY 171592403 8 : ℚ) * (100000000 + 1) - gMoment wY 171592403 8 -
+        ((varsKerDExact wY (171592403 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) -
+          gMoment wY (171592403 - f.WF) 6) := by
       unfold sourceSize
       have ht' : H ≤ 100000000 := ht
       push_cast [Nat.cast_sub ht']
@@ -1232,14 +1232,14 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
     push_cast at localQ ⊢
     dsimp only [V] at strict; push_cast at strict
     nlinarith only [strict, slack, lossOK, localQ, gc, cof, cm]
-  have cg : 171601843 / (wY - 1) ≤ 100000000 - mixed 1 f.F + 1 := by
-    have hcap : 277 + 171601843 / (wY - 1) ≤ 100000000 := by decide
+  have cg : 171592403 / (wY - 1) ≤ 100000000 - mixed 1 f.F + 1 := by
+    have hcap : 281 + 171592403 / (wY - 1) ≤ 100000000 := by decide
     omega
   have cl : 8 + 2 * (50 + (6 - 1) * 2) ≤ 100000000 - mixed 1 f.F + 1 := by omega
-  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 6 171601843 100000000 2569009 (by decide) (by decide)
+  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 6 171592403 100000000 2569009 (by decide) (by decide)
     wf (by decide) seed ht cg cl budget (by decide)
 
-theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (fits : Finset I) (lo : (117 : ℚ) / 50 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 49 / 20)
     (geom : T2Profile f.k fits ((f.WF : ℚ) / wY))
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
@@ -1315,7 +1315,7 @@ def t2Objective (c : ℚ) : ℚ :=
   (1 : ℚ) / 10000 + (675600040000 : ℚ) / (2500 * 100000000) +
     t2RawLinear c / ((N : ℚ) * 100000000)
 
-def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 171423585 2 50 8 c
+def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 171414145 2 50 8 c
 
 private theorem t2Endpoints_ok :
     t2Objective (49 / 20) < t2Quotient (49 / 20) ∧ t2Objective (507 / 200) < t2Quotient (507 / 200) := by
@@ -1366,7 +1366,7 @@ private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.
   have aff : t2Objective c = (1 - t) * t2Objective (49 / 20) + t * t2Objective (507 / 200) := by
     rw [cl]; unfold t2Objective t2RawLinear; ring
   have sec : (1 - t) * t2Quotient (49 / 20) + t * t2Quotient (507 / 200) ≤ t2Quotient c :=
-    B6402ProfileSecant.vquotLbQ_ge_secant 171423585 2 50 8 (by decide) lo hi (by norm_num)
+    B6402ProfileSecant.vquotLbQ_ge_secant 171414145 2 50 8 (by decide) lo hi (by norm_num)
   have objLt : t2Objective c < t2Quotient c := by
     rw [aff]
     exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
@@ -1374,15 +1374,15 @@ private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.
   linarith only [objLt, un]
 
 private def t2Loss : ℕ :=
-  varsKerDExact wY 171423585 8 * (171423585 / (wY - 1)) + N * rankKerD 60 8 * (277 + 8 + 2 * 60)
+  varsKerDExact wY 171414145 8 * (171414145 / (wY - 1)) + N * rankKerD 60 8 * (281 + 8 + 2 * 60)
 
 private theorem t2Loss_ok :
     (t2Loss : ℚ) ≤ ((1 : ℚ) / 10000) * N * 2500 * 100000000 := by
   decide +kernel
 
-private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
+private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 281) :
     localSize (mult 50 2 6 k) 8 1 T - localSize (mult 50 2 6 k - k) 6 1 (T - H) ≤
-      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
   let μ := mult 50 2 6 k
   let a := rankKerD (μ - k) 6
   have μmax : μ ≤ 60 := mult_le 50 2 6 k (by decide)
@@ -1390,15 +1390,15 @@ private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
     ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide))).trans
       (rankKerD_mono_left _ μmax)
   have L := local_cost (μ - k) 6
-  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 60 8 * (277 + 8 + 2 * 60) := by
-    have h₁ : 6 + 2 * (μ - k) + H ≤ 277 + 8 + 2 * 60 := by omega
+  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 60 8 * (281 + 8 + 2 * 60) := by
+    have h₁ : 6 + 2 * (μ - k) + H ≤ 281 + 8 + 2 * 60 := by omega
     have h₂ := Nat.mul_le_mul hA h₁
     rw [Nat.mul_add] at h₂
     exact (Nat.add_le_add_right L _).trans h₂
   have rf : (t2RankFee k : ℤ) = (rankKerD μ 8 : ℤ) - a := by
     rw [t2RankFee_eq]
     exact Nat.cast_sub ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide)))
-  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
     exact_mod_cast LL
   have nn : (0 : ℤ) ≤ localMoment μ 8 := Int.natCast_nonneg _
   change localSize μ 8 1 T - localSize (μ - k) 6 1 (T - H) ≤ _
@@ -1408,15 +1408,15 @@ private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
   simp only [Nat.cast_one, one_mul]
   nlinarith only [LC, nn]
 
-def t2Degree : ℕ := (2 * 171423585 + 8 * (2658138 - 2 * (wY - 1))) / wY
-def t2Height : ℕ := 2 * 100000000 + 8 * 277
+def t2Degree : ℕ := (2 * 171414145 + 8 * (2658138 - 2 * (wY - 1))) / wY
+def t2Height : ℕ := 2 * 100000000 + 8 * 281
 
 theorem t2Priced :
     max (t2Height : ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height) ≤ 1000000000000000000 ∧
     t2Degree ≤ 99950 ∧ t2Height < 2 ^ 192 := by
   decide +kernel
 
-theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (S : Finset I) (lo : (49 : ℚ) / 20 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 507 / 200)
     (geom : T2Profile f.k S ((f.WF : ℚ) / wY)) :
     ∃ R : BiPoly (Polynomial K), R ≠ 0 ∧ R.natDegree ≤ t2Degree ∧
@@ -1431,48 +1431,48 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
     rw [div_mul_cancel₀ _ pos.ne'] at h
     exact h.trans (by norm_num [wY])
   have wf : f.WF ≤ 2658138 := by exact_mod_cast wfQ
-  have ww : f.WF ≤ 171423585 := wf.trans (by decide)
+  have ww : f.WF ≤ 171414145 := wf.trans (by decide)
   have n : Fintype.card I = N := by rw [BinaryIRSProfile.card_index]; rfl
   have span := t2_spatial n f.k S ((f.WF : ℚ) / wY) lo hi geom
-  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 171423585 2 50 8 f.WF (by decide) ww
+  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 171414145 2 50 8 f.WF (by decide) ww
     (show (f.WF : ℚ) / wY * wY ≤ f.WF by rw [div_mul_cancel₀ _ pos.ne'])
   have hs : (1 : ℚ) / 10000 + (∑ i, (t2RankFee (f.k i) : ℚ)) / ((N : ℚ) * 2500) <
-      ((varsKerDExact wY 171423585 8 : ℚ) - varsKerDExact wY (171423585 - f.WF) 6) / ((N : ℚ) * 2500) := by
-    change _ ≤ ((varsKerDExact wY 171423585 8 : ℚ) - varsKerDExact wY (171423585 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
+      ((varsKerDExact wY 171414145 8 : ℚ) - varsKerDExact wY (171414145 - f.WF) 6) / ((N : ℚ) * 2500) := by
+    change _ ≤ ((varsKerDExact wY 171414145 8 : ℚ) - varsKerDExact wY (171414145 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
     rw [show (N : ℚ) * 50 * 50 = (N : ℚ) * 2500 by ring] at hQ
     exact span.trans_le hQ
   have ht : mixed 1 f.F ≤ 100000000 := seed.trans (by decide)
   have budget :
       (∑ i, (localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - mixed 1 f.F))) <
-      sourceSize wY 171423585 8 1 100000000 - sourceSize wY (171423585 - f.WF) 6 1 (100000000 - mixed 1 f.F) := by
+      sourceSize wY 171414145 8 1 100000000 - sourceSize wY (171414145 - f.WF) 6 1 (100000000 - mixed 1 f.F) := by
     let H := mixed 1 f.F
-    let V : ℤ := (varsKerDExact wY 171423585 8 : ℤ) - varsKerDExact wY (171423585 - f.WF) 6
+    let V : ℤ := (varsKerDExact wY 171414145 8 : ℤ) - varsKerDExact wY (171414145 - f.WF) 6
     have lc : (∑ i, (localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - H))) ≤
-        (∑ i, (t2RankFee (f.k i) : ℤ)) * (100000000 + 1) + (N : ℤ) * (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+        (∑ i, (t2RankFee (f.k i) : ℤ)) * (100000000 + 1) + (N : ℤ) * (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
       have each := Finset.sum_le_sum (s := Finset.univ) (fun i _ => t2_fee (f.k i) 100000000 H ht seed)
       simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Finset.card_univ, n, nsmul_eq_mul] at each
       exact each
     have localQ : (∑ i, ((localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - H) : ℤ) : ℚ)) ≤
         (∑ i, (t2RankFee (f.k i) : ℚ)) * (100000000 + 1) +
-        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((277 + 8 + 2 * 60 : ℕ) : ℚ) := by
+        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((281 + 8 + 2 * 60 : ℕ) : ℚ) := by
       have hq := (Int.cast_le (R := ℚ)).mpr lc
       push_cast at hq ⊢; nlinarith only [hq]
-    have gc : (gMoment wY 171423585 8 : ℚ) ≤ (varsKerDExact wY 171423585 8 : ℚ) * (171423585 / (wY - 1) : ℕ) := by
-      exact_mod_cast global_cost 171423585 8
-    have cof : (varsKerDExact wY (171423585 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) ≤
-        (varsKerDExact wY (171423585 - f.WF) 6 : ℚ) * (100000000 + 1) := by
+    have gc : (gMoment wY 171414145 8 : ℚ) ≤ (varsKerDExact wY 171414145 8 : ℚ) * (171414145 / (wY - 1) : ℕ) := by
+      exact_mod_cast global_cost 171414145 8
+    have cof : (varsKerDExact wY (171414145 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) ≤
+        (varsKerDExact wY (171414145 - f.WF) 6 : ℚ) * (100000000 + 1) := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       have hH : (0 : ℚ) ≤ H := by positivity
       linarith
-    have cm : (0 : ℚ) ≤ (gMoment wY (171423585 - f.WF) 6 : ℚ) := by positivity
+    have cm : (0 : ℚ) ≤ (gMoment wY (171414145 - f.WF) 6 : ℚ) := by positivity
     have slack : (t2Loss : ℚ) < ((1 : ℚ) / 10000) * N * 2500 * (100000000 + 1) := by
       have hpos : (0 : ℚ) < ((1 : ℚ) / 10000) * N * 2500 := by norm_num [N]
       linarith only [t2Loss_ok, hpos]
-    have lossOK : (varsKerDExact wY 171423585 8 : ℚ) * (171423585 / (wY - 1) : ℕ) +
-        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((277 + 8 + 2 * 60 : ℕ) : ℚ) = (t2Loss : ℚ) := by
+    have lossOK : (varsKerDExact wY 171414145 8 : ℚ) * (171414145 / (wY - 1) : ℕ) +
+        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((281 + 8 + 2 * 60 : ℕ) : ℚ) = (t2Loss : ℚ) := by
       unfold t2Loss; push_cast; rfl
     have strict : ((1 : ℚ) / 10000) * N * 2500 * (100000000 + 1) +
         (∑ i, (t2RankFee (f.k i) : ℚ)) * (100000000 + 1) < (V : ℚ) * (100000000 + 1) := by
@@ -1482,11 +1482,11 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
       have tp : (0 : ℚ) < 100000000 + 1 := by positivity
       have fin := mul_lt_mul_of_pos_right step tp
       dsimp only [V]; push_cast at fin ⊢; nlinarith only [fin]
-    have sc : ((sourceSize wY 171423585 8 1 100000000 -
-        sourceSize wY (171423585 - f.WF) 6 1 (100000000 - H) : ℤ) : ℚ) =
-        (varsKerDExact wY 171423585 8 : ℚ) * (100000000 + 1) - gMoment wY 171423585 8 -
-        ((varsKerDExact wY (171423585 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) -
-          gMoment wY (171423585 - f.WF) 6) := by
+    have sc : ((sourceSize wY 171414145 8 1 100000000 -
+        sourceSize wY (171414145 - f.WF) 6 1 (100000000 - H) : ℤ) : ℚ) =
+        (varsKerDExact wY 171414145 8 : ℚ) * (100000000 + 1) - gMoment wY 171414145 8 -
+        ((varsKerDExact wY (171414145 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) -
+          gMoment wY (171414145 - f.WF) 6) := by
       unfold sourceSize
       have ht' : H ≤ 100000000 := ht
       push_cast [Nat.cast_sub ht']
@@ -1496,14 +1496,14 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
     push_cast at localQ ⊢
     dsimp only [V] at strict; push_cast at strict
     nlinarith only [strict, slack, lossOK, localQ, gc, cof, cm]
-  have cg : 171423585 / (wY - 1) ≤ 100000000 - mixed 1 f.F + 1 := by
-    have hcap : 277 + 171423585 / (wY - 1) ≤ 100000000 := by decide
+  have cg : 171414145 / (wY - 1) ≤ 100000000 - mixed 1 f.F + 1 := by
+    have hcap : 281 + 171414145 / (wY - 1) ≤ 100000000 := by decide
     omega
   have cl : 8 + 2 * (50 + (6 - 1) * 2) ≤ 100000000 - mixed 1 f.F + 1 := by omega
-  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 6 171423585 100000000 2658138 (by decide) (by decide)
+  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 6 171414145 100000000 2658138 (by decide) (by decide)
     wf (by decide) seed ht cg cl budget (by decide)
 
-theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (fits : Finset I) (lo : (49 : ℚ) / 20 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 507 / 200)
     (geom : T2Profile f.k fits ((f.WF : ℚ) / wY))
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
@@ -1579,7 +1579,7 @@ def t2Objective (c : ℚ) : ℚ :=
   (1 : ℚ) / 10000 + (675600040000 : ℚ) / (2500 * 100000000) +
     t2RawLinear c / ((N : ℚ) * 100000000)
 
-def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 171245327 2 50 8 c
+def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 171235887 2 50 8 c
 
 private theorem t2Endpoints_ok :
     t2Objective (507 / 200) < t2Quotient (507 / 200) ∧ t2Objective (131 / 50) < t2Quotient (131 / 50) := by
@@ -1630,7 +1630,7 @@ private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.
   have aff : t2Objective c = (1 - t) * t2Objective (507 / 200) + t * t2Objective (131 / 50) := by
     rw [cl]; unfold t2Objective t2RawLinear; ring
   have sec : (1 - t) * t2Quotient (507 / 200) + t * t2Quotient (131 / 50) ≤ t2Quotient c :=
-    B6402ProfileSecant.vquotLbQ_ge_secant 171245327 2 50 8 (by decide) lo hi (by norm_num)
+    B6402ProfileSecant.vquotLbQ_ge_secant 171235887 2 50 8 (by decide) lo hi (by norm_num)
   have objLt : t2Objective c < t2Quotient c := by
     rw [aff]
     exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
@@ -1638,15 +1638,15 @@ private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.
   linarith only [objLt, un]
 
 private def t2Loss : ℕ :=
-  varsKerDExact wY 171245327 8 * (171245327 / (wY - 1)) + N * rankKerD 60 8 * (277 + 8 + 2 * 60)
+  varsKerDExact wY 171235887 8 * (171235887 / (wY - 1)) + N * rankKerD 60 8 * (281 + 8 + 2 * 60)
 
 private theorem t2Loss_ok :
     (t2Loss : ℚ) ≤ ((1 : ℚ) / 10000) * N * 2500 * 100000000 := by
   decide +kernel
 
-private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
+private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 281) :
     localSize (mult 50 2 6 k) 8 1 T - localSize (mult 50 2 6 k - k) 6 1 (T - H) ≤
-      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
   let μ := mult 50 2 6 k
   let a := rankKerD (μ - k) 6
   have μmax : μ ≤ 60 := mult_le 50 2 6 k (by decide)
@@ -1654,15 +1654,15 @@ private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
     ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide))).trans
       (rankKerD_mono_left _ μmax)
   have L := local_cost (μ - k) 6
-  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 60 8 * (277 + 8 + 2 * 60) := by
-    have h₁ : 6 + 2 * (μ - k) + H ≤ 277 + 8 + 2 * 60 := by omega
+  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 60 8 * (281 + 8 + 2 * 60) := by
+    have h₁ : 6 + 2 * (μ - k) + H ≤ 281 + 8 + 2 * 60 := by omega
     have h₂ := Nat.mul_le_mul hA h₁
     rw [Nat.mul_add] at h₂
     exact (Nat.add_le_add_right L _).trans h₂
   have rf : (t2RankFee k : ℤ) = (rankKerD μ 8 : ℤ) - a := by
     rw [t2RankFee_eq]
     exact Nat.cast_sub ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide)))
-  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
     exact_mod_cast LL
   have nn : (0 : ℤ) ≤ localMoment μ 8 := Int.natCast_nonneg _
   change localSize μ 8 1 T - localSize (μ - k) 6 1 (T - H) ≤ _
@@ -1672,15 +1672,15 @@ private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
   simp only [Nat.cast_one, one_mul]
   nlinarith only [LC, nn]
 
-def t2Degree : ℕ := (2 * 171245327 + 8 * (2747267 - 2 * (wY - 1))) / wY
-def t2Height : ℕ := 2 * 100000000 + 8 * 277
+def t2Degree : ℕ := (2 * 171235887 + 8 * (2747267 - 2 * (wY - 1))) / wY
+def t2Height : ℕ := 2 * 100000000 + 8 * 281
 
 theorem t2Priced :
     max (t2Height : ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height) ≤ 1000000000000000000 ∧
     t2Degree ≤ 99950 ∧ t2Height < 2 ^ 192 := by
   decide +kernel
 
-theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (S : Finset I) (lo : (507 : ℚ) / 200 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 131 / 50)
     (geom : T2Profile f.k S ((f.WF : ℚ) / wY)) :
     ∃ R : BiPoly (Polynomial K), R ≠ 0 ∧ R.natDegree ≤ t2Degree ∧
@@ -1695,48 +1695,48 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
     rw [div_mul_cancel₀ _ pos.ne'] at h
     exact h.trans (by norm_num [wY])
   have wf : f.WF ≤ 2747267 := by exact_mod_cast wfQ
-  have ww : f.WF ≤ 171245327 := wf.trans (by decide)
+  have ww : f.WF ≤ 171235887 := wf.trans (by decide)
   have n : Fintype.card I = N := by rw [BinaryIRSProfile.card_index]; rfl
   have span := t2_spatial n f.k S ((f.WF : ℚ) / wY) lo hi geom
-  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 171245327 2 50 8 f.WF (by decide) ww
+  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 171235887 2 50 8 f.WF (by decide) ww
     (show (f.WF : ℚ) / wY * wY ≤ f.WF by rw [div_mul_cancel₀ _ pos.ne'])
   have hs : (1 : ℚ) / 10000 + (∑ i, (t2RankFee (f.k i) : ℚ)) / ((N : ℚ) * 2500) <
-      ((varsKerDExact wY 171245327 8 : ℚ) - varsKerDExact wY (171245327 - f.WF) 6) / ((N : ℚ) * 2500) := by
-    change _ ≤ ((varsKerDExact wY 171245327 8 : ℚ) - varsKerDExact wY (171245327 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
+      ((varsKerDExact wY 171235887 8 : ℚ) - varsKerDExact wY (171235887 - f.WF) 6) / ((N : ℚ) * 2500) := by
+    change _ ≤ ((varsKerDExact wY 171235887 8 : ℚ) - varsKerDExact wY (171235887 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
     rw [show (N : ℚ) * 50 * 50 = (N : ℚ) * 2500 by ring] at hQ
     exact span.trans_le hQ
   have ht : mixed 1 f.F ≤ 100000000 := seed.trans (by decide)
   have budget :
       (∑ i, (localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - mixed 1 f.F))) <
-      sourceSize wY 171245327 8 1 100000000 - sourceSize wY (171245327 - f.WF) 6 1 (100000000 - mixed 1 f.F) := by
+      sourceSize wY 171235887 8 1 100000000 - sourceSize wY (171235887 - f.WF) 6 1 (100000000 - mixed 1 f.F) := by
     let H := mixed 1 f.F
-    let V : ℤ := (varsKerDExact wY 171245327 8 : ℤ) - varsKerDExact wY (171245327 - f.WF) 6
+    let V : ℤ := (varsKerDExact wY 171235887 8 : ℤ) - varsKerDExact wY (171235887 - f.WF) 6
     have lc : (∑ i, (localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - H))) ≤
-        (∑ i, (t2RankFee (f.k i) : ℤ)) * (100000000 + 1) + (N : ℤ) * (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+        (∑ i, (t2RankFee (f.k i) : ℤ)) * (100000000 + 1) + (N : ℤ) * (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
       have each := Finset.sum_le_sum (s := Finset.univ) (fun i _ => t2_fee (f.k i) 100000000 H ht seed)
       simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Finset.card_univ, n, nsmul_eq_mul] at each
       exact each
     have localQ : (∑ i, ((localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - H) : ℤ) : ℚ)) ≤
         (∑ i, (t2RankFee (f.k i) : ℚ)) * (100000000 + 1) +
-        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((277 + 8 + 2 * 60 : ℕ) : ℚ) := by
+        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((281 + 8 + 2 * 60 : ℕ) : ℚ) := by
       have hq := (Int.cast_le (R := ℚ)).mpr lc
       push_cast at hq ⊢; nlinarith only [hq]
-    have gc : (gMoment wY 171245327 8 : ℚ) ≤ (varsKerDExact wY 171245327 8 : ℚ) * (171245327 / (wY - 1) : ℕ) := by
-      exact_mod_cast global_cost 171245327 8
-    have cof : (varsKerDExact wY (171245327 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) ≤
-        (varsKerDExact wY (171245327 - f.WF) 6 : ℚ) * (100000000 + 1) := by
+    have gc : (gMoment wY 171235887 8 : ℚ) ≤ (varsKerDExact wY 171235887 8 : ℚ) * (171235887 / (wY - 1) : ℕ) := by
+      exact_mod_cast global_cost 171235887 8
+    have cof : (varsKerDExact wY (171235887 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) ≤
+        (varsKerDExact wY (171235887 - f.WF) 6 : ℚ) * (100000000 + 1) := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       have hH : (0 : ℚ) ≤ H := by positivity
       linarith
-    have cm : (0 : ℚ) ≤ (gMoment wY (171245327 - f.WF) 6 : ℚ) := by positivity
+    have cm : (0 : ℚ) ≤ (gMoment wY (171235887 - f.WF) 6 : ℚ) := by positivity
     have slack : (t2Loss : ℚ) < ((1 : ℚ) / 10000) * N * 2500 * (100000000 + 1) := by
       have hpos : (0 : ℚ) < ((1 : ℚ) / 10000) * N * 2500 := by norm_num [N]
       linarith only [t2Loss_ok, hpos]
-    have lossOK : (varsKerDExact wY 171245327 8 : ℚ) * (171245327 / (wY - 1) : ℕ) +
-        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((277 + 8 + 2 * 60 : ℕ) : ℚ) = (t2Loss : ℚ) := by
+    have lossOK : (varsKerDExact wY 171235887 8 : ℚ) * (171235887 / (wY - 1) : ℕ) +
+        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((281 + 8 + 2 * 60 : ℕ) : ℚ) = (t2Loss : ℚ) := by
       unfold t2Loss; push_cast; rfl
     have strict : ((1 : ℚ) / 10000) * N * 2500 * (100000000 + 1) +
         (∑ i, (t2RankFee (f.k i) : ℚ)) * (100000000 + 1) < (V : ℚ) * (100000000 + 1) := by
@@ -1746,11 +1746,11 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
       have tp : (0 : ℚ) < 100000000 + 1 := by positivity
       have fin := mul_lt_mul_of_pos_right step tp
       dsimp only [V]; push_cast at fin ⊢; nlinarith only [fin]
-    have sc : ((sourceSize wY 171245327 8 1 100000000 -
-        sourceSize wY (171245327 - f.WF) 6 1 (100000000 - H) : ℤ) : ℚ) =
-        (varsKerDExact wY 171245327 8 : ℚ) * (100000000 + 1) - gMoment wY 171245327 8 -
-        ((varsKerDExact wY (171245327 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) -
-          gMoment wY (171245327 - f.WF) 6) := by
+    have sc : ((sourceSize wY 171235887 8 1 100000000 -
+        sourceSize wY (171235887 - f.WF) 6 1 (100000000 - H) : ℤ) : ℚ) =
+        (varsKerDExact wY 171235887 8 : ℚ) * (100000000 + 1) - gMoment wY 171235887 8 -
+        ((varsKerDExact wY (171235887 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) -
+          gMoment wY (171235887 - f.WF) 6) := by
       unfold sourceSize
       have ht' : H ≤ 100000000 := ht
       push_cast [Nat.cast_sub ht']
@@ -1760,14 +1760,14 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
     push_cast at localQ ⊢
     dsimp only [V] at strict; push_cast at strict
     nlinarith only [strict, slack, lossOK, localQ, gc, cof, cm]
-  have cg : 171245327 / (wY - 1) ≤ 100000000 - mixed 1 f.F + 1 := by
-    have hcap : 277 + 171245327 / (wY - 1) ≤ 100000000 := by decide
+  have cg : 171235887 / (wY - 1) ≤ 100000000 - mixed 1 f.F + 1 := by
+    have hcap : 281 + 171235887 / (wY - 1) ≤ 100000000 := by decide
     omega
   have cl : 8 + 2 * (50 + (6 - 1) * 2) ≤ 100000000 - mixed 1 f.F + 1 := by omega
-  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 6 171245327 100000000 2747267 (by decide) (by decide)
+  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 6 171235887 100000000 2747267 (by decide) (by decide)
     wf (by decide) seed ht cg cl budget (by decide)
 
-theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (fits : Finset I) (lo : (507 : ℚ) / 200 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 131 / 50)
     (geom : T2Profile f.k fits ((f.WF : ℚ) / wY))
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
@@ -1843,7 +1843,7 @@ def t2Objective (c : ℚ) : ℚ :=
   (1 : ℚ) / 10000 + (675600040000 : ℚ) / (2500 * 100000000) +
     t2RawLinear c / ((N : ℚ) * 100000000)
 
-def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 171077555 2 50 8 c
+def t2Quotient (c : ℚ) : ℚ := B6402ProfileSecant.vquotLbQ 171068115 2 50 8 c
 
 private theorem t2Endpoints_ok :
     t2Objective (131 / 50) < t2Quotient (131 / 50) ∧ t2Objective (27 / 10) < t2Quotient (27 / 10) := by
@@ -1894,7 +1894,7 @@ private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.
   have aff : t2Objective c = (1 - t) * t2Objective (131 / 50) + t * t2Objective (27 / 10) := by
     rw [cl]; unfold t2Objective t2RawLinear; ring
   have sec : (1 - t) * t2Quotient (131 / 50) + t * t2Quotient (27 / 10) ≤ t2Quotient c :=
-    B6402ProfileSecant.vquotLbQ_ge_secant 171077555 2 50 8 (by decide) lo hi (by norm_num)
+    B6402ProfileSecant.vquotLbQ_ge_secant 171068115 2 50 8 (by decide) lo hi (by norm_num)
   have objLt : t2Objective c < t2Quotient c := by
     rw [aff]
     exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
@@ -1902,15 +1902,15 @@ private theorem t2_spatial {E : Type*} [Fintype E] [DecidableEq E] (n : Fintype.
   linarith only [objLt, un]
 
 private def t2Loss : ℕ :=
-  varsKerDExact wY 171077555 8 * (171077555 / (wY - 1)) + N * rankKerD 60 8 * (277 + 8 + 2 * 60)
+  varsKerDExact wY 171068115 8 * (171068115 / (wY - 1)) + N * rankKerD 60 8 * (281 + 8 + 2 * 60)
 
 private theorem t2Loss_ok :
     (t2Loss : ℚ) ≤ ((1 : ℚ) / 10000) * N * 2500 * 100000000 := by
   decide +kernel
 
-private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
+private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 281) :
     localSize (mult 50 2 6 k) 8 1 T - localSize (mult 50 2 6 k - k) 6 1 (T - H) ≤
-      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+      (t2RankFee k : ℤ) * (T + 1) + (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
   let μ := mult 50 2 6 k
   let a := rankKerD (μ - k) 6
   have μmax : μ ≤ 60 := mult_le 50 2 6 k (by decide)
@@ -1918,15 +1918,15 @@ private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
     ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide))).trans
       (rankKerD_mono_left _ μmax)
   have L := local_cost (μ - k) 6
-  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 60 8 * (277 + 8 + 2 * 60) := by
-    have h₁ : 6 + 2 * (μ - k) + H ≤ 277 + 8 + 2 * 60 := by omega
+  have LL : localMoment (μ - k) 6 + a * H ≤ rankKerD 60 8 * (281 + 8 + 2 * 60) := by
+    have h₁ : 6 + 2 * (μ - k) + H ≤ 281 + 8 + 2 * 60 := by omega
     have h₂ := Nat.mul_le_mul hA h₁
     rw [Nat.mul_add] at h₂
     exact (Nat.add_le_add_right L _).trans h₂
   have rf : (t2RankFee k : ℤ) = (rankKerD μ 8 : ℤ) - a := by
     rw [t2RankFee_eq]
     exact Nat.cast_sub ((rankKerD_mono_left 6 (Nat.sub_le μ k)).trans (rankKerD_mono_right μ (by decide)))
-  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+  have LC : (localMoment (μ - k) 6 : ℤ) + a * H ≤ (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
     exact_mod_cast LL
   have nn : (0 : ℤ) ≤ localMoment μ 8 := Int.natCast_nonneg _
   change localSize μ 8 1 T - localSize (μ - k) 6 1 (T - H) ≤ _
@@ -1936,15 +1936,15 @@ private theorem t2_fee (k T H : ℕ) (ht : H ≤ T) (hh : H ≤ 277) :
   simp only [Nat.cast_one, one_mul]
   nlinarith only [LC, nn]
 
-def t2Degree : ℕ := (2 * 171077555 + 8 * (2831153 - 2 * (wY - 1))) / wY
-def t2Height : ℕ := 2 * 100000000 + 8 * 277
+def t2Degree : ℕ := (2 * 171068115 + 8 * (2831153 - 2 * (wY - 1))) / wY
+def t2Height : ℕ := 2 * 100000000 + 8 * 281
 
 theorem t2Priced :
     max (t2Height : ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height) ≤ 1000000000000000000 ∧
     t2Degree ≤ 99950 ∧ t2Height < 2 ^ 192 := by
   decide +kernel
 
-theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (S : Finset I) (lo : (131 : ℚ) / 50 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 27 / 10)
     (geom : T2Profile f.k S ((f.WF : ℚ) / wY)) :
     ∃ R : BiPoly (Polynomial K), R ≠ 0 ∧ R.natDegree ≤ t2Degree ∧
@@ -1959,48 +1959,48 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
     rw [div_mul_cancel₀ _ pos.ne'] at h
     exact h.trans (by norm_num [wY])
   have wf : f.WF ≤ 2831153 := by exact_mod_cast wfQ
-  have ww : f.WF ≤ 171077555 := wf.trans (by decide)
+  have ww : f.WF ≤ 171068115 := wf.trans (by decide)
   have n : Fintype.card I = N := by rw [BinaryIRSProfile.card_index]; rfl
   have span := t2_spatial n f.k S ((f.WF : ℚ) / wY) lo hi geom
-  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 171077555 2 50 8 f.WF (by decide) ww
+  have hQ := B6402ProfileSecant.vquotLbQ_le_exact 171068115 2 50 8 f.WF (by decide) ww
     (show (f.WF : ℚ) / wY * wY ≤ f.WF by rw [div_mul_cancel₀ _ pos.ne'])
   have hs : (1 : ℚ) / 10000 + (∑ i, (t2RankFee (f.k i) : ℚ)) / ((N : ℚ) * 2500) <
-      ((varsKerDExact wY 171077555 8 : ℚ) - varsKerDExact wY (171077555 - f.WF) 6) / ((N : ℚ) * 2500) := by
-    change _ ≤ ((varsKerDExact wY 171077555 8 : ℚ) - varsKerDExact wY (171077555 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
+      ((varsKerDExact wY 171068115 8 : ℚ) - varsKerDExact wY (171068115 - f.WF) 6) / ((N : ℚ) * 2500) := by
+    change _ ≤ ((varsKerDExact wY 171068115 8 : ℚ) - varsKerDExact wY (171068115 - f.WF) 6) / ((N : ℚ) * 50 * 50) at hQ
     rw [show (N : ℚ) * 50 * 50 = (N : ℚ) * 2500 by ring] at hQ
     exact span.trans_le hQ
   have ht : mixed 1 f.F ≤ 100000000 := seed.trans (by decide)
   have budget :
       (∑ i, (localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - mixed 1 f.F))) <
-      sourceSize wY 171077555 8 1 100000000 - sourceSize wY (171077555 - f.WF) 6 1 (100000000 - mixed 1 f.F) := by
+      sourceSize wY 171068115 8 1 100000000 - sourceSize wY (171068115 - f.WF) 6 1 (100000000 - mixed 1 f.F) := by
     let H := mixed 1 f.F
-    let V : ℤ := (varsKerDExact wY 171077555 8 : ℤ) - varsKerDExact wY (171077555 - f.WF) 6
+    let V : ℤ := (varsKerDExact wY 171068115 8 : ℤ) - varsKerDExact wY (171068115 - f.WF) 6
     have lc : (∑ i, (localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - H))) ≤
-        (∑ i, (t2RankFee (f.k i) : ℤ)) * (100000000 + 1) + (N : ℤ) * (rankKerD 60 8 : ℤ) * ((277 + 8 + 2 * 60 : ℕ) : ℤ) := by
+        (∑ i, (t2RankFee (f.k i) : ℤ)) * (100000000 + 1) + (N : ℤ) * (rankKerD 60 8 : ℤ) * ((281 + 8 + 2 * 60 : ℕ) : ℤ) := by
       have each := Finset.sum_le_sum (s := Finset.univ) (fun i _ => t2_fee (f.k i) 100000000 H ht seed)
       simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Finset.card_univ, n, nsmul_eq_mul] at each
       exact each
     have localQ : (∑ i, ((localSize (mult 50 2 6 (f.k i)) 8 1 100000000 -
         localSize (mult 50 2 6 (f.k i) - f.k i) 6 1 (100000000 - H) : ℤ) : ℚ)) ≤
         (∑ i, (t2RankFee (f.k i) : ℚ)) * (100000000 + 1) +
-        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((277 + 8 + 2 * 60 : ℕ) : ℚ) := by
+        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((281 + 8 + 2 * 60 : ℕ) : ℚ) := by
       have hq := (Int.cast_le (R := ℚ)).mpr lc
       push_cast at hq ⊢; nlinarith only [hq]
-    have gc : (gMoment wY 171077555 8 : ℚ) ≤ (varsKerDExact wY 171077555 8 : ℚ) * (171077555 / (wY - 1) : ℕ) := by
-      exact_mod_cast global_cost 171077555 8
-    have cof : (varsKerDExact wY (171077555 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) ≤
-        (varsKerDExact wY (171077555 - f.WF) 6 : ℚ) * (100000000 + 1) := by
+    have gc : (gMoment wY 171068115 8 : ℚ) ≤ (varsKerDExact wY 171068115 8 : ℚ) * (171068115 / (wY - 1) : ℕ) := by
+      exact_mod_cast global_cost 171068115 8
+    have cof : (varsKerDExact wY (171068115 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) ≤
+        (varsKerDExact wY (171068115 - f.WF) 6 : ℚ) * (100000000 + 1) := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       have hH : (0 : ℚ) ≤ H := by positivity
       linarith
-    have cm : (0 : ℚ) ≤ (gMoment wY (171077555 - f.WF) 6 : ℚ) := by positivity
+    have cm : (0 : ℚ) ≤ (gMoment wY (171068115 - f.WF) 6 : ℚ) := by positivity
     have slack : (t2Loss : ℚ) < ((1 : ℚ) / 10000) * N * 2500 * (100000000 + 1) := by
       have hpos : (0 : ℚ) < ((1 : ℚ) / 10000) * N * 2500 := by norm_num [N]
       linarith only [t2Loss_ok, hpos]
-    have lossOK : (varsKerDExact wY 171077555 8 : ℚ) * (171077555 / (wY - 1) : ℕ) +
-        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((277 + 8 + 2 * 60 : ℕ) : ℚ) = (t2Loss : ℚ) := by
+    have lossOK : (varsKerDExact wY 171068115 8 : ℚ) * (171068115 / (wY - 1) : ℕ) +
+        (N : ℚ) * (rankKerD 60 8 : ℚ) * ((281 + 8 + 2 * 60 : ℕ) : ℚ) = (t2Loss : ℚ) := by
       unfold t2Loss; push_cast; rfl
     have strict : ((1 : ℚ) / 10000) * N * 2500 * (100000000 + 1) +
         (∑ i, (t2RankFee (f.k i) : ℚ)) * (100000000 + 1) < (V : ℚ) * (100000000 + 1) := by
@@ -2010,11 +2010,11 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
       have tp : (0 : ℚ) < 100000000 + 1 := by positivity
       have fin := mul_lt_mul_of_pos_right step tp
       dsimp only [V]; push_cast at fin ⊢; nlinarith only [fin]
-    have sc : ((sourceSize wY 171077555 8 1 100000000 -
-        sourceSize wY (171077555 - f.WF) 6 1 (100000000 - H) : ℤ) : ℚ) =
-        (varsKerDExact wY 171077555 8 : ℚ) * (100000000 + 1) - gMoment wY 171077555 8 -
-        ((varsKerDExact wY (171077555 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) -
-          gMoment wY (171077555 - f.WF) 6) := by
+    have sc : ((sourceSize wY 171068115 8 1 100000000 -
+        sourceSize wY (171068115 - f.WF) 6 1 (100000000 - H) : ℤ) : ℚ) =
+        (varsKerDExact wY 171068115 8 : ℚ) * (100000000 + 1) - gMoment wY 171068115 8 -
+        ((varsKerDExact wY (171068115 - f.WF) 6 : ℚ) * ((100000000 : ℚ) - H + 1) -
+          gMoment wY (171068115 - f.WF) 6) := by
       unfold sourceSize
       have ht' : H ≤ 100000000 := ht
       push_cast [Nat.cast_sub ht']
@@ -2024,14 +2024,14 @@ theorem from_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mix
     push_cast at localQ ⊢
     dsimp only [V] at strict; push_cast at strict
     nlinarith only [strict, slack, lossOK, localQ, gc, cof, cm]
-  have cg : 171077555 / (wY - 1) ≤ 100000000 - mixed 1 f.F + 1 := by
-    have hcap : 277 + 171077555 / (wY - 1) ≤ 100000000 := by decide
+  have cg : 171068115 / (wY - 1) ≤ 100000000 - mixed 1 f.F + 1 := by
+    have hcap : 281 + 171068115 / (wY - 1) ≤ 100000000 := by decide
     omega
   have cl : 8 + 2 * (50 + (6 - 1) * 2) ≤ 100000000 - mixed 1 f.F + 1 := by omega
-  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 6 171077555 100000000 2831153 (by decide) (by decide)
+  exact B6410WeightedQuadratic.resultant_bound f 50 8 2 6 171068115 100000000 2831153 (by decide) (by decide)
     wf (by decide) seed ht cg cl budget (by decide)
 
-theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (fits : Finset I) (lo : (131 : ℚ) / 50 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 27 / 10)
     (geom : T2Profile f.k fits ((f.WF : ℚ) / wY))
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
@@ -2048,7 +2048,7 @@ theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed 
 
 end T2d
 
-theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 277)
+theorem labels_of_t2_recovery {u₀ u₁ : I → K} (f : Model u₀ u₁) (seed : mixed 1 f.F ≤ 281)
     (fits : Finset I) (lo : (117 : ℚ) / 50 ≤ (f.WF : ℚ) / wY) (hi : (f.WF : ℚ) / wY ≤ 27 / 10)
     (geom : T2Profile f.k fits ((f.WF : ℚ) / wY))
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
