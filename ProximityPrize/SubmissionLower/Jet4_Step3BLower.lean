@@ -51,12 +51,12 @@ private theorem agree_pair_le_step3B {w Γ s} (h : Messages6978 w Γ s)
     (sites : Finset I)
     (hγval : ∀ i ∈ sites, (s γ).eval (node i) = w i)
     (hηval : ∀ i ∈ sites, (s η).eval (node i) = w i) :
-    sites.card ≤ 133458 := by
+    sites.card ≤ 133415 := by
   classical
   let diff := s γ - s η
   have hdiff : diff ≠ 0 := sub_ne_zero.mpr (fun heq => hne (h.distinct hγ hη heq))
-  have hdeg : diff.natDegree ≤ 133458 :=
-    (Polynomial.natDegree_sub_le _ _).trans (max_le (h.degree γ hγ) (h.degree η hη))
+  have hdeg : diff.natDegree ≤ 133415 :=
+    (Polynomial.natDegree_sub_le _ _).trans (max_le (h.degree79 γ hγ) (h.degree79 η hη))
   have hroots : (sites.image node).card ≤ diff.natDegree := by
     apply Polynomial.card_le_degree_of_subset_roots
     intro a ha
@@ -88,6 +88,7 @@ private theorem count_by_nodes_step3B {α ι : Type*} [Fintype ι] [DecidableEq 
 private theorem nodeCapacity_count_step3B {w Γ s d} (h : Messages6978 w Γ s)
     (hc : NodeCapacity w Γ s d) :
     46194 * Γ.card ≤ 82492 * d + 46194 := by
+  apply Koala6978.Jet4.incidence79_to_78
   classical
   by_cases hsmall : Γ.card ≤ 1
   · omega
@@ -98,8 +99,8 @@ private theorem nodeCapacity_count_step3B {w Γ s d} (h : Messages6978 w Γ s)
   let U : Finset I := Finset.univ \ persistent
   let hits (γ : K) : Finset I := Finset.univ.filter fun i => (s γ).eval (node i) = w i
   let supports (γ : K) : Finset U := (hits γ \ persistent).subtype (· ∈ U)
-  let a : ℕ := 179652 - persistent.card
-  let b : ℕ := 133458 - persistent.card
+  let a : ℕ := 179643 - persistent.card
+  let b : ℕ := 133415 - persistent.card
   have hU : Fintype.card U = 262144 - persistent.card := by
     rw [Fintype.card_coe]
     change (Finset.univ \ persistent).card = _
@@ -149,45 +150,45 @@ private theorem nodeCapacity_count_step3B {w Γ s d} (h : Messages6978 w Γ s)
   have hincNat := count_by_nodes_step3B Γ supports hsize hcap
   let l : ℤ := Γ.card
   let x : ℤ := a
-  have hb : (b : ℤ) = x - 46194 := by
+  have hb : (b : ℤ) = x - 46228 := by
     dsimp [b, x, a]
-    push_cast [Nat.cast_sub hpN, Nat.cast_sub (hpN.trans (by decide : 133458 ≤ 179652))]
+    push_cast [Nat.cast_sub hpN, Nat.cast_sub (hpN.trans (by decide : 133415 ≤ 179643))]
     ring
-  have hu : (Fintype.card U : ℤ) = x + 82492 := by
+  have hu : (Fintype.card U : ℤ) = x + 82501 := by
     rw [hU]
     dsimp [x, a]
-    push_cast [Nat.cast_sub (hpN.trans (by decide : 133458 ≤ 262144)),
-      Nat.cast_sub (hpN.trans (by decide : 133458 ≤ 179652))]
+    push_cast [Nat.cast_sub (hpN.trans (by decide : 133415 ≤ 262144)),
+      Nat.cast_sub (hpN.trans (by decide : 133415 ≤ 179643))]
     ring
-  have hinc' : l * x ≤ (x + 82492) * (d : ℤ) := by
+  have hinc' : l * x ≤ (x + 82501) * (d : ℤ) := by
     rw [← hu]; dsimp only [l, x]; exact_mod_cast hincNat
-  have hinc : (l - (d : ℤ)) * x ≤ 82492 * d := by nlinarith only [hinc']
+  have hinc : (l - (d : ℤ)) * x ≤ 82501 * d := by nlinarith only [hinc']
   by_contra! hbadNat
-  have hbad : 82492 * (d : ℤ) < (l - 1) * 46194 := by
-    have hc : 82492 * (d : ℤ) + 46194 < 46194 * l := by dsimp only [l]; exact_mod_cast hbadNat
+  have hbad : 82501 * (d : ℤ) < (l - 1) * 46228 := by
+    have hc : 82501 * (d : ℤ) + 46228 < 46228 * l := by dsimp only [l]; exact_mod_cast hbadNat
     linarith only [hc]
   have hd0 : (0 : ℤ) ≤ d := Int.natCast_nonneg _
   have hl0 : (0 : ℤ) < l := by dsimp [l]; exact_mod_cast (show 0 < Γ.card by omega)
   have hk : 0 < l - (d : ℤ) := by linarith only [hbad, hd0]
-  have hcoef : 36298 * (d : ℤ) < (l - (d : ℤ)) * 46194 := by linarith only [hbad]
-  have hden : 0 < 82492 * 46194 - 36298 * x := by
-    have hle := mul_le_mul_of_nonneg_left hinc (by decide : (0 : ℤ) ≤ 36298)
-    have hlt := mul_lt_mul_of_pos_right hcoef (by decide : (0 : ℤ) < 82492)
-    have hpos : 0 < (l - (d : ℤ)) * (82492 * 46194 - 36298 * x) := by nlinarith only [hle, hlt]
+  have hcoef : 36273 * (d : ℤ) < (l - (d : ℤ)) * 46228 := by linarith only [hbad]
+  have hden : 0 < 82501 * 46228 - 36273 * x := by
+    have hle := mul_le_mul_of_nonneg_left hinc (by decide : (0 : ℤ) ≤ 36273)
+    have hlt := mul_lt_mul_of_pos_right hcoef (by decide : (0 : ℤ) < 82501)
+    have hpos : 0 < (l - (d : ℤ)) * (82501 * 46228 - 36273 * x) := by nlinarith only [hle, hlt]
     exact pos_of_mul_pos_right hpos hk.le
   have hdenNat : Fintype.card U * b < a * a := by
     have hi : (Fintype.card U : ℤ) * (b : ℤ) < x * x := by rw [hu, hb]; nlinarith only [hden]
     dsimp only [x] at hi; exact_mod_cast hi
-  have hba : b ≤ a := Nat.sub_le_sub_right (by decide : 133458 ≤ 179652) _
+  have hba : b ≤ a := Nat.sub_le_sub_right (by decide : 133415 ≤ 179643) _
   have hj := Finset.card_mul_sq_sub_card_mul_le_of_inter_card_le Γ supports a b hsize hpair
   have hjInt : l * ((a * a - Fintype.card U * b : ℕ) : ℤ) ≤
       (Fintype.card U : ℤ) * ((a - b : ℕ) : ℤ) := by dsimp only [l]; exact_mod_cast hj
   push_cast [Nat.cast_sub hba, Nat.cast_sub hdenNat.le] at hjInt
   rw [hu, hb] at hjInt
-  have hj' : (l - 1) * 82492 * 46194 ≤ (36298 * l + 46194) * x := by nlinarith only [hjInt]
+  have hj' : (l - 1) * 82501 * 46228 ≤ (36273 * l + 46228) * x := by nlinarith only [hjInt]
   have hle := mul_le_mul_of_nonneg_left hj' hk.le
-  have hle' := mul_le_mul_of_nonneg_left hinc (show 0 ≤ 36298 * l + 46194 by linarith only [hl0])
-  have hpos := mul_lt_mul_of_pos_left hbad (show 0 < 82492 * l by linarith only [hl0])
+  have hle' := mul_le_mul_of_nonneg_left hinc (show 0 ≤ 36273 * l + 46228 by linarith only [hl0])
+  have hpos := mul_lt_mul_of_pos_left hbad (show 0 < 82501 * l by linarith only [hl0])
   nlinarith only [hle, hle', hpos]
 
 private theorem nodeFamily_count_step3B {w Γ s} (C : NodeFamily w Γ s) (h : Messages6978 w Γ s) :

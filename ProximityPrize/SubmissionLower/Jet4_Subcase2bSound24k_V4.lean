@@ -17,7 +17,7 @@ open K1_13_2_2 (JetExp gradeWeight oldWeight)
 open Koala6978.Jet4.Row4Bank24000 (cap24000 maxOrder24000 layerNeed24000 symCount24000)
 open scoped BigOperators
 
-/-! # `V4-BC8` Fast Pure-`Nat` Bytecode Verifier for `m_p = 24000, s = 2, 69.77 (A = 179652, h ≤ 2370, D = 133421), shift = 1`
+/-! # `V4-BC8` Fast Pure-`Nat` Bytecode Verifier for `m_p = 24000, s = 2, 69.77 (A = 179662, h ≤ 2370, D = 133441), shift = 1`
 
 Locked constants:
 - `LAYER_NEED_6976  = 699449443392357312`

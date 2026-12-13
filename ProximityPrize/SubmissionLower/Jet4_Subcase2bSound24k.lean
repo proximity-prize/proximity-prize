@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCertBase24k
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bSound
+import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Base
 
 set_option autoImplicit false
 set_option Elab.async false
