@@ -84,7 +84,7 @@ theorem native_nonsquare_Tzero_excluded {D : KerD45Data} (S : KerD45Syzygy D)
     (R : E) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4)
     (O_ne : rationalOdd (nativeBetaCoefficient D)≠0)
-    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (gate : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576) : False := by
   let a := planeMap (D.gj 2)
   let M := planeMap Ndom

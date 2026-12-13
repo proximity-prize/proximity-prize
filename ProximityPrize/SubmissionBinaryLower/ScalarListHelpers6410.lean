@@ -367,7 +367,7 @@ theorem small_gap_scalar_6430 (core : JetStabilizedPricing)
     {u : I → K} {F₀ : ContactPoly K} (f : Model u (fun _ => 0) 1)
     (lift : f.F = cLiftZ F₀)
     (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
-    (charge : B6407LabelAlphabet.charge f < 117999)
+    (charge : B6407LabelAlphabet.charge f < 143232)
     (S : Finset (K[X]))
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
@@ -517,7 +517,7 @@ theorem small_gap_scalar_6430 (core : JetStabilizedPricing)
     have ft₄ : 7 * r.D.W_F + 2097152 + 8 < 8 * (r.D.n2 + 2 * r.D.n3) + 23 * wY := by
       rw [r.weight, cs.2.2.1, cs.2.2.2]; exact geometry.fourth
     obtain ⟨R, T_nf, normal⟩ := B6407NativePlace.native_fourth_normal_form_of_profile s ft₄
-    have affineLoad : r.D.W_F + 1 - 5 * wY + 2 * (r.D.n0 + r.D.n1) < 433774 := by
+    have affineLoad : r.D.W_F + 1 - 5 * wY + 2 * (r.D.n0 + r.D.n1) < 445000 := by
       rw [r.weight, cs.1, cs.2.1]; have pl := geometry.plane; norm_num [wY]; omega
     have paidU : FamilyPayment u (fun _ => 0) 1 U P_map Az capJet :=
       core (Or.inl rfl) f window geometry derivativeGate plane

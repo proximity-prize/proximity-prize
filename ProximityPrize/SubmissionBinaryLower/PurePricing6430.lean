@@ -36,8 +36,8 @@ private theorem pure_resultant {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[
 
 private theorem pure_arithmetic (k a t n m v z : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) (hv : 0 ≤ v)
     (resultant : 10*k-2*a ≤ 8*t-2097176) (lower : -n ≤ k)
-    (finite : 3*a ≤ 10*k+9*(n+m)+4*n-27*v) (den : z ≤ a) :
-    261568000 < 1000*t+2208*n+1103*m-1077*v-112*z := by
+    (finite : 3*a ≤ 10*k+9*(n+m)+4*n-27*v) (den : z ≤ k + 2*n + m) :
+    260700000000 < 1000000*t+2075927*n+1037751*m-1036757*v-143887*z := by
   linarith
 
 theorem pure_pricing6430 : PureSquarePricing := by
@@ -46,16 +46,11 @@ theorem pure_pricing6430 : PureSquarePricing := by
   obtain ⟨p,Q,r,data,qn,_,p2,q2,r2,_,finite⟩ :=
     low_representative_pure_square_rows d low geom s p0 bn flat
   have lower := data.root_degree_lower6430 bn qn p2 q2 r2 low.orderCap d.primitiveFibre
-  have zle : (denominator (d.D.gj 2)).natDegree ≤ (d.D.gj 2).natDegree := by
-    obtain ⟨g,gn,_,fact⟩ := B6407ExteriorHasse.denominator_factor (d.D.gj 2) d.D.g2_ne_zero
-    have hdn : denominator (d.D.gj 2) ≠ 0 := fun h => d.D.g2_ne_zero (by simpa [h] using fact.symm)
-    have hd := congrArg Polynomial.natDegree fact
-    rw [Polynomial.natDegree_mul gn hdn] at hd
-    omega
+  have zle := data.odd_degree_budget6434 bn qn p2 q2 r2 low.orderCap d.primitiveFibre
   rw [Nat.cast_add] at finite
   unfold Square6430.BetaObjective
   exact pure_arithmetic _ _ _ _ _ _ _ (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-    (Int.natCast_nonneg _) (pure_resultant data) lower finite (by exact_mod_cast zle)
+    (Int.natCast_nonneg _) (pure_resultant data) lower finite zle
 
 theorem native_pricing6430 : JetStabilizedPricing := native_cases6430 pure_pricing6430
 

@@ -2,7 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDeep6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPlaneGeometry6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondQuarticOrder6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPowers6407
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallRows6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallCredit6435
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionWitness6430
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -122,7 +123,7 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φzero : A.secondPhi B=0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -131,7 +132,8 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     let nr := ord x (ext (planeMap J))
     2*max 0 (-ord x (ext (nativeShiftedQuotient s q r)))≤
       2*ord x (ext (nativeDeterminantValue p q r))+ord x (ext A.P)+ord x (ext B.next)+
-        (H:ℤ)*(nr-nr%2)+10*squarePolarAllowance D x-8*alphaThreeCredit D x := by
+        (H:ℤ)*(nr-nr%2)+10*squarePolarAllowance D x-8*alphaThreeCredit D x-
+        2*orderOneCredit D x := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let Q₀ := ext (planeMap q)
@@ -350,7 +352,7 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     have e : G₁=(ext (planeMap J))^H := by
       simpa only [G₁,map_pow] using congrArg ext (congrArg planeMap power)
     rw [e,ord_pow x ((_root_.map_ne_zero ext).mpr (nz _ Jn))]
-  have res := alpha_small_scalar (ord x f₁) (ord x g) α h (ord x yf) m
+  have res := alpha_small_credit6435 (ord x f₁) (ord x g) α h (ord x yf) m
     (ord x (ext (nativeDeterminantValue p q r))-4*c) (ord x (ext A.P))
     (max 0 (-ord x (ext (nativeShiftedQuotient s q r)))) (ord x R₀) (ord x T₀)
     (ord x Q₀) (ord x G₁) (ord x Y₁) (ord x f₂) (ord x WP) (ord x zd) (ord x yd)
@@ -358,6 +360,9 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     ⟨site,a0,(A.factor_orders bn x).1,bh,factor,qOrd,m0,mθ,k0,ul,bo _ y1p,z0 _, 
       coprime_orders x _ _ g₁n B.den_ne (A.second_G_reduced B),f₂Ord,zunit,polar.2,z0 _,wOrder,pay,
       z0 _,tr,companion,yroot,separate,minBound⟩ (cast_small_power H Hcase) powOrd
+    (orderOneCredit D x) (one_allowance6430 D x)
+    (one_determinant6430 s p q r qn p2 q2 r2 R T norm x y e m me m0 mθ positive)
+    (A.cross_order_nonnegative bn x Pn)
   dsimp only at res ⊢
   linarith only [res]
 

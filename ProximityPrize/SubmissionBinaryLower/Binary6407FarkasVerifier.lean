@@ -22,7 +22,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1480504`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479943`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -50,7 +50,7 @@ local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
 
-def A : ℕ := 1480504
+def A : ℕ := 1479943
 def BadOn6407 (u₀ u₁ : Idx → Fld) (Az : Finset Idx) : Prop :=
   ¬ ∃ p₀ p₁ : Fld[X], p₀.natDegree ≤ wY ∧ p₁.natDegree ≤ wY ∧
     ∀ i ∈ Az, p₀.eval (BinaryIRSProfile.domain i) = u₀ i ∧
@@ -189,7 +189,7 @@ theorem card_le_of_biPoly_pow
   exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
 
 theorem cert220000_6407 :
-    ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1877152 828575 1260504 22 33 595 := by
+    ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1876232 827655 1259023 24 36 610 := by
   refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_⟩
   · simp only [ReedSolomon.HiddenDerivative.johnsonWeightedR,
       ReedSolomon.HiddenDerivative.johnsonWeightedU,
@@ -209,8 +209,8 @@ theorem cert220000_6407 :
     norm_num
 
 theorem count220000_6407 :
-    ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1877152 828575 1260504 33 595 ≤
-      159215215179 := by
+    ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1876232 827655 1259023 36 610 ≤
+      174467966062 := by
   simp only [ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount]
   norm_num
 end B6407HybridP64

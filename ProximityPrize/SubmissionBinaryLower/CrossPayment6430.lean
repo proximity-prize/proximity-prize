@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.CrossCompanionPayer6432
 import ProximityPrize.SubmissionBinaryLower.CrossDirectPayer6430
 import ProximityPrize.SubmissionBinaryLower.CrossObjective6430
 import ProximityPrize.SubmissionBinaryLower.NativePayerBridge6430
@@ -25,13 +26,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 
-open B6430CrossDirectShear
 
 variable {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 variable {S : Finset K} {P : K→K[X]} {Az : K→Finset I} {z : K}
 
 theorem payment_of_cross6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 428582)
+    (gate : DerivativeGate f)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 442600)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001)
     (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
@@ -46,15 +47,33 @@ theorem payment_of_cross6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
   rw [f.fw] at w
   change den.natDegree + 4 * 1048575 + (1048575 - 1) ≤ f.WF at w
   have upper := window.weightCap
+  unfold DerivativeGate at gate
   unfold CrossObjective6430 at row
-  rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at row
-  have pass := cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
-    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-    (by omega) (by omega) (by omega) (by omega) row
-  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩ :=
-    payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
-  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
-  unfold coreBudget6430 escapeReserve denominatorReserve
-  omega
+  rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable,← B6407H16Total.exceptional_eq_native d] at row
+  rcases row with row | row | row
+  · have pass := B6430CrossDirectShear.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+      (by omega) (by omega) (by omega) (by omega) row
+    obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩ :=
+      B6430CrossDirectShear.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+    refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+    unfold coreBudget6430 escapeReserve denominatorReserve
+    omega
+  · have pass := B6432CrossCompanionShear.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+      (by omega) (by omega) (by omega) (by omega) row
+    obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩ :=
+      B6432CrossCompanionShear.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+    refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+    unfold coreBudget6430 escapeReserve denominatorReserve
+    omega
+  · have pass := B6437ExtraCrossShear.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+      (by omega) (by omega) (by omega) (by omega) row
+    obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩ :=
+      B6437ExtraCrossShear.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+    refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+    unfold coreBudget6430 escapeReserve denominatorReserve
+    omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

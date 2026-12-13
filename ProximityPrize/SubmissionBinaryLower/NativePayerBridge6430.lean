@@ -32,7 +32,7 @@ variable {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 variable {S : Finset K} {P : K→K[X]} {Az : K→Finset I} {z : K}
 
 theorem window_charge6430 (window : ResidualWindow f) :
-    exceptionalCount f + 3 * (three f).card ≤ 117998 := by
+    exceptionalCount f + 3 * (three f).card ≤ 143231 := by
   let B := Finset.univ.filter (fun i : I => f.k i = 2)
   have eq := Finset.card_filter_add_card_filter_not (s := B) (B6407LabelFibre.exceptional f)
   have e : B.filter (B6407LabelFibre.exceptional f) = B6407LabelAlphabet.exceptions f := by
@@ -44,11 +44,12 @@ theorem window_charge6430 (window : ResidualWindow f) :
   rw [e,r] at eq
   have he : exceptionalCount f = B.card - (regular f).card := rfl
   have h := window.charge
-  change (B6407LabelAlphabet.exceptions f).card + 3 * (three f).card < 117999 at h
+  change (B6407LabelAlphabet.exceptions f).card + 3 * (three f).card < 143232 at h
   omega
 
 theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
-    (geom : Geometry f) (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 428582)
+    (geom : Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 442600)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001)
     (hz : z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
@@ -65,15 +66,16 @@ theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f
       rw [←u.fitSet]
       exact u.D.hAz_card
     obtain ⟨Q,F,qn,qd,exc,seed,wt,van,deficit⟩ :=
-      native_jetcap1_certificate_6430 hq f window.lower window.weightCap window.height.le
-        (by omega) (by omega) (by omega) geom S P Az native agreement gap hz d low s mid clean
+      native_jetcap1_certificate_6430 hq f window.lower
+        (by unfold B6407SmallGateOrdinary.DerivativeGate at derivativeGate; omega) (by have := window.height; omega)
+        (by omega) derivativeGate (by omega) (by omega) geom S P Az native agreement gap hz d low s mid clean
         R T normal den red stable large
-    have ticket : SliceTicket u₀ u₁ q (S \ F) P Az (4194552741713265820*q) :=
-      SliceTicket.lineOrder Q 3000 19190 (380105780*q) 20708503079 188784000 (jetcap1Witness q)
+    have ticket : SliceTicket u₀ u₁ q (S \ F) P Az (4600000000000000000*q) :=
+      SliceTicket.lineOrder Q 2990 19190 (360108360*q) 20900000000 212400000 (jetcap1Witness q)
         (by rcases hq with rfl | rfl <;> decide +kernel) qn qd seed wt
         (fun z hz => van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
         (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
-    refine ⟨F,1,fun _ => S \ F,fun _ => 4194552741713265820*q,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
+    refine ⟨F,1,fun _ => S \ F,fun _ => 4600000000000000000*q,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
     · intro v hv
       by_cases he : v ∈ F
       · exact Finset.mem_union_left _ he
@@ -87,7 +89,8 @@ theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f
     omega
 
 theorem payment_of_flat_beta6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 428582)
+    (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 442600)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001)
     (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
@@ -99,12 +102,12 @@ theorem payment_of_flat_beta6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
   have ev := window_charge6430 window
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
   have counts := same_counts d cap
-  have width : d.D.W_F + 1 - 5*wY + 2*(d.D.n0+d.D.n1) < 433774 := by
+  have width : d.D.W_F + 1 - 5*wY + 2*(d.D.n0+d.D.n1) < 445000 := by
     rw [d.weight,counts.1,counts.2.1]
     norm_num [wY]
     omega
   exact BetaDirect6430.beta_direct_close_6430 hq f window.lower window.weightCap
-    (window.height.le.trans (Nat.mul_le_mul_right _ (by decide))) cap (by omega)
+    (window.height.le.trans (Nat.mul_le_mul_right _ (by decide))) cap plane derivativeGate (by omega)
     (by omega) (by omega) den red S P Az native gap d s p0
     (native_M21_nonzero_of_middle s G.middle width) data G stable
 

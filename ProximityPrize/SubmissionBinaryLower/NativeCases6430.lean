@@ -27,7 +27,7 @@ set_option maxRecDepth 5700
 def PureSquarePricing : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → Geometry f → DerivativeGate f →
-    (f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 428582) →
+    (f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 442600) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<60001) →
@@ -43,24 +43,29 @@ theorem native_cases6430 (pureCase : PureSquarePricing) : JetStabilizedPricing :
     R T normal wronskians den red stable clean middle
   have same := stable z hz d
   by_cases middle0 : d.D.gj 1=0
-  · exact payment_of_zero_middle6430 hq window gates plane native gap hz d low s middle0 middle
+  · exact payment_of_zero_middle6430 hq window gates derivativeGate plane native gap hz d low s middle0 middle
       R T normal den red same
   by_cases pn : s.P0=0
   · obtain ⟨p,Q,r,qn,p2,q2,r2,branches⟩ :=
-      low_representative_square_or_flat_beta d low gates (by omega) s pn middle0
+      low_representative_square_or_flat_beta d low gates (by omega) (gap z hz) window s pn middle0
     rcases branches with ⟨u,hu⟩|flatCase
     · exact pureCase hq f window gates derivativeGate plane S P Az native gap z hz d low s pn middle0
         (by rw [hu,rationalDerivative_square]) den red same
     · obtain ⟨data⟩ := flatCase
-      exact payment_of_flat_beta6430 hq window plane native gap d low s pn data
+      exact payment_of_flat_beta6430 hq window derivativeGate plane native gap d low s pn data
         ⟨middle0,qn,p2,q2,r2⟩ den red same
   obtain ⟨high,width⟩ := native_representative_beta_gates d low gates
   obtain ⟨p,Q,r,qn,p2,q2,r2⟩ := wronskians middle0
-  have pay := payment_of_cross6430 hq window plane native gap d low den red same
+  have pay := payment_of_cross6430 hq window derivativeGate plane native gap d low den red same
   by_cases square : rationalDerivative (nativeBetaCoefficient d.D)=0
   · obtain ⟨data⟩ := native_nonzero_square_data s pn high p Q r p2 q2 r2 square
     rcases Square6430.nonzero_square_objective data pn middle0 qn p2 q2 r2
-        low.orderCap d.primitiveFibre width with x|beta
+        low.orderCap d.primitiveFibre (by
+          have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
+          have hs := B6407GateOrdinary.same_counts d cap
+          rw [d.weight, hs.1, hs.2.1]
+          norm_num [wY]
+          omega) with x|beta
     · exact pay x
     · exact payment_of_square_beta6430 hq window plane native gap d low den red same beta
   apply pay

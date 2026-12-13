@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.NativePlaceOddDegree6407
 import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareData6407
 import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareOrders6407
 set_option Elab.async false
@@ -371,5 +372,70 @@ theorem NativePureSquareData.root_degree_lower6430 {D : KerD45Data} {S : KerD45S
   rw [←spatialDegree_extend jK _ data.rootK_ne,←deg,
     ←Finset.sum_sdiff (show dom⊆all from Finset.subset_union_left)]
   exact le_add_of_nonneg_of_le sumExtra sumOrig
+
+theorem NativePureSquareData.odd_degree_budget6434 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
+    (data : NativePureSquareData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
+    (r2 : r^2=(D.gj 1*D.gj 0).derivative) (small : ∀ i, D.k i≤3)
+    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
+    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℤ) ≤
+      spatialDegree data.rootK + 2 * (D.n0:ℤ) + D.n1 := by
+  let A := (D.gj 2).map jK
+  let K₀ := extend jK data.rootK
+  let dom := (Finset.univ : Finset I).map nativeDomainEmbedding
+  let support := A.roots.toFinset ∪ ((ratModel K₀).num.roots.toFinset ∪ (ratModel K₀).denom.roots.toFinset)
+  let all := dom ∪ support
+  let odd (x : L) := (A.rootMultiplicity x:ℤ) % 2
+  let cost (x : L) := odd x - ord x K₀
+  let price (i : I) := (if D.k i=0 then (2:ℤ) else 0) + (if D.k i=1 then (1:ℤ) else 0)
+  have original (i : I) : cost (nativeDomainEmbedding i) ≤ price i := by
+    have e := native_pure_square_original_charge data bn qn p2 q2 r2 i (small i) (primitive i)
+    change (A.rootMultiplicity (jK (BinaryIRSProfile.domain i)):ℤ) % 2 -
+      ord (jK (BinaryIRSProfile.domain i)) (extend jK data.rootK) ≤ _
+    unfold A price
+    rw [←eq_rootMultiplicity_map (jK).injective, ord_extend jK _ _ data.rootK_ne]
+    dsimp only at e
+    unfold pureSquareSiteAllowance at e
+    split_ifs at e ⊢ <;> omega
+  have sumOrig : (∑ x∈dom,cost x) ≤ 2*(D.n0:ℤ) + D.n1 := by
+    have iden : (∑ i : I, price i) = 2*(D.n0:ℤ) + D.n1 := by
+      simp only [price, Finset.sum_add_distrib, Finset.sum_ite, Finset.sum_const_zero, add_zero,
+        Finset.sum_const, nsmul_eq_mul]
+      unfold n0 n1
+      ring
+    unfold dom
+    rw [Finset.sum_map, ←iden]
+    exact Finset.sum_le_sum (fun i _ => original i)
+  have sumExtra : (∑ x∈all\dom,cost x) ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro x hx
+    have h (i : I) : jK (BinaryIRSProfile.domain i)≠x := fun he =>
+      (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,he⟩)
+    have ec := native_pure_square_exterior_charge data bn qn r2 x h
+    change 3*(A.rootMultiplicity x:ℤ) ≤ 10*ord x K₀ at ec
+    dsimp only [cost,odd]
+    omega
+  have spent : (∑ x∈all,cost x) ≤ 2*(D.n0:ℤ) + D.n1 := by
+    rw [←Finset.sum_sdiff (show dom⊆all from Finset.subset_union_left)]
+    omega
+  have deg := sum_ord_eq_intDegree K₀ all
+    (Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_right))
+    (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_right))
+  change (∑ x∈all,ord x K₀) = spatialDegree K₀ at deg
+  have osum : (∑ x∈all,odd x) =
+      ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) := by
+    have h := reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero all
+      (Finset.subset_union_left.trans Finset.subset_union_right)
+    rw [h,Nat.cast_sum]
+    apply Finset.sum_congr rfl
+    intro x _
+    dsimp only [odd,A]
+    omega
+  unfold cost at spent
+  rw [Finset.sum_sub_distrib,osum,deg] at spent
+  rw [←spatialDegree_extend jK _ data.rootK_ne]
+  change _ ≤ spatialDegree K₀ + _ + _
+  omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

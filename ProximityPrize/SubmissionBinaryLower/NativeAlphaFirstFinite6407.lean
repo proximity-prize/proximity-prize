@@ -96,7 +96,7 @@ theorem native_first_discriminant_pole_degree {D : KerD45Data} {s : KerD45Syzygy
     (Cn : A.discriminant≠0) (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (On : rationalOdd (nativeBetaCoefficient D)≠0) :
     5*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D)))≤
       5*spatialDegree (planeMap q*nativeShiftedQuotient s q r)+

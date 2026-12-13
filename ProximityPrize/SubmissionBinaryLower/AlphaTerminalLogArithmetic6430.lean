@@ -18,7 +18,7 @@ structure Site (i b v K r e w : ℤ) : Prop where
   so : 4*v-3*i+b ≤ 2*K-w
 
 def gain (i b v K r e w G L : ℤ) : ℤ :=
-  15*(K+r)-7*w-5*e-10*G+10*L-32*v+47*i-7*b
+  8*(K+r)-4*w-3*e-5*G+5*L-18*v+25*i-4*b
 variable {i b v K r e w G L a : ℤ}
 
 theorem zero (s : Site i b v K r e w)
@@ -60,83 +60,77 @@ theorem mainCase (s : Site i b v K r e w) (g8 : 8 ≤ G)
   have dl : a-i+4*v ≤ D := by dsimp [D]; omega
   have au : 5*a ≤ 3*D-2*e+5*i+2 := by dsimp [D]; omega
   have pe : (D-e)%2=0 := by have := s.er; dsimp [D]; omega
-  have h6 : 4*G+29*D+3*a-30*e-12*v+147*i+3*b+60*L ≤
-      6*gain i b v K r e w G L := by
+  rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
+  have core : G+8*D-9*e+15*L-6*v+39*i ≤ 3*gain i b v K r e w G L := by
     unfold gain
     dsimp [D]
-    linarith only [we,s.so]
-  rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
+    linarith only [we,so]
   by_cases hn : 16*L < -G
   · rcases badLog hn with ⟨lg,m3,low|high⟩ | ⟨lg,gs,km⟩
-    · have dc : 5*G+36*a+48*v-36*i+12*b ≤ 20*D := by
-        dsimp [D]; linarith only [low,we,so]
-      by_cases hi : i=1
-      · linarith only [h6,dc,dl,lg,an,hi,eu,bn,vn]
-      · have d2 : 2 ≤ D := by omega
-        linarith only [h6,dc,d2,lg,an,ii,eu,bn,vn]
-    · have h24 : G+416*D-528*a-120*e-768*v+1128*i-168*b ≤
-          24*gain i b v K r e w G L := by
+    · unfold gain
+      dsimp [D] at dl au pe
+      omega
+    · have high' : G+224*D-288*a-72*e-432*v+600*i-96*b ≤ 24*gain i b v K r e w G L := by
         unfold gain
         dsimp [D]
-        linarith only [lg,high,we]
-      have dn : D ≠ 0 := by dsimp [D]; omega
+        linarith only [lg,we,high]
       by_cases hv : v=1
       · have a1 := three hv
-        linarith only [h24,dl,bi,ii,g8,a1,hv,eu]
-      · have v0 : v=0 := by omega
-        by_cases hi : i=1
-        · linarith only [h24,dl,au,bi,hi,v0,g8,an,en]
-        · have i0 : i=0 := by omega
-          by_cases large : D≥3
-          · linarith only [h24,au,bi,i0,v0,g8,en,large]
-          · have small : (D=1 ∧ a=0) ∨ (D=2 ∧ a≤1) := by omega
-            rcases small with ⟨de,ae⟩|⟨de,ae⟩ <;>
-              linarith only [h24,de,ae,bi,i0,v0,g8,eu]
-    · by_cases lowSite : i=1
-      · linarith only [h6,lg,lowSite,dl,an,eu,bn,g8,vn]
-      by_cases highSite : v=1
-      · have a1 := three highSite
-        linarith only [h6,lg,highSite,dl,a1,eu,bn,g8,ii]
+        linarith only [high',dl,hv,a1,ii,bi,g8,eu]
+      have v0 : v=0 := by omega
+      by_cases hi : i=1
+      · linarith only [high',au,dl,an,hi,v0,bi,g8,en,eu]
+      have i0 : i=0 := by omega
+      by_cases large : 3≤D
+      · linarith only [high',au,i0,v0,bi,g8,large,en]
+      have dn : D≠0 := by dsimp [D]; omega
+      have sm : (D=1 ∧ a=0) ∨ (D=2 ∧ a≤1) := by omega
+      rcases sm with ⟨de,ae⟩|⟨de,ae⟩ <;>
+        linarith only [high',de,ae,i0,v0,bi,g8,eu]
+    · by_cases hi : i=1
+      · linarith only [core,dl,an,hi,lg,g8,eu,vn]
+      by_cases hv : v=1
+      · have a1 := three hv
+        linarith only [core,dl,ii,lg,g8,eu,hv,a1]
       have i0 : i=0 := by omega
       have v0 : v=0 := by omega
-      by_cases large : D≥5
-      · linarith only [h6,lg,i0,v0,large,an,eu,bn,g8]
-      have small : (G=8 ∧ D=2) ∨ (G=16 ∧ D=1) ∨ (G=24 ∧ D=0) ∨ D≥3 := by
+      by_cases large : 4≤D
+      · linarith only [core,lg,i0,v0,g8,eu,large]
+      have sm : (G=8 ∧ D=2) ∨ (G=16 ∧ D=1) ∨ (G=24 ∧ D=0) ∨ (G=24 ∧ D=3) := by
         dsimp [D] at *
         omega
-      rcases small with ⟨ge,de⟩|⟨ge,de⟩|⟨ge,de⟩|d3
-      · have hr : r = 6 := by dsimp [D] at de; omega
-        have ha : a = 0 ∨ a = 1 := by omega
-        subst r
-        subst G
-        rcases ha with rfl | rfl
-        · have hw : w = 10 := by omega
-          subst w
-          unfold gain
-          omega
-        · have hw : w = 11 := by omega
-          subst w
-          unfold gain
-          omega
-      · unfold gain; dsimp [D] at de; omega
-      · unfold gain; dsimp [D] at de; omega
-      · -- G=8 and D<5 imply D=2.
-        have g16 : G≥16 := by dsimp [D] at *; omega
-        linarith only [h6,lg,i0,v0,d3,an,eu,bn,g16]
+      rcases sm with ⟨ge,de⟩|⟨ge,de⟩|⟨ge,de⟩|⟨ge,de⟩
+      · have r6 : r=6 := by dsimp [D] at de; omega
+        have ax : a=0 ∨ a=1 := by omega
+        subst r G
+        rcases ax with rfl|rfl <;> unfold gain <;> omega
+      · have a0 : a=0 := by omega
+        subst a G
+        unfold gain
+        dsimp [D] at de
+        omega
+      · have a0 : a=0 := by omega
+        subst a G
+        unfold gain
+        dsimp [D] at de
+        omega
+      · linarith only [core,lg,i0,v0,ge,de,eu]
   · by_cases hi : i=1
-    · linarith only [h6,hn,hi,dl,an,eu,bn,g8,vn]
+    · linarith only [core,hn,dl,an,hi,g8,eu,vn]
     by_cases hv : v=1
-    · linarith only [h6,hn,hv,dl,an,eu,bn,g8,ii]
+    · linarith only [core,hn,dl,an,hv,g8,eu,ii]
     have i0 : i=0 := by omega
     have v0 : v=0 := by omega
     have de : e ≤ D := by omega
-    linarith only [h6,hn,i0,v0,de,an,eu,bn,g8]
+    by_contra bad
+    have neg : gain i b v K r e w G L ≤ -1 := by omega
+    linarith only [core,hn,de,i0,v0,g8,eu,neg]
 
 -- Residual III at G=8. The fourth-power congruence is essential.
 theorem fourthEight (s : Site i b v K r e w) (an : 0≤a) (three : v=1 → a=1)
     (we : w=16+a-r) (wu : w≤2*r+i-4*v) (pay : 5*w≤32+4*r-2*e+5*i+2)
     (km : (K-r+w)%4=0) :
-    44*v-52*i ≤ 20*K+15*r-20*w-5*e := by
+    44*v-50*i ≤ 20*K+15*r-20*w-5*e := by
   rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
   by_cases large : 11 ≤ r
   · linarith only [so,ii,bn,eu,pay,large,iv]

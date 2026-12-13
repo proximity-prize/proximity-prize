@@ -9,6 +9,7 @@ set_option maxHeartbeats 1800000
 
 structure AlphaCompanionOrderRows (o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e : ℤ) : Prop where
   site : (e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)
+  parity37 : 0 < m → a+e-i < m → (a+e-i-m)%2=0
   leading : 0 ≤ a
   middle : -i ≤ h
   factor : a+h=2*o+y

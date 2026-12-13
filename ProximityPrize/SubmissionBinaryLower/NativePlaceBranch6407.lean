@@ -53,7 +53,7 @@ theorem native_middle_root_of_high_site {D : KerD45Data} (i : I) (hi : 2≤D.k i
 /-- If the leading-middle product were a square, its square root would
 contain one root for every native high site. -/
 theorem native_middle_wronskian_nonzero {D : KerD45Data} (bn : D.gj 1 ≠ 0)
-    (gate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 433774) :
+    (gate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 445000) :
     (D.gj 2*D.gj 1).derivative ≠ 0 := by
   intro deriv
   let a := D.gj 2
@@ -86,7 +86,7 @@ theorem native_middle_wronskian_nonzero {D : KerD45Data} (bn : D.gj 1 ≠ 0)
   omega
 
 theorem native_M21_nonzero_of_middle {D : KerD45Data} (S : KerD45Syzygy D)
-    (bn : D.gj 1 ≠ 0) (gate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 433774) : S.M21 ≠ 0 := by
+    (bn : D.gj 1 ≠ 0) (gate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 445000) : S.M21 ≠ 0 := by
   intro m
   have p := (native_Wronskians S).1
   rw [m,zero_comp,mul_zero] at p
@@ -107,11 +107,11 @@ theorem native_P0_zero_of_middle_zero {D : KerD45Data} (S : KerD45Syzygy D) (bz 
   simp only [native_P0_comp S,m21,m10,zero_comp,mul_zero,add_zero]
 
 theorem native_nonzero_P0_requires_M21 {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0 ≠ 0)
-    (gate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 433774) : S.M21 ≠ 0 :=
+    (gate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 445000) : S.M21 ≠ 0 :=
   native_M21_nonzero_of_middle S (fun z => p0 (native_P0_zero_of_middle_zero S z)) gate
 
 theorem native_wronskian_square_roots {D : KerD45Data} (bn : D.gj 1 ≠ 0)
-    (gate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 433774) :
+    (gate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 445000) :
     ∃ p q r : K[X], q ≠ 0 ∧ p^2=(D.gj 2*D.gj 0).derivative ∧
       q^2=(D.gj 2*D.gj 1).derivative ∧ r^2=(D.gj 1*D.gj 0).derivative := by
   have square (A : K[X]) : ∃ Q : K[X], A.derivative=Q^2 :=

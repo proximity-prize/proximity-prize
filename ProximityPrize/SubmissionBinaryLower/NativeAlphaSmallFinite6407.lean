@@ -49,7 +49,7 @@ theorem native_alpha_small_power_finite {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φzero : A.secondPhi B=0)
     (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -57,17 +57,18 @@ theorem native_alpha_small_power_finite {D : KerD45Data} {s : KerD45Syzygy D}
     (gd : A.secondG B=a^(2^j)) (ed : B.den=e^(2^j)) :
     4*((ratModel (ext (nativeShiftedQuotient s q r))).denom.natDegree:ℤ)≤
       4*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P+
-        spatialDegree A.layer.next+20*((D.n0+D.n1:ℕ):ℤ)-16*(D.n3:ℤ) := by
+        spatialDegree A.layer.next+20*((D.n0+D.n1:ℕ):ℤ)-4*(D.n1:ℤ)-16*(D.n3:ℤ) := by
   let u := nativeShiftedQuotient s q r
   let k := nativeDeterminantValue p q r
   let f₂ := B.next
   let poleSites := (ratModel (ext u)).denom.roots.toFinset
-  let sites := ((support (ext k)∪support (ext A.P))∪(support (ext f₂)∪poleSites))∪alphaThreeSites D
+  let sites := ((support (ext k)∪support (ext A.P))∪(support (ext f₂)∪poleSites))∪(alphaThreeSites D∪orderOneSites D)
   have zp : poleSites⊆sites := (Finset.subset_union_right.trans Finset.subset_union_right).trans Finset.subset_union_left
   have sk : support (ext k)⊆sites := (Finset.subset_union_left.trans Finset.subset_union_left).trans Finset.subset_union_left
   have sp : support (ext A.P)⊆sites := (Finset.subset_union_right.trans Finset.subset_union_left).trans Finset.subset_union_left
   have sf : support (ext f₂)⊆sites := (Finset.subset_union_left.trans Finset.subset_union_right).trans Finset.subset_union_left
-  have st : alphaThreeSites D⊆sites := Finset.subset_union_right
+  have st : alphaThreeSites D⊆sites := Finset.subset_union_left.trans Finset.subset_union_right
+  have so : orderOneSites D⊆sites := Finset.subset_union_right.trans Finset.subset_union_right
   have kn := native_determinant_nonzero s p q r p2 q2 r2
   have pn := A.cross_ne_of_secondPhi_zero B Φzero (A.phi_ne r p0 p2 q2 r2 normal)
   have hc : (2:ℕ)^j=1 ∨ (2:ℕ)^j=2 ∨ (2:ℕ)^j=4 := by interval_cases j <;> decide
@@ -79,7 +80,7 @@ theorem native_alpha_small_power_finite {D : KerD45Data} {s : KerD45Syzygy D}
     rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul, mul_one,
       Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr st, alphaThreeSites_card D cap]
   rw [sum_poles _ _ zp,sum_extended k kn sites sk,sum_extended A.P pn sites sp,
-    sum_extended f₂ B.next_ne sites sf,h3sum] at sum
+    sum_extended f₂ B.next_ne sites sf,h3sum,sum_one_credit D sites so] at sum
   have ep := A.second_ratio_even_root_cap B j a e an en df gd ed sites
   have em : 2*((2^j:ℕ):ℤ)*(∑ x∈sites,
       (ord x (ext (planeMap a))-ord x (ext (planeMap a))%2))≤
@@ -101,7 +102,7 @@ theorem native_alpha_small_power_degree {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φzero : A.secondPhi B=0)
     (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -110,7 +111,7 @@ theorem native_alpha_small_power_degree {D : KerD45Data} {s : KerD45Syzygy D}
     4*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))-
        spatialDegree (planeMap q*nativeShiftedQuotient s q r))≤
       4*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P+
-        spatialDegree A.layer.next+20*((D.n0+D.n1:ℕ):ℤ)-16*(D.n3:ℤ) := by
+        spatialDegree A.layer.next+20*((D.n0+D.n1:ℕ):ℤ)-4*(D.n1:ℤ)-16*(D.n3:ℤ) := by
   have places := native_alpha_small_power_finite A B p0 bn qn r p2 q2 r2 Rn Tn Φzero normal width
     cap primitive j js a e an en df gd ed
   let u := nativeShiftedQuotient s q r

@@ -24,8 +24,8 @@ local notation "I" => BinaryIRSProfile.Index
 structure Geometry {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop where
   determinant : DeterminantGate f
   fourth : FourthGate f
-  plane : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<433774
-  plane6408 : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<433694
+  plane : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<445000
+  plane6408 : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<442601
   height : (f.WF-5242874)+(count f.k 0+count f.k 1)<524288
   ramification : 5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
 

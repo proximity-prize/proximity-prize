@@ -42,26 +42,26 @@ private theorem sum_extension (u : E) (un : u≠0) (s : Finset L) (h : support (
 
 
 def BetaObjective (D : KerD45Data) : Prop :=
-    261568000 < 1000*((D.W_F:ℤ)-5242874)+2208*(D.n0:ℤ)+1103*(D.n1:ℤ)-
-      1077*(D.n3:ℤ)-112*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
+    260700000000 < 1000000*((D.W_F:ℤ)-5242874)+2075927*(D.n0:ℤ)+1037751*(D.n1:ℤ)-
+      1036757*(D.n3:ℤ)-143887*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 
 private theorem project (t k e l n m v z : ℤ) (hn : 0≤n) (hm : 0≤m) (hv : 0≤v)
-    (hl : l=n+m) (first : 6*v≤k+e+4*l)
-    (second : 5*v+z≤k+e+5*l) (upper : k+e≤4*t-1048576) :
-    273144*10000≤10000*t+25547*n+12777*m-11410*v-593*z ∨
-    261568000 < 1000*t+2208*n+1103*m-1077*v-112*z := by
-  by_cases h : 273144*10000≤10000*t+25547*n+12777*m-11410*v-593*z
-  · exact Or.inl h
-  · right; linarith
+    (hw : t+2*(n+m)<442601) (hl : l=n+m) (first : 6*v≤k+e+4*l)
+    (second : 5*v+z≤k+e+5*l) (upper : k+e≤4*t-1048576)
+    (third : 6*v≤e+2*t+2*l) (cap : e≤6*t+4*l-2097152 ∨ e≤2*t-1048576) :
+    260700000000 < 1000000*t+2075927*n+1037751*m-1036757*v-143887*z := by
+  rcases cap with c|c <;> linarith
 
 private theorem upper {D : KerD45Data} (S : KerD45Syzygy D)
     (q r : K[X]) (qn : q≠0) (un : nativeShiftedQuotient S q r≠0)
     (capr : (r.natDegree:ℤ)≤(D.W_F:ℤ)-5242874+3*wY-1)
     (capq : (q.natDegree:ℤ)≤(D.W_F:ℤ)-5242874)
     (epcap : max 0 (spatialDegree (planeValue S)-wY)≤1048576)
-    (k : ℤ)
+    (k l : ℤ) (kl : -2*l≤k)
     (kcap : k+max 0 (spatialDegree (planeValue S)-wY)+5≤2*((D.W_F:ℤ)-5242874)) :
-    k+spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤4*((D.W_F:ℤ)-5242874)-1048576 := by
+    k+spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤4*((D.W_F:ℤ)-5242874)-1048576 ∧
+    (spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤6*((D.W_F:ℤ)-5242874)+4*l-2097152 ∨
+     spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤2*((D.W_F:ℤ)-5242874)-1048576) := by
   let v := planeValue S
   let p := planeMap r+planeMap q*v^2
   have pn : p≠0 := fun z => un (by change p/(planeMap Ndom)^2=0; rw [z,zero_div])
@@ -87,11 +87,11 @@ private theorem upper {D : KerD45Data} (S : KerD45Syzygy D)
       exact le_max_iff.mp h
   rcases hp with first|second
   · have ep := le_max_left (0:ℤ) (spatialDegree (planeValue S)-wY)
-    linarith only [kcap,first,capr,capq,nn,ep]
+    refine ⟨?_, Or.inr ?_⟩ <;> linarith only [kcap,first,capr,capq,nn,ep]
   · have ep := le_max_right (0:ℤ) (spatialDegree v-wY)
     change k+max 0 (spatialDegree v-wY)+5≤2*((D.W_F:ℤ)-5242874) at kcap
     change max 0 (spatialDegree v-wY)≤1048576 at epcap
-    linarith only [second,capq,kcap,ep,epcap,nn]
+    refine ⟨?_, Or.inl ?_⟩ <;> linarith only [second,capq,kcap,ep,epcap,nn,kl]
 
 theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
     (d : NativeNonzeroSquareData s p q r) (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
@@ -99,7 +99,7 @@ theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : 
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774) :
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<442601) :
     CrossObjective6430 D ∨ BetaObjective D := by
   let a := planeMap (D.gj 2)
   let k := nativeDeterminantValue p q r
@@ -132,12 +132,15 @@ theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : 
     rw [extended_polynomial_order]; omega
   have row (x : L) := square_places d p0 bn qn p2 q2 r2 cap primitive x
   have h := Finset.sum_le_sum (s:=set) (fun x _ => (row x).1)
-  have h₂ := Finset.sum_le_sum (s:=set) (fun x _ => (row x).2)
+  have h₂ := Finset.sum_le_sum (s:=set) (fun x _ => (row x).2.1)
+  have h₃ := Finset.sum_le_sum (s:=set) (fun x _ => (row x).2.2)
   change (∑ x∈set, 6*alphaThreeCredit D x) ≤
     ∑ x∈set, (ord x (ext k)+ord x (ext u)+ord x (ext Q)+4*squarePolarAllowance D x) at h
   change (∑ x∈set, (5*alphaThreeCredit D x+odd x)) ≤
     ∑ x∈set, (ord x (ext k)+ord x (ext u)+ord x (ext Q)+5*squarePolarAllowance D x) at h₂
-  simp only [Finset.sum_add_distrib,←Finset.mul_sum,ks,us,qs,three,osum] at h h₂
+  change (∑ x∈set, 6*alphaThreeCredit D x) ≤
+    ∑ x∈set, (ord x (ext u)+3*ord x (ext Q)+2*squarePolarAllowance D x) at h₃
+  simp only [Finset.sum_add_distrib,←Finset.mul_sum,ks,us,qs,three,osum] at h h₂ h₃
   let t := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
   let ε := max 0 (spatialDegree (planeValue s)-wY)
@@ -148,7 +151,7 @@ theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : 
     unfold t; linarith only [hk]
   have ep : ε≤1048576 := by
     have hk : -2*((D.n0+D.n1:ℕ):ℤ)≤spatialDegree k := native_determinant_degree_lower s p q r p2 q2 r2
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<433774 at width
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<442601 at width
     unfold t at kc
     clear * - kc hk width; omega
   have qc : (q.natDegree:ℤ)≤t := by
@@ -161,13 +164,17 @@ theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : 
     change (D.gj 1).natDegree≤D.W_F+1-3145725 at hb
     unfold t; clear * - hq ha hb lo; omega
   have hi := upper s q r qn un (native_r_wronskian_degree_cap s r r2) qc ep
-    (spatialDegree k) kc
+    (spatialDegree k) l (native_determinant_degree_lower s p q r p2 q2 r2) kc
   have hu : spatialDegree k+(spatialDegree Q+spatialDegree u)≤4*t-1048576 := by
-    rw [spatialDegree_mul (nz _ qn) un] at hi; exact hi
+    rw [spatialDegree_mul (nz _ qn) un] at hi; exact hi.1
   change (∑ x∈set,squarePolarAllowance D x)≤l at slots
+  rw [spatialDegree_mul (nz _ qn) un] at hi
+  have ql : spatialDegree Q ≤ t := by unfold Q; rw [spatialDegree_algebraMap]; exact qc
+  right
   exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z
-    (by positivity) (by positivity) (by positivity) (by simp [l])
-    (by linarith only [h,slots]) (by linarith only [h₂,slots]) hu
+    (by positivity) (by positivity) (by positivity)
+    (by unfold t; norm_num [wY] at width; omega) (by simp [l])
+    (by linarith only [h,slots]) (by linarith only [h₂,slots]) hu (by linarith only [h₃,slots,ql]) hi.2
 
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.Square6430

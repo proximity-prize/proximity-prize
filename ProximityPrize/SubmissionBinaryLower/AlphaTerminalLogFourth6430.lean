@@ -22,6 +22,22 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
+private theorem fourth_eight (i b v kd r e w a : ℤ)
+    (s : AstraLog6430.Site i b v kd r e w) (an : 0 ≤ a) (three : v=1 → a=1)
+    (we : w=16+a-r) (wu : w≤2*r+i-4*v) (pay : 5*w≤32+4*r-2*e+5*i+2)
+    (km : (kd-r+w)%4=0) :
+    44*v-40*i ≤ 20*kd+15*r-20*w-5*e := by
+  rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
+  by_cases large : 11 ≤ r
+  · linarith only [so,ii,bn,eu,pay,large,iv]
+  have lo : 5 ≤ r := by omega
+  have hi : r ≤ 10 := by omega
+  have aHi : a ≤ 9 := by omega
+  have i01 : i=0 ∨ i=1 := by omega
+  have v01 : v=0 ∨ v=1 := by omega
+  rcases i01 with rfl | rfl <;> rcases v01 with rfl | rfl <;>
+    interval_cases r <;> omega
+
 private theorem fourth_site {kind : TerminalSiteKind} {n : TerminalPointNumbers} {b c : ℤ}
     (pr : TerminalPointRows kind n)
     (s : AstraLog6430.Site kind.lowAllowance b kind.threeCredit n.determinantRoot
@@ -32,14 +48,14 @@ private theorem fourth_site {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       (n.secondNumerator-n.firstDirection))%4=0) :
     let w := n.secondNumerator-n.firstDirection
     let r := 2*n.terminalDenominator+n.finalSource
-    44*kind.threeCredit-52*kind.lowAllowance ≤
+    44*kind.threeCredit-40*kind.lowAllowance ≤
       20*n.determinantRoot+15*r-20*w-5*n.finalSource+6*c := by
   intro w r
   obtain ⟨_, _, _, _, _, _, _, _, three, _⟩ := wall1_basic pr
   have cn : 0 ≤ c := by have := pr.second_numerator_nonneg; omega
   have re : n.finalSource ≤ r := by have := s.er; have := s.rn; have := s.en; have := s.eu; omega
   have bound : w ≤ r+kind.lowAllowance → (kind.threeCredit=1 → 2≤r) →
-      44*kind.threeCredit-52*kind.lowAllowance ≤
+      44*kind.threeCredit-40*kind.lowAllowance ≤
         20*n.determinantRoot+15*r-20*w-5*n.finalSource+6*c := by
     intro hw h3
     by_cases hv : kind.threeCredit=1
@@ -66,17 +82,17 @@ private theorem fourth_site {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     by_cases small : n.secondNumerator = 8
     · have c0 : c = 0 := by omega
       rw [c0, mul_zero, add_zero]
-      exact AstraLog6430.fourthEight s an (fun hv => (three hv).2.1) (by omega) wu (by omega) kdiv
+      exact fourth_eight _ _ _ _ _ _ _ _ s an (fun hv => (three hv).2.1) (by omega) wu (by omega) kdiv
     · have hc : 2*n.secondNumerator ≤ 3*c := by omega
       have gg : 16 ≤ n.secondNumerator := by omega
       linarith only [s.so, s.eu, s.ii, s.vn, s.bn, an, we, wu, pay, hc, gg]
   · obtain ⟨i1, v0, ww, kk, rr, _, _⟩ := corner
-    linarith only [i1, v0, ww, kk, rr, s.eu, cn]
+    exact bound (by omega) (by intro hv; omega)
 
 theorem fourth_three_global (data : A.TerminalData B r) (input : NativeInputs A r)
     (J e : K[X]) (Jn : J ≠ 0) (en : e ≠ 0) (df : (J*e).derivative ≠ 0)
     (gPow : A.secondG B = J^(2^3)) (dPow : B.den = e^(2^3))
-    (f : EL) (hf : rho data = f^4) : wall1RowIII (terminalCoordinates A B r) := by
+    (f : EL) (hf : rho data = f^4) : wall1Fourth (terminalCoordinates A B r) := by
   let g := ext (planeMap (A.secondG B))
   let rv := ext R
   let k := ext A.terminalK
@@ -95,7 +111,7 @@ theorem fourth_three_global (data : A.TerminalData B r) (input : NativeInputs A 
     intro z
     exact rho_ne data (by rw [hf, z, zero_pow (by decide)])
   have hpoint (x : L) (_ : x ∈ sites) :
-      44*alphaThreeCredit D x-52*squarePolarAllowance D x ≤
+      44*alphaThreeCredit D x-40*squarePolarAllowance D x ≤
         20*ord x k+15*(2*ord x d+ord x y)-20*(ord x g-ord x rv)-5*ord x y+
           6*terminalDerivativeCharge 3 J x := by
     obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D input.cap x
@@ -125,7 +141,7 @@ theorem fourth_three_global (data : A.TerminalData B r) (input : NativeInputs A 
       clear * - hr z8
       omega
     rw [ai, av]
-    change 44*kind.threeCredit-52*kind.lowAllowance ≤
+    change 44*kind.threeCredit-40*kind.lowAllowance ≤
       20*n.determinantRoot+15*(2*n.terminalDenominator+n.finalSource)-
         20*(n.secondNumerator-n.firstDirection)-5*n.finalSource+6*terminalDerivativeCharge 3 J x
     exact fourth_site (b := orderOneCredit D x) pr (arithmetic_site data input atSite pr) g8 ch km
@@ -144,7 +160,7 @@ theorem fourth_three_global (data : A.TerminalData B r) (input : NativeInputs A 
   have row :
       40*524288-40*spatialDegree R+28*(B.den.natDegree:ℤ)-20*spatialDegree (nativeDeterminantValue p q r)-
         30*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-        7*(alphaY (C A.eta) B.num B.den).natDegree-104*((D.n0+D.n1:ℕ):ℤ)+88*(D.n3:ℤ) ≤ 0 := by
+        7*(alphaY (C A.eta) B.num B.den).natDegree-80*((D.n0+D.n1:ℕ):ℤ)+88*(D.n3:ℤ) ≤ 0 := by
     linarith only [sum, low, charge, hg, hk, hy, hr, hd]
   have qRow := Int.cast_le (R := ℚ).mpr row
   push_cast at qRow
@@ -153,11 +169,11 @@ theorem fourth_three_global (data : A.TerminalData B r) (input : NativeInputs A 
     u_coordinate (A := A) (B := B) (r := r)] at qRow
   let x := terminalCoordinates A B r
   have eq : qDegree x-524288 = (x 18-x 19)/2 := by unfold qDegree; ring
-  change wall1RowIII x
-  unfold wall1RowIII
+  change wall1Fourth x
+  unfold wall1Fourth
   rw [eq]
   change 20971520-40*x 14+28*((x 18-x 19)/2)-20*x 10-30*uDegree x+
-    7*yDegree x-104*(x 4+x 5)+88*x 6 ≤ 0 at qRow
+    7*yDegree x-80*(x 4+x 5)+88*x 6 ≤ 0 at qRow
   linarith only [qRow]
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

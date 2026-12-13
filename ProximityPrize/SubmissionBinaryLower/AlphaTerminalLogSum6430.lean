@@ -95,10 +95,10 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
   change spatialDegree y = _ at hy
   change spatialDegree rv = _ at hr
   change 2*spatialDegree d = _ at hd
-  have iSum : 34*(524288 + (B.den.natDegree:ℤ))-14*spatialDegree R-
-      15*spatialDegree (nativeDeterminantValue p q r)-
-      30*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-      10*(alphaY (C A.eta) B.num B.den).natDegree-94*(D.n0:ℤ)-80*(D.n1:ℤ)+64*(D.n3:ℤ) ≤ 0 := by
+  have iSum : 18*(524288 + (B.den.natDegree:ℤ))-8*spatialDegree R-
+      8*spatialDegree (nativeDeterminantValue p q r)-
+      16*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+      6*(alphaY (C A.eta) B.num B.den).natDegree-50*(D.n0:ℤ)-42*(D.n1:ℤ)+36*(D.n3:ℤ) ≤ 0 := by
     push_cast at av
     linarith only [sum, av, lh, hg, hk, hy, hr, hd]
   have qSum := Int.cast_le (R := ℚ).mpr iSum

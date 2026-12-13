@@ -22,7 +22,7 @@ noncomputable def nativeBetaCoefficient (D : KerD45Data) : E :=
 /-- Actual squarefree source polynomial and degrees for the native flat beta
 ratio, using the high sites to bound the signed degree of its odd part. -/
 theorem native_beta_source_polynomials {D : KerD45Data} (bn : D.gj 1≠0)
-    (gate : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (gate : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (q : K[X]) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (nonsquare : rationalDerivative (nativeBetaCoefficient D)≠0)
     (L : E) (ratio : L^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
@@ -72,7 +72,7 @@ theorem native_beta_source_polynomials {D : KerD45Data} (bn : D.gj 1≠0)
     change (D.gj 1).natDegree≤D.W_F+1-3145725 at degb
     change 5242875≤D.W_F+1 at lo
     change D.n0+D.n1+D.n2+D.n3=2097152 at nsum
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<433774 at gate
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<445000 at gate
     change spatialDegree (planeMap (D.gj 2*D.gj 1)/planeMap Ndom) < _
     rw [spatialDegree_div (nz _ ABnon) Mn',spatialDegree_algebraMap,spatialDegree_algebraMap,
       natDegree_mul D.g2_ne_zero bn,Mdeg]
