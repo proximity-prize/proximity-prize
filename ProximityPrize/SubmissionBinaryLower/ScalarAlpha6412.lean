@@ -60,9 +60,9 @@ theorem scalar_wYZ_le_192 {u : I → K} {F₀ : ContactPoly K}
 
 theorem grouped_alphabet_scalar_6412 {u : I → K} {F₀ : ContactPoly K}
     (f : Model u (fun _ => 0) 1) (lift : f.F = cLiftZ F₀)
-    (big : 235998 ≤ B6410GroupedAlphabet.twiceCharge f)
+    (big : 278976 ≤ B6410GroupedAlphabet.twiceCharge f)
     (S : Finset (K[X])) (deg : ∀ P ∈ S, P.natDegree ≤ wY)
-    (many : ∀ P ∈ S, 1480504 ≤ (fits u P).card)
+    (many : ∀ P ∈ S, 1480023 ≤ (fits u P).card)
     (roots : ∀ P ∈ S, evalContact F₀ P = 0) :
     S.card ≤ 31942 := by
   classical
@@ -113,27 +113,27 @@ theorem grouped_alphabet_scalar_6412 {u : I → K} {F₀ : ContactPoly K}
       (by decide : 1048575 * B6410GroupedAlphabet.dG ≤ B6410GroupedAlphabet.WG) seedRoom width heightRoom fee
   let sites := tails ∪ B
   let Ebad := sites.biUnion fun i => (leading f i).roots.toFinset
-  have hEbad : Ebad.card ≤ 235998 * (110 * 1) := by
+  have hEbad : Ebad.card ≤ 278976 * (110 * 1) := by
     calc Ebad.card
         ≤ ∑ i ∈ sites, (leading f i).roots.toFinset.card := Finset.card_biUnion_le
       _ ≤ ∑ _i ∈ sites, (110 * 1) := by
           apply Finset.sum_le_sum; intro i hi
           exact (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans (leading_seed_cap f Hcap i))
       _ = sites.card * (110 * 1) := by simp
-      _ ≤ 235998 * (110 * 1) := Nat.mul_le_mul_right _
+      _ ≤ 278976 * (110 * 1) := Nat.mul_le_mul_right _
           ((Finset.card_union_le tails B).trans ((Nat.add_le_add_right (Finset.card_union_le E F) _).trans
             (by rcases charge with h | ⟨he, hh, hb⟩ <;> omega)))
   have hroom : Ebad.card + B6410GroupedAlphabet.seedG 1 < Fintype.card K := by
     rw [BF64.card_ext3]
     exact (Nat.add_le_add_right hEbad _).trans_lt (by norm_num)
-  have tailLoad : 2050 * 117999 ≤ (∑ i ∈ tails, B6410GroupedAlphabet.tailDepth E i) + 6150 * B.card := by
-    change 2050 * 117999 ≤ (∑ i ∈ E ∪ F, B6410GroupedAlphabet.tailDepth E i) + 6150 * B.card
+  have tailLoad : 1796 * 139488 ≤ (∑ i ∈ tails, B6410GroupedAlphabet.tailDepth E i) + 5388 * B.card := by
+    change 1796 * 139488 ≤ (∑ i ∈ E ∪ F, B6410GroupedAlphabet.tailDepth E i) + 5388 * B.card
     rw [Finset.sum_union ef]
-    have ee : (∑ i ∈ E, B6410GroupedAlphabet.tailDepth E i) = 2050 * E.card := by
-      rw [show 2050 * E.card = ∑ _i ∈ E, 2050 by simp [nsmul_eq_mul, Nat.mul_comm]]
+    have ee : (∑ i ∈ E, B6410GroupedAlphabet.tailDepth E i) = 1796 * E.card := by
+      rw [show 1796 * E.card = ∑ _i ∈ E, 1796 by simp [nsmul_eq_mul, Nat.mul_comm]]
       exact Finset.sum_congr rfl fun i h => by simp [B6410GroupedAlphabet.tailDepth, h]
-    have ff : (∑ i ∈ F, B6410GroupedAlphabet.tailDepth E i) = 1025 * F.card := by
-      rw [show 1025 * F.card = ∑ _i ∈ F, 1025 by simp [nsmul_eq_mul, Nat.mul_comm]]
+    have ff : (∑ i ∈ F, B6410GroupedAlphabet.tailDepth E i) = 898 * F.card := by
+      rw [show 898 * F.card = ∑ _i ∈ F, 898 by simp [nsmul_eq_mul, Nat.mul_comm]]
       apply Finset.sum_congr rfl; intro i hi
       have n : i ∉ E := fun h => Finset.disjoint_left.mp ef h hi
       simp [B6410GroupedAlphabet.tailDepth, n]
@@ -162,12 +162,12 @@ theorem grouped_alphabet_scalar_6412 {u : I → K} {F₀ : ContactPoly K}
       · exact False.elim (no (Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using matchFit⟩))
       · exact bad
     have load : B6410GroupedAlphabet.WG < B6410GroupedAlphabet.mG * (fits u P).card +
-        (∑ i ∈ tails, B6410GroupedAlphabet.tailDepth E i) + 6150 * B.card := by
+        (∑ i ∈ tails, B6410GroupedAlphabet.tailDepth E i) + 5388 * B.card := by
       rw [add_assoc]
-      exact (by decide : B6410GroupedAlphabet.WG < B6410GroupedAlphabet.mG * 1480504 + 2050 * 117999).trans_le
+      exact (by decide : B6410GroupedAlphabet.WG < B6410GroupedAlphabet.mG * 1480023 + 1796 * 139488).trans_le
         (Nat.add_le_add (Nat.mul_le_mul_left B6410GroupedAlphabet.mG (many P hP)) tailLoad)
     exact B6407GroupedTail.capture BinaryIRSProfile.domain (linePow u (fun _ => 0) 1) G z P
-      B6410GroupedAlphabet.mG 6150 B6410GroupedAlphabet.WG (fits u P) tails B bfit Tfun
+      B6410GroupedAlphabet.mG 5388 B6410GroupedAlphabet.WG (fits u P) tails B bfit Tfun
       (B6410GroupedAlphabet.tailDepth E) on Gord Gjet miss (Gspace z P (deg P hP)) load
   exact ((B6402ScalarEquation.count G Gn (B6410GroupedAlphabet.seedG 1) Gz Ebad hroom S hvan).trans Gd).trans (by decide)
 

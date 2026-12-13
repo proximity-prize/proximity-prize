@@ -48,7 +48,7 @@ private theorem retained_bound (core : JetStabilizedPricing)
     {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (seed : wYZ q f.F ≤ 1902) (lo : 5242874 ≤ f.WF)
     (hi : f.WF < 5872020) (height : mixed q f.F < 41 * q)
-    (charge : B6407LabelAlphabet.charge f < 117999)
+    (charge : B6407LabelAlphabet.charge f < 139488)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z ∈ S, (P z).natDegree ≤ wY)
     (onF : ∀ z ∈ S, evalContact (evalZContact f.F z) (P z) = 0)
@@ -107,11 +107,11 @@ private theorem hard_quartic_model_bound (core : JetStabilizedPricing)
   rcases B6410GroupedAlphabet.labels_or_small hq f (by omega) S P Az deg onF many agree bad with
     bound | twiceCharge
   · omega
-  have charge : B6407LabelAlphabet.charge f < 117999 := by
+  have charge : B6407LabelAlphabet.charge f < 139488 := by
     unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
     omega
   by_cases sparse : 41 * q ≤ mixed q f.F
-  · have threes : (B6407LabelAlphabet.forced f).card ≤ 39332 := by
+  · have threes : (B6407LabelAlphabet.forced f).card ≤ 46495 := by
       unfold B6407LabelAlphabet.charge at charge
       omega
     have bound := BinaryHighFactor6410.high_factor_of_order_three_cap hq f seed lo hi.le sparse
@@ -170,8 +170,8 @@ theorem linear_bound_6410 (core : B6407NativeLabelAssembly.JetStabilizedPricing)
       have h : (W : ℚ) ≤ 20751299 := by exact_mod_cast hnat
       norm_num [wY, B6410CertsT1T2.cMax]
       linarith
-    have seed : wYZ q F ≤ 253 := by omega
-    have ci := B6410CertsT1T2.small_linear (D_ZF := 253) u₀ u₁ hq hW_cMax le_rfl fc
+    have seed : wYZ q F ≤ 275 := by omega
+    have ci := B6410CertsT1T2.small_linear (D_ZF := 275) u₀ u₁ hq hW_cMax le_rfl fc
       (hF_eq ▸ B6401Main.irreducible_liftCRat_of_irred irr (by omega))
       (hF_eq ▸ slope) (by rw [← hF_eq]) (hF_eq ▸ seed) S P Az deg (hF_eq ▸ onF) many agree bad (hF_eq ▸ case4)
     rcases hq with rfl | rfl <;> (simp only [↓reduceIte, show (2 : ℕ) ≠ 1 by decide]; exact ci.trans (by norm_num))

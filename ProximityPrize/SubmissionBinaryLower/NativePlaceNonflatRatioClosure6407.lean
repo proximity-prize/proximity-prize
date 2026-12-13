@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.OrdinaryFamilyTickets6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceNonflatRatioCost6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceLowRepresentative6407
 set_option Elab.async false
@@ -22,7 +23,7 @@ local notation (priority := high) "X" => Polynomial.X
 private theorem plane_agreement_count {D : KerD45Data} (S : KerD45Syzygy D) (n d : K[X])
     (dn : d≠0) (rep : planeValue S=planeMap n/planeMap d) :
     (D.Az.card : ℤ)≤(d.natDegree:ℤ)+1048575+max 0 (spatialDegree (planeValue S)-1048575)+
-      ((D.n0+D.n1:ℕ):ℤ)+(nativeHighMiss D n d).card := by
+      ((D.a0+D.a1:ℕ):ℤ)+(nativeHighMiss D n d).card := by
   let diff := d*D.P+n
   let low := (Finset.univ : Finset I)\nativeHighSites D
   let highFits := D.Az\low
@@ -63,14 +64,27 @@ private theorem plane_agreement_count {D : KerD45Data} (S : KerD45Syzygy D) (n d
   have rootCount := sum_ord_le_natDegree_of_dvd good BinaryIRSProfile.domain BinaryIRSProfile.domain.injective
     diff df (fun _ => 1) roots
   simp only [Finset.sum_const,Nat.nsmul_eq_mul,mul_one] at rootCount
-  have cold : low.card=D.n0+D.n1 := by
-    unfold low
-    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,
-      BinaryIRSProfile.card_index,nativeHighSites_card]
-    have h := D.n_sum_eq_N
-    change D.n0+D.n1+D.n2+D.n3=2097152 at h
-    omega
-  have count₁ : D.Az.card≤highFits.card+low.card := Finset.card_le_card_sdiff_add_card
+  have lowFits : (D.Az ∩ low).card ≤ D.a0 + D.a1 := by
+    have sub : D.Az ∩ low ⊆ (D.Az.filter fun i => D.k i = 0) ∪
+        (D.Az.filter fun i => D.k i = 1) := by
+      intro i hi
+      obtain ⟨hit,lo⟩ := Finset.mem_inter.mp hi
+      have small : D.k i < 2 := by
+        by_contra! h
+        exact (Finset.mem_sdiff.mp lo).2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+      simp only [Finset.mem_union,Finset.mem_filter,hit,true_and]
+      omega
+    have card₀ : (D.Az.filter fun i => D.k i = 0).card = D.a0 := by
+      unfold KerD45Data.a0
+      congr 1
+    have card₁ : (D.Az.filter fun i => D.k i = 1).card = D.a1 := by
+      unfold KerD45Data.a1
+      congr 1
+    rw [← card₀, ← card₁]
+    exact (Finset.card_le_card sub).trans (Finset.card_union_le
+      (D.Az.filter fun i => D.k i = 0) (D.Az.filter fun i => D.k i = 1))
+  have count₁ : highFits.card+(D.Az ∩ low).card = D.Az.card :=
+    Finset.card_sdiff_add_card_inter D.Az low
   have count₂ : highFits.card≤good.card+(nativeHighMiss D n d).card := Finset.card_le_card_sdiff_add_card
   have vD : (n.natDegree:ℤ)≤(d.natDegree:ℤ)+1048575+max 0 (spatialDegree (planeValue S)-1048575) := by
     by_cases nn : n=0
@@ -88,7 +102,8 @@ private theorem plane_agreement_count {D : KerD45Data} (S : KerD45Syzygy D) (n d
 /-- The genuine nonflat zero-P₀ ratio would make the native witness equal
 the plane on too many original sites, contradicting nonescape. -/
 theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzygy D)
-    (p0 : S.P0=0) (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<431929)
+    (p0 : S.P0=0) (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<440400)
+    (gap : B6401FactorBound.G_val D.W_F D.k D.Az < 60001) (cap3 : D.n3 ≤ 46495)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (ratioRoot : E) (ratio : ratioRoot^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
@@ -100,7 +115,7 @@ theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzy
     apply nonflat
     rw [h]
     exact (rational_derivative_eq_zero_iff_square _).mpr ⟨0,by simp⟩
-  have width74 : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774 := lt_trans width (by decide)
+  have width74 : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000 := lt_trans width (by decide)
   obtain ⟨data⟩ := native_nonflat_ratio_data S p0 bn width74 q r qn q2 r2 On ratioRoot ratio nonflat
   obtain ⟨n,d,dn,cop,rep⟩ := common_fraction_representation (planeValue S)
   have nz (P : K[X]) (pn : P≠0) : planeMap P≠0 := fun z => pn
@@ -111,43 +126,58 @@ theorem native_zero_P0_nonflat_ratio_impossible {D : KerD45Data} (S : KerD45Syzy
   have cost := native_nonflat_plane_cost S q data bn qn p r n d dn cop rep p2 q2 r2 centre small
   have count := plane_agreement_count S n d dn rep
   have fit := D.hAz_card
-  change 1480504≤D.Az.card at fit
+  change 1480023≤D.Az.card at fit
   have lo := D.hWF_lo
   change 5242875≤D.W_F+1 at lo
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<431929 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<440400 at width
+  rw [gap_native] at gap
+  have sum := D.a_sum_eq_card
+  obtain ⟨a0,a1,_,a3⟩ := D.a_le_n
   omega
 
 theorem native_zero_P0_square_or_flat_beta {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
     (high : 7*D.W_F+2097152+8<8*(D.n2+2*D.n3)+23*wY)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<431929)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<440400)
+    (gap : B6401FactorBound.G_val D.W_F D.k D.Az < 60001) (cap3 : D.n3 ≤ 46495)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (small : ∀ i,D.k i≤3) : (∃ u : E, nativeBetaCoefficient D=u^2) ∨ Nonempty (NativeFlatBetaData S p q r) := by
-  have width74 : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774 := lt_trans width (by decide)
+  have width74 : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000 := lt_trans width (by decide)
   rcases native_zero_P0_beta_trichotomy S p0 bn high width74 p q r p2 q2 r2 with sq|⟨L,eq,nf⟩|data
   · exact Or.inl sq
-  · exact (native_zero_P0_nonflat_ratio_impossible S p0 bn width p q r qn p2 q2 r2 L eq nf small).elim
+  · exact (native_zero_P0_nonflat_ratio_impossible S p0 bn width gap cap3 p q r qn p2 q2 r2 L eq nf small).elim
   · exact Or.inr data
 
 theorem low_representative_square_or_flat_beta {u₀ u₁ : I→K} {seedPower : ℕ} {f : Model u₀ u₁ seedPower}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : LowRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f)
-    (plane6410 : f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 431929)
+    (plane6410 : f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) < 440400)
+    (gap : B6401FactorBound.G_val f.WF f.k Az < 60001) (window : ResidualWindow f)
     (S : KerD45Syzygy native.D) (p0 : S.P0=0) (bn : native.D.gj 1≠0) :
     let D := native.D
     ∃ p q r : K[X], q≠0 ∧ p^2=(D.gj 2*D.gj 0).derivative ∧
       q^2=(D.gj 2*D.gj 1).derivative ∧ r^2=(D.gj 1*D.gj 0).derivative ∧
       ((∃ u : E, nativeBetaCoefficient D=u^2) ∨ Nonempty (NativeFlatBetaData S p q r)) := by
   obtain ⟨high,width74⟩ := native_representative_beta_gates native low geometry
-  have width : native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<431929 := by
+  have width : native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<440400 := by
     have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i
     have hs := B6407GateOrdinary.same_counts native cap
     rw [native.weight,hs.1,hs.2.1]
     norm_num [wY]
     omega
+  have cap3 : native.D.n3 ≤ 46495 := by
+    have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i
+    rw [(B6407GateOrdinary.same_counts native cap).2.2.2]
+    have hc := window.charge
+    unfold B6407LabelAlphabet.charge B6407LabelAlphabet.forced at hc
+    unfold B6407GateOrdinary.count
+    omega
+  have gapD : B6401FactorBound.G_val native.D.W_F native.D.k native.D.Az < 60001 := by
+    rw [native.weight, native.orders, native.fitSet]
+    exact gap
   obtain ⟨p,q,r,qn,p2,q2,r2⟩ := native_wronskian_square_roots bn width74
-  exact ⟨p,q,r,qn,p2,q2,r2,native_zero_P0_square_or_flat_beta S p0 bn high width p q r qn p2 q2 r2 low.orderCap⟩
+  exact ⟨p,q,r,qn,p2,q2,r2,native_zero_P0_square_or_flat_beta S p0 bn high width gapD cap3 p q r qn p2 q2 r2 low.orderCap⟩
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

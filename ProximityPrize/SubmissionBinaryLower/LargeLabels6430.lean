@@ -22,10 +22,10 @@ set_option maxHeartbeats 3000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-/-- Large-gap payment for retained native labels at agreement 1,480,504. -/
+/-- Large-gap payment for retained native labels at agreement 1,480,023. -/
 theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
-    (height : mixed q f.F < 41 * q) (charge : B6407LabelAlphabet.charge f < 117999)
+    (height : mixed q f.F < 41 * q) (charge : B6407LabelAlphabet.charge f < 139488)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
     (bad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z))
@@ -48,8 +48,8 @@ theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     have forced (z : K) (hz : z ∈ S) (i : I) (h : f.k i = 3) : i ∈ Az z := by
       rw [← (d z hz).fitSet]
       exact (d z hz).forcedFits i ((d z hz).orders ▸ h)
-    have hv : orderCount f.k 3 ≤ 39332 := by
-      change (B6407LabelAlphabet.exceptions f).card + 3 * orderCount f.k 3 < 117999 at charge
+    have hv : orderCount f.k 3 ≤ 46495 := by
+      change (B6407LabelAlphabet.exceptions f).card + 3 * orderCount f.k 3 < 139488 at charge
       omega
     have cap := model_order_cap f
     have profile := profile_room f.WF lo f.k cap (Az z₀) (many z₀ hz₀) (forced z₀ hz₀) (gap z₀ hz₀)
@@ -60,10 +60,10 @@ theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     have defBound (z : K) (hz : z ∈ S) :
         (weightedSupportDegree Q wY : ℤ) -
           (∑ i ∈ Az z, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-          2 * (1911 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 1234465522 :=
+          2 * (1851 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 1550412990 :=
       deficit f.WF _ lo hi f.k (Az z) _ cert.spatial (fit_order f.k cap (Az z) (forced z hz) _ cert.order)
     have ticket : SliceTicket u₀ u₁ q S P Az (200000000000000000 * q) :=
-      .lineOrder Q 1911 5948 (2718450 * q) 6738638957 1234465522 priceWitness
+      .lineOrder Q 1851 6014 (3218696 * q) 6610292179 1550412990 priceWitness
         (allowance_receipt q hq) cert.nonzero cert.degree cert.seed
         (weight_cap f.WF _ _ hi hv cert.spatial) van defBound
     exact ticket.card_le hq deg many agree bad

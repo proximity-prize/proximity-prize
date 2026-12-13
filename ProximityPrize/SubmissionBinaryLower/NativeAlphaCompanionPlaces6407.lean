@@ -85,7 +85,7 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -256,7 +256,7 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
   · exact one_determinant6430 s p q r qn p2 q2 r2 R T norm x y e m me m0 mθ positive
 
 /-- The exceptional odd leading order cannot realize determinant order zero. -/
-private theorem tiny_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
+theorem tiny_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
     (p0 : s.P0≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
@@ -303,7 +303,7 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -386,7 +386,7 @@ theorem native_alpha_nonzero_phi_places {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :

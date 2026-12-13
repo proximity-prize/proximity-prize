@@ -27,7 +27,7 @@ theorem TerminalData.det_ne (d : TerminalData A B r) :
 theorem TerminalData.S_ne (d : TerminalData A B r) : d.S≠0 := mul_ne_zero d.det_ne d.direction_ne
 
 theorem TerminalData.direction_degrees (d : TerminalData A B r) (bn : D.gj 1≠0)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000) :
     let k := spatialDegree (nativeDeterminantValue p q r)
     let fo := spatialDegree (rationalOdd A.layer.next)
     let d₂ := spatialDegree B.next
@@ -54,7 +54,7 @@ theorem TerminalData.direction_degrees (d : TerminalData A B r) (bn : D.gj 1≠0
 /-- Exact signed infinity degrees of the actual terminal determinant,
 denominator factor and shifted resultant. -/
 theorem TerminalData.signed_degree_rows (d : TerminalData A B r) (bn : D.gj 1≠0) (qn : q≠0)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<433774) :
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000) :
     let k := spatialDegree (nativeDeterminantValue p q r)
     let e := spatialDegree (planeMap q*nativeShiftedQuotient s q r)
     let φ := spatialDegree (rationalOdd (nativeBetaCoefficient D))

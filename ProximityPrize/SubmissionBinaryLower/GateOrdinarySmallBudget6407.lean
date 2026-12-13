@@ -336,7 +336,7 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     (failed : margin q wf n₀ n₁ n₃≤0) :
     (3*wf+1+4*(n₀+n₁)<4*2097152+8*1048575+6*n₃) ∧
     (7*wf+2097152+8+8*(n₀+n₁)<8*2097152+23*1048575) ∧
-    ((wf-5242874)+2*(n₀+n₁)<433774) ∧
+    ((wf-5242874)+2*(n₀+n₁)<445000) ∧
     ((wf-5242874)+(n₀+n₁)<524288) ∧
     (5*(wf-5242874)+6*(n₀+n₁)<2*1048576) := by
   have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
@@ -352,7 +352,7 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     by_contra! h
     have h' : (8*2097152+23*1048575:ℤ)≤7*wf+2097152+8+8*((n₀:ℤ)+n₁) := by exact_mod_cast h
     rcases hq with rfl|rfl <;> simp [margin] at failed <;> linarith only [low,high,th,h',z0,z3,failed]
-  have plane : (wf-5242874)+2*(n₀+n₁)<433774 := by
+  have plane : (wf-5242874)+2*(n₀+n₁)<445000 := by
     by_contra! h
     have hs : 5676648≤wf+2*(n₀+n₁) := by omega
     have h' : (5676648:ℤ)≤wf+2*((n₀:ℤ)+n₁) := by exact_mod_cast hs
@@ -367,7 +367,7 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
 theorem plane6408_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
     (failed : margin q wf n₀ n₁ n₃≤0) :
-    (wf-5242874)+2*(n₀+n₁)<433694 := by
+    (wf-5242874)+2*(n₀+n₁)<440400 := by
   have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
   have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
   have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3

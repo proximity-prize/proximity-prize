@@ -123,7 +123,7 @@ theorem native_zero_P0_global_odd_bound {D : KerD45Data} (S : KerD45Syzygy D)
     (primitive : ∀ i, D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
     (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+23*wY)
-    (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 433774) :
+    (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 445000) :
     27*((denominator (D.gj 2)).natDegree : ℤ) ≤
       7*((D.gj 2).natDegree : ℤ) + 2*((D.ResY.natDegree : ℤ) - ∑ i : I, (nativeOddSite D i).base) +
         10*((D.W_F-wY+1-fitLoad D : ℕ) : ℤ) + ∑ i : I, (nativeOddSite D i).allowance := by
@@ -211,7 +211,7 @@ theorem native_zero_P0_profile_odd_bound {D : KerD45Data} (S : KerD45Syzygy D)
     (primitive : ∀ i, D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
     (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+23*wY)
-    (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 433774)
+    (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 445000)
     (slack : ℕ) (hSlack : D.W_F-wY+1-fitLoad D ≤ slack) :
     27*((denominator (D.gj 2)).natDegree : ℤ) ≤
       2*(9*(D.W_F : ℤ)-25*(wY : ℤ)+5-11*2097152+11*D.n0+10*D.n1-18*D.n3)+

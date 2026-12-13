@@ -42,10 +42,12 @@ private theorem square_local {a b Q M k u V : G} (x : L) (e m i c : ℤ)
     (deep : 0<m → V≠0 ∧ ord x V=e-i-m)
     (bd : rationalDerivative (b*V)=0 ∨ 2*(e-i)≤ord x (rationalDerivative (b*V))) :
     6*c≤ord x k+ord x u+ord x Q+4*i ∧
-      5*c+ord x a%2≤ord x k+ord x u+ord x Q+5*i := by
+      5*c+ord x a%2≤ord x k+ord x u+ord x Q+5*i ∧
+      6*c≤ord x u+3*ord x Q+2*i := by
   have h : 6*c≤ord x k+ord x u+ord x Q+4*i := by
     clear * - mC kC uC m0 cs; omega
-  refine ⟨h,?_⟩
+  refine ⟨h,?_,?_⟩
+  case refine_2 => clear * - mC uC m0 cs; omega
   by_contra bad
   have tight : i=0 ∧ c=0 ∧ ord x a%2=1 ∧ m=2*ord x Q ∧ 0<m := by
     clear * - mC kC uC m0 cs site h ab me a0 bH bad; omega
@@ -73,7 +75,8 @@ theorem square_places {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
     let i := squarePolarAllowance D x
     let c := alphaThreeCredit D x
     6*c≤ord x k+ord x u+ord x Q+4*i ∧
-      5*c+ord x a%2≤ord x k+ord x u+ord x Q+5*i := by
+      5*c+ord x a%2≤ord x k+ord x u+ord x Q+5*i ∧
+      6*c≤ord x u+3*ord x Q+2*i := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let M := ext (planeMap Ndom)
@@ -119,7 +122,8 @@ theorem square_places {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
   let shiftedR (y : K) := ext (planeMap (r + q * (C y) ^ 2))
   have off (e : ℤ) (me : ord x M=e) (low : i₀=e) (site : e=0 ∨ e=1) (credit : c₀=0) :
       6*c₀≤ord x k+ord x u+ord x Q₀+4*i₀ ∧
-      5*c₀+ord x a%2≤ord x k+ord x u+ord x Q₀+5*i₀ := by
+      5*c₀+ord x a%2≤ord x k+ord x u+ord x Q₀+5*i₀ ∧
+      6*c₀≤ord x u+3*ord x Q₀+2*i₀ := by
     have Pv : 0 ≤ ord x (P₀ ^ 2 * v) := polynomial_product_regular s 2 0 p p2 x
     have Qv : 0 ≤ ord x (Q₀ ^ 2 * v) := polynomial_product_regular s 2 1 q q2 x
     have Bv : 0 ≤ ord x (B₀ ^ 2 * v) := polynomial_product_regular s 1 0 r r2 x

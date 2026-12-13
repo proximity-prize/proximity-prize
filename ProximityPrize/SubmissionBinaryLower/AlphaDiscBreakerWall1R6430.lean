@@ -1341,7 +1341,7 @@ noncomputable def wall1NormalizedV (A : NativeAlphaData s p q R T)
   (ext (planeMap e)) ^ (2 ^ (j - 2)) * (ext (A.terminalD B) * ext (A.terminalV B)) / C₄
 
 /-- Helper: connect the fourth-error identity to `b = 0` and `H * ν ≥ 4 * min(L_F, L_S)`. -/
-private lemma wall1_fourth_error_near
+lemma wall1_fourth_error_near
     (data : A.TerminalData B r)
     (j : ℕ) (level : 4 ≤ j) (e : K[X]) (en : e ≠ 0)
     (dPow : B.den = e ^ (2 ^ j))
@@ -1472,7 +1472,7 @@ private lemma wall1_fourth_error_near
 lemma wall1_global_degrees (data : A.TerminalData B r)
     (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 433774) :
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000) :
     spatialDegree (ext (planeMap (A.secondG B))) = 524288 + (B.den.natDegree : ℤ) ∧
     2 * spatialDegree (ext A.terminalK) = spatialDegree (nativeDeterminantValue p q r) ∧
     spatialDegree (ext (A.terminalY B)) = ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) ∧
@@ -1544,7 +1544,7 @@ theorem native_terminal_wall1_I_global_6430
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 433774)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -1735,7 +1735,7 @@ theorem native_terminal_wall1_II_global_6430
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 433774)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -1916,7 +1916,7 @@ theorem native_terminal_wall1_III_global_6430
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 433774)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -2020,7 +2020,7 @@ theorem native_terminal_wall1_global_6430
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 433774)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)

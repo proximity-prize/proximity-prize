@@ -50,9 +50,9 @@ theorem gap_eq_charge (WF : ℕ) (k : I → ℕ) (Az : Finset I) :
 /-- The fitted order-zero and order-one counts are bounded by their global
 counts. This gives the profile inequality used in the column surplus. -/
 theorem profile_room (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1480504 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (Az : Finset I) (many : 1480023 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
     (gap : 60001 ≤ G_val WF k Az) :
-    307213 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 := by
+    305770 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 := by
   have term (i : I) : charge (k i) = 3 - (if k i = 0 then 4 else 0) -
       (if k i = 1 then 2 else 0) + (if k i = 3 then 2 else 0) := by
     have h := cap i
@@ -73,15 +73,15 @@ theorem profile_room (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀
 /-- The interpolation weight is strictly below the available primary load. -/
 theorem fit_load (WF : ℕ) (lo : 5242874 ≤ WF) (hi : WF < 5872020)
     (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1480504 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (Az : Finset I) (many : 1480023 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
     (gap : 60001 ≤ G_val WF k Az) :
     sourceWeight (WF - 5242874) (orderCount k 3) < ∑ i ∈ Az, 2 * depth (k i) := by
   have term (i : I) : ((2 * depth (k i) : ℕ) : ℤ) =
-      3822 - 274 * charge (k i) + (if k i = 3 then 1078 else 0) := by
+      3702 - 234 * charge (k i) + (if k i = 3 then 998 else 0) := by
     have h := cap i
     interval_cases hki : k i <;> norm_num [charge, depth]
   have hsum : ((∑ i ∈ Az, 2 * depth (k i) : ℕ) : ℤ) =
-      3822 * (Az.card : ℤ) - 274 * (∑ i ∈ Az, charge (k i)) + 1078 * (orderCount k 3 : ℤ) := by
+      3702 * (Az.card : ℤ) - 234 * (∑ i ∈ Az, charge (k i)) + 998 * (orderCount k 3 : ℤ) := by
     rw [Nat.cast_sum]
     simp only [term, Finset.sum_add_distrib, Finset.sum_sub_distrib,
       Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum, sum_indicator, third_filter k Az forced, orderCount]
@@ -103,39 +103,39 @@ private theorem gap_le (WF : ℕ) (hi : WF < 5872020) (k : I → ℕ) (Az : Fins
 /-- Order surplus at the four Large depths, summed on an actual fit set. -/
 theorem fit_order (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
     (Az : Finset I) (forced : ∀ i, k i = 3 → i ∈ Az) (ord : I → ℕ)
-    (hord : ∀ i, resultantOrder (depth (k i)) (k i) 450 ≤ ord i) :
-    3822 * (Az.card : ℤ) + 176 * (∑ i ∈ Az, charge (k i)) + 1078 * (orderCount k 3 : ℤ) ≤
+    (hord : ∀ i, resultantOrder (depth (k i)) (k i) 456 ≤ ord i) :
+    3702 * (Az.card : ℤ) + 222 * (∑ i ∈ Az, charge (k i)) + 998 * (orderCount k 3 : ℤ) ≤
       ∑ i ∈ Az, (ord i : ℤ) := by
-  have term (i : I) : 3822 + 176 * charge (k i) + (if k i = 3 then 1078 else 0) ≤
+  have term (i : I) : 3702 + 222 * charge (k i) + (if k i = 3 then 998 else 0) ≤
       (ord i : ℤ) := by
-    have h : (resultantOrder (depth (k i)) (k i) 450 : ℤ) ≤ (ord i : ℤ) := by
+    have h : (resultantOrder (depth (k i)) (k i) 456 : ℤ) ≤ (ord i : ℤ) := by
       exact_mod_cast hord i
     have hk := cap i
     interval_cases hki : k i <;> norm_num [charge, depth, resultantOrder] at h ⊢ <;> exact h
   have h := Finset.sum_le_sum (s := Az) (fun i _ => term i)
   simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum,
     sum_indicator, third_filter k Az forced] at h
-  rw [orderCount, mul_comm 3822 (Az.card : ℤ), mul_comm 1078]
+  rw [orderCount, mul_comm 3702 (Az.card : ℤ), mul_comm 998]
   exact h
 
-theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 39332)
-    (hW : W ≤ sourceWeight (WF - 5242874) v + 450 * (WF - (wY - 1))) :
-    W ≤ 6738638957 := by
-  change W ≤ sourceWeight (WF - 5242874) v + 450 * (WF - 1048574) at hW
+theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 46495)
+    (hW : W ≤ sourceWeight (WF - 5242874) v + 456 * (WF - (wY - 1))) :
+    W ≤ 6610292179 := by
+  change W ≤ sourceWeight (WF - 5242874) v + 456 * (WF - 1048574) at hW
   unfold sourceWeight at hW
   omega
 
 theorem deficit (WF W : ℕ) (lo : 5242874 ≤ WF) (hi : WF < 5872020)
     (k : I → ℕ) (Az : Finset I) (ord : I → ℕ)
-    (hW : W ≤ sourceWeight (WF - 5242874) (orderCount k 3) + 450 * (WF - (wY - 1)))
-    (hord : 3822 * (Az.card : ℤ) + 176 * (∑ i ∈ Az, charge (k i)) + 1078 * (orderCount k 3 : ℤ) ≤
+    (hW : W ≤ sourceWeight (WF - 5242874) (orderCount k 3) + 456 * (WF - (wY - 1)))
+    (hord : 3702 * (Az.card : ℤ) + 222 * (∑ i ∈ Az, charge (k i)) + 998 * (orderCount k 3 : ℤ) ≤
       ∑ i ∈ Az, (ord i : ℤ)) :
-    (W : ℤ) - (∑ i ∈ Az, (ord i : ℤ)) + 2 * (1911 : ℤ) * ((Az.card : ℤ) - 1480504) ≤
-      1234465522 := by
+    (W : ℤ) - (∑ i ∈ Az, (ord i : ℤ)) + 2 * (1851 : ℤ) * ((Az.card : ℤ) - 1480023) ≤
+      1550412990 := by
   have hg := gap_le WF hi k Az
   rw [gap_eq_charge] at hg
   have hWs := sourceWeight_cast (WF - 5242874) (orderCount k 3) (by omega)
-  change W ≤ _ + 450 * (WF - 1048574) at hW
+  change W ≤ _ + 456 * (WF - 1048574) at hW
   omega
 
 end ProximityPrize.SubmissionBinaryLower.B6430Large

@@ -26,7 +26,7 @@ theorem nativeWindow {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     exact lo
 
 theorem realizeA_gate {D : KerD45Data} (S : KerD45Syzygy D) (Pnonzero : S.P0 ≠ 0)
-    (gate : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 433774) (window : Window D) :
+    (gate : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000) (window : Window D) :
     (∀ i, 0 ≤ pointA S i) ∧ ∀ row ∈ aRows, RowSatLe (pointA S) row :=
   realizeA S Pnonzero (native_nonzero_P0_requires_M21 S Pnonzero gate) window
 

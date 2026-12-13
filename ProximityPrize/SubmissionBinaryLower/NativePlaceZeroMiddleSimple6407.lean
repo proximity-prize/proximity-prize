@@ -326,7 +326,7 @@ theorem low_representative_zero_middle_simple_root_budget
   have width := (native_representative_beta_gates n low geometry).2
   have part := n.D.n_sum_eq_N
   change n.D.n0+n.D.n1+n.D.n2+n.D.n3=2097152 at part
-  change n.D.W_F+1-5*1048575+2*(n.D.n0+n.D.n1)<433774 at width
+  change n.D.W_F+1-5*1048575+2*(n.D.n0+n.D.n1)<445000 at width
   have budget : 2*(n.D.W_F+1-5*wY)+2097152+(n.D.W_F+1-wY)<4*(n.D.n2+n.D.n3) := by
     change 2*(n.D.W_F+1-5*1048575)+2097152+(n.D.W_F+1-1048575)<4*(n.D.n2+n.D.n3)
     omega

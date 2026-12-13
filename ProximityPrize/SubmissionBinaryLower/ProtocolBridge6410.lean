@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
 import ProximityPrize.SubmissionBinaryLower.Radius6410
 set_option Elab.async false
 
-/-! The final protocol bridge at the 64.30-bit radius `78,931,037 / 2^28`,
+/-! The final protocol bridge at the 64.36-bit radius `78,992,600 / 2^28`,
 following PR 694's scalar projection argument. The two hypotheses are the
 line exact-agreement bound and the scalar-list bound at `A = 1,480,504`. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6410Protocol
@@ -191,10 +191,10 @@ theorem lambda_squaredCode_le_of_scalarList {L : ℕ} (hScalar : ScalarListBound
           rw [div_le_iff₀ (by norm_num)] at hdist
           rw [show ((2097152 : ℕ) : ℝ) = (N : ℝ) by norm_num [N], mul_comm] at hdist
           exact hdist
-        have hd_nat : hammingDist received c ≤ 616648 := by
-          have : (N : ℝ) * ((radNum : ℝ) / (radDen : ℝ)) < 616649 := by
+        have hd_nat : hammingDist received c ≤ 617129 := by
+          have : (N : ℝ) * ((radNum : ℝ) / (radDen : ℝ)) < 617130 := by
             norm_num [N, radNum, radDen]
-          have : hammingDist received c < 616649 := by exact_mod_cast (lt_of_le_of_lt hd_le this)
+          have : hammingDist received c < 617130 := by exact_mod_cast (lt_of_le_of_lt hd_le this)
           omega
         have hcard_ag : (Finset.univ.filter fun i : Idx => c i = received i).card =
             2097152 - hammingDist received c := by
@@ -222,7 +222,7 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap : ℕ}
     (hbudget : mcaCap + listCap ≤ 2 ^ 64)
     (hLine : LineExactAgreementBound BinaryIRSProfile.domain (wY + 1) A (mcaCap : ℝ))
     (hList : ScalarListBound listCap) :
-    ProtocolClaim 6430 radNum radDen where
+    ProtocolClaim 6436 radNum radDen where
   admissible := B6410Radius.admissible
   reduction := by
     have hLsmall : (listCap + 1) * listCap < Fintype.card Fld := by
