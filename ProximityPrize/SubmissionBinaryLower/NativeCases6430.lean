@@ -27,7 +27,7 @@ set_option maxRecDepth 5700
 def PureSquarePricing : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → Geometry f → DerivativeGate f →
-    (f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 440399) →
+    (f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 444900) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<60001) →

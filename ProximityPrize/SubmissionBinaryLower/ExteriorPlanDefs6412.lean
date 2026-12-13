@@ -42,7 +42,7 @@ abbrev plan6412 : Plan := ⟨7400,3200,1260,18100,0,530000000,0,0,550⟩
 abbrev selectedPlan12 (_ : Bool) : Plan := plan6412
 def planWidth12 (tag : Bool) (n : Fin 6→ℤ) : ℤ :=
   let p := selectedPlan12 tag
-  2*(p.base*1480023+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
+  2*(p.base*1479863+∑ c,n c*classMiss p c+(p.b+p.boost)*n 5)-1
 
 def sourceMoments12 (_ : Bool) : Fin 8→ℕ := ![57932251,616963993150,5463894400,646932926440139650,8600135140537795430300,112868691715661306400,107640087574400,8743598934400]
 

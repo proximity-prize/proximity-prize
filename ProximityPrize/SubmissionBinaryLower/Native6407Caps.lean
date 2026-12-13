@@ -367,7 +367,7 @@ private lemma checkSideP64_card_le
     rw [div_le_iff₀ (by norm_num)]; exact_mod_cast hCh_c6
   have hp64 := hybrid_p64_card_le u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
     S P Az hP hcurve hcard hmatch hbad hΦgap
-    24 36 610 174467966062 cert220000_6407 count220000_6407 (by norm_num)
+    22 33 252 174467966062 cert220000_6407 count220000_6407 (by norm_num)
     w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ hMh
     (w.Cd : ℚ) (w.Ch : ℚ) hCd_arkQ (by exact_mod_cast hCd_light) hCd_c7Q hCd_c6Q
     (by exact_mod_cast hCh_aux) hCh_lightQ hCh_arkQ hCh_c7Q hCh_c6Q
@@ -669,7 +669,7 @@ def allowance (m B W D q H cap : ℕ) (c : CapWitness) : Bool :=
     checkSideP64 1 m B W D q c &&
     decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤cap)
   else
-    let den := 1480023-1048575
+    let den := 1479863-1048575
     let num := 2097152-1048575
     let psi := 1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
     decide (1≤B ∧ (((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den ≤ cap*den))

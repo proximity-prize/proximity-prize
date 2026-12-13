@@ -73,11 +73,11 @@ theorem cofactor_moments : affineMoments 1048575 2367 18643 21011 = ![44139670, 
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 662, 8684649603, 220, 194, 431254, 8334631179, 8684763485 * q, 0, 0⟩
+  ⟨true, 667, 9276986021, 206, 191, 431097, 8338525780, 9277099929 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 6388 28119 29853657240 142358974 q (599397088 * q)
-      (4996317346183380063 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 6388 28119 29860532190 142373866 q (540097088 * q)
+      (4504185538673111688 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem local_6388_2368 : rankKerD 6388 2368 = 80960816738 ∧ localMoment 6388 2368 = 412928342971060 :=
@@ -88,9 +88,9 @@ theorem local_6389_2368 : rankKerD 6389 2368 = 80988276535 ∧ localMoment 6389 
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_6387_2367 : rankKerD 6387 2367 = 80904883410 ∧ localMoment 6387 2367 = 412559144578216 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7422_2368 : rankKerD 7422 2368 = 111884093793 ∧ localMoment 7422 2368 = 646902270442542 :=
+theorem local_7428_2368 : rankKerD 7428 2368 = 112078311978 ∧ localMoment 7428 2368 = 648469209971460 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7420_2367 : rankKerD 7420 2367 = 111779096506 ∧ localMoment 7420 2367 = 646105946410820 :=
+theorem local_7426_2367 : rankKerD 7426 2367 = 111973182973 ∧ localMoment 7426 2367 = 647671380694638 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_8185_2368 : rankKerD 8185 2368 = 137950197269 ∧ localMoment 8185 2368 = 867173040116896 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)

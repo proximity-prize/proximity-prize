@@ -59,7 +59,7 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     ∀ (t : Case) (v : ℤ), k%2=0 →
       t.point k θ a g (ord x (ext R)) (ord x (ext T)) v →
       0 ≤ score t k l pole₀ a d o (a%2) i b (ord x (ext A.P)) v := by
-  obtain ⟨e,m,piBound,data,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
+  obtain ⟨e,m,piBound,data,_,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
     Rn Tn Φn norm width cap primitive x
   have phin := (_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
   have ueq := congrArg ext (A.shifted_eq r p2 q2 r2 norm)

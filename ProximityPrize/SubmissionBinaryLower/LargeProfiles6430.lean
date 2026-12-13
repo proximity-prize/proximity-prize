@@ -50,9 +50,9 @@ theorem gap_eq_charge (WF : ℕ) (k : I → ℕ) (Az : Finset I) :
 /-- The fitted order-zero and order-one counts are bounded by their global
 counts. This gives the profile inequality used in the column surplus. -/
 theorem profile_room (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1480023 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (Az : Finset I) (many : 1479863 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
     (gap : 60001 ≤ G_val WF k Az) :
-    305770 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 := by
+    305290 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 := by
   have term (i : I) : charge (k i) = 3 - (if k i = 0 then 4 else 0) -
       (if k i = 1 then 2 else 0) + (if k i = 3 then 2 else 0) := by
     have h := cap i
@@ -73,7 +73,7 @@ theorem profile_room (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀
 /-- The interpolation weight is strictly below the available primary load. -/
 theorem fit_load (WF : ℕ) (lo : 5242874 ≤ WF) (hi : WF < 5872020)
     (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1480023 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (Az : Finset I) (many : 1479863 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
     (gap : 60001 ≤ G_val WF k Az) :
     sourceWeight (WF - 5242874) (orderCount k 3) < ∑ i ∈ Az, 2 * depth (k i) := by
   have term (i : I) : ((2 * depth (k i) : ℕ) : ℤ) =
@@ -118,9 +118,9 @@ theorem fit_order (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
   rw [orderCount, mul_comm 3702 (Az.card : ℤ), mul_comm 998]
   exact h
 
-theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 46495)
+theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 48977)
     (hW : W ≤ sourceWeight (WF - 5242874) v + 456 * (WF - (wY - 1))) :
-    W ≤ 6610292179 := by
+    W ≤ 6612176895 := by
   change W ≤ sourceWeight (WF - 5242874) v + 456 * (WF - 1048574) at hW
   unfold sourceWeight at hW
   omega
@@ -130,7 +130,7 @@ theorem deficit (WF W : ℕ) (lo : 5242874 ≤ WF) (hi : WF < 5872020)
     (hW : W ≤ sourceWeight (WF - 5242874) (orderCount k 3) + 456 * (WF - (wY - 1)))
     (hord : 3702 * (Az.card : ℤ) + 222 * (∑ i ∈ Az, charge (k i)) + 998 * (orderCount k 3 : ℤ) ≤
       ∑ i ∈ Az, (ord i : ℤ)) :
-    (W : ℤ) - (∑ i ∈ Az, (ord i : ℤ)) + 2 * (1851 : ℤ) * ((Az.card : ℤ) - 1480023) ≤
+    (W : ℤ) - (∑ i ∈ Az, (ord i : ℤ)) + 2 * (1851 : ℤ) * ((Az.card : ℤ) - 1479863) ≤
       1550412990 := by
   have hg := gap_le WF hi k Az
   rw [gap_eq_charge] at hg

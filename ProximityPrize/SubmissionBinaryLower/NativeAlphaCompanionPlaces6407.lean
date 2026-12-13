@@ -1,3 +1,5 @@
+-- Serialize the memory-intensive kernel checks.
+import ProximityPrize.SubmissionBinaryLower.CrossCompanionPayer6432
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionWitness6430
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionCuts6430
 import ProximityPrize.SubmissionBinaryLower.HighThreeProfile6407
@@ -104,6 +106,7 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
       AlphaCompanionOrderRows (ord x (ext A.layer.next)) g a h y m k (ord x (ext A.Q))
         (-ord x (ext (nativeShiftedQuotient s q r))) ρ (ord x (ext T)) θ g₁ z
         (ord x (ext B.next)) pole piBound (ord x (ext (planeMap B.den))) i e ∧
+      ord x (ext (planeMap Ndom)) = e ∧
       (A.P≠0 → g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ ord x (ext A.P)) ∧
       (e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) ∧
       (orderOneCredit D x=1 → a=0 → m+1 ≤ k+2*i) := by
@@ -243,8 +246,23 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     unfold α h
     linarith only [abO]
   change 2*((m+1)/2)-2*i+4*alphaThreeCredit D x ≤ ord x (ext (nativeDeterminantValue p q r)) at kC
-  refine ⟨e,m,piBound,⟨site,a0,bh,factor,qOrd,m0,mθ,?_,uC,bo _ yp,bo _ y1p,z0 _,f₂Ord,q₁Ord,
-    polar.2,polar.1,pay,rfl,To,cb⟩,payB,?_,?_⟩
+  have parity37 : 0 < m → α+e-i < m → (α+e-i-m)%2=0 := by
+    intro pos low
+    obtain ⟨vn,vo⟩ := positive pos
+    change V≠0 at vn
+    change ord x V=e-i-m at vo
+    change rationalDerivative (a*V)=0 ∨ 0 ≤ ord x (rationalDerivative (a*V)) at aD
+    have eq : ord x (a*V)=α+e-i-m := by rw [ord_mul x aN vn,vo]; unfold α; ring
+    by_contra bad
+    have odd : (α+e-i-m)%2=1 := by clear * - bad; omega
+    have v := rational_derivative_odd_order x (mul_ne_zero aN vn) (by rw [eq]; exact odd)
+    rcases aD with h|h
+    · exact v.1 h
+    · rw [v.2,eq] at h
+      clear * - low h
+      omega
+  refine ⟨e,m,piBound,⟨site,parity37,a0,bh,factor,qOrd,m0,mθ,?_,uC,bo _ yp,bo _ y1p,z0 _,f₂Ord,q₁Ord,
+    polar.2,polar.1,pay,rfl,To,cb⟩,me,payB,?_,?_⟩
   · linarith only [kC]
   · intro en
     have order : ord x M=1 := me.trans en
@@ -319,7 +337,7 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
       let a := ord x (ext (planeMap (D.gj 2)))
       let b := orderOneCredit D x;
       -3*u+18*pole+max (4*b) (b+3*(a%2)) ≤ 18*k+4*a+6*ord x (ext B.next)+60*i-72*c) := by
-  obtain ⟨e,m,piBound,data,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
+  obtain ⟨e,m,piBound,data,_,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
     Rn Tn Φn norm width cap primitive x
   have phin := (_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
   have ueq := congrArg ext (A.shifted_eq r p2 q2 r2 norm)

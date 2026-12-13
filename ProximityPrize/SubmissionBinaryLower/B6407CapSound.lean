@@ -102,7 +102,7 @@ private lemma checkSideP64_card_le
     rw [div_le_iff₀ (by norm_num)]; exact_mod_cast hCh_c6
   have hp64 := hybrid_p64_card_le u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
     S P Az hP hcurve hcard hmatch hbad hΦgap
-    24 36 610 174467966062 cert220000_6407 count220000_6407 (by norm_num)
+    22 33 252 174467966062 cert220000_6407 count220000_6407 (by norm_num)
     w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ hMh
     (w.Cd : ℚ) (w.Ch : ℚ) hCd_arkQ (by exact_mod_cast hCd_light) hCd_c7Q hCd_c6Q
     (by exact_mod_cast hCh_aux) hCh_lightQ hCh_arkQ hCh_c7Q hCh_c6Q

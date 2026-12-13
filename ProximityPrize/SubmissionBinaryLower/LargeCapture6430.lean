@@ -36,7 +36,7 @@ theorem model_order_cap {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) 
 at every seed. There are no regular or exceptional miss conditions. -/
 structure Capture {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) (Q : BiPoly (Polynomial K)) : Prop where
   nonzero : Q ≠ 0
-  degree : Q.natDegree ≤ 6014
+  degree : Q.natDegree ≤ 6030
   seed : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 3218696 * q
   spatial : weightedSupportDegree Q wY ≤
     sourceWeight (f.WF - 5242874) (orderCount f.k 3) + 456 * (f.WF - (wY - 1))
@@ -45,13 +45,13 @@ structure Capture {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) (Q : B
   roots : ∀ (z : K) (P : K[X]) (Az : Finset I), P.natDegree ≤ wY →
     evalContact (evalZContact f.F z) P = 0 →
     (∀ i, i ∈ Az ↔ P.eval (BinaryIRSProfile.domain i) = (linePow u₀ u₁ q i).eval z) →
-    1480023 ≤ Az.card → (∀ i, f.k i = 3 → i ∈ Az) →
+    1479863 ≤ Az.card → (∀ i, f.k i = 3 → i ∈ Az) →
     60001 ≤ G_val f.WF f.k Az → triEval Q z P = 0
 
 private theorem captureLow {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
-    (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020) (band : f.WF < 5692875)
+    (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020) (band : f.WF < 5592875)
     (height : mixed q f.F ≤ 41 * q)
-    (profile : 305770 + 2 * orderCount f.k 3 ≤
+    (profile : 305290 + 2 * orderCount f.k 3 ≤
       f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1) :
     ∃ Q, Capture f Q := by
   let H := mixed q f.F
@@ -60,10 +60,10 @@ private theorem captureLow {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2
   let m := fun i => depth (f.k i)
   let JB := W / (wY - 1)
   have hT : H ≤ T := height.trans (Nat.mul_le_mul_right q (by decide))
-  have excess := Low35.slot_surplus q H f.WF hq height lo band f.k (model_order_cap f) profile
+  have excess := Low35.slot_surplus q H f.WF hq height (quartic_lower q f.F f.quartic) lo band f.k (model_order_cap f) profile
   change (∑ i, Fintype.card (Seeds (m i) 456 q T)) +
-      Fintype.card (TotalSlots wY (W - f.WF) 455 q (T - H) 4185) <
-    Fintype.card (TotalSlots wY W 456 q T 4190) +
+      Fintype.card (TotalSlots wY (W - f.WF) 455 q (T - H) 4201) <
+    Fintype.card (TotalSlots wY W 456 q T 4206) +
       ∑ i, Fintype.card (Seeds (m i - f.k i) 455 q (T - H)) at excess
   have exRows : Fintype.card (ExceptionalRows Empty 456 JB T H Empty.elim) = 0 := by
     simp only [ExceptionalRows, Fintype.card_sigma, Fintype.sum_empty]
@@ -73,17 +73,17 @@ private theorem captureLow {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2
   have surplus :
       (∑ i, Fintype.card (Seeds (m i) 456 q T)) +
         (∑ r : Empty, Fintype.card (B6402RegularSystem.Tests (m (r.elim : I))
-          456 (r.elim : ℕ) 4190 (T + 456 * H))) +
+          456 (r.elim : ℕ) 4206 (T + 456 * H))) +
         Fintype.card (ExceptionalRows Empty 456 JB T H Empty.elim) +
-        Fintype.card (TotalSlots wY (W - wdeg wY f.F) 455 q (T - mixed q f.F) 4185) <
-      Fintype.card (TotalSlots wY W 456 q T 4190) +
+        Fintype.card (TotalSlots wY (W - wdeg wY f.F) 455 q (T - mixed q f.F) 4201) <
+      Fintype.card (TotalSlots wY W 456 q T 4206) +
         (∑ i, Fintype.card (Seeds (m i - f.k i) 455 q (T - H))) +
         Fintype.card (ExceptionalColumns Empty 456 JB T H Empty.elim Empty.elim) := by
     rw [exRows, exCols, f.fw]
     simpa only [Finset.sum_empty, Finset.univ_eq_empty, add_zero] using excess
   obtain ⟨u, v, proper, total, primary, regular, _⟩ :=
     B6407MixedTotal.interpolate (w := wY) (W := W) (WF := f.WF)
-      (s := 456) (q := q) (T := T) (H := H) (J := 4190) (JB := JB)
+      (s := 456) (q := q) (T := T) (H := H) (J := 4206) (JB := JB)
       (by decide) (by decide) hT (le_refl JB)
       BinaryIRSProfile.domain (linePow u₀ u₁ q) (B6407HybridP64.linePow_natDegree_le u₀ u₁ q)
       f.k m (Empty.elim : Empty → I) (Empty.elim : Empty → I) Empty.elim Empty.elim
@@ -91,12 +91,12 @@ private theorem captureLow {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2
       (slope_one_quartic f.F f.slope (f.degree 0) f.quartic) f.degree f.ord f.exactOrd
       Empty.elim Empty.elim Empty.elim (fun r => r.elim) (fun r => r.elim)
       (fun r => r.elim) (fun r => r.elim) surplus
-  have resultDegree := B6407MixedTotal.resultant_ordinate_cap f.F (source q T u) 456 4190
+  have resultDegree := B6407MixedTotal.resultant_ordinate_cap f.F (source q T u) 456 4206
     (f.degree 0) f.quartic.le total
   obtain ⟨Q, E, nonzero, degree, ecard, seed, spatial, order, root⟩ :=
     cleared_from_solution
       (w := wY) (W := W) (WF := f.WF) (s := 456) (q := q) (T := T) (H := H)
-      (J := 4190) (by decide) (by decide)
+      (J := 4206) (by decide) (by decide)
       BinaryIRSProfile.domain (linePow u₀ u₁ q)
       (Empty.elim : Empty → I) (Empty.elim : Empty → I)
       ∅ 0 f.k m (fun _ => 0) Empty.elim Empty.elim Empty.elim
@@ -127,9 +127,9 @@ private theorem captureLow {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2
     exact load
 
 private theorem captureHigh {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
-    (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020) (band : 5692875 ≤ f.WF)
+    (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020) (band : 5592875 ≤ f.WF)
     (height : mixed q f.F ≤ 41 * q)
-    (profile : 305770 + 2 * orderCount f.k 3 ≤
+    (profile : 305290 + 2 * orderCount f.k 3 ≤
       f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1) :
     ∃ Q, Capture f Q := by
   let H := mixed q f.F
@@ -138,7 +138,7 @@ private theorem captureHigh {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 
   let m := fun i => depth (f.k i)
   let JB := W / (wY - 1)
   have hT : H ≤ T := height.trans (Nat.mul_le_mul_right q (by decide))
-  have excess := High35.slot_surplus q H f.WF hq height lo hi band f.k (model_order_cap f) profile
+  have excess := High35.slot_surplus q H f.WF hq height (quartic_lower q f.F f.quartic) lo hi band f.k (model_order_cap f) profile
   change (∑ i, Fintype.card (Seeds (m i) 456 q T)) +
       Fintype.card (TotalSlots wY (W - f.WF) 455 q (T - H) 4155) <
     Fintype.card (TotalSlots wY W 456 q T 4160) +
@@ -207,10 +207,10 @@ private theorem captureHigh {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 
 theorem capture {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
     (height : mixed q f.F ≤ 41 * q)
-    (profile : 305770 + 2 * orderCount f.k 3 ≤
+    (profile : 305290 + 2 * orderCount f.k 3 ≤
       f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1) :
     ∃ Q, Capture f Q := by
-  rcases lt_or_ge f.WF 5692875 with h | h
+  rcases lt_or_ge f.WF 5592875 with h | h
   · exact captureLow hq f lo hi h height profile
   · exact captureHigh hq f lo hi h height profile
 

@@ -37,7 +37,7 @@ private theorem pure_resultant {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[
 private theorem pure_arithmetic (k a t n m v z : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) (hv : 0 ≤ v)
     (resultant : 10*k-2*a ≤ 8*t-2097176) (lower : -n ≤ k)
     (finite : 3*a ≤ 10*k+9*(n+m)+4*n-27*v) (den : z ≤ k + 2*n + m) :
-    260261000000 < 1000000*t+2075927*n+1037751*m-1036757*v-143887*z := by
+    261054000000 < 1000000*t+2075927*n+1037751*m-1036757*v-143887*z := by
   linarith
 
 theorem pure_pricing6430 : PureSquarePricing := by

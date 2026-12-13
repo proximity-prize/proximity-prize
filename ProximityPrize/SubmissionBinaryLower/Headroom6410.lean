@@ -4,7 +4,7 @@ namespace ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 open Polynomial B6401ContactKerD B6401QuotInterp B6402DimensionBudget
 
 theorem first_6410_surplus :
-    (2097152 : ℤ) * localSize 7 3 1 275 < sourceSize 1048575 20720321 3 1 275 := by
+    (2097152 : ℤ) * localSize 7 3 1 284 < sourceSize 1048575 20718081 3 1 284 := by
   unfold sourceSize localSize
   rw [fmE_eq, fmG_eq, fmR_eq, fmL_eq]
   decide +kernel
@@ -13,10 +13,10 @@ theorem first_6410 {K I : Type*} [Field K] [CharP K 2] [Fintype I]
     (n : Fintype.card I = 2097152) (x : I ↪ K) (y : I → K[X])
     (hy : ∀ i, (y i).natDegree ≤ 1) :
     ∃ Q : ContactPoly (Polynomial K), Q ≠ 0 ∧ contactDeriv Q = 0 ∧ Q.natDegree ≤ 3 ∧
-      wdeg 1048575 Q ≤ 20720321 ∧ wYZ 1 Q ≤ 275 ∧
-      ∀ (z : K) (P : K[X]) (S : Finset I), P.natDegree ≤ 1048575 → 1480023 ≤ S.card →
+      wdeg 1048575 Q ≤ 20718081 ∧ wYZ 1 Q ≤ 284 ∧
+      ∀ (z : K) (P : K[X]) (S : Finset I), P.natDegree ≤ 1048575 → 1479863 ≤ S.card →
         (∀ i ∈ S, P.eval (x i) = (y i).eval z) → evalContact (evalZContact Q z) P = 0 := by
-  exact mixed_first x y hy 1048575 20720321 7 3 1480023 275
+  exact mixed_first x y hy 1048575 20718081 7 3 1479863 284
     (by decide) (by decide) (by decide) (by decide) (by rw [n]; exact first_6410_surplus)
 
 end ProximityPrize.SubmissionBinaryLower.BinaryHeadroom

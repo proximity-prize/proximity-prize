@@ -11,7 +11,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
 
-private def word (i : ℕ) : BF64 := BF64.ofBitVec (BitVec.ofNat 64 (2^i))
+def word (i : ℕ) : BF64 := BF64.ofBitVec (BitVec.ofNat 64 (2^i))
 
 private theorem word_mod (i : ℕ) (small : i < 64) :
     BF64.toQuot (word i) = AdjoinRoot.mk BF64.basePoly (X^i) := by
@@ -21,7 +21,7 @@ private theorem word_mod (i : ℕ) (small : i < 64) :
   rw [BF64.toBitVec_ofBitVec]
   exact congrArg (AdjoinRoot.mk BF64.basePoly) unit
 
-private theorem word_power (i : ℕ) (small : i < 64) : word 1 ^ i = word i := by
+theorem word_power (i : ℕ) (small : i < 64) : word 1 ^ i = word i := by
   apply BF64.toQuot_injective
   rw [BF64.toQuot_npow, word_mod _ small, word_mod 1 (by decide), pow_one, map_pow]
 
@@ -66,9 +66,9 @@ private theorem base_not_fixed (k : ℕ) (h : 0 < k) (lo : k ≤ 21) :
   rw [dp] at cnt
   exact (Nat.not_lt_of_ge cnt) (Nat.pow_lt_pow_right (by decide) (by omega))
 
-private noncomputable def alpha : K := algebraMap BF64 K (word 1)
+noncomputable def alpha : K := algebraMap BF64 K (word 1)
 
-private theorem alpha_root (i : ℕ) (small : i ≤ 20) : Ndom.eval (alpha ^ i) = 0 := by
+theorem alpha_root (i : ℕ) (small : i ≤ 20) : Ndom.eval (alpha ^ i) = 0 := by
   have h : 2^i < 2^21 := Nat.pow_lt_pow_right (by decide) (by omega)
   have ha : alpha ^ i = BinaryIRSProfile.domain ⟨2^i,h⟩ := by
     unfold alpha
@@ -77,7 +77,7 @@ private theorem alpha_root (i : ℕ) (small : i ≤ 20) : Ndom.eval (alpha ^ i) 
   rw [ha]
   exact locator_root _
 
-private theorem alpha_top (i : ℕ) (h : i < 21) : alpha^(2^21) ≠ alpha^(2^i) := by
+theorem alpha_top (i : ℕ) (h : i < 21) : alpha^(2^21) ≠ alpha^(2^i) := by
   intro eq
   have cancel (j : ℕ) (u v : K) (e : u^(2^j) = v^(2^j)) : u=v := by
     induction j with
@@ -113,7 +113,7 @@ private theorem linear_moments (p : K[X]) (z : K) (n i : ℕ)
   · intro n _ no
     simp only [notMem_support_iff.mp no, zero_mul]
 
-private theorem locator_weighted (f : K[X]) (z : K) (lin : IsLinearized f)
+theorem locator_weighted (f : K[X]) (z : K) (lin : IsLinearized f)
     (deg : f.natDegree = 2^21) (hroot : ∀ i : ℕ, i ≤ 20 → f.eval (z^i) = 0) (p : K[X]) (hp : p.natDegree ≤ 20) :
     ∑ j ∈ Finset.range (21+1), f.coeff (2^j) * p.eval (z^(2^j)) = 0 := by
   simp only [eval_eq_sum_range, Finset.mul_sum]

@@ -107,9 +107,10 @@ theorem normalized
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (Pzero : A.P=0) :
-    ∃ (t : Route) (v : G), v≠0 ∧
+    ∃ (t : Route) (v v₂ : G), v≠0 ∧ v₂≠0 ∧
       deg v ≤ t.cap (NativeAlphaData.bound4 D s-2097152)
         ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) ∧
+      deg v₂ ≤ 0 ∧
       ∀ x : L,
         let o := ord x (ext A.layer.next)
         let l := -ord x (ext (nativeShiftedQuotient s q r))
@@ -117,8 +118,10 @@ theorem normalized
         let g := ord x (ext (planeMap A.G))
         let z := ord x (ext (planeMap B.den))
         let H := ord x (ext (nativeDeterminantValue p q r))
+        let θ := ord x (ext (planeMap q))
         ∃ J W : ℤ, 2*J=o-l+2*z-2*a ∧ 2*W=H-2*a ∧
-          t.point (g-z) J W (ord x (ext R)) (ord x (ext T)) (ord x v) := by
+          t.point (g-z) J W (ord x (ext R)) (ord x (ext T))
+            (θ+ord x (ext T)-a) (θ+ord x (ext R)-a-g+z) (ord x v) (ord x v₂) := by
   let a := planeMap (D.gj 2)
   let f := A.layer.next
   let d := planeMap A.layer.den
@@ -161,15 +164,26 @@ theorem normalized
     right
     rw [spatialDegree_extend jK _ zero]
     exact rd.resolve_left zero
+  let u := planeMap q*T/a
+  let y := f*e*d*R/a
+  have uu : u≠0 := div_ne_zero (mul_ne_zero (nz _ qn) Tn) an
+  have yy : y≠0 := div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero fn en) dn) Rn) an
+  have wuy : w = (c*R)^2 + (u + y) := by
+    have ph : A.phi = d*R + e*T := rfl
+    unfold w g J u y
+    rw [qe,ph]
+    field_simp
+    ring
   have eq : ext w = (ext (c*R))^2 + ext g*ext J := by unfold w; simp only [map_add,map_pow,map_mul]
-  obtain ⟨t,v,vn,cap,pt⟩ := geometry (ext R) (ext T) (ext (planeMap A.nu)) (ext g)
-    (ext J) (ext (c*R)) (ext w) _ _ (ne _ Rn) (ne _ Tn) (ne _ gn) (ne _ jn) (ne _ wn)
-    eq (ext_deriv (nu_low A)) (ext_deriv (g_low A B Pzero)) tl rl
-  refine ⟨t,v,vn,cap,?_⟩
+  have eq_uy : ext w = (ext (c*R))^2 + (ext u + ext y) := by rw [wuy,map_add,map_pow,map_add]
+  obtain ⟨t,v,v₂,vn,v₂n,cap,cap₂,pt⟩ := geometry (ext R) (ext T) (ext (planeMap A.nu)) (ext g)
+    (ext J) (ext (c*R)) (ext w) (ext u) (ext y) _ _ (ne _ Rn) (ne _ Tn) (ne _ gn) (ne _ jn)
+    (ne _ wn) (ne _ uu) (ne _ yy) eq eq_uy (ext_deriv (nu_low A)) (ext_deriv (g_low A B Pzero)) tl rl
+  refine ⟨t,v,v₂,vn,v₂n,cap,cap₂,?_⟩
   intro x
-  obtain ⟨u,un,hd,_⟩ := A.cross_zero_proportional B Pzero
+  obtain ⟨u₀,un₀,hd,_⟩ := A.cross_zero_proportional B Pzero
   have z : ord x (ext (planeMap B.den))=ord x (ext d) := by
-    rw [hd,map_mul,map_mul,ord_mul x (ne _ (nz _ (C_ne_zero.mpr un))) (ne _ dn),
+    rw [hd,map_mul,map_mul,ord_mul x (ne _ (nz _ (C_ne_zero.mpr un₀))) (ne _ dn),
       extended_constant_order,zero_add]
   have uo := congrArg (fun a => ord x (ext a)) ue
   have wo := congrArg (fun a => ord x (ext a)) we
@@ -185,6 +199,21 @@ theorem normalized
     simp only [map_mul,map_div₀]
     rw [ord_div x (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ pn)) (ne _ dn)) (ne _ an),
       ord_mul x (mul_ne_zero (ne _ fn) (ne _ pn)) (ne _ dn),ord_mul x (ne _ fn) (ne _ pn)]
+  have uord : ord x (ext u)=ord x (ext (planeMap q))+ord x (ext T)-ord x (ext a) := by
+    unfold u
+    rw [map_div₀,map_mul,ord_div x (mul_ne_zero (ne _ (nz _ qn)) (ne _ Tn)) (ne _ an),
+      ord_mul x (ne _ (nz _ qn)) (ne _ Tn)]
+  have yord : ord x (ext y)=ord x (ext (planeMap q))+ord x (ext R)-ord x (ext a)-
+      ord x (ext e)+ord x (ext (planeMap B.den)) := by
+    have qord : ord x (ext (planeMap q))=ord x (ext f)+2*ord x (ext e) := by
+      rw [qe,map_mul,map_pow,ord_mul x (ne _ fn) (pow_ne_zero _ (ne _ en)),ord_pow x (ne _ en)]
+      rfl
+    unfold y
+    rw [map_div₀,map_mul,map_mul,map_mul,
+      ord_div x (mul_ne_zero (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn)) (ne _ Rn)) (ne _ an),
+      ord_mul x (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn)) (ne _ Rn),
+      ord_mul x (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn),ord_mul x (ne _ fn) (ne _ en)]
+    omega
   refine ⟨ord x (ext J),ord x (ext w),?_,?_,?_⟩
   · change 2*ord x (ext J)=ord x (ext f)- -ord x (ext (nativeShiftedQuotient s q r))+
       2*ord x (ext (planeMap B.den))-2*ord x (ext a)
@@ -192,7 +221,7 @@ theorem normalized
   · change 2*ord x (ext w)=ord x (ext (nativeDeterminantValue p q r))-2*ord x (ext a)
     omega
   · have site := pt x
-    rw [ge,←z] at site
+    rw [ge,←z,uord,yord] at site
     exact site
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

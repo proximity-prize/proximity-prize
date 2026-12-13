@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.LocatorUnique6438
 import ProximityPrize.SubmissionBinaryLower.AlphaWallGlobal6436
 import ProximityPrize.SubmissionBinaryLower.Terminal512Cut6436
 
@@ -89,7 +90,13 @@ theorem native_terminal_wall1_rows_global_6436
   subst j
   obtain ⟨ed, yd, cut⟩ := A.terminal_locator_512_cut B J e gPow dPow (by omega)
   have d0 : B.den.natDegree=0 := by rw [dPow, natDegree_pow, ed, Nat.mul_zero]
-  refine Or.inr (Or.inr ⟨?_, ?_, all .special (by simp [Window6436.bound]) (fun _ => ⟨d0,cut⟩)⟩)
+  have src : Ndom * e^2048 = C (A.gamma^4) * alphaY (C A.eta) B.num B.den + J^2048 := by
+    let Y₂ := alphaY (C A.eta) B.num B.den
+    have loc : Ndom * B.den ^ 4 = (C A.gamma)^4 * Y₂ + (A.secondG B)^4 := B.locator
+    rw [gPow,dPow,← pow_mul,← pow_mul] at loc
+    rw [map_pow]
+    exact loc
+  refine Or.inr (Or.inr ⟨?_, ?_, all .special (by simp [Window6436.bound]) (fun _ => ⟨d0,LocatorData6438.unique_joint31 jK _ J e _ ed en yd src⟩)⟩)
   · exact_mod_cast d0
   · exact_mod_cast yd
 

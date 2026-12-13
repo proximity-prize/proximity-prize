@@ -26,7 +26,7 @@ seeds with stable native reduced denominator degree. -/
 def JetStabilizedPricing : Prop :=
   ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → B6407SmallGateOrdinary.Geometry f → B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) ≤ 440399) →
+    (f.WF - 5242874 + 2*(B6407GateOrdinary.count f.k 0 + B6407GateOrdinary.count f.k 1) ≤ 444900) →
     ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<60001) →
@@ -92,7 +92,7 @@ theorem dense_after_gates_6430 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
   have ns := d.D.n_sum_eq_N
   have az := d.D.a_sum_eq_card
   have many := d.D.hAz_card
-  change 1480023 ≤ d.D.Az.card at many
+  change 1479863 ≤ d.D.Az.card at many
   change d.D.n0 + d.D.n1 + d.D.n2 + d.D.n3 = 2097152 at ns
   push_cast at gap
   norm_num [wY]
@@ -102,7 +102,7 @@ theorem native_small_payment_6430 (core : JetStabilizedPricing)
     {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2) (f : Model u₀ u₁ q)
     (lower : 5242874 ≤ f.WF) (upper : f.WF < 5872020)
     (seed : wYZ q f.F ≤ 1902) (height : B6402MixedDegree.mixed q f.F < 41*q)
-    (charge : B6407LabelAlphabet.charge f < 139488)
+    (charge : B6407LabelAlphabet.charge f < 146934)
     (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))

@@ -34,11 +34,11 @@ theorem beta_direct_close_6430 {u₀ u₁ : I → Fld} {q : ℕ} (hq : q = 1 ∨
     (f : Model u₀ u₁ q)
     (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5600000) (height : mixed q f.F ≤ 41 * q)
     (cap : ∀ i, f.k i ≤ 3)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 440399)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 444900)
     (deriv : 3*(f.WF - 5242874) + 4*(count f.k 0 + count f.k 1) < 1048576)
-    (h01 : count f.k 0 + count f.k 1 ≤ 220200)
-    (hEn3 : exceptionalCount f + (three f).card ≤ 139488)
-    (hn3 : (three f).card ≤ 46495)
+    (h01 : count f.k 0 + count f.k 1 ≤ 222450)
+    (hEn3 : exceptionalCount f + (three f).card ≤ 146934)
+    (hn3 : (three f).card ≤ 48977)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (S : Finset Fld) (P : Fld → Fld[X]) (Az : Fld → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
@@ -64,7 +64,7 @@ theorem beta_direct_close_6430 {u₀ u₁ : I → Fld} {q : ℕ} (hq : q = 1 ∨
       PayerHle2.affinePass_of_H_eq_1_ineq q hq (by omega) (by omega)
         (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
         (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-        (by exact_mod_cast h01) (by rw [← hthree_eq]; exact_mod_cast hEn3) htau_le hle2
+        (by exact_mod_cast h01) (by rw [← hthree_eq]; exact_mod_cast hEn3) htau_le (by omega) hle2
     exact PayerHle2.payment_6430_of_surplus hq f wfLo wfHi height den red cap hn3 S P Az native gap
       (PayerHle2.surplus_of_affine hq f wfLo height cap den red hpass)
   · rw [hwt, hn0_eq, hn1_eq, hn3_eq, stable] at h4dvd

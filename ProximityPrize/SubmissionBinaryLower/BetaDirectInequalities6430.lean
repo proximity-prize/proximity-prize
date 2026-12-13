@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaDerivativeCap6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaTowerDegrees6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelNativeFrobenius
 import ProximityPrize.SubmissionBinaryLower.BetaKernelPositiveThree6407
@@ -1105,13 +1106,177 @@ theorem beta_four_order_mass {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
   have he : 8 * (data.e.natDegree : ℤ) ≤ (data.source.natDegree : ℤ) := by omega
   linarith only [hsum_all, hU, hα, he]
 
+/-- Charge order-four sites and odd leading multiplicity in one local inequality. -/
+private def jointIndicator37 (k : ℕ) : ℤ :=
+  if k = 0 then 7000 else if k = 1 then 3990 else if k = 3 then -4700 else 0
+
+private theorem joint_node37 {k : ℕ} {a ρ τ y : ℤ} (hk : k ≤ 3)
+    (ha : 0 ≤ a) (ht : 0 ≤ τ) (hd : 4 ∣ τ)
+    (hy : y = if 0 < τ then 1 else 0)
+    (hL : 0 ≤ betaNodeL k a ρ τ)
+    (h0 : k = 0 → 1 ≤ betaNodeL k a ρ τ)
+    (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
+    (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ) :
+    630 * (a % 2) ≤ 496 * betaD a ρ τ + 7 * τ + 32 * a + 495 * y + jointIndicator37 k := by
+  unfold betaNodeL betaD at *
+  interval_cases k <;>
+    norm_num [betaNodeIndicator, jointIndicator37] at hL h0 h3 ho ⊢ <;>
+    split_ifs at hy <;> by_cases hp : a % 2 = 1 <;>
+    first | omega | (by_cases h4 : τ = 4 <;> by_cases h8 : τ = 8 <;>
+      by_cases he : 8 * a + 20 * ρ - 8 * τ = 0 <;>
+      by_cases h1 : 8 * a + 20 * ρ - 8 * τ = -8 <;> first | omega | (by_cases h12 : τ = 12 <;> by_cases h16 : τ = 16 <;> omega))
+
+private theorem joint_ext37 {a ρ τ y : ℤ} (ha : 0 ≤ a) (ht : 0 ≤ τ) (hd : 4 ∣ τ)
+    (hy : 0 ≤ y) (hD : 0 ≤ betaD a ρ τ)
+    (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaD a ρ τ)
+    (he : 0 < τ → betaD a ρ τ = 0 → a % 2 = 1 → ρ ≤ -2 ∧ 7 ≤ a ∧ (4 ∣ τ → 19 ≤ a)) :
+    630 * (a % 2) ≤ 496 * betaD a ρ τ + 7 * τ + 32 * a + 495 * y := by
+  by_cases odd : a % 2 = 1
+  · by_cases te : τ = 0
+    · have hpos := ho te odd
+      unfold betaD at hpos ⊢
+      omega
+    by_cases zero : betaD a ρ τ = 0
+    · have h19 := (he (by omega) zero odd).2.2 hd
+      omega
+    unfold betaD at hD zero ⊢
+    omega
+  omega
+
+private theorem sum_joint37 (D : KerD45Data) (cap : ∀ i, D.k i ≤ 3) :
+    (∑ i : I, jointIndicator37 (D.k i)) = 7000 * (D.n0 : ℤ) + 3990 * (D.n1 : ℤ) - 4700 * (D.n3 : ℤ) := by
+  have hterm (i : I) : jointIndicator37 (D.k i) =
+      (if D.k i = 0 then (7000 : ℤ) else 0) +
+      (if D.k i = 1 then (3990 : ℤ) else 0) +
+      (if 3 ≤ D.k i then (-4700 : ℤ) else 0) := by
+    have := cap i
+    unfold jointIndicator37
+    interval_cases h : D.k i <;> decide
+  have hc0 : (Finset.univ.filter fun i : I => D.k i = 0).card = D.n0 := by
+    unfold KerD45Data.n0; congr 1
+  have hc1 : (Finset.univ.filter fun i : I => D.k i = 1).card = D.n1 := by
+    unfold KerD45Data.n1; congr 1
+  have hc3 : (Finset.univ.filter fun i : I => 3 ≤ D.k i).card = D.n3 := by
+    unfold KerD45Data.n3; congr 1
+  simp_rw [hterm]
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+    ← Finset.sum_filter, ← Finset.sum_filter, ← Finset.sum_filter,
+    Finset.sum_const, Finset.sum_const, Finset.sum_const, hc0, hc1, hc3]
+  simp only [nsmul_eq_mul]
+  ring
+
+theorem joint_four37 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
+    (data : NativeFlatBetaData S p q r) (G : PlaceInputs D p q r)
+    (p0 : S.P0 = 0) (m21 : S.M21 ≠ 0)
+    (cap : ∀ i, D.k i ≤ 3)
+    (prim : ∀ i, D.k i = 3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
+    (F : NativeRootLevel data) (h4 : 4 ∣ F.order) :
+    3961 * 262144 + 630 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
+      4000 * betaWeight D - 11904 + 7000 * (D.n0 : ℤ) + 3990 * (D.n1 : ℤ) - 4700 * (D.n3 : ℤ) := by
+  let s := betaPlaceSet data
+  let nodes : Finset L := (Finset.univ : Finset I).map nativeDomainEmbedding
+  let ext : Finset L := s \ nodes
+  have hnodes_sub : nodes ⊆ s := by
+    intro x hx
+    simp only [s, betaPlaceSet, Finset.mem_union]
+    exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx))))
+  have hs_union : nodes ∪ ext = s := Finset.union_sdiff_of_subset hnodes_sub
+  have hdisj : Disjoint nodes ext := Finset.disjoint_sdiff
+  have hnode_pt (i : I) :
+      630 * (leadingOrder D (nativeDomainEmbedding i) % 2) ≤
+        496 * betaD (leadingOrder D (nativeDomainEmbedding i))
+          (ROrder data (nativeDomainEmbedding i)) (tauOrder data (nativeDomainEmbedding i)) +
+        7 * tauOrder data (nativeDomainEmbedding i) + 32 * leadingOrder D (nativeDomainEmbedding i) +
+        495 * sourceOrder data (nativeDomainEmbedding i) +
+        jointIndicator37 (D.k i) := by
+    obtain ⟨liftY, _, _, _, row, hH3, hpole3⟩ :=
+      native_beta_node_orders_k3 data i ((cap i).trans (by decide))
+        G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
+    have hk3_pos (hk : D.k i = 3) :
+        ((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i) : ℤ) = 1 ∧
+        0 < ord (BinaryIRSProfile.domain i) data.R :=
+      native_positive_at_three data G i hk (prim i hk)
+    obtain ⟨hL, h0, h3, ho⟩ := local_node_lower row (cap i) hk3_pos hH3 hpole3
+    have h4Z : (4 : ℤ) ∣ (F.order : ℤ) := by exact_mod_cast h4
+    have hd := h4Z.trans (F.order_divides (nativeDomainEmbedding i))
+    rw [node_tau_mapped] at hd
+    rw [node_leading_mapped, node_rOrder_mapped, node_tau_mapped, node_source_mapped]
+    exact joint_node37 (cap i) row.leading_nonnegative row.numerator_order hd row.source_order hL h0 h3 ho
+  have hext_pt (x : L) (hx : x ∈ ext) :
+      630 * (leadingOrder D x % 2) ≤ 496 * betaD (leadingOrder D x) (ROrder data x)
+        (tauOrder data x) + 7 * tauOrder data x + 32 * leadingOrder D x + 495 * sourceOrder data x := by
+    have hout : Outside x := by
+      intro i hi
+      exact (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i, Finset.mem_univ _, hi⟩)
+    obtain ⟨_, _, row, hpole⟩ :=
+      native_beta_exterior_orders_and_poles data G.middle G.qNonzero G.pSquare G.qSquare G.rSquare x hout
+    have h4Z : (4 : ℤ) ∣ (F.order : ℤ) := by exact_mod_cast h4
+    have hdvd : (4 : ℤ) ∣ tauOrder data x := h4Z.trans (F.order_divides x)
+    have hpole' : tauOrder data x = 0 → ROrder data x < 0 →
+        BetaExteriorPoleClass (leadingOrder D x) (middleExteriorOrder D x) (ROrder data x) (sourceOrder data x) := by
+      intro ht hr
+      have ht0 : (data.d.map jK).rootMultiplicity x = 0 := by
+        unfold tauOrder at ht; exact_mod_cast ht
+      exact hpole ht0 hr
+    obtain ⟨hD, ho, he⟩ := local_exterior_lower row hpole'
+    exact joint_ext37 row.leading_nonnegative row.numerator_nonnegative hdvd row.source_order.1 hD ho he
+  have hsum_nodes := Finset.sum_le_sum (s := (Finset.univ : Finset I)) (fun i _ => hnode_pt i)
+  have hsum_ext := Finset.sum_le_sum (s := ext) hext_pt
+  have hsum_all :
+      (∑ x ∈ s, 630 * (leadingOrder D x % 2)) ≤
+        (∑ x ∈ s, (496 * betaD (leadingOrder D x) (ROrder data x) (tauOrder data x) +
+          7 * tauOrder data x + 32 * leadingOrder D x + 495 * sourceOrder data x)) +
+        (∑ i : I, jointIndicator37 (D.k i)) := by
+    rw [← hs_union, Finset.sum_union hdisj, Finset.sum_union hdisj,
+      Finset.sum_map, Finset.sum_map]
+    simp only [betaNodeL, mul_add, Finset.sum_add_distrib, ← Finset.mul_sum] at hsum_nodes hsum_ext ⊢
+    linarith only [hsum_nodes, hsum_ext]
+  obtain ⟨hsa, hsr, hsτ, hsy, hso⟩ := betaPlaceSet_sums data
+  have hind := sum_joint37 D cap
+  obtain ⟨hU, hα⟩ := beta_scalar_U_bound data G p0 m21
+  simp only [betaD, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.mul_sum] at hsum_all
+  rw [hsa, hsr, hsτ, hso, hind] at hsum_all
+  have hy := data.degree_source
+  have he : 8 * (data.e.natDegree : ℤ) ≤ (data.source.natDegree : ℤ) := by omega
+  linarith only [hsum_all, hsy, hU, hα, he]
+
+/-- In characteristic two an even zero contributes its entire multiplicity. -/
+private theorem first_even_mass {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
+    {data : NativeFlatBetaData S p q r} (F : NativeRootLevel data) (h : (F.order : ℤ) = 1) :
+    8 * (∑ x ∈ betaPlaceSet data, (tauOrder data x - tauOrder data x % 2)) ≤
+      8 * (data.e.natDegree : ℤ) + (data.source.natDegree : ℤ) := by
+  have h1 : 2^F.j = (1 : ℕ) := by exact_mod_cast (show F.order = 1 by omega)
+  have hd := F.numerator
+  have he := F.denominator
+  rw [h1, pow_one] at hd he
+  have df := F.derivative_nonzero
+  have cap := F.derivative_cap
+  rw [←hd, ←he] at df cap
+  rw [pow_add, h1] at cap
+  let f := algebraMap Fld L
+  have diff : (data.d.map f * data.e.map f).derivative = ((data.d * data.e).derivative).map f := by
+    rw [← Polynomial.map_mul, derivative_map]
+  have nz : (data.d.map f * data.e.map f).derivative ≠ 0 := by
+    rw [diff]
+    exact (Polynomial.map_ne_zero_iff f.injective).mpr df
+  have b := even_root_mass_le_derivative (data.d.map f) (data.e.map f)
+    ((Polynomial.map_ne_zero_iff f.injective).mpr data.d_ne)
+    ((Polynomial.map_ne_zero_iff f.injective).mpr data.e_ne) nz (betaPlaceSet data)
+  rw [diff, natDegree_map_eq_of_injective f.injective] at b
+  unfold tauOrder
+  dsimp only [f] at b
+  rw [one_mul, show (2:ℕ)^3 = 8 by decide] at cap
+  omega
+
 def weightedBeta (j a ρ τ yₙ : ℤ) : ℤ :=
-  if j = 1 then 490 * a - 498 * τ + 1203 * ρ + 57 * yₙ +
-      21 * max 0 (τ - j) - 49 * (a % 2)
+  if j = 1 then 2127 * a - 2170 * τ + 5255 * ρ + 250 * yₙ +
+      85 * (τ - τ % 2) - 207 * (a % 2)
     else 8 * (80 * a - 80 * τ + 194 * ρ + 9 * yₙ +
       4 * max 0 (τ - j) - 12 * (a % 2))
 
-def betaPrice (j : ℤ) : ℤ := if j = 1 then 66 else 83
+def betaPrice (j : ℤ) : ℤ := if j = 1 then 270 else 83
 
 theorem weighted_node {k : ℕ} {a H ρ τ yₙ θ γ m H0 : ℤ}
     (B : BetaNodeOrders k a H ρ τ yₙ θ γ m) (hk : k ≤ 3)
@@ -1146,7 +1311,7 @@ theorem weighted_exterior {a H ρ τ yₙ θ γ m H0 : ℤ}
   interval_cases H0 <;> norm_num [weightedBeta] at hHi hdvd ⊢ <;>
     by_cases hz : τ = 0 <;> by_cases ho : a % 2 = 1 <;> by_cases hd : 8 * a + 20 * ρ - 8 * τ = 0 <;>
     by_cases hr : ρ < 0 <;> by_cases ha0 : a < 4 <;>
-    first | omega | (by_cases hsmall : a ≤ 1 <;> by_cases hρ : ρ ≤ 2 <;> omega)
+    first | omega | (by_cases hsmall : a ≤ 1 <;> by_cases hρ : ρ ≤ 2 <;> by_cases ha11 : a ≤ 11 <;> by_cases ht3 : τ ≤ 3 <;> first | omega | (by_cases hr2 : ρ = -2 <;> by_cases hr4 : ρ = -4 <;> omega))
 
 theorem beta_direct_H_le_2_sharp {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
     (data : NativeFlatBetaData S p q r) (G : PlaceInputs D p q r)
@@ -1155,8 +1320,8 @@ theorem beta_direct_H_le_2_sharp {D : KerD45Data} {S : KerD45Syzygy D} {p q r : 
     (prim : ∀ i, D.k i = 3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
     (F : NativeRootLevel data) (hH2 : F.order ≤ 2) :
-    (498 * 262144 + 49 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
-      490 * betaWeight D + 858 * (D.n0 : ℤ) + 528 * (D.n1 : ℤ) - 660 * (D.n3 : ℤ)) ∨
+    (2170 * 262144 + 207 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
+      2127 * betaWeight D + 3510 * (D.n0 : ℤ) + 2160 * (D.n1 : ℤ) - 2700 * (D.n3 : ℤ)) ∨
     (640 * 262144 + 96 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
       640 * betaWeight D + 1079 * (D.n0 : ℤ) + 664 * (D.n1 : ℤ) - 830 * (D.n3 : ℤ)) := by
   let s := betaPlaceSet data
@@ -1222,7 +1387,9 @@ theorem beta_direct_H_le_2_sharp {D : KerD45Data} {S : KerD45Syzygy D} {p q r : 
     simp only [weightedBeta, betaPrice, if_pos h, mul_add, mul_sub, Finset.sum_add_distrib,
       Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum_all
     rw [hsa, hsr, hsτ, hso, hind] at hsum_all
-    linarith only [hsum_all, hsy, hU, hα, hchi, hYe]
+    have heven := first_even_mass F h
+    rw [Finset.sum_sub_distrib, hsτ] at heven
+    linarith only [hsum_all, hsy, hU, hα, heven, hYe]
   · right
     simp only [weightedBeta, betaPrice, if_neg h, mul_add, mul_sub, Finset.sum_add_distrib,
       Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum_all
@@ -1235,13 +1402,15 @@ theorem beta_direct_dichotomy {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld
     (cap : ∀ i, D.k i ≤ 3)
     (prim : ∀ i, D.k i = 3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0) :
-    (498 * 262144 + 49 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
-      490 * betaWeight D + 858 * (D.n0 : ℤ) + 528 * (D.n1 : ℤ) - 660 * (D.n3 : ℤ)) ∨ ((640 * 262144 + 96 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
+    (2170 * 262144 + 207 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
+      2127 * betaWeight D + 3510 * (D.n0 : ℤ) + 2160 * (D.n1 : ℤ) - 2700 * (D.n3 : ℤ)) ∨ ((640 * 262144 + 96 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
       640 * betaWeight D + 1079 * (D.n0 : ℤ) + 664 * (D.n1 : ℤ) - 830 * (D.n3 : ℤ)) ∨
       ((144 * 262144 + 19 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
       145 * betaWeight D + 288 + 234 * (D.n0 : ℤ) + 144 * (D.n1 : ℤ) - 180 * (D.n3 : ℤ)) ∧
        (30 * 262144 + 17 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
-      33 * betaWeight D + 65 * (D.n0 : ℤ) + 40 * (D.n1 : ℤ) - 50 * (D.n3 : ℤ)))) := by
+      33 * betaWeight D + 65 * (D.n0 : ℤ) + 40 * (D.n1 : ℤ) - 50 * (D.n3 : ℤ)) ∧
+       (3961 * 262144 + 630 * ((denominator (D.gj 2)).natDegree : ℤ) ≤
+      4000 * betaWeight D - 11904 + 7000 * (D.n0 : ℤ) + 3990 * (D.n1 : ℤ) - 4700 * (D.n3 : ℤ)))) := by
   obtain ⟨F⟩ := native_root_level_exists data
   by_cases hj : F.j ≤ 1
   · have hH2 : F.order ≤ 2 := by
@@ -1253,6 +1422,7 @@ theorem beta_direct_dichotomy {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld
       unfold NativeRootLevel.order
       exact pow_dvd_pow 2 (show 2 ≤ F.j by omega)
     exact Or.inr ⟨beta_direct_4_dvd_H data G p0 m21 cap prim F h4,
-      beta_four_order_mass data G p0 m21 cap prim F h4⟩
+      beta_four_order_mass data G p0 m21 cap prim F h4,
+      joint_four37 data G p0 m21 cap prim F h4⟩
 
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430

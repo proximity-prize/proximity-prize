@@ -51,12 +51,12 @@ theorem first_finite6430 {D : KerD45Data} {s : KerD45Syzygy D}
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
     (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
     (On : rationalOdd (nativeBetaCoefficient D) ≠ 0) :
-    10 * (1048576 + spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
-      2 * spatialDegree A.layer.next + ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
-      10 * spatialDegree (planeMap q * nativeShiftedQuotient s q r) +
-      10 * spatialDegree (nativeDeterminantValue p q r) + 6 * spatialDegree A.P +
-        10 * spatialDegree A.discriminant + 42 * ((D.n0 + D.n1 : ℕ) : ℤ) - 40 * (D.n3 : ℤ) +
-          ((D.gj 2).natDegree:ℤ) ∧
+    3 * (1048576 + spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
+      2 * spatialDegree A.layer.next + 2 * ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
+      3 * spatialDegree (planeMap q * nativeShiftedQuotient s q r) +
+      3 * spatialDegree (nativeDeterminantValue p q r) +
+        6 * spatialDegree A.discriminant + 16 * ((D.n0 + D.n1 : ℕ) : ℤ) - 12 * (D.n3 : ℤ) +
+          2 * ((D.gj 2).natDegree:ℤ) ∧
     4 * (1048576 + spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
       spatialDegree A.layer.next + ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
       4 * spatialDegree (planeMap q * nativeShiftedQuotient s q r) +
@@ -109,15 +109,15 @@ theorem first_finite6430 {D : KerD45Data} {s : KerD45Syzygy D}
       ∑ x ∈ set, (4 * ord x (ext k) + 2 * ord x (ext A.P) + 4 * ord x (ext A.discriminant) +
         17 * squarePolarAllowance D x - 16 * alphaThreeCredit D x + ord x (ext a)) at h₂
   simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,osum,xs,asum'] at h₂
-  change (∑ x ∈ set, (-10 * ord x (ext u)+2*ord x (ext A.layer.next)+odd x)) ≤
-      ∑ x ∈ set, (10 * ord x (ext k) + 6 * ord x (ext A.P) + 10 * ord x (ext A.discriminant) +
-        42 * squarePolarAllowance D x - 40 * alphaThreeCredit D x + ord x (ext a)) at h
+  change (∑ x ∈ set, (-3 * ord x (ext u)+2*ord x (ext A.layer.next)+2*odd x)) ≤
+      ∑ x ∈ set, (3 * ord x (ext k) + 6 * ord x (ext A.discriminant) +
+        16 * squarePolarAllowance D x - 12 * alphaThreeCredit D x + 2 * ord x (ext a)) at h
   simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,osum,xs,asum'] at h
   rw [sum_extension311 u (native_shifted_quotient_nonzero s p0 q r q2 r2) set uw,
     sum_extension311 k (native_determinant_nonzero s p q r p2 q2 r2) set kw,
-    sum_extension311 A.P (A.P_ne_of_discriminant_ne Cn) set pw,
     sum_extension311 A.discriminant Cn set cw,
     sum_three_credit D cap set tw] at h h₂
+  rw [sum_extension311 A.P (A.P_ne_of_discriminant_ne Cn) set pw] at h₂
   have hlow := sum_allowance_le D set
   have un := native_shifted_quotient_nonzero s p0 q r q2 r2
   rw [spatialDegree_mul (nz _ qn) un, spatialDegree_algebraMap,
@@ -137,11 +137,11 @@ private theorem first_project {t l n0 n1 n3 z a h k e eps phi rho d1 dy dp fo dc
     (hfdeg : phi = d1 + 2 * dy) (hdy : 0 ≤ dy)
     (hP : 2 * dp ≤ a + h - d1 - 1) (hF : 2 * fo + 1 ≤ d1) (hC : 4 * dc ≤ d1 + 2 * fo)
     (hR : 524288 + 4 * n3 ≤ rho + k + 3 * l)
-    (h10 : 10*(1048576+phi)+2*d1+z ≤ 10*e+10*k+6*dp+10*dc+42*l-40*n3+a)
+    (hDisc : 3*(1048576+phi)+2*d1+2*z ≤ 3*e+3*k+6*dc+16*l-12*n3+2*a)
     (hcomp : e ≤ phi + t - 4 ∨ e ≤ 2 * phi + 2 * eps - 2)
     (hpol : e ≤ k ∨ e ≤ 2 * a + 4 * rho)
     (hfp : 2 * (dp + rho) ≤ 2 * dy + t - 4 ∨ 4 * (dp + rho) ≤ 4 * dy + 2 * (h + t - phi) - eps - 7) :
-    274215*1000000 ≤ 1000000*t+2486888*n0+1243344*n1-1104112*n3-63522*z := by
+    275525*1000000 ≤ 1000000*t+2486891*n0+1243347*n1-1104111*n3-63522*z := by
   rcases hcomp with hc | hc <;> rcases hpol with hp | hp <;> rcases hfp with hf | hf <;> linarith
 
 theorem first_objective6430 {D : KerD45Data} {s : KerD45Syzygy D}
@@ -158,7 +158,7 @@ theorem first_objective6430 {D : KerD45Data} {s : KerD45Syzygy D}
     (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
     (On : rationalOdd (nativeBetaCoefficient D) ≠ 0) :
     CrossObjective6430 D := by
-  right
+  right; left
   let t : ℤ := (D.W_F : ℤ) - 5242874
   let l : ℤ := (D.n0 + D.n1 : ℕ)
   let a : ℤ := (D.gj 2).natDegree
@@ -206,7 +206,7 @@ theorem first_objective6430 {D : KerD45Data} {s : KerD45Syzygy D}
     have w0 : 5242874 ≤ D.W_F := by have h := D.hWF_lo; change 5242875 ≤ D.W_F + 1 at h; omega
     unfold h t; omega
   have ⟨Rn, Rlo⟩ := native_R_degree_lower_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm cap gateI
-  obtain ⟨fin10,fin2⟩ := first_finite6430 A p0 bn qn r p2 q2 r2 Rn Tn norm cn cap primitive width On
+  obtain ⟨finDisc,fin2⟩ := first_finite6430 A p0 bn qn r p2 q2 r2 Rn Tn norm cn cap primitive width On
   have Pcap : 2 * dp ≤ a + h - d₁ - 1 := by
     have hh := A.first_cross_degree bn (A.P_ne_of_discriminant_ne cn)
     change 2 * dp ≤ ((D.gj 2).natDegree : ℤ) + ((D.gj 1).natDegree : ℤ) - 2097152 - d₁ - 1 at hh
@@ -242,7 +242,7 @@ theorem first_objective6430 {D : KerD45Data} {s : KerD45Syzygy D}
     omega
   exact first_project (l:=l) (dy:=dy) (by positivity) (by positivity) (by positivity) (by positivity)
     zCap (by simp [l]) fin2 aCap hCap (le_max_left 0 _) kcap phiCap fdeg (by unfold dy; positivity)
-    Pcap Fcap Ccap Rlo fin10 companion polar plane
+    Pcap Fcap Ccap Rlo finDisc companion polar plane
 
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

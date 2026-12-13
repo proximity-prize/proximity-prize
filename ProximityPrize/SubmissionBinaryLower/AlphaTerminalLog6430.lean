@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.AlphaTerminalLogFourth6430
 import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerWall1Cuts6430
 import ProximityPrize.SubmissionBinaryLower.AlphaTerminalLogCompanion6430
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPowers6407
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallFinite6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallTight6438
 
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
@@ -32,7 +32,7 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (f : EL) (hf : rho data = f^(2^(j-2))) :
     let x := terminalCoordinates A B r
-    (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x) := by
+    (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven66 x ∧ wall1Correction x) := by
   obtain ⟨C₄, cp, rp⟩ := rho_power_normalized data j j4 e dPow f hf
   obtain ⟨p0, bn, qn, p2, q2, r2, Tn, norm, width, cap, primitive⟩ := input
   have hw := native_terminal_wall1_complete_global_6436 data p0 bn qn p2 q2 r2 Tn norm width
@@ -43,9 +43,9 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
   rw [denominator_coordinate (A := A) (B := B) (r := r),
     source_coordinate (A := A) (B := B) (r := r),
     u_coordinate (A := A) (B := B) (r := r)] at hw
-  change (Wall1RowI_x34 x ∧ WallRows_x36 x) ∨ Wall1RowII_x34 x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x ∧ Wall1RowMass_x35 x) at hw
+  change (Wall1RowI_x34 x ∧ WallRows_x36 x) ∨ Wall1RowII_x34 x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven66_x x ∧ Wall1RowMass_x35 x) at hw
   have qeq : qDegree x-524288 = (x 18-x 19)/2 := by unfold qDegree; ring
-  change (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x)
+  change (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x36 x) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven66 x ∧ wall1Correction x)
   rcases hw with ⟨hI, ar⟩ | hII | ⟨hIII, h72, mass⟩
   · left
     unfold Wall1RowI_x34 Wall1RowI6434 at hI
@@ -68,12 +68,12 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
   · right
     right
     unfold Wall1RowIII_x Wall1RowIII6430 at hIII
-    unfold Wall1RowLossEven72_x Wall1RowLossEven72_6430 at h72
-    unfold wall1RowIII lossEven72 uDegree yDegree
+    unfold Wall1RowLossEven66_x Wall1RowLossEven66_6430 at h72
+    unfold wall1RowIII lossEven66 uDegree yDegree
     rw [qeq]
     exact ⟨by linarith only [hIII], by linarith only [h72], mass⟩
 
-/-- The native terminal case yields one of the 64.36 leading objectives at the exact maximal level. -/
+/-- The native terminal case yields one of the 64.37 leading objectives at the exact maximal level. -/
 theorem terminal_leading_objective (input : NativeInputs A r) (zero : A.secondPhi B = 0) :
     terminalPrices (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) := by
@@ -85,15 +85,16 @@ theorem terminal_leading_objective (input : NativeInputs A r) (zero : A.secondPh
   by_cases small : j ≤ 2
   · apply complementary_cut rows hz
     left
-    have hm := native_alpha_small_power_degree A B input.p0 input.bn input.qn r input.p2 input.q2 input.r2
+    have hm := small_degree6438 A B input.p0 input.bn input.qn r input.p2 input.q2 input.r2
       data.R_ne input.Tn zero input.norm input.width input.cap input.primitive j small J e Jn en df gPow dPow
     have hs := Int.cast_le (R := ℚ).mpr hm
     push_cast at hs
+    rw [denominator_coordinate (A := A) (B := B) (r := r),
+      source_coordinate (A := A) (B := B) (r := r)] at hs
+    unfold yDegree at hs
+    simp only [terminalCoordinates] at hs
     unfold smallRow
-    change 4*(1048576+(spatialDegree (rationalOdd (nativeBetaCoefficient D)):ℚ)-
-      (spatialDegree (planeMap q*nativeShiftedQuotient s q r):ℚ)-
-      (spatialDegree (nativeDeterminantValue p q r):ℚ)) ≤
-        2*(spatialDegree A.P:ℚ)+(spatialDegree A.layer.next:ℚ)+20*((D.n0:ℚ)+(D.n1:ℚ))-4*(D.n1:ℚ)-16*(D.n3:ℚ)
+    simp only [terminalCoordinates]
     linarith only [hs]
   have j3 : 3 ≤ j := by omega
   rcases rho_power_split data j j3 with ⟨eq, f, hf⟩ | ⟨j4, f, hf⟩ | ⟨l, hl, f, fd, hf⟩
@@ -110,6 +111,6 @@ theorem terminal_leading_objective (input : NativeInputs A r) (zero : A.secondPh
     · exact complementary_cut rows hz (Or.inr (Or.inl h))
     · exact complementary_cut rows hz (Or.inr (Or.inr (Or.inl h)))
     · exact complementary_cut rows hz (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  · exact Or.inr (derivative_cut rows hz (derivative_global data input j l j3 hl J e Jn en gPow dPow f fd hf))
+  · exact Or.inl (derivative_cut rows hz (derivative_global data input j l j3 hl J e Jn en gPow dPow f fd hf))
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

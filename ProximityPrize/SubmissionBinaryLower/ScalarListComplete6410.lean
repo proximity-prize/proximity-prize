@@ -47,9 +47,9 @@ private theorem hard_quartic_scalar_model (core : B6407NativeLabelAssembly.JetSt
     (shell : ∀ P ∈ S, LowFits6410 u P) :
     S.card ≤ 6_000_000_000_000 := by
   classical
-  by_cases bigCharge : 278976 ≤ B6410GroupedAlphabet.twiceCharge f
+  by_cases bigCharge : 293868 ≤ B6410GroupedAlphabet.twiceCharge f
   · exact (B6412ScalarAlphabet.grouped_alphabet_scalar_6412 f lift bigCharge S deg many roots).trans (by decide)
-  have charge : B6407LabelAlphabet.charge f < 139488 := by
+  have charge : B6407LabelAlphabet.charge f < 146934 := by
     unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
     omega
   have hi : f.WF < 5872020 := by
@@ -61,7 +61,7 @@ private theorem hard_quartic_scalar_model (core : B6407NativeLabelAssembly.JetSt
     omega
   let large := S.filter fun P => 60001 ≤ G_val f.WF f.k (fits u P)
   let small := S.filter fun P => G_val f.WF f.k (fits u P) < 60001
-  have largeBound : large.card ≤ 6014 :=
+  have largeBound : large.card ≤ 6030 :=
     B6430Large.scalar_card_le_ordinate f lift lo hi large
       (fun P hP => deg P (Finset.mem_filter.mp hP).1)
       (fun P hP => many P (Finset.mem_filter.mp hP).1)
@@ -84,7 +84,7 @@ private theorem hard_quartic_scalar_model (core : B6407NativeLabelAssembly.JetSt
 
 private theorem linear_scalar_6410 (core : B6407NativeLabelAssembly.JetStabilizedPricing) (u : I → K) (F₀ : ContactPoly K)
     (hirr : Irreducible F₀) (hD : contactDeriv F₀ = 0)
-    (hdeg : F₀.natDegree = 1) (hW : wdeg wY F₀ ≤ 20720321)
+    (hdeg : F₀.natDegree = 1) (hW : wdeg wY F₀ ≤ 20718081)
     (T : Finset (K[X]))
     (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F₀ P = 0)
     (shell : ∀ P ∈ T, LowFits6410 u P) :
@@ -93,7 +93,7 @@ private theorem linear_scalar_6410 (core : B6407NativeLabelAssembly.JetStabilize
   let W_F := wdeg wY F₀
   have hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ B6410CertsT1T2.cMax := by
     rw [div_le_iff₀ (by decide : (0 : ℚ) < wY)]
-    have h : (W_F : ℚ) ≤ 20720321 := by exact_mod_cast hW
+    have h : (W_F : ℚ) ≤ 20718081 := by exact_mod_cast hW
     norm_num [wY, B6410CertsT1T2.cMax]; linarith
   obtain ⟨f_coord, hF0_eq, _⟩ :=
     (mem_kerD_iff_exists_unique_coords (wY := wY) (W := W_F) (s := 1) (by norm_num [wY]) F₀).mp ⟨hD, le_of_eq hdeg, le_rfl⟩
@@ -179,7 +179,7 @@ private theorem linear_scalar_6410 (core : B6407NativeLabelAssembly.JetStabilize
         intro e _
         have grade := B6402Moments.global_grade_le wY W_F 1 (by decide) e
         unfold B6402SeedCoordinates.grade at grade
-        have room : W_F / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20720321 / (wY - 1) ≤ 194)
+        have room : W_F / (wY - 1) ≤ 194 := (Nat.div_le_div_right hW).trans (by decide : 20718081 / (wY - 1) ≤ 194)
         simp only [fc, Polynomial.natDegree_C, zero_add, one_mul]
         clear * - grade room; omega
       exact h2.trans (by decide)
@@ -222,7 +222,7 @@ private theorem linear_scalar_6410 (core : B6407NativeLabelAssembly.JetStabilize
 
 private theorem card_roots_contactDeriv_ne_zero {F₀ : ContactPoly K}
     (hirr : Irreducible F₀) (hd1 : 1 ≤ F₀.natDegree) (hd3 : F₀.natDegree ≤ 3)
-    (hW : wdeg wY F₀ ≤ 20720321) (hDne : contactDeriv F₀ ≠ 0)
+    (hW : wdeg wY F₀ ≤ 20718081) (hDne : contactDeriv F₀ ≠ 0)
     (T : Finset (K[X])) (hT : ∀ P ∈ T, evalContact F₀ P = 0) :
     T.card ≤ 140 := by
   classical
@@ -284,9 +284,9 @@ private theorem card_roots_contactDeriv_ne_zero {F₀ : ContactPoly K}
         unfold evalContact ψ; rw [← Polynomial.map_map, Polynomial.eval_map_apply]
       simpa [hDP] using hcomm
   have hRel_deg : R_el.natDegree ≤ 140 := by
-    have hW_D : wdeg wY (contactDeriv F₀) ≤ 20720321 := by
+    have hW_D : wdeg wY (contactDeriv F₀) ≤ 20718081 := by
       have h1 := wdeg_contactDeriv_add_one_le wY hwY1 F₀ hDne; omega
-    have hdeg_coeff : ∀ (Q : ContactPoly K), wdeg wY Q ≤ 20720321 → ∀ k, (Q.coeff k).natDegree ≤ 19 := by
+    have hdeg_coeff : ∀ (Q : ContactPoly K), wdeg wY Q ≤ 20718081 → ∀ k, (Q.coeff k).natDegree ≤ 19 := by
       intro Q hWQ k
       by_cases hk : Q.coeff k = 0
       · simp [hk]
@@ -360,7 +360,7 @@ private theorem low_scalar_list_6410 (core : B6407NativeLabelAssembly.JetStabili
       simpa only [Polynomial.coeff_C_zero, i, Polynomial.coeff_natDegree] using
         Polynomial.leadingCoeff_ne_zero.mpr hlead
     have hle := (wdeg_le_iff wY B6430ScalarFirst.weight (Polynomial.C G0)).mp hwG 0 G0.natDegree i hmon
-    change i + G0.natDegree * 1048575 + 0 * (1048575 - 1) ≤ 20720321 at hle; omega
+    change i + G0.natDegree * 1048575 + 0 * (1048575 - 1) ≤ 20718081 at hle; omega
   have hdegrees : ∑ F ∈ facs1.toFinset, F.natDegree ≤ 3 := by
     have hsum : ∀ m : Multiset (ContactPoly K), (∀ F ∈ m, Irreducible F) →
         (∑ F ∈ m.toFinset, F.natDegree) ≤ m.prod.natDegree := by
@@ -423,9 +423,9 @@ private theorem low_scalar_list_6410 (core : B6407NativeLabelAssembly.JetStabili
     have hQ'_ne : Q' ≠ 0 := fun h0 => hQ0_ne (by rw [hQ', h0, mul_zero])
     have hd3 : F0.natDegree ≤ 3 := by
       have h := Polynomial.natDegree_mul hirr.ne_zero hQ'_ne; rw [← hQ'] at h; omega
-    have hWF : wdeg wY F0 ≤ 20720321 := by
+    have hWF : wdeg wY F0 ≤ 20718081 := by
       have h := wdeg_mul wY hirr.ne_zero hQ'_ne; rw [← hQ'] at h
-      change wdeg wY Q0 ≤ 20720321 at hQ0_wdeg; omega
+      change wdeg wY Q0 ≤ 20718081 at hQ0_wdeg; omega
     let U := T.filter fun P => evalContact F0 P = 0
     have hU : ∀ P ∈ U, P.natDegree ≤ wY ∧ A ≤ (fits u P).card ∧ evalContact F0 P = 0 := fun P hP =>
       ⟨(hT P (Finset.mem_filter.mp hP).1).1, (hT P (Finset.mem_filter.mp hP).1).2, (Finset.mem_filter.mp hP).2⟩

@@ -176,4 +176,89 @@ theorem first_four6436 (i o g a h y m k P Q C loss R : ℤ)
     · apply neg oo aa
       all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep; omega
 
+theorem first_disc6438 (i o g a h y m k P Q C loss R : ℤ)
+    (site : i = 0 ∨ i = 1)
+    (orders : -i ≤ o ∧ 0 ≤ g ∧ 0 ≤ a ∧ -i ≤ h ∧
+      a + h = 2 * o + y ∧ 0 ≤ y ∧ y ≤ 1)
+    (plane : let th := o + 2 * g
+             0 ≤ m ∧ m ≤ 2 * th ∧ 2 * ((m + 1) / 2) - 2 * i ≤ k ∧
+               loss ≤ max 0 (2 * m - th) + 2 * i)
+    (payers : 0 ≤ P ∧ o / 2 ≤ P ∧ o / 2 ≤ Q ∧
+      o / 2 + (P - o / 2) / 2 ≤ C ∧ o / 2 + (Q - o / 2) / 2 ≤ C)
+    (oddMin : o % 2 ≠ 0 → min P Q ≤ o / 2 + 2 * g)
+    (pole : let th := o + 2 * g
+            let e := (m + 1) / 2
+            th < m → th - m - i - a = 2 * R ∧
+              g - i - R - (max 0 (th - e - h - i) + 1) / 2 ≤ P ∧
+              o + g - a - R - (max 0 (th - e - a) + 1) / 2 ≤ Q)
+    (neg : o = -1 → a=0 → k= -2 → loss=2 → False)
+    (pos : i=0 → o=1 → a≤1 → k=0 → loss=0 → False) :
+    3*loss+2*o+2*(a%2) ≤ 3*k+6*C+16*i+2*a := by
+  dsimp only at plane pole
+  rcases orders with ⟨ho, hg, ha, hh, hah, hy, hy'⟩
+  rcases plane with ⟨hm, hm', hk, hl⟩
+  rcases payers with ⟨hp, hp', hq, hcp, hcq⟩
+  by_cases deep : o + 2 * g < m
+  · let sig := m - (o + 2 * g)
+    let x := o + 2 * g - (m + 1) / 2
+    let e := 2 * ((m + 1) / 2) - m
+    obtain ⟨hr, hb, hw⟩ := pole deep
+    have hx : 0 ≤ x := by dsimp [x]; clear * - hm hm'; omega
+    have he : e = 0 ∨ e = 1 := by dsimp [e]; clear * - m; omega
+    have hB := penalty_bound_311 x (h + i) hx (by linarith only [hh])
+    rw [show x - (h + i) = x - h - i by ring] at hB
+    have hA := penalty_bound_311 x a hx ha
+    change g - i - R - (max 0 (x - h - i) + 1) / 2 ≤ P at hb
+    change o + g - a - R - (max 0 (x - a) + 1) / 2 ≤ Q at hw
+    have ht : o + 2 * g = sig + 2 * x + e := by dsimp [x, sig, e]; ring
+    have hr' : 2 * R = -sig - i - a := by dsimp [sig]; linarith only [hr]
+    have hP : 2 * sig + a + e - o - i ≤ 2 * P := by linarith only [hr', ht, hB, hb]
+    have hQ : 2 * sig + o + e + i - a ≤ 2 * Q := by linarith only [hr', ht, hA, hw]
+    have hpos : 0 ≤ 2 * m - (o + 2 * g) := by linarith only [deep, hm]
+    rw [max_eq_right hpos] at hl
+    have extra : 0 < a → 0 < x → 2*sig+o+e+i-a+2 ≤ 2*Q := by
+      intro ap xp
+      have hpa : (max 0 (x-a)+1)/2 ≤ x-1 := by clear * - ap xp; omega
+      linarith only [hr', ht, hpa, hw]
+    have hs : 0 < sig := by unfold sig; omega
+
+    have core : 3*sig+2*o+2*(a%2) ≤ 6*C+4*i+2*a+3*e := by
+      clear * - site ha ho he ht hcq hcp hP hQ oddMin hs extra hr' hx hp hp' hq
+      by_contra bad
+      have small : 2*o+a+9*e+11*i < 6+3*(o%2)+4*(a%2) := by
+        clear * - hQ hcq bad; omega
+      by_cases az : a=0
+      · clear * - site az hr' hcq hs hQ he bad ho ht
+        rcases site with h|h <;> omega
+      have ap : 0<a := by omega
+      by_cases xp : 0<x
+      · have q := extra ap xp
+        clear * - ap q site hs he hcq bad hr' ht ho hP hcp hp hp' hq small
+        have tight : 2*o+a+9*e+11*i < 3*(o%2)+4*(a%2) := by
+          clear * - q hcq bad; omega
+        have poss : i=0 ∧ e=0 ∧ o=1 ∧ (a=1 ∨ a=3) := by
+          clear * - tight site ap ho he ht hr'
+          rcases site with h|h <;> omega
+        obtain ⟨hi,he0,ho1,ha'⟩ := poss
+        rcases ha' with a1|a3
+        · clear * - hi he0 ho1 a1 hr' q hcq bad; omega
+        · clear * - hi he0 ho1 a3 hr' hP hcp bad; omega
+      by_cases oo : o%2=0
+      · clear * - site hr' hcq hcp hP hQ hs oo he ap bad ho ht
+        rcases site with h|h <;> omega
+      have lim := oddMin oo
+      clear * - hP hQ hcp hcq ht xp hx hs oo he ap lim site bad hr' ho
+      rcases site with h|h <;> omega
+    dsimp only [sig,e] at core
+    linarith only [core,hl,hk]
+  · have hc : o / 2 ≤ C := by clear * - hcp hp'; omega
+    have bound : loss ≤ k+4*i := by clear * - hk hl hm deep; omega
+    by_contra bad
+    have exc : i=0 ∧ o=1 ∧ a≤1 := by
+      clear * - hc bound ho ha bad site
+      rcases site with h|h <;> omega
+    obtain ⟨i0,oo,aa⟩ := exc
+    apply pos i0 oo aa
+    all_goals clear * - i0 oo aa bad ha hm hk hl hc deep; omega
+
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

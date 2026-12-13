@@ -32,7 +32,7 @@ variable {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 variable {S : Finset K} {P : K→K[X]} {Az : K→Finset I} {z : K}
 
 theorem window_charge6430 (window : ResidualWindow f) :
-    exceptionalCount f + 3 * (three f).card ≤ 139487 := by
+    exceptionalCount f + 3 * (three f).card ≤ 146933 := by
   let B := Finset.univ.filter (fun i : I => f.k i = 2)
   have eq := Finset.card_filter_add_card_filter_not (s := B) (B6407LabelFibre.exceptional f)
   have e : B.filter (B6407LabelFibre.exceptional f) = B6407LabelAlphabet.exceptions f := by
@@ -44,12 +44,12 @@ theorem window_charge6430 (window : ResidualWindow f) :
   rw [e,r] at eq
   have he : exceptionalCount f = B.card - (regular f).card := rfl
   have h := window.charge
-  change (B6407LabelAlphabet.exceptions f).card + 3 * (three f).card < 139488 at h
+  change (B6407LabelAlphabet.exceptions f).card + 3 * (three f).card < 146934 at h
   omega
 
 theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
     (geom : Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 440399)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 444900)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001)
     (hz : z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
@@ -67,15 +67,15 @@ theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f
       exact u.D.hAz_card
     obtain ⟨Q,F,qn,qd,exc,seed,wt,van,deficit⟩ :=
       native_jetcap1_certificate_6430 hq f window.lower
-        (by unfold B6407SmallGateOrdinary.DerivativeGate at derivativeGate; omega) window.height.le
+        (by unfold B6407SmallGateOrdinary.DerivativeGate at derivativeGate; omega) (by have := window.height; omega)
         (by omega) derivativeGate (by omega) (by omega) geom S P Az native agreement gap hz d low s mid clean
         R T normal den red stable large
-    have ticket : SliceTicket u₀ u₁ q (S \ F) P Az (4335010196654599810*q) :=
-      SliceTicket.lineOrder Q 3000 19190 (380105780*q) 20719062305 194972256 (jetcap1Witness q)
+    have ticket : SliceTicket u₀ u₁ q (S \ F) P Az (4600000000000000000*q) :=
+      SliceTicket.lineOrder Q 2990 19210 (360108360*q) 20900000000 212400000 (jetcap1Witness q)
         (by rcases hq with rfl | rfl <;> decide +kernel) qn qd seed wt
         (fun z hz => van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
         (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
-    refine ⟨F,1,fun _ => S \ F,fun _ => 4335010196654599810*q,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
+    refine ⟨F,1,fun _ => S \ F,fun _ => 4600000000000000000*q,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
     · intro v hv
       by_cases he : v ∈ F
       · exact Finset.mem_union_left _ he
@@ -90,7 +90,7 @@ theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f
 
 theorem payment_of_flat_beta6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
     (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 440399)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 444900)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001)
     (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
