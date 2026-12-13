@@ -262,11 +262,6 @@ theorem g230Not30Good2bTiles_ok : g230Not30Good2bTiles.all checkG230Not30Good2bT
   simpa using h0
 
 
-private theorem g230Not30Good2bTiles_cover_fast :
-    Koala6978.Jet4.Subcase2bAncillaryDefs.checkTileCoverJT (·.b0) (·.b1) (·.j0) (·.j1) (·.t0) (·.t1)
-      g230Not30Good2bTiles 29 (fun j => min (g230Sh0MaxB j) (229 - 7 * j)) false = true := by
-  decide +kernel
-
 theorem g230Not30Good2bTiles_cover :
     (List.range 29).all (fun j0 =>
       let j := j0 + 3
@@ -275,19 +270,6 @@ theorem g230Not30Good2bTiles_cover :
         let blo := max 1 ((j - t + 1) / 2)
         let bhi := min (g230Sh0MaxB j) (229 - 7 * j)
         (List.range (bhi + 1 - blo)).all (fun db =>
-          g230Not30Good2bTiles.any (fun T => tileCovers T (blo + db) j t)))) = true := by
-  rw [List.all_eq_true]; intro j0 hj0
-  rw [List.all_eq_true]; intro t0 ht0
-  rw [List.all_eq_true]; intro db hdb
-  rw [List.mem_range] at hj0 ht0 hdb
-  try dsimp only at ht0 hdb ⊢
-  set blo := max 1 ((j0 + 3 - (t0 + 1) + 1) / 2)
-  rcases Koala6978.Jet4.Subcase2bAncillaryDefs.checkTileCoverJT_point (·.b0) (·.b1) (·.j0) (·.j1) (·.t0) (·.t1)
-      g230Not30Good2bTiles 29 (fun j => min (g230Sh0MaxB j) (229 - 7 * j)) false
-      g230Not30Good2bTiles_cover_fast (b := blo + db) hj0 ht0 (by omega) (by omega) with
-    ⟨hfalse, _⟩ | ⟨T, hTm, h1, h2, h3, h4, h5, h6⟩
-  · exact absurd hfalse (by decide)
-  · rw [List.any_eq_true]
-    exact ⟨T, hTm, by unfold tileCovers; exact decide_eq_true ⟨h1, h2, h3, h4, h5, h6⟩⟩
+          g230Not30Good2bTiles.any (fun T => tileCovers T (blo + db) j t)))) = true := by decide +kernel
 
 end Koala6978.Jet4.Subcase2bGood2bDefsB

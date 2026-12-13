@@ -11,6 +11,10 @@ import ProximityPrize.SubmissionLower.R6960RetainedCompressionPureNodes
 import ProximityPrize.SubmissionLower.R6960ExceptionalStage
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 
+
+set_option Elab.async false
+
+
 section ZMerged_R6966ProofNativeMarkedTariff
 set_option Elab.async false
 
@@ -20,8 +24,8 @@ open K1 (K p)
 open K1_14 (FX L Seeds Equation liftPoly atX graphEval seedEmbedding)
 open K1_14_2 (SeedField)
 open KoalaRect (axisDegree axisDegree_le_iff)
-open Lower6960.TerminalMarked (determinant det_axis)
-open Lower6960.RetainedCompression (project incl specialize MarkedFiber integral_project_with_width)
+open _root_.Lower6960.TerminalMarked (determinant det_axis)
+open _root_.Lower6960.RetainedCompression (project incl specialize MarkedFiber integral_project_with_width)
 open CurvatureSquares (Ordinate zView)
 noncomputable section
 set_option maxHeartbeats 1100000
@@ -152,7 +156,7 @@ noncomputable section
 /-- A retained root of degree at most 47 can use the same field-theoretic
 price at every transition height, including roots reassigned across packets. -/
 theorem count {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T:Finset K}
-    (F:P1.FamilyAt 179662 M Γ) (sub:T⊆Γ) (hi:M.overhead.toNat≤2733)
+    (F:P1.FamilyAt 179652 M Γ) (sub:T⊆Γ) (hi:M.overhead.toNat≤2733)
     {f:Equation} (positive:0<f.natDegree) (separable:(f.map (algebraMap Seeds SeedField)).Separable)
     (n v x y:ℕ) (large:3≤n) (legal:n<48) (deg:f.natDegree≤n)
     (total:∀ i,(f.coeff i).totalDegree≤v) (xc:axisDegree f 0≤x) (yc:axisDegree f 1≤y)
@@ -164,7 +168,7 @@ theorem count {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T:Finset K}
   obtain ⟨S,P,inside,pn,pe,wide,marks,split⟩:=Research6966.NativeMarkedTariff.split M.label F.scalar
     inject.injOn positive separable (Research6966.NativeMarkedTariff.coeff_cap total xc yc) small roots
   have domain:S⊆Γ:=inside.trans sub
-  have words:RetainedShortening.Word 179662 133804 M.word F.scalar S:=by
+  have words:RetainedShortening.Word 179652 133804 M.word F.scalar S:=by
     refine ⟨F.distinct.mono domain,?_,?_⟩
     · intro γ hγ
       rcases (F.mark γ (domain hγ)).scalar_degree with zero|bd
@@ -174,7 +178,7 @@ theorem count {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T:Finset K}
     · intro γ hγ
       let m:=F.mark γ (domain hγ)
       exact ⟨m.bad.support,m.bad.agreement,m.scalar_hits⟩
-  have pay:=Near6969FactorPrice.price words (fun γ=>algebraMap K K1_14.L (M.label γ))
+  have pay:=Research6969.Near6969FactorPrice.price words (fun γ=>algebraMap K K1_14.L (M.label γ))
     ((algebraMap K K1_14.L).injective.comp inject) P pn n _ large (legal.trans (by decide)) (pe.le.trans deg) wide marks
   rw [pe] at pay
   apply split.trans
@@ -208,19 +212,19 @@ noncomputable section
 /-- A retained root of degree at most 63 can use the same field-theoretic
 price at every transition height, including roots reassigned across packets. -/
 theorem count64 {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T:Finset K}
-    (F:P1.FamilyAt 179662 M Γ) (sub:T⊆Γ) (hi:M.overhead.toNat≤2733)
+    (F:P1.FamilyAt 179652 M Γ) (sub:T⊆Γ) (hi:M.overhead.toNat≤2733)
     {f:Equation} (positive:0<f.natDegree) (separable:(f.map (algebraMap Seeds SeedField)).Separable)
     (n v x y:ℕ) (large:3≤n) (legal:n<64) (deg:f.natDegree≤n)
     (total:∀ i,(f.coeff i).totalDegree≤v) (xc:axisDegree f 0≤x) (yc:axisDegree f 1≤y)
     (small:(2*f.natDegree-1)*axisDegree f 0<K1.p)
     (roots:∀γ∈T,(f.map (graphEval (M.label γ))).eval (atX (F.scalar γ))=0) :
-    T.card≤(Near6969FactorPrice.rate n+2*f.natDegree-1)*width v x y+(n-1)*f.natDegree := by
+    T.card≤(Research6969.Near6969FactorPrice.rate n+2*f.natDegree-1)*width v x y+(n-1)*f.natDegree := by
   classical
   have inject:Function.Injective M.label:=fun _ _ h=>sub_left_inj.mp h
   obtain ⟨S,P,inside,pn,pe,wide,marks,split⟩:=Research6966.NativeMarkedTariff.split M.label F.scalar
     inject.injOn positive separable (Research6966.NativeMarkedTariff.coeff_cap total xc yc) small roots
   have domain:S⊆Γ:=inside.trans sub
-  have words:RetainedShortening.Word 179662 133804 M.word F.scalar S:=by
+  have words:RetainedShortening.Word 179652 133804 M.word F.scalar S:=by
     refine ⟨F.distinct.mono domain,?_,?_⟩
     · intro γ hγ
       rcases (F.mark γ (domain hγ)).scalar_degree with zero|bd
@@ -230,15 +234,15 @@ theorem count64 {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T:Finset K}
     · intro γ hγ
       let m:=F.mark γ (domain hγ)
       exact ⟨m.bad.support,m.bad.agreement,m.scalar_hits⟩
-  have pay:=Near6969FactorPrice.price words (fun γ=>algebraMap K K1_14.L (M.label γ))
+  have pay:=Research6969.Near6969FactorPrice.price words (fun γ=>algebraMap K K1_14.L (M.label γ))
     ((algebraMap K K1_14.L).injective.comp inject) P pn n _ large legal (pe.le.trans deg) wide marks
   rw [pe] at pay
   apply split.trans
   calc _ ≤ (2*f.natDegree-1)*width v x y+
-        (Near6969FactorPrice.rate n*width v x y+(n-1)*f.natDegree) := Nat.add_le_add_left pay _
+        (Research6969.Near6969FactorPrice.rate n*width v x y+(n-1)*f.natDegree) := Nat.add_le_add_left pay _
     _ = _ := by
-      rw [show Near6969FactorPrice.rate n+2*f.natDegree-1=
-        Near6969FactorPrice.rate n+(2*f.natDegree-1) by omega,Nat.add_mul]
+      rw [show Research6969.Near6969FactorPrice.rate n+2*f.natDegree-1=
+        Research6969.Near6969FactorPrice.rate n+(2*f.natDegree-1) by omega,Nat.add_mul]
       omega
 
 end
@@ -258,10 +262,10 @@ open scoped Classical
 
 def price (e v:ℕ):ℕ:=
   if e=0 then 0 else
-    (Near6969FactorPrice.rate (max 3 e)+2*e-1)*(p*v)+(max 3 e-1)*e
+    (Research6969.Near6969FactorPrice.rate (max 3 e)+2*e-1)*(p*v)+(max 3 e-1)*e
 
 theorem owned_count {u del} {M:P1.ModelAt 33911 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179662 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2733) (f:Equation)
+    (F:P1.FamilyAt 179652 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2733) (f:Equation)
     (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable) (grade:f.natDegree<64)
     {v:ℕ} (cap:K1_14_4.seedDegree f≤v) (small:(2*f.natDegree-1)*v<p)
     (roots:∀γ∈S,(f.map (graphEval (M.label γ))).eval (atX (F.scalar γ))=0) :
@@ -290,7 +294,7 @@ theorem owned_count {u del} {M:P1.ModelAt 33911 u del} {Γ S:Finset K}
 /-- Count the union of the two actual projected families, assigning every
 mark on their common part to the primary projection exactly once. -/
 theorem both {u del} {M:P1.ModelAt 33911 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179662 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2733)
+    (F:P1.FamilyAt 179652 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2733)
     {A B:Finset Surface} {primary rescue whole:Equation} (main:ProjectedProduct A primary)
     (other:ProjectedProduct B rescue) (union:ProjectedProduct (A∪B) whole)
     {v w:ℕ} (cmain:K1_14_4.seedDegree primary≤v) (cother:K1_14_4.seedDegree rescue≤w)
@@ -457,7 +461,7 @@ def otherSources (G:Jet) (J:Finset (Ideal Ambient)) := J.filter (fun j=>toJet G�
 
 theorem split_mass (G:Jet) (J:Finset (Ideal Ambient)) (k:Fin 4) :
     mass (ownerSources G J) k+mass (otherSources G J) k=mass J k :=
-  sum_filter_add_sum_filter_not .. 
+  sum_filter_add_sum_filter_not ..
 
 
 

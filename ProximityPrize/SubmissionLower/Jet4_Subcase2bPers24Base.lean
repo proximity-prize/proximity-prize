@@ -1429,558 +1429,26 @@ theorem subMaxLB24_le (B J T : ℕ) : subMaxLB24 B J T ≤ ambCount24000 B J T :
   max_le ((ambCount24000_lbFlat_le B J T).trans (ambCount24000_lb_le B J T))
     (max_le (ambCount24000_lb_le B J T) (ambCount24000_lb32_le B J T))
 
-/-! ### Fast raw-`Nat` kernel helpers for `checkBoxRowFn24` & `checkBoxMaxRowWith24` -/
-
-@[inline] private def nmin (a b : ℕ) : ℕ := bif Nat.ble a b then a else b
-@[inline] private def nmax (a b : ℕ) : ℕ := bif Nat.ble a b then b else a
-
-private theorem ble_false_lt {a b : ℕ} (h : Nat.ble a b = false) : b < a := by
-  by_contra hle; push_neg at hle
-  have := Nat.ble_eq_true_of_le hle; rw [h] at this; cases this
-
-private theorem nmin_eq (a b : ℕ) : nmin a b = min a b := by
-  unfold nmin
-  cases h : Nat.ble a b
-  · have := ble_false_lt h; simp [min_eq_right (le_of_lt this)]
-  · have := Nat.le_of_ble_eq_true h; simp [min_eq_left this]
-
-private theorem nmax_eq (a b : ℕ) : nmax a b = max a b := by
-  unfold nmax
-  cases h : Nat.ble a b
-  · have := ble_false_lt h; simp [max_eq_left (le_of_lt this)]
-  · have := Nat.le_of_ble_eq_true h; simp [max_eq_right this]
-
-@[inline] private def denomNatFast (u : ℕ) : ℕ :=
-  Nat.div (Nat.add (Nat.mul u (Nat.add (Nat.mul u (Nat.add (Nat.mul 2 u) 21)) 66)) 72) 72
-
-private theorem denomNatFast_eq (u : ℕ) : denomNatFast u = denomNat u := by
-  by_cases hu12 : u < 12
-  · rcases u with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _
-    all_goals first | omega | decide
-  · unfold denomNatFast denomNat
-    set q := u / 6
-    set r := u % 6
-    have hu : u = 6 * q + r := by omega
-    have hr : r < 6 := Nat.mod_lt u (by decide)
-    have hq : 2 ≤ q := by omega
-    have heven : ∃ t, q * (q - 1) = 2 * t := by
-      rcases Nat.even_or_odd q with ⟨k, hk⟩ | ⟨k, hk⟩
-      · exact ⟨k * (q - 1), by rw [hk]; ring⟩
-      · exact ⟨q * k, by rw [show q - 1 = 2 * k by omega]; ring⟩
-    obtain ⟨t, ht⟩ := heven
-    have hq2 : q * (q - 1) / 2 = t := by rw [ht]; omega
-    rw [hu]
-    rcases r with _ | _ | _ | _ | _ | _ | _
-    · change ((6 * q + 0) * ((6 * q + 0) * (2 * (6 * q + 0) + 21) + 66) + 72) / 72 =
-        1 + 0 * (0 + 1) / 2 + q * (22 + 7 * 0 + 0 * (0 - 1) / 2) + (57 + 6 * 0) * (q * (q - 1) / 2) + 6 * q * (q - 1) * (q - 2)
-      rw [hq2]
-      have hnum : (6 * q + 0) * ((6 * q + 0) * (2 * (6 * q + 0) + 21) + 66) + 72 =
-          72 * (1 + 22 * q + 57 * t + 6 * q * (q - 1) * (q - 2)) := by
-        zify [hq, show 1 ≤ q by omega] at ht ⊢; nlinarith
-      rw [hnum]; omega
-    · change ((6 * q + 1) * ((6 * q + 1) * (2 * (6 * q + 1) + 21) + 66) + 72) / 72 =
-        1 + 1 * (1 + 1) / 2 + q * (22 + 7 * 1 + 1 * (1 - 1) / 2) + (57 + 6 * 1) * (q * (q - 1) / 2) + 6 * q * (q - 1) * (q - 2)
-      rw [hq2]
-      have hnum : (6 * q + 1) * ((6 * q + 1) * (2 * (6 * q + 1) + 21) + 66) + 72 =
-          72 * (2 + 29 * q + 63 * t + 6 * q * (q - 1) * (q - 2)) + 17 := by
-        zify [hq, show 1 ≤ q by omega] at ht ⊢; nlinarith
-      rw [hnum]; omega
-    · change ((6 * q + 2) * ((6 * q + 2) * (2 * (6 * q + 2) + 21) + 66) + 72) / 72 =
-        1 + 2 * (2 + 1) / 2 + q * (22 + 7 * 2 + 2 * (2 - 1) / 2) + (57 + 6 * 2) * (q * (q - 1) / 2) + 6 * q * (q - 1) * (q - 2)
-      rw [hq2]
-      have hnum : (6 * q + 2) * ((6 * q + 2) * (2 * (6 * q + 2) + 21) + 66) + 72 =
-          72 * (4 + 37 * q + 69 * t + 6 * q * (q - 1) * (q - 2)) + 16 := by
-        zify [hq, show 1 ≤ q by omega] at ht ⊢; nlinarith
-      rw [hnum]; omega
-    · change ((6 * q + 3) * ((6 * q + 3) * (2 * (6 * q + 3) + 21) + 66) + 72) / 72 =
-        1 + 3 * (3 + 1) / 2 + q * (22 + 7 * 3 + 3 * (3 - 1) / 2) + (57 + 6 * 3) * (q * (q - 1) / 2) + 6 * q * (q - 1) * (q - 2)
-      rw [hq2]
-      have hnum : (6 * q + 3) * ((6 * q + 3) * (2 * (6 * q + 3) + 21) + 66) + 72 =
-          72 * (7 + 46 * q + 75 * t + 6 * q * (q - 1) * (q - 2)) + 9 := by
-        zify [hq, show 1 ≤ q by omega] at ht ⊢; nlinarith
-      rw [hnum]; omega
-    · change ((6 * q + 4) * ((6 * q + 4) * (2 * (6 * q + 4) + 21) + 66) + 72) / 72 =
-        1 + 4 * (4 + 1) / 2 + q * (22 + 7 * 4 + 4 * (4 - 1) / 2) + (57 + 6 * 4) * (q * (q - 1) / 2) + 6 * q * (q - 1) * (q - 2)
-      rw [hq2]
-      have hnum : (6 * q + 4) * ((6 * q + 4) * (2 * (6 * q + 4) + 21) + 66) + 72 =
-          72 * (11 + 56 * q + 81 * t + 6 * q * (q - 1) * (q - 2)) + 8 := by
-        zify [hq, show 1 ≤ q by omega] at ht ⊢; nlinarith
-      rw [hnum]; omega
-    · change ((6 * q + 5) * ((6 * q + 5) * (2 * (6 * q + 5) + 21) + 66) + 72) / 72 =
-        1 + 5 * (5 + 1) / 2 + q * (22 + 7 * 5 + 5 * (5 - 1) / 2) + (57 + 6 * 5) * (q * (q - 1) / 2) + 6 * q * (q - 1) * (q - 2)
-      rw [hq2]
-      have hnum : (6 * q + 5) * ((6 * q + 5) * (2 * (6 * q + 5) + 21) + 66) + 72 =
-          72 * (16 + 67 * q + 87 * t + 6 * q * (q - 1) * (q - 2)) + 25 := by
-        zify [hq, show 1 ≤ q by omega] at ht ⊢; nlinarith
-      rw [hnum]; omega
-    · omega
-
-@[inline] private def denomSubFast (v sub : ℕ) : ℕ :=
-  bif Nat.ble sub v then denomNatFast (Nat.sub v sub) else 0
-
-private theorem denomSubFast_eq (v sub : ℕ) : denomSubFast v sub = denomSub v sub := by
-  unfold denomSubFast denomSub
-  cases h : Nat.ble sub v
-  · have hlt : v < sub := ble_false_lt h; simp [hlt]
-  · have hle : sub ≤ v := Nat.le_of_ble_eq_true h; simp [show ¬ (v < sub) by omega, denomNatFast_eq]
-
-private def cumulNatPureFast (d u : ℕ) : ℕ :=
-  let v := nmin u (Nat.mul 3 d)
-  bif Nat.ble v d then denomNatFast v else
-  let neg := Nat.add (Nat.add (denomNatFast (Nat.sub v (Nat.add d 1))) (denomSubFast v (Nat.add d 2)))
-                     (denomSubFast v (Nat.add d 3))
-  let d2 := Nat.mul 2 d
-  bif Nat.ble v (Nat.add d2 2) then Nat.sub (denomNatFast v) neg else
-  let pos := Nat.add (Nat.add (denomNatFast v) (denomNatFast (Nat.sub v (Nat.add d2 3))))
-                     (Nat.add (denomSubFast v (Nat.add d2 4)) (denomSubFast v (Nat.add d2 5)))
-  Nat.sub pos neg
-
-private theorem cumulNatPureFast_eq (d u : ℕ) : cumulNatPureFast d u = cumulNatPure d u := by
-  unfold cumulNatPureFast cumulNatPure
-  simp only [nmin_eq]
-  set v := min u (3 * d)
-  have hv3 : v ≤ 3 * d := min_le_right u (3 * d)
-  have hds6 : denomSub v (3 * d + 6) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-  cases h1 : Nat.ble v d
-  · have hvd : d < v := ble_false_lt h1
-    have hds1 : denomSub v (d + 1) = denomNat (v - (d + 1)) := by unfold denomSub; rw [ite_eq_right (by omega)]
-    cases h2 : Nat.ble v (2 * d + 2)
-    · have hv2 : 2 * d + 2 < v := ble_false_lt h2
-      have hds23 : denomSub v (2 * d + 3) = denomNat (v - (2 * d + 3)) := by unfold denomSub; rw [ite_eq_right (by omega)]
-      simp only [Bool.cond_false, denomNatFast_eq, denomSubFast_eq]
-      change denomNat v + denomNat (v - (2 * d + 3)) + (denomSub v (2 * d + 4) + denomSub v (2 * d + 5)) -
-          (denomNat (v - (d + 1)) + denomSub v (d + 2) + denomSub v (d + 3)) = _
-      rw [hds6, hds1, hds23]; omega
-    · have hv2 : v ≤ 2 * d + 2 := Nat.le_of_ble_eq_true h2
-      have hds23 : denomSub v (2 * d + 3) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-      have hds24 : denomSub v (2 * d + 4) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-      have hds25 : denomSub v (2 * d + 5) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-      simp only [Bool.cond_false, Bool.cond_true, denomNatFast_eq, denomSubFast_eq]
-      change denomNat v - (denomNat (v - (d + 1)) + denomSub v (d + 2) + denomSub v (d + 3)) = _
-      rw [hds6, hds1, hds23, hds24, hds25]; omega
-  · have hvd : v ≤ d := Nat.le_of_ble_eq_true h1
-    have hds1 : denomSub v (d + 1) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-    have hds2 : denomSub v (d + 2) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-    have hds3 : denomSub v (d + 3) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-    have hds23 : denomSub v (2 * d + 3) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-    have hds24 : denomSub v (2 * d + 4) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-    have hds25 : denomSub v (2 * d + 5) = 0 := by unfold denomSub; rw [ite_eq_left (by omega)]
-    simp only [Bool.cond_true, denomNatFast_eq]
-    change denomNat v = _
-    rw [hds1, hds2, hds3, hds6, hds23, hds24, hds25]; omega
-
-private def cappedNatPureFast (d u cap : ℕ) : ℕ :=
-  let c1 := cumulNatPureFast d u
-  let cp1 := Nat.add cap 1
-  let s := Nat.mul 3 cp1
-  match Nat.ble cp1 d with
-  | false => c1
-  | true => bif Nat.ble s u then Nat.sub c1 (cumulNatPureFast (Nat.sub d cp1) (Nat.sub u s)) else c1
-
-private theorem cappedNatPureFast_eq (d u cap : ℕ) : cappedNatPureFast d u cap = cappedNatPure d u cap := by
-  unfold cappedNatPureFast cappedNatPure
-  simp only [cumulNatPureFast_eq]
-  cases h1 : Nat.ble (Nat.add cap 1) d
-  · have hlt : d < cap + 1 := ble_false_lt h1; simp [hlt]
-  · have hle : cap + 1 ≤ d := Nat.le_of_ble_eq_true h1
-    cases h2 : Nat.ble (Nat.mul 3 (Nat.add cap 1)) u
-    · have hlt : u < 3 * (cap + 1) := ble_false_lt h2; simp [hlt]
-    · have hle2 : 3 * (cap + 1) ≤ u := Nat.le_of_ble_eq_true h2
-      have hsub : d - (cap + 1) = d - cap - 1 := by omega
-      simp [show ¬ (d < cap + 1) by omega, show ¬ (u < 3 * (cap + 1)) by omega, hsub]
-
-private def exact4dO1Fast (b j t : ℕ) : ℕ :=
-  let K := Nat.add (nmin (nmin t b) (Nat.div j 3)) 1
-  let Km1 := Nat.sub K 1
-  let d1 := Nat.div (Nat.mul K Km1) 2
-  let d2 := Nat.div (Nat.mul (Nat.mul K Km1) (Nat.sub (Nat.mul 2 K) 1)) 6
-  let d3 := Nat.mul d1 d1
-  let C := Nat.add j 2
-  let C2 := Nat.mul C C
-  let bb2 := Nat.add (Nat.mul 2 b) 2
-  let pos := Nat.add (Nat.add (Nat.add (Nat.mul (Nat.mul bb2 C2) K)
-    (Nat.mul (Nat.add C2 (Nat.mul (Nat.mul 6 j) C)) d1))
-    (Nat.mul (Nat.mul 9 bb2) d2)) (Nat.mul 9 d3)
-  let neg := Nat.add (Nat.add (Nat.mul (Nat.mul j C2) K)
-    (Nat.mul (Nat.mul (Nat.mul 6 bb2) C) d1))
-    (Nat.mul (Nat.add (Nat.mul 9 j) (Nat.mul 6 C)) d2)
-  let jpar := Nat.mod j 2
-  let k0 := Nat.sub 1 jpar
-  let cntOdd := Nat.div (Nat.add K jpar) 2
-  let sumK := Nat.mul cntOdd (Nat.sub (Nat.add k0 cntOdd) 1)
-  let oddCorr := Nat.add (Nat.mul (Nat.sub bb2 j) cntOdd) sumK
-  Nat.div (Nat.sub (Nat.sub pos neg) oddCorr) 8
-
-private theorem exact4dO1Fast_eq (b j t : ℕ) : exact4dO1Fast b j t = exact4dO1_8000 b j t := by
-  unfold exact4dO1Fast exact4dO1_8000; simp only [nmin_eq]; rfl
-
-@[inline] private def cap24000Fast (q : ℕ) : ℕ :=
-  bif Nat.blt q 28800 then 13920 else Nat.div (Nat.sub 1041100 (Nat.mul 26 q)) 25
-
-private theorem cap24000Fast_eq (q : ℕ) : cap24000Fast q = cap24000 q := by
-  unfold cap24000Fast cap24000
-  cases h : Nat.blt q 28800
-  · have hge : ¬ (q < 28800) := by intro hlt; rw [Nat.blt_eq.mpr hlt] at h; cases h
-    simp [hge]; rfl
-  · have hlt : q < 28800 := Nat.blt_eq.mp h
-    simp [hlt]
-
-@[inline] private def capLinShift24Fast (q shift : ℕ) : ℕ :=
-  nmax (nmin 13920 (Nat.div (Nat.sub (Nat.sub 211603814 (Nat.mul 5723 shift)) (Nat.mul 5723 q)) 3361)) (cap24000Fast q)
-
-private theorem capLinShift24Fast_eq (q shift : ℕ) : capLinShift24Fast q shift = capLinShift24 q shift := by
-  unfold capLinShift24Fast capLinShift24; simp only [nmax_eq, nmin_eq, cap24000Fast_eq]; rfl
-
-private def ambCount24000_lbFlat_fast (B J T : ℕ) : ℕ :=
-  let Bb := nmin B 32160
-  let Jj := nmin (nmin J 13920) Bb
-  let Tt := nmin T 4320
-  let qFlat := nmax 28799 (Nat.div (Nat.sub 1041100 (Nat.mul 25 Jj)) 26)
-  let q2 := nmin Bb qFlat
-  exact4dO1Fast q2 Jj Tt
-
-private theorem ambCount24000_lbFlat_fast_eq (B J T : ℕ) :
-    ambCount24000_lbFlat_fast B J T = ambCount24000_lbFlat B J T := by
-  unfold ambCount24000_lbFlat_fast ambCount24000_lbFlat
-  simp only [nmin_eq, nmax_eq, exact4dO1Fast_eq]; rfl
-
-private def taperSumLB24Fast (q2 B J T : ℕ) : ℕ :=
-  bif Nat.ble B q2 then 0
-  else
-    let rem := Nat.sub B q2
-    let nblk := nmin rem 8
-    let rec go (i acc : ℕ) : ℕ → ℕ
-      | 0 => acc
-      | fuel + 1 =>
-        let prev := Nat.add q2 (Nat.div (Nat.mul rem i) nblk)
-        let cur := Nat.add q2 (Nat.div (Nat.mul rem (Nat.add i 1)) nblk)
-        go (Nat.add i 1) (Nat.add acc (Nat.mul (Nat.sub cur prev) (cappedNatPureFast (cap24000Fast cur) J T))) fuel
-    go 0 0 nblk
-
-private theorem taperSumLB24Fast_go_eq (q2 rem nblk J T : ℕ) :
-    ∀ (fuel i acc : ℕ),
-      taperSumLB24Fast.go q2 J T rem nblk i acc fuel =
-        (List.range fuel).foldl (fun a k =>
-          let prev := q2 + (rem * (i + k)) / nblk
-          let cur := q2 + (rem * (i + k + 1)) / nblk
-          a + (cur - prev) * cappedNatPure (cap24000 cur) J T) acc := by
-  intro fuel
-  induction fuel with
-  | zero => intro i acc; rfl
-  | succ f ih =>
-    intro i acc
-    rw [List.range_succ_eq_map, List.foldl_cons, List.foldl_map]
-    unfold taperSumLB24Fast.go
-    simp only [cappedNatPureFast_eq, cap24000Fast_eq, ih]
-    congr 1
-    funext a k
-    simp only [show i + 1 + k = i + (k + 1) by omega]
-
-private theorem taperSumLB24Fast_eq (q2 B J T : ℕ) : taperSumLB24Fast q2 B J T = taperSumLB24 q2 B J T := by
-  unfold taperSumLB24Fast taperSumLB24
-  cases h : Nat.ble B q2
-  · have hlt : q2 < B := ble_false_lt h
-    simp only [Bool.cond_false, nmin_eq, show ¬ (B ≤ q2) by omega, ite_false]
-    rw [taperSumLB24Fast_go_eq]; simp only [Nat.zero_add]; rfl
-  · have hle : B ≤ q2 := Nat.le_of_ble_eq_true h
-    simp [hle]
-
-private def ambCount24000_lb_fast (B J T : ℕ) : ℕ :=
-  let Bb := nmin B 32160
-  let Jj := nmin (nmin J 13920) Bb
-  let Tt := nmin T 4320
-  let qFlat := nmax 28799 (Nat.div (Nat.sub 1041100 (Nat.mul 25 Jj)) 26)
-  let q2 := nmin Bb qFlat
-  Nat.add (exact4dO1Fast q2 Jj Tt) (taperSumLB24Fast q2 Bb Jj Tt)
-
-private theorem ambCount24000_lb_fast_eq (B J T : ℕ) :
-    ambCount24000_lb_fast B J T = ambCount24000_lb B J T := by
-  unfold ambCount24000_lb_fast ambCount24000_lb
-  simp only [nmin_eq, nmax_eq, exact4dO1Fast_eq, taperSumLB24Fast_eq]; rfl
-
-private def taperSumLB32_24Fast (B J T : ℕ) : ℕ :=
-  let rem := Nat.sub B 28799
-  let rec go (i acc : ℕ) : ℕ → ℕ
-    | 0 => acc
-    | fuel + 1 =>
-      let prev := Nat.add 28799 (Nat.div (Nat.mul rem i) 32)
-      let cur := Nat.add 28799 (Nat.div (Nat.mul rem (Nat.add i 1)) 32)
-      go (Nat.add i 1) (Nat.add acc (Nat.mul (Nat.sub cur prev) (cappedNatPureFast (cap24000Fast cur) J T))) fuel
-  go 0 0 32
-
-private theorem taperSumLB32_24Fast_go_eq (rem J T : ℕ) :
-    ∀ (fuel i acc : ℕ),
-      taperSumLB32_24Fast.go J T rem i acc fuel =
-        (List.range fuel).foldl (fun a k =>
-          let prev := 28799 + (rem * (i + k)) / 32
-          let cur := 28799 + (rem * (i + k + 1)) / 32
-          a + (cur - prev) * cappedNatPure (cap24000 cur) J T) acc := by
-  intro fuel
-  induction fuel with
-  | zero => intro i acc; rfl
-  | succ f ih =>
-    intro i acc
-    rw [List.range_succ_eq_map, List.foldl_cons, List.foldl_map]
-    unfold taperSumLB32_24Fast.go
-    simp only [cappedNatPureFast_eq, cap24000Fast_eq, ih]
-    congr 1
-    funext a k
-    simp only [show i + 1 + k = i + (k + 1) by omega]
-
-private theorem taperSumLB32_24Fast_eq (B J T : ℕ) : taperSumLB32_24Fast B J T = taperSumLB32_24 B J T := by
-  unfold taperSumLB32_24Fast taperSumLB32_24
-  rw [taperSumLB32_24Fast_go_eq]; simp only [Nat.zero_add]; rfl
-
-private def ambCount24000_lb32_fast (B J T : ℕ) : ℕ :=
-  let Bb := nmin B 32160
-  let Jj := nmin (nmin J 13920) Bb
-  let Tt := nmin T 4320
-  bif Nat.blt Bb 28800 then exact4dO1Fast Bb Jj Tt
-  else Nat.add (exact4dO1Fast 28799 Jj Tt) (taperSumLB32_24Fast Bb Jj Tt)
-
-private theorem ambCount24000_lb32_fast_eq (B J T : ℕ) :
-    ambCount24000_lb32_fast B J T = ambCount24000_lb32 B J T := by
-  unfold ambCount24000_lb32_fast ambCount24000_lb32
-  simp only [nmin_eq, exact4dO1Fast_eq, taperSumLB32_24Fast_eq]
-  cases h : Nat.blt (min B 32160) 28800
-  · have hge : ¬ (min B 32160 < 28800) := by intro hlt; rw [Nat.blt_eq.mpr hlt] at h; cases h
-    simp [hge]
-  · have hlt : min B 32160 < 28800 := Nat.blt_eq.mp h
-    simp [hlt]
-
-private def taperSumUB24Fast (q2 B J T : ℕ) : ℕ :=
-  bif Nat.ble B q2 then 0
-  else
-    let rem := Nat.sub B q2
-    let nblk := nmin rem 8
-    let rec go (i acc : ℕ) : ℕ → ℕ
-      | 0 => acc
-      | fuel + 1 =>
-        let prev := Nat.add q2 (Nat.div (Nat.mul rem i) nblk)
-        let cur := Nat.add q2 (Nat.div (Nat.mul rem (Nat.add i 1)) nblk)
-        go (Nat.add i 1) (Nat.add acc (Nat.mul (Nat.sub cur prev) (cappedNatPureFast (cap24000Fast (Nat.add prev 1)) J T))) fuel
-    go 0 0 nblk
-
-private theorem taperSumUB24Fast_go_eq (q2 rem nblk J T : ℕ) :
-    ∀ (fuel i acc : ℕ),
-      taperSumUB24Fast.go q2 J T rem nblk i acc fuel =
-        (List.range fuel).foldl (fun a k =>
-          let prev := q2 + (rem * (i + k)) / nblk
-          let cur := q2 + (rem * (i + k + 1)) / nblk
-          a + (cur - prev) * cappedNatPure (cap24000 (prev + 1)) J T) acc := by
-  intro fuel
-  induction fuel with
-  | zero => intro i acc; rfl
-  | succ f ih =>
-    intro i acc
-    rw [List.range_succ_eq_map, List.foldl_cons, List.foldl_map]
-    unfold taperSumUB24Fast.go
-    simp only [cappedNatPureFast_eq, cap24000Fast_eq, ih]
-    congr 1
-    funext a k
-    simp only [show i + 1 + k = i + (k + 1) by omega]
-
-private theorem taperSumUB24Fast_eq (q2 B J T : ℕ) : taperSumUB24Fast q2 B J T = taperSumUB24 q2 B J T := by
-  unfold taperSumUB24Fast taperSumUB24
-  cases h : Nat.ble B q2
-  · have hlt : q2 < B := ble_false_lt h
-    simp only [Bool.cond_false, nmin_eq, show ¬ (B ≤ q2) by omega, ite_false]
-    rw [taperSumUB24Fast_go_eq]; simp only [Nat.zero_add]; rfl
-  · have hle : B ≤ q2 := Nat.le_of_ble_eq_true h
-    simp [hle]
-
-private def flatSmallUB24Fast (B J T : ℕ) : ℕ :=
-  let c0 := cappedNatPureFast 0 J T
-  bif Nat.beq B 0 then c0
-  else
-    let nblk := nmin B 8
-    let rec go (i acc : ℕ) : ℕ → ℕ
-      | 0 => acc
-      | fuel + 1 =>
-        let prev := Nat.div (Nat.mul B i) nblk
-        let cur := Nat.div (Nat.mul B (Nat.add i 1)) nblk
-        go (Nat.add i 1) (Nat.add acc (Nat.mul (Nat.sub cur prev) (cappedNatPureFast cur J T))) fuel
-    go 0 c0 nblk
-
-private theorem flatSmallUB24Fast_go_eq (B nblk J T : ℕ) :
-    ∀ (fuel i acc : ℕ),
-      flatSmallUB24Fast.go B J T nblk i acc fuel =
-        (List.range fuel).foldl (fun a k =>
-          let prev := (B * (i + k)) / nblk
-          let cur := (B * (i + k + 1)) / nblk
-          a + (cur - prev) * cappedNatPure cur J T) acc := by
-  intro fuel
-  induction fuel with
-  | zero => intro i acc; rfl
-  | succ f ih =>
-    intro i acc
-    rw [List.range_succ_eq_map, List.foldl_cons, List.foldl_map]
-    unfold flatSmallUB24Fast.go
-    simp only [cappedNatPureFast_eq, ih]
-    congr 1
-    funext a k
-    simp only [show i + 1 + k = i + (k + 1) by omega]
-
-private theorem flatSmallUB24Fast_eq (B J T : ℕ) : flatSmallUB24Fast B J T = flatSmallUB24 B J T := by
-  unfold flatSmallUB24Fast flatSmallUB24
-  simp only [cappedNatPureFast_eq, nmin_eq]
-  cases h : Nat.beq B 0
-  · have hne : (B == 0) = false := h
-    simp only [Bool.cond_false, hne, Bool.false_eq_true, ite_false]
-    rw [flatSmallUB24Fast_go_eq]; simp only [Nat.zero_add]
-  · have heq : (B == 0) = true := h
-    simp [heq]
-
-private def ambCount24000_ub_fast (B J T : ℕ) : ℕ :=
-  let Bb := nmin B 32160
-  let Jj := nmin J 13920
-  let Tt := nmin T 4320
-  bif Nat.blt Bb Jj then
-    nmin (flatSmallUB24Fast Bb Jj Tt) S4_24000
-  else
-    let qFlat := nmax 28799 (Nat.div (Nat.sub 1041100 (Nat.mul 25 Jj)) 26)
-    let q2 := nmin Bb qFlat
-    nmin (Nat.add (exact4dO1Fast q2 Jj Tt) (taperSumUB24Fast q2 Bb Jj Tt)) S4_24000
-
-private theorem ambCount24000_ub_fast_eq (B J T : ℕ) : ambCount24000_ub_fast B J T = ambCount24000_ub B J T := by
-  unfold ambCount24000_ub_fast ambCount24000_ub
-  simp only [nmin_eq, nmax_eq, flatSmallUB24Fast_eq, exact4dO1Fast_eq, taperSumUB24Fast_eq]
-  cases h : Nat.blt (min B 32160) (min J 13920)
-  · have hge : ¬ (min B 32160 < min J 13920) := by intro hlt; rw [Nat.blt_eq.mpr hlt] at h; cases h
-    simp [hge]; rfl
-  · have hlt : min B 32160 < min J 13920 := Nat.blt_eq.mp h
-    simp [hlt]
-
-def ambCount24000_ub_shift_fast (rb rj rt shift : ℕ) : ℕ :=
-  let Bb := nmin rb 32160
-  let Jj := nmin rj 13920
-  let Tt := nmin rt 4320
-  bif (Nat.blt Bb 28800 || Nat.ble 1309 shift) then ambCount24000_ub_fast Bb Jj Tt
-  else
-    let rem := Nat.sub Bb 28799
-    let rec go (k acc : ℕ) : ℕ → ℕ
-      | 0 => acc
-      | fuel + 1 =>
-        let prev := Nat.add 28799 (Nat.div (Nat.mul rem k) 8)
-        let cur := Nat.add 28799 (Nat.div (Nat.mul rem (Nat.add k 1)) 8)
-        go (Nat.add k 1) (Nat.add acc (Nat.mul (Nat.sub cur prev) (cappedNatPureFast (capLinShift24Fast (Nat.add prev 1) shift) Jj Tt))) fuel
-    Nat.add (exact4dO1Fast 28799 Jj Tt) (go 0 0 8)
-
-private theorem ambCount24000_ub_shift_fast_go_eq (rem shift Jj Tt : ℕ) :
-    ∀ (fuel k acc : ℕ),
-      ambCount24000_ub_shift_fast.go shift Jj Tt rem k acc fuel =
-        (List.range fuel).foldl (fun a i =>
-          let prev := 28799 + (rem * (k + i)) / 8
-          let cur := 28799 + (rem * (k + i + 1)) / 8
-          a + (cur - prev) * cappedNatPure (capLinShift24 (prev + 1) shift) Jj Tt) acc := by
-  intro fuel
-  induction fuel with
-  | zero => intro k acc; rfl
-  | succ f ih =>
-    intro k acc
-    rw [List.range_succ_eq_map, List.foldl_cons, List.foldl_map]
-    unfold ambCount24000_ub_shift_fast.go
-    simp only [cappedNatPureFast_eq, capLinShift24Fast_eq, ih]
-    congr 1
-    funext a i
-    simp only [show k + 1 + i = k + (i + 1) by omega]
-
-private theorem ambCount24000_ub_shift_fast_tail_eq (Bb Jj Tt shift : ℕ) :
-    Nat.add (exact4dO1_8000 28799 Jj Tt)
-      (ambCount24000_ub_shift_fast.go shift Jj Tt (Nat.sub Bb 28799) 0 0 8) =
-    exact4dO1_8000 28799 Jj Tt + (List.range 8).foldl (fun acc k =>
-      let prev := 28799 + ((Bb - 28799) * k) / 8
-      let cur := 28799 + ((Bb - 28799) * (k + 1)) / 8
-      acc + (cur - prev) * cappedNatPure (capLinShift24 (prev + 1) shift) Jj Tt) 0 := by
-  rw [ambCount24000_ub_shift_fast_go_eq]
-  simp only [Nat.zero_add]
-  rfl
-
-theorem ambCount24000_ub_shift_fast_eq (rb rj rt shift : ℕ) :
-    ambCount24000_ub_shift_fast rb rj rt shift = ambCount24000_ub_shift rb rj rt shift := by
-  have key := ambCount24000_ub_shift_fast_tail_eq (min rb 32160) (min rj 13920) (min rt 4320) shift
-  unfold ambCount24000_ub_shift_fast ambCount24000_ub_shift
-  simp only [nmin_eq, ambCount24000_ub_fast_eq, exact4dO1Fast_eq]
-  have hb1 : ∀ x : ℕ, Nat.blt x 28800 = decide (x < 28800) := by
-    intro x
-    cases h : Nat.blt x 28800
-    · exact (decide_eq_false (fun hlt => by rw [Nat.blt_eq.mpr hlt] at h; cases h)).symm
-    · exact (decide_eq_true (Nat.blt_eq.mp h)).symm
-  have hb2 : Nat.ble 1309 shift = decide (1309 ≤ shift) := by
-    cases h : Nat.ble 1309 shift
-    · exact (decide_eq_false (fun hle => by rw [Nat.ble_eq_true_of_le hle] at h; cases h)).symm
-    · exact (decide_eq_true (Nat.le_of_ble_eq_true h)).symm
-  rw [hb1, hb2]
-  cases (decide (min rb 32160 < 28800) || decide (1309 ≤ shift))
-  · -- NB: closing this branch with `simp only [Bool.cond_false, ite_false]` or bare defeq
-    -- triggers kernel deep recursion; explicit `rw` keeps the kernel term small.
-    rw [Bool.cond_false, if_neg Bool.false_ne_true]; exact key
-  · simp only [Bool.cond_true, ite_true]
-
-def checkBoxRowFn24Fast (rowFn : ℕ → ℕ) (rb rj rt sc rhs : ℕ) (wi lw : ℕ) : List (ℕ × ℕ × ℕ × ℕ) → Bool
+def checkBoxRowFn24 (rowFn : ℕ → ℕ) (rb rj rt sc : ℕ) (wi : ℕ) : List (ℕ × ℕ × ℕ × ℕ) → Bool
   | [] => true
   | (wsb, wsj, wst, wsc) :: ws =>
-    bif Nat.blt rhs lw then true
-    else
-      let rval := rowFn wi
-      let ok : Bool :=
-        bif Nat.ble sc rval then true
-        else bif Nat.beq wi 0 then false
-        else bif Nat.beq wsc 0 then false
-        else bif (Nat.ble wsb rb && Nat.ble wsj rj && Nat.ble wst rt) then Nat.ble (Nat.sub sc wsc) rval
-        else
-          let mb := nmin wsb rb; let mj := nmin wsj rj; let mt := nmin wst rt
-          bif Nat.ble (Nat.sub sc (ambCount24000_lbFlat_fast mb mj mt)) rval then true
-          else bif Nat.ble (Nat.sub sc (ambCount24000_lb_fast mb mj mt)) rval then true
-          else Nat.ble (Nat.sub sc (ambCount24000_lb32_fast mb mj mt)) rval
-      ok && checkBoxRowFn24Fast rowFn rb rj rt sc rhs (Nat.add wi 1) (Nat.add lw PERS24_WSTEP) ws
-
-/-- One window step of `checkBoxRowFn24Fast`, with the rest of the row passed lazily as `rest`. -/
-@[inline] def checkBoxStep24 (rowFn : ℕ → ℕ) (rb rj rt sc rhs : ℕ) (w : ℕ × ℕ × ℕ × ℕ) (wi lw : ℕ)
-    (rest : Bool) : Bool :=
-  -- Projections instead of a tuple `match`: the matcher costs ~15% extra kernel time here.
-  bif Nat.blt rhs lw then true
-  else
     let rval := rowFn wi
     let ok : Bool :=
-      bif Nat.ble sc rval then true
-      else bif Nat.beq wi 0 then false
-      else bif Nat.beq w.2.2.2 0 then false
-      else bif (Nat.ble w.1 rb && Nat.ble w.2.1 rj && Nat.ble w.2.2.1 rt) then Nat.ble (Nat.sub sc w.2.2.2) rval
+      if Nat.ble sc rval then true
+      else if wi == 0 then false
+      else if Nat.blt (rb + 5 * rj + 9 * rt) (wi * PERS24_WSTEP) then true
+      else if wsc == 0 then false
       else
-        let mb := nmin w.1 rb; let mj := nmin w.2.1 rj; let mt := nmin w.2.2.1 rt
-        bif Nat.ble (Nat.sub sc (ambCount24000_lbFlat_fast mb mj mt)) rval then true
-        else bif Nat.ble (Nat.sub sc (ambCount24000_lb_fast mb mj mt)) rval then true
-        else Nat.ble (Nat.sub sc (ambCount24000_lb32_fast mb mj mt)) rval
-    ok && rest
+        let mb := min wsb rb; let mj := min wsj rj; let mt := min wst rt
+        if mb == wsb && mj == wsj && mt == wst then Nat.ble (sc - wsc) rval
+        else if Nat.ble (sc - ambCount24000_lbFlat mb mj mt) rval then true
+        else if Nat.ble (sc - ambCount24000_lb mb mj mt) rval then true
+        else Nat.ble (sc - ambCount24000_lb32 mb mj mt) rval
+    ok && checkBoxRowFn24 rowFn rb rj rt sc (wi + 1) ws
 
-/-- `checkBoxRowFn24Fast` written with a direct `List.rec` (no `brecOn`): the window walk is
-~4× cheaper under kernel reduction. Proven equal to `checkBoxRowFn24Fast` below. -/
-def checkBoxRowFn24R (rowFn : ℕ → ℕ) (rb rj rt sc rhs : ℕ) (l : List (ℕ × ℕ × ℕ × ℕ)) : ℕ → ℕ → Bool :=
-  List.rec (motive := fun _ => ℕ → ℕ → Bool) (fun _ _ => true)
-    (fun w _ ih wi lw =>
-      checkBoxStep24 rowFn rb rj rt sc rhs w wi lw (ih (Nat.add wi 1) (Nat.add lw PERS24_WSTEP))) l
-
-theorem checkBoxRowFn24R_eq (rowFn : ℕ → ℕ) (rb rj rt sc rhs : ℕ) :
-    ∀ (ws : List (ℕ × ℕ × ℕ × ℕ)) (wi lw : ℕ),
-      checkBoxRowFn24R rowFn rb rj rt sc rhs ws wi lw = checkBoxRowFn24Fast rowFn rb rj rt sc rhs wi lw ws := by
-  intro ws
-  induction ws with
-  | nil => intro wi lw; rfl
-  | cons w ws ih =>
-    intro wi lw
-    rcases w with ⟨wsb, wsj, wst, wsc⟩
-    show checkBoxStep24 rowFn rb rj rt sc rhs (wsb, wsj, wst, wsc) wi lw
-        (checkBoxRowFn24R rowFn rb rj rt sc rhs ws (Nat.add wi 1) (Nat.add lw PERS24_WSTEP)) = _
-    rw [ih]
-    rfl
-
-def checkBoxRowFn24 (rowFn : ℕ → ℕ) (rb rj rt sc : ℕ) (wi : ℕ) (ws : List (ℕ × ℕ × ℕ × ℕ)) : Bool :=
-  checkBoxRowFn24R rowFn rb rj rt sc (Nat.add rb (Nat.add (Nat.mul 5 rj) (Nat.mul 9 rt))) ws wi (Nat.mul wi PERS24_WSTEP)
-
-private theorem checkBoxRowFn24Fast_sound (rowFn : ℕ → ℕ) (rb rj rt sc : ℕ) :
+theorem checkBoxRowFn24_sound (rowFn : ℕ → ℕ) (rb rj rt sc : ℕ) :
     ∀ (wi : ℕ) (ws : List (ℕ × ℕ × ℕ × ℕ)),
-      checkBoxRowFn24Fast rowFn rb rj rt sc (rb + 5 * rj + 9 * rt) wi (wi * PERS24_WSTEP) ws = true →
+      checkBoxRowFn24 rowFn rb rj rt sc wi ws = true →
       ∀ (k : ℕ) (hk : k < ws.length),
         let (wsb, wsj, wst, wsc) := ws[k]
         let c : ℕ :=
@@ -1998,110 +1466,52 @@ private theorem checkBoxRowFn24Fast_sound (rowFn : ℕ → ℕ) (rb rj rt sc : �
   | cons w ws ih =>
     intro hchk k hk
     rcases w with ⟨wsb, wsj, wst, wsc⟩
-    unfold checkBoxRowFn24Fast at hchk
-    cases hblt : Nat.blt (rb + 5 * rj + 9 * rt) (wi * PERS24_WSTEP)
-    · rw [hblt] at hchk
-      simp only [Bool.cond_false] at hchk
-      have ⟨h1, h2⟩ := Bool.and_eq_true_iff.mp hchk
-      cases k with
-      | zero =>
-        simp only [Nat.add_zero, List.getElem_cons_zero]
-        try dsimp only at h1 ⊢
-        cases hsc : Nat.ble sc (rowFn wi)
-        · rw [hsc] at h1; simp only [Bool.cond_false] at h1
-          cases hwi0 : Nat.beq wi 0
-          · rw [hwi0] at h1; simp only [Bool.cond_false] at h1
-            have hwi0' : (wi == 0) = false := hwi0
-            simp only [hwi0', Bool.false_eq_true, ite_false]
-            by_cases hgt : wi * PERS24_WSTEP > rb + 5 * rj + 9 * rt
-            · simp only [hgt, ite_true]; exact Nat.zero_le _
-            · rw [ite_eq_right (fun h => absurd h hgt)]
-              cases hwsc0 : Nat.beq wsc 0
-              · rw [hwsc0] at h1; simp only [Bool.cond_false] at h1
-                have hwsc0' : (wsc == 0) = false := hwsc0
-                simp only [hwsc0', Bool.false_eq_true, ite_false]
-                have hhit_eq : (Nat.ble wsb rb && Nat.ble wsj rj && Nat.ble wst rt) =
-                    (min wsb rb == wsb && min wsj rj == wsj && min wst rt == wst) := by
-                  have hb : ∀ a b : ℕ, Nat.ble a b = (min a b == a) := by
-                    intro a b; cases h : Nat.ble a b
-                    · have hlt := ble_false_lt h
-                      have : min a b = b := min_eq_right (le_of_lt hlt)
-                      rw [this]; symm; exact beq_eq_false_iff_ne.mpr (by omega)
-                    · have hle := Nat.le_of_ble_eq_true h
-                      rw [min_eq_left hle]; simp
-                  rw [hb, hb, hb]
-                cases hhit : (Nat.ble wsb rb && Nat.ble wsj rj && Nat.ble wst rt)
-                · rw [hhit] at h1; simp only [Bool.cond_false] at h1
-                  rw [← hhit_eq, hhit]; simp only [Bool.false_eq_true, ite_false]
-                  simp only [nmin_eq, ambCount24000_lbFlat_fast_eq, ambCount24000_lb_fast_eq, ambCount24000_lb32_fast_eq] at h1
-                  set mb := min wsb rb; set mj := min wsj rj; set mt := min wst rt
-                  cases hfl : Nat.ble (Nat.sub sc (ambCount24000_lbFlat mb mj mt)) (rowFn wi)
-                  · rw [hfl] at h1; simp only [Bool.cond_false] at h1
-                    cases hlb : Nat.ble (Nat.sub sc (ambCount24000_lb mb mj mt)) (rowFn wi)
-                    · rw [hlb] at h1; simp only [Bool.cond_false] at h1
-                      have h1' : sc - ambCount24000_lb32 mb mj mt ≤ rowFn wi := Nat.le_of_ble_eq_true h1
-                      have h2' : ambCount24000_lb32 mb mj mt ≤ subMaxLB24 mb mj mt :=
-                        (le_max_right _ _).trans (le_max_right _ _)
-                      change sc - subMaxLB24 mb mj mt ≤ rowFn wi
-                      exact (tsub_le_tsub_left h2' sc).trans h1'
-                    · have h1' : sc - ambCount24000_lb mb mj mt ≤ rowFn wi := Nat.le_of_ble_eq_true hlb
-                      have h2' : ambCount24000_lb mb mj mt ≤ subMaxLB24 mb mj mt :=
-                        (le_max_left _ _).trans (le_max_right _ _)
-                      change sc - subMaxLB24 mb mj mt ≤ rowFn wi
-                      exact (tsub_le_tsub_left h2' sc).trans h1'
-                  · have h1' : sc - ambCount24000_lbFlat mb mj mt ≤ rowFn wi := Nat.le_of_ble_eq_true hfl
-                    have h2' : ambCount24000_lbFlat mb mj mt ≤ subMaxLB24 mb mj mt := le_max_left _ _
-                    change sc - subMaxLB24 mb mj mt ≤ rowFn wi
-                    exact (tsub_le_tsub_left h2' sc).trans h1'
-                · rw [hhit] at h1; simp only [Bool.cond_true] at h1
-                  rw [← hhit_eq, hhit]; simp only [ite_true]
-                  exact Nat.le_of_ble_eq_true h1
-              · rw [hwsc0] at h1; simp only [Bool.cond_true] at h1; cases h1
-          · rw [hwi0] at h1; simp only [Bool.cond_true] at h1; cases h1
-        · have hle : sc ≤ rowFn wi := Nat.le_of_ble_eq_true hsc
-          split_ifs <;> omega
-      | succ k' =>
-        have hstep : Nat.add (wi * PERS24_WSTEP) PERS24_WSTEP = (wi + 1) * PERS24_WSTEP := by
-          change wi * PERS24_WSTEP + PERS24_WSTEP = (wi + 1) * PERS24_WSTEP; ring
-        rw [hstep] at h2
-        have h := ih (wi + 1) h2 k' (by simpa using hk)
-        simpa only [show wi + 1 + k' = wi + (k' + 1) by omega, List.getElem_cons_succ] using h
-    · -- Short-circuit: `rb + 5 * rj + 9 * rt < wi * PERS24_WSTEP` → `(wi + k) * PERS24_WSTEP > rb + 5 * rj + 9 * rt` for all `k`!
-      have hlt : rb + 5 * rj + 9 * rt < wi * PERS24_WSTEP := Nat.blt_eq.mp hblt
-      have hwi_pos : 0 < wi := by
-        by_contra h0; push_neg at h0
-        have : wi = 0 := by omega
-        rw [this, Nat.zero_mul] at hlt; omega
-      have hne0 : (wi + k == 0) = false := beq_eq_false_iff_ne.mpr (by omega)
-      have hgt : (wi + k) * PERS24_WSTEP > rb + 5 * rj + 9 * rt := by
-        have hle : wi * PERS24_WSTEP ≤ (wi + k) * PERS24_WSTEP := Nat.mul_le_mul_right _ (by omega)
-        omega
-      dsimp only
-      rcases ((wsb, wsj, wst, wsc) :: ws)[k] with ⟨a, b, c, d⟩
-      simp only [hne0, Bool.false_eq_true, ite_false, hgt, ite_true]
-      exact Nat.zero_le _
-
-theorem checkBoxRowFn24_sound (rowFn : ℕ → ℕ) (rb rj rt sc : ℕ) :
-    ∀ (wi : ℕ) (ws : List (ℕ × ℕ × ℕ × ℕ)),
-      checkBoxRowFn24 rowFn rb rj rt sc wi ws = true →
-      ∀ (k : ℕ) (hk : k < ws.length),
-        let (wsb, wsj, wst, wsc) := ws[k]
-        let c : ℕ :=
-          if wi + k == 0 then sc
-          else if (wi + k) * PERS24_WSTEP > rb + 5 * rj + 9 * rt then 0
-          else if wsc == 0 then sc
-          else
-            let mb := min wsb rb; let mj := min wsj rj; let mt := min wst rt
-            let sub := if mb == wsb && mj == wsj && mt == wst then wsc else subMaxLB24 mb mj mt
-            sc - sub
-        c ≤ rowFn (wi + k) := by
-  intro wi ws hchk
-  unfold checkBoxRowFn24 at hchk
-  rw [checkBoxRowFn24R_eq] at hchk
-  have hrhs : Nat.add rb (Nat.add (Nat.mul 5 rj) (Nat.mul 9 rt)) = rb + 5 * rj + 9 * rt := by
-    change rb + (5 * rj + 9 * rt) = rb + 5 * rj + 9 * rt; omega
-  rw [hrhs] at hchk
-  exact checkBoxRowFn24Fast_sound rowFn rb rj rt sc wi ws hchk
+    unfold checkBoxRowFn24 at hchk
+    have ⟨h1, h2⟩ := Bool.and_eq_true_iff.mp hchk
+    cases k with
+    | zero =>
+      simp only [Nat.add_zero, List.getElem_cons_zero]
+      dsimp only at h1 ⊢
+      by_cases hsc : Nat.ble sc (rowFn wi) = true
+      · have hle : sc ≤ rowFn wi := Nat.le_of_ble_eq_true hsc
+        split_ifs <;> omega
+      · rw [ite_eq_right (fun h => absurd h hsc)] at h1
+        by_cases hwi0 : (wi == 0) = true
+        · simp only [hwi0, ite_true] at h1; cases h1
+        · rw [ite_eq_right (fun h => absurd h hwi0)] at h1 ⊢
+          by_cases hgt : wi * PERS24_WSTEP > rb + 5 * rj + 9 * rt
+          · simp only [hgt, ↓reduceIte]; exact Nat.zero_le _
+          · have hblt : (rb + 5 * rj + 9 * rt).blt (wi * PERS24_WSTEP) = false := by
+              cases h : (rb + 5 * rj + 9 * rt).blt (wi * PERS24_WSTEP)
+              · rfl
+              · exfalso; rw [Nat.blt_eq] at h; omega
+            simp only [hblt, Bool.false_eq_true, ite_false] at h1
+            rw [ite_eq_right (fun h => absurd h hgt)]
+            by_cases hwsc0 : (wsc == 0) = true
+            · simp only [hwsc0, ite_true] at h1; cases h1
+            · rw [ite_eq_right (fun h => absurd h hwsc0)] at h1 ⊢
+              by_cases hhit : (min wsb rb == wsb && min wsj rj == wsj && min wst rt == wst) = true
+              · simp only [hhit, ↓reduceIte] at h1 ⊢; exact Nat.le_of_ble_eq_true h1
+              · rw [ite_eq_right (fun h => absurd h hhit)] at h1 ⊢
+                set mb := min wsb rb; set mj := min wsj rj; set mt := min wst rt
+                by_cases hfl : Nat.ble (sc - ambCount24000_lbFlat mb mj mt) (rowFn wi) = true
+                · have h1' := Nat.le_of_ble_eq_true hfl
+                  have h2' : ambCount24000_lbFlat mb mj mt ≤ subMaxLB24 mb mj mt := le_max_left _ _
+                  omega
+                · rw [ite_eq_right (fun h => absurd h hfl)] at h1
+                  by_cases hlb : Nat.ble (sc - ambCount24000_lb mb mj mt) (rowFn wi) = true
+                  · have h1' := Nat.le_of_ble_eq_true hlb
+                    have h2' : ambCount24000_lb mb mj mt ≤ subMaxLB24 mb mj mt :=
+                      (le_max_left _ _).trans (le_max_right _ _)
+                    omega
+                  · rw [ite_eq_right (fun h => absurd h hlb)] at h1
+                    have h1' := Nat.le_of_ble_eq_true h1
+                    have h2' : ambCount24000_lb32 mb mj mt ≤ subMaxLB24 mb mj mt :=
+                      (le_max_right _ _).trans (le_max_right _ _)
+                    omega
+    | succ k' =>
+      have h := ih (wi + 1) h2 k' (by simpa using hk)
+      simpa only [show wi + 1 + k' = wi + (k' + 1) by omega, List.getElem_cons_succ] using h
 
 def checkBoxMaxRowWith24 (rowFn : ℕ → ℕ) (v : ℕ) : Bool :=
   let v_thresh := v * PERS24_VSTEP
@@ -2117,7 +1527,7 @@ def checkBoxMaxRowWith24 (rowFn : ℕ → ℕ) (v : ℕ) : Bool :=
       let rb := B_MAX24000 - ib * PERS24_SB
       let rj := J_MAX24000 - ij * PERS24_SJ
       let rt := min T_MAX24000 (rj / 3)
-      let sc := ambCount24000_ub_shift_fast rb rj rt (ib * PERS24_SB)
+      let sc := ambCount24000_ub_shift rb rj rt (ib * PERS24_SB)
       checkBoxRowFn24 rowFn rb rj rt sc 0 wSubPers24.toList
 
 

@@ -105,70 +105,6 @@ def cellStepCost5R (a0 a1 a2 a3 v1_lo w1_lo : ℕ) (r0 r1 r2 r3 : List (ℕ × �
 def cellStepCost5 (a0 a1 a2 a3 v1_lo w1_lo ci0 ci1 ci2 ci3 W_need r : ℕ) : ℕ :=
   cellStepCost5R a0 a1 a2 a3 v1_lo w1_lo (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r
 
-def cellStepCost5RFast (a0 a1 a2 a3 v1_lo w1_lo : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) : ℕ :=
-  let e := Nat.sub r 59
-  let eV0 := bif Nat.beq a0 0 then 0 else Nat.div (Nat.mul a0 (evalBucketRVGoFast r false 0 r0)) 1000000
-  let eV1 := bif Nat.beq a1 0 then 0 else Nat.div (Nat.mul a1 (evalBucketRVGoFast r false 0 r1)) 1000000
-  let eV2 := bif Nat.beq a2 0 then 0 else Nat.div (Nat.mul a2 (evalBucketRVGoFast r false 0 r2)) 1000000
-  let eV3 := bif Nat.beq a3 0 then 0 else Nat.div (Nat.mul a3 (evalBucketRVGoFast r false 0 r3)) 1000000
-  let eV := Nat.add (Nat.add (Nat.add (Nat.add (Nat.mul e v1_lo) eV0) eV1) eV2) eV3
-  let vidx := Nat.div eV PERS24_VSTEP
-  let Lw_q := bif Nat.beq W_need 0 then 0 else bif Nat.beq r 1 then W_need else Nat.div (Nat.add (Nat.mul r W_need) 1) 2
-  let wq := Nat.div Lw_q PERS24_WSTEP
-  let widx_q := bif Nat.ble wq 192 then wq else 192
-  let c1 := bif Nat.ble PERS24_NV vidx then 0 else boxMaxVW24Get vidx widx_q
-  let Lw_tot := Nat.add (Nat.mul e w1_lo) Lw_q
-  let c2 :=
-    bif Nat.beq Lw_tot 0 then S4_24000
-    else bif Nat.blt 140640 Lw_tot then 0
-    else
-      let wtq := Nat.div Lw_tot PERS24_WSTEP
-      let wtidx := bif Nat.ble wtq 192 then wtq else 192
-      Nat.sub S4_24000 (wSubPers24Get wtidx).2.2.2
-  bif Nat.ble c1 c2 then c1 else c2
-
-theorem cellStepCost5RFast_eq (a0 a1 a2 a3 v1_lo w1_lo : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) :
-    cellStepCost5RFast a0 a1 a2 a3 v1_lo w1_lo r0 r1 r2 r3 W_need r =
-      cellStepCost5R a0 a1 a2 a3 v1_lo w1_lo r0 r1 r2 r3 W_need r := by
-  have hmin : ∀ x y : ℕ, (bif Nat.ble x y then x else y) = min x y := by
-    intro x y; cases h : Nat.ble x y
-    · have hlt : y < x := by
-        by_contra hle; push_neg at hle
-        have := Nat.ble_eq_true_of_le hle; rw [h] at this; cases this
-      simp [min_eq_right (le_of_lt hlt)]
-    · simp [min_eq_left (Nat.le_of_ble_eq_true h)]
-  have hbeq0 : ∀ (x y z : ℕ), (bif Nat.beq x 0 then y else z) = (if x == 0 then y else z) := by
-    intro x y z; cases h : Nat.beq x 0
-    · have : (x == 0) = false := h; simp [this]
-    · have : (x == 0) = true := h; simp [this]
-  have hbeq1 : ∀ (x y z : ℕ), (bif Nat.beq x 1 then y else z) = (if x == 1 then y else z) := by
-    intro x y z; cases h : Nat.beq x 1
-    · have : (x == 1) = false := h; simp [this]
-    · have : (x == 1) = true := h; simp [this]
-  have hble_ite : ∀ (a b y z : ℕ), (bif Nat.ble a b then y else z) = (if a ≤ b then y else z) := by
-    intro a b y z; cases h : Nat.ble a b
-    · have : ¬ (a ≤ b) := by intro hle; have := Nat.ble_eq_true_of_le hle; rw [h] at this; cases this
-      simp [this]
-    · simp [Nat.le_of_ble_eq_true h]
-  have hblt_ite : ∀ (a b y z : ℕ), (bif Nat.blt a b then y else z) = (if a < b then y else z) := by
-    intro a b y z; cases h : Nat.blt a b
-    · have : ¬ (a < b) := by intro hlt; rw [Nat.blt_eq.mpr hlt] at h; cases h
-      simp [this]
-    · simp [Nat.blt_eq.mp h]
-  unfold cellStepCost5RFast cellStepCost5R
-  simp only [evalBucketRVGoFast_eq, hmin, hbeq0, hbeq1, hble_ite, hblt_ite]
-  rfl
-
-def checkPersLeaf5GoRStep (step : ℕ) (a0 a1 a2 a3 v1_lo w1_lo : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r tot : ℕ) : ℕ → Bool
-  | 0 => false
-  | fuel + 1 =>
-    let cc := cellStepCost5RFast a0 a1 a2 a3 v1_lo w1_lo r0 r1 r2 r3 W_need r
-    bif Nat.beq cc 0 then Nat.blt tot 687981389684551932
-    else
-      let tot' := Nat.add tot (Nat.mul step cc)
-      bif Nat.ble 687981389684551932 tot' then false
-      else checkPersLeaf5GoRStep step a0 a1 a2 a3 v1_lo w1_lo r0 r1 r2 r3 W_need (Nat.add r step) tot' fuel
-
 def checkPersLeaf5GoR (a0 a1 a2 a3 v1_lo w1_lo : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r tot : ℕ) : ℕ → Bool
   | 0 => false
   | fuel + 1 =>
@@ -196,11 +132,8 @@ def checkPersLeaf5 (isMulti : Bool) (a0 b0 a1 b1 a2 b2 a3 b3 a4 b4 ci0 ci1 ci2 c
   (ub0 <= persCaps[ci0]!) && (ub1 <= persCaps[ci1]!) && (ub2 <= persCaps[ci2]!) && (ub3 <= persCaps[ci3]!) &&
   (ub4 <= persCaps[ci4]!) &&
   (W_need == 0 || (W_need <= 554 && sumUb < 27356 && capW8000 (W_need - 1) <= 27356 - sumUb)) &&
-  let v1 := t1VLo isMulti a4 ci4; let w1 := t1WLo isMulti a4 ci4
-  let r0 := mrlEnvGet 0 ci0; let r1 := mrlEnvGet 1 ci1; let r2 := mrlEnvGet 2 ci2; let r3 := mrlEnvGet 3 ci3
-  (checkPersLeaf5GoRStep 8 a0 a1 a2 a3 v1 w1 r0 r1 r2 r3 W_need 6 0 250 ||
-   checkPersLeaf5GoRStep 2 a0 a1 a2 a3 v1 w1 r0 r1 r2 r3 W_need 6 0 900 ||
-   checkPersLeaf5GoRStep 1 a0 a1 a2 a3 v1 w1 r0 r1 r2 r3 W_need 6 0 1800)
+  checkPersLeaf5GoR a0 a1 a2 a3 (t1VLo isMulti a4 ci4) (t1WLo isMulti a4 ci4)
+    (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need 6 0 1800
 
 def checkPersTree5 (isMulti : Bool) (a0 b0 a1 b1 a2 b2 a3 b3 a4 b4 : ℕ) : PersTree5 → Bool
   | .leaf ci0 ci1 ci2 ci3 ci4 W_need => checkPersLeaf5 isMulti a0 b0 a1 b1 a2 b2 a3 b3 a4 b4 ci0 ci1 ci2 ci3 ci4 W_need

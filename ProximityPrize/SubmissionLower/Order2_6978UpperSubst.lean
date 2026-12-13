@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Order-2 69.78 Upper Supply, Jacobian Escape, and Cleared Substitution (`Order2_6978UpperSubst.lean`)
 
-Self-contained `69.78` (`A = 179662, H = 33911, W = 28744319, d = 133804`, `[2429, 2733]`,
+Self-contained `69.78` (`A = 179652, H = 33911, W = 28744319, d = 133804`, `[2429, 2733]`,
 `1 ≤ s ≤ 30`) retune of the Order-2 CRT jet pole bank `(m = 160, B = 222, J = 64, U = 1650)`,
 reusing `Order2BankCore`, `Order2NodeRank`, `Order2BankExists`, and `Order2JacobianEscape`.
 -/
@@ -103,7 +103,7 @@ private theorem sumJetBC2_222_64 : sumJetBC2 222 64 = 6458496 := by
   rw [h1]; decide +kernel
 
 /-- Concrete supply-exceeds-avoidance theorem for `(m = 160, B = 222, J = 64, U = 1650)`
-uniformly across ALL heights `2429 ≤ h ≤ 2733` (`W = 160 * 179662 - 1 = 28744319`). -/
+uniformly across ALL heights `2429 ≤ h ≤ 2733` (`W = 160 * 179652 - 1 = 28744319`). -/
 theorem supply_gt_avoid2_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h ≤ 2733)
     {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D) (word : K1.I → K1_14.L) :
     3 * h * K1_14.triangle 1650 * sumJetBC2 222 64 <
@@ -966,7 +966,7 @@ at any height `2295 ≤ M.overhead ≤ 2329`, if `jacDet G ≠ 0`, then the set 
 vanishing on `G` satisfies the exact one-shot `price_equation` bound with `H` of `y₀`-degree `≤ 318`
 and seed-degree `≤ 1650 + 96 * s`! -/
 theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179662 M Γ) (sub : T ⊆ Γ)
+    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (hlo : 2429 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2733)
     (hnoPole : ∀ i k, (D.block i).eval (nodeL k) ≠ 0)
@@ -977,7 +977,7 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
     (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     (T.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
       (((318 * s ^ 2 + 2 * (1650 + 96 * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179662 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 := by
   -- Step 1: Escape `G` via `escape_of_jacDet_ne_zero_6978Upper`!
   obtain ⟨W, hW, Q, hQ, hsub_ne⟩ :=
     escape_of_jacDet_ne_zero_6978Upper hlo hhi Crt (Lower6960.Far6969RescueGeometry.word M) G hJ
@@ -1037,7 +1037,7 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
   obtain ⟨row, N, gp, hN_eq, hdeg_eq⟩ := HelperGraph.of_prime hprime hslope
   have hgd : row.graphDegree = 2 := hdeg_eq.trans hjet
   have hphys : (131071 : ℤ) + M.overhead ≤ (133804 : ℕ) := by omega
-  have hposI : 179662 ≤ Fintype.card I := by
+  have hposI : 179652 ≤ Fintype.card I := by
     rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
   have hprice := NativeSurfaceCount.price_equation F sub hH_ne N gp (by omega)
     (by omega : 0 < s) (hN_eq ▸ (seedDegree_le G s).mp hseed) hH_seed
@@ -1051,7 +1051,7 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
     hH_on
   rw [hgd] at hprice
   refine hprice.trans ?_
-  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133804 179662 ^ 2 := sq_nonneg _
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 := sq_nonneg _
   have hcoef : ((H.natDegree * s ^ 2 + 2 * (1650 + 96 * s) * (2 - 1) * s : ℕ) : ℚ) ≤
       ((318 * s ^ 2 + 2 * (1650 + 96 * s) * s : ℕ) : ℚ) := by
     exact_mod_cast (show H.natDegree * s ^ 2 + 2 * (1650 + 96 * s) * (2 - 1) * s ≤
@@ -1064,7 +1064,7 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hcoef hRnn)
 
 theorem caseA_zero_card_le {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179662 M Γ) (sub : T ⊆ Γ)
+    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (hlo : 2429 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2733)
     (hnoPole : ∀ i k, (D.block i).eval (nodeL k) ≠ 0)
@@ -1075,7 +1075,7 @@ theorem caseA_zero_card_le {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K
     (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     (T.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
       (((318 * s ^ 2 + 2 * (1650 + 96 * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179662 ^ 2 :=
+        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 :=
   caseA_zero_card_le_30 F sub Crt hlo hhi hnoPole hres hs1 (by omega) hprime hslope hjet hseed hJ hzeros
 
 /-- **CASE B SEPARANT PRICING HELPER:**
@@ -1083,7 +1083,7 @@ Prices the subset `T_sep ⊆ T` of marks on `G = 0` where a `z`-independent poly
 `S₀ : MvPolynomial (Fin 3) FX` (`evalQ0 G S₀ ≠ 0`, `S₀.totalDegree ≤ D`, `S₀.degreeOf 2 ≤ d2`)
 vanishes on `(atX S, atX S', atX (hasse2 S))`! -/
 theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179662 M Γ) (sub : T ⊆ Γ)
+    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
     (hhi : M.overhead.toNat ≤ 2733)
     {G : Jet} {s D d2 : ℕ} (hs1 : 1 ≤ s) (hs30 : s ≤ 30)
     (hKpos : 0 < D + 2 * d2)
@@ -1098,7 +1098,7 @@ theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Fi
         atX (hasse2 (F.scalar γ))] S₀ = 0) :
     (T.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
       ((((2 * D + 2 * d2) * s ^ 2 + 2 * ((D + 2 * d2) * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179662 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 := by
   have hG1 : G.coeff 1 ≠ 0 := by
     rw [← hslope]; exact Polynomial.leadingCoeff_ne_zero.mpr hprime.ne_zero
   let P : Jet2 := liftFX3 S₀
@@ -1149,7 +1149,7 @@ theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Fi
       change (131071 : ℤ) + (n : ℤ) ≤ 133804
       omega
     | negSucc n => omega
-  have hposI : 179662 ≤ Fintype.card I := by
+  have hposI : 179652 ≤ Fintype.card I := by
     rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
   have hprice := NativeSurfaceCount.price_equation F sub hH_ne N gp (by omega)
     (by omega : 0 < s) (hN_eq ▸ (seedDegree_le G s).mp hseed) hH_seed
@@ -1163,7 +1163,7 @@ theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Fi
     hH_on
   rw [hgd] at hprice
   refine hprice.trans ?_
-  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133804 179662 ^ 2 := sq_nonneg _
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 := sq_nonneg _
   have hcoef : ((H.natDegree * s ^ 2 + 2 * (Kdeg * s) * (2 - 1) * s : ℕ) : ℚ) ≤
       (((2 * D + 2 * d2) * s ^ 2 + 2 * (Kdeg * s) * s : ℕ) : ℚ) := by
     exact_mod_cast (show H.natDegree * s ^ 2 + 2 * (Kdeg * s) * (2 - 1) * s ≤
@@ -1176,7 +1176,7 @@ theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Fi
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hcoef hRnn)
 
 theorem separant_zero_card_le {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179662 M Γ) (sub : T ⊆ Γ)
+    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
     (hhi : M.overhead.toNat ≤ 2733)
     {G : Jet} {s D d2 : ℕ} (hs1 : 1 ≤ s) (hs18 : s ≤ 18)
     (hKpos : 0 < D + 2 * d2)
@@ -1191,7 +1191,7 @@ theorem separant_zero_card_le {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
         atX (hasse2 (F.scalar γ))] S₀ = 0) :
     (T.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
       ((((2 * D + 2 * d2) * s ^ 2 + 2 * ((D + 2 * d2) * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179662 ^ 2 :=
+        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 :=
   separant_zero_card_le_30 F sub hhi hs1 (by omega) hKpos hprime hslope hjet hseed S₀ hS_tot hS_d2 hS_ne hzeros hsep
 
 end

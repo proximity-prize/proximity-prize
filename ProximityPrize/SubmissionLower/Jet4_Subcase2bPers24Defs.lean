@@ -1951,45 +1951,6 @@ def evalBucketRVGo (r : ℕ) (has : Bool) (best : ℕ) : List (ℕ × ℕ) → �
       let v := (r - L) * rat
       evalBucketRVGo r true (if has then min best v else v) xs
 
-def evalBucketRVGoFast (r : ℕ) (has : Bool) (best : ℕ) : List (ℕ × ℕ) → ℕ
-  | [] => bif has then best else 0
-  | (L, rat) :: xs =>
-    bif Nat.ble r L then 0
-    else
-      let v := Nat.mul (Nat.sub r L) rat
-      let best' := bif has then (bif Nat.ble best v then best else v) else v
-      evalBucketRVGoFast r true best' xs
-
-theorem evalBucketRVGoFast_eq (r : ℕ) :
-    ∀ (xs : List (ℕ × ℕ)) (has : Bool) (best : ℕ),
-      evalBucketRVGoFast r has best xs = evalBucketRVGo r has best xs := by
-  intro xs
-  induction xs with
-  | nil => intro has best; cases has <;> rfl
-  | cons p xs ih =>
-    rcases p with ⟨L, rat⟩
-    intro has best
-    unfold evalBucketRVGoFast evalBucketRVGo
-    cases hle : Nat.ble r L
-    · have hgt : ¬ (r ≤ L) := by
-        intro h; have := Nat.ble_eq_true_of_le h; rw [hle] at this; cases this
-      simp only [Bool.cond_false, hgt, ite_false]
-      rw [ih]
-      cases has
-      · rfl
-      · simp only [Bool.cond_true, ite_true]
-        congr 1
-        cases hm : Nat.ble best (Nat.mul (Nat.sub r L) rat)
-        · have hlt : (r - L) * rat < best := by
-            by_contra h; push_neg at h
-            have := Nat.ble_eq_true_of_le h
-            exact Bool.noConfusion (this.symm.trans hm)
-          simp [Nat.sub_eq, Nat.mul_eq, min_eq_right (le_of_lt hlt)]
-        · have hle' : best ≤ (r - L) * rat := Nat.le_of_ble_eq_true hm
-          simp [Nat.sub_eq, Nat.mul_eq, min_eq_left hle']
-    · have hle' : r ≤ L := Nat.le_of_ble_eq_true hle
-      simp [hle']
-
 def evalBucketRV (bk ci r : ℕ) : ℕ :=
   evalBucketRVGo r false 0 (mrlEnvGet bk ci)
 

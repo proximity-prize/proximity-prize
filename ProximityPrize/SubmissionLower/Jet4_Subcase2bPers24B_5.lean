@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24B_3
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24BDefs
 
 set_option autoImplicit false

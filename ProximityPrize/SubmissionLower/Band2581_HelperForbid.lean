@@ -59,7 +59,7 @@ theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
     (hJ : req.shape.J < 131071 - 2733) (hU : req.shape.U < K1.p)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179662 2581 req.reserve)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179652 2581 req.reserve)
     (hcov : Cover (Triangular req) 2733 2581 ends)
     {h : ℕ} (lo : 2581 ≤ h) (hi : h ≤ 2733)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
@@ -72,7 +72,7 @@ theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
   obtain ⟨a, b, ha, hb, hble, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179662 2581 h req.reserve
+  have hwide := Lower6960.HelperSource.width_at_height req.bank 179652 2581 h req.reserve
     lo (hi.trans (by decide)) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hpos := triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri

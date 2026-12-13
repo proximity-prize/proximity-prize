@@ -1,6 +1,10 @@
 import ProximityPrize.SubmissionLower.Z6969CoverFast
 import ProximityPrize.SubmissionLower.R6966ProofPadeRank
 
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxRecDepth 30000
@@ -17,9 +21,9 @@ namespace Opt6972FastCover
 open Finset
 open Research6969.PhysicalWindow
 open Research6969.PhysicalWindow.Fast
-open Research6966.HelperWindowPrefix (volume volume_eq_sum)
-open Research6966.PadeFiltered (physicalWindow)
-open Research6966.PadeRank (positions)
+open _root_.Research6966.HelperWindowPrefix (volume volume_eq_sum)
+open _root_.Research6966.PadeFiltered (physicalWindow)
+open _root_.Research6966.PadeRank (positions)
 
 /-- Pure-Nat Faulhaber prefix sums `(∑ k^0, ∑ k^1, ∑ k^2, ∑ k^3, ∑ k^4)` for `k ∈ [0, N)`. -/
 def faulhaber5 (N : ℕ) : ℕ × ℕ × ℕ × ℕ × ℕ :=
@@ -147,11 +151,11 @@ def fastSumUB (U seed B J lo hi a b wt c w N : ℕ) : ℕ :=
 
 /-- O(1) fast triangular step check (with exact `ZCover.TFD` fallback if ever tight). -/
 def TFO1 (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
-  let c := Nat.sub (Nat.mul m 179662) (Nat.mul (Nat.mul 2 lo) reserve)
+  let c := Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 lo) reserve)
   let w := Nat.sub 131071 hi
   let N := capL (limF J U seed) B J jet slope
   let lhsBase := Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole)
-  let rhs := Nat.mul (triF U) (volA (Nat.sub (Nat.mul m 179662) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo))
+  let rhs := Nat.mul (triF U) (volA (Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo))
   (Nat.blt hi 131071 && Nat.blt J w &&
     Nat.blt (Nat.add lhsBase (fastSumUB U seed B J lo hi jet slope weight c w N)) rhs) ||
   (Nat.blt hi 131071 && ZCover.TFD m B J U rows pole reserve jet slope weight seed lo hi)
@@ -1039,7 +1043,7 @@ theorem TFO1_imp_TFB (m B J U rows pole reserve jet slope weight seed lo hi : �
   · have hJw' : J < Nat.sub 131071 hi := Nat.blt_eq.mp hJw
     have hcap := capL_bounds J U seed B jet slope
     have hsum := fastSumUB_ge U seed B J lo hi jet slope weight
-      (Nat.sub (Nat.mul m 179662) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi)
+      (Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi)
       (capL (limF J U seed) B J jet slope) hJw' hcap.1 hcap.2.1 hcap.2.2
     have hlt' := Nat.blt_eq.mp hlt
     unfold TFB

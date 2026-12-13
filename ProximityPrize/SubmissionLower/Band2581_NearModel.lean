@@ -101,101 +101,6 @@ def soloStages (a s : ℕ) : List (P1_7.Bank × ℕ) :=
     if 10 ≤ s then stages_a4_10 else stages_a4_1
   else stages_a5_1
 
-
-section SimF2
-open Koala6978.Band2581.RescueSpecs (qStepAcc nStepAcc qMin nMax SimState simStepSh simRun stageBank stageRes stageValid simInit simPtBill qCeil qFloor fastSeedRate fastOrdRate fastInitCap fastFixedTail planHeaderOk QPos)
-open Research6970.Height2313.Lower6960.Prefix6969Rescue (graphShape)
-
-/-! ### Raw-`Nat` simulation (kernel-fast copies of `simRun` / `earlyHalfFastOk` / `normalHalfFastOk`)
-
-`weight` / `pairCap` are `![…] k` vectors indexed by `Fin` literals, and the step function
-destructures eight tuples with `match`; under `decide +kernel` both are expensive. The copies
-below use direct field arithmetic, projections and `Nat.rec`, and are proven equal to the
-originals (`earlyHalfFastOkF2_eq`, `normalHalfFastOkF2_eq`). -/
-
-@[inline] def pairCapF (s t : Shape) (k : ℕ) : ℕ :=
-  match k with
-  | 0 => Nat.sub (Nat.add (Nat.mul s.B t.J) (Nat.mul t.B s.J)) (Nat.mul s.J t.J)
-  | 1 => Nat.add (Nat.mul s.U t.J) (Nat.mul t.U s.J)
-  | 2 => Nat.add (Nat.mul s.U t.B) (Nat.mul t.U s.B)
-  | _ => Nat.mul s.U t.U
-
-def simStepShF2 (stages : List (P1_7.Bank × ℕ)) (a s sr orr i : ℕ) (sh : Shape)
-    (st : SimState) : SimState :=
-  let w01 := Nat.sub sh.B sh.J
-  let x0 := qStepAcc st.r0 (Nat.add (Nat.mul sr sh.U) (Nat.mul orr 0)) st.h0 st.lossAcc
-  let x1 := qStepAcc st.r1 (Nat.add (Nat.mul sr w01) (Nat.mul orr sh.U)) st.h1 x0.2
-  let x2 := qStepAcc st.r2 (Nat.add (Nat.mul sr sh.J) (Nat.mul orr 0)) st.h2 x1.2
-  let x3 := qStepAcc st.r3 (Nat.add (Nat.mul sr 0) (Nat.mul orr sh.J)) st.h3 x2.2
-  let y0 := nStepAcc st.c0 sh.U st.h0 x3.2
-  let y1 := nStepAcc st.c1 w01 st.h1 y0.2
-  let y2 := nStepAcc st.c2 sh.J st.h2 y1.2
-  let y3 := nStepAcc st.c3 0 st.h3 y2.2
-  let hasNext := Nat.blt (Nat.add i 1) stages.length
-  let gsh := graphShape a s
-  let nsh := (stageBank stages (Nat.add i 1)).shape
-  let nd := Nat.add (stageRes stages (Nat.add i 1)) 1
-  { h0 := cond hasNext (qMin st.h0 (pairCapF gsh nsh 0, nd)) st.h0,
-    h1 := cond hasNext (qMin st.h1 (pairCapF gsh nsh 1, nd)) st.h1,
-    h2 := cond hasNext (qMin st.h2 (pairCapF gsh nsh 2, nd)) st.h2,
-    h3 := cond hasNext (qMin st.h3 (pairCapF gsh nsh 3, nd)) st.h3,
-    r0 := x0.1, r1 := x1.1, r2 := x2.1, r3 := x3.1,
-    c0 := y0.1, c1 := y1.1, c2 := y2.1, c3 := y3.1,
-    p0 := nMax st.p0 0, p1 := nMax st.p1 0, p2 := nMax st.p2 sh.U, p3 := nMax st.p3 sh.B,
-    lossAcc := y3.2 }
-
-theorem simStepShF2_eq (stages : List (P1_7.Bank × ℕ)) (a s sr orr i : ℕ) (sh : Shape)
-    (st : SimState) : simStepShF2 stages a s sr orr i sh st = simStepSh stages a s sr orr i sh st := rfl
-
-def simRunF2 (stages : List (P1_7.Bank × ℕ)) (a s sr orr : ℕ) (isNormal : Bool)
-    (init : SimState) (n : ℕ) : SimState :=
-  Nat.rec (motive := fun _ => SimState) init
-    (fun k st => simStepShF2 stages a s sr orr k
-      (cond (Nat.blt (Nat.add k 1) stages.length) (stageBank stages (Nat.add k 1)).shape
-        (cond isNormal ⟨3000, 4184, 900, 530820⟩ ⟨0, 0, 0, 0⟩)) st) n
-
-theorem simRunF2_eq (stages : List (P1_7.Bank × ℕ)) (a s sr orr : ℕ) (isNormal : Bool)
-    (init : SimState) : ∀ n, simRunF2 stages a s sr orr isNormal init n = simRun stages a s sr orr isNormal init n := by
-  intro n
-  induction n with
-  | zero => rfl
-  | succ k ih =>
-    show simStepShF2 stages a s sr orr k _ (simRunF2 stages a s sr orr isNormal init k) = _
-    rw [ih, simStepShF2_eq]
-    rfl
-
-private theorem ite_bool_eq_cond' (c : Bool) (x : Bool) : (if c = true then x else false) = (bif c then x else false) := by
-  cases c <;> rfl
-
-def earlyHalfFastOkF2 (stages : List (P1_7.Bank × ℕ)) (a s cap : ℕ) : Bool :=
-  let g := graphShape a s
-  let b0 := (stageBank stages 0).shape
-  let i0 := pairCapF g b0 0; let i1 := pairCapF g b0 1; let i2 := pairCapF g b0 2; let i3 := pairCapF g b0 3
-  bif (Nat.blt 0 stages.length && Nat.beq (stageRes stages 0) 0 && stages.all stageValid &&
-      Nat.ble 2 a && Nat.ble a 7 && Nat.blt 0 s && Nat.ble s 56 &&
-      Nat.blt (Nat.mul (Nat.sub (Nat.mul 2 a) 1) s) K1.p &&
-      Nat.blt i0 K1.p && Nat.blt i1 K1.p && Nat.blt i2 K1.p && Nat.blt i3 K1.p &&
-      Nat.blt (Nat.add i2 2) K1.p) && Nat.ble 2 stages.length then
-    let sr := fastSeedRate s
-    let orr := fastOrdRate a
-    let st := simRunF2 stages a s sr orr false (simInit i0 i1 i2 i3 1 2 1 1) (Nat.sub stages.length 1)
-    let fee := Nat.add (Nat.add (qCeil st.lossAcc) (simPtBill i0 i1 i2 i3 st))
-      ((K1.p + 1) * i2 + i3 + i0 + (2 * a - 1) * ((K1.p + 1) * s))
-    let tot := Nat.add (Nat.add fee (Nat.mul (Nat.sub (Nat.mul sr sr) (qFloor st.r0)) (qFloor st.h0)))
-      (Nat.mul (Nat.sub (Nat.mul (Nat.mul 2 sr) orr) (qFloor st.r1)) (qFloor st.h1))
-    Nat.ble tot cap
-  else false
-
-theorem earlyHalfFastOkF2_eq (stages : List (P1_7.Bank × ℕ)) (a s cap : ℕ) :
-    earlyHalfFastOkF2 stages a s cap = earlyHalfFastOk stages a s cap := by
-  unfold earlyHalfFastOkF2 earlyHalfFastOk
-  rw [ite_bool_eq_cond']
-  simp only [simRunF2_eq]
-  rfl
-
-
-end SimF2
-
 /-- Check that for `(smask, pm, a, s)`, EITHER the helper+pair EarlySpec fits `boxCap smask pm`,
 OR the solo/Order2/LowWeight bound fits `boxCap smask pm`! -/
 def checkOneAS (smask pm a s : ℕ) : Bool :=
@@ -217,32 +122,9 @@ def checkOneAS (smask pm a s : ℕ) : Bool :=
       else if a == 2 then Nat.ble lowFee cap && earlyHalfFastOk (soloStages 2 s) 2 s cap
       else earlyHalfFastOk (soloStages a s) a s cap
 
-def checkOneASF2 (smask pm a s : ℕ) : Bool :=
-  let cap := boxCap smask pm
-  match (a == 2 && Nat.ble s 30 && Nat.ble (seedCap s) cap) with
-  | true => true
-  | false =>
-    let hp := helperPairStages (31 ^^^ smask) pm
-    match Nat.ble 2 hp.length with
-    | true =>
-      match earlyHalfFastOkF2 hp a s cap with
-      | true => true
-      | false =>
-        if a == 2 && Nat.ble s 30 then Nat.ble (seedCap s) cap
-        else if a == 2 then Nat.ble lowFee cap && earlyHalfFastOkF2 (soloStages 2 s) 2 s cap
-        else earlyHalfFastOkF2 (soloStages a s) a s cap
-    | false =>
-      if a == 2 && Nat.ble s 30 then Nat.ble (seedCap s) cap
-      else if a == 2 then Nat.ble lowFee cap && earlyHalfFastOkF2 (soloStages 2 s) 2 s cap
-      else earlyHalfFastOkF2 (soloStages a s) a s cap
-
-theorem checkOneASF2_eq (smask pm a s : ℕ) : checkOneASF2 smask pm a s = checkOneAS smask pm a s := by
-  unfold checkOneASF2 checkOneAS
-  simp only [earlyHalfFastOkF2_eq]
-
 private def checkRangeS (smask pm a : ℕ) : ℕ → Bool
   | 0 => true
-  | s + 1 => checkOneASF2 smask pm a (s + 1) && checkRangeS smask pm a s
+  | s + 1 => checkOneAS smask pm a (s + 1) && checkRangeS smask pm a s
 
 private def checkOneBox (smask pm : ℕ) : Bool :=
   [2, 3, 4, 5, 6, 7].all (fun a => checkRangeS smask pm a (smaxMask smask a))
@@ -280,7 +162,7 @@ private theorem checkOneAS_of_boxes {smask pm a s : ℕ}
       intro h t ht1 htk
       simp only [checkRangeS, Bool.and_eq_true] at h
       by_cases heq : t = k + 1
-      · subst heq; rw [← checkOneASF2_eq]; exact h.1
+      · subst heq; exact h.1
       · exact ih h.2 t ht1 (by omega)
   exact go (smaxMask smask a) hrng s hs1 hs
 
@@ -481,7 +363,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2581 ≤ h) (hi : h ≤ 2733)
     (hquad : jetDegree G = 2 → lowThresh ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (h2s : jetDegree G = 2 → 31 ≤ seedDegree G) :
     ∀ st ∈ soloStages (jetDegree G) (seedDegree G),
-      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179662 h st.2 - 1), ¬ G ∣ Q := by
+      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179652 h st.2 - 1), ¬ G ∣ Q := by
   intro st hst
   set a := jetDegree G; set s := seedDegree G
   unfold soloStages at hst
@@ -596,7 +478,7 @@ private theorem prime_card_le_boxCap {u del} {M : Model u del} {Γ : Finset K}
     obtain ⟨hspOk, hle'⟩ := earlyHalfFastOk_spec _ _ _ _ hfast
     have hrows : ∀ st ∈ helperPairStages (31 ^^^ smask) pm,
         ∃ Q ∈ evaluated Crt (word M) st.1.shape
-          (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
+          (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
       intro st hst
       unfold helperPairStages at hst
       simp only [List.mem_append] at hst
@@ -605,7 +487,7 @@ private theorem prime_card_le_boxCap {u del} {M : Model u del} {Γ : Finset K}
             (fun k => ((31 ^^^ smask) &&& (1 <<< k.val)) != 0)).map
             (fun k => (helperBank k, helperReserve k)),
             ∃ Q ∈ evaluated Crt (word M) st'.1.shape
-              (HelperSource.cutoffCount st'.1.shape 179662 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
+              (HelperSource.cutoffCount st'.1.shape 179652 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
           intro st' hst'
           obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hst'
           have hk' := (List.mem_filter.mp hk).2
@@ -651,7 +533,7 @@ private theorem prime_card_le_boxCap {u del} {M : Model u del} {Γ : Finset K}
               (fun _ => by omega) (fun _ => by omega)
             have hrows' : ∀ st ∈ (mkEarlyHalf (soloStages 2 s) 2 s).stages,
                 ∃ Q ∈ evaluated Crt (word M) st.1.shape
-                  (HelperSource.cutoffCount st.1.shape 179662 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
+                  (HelperSource.cutoffCount st.1.shape 179652 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
               simpa only [mkEarlyHalf, ← ha2] using hrows
             have ha2' : jetDegree G ≤ (mkEarlyHalf (soloStages 2 s) 2 s).a := by
               change a ≤ 2; omega

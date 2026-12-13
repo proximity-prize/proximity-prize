@@ -16,7 +16,7 @@ Combines:
 3. Overhead-dependent anchor normalization `RefinedThin6978.from_direction` + `Anchor6978`,
    which halves the anchor exception reserve for positive-overhead models,
 4. Nonpositive-overhead discharge via `P1.anchored_list_count`,
-5. Complete Rank 1–4 specialization `Koala6978.RankStep.rank_direction_step` (`RankStep6978`),
+5. Complete Rank 1..4 specialization `Koala6978.RankStep.rank_direction_step` (`RankStep6978`),
 6. Complete Far window `[2734, 33911]` count `Research6978.Far6978TerminalCount.count` (`Far6978Geometry`),
 
 to reduce `ProximityPrize.Benchmark.ProtocolClaim 6978 45 143` cleanly to the four
@@ -58,7 +58,7 @@ abbrev band2429Budget78 : ℕ := 274800733978270495
 abbrev band2581Budget78 : ℕ := 274800895911959403
 abbrev farBudget78 : ℕ := 274801059976354744
 
-/-- Rank 1–4 reduction at `A = 179,652`: either `Γ.card ≤ mcaCap`, or after discarding
+/-- Rank 1..4 reduction at `A = 179,652`: either `Γ.card ≤ mcaCap`, or after discarding
 at most `rankFee` rank-exceptional slopes, the remaining normal slopes possess a
 `Direction u D` whose bad marks avoid `D`. -/
 def RankDirectionStep : Prop :=
@@ -132,7 +132,7 @@ theorem windowBudget_2581_eq : windowBudget 2581 = band2581Budget78 := by
 theorem windowBudget_2734_eq : windowBudget 2734 = farBudget78 := by
   unfold windowBudget anchorReserve; decide
 
-/-- Verified Rank 1–4 direction step at `A = 179,652`, `H = 33,911`. -/
+/-- Verified Rank 1..4 direction step at `A = 179,652`, `H = 33,911`. -/
 theorem rank_direction_step : RankDirectionStep :=
   Koala6978.RankStep.rank_direction_step
 
@@ -141,7 +141,7 @@ theorem far_window_33911 : FarWindow33911 := by
   intro u D M Γ hF hlo hhi
   exact (Research6978.Far6978TerminalCount.count M hF hlo hhi).trans (by decide)
 
-/-- Master flexible reduction: discharges Rank 1–4, nonpositive overhead, and the far window
+/-- Master flexible reduction: discharges Rank 1..4, nonpositive overhead, and the far window
 `[2734, 33911]` unconditionally, leaving any positive-overhead cover of `[1, 2733]`
 whose bound at overhead `M.overhead` respects `windowBudget w` for some `w ≤ M.overhead`. -/
 theorem mark_bound_of_positive_cover

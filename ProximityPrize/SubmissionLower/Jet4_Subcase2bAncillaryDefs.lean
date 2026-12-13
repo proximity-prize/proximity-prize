@@ -28,6 +28,67 @@ open Koala6978.Jet4.Subcase2bBudgets (cdivNat bvpTerm enxTerm bjhMixFast mainSha
   mainSharedCostEnx w17RectLb)
 open Koala6978.Jet4.Subcase2bAncLeadDefs (isPers24BShape2b)
 
+/-! ### 1. `24K@22 + shift-200` Factor `W17` Kill at 69.76 (`W_R3 + W_K200 ≤ 585`, step 2) -/
+
+def w17L24K22With200_6976 (wr3 w200 r : ℕ) : ℕ :=
+  if r ≤ 23 then 0
+  else if r ≤ 200 then ((r - 22) * wr3 + 1) / 2
+  else ((r - 22) * wr3 + 2 * (r - 200) * w200 + 1) / 2
+
+def w17Kill24K22With200Block_6976 (wr3 w200 r_max : ℕ) : ℕ :=
+  (List.range 260).foldl (fun acc k =>
+    let lo := k * 2
+    let hi := min (lo + 2) (r_max - 23)
+    if lo < hi then
+      let r_lo := 23 + lo + 1
+      let L_lo := w17L24K22With200_6976 wr3 w200 r_lo
+      if 129600 < L_lo then acc
+      else
+        let lb := w17RectLb 28799 13920 4320 L_lo
+        acc + (hi - lo) * (symCount24000 - min symCount24000 lb)
+    else acc)
+    (23 * symCount24000)
+
+def checkW17Kill24K22With200_6976 (m : ℕ) : Bool :=
+  let w200 := 2 * m
+  let wr3 := 580 - 2 * m
+  let r_max := 510
+  decide (129600 < w17L24K22With200_6976 wr3 w200 (r_max + 1)) &&
+  decide (w17Kill24K22With200Block_6976 wr3 w200 r_max < layerNeed24000_6976)
+
+private theorem w17_6976_chk_0 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 k) = true := by decide +kernel
+private theorem w17_6976_chk_1 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 4)) = true := by decide +kernel
+private theorem w17_6976_chk_2 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 8)) = true := by decide +kernel
+private theorem w17_6976_chk_3 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 12)) = true := by decide +kernel
+private theorem w17_6976_chk_4 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 16)) = true := by decide +kernel
+private theorem w17_6976_chk_5 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 20)) = true := by decide +kernel
+private theorem w17_6976_chk_6 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 24)) = true := by decide +kernel
+private theorem w17_6976_chk_7 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 28)) = true := by decide +kernel
+private theorem w17_6976_chk_8 : (List.range 4).all (fun k => checkW17Kill24K22With200_6976 (k + 32)) = true := by decide +kernel
+private theorem w17_6976_chk_9 : (List.range 5).all (fun k => checkW17Kill24K22With200_6976 (k + 36)) = true := by decide +kernel
+
+theorem checkW17Kill24K22With200_6976_ok {m : ℕ} (hm40 : m ≤ 40) :
+    checkW17Kill24K22With200_6976 m = true := by
+  by_cases h0 : m < 4
+  · exact List.all_eq_true.mp w17_6976_chk_0 m (List.mem_range.mpr h0)
+  by_cases h1 : m < 8
+  · have h := List.all_eq_true.mp w17_6976_chk_1 (m - 4) (List.mem_range.mpr (by omega)); simpa [show m - 4 + 4 = m by omega] using h
+  by_cases h2 : m < 12
+  · have h := List.all_eq_true.mp w17_6976_chk_2 (m - 8) (List.mem_range.mpr (by omega)); simpa [show m - 8 + 8 = m by omega] using h
+  by_cases h3 : m < 16
+  · have h := List.all_eq_true.mp w17_6976_chk_3 (m - 12) (List.mem_range.mpr (by omega)); simpa [show m - 12 + 12 = m by omega] using h
+  by_cases h4 : m < 20
+  · have h := List.all_eq_true.mp w17_6976_chk_4 (m - 16) (List.mem_range.mpr (by omega)); simpa [show m - 16 + 16 = m by omega] using h
+  by_cases h5 : m < 24
+  · have h := List.all_eq_true.mp w17_6976_chk_5 (m - 20) (List.mem_range.mpr (by omega)); simpa [show m - 20 + 20 = m by omega] using h
+  by_cases h6 : m < 28
+  · have h := List.all_eq_true.mp w17_6976_chk_6 (m - 24) (List.mem_range.mpr (by omega)); simpa [show m - 24 + 24 = m by omega] using h
+  by_cases h7 : m < 32
+  · have h := List.all_eq_true.mp w17_6976_chk_7 (m - 28) (List.mem_range.mpr (by omega)); simpa [show m - 28 + 28 = m by omega] using h
+  by_cases h8 : m < 36
+  · have h := List.all_eq_true.mp w17_6976_chk_8 (m - 32) (List.mem_range.mpr (by omega)); simpa [show m - 32 + 32 = m by omega] using h
+  have h := List.all_eq_true.mp w17_6976_chk_9 (m - 36) (List.mem_range.mpr (by omega)); simpa [show m - 36 + 36 = m by omega] using h
+
 /-! ### 2. Exact Shape Envelopes for `B_230@0`, `B_PR0@0`, & `B_8K60` -/
 
 def g230Sh0MaxBList : List ℕ :=
@@ -342,146 +403,6 @@ theorem p8k60Tiles_cover :
           p8k60Tiles.any (fun T => decide (T.b0 ≤ b ∧ b ≤ T.b1 ∧ T.j0 ≤ j ∧ j ≤ T.j1 ∧ T.t0 ≤ t ∧ t ≤ T.t1))))) = true := by
   decide +kernel
 
-/-! ### 5. Fast `O(N)` 1D Interval-Sweep Tile Cover Checker (`checkTileCoverJT`) -/
-
-def insInterval (p : ℕ × ℕ) : List (ℕ × ℕ) → List (ℕ × ℕ)
-  | [] => [p]
-  | q :: qs =>
-    match Nat.ble p.1 q.1 with
-    | true => p :: q :: qs
-    | false => q :: insInterval p qs
-
-def sortIntervals : List (ℕ × ℕ) → List (ℕ × ℕ)
-  | [] => []
-  | p :: ps => insInterval p (sortIntervals ps)
-
-private theorem mem_insInterval {p x : ℕ × ℕ} {l : List (ℕ × ℕ)} (h : x ∈ insInterval p l) :
-    x = p ∨ x ∈ l := by
-  induction l with
-  | nil => simp [insInterval] at h; exact Or.inl h
-  | cons q qs ih =>
-    unfold insInterval at h
-    cases hb : Nat.ble p.1 q.1 <;> rw [hb] at h <;> dsimp only at h
-    · simp only [List.mem_cons] at h ⊢
-      rcases h with rfl | h'
-      · exact Or.inr (Or.inl rfl)
-      · rcases ih h' with rfl | hq
-        · exact Or.inl rfl
-        · exact Or.inr (Or.inr hq)
-    · simp only [List.mem_cons] at h ⊢
-      rcases h with rfl | h'
-      · exact Or.inl rfl
-      · exact Or.inr h'
-
-private theorem mem_sortIntervals {x : ℕ × ℕ} {l : List (ℕ × ℕ)} (h : x ∈ sortIntervals l) :
-    x ∈ l := by
-  induction l with
-  | nil => simp [sortIntervals] at h
-  | cons p ps ih =>
-    rcases mem_insInterval h with rfl | h'
-    · exact List.mem_cons_self
-    · exact List.mem_cons_of_mem p (ih h')
-
-def sweepIntervals (hi : ℕ) : ℕ → List (ℕ × ℕ) → Bool
-  | cur, [] => Nat.ble hi cur
-  | cur, (a, b) :: rest =>
-    match Nat.ble hi cur with
-    | true => true
-    | false =>
-      match Nat.ble a (cur + 1) with
-      | true => sweepIntervals hi (if Nat.ble cur b then b else cur) rest
-      | false => false
-
-theorem sweepIntervals_sound (hi : ℕ) : ∀ (ivs : List (ℕ × ℕ)) (cur : ℕ),
-    sweepIntervals hi cur ivs = true →
-    ∀ b, cur < b → b ≤ hi → ∃ p ∈ ivs, p.1 ≤ b ∧ b ≤ p.2 := by
-  intro ivs; induction ivs with
-  | nil =>
-    intro cur h b hcb hbh
-    unfold sweepIntervals at h
-    have : hi ≤ cur := by rw [← Nat.ble_eq]; exact h
-    omega
-  | cons p rest ih =>
-    intro cur h b hcb hbh
-    rcases p with ⟨a, c⟩
-    unfold sweepIntervals at h
-    cases hdone : Nat.ble hi cur
-    · rw [hdone] at h; dsimp only at h
-      cases hcov : Nat.ble a (cur + 1)
-      · rw [hcov] at h; dsimp only at h; exact absurd h (by decide)
-      · rw [hcov] at h; dsimp only at h
-        have ha : a ≤ cur + 1 := by rw [← Nat.ble_eq]; exact hcov
-        by_cases hbc : b ≤ c
-        · exact ⟨(a, c), List.mem_cons_self, by omega, hbc⟩
-        · have hcur' : (if Nat.ble cur c then c else cur) < b := by
-            cases hcc : Nat.ble cur c <;> simp only [↓reduceIte, Bool.false_eq_true] <;> omega
-          obtain ⟨q, hqm, hq1, hq2⟩ := ih _ h b hcur' hbh
-          exact ⟨q, List.mem_cons_of_mem _ hqm, hq1, hq2⟩
-    · have : hi ≤ cur := by rw [← Nat.ble_eq]; exact hdone
-      omega
-
-def checkTileCoverJT {α : Type*} (b0 b1 j0 j1 t0 t1 : α → ℕ)
-    (tiles : List α) (nJ : ℕ) (bhiFn : ℕ → ℕ) (skipPers : Bool) : Bool :=
-  (List.range nJ).all fun kj =>
-    let j := kj + 3
-    (List.range (j / 3)).all fun kt =>
-      let t := kt + 1
-      let blo := max 1 ((j - t + 1) / 2)
-      let bhi := bhiFn j
-      let cur0 :=
-        if skipPers && Nat.ble j 10 && Nat.ble t 3 then
-          max (blo - 1) (Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B j)
-        else blo - 1
-      let ivs := sortIntervals (tiles.filterMap fun T =>
-        if Nat.ble (j0 T) j && Nat.ble j (j1 T) && Nat.ble (t0 T) t && Nat.ble t (t1 T) then
-          some (b0 T, b1 T)
-        else none)
-      sweepIntervals bhi cur0 ivs
-
-theorem checkTileCoverJT_point {α : Type*} (b0 b1 j0 j1 t0 t1 : α → ℕ)
-    (tiles : List α) (nJ : ℕ) (bhiFn : ℕ → ℕ) (skipPers : Bool)
-    (h : checkTileCoverJT b0 b1 j0 j1 t0 t1 tiles nJ bhiFn skipPers = true)
-    {kj kt b : ℕ} (hkj : kj < nJ) (hkt : kt < (kj + 3) / 3)
-    (hlo : max 1 ((kj + 3 - (kt + 1) + 1) / 2) ≤ b) (hhi : b ≤ bhiFn (kj + 3)) :
-    (skipPers = true ∧ isPers24BShape2b b (kj + 3) (kt + 1) = true) ∨
-    ∃ T ∈ tiles, b0 T ≤ b ∧ b ≤ b1 T ∧ j0 T ≤ kj + 3 ∧ kj + 3 ≤ j1 T ∧ t0 T ≤ kt + 1 ∧ kt + 1 ≤ t1 T := by
-  have h1 := List.all_eq_true.mp h kj (List.mem_range.mpr hkj)
-  have h2 := List.all_eq_true.mp h1 kt (List.mem_range.mpr hkt)
-  dsimp only at h2
-  set j := kj + 3
-  set t := kt + 1
-  set blo := max 1 ((j - t + 1) / 2)
-  set cur0 :=
-    if skipPers && Nat.ble j 10 && Nat.ble t 3 then
-      max (blo - 1) (Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B j)
-    else blo - 1
-  by_cases hcur : cur0 < b
-  · obtain ⟨p, hpm, hp1, hp2⟩ := sweepIntervals_sound (bhiFn j) _ cur0 h2 b hcur hhi
-    have hfm := mem_sortIntervals hpm
-    rw [List.mem_filterMap] at hfm
-    obtain ⟨T, hTm, hTeq⟩ := hfm
-    split_ifs at hTeq with hjt
-    cases hTeq
-    simp only [Bool.and_eq_true, Nat.ble_eq] at hjt
-    exact Or.inr ⟨T, hTm, hp1, hp2, hjt.1.1.1, hjt.1.1.2, hjt.1.2, hjt.2⟩
-  · have hle : b ≤ cur0 := by omega
-    have hblo1 : 1 ≤ blo := le_max_left _ _
-    cases hs : skipPers
-    · simp only [cur0, hs, Bool.false_and, Bool.false_eq_true, ↓reduceIte] at hle
-      omega
-    · by_cases hjt : j ≤ 10 ∧ t ≤ 3
-      · have hble : (true && Nat.ble j 10 && Nat.ble t 3) = true := by
-          simp only [Bool.true_and, Bool.and_eq_true, Nat.ble_eq]; exact hjt
-        simp only [cur0, hs, hble, ↓reduceIte] at hle
-        have hbp : b ≤ Koala6978.Jet4.Subcase2bPers24BDefs.maxPersistentB24B j := by omega
-        left; refine ⟨rfl, ?_⟩
-        unfold isPers24BShape2b
-        simp only [Bool.and_eq_true, decide_eq_true_eq]
-        exact ⟨⟨⟨⟨by omega, hjt.2⟩, by omega⟩, hjt.1⟩, hbp⟩
-      · have hble : (true && Nat.ble j 10 && Nat.ble t 3) = false := by
-          cases h10 : Nat.ble j 10 <;> cases h3 : Nat.ble t 3 <;> simp only [Bool.true_and, Bool.and_false, Bool.false_and, Bool.and_true]
-          exfalso; exact hjt ⟨by rw [← Nat.ble_eq]; exact h10, by rw [← Nat.ble_eq]; exact h3⟩
-        simp only [cur0, hs, hble, Bool.false_eq_true, ↓reduceIte] at hle
-        omega
+/-! ### 5. `PR0 \ T1 \ K_200 → T_24K1` & `Pers24B \ PR0 \ T1` moved to `AncillaryDefsA` (CI-RAM ≤ 5.5 GB) -/
 
 end Koala6978.Jet4.Subcase2bAncillaryDefs

@@ -2773,7 +2773,7 @@ private def aCut66 (s : ℕ) : ℕ := aCut66List.getD s 0
 
 private def anchor66DimCheck24 : ℤ :=
   fsum (fun s =>
-    24 * ((66 * 179662 : ℤ) - 133441 * (s : ℤ)) * flayerCard5 s 41 8 + flayerIdx24 s 41 8) 0 89
+    24 * ((66 * 179652 : ℤ) - 133395 * (s : ℤ)) * flayerCard5 s 41 8 + flayerIdx24 s 41 8) 0 89
 
 private def anchor66RankCheck24 : ℤ :=
   fsum (fun s => frowSum24 66 41 8 (min s 41) s (aCut66 s)) 0 89
@@ -2788,17 +2788,17 @@ private theorem anchor66Room : 262144 * 10686634 < 2801491233486 := by
   decide
 
 private abbrev anchorSpace66 : Submodule K1_13.Geom SourcePoly5 :=
-  eulerSpace5 66 179662 133441 88 41 8
+  eulerSpace5 66 179652 133395 88 41 8
 
 private instance instFiniteAnchorSpace66 : Module.Finite K1_13.Geom anchorSpace66 :=
-  eulerSpace5_finite 66 179662 133441 88 41 8 (by decide)
+  eulerSpace5_finite 66 179652 133395 88 41 8 (by decide)
 
 private theorem finrank_anchorSpace66_ge :
     2801491233486 ≤ Module.finrank K1_13.Geom anchorSpace66 := by
-  have h1 := finrank_eulerSpace5_ge 66 179662 133441 88 41 8 (by decide)
+  have h1 := finrank_eulerSpace5_ge 66 179652 133395 88 41 8 (by decide)
   have heq : anchor66DimCheck24 =
       ∑ s ∈ Finset.range 89,
-        (24 * ((66 * 179662 : ℤ) - 133441 * (s : ℤ)) * layerCard5 s 41 8 + layerIdx24 s 41 8) := by
+        (24 * ((66 * 179652 : ℤ) - 133395 * (s : ℤ)) * layerCard5 s 41 8 + layerIdx24 s 41 8) := by
     unfold anchor66DimCheck24
     rw [fsum_zero_eq_sum_range]
     simp only [flayerCard5_eq, flayerIdx24_eq]
@@ -2812,7 +2812,7 @@ private def anchorRow66 (w : K1.I → K1.K) (i : K1.I) :
 
 private theorem anchorRow66_rank (w : K1.I → K1.K) (i : K1.I) :
     Module.finrank K1_13.Geom (LinearMap.range (anchorRow66 w i)) ≤ 10686634 := by
-  have h1 := euler_node_rank_le_5 66 179662 133441 88 41 8 (by decide) aCut66
+  have h1 := euler_node_rank_le_5 66 179652 133395 88 41 8 (by decide) aCut66
     (K1_13.embed (K1.node i)) (K1_13.embed (w i))
   have heq : anchor66RankCheck24 =
       ∑ s ∈ Finset.range 89, rowSum24 66 41 8 (min s 41) s (aCut66 s) := by
@@ -2838,8 +2838,8 @@ private theorem coeff_flatten5_66 (P : Row5) (m : Fin 5 →₀ ℕ) (i : ℕ) :
       (P.coeff m).coeff i := by
   rw [← MvPolynomial.optionEquivRight_coeff_coeff, AlgEquiv.apply_symm_apply]
 
-/-- Exact `m_anc = 66` Row-5 anchor for `6977` (`A = 179,662`, `D = 133,441`):
-    `B ≤ 88, J ≤ 41, H ≤ 8`, `(P.coeff m).natDegree ≤ 11,857,692`, vanishing on all `γ ∈ Γ`! -/
+/-- Exact `m_anc = 66` Row-5 anchor for `6978` (`A = 179,652`, `D = 133,395`):
+    `B ≤ 88, J ≤ 41, H ≤ 8`, `(P.coeff m).natDegree ≤ 11,857,692`, vanishing on all `γ ∈ Γ`. -/
 theorem anchor66_exists_xdeg {w Γ s} (hm : Messages6977 w Γ s) :
     ∃ P : Row5, P ≠ 0 ∧ P.totalDegree ≤ 88 ∧ K1_13.indexDegree P ≤ 41 ∧
       P.degreeOf 4 ≤ 8 ∧
@@ -2865,21 +2865,21 @@ theorem anchor66_exists_xdeg {w Γ s} (hm : Messages6977 w Γ s) :
         AlgEquiv.symm_apply_apply _ _] at hcf
       rw [hcf]; exact hdc
     have helig : BoxEligible5 88 41 8 u := (Q.property hu).1
-    have hwt : u.weight (PolynomialDifferential.differentialWeight (d := 4) 133441) < 66 * 179662 := (Q.property hu).2
+    have hwt : u.weight (PolynomialDifferential.differentialWeight (d := 4) 133395) < 66 * 179652 := (Q.property hu).2
     have hdeg_eq : m.sum (fun _ a => a) = u.weight (jetDegreeWeight (d := 4)) := by
       rw [source_jetDegree5]; simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
     have hidx_eq : m.sum (fun i a => i.val * a) = u.weight (jetDerivativeWeight (d := 4)) := by
       rw [source_jetDerivative5]; simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
     have h4_eq : m 4 = u (some 4) := by simp [u]
-    have hd_le : d ≤ u.weight (differentialWeight (d := 4) 133441) := by
+    have hd_le : d ≤ u.weight (differentialWeight (d := 4) 133395) := by
       have hnone : u none = d := by simp [u]
-      have hsingle : u none * differentialWeight (d := 4) 133441 none ≤
-          u.weight (differentialWeight (d := 4) 133441) := by
+      have hsingle : u none * differentialWeight (d := 4) 133395 none ≤
+          u.weight (differentialWeight (d := 4) 133395) := by
         rw [Finsupp.weight_apply, Finsupp.sum_fintype]
-        · exact Finset.single_le_sum (f := fun x => u x * differentialWeight (d := 4) 133441 x)
+        · exact Finset.single_le_sum (f := fun x => u x * differentialWeight (d := 4) 133395 x)
             (fun _ _ => Nat.zero_le _) (Finset.mem_univ none)
         · intro x; simp
-      have hdw : differentialWeight (d := 4) 133441 none = 1 := rfl
+      have hdw : differentialWeight (d := 4) 133395 none = 1 := rfl
       rw [hnone, hdw, mul_one] at hsingle; exact hsingle
     refine ⟨hdeg_eq ▸ helig.1, hidx_eq ▸ helig.2.1, h4_eq ▸ helig.2.2, ?_⟩
     exact (hd_le.trans hwt.le).trans (by decide)
@@ -2891,21 +2891,21 @@ theorem anchor66_exists_xdeg {w Γ s} (hm : Messages6977 w Γ s) :
   intro γ hγ
   rw [atJet_unflatten5]
   obtain ⟨T, hTcard, hThits⟩ := hm.hits γ hγ
-  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133441 :=
+  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133395 :=
     Polynomial.natDegree_map_le.trans (hm.degree γ hγ)
-  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 66 * 179662 := by
+  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 66 * 179652 := by
     have h1 := natDegree_differentialSpecialization_le Q.val (K1_13.extend (s γ)) hSdeg
-    have h2 : differentialWeightedDegree 133441 Q.val ≤ 66 * 179662 - 1 := by
+    have h2 : differentialWeightedDegree 133395 Q.val ≤ 66 * 179652 - 1 := by
       rw [differentialWeightedDegree, MvPolynomial.weightedTotalDegree, Finset.sup_le_iff]
       intro u hu
-      have hlt : u.weight (differentialWeight (d := 4) 133441) < 66 * 179662 := (Q.property hu).2
+      have hlt : u.weight (differentialWeight (d := 4) 133395) < 66 * 179652 := (Q.property hu).2
       omega
     exact (h1.trans h2).trans_lt (by decide)
   have heval (i : K1.I) (hi : i ∈ T) :
       (K1_13.extend (s γ)).eval (K1_13.embed (K1.node i)) = K1_13.embed (w i) := by
     rw [K1_13.extend, Polynomial.eval_map, Polynomial.eval₂_hom, hThits i hi]
   exact eq_zero_of_natDegree_lt_mul_of_pow_X_sub_C_dvd_at_injOn
-    (fun i => K1_13.embed (K1.node i)) T 66 179662
+    (fun i => K1_13.embed (K1.node i)) T 66 179652
     ((RingHom.injective K1_13.embed).comp K1.node.injective).injOn hTcard
     (fun i hi => X_sub_C_pow_dvd_differentialSpecialization_of_contact
       Q.val (K1_13.extend (s γ)) (K1_13.embed (K1.node i)) (K1_13.embed (w i))

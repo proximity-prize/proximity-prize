@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Rescue739RemCells
 import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_24000_Rank
 
 set_option autoImplicit false
@@ -413,7 +414,19 @@ theorem spv_sumSP_rem (f : ℕ → SP) (lo len : ℕ) :
 
 private def headRemAll : SP := sumSP_rem headGradeSP 0 13920
 
-private theorem headRemAll_check : spv headRemAll = 192415694227420520184 := by decide +kernel
+private theorem rescue_sum_go (f : ℕ → SP) (lo len : ℕ) (a : SP) :
+    sumSP_rem.go f lo len a = Rescue739.Rem.sumSP_rem.go f lo len a := by
+  induction len generalizing lo a with
+  | zero => rfl
+  | succ len ih =>
+    rw [sumSP_rem.go, Rescue739.Rem.sumSP_rem.go]
+    exact ih _ _
+
+private theorem head_block_eq (lo len : ℕ) :
+    spv (sumSP_rem headGradeSP lo len) = Rescue739.Rem.spv (Rescue739.Rem.sumSP_rem Rescue739.Rem.headGradeSP lo len) :=
+  congrArg spv (rescue_sum_go headGradeSP lo len (0, 0))
+
+private theorem headRemAll_check : spv headRemAll = 192415694227420520184 := (head_block_eq 0 13920).trans Rescue739.Rem.headOK
 
 private theorem sum_fin_prod_prefix {M N K : ℕ} (hKM : K ≤ M)
     (f : Fin M × Fin N → ℕ) (g : ℕ → ℕ → ℕ) (cut : ℕ → ℕ) (hcut : ∀ q < K, cut q ≤ N)
@@ -1228,7 +1241,11 @@ def tailGradeSP (q : ℕ) : SP :=
 
 private def tailRemAll : SP := sumSP_rem tailGradeSP 28800 3361
 
-private theorem tailRemAll_check : spv tailRemAll = 1000552681965178800 := by decide +kernel
+private theorem tail_block_eq (lo len : ℕ) :
+    spv (sumSP_rem tailGradeSP lo len) = Rescue739.Rem.spv (Rescue739.Rem.sumSP_rem Rescue739.Rem.tailGradeSP lo len) :=
+  congrArg spv (rescue_sum_go tailGradeSP lo len (0, 0))
+
+private theorem tailRemAll_check : spv tailRemAll = 1000552681965178800 := (tail_block_eq 28800 3361).trans Rescue739.Rem.tailOK
 
 theorem tail_sum_le24000 :
     (∑ i : BlockIndex24000, if 28800 ≤ i.1.val then debit24000 i else 0) ≤ 41689695081882450 := by

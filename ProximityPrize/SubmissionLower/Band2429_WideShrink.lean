@@ -493,7 +493,7 @@ theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M
   refine ⟨⟨V, out, ?_⟩, hout⟩
   intro γ hγ H hH
   have hfit : helperCutoff k M.overhead.toNat + 2 * M.overhead.toNat * helperReserve k <
-      s.m * 179662 := by
+      s.m * 179652 := by
     rw [hm]
     exact helper_cutoff_fit k lo (hi.trans (by decide))
   exact contact_at_mark F Crt noPole residues hH hfit γ hγ
@@ -512,7 +512,7 @@ theorem HelperSlot.ofPencil {u deleted} {M : Model u deleted} {Γ} {F : Family M
     (hQmem : Q ∈ evaluated Crt (word M) sQ cutQ)
     (hQavoid : ¬ G ∣ Q)
     (hrQ : helperReserve k ≤ rQ)
-    (hQfit : cutQ + 2 * M.overhead.toNat * rQ < sQ.m * 179662) :
+    (hQfit : cutQ + 2 * M.overhead.toNat * rQ < sQ.m * 179652) :
     ∃ sl : HelperSlot F P (Koala6978.Band2429.Pencil.maxShape (helperBank k).shape sQ) (helperReserve k),
       sl.out.exception = 1 := by
   have hiAll : M.overhead.toNat ≤ 33911 := hi.trans (by decide)
@@ -1087,7 +1087,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179662)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179652)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R)

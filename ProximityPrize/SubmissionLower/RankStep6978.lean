@@ -7,10 +7,10 @@ import ProximityPrize.SubmissionLower.RankFourBank6978
 set_option Elab.async false
 
 /-!
-# Rank 1–4 Direction Step at `A = 179,711`, `H = 33,793` (`69.78` bits)
+# Rank 1..4 Direction Step at `A = 179,652`, `H = 33,911` (`69.78` bits)
 
 Retunes PR #714's `Front6969` + `Front6969_1..4` + `direction_of_rankThree`
-to `agreement = 179,711`, `errors = 82,433`, `L = 48,639`, `heightCap = 33,793`,
+to `agreement = 179,652`, `errors = 82,492`, `L = 48,580`, `heightCap = 33,911`,
 closing `Koala6978.RankStep.rank_direction_step` completely and unconditionally.
 -/
 
@@ -3942,7 +3942,7 @@ end
 namespace Koala6978.RankStep
 open Front6978
 
-/-- Complete Rank 1–4 specialization at `A = 179,711`, `H = 33,793`. -/
+/-- Complete Rank 1..4 specialization at `A = 179,652`, `H = 33,911`. -/
 theorem rank_direction_step :
     ∀ (u : P1.Words) (Γ : Finset P1.K),
       (∀ γ ∈ Γ, Nonempty (P1.BadMarkAt 179652 u γ)) →

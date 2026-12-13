@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Rescue739Pure07
 import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_24000
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCertBase
 
@@ -36,15 +37,15 @@ open scoped BigOperators
 
 /-! ## Section 1: Locked `m = 24000, s = 2, h ≤ 2370` Constants -/
 
-abbrev S4_24000 : ℕ := 1911342284634230
+
 abbrev NEED_24000_2370 : ℕ := 699449443392357312
 abbrev NEED_SHIFT2_2370 : ℕ := 695626758823088852
 abbrev NEED_EFF_2370 : ℕ := 691804074253820392
-abbrev B_MAX24000 : ℕ := 32160
-abbrev J_MAX24000 : ℕ := 13920
-abbrev T_MAX24000 : ℕ := 4320
+
+
+
 abbrev Q0_24000 : ℕ := 28800
-abbrev WSUB_STEP24000 : ℕ := 12
+
 abbrev W_KILL_2370 : ℕ := 555
 
 theorem need_eff_2370_eq : NEED_EFF_2370 + 2 * S4_24000 = NEED_SHIFT2_2370 := by decide
@@ -168,7 +169,7 @@ theorem ambCount24000_eq_sum (B J T : ℕ) (hB : B ≤ 32160) (hJ : J ≤ 13920)
   rw [hcard, Finset.card_sigma, Nat.cast_sum]
   exact Finset.sum_congr rfl fun q _ => capped_card K1_13_2_2_2.proof _ _ _
 
-/-- Pure `O(1)` exact 4D monomial count for flat untapered box `Box₄(b, j, t)` (`j ≤ b`). -/
+/- Pure `O(1)` exact 4D monomial count for flat untapered box `Box₄(b, j, t)` (`j ≤ b`). -/
 
 theorem exact4dO1Raw_eq_ambCount24000 (b j t : ℕ)
     (hb : b ≤ 32160) (hj : j ≤ 13920) (ht : t ≤ 4320)
@@ -565,7 +566,7 @@ private theorem foldl_add_shift {α : Type*} (l : List α) (g : α → ℕ) (a :
     simp only [List.foldl_cons, zero_add]
     rw [ih (a + g x), ih (g x), Nat.add_assoc]
 
-/-- Pure `O(1)` 32-block Riemann LOWER bound on `ambCount24000 B J T` (matches C `ambCount_lb32`, used for `wSub24k`). -/
+/- Pure `O(1)` 32-block Riemann LOWER bound on `ambCount24000 B J T` (matches C `ambCount_lb32`, used for `wSub24k`). -/
 def taperSumLB32_24k (B J T : ℕ) : ℕ :=
   let rem := B - 28799
   (List.range 32).foldl (fun acc i =>
@@ -633,19 +634,19 @@ theorem ambCount24000_lb32_le (B J T : ℕ) : ambCount24000_lb32 B J T ≤ ambCo
 
 /-! ### Section 2b: Zero-`denomO1` Pure-`ℕ` `exact4dUltra_lb`, `polyJUltra_lb`, and `ambLbFast24k` -/
 
-/-- Zero-division-inside-polynomial lower bound on `exact4dO1_8000 b j t` (matches C `exact4dUltra_lb` bit-for-bit!). -/
-def exact4dUltra_lb (b j t : ℕ) : ℕ :=
-  let K := min (min t b) (j / 3)
-  let n := K + 1
-  let d1_2 := n * K
-  let d2_6 := d1_2 * (2 * K + 1)
-  let d3_4 := d1_2 * d1_2
-  let C := j + 2
-  let C2 := C * C
-  let bb2 := 2 * b + 2
-  let pos12 := 12 * bb2 * C2 * n + 6 * (C2 + 6 * j * C) * d1_2 + 18 * bb2 * d2_6 + 27 * d3_4
-  let neg12 := 12 * j * C2 * n + 36 * bb2 * C * d1_2 + 2 * (9 * j + 6 * C) * d2_6 + 12 * n * (bb2 - j + n)
-  (pos12 - neg12) / 96
+/- Zero-division-inside-polynomial lower bound on `exact4dO1_8000 b j t` (matches C `exact4dUltra_lb` bit-for-bit!). -/
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem exact4dUltra_lb_le (b j t : ℕ) : exact4dUltra_lb b j t ≤ exact4dO1_8000 b j t := by
   unfold exact4dUltra_lb exact4dO1_8000
@@ -720,16 +721,16 @@ theorem exact4dUltra_lb_le (b j t : ℕ) : exact4dUltra_lb b j t ≤ exact4dO1_8
     Nat.div_le_div_right hsub
   omega
 
-/-- Zero-`denomO1` lower bound on `cappedCount u u T` (`∑_{k=0}^{min(T, u/3)} pairs(u - 3k)`). -/
-def polyJUltra_lb (u T : ℕ) : ℕ :=
-  let K := min T (u / 3)
-  let n := K + 1
-  let d1_2 := n * K
-  let d2_6 := d1_2 * (2 * K + 1)
-  let C := u + 2
-  let pos := 6 * C * C * n + 9 * d2_6
-  let neg := 18 * C * d1_2 + 6 * n
-  (pos - neg) / 24
+/- Zero-`denomO1` lower bound on `cappedCount u u T` (`∑_{k=0}^{min(T, u/3)} pairs(u - 3k)`). -/
+
+
+
+
+
+
+
+
+
 
 theorem polyJUltra_lb_le_cappedCount (u T : ℕ) :
     polyJUltra_lb u T ≤ (cappedCount (u : ℤ) (u : ℤ) (T : ℤ)).toNat := by
@@ -859,22 +860,22 @@ theorem polyJUltra_lb_le_cappedCount (u T : ℕ) :
       (18 * (u + 2) * (n * K) + 6 * n)) / 24 ≤ dom.card := by omega
   exact hdiv.trans hdom_le
 
-/-- Zero-`denomO1` fast lower bound on `ambCount24000 B J T` (matches C `ambLbFast` bit-for-bit!). -/
-def ambLbFast24k (B J T : ℕ) : ℕ :=
-  let Bb := min B 32160
-  let Jj := min J 13920
-  let Tt := min T 4320
-  if Bb < Jj then exact4dUltra_lb Bb Bb Tt
-  else
-    let qFlat := max 28799 ((1041100 - 25 * Jj) / 26)
-    let q2 := min Bb qFlat
-    let base := exact4dUltra_lb q2 Jj Tt
-    if Bb ≤ q2 then base
-    else
-      let qm := (q2 + Bb) / 2
-      let cM := cap24000 qm
-      let cB := cap24000 Bb
-      base + (qm - q2) * polyJUltra_lb (min cM Jj) Tt + (Bb - qm) * polyJUltra_lb (min cB Jj) Tt
+/- Zero-`denomO1` fast lower bound on `ambCount24000 B J T` (matches C `ambLbFast` bit-for-bit!). -/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem ambLbFast24k_le (B J T : ℕ) : ambLbFast24k B J T ≤ ambCount24000 B J T := by
   rw [ambCount24000_clamp]
@@ -974,9 +975,9 @@ theorem ambLbFast24k_le (B J T : ℕ) : ambLbFast24k B J T ≤ ambCount24000 B J
 
 /-! ### Section 2c: `m = 24000` Shifted Convex-Hull Upper Bound `ambCount24000_ub4_shift` -/
 
-/-- Exact convex-hull linear cap `5723 * q + 3361 * u ≤ 211601797 - 5723 * shift` merged with `cap24000`. -/
-def capLinShift24000 (q shift : ℕ) : ℕ :=
-  max (min 13920 ((211601797 - 5723 * shift - 5723 * q) / 3361)) (cap24000 q)
+/- Exact convex-hull linear cap `5723 * q + 3361 * u ≤ 211601797 - 5723 * shift` merged with `cap24000`. -/
+
+
 
 theorem capLinShift24000_antitone (shift : ℕ) : Antitone (fun q => capLinShift24000 q shift) := by
   intro a b hab
@@ -1007,33 +1008,33 @@ theorem jetExponentsShift24000_finite (B J T shift : ℕ) : (jetExponentsShift24
   (Finsupp.finite_of_nat_weight_le gradeWeight (fun j => by simp [gradeWeight]) (min B 32160)).subset
     (fun _ h => h.1)
 
-def flatSmallUB4 (B J T : ℕ) : ℕ :=
-  let base := cappedNatPure 0 J T
-  if B == 0 then base
-  else
-    let nblk := min B 4
-    let tail := (List.range nblk).foldl (fun acc k =>
-      let prev := (B * k) / nblk
-      let cur  := (B * (k + 1)) / nblk
-      acc + (cur - prev) * cappedNatPure cur J T) 0
-    base + tail
 
-/-- Pure `O(1)` 4-block Riemann UPPER bound on `|(jetExponentsShift24000 rb rj rt shift).toFinset|`
-(matches C `ambCount_ub_shift` bit-for-bit!). -/
-def ambCount24000_ub4_shift (rb rj rt shift : ℕ) : ℕ :=
-  let Bb := min rb 32160
-  let Jj := min rj 13920
-  let Tt := min rt 4320
-  if Bb < 28800 then
-    if Bb < Jj then min (flatSmallUB4 Bb Jj Tt) S4_24000
-    else exact4dO1_8000 Bb Jj Tt
-  else
-    let rem := Bb - 28799
-    let tail := (List.range 4).foldl (fun acc k =>
-      let prev := 28799 + (rem * k) / 4
-      let cur  := 28799 + (rem * (k + 1)) / 4
-      acc + (cur - prev) * cappedNatPure (capLinShift24000 (prev + 1) shift) Jj Tt) 0
-    exact4dO1_8000 28799 Jj Tt + tail
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem ambCount24000_ub4_shift_ge (rb rj rt shift : ℕ) :
     (jetExponentsShift24000_finite rb rj rt shift).toFinset.card ≤ ambCount24000_ub4_shift rb rj rt shift := by
@@ -1231,43 +1232,43 @@ theorem ambCount24000_ub4_shift_ge (rb rj rt shift : ℕ) :
 
 /-! ## Section 3: 5-Block O(1) Greedy LP Lower Bound (`greedySq4M_blk` + `greedySq4M_blk_le`) -/
 
-def greedyBlockStep (r a b cap4 rem lin : ℕ) : ℕ × ℕ :=
-  if rem == 0 || b ≤ a || cap4 == 0 then (rem, lin)
-  else
-    let len := b - a
-    let totCap := len * cap4
-    let use := min rem totCap
-    let q := use / cap4
-    let remStep := use % cap4
-    let fullSum := cap4 * q * (2 * (r - a) - q)
-    let partSum := if remStep == 0 then 0 else remStep * (2 * (r - a - q - 1) + 1)
-    (rem - use, lin + fullSum + partSum)
 
-def greedySq4M_blk (MA_u W_lo B J T r s_hi : ℕ) : ℕ :=
-  let L := min (2 * J) r
-  let W_h := B + 5 * J + 9 * T
-  let j_flat := min L (if W_lo == 0 then 0 else (2 * W_h) / W_lo)
-  let rem0 := s_hi * MA_u
-  let (rem1, lin1) := greedyBlockStep r 0 j_flat (4 * MA_u) rem0 0
-  if rem1 == 0 || L ≤ j_flat then 4 * r * r * MA_u - lin1
-  else
-    let span := L - j_flat
-    let b1 := j_flat + span / 4
-    let b2 := j_flat + (2 * span) / 4
-    let b3 := j_flat + (3 * span) / 4
-    let (rem2, lin2) := greedyBlockStep r j_flat b1 (4 * tailCapU MA_u B J T (j_flat + 1)) rem1 lin1
-    let (rem3, lin3) := greedyBlockStep r b1 b2 (4 * tailCapU MA_u B J T (b1 + 1)) rem2 lin2
-    let (rem4, lin4) := greedyBlockStep r b2 b3 (4 * tailCapU MA_u B J T (b2 + 1)) rem3 lin3
-    let (_, lin5)    := greedyBlockStep r b3 L  (4 * tailCapU MA_u B J T (b3 + 1)) rem4 lin4
-    4 * r * r * MA_u - lin5
 
-/-! ## Section 3b: `tag 37` 3-Disjoint-Strip Linearization + Pure-`ℕ` 3D Farkas Verifier -/
 
-/-- Pure-`ℕ` lower bound on `∑_{k=0}^{min(T, u/3)} ((u - 3*k)/2 + 1)`. -/
-def puNatUltra_lb (u T : ℕ) : ℕ :=
-  let K := min T (u / 3)
-  let n := K + 1
-  (2 * (u + 2) * n - (3 * n * K + 2 * n)) / 4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem puNatUltra_lb_le (u T : ℕ) :
     puNatUltra_lb u T ≤ ∑ k ∈ Finset.range (min T (u / 3) + 1), ((u - 3 * k) / 2 + 1) := by
@@ -1315,30 +1316,30 @@ theorem puNatUltra_lb_le (u T : ℕ) :
   dsimp only
   exact Nat.div_le_of_le_mul (by linarith [h4])
 
-/-- Pure-`ℕ` 3-disjoint-strip lower slopes `(mb, mj, mt)` on `H = [hb_lo..hb_hi] × [hj_lo..hj_hi] × [ht_lo..ht_hi]`. -/
-def cutSlopes24k (B2b B2j B2t hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi : ℕ) : ℕ × ℕ × ℕ :=
-  let J0 := B2j - hj_lo; let T0 := B2t - ht_lo
-  let B1 := B2b - hb_hi; let J1 := B2j - hj_hi; let T1 := B2t - ht_hi
-  let cap_b := cap24000 B2b
-  let u_b := min (min (B1 + 1) cap_b) J1
-  let mb := polyJUltra_lb u_b T1
-  let mj :=
-    if J0 ≤ 13920 then
-      let qf_J0 := min 32160 ((1041100 - 25 * J0) / 26)
-      if hb_lo + J0 ≤ qf_J0 && J0 ≤ B1 then
-        (min B1 (qf_J0 - hb_lo) - J0 + 1) * puNatUltra_lb (J1 + 1) T1
-      else 0
-    else 0
-  let mt :=
-    if 3 * T0 ≤ J1 && J1 ≤ 13920 then
-      let qf_J1 := min 32160 ((1041100 - 25 * J1) / 26)
-      if hb_lo + J1 ≤ qf_J1 && J1 ≤ B1 then
-        let r := J1 - 3 * T0
-        let h2 := r / 2
-        (min B1 (qf_J1 - hb_lo) - J1 + 1) * (h2 + 1) * (r + 1 - h2)
-      else 0
-    else 0
-  (mb, mj, mt)
+/- Pure-`ℕ` 3-disjoint-strip lower slopes `(mb, mj, mt)` on `H = [hb_lo..hb_hi] × [hj_lo..hj_hi] × [ht_lo..ht_hi]`. -/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 private theorem cap24000_ge_of_le_qf {q u : ℕ} (hu : u ≤ 13920)
     (hq : q ≤ min 32160 ((1041100 - 25 * u) / 26)) : u ≤ cap24000 q := by
@@ -1374,7 +1375,7 @@ private theorem sum_range_odd_pairs (r : ℕ) :
     rw [Nat.cast_mul, Nat.cast_add, Nat.cast_sub hle]; push_cast; ring
   exact_mod_cast hz
 
-/-- **3-Disjoint-Strip Cardinality Bound:**
+/- **3-Disjoint-Strip Cardinality Bound:**
 For any `(hb, hj, ht) ∈ [hb_lo..hb_hi] × [hj_lo..hj_hi] × [ht_lo..ht_hi]` inside `(B2b, B2j, B2t)`,
 the 3 disjoint strips `(StripB, StripJ, StripT)` inside `jetExponentsShift24000(B0, J0, T0, hb_lo)`
 yield `#(S_h) + mb*(hb - hb_lo) + mj*(hj - hj_lo) + mt*(ht - ht_lo) ≤ ambCount24000_ub4_shift B0 J0 T0 hb_lo`! -/
@@ -1641,20 +1642,20 @@ theorem card_jetExponentsShift24000_sub_strips_le
   change Sh.card + polyJUltra_lb u_b T1 * db + mj * dj + mt * dt ≤ ambCount24000_ub4_shift B0 J0 T0 hb_lo
   omega
 
-/-- Pure-`ℕ` 3D linear Farkas witness verifier: proves `ab*db + aj*dj + at_*dt > need`
+/- Pure-`ℕ` 3D linear Farkas witness verifier: proves `ab*db + aj*dj + at_*dt > need`
 for all `0 ≤ db ≤ Db, 0 ≤ dj ≤ Dj, 0 ≤ dt ≤ Dt` satisfying `lb*db + lj*dj + lt*dt ≥ Ln`! -/
-def farkas3VerifyOne (ab aj at_ lb lj lt Ln need Db Dj Dt fk : ℕ) : Bool :=
-  let (num, den) := match fk with
-    | 0 => (ab, lb)
-    | 1 => (aj, lj)
-    | _ => (at_, lt)
-  if fk < 3 && 0 < den && 0 < num then
-    let cb := num * lb - den * ab
-    let cj := num * lj - den * aj
-    let ct := num * lt - den * at_
-    let exc := cb * Db + cj * Dj + ct * Dt
-    decide (den * need + exc < num * Ln)
-  else false
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem farkas3VerifyOne_sound {ab aj at_ lb lj lt Ln need Db Dj Dt fk db dj dt : ℕ}
     (hdb : db ≤ Db) (hdj : dj ≤ Dj) (hdt : dt ≤ Dt)
@@ -1662,61 +1663,70 @@ theorem farkas3VerifyOne_sound {ab aj at_ lb lj lt Ln need Db Dj Dt fk db dj dt 
     (hchk : farkas3VerifyOne ab aj at_ lb lj lt Ln need Db Dj Dt fk = true) :
     need < ab * db + aj * dj + at_ * dt := by
   unfold farkas3VerifyOne at hchk
-  rcases hp : (match fk with | 0 => (ab, lb) | 1 => (aj, lj) | _ => (at_, lt)) with ⟨num, den⟩
-  rw [hp] at hchk
-  dsimp only at hchk
-  have hok : (fk < 3 && 0 < den && 0 < num) = true := by
-    by_contra h; rw [ite_eq_right h] at hchk; simp at hchk
-  rw [ite_eq_left hok] at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hok hchk
-  have hden_pos : 0 < den := hok.1.2
-  have hcb : num * lb ≤ den * ab + (num * lb - den * ab) := by omega
-  have hcj : num * lj ≤ den * aj + (num * lj - den * aj) := by omega
-  have hct : num * lt ≤ den * at_ + (num * lt - den * at_) := by omega
-  have hmul : num * Ln ≤ den * (ab * db + aj * dj + at_ * dt) +
-      ((num * lb - den * ab) * Db + (num * lj - den * aj) * Dj + (num * lt - den * at_) * Dt) := by
-    calc num * Ln ≤ num * (lb * db + lj * dj + lt * dt) := Nat.mul_le_mul_left _ hlin
-      _ = (num * lb) * db + (num * lj) * dj + (num * lt) * dt := by ring
-      _ ≤ (den * ab + (num * lb - den * ab)) * db +
-          (den * aj + (num * lj - den * aj)) * dj +
-          (den * at_ + (num * lt - den * at_)) * dt :=
-          Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_right _ hcb) (Nat.mul_le_mul_right _ hcj))
-            (Nat.mul_le_mul_right _ hct)
-      _ = den * (ab * db + aj * dj + at_ * dt) +
-          ((num * lb - den * ab) * db + (num * lj - den * aj) * dj + (num * lt - den * at_) * dt) := by ring
-      _ ≤ den * (ab * db + aj * dj + at_ * dt) +
-          ((num * lb - den * ab) * Db + (num * lj - den * aj) * Dj + (num * lt - den * at_) * Dt) :=
-          Nat.add_le_add_left (Nat.add_le_add (Nat.add_le_add
-            (Nat.mul_le_mul_left _ hdb) (Nat.mul_le_mul_left _ hdj)) (Nat.mul_le_mul_left _ hdt)) _
-  have hstrict : den * need < den * (ab * db + aj * dj + at_ * dt) := by omega
-  exact Nat.lt_of_mul_lt_mul_left hstrict
+  have hstep : ∀ p : ℕ × ℕ,
+      (let (num, den) := p
+       if fk < 3 && 0 < den && 0 < num then
+         let cb := num * lb - den * ab
+         let cj := num * lj - den * aj
+         let ct := num * lt - den * at_
+         let exc := cb * Db + cj * Dj + ct * Dt
+         decide (den * need + exc < num * Ln)
+       else false) = true → need < ab * db + aj * dj + at_ * dt := by
+    rintro ⟨num, den⟩ hchk
+    dsimp only at hchk
+    have hok : (fk < 3 && 0 < den && 0 < num) = true := by
+      by_contra h; rw [ite_eq_right h] at hchk; simp at hchk
+    rw [ite_eq_left hok] at hchk
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hok hchk
+    have hden_pos : 0 < den := hok.1.2
+    have hcb : num * lb ≤ den * ab + (num * lb - den * ab) := by omega
+    have hcj : num * lj ≤ den * aj + (num * lj - den * aj) := by omega
+    have hct : num * lt ≤ den * at_ + (num * lt - den * at_) := by omega
+    have hmul : num * Ln ≤ den * (ab * db + aj * dj + at_ * dt) +
+        ((num * lb - den * ab) * Db + (num * lj - den * aj) * Dj + (num * lt - den * at_) * Dt) := by
+      calc num * Ln ≤ num * (lb * db + lj * dj + lt * dt) := Nat.mul_le_mul_left _ hlin
+        _ = (num * lb) * db + (num * lj) * dj + (num * lt) * dt := by ring
+        _ ≤ (den * ab + (num * lb - den * ab)) * db +
+            (den * aj + (num * lj - den * aj)) * dj +
+            (den * at_ + (num * lt - den * at_)) * dt :=
+            Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_right _ hcb) (Nat.mul_le_mul_right _ hcj))
+              (Nat.mul_le_mul_right _ hct)
+        _ = den * (ab * db + aj * dj + at_ * dt) +
+            ((num * lb - den * ab) * db + (num * lj - den * aj) * dj + (num * lt - den * at_) * dt) := by ring
+        _ ≤ den * (ab * db + aj * dj + at_ * dt) +
+            ((num * lb - den * ab) * Db + (num * lj - den * aj) * Dj + (num * lt - den * at_) * Dt) :=
+            Nat.add_le_add_left (Nat.add_le_add (Nat.add_le_add
+              (Nat.mul_le_mul_left _ hdb) (Nat.mul_le_mul_left _ hdj)) (Nat.mul_le_mul_left _ hdt)) _
+    have hstrict : den * need < den * (ab * db + aj * dj + at_ * dt) := by omega
+    exact Nat.lt_of_mul_lt_mul_left hstrict
+  exact hstep _ hchk
 
-/-- Pure-`ℕ` `tag 37` (`lb_id = 0`, `wG0`) 3-strip + Farkas box-kill verifier. -/
-def checkTag37_24k (b_lo j_lo t_lo MA_u ex_num : ℕ) (wG0 : ℕ × ℕ × ℕ)
-    (dim2 B2b B2j B2t s_lo hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi c0 fk : ℕ) : Bool :=
-  if c0 < dim2 then true
-  else
-    let (mb, mj, mt) := cutSlopes24k B2b B2j B2t hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi
-    let Db := hb_hi - hb_lo; let Dj := hj_hi - hj_lo; let Dt := ht_hi - ht_lo
-    let E4 := 4 * (EX_DEN + ex_num)
-    let MA1920 := 1920 * MA_u * CAP_UNIT
-    let wg0_g := wG0.1 * min b_lo j_lo + wG0.2.1 * j_lo + wG0.2.2 * t_lo
-    let Cs := min ((EX_DEN + ex_num) * MA1920) (EX_DEN * wg0_g)
-    let baseA := wG0.1 * hb_lo + wG0.2.1 * hj_lo + wG0.2.2 * ht_lo
-    let need := c0 - dim2
-    let okA := (E4 * baseA < s_lo * Cs) &&
-      farkas3VerifyOne mb mj mt (E4 * wG0.1) (E4 * wG0.2.1) (E4 * wG0.2.2) (s_lo * Cs - E4 * baseA) need Db Dj Dt fk
-    if !okA then false
-    else if hb_lo < hj_hi then
-      let baseB := (wG0.1 + wG0.2.1) * hj_lo + wG0.2.2 * ht_lo
-      (E4 * baseB < s_lo * Cs) &&
-        farkas3VerifyOne mb mj mt 0 (E4 * (wG0.1 + wG0.2.1)) (E4 * wG0.2.2) (s_lo * Cs - E4 * baseB) need Db Dj Dt fk
-    else true
+/- Pure-`ℕ` `tag 37` (`lb_id = 0`, `wG0`) 3-strip + Farkas box-kill verifier. -/
 
 
-/-! ## Section 4: Compact Zero-Bignum Base-64 Bitstream Decoder `decodeB64` -/
 
-/-- Map printable ASCII `'0'..'['` (`48..91`) → `0..43`, `']'..'p'` (`93..112`) → `44..63` (skips `\`). -/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 def b64Val (b : UInt8) : ℕ :=
   let v := b.toNat
   if 93 ≤ v then v - 49 else v - 48
@@ -1777,7 +1787,7 @@ def decodeB64Chunks (chunks : List (ℕ × String)) : List ℕ :=
 
 /-! ## Section 5: Pure-`ℕ` `m = 24000, s = 2` Certificate Verifier (`r ≥ 3`, ZERO `tag 36`!) -/
 
-/-- Pure-`ℕ` `W`-cap upper bound `wCapCountN24k wSub r W_lo` (`step = 12`, `r ≥ 3`). -/
+/- Pure-`ℕ` `W`-cap upper bound `wCapCountN24k wSub r W_lo` (`step = 12`, `r ≥ 3`). -/
 def wCapCountN24k (wSub : WSubTable) (r W_lo : ℕ) : ℕ :=
   let L := if r == 1 then W_lo else (r * W_lo + 1) / 2
   if B_MAX24000 + 5 * J_MAX24000 + 9 * T_MAX24000 < L then 0
@@ -1786,154 +1796,154 @@ def wCapCountN24k (wSub : WSubTable) (r W_lo : ℕ) : ℕ :=
     let entry := wSubGet wSub idx
     if entry.1 + 5 * entry.2.1 + 9 * entry.2.2.1 < L then S4_24000 - entry.2.2.2 else S4_24000
 
-/-- Pure-`ℕ` explicit-witness `H`-tree verifier for `m = 24000` (tags `0..3`, midpoint `40..43`,
+/- Pure-`ℕ` explicit-witness `H`-tree verifier for `m = 24000` (tags `0..3`, midpoint `40..43`,
 kills `10..13, 14..27`, 56-bit `30..32`, and compact radial/grid `33/34` — ZERO `tag 36`!). -/
-def checkHStream24k (b_lo j_lo t_lo W_lo MA_u ex_num : ℕ) (G : BAGram) (wG0 : ℕ × ℕ × ℕ) (alpha_N : Array ℕ)
-    (r dim2 card2 B2b B2j B2t W_r_need : ℕ)
-    (s_lo s_hi hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi : ℕ) : ℕ → List ℕ → Option (List ℕ)
-  | 0, _ => none
-  | _, [] => none
-  | fuel + 1, w :: rest =>
-    let tag := w &&& 63
-    if tag == 0 || tag == 40 then
-      let sm := if tag == 40 then (s_lo + s_hi) / 2 else w >>> 6
-      if sm == 0 then
-        if s_lo == 0 && 1 < s_hi && hj_lo == 0 then
-          match checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-            0 1 0 B2b 0 B2j 0 B2t fuel rest with
-          | none => none
-          | some rest1 =>
-            checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-              1 s_hi (max 1 hb_lo) hb_hi (max 2 hj_lo) hj_hi ht_lo ht_hi fuel rest1
-        else if s_lo == 0 && 1 < s_hi then
-          match checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-            0 1 hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi fuel rest with
-          | none => none
-          | some rest1 =>
-            checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-              1 s_hi hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi fuel rest1
-        else none
-      else if s_lo < sm && sm < s_hi then
-        match checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-          s_lo sm hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi fuel rest with
-        | none => none
-        | some rest1 =>
-          checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-            sm s_hi hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi fuel rest1
-      else none
-    else if tag == 1 || tag == 41 then
-      let bm := if tag == 41 then (hb_lo + hb_hi) / 2 else w >>> 6
-      if hb_lo ≤ bm && bm < hb_hi then
-        match checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-          s_lo s_hi hb_lo bm hj_lo hj_hi ht_lo ht_hi fuel rest with
-        | none => none
-        | some rest1 =>
-          checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-            s_lo s_hi (bm + 1) hb_hi hj_lo hj_hi ht_lo ht_hi fuel rest1
-      else none
-    else if tag == 2 || tag == 42 then
-      let jm := if tag == 42 then (hj_lo + hj_hi) / 2 else w >>> 6
-      if hj_lo ≤ jm && jm < hj_hi then
-        match checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-          s_lo s_hi hb_lo hb_hi hj_lo jm ht_lo ht_hi fuel rest with
-        | none => none
-        | some rest1 =>
-          checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-            s_lo s_hi hb_lo hb_hi (jm + 1) hj_hi ht_lo ht_hi fuel rest1
-      else none
-    else if tag == 3 || tag == 43 then
-      let tm := if tag == 43 then (ht_lo + ht_hi) / 2 else w >>> 6
-      if ht_lo ≤ tm && tm < ht_hi then
-        match checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-          s_lo s_hi hb_lo hb_hi hj_lo hj_hi ht_lo tm fuel rest with
-        | none => none
-        | some rest1 =>
-          checkHStream24k b_lo j_lo t_lo W_lo MA_u ex_num G wG0 alpha_N r dim2 card2 B2b B2j B2t W_r_need
-            s_lo s_hi hb_lo hb_hi hj_lo hj_hi (tm + 1) ht_hi fuel rest1
-      else none
-    else if tag == 10 then
-      if hj_hi < 3 * ht_lo || 2 * hb_hi + ht_hi < hj_lo || hb_hi < hb_lo || hj_hi < hj_lo || ht_hi < ht_lo then
-        some rest
-      else none
-    else if tag == 11 then
-      if 0 < s_lo && !(canFitN b_lo j_lo t_lo MA_u ex_num wG0 alpha_N hb_hi hj_hi ht_hi s_lo r) then
-        some rest
-      else none
-    else
-      let rb := B2b - hb_lo
-      let rj := B2j - hj_lo
-      let rt := B2t - ht_lo
-      let rc := if s_lo == 0 && hj_lo == 0 then card2 else ambCount24000_ub4_shift rb rj rt hb_lo
-      if tag == 12 then
-        if rc < dim2 then some rest else none
-      else if tag == 37 then
-        if 0 < s_lo && hb_lo ≤ hb_hi && hj_lo ≤ hj_hi && ht_lo ≤ ht_hi &&
-           hb_hi ≤ B2b && hj_hi ≤ B2j && ht_hi ≤ B2t &&
-           checkTag37_24k b_lo j_lo t_lo MA_u ex_num wG0 dim2 B2b B2j B2t s_lo
-             hb_lo hb_hi hj_lo hj_hi ht_lo ht_hi rc ((w >>> 11) &&& 3)
-        then some rest else none
-      else
-        let rem_s := if 4 * r ≤ s_hi then 0 else 4 * r - s_hi
-        if tag == 13 then
-          let MA1920 := 1920 * MA_u * CAP_UNIT
-          if 0 < rem_s && (rj == 0 || evalBALin wG0 rb rj rt * 4 < rem_s * MA1920) then some rest else none
-        else if 14 ≤ tag && tag < 28 then
-          let k := tag - 14
-          if 0 < rem_s && 4 * alpha_N[k]! * slopeVal k rb rj rt < rem_s * SCALE_A then some rest else none
-        else
-          let sq4M := if s_lo == 0 && hj_lo == 0 then
-                        ((4 * r - s_hi) * (4 * r - s_hi) * MA_u) / 4
-                      else
-                        greedySq4M_blk MA_u W_lo hb_hi hj_hi ht_hi r s_hi
-          let limBez := sq4M * 480 * CAP_UNIT
-          let wB2 := baLinWeights G rb rj rt
-          let (bs, js, ts) :=
-            if tag == 33 then
-              let shi := w >>> 6
-              ((rb * shi) / 256, (rj * shi) / 256, (rt * shi) / 256)
-            else if tag == 34 then
-              let idx := w >>> 6
-              let ti := idx / 13
-              let ji := idx % 13
-              let t := (rt * ti) / 10
-              let jmin := 3 * t
-              let j := jmin + ((rj - jmin) * ji) / 12
-              let jtCost := wB2.2.1 * j + wB2.2.2 * t
-              let b :=
-                if jtCost < limBez then
-                  if 0 < wB2.1 then min rb ((limBez - jtCost - 1) / wB2.1) else rb
-                else 0
-              (b, j, t)
-            else
-              ((w >>> 33) &&& 32767, (w >>> 19) &&& 16383, (w >>> 6) &&& 8191)
-          let m := (w >>> 48) &&& 255
-          if rb < bs || rj < js || rt < ts then none
-          else if rc < dim2 then some rest
-          else
-            let need := rc - dim2 + 1
-            if ambLbFast24k bs js ts < need then none
-            else if tag == 30 || tag == 33 || tag == 34 then
-              if evalBALin wB2 bs js ts < limBez then some rest else none
-            else if tag == 31 then
-              if 0 < rem_s && !(canFitN b_lo j_lo t_lo MA_u ex_num wG0 alpha_N bs js ts rem_s r) then some rest else none
-            else if tag == 32 then
-              let Wh_hi := hb_hi + 5 * hj_hi + 9 * ht_hi
-              let Wf1 :=
-                if m == 255 then W_r_need - Wh_hi
-                else if m < r then
-                  let wt1 := (s_hi * MA_u + 4 * m + 3) / (4 * (m + 1))
-                  let wt2 := if 2 * hj_hi < m + 1 then 0 else capW8000 ((2 * Wh_hi) / (m + 1))
-                  let wt := min wt1 wt2
-                  if wt < MA_u then
-                    let cw_tm := capInv8000 (MA_u - wt)
-                    let r_tm := r - m
-                    if r_tm == 1 then cw_tm else (r_tm * cw_tm + 1) / 2
-                  else 0
-                else 0
-              if bs + 5 * js + 9 * ts < Wf1 then some rest else none
-            else none
 
-/-- Type A `e₀` finder for `m = 24000` (exact clone of `typeAE0Find` with `B_MAX24000/J_MAX24000/T_MAX24000`). -/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 def typeAE0Find24k (b_lo j_lo t_lo MA1920 ex_num : ℕ) (wG0 : ℕ × ℕ × ℕ) (alpha_N : Array ℕ)
     (r : ℕ) : ℕ → ℕ → Option ℕ
   | 0, _ => none
@@ -1951,7 +1961,7 @@ def typeAE0Find24k (b_lo j_lo t_lo MA1920 ex_num : ℕ) (wG0 : ℕ × ℕ × ℕ
           (List.range 14).all fun k => remE * SCALE_A ≤ EX_DEN * alpha_N[k]! * slopeVal k rb rj rt
         if ok then some e0 else typeAE0Find24k b_lo j_lo t_lo MA1920 ex_num wG0 alpha_N r fuel (e0 + 1)
 
-/-- Type A summation loop over `r ≥ 3` against `NEED_EFF_2370`. -/
+/- Type A summation loop over `r ≥ 3` against `NEED_EFF_2370`. -/
 def typeALoop24k (wSub : WSubTable) (tile : TileCert) (W_lo MA1920 : ℕ) (wG0 : ℕ × ℕ × ℕ) :
     ℕ → ℕ → ℕ → ℕ × Bool
   | 0, _, tot => (tot, false)
@@ -1975,7 +1985,7 @@ def checkTypeAN24k (wSub : WSubTable) (tile : TileCert)
   let (tot, stopped) := typeALoop24k wSub tile W_lo MA1920 wG0 4800 3 0
   stopped && (tot < NEED_EFF_2370)
 
-/-- Tail-recursive Type B summation loop over `r = r0, r0+1, ...` (`r0 = 3`) until `wc == 0` or `cur == 0`. -/
+/- Tail-recursive Type B summation loop over `r = r0, r0+1, ...` (`r0 = 3`) until `wc == 0` or `cur == 0`. -/
 def typeBLoop24k (wSub : WSubTable) (bps : List (ℕ × ℕ × ℤ × ℤ × List ℕ))
     (W_lo : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ × Bool
   | 0, _, cur, tot => (tot, cur == 0)
@@ -2041,7 +2051,7 @@ def checkTileCert24k (wSub : WSubTable) (b2Tab : Array (ℕ × ℕ × ℕ × ℕ
       (if tile.isTypeA then checkTypeAN24k wSub tile W_lo MA_u wG0
        else checkTypeBN24k wSub b2Tab tile W_lo MA_u G wG0)
 
-/-- Branch 1 tail loop over `r ≥ 3` against `NEED_EFF_2370`. -/
+/- Branch 1 tail loop over `r ≥ 3` against `NEED_EFF_2370`. -/
 def checkBranch1Kill24kLoop (wSub : WSubTable) (CW_kill : ℕ) : ℕ → ℕ → ℕ → ℕ × Bool
   | 0, _, tot => (tot, false)
   | fuel + 1, r, tot =>

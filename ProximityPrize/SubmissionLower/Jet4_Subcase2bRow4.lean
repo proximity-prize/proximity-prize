@@ -2803,23 +2803,23 @@ theorem row4_8000_basis_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polyn
         (hmem i).2.2.2⟩⟩
   exact ⟨d, rg, hsum, fun r => (hle r).trans_eq jetColumns8000_card, hrest⟩
 
-/-- Convert `GenBankRow77` (`D = 133441`) to `K1_13.TrueWeightLE` (`D = 133671`, `+230 * b`). -/
+/-- Convert `GenBankRow77` (`D = 133395`) to `K1_13.TrueWeightLE` (`D = 133671`, `+276 * b`). -/
 theorem trueWeight_of_genBankRow {w : I → K} {m : ℕ} {box : Shape} {cols : Finset JetExp} {T : ℕ}
     {P : Row 4} (h : GenBankRow77 w m box cols T P) :
-    K1_13.TrueWeightLE P (T + 230 * box.b) := by
+    K1_13.TrueWeightLE P (T + 276 * box.b) := by
   intro e he
   have hw := h.2.1 e he
   have htot : e.sum (fun _ a => a) ≤ box.b := (MvPolynomial.le_totalDegree he).trans h.1.1
   have hdiff : e.sum (fun i a => (133671 - i.val) * a) ≤
-      e.sum (fun i a => (bankDegree6977 - i.val) * a) + 230 * e.sum (fun _ a => a) := by
+      e.sum (fun i a => (bankDegree6977 - i.val) * a) + 276 * e.sum (fun _ a => a) := by
     rw [Finsupp.sum_fintype _ _ (fun _ => by simp), Finsupp.sum_fintype _ _ (fun _ => by simp),
       Finsupp.sum_fintype _ _ (fun _ => by simp), Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_le_sum fun i _ => ?_
     have hi : i.val < 4 := i.isLt
-    change (133671 - i.val) * e i ≤ (133441 - i.val) * e i + 230 * e i
+    change (133671 - i.val) * e i ≤ (133395 - i.val) * e i + 276 * e i
     rw [← Nat.add_mul]
     exact Nat.mul_le_mul_right _ (by omega)
-  have hmul : 230 * e.sum (fun _ a => a) ≤ 230 * box.b := Nat.mul_le_mul_left 230 htot
+  have hmul : 276 * e.sum (fun _ a => a) ≤ 276 * box.b := Nat.mul_le_mul_left 276 htot
   omega
 
 /-- `hasseDeriv α` preserves `K1_13.TrueWeightLE _ B`! -/
@@ -2869,20 +2869,20 @@ theorem exists_pr43_row {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
   have hQ0 : Q ≠ 0 := fun h0 => by
     have hne := hli.ne_zero i0
     exact hne (by simp only [Q] at h0; rw [h0, map_zero])
-  have hT_le : pr714Cutoff77 - (r - 1) * pr714Width77 ≤ 538956000 := by
+  have hT_le : pr714Cutoff77 - (r - 1) * pr714Width77 ≤ 537100000 := by
     have hr1 : 43 ≤ r := (Finset.mem_Icc.mp hr43).1
     have hm1 : 42 * pr714Width77 ≤ (r - 1) * pr714Width77 := Nat.mul_le_mul_right _ (by omega)
-    have hnum : pr714Cutoff77 - 42 * pr714Width77 ≤ 538956000 := by
+    have hnum : pr714Cutoff77 - 42 * pr714Width77 ≤ 537100000 := by
       norm_num [pr714Cutoff77, pr714Width77, agreement6977, bankDegree6977]
     exact (Nat.sub_le_sub_left hm1 _).trans hnum
   have htw : K1_13.TrueWeightLE Q 540000000 := by
     have h1 := trueWeight_of_genBankRow (hbr i0)
     intro e he
     have h2 := h1 e he
-    have hnum : 538956000 + 230 * ExpandedPrimary6970.primaryBox.b ≤ 540000000 := by
+    have hnum : 537100000 + 276 * ExpandedPrimary6970.primaryBox.b ≤ 540000000 := by
       norm_num [ExpandedPrimary6970.primaryBox]
     dsimp only [Q] at *; omega
-  refine ⟨Q, hQ0, (hbr i0).1, fun e he => ((Nat.le_add_right _ _).trans ((hbr i0).2.1 e he)).trans hT_le,
+  refine ⟨Q, hQ0, (hbr i0).1, fun e he => ((Nat.le_add_right _ _).trans ((hbr i0).2.1 e he)).trans (hT_le.trans (by decide)),
     htw, fun γ hγ => ?_⟩
   have h43 : 43 ≤ r := (Finset.mem_Icc.mp hr43).1
   intro m hm
@@ -2904,8 +2904,8 @@ private def persOptCheckOne (b j t : ℕ) : Bool :=
   let chR := chShape ⟨b, j, t⟩
   let chD := chShape ⟨b - 1, j - 3, t - 1⟩
   let prB : Shape := ⟨4024, 1744, 540⟩
-  let lhs := 2 * Koala6978.Jet4.Subcase2bCertBase.baFast g0B chR prB +
-    L * Koala6978.Jet4.Subcase2bCertBase.baFast g0B chR chD
+  let lhs := 2 * Koala6978.Jet4.Subcase2bCore.B_A g0B chR prB +
+    L * Koala6978.Jet4.Subcase2bCore.B_A g0B chR chD
   let rhs := 1920 * (2 * L) * capW8000 (linWeight 1 5 9 ⟨b, j, t⟩) * CAP_UNIT
   decide (lhs ≤ rhs)
 
@@ -2940,7 +2940,6 @@ theorem pers_ba_pr_opt_le {b j t : ℕ}
   have h3 := List.all_eq_true.mp h2 (b - 1) (List.mem_range.mpr (by omega))
   simp only [Nat.sub_add_cancel hb1, ite_eq_left hjt] at h3
   unfold persOptCheckOne at h3
-  simp only [Koala6978.Jet4.Subcase2bCertBase.baFast_eq_B_A] at h3
   exact of_decide_eq_true h3
 
 open scoped Classical in

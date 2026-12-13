@@ -24,6 +24,10 @@ import ProximityPrize.SubmissionLower.R6966ProofPhysicalHelperTariff
 import ProximityPrize.SubmissionLower.R6966ProofNativeWitnessBank
 import ProximityPrize.SubmissionLower.R6966ProofSpreadInterval
 import ProximityPrize.SubmissionLower.R6966ProofPadeResidualBank
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 
 -- merged module Z6969Pack0633
@@ -31,1123 +35,17 @@ section Merged_Z6969Pack0633
 
 set_option Elab.async false
 
--- Source: Research6969.PrefixMainDataHighQuadraticFinal9
-section Z6969Source0809
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
 
-namespace Lower6960.Prefix6969MainCases.HighQuadraticFinal9
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
 
-def plan : Plan where
-  last := 20
-  reserve i := ![0, 1, 2, 3, 5, 8, 10, 8, 10, 21, 14, 21, 21, 30, 41, 41, 65, 76, 76, 76, 76] i
-  bank i := ![bank4 1470, bank9 1624, bank17 1760, bank24 1838, bank32 2243, bank41 2989, bank42 4552, bank48 2482, bank61 2536, bank84 5564, bank85 2903, bank74 6544, bank113 3716, bank144 4704, bank150 6517, bank120 36262, bank198 9780, bank210 11036, bank183 54742, bank174 148759, bank169 292467] i
-  head := src1195
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-  historyValues := [![14548, 169611, 789260, 4134723],
-    ![12303, 137663, 1244651/2, 3096562],
-    ![53398/9, 596653/9, 619520, 3096562],
-    ![29433/8, 640421/16, 2898574/9, 14018426/9],
-    ![16211/9, 246593/12, 3371401/16, 17107361/16],
-    ![24292/27, 912361/81, 4145615/36, 22797103/36],
-    ![73478/121, 1185698/121, 5352251/49, 22797103/36],
-    ![73478/121, 1185698/121, 5352251/49, 9465107/18],
-    ![73478/121, 972637/121, 4360297/49, 19342072/49],
-    ![63754/121, 3218858/441, 543881/8, 19342072/49],
-    ![63754/121, 3218858/441, 543881/8, 44282362/121],
-    ![61324/121, 3218858/441, 543881/8, 44282362/121],
-    ![61324/121, 778469/121, 13456028/225, 56683864/225],
-    ![61324/121, 778469/121, 1243349/21, 26908056/121],
-    ![61324/121, 9587412/1681, 43158036/841, 26908056/121],
-    ![667406/1681, 9587412/1681, 43158036/841, 26908056/121],
-    ![667406/1681, 7016668/1323, 31559386/675, 10627600/49],
-    ![667406/1681, 7020440/1369, 126374794/2809, 589201004/2809],
-    ![954471/2738, 7020440/1369, 126374794/2809, 589201004/2809],
-    ![462882/1369, 7020440/1369, 126374794/2809, 589201004/2809],
-    ![459151/1369, 7020440/1369, 126374794/2809, 589201004/2809]]
 
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 0, 0, 0, 0, 3, 0, 0, 4, 4, 0, 1, 7, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 7, 7, 0, 0, 10, 9, 0, 1, 13, 0, 1, 0, 0, 0, 0, 3, 21, 20, 0, 3, 24, 24, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
 
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 2 11 307696 := by
-  refine ⟨?_, rank154 7627, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1195⟩⟩
-  · intro i; fin_cases i
-    · exact free4_0
-    · exact free9_0
-    · exact free17_0
-    · exact free24_0
-    · exact free32_0
-    · exact free41_0
-    · exact free42_2
-    · exact free48_0
-    · exact free61_0
-    · exact free84_0
-    · exact free85_0
-    · exact free74_2
-    · exact free113_0
-    · exact free144_0
-    · exact free150_0
-    · exact free120_0
-    · exact free198_0
-    · exact free210_0
-    · exact free183_0
-    · exact free174_0
-    · exact free169_0
-  · unfold HelperSource.WidthGuard; decide +kernel
 
-def price : Pricing := ⟨55/100, 90/100, [347237618, 345737371, 346866748, 345292806, 345345864, 346411895, 345454338, 346601321, 167393660, 167913672, 168100202, 167868382, 115705130, 74375446, 67007639, 91113394, 105978186, 105482226, 127004852, 174035264, 235363704], [996796, 1000916, 997815, 1002137, 1001991, 999064, 1001693, 998544, 2282182, 2273519, 2270412, 2274274, 3390244, 5388979, 6007552, 4367791, 3724972, 3742223, 3073747, 2187918, 1571631],
-  ![124935761357280, 1605544152636, 211827333600, 4446368700], 194175800408613277⟩
 
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [3,3,3,3,3,3,3,3,7,7,7,7,9,15,16,12,10,10,9,6,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
 
 
-end Lower6960.Prefix6969MainCases.HighQuadraticFinal9
-end Z6969Source0809
 
--- Source: Research6969.PhysicalChecks052
-section Z6969Source0810
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
 
-def src504 : Request := ⟨⟨⟨2600,3628,783,264035⟩,527755772952576,4745819470168⟩,13,2,1,307560,13⟩
-theorem cover504 : PhysicalWindow.Cover (PhysicalWindow.Triangular src504) 2587 2490 [2493, 2504, 2535, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src505 : Request := ⟨⟨⟨3950,5512,1189,208621⟩,1848744952463360,25255771038451⟩,16,2,1,307560,13⟩
-theorem cover505 : PhysicalWindow.Cover (PhysicalWindow.Triangular src505) 2587 2490 [2492, 2500, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src506 : Request := ⟨⟨⟨4800,6698,1445,234698⟩,3317023033262080,55058665830093⟩,20,2,1,307560,13⟩
-theorem cover506 : PhysicalWindow.Cover (PhysicalWindow.Triangular src506) 2587 2490 [2491, 2497, 2513, 2558, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src507 : Request := ⟨⟨⟨3950,5512,1169,422931⟩,1824966114017280,24923274283249⟩,25,2,1,307560,13⟩
-theorem cover507 : PhysicalWindow.Cover (PhysicalWindow.Triangular src507) 2587 2490 [2491, 2497, 2514, 2562, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src508 : Request := ⟨⟨⟨1750,2442,527,91474⟩,161065121873920,975196209190⟩,0,2,1,307631,12⟩
-theorem cover508 : PhysicalWindow.Cover (PhysicalWindow.Triangular src508) 2587 2490 [2496, 2516, 2573, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src509 : Request := ⟨⟨⟨1750,2442,527,102908⟩,161065121873920,975196209190⟩,1,2,1,307631,12⟩
-theorem cover509 : PhysicalWindow.Cover (PhysicalWindow.Triangular src509) 2587 2490 [2497, 2520, 2585, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src510 : Request := ⟨⟨⟨1750,2442,527,115771⟩,161065121873920,975196209190⟩,2,2,1,307631,12⟩
-theorem cover510 : PhysicalWindow.Cover (PhysicalWindow.Triangular src510) 2587 2490 [2496, 2516, 2573, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src511 : Request := ⟨⟨⟨1750,2442,527,130242⟩,161065121873920,975196209190⟩,3,2,1,307631,12⟩
-theorem cover511 : PhysicalWindow.Cover (PhysicalWindow.Triangular src511) 2587 2490 [2494, 2509, 2551, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src512 : Request := ⟨⟨⟨1750,2442,527,146522⟩,161065121873920,975196209190⟩,4,2,1,307631,12⟩
-theorem cover512 : PhysicalWindow.Cover (PhysicalWindow.Triangular src512) 2587 2490 [2492, 2500, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src513 : Request := ⟨⟨⟨2100,2930,632,164837⟩,278060332482560,2019119590628⟩,6,2,1,307631,12⟩
-theorem cover513 : PhysicalWindow.Cover (PhysicalWindow.Triangular src513) 2587 2490 [2495, 2512, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src514 : Request := ⟨⟨⟨2600,3628,783,164837⟩,527755772952576,4745819470168⟩,8,2,1,307631,12⟩
-theorem cover514 : PhysicalWindow.Cover (PhysicalWindow.Triangular src514) 2587 2490 [2493, 2505, 2538, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src515 : Request := ⟨⟨⟨3200,4465,947,185441⟩,970564165959680,10735676910569⟩,10,2,1,307631,12⟩
-theorem cover515 : PhysicalWindow.Cover (PhysicalWindow.Triangular src515) 2587 2490 [2493, 2504, 2535, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src516 : Request := ⟨⟨⟨3200,4465,963,208621⟩,983050615259136,10877088344236⟩,13,2,1,307631,12⟩
-theorem cover516 : PhysicalWindow.Cover (PhysicalWindow.Triangular src516) 2587 2490 [2492, 2500, 2522, 2584, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src517 : Request := ⟨⟨⟨3950,5512,1189,297039⟩,1848744952463360,25255771038451⟩,20,2,1,307631,12⟩
-theorem cover517 : PhysicalWindow.Cover (PhysicalWindow.Triangular src517) 2587 2490 [2495, 2512, 2559, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src518 : Request := ⟨⟨⟨5700,7954,1716,297039⟩,5553838907981824,109473260530676⟩,25,2,1,307631,12⟩
-theorem cover518 : PhysicalWindow.Cover (PhysicalWindow.Triangular src518) 2587 2490 [2492, 2500, 2522, 2583, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src519 : Request := ⟨⟨⟨1450,2023,436,102908⟩,91566841790464,459151377566⟩,0,2,1,307696,11⟩
-theorem cover519 : PhysicalWindow.Cover (PhysicalWindow.Triangular src519) 2587 2490 [2494, 2508, 2549, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0810
 
--- Source: Research6969.PrefixNormalDataSeed11
-section Z6969Source0811
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Research6969.NormalPrefixData.Seed11
-open Lower6960
-open Prefix6969Rescue
-open TransitionPacket
-open PhysicalCatalogue TransitionBanks
-
-def plan : Prefix6969Rescue.Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,2,1,11⟩
-  bank i := ![bank236 102908, bank244 115771, bank251 130242, bank244 146522, bank245 164837, bank270 208621, bank303 185441, bank314 264035, bank331 297039, bank303 297039, bank347 334168] i
-  reserve i := ![0, 1, 3, 3, 4, 10, 10, 16, 20, 16, 25] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307696
-  seedFloor := 11
-
-theorem sources : plan.Sources 2490 2587 := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank236 102908
-    · exact rank244 115771
-    · exact rank251 130242
-    · exact rank244 146522
-    · exact rank245 164837
-    · exact rank270 208621
-    · exact rank303 185441
-    · exact rank314 264035
-    · exact rank331 297039
-    · exact rank303 297039
-    · exact rank347 334168
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover519⟩
-    · exact ⟨_, cover520⟩
-    · exact ⟨_, cover522⟩
-    · exact ⟨_, cover521⟩
-    · exact ⟨_, cover523⟩
-    · exact ⟨_, cover524⟩
-    · exact ⟨_, cover525⟩
-    · exact ⟨_, cover527⟩
-    · exact ⟨_, cover528⟩
-    · exact ⟨_, cover526⟩
-    · exact ⟨_, cover529⟩
-
-def price : NormalPrice := ⟨11, 95/100, 80/100, ![2273090674500, 220711052900, 7348298100, 668038800], 19815918910764527⟩
-theorem priced : price.Valid plan := by
-  refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
-
-open Lower6960.Prefix6969MainCases.HighQuadraticFinal9 (plan price valid sources priced) in
-def bounds : NormalBounds Lower6960.Prefix6969MainCases.HighQuadraticFinal9.plan Lower6960.Prefix6969MainCases.HighQuadraticFinal9.price
-    plan price SmallCertificates.primary11 SmallCertificates.rescue11 where
-  main_fee := by decide +kernel
-  rescue_fee := by decide +kernel
-  mainOrd := rfl
-  mainSeed := rfl
-  rescueOrd := rfl
-  rescueSeed := rfl
-  mainMass := by decide +kernel
-  rescueMass := by decide +kernel
-  mainGrade := 335
-  rescueGrade := 319
-  mainDegree := by decide +kernel
-  rescueDegree := by decide +kernel
-
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
-open Research6966
-
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 11))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 11 ≤ seedDegree G)
-    (floor : 307696 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (TransitionPacket.Pair F Crt G SmallCertificates.primary11 SmallCertificates.rescue11) :=
-  TransitionPacket.of_normal F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal9.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal9.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal9.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 11))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 11 ≤ seedDegree G)
-    (floor : 307696 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : TransitionPacket.Pair F Crt G SmallCertificates.primary11 SmallCertificates.rescue11,
-      P.mainGrade=335 ∧ P.rescueGrade=319 :=
-  TransitionPacket.of_normal_with_grades F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal9.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal9.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal9.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-end Research6969.NormalPrefixData.Seed11
-end Z6969Source0811
-
--- Source: Research6969.PrefixMainDataHighQuadraticFinal10
-section Z6969Source0812
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969MainCases.HighQuadraticFinal10
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
-
-def plan : Plan where
-  last := 18
-  reserve i := ![0, 1, 2, 3, 4, 5, 7, 10, 16, 21, 21, 30, 41, 41, 65, 76, 76, 76, 76] i
-  bank i := ![bank4 1470, bank9 1624, bank17 1760, bank23 1898, bank25 2129, bank32 2243, bank44 2409, bank54 2755, bank74 3583, bank84 5564, bank116 3644, bank168 4492, bank125 29117, bank150 6517, bank198 9780, bank183 54742, bank210 11036, bank174 148759, bank169 292467] i
-  head := src1194
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-  historyValues := [![14908, 168210, 783398, 3876553],
-    ![12303, 136754, 618235, 3055556],
-    ![53398/9, 592714/9, 618235, 3055556],
-    ![3599, 39922, 2895196/9, 14284348/9],
-    ![60148/25, 693074/25, 210771, 4532641/4],
-    ![16211/9, 183758/9, 1674843/8, 8440409/8],
-    ![18775/16, 205865/16, 396682/3, 644809],
-    ![89110/121, 957540/121, 4339504/49, 20734130/49],
-    ![89110/121, 957540/121, 928879/12, 13482829/36],
-    ![63754/121, 3201284/441, 543881/8, 13482829/36],
-    ![63754/121, 777460/121, 4504528/75, 54849488/225],
-    ![63754/121, 777460/121, 4504528/75, 25355094/121],
-    ![675632/1681, 777460/121, 4504528/75, 25355094/121],
-    ![675632/1681, 9519136/1681, 42853016/841, 25355094/121],
-    ![675632/1681, 6967784/1323, 31341428/675, 25355094/121],
-    ![954471/2738, 6967784/1323, 31341428/675, 25355094/121],
-    ![954471/2738, 6970950/1369, 125491044/2809, 10969784/53],
-    ![462882/1369, 6970950/1369, 125491044/2809, 10969784/53],
-    ![459151/1369, 6970950/1369, 125491044/2809, 10969784/53]]
-
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 4, 4, 0, 0, 5, 5, 0, 1, 7, 0, 0, 0, 7, 7, 0, 0, 0, 9, 1, 0, 0, 0, 0, 1, 13, 0, 0, 3, 21, 0, 3, 0, 0, 0, 0, 3, 24, 24, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
-
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 2 12 307631 := by
-  refine ⟨?_, rank154 7526, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1194⟩⟩
-  · intro i; fin_cases i
-    · exact free4_0
-    · exact free9_0
-    · exact free17_0
-    · exact free23_0
-    · exact free25_0
-    · exact free32_0
-    · exact free44_0
-    · exact free54_0
-    · exact free74_1
-    · exact free84_0
-    · exact free116_1
-    · exact free168_0
-    · exact free125_0
-    · exact free150_0
-    · exact free198_0
-    · exact free183_0
-    · exact free210_0
-    · exact free174_0
-    · exact free169_0
-  · unfold HelperSource.WidthGuard; decide +kernel
-
-def price : Pricing := ⟨55/100, 90/100, [346637688, 344269577, 345619771, 344389332, 346583922, 346431214, 345948067, 148276282, 148286168, 148015580, 115204231, 72174725, 70938634, 90577119, 104163548, 103997084, 126478123, 173508536, 234961833], [998444, 1004947, 1001239, 1004618, 998591, 999011, 1000338, 2600661, 2600496, 2605004, 3404274, 5564232, 5662667, 4394887, 3788090, 3793880, 3088501, 2194282, 1574942],
-  ![124722440193060, 1605978237552, 211465649700, 4505821950], 192865260408534800⟩
-
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [3,3,3,3,3,3,3,7,7,7,9,15,15,12,10,10,9,6,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
-
-
-end Lower6960.Prefix6969MainCases.HighQuadraticFinal10
-end Z6969Source0812
-
--- Source: Research6969.PrefixNormalDataSeed12
-section Z6969Source0813
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Research6969.NormalPrefixData.Seed12
-open Lower6960
-open Prefix6969Rescue
-open TransitionPacket
-open PhysicalCatalogue TransitionBanks
-
-def plan : Prefix6969Rescue.Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,2,1,12⟩
-  bank i := ![bank245 91474, bank245 102908, bank245 115771, bank245 130242, bank245 146522, bank252 164837, bank270 164837, bank302 185441, bank303 208621, bank315 297039, bank347 297039] i
-  reserve i := ![0, 1, 2, 3, 4, 6, 8, 10, 13, 20, 25] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307631
-  seedFloor := 12
-
-theorem sources : plan.Sources 2490 2587 := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank245 91474
-    · exact rank245 102908
-    · exact rank245 115771
-    · exact rank245 130242
-    · exact rank245 146522
-    · exact rank252 164837
-    · exact rank270 164837
-    · exact rank302 185441
-    · exact rank303 208621
-    · exact rank315 297039
-    · exact rank347 297039
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover508⟩
-    · exact ⟨_, cover509⟩
-    · exact ⟨_, cover510⟩
-    · exact ⟨_, cover511⟩
-    · exact ⟨_, cover512⟩
-    · exact ⟨_, cover513⟩
-    · exact ⟨_, cover514⟩
-    · exact ⟨_, cover515⟩
-    · exact ⟨_, cover516⟩
-    · exact ⟨_, cover517⟩
-    · exact ⟨_, cover518⟩
-
-def price : NormalPrice := ⟨12, 95/100, 80/100, ![2479734653940, 221989487828, 8016323172, 668038800], 17782596283218989⟩
-theorem priced : price.Valid plan := by
-  refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
-
-open Lower6960.Prefix6969MainCases.HighQuadraticFinal10 (plan price valid sources priced) in
-def bounds : NormalBounds Lower6960.Prefix6969MainCases.HighQuadraticFinal10.plan Lower6960.Prefix6969MainCases.HighQuadraticFinal10.price
-    plan price SmallCertificates.primary12 SmallCertificates.rescue12 where
-  main_fee := by decide +kernel
-  rescue_fee := by decide +kernel
-  mainOrd := rfl
-  mainSeed := rfl
-  rescueOrd := rfl
-  rescueSeed := rfl
-  mainMass := by decide +kernel
-  rescueMass := by decide +kernel
-  mainGrade := 335
-  rescueGrade := 319
-  mainDegree := by decide +kernel
-  rescueDegree := by decide +kernel
-
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
-open Research6966
-
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 12))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 12 ≤ seedDegree G)
-    (floor : 307631 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (TransitionPacket.Pair F Crt G SmallCertificates.primary12 SmallCertificates.rescue12) :=
-  TransitionPacket.of_normal F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal10.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal10.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal10.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 12))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 12 ≤ seedDegree G)
-    (floor : 307631 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : TransitionPacket.Pair F Crt G SmallCertificates.primary12 SmallCertificates.rescue12,
-      P.mainGrade=335 ∧ P.rescueGrade=319 :=
-  TransitionPacket.of_normal_with_grades F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal10.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal10.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal10.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-end Research6969.NormalPrefixData.Seed12
-end Z6969Source0813
-
--- Source: Research6969.PrefixMainDataHighQuadraticFinal11
-section Z6969Source0814
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969MainCases.HighQuadraticFinal11
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
-
-def plan : Plan where
-  last := 20
-  reserve i := ![0, 1, 2, 3, 5, 8, 10, 8, 10, 21, 14, 21, 21, 25, 41, 41, 65, 76, 76, 76, 76] i
-  bank i := ![bank4 1470, bank9 1624, bank17 1760, bank24 1838, bank32 2243, bank41 2989, bank42 4552, bank48 2482, bank61 2536, bank84 5564, bank85 2903, bank74 6544, bank113 3716, bank140 3997, bank150 6517, bank120 36262, bank198 9780, bank210 11036, bank183 54742, bank174 148759, bank169 292467] i
-  head := src1193
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-  historyValues := [![14548, 168947, 785812, 4106744],
-    ![12303, 135854, 614185, 3014956],
-    ![53398/9, 588814/9, 614185, 3014956],
-    ![29433/8, 315889/8, 2859580/9, 13648988/9],
-    ![16211/9, 20287, 1664093/8, 8328259/8],
-    ![24292/27, 901708/81, 2048587/18, 11098157/18],
-    ![73478/121, 106804/11, 5303810/49, 11098157/18],
-    ![73478/121, 106804/11, 108095, 4607833/9],
-    ![73478/121, 958366/121, 4296982/49, 18832336/49],
-    ![63754/121, 3183884/441, 543881/8, 18832336/49],
-    ![63754/121, 3183884/441, 543881/8, 43115356/121],
-    ![61324/121, 3183884/441, 543881/8, 43115356/121],
-    ![61324/121, 767012/121, 13252616/225, 55190032/225],
-    ![61324/121, 767012/121, 13252616/225, 55190032/225],
-    ![61324/121, 9451536/1681, 42551016/841, 193580968/841],
-    ![667406/1681, 9451536/1681, 42551016/841, 193580968/841],
-    ![667406/1681, 6919384/1323, 31125628/675, 9683504/45],
-    ![667406/1681, 6921950/1369, 124616044/2809, 573673352/2809],
-    ![954471/2738, 6921950/1369, 124616044/2809, 573673352/2809],
-    ![462882/1369, 6921950/1369, 124616044/2809, 573673352/2809],
-    ![459151/1369, 6921950/1369, 124616044/2809, 573673352/2809]]
-
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 0, 0, 0, 3, 3, 0, 0, 4, 4, 0, 1, 7, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 7, 7, 0, 0, 0, 0, 0, 1, 13, 13, 1, 0, 0, 0, 0, 3, 21, 21, 0, 3, 24, 24, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
-
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 2 13 307560 := by
-  refine ⟨?_, rank154 7426, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1193⟩⟩
-  · intro i; fin_cases i
-    · exact free4_0
-    · exact free9_0
-    · exact free17_0
-    · exact free24_0
-    · exact free32_0
-    · exact free41_0
-    · exact free42_2
-    · exact free48_0
-    · exact free61_0
-    · exact free84_0
-    · exact free85_0
-    · exact free74_2
-    · exact free113_0
-    · exact free140_0
-    · exact free150_0
-    · exact free120_0
-    · exact free198_0
-    · exact free210_0
-    · exact free183_0
-    · exact free174_0
-    · exact free169_0
-  · unfold HelperSource.WidthGuard; decide +kernel
-
-def price : Pricing := ⟨55/100, 90/100, [343327582, 341189021, 341626312, 343212877, 341490189, 341440659, 342758902, 341873686, 166176893, 166760033, 166774755, 166775386, 82086581, 85399035, 66322186, 89606398, 103422350, 103280909, 125956610, 172987022, 234563942], [1007533, 1013406, 1012205, 1007848, 1012579, 1012715, 1009095, 1011526, 2302453, 2292738, 2292493, 2292482, 4867669, 4670588, 6069792, 4443934, 3817733, 3823714, 3103108, 2200583, 1578220],
-  ![124511231692440, 1606407875728, 211107547800, 4541255390], 191629153276772064⟩
-
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [3,3,3,3,3,3,3,3,7,7,7,7,13,13,16,12,11,11,9,6,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
-
-
-end Lower6960.Prefix6969MainCases.HighQuadraticFinal11
-end Z6969Source0814
-
--- Source: Research6969.PhysicalChecks051
-section Z6969Source0815
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src488 : Request := ⟨⟨⟨2100,2931,632,81311⟩,278060332482560,2021337557218⟩,1,2,1,307484,14⟩
-theorem cover488 : PhysicalWindow.Cover (PhysicalWindow.Triangular src488) 2587 2490 [2491, 2497, 2514, 2562, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src489 : Request := ⟨⟨⟨2100,2930,632,91474⟩,278060332482560,2019119590628⟩,2,2,1,307484,14⟩
-theorem cover489 : PhysicalWindow.Cover (PhysicalWindow.Triangular src489) 2587 2490 [2496, 2515, 2569, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src490 : Request := ⟨⟨⟨1750,2442,518,115771⟩,158964379549696,962176592398⟩,3,2,1,307484,14⟩
-theorem cover490 : PhysicalWindow.Cover (PhysicalWindow.Triangular src490) 2587 2490 [2493, 2504, 2536, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src491 : Request := ⟨⟨⟨2100,2930,622,102908⟩,274699477319680,1994139134137⟩,3,2,1,307484,14⟩
-theorem cover491 : PhysicalWindow.Cover (PhysicalWindow.Triangular src491) 2587 2490 [2492, 2501, 2527, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src492 : Request := ⟨⟨⟨2600,3628,770,130242⟩,521059839508480,4684185417862⟩,6,2,1,307484,14⟩
-theorem cover492 : PhysicalWindow.Cover (PhysicalWindow.Triangular src492) 2587 2490 [2495, 2513, 2564, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src493 : Request := ⟨⟨⟨2600,3628,783,164837⟩,527755772952576,4745819470168⟩,10,2,1,307484,14⟩
-theorem cover493 : PhysicalWindow.Cover (PhysicalWindow.Triangular src493) 2587 2490 [2492, 2501, 2526, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src494 : Request := ⟨⟨⟨3200,4465,963,146522⟩,983050615259136,10877088344236⟩,10,2,1,307484,14⟩
-theorem cover494 : PhysicalWindow.Cover (PhysicalWindow.Triangular src494) 2587 2490 [2492, 2501, 2526, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src495 : Request := ⟨⟨⟨3950,5512,1189,164837⟩,1848744952463360,25255771038451⟩,13,2,1,307484,14⟩
-theorem cover495 : PhysicalWindow.Cover (PhysicalWindow.Triangular src495) 2587 2490 [2491, 2497, 2514, 2561, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src496 : Request := ⟨⟨⟨5700,7954,1716,264035⟩,5553838907981824,109473260530676⟩,25,2,1,307484,14⟩
-theorem cover496 : PhysicalWindow.Cover (PhysicalWindow.Triangular src496) 2587 2490 [2496, 2516, 2571, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src497 : Request := ⟨⟨⟨5700,7954,1716,334168⟩,5553838907981824,109473260530676⟩,32,2,1,307484,14⟩
-theorem cover497 : PhysicalWindow.Cover (PhysicalWindow.Triangular src497) 2587 2490 [2494, 2508, 2547, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src498 : Request := ⟨⟨⟨1750,2442,527,81311⟩,161065121873920,975196209190⟩,0,2,1,307560,13⟩
-theorem cover498 : PhysicalWindow.Cover (PhysicalWindow.Triangular src498) 2587 2490 [2493, 2504, 2535, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src499 : Request := ⟨⟨⟨1750,2442,527,91474⟩,161065121873920,975196209190⟩,1,2,1,307560,13⟩
-theorem cover499 : PhysicalWindow.Cover (PhysicalWindow.Triangular src499) 2587 2490 [2494, 2508, 2548, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src500 : Request := ⟨⟨⟨1750,2442,527,102908⟩,161065121873920,975196209190⟩,2,2,1,307560,13⟩
-theorem cover500 : PhysicalWindow.Cover (PhysicalWindow.Triangular src500) 2587 2490 [2493, 2505, 2539, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src501 : Request := ⟨⟨⟨2100,2930,632,115771⟩,278060332482560,2019119590628⟩,4,2,1,307560,13⟩
-theorem cover501 : PhysicalWindow.Cover (PhysicalWindow.Triangular src501) 2587 2490 [2492, 2501, 2526, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src502 : Request := ⟨⟨⟨2100,2930,632,146522⟩,278060332482560,2019119590628⟩,6,2,1,307560,13⟩
-theorem cover502 : PhysicalWindow.Cover (PhysicalWindow.Triangular src502) 2587 2490 [2493, 2504, 2536, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src503 : Request := ⟨⟨⟨3200,4465,963,164837⟩,983050615259136,10877088344236⟩,10,2,1,307560,13⟩
-theorem cover503 : PhysicalWindow.Cover (PhysicalWindow.Triangular src503) 2587 2490 [2495, 2512, 2559, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0815
-
--- Source: Research6969.PrefixNormalDataSeed13
-section Z6969Source0816
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Research6969.NormalPrefixData.Seed13
-open Lower6960
-open Prefix6969Rescue
-open TransitionPacket
-open PhysicalCatalogue TransitionBanks
-
-def plan : Prefix6969Rescue.Plan where
-  count := 10
-  positive := by decide
-  primeShape := ⟨0,2,1,13⟩
-  bank i := ![bank245 81311, bank245 91474, bank245 102908, bank252 115771, bank252 146522, bank303 164837, bank315 208621, bank270 264035, bank332 234698, bank314 422931] i
-  reserve i := ![0, 1, 2, 4, 6, 10, 16, 13, 20, 25] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307560
-  seedFloor := 13
-
-theorem sources : plan.Sources 2490 2587 := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank245 81311
-    · exact rank245 91474
-    · exact rank245 102908
-    · exact rank252 115771
-    · exact rank252 146522
-    · exact rank303 164837
-    · exact rank315 208621
-    · exact rank270 264035
-    · exact rank332 234698
-    · exact rank314 422931
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover498⟩
-    · exact ⟨_, cover499⟩
-    · exact ⟨_, cover500⟩
-    · exact ⟨_, cover501⟩
-    · exact ⟨_, cover502⟩
-    · exact ⟨_, cover503⟩
-    · exact ⟨_, cover505⟩
-    · exact ⟨_, cover504⟩
-    · exact ⟨_, cover506⟩
-    · exact ⟨_, cover507⟩
-
-def price : NormalPrice := ⟨13, 90/100, 80/100, ![2686379164200, 223267926040, 7312870450, 562538500], 15526724547481043⟩
-theorem priced : price.Valid plan := by
-  refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
-
-open Lower6960.Prefix6969MainCases.HighQuadraticFinal11 (plan price valid sources priced) in
-def bounds : NormalBounds Lower6960.Prefix6969MainCases.HighQuadraticFinal11.plan Lower6960.Prefix6969MainCases.HighQuadraticFinal11.price
-    plan price SmallCertificates.primary13 SmallCertificates.rescue13 where
-  main_fee := by decide +kernel
-  rescue_fee := by decide +kernel
-  mainOrd := rfl
-  mainSeed := rfl
-  rescueOrd := rfl
-  rescueSeed := rfl
-  mainMass := by decide +kernel
-  rescueMass := by decide +kernel
-  mainGrade := 335
-  rescueGrade := 256
-  mainDegree := by decide +kernel
-  rescueDegree := by decide +kernel
-
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
-open Research6966
-
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 13))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 13 ≤ seedDegree G)
-    (floor : 307560 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (TransitionPacket.Pair F Crt G SmallCertificates.primary13 SmallCertificates.rescue13) :=
-  TransitionPacket.of_normal F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal11.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal11.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal11.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 13))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 13 ≤ seedDegree G)
-    (floor : 307560 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : TransitionPacket.Pair F Crt G SmallCertificates.primary13 SmallCertificates.rescue13,
-      P.mainGrade=335 ∧ P.rescueGrade=256 :=
-  TransitionPacket.of_normal_with_grades F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal11.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal11.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal11.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-end Research6969.NormalPrefixData.Seed13
-end Z6969Source0816
-
--- Source: Research6969.PrefixMainDataHighQuadraticFinal12
-section Z6969Source0817
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969MainCases.HighQuadraticFinal12
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
-
-def plan : Plan where
-  last := 19
-  reserve i := ![0, 1, 2, 3, 5, 7, 10, 14, 13, 21, 18, 21, 30, 41, 41, 65, 76, 76, 76, 76] i
-  bank i := ![bank4 1470, bank9 1624, bank17 1760, bank24 1838, bank32 2243, bank44 2409, bank53 2871, bank62 3617, bank72 2841, bank84 5564, bank104 3359, bank137 3540, bank168 4492, bank125 29117, bank150 6517, bank198 9780, bank181 61748, bank212 10770, bank174 148759, bank169 292467] i
-  head := src1192
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  historyValues := [![14876, 167196, 777376, 3825815],
-    ![12303, 134954, 610135, 2974356],
-    ![53398/9, 584914/9, 610135, 2974356],
-    ![29433/8, 313739/8, 2840180/9, 1496132],
-    ![16211/9, 181408/9, 1653343/8, 8216109/8],
-    ![18775/16, 203115/16, 396682/3, 644809],
-    ![86808/121, 86994/11, 4296996/49, 21032946/49],
-    ![86808/121, 86994/11, 4296996/49, 21032946/49],
-    ![86808/121, 86994/11, 4296996/49, 10406583/25],
-    ![63754/121, 3166484/441, 543881/8, 20380932/49],
-    ![63754/121, 3166484/441, 543881/8, 49216068/169],
-    ![63754/121, 783924/121, 252225/4, 1152624/5],
-    ![63754/121, 783924/121, 252225/4, 2243754/11],
-    ![675632/1681, 783924/121, 252225/4, 2243754/11],
-    ![675632/1681, 9383936/1681, 42249016/841, 2243754/11],
-    ![675632/1681, 2290328/441, 10303276/225, 2243754/11],
-    ![474397/1369, 2290328/441, 10303276/225, 2243754/11],
-    ![474397/1369, 13767117/2738, 123585630/2809, 552307140/2809],
-    ![462882/1369, 13767117/2738, 123585630/2809, 552307140/2809],
-    ![459151/1369, 13767117/2738, 123585630/2809, 552307140/2809]]
-
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 4, 0, 1, 7, 8, 0, 0, 0, 6, 0, 0, 7, 7, 0, 0, 0, 9, 1, 0, 0, 0, 0, 1, 13, 0, 0, 3, 21, 0, 3, 0, 0, 0, 0, 3, 24, 24, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
-
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 2 14 307484 := by
-  refine ⟨?_, rank154 7326, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1192⟩⟩
-  · intro i; fin_cases i
-    · exact free4_0
-    · exact free9_0
-    · exact free17_0
-    · exact free24_0
-    · exact free32_0
-    · exact free44_0
-    · exact free53_0
-    · exact free62_0
-    · exact free72_0
-    · exact free84_0
-    · exact free104_0
-    · exact free137_0
-    · exact free168_0
-    · exact free125_0
-    · exact free150_0
-    · exact free198_0
-    · exact free181_0
-    · exact free212_0
-    · exact free174_0
-    · exact free169_0
-  · unfold HelperSource.WidthGuard; decide +kernel
-
-def price : Pricing := ⟨55/100, 90/100, [341787488, 341116563, 341144819, 341682580, 340027131, 339521361, 147288481, 147223286, 147650649, 147775109, 147178201, 113894694, 73919046, 70300188, 89071748, 101196160, 101453735, 125093474, 172432324, 234141703], [1011763, 1013605, 1013527, 1012051, 1016597, 1017985, 2617117, 2618203, 2611083, 2609010, 2618954, 3449614, 5425324, 5713509, 4470948, 3911875, 3900983, 3127284, 2207285, 1581698],
-  ![124287098786460, 1606864249892, 210727532700, 4645959920], 189594582923435309⟩
-
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [3,3,3,3,3,3,7,7,7,7,7,10,15,15,12,11,11,9,6,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
-
-
-end Lower6960.Prefix6969MainCases.HighQuadraticFinal12
-end Z6969Source0817
-
--- Source: Research6969.PhysicalChecks050
-section Z6969Source0818
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src472 : Request := ⟨⟨⟨3200,4465,947,130242⟩,970564165959680,10735676910569⟩,10,2,1,307312,16⟩
-theorem cover472 : PhysicalWindow.Cover (PhysicalWindow.Triangular src472) 2587 2490 [2492, 2500, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src473 : Request := ⟨⟨⟨3200,4465,963,146522⟩,983050615259136,10877088344236⟩,13,2,1,307312,16⟩
-theorem cover473 : PhysicalWindow.Cover (PhysicalWindow.Triangular src473) 2587 2490 [2493, 2504, 2535, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src474 : Request := ⟨⟨⟨4800,6698,1445,185441⟩,3317023033262080,55058665830093⟩,20,2,1,307312,16⟩
-theorem cover474 : PhysicalWindow.Cover (PhysicalWindow.Triangular src474) 2587 2490 [2495, 2512, 2559, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src475 : Request := ⟨⟨⟨5700,7954,1716,264035⟩,5553838907981824,109473260530676⟩,32,2,1,307312,16⟩
-theorem cover475 : PhysicalWindow.Cover (PhysicalWindow.Triangular src475) 2587 2490 [2492, 2500, 2522, 2583, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src476 : Request := ⟨⟨⟨1450,2023,436,72277⟩,91566841790464,459151377566⟩,0,2,1,307402,15⟩
-theorem cover476 : PhysicalWindow.Cover (PhysicalWindow.Triangular src476) 2587 2490 [2493, 2505, 2539, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src477 : Request := ⟨⟨⟨1750,2442,518,81311⟩,158964379549696,962176592398⟩,1,2,1,307402,15⟩
-theorem cover477 : PhysicalWindow.Cover (PhysicalWindow.Triangular src477) 2587 2490 [2493, 2504, 2536, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src478 : Request := ⟨⟨⟨1750,2442,527,102908⟩,161065121873920,975196209190⟩,3,2,1,307402,15⟩
-theorem cover478 : PhysicalWindow.Cover (PhysicalWindow.Triangular src478) 2587 2490 [2496, 2517, 2577, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src479 : Request := ⟨⟨⟨2100,2930,632,91474⟩,278060332482560,2019119590628⟩,3,2,1,307402,15⟩
-theorem cover479 : PhysicalWindow.Cover (PhysicalWindow.Triangular src479) 2587 2490 [2496, 2516, 2573, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src480 : Request := ⟨⟨⟨1750,2442,527,115771⟩,161065121873920,975196209190⟩,4,2,1,307402,15⟩
-theorem cover480 : PhysicalWindow.Cover (PhysicalWindow.Triangular src480) 2587 2490 [2494, 2508, 2548, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src481 : Request := ⟨⟨⟨2100,2930,622,102908⟩,274699477319680,1994139134137⟩,4,2,1,307402,15⟩
-theorem cover481 : PhysicalWindow.Cover (PhysicalWindow.Triangular src481) 2587 2490 [2492, 2500, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src482 : Request := ⟨⟨⟨2600,3628,783,130242⟩,527755772952576,4745819470168⟩,8,2,1,307402,15⟩
-theorem cover482 : PhysicalWindow.Cover (PhysicalWindow.Triangular src482) 2587 2490 [2496, 2515, 2569, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src483 : Request := ⟨⟨⟨3200,4465,947,146522⟩,970564165959680,10735676910569⟩,10,2,1,307402,15⟩
-theorem cover483 : PhysicalWindow.Cover (PhysicalWindow.Triangular src483) 2587 2490 [2494, 2508, 2548, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src484 : Request := ⟨⟨⟨3200,4465,963,164837⟩,983050615259136,10877088344236⟩,13,2,1,307402,15⟩
-theorem cover484 : PhysicalWindow.Cover (PhysicalWindow.Triangular src484) 2587 2490 [2494, 2508, 2547, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src485 : Request := ⟨⟨⟨4800,6698,1445,208621⟩,3317023033262080,55058665830093⟩,20,2,1,307402,15⟩
-theorem cover485 : PhysicalWindow.Cover (PhysicalWindow.Triangular src485) 2587 2490 [2497, 2519, 2580, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src486 : Request := ⟨⟨⟨5700,7954,1716,297039⟩,5553838907981824,109473260530676⟩,32,2,1,307402,15⟩
-theorem cover486 : PhysicalWindow.Cover (PhysicalWindow.Triangular src486) 2587 2490 [2493, 2504, 2534, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src487 : Request := ⟨⟨⟨1450,2023,436,81311⟩,91566841790464,459151377566⟩,0,2,1,307484,14⟩
-theorem cover487 : PhysicalWindow.Cover (PhysicalWindow.Triangular src487) 2587 2490 [2495, 2512, 2561, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0818
-
--- Source: Research6969.PrefixNormalDataSeed14
-section Z6969Source0819
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Research6969.NormalPrefixData.Seed14
-open Lower6960
-open Prefix6969Rescue
-open TransitionPacket
-open PhysicalCatalogue TransitionBanks
-
-def plan : Prefix6969Rescue.Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,2,1,14⟩
-  bank i := ![bank236 81311, bank255 81311, bank252 91474, bank251 102908, bank244 115771, bank269 130242, bank303 146522, bank270 164837, bank315 164837, bank347 264035, bank347 334168] i
-  reserve i := ![0, 1, 2, 3, 3, 6, 10, 10, 13, 25, 32] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307484
-  seedFloor := 14
-
-theorem sources : plan.Sources 2490 2587 := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank236 81311
-    · exact rank255 81311
-    · exact rank252 91474
-    · exact rank251 102908
-    · exact rank244 115771
-    · exact rank269 130242
-    · exact rank303 146522
-    · exact rank270 164837
-    · exact rank315 164837
-    · exact rank347 264035
-    · exact rank347 334168
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover487⟩
-    · exact ⟨_, cover488⟩
-    · exact ⟨_, cover489⟩
-    · exact ⟨_, cover491⟩
-    · exact ⟨_, cover490⟩
-    · exact ⟨_, cover492⟩
-    · exact ⟨_, cover494⟩
-    · exact ⟨_, cover493⟩
-    · exact ⟨_, cover495⟩
-    · exact ⟨_, cover496⟩
-    · exact ⟨_, cover497⟩
-
-def price : NormalPrice := ⟨14, 90/100, 80/100, ![2893023674460, 224546364252, 9352376748, 668038800], 15101750791743483⟩
-theorem priced : price.Valid plan := by
-  refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
-
-open Lower6960.Prefix6969MainCases.HighQuadraticFinal12 (plan price valid sources priced) in
-def bounds : NormalBounds Lower6960.Prefix6969MainCases.HighQuadraticFinal12.plan Lower6960.Prefix6969MainCases.HighQuadraticFinal12.price
-    plan price SmallCertificates.primary14 SmallCertificates.rescue14 where
-  main_fee := by decide +kernel
-  rescue_fee := by decide +kernel
-  mainOrd := rfl
-  mainSeed := rfl
-  rescueOrd := rfl
-  rescueSeed := rfl
-  mainMass := by decide +kernel
-  rescueMass := by decide +kernel
-  mainGrade := 335
-  rescueGrade := 293
-  mainDegree := by decide +kernel
-  rescueDegree := by decide +kernel
-
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
-open Research6966
-
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 14))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 14 ≤ seedDegree G)
-    (floor : 307484 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (TransitionPacket.Pair F Crt G SmallCertificates.primary14 SmallCertificates.rescue14) :=
-  TransitionPacket.of_normal F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal12.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal12.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal12.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 14))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 14 ≤ seedDegree G)
-    (floor : 307484 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : TransitionPacket.Pair F Crt G SmallCertificates.primary14 SmallCertificates.rescue14,
-      P.mainGrade=335 ∧ P.rescueGrade=293 :=
-  TransitionPacket.of_normal_with_grades F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal12.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal12.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal12.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-end Research6969.NormalPrefixData.Seed14
-end Z6969Source0819
-
--- Source: Research6969.PrefixMainDataHighQuadraticFinal13
-section Z6969Source0820
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969MainCases.HighQuadraticFinal13
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
-
-def plan : Plan where
-  last := 20
-  reserve i := ![0, 1, 2, 3, 5, 8, 10, 8, 10, 21, 14, 21, 21, 25, 41, 41, 65, 76, 76, 76, 76] i
-  bank i := ![bank4 1470, bank9 1624, bank17 1760, bank24 1838, bank32 2243, bank41 2989, bank42 4552, bank48 2482, bank61 2536, bank84 5564, bank85 2903, bank74 6544, bank113 3716, bank140 3997, bank150 6517, bank121 32187, bank198 9780, bank212 10770, bank183 54742, bank174 148759, bank169 292467] i
-  head := src1191
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-  historyValues := [![14548, 168353, 782644, 4076450],
-    ![12303, 134072, 606166, 2934568],
-    ![53398/9, 581092/9, 606166, 2934568],
-    ![29433/8, 38954, 2821168/9, 13285064/9],
-    ![16211/9, 40057/2, 205351, 4053101/4],
-    ![24292/27, 891214/81, 1012364/9, 5401123/9],
-    ![73478/121, 105832/11, 5256092/49, 5401123/9],
-    ![73478/121, 105832/11, 106632, 4484974/9],
-    ![73478/121, 944308/121, 4234612/49, 18330208/49],
-    ![63754/121, 3149432/441, 543881/8, 18330208/49],
-    ![63754/121, 3149432/441, 543881/8, 41965768/121],
-    ![61324/121, 3149432/441, 543881/8, 41965768/121],
-    ![61324/121, 755726/121, 235037/4, 53718496/225],
-    ![61324/121, 755726/121, 235037/4, 53718496/225],
-    ![61324/121, 9317688/1681, 100415/2, 188419504/841],
-    ![671521/1681, 9317688/1681, 100415/2, 188419504/841],
-    ![671521/1681, 6823552/1323, 30698344/675, 9425312/45],
-    ![671521/1681, 6834338/1369, 219708/5, 544918920/2809],
-    ![954471/2738, 6834338/1369, 219708/5, 544918920/2809],
-    ![462882/1369, 6834338/1369, 219708/5, 544918920/2809],
-    ![459151/1369, 6834338/1369, 219708/5, 544918920/2809]]
-
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 0, 0, 0, 3, 3, 0, 0, 4, 4, 0, 1, 7, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 7, 7, 0, 0, 0, 0, 0, 1, 13, 13, 1, 0, 0, 0, 0, 3, 21, 21, 0, 3, 24, 24, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
-
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 2 15 307402 := by
-  refine ⟨?_, rank154 7228, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1191⟩⟩
-  · intro i; fin_cases i
-    · exact free4_0
-    · exact free9_0
-    · exact free17_0
-    · exact free24_0
-    · exact free32_0
-    · exact free41_0
-    · exact free42_2
-    · exact free48_0
-    · exact free61_0
-    · exact free84_0
-    · exact free85_0
-    · exact free74_2
-    · exact free113_0
-    · exact free140_0
-    · exact free150_0
-    · exact free121_0
-    · exact free198_0
-    · exact free212_0
-    · exact free183_0
-    · exact free174_0
-    · exact free169_0
-  · unfold HelperSource.WidthGuard; decide +kernel
-
-def price : Pricing := ⟨55/100, 90/100, [339550930, 339238879, 338727720, 339254986, 337514555, 338518759, 338852278, 339179408, 168294376, 168699440, 168586567, 168329140, 81353571, 84522780, 72515807, 90245608, 104272541, 104306061, 125185301, 172215713, 233974394], [1017904, 1018761, 1020165, 1018717, 1023496, 1020739, 1019823, 1018924, 2267177, 2260429, 2262310, 2266598, 4911281, 4722723, 5537070, 4411637, 3784299, 3783133, 3124712, 2209903, 1583076],
-  ![124198287823080, 1607044684636, 210576954600, 4494443170], 189230633966027911⟩
-
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [3,3,3,3,3,3,3,3,7,7,7,7,13,13,15,12,10,10,9,6,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
-
-
-end Lower6960.Prefix6969MainCases.HighQuadraticFinal13
-end Z6969Source0820
 
 end Merged_Z6969Pack0633
 
@@ -1660,563 +558,17 @@ section Merged_Z6969Pack0628
 
 set_option Elab.async false
 
--- Source: Research6969.PackedRanks387To387
-section Z6969Source0749
-set_option autoImplicit true
-namespace Research6969.PackedRanks.PackedRanks387To387
-open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_blocks)
-set_option maxRecDepth 12000
-set_option maxHeartbeats 0
-
-theorem moment13955_3070 : P1_7_1.groupedPoleMoment 13955 3070 ≤ 1052683166434338 :=
-  _root_.PoleAffine6970.certified 13955 3070 1052683166434338 (by decide) (by decide +kernel)
-
-end Research6969.PackedRanks.PackedRanks387To387
-
-namespace Research6969.PackedRanks.PackedRanks387To387
-open Research6969.TransitionBanks
-theorem rank387 (u:ℕ) : P3_7_1.BankOK (bank387 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank387 u).shape (by change 2*3070≤10000;decide) (by change 10000+3070≤13955+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (10000-2*3070) 3070=6*30428373265940480:=by decide
-  change 6*P1_7_1.nodeRows (bank387 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank387 u).shape=262144*P1_7_1_2.sixPerNode (10000-2*3070) 3070 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank387 u).shape=30428373265940480; omega, moment13955_3070,by change 13955<K1.p;decide⟩
-end Research6969.PackedRanks.PackedRanks387To387
-end Z6969Source0749
-
--- Source: Research6969.TransitionBankChecks21
-section Z6969Source0750
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 16000
-set_option maxHeartbeats 0
-namespace Research6969.TransitionBanks
-open P1_7_1_3 (momentEstimate)
-open P1_7_1_3_2 (moment_from_blocks)
-
-theorem rank378 (u : ℕ) : P3_7_1.BankOK (bank378 u) :=
-  PackedRanks.PackedRanks378To380.rank378 u
-theorem rank379 (u : ℕ) : P3_7_1.BankOK (bank379 u) :=
-  PackedRanks.PackedRanks378To380.rank379 u
-theorem rank380 (u : ℕ) : P3_7_1.BankOK (bank380 u) :=
-  PackedRanks.PackedRanks378To380.rank380 u
-theorem rank381 (u : ℕ) : P3_7_1.BankOK (bank381 u) :=
-  PackedRanks.PackedRanks381To383.rank381 u
-theorem rank382 (u : ℕ) : P3_7_1.BankOK (bank382 u) :=
-  PackedRanks.PackedRanks381To383.rank382 u
-theorem rank383 (u : ℕ) : P3_7_1.BankOK (bank383 u) :=
-  PackedRanks.PackedRanks381To383.rank383 u
-theorem rank384 (u : ℕ) : P3_7_1.BankOK (bank384 u) :=
-  PackedRanks.PackedRanks384To386.rank384 u
-theorem rank385 (u : ℕ) : P3_7_1.BankOK (bank385 u) :=
-  PackedRanks.PackedRanks384To386.rank385 u
-theorem rank386 (u : ℕ) : P3_7_1.BankOK (bank386 u) :=
-  PackedRanks.PackedRanks384To386.rank386 u
-theorem rank387 (u : ℕ) : P3_7_1.BankOK (bank387 u) :=
-  PackedRanks.PackedRanks387To387.rank387 u
-end Research6969.TransitionBanks
-end Z6969Source0750
-
--- Source: Research6969.PhysicalChecks047
-section Z6969Source0751
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src416 : Request := ⟨⟨⟨1750,2442,537,45124⟩,163381988556800,989573241440⟩,2,2,1,306885,20⟩
-theorem cover416 : PhysicalWindow.Cover (PhysicalWindow.Triangular src416) 2587 2490 [2492, 2501, 2526, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src417 : Request := ⟨⟨⟨1750,2442,527,50764⟩,161065121873920,975196209190⟩,3,2,1,306885,20⟩
-theorem cover417 : PhysicalWindow.Cover (PhysicalWindow.Triangular src417) 2587 2490 [2492, 2500, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src418 : Request := ⟨⟨⟨2100,2930,632,64247⟩,278060332482560,2019119590628⟩,6,2,1,306885,20⟩
-theorem cover418 : PhysicalWindow.Cover (PhysicalWindow.Triangular src418) 2587 2490 [2493, 2505, 2539, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src419 : Request := ⟨⟨⟨2600,3628,783,81311⟩,527755772952576,4745819470168⟩,10,2,1,306885,20⟩
-theorem cover419 : PhysicalWindow.Cover (PhysicalWindow.Triangular src419) 2587 2490 [2494, 2508, 2548, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src420 : Request := ⟨⟨⟨3950,5512,1189,115771⟩,1848744952463360,25255771038451⟩,20,2,1,306885,20⟩
-theorem cover420 : PhysicalWindow.Cover (PhysicalWindow.Triangular src420) 2587 2490 [2492, 2500, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src421 : Request := ⟨⟨⟨4800,6698,1445,475797⟩,3317023033262080,55058665830093⟩,40,2,1,306885,20⟩
-theorem cover421 : PhysicalWindow.Cover (PhysicalWindow.Triangular src421) 2587 2490 [2493, 2504, 2534, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src422 : Request := ⟨⟨⟨6900,9629,2077,185441⟩,9849424459857920,235044796335102⟩,40,2,1,306885,20⟩
-theorem cover422 : PhysicalWindow.Cover (PhysicalWindow.Triangular src422) 2587 2490 [2492, 2500, 2522, 2583, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src423 : Request := ⟨⟨⟨6900,9628,2077,1085143⟩,9849424459857920,234966243278304⟩,65,2,1,306885,20⟩
-theorem cover423 : PhysicalWindow.Cover (PhysicalWindow.Triangular src423) 2587 2490 [2492, 2500, 2522, 2583, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src424 : Request := ⟨⟨⟨10000,13955,3010,297039⟩,29974681586237440,1036603432174989⟩,65,2,1,306885,20⟩
-theorem cover424 : PhysicalWindow.Cover (PhysicalWindow.Triangular src424) 2587 2490 [2496, 2515, 2567, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src433 : Request := ⟨⟨⟨1450,2023,436,45124⟩,91566841790464,459151377566⟩,0,2,1,307001,19⟩
-theorem cover433 : PhysicalWindow.Cover (PhysicalWindow.Triangular src433) 2587 2490 [2493, 2505, 2540, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src434 : Request := ⟨⟨⟨1750,2442,527,50764⟩,161065121873920,975196209190⟩,1,2,1,307001,19⟩
-theorem cover434 : PhysicalWindow.Cover (PhysicalWindow.Triangular src434) 2587 2490 [2499, 2528, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src435 : Request := ⟨⟨⟨2100,2930,632,57109⟩,278060332482560,2019119590628⟩,3,2,1,307001,19⟩
-theorem cover435 : PhysicalWindow.Cover (PhysicalWindow.Triangular src435) 2587 2490 [2495, 2512, 2561, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src436 : Request := ⟨⟨⟨2100,2930,632,64247⟩,278060332482560,2019119590628⟩,4,2,1,307001,19⟩
-theorem cover436 : PhysicalWindow.Cover (PhysicalWindow.Triangular src436) 2587 2490 [2498, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src437 : Request := ⟨⟨⟨2600,3628,783,81311⟩,527755772952576,4745819470168⟩,8,2,1,307001,19⟩
-theorem cover437 : PhysicalWindow.Cover (PhysicalWindow.Triangular src437) 2587 2490 [2496, 2516, 2572, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src438 : Request := ⟨⟨⟨3200,4465,963,102908⟩,983050615259136,10877088344236⟩,13,2,1,307001,19⟩
-theorem cover438 : PhysicalWindow.Cover (PhysicalWindow.Triangular src438) 2587 2490 [2494, 2508, 2547, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src439 : Request := ⟨⟨⟨5700,7954,1716,185441⟩,5553838907981824,109473260530676⟩,32,2,1,307001,19⟩
-theorem cover439 : PhysicalWindow.Cover (PhysicalWindow.Triangular src439) 2587 2490 [2493, 2504, 2535, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0751
-
--- Source: Research6969.PhysicalChecks048
-section Z6969Source0752
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src440 : Request := ⟨⟨⟨6900,9628,2077,1220785⟩,9849424459857920,234966243278304⟩,65,2,1,307001,19⟩
-theorem cover440 : PhysicalWindow.Cover (PhysicalWindow.Triangular src440) 2587 2490 [2491, 2497, 2513, 2557, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src441 : Request := ⟨⟨⟨8300,11582,2498,422931⟩,17139238515245056,491880571317053⟩,65,2,1,307001,19⟩
-theorem cover441 : PhysicalWindow.Cover (PhysicalWindow.Triangular src441) 2587 2490 [2492, 2500, 2522, 2583, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src442 : Request := ⟨⟨⟨10000,13955,3010,334168⟩,29974681586237440,1036603432174989⟩,65,2,1,307001,19⟩
-theorem cover442 : PhysicalWindow.Cover (PhysicalWindow.Triangular src442) 2587 2490 [2493, 2504, 2535, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src443 : Request := ⟨⟨⟨1450,2023,436,50764⟩,91566841790464,459151377566⟩,0,2,1,307110,18⟩
-theorem cover443 : PhysicalWindow.Cover (PhysicalWindow.Triangular src443) 2587 2490 [2492, 2501, 2527, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src444 : Request := ⟨⟨⟨1750,2442,527,57109⟩,161065121873920,975196209190⟩,1,2,1,307110,18⟩
-theorem cover444 : PhysicalWindow.Cover (PhysicalWindow.Triangular src444) 2587 2490 [2498, 2524, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src445 : Request := ⟨⟨⟨1750,2442,527,64247⟩,161065121873920,975196209190⟩,2,2,1,307110,18⟩
-theorem cover445 : PhysicalWindow.Cover (PhysicalWindow.Triangular src445) 2587 2490 [2498, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src446 : Request := ⟨⟨⟨2100,2930,632,64247⟩,278060332482560,2019119590628⟩,3,2,1,307110,18⟩
-theorem cover446 : PhysicalWindow.Cover (PhysicalWindow.Triangular src446) 2587 2490 [2494, 2508, 2548, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src447 : Request := ⟨⟨⟨1750,2442,527,81311⟩,161065121873920,975196209190⟩,4,2,1,307110,18⟩
-theorem cover447 : PhysicalWindow.Cover (PhysicalWindow.Triangular src447) 2587 2490 [2494, 2508, 2548, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src448 : Request := ⟨⟨⟨2100,2930,632,72277⟩,278060332482560,2019119590628⟩,4,2,1,307110,18⟩
-theorem cover448 : PhysicalWindow.Cover (PhysicalWindow.Triangular src448) 2587 2490 [2496, 2516, 2573, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src449 : Request := ⟨⟨⟨2600,3628,783,91474⟩,527755772952576,4745819470168⟩,8,2,1,307110,18⟩
-theorem cover449 : PhysicalWindow.Cover (PhysicalWindow.Triangular src449) 2587 2490 [2495, 2512, 2559, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src450 : Request := ⟨⟨⟨3200,4465,963,102908⟩,983050615259136,10877088344236⟩,10,2,1,307110,18⟩
-theorem cover450 : PhysicalWindow.Cover (PhysicalWindow.Triangular src450) 2587 2490 [2499, 2527, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src451 : Request := ⟨⟨⟨3200,4465,963,115771⟩,983050615259136,10877088344236⟩,13,2,1,307110,18⟩
-theorem cover451 : PhysicalWindow.Cover (PhysicalWindow.Triangular src451) 2587 2490 [2493, 2504, 2535, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src452 : Request := ⟨⟨⟨4800,6698,1445,264035⟩,3317023033262080,55058665830093⟩,32,2,1,307110,18⟩
-theorem cover452 : PhysicalWindow.Cover (PhysicalWindow.Triangular src452) 2587 2490 [2493, 2504, 2534, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src453 : Request := ⟨⟨⟨5700,7954,1716,208621⟩,5553838907981824,109473260530676⟩,32,2,1,307110,18⟩
-theorem cover453 : PhysicalWindow.Cover (PhysicalWindow.Triangular src453) 2587 2490 [2492, 2500, 2522, 2583, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src454 : Request := ⟨⟨⟨1750,2442,527,57109⟩,161065121873920,975196209190⟩,0,2,1,307214,17⟩
-theorem cover454 : PhysicalWindow.Cover (PhysicalWindow.Triangular src454) 2587 2490 [2496, 2516, 2574, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src455 : Request := ⟨⟨⟨1750,2442,527,64247⟩,161065121873920,975196209190⟩,1,2,1,307214,17⟩
-theorem cover455 : PhysicalWindow.Cover (PhysicalWindow.Triangular src455) 2587 2490 [2497, 2520, 2586, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0752
-
--- Source: Research6969.PrefixRescueDataQuadraticSingletons0
-section Z6969Source0753
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969RescueData.QuadraticSingletons0
-open Research6969.PhysicalCatalogue
-open Research6969.TransitionBanks
-open Lower6960.Prefix6969Rescue
-open Lower6960.Prefix6969Main (Band)
-
-def plan : Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,2,1,19⟩
-  bank i := ![bank236 45124, bank245 50764, bank252 57109, bank252 64247, bank270 81311, bank303 102908, bank347 185441, bank373 422931, bank386 334168, bank359 1220785, bank386 334168] i
-  reserve i := ![0, 1, 3, 4, 8, 13, 32, 65, 65, 65, 65] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307001
-  seedFloor := 19
-
-theorem sources : plan.Sources 2490 (Band.near).last := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank236 45124
-    · exact rank245 50764
-    · exact rank252 57109
-    · exact rank252 64247
-    · exact rank270 81311
-    · exact rank303 102908
-    · exact rank347 185441
-    · exact rank373 422931
-    · exact rank386 334168
-    · exact rank359 1220785
-    · exact rank386 334168
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover433⟩
-    · exact ⟨_, cover434⟩
-    · exact ⟨_, cover435⟩
-    · exact ⟨_, cover436⟩
-    · exact ⟨_, cover437⟩
-    · exact ⟨_, cover438⟩
-    · exact ⟨_, cover439⟩
-    · exact ⟨_, cover441⟩
-    · exact ⟨_, cover442⟩
-    · exact ⟨_, cover440⟩
-    · exact ⟨_, cover442⟩
-
-def price : EarlyPrice := ⟨2, 19, 10, 85/100, 80/100, ![9029616824310, 531103070366, 22263663660, 1171793000], 11697802231870517⟩
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
-    by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
 
 
-end Lower6960.Prefix6969RescueData.QuadraticSingletons0
-end Z6969Source0753
-
--- Source: Research6969.PrefixNearSavedQuadraticSingletons0
-section Z6969Source0754
-set_option autoImplicit true
-namespace Lower6960.Prefix6969Early.NearSavedQuadraticSingletons0
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-def terminalExit : Exit := ⟨336,4851,177,5929,false⟩
-
-theorem exit_checked : terminalExit.Valid Lower6960.Prefix6969MainCases.QuadraticSingletons0.plan Lower6960.Prefix6969RescueData.QuadraticSingletons0.plan Lower6960.Prefix6969RescueData.QuadraticSingletons0.price := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-  intro yes
-  cases yes
-
-def data : NearCase 2 19 19 307001 :=
-  ⟨Lower6960.Prefix6969MainCases.QuadraticSingletons0.plan, Lower6960.Prefix6969MainCases.QuadraticSingletons0.price, Lower6960.Prefix6969MainCases.QuadraticSingletons0.valid, Lower6960.Prefix6969MainCases.QuadraticSingletons0.priced, Lower6960.Prefix6969MainCases.QuadraticSingletons0.sources,
-   Lower6960.Prefix6969RescueData.QuadraticSingletons0.plan, Lower6960.Prefix6969RescueData.QuadraticSingletons0.price, Lower6960.Prefix6969RescueData.QuadraticSingletons0.sources, Lower6960.Prefix6969RescueData.QuadraticSingletons0.priced,
-   rfl,rfl,rfl,rfl,terminalExit,exit_checked⟩
-
-theorem fee_exact : data.fee = 235334342244994476 := by
-  rw [NearCase.fee.eq_1 data, Lower6960.Prefix6969Early.extra_eq data.exit Lower6960.Prefix6969Main.Band.near data.rp (by decide)]
-  decide +kernel
-
-end Lower6960.Prefix6969Early.NearSavedQuadraticSingletons0
-end Z6969Source0754
-
--- Source: Research6969.PhysicalChecks100
-section Z6969Source0755
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src1424 : Request := ⟨⟨⟨556,772,170,5081⟩,5255817068544,9968090926⟩,10,4,2,513934,40⟩
-theorem cover1424 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1424) 2587 2490 [2494, 2510, 2561, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1425 : Request := ⟨⟨⟨556,772,170,5022⟩,5255817068544,9968090926⟩,10,4,2,513934,41⟩
-theorem cover1425 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1425) 2587 2490 [2494, 2510, 2561, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1426 : Request := ⟨⟨⟨556,772,170,4965⟩,5255817068544,9968090926⟩,10,4,2,513934,42⟩
-theorem cover1426 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1426) 2587 2490 [2494, 2510, 2561, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1427 : Request := ⟨⟨⟨400,558,123,12355⟩,1971918995456,2734096379⟩,0,5,1,642419,1⟩
-theorem cover1427 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1427) 2587 2490 [2504, 2555, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1428 : Request := ⟨⟨⟨470,655,141,13899⟩,3134317133824,5085275599⟩,1,5,1,642419,1⟩
-theorem cover1428 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1428) 2587 2490 [2507, 2566, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1429 : Request := ⟨⟨⟨470,655,141,15636⟩,3134317133824,5085275599⟩,2,5,1,642419,1⟩
-theorem cover1429 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1429) 2587 2490 [2505, 2558, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1430 : Request := ⟨⟨⟨560,781,169,17590⟩,5316921262080,10299257375⟩,4,5,1,642419,1⟩
-theorem cover1430 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1430) 2587 2490 [2504, 2552, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1431 : Request := ⟨⟨⟨690,962,212,22261⟩,10065769922560,23997864317⟩,8,5,1,642419,1⟩
-theorem cover1431 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1431) 2587 2490 [2505, 2555, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1432 : Request := ⟨⟨⟨1000,1395,301,28173⟩,30103476895744,104105680031⟩,13,5,1,642419,1⟩
-theorem cover1432 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1432) 2587 2490 [2505, 2553, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1433 : Request := ⟨⟨⟨1450,2022,445,40111⟩,92998964346880,465769321795⟩,25,5,1,642419,1⟩
-theorem cover1433 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1433) 2587 2490 [2495, 2512, 2561, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1434 : Request := ⟨⟨⟨1450,2022,436,57109⟩,91566841790464,458421718666⟩,32,5,1,642419,1⟩
-theorem cover1434 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1434) 2587 2490 [2497, 2521, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1435 : Request := ⟨⟨⟨2100,2929,645,57109⟩,282396798484480,2049139102608⟩,40,5,1,642419,1⟩
-theorem cover1435 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1435) 2587 2490 [2497, 2519, 2581, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1438 : Request := ⟨⟨⟨8300,11577,2498,234698⟩,17139238515245056,491197457313663⟩,190,5,1,642419,1⟩
-theorem cover1438 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1438) 2587 2490 [2492, 2501, 2526, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1439 : Request := ⟨⟨⟨400,558,120,12355⟩,1935519252480,2682384904⟩,0,5,1,642419,2⟩
-theorem cover1439 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1439) 2587 2490 [2496, 2520, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1440 : Request := ⟨⟨⟨400,558,123,13899⟩,1971918995456,2734096379⟩,1,5,1,642419,2⟩
-theorem cover1440 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1440) 2587 2490 [2501, 2542, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1441 : Request := ⟨⟨⟨560,781,169,13899⟩,5316921262080,10299257375⟩,2,5,1,642419,2⟩
-theorem cover1441 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1441) 2587 2490 [2495, 2514, 2574, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0755
-
--- Source: Research6969.PrefixMainDataRepricedHelperCases0
-section Z6969Source0756
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969MainCases.RepricedHelperCases0
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
-
-def plan : Plan where
-  last := 17
-  reserve i := ![0, 1, 2, 3, 4, 5, 7, 10, 15, 20, 21, 30, 41, 41, 65, 76, 76, 76] i
-  bank i := ![bank6 1414, bank13 1553, bank18 1703, bank24 1838, bank31 1925, bank37 2039, bank44 2409, bank54 2755, bank66 3528, bank91 4262, bank116 3644, bank168 4492, bank130 22726, bank166 6058, bank199 9241, bank181 61748, bank214 10456, bank170 227095] i
-  head := src1426
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-  historyValues := [![15985, 158302, 729995, 3200236],
-    ![25417/2, 447715/4, 521808, 2411809],
-    ![54680/9, 488110/9, 521808, 8455395/4],
-    ![29433/8, 525955/16, 2382146/9, 3041890/3],
-    ![64334/25, 112121/5, 204050, 3705625/4],
-    ![17323/9, 599845/36, 2701163/16, 10123635/16],
-    ![18775/16, 682605/64, 3086103/25, 2392137/5],
-    ![89110/121, 791075/121, 3586570/49, 303601],
-    ![89110/121, 791075/121, 3586570/49, 303601],
-    ![258784/441, 2418002/441, 892889/16, 42321660/169],
-    ![258784/441, 626361/121, 2707414/49, 9046230/49],
-    ![258784/441, 626361/121, 2707414/49, 20178064/121],
-    ![33463/82, 626361/121, 2707414/49, 20178064/121],
-    ![33463/82, 7793540/1681, 4369073/98, 36699364/225],
-    ![33463/82, 5674090/1323, 21050998/529, 275289390/1849],
-    ![474397/1369, 5674090/1323, 21050998/529, 275289390/1849],
-    ![474397/1369, 5682530/1369, 102276559/2601, 18169914/125],
-    ![920087/2738, 5682530/1369, 102276559/2601, 18169914/125]]
-
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 7, 8, 0, 0, 8, 8, 0, 0, 0, 10, 1, 0, 0, 0, 0, 1, 14, 14, 0, 3, 22, 23, 3, 0, 0, 0, 0, 3, 26, 27, 3, 0, 0, 0] (by decide +kernel)
-
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 3 41 385451 := by
-  refine ⟨?_, rank154 4965, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1426⟩⟩
-  · intro i; fin_cases i
-    · exact free6_0
-    · exact free13_0
-    · exact free18_0
-    · exact free24_0
-    · exact free31_0
-    · exact free37_0
-    · exact free44_0
-    · exact free54_0
-    · exact free66_0
-    · exact free91_0
-    · exact free116_1
-    · exact free168_0
-    · exact free130_0
-    · exact free166_0
-    · exact free199_0
-    · exact free181_0
-    · exact free214_0
-    · exact free170_0
-  · unfold HelperSource.WidthGuard; decide +kernel
-
-def price : Pricing := ⟨55/100, 100/100, [298762479, 298625235, 297473215, 297733845, 298237450, 297990051, 297138544, 149124934, 149346789, 149369215, 99363361, 65001395, 66834179, 76861113, 90626280, 89326314, 142979734, 227399835], [1199017, 1199721, 1205626, 1204290, 1201708, 1202977, 1207341, 2586523, 2582827, 2582454, 3989382, 6196371, 6023303, 5212943, 4392403, 4458086, 2709949, 1637238],
-  ![120708380414700, 1614147307980, 204659851500, 5306725440], 162410238236342909⟩
-
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [4,4,4,4,4,4,4,7,7,7,11,17,16,14,12,12,8,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
 
 
-end Lower6960.Prefix6969MainCases.RepricedHelperCases0
-end Z6969Source0756
-
--- Source: Research6969.PhysicalChecks085
-section Z6969Source0757
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src1109 : Request := ⟨⟨⟨10000,13948,3150,102908⟩,31027650042265600,1072221490229155⟩,245,3,1,385451,39⟩
-theorem cover1109 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1109) 2587 2490 [2499, 2526, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1110 : Request := ⟨⟨⟨400,558,123,4282⟩,1971918995456,2734096379⟩,0,3,1,385451,40⟩
-theorem cover1110 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1110) 2587 2490 [2513, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1111 : Request := ⟨⟨⟨470,655,148,4282⟩,3250957582336,5279398867⟩,1,3,1,385451,40⟩
-theorem cover1111 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1111) 2587 2490 [2501, 2540, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1112 : Request := ⟨⟨⟨470,655,148,4817⟩,3250957582336,5279398867⟩,2,3,1,385451,40⟩
-theorem cover1112 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1112) 2587 2490 [2501, 2540, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1113 : Request := ⟨⟨⟨560,781,169,5419⟩,5316921262080,10299257375⟩,3,3,1,385451,40⟩
-theorem cover1113 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1113) 2587 2490 [2502, 2543, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1114 : Request := ⟨⟨⟨560,781,176,5419⟩,5482316038144,10627925923⟩,4,3,1,385451,40⟩
-theorem cover1114 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1114) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1115 : Request := ⟨⟨⟨690,962,212,7715⟩,10065769922560,23997864317⟩,8,3,1,385451,40⟩
-theorem cover1115 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1115) 2587 2490 [2509, 2571, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1116 : Request := ⟨⟨⟨825,1151,253,10983⟩,17161575202816,49010625289⟩,13,3,1,385451,40⟩
-theorem cover1116 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1116) 2587 2490 [2497, 2521, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1117 : Request := ⟨⟨⟨1200,1674,368,12355⟩,52718727069696,218807905514⟩,20,3,1,385451,40⟩
-theorem cover1117 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1117) 2587 2490 [2510, 2572, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1118 : Request := ⟨⟨⟨1750,2441,551,22261⟩,166595992223744,1008217465165⟩,40,3,1,385451,40⟩
-theorem cover1118 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1118) 2587 2490 [2492, 2500, 2523, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1121 : Request := ⟨⟨⟨5700,7950,1750,64247⟩,5637370734182400,110980791054694⟩,145,3,1,385451,40⟩
-theorem cover1121 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1121) 2587 2490 [2497, 2519, 2580, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1122 : Request := ⟨⟨⟨6900,9623,2174,91474⟩,10196763128627200,243058712908678⟩,190,3,1,385451,40⟩
-theorem cover1122 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1122) 2587 2490 [2491, 2496, 2510, 2549, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1123 : Request := ⟨⟨⟨400,558,126,3807⟩,2007957766144,2785382344⟩,0,3,1,385451,41⟩
-theorem cover1123 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1123) 2587 2490 [2499, 2533, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1124 : Request := ⟨⟨⟨470,655,144,4282⟩,3184589537280,5168862572⟩,1,3,1,385451,41⟩
-theorem cover1124 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1124) 2587 2490 [2511, 2583, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1125 : Request := ⟨⟨⟨470,655,144,4817⟩,3184589537280,5168862572⟩,2,3,1,385451,41⟩
-theorem cover1125 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1125) 2587 2490 [2513, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1126 : Request := ⟨⟨⟨470,655,144,5419⟩,3184589537280,5168862572⟩,3,3,1,385451,41⟩
-theorem cover1126 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1126) 2587 2490 [2499, 2531, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0757
-
--- Source: Research6969.PhysicalChecks086
-section Z6969Source0758
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src1127 : Request := ⟨⟨⟨560,781,172,5419⟩,5388141854720,10440670587⟩,4,3,1,385451,41⟩
-theorem cover1127 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1127) 2587 2490 [2505, 2556, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1128 : Request := ⟨⟨⟨560,781,176,6858⟩,5482316038144,10627925923⟩,6,3,1,385451,41⟩
-theorem cover1128 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1128) 2587 2490 [2496, 2518, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1129 : Request := ⟨⟨⟨690,962,217,8679⟩,10244384358400,24434817260⟩,10,3,1,385451,41⟩
-theorem cover1129 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1129) 2587 2490 [2494, 2510, 2559, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1130 : Request := ⟨⟨⟨1000,1395,307,9763⟩,30557599170560,105715278267⟩,16,3,1,385451,41⟩
-theorem cover1130 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1130) 2587 2490 [2493, 2505, 2541, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1131 : Request := ⟨⟨⟨1450,2022,457,17590⟩,94890063298560,475487789910⟩,32,3,1,385451,41⟩
-theorem cover1131 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1131) 2587 2490 [2497, 2520, 2586, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1134 : Request := ⟨⟨⟨2600,3626,798,31694⟩,535425056505856,4807957255301⟩,65,3,1,385451,41⟩
-theorem cover1134 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1134) 2587 2490 [2495, 2512, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1135 : Request := ⟨⟨⟨6900,9623,2174,81311⟩,10196763128627200,243058712908678⟩,190,3,1,385451,41⟩
-theorem cover1135 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1135) 2587 2490 [2497, 2519, 2580, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1164 : Request := ⟨⟨⟨556,772,170,4563⟩,5255817068544,9968090926⟩,10,3,2,421078,52⟩
-theorem cover1164 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1164) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1165 : Request := ⟨⟨⟨556,772,170,5104⟩,5255817068544,9968090926⟩,10,3,2,424216,42⟩
-theorem cover1165 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1165) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1166 : Request := ⟨⟨⟨556,772,170,5157⟩,5255817068544,9968090926⟩,10,3,2,431815,41⟩
-theorem cover1166 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1166) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1167 : Request := ⟨⟨⟨556,772,170,5222⟩,5255817068544,9968090926⟩,10,3,2,432049,40⟩
-theorem cover1167 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1167) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1168 : Request := ⟨⟨⟨556,772,170,5289⟩,5255817068544,9968090926⟩,10,3,2,432277,39⟩
-theorem cover1168 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1168) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1169 : Request := ⟨⟨⟨556,772,170,5358⟩,5255817068544,9968090926⟩,10,3,2,432499,38⟩
-theorem cover1169 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1169) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1170 : Request := ⟨⟨⟨556,772,170,5428⟩,5255817068544,9968090926⟩,10,3,2,432716,37⟩
-theorem cover1170 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1170) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1171 : Request := ⟨⟨⟨556,772,170,5500⟩,5255817068544,9968090926⟩,10,3,2,432926,36⟩
-theorem cover1171 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1171) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src1172 : Request := ⟨⟨⟨556,772,170,5573⟩,5255817068544,9968090926⟩,10,3,2,433130,35⟩
-theorem cover1172 : PhysicalWindow.Cover (PhysicalWindow.Triangular src1172) 2587 2490 [2494, 2510, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0758
-
--- Source: Research6969.PrefixRescueDataRepricedHelperCases0
-section Z6969Source0759
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969RescueData.RepricedHelperCases0
-open Research6969.PhysicalCatalogue
-open Research6969.TransitionBanks
-open Lower6960.Prefix6969Rescue
-open Lower6960.Prefix6969Main (Band)
-
-def plan : Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,3,1,56⟩
-  bank i := ![bank135 3807, bank142 4282, bank142 4817, bank142 5419, bank156 5419, bank157 6858, bank194 8679, bank222 9763, bank234 17590, bank264 31694, bank352 81311] i
-  reserve i := ![0, 1, 2, 3, 4, 6, 10, 16, 32, 65, 190] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 3
-  slopeFloor := 1
-  physicalFloor := 385451
-  seedFloor := 41
-
-theorem sources : plan.Sources 2490 (Band.near).last := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank135 3807
-    · exact rank142 4282
-    · exact rank142 4817
-    · exact rank142 5419
-    · exact rank156 5419
-    · exact rank157 6858
-    · exact rank194 8679
-    · exact rank222 9763
-    · exact rank234 17590
-    · exact rank264 31694
-    · exact rank352 81311
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover1123⟩
-    · exact ⟨_, cover1124⟩
-    · exact ⟨_, cover1125⟩
-    · exact ⟨_, cover1126⟩
-    · exact ⟨_, cover1127⟩
-    · exact ⟨_, cover1128⟩
-    · exact ⟨_, cover1129⟩
-    · exact ⟨_, cover1130⟩
-    · exact ⟨_, cover1131⟩
-    · exact ⟨_, cover1134⟩
-    · exact ⟨_, cover1135⟩
-
-def price : EarlyPrice := ⟨3, 56, 10, 60/100, 60/100, ![1772612161778, 225699340125, 47394065252, 1692661182], 1237630030169176⟩
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide, by decide, by decide, by decide, rfl, rfl,
-    by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
 
 
-end Lower6960.Prefix6969RescueData.RepricedHelperCases0
-end Z6969Source0759
 
--- Source: Research6969.PrefixNearSavedRepricedHelperCases0
-section Z6969Source0760
-set_option autoImplicit true
-namespace Lower6960.Prefix6969Early.NearSavedRepricedHelperCases0
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
 
-def terminalExit : Exit := ⟨336,4150,73,1063,false⟩
 
-theorem exit_checked : terminalExit.Valid Lower6960.Prefix6969MainCases.RepricedHelperCases0.plan Lower6960.Prefix6969RescueData.RepricedHelperCases0.plan Lower6960.Prefix6969RescueData.RepricedHelperCases0.price := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-  intro yes
-  cases yes
 
-def data : NearCase 3 41 56 385451 :=
-  ⟨Lower6960.Prefix6969MainCases.RepricedHelperCases0.plan, Lower6960.Prefix6969MainCases.RepricedHelperCases0.price, Lower6960.Prefix6969MainCases.RepricedHelperCases0.valid, Lower6960.Prefix6969MainCases.RepricedHelperCases0.priced, Lower6960.Prefix6969MainCases.RepricedHelperCases0.sources,
-   Lower6960.Prefix6969RescueData.RepricedHelperCases0.plan, Lower6960.Prefix6969RescueData.RepricedHelperCases0.price, Lower6960.Prefix6969RescueData.RepricedHelperCases0.sources, Lower6960.Prefix6969RescueData.RepricedHelperCases0.priced,
-   rfl,rfl,rfl,rfl,terminalExit,exit_checked⟩
 
-theorem fee_exact : data.fee = 234330082399031653 := by
-  rw [NearCase.fee.eq_1 data, Lower6960.Prefix6969Early.extra_eq data.exit Lower6960.Prefix6969Main.Band.near data.rp (by decide)]
-  decide +kernel
-
-end Lower6960.Prefix6969Early.NearSavedRepricedHelperCases0
-end Z6969Source0760
 
 end Merged_Z6969Pack0628
 
@@ -2225,1248 +577,15 @@ section Merged_Z6969Pack0634
 
 set_option Elab.async false
 
--- Source: Research6969.PrefixNormalDataSeed15
-section Z6969Source0821
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
 
-namespace Research6969.NormalPrefixData.Seed15
-open Lower6960
-open Prefix6969Rescue
-open TransitionPacket
-open PhysicalCatalogue TransitionBanks
 
-def plan : Prefix6969Rescue.Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,2,1,15⟩
-  bank i := ![bank236 72277, bank244 81311, bank252 91474, bank245 102908, bank251 102908, bank245 115771, bank270 130242, bank302 146522, bank303 164837, bank332 208621, bank347 297039] i
-  reserve i := ![0, 1, 3, 3, 4, 4, 8, 10, 13, 20, 32] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307402
-  seedFloor := 15
 
-theorem sources : plan.Sources 2490 2587 := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank236 72277
-    · exact rank244 81311
-    · exact rank252 91474
-    · exact rank245 102908
-    · exact rank251 102908
-    · exact rank245 115771
-    · exact rank270 130242
-    · exact rank302 146522
-    · exact rank303 164837
-    · exact rank332 208621
-    · exact rank347 297039
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover476⟩
-    · exact ⟨_, cover477⟩
-    · exact ⟨_, cover479⟩
-    · exact ⟨_, cover478⟩
-    · exact ⟨_, cover481⟩
-    · exact ⟨_, cover480⟩
-    · exact ⟨_, cover482⟩
-    · exact ⟨_, cover483⟩
-    · exact ⟨_, cover484⟩
-    · exact ⟨_, cover485⟩
-    · exact ⟨_, cover486⟩
 
-def price : NormalPrice := ⟨15, 90/100, 80/100, ![3099668184720, 225824802464, 10020403536, 668038800], 13318269756741691⟩
-theorem priced : price.Valid plan := by
-  refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
 
-open Lower6960.Prefix6969MainCases.HighQuadraticFinal13 (plan price valid sources priced) in
-def bounds : NormalBounds Lower6960.Prefix6969MainCases.HighQuadraticFinal13.plan Lower6960.Prefix6969MainCases.HighQuadraticFinal13.price
-    plan price SmallCertificates.primary15 SmallCertificates.rescue15 where
-  main_fee := by decide +kernel
-  rescue_fee := by decide +kernel
-  mainOrd := rfl
-  mainSeed := rfl
-  rescueOrd := rfl
-  rescueSeed := rfl
-  mainMass := by decide +kernel
-  rescueMass := by decide +kernel
-  mainGrade := 335
-  rescueGrade := 293
-  mainDegree := by decide +kernel
-  rescueDegree := by decide +kernel
 
 
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
-open Research6966
 
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 15))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 15 ≤ seedDegree G)
-    (floor : 307402 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (TransitionPacket.Pair F Crt G SmallCertificates.primary15 SmallCertificates.rescue15) :=
-  TransitionPacket.of_normal F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal13.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal13.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal13.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
 
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 15))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 15 ≤ seedDegree G)
-    (floor : 307402 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : TransitionPacket.Pair F Crt G SmallCertificates.primary15 SmallCertificates.rescue15,
-      P.mainGrade=335 ∧ P.rescueGrade=293 :=
-  TransitionPacket.of_normal_with_grades F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal13.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal13.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal13.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-end Research6969.NormalPrefixData.Seed15
-end Z6969Source0821
-
--- Source: Research6969.PrefixMainDataHighQuadraticFinal14
-section Z6969Source0822
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969MainCases.HighQuadraticFinal14
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
-
-def plan : Plan where
-  last := 20
-  reserve i := ![0, 1, 2, 3, 5, 8, 10, 8, 10, 21, 14, 21, 21, 25, 41, 41, 65, 76, 76, 76, 76] i
-  bank i := ![bank4 1470, bank9 1624, bank17 1760, bank24 1838, bank32 2243, bank41 2989, bank42 4552, bank48 2482, bank61 2536, bank84 5564, bank85 2903, bank74 6544, bank113 3716, bank140 3997, bank150 6517, bank121 32187, bank198 9780, bank212 10770, bank183 54742, bank174 148759, bank169 292467] i
-  head := src1190
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-  historyValues := [![14548, 168062, 781092, 4061609],
-    ![12303, 133199, 1204475/2, 2895186],
-    ![53398/9, 577309/9, 1204475/2, 2895186],
-    ![29433/8, 619093/16, 2802350/9, 4368926/3],
-    ![16211/9, 716467/36, 3264761/16, 15994833/16],
-    ![24292/27, 886073/81, 4026079/36, 7104853/12],
-    ![73478/121, 1158914/121, 5232715/49, 7104853/12],
-    ![73478/121, 1158914/121, 1906475/18, 2949857/6],
-    ![73478/121, 937421/121, 4204057/49, 18084216/49],
-    ![63754/121, 3132554/441, 543881/8, 18084216/49],
-    ![63754/121, 3132554/441, 543881/8, 41402586/121],
-    ![61324/121, 3132554/441, 543881/8, 41402586/121],
-    ![61324/121, 750197/121, 235037/4, 17665864/75],
-    ![61324/121, 750197/121, 235037/4, 17665864/75],
-    ![61324/121, 9252116/1681, 100415/2, 185890908/841],
-    ![671521/1681, 9252116/1681, 100415/2, 185890908/841],
-    ![671521/1681, 752956/147, 10163006/225, 3099608/15],
-    ![671521/1681, 27142479/5476, 219708/5, 537606090/2809],
-    ![954471/2738, 27142479/5476, 219708/5, 537606090/2809],
-    ![462882/1369, 27142479/5476, 219708/5, 537606090/2809],
-    ![459151/1369, 27142479/5476, 219708/5, 537606090/2809]]
-
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 0, 0, 0, 3, 3, 0, 0, 4, 4, 0, 1, 7, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 7, 7, 0, 0, 0, 0, 0, 1, 13, 13, 1, 0, 0, 0, 0, 3, 21, 21, 0, 3, 24, 24, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
-
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 2 16 307312 := by
-  refine ⟨?_, rank154 7131, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1190⟩⟩
-  · intro i; fin_cases i
-    · exact free4_0
-    · exact free9_0
-    · exact free17_0
-    · exact free24_0
-    · exact free32_0
-    · exact free41_0
-    · exact free42_2
-    · exact free48_0
-    · exact free61_0
-    · exact free84_0
-    · exact free85_0
-    · exact free74_2
-    · exact free113_0
-    · exact free140_0
-    · exact free150_0
-    · exact free121_0
-    · exact free198_0
-    · exact free212_0
-    · exact free183_0
-    · exact free174_0
-    · exact free169_0
-  · unfold HelperSource.WidthGuard; decide +kernel
-
-def price : Pricing := ⟨55/100, 90/100, [337700752, 337181060, 336004369, 336741499, 336916566, 336411906, 336906862, 335970315, 166673743, 166697715, 167188636, 167139984, 70496896, 83794317, 72423544, 88183894, 102348147, 102432460, 125035338, 172065750, 233857527], [1022985, 1024412, 1027643, 1025619, 1025138, 1026524, 1025165, 1027737, 2294175, 2293776, 2285598, 2286408, 5697844, 4766064, 5544417, 4515808, 3863160, 3859594, 3128912, 2211715, 1584039],
-  ![124136252482140, 1607171011428, 210471774300, 4597049220], 188121540515564895⟩
-
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [3,3,3,3,3,3,3,3,7,7,7,7,15,13,15,12,11,11,9,6,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
-
-
-end Lower6960.Prefix6969MainCases.HighQuadraticFinal14
-end Z6969Source0822
-
--- Source: Research6969.PhysicalChecks049
-section Z6969Source0823
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src456 : Request := ⟨⟨⟨1750,2442,527,72277⟩,161065121873920,975196209190⟩,2,2,1,307214,17⟩
-theorem cover456 : PhysicalWindow.Cover (PhysicalWindow.Triangular src456) 2587 2490 [2497, 2520, 2586, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src457 : Request := ⟨⟨⟨1750,2442,527,81311⟩,161065121873920,975196209190⟩,3,2,1,307214,17⟩
-theorem cover457 : PhysicalWindow.Cover (PhysicalWindow.Triangular src457) 2587 2490 [2496, 2516, 2573, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src458 : Request := ⟨⟨⟨1750,2442,527,91474⟩,161065121873920,975196209190⟩,4,2,1,307214,17⟩
-theorem cover458 : PhysicalWindow.Cover (PhysicalWindow.Triangular src458) 2587 2490 [2493, 2505, 2539, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src459 : Request := ⟨⟨⟨2100,2930,632,102908⟩,278060332482560,2019119590628⟩,6,2,1,307214,17⟩
-theorem cover459 : PhysicalWindow.Cover (PhysicalWindow.Triangular src459) 2587 2490 [2497, 2519, 2582, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src460 : Request := ⟨⟨⟨2600,3628,783,102908⟩,527755772952576,4745819470168⟩,8,2,1,307214,17⟩
-theorem cover460 : PhysicalWindow.Cover (PhysicalWindow.Triangular src460) 2587 2490 [2494, 2508, 2548, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src461 : Request := ⟨⟨⟨3200,4465,963,115771⟩,983050615259136,10877088344236⟩,10,2,1,307214,17⟩
-theorem cover461 : PhysicalWindow.Cover (PhysicalWindow.Triangular src461) 2587 2490 [2499, 2527, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src462 : Request := ⟨⟨⟨3200,4465,963,130242⟩,983050615259136,10877088344236⟩,13,2,1,307214,17⟩
-theorem cover462 : PhysicalWindow.Cover (PhysicalWindow.Triangular src462) 2587 2490 [2492, 2501, 2526, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src463 : Request := ⟨⟨⟨4800,6698,1445,164837⟩,3317023033262080,55058665830093⟩,20,2,1,307214,17⟩
-theorem cover463 : PhysicalWindow.Cover (PhysicalWindow.Triangular src463) 2587 2490 [2495, 2511, 2556, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src464 : Request := ⟨⟨⟨5700,7954,1716,234698⟩,5553838907981824,109473260530676⟩,32,2,1,307214,17⟩
-theorem cover464 : PhysicalWindow.Cover (PhysicalWindow.Triangular src464) 2587 2490 [2491, 2497, 2513, 2558, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src465 : Request := ⟨⟨⟨1450,2023,436,64247⟩,91566841790464,459151377566⟩,0,2,1,307312,16⟩
-theorem cover465 : PhysicalWindow.Cover (PhysicalWindow.Triangular src465) 2587 2490 [2492, 2501, 2527, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src466 : Request := ⟨⟨⟨1750,2442,527,72277⟩,161065121873920,975196209190⟩,1,2,1,307312,16⟩
-theorem cover466 : PhysicalWindow.Cover (PhysicalWindow.Triangular src466) 2587 2490 [2498, 2524, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src467 : Request := ⟨⟨⟨2100,2930,632,72277⟩,278060332482560,2019119590628⟩,2,2,1,307312,16⟩
-theorem cover467 : PhysicalWindow.Cover (PhysicalWindow.Triangular src467) 2587 2490 [2491, 2497, 2514, 2562, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src468 : Request := ⟨⟨⟨2100,2930,632,81311⟩,278060332482560,2019119590628⟩,3,2,1,307312,16⟩
-theorem cover468 : PhysicalWindow.Cover (PhysicalWindow.Triangular src468) 2587 2490 [2495, 2512, 2560, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src469 : Request := ⟨⟨⟨1750,2442,527,102908⟩,161065121873920,975196209190⟩,4,2,1,307312,16⟩
-theorem cover469 : PhysicalWindow.Cover (PhysicalWindow.Triangular src469) 2587 2490 [2493, 2505, 2539, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src470 : Request := ⟨⟨⟨2100,2930,632,91474⟩,278060332482560,2019119590628⟩,4,2,1,307312,16⟩
-theorem cover470 : PhysicalWindow.Cover (PhysicalWindow.Triangular src470) 2587 2490 [2496, 2516, 2573, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-def src471 : Request := ⟨⟨⟨2600,3628,783,115771⟩,527755772952576,4745819470168⟩,8,2,1,307312,16⟩
-theorem cover471 : PhysicalWindow.Cover (PhysicalWindow.Triangular src471) 2587 2490 [2495, 2511, 2556, 2587] := _root_.Opt6972FastCover.triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0823
-
--- Source: Research6969.PrefixNormalDataSeed16
-section Z6969Source0824
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Research6969.NormalPrefixData.Seed16
-open Lower6960
-open Prefix6969Rescue
-open TransitionPacket
-open PhysicalCatalogue TransitionBanks
-
-def plan : Prefix6969Rescue.Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,2,1,16⟩
-  bank i := ![bank236 64247, bank245 72277, bank252 72277, bank252 81311, bank252 91474, bank245 102908, bank270 115771, bank302 130242, bank303 146522, bank332 185441, bank347 264035] i
-  reserve i := ![0, 1, 2, 3, 4, 4, 8, 10, 13, 20, 32] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307312
-  seedFloor := 16
-
-theorem sources : plan.Sources 2490 2587 := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank236 64247
-    · exact rank245 72277
-    · exact rank252 72277
-    · exact rank252 81311
-    · exact rank252 91474
-    · exact rank245 102908
-    · exact rank270 115771
-    · exact rank302 130242
-    · exact rank303 146522
-    · exact rank332 185441
-    · exact rank347 264035
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover465⟩
-    · exact ⟨_, cover466⟩
-    · exact ⟨_, cover467⟩
-    · exact ⟨_, cover468⟩
-    · exact ⟨_, cover470⟩
-    · exact ⟨_, cover469⟩
-    · exact ⟨_, cover471⟩
-    · exact ⟨_, cover472⟩
-    · exact ⟨_, cover473⟩
-    · exact ⟨_, cover474⟩
-    · exact ⟨_, cover475⟩
-
-def price : NormalPrice := ⟨16, 90/100, 80/100, ![3306312164160, 227103237392, 10688428608, 668038800], 11750256050379035⟩
-theorem priced : price.Valid plan := by
-  refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
-
-open Lower6960.Prefix6969MainCases.HighQuadraticFinal14 (plan price valid sources priced) in
-def bounds : NormalBounds Lower6960.Prefix6969MainCases.HighQuadraticFinal14.plan Lower6960.Prefix6969MainCases.HighQuadraticFinal14.price
-    plan price SmallCertificates.primary16 SmallCertificates.rescue16 where
-  main_fee := by decide +kernel
-  rescue_fee := by decide +kernel
-  mainOrd := rfl
-  mainSeed := rfl
-  rescueOrd := rfl
-  rescueSeed := rfl
-  mainMass := by decide +kernel
-  rescueMass := by decide +kernel
-  mainGrade := 335
-  rescueGrade := 293
-  mainDegree := by decide +kernel
-  rescueDegree := by decide +kernel
-
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
-open Research6966
-
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 16))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 16 ≤ seedDegree G)
-    (floor : 307312 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (TransitionPacket.Pair F Crt G SmallCertificates.primary16 SmallCertificates.rescue16) :=
-  TransitionPacket.of_normal F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal14.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal14.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal14.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 16))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 16 ≤ seedDegree G)
-    (floor : 307312 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : TransitionPacket.Pair F Crt G SmallCertificates.primary16 SmallCertificates.rescue16,
-      P.mainGrade=335 ∧ P.rescueGrade=293 :=
-  TransitionPacket.of_normal_with_grades F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal14.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal14.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal14.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-end Research6969.NormalPrefixData.Seed16
-end Z6969Source0824
-
--- Source: Research6969.PrefixMainDataHighQuadraticFinal15
-section Z6969Source0825
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969MainCases.HighQuadraticFinal15
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
-
-def plan : Plan where
-  last := 21
-  reserve i := ![0, 1, 2, 3, 4, 6, 8, 10, 14, 14, 21, 21, 21, 21, 30, 41, 41, 65, 76, 76, 76, 76] i
-  bank i := ![bank4 1470, bank9 1624, bank17 1760, bank24 1838, bank30 1953, bank40 2218, bank50 2450, bank54 2755, bank62 3617, bank82 2965, bank84 5564, bank74 6544, bank116 3644, bank110 3824, bank168 4492, bank125 29117, bank153 6368, bank199 9241, bank181 61748, bank212 10770, bank174 148759, bank169 292467] i
-  head := src1189
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-  historyValues := [![14899, 166190, 770330, 3756021],
-    ![12303, 132326, 598309, 2855804],
-    ![53398/9, 573526/9, 598309, 2855804],
-    ![29433/8, 307461/8, 927844/3, 12928492/9],
-    ![63824/25, 662608/25, 408177/2, 3814209/4],
-    ![72196/49, 749862/49, 3379354/25, 15601412/25],
-    ![81680/81, 838540/81, 944128/9, 4308325/9],
-    ![89110/121, 925560/121, 4194856/49, 19378670/49],
-    ![89110/121, 925560/121, 4194856/49, 19378670/49],
-    ![89110/121, 925560/121, 4194856/49, 351649],
-    ![63754/121, 3115676/441, 543881/8, 351649],
-    ![61324/121, 3115676/441, 543881/8, 351649],
-    ![61324/121, 748432/121, 119341/2, 51263792/225],
-    ![61324/121, 741853/121, 117349/2, 51263792/225],
-    ![61324/121, 741853/121, 117349/2, 5044516/25],
-    ![675632/1681, 741853/121, 117349/2, 5044516/25],
-    ![675632/1681, 9225904/1681, 2448496/49, 5044516/25],
-    ![675632/1681, 6729280/1323, 30291556/675, 130002388/675],
-    ![474397/1369, 6729280/1323, 30291556/675, 130002388/675],
-    ![474397/1369, 13473803/2738, 219708/5, 530293260/2809],
-    ![462882/1369, 13473803/2738, 219708/5, 530293260/2809],
-    ![459151/1369, 13473803/2738, 219708/5, 530293260/2809]]
-
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 4, 0, 1, 7, 0, 0, 0, 0, 0, 0, 0, 7, 7, 0, 0, 7, 0, 0, 0, 0, 9, 1, 0, 0, 0, 0, 1, 13, 0, 0, 3, 21, 21, 3, 0, 0, 0, 0, 3, 24, 24, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
-
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 2 17 307214 := by
-  refine ⟨?_, rank154 7034, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1189⟩⟩
-  · intro i; fin_cases i
-    · exact free4_0
-    · exact free9_0
-    · exact free17_0
-    · exact free24_0
-    · exact free30_0
-    · exact free40_0
-    · exact free50_0
-    · exact free54_0
-    · exact free62_0
-    · exact free82_0
-    · exact free84_0
-    · exact free74_2
-    · exact free116_1
-    · exact free110_0
-    · exact free168_0
-    · exact free125_0
-    · exact free153_0
-    · exact free199_0
-    · exact free181_0
-    · exact free212_0
-    · exact free174_0
-    · exact free169_0
-  · unfold HelperSource.WidthGuard; decide +kernel
-
-def price : Pricing := ⟨55/100, 90/100, [335802046, 334603366, 335761934, 334961960, 335691360, 333549253, 334702775, 165881465, 166211283, 163411391, 160886776, 161032276, 94700938, 112102856, 69956224, 65970644, 87755331, 99654816, 99749563, 124576937, 171915788, 233740661], [1028199, 1031490, 1028309, 1030506, 1028503, 1034385, 1031217, 2307374, 2301880, 2348523, 2390581, 2388157, 4186549, 3511939, 5740900, 6101713, 4537462, 3977056, 3973050, 3141752, 2213527, 1585002],
-  ![124074217672020, 1607297341504, 210366594900, 4723372990], 185836113627544027⟩
-
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [3,3,3,3,3,3,3,7,7,7,7,7,11,10,15,16,12,11,11,9,6,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
-
-
-end Lower6960.Prefix6969MainCases.HighQuadraticFinal15
-end Z6969Source0825
-
--- Source: Research6969.PrefixNormalDataSeed17
-section Z6969Source0826
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Research6969.NormalPrefixData.Seed17
-open Lower6960
-open Prefix6969Rescue
-open TransitionPacket
-open PhysicalCatalogue TransitionBanks
-
-def plan : Prefix6969Rescue.Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,2,1,17⟩
-  bank i := ![bank245 57109, bank245 64247, bank245 72277, bank245 81311, bank245 91474, bank252 102908, bank270 102908, bank303 115771, bank303 130242, bank332 164837, bank347 234698] i
-  reserve i := ![0, 1, 2, 3, 4, 6, 8, 10, 13, 20, 32] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307214
-  seedFloor := 17
-
-theorem sources : plan.Sources 2490 2587 := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank245 57109
-    · exact rank245 64247
-    · exact rank245 72277
-    · exact rank245 81311
-    · exact rank245 91474
-    · exact rank252 102908
-    · exact rank270 102908
-    · exact rank303 115771
-    · exact rank303 130242
-    · exact rank332 164837
-    · exact rank347 234698
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover454⟩
-    · exact ⟨_, cover455⟩
-    · exact ⟨_, cover456⟩
-    · exact ⟨_, cover457⟩
-    · exact ⟨_, cover458⟩
-    · exact ⟨_, cover459⟩
-    · exact ⟨_, cover460⟩
-    · exact ⟨_, cover461⟩
-    · exact ⟨_, cover462⟩
-    · exact ⟨_, cover463⟩
-    · exact ⟨_, cover464⟩
-
-def price : NormalPrice := ⟨17, 90/100, 80/100, ![3512956674420, 228381675604, 11356455396, 668038800], 11148947267397639⟩
-theorem priced : price.Valid plan := by
-  refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
-
-open Lower6960.Prefix6969MainCases.HighQuadraticFinal15 (plan price valid sources priced) in
-def bounds : NormalBounds Lower6960.Prefix6969MainCases.HighQuadraticFinal15.plan Lower6960.Prefix6969MainCases.HighQuadraticFinal15.price
-    plan price SmallCertificates.primary17 SmallCertificates.rescue17 where
-  main_fee := by decide +kernel
-  rescue_fee := by decide +kernel
-  mainOrd := rfl
-  mainSeed := rfl
-  rescueOrd := rfl
-  rescueSeed := rfl
-  mainMass := by decide +kernel
-  rescueMass := by decide +kernel
-  mainGrade := 335
-  rescueGrade := 293
-  mainDegree := by decide +kernel
-  rescueDegree := by decide +kernel
-
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
-open Research6966
-
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 17))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 17 ≤ seedDegree G)
-    (floor : 307214 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (TransitionPacket.Pair F Crt G SmallCertificates.primary17 SmallCertificates.rescue17) :=
-  TransitionPacket.of_normal F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal15.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal15.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal15.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 17))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 17 ≤ seedDegree G)
-    (floor : 307214 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : TransitionPacket.Pair F Crt G SmallCertificates.primary17 SmallCertificates.rescue17,
-      P.mainGrade=335 ∧ P.rescueGrade=293 :=
-  TransitionPacket.of_normal_with_grades F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal15.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal15.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal15.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-end Research6969.NormalPrefixData.Seed17
-end Z6969Source0826
-
--- Source: Research6969.PrefixMainDataHighQuadraticFinal16
-section Z6969Source0827
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Lower6960.Prefix6969MainCases.HighQuadraticFinal16
-open Lower6960.Prefix6969Main
-open Research6969.TransitionBanks
-open Research6969.PhysicalCatalogue
-
-def plan : Plan where
-  last := 18
-  reserve i := ![0, 1, 2, 3, 5, 7, 10, 16, 21, 17, 21, 30, 41, 41, 65, 76, 76, 76, 76] i
-  bank i := ![bank4 1470, bank9 1624, bank17 1760, bank24 1838, bank32 2243, bank44 2409, bank54 2755, bank74 3583, bank84 5564, bank98 3253, bank137 3540, bank168 4492, bank126 26574, bank153 6368, bank199 9241, bank185 48641, bank212 10770, bank175 125592, bank169 292467] i
-  head := src1188
-  introIndices := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-  historyValues := [![14984, 166091, 772092, 3763989],
-    ![12303, 131471, 1188923/2, 2817234],
-    ![53398/9, 569821/9, 1188923/2, 2817234],
-    ![29433/8, 610837/16, 2765102/9, 1417098],
-    ![16211/9, 707443/36, 3223481/16, 15564177/16],
-    ![18775/16, 791175/64, 396682/3, 644809],
-    ![89110/121, 919385/121, 4166926/49, 19116945/49],
-    ![89110/121, 919385/121, 5354323/72, 12837889/36],
-    ![63754/121, 3099146/441, 543881/8, 12837889/36],
-    ![63754/121, 3099146/441, 543881/8, 10582009/36],
-    ![63754/121, 759156/121, 252225/4, 1091736/5],
-    ![63754/121, 759156/121, 9185560/147, 5044516/25],
-    ![1355575/3362, 759156/121, 9185560/147, 5044516/25],
-    ![1355575/3362, 9159784/1681, 2448496/49, 5044516/25],
-    ![1355575/3362, 6680830/1323, 30075146/675, 4749874/25],
-    ![480830/1369, 6680830/1323, 30075146/675, 4749874/25],
-    ![480830/1369, 26756751/5476, 219708/5, 523131210/2809],
-    ![929061/2738, 26756751/5476, 219708/5, 523131210/2809],
-    ![459151/1369, 26756751/5476, 219708/5, 523131210/2809]]
-
-theorem valid : plan.Valid := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · intro i; fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · exact ZGen.Hist.history_step_of_fast_using plan #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 4, 4, 0, 0, 5, 5, 0, 1, 7, 0, 0, 0, 0, 5, 0, 0, 7, 7, 0, 0, 10, 9, 1, 0, 0, 0, 0, 1, 13, 0, 0, 3, 21, 21, 3, 0, 0, 0, 0, 3, 24, 24, 3, 0, 0, 0, 3, 0, 0, 0] (by decide +kernel)
-
-theorem sources : plan.Sources 2490 (Band.near).last Prefix6969Helper.helperBank 128483 2 18 307110 := by
-  refine ⟨?_, rank154 6939, ?_, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ⟨_, cover1188⟩⟩
-  · intro i; fin_cases i
-    · exact free4_0
-    · exact free9_0
-    · exact free17_0
-    · exact free24_0
-    · exact free32_0
-    · exact free44_0
-    · exact free54_0
-    · exact free74_1
-    · exact free84_0
-    · exact free98_0
-    · exact free137_0
-    · exact free168_0
-    · exact free126_0
-    · exact free153_0
-    · exact free199_0
-    · exact free185_0
-    · exact free212_0
-    · exact free175_0
-    · exact free169_0
-  · unfold HelperSource.WidthGuard; decide +kernel
-
-def price : Pricing := ⟨55/100, 90/100, [335216398, 332883294, 335134975, 333149596, 332571944, 333193919, 153760756, 153553789, 153521054, 153410196, 111163540, 72223288, 69720100, 87437547, 101419491, 101477070, 116992213, 172121095, 233626203], [1029807, 1036214, 1030030, 1035482, 1037069, 1035361, 2509294, 2512742, 2513288, 2515134, 3544611, 5560364, 5761257, 4553519, 3902431, 3899996, 3354194, 2211046, 1585945],
-  ![124013461076460, 1607420963052, 210263582700, 4635437940], 185565066833688859⟩
-
-theorem priced : price.Valid plan Band.near := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
-  · have hAB : Lower6960.Prefix6969Main.RatesAB price plan := by decide +kernel
-    intro i
-    exact ⟨(hAB i).1, (hAB i).2, Pricing.height_from_table Band.near price plan [3,3,3,3,3,3,7,7,7,7,10,15,16,12,11,11,9,6,5] (by decide +kernel) i⟩
-  · intro k; fin_cases k <;> decide +kernel
-  · decide +kernel
-
-
-end Lower6960.Prefix6969MainCases.HighQuadraticFinal16
-end Z6969Source0827
-
--- Source: Research6969.PrefixNormalDataSeed18
-section Z6969Source0828
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 8000000
-
-namespace Research6969.NormalPrefixData.Seed18
-open Lower6960
-open Prefix6969Rescue
-open TransitionPacket
-open PhysicalCatalogue TransitionBanks
-
-def plan : Prefix6969Rescue.Plan where
-  count := 11
-  positive := by decide
-  primeShape := ⟨0,2,1,18⟩
-  bank i := ![bank236 50764, bank245 57109, bank245 64247, bank252 64247, bank252 72277, bank245 81311, bank270 91474, bank303 102908, bank303 115771, bank347 208621, bank332 264035] i
-  reserve i := ![0, 1, 2, 3, 4, 4, 8, 10, 13, 32, 32] i
-  reserve_zero := by decide +kernel
-  reserve_small := by intro i; fin_cases i <;> decide +kernel
-  prime_fit := by decide
-  stage_fit := by intro i; fin_cases i <;> decide +kernel
-  initial_small := by intro k; fin_cases k <;> decide +kernel
-  degree := 2
-  slopeFloor := 1
-  physicalFloor := 307110
-  seedFloor := 18
-
-theorem sources : plan.Sources 2490 2587 := by
-  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i; fin_cases i
-    · exact rank236 50764
-    · exact rank245 57109
-    · exact rank245 64247
-    · exact rank252 64247
-    · exact rank252 72277
-    · exact rank245 81311
-    · exact rank270 91474
-    · exact rank303 102908
-    · exact rank303 115771
-    · exact rank347 208621
-    · exact rank332 264035
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i <;> decide +kernel
-  · intro i; unfold HelperSource.WidthGuard; fin_cases i <;> decide +kernel
-  · intro i; fin_cases i
-    · exact ⟨_, cover443⟩
-    · exact ⟨_, cover444⟩
-    · exact ⟨_, cover445⟩
-    · exact ⟨_, cover446⟩
-    · exact ⟨_, cover448⟩
-    · exact ⟨_, cover447⟩
-    · exact ⟨_, cover449⟩
-    · exact ⟨_, cover450⟩
-    · exact ⟨_, cover451⟩
-    · exact ⟨_, cover453⟩
-    · exact ⟨_, cover452⟩
-
-def price : NormalPrice := ⟨18, 85/100, 80/100, ![3719601184680, 229660113816, 12024482184, 668038800], 9407689166113652⟩
-theorem priced : price.Valid plan := by
-  refine ⟨by decide, by decide, rfl, rfl, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel, ?_⟩
-  intro k; fin_cases k <;> decide +kernel
-
-open Lower6960.Prefix6969MainCases.HighQuadraticFinal16 (plan price valid sources priced) in
-def bounds : NormalBounds Lower6960.Prefix6969MainCases.HighQuadraticFinal16.plan Lower6960.Prefix6969MainCases.HighQuadraticFinal16.price
-    plan price SmallCertificates.primary18 SmallCertificates.rescue18 where
-  main_fee := by decide +kernel
-  rescue_fee := by decide +kernel
-  mainOrd := rfl
-  mainSeed := rfl
-  rescueOrd := rfl
-  rescueSeed := rfl
-  mainMass := by decide +kernel
-  rescueMass := by decide +kernel
-  mainGrade := 335
-  rescueGrade := 246
-  mainDegree := by decide +kernel
-  rescueDegree := by decide +kernel
-
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
-open Research6966
-
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 18))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 18 ≤ seedDegree G)
-    (floor : 307110 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (TransitionPacket.Pair F Crt G SmallCertificates.primary18 SmallCertificates.rescue18) :=
-  TransitionPacket.of_normal F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal16.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal16.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal16.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (graphShape 2 18))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed : 18 ≤ seedDegree G)
-    (floor : 307110 ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : TransitionPacket.Pair F Crt G SmallCertificates.primary18 SmallCertificates.rescue18,
-      P.mainGrade=335 ∧ P.rescueGrade=246 :=
-  TransitionPacket.of_normal_with_grades F Crt
-    Lower6960.Prefix6969MainCases.HighQuadraticFinal16.valid Lower6960.Prefix6969MainCases.HighQuadraticFinal16.priced Lower6960.Prefix6969MainCases.HighQuadraticFinal16.sources sources priced bounds lo hi noPole residues
-    phys prime slope seeded caps known degree seed floor degree seed floor
-
-end Research6969.NormalPrefixData.Seed18
-end Z6969Source0828
-
--- Source: Research6969.PrefixNormalCatalogue
-section Z6969Source0829
-set_option autoImplicit true
-namespace Research6969.TransitionPacket.NormalCatalogue
-noncomputable section
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
-open K1_14_2 (UsesSeed)
-open K1_14 (Equation)
-open K1_14_3 (ProjectedProduct SeedField)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Lower6960 Research6966
-open Far6969RescueGeometry (Model Family word)
-open scoped Classical
-set_option maxRecDepth 18000
-set_option maxHeartbeats 8000000
-
-abbrev seed (i : Fin 18) : ℕ := i.val+1
-def floor (i : Fin 18) : ℕ := ![308033, 308026, 308012, 307992, 307967, 307936, 307899, 307857, 307809, 307755, 307696, 307631, 307560, 307484, 307402, 307312, 307214, 307110] i
-def savedMainGrade (i : Fin 18) : ℕ := ![335, 335, 335, 335, 335, 335, 335, 335, 335, 335, 335, 335, 335, 335, 335, 335, 335, 335] i
-def savedRescueGrade (i : Fin 18) : ℕ := ![386, 387, 387, 315, 319, 319, 371, 387, 319, 315, 319, 319, 256, 293, 293, 293, 293, 246] i
-def mainBook (i : Fin 18) : JointLedger.Book := ![SmallCertificates.primary1, SmallCertificates.primary2, SmallCertificates.primary3, SmallCertificates.primary4, SmallCertificates.primary5, SmallCertificates.primary6, SmallCertificates.primary7, SmallCertificates.primary8, SmallCertificates.primary9, SmallCertificates.primary10, SmallCertificates.primary11, SmallCertificates.primary12, SmallCertificates.primary13, SmallCertificates.primary14, SmallCertificates.primary15, SmallCertificates.primary16, SmallCertificates.primary17, SmallCertificates.primary18] i
-def rescueBook (i : Fin 18) : JointLedger.Book := ![SmallCertificates.rescue1, SmallCertificates.rescue2, SmallCertificates.rescue3, SmallCertificates.rescue4, SmallCertificates.rescue5, SmallCertificates.rescue6, SmallCertificates.rescue7, SmallCertificates.rescue8, SmallCertificates.rescue9, SmallCertificates.rescue10, SmallCertificates.rescue11, SmallCertificates.rescue12, SmallCertificates.rescue13, SmallCertificates.rescue14, SmallCertificates.rescue15, SmallCertificates.rescue16, SmallCertificates.rescue17, SmallCertificates.rescue18] i
-
-
-theorem packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D) (i : Fin 18)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (Prefix6969Rescue.graphShape 2 (seed i)))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed_lower : seed i ≤ seedDegree G)
-    (physical : floor i ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (Pair F Crt G (mainBook i) (rescueBook i)) := by
-  fin_cases i
-  · exact NormalPrefixData.Seed1.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed2.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed3.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed4.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed5.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed6.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed7.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed8.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed9.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed10.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed11.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed12.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed13.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed14.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed15.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed16.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed17.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed18.packet F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-
-theorem packet_with_grades {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D) (i : Fin 18)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j k, (D.block j).eval (nodeL k) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G (Prefix6969Rescue.graphShape 2 (seed i)))
-    (known : PrefixRows.Common (evaluated Crt (word M) Prefix6969Helper.helperBank.shape
-      (Prefix6969Helper.helperCutoff M.overhead.toNat)) G)
-    (degree : 2 ≤ jetDegree G) (seed_lower : seed i ≤ seedDegree G)
-    (physical : floor i ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ P : Pair F Crt G (mainBook i) (rescueBook i),
-      P.mainGrade=savedMainGrade i ∧ P.rescueGrade=savedRescueGrade i := by
-  fin_cases i
-  · exact NormalPrefixData.Seed1.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed2.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed3.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed4.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed5.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed6.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed7.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed8.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed9.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed10.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed11.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed12.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed13.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed14.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed15.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed16.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed17.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-  · exact NormalPrefixData.Seed18.packet_with_grades F Crt lo hi noPole residues phys prime slope seeded caps known degree seed_lower physical
-
-
-theorem miscFastSb (i : Fin 18) (sw : ℕ) (hs : seed i = sw)
-    (h : ∀ j k : Fin 22, j.val+k.val ≤ 21 →
-      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133658 sw)
-      (JointRouted.ordWeight 133658 1) 280000000000000000 j.val k.val) :
-    ∀ j k : Fin 22, j.val+k.val ≤ 21 →
-      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133658 (seed i))
-      (JointRouted.ordWeight 133658 1) 280000000000000000 j.val k.val := by
-  subst hs
-  exact h
-
-theorem small_bill (i : Fin 18) :
-    ∀ j k : Fin 22, j.val+k.val ≤ 21 →
-      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133658 (seed i))
-      (JointRouted.ordWeight 133658 1) 280000000000000000 j.val k.val := by
-  fin_cases i
-  · refine miscFastSb _ 1 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary1 SmallCertificates.rescue1
-      (JointRouted.seedWeight 133658 1) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price1, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill1
-  · refine miscFastSb _ 2 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary2 SmallCertificates.rescue2
-      (JointRouted.seedWeight 133658 2) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price2, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill2
-  · refine miscFastSb _ 3 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary3 SmallCertificates.rescue3
-      (JointRouted.seedWeight 133658 3) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price3, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill3
-  · refine miscFastSb _ 4 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary4 SmallCertificates.rescue4
-      (JointRouted.seedWeight 133658 4) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price4, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill4
-  · refine miscFastSb _ 5 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary5 SmallCertificates.rescue5
-      (JointRouted.seedWeight 133658 5) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price5, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill5
-  · refine miscFastSb _ 6 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary6 SmallCertificates.rescue6
-      (JointRouted.seedWeight 133658 6) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price6, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill6
-  · refine miscFastSb _ 7 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary7 SmallCertificates.rescue7
-      (JointRouted.seedWeight 133658 7) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price7, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill7
-  · refine miscFastSb _ 8 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary8 SmallCertificates.rescue8
-      (JointRouted.seedWeight 133658 8) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price8, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill8
-  · refine miscFastSb _ 9 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary9 SmallCertificates.rescue9
-      (JointRouted.seedWeight 133658 9) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price9, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill9
-  · refine miscFastSb _ 10 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary10 SmallCertificates.rescue10
-      (JointRouted.seedWeight 133658 10) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price10, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill10
-  · refine miscFastSb _ 11 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary11 SmallCertificates.rescue11
-      (JointRouted.seedWeight 133658 11) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price11, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill11
-  · refine miscFastSb _ 12 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary12 SmallCertificates.rescue12
-      (JointRouted.seedWeight 133658 12) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price12, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill12
-  · refine miscFastSb _ 13 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary13 SmallCertificates.rescue13
-      (JointRouted.seedWeight 133658 13) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price13, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill13
-  · refine miscFastSb _ 14 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary14 SmallCertificates.rescue14
-      (JointRouted.seedWeight 133658 14) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price14, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill14
-  · refine miscFastSb _ 15 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary15 SmallCertificates.rescue15
-      (JointRouted.seedWeight 133658 15) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price15, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill15
-  · refine miscFastSb _ 16 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary16 SmallCertificates.rescue16
-      (JointRouted.seedWeight 133658 16) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price16, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill16
-  · refine miscFastSb _ 17 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary17 SmallCertificates.rescue17
-      (JointRouted.seedWeight 133658 17) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price17, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill17
-  · refine miscFastSb _ 18 rfl ?_
-    change ∀ a b : Fin 22, a.val+b.val ≤ 21 → JointLedger.Pass
-      SmallCertificates.primary18 SmallCertificates.rescue18
-      (JointRouted.seedWeight 133658 18) (JointRouted.ordWeight 133658 1) 280000000000000000 a.val b.val
-    rw [SmallCertificates.seed_price18, SmallCertificates.ordinate_price]
-    exact SmallCertificates.bill18
-
-theorem reduce {u del} {M : Model u del} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet}
-    (i : Fin 18) (P : Pair F Crt G (mainBook i) (rescueBook i))
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (prime : Prime G) (slope : G.natDegree = 1) (degree : 2 ≤ jetDegree G)
-    (caps : RowCaps G (Prefix6969Rescue.graphShape 2 (seed i))) :
-    Γ.card≤280000000000000000 ∨ ∃ (f : Equation) (H : Pade.Row SeedField),
-      ProjectedProduct (P.main∪P.rescue) f ∧ 22≤f.natDegree ∧ H.primitive ∧
-      H.graphDegree≤TransitionClassification.maxGraph (TransitionClassification.band f.natDegree) ∧
-      Pade.Controls (H.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets (P.main∪P.rescue))
-        (TransitionClassification.content (TransitionClassification.band f.natDegree)) := by
-  have equal : jetDegree G = 2 := Nat.le_antisymm
-    ((K1_14_2_2_2_1.jetDegree_le G 2).mpr fun j k hn => (caps j k hn).1) degree
-  have width (j k : ℕ) : ((G.coeff j).coeff k).totalDegree ≤ seed i := by
-    by_cases zero : (G.coeff j).coeff k = 0
-    · simp [zero]
-    · exact (caps j k zero).2.2
-  have phys : 131071+M.overhead ≤ (133658 : ℤ) := by omega
-  have msmall : 41*(mainBook i).seedMass < K1.p := by fin_cases i <;> decide +kernel
-  have rsmall : 41*(rescueBook i).seedMass < K1.p := by fin_cases i <;> decide +kernel
-  have table : ∀ j k : Fin 22, j.val+k.val ≤ 21 →
-      JointLedger.Pass (mainBook i) (rescueBook i) (JointRouted.seedWeight 133658 (seed i))
-      (JointRouted.ordWeight 133658 (jetDegree G-1)) 280000000000000000 j.val k.val := by
-    simpa only [equal, show 2-1=1 by decide] using small_bill i
-  exact P.reduce lo (hi.trans (by decide)) prime slope degree (Nat.succ_pos i.val) width
-    (by decide : 0<133658) phys (by decide) (by decide) msmall rsmall table
-
-
-
-end
-end Research6969.TransitionPacket.NormalCatalogue
-end Z6969Source0829
-
--- Source: Research6969.PrefixNearModel
-section Z6969Source0830
-set_option autoImplicit true
-set_option Elab.async false
-set_option maxRecDepth 18000
-set_option maxHeartbeats 3500000
-
-namespace Lower6960.Prefix6969Early
-noncomputable section
-
-open Finset Polynomial
-open K1_14 (Jet)
-open K1_14_1 (PoleData CRTLift MarkResidues nodeL)
-open K1_14_2_2 (RowCaps)
-open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family)
-open Prefix6969Rescue (graphShape)
-open Research6969 Research6966
-open Research6969.TransitionPacket (Pair)
-open Research6969.TransitionPacket.NormalCatalogue (mainBook rescueBook savedMainGrade savedRescueGrade)
-
-abbrev NormalSeed := Research6969.TransitionPacket.NormalCatalogue.seed
-abbrev NormalFloor := Research6969.TransitionPacket.NormalCatalogue.floor
-
-inductive Outcome {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D) : Type where
-  | ordinary : Packet F Crt nearFee nearOrd nearSeed nearGrade nearWidth → Outcome F Crt
-  | quadratic19 : Packet F Crt 235334342244994476 124136401111740 1817642895608 336 4851 → Outcome F Crt
-  | cubicWide : Packet F Crt 234330082399031653 120708380414700 1818807159480 336 4150 → Outcome F Crt
-  | quinticMid : Packet F Crt 233206686769834436 121629787325460 1818493958952 336 4321 → Outcome F Crt
-  | normal (i : Fin 18) (G : Jet) (prime : Prime G) (slope : G.natDegree=1)
-      (degree : 2≤jetDegree G) (caps : RowCaps G (graphShape 2 (NormalSeed i)))
-      (seedExact : seedDegree G=NormalSeed i)
-      (packet : Pair F Crt G (mainBook i) (rescueBook i))
-      (mainGrade : packet.mainGrade=savedMainGrade i) (rescueGrade : packet.rescueGrade=savedRescueGrade i) : Outcome F Crt
-
-private def into56 (i : Fin 18) : Fin 56 := ⟨i.val,i.isLt.trans (by decide)⟩
-private theorem floor_dom (i : Fin 18) : NormalFloor i≤threshold (into56 i) := by
-  fin_cases i <;> decide +kernel
-
-/-- The outer helper's actual degree, seed interval, and physical weight
-choose between the native light/ordinary, early, and normal packets. -/
-theorem route_using
-    (choose : ∀ (a : Fin 6) (j : Fin 56), UniformAllowed (a.val+2) (seed j) →
-      ∃ l u w : ℕ, l≤seed j ∧ seed j≤u ∧
-        w≤(if a.val=0 then threshold j else (a.val+2)*128484-1) ∧
-        ∃ c : NearCase (a.val+2) l u w, c.uniform)
-    {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
-    (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
-    (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
-    Nonempty (Outcome F Crt) := by
-  obtain ⟨R, unit | ⟨phys, common, slope, jd, jmax, sd, smax, jbound, floor⟩⟩ :=
-    Prefix6969NearOuter.split F Crt lo hi noPole residues
-  · obtain ⟨P⟩:=Prefix6969NearOuter.ordinary R hi noPole residues (Or.inl unit)
-    exact ⟨.ordinary P⟩
-  let G := R.out.exception
-  have prime : Prime G := Prefix6969MiddleTransfer.prime_of_irred common.1
-  by_cases affine : jetDegree G=1
-  · obtain ⟨P⟩:=Prefix6969NearOuter.ordinary R hi noPole residues (Or.inr ⟨prime,slope,affine,smax⟩)
-    exact ⟨.ordinary P⟩
-  change 1≤jetDegree G at jd
-  change jetDegree G≤7 at jmax
-  change 1≤seedDegree G at sd
-  have nonlin : 2≤jetDegree G := by omega
-  have sm : seedDegree G≤56 := jbound nonlin
-  let a : Fin 6 := ⟨jetDegree G-2,by omega⟩
-  let j : Fin 56 := ⟨seedDegree G-1,by omega⟩
-  have ae : a.val+2=jetDegree G := by dsimp [a]; omega
-  have se : seed j=seedDegree G := by dsimp [seed,j]; omega
-  let W := RawPhysicalDegree.weight (131071-M.overhead.toNat) (131071-M.overhead.toNat-1) phys.raw
-  have high : jetDegree G=2 → threshold j≤W → Nonempty (Outcome F Crt) := by
-    intro quad enough
-    by_cases sm18 : seedDegree G≤18
-    · let i : Fin 18 := ⟨seedDegree G-1,by omega⟩
-      have ise : NormalSeed i=seedDegree G := by dsimp [NormalSeed,i]; omega
-      have ie : into56 i=j := Fin.ext rfl
-      have physical := (floor_dom i).trans (ie.symm ▸ enough)
-      have shape : RowCaps G (graphShape 2 (NormalSeed i)) := by
-        intro s k hn
-        have h : G.coeff s≠0 := fun eq=>hn (by simp [eq])
-        exact ⟨(K1_14_2_2_2_1.jetDegree_le G 2).mp quad.le s k hn,
-          (le_natDegree_of_ne_zero h).trans slope.le,
-          (K1_14_2_2_2_1.seedDegree_le G _).mp ise.ge s k⟩
-      obtain ⟨P,mr,rr⟩ := TransitionPacket.NormalCatalogue.packet_with_grades
-        F Crt i lo hi noPole residues phys prime slope common.2.2.1 shape common
-        quad.ge ise.le physical
-      exact ⟨.normal i G prime slope quad.ge shape ise.symm P mr rr⟩
-    by_cases seed19 : seedDegree G=19
-    · have j19 : j=(18:Fin 56) := by apply Fin.ext; dsimp [j]; omega
-      have physical : 307001≤W := by rw [j19] at enough; exact enough
-      obtain ⟨P⟩ := NearSavedQuadraticSingletons0.data.run F Crt lo hi noPole residues
-        phys common slope quad (by decide) seed19.ge seed19.le physical
-      rw [NearSavedQuadraticSingletons0.fee_exact] at P
-      exact ⟨.quadratic19 P⟩
-    have allowed : UniformAllowed (a.val+2) (seed j) := by
-      rw [ae,se,quad]
-      unfold UniformAllowed
-      omega
-    obtain ⟨l,h,w,lower,upper,physfit,c,pay⟩ := choose a j allowed
-    have first : a.val=0 := by omega
-    have physical : w≤W := (by simpa only [if_pos first] using physfit : w≤threshold j).trans enough
-    obtain ⟨P⟩ := c.run F Crt lo hi noPole residues phys common slope ae.symm
-      (by omega) (se ▸ lower) (se ▸ upper) physical
-    obtain ⟨Q⟩ := P.reprice pay.1 pay.2.1 pay.2.2
-    exact ⟨.ordinary Q⟩
-  by_cases quad : jetDegree G=2
-  · by_cases low : W<threshold j
-    · obtain ⟨P⟩ := light_packet F Crt lo hi noPole residues phys common slope quad j sd se.ge low
-      exact ⟨.ordinary P⟩
-    · exact high quad (Nat.le_of_not_gt low)
-  by_cases cubic : jetDegree G=3 ∧ 41≤seedDegree G
-  · have fw : 385451≤W := by have t:=floor; change jetDegree G*128484-1≤W at t; rwa [cubic.1] at t
-    obtain ⟨P⟩ := NearSavedRepricedHelperCases0.data.run F Crt lo hi noPole residues phys common slope
-      cubic.1 (by decide) cubic.2 sm fw
-    rw [NearSavedRepricedHelperCases0.fee_exact] at P
-    exact ⟨.cubicWide P⟩
-  by_cases quintic : jetDegree G=5 ∧ 26≤seedDegree G ∧ seedDegree G≤40
-  · have fw : 642419≤W := by have t:=floor; change jetDegree G*128484-1≤W at t; rwa [quintic.1] at t
-    obtain ⟨P⟩ := NearSavedRepricedHelperCases1.data.run F Crt lo hi noPole residues phys common slope
-      quintic.1 (by decide) quintic.2.1 quintic.2.2 fw
-    rw [NearSavedRepricedHelperCases1.fee_exact] at P
-    exact ⟨.quinticMid P⟩
-  have allowed : UniformAllowed (a.val+2) (seed j) := by
-    rw [ae,se]
-    unfold UniformAllowed
-    omega
-  obtain ⟨l,h,w,lower,upper,physfit,c,pay⟩ := choose a j allowed
-  have nz : a.val≠0 := by omega
-  have physical : w≤W := by
-    simp only [if_neg nz,ae] at physfit
-    exact physfit.trans floor
-  obtain ⟨P⟩ := c.run F Crt lo hi noPole residues phys common slope ae.symm
-    (by omega) (se ▸ lower) (se ▸ upper) physical
-  obtain ⟨Q⟩ := P.reprice pay.1 pay.2.1 pay.2.2
-  exact ⟨.ordinary Q⟩
-
-end
-end Lower6960.Prefix6969Early
-end Z6969Source0830
 
 -- Source: Research6969.TerminalLedger
 section Z6969Source0831
@@ -3481,7 +600,7 @@ theorem clipped_axes (c k v x cap narrow:ℤ) (nonneg:0≤k) (vx:x≤v)
     c*v+k*x ≤ max 0 c*cap + (max 0 (c+k)-max 0 c)*min narrow cap := by
   let base:=max 0 c
   let peak:=max 0 (c+k)
-  have bb:0≤base:=le_max_left .. 
+  have bb:0≤base:=le_max_left ..
   have p:base≤peak:=max_le_max_left _ (by omega)
   have off:=mul_le_mul_of_nonneg_right (le_max_right 0 c) (show 0≤v-x by omega)
   have on:=mul_le_mul_of_nonneg_right (le_max_right 0 (c+k)) xn
@@ -3516,7 +635,7 @@ theorem split_cost (marks inside outside deg offDegree v w axis:ℤ)
       max 0 c*seedMax+(max 0 (c+axisRate)-max 0 c)*min narrowMax seedMax := by
   intro off c
   obtain ⟨dl,dh,vc,ac,av⟩:=bounds
-  have offN:0≤off:=le_max_left .. 
+  have offN:0≤off:=le_max_left ..
   have x1:=mul_le_mul_of_nonneg_right (le_max_right 0 (rawOff-creditSeed)) wn
   have x2:=mul_le_mul_of_nonneg_left source offN
   have y:=choose_degree (ordinate-creditDegree) deg gradeLo gradeHi dl dh
@@ -3547,10 +666,10 @@ open scoped Classical
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 7000
 
-abbrev On {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179662 M Γ)
+abbrev On {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179652 M Γ)
     (q:Surface) (z:K):Prop:=∀ P∈q.asIdeal,jetAt P (M.label z) (F.scalar z)=0
 
-structure Split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179662 M Γ)
+structure Split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179652 M Γ)
     (T:Finset K) (S:Finset Surface) (G:Jet) where
   onEq:Equation
   offEq:Equation
@@ -3564,7 +683,7 @@ structure Split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 1
   onMarks:∀z∈onLabels,∃q∈owning G S,On F q z
   offMarks:∀z∈offLabels,∃q∈outside G S,On F q z
 
-theorem exists_split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179662 M Γ)
+theorem exists_split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.FamilyAt 179652 M Γ)
     (T:Finset K) (S:Finset Surface) (G:Jet) (geo:∀q∈S,Parent q) (cover:∀z∈T,∃q∈S,On F q z):
     Nonempty (Split F T S G) := by
   classical
@@ -3581,7 +700,7 @@ theorem exists_split {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ} (F:P1.Famil
     intro hit
     exact off (mem_filter.mpr ⟨present,q,mem_filter.mpr ⟨hq,hit⟩,mark⟩)
 
-theorem measured {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.FamilyAt 179662 M Γ}
+theorem measured {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.FamilyAt 179652 M Γ}
     (P:Split F T S G) (sources:Finset (Ideal Ambient)) (active:∀J∈sources,Active J)
     (origins:∀q∈S,∃J∈sources,q.asIdeal=J.comap toJet):
     P.onEq.natDegree+P.offEq.natDegree≤mass sources 0 ∧
@@ -3598,7 +717,7 @@ theorem measured {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.Fam
       exact ⟨Q,mem_filter.mpr ⟨hQ,by have off: G∉q.asIdeal:=(mem_filter.mp h).2;rwa [eq] at off⟩,eq⟩)
   exact ⟨(Nat.add_le_add geomA.1 geomB.1).trans_eq (split_mass ..),(Nat.add_le_add geomA.2 geomB.2).trans_eq (split_mass ..)⟩
 
-theorem labels_root {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.FamilyAt 179662 M Γ}
+theorem labels_root {u deleted} {M:P1.ModelAt 33911 u deleted} {Γ T S G} {F:P1.FamilyAt 179652 M Γ}
     (P:Split F T S G):
     (∀z∈P.onLabels,(P.onEq.map (graphEval (M.label z))).eval (atX (F.scalar z))=0) ∧
     (∀z∈P.offLabels,(P.offEq.map (graphEval (M.label z))).eval (atX (F.scalar z))=0) := by
@@ -3641,7 +760,7 @@ open scoped Classical
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 8500
 
-variable {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179662 M Γ) (sub:T⊆Γ)
+variable {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179652 M Γ) (sub:T⊆Γ)
 variable {parents:Finset Surface} {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive)
 variable (S:Split F T parents N.poly)
 
@@ -3665,10 +784,10 @@ theorem marked {v w:ℕ} (high:M.overhead.toNat≤2733)
 include sub gp
 theorem nonlinear {d u v:ℕ} (large:2≤G.graphDegree) (up:0<u)
     (seed:∀j i,((N.poly.coeff j).coeff i).totalDegree≤u) (bound:K1_14_4.seedDegree S.onEq≤v)
-    (small:(2*G.graphDegree-1)*u<p) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p) :
+    (small:(2*G.graphDegree-1)*u<p) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179652) (tame:d<p) :
     S.onLabels.card≤(2*G.graphDegree-1)*((p+1)*u)+S.onEq.natDegree*JointRouted.seedWeight d u^2+
       2*v*JointRouted.seedWeight d u*JointRouted.ordWeight d (G.graphDegree-1) := by
-  have fit:179662≤Fintype.card K1.I:=by rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18)];decide
+  have fit:179652≤Fintype.card K1.I:=by rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18)];decide
   have a:=NativeSurfaceCount.price_equation F (S.onSub.trans sub) S.onProduct.primitive.ne_zero N gp large up
     seed ((K1_14_4.seedDegree_le_iff ..).mp bound) small phys dp gap fit tame (by
       intro z hz;obtain ⟨q,_,owned,atQ⟩:=owners F N S z hz
@@ -3679,8 +798,8 @@ theorem nonlinear {d u v:ℕ} (large:2≤G.graphDegree) (up:0<u)
 
 theorem affine {d width:ℕ} (linear:G.graphDegree=1) (up:0<width)
     (seed:∀j i,((N.poly.coeff j).coeff i).totalDegree≤width) (small:width<p)
-    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p) :
-    S.onLabels.card≤p*width+(3*(d*width)^2*(262144-d)^3)/(179662-d)^3 := by
+    (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179652) (tame:d<p) :
+    S.onLabels.card≤p*width+(3*(d*width)^2*(262144-d)^3)/(179652-d)^3 := by
   apply NativeAffineTariff.price_floor F (S.onSub.trans sub) N gp linear width up _ small d phys tame dp gap
     (by decide) (owners F N S)
   intro j i
@@ -3712,7 +831,7 @@ theorem coefficient_mono : Monotone coefficient := by
   intro i j ij
   unfold coefficient
   apply Nat.mul_le_mul_right
-  exact Nat.sub_le_sub_right (Nat.add_le_add (Near6969FactorPrice.rate_mono (max_le_max_left 3 ij))
+  exact Nat.sub_le_sub_right (Nat.add_le_add (Research6969.Near6969FactorPrice.rate_mono (max_le_max_left 3 ij))
     (Nat.mul_le_mul_left 2 ij)) _
 
 theorem marked_fee {e n v grade:ℕ} (le:e≤n) (bound:e≤grade) (ge:3≤grade) :
@@ -3743,7 +862,7 @@ structure Inputs (b:Book) (gradeCap offCap:ℕ) where
 
 /-- Construct the input to the price ledger from actual projected parents.
 The filtered on-graph and off-graph sources partition their seed mass. -/
-theorem inputs {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} {F:P1.FamilyAt 179662 M Γ}
+theorem inputs {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} {F:P1.FamilyAt 179652 M Γ}
     {A G} (S:Split F T A G) (sub:T⊆Γ) (hi:M.overhead.toNat≤2733)
     (book:Book) (gradeCap offCap:ℕ) (ge:3≤gradeCap)
     (J:Finset (Ideal K1_14_2.Ambient)) (active:∀q∈J,K1_14_2_2.Active q)
@@ -3869,7 +988,7 @@ set_option maxHeartbeats 1300000
 a label that is not a root of the global off-graph polynomial has an actual
 on-graph parent. Counting the entire specialized off factor first also gives
 the exact seed credit of the original full projection. -/
-structure Parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179662 M Γ) (T:Finset K)
+structure Parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179652 M Γ) (T:Finset K)
     (parents:Finset Surface) (G:Jet) (f H J:Equation) where
   onEq:Equation
   offLabels:Finset K
@@ -3888,7 +1007,7 @@ structure Parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179662 M 
   offRoots:∀z∈offLabels,(J.map (graphEval (M.label z))).eval (atX (F.scalar z))=0
   onSurface:∀z∈onLabels,∃q∈NearBook.owning G parents,GraphPartition.On F q z
 
-theorem parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179662 M Γ) {T:Finset K}
+theorem parts {u del} {M:P1.ModelAt 33911 u del} {Γ} (F:P1.FamilyAt 179652 M Γ) {T:Finset K}
     (parents:Finset Surface) (G:Jet) {f H J:Equation} (full:JointProjection.Product parents f)
     (on:JointProjection.Product (NearBook.owning G parents) H) (off:JointProjection.Product (NearBook.outside G parents) J)
     (marks:∀z∈T,∃q∈parents,GraphPartition.On F q z) : Nonempty (Parts F T parents G f H J) := by
@@ -3981,8 +1100,8 @@ namespace Research6969.AmbientWords
 noncomputable section
 open K1 (K I p node)
 open K1_14 (FX atX)
-open Research6966.NonlinearMarkRows (Eqn evaluate)
-open Research6966.NonlinearMarkDegrees (cap)
+open _root_.Research6966.NonlinearMarkRows (Eqn evaluate)
+open _root_.Research6966.NonlinearMarkDegrees (cap)
 open MarkedAdaptive (Coordinates price)
 open MvPolynomial Finset
 open scoped Classical Differential
@@ -4114,16 +1233,16 @@ theorem regular {a₀ : P1.Words} {deleted : Finset I} {maxHeight agreement d U:
   rwa [show W.card=T.card from card_image_of_injective _ inject] at counted
 
 
-theorem round {t r u d:ℕ} (bound:(t:ℚ)≤((3*r*u^2:ℕ):ℚ)*price (Fintype.card I) d 179662^3) :
+theorem round {t r u d:ℕ} (bound:(t:ℚ)≤((3*r*u^2:ℕ):ℚ)*price (Fintype.card I) d 179652^3) :
     t≤3*JointRouted.ordWeight d r*JointRouted.seedWeight d u^2:=by
-  let R:=price (Fintype.card I) d 179662
+  let R:=price (Fintype.card I) d 179652
   have z:0≤R:=by unfold R price;positivity
   have xs:R*u≤(JointRouted.seedWeight d u:ℚ):=by
     unfold JointRouted.seedWeight;push_cast
     have cp:=Nat.le_ceil (R*u);linarith
   have ys:R*r≤(JointRouted.ordWeight d r:ℚ):=by
     unfold JointRouted.ordWeight
-    let extra:ℚ:=((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ)
+    let extra:ℚ:=((Fintype.card I-d:ℕ):ℚ)/(179652-d:ℕ)
     have en:0≤extra:=by dsimp [extra];positivity
     have cp:=Nat.le_ceil (R*r+extra)
     push_cast
@@ -4148,7 +1267,7 @@ namespace Research6969.BoxEmbedding
 noncomputable section
 open Finset MvPolynomial Module
 open scoped BigOperators Pointwise
-open Research6966.WordSurfaceInterpolation (rect in_rect rectangle_dimension)
+open _root_.Research6966.WordSurfaceInterpolation (rect in_rect rectangle_dimension)
 variable {F σ:Type*} [Field F] [Fintype σ] [DecidableEq σ]
 
 def exps (w:σ→ℕ) : Set (σ→₀ℕ) := {m|∀ i,m i≤w i}
@@ -4321,7 +1440,7 @@ namespace Research6969.OneSeed
 noncomputable section
 open K1 (K I p node)
 open K1_14 (FX atX)
-open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
+open Research6966 _root_.Research6966.NonlinearMarkRows _root_.Research6966.NonlinearMarkDegrees
 open MvPolynomial Finset
 open scoped BigOperators Classical Differential
 attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
@@ -4466,8 +1585,8 @@ namespace Research6969.OneSeed
 noncomputable section
 open K1 (K I p)
 open K1_14 (FX atX)
-open Research6966.NonlinearMarkRows (Eqn evaluate)
-open Research6966.NonlinearMarkDegrees (cap)
+open _root_.Research6966.NonlinearMarkRows (Eqn evaluate)
+open _root_.Research6966.NonlinearMarkDegrees (cap)
 open MvPolynomial Finset
 open scoped Differential
 attribute [local instance] Research6966.GenericPhysicalCentre.physical Research6966.GenericPhysicalCentre.seeds
@@ -4544,8 +1663,8 @@ namespace Research6969.OneSeed
 noncomputable section
 open K1 (K I p)
 open K1_14 (FX atX)
-open Research6966.NonlinearMarkRows (Eqn evaluate)
-open Research6966.NonlinearMarkDegrees (cap)
+open _root_.Research6966.NonlinearMarkRows (Eqn evaluate)
+open _root_.Research6966.NonlinearMarkDegrees (cap)
 open MvPolynomial Finset
 open scoped Differential Classical BigOperators
 attribute [local instance] Research6966.GenericPhysicalCentre.physical Research6966.GenericPhysicalCentre.seeds
@@ -4656,7 +1775,7 @@ noncomputable section
 open K1 (I K p)
 open K1_14 (FX atX)
 open OneSeed
-open Research6966.NonlinearMarkRows (Eqn evaluate)
+open _root_.Research6966.NonlinearMarkRows (Eqn evaluate)
 open Finset MvPolynomial
 open scoped Classical Differential
 attribute [local instance] Research6966.GenericPhysicalCentre.physical Research6966.GenericPhysicalCentre.seeds
@@ -4686,14 +1805,14 @@ private theorem supported (P:Eqn (Fin 2) FX) (empty:∀i,(P.coeff i).totalDegree
 
 /-- When the differential equation has no seed, every regular word lies
 on the dummy zero-seed line. Its point count costs only the ordinate degree. -/
-theorem line {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179662 M Γ) (sub:T⊆Γ)
-    {r d:ℕ} (rp:0<r) (dp:0<d) (gap:d<179662) (tame:d<p)
+theorem line {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179652 M Γ) (sub:T⊆Γ)
+    {r d:ℕ} (rp:0<r) (dp:0<d) (gap:d<179652) (tame:d<p)
     (A B:Eqn (Fin 2) FX) (ay:A.natDegree≤r) (byDeg:B.natDegree≤r+1)
     (az:∀i,(A.coeff i).totalDegree=0) (bz:∀i,(B.coeff i).totalDegree=0)
     (degree:∀z∈T,(F.scalar z).natDegree≤d)
     (laws:∀z∈T,let ev:=evaluate (NativeSurfaceCount.label (M.label z)) (atX (F.scalar z))
       (ev A*atX (F.scalar z).derivative=ev B) ∧ ev A≠0) :
-    (T.card:ℚ)≤(r:ℚ)*MarkedAdaptive.price (Fintype.card I) d 179662 := by
+    (T.card:ℚ)≤(r:ℚ)*MarkedAdaptive.price (Fintype.card I) d 179652 := by
   let H:Eqn (Fin 2) FX:=Polynomial.C (MvPolynomial.X 0)
   have hm:supportedOn 0 H:=by
     intro n k hk
@@ -4702,7 +1821,7 @@ theorem line {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 1
     | succ n=>simp [H]
   have hv (i:ℕ):(H.coeff i).degreeOf 0≤1:=by
     cases i <;>simp [H,MvPolynomial.degreeOf_X]
-  have size:179662≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  have size:179652≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
   have pair (z) (hz:z∈T):
       evaluate (fun _=>0) (atX (F.scalar z)) A * atX (F.scalar z).derivative =
         evaluate (fun _=>0) (atX (F.scalar z)) B ∧ evaluate (fun _=>0) (atX (F.scalar z)) A≠0:=by
@@ -4718,7 +1837,7 @@ theorem line {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 1
 
 /-- A seed-independent retained equation has at most its degree many
 distinct marked words, regardless of the number of labels. -/
-theorem roots {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179662 M Γ)
+theorem roots {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179652 M Γ)
     (sub:T⊆Γ) (H:Eqn (Fin 2) FX) (hn:H≠0) (empty:∀i,(H.coeff i).totalDegree=0)
     (hits:∀z∈T,evaluate (NativeSurfaceCount.label (M.label z)) (atX (F.scalar z)) H=0) : T.card≤H.natDegree:=by
   classical
@@ -4747,7 +1866,7 @@ open Finset
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 9000
 
-abbrev A:ℕ:=179662
+abbrev A:ℕ:=179652
 abbrev n:ℕ:=262144
 def num (d u:ℕ):ℕ:=(n-A)*((2*d-1)*u)+(A-d)
 def linePrice (d u:ℕ):ℕ:=num d u^2/(A-d)^2
@@ -4766,7 +1885,7 @@ theorem line_mono {x y u:ℕ} (le:x≤y) (gap:y<A) : linePrice x u≤linePrice y
     exact Nat.add_le_add_right l _
   have sq:=Nat.pow_le_pow_left frac 2
   rw [Nat.mul_pow,Nat.mul_pow] at sq
-  have div:linePrice x u*(A-x)^2≤(num x u)^2:=Nat.div_mul_le_self .. 
+  have div:linePrice x u*(A-x)^2≤(num x u)^2:=Nat.div_mul_le_self ..
   apply (Nat.le_div_iff_mul_le (pow_pos small _)).mpr
   apply Nat.le_of_mul_le_mul_right (c:=(A-x)^2) _ (pow_pos big _)
   calc (linePrice x u*(A-y)^2)*(A-x)^2=(linePrice x u*(A-x)^2)*(A-y)^2:=by ring
@@ -4799,7 +1918,7 @@ theorem family {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt
     (low:RawPhysicalDegree.weight (131071-h) (131071-h-1) phys.raw<cutoff) (ok:Valid last width cutoff fee): T.card≤fee:=by
   have hl:h≤131070:=by omega
   have primeCap:131071+h<p:=by change 131071+h<2130706433;omega
-  have lastA:131071+last<A:=by change 131071+last<179662;omega
+  have lastA:131071+last<A:=by change 131071+last<179652;omega
   have physical:131071+M.overhead≤(131071+h:ℕ):=by omega
   have priced:=PhysicalHelperTariff.price F sub hp hl phys prime slope quad width (131071+h) cap char
     physical le_rfl primeCap (by omega) nodes res belongs
@@ -4818,8 +1937,8 @@ open K1 (K I p)
 open K1_14 (FX Equation Jet atX jetAt)
 open K1_14_3 (SeedField)
 open Research6966
-open Research6966.NativeGraphExceptional (den rhs)
-open Research6966.NonlinearMarkRows (evaluate)
+open _root_.Research6966.NativeGraphExceptional (den rhs)
+open _root_.Research6966.NonlinearMarkRows (evaluate)
 open NativeSurfaceCount (label)
 open Finset Polynomial
 open scoped Classical Differential
@@ -4827,7 +1946,7 @@ attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.
 set_option maxRecDepth 9500
 set_option maxHeartbeats 1600000
 
-variable {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179662 M Γ)
+variable {u del} {M:P1.ModelAt 33911 u del} {Γ T:Finset K} (F:P1.FamilyAt 179652 M Γ)
 variable {G:Pade.Row SeedField} (N:Research6966.PadeNativeQuotient.Native G)
 
 abbrev ev (z:K):Equation→+*FX:=evaluate (label (M.label z)) (atX (F.scalar z))
@@ -4858,26 +1977,26 @@ private theorem degree {d:ℕ} (phys:131071+M.overhead≤(d:ℤ)) (sub:T⊆Γ) {
 
 theorem constant_regular {d:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     (empty:∀j i,((N.poly.coeff j).coeff i).totalDegree≤0) (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ))
-    (dp:0<d) (gap:d<179662) (tame:d<p) (laws:∀z∈T,law F N z) (reg:∀z∈T,regular F N z) :
+    (dp:0<d) (gap:d<179652) (tame:d<p) (laws:∀z∈T,law F N z) (reg:∀z∈T,regular F N z) :
     T.card≤JointRouted.ordWeight d (G.graphDegree-1):=by
   obtain ⟨ord,rh⟩:=NativeGraphMarks.equation_degrees N gp
   have raw:=ZeroSeeds.line F sub (by omega:0<G.graphDegree-1) dp gap tame (den N) (rhs N) ord
     (rh.trans (by omega)) (fun i=>Nat.eq_zero_of_le_zero (empty 1 i))
     (fun i=>by simpa only [rhs,coeff_neg,MvPolynomial.totalDegree_neg] using Nat.eq_zero_of_le_zero (empty 0 i))
     (fun _ hz=>degree F phys sub hz) (fun z hz=>⟨laws z hz,reg z hz⟩)
-  let R:=MarkedAdaptive.price (Fintype.card I) d 179662
-  have ceil:=Nat.le_ceil (R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ))
-  have extra:(0:ℚ)≤((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ):=by positivity
+  let R:=MarkedAdaptive.price (Fintype.card I) d 179652
+  have ceil:=Nat.le_ceil (R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179652-d:ℕ))
+  have extra:(0:ℚ)≤((Fintype.card I-d:ℕ):ℚ)/(179652-d:ℕ):=by positivity
   have bound:(T.card:ℚ)≤(JointRouted.ordWeight d (G.graphDegree-1):ℚ):=by
     change (T.card:ℚ)≤((G.graphDegree-1:ℕ):ℚ)*R at raw
     unfold JointRouted.ordWeight
-    change (T.card:ℚ)≤((⌈R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179662-d:ℕ)⌉₊+4:ℕ):ℚ)
+    change (T.card:ℚ)≤((⌈R*(G.graphDegree-1:ℕ)+((Fintype.card I-d:ℕ):ℚ)/(179652-d:ℕ)⌉₊+4:ℕ):ℚ)
     push_cast;linarith
   exact_mod_cast bound
 
 theorem ambient {d width:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     (cap:∀j i,((N.poly.coeff j).coeff i).totalDegree≤width) (char:(2*G.graphDegree-1)*width<p)
-    (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p)
+    (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179652) (tame:d<p)
     (laws:∀z∈T,law F N z) :
     T.card≤(2*G.graphDegree-1)*((p+1)*width)+3*JointRouted.ordWeight d (G.graphDegree-1)*JointRouted.seedWeight d width^2:=by
   obtain ⟨S,part,good,split⟩:=good F N gp cap char laws
@@ -4889,13 +2008,13 @@ theorem ambient {d width:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
       (fun z hz=>laws z (part hz)) good
     rw [show JointRouted.seedWeight d 0=4 by simp [JointRouted.seedWeight]]
     exact word.trans ((Nat.le_mul_of_pos_left _ (by decide:0<3)).trans (Nat.le_mul_of_pos_right _ (by decide:0<4^2)))
-  · have fit:179662≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  · have fit:179652≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
     exact NativeAmbient.round (NativeAmbient.regular F (part.trans sub) N gp nonlinear (Nat.pos_of_ne_zero zero)
       cap phys dp gap fit tame (fun z hz=>laws z (part hz)) good)
 
 theorem on_surface {d width:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     (cap:∀j i,((N.poly.coeff j).coeff i).totalDegree≤width) (char:(2*G.graphDegree-1)*width<p)
-    (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179662) (tame:d<p)
+    (sub:T⊆Γ) (phys:131071+M.overhead≤(d:ℤ)) (dp:0<d) (gap:d<179652) (tame:d<p)
     {H:Equation} (hn:H≠0) (laws:∀z∈T,law F N z) (roots:∀z∈T,ev F z H=0) :
     T.card≤(2*G.graphDegree-1)*((p+1)*width)+H.natDegree*JointRouted.seedWeight d width^2+
       2*K1_14_4.seedDegree H*JointRouted.seedWeight d width*JointRouted.ordWeight d (G.graphDegree-1) := by
@@ -4910,7 +2029,7 @@ theorem on_surface {d width:ℕ} (gp:G.primitive) (nonlinear:2≤G.graphDegree)
       have n:=constant_regular F N gp nonlinear cap (part.trans sub) phys dp gap tame (fun z hz=>laws z (part hz)) reg
       simp only [Nat.mul_zero,Nat.zero_add] at split
       exact (split.trans n).trans ((Nat.le_mul_of_pos_left _ (show 0<2*K1_14_4.seedDegree H*4 by positivity)).trans (Nat.le_add_left ..))
-  · have fit:179662≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
+  · have fit:179652≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)];decide
     exact NativeSurfaceCount.round_price (NativeSurfaceCount.price_equation F sub hn N gp nonlinear (Nat.pos_of_ne_zero zero)
       cap ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) char phys dp gap fit tame laws roots)
 

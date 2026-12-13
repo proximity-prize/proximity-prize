@@ -105,11 +105,6 @@ theorem ancNgTiles_all_ok : ancNgTiles.all checkAncNgTile = true := by
   have hm : ancNgTiles[i] ∈ (ancNgTiles.drop 40).take 2 := by
     rw [List.mem_iff_getElem]; refine ⟨i - 40, by simp [hlen]; omega, by simp; congr 1; omega⟩
   exact List.all_eq_true.mp ancNgTiles_ok_5 _ hm
-private theorem ancNgTiles_cover_fast :
-    checkTileCoverJT (·.b0) (·.b1) (·.j0) (·.j1) (·.t0) (·.t1)
-      ancNgTiles 39 (fun _ => 88) false = true := by
-  decide +kernel
-
 theorem ancNgTiles_cover :
     (List.range 39).all (fun kj =>
       let j := kj + 3
@@ -119,18 +114,7 @@ theorem ancNgTiles_cover :
         (List.range (89 - blo)).all (fun kb =>
           let b := kb + blo
           ancNgTiles.any (fun T => decide (T.b0 ≤ b ∧ b ≤ T.b1 ∧ T.j0 ≤ j ∧ j ≤ T.j1 ∧ T.t0 ≤ t ∧ t ≤ T.t1))))) = true := by
-  rw [List.all_eq_true]; intro kj hkj
-  rw [List.all_eq_true]; intro kt hkt
-  rw [List.all_eq_true]; intro kb hkb
-  rw [List.mem_range] at hkj hkt hkb
-  dsimp only at hkt hkb ⊢
-  set blo := max 1 ((kj + 3 - (kt + 1) + 1) / 2)
-  rcases checkTileCoverJT_point (·.b0) (·.b1) (·.j0) (·.j1) (·.t0) (·.t1)
-      ancNgTiles 39 (fun _ => 88) false ancNgTiles_cover_fast (b := kb + blo) hkj hkt (by omega) (by omega) with
-    ⟨hfalse, _⟩ | ⟨T, hTm, h1, h2, h3, h4, h5, h6⟩
-  · exact absurd hfalse (by decide)
-  · rw [List.any_eq_true]
-    exact ⟨T, hTm, decide_eq_true ⟨h1, h2, h3, h4, h5, h6⟩⟩
+  decide +kernel
 
 def checkAncGPersTile (T : P8k60Tile) : Bool :=
   let w0 := T.b0 + 7 * T.j0
@@ -368,11 +352,6 @@ theorem ancGNpTiles_all_ok : ancGNpTiles.all checkAncGNpTile = true := by
   have hm : ancGNpTiles[i] ∈ (ancGNpTiles.drop 96).take 1 := by
     rw [List.mem_iff_getElem]; refine ⟨i - 96, by simp [hlen]; omega, by simp; congr 1; omega⟩
   exact List.all_eq_true.mp ancGNpTiles_ok_12 _ hm
-private theorem ancGNpTiles_cover_fast :
-    checkTileCoverJT (·.b0) (·.b1) (·.j0) (·.j1) (·.t0) (·.t1)
-      ancGNpTiles 29 (fun j => min 88 (g230Sh0MaxB j)) true = true := by
-  decide +kernel
-
 theorem ancGNpTiles_cover :
     (List.range 29).all (fun kj =>
       let j := kj + 3
@@ -384,19 +363,6 @@ theorem ancGNpTiles_cover :
           let b := kb + blo
           if isPers24BShape2b b j t then true
           else ancGNpTiles.any (fun T => decide (T.b0 ≤ b ∧ b ≤ T.b1 ∧ T.j0 ≤ j ∧ j ≤ T.j1 ∧ T.t0 ≤ t ∧ t ≤ T.t1))))) = true := by
-  rw [List.all_eq_true]; intro kj hkj
-  rw [List.all_eq_true]; intro kt hkt
-  rw [List.all_eq_true]; intro kb hkb
-  rw [List.mem_range] at hkj hkt hkb
-  dsimp only at hkt hkb ⊢
-  set blo := max 1 ((kj + 3 - (kt + 1) + 1) / 2)
-  rcases checkTileCoverJT_point (·.b0) (·.b1) (·.j0) (·.j1) (·.t0) (·.t1)
-      ancGNpTiles 29 (fun j => min 88 (g230Sh0MaxB j)) true ancGNpTiles_cover_fast (b := kb + blo) hkj hkt (by omega) (by omega) with
-    ⟨_, hp⟩ | ⟨T, hTm, h1, h2, h3, h4, h5, h6⟩
-  · simp [hp]
-  · split_ifs
-    · rfl
-    · rw [List.any_eq_true]
-      exact ⟨T, hTm, decide_eq_true ⟨h1, h2, h3, h4, h5, h6⟩⟩
+  decide +kernel
 
 end Koala6978.Jet4.Subcase2bAncillaryDefs
