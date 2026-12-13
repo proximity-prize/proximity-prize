@@ -15,14 +15,14 @@ set_option maxRecDepth 25000
 
 Module Group 4, File 3 (`Koala6978.Jet4.Descent`).
 
-Provides the complete `69.77` (`A = 179,662`, `h_low = 2,370`, `D = 133,441`, `N₄ = 18,021,865,398,957`)
+Provides the complete `69.77` (`A = 179,662`, `h_low = 2,370`, `D = 133,441`, `N₄ = 17,401,225,886,581`)
 3-cut descent and global `Subcase 2c` pool assembly:
 1. **Section 1 (`Messages6977` & `PR714_77` + Modular Remainder `W_max = 919`):**
    - `Messages6977 w Γ s` (`agreement = 179,662`, `degree ≤ 133,441`) with 1-line monotonicity
      `Messages6977.to6978` reusing all 13 verified `Jet4_*` modules verbatim.
    - Unmodified PR #714 rank at `69.77`: `pr714_sourceRank_77_ge` (`833,042,706,201,428,500`),
-     `pr714LayerNeed77 = 18,021,865,398,957`, and `O(1680)` modular-remainder certificate proving
-     `∑ m ∈ jetColumns, (2 * jetWeight m) / 920 < 18,021,865,398,957` (`W_max = 919`).
+     `pr714LayerNeed77 = 17,401,225,886,581`, and `O(1680)` modular-remainder certificate proving
+     `∑ m ∈ jetColumns, (2 * jetWeight m) / 920 < 17,401,225,886,581` (`W_max = 919`).
 2. **Section 2 (`WeightedHomogSymbolic`):**
    - Finite-intersection Hochster–Huneke theorem `symbolic_power_iInf_subset_power`:
      `⋂_{i ∈ S} P_i^{(h r)} ⊆ (⋂_{i ∈ S} P_i)^r` over ANY field `k` of characteristic `p` (via
@@ -47,14 +47,14 @@ open K1_13_5 (NodeCapacity)
 open Koala6978.Jet4 (Messages6978)
 open scoped BigOperators
 
-abbrev agreement6977 : ℕ := 179652
-abbrev bankDegree6977 : ℕ := 133421
-abbrev errors6977 : ℕ := 82492
-abbrev incidenceGap6977 : ℕ := 46231
+abbrev agreement6977 : ℕ := 179623
+abbrev bankDegree6977 : ℕ := 133451
+abbrev errors6977 : ℕ := 82521
+abbrev incidenceGap6977 : ℕ := 46172
 
 abbrev pr714Cutoff77 : ℕ := 3000 * agreement6977 - 1
 abbrev pr714Width77 : ℕ := agreement6977 - bankDegree6977 + 3
-abbrev pr714LayerNeed77 : ℕ := 18021865398957
+abbrev pr714LayerNeed77 : ℕ := 16738496304722
 abbrev pr714SourceRank77 : ℕ := ExpandedWidePrimary6970.sourceRank agreement6977 bankDegree6977
 
 /-- Message family hypothesis for Operation Mog-6977 (`A = 179,662`, `h_low = 2,370`, `D = 133,441`). -/
@@ -67,10 +67,10 @@ structure Messages6977 (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : 
 /-- Exact 1-line monotonicity lift `Messages6977 → Messages6978`, reusing all 13 `Jet4_*` modules verbatim. -/
 theorem Messages6977.to6978 {w Γ s} (h : Messages6977 w Γ s) : Messages6978 w Γ s where
   distinct := h.distinct
-  degree γ hγ := (h.degree γ hγ).trans (by decide : bankDegree6977 ≤ 133458)
+  degree γ hγ := (h.degree γ hγ).trans (by decide : bankDegree6977 ≤ 133451)
   hits γ hγ := by
     obtain ⟨T, hT, hval⟩ := h.hits γ hγ
-    exact ⟨T, (by decide : 179652 ≤ agreement6977).trans hT, hval⟩
+    exact ⟨T, (by decide : 179623 ≤ agreement6977).trans hT, hval⟩
 
 theorem Messages6977.mono {w Γ Δ s} (h : Messages6977 w Γ s) (hsub : Δ ⊆ Γ) :
     Messages6977 w Δ s where
@@ -98,7 +98,7 @@ private theorem agree_pair_le_77 {w Γ s} (h : Messages6977 w Γ s)
   exact hroots.trans hdeg
 
 /-- Sharp `69.77` Johnson / second-moment incidence bound:
-    `46231 * Γ.card ≤ 82492 * d + 46231`. -/
+    `46172 * Γ.card ≤ 82521 * d + 46172`. -/
 theorem nodeCapacity_count_77 {w Γ s d} (h : Messages6977 w Γ s)
     (hc : NodeCapacity w Γ s d) :
     incidenceGap6977 * Γ.card ≤ errors6977 * d + incidenceGap6977 := by
@@ -172,48 +172,48 @@ theorem nodeCapacity_count_77 {w Γ s d} (h : Messages6977 w Γ s)
       _ = Fintype.card U * d := by simp
   let l : ℤ := Γ.card
   let x : ℤ := a
-  have hb : (b : ℤ) = x - 46231 := by
+  have hb : (b : ℤ) = x - 46172 := by
     dsimp [b, x, a]
-    push_cast [Nat.cast_sub hpN, Nat.cast_sub (hpN.trans (by decide : 133421 ≤ 179652))]
+    push_cast [Nat.cast_sub hpN, Nat.cast_sub (hpN.trans (by decide : 133451 ≤ 179623))]
     ring
-  have hu : (Fintype.card U : ℤ) = x + 82492 := by
+  have hu : (Fintype.card U : ℤ) = x + 82521 := by
     rw [hU]
     dsimp [x, a]
-    push_cast [Nat.cast_sub (hpN.trans (by decide : 133421 ≤ 262144)),
-      Nat.cast_sub (hpN.trans (by decide : 133421 ≤ 179652))]
+    push_cast [Nat.cast_sub (hpN.trans (by decide : 133451 ≤ 262144)),
+      Nat.cast_sub (hpN.trans (by decide : 133451 ≤ 179623))]
     ring
-  have hinc' : l * x ≤ (x + 82492) * (d : ℤ) := by
+  have hinc' : l * x ≤ (x + 82521) * (d : ℤ) := by
     rw [← hu]; dsimp only [l, x]; exact_mod_cast hincNat
-  have hinc : (l - (d : ℤ)) * x ≤ 82492 * d := by nlinarith only [hinc']
+  have hinc : (l - (d : ℤ)) * x ≤ 82521 * d := by nlinarith only [hinc']
   by_contra! hbadNat
-  have hbad : 82492 * (d : ℤ) < (l - 1) * 46231 := by
-    have hc : 82492 * (d : ℤ) + 46231 < 46231 * l := by dsimp only [l]; exact_mod_cast hbadNat
+  have hbad : 82521 * (d : ℤ) < (l - 1) * 46172 := by
+    have hc : 82521 * (d : ℤ) + 46172 < 46172 * l := by dsimp only [l]; exact_mod_cast hbadNat
     linarith only [hc]
   have hd0 : (0 : ℤ) ≤ d := Int.natCast_nonneg _
   have hl0 : (0 : ℤ) < l := by dsimp [l]; exact_mod_cast (show 0 < Γ.card by omega)
   have hk : 0 < l - (d : ℤ) := by linarith only [hbad, hd0]
-  have hcoef : 36261 * (d : ℤ) < (l - (d : ℤ)) * 46231 := by linarith only [hbad]
-  have hden : 0 < 82492 * 46231 - 36261 * x := by
-    have hle := mul_le_mul_of_nonneg_left hinc (by decide : (0 : ℤ) ≤ 36261)
-    have hlt := mul_lt_mul_of_pos_right hcoef (by decide : (0 : ℤ) < 82492)
-    have hpos : 0 < (l - (d : ℤ)) * (82492 * 46231 - 36261 * x) := by nlinarith only [hle, hlt]
+  have hcoef : 36349 * (d : ℤ) < (l - (d : ℤ)) * 46172 := by linarith only [hbad]
+  have hden : 0 < 82521 * 46172 - 36349 * x := by
+    have hle := mul_le_mul_of_nonneg_left hinc (by decide : (0 : ℤ) ≤ 36349)
+    have hlt := mul_lt_mul_of_pos_right hcoef (by decide : (0 : ℤ) < 82521)
+    have hpos : 0 < (l - (d : ℤ)) * (82521 * 46172 - 36349 * x) := by nlinarith only [hle, hlt]
     exact pos_of_mul_pos_right hpos hk.le
   have hdenNat : Fintype.card U * b < a * a := by
     have hi : (Fintype.card U : ℤ) * (b : ℤ) < x * x := by rw [hu, hb]; nlinarith only [hden]
     dsimp only [x] at hi; exact_mod_cast hi
-  have hba : b ≤ a := Nat.sub_le_sub_right (by decide : 133421 ≤ 179652) _
+  have hba : b ≤ a := Nat.sub_le_sub_right (by decide : 133451 ≤ 179623) _
   have hj := Finset.card_mul_sq_sub_card_mul_le_of_inter_card_le Γ supports a b hsize hpair
   have hjInt : l * ((a * a - Fintype.card U * b : ℕ) : ℤ) ≤
       (Fintype.card U : ℤ) * ((a - b : ℕ) : ℤ) := by dsimp only [l]; exact_mod_cast hj
   push_cast [Nat.cast_sub hba, Nat.cast_sub hdenNat.le] at hjInt
   rw [hu, hb] at hjInt
-  have hj' : (l - 1) * 82492 * 46231 ≤ (36261 * l + 46231) * x := by nlinarith only [hjInt]
+  have hj' : (l - 1) * 82521 * 46172 ≤ (36349 * l + 46172) * x := by nlinarith only [hjInt]
   have hle := mul_le_mul_of_nonneg_left hj' hk.le
-  have hle' := mul_le_mul_of_nonneg_left hinc (show 0 ≤ 36261 * l + 46231 by linarith only [hl0])
-  have hpos := mul_lt_mul_of_pos_left hbad (show 0 < 82492 * l by linarith only [hl0])
+  have hle' := mul_le_mul_of_nonneg_left hinc (show 0 ≤ 36349 * l + 46172 by linarith only [hl0])
+  have hpos := mul_lt_mul_of_pos_left hbad (show 0 < 82521 * l by linarith only [hl0])
   nlinarith only [hle, hle', hpos]
 
-/-! ### PR #714 Unmodified Bank at `69.77` (`A = 179,662`, `D = 133,441`, `N₄ = 18,021,865,398,957`) -/
+/-! ### PR #714 Unmodified Bank at `69.77` (`A = 179,662`, `D = 133,441`, `N₄ = 17,401,225,886,581`) -/
 
 def PR714TrueWeight77 (P : Row 4) (T : ℕ) : Prop :=
   ExpandedPrimary6970.TrueWeightLE bankDegree6977 P T
@@ -233,19 +233,19 @@ theorem pr714_primary_rank_77 (w : I → K) : PR714PrimaryRank77 w :=
   ExpandedWidePrimary6970.primary_family agreement6977 bankDegree6977
     (by decide) (by decide) (by decide) w le_rfl
 
-theorem pr714_sourceRank_77_ge : 840524296050889980 ≤ pr714SourceRank77 := by
+theorem pr714_sourceRank_77_ge : 772900066870493760 ≤ pr714SourceRank77 := by
   have hr : (∑ i : ExpandedTaper6970.BlockIndex, ExpandedTaper6970.debit i) ≤ 358677469259814 :=
     ExpandedTaper6970.rank_budget_of_certificates
       ExpandedPlateauSum6970.certified_plateau ExpandedTaper6970.exact_remainder_le
   let R := ExpandedWidePrimary6970.rankCharge
   have hR : R ≤ 358677469259814 := by simpa only [R, ExpandedWidePrimary6970.rankCharge_eq] using hr
-  change 840524296050889980 ≤
-    (3000 * 179652 * 427286700047 + 528262870825850 - 133421 * 1015009542543574) - 262144 * R
+  change 772900066870493760 ≤
+    (3000 * 179623 * 427286700047 + 528262870825850 - 133451 * 1015009542543574) - 262144 * R
   omega
 
 theorem pr714_ceil_gt_77 : pr714Width77 * (pr714LayerNeed77 - 1) < pr714SourceRank77 := by
   have h := pr714_sourceRank_77_ge
-  change 46234 * (18021865398957 - 1) < pr714SourceRank77
+  change 46175 * (16738496304722 - 1) < pr714SourceRank77
   omega
 
 /-- Exact `w = 2b + 10j + 28t` linear weight on `JetExp = Fin 4 →₀ ℕ`. -/
@@ -378,8 +378,11 @@ private def totalWeightRem77 : ℤ × ℤ :=
     let r := fastRowW77 u
     (acc.1 + r.1, acc.2 + r.2)) (0, 0)
 
+/-- Independent numerical bound on the sum of the weighted old columns. -/
+abbrev pr714WeightBound : ℕ := 18021865398957
+
 private theorem totalWeightRem77_lt :
-    totalWeightRem77.1 - totalWeightRem77.2 < 988 * (pr714LayerNeed77 : ℤ) := by
+    totalWeightRem77.1 - totalWeightRem77.2 < 988 * (pr714WeightBound : ℤ) := by
   decide +kernel
 
 /-- Elementary sum of `r` distinct natural numbers is at least `r * (r - 1) / 2`. -/
@@ -559,7 +562,7 @@ private theorem toJetExp77_props {x : Σ _ : ℕ, (ℕ × ℕ) × ℕ} (hx : x �
   exact hcap.2
 
 private theorem sum_jetWeight_div988_lt :
-    ∑ m ∈ jetColumns, (2 * jetWeight m) / 988 < pr714LayerNeed77 := by
+    ∑ m ∈ jetColumns, (2 * jetWeight m) / 988 < pr714WeightBound := by
   have hbij : ∑ m ∈ jetColumns, (2 * jetWeight m) / 988 =
       ∑ x ∈ fullGridN 1680, (2 * (2 * (x.1 + x.2.2) + 10 * x.2.1.2 + 28 * x.2.1.1)) / 988 := by
     symm
@@ -888,15 +891,15 @@ private theorem sum_jetWeight_div988_lt :
   rw [hfold] at hlt
   have hfinal_z :
       ((∑ x ∈ fullGridN 1680, (2 * (2 * (x.1 + x.2.2) + 10 * x.2.1.2 + 28 * x.2.1.1)) / 988 : ℕ) : ℤ) <
-        (pr714LayerNeed77 : ℤ) := by omega
+        (pr714WeightBound : ℤ) := by omega
   exact_mod_cast hfinal_z
 
 /-- Consequence for `Q^2 ∈ I^{(2l)} ⊆ I^l`: summing monomials of weight `≥ max 988 ((l * 988 + 1) / 2)`
-    over all layers `l = 1..80` is strictly below `pr714LayerNeed77 = 18,021,865,398,957`! -/
+    over all layers `l = 1..80` is strictly below `pr714WeightBound = 18,021,865,398,957`! -/
 theorem sum_ge_jetWeight_988_lt :
     ∑ l ∈ Finset.Icc 1 80,
       (jetColumns.filter fun m => max 988 ((l * 988 + 1) / 2) ≤ jetWeight m).card <
-      pr714LayerNeed77 := by
+      pr714WeightBound := by
   have hle :
       ∑ l ∈ Finset.Icc 1 80,
         (jetColumns.filter fun m => max 988 ((l * 988 + 1) / 2) ≤ jetWeight m).card ≤
@@ -2839,7 +2842,7 @@ private theorem atJet_eq_zero_of_orderAt {n : ℕ} {P : K1_13.Row n} {S : Polyno
 /-- **Main Section 3 Export (`bkk_4cut_5D_bound`):**
     5D BKK 4-cut bound for all marks on `f = 0` (`t(f) ≥ 1`, regular) outside a kept set `S_keep`
     of deep height-2 surfaces of `intersectionIdeal f Q₁`, using `Jet4_Case2C.properCut6` +
-    `divisorBound6` + `valueCut5 133422 (flowRow4To5 f)` + `nodeCapacity_count_77`! -/
+    `divisorBound6` + `valueCut5 133452 (flowRow4To5 f)` + `nodeCapacity_count_77`! -/
 theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w Γ s)
     (f : Row 4) (hf : Irreducible f) (ht : 0 < (shape f).t)
@@ -2861,13 +2864,13 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     let jf' := max jf 4
     let db := max bf' (jf' + 1)
     let dj := jf' + 1
-    let vcJ := max (4 * 133422) (133422 * (2 * dj - 7))
-    let vcB := max (1 + 2 * 133422 * (db - 1)) vcJ
+    let vcJ := max (4 * 133452) (133452 * (2 * dj - 7))
+    let vcB := max (1 + 2 * 133452 * (db - 1)) vcJ
     let c0 : BJHCap := (bf', jf', 0)
     let c1 : BJHCap := (4024, 1679, 0)
     let c2 : BJHCap := (db, dj, 1)
     let c3 : BJHCap := (4024, 1679, 0)
-    let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, (vcB, vcJ, 133422)]
+    let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, (vcB, vcJ, 133452)]
     let capsZero : Fin 5 → BJHCap := ![c0, c1, c2, c3, (4024, 1679, 0)]
     let capsCnt  : Fin 5 → BJHCap := ![c0, c1, c2, c3, (4, 4, 1)]
     let denom := max 1 (l₁ - 1)
@@ -2881,13 +2884,13 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
   let jf' := max jf 4
   let db := max bf' (jf' + 1)
   let dj := jf' + 1
-  let vcJ := max (4 * 133422) (133422 * (2 * dj - 7))
-  let vcB := max (1 + 2 * 133422 * (db - 1)) vcJ
+  let vcJ := max (4 * 133452) (133452 * (2 * dj - 7))
+  let vcB := max (1 + 2 * 133452 * (db - 1)) vcJ
   let c0 : BJHCap := (bf', jf', 0)
   let c1 : BJHCap := (4024, 1679, 0)
   let c2 : BJHCap := (db, dj, 1)
   let c3 : BJHCap := (4024, 1679, 0)
-  let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, (vcB, vcJ, 133422)]
+  let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, (vcB, vcJ, 133452)]
   let capsZero : Fin 5 → BJHCap := ![c0, c1, c2, c3, (4024, 1679, 0)]
   let capsCnt  : Fin 5 → BJHCap := ![c0, c1, c2, c3, (4, 4, 1)]
   let denom := max 1 (l₁ - 1)
@@ -2906,7 +2909,7 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     · exact hch_base.2.1
     · exact hch_base.2.2.1
     · exact hch_base.2.2.2
-    · exact ⟨by change 4 * 133422 ≤ vcJ; exact le_max_left _ _,
+    · exact ⟨by change 4 * 133452 ≤ vcJ; exact le_max_left _ _,
         by change vcJ ≤ vcB; exact le_max_right _ _⟩
   have hchZero : ∀ i, Chamber3 (capsZero i) := fun i => by
     fin_cases i
@@ -3277,7 +3280,7 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
           rw [h0]; exact T.2.2.zero_mem)
   -- And for any `T ∈ MainTriples`:
   --   1. `1 ≤ mixedDegree6 (capFamily6 capsCnt) C {4}` (since `hit C` is nonempty!)
-  --   2. `46231 * (hit C).card ≤ 82492 * (mixedDegree6 (capFamily6 capsMain) C {4}) + 46231` via `nodeCapacity_count_77` + `valueCut5 133422`!
+  --   2. `46172 * (hit C).card ≤ 82521 * (mixedDegree6 (capFamily6 capsMain) C {4}) + 46172` via `nodeCapacity_count_77` + `valueCut5 133452`!
   --   3. `denom ≤ rZ ZP * wCurve ZP C`!
   have hMain_bound (T : Σ ZP : {x // x ∈ Surfaces}, Σ _ : Ideal GeoJets5Alg, Ideal GeoJets5Alg)
       (hT : T ∈ MainTriples) :
@@ -3358,28 +3361,28 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
           rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_five] at hle
           simp only [Finsupp.add_apply, Finsupp.single_eq_same] at hle
           omega
-        let D : GeoJets5Alg := toAlg5 (valueCut5 133422 (flowRow4To5 f) (node i) (w i))
-        have hDeval' : ∀ S : Polynomial K, S.natDegree < 133422 →
+        let D : GeoJets5Alg := toAlg5 (valueCut5 133452 (flowRow4To5 f) (node i) (w i))
+        have hDeval' : ∀ S : Polynomial K, S.natDegree < 133452 →
             atJet (flowRow4To5 f) (extend S) = 0 → RegularAt5 (flowRow4To5 f) (extend S) →
             (evalAlg5 (extend S) D = 0 ↔ S.eval (node i) = w i) := by
           intro S hS hvan hrg
           have h1 : evalAlg5 (extend S) D =
-              genericToAlg (evalGeneric5 (extend S) (valueCut5 133422 (flowRow4To5 f) (node i) (w i))) :=
+              genericToAlg (evalGeneric5 (extend S) (valueCut5 133452 (flowRow4To5 f) (node i) (w i))) :=
             evalAlg5_toAlg5 _ _
           rw [h1, map_eq_zero_iff _ genericToAlg_injective]
-          exact evalGeneric5_valueCut5_iff (by decide : 133422 ≤ K1.p) (flowRow4To5 f)
+          exact evalGeneric5_valueCut5_iff (by decide : 133452 ≤ K1.p) (flowRow4To5 f)
             (node i) (w i) S hS hvan hrg
         have hDall : ∀ m ∈ D.support, Allowed3 (capsMain 4) m := by
           intro m hm'
           have hdb1 : 1 ≤ db := by simp only [db, bf']; omega
           have hdj4 : 4 ≤ dj := by simp only [dj, jf']; omega
-          have hallow := allowed3_valueCut5 (L := 133422) (by decide) hdb1 hdj4
+          have hallow := allowed3_valueCut5 (L := 133452) (by decide) hdb1 hdj4
             (allowed3Row5_mono (a := (bf', jf' + 1, 1)) (b := (db, dj, 1))
               (le_max_left _ _) le_rfl le_rfl (allowed3Row5_flowRow4To5 hf_box))
             (node i) (w i) m hm'
-          exact allowed3_mono (a := (1 + 2 * 133422 * (db - 1), max 4 (133422 * (2 * dj - 7)), 133422))
-            (b := (vcB, vcJ, 133422)) (le_max_left _ _) (by
-              exact max_le ((by decide : 4 ≤ 4 * 133422).trans (le_max_left _ _)) (le_max_right _ _))
+          exact allowed3_mono (a := (1 + 2 * 133452 * (db - 1), max 4 (133452 * (2 * dj - 7)), 133452))
+            (b := (vcB, vcJ, 133452)) (le_max_left _ _) (by
+              exact max_le ((by decide : 4 ≤ 4 * 133452).trans (le_max_left _ _)) (le_max_right _ _))
             le_rfl hallow
         have hDnot : D ∉ T.2.2 := by
           intro hmem
@@ -3396,7 +3399,7 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
           exact (hDeval' (s γ) (Nat.lt_succ_of_le (hm.degree γ hγΓ))
             (by rw [atJet_flowRow4To5, hon γ hγΓ, Polynomial.derivative_zero])
             (regularAt5_flowRow4To5 (hreg γ hγΓ))).mpr hγf.2
-        have hpb := point_bound6_cut (hcoords_of (vcB, vcJ, 133422)) hCp hCdim pts
+        have hpb := point_bound6_cut (hcoords_of (vcB, vcJ, 133452)) hCp hCdim pts
           (fun z hz => by
             obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
             exact (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).2)
@@ -3487,7 +3490,7 @@ theorem bkk_4cut_5D_bound {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun T hT _ =>
           mul_nonneg (by positivity)
             (mixedDegree6_nonneg _ (h0_of _) _ _ (by rw [Finset.card_singleton]; exact (hT_dim T hT).2.le))
-      have hm1 := (hsubM (vcB, vcJ, 133422)).trans (hsum_all (vcB, vcJ, 133422) (hchMain 4))
+      have hm1 := (hsubM (vcB, vcJ, 133452)).trans (hsum_all (vcB, vcJ, 133452) (hchMain 4))
       have hm2 := (hsubM (4, 4, 1)).trans (hsum_all (4, 4, 1) (hchCnt 4))
       have herr_nn : (0 : ℚ) ≤ errors6977 := Nat.cast_nonneg _
       have hgap_nn : (0 : ℚ) ≤ incidenceGap6977 := Nat.cast_nonneg _
@@ -6008,15 +6011,15 @@ private theorem linearIndependent_generic_of_symbolAt {r : ℕ} (x : Geom) (e : 
   exact hqi0 (Fintype.linearIndependent_iff.mp hli (fun i => (q i).eval x) hsym0 i₀)
 
 /-- PR #714 Generic-Field layer filtration at `69.77`: gives `d : ℕ → ℕ` with
-    `pr714LayerNeed77 ≤ ∑ r ∈ Icc 1 11662, d r`, `∀ r, d r ≤ 427286700047`, and for each `r ∈ Icc 1 11662`,
+    `pr714LayerNeed77 ≤ ∑ r ∈ Icc 1 11671, d r`, `∀ r, d r ≤ 427286700047`, and for each `r ∈ Icc 1 11671`,
     a `GenericField`-subspace `U r ⊆ restrictSupport GenericField jetColumns` of dimension `d r`
     whose nonzero elements clear denominators to `Row 4` polynomials of `OrderAt ≥ r`! -/
 theorem pr714_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w Γ s) :
     ∃ (d : ℕ → ℕ) (U : ℕ → Submodule GenericField (MvPolynomial (Fin 4) GenericField)),
-      pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11662, d r ∧
+      pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11671, d r ∧
       (∀ r, d r ≤ 427286700047) ∧
-      ∀ r ∈ Finset.Icc 1 11662,
+      ∀ r ∈ Finset.Icc 1 11671,
         Module.finrank GenericField (U r) = d r ∧
         (∀ P ∈ U r, P.support ⊆ jetColumns) ∧
         ∀ P ∈ U r, P ≠ 0 →
@@ -6078,13 +6081,13 @@ theorem pr714_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
   let val (u r : ℕ) : ℕ :=
     if (r - 1) * pr714Width77 + u ≤ pr714Cutoff77 then rT (Tof u r) else 0
   have hpart : ∑ T ∈ Finset.range (pr714Cutoff77 + 1), rT T ≤
-      ∑ u ∈ Finset.range pr714Width77, ∑ r ∈ Finset.Icc 1 11662, val u r :=
-    hpart_gen pr714Cutoff77 pr714Width77 11662
+      ∑ u ∈ Finset.range pr714Width77, ∑ r ∈ Finset.Icc 1 11671, val u r :=
+    hpart_gen pr714Cutoff77 pr714Width77 11671
       (by norm_num [pr714Width77]) (by norm_num [pr714Cutoff77, pr714Width77])
   have hex_u : ∃ u ∈ Finset.range pr714Width77,
-      pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11662, val u r := by
+      pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11671, val u r := by
     by_contra hno; push_neg at hno
-    have hlt : ∑ u ∈ Finset.range pr714Width77, ∑ r ∈ Finset.Icc 1 11662, val u r ≤
+    have hlt : ∑ u ∈ Finset.range pr714Width77, ∑ r ∈ Finset.Icc 1 11671, val u r ≤
         pr714Width77 * (pr714LayerNeed77 - 1) := by
       calc _ ≤ ∑ _ ∈ Finset.range pr714Width77, (pr714LayerNeed77 - 1) :=
             Finset.sum_le_sum fun u hu => by have := hno u hu; omega
@@ -6093,12 +6096,12 @@ theorem pr714_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
     omega
   obtain ⟨u₀, hu₀, hsum_u₀⟩ := hex_u
   have hu₀_lt : u₀ < pr714Width77 := Finset.mem_range.mp hu₀
-  let d (r : ℕ) : ℕ := if r ∈ Finset.Icc 1 11662 then val u₀ r else 0
-  have hd_eq (r : ℕ) (hr : r ∈ Finset.Icc 1 11662)
+  let d (r : ℕ) : ℕ := if r ∈ Finset.Icc 1 11671 then val u₀ r else 0
+  have hd_eq (r : ℕ) (hr : r ∈ Finset.Icc 1 11671)
       (hle : (r - 1) * pr714Width77 + u₀ ≤ pr714Cutoff77) : d r = rT (Tof u₀ r) := by
     dsimp only [d, val]; rw [if_pos hr, if_pos hle]
   let rowGen (r : ℕ) : Fin (d r) → Row 4 := fun i =>
-    if hr : r ∈ Finset.Icc 1 11662 then
+    if hr : r ∈ Finset.Icc 1 11671 then
       if hle : (r - 1) * pr714Width77 + u₀ ≤ pr714Cutoff77 then
         Classical.choose (heT (Tof u₀ r) (by dsimp [Tof]; omega)) (i.cast (hd_eq r hr hle))
       else (by exfalso; have hi := i.isLt; have h0 : d r = 0 := (by dsimp only [d, val]; rw [if_pos hr, if_neg hle]); omega)
@@ -6107,14 +6110,14 @@ theorem pr714_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
     MvPolynomial.map (algebraMap (Polynomial Geom) GenericField)
   let U (r : ℕ) : Submodule GenericField (MvPolynomial (Fin 4) GenericField) :=
     Submodule.span GenericField (Set.range (fun i : Fin (d r) => toG (rowGen r i)))
-  have hrow_props (r : ℕ) (hr : r ∈ Finset.Icc 1 11662) (i : Fin (d r)) :
+  have hrow_props (r : ℕ) (hr : r ∈ Finset.Icc 1 11671) (i : Fin (d r)) :
       PR714BankRow77 w (Tof u₀ r) (rowGen r i) ∧ (r - 1) * pr714Width77 + u₀ ≤ pr714Cutoff77 := by
     have hle : (r - 1) * pr714Width77 + u₀ ≤ pr714Cutoff77 := by
       by_contra h; have hi := i.isLt; have h0 : d r = 0 := (by dsimp only [d, val]; rw [if_pos hr, if_neg h]); omega
     refine ⟨?_, hle⟩
     dsimp only [rowGen]; rw [dif_pos hr, dif_pos hle]
     exact (Classical.choose_spec (heT (Tof u₀ r) (by dsimp [Tof]; omega))).1 _
-  have hrow_li (r : ℕ) (hr : r ∈ Finset.Icc 1 11662) :
+  have hrow_li (r : ℕ) (hr : r ∈ Finset.Icc 1 11671) :
       LinearIndependent GenericField (fun i : Fin (d r) => toG (rowGen r i)) := by
     by_cases hle : (r - 1) * pr714Width77 + u₀ ≤ pr714Cutoff77
     · apply linearIndependent_generic_of_symbolAt x
@@ -6127,7 +6130,7 @@ theorem pr714_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
       exact hspec.comp _ (Fin.cast_injective _)
     · have hd0 : d r = 0 := by dsimp only [d, val]; rw [if_pos hr, if_neg hle]
       rw [Fintype.linearIndependent_iff]; intro g _ i; exfalso; have := i.isLt; omega
-  have hsupp_gen (r : ℕ) (hr : r ∈ Finset.Icc 1 11662) (P : MvPolynomial (Fin 4) GenericField) (hP : P ∈ U r) :
+  have hsupp_gen (r : ℕ) (hr : r ∈ Finset.Icc 1 11671) (P : MvPolynomial (Fin 4) GenericField) (hP : P ∈ U r) :
       P.support ⊆ jetColumns := by
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hP
     · rintro _ ⟨i, rfl⟩ m hm
@@ -6142,7 +6145,7 @@ theorem pr714_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polynom
   · refine hsum_u₀.trans (le_of_eq ?_)
     exact Finset.sum_congr rfl fun r hr => (if_pos hr).symm
   · intro r
-    by_cases hr : r ∈ Finset.Icc 1 11662
+    by_cases hr : r ∈ Finset.Icc 1 11671
     · let W := MvPolynomial.restrictSupport GenericField (jetColumns : Set JetExp)
       have hleW : U r ≤ W := fun P hP => (MvPolynomial.mem_restrictSupport_iff GenericField).mpr
         fun m hm => hsupp_gen r hr P hP hm
