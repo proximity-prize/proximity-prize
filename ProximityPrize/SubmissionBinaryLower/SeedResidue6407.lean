@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.MixedDegree
+import ProximityPrize.SubmissionBinaryLower.GroupOfPrimaryContact
 import Mathlib.Data.Finsupp.Basic
 set_option Elab.async false
 

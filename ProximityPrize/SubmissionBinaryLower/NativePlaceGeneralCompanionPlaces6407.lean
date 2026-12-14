@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPolarMass6407
-import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralTPoleLocal6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace

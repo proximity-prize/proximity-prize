@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
-import ProximityPrize.SubmissionBinaryLower.B6401ResultantOrd
-import ProximityPrize.SubmissionBinaryLower.B6401KerDOrders
+import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
+import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import ProximityPrize.SubmissionBinaryLower.B6401IntFarkas
 import ProximityPrize.SubmissionBinaryLower.B6401T4Grid
-import ProximityPrize.SubmissionBinaryLower.P64Incidence
+import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Tactic

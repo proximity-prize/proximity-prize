@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.WeightedQuadratic6407
-import ProximityPrize.SubmissionBinaryLower.ScalarEquation
-import ProximityPrize.SubmissionBinaryLower.Binary6407FarkasVerifier
-import ProximityPrize.SubmissionBinaryLower.B6401PointSurplus
+import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedQuadratic6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedQuadratic6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfB6401PointSurplus
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6410WeightedQuadratic
@@ -22,8 +22,8 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-def A : ℕ := 1479863
-def W0 : ℕ := 20718081
+def A : ℕ := 1479222
+def W0 : ℕ := 20709107
 def heightCap : ℕ := 194
 
 /-- The lifted multiplicity with a configurable knee. At the two smallest

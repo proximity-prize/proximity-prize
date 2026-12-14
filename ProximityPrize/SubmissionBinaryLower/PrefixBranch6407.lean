@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.PrefixFiniteChart6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.PrefixLatticeBudget6407
 set_option Elab.async false
 

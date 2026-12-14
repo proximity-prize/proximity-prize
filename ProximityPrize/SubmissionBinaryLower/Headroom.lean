@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.OrderProfile
-import ProximityPrize.SubmissionBinaryLower.PrimarySystem
+import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
 set_option Elab.async false
 
 -- merged module Headroom

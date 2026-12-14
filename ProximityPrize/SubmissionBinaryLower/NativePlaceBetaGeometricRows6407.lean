@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareOrders6407
-import ProximityPrize.SubmissionBinaryLower.NativePlaceOddExterior6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNativeBudgets6407
 set_option Elab.async false
 
 -- merged module NativePlaceBetaExteriorRows6407

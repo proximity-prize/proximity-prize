@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
-import ProximityPrize.SubmissionBinaryLower.B6401ResultantOrd
+import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import ProximityPrize.SubmissionBinaryLower.B6401FarkasVerifier
 import ProximityPrize.SubmissionBinaryLower.B6401HybridP64
 import Mathlib.Tactic
