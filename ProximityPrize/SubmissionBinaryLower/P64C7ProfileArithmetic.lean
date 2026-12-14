@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.P64C7Retained
+import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 import ProximityPrize.SubmissionBinaryLower.P64Aux
 set_option Elab.async false
 

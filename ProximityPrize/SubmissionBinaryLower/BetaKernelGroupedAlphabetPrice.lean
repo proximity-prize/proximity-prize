@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BetaKernelGroupedTail
+import ProximityPrize.SubmissionBinaryLower.GroupOfBetaKernelGroupedTail
 import ProximityPrize.SubmissionBinaryLower.GradedTailPrice6407
 set_option Elab.async false
 

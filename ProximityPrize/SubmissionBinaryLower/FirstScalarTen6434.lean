@@ -176,7 +176,7 @@ theorem first_four6436 (i o g a h y m k P Q C loss R : ℤ)
     · apply neg oo aa
       all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep; omega
 
-theorem first_disc6438 (i o g a h y m k P Q C loss R : ℤ)
+theorem first_five6438 (i o g a h y m k P Q C loss R : ℤ)
     (site : i = 0 ∨ i = 1)
     (orders : -i ≤ o ∧ 0 ≤ g ∧ 0 ≤ a ∧ -i ≤ h ∧
       a + h = 2 * o + y ∧ 0 ≤ y ∧ y ≤ 1)
@@ -193,7 +193,7 @@ theorem first_disc6438 (i o g a h y m k P Q C loss R : ℤ)
               o + g - a - R - (max 0 (th - e - a) + 1) / 2 ≤ Q)
     (neg : o = -1 → a=0 → k= -2 → loss=2 → False)
     (pos : i=0 → o=1 → a≤1 → k=0 → loss=0 → False) :
-    3*loss+2*o+2*(a%2) ≤ 3*k+6*C+16*i+2*a := by
+    5*loss+4*o+2*(a%2) ≤ 5*k+2*P+10*C+24*i+2*a := by
   dsimp only at plane pole
   rcases orders with ⟨ho, hg, ha, hh, hah, hy, hy'⟩
   rcases plane with ⟨hm, hm', hk, hl⟩
@@ -221,44 +221,62 @@ theorem first_disc6438 (i o g a h y m k P Q C loss R : ℤ)
       have hpa : (max 0 (x-a)+1)/2 ≤ x-1 := by clear * - ap xp; omega
       linarith only [hr', ht, hpa, hw]
     have hs : 0 < sig := by unfold sig; omega
-
-    have core : 3*sig+2*o+2*(a%2) ≤ 6*C+4*i+2*a+3*e := by
-      clear * - site ha ho he ht hcq hcp hP hQ oddMin hs extra hr' hx hp hp' hq
+    have core : 5*sig+4*o+2*(a%2) ≤ 2*P+10*C+4*i+2*a+5*e := by
+      have moreP : 0 < h+i → 0 < x → 2*sig+a+e-o-i+2 ≤ 2*P := by
+        intro ap xp
+        have hpb : (max 0 (x-h-i)+1)/2 ≤ x-1 := by clear * - ap xp; omega
+        linarith only [hr', ht, hpb, hb]
+      have hcap : 4*C ≥ 2*sig+2*o+e+i-a-3 := by clear * - hcq hQ; omega
       by_contra bad
-      have small : 2*o+a+9*e+11*i < 6+3*(o%2)+4*(a%2) := by
-        clear * - hQ hcq bad; omega
-      by_cases az : a=0
-      · clear * - site az hr' hcq hs hQ he bad ho ht
-        rcases site with h|h <;> omega
-      have ap : 0<a := by omega
+      have small : 4*sig+a+17*e+11*i < 15+4*(a%2) := by clear * - hcap bad hP; omega
+      have e0 : e=0 := by clear * - small hs ha he site; omega
+      have i0 : i=0 := by
+        rcases site with hz|ho
+        · exact hz
+        have s1 : sig=1 := by clear * - small ha hs e0 ho; omega
+        have ev : a%2=0 := by clear * - hr' s1 ho; omega
+        clear * - small ha ev s1 ho e0
+        omega
+      have os : o%2=sig%2 := by clear * - ht e0; omega
+      have ap : a%2=sig%2 := by clear * - hr' i0; omega
+      by_cases so : sig%2=0
+      · have tmp : 4*C ≥ 2*sig+2*o-a-2 := by clear * - hcq hQ os so e0 i0; omega
+        have d : 4*sig+a<10 := by clear * - bad hP tmp e0 i0 so ap; omega
+        have de : sig=2 ∧ a=0 := by clear * - d ha hs so ap; omega
+        clear * - de os so hQ hcq bad hP e0 i0
+        omega
+      have oo : o%2=1 := by clear * - os so; omega
+      have aa : a%2=1 := by clear * - ap so; omega
+      have bound : sig=1 ∨ sig=3 := by clear * - small ha hs so i0 e0; omega
       by_cases xp : 0<x
-      · have q := extra ap xp
-        clear * - ap q site hs he hcq bad hr' ht ho hP hcp hp hp' hq small
-        have tight : 2*o+a+9*e+11*i < 3*(o%2)+4*(a%2) := by
-          clear * - q hcq bad; omega
-        have poss : i=0 ∧ e=0 ∧ o=1 ∧ (a=1 ∨ a=3) := by
-          clear * - tight site ap ho he ht hr'
-          rcases site with h|h <;> omega
-        obtain ⟨hi,he0,ho1,ha'⟩ := poss
-        rcases ha' with a1|a3
-        · clear * - hi he0 ho1 a1 hr' q hcq bad; omega
-        · clear * - hi he0 ho1 a3 hr' hP hcp bad; omega
-      by_cases oo : o%2=0
-      · clear * - site hr' hcq hcp hP hQ hs oo he ap bad ho ht
-        rcases site with h|h <;> omega
-      have lim := oddMin oo
-      clear * - hP hQ hcp hcq ht xp hx hs oo he ap lim site bad hr' ho
-      rcases site with h|h <;> omega
+      · have inc := extra (by clear * - aa ha; omega) xp
+        have tmp : 4*C ≥ 2*sig+2*o-a-1 := by clear * - hcq inc e0 i0; omega
+        have d : 4*sig+a < 9 := by clear * - bad hP tmp e0 i0 aa; omega
+        have de : sig=1 ∧ (a=1 ∨ a=3) := by clear * - d ha hs aa; omega
+        have oo3 : 3 ≤ o := by clear * - de oo ho i0 hP hcp bad e0 hcq inc; omega
+        have p := moreP (by clear * - oo3 de hah hy i0; omega) xp
+        clear * - de p hcp hcq inc bad e0 i0 oo
+        omega
+      · have limit := oddMin (by omega)
+        have hA : 2*o+1 ≤ a := by
+          clear * - limit ht hP hQ e0 i0 oo ha hx xp
+          omega
+        clear * - hA oo ho i0 e0 hP hcp bound bad ht xp hx ha
+        rcases bound with h|h <;> omega
     dsimp only [sig,e] at core
     linarith only [core,hl,hk]
   · have hc : o / 2 ≤ C := by clear * - hcp hp'; omega
+    have ab : a≤2*o+1+i := by omega
+    clear * - hp hp' hc site ho ha neg pos hm hk hl deep ab
     have bound : loss ≤ k+4*i := by clear * - hk hl hm deep; omega
     by_contra bad
-    have exc : i=0 ∧ o=1 ∧ a≤1 := by
-      clear * - hc bound ho ha bad site
+    have exc : (i=0 ∧ o=1 ∧ a≤1) ∨ (i=1 ∧ o= -1 ∧ a=0) := by
+      clear * - hp hp' hc bound ho ha bad site ab
       rcases site with h|h <;> omega
-    obtain ⟨i0,oo,aa⟩ := exc
-    apply pos i0 oo aa
-    all_goals clear * - i0 oo aa bad ha hm hk hl hc deep; omega
+    rcases exc with ⟨i0,oo,aa⟩|⟨i1,oo,aa⟩
+    · apply pos i0 oo aa
+      all_goals clear * - i0 oo aa bad ha hm hk hl hp hc deep; omega
+    · apply neg oo aa
+      all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep; omega
 
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

@@ -1,11 +1,13 @@
+-- Keep memory-intensive proofs sequential on the verifier.
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNonzeroScalar6432
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
-import ProximityPrize.SubmissionBinaryLower.P64Light
+import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import ProximityPrize.SubmissionBinaryLower.P64Aux
 import ProximityPrize.SubmissionBinaryLower.P64Charging
-import ProximityPrize.SubmissionBinaryLower.P64C7All
+import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
-import ProximityPrize.SubmissionBinaryLower.P64C6All
+import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 import Mathlib.Tactic
 
 set_option Elab.async false

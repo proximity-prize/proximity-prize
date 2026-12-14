@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.HomogeneousShearCoordinates6407
-import ProximityPrize.SubmissionBinaryLower.RectangularOrdinate6407
-import ProximityPrize.SubmissionBinaryLower.Moments
+import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
 set_option Elab.async false
 
 -- merged module ContactTotalDegree6407

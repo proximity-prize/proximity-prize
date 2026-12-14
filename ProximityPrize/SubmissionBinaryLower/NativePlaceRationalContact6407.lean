@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.NativePlaceParity6407
-import ProximityPrize.SubmissionBinaryLower.NativePlaceDerivative6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNormal6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
