@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bGeom
 import Mathlib.RingTheory.Smooth.Field
 import Mathlib.FieldTheory.SeparableDegree
-import ProximityPrize.SubmissionLower.Band2429_NearModel
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -2407,11 +2406,11 @@ theorem evalAlg5_enextPoly_eq_zero {g : Row 4} {S : Polynomial K} (hS : S.natDeg
       Polynomial.iterate_derivative_eq_zero (by rw [Polynomial.natDegree_map]; exact hS), map_zero]
   rw [hzero, zero_mul]
 
-/-- Value-section iff for `bvpPoly 133442 g 133437 x a` (ZERO `Branch` needed!). -/
-theorem evalAlg5_bvpPoly_iff {g : Row 4} {S : Polynomial K} (hS : S.natDegree < 133442)
+/-- Value-section iff for `bvpPoly 133434 g 133455 x a` (ZERO `Branch` needed!). -/
+theorem evalAlg5_bvpPoly_iff {g : Row 4} {S : Polynomial K} (hS : S.natDegree < 133434)
     (hg : K1_13.atJet g (extend S) = 0) (hsep : K1_13.atJet (K1_13_6.separant g) (extend S) ≠ 0)
     (x a : K) :
-    evalAlg5 (extend S) (bvpPoly 133442 g 133437 x a) = 0 ↔ S.eval x = a := by
+    evalAlg5 (extend S) (bvpPoly 133434 g 133455 x a) = 0 ↔ S.eval x = a := by
   have hinj : Function.Injective K1_13_6.genericCoeffs :=
     (algebraMap GenericField GeoField).injective.comp
       (IsFractionRing.injective (Polynomial Geom) GenericField)
@@ -2441,9 +2440,9 @@ theorem evalAlg5_bvpPoly_iff {g : Row 4} {S : Polynomial K} (hS : S.natDegree < 
   have hev_den (m : ℕ) :
       evalAlg5 (extend S) (K1_13_6_2_2.generic5 (K1_13_6_2_2.denominator g m)) = sv ^ m := by
     rw [K1_13_6_2_2.denominator, map_pow, map_pow, hev_lift4]
-  have hev_pad (i : ℕ) (hi : i ≤ 133437 + 4) :
-      evalAlg5 (extend S) (K1_13_6_2_2.generic5 (K1_13_6_2_2.padded g 133437 i)) =
-        K1_13_6_2_2.ordinary (extend S) i * sv ^ 133437 := by
+  have hev_pad (i : ℕ) (hi : i ≤ 133455 + 4) :
+      evalAlg5 (extend S) (K1_13_6_2_2.generic5 (K1_13_6_2_2.padded g 133455 i)) =
+        K1_13_6_2_2.ordinary (extend S) i * sv ^ 133455 := by
     by_cases hi4 : i < 4
     · rw [K1_13_6_2_2.padded, dite_eq_left hi4]
       simp only [map_mul, MvPolynomial.map_C, MvPolynomial.eval_C, hev_lift4, hev_den]
@@ -2455,18 +2454,18 @@ theorem evalAlg5_bvpPoly_iff {g : Row 4} {S : Polynomial K} (hS : S.natDegree < 
       simp only [map_mul, hev_den]
       let j := i - 4
       have hj : j + 4 = i := by dsimp only [j]; omega
-      have hjk : j ≤ 133437 := by omega
+      have hjk : j ≤ 133455 := by omega
       rw [evalAlg5_numerator_eq hg hsep j, hj, mul_assoc, ← pow_add, Nat.add_sub_of_le hjk]
   have hsum :
-      (∑ i ∈ Finset.range 133442,
+      (∑ i ∈ Finset.range 133434,
         evalAlg5 (extend S) (MvPolynomial.C (K1_13_6_2_2.taylorScalar (embed x) i) *
-          K1_13_6_2_2.generic5 (K1_13_6_2_2.padded g 133437 i))) =
-        K1_13_6_2_2.const ((extend S).eval (embed x)) * sv ^ 133437 := by
-    have hd : (Polynomial.taylor K1_13_6_2_2.centre ((extend S).map K1_13_6_2_2.const)).natDegree < 133442 := by
+          K1_13_6_2_2.generic5 (K1_13_6_2_2.padded g 133455 i))) =
+        K1_13_6_2_2.const ((extend S).eval (embed x)) * sv ^ 133455 := by
+    have hd : (Polynomial.taylor K1_13_6_2_2.centre ((extend S).map K1_13_6_2_2.const)).natDegree < 133434 := by
       rw [Polynomial.natDegree_taylor, Polynomial.natDegree_map]
       exact Polynomial.natDegree_map_le.trans_lt hS
     have htay :
-        (∑ i ∈ Finset.range 133442,
+        (∑ i ∈ Finset.range 133434,
           K1_13_6_2_2.taylorScalar (embed x) i * K1_13_6_2_2.ordinary (extend S) i) =
           K1_13_6_2_2.const ((extend S).eval (embed x)) := by
       rw [← Polynomial.eval_map_apply K1_13_6_2_2.const (embed x),
@@ -2482,7 +2481,7 @@ theorem evalAlg5_bvpPoly_iff {g : Row 4} {S : Polynomial K} (hS : S.natDegree < 
           (i.factorial : GeoField) * K1_13_6.genericCoeffs (Polynomial.hasseDeriv i (extend S)) := by
         unfold K1_13_6_2_2.ordinary
         rw [K1_13_6_2_2.ordinary_eq_hasse, map_mul, Polynomial.C_eq_natCast, map_natCast]
-      have hn : i < K1.p := (Finset.mem_range.mp hi).trans_le (by decide : 133442 ≤ K1.p)
+      have hn : i < K1.p := (Finset.mem_range.mp hi).trans_le (by decide : 133434 ≤ K1.p)
       rw [hord, K1_13_6_2_2.taylorScalar]
       calc _ = ((i.factorial : GeoField)⁻¹ * (i.factorial : GeoField)) *
             (K1_13_6.genericCoeffs (Polynomial.hasseDeriv i (extend S)) *
@@ -2490,14 +2489,14 @@ theorem evalAlg5_bvpPoly_iff {g : Row 4} {S : Polynomial K} (hS : S.natDegree < 
         _ = _ := by rw [inv_mul_cancel₀ (K1_13_6_2_2.factorial_ne_zero hn), one_mul]
     rw [← htay, Finset.sum_mul]
     refine Finset.sum_congr rfl fun i hi => ?_
-    have hki : i ≤ 133437 + 4 := by have := Finset.mem_range.mp hi; omega
+    have hki : i ≤ 133455 + 4 := by have := Finset.mem_range.mp hi; omega
     rw [map_mul, hev_pad i hki, evalAlg5, MvPolynomial.eval_C, mul_assoc]
-  have hsub_ev : evalAlg5 (extend S) (bvpPoly 133442 g 133437 x a) =
-      (K1_13_6_2_2.const ((extend S).eval (embed x)) - K1_13_6_2_2.const (embed a)) * sv ^ 133437 := by
+  have hsub_ev : evalAlg5 (extend S) (bvpPoly 133434 g 133455 x a) =
+      (K1_13_6_2_2.const ((extend S).eval (embed x)) - K1_13_6_2_2.const (embed a)) * sv ^ 133455 := by
     unfold bvpPoly
     rw [map_sub, map_sum, hsum, map_mul, hev_den, evalAlg5, MvPolynomial.eval_C, sub_mul]
   rw [hsub_ev, Polynomial.eval_map_apply, mul_eq_zero,
-    or_iff_left (pow_ne_zero 133437 hsv0), sub_eq_zero]
+    or_iff_left (pow_ne_zero 133455 hsv0), sub_eq_zero]
   exact ⟨fun he => embed.injective (K1_13_6_2_2.const.injective he),
     fun he => congrArg (K1_13_6_2_2.const.comp embed) he⟩
 
@@ -2928,7 +2927,7 @@ private theorem comap_graph_eq_r {f : Row 4} {ZP S : Ideal GeoJets5Alg}
     `OrderAt Q₁ l₁`), and ANY non-kept surface cuts `Q_Z` (`InBox (shape Q_Z) q₃`, `OrderAt Q_Z l_Z`) —
     producing BOTH:
     - **`1.0000×` (`ZERO errors/gap`!)** on curves where `enextPoly f ∉ C` (`useEnext = true`), and
-    - **`1.7845×` unconditional** (`bvpPoly 133442 f 133437`, `1 * L`)! -/
+    - **`1.7845×` unconditional** (`bvpPoly 133434 f 133455`, `1 * L`)! -/
 theorem bkk_4cut_5D_gen {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
     (hm : Messages6977 w Γ s)
     (f : Row 4) (hf : Irreducible f) (ht : 0 < (K1_13.shape f).t)
@@ -2971,7 +2970,7 @@ theorem bkk_4cut_5D_gen {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Pol
     let c2 : BJHCap := (db, dj, 1)
     let c3 : BJHCap := (q₃.b, q₃.j, 0)
     let c4Main : BJHCap := if useEnext then Koala6978.Jet4.Case2C.bjhLiftedCap p (K1_13.taylorLength - 4)
-      else Koala6978.Jet4.Case2C.bjhLiftedCap p 133437
+      else Koala6978.Jet4.Case2C.bjhLiftedCap p 133455
     let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, c4Main]
     let capsZero1 : Fin 5 → BJHCap := ![c0, c1, c2, c3, c1]
     let capsZero3 : Fin 5 → BJHCap := ![c0, c1, c2, c3, c3]
@@ -2994,7 +2993,7 @@ theorem bkk_4cut_5D_gen {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Pol
   let c2 : BJHCap := (db, dj, 1)
   let c3 : BJHCap := (q₃.b, q₃.j, 0)
   let c4Main : BJHCap := if useEnext then Koala6978.Jet4.Case2C.bjhLiftedCap p (K1_13.taylorLength - 4)
-    else Koala6978.Jet4.Case2C.bjhLiftedCap p 133437
+    else Koala6978.Jet4.Case2C.bjhLiftedCap p 133455
   let capsMain : Fin 5 → BJHCap := ![c0, c1, c2, c3, c4Main]
   let capsZero1 : Fin 5 → BJHCap := ![c0, c1, c2, c3, c1]
   let capsZero3 : Fin 5 → BJHCap := ![c0, c1, c2, c3, c3]
@@ -3523,20 +3522,20 @@ theorem bkk_4cut_5D_gen {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Pol
         have hcard : pts.card = U.card := Finset.card_image_of_injOn
           ((Koala6978.Jet4.Descent.jetPoint5Alg_injOn hm.to6978).mono
             ((Finset.filter_subset _ _).trans (Finset.filter_subset _ _)))
-        let D : GeoJets5Alg := bvpPoly 133442 f 133437 (K1.node i) (w i)
+        let D : GeoJets5Alg := bvpPoly 133434 f 133455 (K1.node i) (w i)
         have hDall : ∀ m ∈ D.support, Allowed3 (capsMain 4) m := by
           change ∀ m ∈ D.support, Allowed3 c4Main m
           simp only [c4Main, huse, Bool.false_eq_true, ↓reduceIte]
           exact bvpPoly_allowed3 hp hpt hf_box (by decide) _ _
         have hDnot : D ∉ T.2.2 := fun hmem => by
           have hγ₁Γ := (Finset.mem_filter.mp hγ₁).1
-          exact hmiss ((evalAlg5_bvpPoly_iff ((hm.degree γ₁ hγ₁Γ).trans_lt (by decide))
+          exact hmiss ((evalAlg5_bvpPoly_iff (Nat.lt_succ_of_le (hm.degree γ₁ hγ₁Γ))
             (hon γ₁ hγ₁Γ) (hreg γ₁ hγ₁Γ) _ _).mp ((Finset.mem_filter.mp hγ₁).2 hmem))
         have hDvan : ∀ z ∈ pts, MvPolynomial.eval z D = 0 := fun z hz => by
           obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
           have hγf := Finset.mem_filter.mp hγ
           have hγΓ := (Finset.mem_filter.mp hγf.1).1
-          exact (evalAlg5_bvpPoly_iff ((hm.degree γ hγΓ).trans_lt (by decide))
+          exact (evalAlg5_bvpPoly_iff (Nat.lt_succ_of_le (hm.degree γ hγΓ))
             (hon γ hγΓ) (hreg γ hγΓ) _ _).mpr hγf.2
         have hpb := point_bound6_cut_r (hcoords_of c4Main) hCp hCdim pts (fun z hz => by
             obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz

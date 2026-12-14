@@ -1,35 +1,19 @@
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bTables24k
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_0
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_1
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_2
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_3
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_4
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_5
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_6
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_7
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_8
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_9
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_10
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_11
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_12
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_13
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_14
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_15
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_16
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_17
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_18
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_19
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_20
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_21
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_22
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_23
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_24
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_25
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_26
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_27
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_28
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_29
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_30
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCert24k_31
 
 set_option autoImplicit false
@@ -49,7 +33,7 @@ theorem branch1_kill_535 : checkBranch1Kill24kV4 wSubTree24k 535 = true := by de
 def isPersPR714Shape (b j t : ℕ) : Bool :=
   (1 ≤ t && t ≤ 3 && 3 * t ≤ j && j ≤ 10) &&
   let maxB := match j with
-    | 3 => 38 | 4 => 35 | 5 => 32 | 6 => 29 | 7 => 25 | 8 => 21 | 9 => 15 | 10 => 7 | _ => 0
+    | 3 => 38 | 4 => 35 | 5 => 32 | 6 => 30 | 7 => 27 | 8 => 23 | 9 => 18 | 10 => 10 | _ => 0
   b ≤ maxB
 
 def allTileBoxesList : List (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) :=

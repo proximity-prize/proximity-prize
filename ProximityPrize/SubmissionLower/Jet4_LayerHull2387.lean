@@ -1,5 +1,11 @@
+import ProximityPrize.SubmissionLower.Narrow6980
+import ProximityPrize.SubmissionLower.Narrow6980Seed
+import ProximityPrize.SubmissionLower.Seed6981Fee6789
+import ProximityPrize.SubmissionLower.Seed6981Fee6820
+import ProximityPrize.SubmissionLower.Seed6981Physical
 import ProximityPrize.SubmissionLower.Jet4_Defs
-import ProximityPrize.SubmissionLower.Layer6971LayerFamilies
+import ProximityPrize.SubmissionLower.Seed6981Height
+import ProximityPrize.SubmissionLower.Layer6971Tropical
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -7,68 +13,46 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 
 /-!
-# Layer equations for A = 179,643 and h ≤ 2,344
+# Contact at the reduced seed degree for heights through 2362
 
-The two bank cuts leave orders 4,035,330 and 1,637,867.
-For 3h ≤ 7,032 one supporting line of slope
-−11/76 suffices even with the relaxed step 48,6313. Its determinant bound is
-47,577 − 24,162 − 4,061 = 19,354, which exceeds the required 18,873.
+The first bank uses degree 16800. The second bank uses degree 28800.
+The resultant order is 13370.
 -/
 
 namespace Koala6978.Jet4.Case2C
 
-/-! ### Tropical resultant bound -/
+/-! ### Section 1: 6-Slope Tropical Resultant Hull (`3h = 7086`, `step = 48583`, order `13,370`) -/
 
 section Hull2387
 open Polynomial
 open Koala6971.DiscreteResultant (slopeValue sum_trim determinant)
 open scoped BigOperators
 
-private def hf78 (i : ℕ) := slopeValue 7032 48583 4035330 i
-private def hg78 (i : ℕ) := slopeValue 7032 48583 1637867 i
-private def hrow78 (i : ℕ) := slopeValue 11 76 8876 i
-
-private theorem hf78_sup4 (i : ℕ) : 6313 ≤ 11 * i + 76 * hf78 i := by
-  have minimum : ∀ l : Fin 85, 6313 ≤ 11 * ((4035330 + 7031 - 48583 * l.val) / 7032) + 76 * l.val := by decide
-  by_cases h : hf78 i < 85
-  · have ht := minimum ⟨hf78 i, h⟩
-    change 6313 ≤ 11 * ((4035330 + 7031 - 48583 * hf78 i) / 7032) + 76 * hf78 i at ht
-    have hi : (4035330 + 7031 - 48583 * hf78 i) / 7032 ≤ i := by unfold hf78 slopeValue; omega
-    exact ht.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ hi) _)
-  · omega
-
-private theorem hg78_sup4 (i : ℕ) : 2563 ≤ 11 * i + 76 * hg78 i := by
-  have minimum : ∀ l : Fin 35, 2563 ≤ 11 * ((1637867 + 7031 - 48583 * l.val) / 7032) + 76 * l.val := by decide
-  by_cases h : hg78 i < 35
-  · have ht := minimum ⟨hg78 i, h⟩
-    change 2563 ≤ 11 * ((1637867 + 7031 - 48583 * hg78 i) / 7032) + 76 * hg78 i at ht
-    have hi : (1637867 + 7031 - 48583 * hg78 i) / 7032 ≤ i := by unfold hg78 slopeValue; omega
-    exact ht.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ hi) _)
-  · omega
+private def hf78 (i : ℕ) := slopeValue 7086 48583 3468090 i
+private def hg78 (i : ℕ) := slopeValue 7086 48583 1328442 i
+private def hrow78 (i : ℕ) := slopeValue 7086 48583 4796532 i
 
 private theorem hrow78_le (i j : ℕ) : hrow78 (i + j) ≤ hf78 i + hg78 j := by
-  have hp := hf78_sup4 i
-  have hq := hg78_sup4 j
-  unfold hrow78 slopeValue
+  unfold hrow78 hf78 hg78 slopeValue
   omega
 
-private theorem hf78_sum : (∑ i : Fin 24400, hf78 i.val) = 24162 :=
-  sum_trim _ _ 574 _ (by decide) (by intro i hi; unfold hf78 slopeValue; omega) (by decide)
+private theorem hf78_sum : (∑ i : Fin 16800, hf78 i.val) = 17753 :=
+  sum_trim _ _ 490 _ (by decide) (by intro i hi; unfold hf78 slopeValue; omega) (by decide)
 
-private theorem hg78_sum : (∑ i : Fin 35200, hg78 i.val) = 4061 :=
-  sum_trim _ _ 233 _ (by decide) (by intro i hi; unfold hg78 slopeValue; omega) (by decide)
+private theorem hg78_sum : (∑ i : Fin 28800, hg78 i.val) = 2672 :=
+  sum_trim _ _ 188 _ (by decide) (by intro i hi; unfold hg78 slopeValue; omega) (by decide)
 
-private theorem hrow78_sum : (∑ i : Fin (24400 + 35200), hrow78 i.val) = 47577 :=
-  sum_trim _ _ 807 _ (by decide) (by intro i hi; unfold hrow78 slopeValue; omega) (by decide)
+private theorem hrow78_sum : (∑ i : Fin (16800 + 28800), hrow78 i.val) = 33801 :=
+  sum_trim _ _ 677 _ (by decide) (by intro i hi; unfold hrow78 slopeValue; omega) (by decide)
 
 private def hcol78 {m n : ℕ} (j : Fin (m + n)) : ℕ :=
   j.addCases (fun i : Fin m => hf78 i) (fun i : Fin n => hg78 i)
 
 private theorem resultant_order_2387_gen {R : Type*} [CommRing R]
     (F G : Polynomial (Polynomial R))
-    (hF : ∀ i l : ℕ, 7032 * i + 48583 * l < 4035330 → (F.coeff i).coeff l = 0)
-    (hG : ∀ i l : ℕ, 7032 * i + 48583 * l < 1637867 → (G.coeff i).coeff l = 0) :
-    (Polynomial.X : Polynomial R) ^ 19354 ∣ Polynomial.resultant F G 24400 35200 := by
+    (hF : ∀ i l : ℕ, 7086 * i + 48583 * l < 3468090 → (F.coeff i).coeff l = 0)
+    (hG : ∀ i l : ℕ, 7086 * i + 48583 * l < 1328442 → (G.coeff i).coeff l = 0) :
+    (Polynomial.X : Polynomial R) ^ 13370 ∣ Polynomial.resultant F G 16800 28800 := by
   have hf : ∀ i, (Polynomial.X : Polynomial R) ^ (hf78 i) ∣ F.coeff i := by
     intro i
     apply Polynomial.X_pow_dvd_iff.mpr
@@ -84,7 +68,7 @@ private theorem resultant_order_2387_gen {R : Type*} [CommRing R]
     unfold hg78 slopeValue at hl
     omega
   unfold Polynomial.resultant
-  apply determinant _ (fun i => hrow78 i.val) (hcol78 (m := 24400) (n := 35200))
+  apply determinant _ (fun i => hrow78 i.val) (hcol78 (m := 16800) (n := 28800))
   · intro i j
     induction j using Fin.addCases with
     | left j =>
@@ -107,7 +91,7 @@ private theorem resultant_order_2387_gen {R : Type*} [CommRing R]
 
 end Hull2387
 
-/-! ### `Layer6971` Bank Ranks at `h ≤ 2,344` (Reusing `layerFee6789/6820` Verbatim) -/
+/-! ### Section 2: `Layer6971` Bank Ranks at `h ≤ 2,380` -/
 
 section Banks2387
 noncomputable section
@@ -115,57 +99,57 @@ open K1 K1_13 K1_13_4 K1_13_4_2 K1_13_4_2_1
 open Koala6971.TrimBank
 
 private theorem firstLayer2387 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P)
-    (hh : P.H.natDegree ≤ 2344) :
-    Low6969Fat.HasRank27 w P L (Bank.first).box 894179670 1 := by
+    (hh : P.H.natDegree ≤ 2362) :
+    NarrowFirst6980.HasRank27 w P L (Bank.first).box 894596910 1 := by
   let h := P.H.natDegree
-  let loss := 895338645 + 2639 * h - 894179670
+  let loss := 895338645 + 3050 * h - 894596910
   have room : loss ≤ P0_9_4_1.rawBase .first + 2300 * h := by
-    change 895338645 + 2639 * h - 894179670 ≤ 5497627 + 2300 * h
+    change 895338645 + 3050 * h - 894596910 ≤ 5497627 + 2300 * h
     omega
-  let W : Window .first h := ⟨loss, 24400, by decide, room⟩
-  have rwBase : P0_9_4_1.rawBase .first + 2300 * h - W.loss = 4338652 - 339 * h := by
-    change 5497627 + 2300 * h - (895338645 + 2639 * h - 894179670) = _
+  let W : Window .first h := ⟨loss, 16800, by decide, room⟩
+  have rwBase : P0_9_4_1.rawBase .first + 2300 * h - W.loss = 4755892 - 750 * h := by
+    change 5497627 + 2300 * h - (895338645 + 3050 * h - 894596910) = _
     omega
-  apply layer_physical .first w P L W 2639 894179670 1 (by decide) (by decide) (by dsimp [W]; decide)
-  · change 895338645 + 9089 * h - (895338645 + 2639 * h - 894179670) ≤ 894179670 + 6450 * h
+  apply layer_physical18000 .first w P L W 3050 894596910 1 (by decide) (by decide) (by dsimp [W]; decide)
+  · change 895338645 + 9089 * h - (895338645 + 3050 * h - 894596910) ≤ 894596910 + 6039 * h
     omega
-  · change 1 + 262144 * ((24400 + 1) * 10697571688375) + h * Koala6971.LayerCard.cost (Bank.first).box 2639 24400 ≤
-      (24400 + 1) * moment 6789 (P0_9_4_1.rawBase .first + 2300 * h - W.loss) 1 (131071 + h) 0
-    rw [rwBase, layerFee6789, affine6789]
-    change h ≤ 2344 at hh
+  · change 1 + 262144 * ((16800 + 1) * 10697571688375) + h * Koala6971.LayerCard.cost (Bank.first).box 3050 16800 ≤
+      (16800 + 1) * moment 6789 (P0_9_4_1.rawBase .first + 2300 * h - W.loss) 1 (131071 + h) 0
+    rw [rwBase, seedFee6789, affine6789]
+    change h ≤ 2362 at hh
     omega
 
 private theorem secondLayer2387 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P)
-    (hh : P.H.natDegree ≤ 2344) :
-    Low6969Fat.HasRank27 w P L (Bank.second).box 896577133 712577397737213743801 := by
+    (hh : P.H.natDegree ≤ 2362) :
+    Seed6981Fat.HasRank27 w P L (Bank.second).box 896736558 581621343442696218751 := by
   let h := P.H.natDegree
-  let loss := 898315006 + 2304 * h - 896577133
+  let loss := 898315006 + 2490 * h - 896736558
   have room : loss ≤ P0_9_4_1.rawBase .second + 2300 * h := by
-    change 898315006 + 2304 * h - 896577133 ≤ 4410787 + 2300 * h
+    change 898315006 + 2490 * h - 896736558 ≤ 4410787 + 2300 * h
     omega
-  let W : Window .second h := ⟨loss, 35200, by decide, room⟩
-  have rwBase : P0_9_4_1.rawBase .second + 2300 * h - W.loss = 2672914 - 4 * h := by
-    change 4410787 + 2300 * h - (898315006 + 2304 * h - 896577133) = _
+  let W : Window .second h := ⟨loss, 28800, by decide, room⟩
+  have rwBase : P0_9_4_1.rawBase .second + 2300 * h - W.loss = 2832339 - 190 * h := by
+    change 4410787 + 2300 * h - (898315006 + 2490 * h - 896736558) = _
     omega
-  apply layer_physical .second w P L W 2304 896577133 712577397737213743801
+  apply layer_physical28800 .second w P L W 2490 896736558 581621343442696218751
     (by decide) (by decide) (by dsimp [W]; decide)
-  · change 898315006 + 9120 * h - (898315006 + 2304 * h - 896577133) ≤ 896577133 + 6816 * h
+  · change 898315006 + 9120 * h - (898315006 + 2490 * h - 896736558) ≤ 896736558 + 6630 * h
     omega
-  · change 712577397737213743801 + 262144 * ((35200 + 1) * 10697783317215) +
-        h * Koala6971.LayerCard.cost (Bank.second).box 2304 35200 ≤
-      (35200 + 1) * moment 6820 (P0_9_4_1.rawBase .second + 2300 * h - W.loss) 1 (131071 + h) 0
-    rw [rwBase, layerFee6820, affine6820]
-    change h ≤ 2344 at hh
+  · change 581621343442696218751 + 262144 * ((28800 + 1) * 10697783317215) +
+        h * Koala6971.LayerCard.cost (Bank.second).box 2490 28800 ≤
+      (28800 + 1) * moment 6820 (P0_9_4_1.rawBase .second + 2300 * h - W.loss) 1 (131071 + h) 0
+    rw [rwBase, seedFee6820, affine6820]
+    change h ≤ 2362 at hh
     omega
 
 private def cfg2387 : Koala6971.HeightFactors.Profile :=
-  ⟨2344, 896577133, 712577397737213743801,
+  ⟨2362, 896736558, 581621343442696218751,
     by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 end
 end Banks2387
 
-/-! ### Relaxed `step = 48583` Contact, Elimination, and Resultant Pipeline -/
+/-! ### Section 3: Exact `step = 48583` Contact, Elimination, and Resultant Pipeline -/
 
 section ContactElimRay78
 noncomputable section
@@ -295,10 +279,10 @@ private theorem line_degree_78L (Q : Row 3) (T U : Polynomial Geom) (t : ℕ)
 
 private theorem raw_locator_order_78L (w : I → K) (H res T : Polynomial Geom) (t k : ℕ) (Q : Row 3)
     (hT : T.natDegree ≤ 131071)
-    (hhits : ∃ A : Finset I, 179643 ≤ A.card ∧
+    (hhits : ∃ A : Finset I, 179613 ≤ A.card ∧
       ∀ i ∈ A, (H * T + res).eval (embed (node i)) = embed (w i))
     (hc : RawContact 5000 w H res Q) (hQ : RawCut t Q)
-    (hcut : t + 48583 * k < 5000 * 179643) :
+    (hcut : t + 48583 * k < 5000 * 179613) :
     LowerOrder (MvPolynomial.map inclX Q) (trajectory T) (k + 1) := by
   classical
   obtain ⟨B, hB, hhits⟩ := hhits
@@ -333,10 +317,10 @@ private theorem raw_locator_order_78L (w : I → K) (H res T : Polynomial Geom) 
   exact ho a (MvPolynomial.support_map_subset _ _ ha)
 
 private theorem source_order_78L {cap : ℕ} {w Γ s}
-    (hw : ∀ γ ∈ Γ, ∃ T : Finset I, 179643 ≤ T.card ∧ ∀ i ∈ T, (s γ).eval (node i) = w i)
+    (hw : ∀ γ ∈ Γ, ∃ T : Finset I, 179613 ≤ T.card ∧ ∀ i ∈ T, (s γ).eval (node i) = w i)
     (P : PoleData Γ s) (L : ResidueChart P)
     {box t F} (hF : Source w P L box t F) {γ} (hγ : γ ∈ Γ)
-    (hh : P.H.natDegree ≤ cap) {d : ℕ} (hd : t + d ≤ 5000 * 179643) :
+    (hh : P.H.natDegree ≤ cap) {d : ℕ} (hd : t + d ≤ 5000 * 179613) :
     OrderAtHeight78 cap (K1_13_4.toGeneric F) (inclConst (P.z γ)) (trajectory (extend (s γ))) d := by
   set z := inclConst (P.z γ)
   set y := trajectory (extend (s γ))
@@ -348,7 +332,7 @@ private theorem source_order_78L {cap : ℕ} {w Γ s}
     ext i; cases i <;> simp [a, b]
   have hdis : ∀ i, i ∉ a.support ∨ i ∉ b.support := by
     intro i; cases i <;> simp [a, b, Finsupp.mem_support_iff]
-  have hlt : t + (3 * cap) * m none + 48583 * m.some.degree < 5000 * 179643 := by
+  have hlt : t + (3 * cap) * m none + 48583 * m.some.degree < 5000 * 179613 := by
     change (3 * cap) * m none + 48583 * m.some.degree < d at hm
     omega
   have hD := seed_motion w P L hh box t F hF (m none)
@@ -357,7 +341,7 @@ private theorem source_order_78L {cap : ℕ} {w Γ s}
   obtain ⟨T, hT, hST⟩ := L.quotient γ hγ
   change extend (s γ) = P.H * T + res at hST
   obtain ⟨A, hA, hhits⟩ := hw γ hγ
-  have hhit : ∃ B : Finset I, 179643 ≤ B.card ∧
+  have hhit : ∃ B : Finset I, 179613 ≤ B.card ∧
       ∀ i ∈ B, (P.H * T + res).eval (embed (node i)) = embed (w i) := by
     refine ⟨A, hA, fun i hi => ?_⟩
     rw [← hST, extend, Polynomial.eval_map, Polynomial.eval₂_at_apply, hhits i hi]
@@ -386,9 +370,9 @@ private theorem source_order_78L {cap : ℕ} {w Γ s}
   exact hcoef
 
 private theorem filtered_order_78L {cap cut d : ℕ} {w Γ s}
-    (hw : ∀ γ ∈ Γ, ∃ T : Finset I, 179643 ≤ T.card ∧ ∀ i ∈ T, (s γ).eval (node i) = w i)
+    (hw : ∀ γ ∈ Γ, ∃ T : Finset I, 179613 ≤ T.card ∧ ∀ i ∈ T, (s γ).eval (node i) = w i)
     (P : PoleData Γ s) (L : ResidueChart P) (hh : P.H.natDegree ≤ cap)
-    (bound : cut + d ≤ 5000 * 179643) (G : PhysicalRow)
+    (bound : cut + d ≤ 5000 * 179613) (G : PhysicalRow)
     (hG : G ∈ Koala6971.HeightContact.filteredRows w P L cap cut) {γ} (hγ : γ ∈ Γ) :
     OrderAtHeight78 cap (K1_13_4.toGeneric G) (inclConst (P.z γ)) (trajectory (extend (s γ))) d := by
   let z := inclConst (P.z γ)
@@ -482,7 +466,7 @@ private theorem mixedOrder78_cancel {cap : ℕ} (positive : 0 < 3 * cap) (A B : 
 
 private theorem eliminate_common_78 {cap first second : ℕ} (positive : 0 < 3 * cap)
     (Γ : Finset K) (z : K → Geom) (S : K → Polynomial Geom) (hzinj : Function.Injective z)
-    {F G : GenericRow} (D : CommonPair F G)
+    {F G : GenericRow} (D : Seed6981Fat.CommonPair F G)
     (hOrders : ∀ γ ∈ Γ,
       OrderAtHeight78 cap F (inclConst (z γ)) (trajectory (S γ)) first ∧
       OrderAtHeight78 cap G (inclConst (z γ)) (trajectory (S γ)) second) :
@@ -662,26 +646,35 @@ private theorem orderAt_mono78 {R : Row 3} {S : Polynomial Geom} {a b : ℕ}
     (hab : a ≤ b) (h : OrderAt R S b) : OrderAt R S a :=
   fun m hm => hab.trans (h m hm)
 
-/-- Single-slope tropical resultant hull for unmodified `Layer6971LayerBanks` at `A = 179,643`, `h ≤ 2,344`. -/
+/-- Tropical resultant hull for two reduced seed banks at `A = 179,623`, `h ≤ 2,380`. -/
 theorem layer_equations_2387 {w Γ s} (hm : Koala6978.Jet4.Messages6978 w Γ s)
-    (P : PoleData Γ s) (hh : P.H.natDegree ≤ 2344) :
-    Koala6971.LayerFamilies.Equations P 18873 := by
+    (P : PoleData Γ s) (hh : P.H.natDegree ≤ 2362) :
+    Narrow6980.Equations P 13370 := by
   obtain ⟨L⟩ := K1_13_4_1.proof Γ s P
   obtain ⟨f, ind, memb⟩ := firstLayer2387 w P L hh
   let i : Fin 1 := 0
   have src := memb i
   obtain ⟨G, hG, ⟨D⟩⟩ := Koala6971.HeightFactors.select cfg2387
-    w Γ s P L (f i) (ind.ne_zero i) ⟨src.1.1, src.2⟩ (secondLayer2387 w P L hh)
+    w Γ s P L (f i) (ind.ne_zero i) ⟨src.1.1, src.2.trans (by decide)⟩ (secondLayer2387 w P L hh)
   have hOrders : ∀ γ ∈ Γ,
-      OrderAtHeight78 2344 (K1_13_4.toGeneric (f i)) (inclConst (P.z γ)) (trajectory (extend (s γ))) 4035330 ∧
-      OrderAtHeight78 2344 (K1_13_4.toGeneric G) (inclConst (P.z γ)) (trajectory (extend (s γ))) 1637867 :=
+      OrderAtHeight78 2362 (K1_13_4.toGeneric (f i)) (inclConst (P.z γ)) (trajectory (extend (s γ))) 3468090 ∧
+      OrderAtHeight78 2362 (K1_13_4.toGeneric G) (inclConst (P.z γ)) (trajectory (extend (s γ))) 1328442 :=
     fun γ hγ =>
       ⟨source_order_78L hm.hits P L src.1 hγ hh (by decide),
        filtered_order_78L hm.hits P L hh (by decide) G hG hγ⟩
   obtain ⟨book, Q, hcard, hQ, htQ, hiQ, hcover⟩ :=
-    eliminate_common_78 (by decide : 0 < 3 * 2344) Γ P.z (fun γ => extend (s γ)) P.injective D hOrders
-  obtain ⟨J⟩ := padded27 D.left_ne D.right_ne D.proper D.left_caps D.right_caps
-  let R := seedResultant27 (pad D.left J.a) (pad D.right J.b)
+    eliminate_common_78 (by decide : 0 < 3 * 2362) Γ P.z (fun γ => extend (s γ)) P.injective D hOrders
+  have hleft : seedDegree D.left ≤ 16800 := by
+    have hf := K1_13_4_4.toGeneric_ne_zero (ind.ne_zero i)
+    have hdeg : seedDegree (K1_13_4.toGeneric (f i)) ≤ 16800 := by
+      rw [Seed6981FatSlots.seedDegree_toGeneric]
+      exact src.2
+    rw [D.left_eq] at hdeg hf
+    unfold seedDegree at hdeg ⊢
+    rw [MvPolynomial.degreeOf_mul_eq (left_ne_zero_of_mul hf) D.left_ne] at hdeg
+    omega
+  obtain ⟨J⟩ := Low6969Fat.padded80 D.left_ne D.right_ne D.proper hleft D.left_caps D.right_caps
+  let R := seedResultant80 (pad D.left J.a) (pad D.right J.b)
   obtain ⟨_, Q', _, suppQ, mapQ⟩ := clear_denominators Q
   obtain ⟨_, R', _, suppR, mapR⟩ := clear_denominators R
   have neQ : Q' ≠ 0 := by
@@ -696,32 +689,32 @@ theorem layer_equations_2387 {w Γ s} (hm : Koala6978.Jet4.Messages6978 w Γ s)
     simpa only [MvPolynomial.totalDegree, suppQ] using htQ
   have indexQ : indexDegree Q' ≤ 239 := by
     simpa only [K1_13.indexDegree, lowerIndex, suppQ] using hiQ
-  have totalR : R'.totalDegree ≤ 405380800 := by
-    have htR : R.totalDegree ≤ 405380800 := J.total
+  have totalR : R'.totalDegree ≤ 310099200 := by
+    have htR : R.totalDegree ≤ 310099200 := J.total
     simpa only [MvPolynomial.totalDegree, suppR] using htR
-  have indexR : indexDegree R' ≤ 137080000 := by
-    have hiR : lowerIndex R ≤ 137080000 := J.index
+  have indexR : indexDegree R' ≤ 104880000 := by
+    have hiR : lowerIndex R ≤ 104880000 := J.index
     simpa only [K1_13.indexDegree, lowerIndex, suppR] using hiR
   refine ⟨book, ⟨Q', R', neQ, neR, totalQ, indexQ, totalR, indexR⟩, hcard, ?_⟩
   intro γ hγ hb
   rcases hcover γ hγ hb with he | ho
   · exact Or.inl (eval_cleared mapQ _ he)
-  · refine Or.inr (orderAt_mono78 (by decide : 18873 ≤ 19354) (order_cleared mapR _ ?_))
+  · refine Or.inr (orderAt_mono78 (by decide : 13370 ≤ 13370) (order_cleared mapR _ ?_))
     apply order_of_rays78
     intro v
     have hline :
         resultant ((asSeedPoly (pad D.left J.a)).map ((ray78 v).comp (K1_13_4.translate (trajectory (extend (s γ))))))
           ((asSeedPoly (pad D.right J.b)).map ((ray78 v).comp (K1_13_4.translate (trajectory (extend (s γ))))))
-          24400 35200 =
+          16800 28800 =
         ray78 v (K1_13_4.translate (trajectory (extend (s γ))) R) := by
-      unfold R seedResultant27
+      unfold R seedResultant80
       rw [resultant_map_map, RingHom.comp_apply]
     rw [← hline, ← resultant_taylor_formal _ _ (C (inclConst (P.z γ)))
       (natDegree_map_le.trans J.degree_left.le) (natDegree_map_le.trans J.degree_right.le)]
     exact resultant_order_2387_gen _ _
-      (line_order78 2344 (pad D.left J.a) (inclConst (P.z γ)) (trajectory (extend (s γ))) v _
+      (line_order78 2362 (pad D.left J.a) (inclConst (P.z γ)) (trajectory (extend (s γ))) v _
         (order78_pad J.a ho.1))
-      (line_order78 2344 (pad D.right J.b) (inclConst (P.z γ)) (trajectory (extend (s γ))) v _
+      (line_order78 2362 (pad D.right J.b) (inclConst (P.z γ)) (trajectory (extend (s γ))) v _
         (order78_pad J.b ho.2))
 
 end

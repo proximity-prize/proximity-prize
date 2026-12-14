@@ -17,14 +17,14 @@ open Koala6978.Jet4.Subcase2bAncAuxDefs (row3R3Cost)
 open Koala6978.Jet4.Row4Bank24000_6976 (layerNeed24000_6976)
 open Koala6978.Jet4.Subcase2bPers24BDefs (maxPersistentB24B)
 
-abbrev need24K22_76 : ℕ := 657399913130404252
+abbrev need24K22_76 : ℕ := 640246623438991781
 
-theorem need24K22_76_eq : layerNeed24000_6976 - 22 * 1911342284634230 = need24K22_76 := by decide
+theorem need24K22_76_eq : layerNeed24000_6976 - 7 * 1911342284634230 = need24K22_76 := by decide
 
--- The surcharge applies to each complete block of 81 units of weight.
--- A list of total weight at most 503 pays at most six surcharges.
+-- The surcharge accounts for the small nonpersistent cases.
+-- A list of total weight at most 524 pays at most seven surcharges.
 def r3Price77 (w : ℕ) : ℕ :=
-  1180000000000 * w + 15125000000000 * (w / 81)
+  1300000000000 * w + 90000000000000 * (w / 75)
 
 theorem r3Price77_mono {w w' : ℕ} (h : w ≤ w') : r3Price77 w ≤ r3Price77 w' := by
   unfold r3Price77
@@ -89,7 +89,7 @@ theorem checkRungR3Tree76_sound : ∀ (tree : RungNoAncTree) (b0 b1 j0 j1 t0 t1 
       ((mode = 0 ∧ tj1 ≤ 10 ∧ tt1 ≤ 3 ∧ tb1 ≤ maxPersistentB24B tj1) ∨
        (mode = 2 ∧ 1 ≤ M ∧ 1 ≤ we ∧
         checkFactorFailBox4Weff 32160 13920 4320 tb0 tj0 tt0 1911342284634230
-          (layerNeed24000_6976 - 22 * 1911342284634230) M we = true ∧
+          (layerNeed24000_6976 - 7 * 1911342284634230) M we = true ∧
         rungZeroAncLeafCost tb1 tj1 tt1 2 2 M we (32160, 13920, 0) 2 ≤
           r3Price77 (b + 7 * j))) := by
   intro tree; induction tree with
@@ -143,1004 +143,1023 @@ theorem checkRungR3Tree76_sound : ∀ (tree : RungNoAncTree) (b0 b1 j0 j1 t0 t1 
     · exact ihlo _ _ _ _ _ _ b j t h.1 (by omega) (by omega) (by omega) (by omega) ht0 htm h1 ht0p h3t hjt hw
     · exact ihhi _ _ _ _ _ _ b j t h.2 (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) h1 (by omega) h3t hjt hw
 
-private def treeR3_76_c0 : RungNoAncTree :=
+private def treeR3_zeroAnc_76_c0 : RungNoAncTree :=
   (.leaf 0 2 1 1)
 
-private theorem treeR3_76_c0_ok :
-    checkRungR3Tree76 1 11 3 10 1 3 treeR3_76_c0 = true := by
+private theorem treeR3_zeroAnc_76_c0_ok :
+    checkRungR3Tree76 1 18 3 7 1 2 treeR3_zeroAnc_76_c0 = true := by
   decide +kernel
 
-private def treeR3_76_c1 : RungNoAncTree :=
+private def treeR3_zeroAnc_76_c1 : RungNoAncTree :=
   (.leaf 0 2 1 1)
 
-private theorem treeR3_76_c1_ok :
-    checkRungR3Tree76 12 29 3 6 1 2 treeR3_76_c1 = true := by
+private theorem treeR3_zeroAnc_76_c1_ok :
+    checkRungR3Tree76 19 27 3 5 1 1 treeR3_zeroAnc_76_c1 = true := by
   decide +kernel
 
-private def treeR3_76_c2 : RungNoAncTree :=
-  (.splitJ 4 (.splitB 35 (.leaf 0 2 1 1) (.leaf 2 2 1 22)) (.splitB 38 (.splitB 34 (.splitJ 5 (.splitB 32 (.leaf 0 2 1 1) (.leaf 2 2 1 29)) (.leaf 2 2 1 24)) (.leaf 2 2 1 43)) (.leaf 2 2 1 67)))
+private def treeR3_zeroAnc_76_c2 : RungNoAncTree :=
+  (.leaf 0 2 1 1)
 
-private theorem treeR3_76_c2_ok :
-    checkRungR3Tree76 30 46 3 6 1 2 treeR3_76_c2 = true := by
+private theorem treeR3_zeroAnc_76_c2_ok :
+    checkRungR3Tree76 28 35 3 4 1 1 treeR3_zeroAnc_76_c2 = true := by
   decide +kernel
 
-private def treeR3_76_n3 : RungNoAncTree :=
-  .splitB 29 treeR3_76_c1 treeR3_76_c2
+private def treeR3_zeroAnc_76_c3 : RungNoAncTree :=
+  (.leaf 0 2 1 1)
 
-private theorem treeR3_76_n3_ok :
-    checkRungR3Tree76 12 46 3 6 1 3 treeR3_76_n3 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n3; dsimp only
-  rw [show max 3 (3 * 1) = 3 by rfl, show min 46 (580 - 7 * 3) = 46 by rfl,
-      show min 6 ((580 - max 12 1) / 7) = 6 by rfl, show min 3 (6 / 3) = 2 by rfl,
-      show max 12 (max 1 ((3 - 2 + 1) / 2)) = 12 by rfl]
-  rw [treeR3_76_c1_ok, treeR3_76_c2_ok]; rfl
-
-private def treeR3_76_c4 : RungNoAncTree :=
-  (.splitB 23 (.leaf 0 2 1 1) (.splitJ 7 (.splitB 26 (.leaf 0 2 1 1) (.splitB 28 (.leaf 2 2 1 23) (.leaf 2 2 1 36))) (.splitB 26 (.leaf 2 2 1 26) (.leaf 2 2 1 43))))
-
-private theorem treeR3_76_c4_ok :
-    checkRungR3Tree76 12 29 7 8 1 3 treeR3_76_c4 = true := by
+private theorem treeR3_zeroAnc_76_c3_ok :
+    checkRungR3Tree76 28 31 5 5 1 1 treeR3_zeroAnc_76_c3 = true := by
   decide +kernel
 
-private def treeR3_76_c5 : RungNoAncTree :=
-  (.splitB 20 (.splitB 16 (.splitJ 9 (.leaf 0 2 1 1) (.splitB 14 (.leaf 2 2 1 21) (.leaf 2 2 1 33))) (.splitJ 9 (.splitB 18 (.leaf 0 2 1 1) (.leaf 2 2 1 24)) (.leaf 2 2 1 40))) (.leaf 2 2 1 33))
+private def treeR3_zeroAnc_76_c4 : RungNoAncTree :=
+  (.splitB 32 (.leaf 0 2 1 1) (.leaf 2 2 1 20))
 
-private theorem treeR3_76_c5_ok :
-    checkRungR3Tree76 12 29 9 10 1 3 treeR3_76_c5 = true := by
+private theorem treeR3_zeroAnc_76_c4_ok :
+    checkRungR3Tree76 32 33 5 5 1 1 treeR3_zeroAnc_76_c4 = true := by
   decide +kernel
 
-private def treeR3_76_n6 : RungNoAncTree :=
-  .splitJ 8 treeR3_76_c4 treeR3_76_c5
+private def treeR3_zeroAnc_76_c5 : RungNoAncTree :=
+  (.leaf 2 2 1 27)
 
-private theorem treeR3_76_n6_ok :
-    checkRungR3Tree76 12 29 7 10 1 3 treeR3_76_n6 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n6; dsimp only
-  rw [show max 7 (3 * 1) = 7 by rfl, show min 29 (580 - 7 * 7) = 29 by rfl,
-      show min 10 ((580 - max 12 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
-      show max 12 (max 1 ((7 - 3 + 1) / 2)) = 12 by rfl]
-  rw [treeR3_76_c4_ok, treeR3_76_c5_ok]; rfl
-
-private def treeR3_76_c7 : RungNoAncTree :=
-  (.splitJ 8 (.leaf 2 2 1 42) (.leaf 2 2 1 75))
-
-private theorem treeR3_76_c7_ok :
-    checkRungR3Tree76 30 46 7 10 1 3 treeR3_76_c7 = true := by
+private theorem treeR3_zeroAnc_76_c5_ok :
+    checkRungR3Tree76 34 35 5 5 1 1 treeR3_zeroAnc_76_c5 = true := by
   decide +kernel
 
-private def treeR3_76_n8 : RungNoAncTree :=
-  .splitB 29 treeR3_76_n6 treeR3_76_c7
+private def treeR3_zeroAnc_76_n6 : RungNoAncTree :=
+  .splitB 33 treeR3_zeroAnc_76_c4 treeR3_zeroAnc_76_c5
 
-private theorem treeR3_76_n8_ok :
-    checkRungR3Tree76 12 46 7 10 1 3 treeR3_76_n8 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n8; dsimp only
-  rw [show max 7 (3 * 1) = 7 by rfl, show min 46 (580 - 7 * 7) = 46 by rfl,
-      show min 10 ((580 - max 12 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
-      show max 12 (max 1 ((7 - 3 + 1) / 2)) = 12 by rfl]
-  rw [treeR3_76_n6_ok, treeR3_76_c7_ok]; rfl
+private theorem treeR3_zeroAnc_76_n6_ok :
+    checkRungR3Tree76 32 35 5 5 1 1 treeR3_zeroAnc_76_n6 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n6; dsimp only
+  rw [show max 5 (3 * 1) = 5 by rfl, show min 35 (580 - 7 * 5) = 35 by rfl,
+      show min 5 ((580 - max 32 1) / 7) = 5 by rfl, show min 1 (5 / 3) = 1 by rfl,
+      show max 32 (max 1 ((5 - 1 + 1) / 2)) = 32 by rfl]
+  rw [treeR3_zeroAnc_76_c4_ok, treeR3_zeroAnc_76_c5_ok]; rfl
 
-private def treeR3_76_n9 : RungNoAncTree :=
-  .splitJ 6 treeR3_76_n3 treeR3_76_n8
+private def treeR3_zeroAnc_76_n7 : RungNoAncTree :=
+  .splitB 31 treeR3_zeroAnc_76_c3 treeR3_zeroAnc_76_n6
 
-private theorem treeR3_76_n9_ok :
-    checkRungR3Tree76 12 46 3 10 1 3 treeR3_76_n9 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n9; dsimp only
-  rw [show max 3 (3 * 1) = 3 by rfl, show min 46 (580 - 7 * 3) = 46 by rfl,
-      show min 10 ((580 - max 12 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
-      show max 12 (max 1 ((3 - 3 + 1) / 2)) = 12 by rfl]
-  rw [treeR3_76_n3_ok, treeR3_76_n8_ok]; rfl
+private theorem treeR3_zeroAnc_76_n7_ok :
+    checkRungR3Tree76 28 35 5 5 1 1 treeR3_zeroAnc_76_n7 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n7; dsimp only
+  rw [show max 5 (3 * 1) = 5 by rfl, show min 35 (580 - 7 * 5) = 35 by rfl,
+      show min 5 ((580 - max 28 1) / 7) = 5 by rfl, show min 1 (5 / 3) = 1 by rfl,
+      show max 28 (max 1 ((5 - 1 + 1) / 2)) = 28 by rfl]
+  rw [treeR3_zeroAnc_76_c3_ok, treeR3_zeroAnc_76_n6_ok]; rfl
 
-private def treeR3_76_c10 : RungNoAncTree :=
-  (.splitJ 6 (.leaf 2 2 1 90) (.leaf 2 2 1 122))
+private def treeR3_zeroAnc_76_n8 : RungNoAncTree :=
+  .splitJ 4 treeR3_zeroAnc_76_c2 treeR3_zeroAnc_76_n7
 
-private theorem treeR3_76_c10_ok :
-    checkRungR3Tree76 47 80 3 10 1 3 treeR3_76_c10 = true := by
+private theorem treeR3_zeroAnc_76_n8_ok :
+    checkRungR3Tree76 28 35 3 5 1 1 treeR3_zeroAnc_76_n8 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n8; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 35 (580 - 7 * 3) = 35 by rfl,
+      show min 5 ((580 - max 28 1) / 7) = 5 by rfl, show min 1 (5 / 3) = 1 by rfl,
+      show max 28 (max 1 ((3 - 1 + 1) / 2)) = 28 by rfl]
+  rw [treeR3_zeroAnc_76_c2_ok, treeR3_zeroAnc_76_n7_ok]; rfl
+
+private def treeR3_zeroAnc_76_n9 : RungNoAncTree :=
+  .splitB 27 treeR3_zeroAnc_76_c1 treeR3_zeroAnc_76_n8
+
+private theorem treeR3_zeroAnc_76_n9_ok :
+    checkRungR3Tree76 19 35 3 5 1 2 treeR3_zeroAnc_76_n9 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n9; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 35 (580 - 7 * 3) = 35 by rfl,
+      show min 5 ((580 - max 19 1) / 7) = 5 by rfl, show min 2 (5 / 3) = 1 by rfl,
+      show max 19 (max 1 ((3 - 1 + 1) / 2)) = 19 by rfl]
+  rw [treeR3_zeroAnc_76_c1_ok, treeR3_zeroAnc_76_n8_ok]; rfl
+
+private def treeR3_zeroAnc_76_c10 : RungNoAncTree :=
+  (.leaf 0 2 1 1)
+
+private theorem treeR3_zeroAnc_76_c10_ok :
+    checkRungR3Tree76 19 27 6 7 1 2 treeR3_zeroAnc_76_c10 = true := by
   decide +kernel
 
-private def treeR3_76_n11 : RungNoAncTree :=
-  .splitB 46 treeR3_76_n9 treeR3_76_c10
+private def treeR3_zeroAnc_76_c11 : RungNoAncTree :=
+  (.leaf 0 2 1 1)
 
-private theorem treeR3_76_n11_ok :
-    checkRungR3Tree76 12 80 3 10 1 3 treeR3_76_n11 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n11; dsimp only
-  rw [show max 3 (3 * 1) = 3 by rfl, show min 80 (580 - 7 * 3) = 80 by rfl,
-      show min 10 ((580 - max 12 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
-      show max 12 (max 1 ((3 - 3 + 1) / 2)) = 12 by rfl]
-  rw [treeR3_76_n9_ok, treeR3_76_c10_ok]; rfl
-
-private def treeR3_76_c12 : RungNoAncTree :=
-  (.leaf 2 2 1 191)
-
-private theorem treeR3_76_c12_ok :
-    checkRungR3Tree76 81 148 3 10 1 3 treeR3_76_c12 = true := by
+private theorem treeR3_zeroAnc_76_c11_ok :
+    checkRungR3Tree76 28 29 6 6 1 1 treeR3_zeroAnc_76_c11 = true := by
   decide +kernel
 
-private def treeR3_76_n13 : RungNoAncTree :=
-  .splitB 80 treeR3_76_n11 treeR3_76_c12
+private def treeR3_zeroAnc_76_c12 : RungNoAncTree :=
+  (.splitB 30 (.leaf 0 2 1 1) (.leaf 2 2 1 22))
 
-private theorem treeR3_76_n13_ok :
-    checkRungR3Tree76 12 148 3 10 1 3 treeR3_76_n13 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n13; dsimp only
-  rw [show max 3 (3 * 1) = 3 by rfl, show min 148 (580 - 7 * 3) = 148 by rfl,
-      show min 10 ((580 - max 12 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
-      show max 12 (max 1 ((3 - 3 + 1) / 2)) = 12 by rfl]
-  rw [treeR3_76_n11_ok, treeR3_76_c12_ok]; rfl
-
-private def treeR3_76_c14 : RungNoAncTree :=
-  (.leaf 2 2 2 252)
-
-private theorem treeR3_76_c14_ok :
-    checkRungR3Tree76 149 285 3 10 1 3 treeR3_76_c14 = true := by
+private theorem treeR3_zeroAnc_76_c12_ok :
+    checkRungR3Tree76 30 31 6 6 1 1 treeR3_zeroAnc_76_c12 = true := by
   decide +kernel
 
-private def treeR3_76_n15 : RungNoAncTree :=
-  .splitB 148 treeR3_76_n13 treeR3_76_c14
+private def treeR3_zeroAnc_76_n13 : RungNoAncTree :=
+  .splitB 29 treeR3_zeroAnc_76_c11 treeR3_zeroAnc_76_c12
 
-private theorem treeR3_76_n15_ok :
-    checkRungR3Tree76 12 285 3 10 1 3 treeR3_76_n15 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n15; dsimp only
-  rw [show max 3 (3 * 1) = 3 by rfl, show min 285 (580 - 7 * 3) = 285 by rfl,
-      show min 10 ((580 - max 12 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
-      show max 12 (max 1 ((3 - 3 + 1) / 2)) = 12 by rfl]
-  rw [treeR3_76_n13_ok, treeR3_76_c14_ok]; rfl
+private theorem treeR3_zeroAnc_76_n13_ok :
+    checkRungR3Tree76 28 31 6 6 1 1 treeR3_zeroAnc_76_n13 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n13; dsimp only
+  rw [show max 6 (3 * 1) = 6 by rfl, show min 31 (580 - 7 * 6) = 31 by rfl,
+      show min 6 ((580 - max 28 1) / 7) = 6 by rfl, show min 1 (6 / 3) = 1 by rfl,
+      show max 28 (max 1 ((6 - 1 + 1) / 2)) = 28 by rfl]
+  rw [treeR3_zeroAnc_76_c11_ok, treeR3_zeroAnc_76_c12_ok]; rfl
 
-private def treeR3_76_c16 : RungNoAncTree :=
-  (.leaf 2 2 3 299)
+private def treeR3_zeroAnc_76_c14 : RungNoAncTree :=
+  (.leaf 0 2 1 1)
 
-private theorem treeR3_76_c16_ok :
-    checkRungR3Tree76 286 559 3 10 1 3 treeR3_76_c16 = true := by
+private theorem treeR3_zeroAnc_76_c14_ok :
+    checkRungR3Tree76 28 29 6 6 2 2 treeR3_zeroAnc_76_c14 = true := by
   decide +kernel
 
-private def treeR3_76_n17 : RungNoAncTree :=
-  .splitB 285 treeR3_76_n15 treeR3_76_c16
+private def treeR3_zeroAnc_76_c15 : RungNoAncTree :=
+  (.splitB 30 (.leaf 0 2 1 1) (.leaf 2 2 1 23))
 
-private theorem treeR3_76_n17_ok :
-    checkRungR3Tree76 12 559 3 10 1 3 treeR3_76_n17 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n17; dsimp only
+private theorem treeR3_zeroAnc_76_c15_ok :
+    checkRungR3Tree76 30 31 6 6 2 2 treeR3_zeroAnc_76_c15 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n16 : RungNoAncTree :=
+  .splitB 29 treeR3_zeroAnc_76_c14 treeR3_zeroAnc_76_c15
+
+private theorem treeR3_zeroAnc_76_n16_ok :
+    checkRungR3Tree76 28 31 6 6 2 2 treeR3_zeroAnc_76_n16 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n16; dsimp only
+  rw [show max 6 (3 * 2) = 6 by rfl, show min 31 (580 - 7 * 6) = 31 by rfl,
+      show min 6 ((580 - max 28 1) / 7) = 6 by rfl, show min 2 (6 / 3) = 2 by rfl,
+      show max 28 (max 1 ((6 - 2 + 1) / 2)) = 28 by rfl]
+  rw [treeR3_zeroAnc_76_c14_ok, treeR3_zeroAnc_76_c15_ok]; rfl
+
+private def treeR3_zeroAnc_76_n17 : RungNoAncTree :=
+  .splitT 1 treeR3_zeroAnc_76_n13 treeR3_zeroAnc_76_n16
+
+private theorem treeR3_zeroAnc_76_n17_ok :
+    checkRungR3Tree76 28 31 6 6 1 2 treeR3_zeroAnc_76_n17 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n17; dsimp only
+  rw [show max 6 (3 * 1) = 6 by rfl, show min 31 (580 - 7 * 6) = 31 by rfl,
+      show min 6 ((580 - max 28 1) / 7) = 6 by rfl, show min 2 (6 / 3) = 2 by rfl,
+      show max 28 (max 1 ((6 - 2 + 1) / 2)) = 28 by rfl]
+  rw [treeR3_zeroAnc_76_n13_ok, treeR3_zeroAnc_76_n16_ok]; rfl
+
+private def treeR3_zeroAnc_76_c18 : RungNoAncTree :=
+  (.leaf 2 2 1 20)
+
+private theorem treeR3_zeroAnc_76_c18_ok :
+    checkRungR3Tree76 28 31 7 7 1 2 treeR3_zeroAnc_76_c18 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n19 : RungNoAncTree :=
+  .splitJ 6 treeR3_zeroAnc_76_n17 treeR3_zeroAnc_76_c18
+
+private theorem treeR3_zeroAnc_76_n19_ok :
+    checkRungR3Tree76 28 31 6 7 1 2 treeR3_zeroAnc_76_n19 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n19; dsimp only
+  rw [show max 6 (3 * 1) = 6 by rfl, show min 31 (580 - 7 * 6) = 31 by rfl,
+      show min 7 ((580 - max 28 1) / 7) = 7 by rfl, show min 2 (7 / 3) = 2 by rfl,
+      show max 28 (max 1 ((6 - 2 + 1) / 2)) = 28 by rfl]
+  rw [treeR3_zeroAnc_76_n17_ok, treeR3_zeroAnc_76_c18_ok]; rfl
+
+private def treeR3_zeroAnc_76_c20 : RungNoAncTree :=
+  (.leaf 2 2 1 29)
+
+private theorem treeR3_zeroAnc_76_c20_ok :
+    checkRungR3Tree76 32 35 6 7 1 2 treeR3_zeroAnc_76_c20 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n21 : RungNoAncTree :=
+  .splitB 31 treeR3_zeroAnc_76_n19 treeR3_zeroAnc_76_c20
+
+private theorem treeR3_zeroAnc_76_n21_ok :
+    checkRungR3Tree76 28 35 6 7 1 2 treeR3_zeroAnc_76_n21 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n21; dsimp only
+  rw [show max 6 (3 * 1) = 6 by rfl, show min 35 (580 - 7 * 6) = 35 by rfl,
+      show min 7 ((580 - max 28 1) / 7) = 7 by rfl, show min 2 (7 / 3) = 2 by rfl,
+      show max 28 (max 1 ((6 - 2 + 1) / 2)) = 28 by rfl]
+  rw [treeR3_zeroAnc_76_n19_ok, treeR3_zeroAnc_76_c20_ok]; rfl
+
+private def treeR3_zeroAnc_76_n22 : RungNoAncTree :=
+  .splitB 27 treeR3_zeroAnc_76_c10 treeR3_zeroAnc_76_n21
+
+private theorem treeR3_zeroAnc_76_n22_ok :
+    checkRungR3Tree76 19 35 6 7 1 2 treeR3_zeroAnc_76_n22 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n22; dsimp only
+  rw [show max 6 (3 * 1) = 6 by rfl, show min 35 (580 - 7 * 6) = 35 by rfl,
+      show min 7 ((580 - max 19 1) / 7) = 7 by rfl, show min 2 (7 / 3) = 2 by rfl,
+      show max 19 (max 1 ((6 - 2 + 1) / 2)) = 19 by rfl]
+  rw [treeR3_zeroAnc_76_c10_ok, treeR3_zeroAnc_76_n21_ok]; rfl
+
+private def treeR3_zeroAnc_76_n23 : RungNoAncTree :=
+  .splitJ 5 treeR3_zeroAnc_76_n9 treeR3_zeroAnc_76_n22
+
+private theorem treeR3_zeroAnc_76_n23_ok :
+    checkRungR3Tree76 19 35 3 7 1 2 treeR3_zeroAnc_76_n23 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n23; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 35 (580 - 7 * 3) = 35 by rfl,
+      show min 7 ((580 - max 19 1) / 7) = 7 by rfl, show min 2 (7 / 3) = 2 by rfl,
+      show max 19 (max 1 ((3 - 2 + 1) / 2)) = 19 by rfl]
+  rw [treeR3_zeroAnc_76_n9_ok, treeR3_zeroAnc_76_n22_ok]; rfl
+
+private def treeR3_zeroAnc_76_n24 : RungNoAncTree :=
+  .splitB 18 treeR3_zeroAnc_76_c0 treeR3_zeroAnc_76_n23
+
+private theorem treeR3_zeroAnc_76_n24_ok :
+    checkRungR3Tree76 1 35 3 7 1 4 treeR3_zeroAnc_76_n24 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n24; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 35 (580 - 7 * 3) = 35 by rfl,
+      show min 7 ((580 - max 1 1) / 7) = 7 by rfl, show min 4 (7 / 3) = 2 by rfl,
+      show max 1 (max 1 ((3 - 2 + 1) / 2)) = 1 by rfl]
+  rw [treeR3_zeroAnc_76_c0_ok, treeR3_zeroAnc_76_n23_ok]; rfl
+
+private def treeR3_zeroAnc_76_c25 : RungNoAncTree :=
+  (.leaf 0 2 1 1)
+
+private theorem treeR3_zeroAnc_76_c25_ok :
+    checkRungR3Tree76 3 10 8 10 1 3 treeR3_zeroAnc_76_c25 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c26 : RungNoAncTree :=
+  (.leaf 0 2 1 1)
+
+private theorem treeR3_zeroAnc_76_c26_ok :
+    checkRungR3Tree76 11 18 8 9 1 3 treeR3_zeroAnc_76_c26 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c27 : RungNoAncTree :=
+  (.splitB 11 (.leaf 0 2 1 1) (.leaf 2 2 1 12))
+
+private theorem treeR3_zeroAnc_76_c27_ok :
+    checkRungR3Tree76 11 12 10 10 1 1 treeR3_zeroAnc_76_c27 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c28 : RungNoAncTree :=
+  (.leaf 2 2 1 16)
+
+private theorem treeR3_zeroAnc_76_c28_ok :
+    checkRungR3Tree76 13 14 10 10 1 1 treeR3_zeroAnc_76_c28 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n29 : RungNoAncTree :=
+  .splitB 12 treeR3_zeroAnc_76_c27 treeR3_zeroAnc_76_c28
+
+private theorem treeR3_zeroAnc_76_n29_ok :
+    checkRungR3Tree76 11 14 10 10 1 1 treeR3_zeroAnc_76_n29 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n29; dsimp only
+  rw [show max 10 (3 * 1) = 10 by rfl, show min 14 (580 - 7 * 10) = 14 by rfl,
+      show min 10 ((580 - max 11 1) / 7) = 10 by rfl, show min 1 (10 / 3) = 1 by rfl,
+      show max 11 (max 1 ((10 - 1 + 1) / 2)) = 11 by rfl]
+  rw [treeR3_zeroAnc_76_c27_ok, treeR3_zeroAnc_76_c28_ok]; rfl
+
+private def treeR3_zeroAnc_76_c30 : RungNoAncTree :=
+  (.splitB 11 (.leaf 0 2 1 1) (.leaf 2 2 1 12))
+
+private theorem treeR3_zeroAnc_76_c30_ok :
+    checkRungR3Tree76 11 12 10 10 2 2 treeR3_zeroAnc_76_c30 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c31 : RungNoAncTree :=
+  (.leaf 2 2 1 16)
+
+private theorem treeR3_zeroAnc_76_c31_ok :
+    checkRungR3Tree76 13 14 10 10 2 2 treeR3_zeroAnc_76_c31 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n32 : RungNoAncTree :=
+  .splitB 12 treeR3_zeroAnc_76_c30 treeR3_zeroAnc_76_c31
+
+private theorem treeR3_zeroAnc_76_n32_ok :
+    checkRungR3Tree76 11 14 10 10 2 2 treeR3_zeroAnc_76_n32 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n32; dsimp only
+  rw [show max 10 (3 * 2) = 10 by rfl, show min 14 (580 - 7 * 10) = 14 by rfl,
+      show min 10 ((580 - max 11 1) / 7) = 10 by rfl, show min 2 (10 / 3) = 2 by rfl,
+      show max 11 (max 1 ((10 - 2 + 1) / 2)) = 11 by rfl]
+  rw [treeR3_zeroAnc_76_c30_ok, treeR3_zeroAnc_76_c31_ok]; rfl
+
+private def treeR3_zeroAnc_76_n33 : RungNoAncTree :=
+  .splitT 1 treeR3_zeroAnc_76_n29 treeR3_zeroAnc_76_n32
+
+private theorem treeR3_zeroAnc_76_n33_ok :
+    checkRungR3Tree76 11 14 10 10 1 2 treeR3_zeroAnc_76_n33 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n33; dsimp only
+  rw [show max 10 (3 * 1) = 10 by rfl, show min 14 (580 - 7 * 10) = 14 by rfl,
+      show min 10 ((580 - max 11 1) / 7) = 10 by rfl, show min 2 (10 / 3) = 2 by rfl,
+      show max 11 (max 1 ((10 - 2 + 1) / 2)) = 11 by rfl]
+  rw [treeR3_zeroAnc_76_n29_ok, treeR3_zeroAnc_76_n32_ok]; rfl
+
+private def treeR3_zeroAnc_76_c34 : RungNoAncTree :=
+  (.leaf 2 2 1 24)
+
+private theorem treeR3_zeroAnc_76_c34_ok :
+    checkRungR3Tree76 15 18 10 10 1 2 treeR3_zeroAnc_76_c34 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n35 : RungNoAncTree :=
+  .splitB 14 treeR3_zeroAnc_76_n33 treeR3_zeroAnc_76_c34
+
+private theorem treeR3_zeroAnc_76_n35_ok :
+    checkRungR3Tree76 11 18 10 10 1 2 treeR3_zeroAnc_76_n35 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n35; dsimp only
+  rw [show max 10 (3 * 1) = 10 by rfl, show min 18 (580 - 7 * 10) = 18 by rfl,
+      show min 10 ((580 - max 11 1) / 7) = 10 by rfl, show min 2 (10 / 3) = 2 by rfl,
+      show max 11 (max 1 ((10 - 2 + 1) / 2)) = 11 by rfl]
+  rw [treeR3_zeroAnc_76_n33_ok, treeR3_zeroAnc_76_c34_ok]; rfl
+
+private def treeR3_zeroAnc_76_c36 : RungNoAncTree :=
+  (.splitB 11 (.leaf 0 2 1 1) (.leaf 2 2 1 12))
+
+private theorem treeR3_zeroAnc_76_c36_ok :
+    checkRungR3Tree76 11 12 10 10 3 3 treeR3_zeroAnc_76_c36 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c37 : RungNoAncTree :=
+  (.leaf 2 2 1 16)
+
+private theorem treeR3_zeroAnc_76_c37_ok :
+    checkRungR3Tree76 13 14 10 10 3 3 treeR3_zeroAnc_76_c37 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n38 : RungNoAncTree :=
+  .splitB 12 treeR3_zeroAnc_76_c36 treeR3_zeroAnc_76_c37
+
+private theorem treeR3_zeroAnc_76_n38_ok :
+    checkRungR3Tree76 11 14 10 10 3 3 treeR3_zeroAnc_76_n38 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n38; dsimp only
+  rw [show max 10 (3 * 3) = 10 by rfl, show min 14 (580 - 7 * 10) = 14 by rfl,
+      show min 10 ((580 - max 11 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
+      show max 11 (max 1 ((10 - 3 + 1) / 2)) = 11 by rfl]
+  rw [treeR3_zeroAnc_76_c36_ok, treeR3_zeroAnc_76_c37_ok]; rfl
+
+private def treeR3_zeroAnc_76_c39 : RungNoAncTree :=
+  (.leaf 2 2 1 24)
+
+private theorem treeR3_zeroAnc_76_c39_ok :
+    checkRungR3Tree76 15 18 10 10 3 3 treeR3_zeroAnc_76_c39 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n40 : RungNoAncTree :=
+  .splitB 14 treeR3_zeroAnc_76_n38 treeR3_zeroAnc_76_c39
+
+private theorem treeR3_zeroAnc_76_n40_ok :
+    checkRungR3Tree76 11 18 10 10 3 3 treeR3_zeroAnc_76_n40 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n40; dsimp only
+  rw [show max 10 (3 * 3) = 10 by rfl, show min 18 (580 - 7 * 10) = 18 by rfl,
+      show min 10 ((580 - max 11 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
+      show max 11 (max 1 ((10 - 3 + 1) / 2)) = 11 by rfl]
+  rw [treeR3_zeroAnc_76_n38_ok, treeR3_zeroAnc_76_c39_ok]; rfl
+
+private def treeR3_zeroAnc_76_n41 : RungNoAncTree :=
+  .splitT 2 treeR3_zeroAnc_76_n35 treeR3_zeroAnc_76_n40
+
+private theorem treeR3_zeroAnc_76_n41_ok :
+    checkRungR3Tree76 11 18 10 10 1 3 treeR3_zeroAnc_76_n41 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n41; dsimp only
+  rw [show max 10 (3 * 1) = 10 by rfl, show min 18 (580 - 7 * 10) = 18 by rfl,
+      show min 10 ((580 - max 11 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
+      show max 11 (max 1 ((10 - 3 + 1) / 2)) = 11 by rfl]
+  rw [treeR3_zeroAnc_76_n35_ok, treeR3_zeroAnc_76_n40_ok]; rfl
+
+private def treeR3_zeroAnc_76_n42 : RungNoAncTree :=
+  .splitJ 9 treeR3_zeroAnc_76_c26 treeR3_zeroAnc_76_n41
+
+private theorem treeR3_zeroAnc_76_n42_ok :
+    checkRungR3Tree76 11 18 8 10 1 3 treeR3_zeroAnc_76_n42 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n42; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 18 (580 - 7 * 8) = 18 by rfl,
+      show min 10 ((580 - max 11 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
+      show max 11 (max 1 ((8 - 3 + 1) / 2)) = 11 by rfl]
+  rw [treeR3_zeroAnc_76_c26_ok, treeR3_zeroAnc_76_n41_ok]; rfl
+
+private def treeR3_zeroAnc_76_n43 : RungNoAncTree :=
+  .splitB 10 treeR3_zeroAnc_76_c25 treeR3_zeroAnc_76_n42
+
+private theorem treeR3_zeroAnc_76_n43_ok :
+    checkRungR3Tree76 2 18 8 10 1 4 treeR3_zeroAnc_76_n43 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n43; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 18 (580 - 7 * 8) = 18 by rfl,
+      show min 10 ((580 - max 2 1) / 7) = 10 by rfl, show min 4 (10 / 3) = 3 by rfl,
+      show max 2 (max 1 ((8 - 3 + 1) / 2)) = 3 by rfl]
+  rw [treeR3_zeroAnc_76_c25_ok, treeR3_zeroAnc_76_n42_ok]; rfl
+
+private def treeR3_zeroAnc_76_c44 : RungNoAncTree :=
+  (.splitB 11 (.leaf 2 2 1 16) (.leaf 2 2 1 38))
+
+private theorem treeR3_zeroAnc_76_c44_ok :
+    checkRungR3Tree76 4 18 11 12 1 2 treeR3_zeroAnc_76_c44 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c45 : RungNoAncTree :=
+  (.splitJ 11 (.leaf 2 2 1 13) (.leaf 2 2 1 39))
+
+private theorem treeR3_zeroAnc_76_c45_ok :
+    checkRungR3Tree76 4 7 11 12 3 4 treeR3_zeroAnc_76_c45 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c46 : RungNoAncTree :=
+  (.leaf 2 2 1 25)
+
+private theorem treeR3_zeroAnc_76_c46_ok :
+    checkRungR3Tree76 8 11 11 12 3 4 treeR3_zeroAnc_76_c46 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n47 : RungNoAncTree :=
+  .splitB 7 treeR3_zeroAnc_76_c45 treeR3_zeroAnc_76_c46
+
+private theorem treeR3_zeroAnc_76_n47_ok :
+    checkRungR3Tree76 4 11 11 12 3 4 treeR3_zeroAnc_76_n47 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n47; dsimp only
+  rw [show max 11 (3 * 3) = 11 by rfl, show min 11 (580 - 7 * 11) = 11 by rfl,
+      show min 12 ((580 - max 4 1) / 7) = 12 by rfl, show min 4 (12 / 3) = 4 by rfl,
+      show max 4 (max 1 ((11 - 4 + 1) / 2)) = 4 by rfl]
+  rw [treeR3_zeroAnc_76_c45_ok, treeR3_zeroAnc_76_c46_ok]; rfl
+
+private def treeR3_zeroAnc_76_c48 : RungNoAncTree :=
+  (.leaf 2 2 1 38)
+
+private theorem treeR3_zeroAnc_76_c48_ok :
+    checkRungR3Tree76 12 18 11 12 3 4 treeR3_zeroAnc_76_c48 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n49 : RungNoAncTree :=
+  .splitB 11 treeR3_zeroAnc_76_n47 treeR3_zeroAnc_76_c48
+
+private theorem treeR3_zeroAnc_76_n49_ok :
+    checkRungR3Tree76 4 18 11 12 3 4 treeR3_zeroAnc_76_n49 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n49; dsimp only
+  rw [show max 11 (3 * 3) = 11 by rfl, show min 18 (580 - 7 * 11) = 18 by rfl,
+      show min 12 ((580 - max 4 1) / 7) = 12 by rfl, show min 4 (12 / 3) = 4 by rfl,
+      show max 4 (max 1 ((11 - 4 + 1) / 2)) = 4 by rfl]
+  rw [treeR3_zeroAnc_76_n47_ok, treeR3_zeroAnc_76_c48_ok]; rfl
+
+private def treeR3_zeroAnc_76_n50 : RungNoAncTree :=
+  .splitT 2 treeR3_zeroAnc_76_c44 treeR3_zeroAnc_76_n49
+
+private theorem treeR3_zeroAnc_76_n50_ok :
+    checkRungR3Tree76 2 18 11 12 1 4 treeR3_zeroAnc_76_n50 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n50; dsimp only
+  rw [show max 11 (3 * 1) = 11 by rfl, show min 18 (580 - 7 * 11) = 18 by rfl,
+      show min 12 ((580 - max 2 1) / 7) = 12 by rfl, show min 4 (12 / 3) = 4 by rfl,
+      show max 2 (max 1 ((11 - 4 + 1) / 2)) = 4 by rfl]
+  rw [treeR3_zeroAnc_76_c44_ok, treeR3_zeroAnc_76_n49_ok]; rfl
+
+private def treeR3_zeroAnc_76_n51 : RungNoAncTree :=
+  .splitJ 10 treeR3_zeroAnc_76_n43 treeR3_zeroAnc_76_n50
+
+private theorem treeR3_zeroAnc_76_n51_ok :
+    checkRungR3Tree76 2 18 8 12 1 4 treeR3_zeroAnc_76_n51 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n51; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 18 (580 - 7 * 8) = 18 by rfl,
+      show min 12 ((580 - max 2 1) / 7) = 12 by rfl, show min 4 (12 / 3) = 4 by rfl,
+      show max 2 (max 1 ((8 - 4 + 1) / 2)) = 2 by rfl]
+  rw [treeR3_zeroAnc_76_n43_ok, treeR3_zeroAnc_76_n50_ok]; rfl
+
+private def treeR3_zeroAnc_76_c52 : RungNoAncTree :=
+  (.splitJ 8 (.leaf 0 2 1 1) (.leaf 2 2 1 15))
+
+private theorem treeR3_zeroAnc_76_c52_ok :
+    checkRungR3Tree76 19 23 8 9 1 2 treeR3_zeroAnc_76_c52 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c53 : RungNoAncTree :=
+  (.leaf 2 2 1 17)
+
+private theorem treeR3_zeroAnc_76_c53_ok :
+    checkRungR3Tree76 24 27 8 9 1 2 treeR3_zeroAnc_76_c53 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n54 : RungNoAncTree :=
+  .splitB 23 treeR3_zeroAnc_76_c52 treeR3_zeroAnc_76_c53
+
+private theorem treeR3_zeroAnc_76_n54_ok :
+    checkRungR3Tree76 19 27 8 9 1 2 treeR3_zeroAnc_76_n54 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n54; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 27 (580 - 7 * 8) = 27 by rfl,
+      show min 9 ((580 - max 19 1) / 7) = 9 by rfl, show min 2 (9 / 3) = 2 by rfl,
+      show max 19 (max 1 ((8 - 2 + 1) / 2)) = 19 by rfl]
+  rw [treeR3_zeroAnc_76_c52_ok, treeR3_zeroAnc_76_c53_ok]; rfl
+
+private def treeR3_zeroAnc_76_c55 : RungNoAncTree :=
+  (.leaf 2 2 1 15)
+
+private theorem treeR3_zeroAnc_76_c55_ok :
+    checkRungR3Tree76 19 27 8 9 3 3 treeR3_zeroAnc_76_c55 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n56 : RungNoAncTree :=
+  .splitT 2 treeR3_zeroAnc_76_n54 treeR3_zeroAnc_76_c55
+
+private theorem treeR3_zeroAnc_76_n56_ok :
+    checkRungR3Tree76 19 27 8 9 1 3 treeR3_zeroAnc_76_n56 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n56; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 27 (580 - 7 * 8) = 27 by rfl,
+      show min 9 ((580 - max 19 1) / 7) = 9 by rfl, show min 3 (9 / 3) = 3 by rfl,
+      show max 19 (max 1 ((8 - 3 + 1) / 2)) = 19 by rfl]
+  rw [treeR3_zeroAnc_76_n54_ok, treeR3_zeroAnc_76_c55_ok]; rfl
+
+private def treeR3_zeroAnc_76_c57 : RungNoAncTree :=
+  (.leaf 2 2 1 39)
+
+private theorem treeR3_zeroAnc_76_c57_ok :
+    checkRungR3Tree76 19 27 10 10 1 3 treeR3_zeroAnc_76_c57 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n58 : RungNoAncTree :=
+  .splitJ 9 treeR3_zeroAnc_76_n56 treeR3_zeroAnc_76_c57
+
+private theorem treeR3_zeroAnc_76_n58_ok :
+    checkRungR3Tree76 19 27 8 10 1 3 treeR3_zeroAnc_76_n58 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n58; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 27 (580 - 7 * 8) = 27 by rfl,
+      show min 10 ((580 - max 19 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
+      show max 19 (max 1 ((8 - 3 + 1) / 2)) = 19 by rfl]
+  rw [treeR3_zeroAnc_76_n56_ok, treeR3_zeroAnc_76_c57_ok]; rfl
+
+private def treeR3_zeroAnc_76_c59 : RungNoAncTree :=
+  (.leaf 2 2 1 39)
+
+private theorem treeR3_zeroAnc_76_c59_ok :
+    checkRungR3Tree76 28 35 8 10 1 3 treeR3_zeroAnc_76_c59 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n60 : RungNoAncTree :=
+  .splitB 27 treeR3_zeroAnc_76_n58 treeR3_zeroAnc_76_c59
+
+private theorem treeR3_zeroAnc_76_n60_ok :
+    checkRungR3Tree76 19 35 8 10 1 4 treeR3_zeroAnc_76_n60 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n60; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 35 (580 - 7 * 8) = 35 by rfl,
+      show min 10 ((580 - max 19 1) / 7) = 10 by rfl, show min 4 (10 / 3) = 3 by rfl,
+      show max 19 (max 1 ((8 - 3 + 1) / 2)) = 19 by rfl]
+  rw [treeR3_zeroAnc_76_n58_ok, treeR3_zeroAnc_76_c59_ok]; rfl
+
+private def treeR3_zeroAnc_76_c61 : RungNoAncTree :=
+  (.leaf 2 2 1 60)
+
+private theorem treeR3_zeroAnc_76_c61_ok :
+    checkRungR3Tree76 19 35 11 12 1 4 treeR3_zeroAnc_76_c61 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n62 : RungNoAncTree :=
+  .splitJ 10 treeR3_zeroAnc_76_n60 treeR3_zeroAnc_76_c61
+
+private theorem treeR3_zeroAnc_76_n62_ok :
+    checkRungR3Tree76 19 35 8 12 1 4 treeR3_zeroAnc_76_n62 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n62; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 35 (580 - 7 * 8) = 35 by rfl,
+      show min 12 ((580 - max 19 1) / 7) = 12 by rfl, show min 4 (12 / 3) = 4 by rfl,
+      show max 19 (max 1 ((8 - 4 + 1) / 2)) = 19 by rfl]
+  rw [treeR3_zeroAnc_76_n60_ok, treeR3_zeroAnc_76_c61_ok]; rfl
+
+private def treeR3_zeroAnc_76_n63 : RungNoAncTree :=
+  .splitB 18 treeR3_zeroAnc_76_n51 treeR3_zeroAnc_76_n62
+
+private theorem treeR3_zeroAnc_76_n63_ok :
+    checkRungR3Tree76 1 35 8 12 1 4 treeR3_zeroAnc_76_n63 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n63; dsimp only
+  rw [show max 8 (3 * 1) = 8 by rfl, show min 35 (580 - 7 * 8) = 35 by rfl,
+      show min 12 ((580 - max 1 1) / 7) = 12 by rfl, show min 4 (12 / 3) = 4 by rfl,
+      show max 1 (max 1 ((8 - 4 + 1) / 2)) = 2 by rfl]
+  rw [treeR3_zeroAnc_76_n51_ok, treeR3_zeroAnc_76_n62_ok]; rfl
+
+private def treeR3_zeroAnc_76_n64 : RungNoAncTree :=
+  .splitJ 7 treeR3_zeroAnc_76_n24 treeR3_zeroAnc_76_n63
+
+private theorem treeR3_zeroAnc_76_n64_ok :
+    checkRungR3Tree76 1 35 3 12 1 4 treeR3_zeroAnc_76_n64 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n64; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 35 (580 - 7 * 3) = 35 by rfl,
+      show min 12 ((580 - max 1 1) / 7) = 12 by rfl, show min 4 (12 / 3) = 4 by rfl,
+      show max 1 (max 1 ((3 - 4 + 1) / 2)) = 1 by rfl]
+  rw [treeR3_zeroAnc_76_n24_ok, treeR3_zeroAnc_76_n63_ok]; rfl
+
+private def treeR3_zeroAnc_76_c65 : RungNoAncTree :=
+  (.splitB 38 (.leaf 0 2 1 1) (.leaf 2 2 1 35))
+
+private theorem treeR3_zeroAnc_76_c65_ok :
+    checkRungR3Tree76 36 40 3 3 1 1 treeR3_zeroAnc_76_c65 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c66 : RungNoAncTree :=
+  (.leaf 2 2 1 27)
+
+private theorem treeR3_zeroAnc_76_c66_ok :
+    checkRungR3Tree76 36 40 4 4 1 1 treeR3_zeroAnc_76_c66 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n67 : RungNoAncTree :=
+  .splitJ 3 treeR3_zeroAnc_76_c65 treeR3_zeroAnc_76_c66
+
+private theorem treeR3_zeroAnc_76_n67_ok :
+    checkRungR3Tree76 36 40 3 4 1 1 treeR3_zeroAnc_76_n67 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n67; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 40 (580 - 7 * 3) = 40 by rfl,
+      show min 4 ((580 - max 36 1) / 7) = 4 by rfl, show min 1 (4 / 3) = 1 by rfl,
+      show max 36 (max 1 ((3 - 1 + 1) / 2)) = 36 by rfl]
+  rw [treeR3_zeroAnc_76_c65_ok, treeR3_zeroAnc_76_c66_ok]; rfl
+
+private def treeR3_zeroAnc_76_c68 : RungNoAncTree :=
+  (.leaf 2 2 1 48)
+
+private theorem treeR3_zeroAnc_76_c68_ok :
+    checkRungR3Tree76 41 44 3 4 1 1 treeR3_zeroAnc_76_c68 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n69 : RungNoAncTree :=
+  .splitB 40 treeR3_zeroAnc_76_n67 treeR3_zeroAnc_76_c68
+
+private theorem treeR3_zeroAnc_76_n69_ok :
+    checkRungR3Tree76 36 44 3 4 1 1 treeR3_zeroAnc_76_n69 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n69; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 44 (580 - 7 * 3) = 44 by rfl,
+      show min 4 ((580 - max 36 1) / 7) = 4 by rfl, show min 1 (4 / 3) = 1 by rfl,
+      show max 36 (max 1 ((3 - 1 + 1) / 2)) = 36 by rfl]
+  rw [treeR3_zeroAnc_76_n67_ok, treeR3_zeroAnc_76_c68_ok]; rfl
+
+private def treeR3_zeroAnc_76_c70 : RungNoAncTree :=
+  (.leaf 2 2 1 40)
+
+private theorem treeR3_zeroAnc_76_c70_ok :
+    checkRungR3Tree76 36 44 5 5 1 1 treeR3_zeroAnc_76_c70 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n71 : RungNoAncTree :=
+  .splitJ 4 treeR3_zeroAnc_76_n69 treeR3_zeroAnc_76_c70
+
+private theorem treeR3_zeroAnc_76_n71_ok :
+    checkRungR3Tree76 36 44 3 5 1 1 treeR3_zeroAnc_76_n71 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n71; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 44 (580 - 7 * 3) = 44 by rfl,
+      show min 5 ((580 - max 36 1) / 7) = 5 by rfl, show min 1 (5 / 3) = 1 by rfl,
+      show max 36 (max 1 ((3 - 1 + 1) / 2)) = 36 by rfl]
+  rw [treeR3_zeroAnc_76_n69_ok, treeR3_zeroAnc_76_c70_ok]; rfl
+
+private def treeR3_zeroAnc_76_c72 : RungNoAncTree :=
+  (.leaf 2 2 1 71)
+
+private theorem treeR3_zeroAnc_76_c72_ok :
+    checkRungR3Tree76 45 53 3 5 1 1 treeR3_zeroAnc_76_c72 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n73 : RungNoAncTree :=
+  .splitB 44 treeR3_zeroAnc_76_n71 treeR3_zeroAnc_76_c72
+
+private theorem treeR3_zeroAnc_76_n73_ok :
+    checkRungR3Tree76 36 53 3 5 1 2 treeR3_zeroAnc_76_n73 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n73; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 53 (580 - 7 * 3) = 53 by rfl,
+      show min 5 ((580 - max 36 1) / 7) = 5 by rfl, show min 2 (5 / 3) = 1 by rfl,
+      show max 36 (max 1 ((3 - 1 + 1) / 2)) = 36 by rfl]
+  rw [treeR3_zeroAnc_76_n71_ok, treeR3_zeroAnc_76_c72_ok]; rfl
+
+private def treeR3_zeroAnc_76_c74 : RungNoAncTree :=
+  (.leaf 2 2 1 54)
+
+private theorem treeR3_zeroAnc_76_c74_ok :
+    checkRungR3Tree76 36 53 6 7 1 2 treeR3_zeroAnc_76_c74 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n75 : RungNoAncTree :=
+  .splitJ 5 treeR3_zeroAnc_76_n73 treeR3_zeroAnc_76_c74
+
+private theorem treeR3_zeroAnc_76_n75_ok :
+    checkRungR3Tree76 36 53 3 7 1 2 treeR3_zeroAnc_76_n75 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n75; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 53 (580 - 7 * 3) = 53 by rfl,
+      show min 7 ((580 - max 36 1) / 7) = 7 by rfl, show min 2 (7 / 3) = 2 by rfl,
+      show max 36 (max 1 ((3 - 2 + 1) / 2)) = 36 by rfl]
+  rw [treeR3_zeroAnc_76_n73_ok, treeR3_zeroAnc_76_c74_ok]; rfl
+
+private def treeR3_zeroAnc_76_c76 : RungNoAncTree :=
+  (.leaf 2 2 1 111)
+
+private theorem treeR3_zeroAnc_76_c76_ok :
+    checkRungR3Tree76 54 70 3 7 1 2 treeR3_zeroAnc_76_c76 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n77 : RungNoAncTree :=
+  .splitB 53 treeR3_zeroAnc_76_n75 treeR3_zeroAnc_76_c76
+
+private theorem treeR3_zeroAnc_76_n77_ok :
+    checkRungR3Tree76 36 70 3 7 1 4 treeR3_zeroAnc_76_n77 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n77; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 70 (580 - 7 * 3) = 70 by rfl,
+      show min 7 ((580 - max 36 1) / 7) = 7 by rfl, show min 4 (7 / 3) = 2 by rfl,
+      show max 36 (max 1 ((3 - 2 + 1) / 2)) = 36 by rfl]
+  rw [treeR3_zeroAnc_76_n75_ok, treeR3_zeroAnc_76_c76_ok]; rfl
+
+private def treeR3_zeroAnc_76_c78 : RungNoAncTree :=
+  (.leaf 2 2 1 79)
+
+private theorem treeR3_zeroAnc_76_c78_ok :
+    checkRungR3Tree76 36 70 8 12 1 4 treeR3_zeroAnc_76_c78 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n79 : RungNoAncTree :=
+  .splitJ 7 treeR3_zeroAnc_76_n77 treeR3_zeroAnc_76_c78
+
+private theorem treeR3_zeroAnc_76_n79_ok :
+    checkRungR3Tree76 36 70 3 12 1 4 treeR3_zeroAnc_76_n79 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n79; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 70 (580 - 7 * 3) = 70 by rfl,
+      show min 12 ((580 - max 36 1) / 7) = 12 by rfl, show min 4 (12 / 3) = 4 by rfl,
+      show max 36 (max 1 ((3 - 4 + 1) / 2)) = 36 by rfl]
+  rw [treeR3_zeroAnc_76_n77_ok, treeR3_zeroAnc_76_c78_ok]; rfl
+
+private def treeR3_zeroAnc_76_n80 : RungNoAncTree :=
+  .splitB 35 treeR3_zeroAnc_76_n64 treeR3_zeroAnc_76_n79
+
+private theorem treeR3_zeroAnc_76_n80_ok :
+    checkRungR3Tree76 1 70 3 12 1 7 treeR3_zeroAnc_76_n80 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n80; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 70 (580 - 7 * 3) = 70 by rfl,
+      show min 12 ((580 - max 1 1) / 7) = 12 by rfl, show min 7 (12 / 3) = 4 by rfl,
+      show max 1 (max 1 ((3 - 4 + 1) / 2)) = 1 by rfl]
+  rw [treeR3_zeroAnc_76_n64_ok, treeR3_zeroAnc_76_n79_ok]; rfl
+
+private def treeR3_zeroAnc_76_c81 : RungNoAncTree :=
+  (.splitJ 17 (.leaf 2 2 1 61) (.leaf 2 2 1 138))
+
+private theorem treeR3_zeroAnc_76_c81_ok :
+    checkRungR3Tree76 3 36 13 22 1 7 treeR3_zeroAnc_76_c81 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c82 : RungNoAncTree :=
+  (.leaf 2 2 1 135)
+
+private theorem treeR3_zeroAnc_76_c82_ok :
+    checkRungR3Tree76 37 70 13 22 1 7 treeR3_zeroAnc_76_c82 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n83 : RungNoAncTree :=
+  .splitB 36 treeR3_zeroAnc_76_c81 treeR3_zeroAnc_76_c82
+
+private theorem treeR3_zeroAnc_76_n83_ok :
+    checkRungR3Tree76 1 70 13 22 1 7 treeR3_zeroAnc_76_n83 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n83; dsimp only
+  rw [show max 13 (3 * 1) = 13 by rfl, show min 70 (580 - 7 * 13) = 70 by rfl,
+      show min 22 ((580 - max 1 1) / 7) = 22 by rfl, show min 7 (22 / 3) = 7 by rfl,
+      show max 1 (max 1 ((13 - 7 + 1) / 2)) = 3 by rfl]
+  rw [treeR3_zeroAnc_76_c81_ok, treeR3_zeroAnc_76_c82_ok]; rfl
+
+private def treeR3_zeroAnc_76_n84 : RungNoAncTree :=
+  .splitJ 12 treeR3_zeroAnc_76_n80 treeR3_zeroAnc_76_n83
+
+private theorem treeR3_zeroAnc_76_n84_ok :
+    checkRungR3Tree76 1 70 3 22 1 7 treeR3_zeroAnc_76_n84 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n84; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 70 (580 - 7 * 3) = 70 by rfl,
+      show min 22 ((580 - max 1 1) / 7) = 22 by rfl, show min 7 (22 / 3) = 7 by rfl,
+      show max 1 (max 1 ((3 - 7 + 1) / 2)) = 1 by rfl]
+  rw [treeR3_zeroAnc_76_n80_ok, treeR3_zeroAnc_76_n83_ok]; rfl
+
+private def treeR3_zeroAnc_76_c85 : RungNoAncTree :=
+  (.splitJ 12 (.leaf 2 2 1 161) (.leaf 2 2 1 197))
+
+private theorem treeR3_zeroAnc_76_c85_ok :
+    checkRungR3Tree76 71 140 3 22 1 7 treeR3_zeroAnc_76_c85 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n86 : RungNoAncTree :=
+  .splitB 70 treeR3_zeroAnc_76_n84 treeR3_zeroAnc_76_c85
+
+private theorem treeR3_zeroAnc_76_n86_ok :
+    checkRungR3Tree76 1 140 3 22 1 14 treeR3_zeroAnc_76_n86 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n86; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 140 (580 - 7 * 3) = 140 by rfl,
+      show min 22 ((580 - max 1 1) / 7) = 22 by rfl, show min 14 (22 / 3) = 7 by rfl,
+      show max 1 (max 1 ((3 - 7 + 1) / 2)) = 1 by rfl]
+  rw [treeR3_zeroAnc_76_n84_ok, treeR3_zeroAnc_76_c85_ok]; rfl
+
+private def treeR3_zeroAnc_76_c87 : RungNoAncTree :=
+  (.splitJ 32 (.leaf 2 2 1 180) (.leaf 2 2 2 188))
+
+private theorem treeR3_zeroAnc_76_c87_ok :
+    checkRungR3Tree76 5 72 23 42 1 14 treeR3_zeroAnc_76_c87 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c88 : RungNoAncTree :=
+  (.leaf 2 2 2 186)
+
+private theorem treeR3_zeroAnc_76_c88_ok :
+    checkRungR3Tree76 73 140 23 42 1 14 treeR3_zeroAnc_76_c88 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n89 : RungNoAncTree :=
+  .splitB 72 treeR3_zeroAnc_76_c87 treeR3_zeroAnc_76_c88
+
+private theorem treeR3_zeroAnc_76_n89_ok :
+    checkRungR3Tree76 1 140 23 42 1 14 treeR3_zeroAnc_76_n89 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n89; dsimp only
+  rw [show max 23 (3 * 1) = 23 by rfl, show min 140 (580 - 7 * 23) = 140 by rfl,
+      show min 42 ((580 - max 1 1) / 7) = 42 by rfl, show min 14 (42 / 3) = 14 by rfl,
+      show max 1 (max 1 ((23 - 14 + 1) / 2)) = 5 by rfl]
+  rw [treeR3_zeroAnc_76_c87_ok, treeR3_zeroAnc_76_c88_ok]; rfl
+
+private def treeR3_zeroAnc_76_n90 : RungNoAncTree :=
+  .splitJ 22 treeR3_zeroAnc_76_n86 treeR3_zeroAnc_76_n89
+
+private theorem treeR3_zeroAnc_76_n90_ok :
+    checkRungR3Tree76 1 140 3 42 1 14 treeR3_zeroAnc_76_n90 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n90; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 140 (580 - 7 * 3) = 140 by rfl,
+      show min 42 ((580 - max 1 1) / 7) = 42 by rfl, show min 14 (42 / 3) = 14 by rfl,
+      show max 1 (max 1 ((3 - 14 + 1) / 2)) = 1 by rfl]
+  rw [treeR3_zeroAnc_76_n86_ok, treeR3_zeroAnc_76_n89_ok]; rfl
+
+private def treeR3_zeroAnc_76_c91 : RungNoAncTree :=
+  (.splitJ 22 (.leaf 2 2 2 232) (.leaf 2 2 2 258))
+
+private theorem treeR3_zeroAnc_76_c91_ok :
+    checkRungR3Tree76 141 280 3 42 1 14 treeR3_zeroAnc_76_c91 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n92 : RungNoAncTree :=
+  .splitB 140 treeR3_zeroAnc_76_n90 treeR3_zeroAnc_76_c91
+
+private theorem treeR3_zeroAnc_76_n92_ok :
+    checkRungR3Tree76 1 280 3 42 1 27 treeR3_zeroAnc_76_n92 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n92; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 280 (580 - 7 * 3) = 280 by rfl,
+      show min 42 ((580 - max 1 1) / 7) = 42 by rfl, show min 27 (42 / 3) = 14 by rfl,
+      show max 1 (max 1 ((3 - 14 + 1) / 2)) = 1 by rfl]
+  rw [treeR3_zeroAnc_76_n90_ok, treeR3_zeroAnc_76_c91_ok]; rfl
+
+private def treeR3_zeroAnc_76_c93 : RungNoAncTree :=
+  (.splitB 78 (.leaf 2 2 2 239) (.leaf 2 2 3 226))
+
+private theorem treeR3_zeroAnc_76_c93_ok :
+    checkRungR3Tree76 12 145 43 62 1 20 treeR3_zeroAnc_76_c93 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c94 : RungNoAncTree :=
+  (.splitB 212 (.leaf 2 2 3 264) (.leaf 2 2 4 272))
+
+private theorem treeR3_zeroAnc_76_c94_ok :
+    checkRungR3Tree76 146 279 43 62 1 20 treeR3_zeroAnc_76_c94 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n95 : RungNoAncTree :=
+  .splitB 145 treeR3_zeroAnc_76_c93 treeR3_zeroAnc_76_c94
+
+private theorem treeR3_zeroAnc_76_n95_ok :
+    checkRungR3Tree76 8 279 43 62 1 27 treeR3_zeroAnc_76_n95 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n95; dsimp only
+  rw [show max 43 (3 * 1) = 43 by rfl, show min 279 (580 - 7 * 43) = 279 by rfl,
+      show min 62 ((580 - max 8 1) / 7) = 62 by rfl, show min 27 (62 / 3) = 20 by rfl,
+      show max 8 (max 1 ((43 - 20 + 1) / 2)) = 12 by rfl]
+  rw [treeR3_zeroAnc_76_c93_ok, treeR3_zeroAnc_76_c94_ok]; rfl
+
+private def treeR3_zeroAnc_76_c96 : RungNoAncTree :=
+  (.splitJ 71 (.leaf 2 2 3 265) (.leaf 2 2 3 280))
+
+private theorem treeR3_zeroAnc_76_c96_ok :
+    checkRungR3Tree76 18 139 63 81 1 14 treeR3_zeroAnc_76_c96 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c97 : RungNoAncTree :=
+  (.splitB 79 (.leaf 2 2 3 264) (.leaf 2 2 3 275))
+
+private theorem treeR3_zeroAnc_76_c97_ok :
+    checkRungR3Tree76 18 139 63 81 15 27 treeR3_zeroAnc_76_c97 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n98 : RungNoAncTree :=
+  .splitT 14 treeR3_zeroAnc_76_c96 treeR3_zeroAnc_76_c97
+
+private theorem treeR3_zeroAnc_76_n98_ok :
+    checkRungR3Tree76 8 279 63 82 1 27 treeR3_zeroAnc_76_n98 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n98; dsimp only
+  rw [show max 63 (3 * 1) = 63 by rfl, show min 279 (580 - 7 * 63) = 139 by rfl,
+      show min 82 ((580 - max 8 1) / 7) = 81 by rfl, show min 27 (81 / 3) = 27 by rfl,
+      show max 8 (max 1 ((63 - 27 + 1) / 2)) = 18 by rfl]
+  rw [treeR3_zeroAnc_76_c96_ok, treeR3_zeroAnc_76_c97_ok]; rfl
+
+private def treeR3_zeroAnc_76_n99 : RungNoAncTree :=
+  .splitJ 62 treeR3_zeroAnc_76_n95 treeR3_zeroAnc_76_n98
+
+private theorem treeR3_zeroAnc_76_n99_ok :
+    checkRungR3Tree76 1 280 43 82 1 27 treeR3_zeroAnc_76_n99 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n99; dsimp only
+  rw [show max 43 (3 * 1) = 43 by rfl, show min 280 (580 - 7 * 43) = 279 by rfl,
+      show min 82 ((580 - max 1 1) / 7) = 82 by rfl, show min 27 (82 / 3) = 27 by rfl,
+      show max 1 (max 1 ((43 - 27 + 1) / 2)) = 8 by rfl]
+  rw [treeR3_zeroAnc_76_n95_ok, treeR3_zeroAnc_76_n98_ok]; rfl
+
+private def treeR3_zeroAnc_76_n100 : RungNoAncTree :=
+  .splitJ 42 treeR3_zeroAnc_76_n92 treeR3_zeroAnc_76_n99
+
+private theorem treeR3_zeroAnc_76_n100_ok :
+    checkRungR3Tree76 1 280 3 82 1 27 treeR3_zeroAnc_76_n100 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n100; dsimp only
+  rw [show max 3 (3 * 1) = 3 by rfl, show min 280 (580 - 7 * 3) = 280 by rfl,
+      show min 82 ((580 - max 1 1) / 7) = 82 by rfl, show min 27 (82 / 3) = 27 by rfl,
+      show max 1 (max 1 ((3 - 27 + 1) / 2)) = 1 by rfl]
+  rw [treeR3_zeroAnc_76_n92_ok, treeR3_zeroAnc_76_n99_ok]; rfl
+
+private def treeR3_zeroAnc_76_c101 : RungNoAncTree :=
+  (.splitJ 22 (.leaf 2 2 4 281) (.leaf 2 2 4 288))
+
+private theorem treeR3_zeroAnc_76_c101_ok :
+    checkRungR3Tree76 281 420 3 42 1 14 treeR3_zeroAnc_76_c101 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_c102 : RungNoAncTree :=
+  (.leaf 2 2 5 304)
+
+private theorem treeR3_zeroAnc_76_c102_ok :
+    checkRungR3Tree76 421 559 3 42 1 14 treeR3_zeroAnc_76_c102 = true := by
+  decide +kernel
+
+private def treeR3_zeroAnc_76_n103 : RungNoAncTree :=
+  .splitB 420 treeR3_zeroAnc_76_c101 treeR3_zeroAnc_76_c102
+
+private theorem treeR3_zeroAnc_76_n103_ok :
+    checkRungR3Tree76 281 559 3 82 1 27 treeR3_zeroAnc_76_n103 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n103; dsimp only
   rw [show max 3 (3 * 1) = 3 by rfl, show min 559 (580 - 7 * 3) = 559 by rfl,
-      show min 10 ((580 - max 12 1) / 7) = 10 by rfl, show min 3 (10 / 3) = 3 by rfl,
-      show max 12 (max 1 ((3 - 3 + 1) / 2)) = 12 by rfl]
-  rw [treeR3_76_n15_ok, treeR3_76_c16_ok]; rfl
-
-private def treeR3_76_n18 : RungNoAncTree :=
-  .splitB 11 treeR3_76_c0 treeR3_76_n17
-
-private theorem treeR3_76_n18_ok :
-    checkRungR3Tree76 1 559 3 10 1 27 treeR3_76_n18 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n18; dsimp only
-  rw [show max 3 (3 * 1) = 3 by rfl, show min 559 (580 - 7 * 3) = 559 by rfl,
-      show min 10 ((580 - max 1 1) / 7) = 10 by rfl, show min 27 (10 / 3) = 3 by rfl,
-      show max 1 (max 1 ((3 - 3 + 1) / 2)) = 1 by rfl]
-  rw [treeR3_76_c0_ok, treeR3_76_n17_ok]; rfl
-
-private def treeR3_76_c19 : RungNoAncTree :=
-  (.splitJ 15 (.splitB 18 (.splitJ 13 (.splitJ 12 (.splitB 11 (.splitJ 11 (.leaf 2 2 1 22) (.leaf 2 2 1 48)) (.leaf 2 2 1 47)) (.leaf 2 2 1 72)) (.leaf 2 2 1 91)) (.leaf 2 2 1 69)) (.leaf 2 2 1 121))
-
-private theorem treeR3_76_c19_ok :
-    checkRungR3Tree76 3 33 11 19 1 6 treeR3_76_c19 = true := by
-  decide +kernel
-
-private def treeR3_76_c20 : RungNoAncTree :=
-  (.splitJ 15 (.leaf 2 2 1 116) (.leaf 2 2 1 165))
-
-private theorem treeR3_76_c20_ok :
-    checkRungR3Tree76 34 63 11 19 1 6 treeR3_76_c20 = true := by
-  decide +kernel
-
-private def treeR3_76_n21 : RungNoAncTree :=
-  .splitB 33 treeR3_76_c19 treeR3_76_c20
-
-private theorem treeR3_76_n21_ok :
-    checkRungR3Tree76 1 63 11 19 1 9 treeR3_76_n21 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n21; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 63 (580 - 7 * 11) = 63 by rfl,
-      show min 19 ((580 - max 1 1) / 7) = 19 by rfl, show min 9 (19 / 3) = 6 by rfl,
-      show max 1 (max 1 ((11 - 6 + 1) / 2)) = 3 by rfl]
-  rw [treeR3_76_c19_ok, treeR3_76_c20_ok]; rfl
-
-private def treeR3_76_c22 : RungNoAncTree :=
-  (.splitB 34 (.leaf 2 2 1 166) (.leaf 2 2 1 194))
-
-private theorem treeR3_76_c22_ok :
-    checkRungR3Tree76 1 63 20 28 1 9 treeR3_76_c22 = true := by
-  decide +kernel
-
-private def treeR3_76_n23 : RungNoAncTree :=
-  .splitJ 19 treeR3_76_n21 treeR3_76_c22
-
-private theorem treeR3_76_n23_ok :
-    checkRungR3Tree76 1 63 11 28 1 9 treeR3_76_n23 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n23; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 63 (580 - 7 * 11) = 63 by rfl,
-      show min 28 ((580 - max 1 1) / 7) = 28 by rfl, show min 9 (28 / 3) = 9 by rfl,
-      show max 1 (max 1 ((11 - 9 + 1) / 2)) = 1 by rfl]
-  rw [treeR3_76_n21_ok, treeR3_76_c22_ok]; rfl
-
-private def treeR3_76_c24 : RungNoAncTree :=
-  (.splitJ 19 (.splitB 95 (.leaf 2 2 1 187) (.leaf 2 2 1 230)) (.splitB 95 (.leaf 2 2 1 221) (.leaf 2 2 2 220)))
-
-private theorem treeR3_76_c24_ok :
-    checkRungR3Tree76 64 126 11 28 1 9 treeR3_76_c24 = true := by
-  decide +kernel
-
-private def treeR3_76_n25 : RungNoAncTree :=
-  .splitB 63 treeR3_76_n23 treeR3_76_c24
-
-private theorem treeR3_76_n25_ok :
-    checkRungR3Tree76 1 126 11 28 1 15 treeR3_76_n25 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n25; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 126 (580 - 7 * 11) = 126 by rfl,
-      show min 28 ((580 - max 1 1) / 7) = 28 by rfl, show min 15 (28 / 3) = 9 by rfl,
-      show max 1 (max 1 ((11 - 9 + 1) / 2)) = 1 by rfl]
-  rw [treeR3_76_n23_ok, treeR3_76_c24_ok]; rfl
-
-private def treeR3_76_c26 : RungNoAncTree :=
-  (.splitB 67 (.splitB 38 (.leaf 2 2 1 222) (.leaf 2 2 2 195)) (.splitB 97 (.leaf 2 2 2 223) (.leaf 2 2 2 248)))
-
-private theorem treeR3_76_c26_ok :
-    checkRungR3Tree76 7 126 29 37 1 15 treeR3_76_c26 = true := by
-  decide +kernel
-
-private def treeR3_76_c27 : RungNoAncTree :=
-  (.splitB 69 (.leaf 2 2 2 230) (.splitJ 42 (.leaf 2 2 2 256) (.leaf 2 2 2 267)))
-
-private theorem treeR3_76_c27_ok :
-    checkRungR3Tree76 7 126 38 46 1 15 treeR3_76_c27 = true := by
-  decide +kernel
-
-private def treeR3_76_n28 : RungNoAncTree :=
-  .splitJ 37 treeR3_76_c26 treeR3_76_c27
-
-private theorem treeR3_76_n28_ok :
-    checkRungR3Tree76 1 126 29 46 1 15 treeR3_76_n28 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n28; dsimp only
-  rw [show max 29 (3 * 1) = 29 by rfl, show min 126 (580 - 7 * 29) = 126 by rfl,
-      show min 46 ((580 - max 1 1) / 7) = 46 by rfl, show min 15 (46 / 3) = 15 by rfl,
-      show max 1 (max 1 ((29 - 15 + 1) / 2)) = 7 by rfl]
-  rw [treeR3_76_c26_ok, treeR3_76_c27_ok]; rfl
-
-private def treeR3_76_n29 : RungNoAncTree :=
-  .splitJ 28 treeR3_76_n25 treeR3_76_n28
-
-private theorem treeR3_76_n29_ok :
-    checkRungR3Tree76 1 126 11 46 1 15 treeR3_76_n29 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n29; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 126 (580 - 7 * 11) = 126 by rfl,
-      show min 46 ((580 - max 1 1) / 7) = 46 by rfl, show min 15 (46 / 3) = 15 by rfl,
-      show max 1 (max 1 ((11 - 15 + 1) / 2)) = 1 by rfl]
-  rw [treeR3_76_n25_ok, treeR3_76_n28_ok]; rfl
-
-private def treeR3_76_c30 : RungNoAncTree :=
-  (.splitB 189 (.splitJ 19 (.leaf 2 2 2 240) (.leaf 2 2 2 254)) (.splitJ 19 (.leaf 2 2 3 266) (.leaf 2 2 3 274)))
-
-private theorem treeR3_76_c30_ok :
-    checkRungR3Tree76 127 252 11 28 1 15 treeR3_76_c30 = true := by
-  decide +kernel
-
-private def treeR3_76_c31 : RungNoAncTree :=
-  (.splitJ 37 (.splitB 158 (.leaf 2 2 2 267) (.leaf 2 2 3 263)) (.splitB 158 (.splitJ 42 (.leaf 2 2 3 255) (.leaf 2 2 3 265)) (.splitJ 42 (.leaf 2 2 3 275) (.leaf 2 2 3 280))))
-
-private theorem treeR3_76_c31_ok :
-    checkRungR3Tree76 127 189 29 46 1 15 treeR3_76_c31 = true := by
-  decide +kernel
-
-private def treeR3_76_c32 : RungNoAncTree :=
-  (.splitJ 37 (.splitB 221 (.leaf 2 2 3 281) (.leaf 2 2 3 293)) (.splitB 221 (.splitJ 42 (.leaf 2 2 3 288) (.leaf 2 2 3 291)) (.splitJ 42 (.leaf 2 2 4 284) (.leaf 2 2 4 287))))
-
-private theorem treeR3_76_c32_ok :
-    checkRungR3Tree76 190 252 29 46 1 15 treeR3_76_c32 = true := by
-  decide +kernel
-
-private def treeR3_76_n33 : RungNoAncTree :=
-  .splitB 189 treeR3_76_c31 treeR3_76_c32
-
-private theorem treeR3_76_n33_ok :
-    checkRungR3Tree76 127 252 29 46 1 15 treeR3_76_n33 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n33; dsimp only
-  rw [show max 29 (3 * 1) = 29 by rfl, show min 252 (580 - 7 * 29) = 252 by rfl,
-      show min 46 ((580 - max 127 1) / 7) = 46 by rfl, show min 15 (46 / 3) = 15 by rfl,
-      show max 127 (max 1 ((29 - 15 + 1) / 2)) = 127 by rfl]
-  rw [treeR3_76_c31_ok, treeR3_76_c32_ok]; rfl
-
-private def treeR3_76_n34 : RungNoAncTree :=
-  .splitJ 28 treeR3_76_c30 treeR3_76_n33
-
-private theorem treeR3_76_n34_ok :
-    checkRungR3Tree76 127 252 11 46 1 15 treeR3_76_n34 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n34; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 252 (580 - 7 * 11) = 252 by rfl,
-      show min 46 ((580 - max 127 1) / 7) = 46 by rfl, show min 15 (46 / 3) = 15 by rfl,
-      show max 127 (max 1 ((11 - 15 + 1) / 2)) = 127 by rfl]
-  rw [treeR3_76_c30_ok, treeR3_76_n33_ok]; rfl
-
-private def treeR3_76_n35 : RungNoAncTree :=
-  .splitB 126 treeR3_76_n29 treeR3_76_n34
-
-private theorem treeR3_76_n35_ok :
-    checkRungR3Tree76 1 252 11 46 1 27 treeR3_76_n35 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n35; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 252 (580 - 7 * 11) = 252 by rfl,
-      show min 46 ((580 - max 1 1) / 7) = 46 by rfl, show min 27 (46 / 3) = 15 by rfl,
-      show max 1 (max 1 ((11 - 15 + 1) / 2)) = 1 by rfl]
-  rw [treeR3_76_n29_ok, treeR3_76_n34_ok]; rfl
-
-private def treeR3_76_c36 : RungNoAncTree :=
-  (.splitB 73 (.leaf 2 2 2 261) (.splitB 103 (.leaf 2 2 3 249) (.splitJ 51 (.leaf 2 2 3 263) (.leaf 2 2 3 273))))
-
-private theorem treeR3_76_c36_ok :
-    checkRungR3Tree76 13 132 47 55 1 21 treeR3_76_c36 = true := by
-  decide +kernel
-
-private def treeR3_76_c37 : RungNoAncTree :=
-  (.leaf 2 2 3 258)
-
-private theorem treeR3_76_c37_ok :
-    checkRungR3Tree76 18 75 56 64 1 21 treeR3_76_c37 = true := by
-  decide +kernel
-
-private def treeR3_76_c38 : RungNoAncTree :=
-  (.splitB 104 (.leaf 2 2 3 273) (.splitJ 58 (.leaf 2 2 3 280) (.leaf 2 2 3 284)))
-
-private theorem treeR3_76_c38_ok :
-    checkRungR3Tree76 76 132 56 60 1 21 treeR3_76_c38 = true := by
-  decide +kernel
-
-private def treeR3_76_c39 : RungNoAncTree :=
-  (.splitB 104 (.leaf 2 2 3 282) (.splitB 118 (.leaf 2 2 3 287) (.splitJ 62 (.leaf 2 2 3 289) (.splitT 11 (.leaf 2 2 4 273) (.splitB 125 (.leaf 2 2 4 273) (.leaf 2 2 4 275))))))
-
-private theorem treeR3_76_c39_ok :
-    checkRungR3Tree76 76 132 61 64 1 21 treeR3_76_c39 = true := by
-  decide +kernel
-
-private def treeR3_76_n40 : RungNoAncTree :=
-  .splitJ 60 treeR3_76_c38 treeR3_76_c39
-
-private theorem treeR3_76_n40_ok :
-    checkRungR3Tree76 76 132 56 64 1 21 treeR3_76_n40 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n40; dsimp only
-  rw [show max 56 (3 * 1) = 56 by rfl, show min 132 (580 - 7 * 56) = 132 by rfl,
-      show min 64 ((580 - max 76 1) / 7) = 64 by rfl, show min 21 (64 / 3) = 21 by rfl,
-      show max 76 (max 1 ((56 - 21 + 1) / 2)) = 76 by rfl]
-  rw [treeR3_76_c38_ok, treeR3_76_c39_ok]; rfl
-
-private def treeR3_76_n41 : RungNoAncTree :=
-  .splitB 75 treeR3_76_c37 treeR3_76_n40
-
-private theorem treeR3_76_n41_ok :
-    checkRungR3Tree76 13 132 56 64 1 21 treeR3_76_n41 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n41; dsimp only
-  rw [show max 56 (3 * 1) = 56 by rfl, show min 132 (580 - 7 * 56) = 132 by rfl,
-      show min 64 ((580 - max 13 1) / 7) = 64 by rfl, show min 21 (64 / 3) = 21 by rfl,
-      show max 13 (max 1 ((56 - 21 + 1) / 2)) = 18 by rfl]
-  rw [treeR3_76_c37_ok, treeR3_76_n40_ok]; rfl
-
-private def treeR3_76_n42 : RungNoAncTree :=
-  .splitJ 55 treeR3_76_c36 treeR3_76_n41
-
-private theorem treeR3_76_n42_ok :
-    checkRungR3Tree76 13 132 47 64 1 21 treeR3_76_n42 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n42; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 132 (580 - 7 * 47) = 132 by rfl,
-      show min 64 ((580 - max 13 1) / 7) = 64 by rfl, show min 21 (64 / 3) = 21 by rfl,
-      show max 13 (max 1 ((47 - 21 + 1) / 2)) = 13 by rfl]
-  rw [treeR3_76_c36_ok, treeR3_76_n41_ok]; rfl
-
-private def treeR3_76_c43 : RungNoAncTree :=
-  (.splitJ 51 (.leaf 2 2 3 275) (.splitB 147 (.leaf 2 2 3 282) (.leaf 2 2 3 286)))
-
-private theorem treeR3_76_c43_ok :
-    checkRungR3Tree76 133 162 47 55 1 18 treeR3_76_c43 = true := by
-  decide +kernel
-
-private def treeR3_76_c44 : RungNoAncTree :=
-  (.splitB 177 (.leaf 2 2 3 286) (.splitJ 49 (.leaf 2 2 3 290) (.leaf 2 2 4 275)))
-
-private theorem treeR3_76_c44_ok :
-    checkRungR3Tree76 163 192 47 51 1 18 treeR3_76_c44 = true := by
-  decide +kernel
-
-private def treeR3_76_c45 : RungNoAncTree :=
-  (.splitJ 53 (.leaf 2 2 3 290) (.leaf 2 2 3 292))
-
-private theorem treeR3_76_c45_ok :
-    checkRungR3Tree76 163 177 52 55 1 18 treeR3_76_c45 = true := by
-  decide +kernel
-
-private def treeR3_76_c46 : RungNoAncTree :=
-  (.splitJ 53 (.leaf 2 2 4 277) (.splitT 9 (.leaf 2 2 4 280) (.splitB 185 (.leaf 2 2 4 280) (.splitT 14 (.leaf 2 2 4 283) (.splitJ 54 (.leaf 2 2 4 283) (.leaf 2 2 4 284))))))
-
-private theorem treeR3_76_c46_ok :
-    checkRungR3Tree76 178 192 52 55 1 18 treeR3_76_c46 = true := by
-  decide +kernel
-
-private def treeR3_76_n47 : RungNoAncTree :=
-  .splitB 177 treeR3_76_c45 treeR3_76_c46
-
-private theorem treeR3_76_n47_ok :
-    checkRungR3Tree76 163 192 52 55 1 18 treeR3_76_n47 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n47; dsimp only
-  rw [show max 52 (3 * 1) = 52 by rfl, show min 192 (580 - 7 * 52) = 192 by rfl,
-      show min 55 ((580 - max 163 1) / 7) = 55 by rfl, show min 18 (55 / 3) = 18 by rfl,
-      show max 163 (max 1 ((52 - 18 + 1) / 2)) = 163 by rfl]
-  rw [treeR3_76_c45_ok, treeR3_76_c46_ok]; rfl
-
-private def treeR3_76_n48 : RungNoAncTree :=
-  .splitJ 51 treeR3_76_c44 treeR3_76_n47
-
-private theorem treeR3_76_n48_ok :
-    checkRungR3Tree76 163 192 47 55 1 18 treeR3_76_n48 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n48; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 192 (580 - 7 * 47) = 192 by rfl,
-      show min 55 ((580 - max 163 1) / 7) = 55 by rfl, show min 18 (55 / 3) = 18 by rfl,
-      show max 163 (max 1 ((47 - 18 + 1) / 2)) = 163 by rfl]
-  rw [treeR3_76_c44_ok, treeR3_76_n47_ok]; rfl
-
-private def treeR3_76_n49 : RungNoAncTree :=
-  .splitB 162 treeR3_76_c43 treeR3_76_n48
-
-private theorem treeR3_76_n49_ok :
-    checkRungR3Tree76 133 192 47 55 1 21 treeR3_76_n49 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n49; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 192 (580 - 7 * 47) = 192 by rfl,
-      show min 55 ((580 - max 133 1) / 7) = 55 by rfl, show min 21 (55 / 3) = 18 by rfl,
-      show max 133 (max 1 ((47 - 18 + 1) / 2)) = 133 by rfl]
-  rw [treeR3_76_c43_ok, treeR3_76_n48_ok]; rfl
-
-private def treeR3_76_c50 : RungNoAncTree :=
-  (.splitJ 57 (.leaf 2 2 3 287) (.leaf 2 2 3 289))
-
-private theorem treeR3_76_c50_ok :
-    checkRungR3Tree76 133 146 56 59 1 19 treeR3_76_c50 = true := by
-  decide +kernel
-
-private def treeR3_76_c51 : RungNoAncTree :=
-  (.splitJ 57 (.leaf 2 2 3 290) (.splitT 10 (.leaf 2 2 4 273) (.splitB 153 (.leaf 2 2 4 273) (.splitT 15 (.leaf 2 2 4 276) (.splitJ 58 (.leaf 2 2 4 276) (.leaf 2 2 4 277))))))
-
-private theorem treeR3_76_c51_ok :
-    checkRungR3Tree76 147 160 56 59 1 19 treeR3_76_c51 = true := by
-  decide +kernel
-
-private def treeR3_76_n52 : RungNoAncTree :=
-  .splitB 146 treeR3_76_c50 treeR3_76_c51
-
-private theorem treeR3_76_n52_ok :
-    checkRungR3Tree76 133 160 56 59 1 21 treeR3_76_n52 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n52; dsimp only
-  rw [show max 56 (3 * 1) = 56 by rfl, show min 160 (580 - 7 * 56) = 160 by rfl,
-      show min 59 ((580 - max 133 1) / 7) = 59 by rfl, show min 21 (59 / 3) = 19 by rfl,
-      show max 133 (max 1 ((56 - 19 + 1) / 2)) = 133 by rfl]
-  rw [treeR3_76_c50_ok, treeR3_76_c51_ok]; rfl
-
-private def treeR3_76_c53 : RungNoAncTree :=
-  (.splitT 10 (.leaf 2 2 4 272) (.splitB 139 (.leaf 2 2 3 291) (.leaf 2 2 4 274)))
-
-private theorem treeR3_76_c53_ok :
-    checkRungR3Tree76 133 146 60 61 1 21 treeR3_76_c53 = true := by
-  decide +kernel
-
-private def treeR3_76_c54 : RungNoAncTree :=
-  (.splitT 11 (.splitB 139 (.leaf 2 2 4 276) (.leaf 2 2 4 278)) (.splitB 139 (.splitT 16 (.leaf 2 2 4 276) (.splitJ 62 (.leaf 2 2 4 276) (.leaf 2 2 4 277))) (.leaf 2 2 4 278)))
-
-private theorem treeR3_76_c54_ok :
-    checkRungR3Tree76 133 146 62 63 1 21 treeR3_76_c54 = true := by
-  decide +kernel
-
-private def treeR3_76_n55 : RungNoAncTree :=
-  .splitJ 61 treeR3_76_c53 treeR3_76_c54
-
-private theorem treeR3_76_n55_ok :
-    checkRungR3Tree76 133 146 60 63 1 21 treeR3_76_n55 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n55; dsimp only
-  rw [show max 60 (3 * 1) = 60 by rfl, show min 146 (580 - 7 * 60) = 146 by rfl,
-      show min 63 ((580 - max 133 1) / 7) = 63 by rfl, show min 21 (63 / 3) = 21 by rfl,
-      show max 133 (max 1 ((60 - 21 + 1) / 2)) = 133 by rfl]
-  rw [treeR3_76_c53_ok, treeR3_76_c54_ok]; rfl
-
-private def treeR3_76_c56 : RungNoAncTree :=
-  (.splitB 153 (.leaf 2 2 4 277) (.leaf 2 2 4 279))
-
-private theorem treeR3_76_c56_ok :
-    checkRungR3Tree76 147 160 60 61 1 10 treeR3_76_c56 = true := by
-  decide +kernel
-
-private def treeR3_76_c57 : RungNoAncTree :=
-  (.splitT 15 (.splitJ 60 (.leaf 2 2 4 277) (.leaf 2 2 4 278)) (.splitJ 60 (.leaf 2 2 4 277) (.leaf 2 2 4 278)))
-
-private theorem treeR3_76_c57_ok :
-    checkRungR3Tree76 147 153 60 61 11 20 treeR3_76_c57 = true := by
-  decide +kernel
-
-private def treeR3_76_c58 : RungNoAncTree :=
-  (.splitT 15 (.leaf 2 2 4 279) (.splitB 157 (.leaf 2 2 4 279) (.leaf 2 2 4 280)))
-
-private theorem treeR3_76_c58_ok :
-    checkRungR3Tree76 154 160 60 61 11 20 treeR3_76_c58 = true := by
-  decide +kernel
-
-private def treeR3_76_n59 : RungNoAncTree :=
-  .splitB 153 treeR3_76_c57 treeR3_76_c58
-
-private theorem treeR3_76_n59_ok :
-    checkRungR3Tree76 147 160 60 61 11 20 treeR3_76_n59 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n59; dsimp only
-  rw [show max 60 (3 * 11) = 60 by rfl, show min 160 (580 - 7 * 60) = 160 by rfl,
-      show min 61 ((580 - max 147 1) / 7) = 61 by rfl, show min 20 (61 / 3) = 20 by rfl,
-      show max 147 (max 1 ((60 - 20 + 1) / 2)) = 147 by rfl]
-  rw [treeR3_76_c57_ok, treeR3_76_c58_ok]; rfl
-
-private def treeR3_76_n60 : RungNoAncTree :=
-  .splitT 10 treeR3_76_c56 treeR3_76_n59
-
-private theorem treeR3_76_n60_ok :
-    checkRungR3Tree76 147 160 60 63 1 21 treeR3_76_n60 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n60; dsimp only
-  rw [show max 60 (3 * 1) = 60 by rfl, show min 160 (580 - 7 * 60) = 160 by rfl,
-      show min 63 ((580 - max 147 1) / 7) = 61 by rfl, show min 21 (61 / 3) = 20 by rfl,
-      show max 147 (max 1 ((60 - 20 + 1) / 2)) = 147 by rfl]
-  rw [treeR3_76_c56_ok, treeR3_76_n59_ok]; rfl
-
-private def treeR3_76_n61 : RungNoAncTree :=
-  .splitB 146 treeR3_76_n55 treeR3_76_n60
-
-private theorem treeR3_76_n61_ok :
-    checkRungR3Tree76 133 160 60 63 1 21 treeR3_76_n61 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n61; dsimp only
-  rw [show max 60 (3 * 1) = 60 by rfl, show min 160 (580 - 7 * 60) = 160 by rfl,
-      show min 63 ((580 - max 133 1) / 7) = 63 by rfl, show min 21 (63 / 3) = 21 by rfl,
-      show max 133 (max 1 ((60 - 21 + 1) / 2)) = 133 by rfl]
-  rw [treeR3_76_n55_ok, treeR3_76_n60_ok]; rfl
-
-private def treeR3_76_n62 : RungNoAncTree :=
-  .splitJ 59 treeR3_76_n52 treeR3_76_n61
-
-private theorem treeR3_76_n62_ok :
-    checkRungR3Tree76 133 160 56 63 1 21 treeR3_76_n62 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n62; dsimp only
-  rw [show max 56 (3 * 1) = 56 by rfl, show min 160 (580 - 7 * 56) = 160 by rfl,
-      show min 63 ((580 - max 133 1) / 7) = 63 by rfl, show min 21 (63 / 3) = 21 by rfl,
-      show max 133 (max 1 ((56 - 21 + 1) / 2)) = 133 by rfl]
-  rw [treeR3_76_n52_ok, treeR3_76_n61_ok]; rfl
-
-private def treeR3_76_c63 : RungNoAncTree :=
-  (.splitT 10 (.leaf 2 2 4 276) (.splitB 167 (.leaf 2 2 4 276) (.splitT 15 (.leaf 2 2 4 278) (.splitJ 56 (.leaf 2 2 4 278) (.leaf 2 2 4 280)))))
-
-private theorem treeR3_76_c63_ok :
-    checkRungR3Tree76 161 174 56 57 1 19 treeR3_76_c63 = true := by
-  decide +kernel
-
-private def treeR3_76_c64 : RungNoAncTree :=
-  (.splitB 167 (.leaf 2 2 4 279) (.leaf 2 2 4 281))
-
-private theorem treeR3_76_c64_ok :
-    checkRungR3Tree76 161 174 58 59 1 10 treeR3_76_c64 = true := by
-  decide +kernel
-
-private def treeR3_76_c65 : RungNoAncTree :=
-  (.splitT 15 (.splitJ 58 (.leaf 2 2 4 279) (.leaf 2 2 4 280)) (.splitJ 58 (.leaf 2 2 4 279) (.splitB 164 (.leaf 2 2 4 280) (.leaf 2 2 4 281))))
-
-private theorem treeR3_76_c65_ok :
-    checkRungR3Tree76 161 167 58 59 11 19 treeR3_76_c65 = true := by
-  decide +kernel
-
-private def treeR3_76_c66 : RungNoAncTree :=
-  (.splitT 15 (.leaf 2 2 4 281) (.splitB 171 (.leaf 2 2 4 281) (.leaf 2 2 4 282)))
-
-private theorem treeR3_76_c66_ok :
-    checkRungR3Tree76 168 174 58 59 11 19 treeR3_76_c66 = true := by
-  decide +kernel
-
-private def treeR3_76_n67 : RungNoAncTree :=
-  .splitB 167 treeR3_76_c65 treeR3_76_c66
-
-private theorem treeR3_76_n67_ok :
-    checkRungR3Tree76 161 174 58 59 11 19 treeR3_76_n67 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n67; dsimp only
-  rw [show max 58 (3 * 11) = 58 by rfl, show min 174 (580 - 7 * 58) = 174 by rfl,
-      show min 59 ((580 - max 161 1) / 7) = 59 by rfl, show min 19 (59 / 3) = 19 by rfl,
-      show max 161 (max 1 ((58 - 19 + 1) / 2)) = 161 by rfl]
-  rw [treeR3_76_c65_ok, treeR3_76_c66_ok]; rfl
-
-private def treeR3_76_n68 : RungNoAncTree :=
-  .splitT 10 treeR3_76_c64 treeR3_76_n67
-
-private theorem treeR3_76_n68_ok :
-    checkRungR3Tree76 161 174 58 59 1 19 treeR3_76_n68 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n68; dsimp only
-  rw [show max 58 (3 * 1) = 58 by rfl, show min 174 (580 - 7 * 58) = 174 by rfl,
-      show min 59 ((580 - max 161 1) / 7) = 59 by rfl, show min 19 (59 / 3) = 19 by rfl,
-      show max 161 (max 1 ((58 - 19 + 1) / 2)) = 161 by rfl]
-  rw [treeR3_76_c64_ok, treeR3_76_n67_ok]; rfl
-
-private def treeR3_76_n69 : RungNoAncTree :=
-  .splitJ 57 treeR3_76_c63 treeR3_76_n68
-
-private theorem treeR3_76_n69_ok :
-    checkRungR3Tree76 161 174 56 59 1 19 treeR3_76_n69 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n69; dsimp only
-  rw [show max 56 (3 * 1) = 56 by rfl, show min 174 (580 - 7 * 56) = 174 by rfl,
-      show min 59 ((580 - max 161 1) / 7) = 59 by rfl, show min 19 (59 / 3) = 19 by rfl,
-      show max 161 (max 1 ((56 - 19 + 1) / 2)) = 161 by rfl]
-  rw [treeR3_76_c63_ok, treeR3_76_n68_ok]; rfl
-
-private def treeR3_76_c70 : RungNoAncTree :=
-  (.splitB 181 (.leaf 2 2 4 281) (.leaf 2 2 4 284))
-
-private theorem treeR3_76_c70_ok :
-    checkRungR3Tree76 175 188 56 57 1 10 treeR3_76_c70 = true := by
-  decide +kernel
-
-private def treeR3_76_c71 : RungNoAncTree :=
-  (.splitB 181 (.splitT 15 (.splitJ 56 (.leaf 2 2 4 281) (.leaf 2 2 4 282)) (.splitJ 56 (.leaf 2 2 4 281) (.splitB 178 (.leaf 2 2 4 282) (.leaf 2 2 4 284)))) (.leaf 2 2 4 284))
-
-private theorem treeR3_76_c71_ok :
-    checkRungR3Tree76 175 188 56 57 11 19 treeR3_76_c71 = true := by
-  decide +kernel
-
-private def treeR3_76_n72 : RungNoAncTree :=
-  .splitT 10 treeR3_76_c70 treeR3_76_c71
-
-private theorem treeR3_76_n72_ok :
-    checkRungR3Tree76 175 188 56 59 1 19 treeR3_76_n72 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n72; dsimp only
-  rw [show max 56 (3 * 1) = 56 by rfl, show min 188 (580 - 7 * 56) = 188 by rfl,
-      show min 59 ((580 - max 175 1) / 7) = 57 by rfl, show min 19 (57 / 3) = 19 by rfl,
-      show max 175 (max 1 ((56 - 19 + 1) / 2)) = 175 by rfl]
-  rw [treeR3_76_c70_ok, treeR3_76_c71_ok]; rfl
-
-private def treeR3_76_n73 : RungNoAncTree :=
-  .splitB 174 treeR3_76_n69 treeR3_76_n72
-
-private theorem treeR3_76_n73_ok :
-    checkRungR3Tree76 161 188 56 63 1 21 treeR3_76_n73 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n73; dsimp only
-  rw [show max 56 (3 * 1) = 56 by rfl, show min 188 (580 - 7 * 56) = 188 by rfl,
-      show min 63 ((580 - max 161 1) / 7) = 59 by rfl, show min 21 (59 / 3) = 19 by rfl,
-      show max 161 (max 1 ((56 - 19 + 1) / 2)) = 161 by rfl]
-  rw [treeR3_76_n69_ok, treeR3_76_n72_ok]; rfl
-
-private def treeR3_76_n74 : RungNoAncTree :=
-  .splitB 160 treeR3_76_n62 treeR3_76_n73
-
-private theorem treeR3_76_n74_ok :
-    checkRungR3Tree76 133 192 56 63 1 21 treeR3_76_n74 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n74; dsimp only
-  rw [show max 56 (3 * 1) = 56 by rfl, show min 192 (580 - 7 * 56) = 188 by rfl,
-      show min 63 ((580 - max 133 1) / 7) = 63 by rfl, show min 21 (63 / 3) = 21 by rfl,
-      show max 133 (max 1 ((56 - 21 + 1) / 2)) = 133 by rfl]
-  rw [treeR3_76_n62_ok, treeR3_76_n73_ok]; rfl
-
-private def treeR3_76_n75 : RungNoAncTree :=
-  .splitJ 55 treeR3_76_n49 treeR3_76_n74
-
-private theorem treeR3_76_n75_ok :
-    checkRungR3Tree76 133 192 47 63 1 21 treeR3_76_n75 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n75; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 192 (580 - 7 * 47) = 192 by rfl,
-      show min 63 ((580 - max 133 1) / 7) = 63 by rfl, show min 21 (63 / 3) = 21 by rfl,
-      show max 133 (max 1 ((47 - 21 + 1) / 2)) = 133 by rfl]
-  rw [treeR3_76_n49_ok, treeR3_76_n74_ok]; rfl
-
-private def treeR3_76_c76 : RungNoAncTree :=
-  (.splitB 207 (.splitJ 49 (.leaf 2 2 4 278) (.leaf 2 2 4 281)) (.splitJ 49 (.leaf 2 2 4 285) (.leaf 2 2 4 287)))
-
-private theorem treeR3_76_c76_ok :
-    checkRungR3Tree76 193 222 47 51 1 18 treeR3_76_c76 = true := by
-  decide +kernel
-
-private def treeR3_76_c77 : RungNoAncTree :=
-  (.splitJ 53 (.leaf 2 2 4 284) (.splitT 9 (.leaf 2 2 4 285) (.splitB 197 (.splitT 14 (.leaf 2 2 4 285) (.splitJ 54 (.leaf 2 2 4 285) (.leaf 2 2 4 286))) (.leaf 2 2 4 287))))
-
-private theorem treeR3_76_c77_ok :
-    checkRungR3Tree76 193 204 52 55 1 18 treeR3_76_c77 = true := by
-  decide +kernel
-
-private def treeR3_76_c78 : RungNoAncTree :=
-  (.splitT 9 (.leaf 2 2 4 288) (.splitB 210 (.leaf 2 2 4 288) (.leaf 2 2 4 290)))
-
-private theorem treeR3_76_c78_ok :
-    checkRungR3Tree76 205 216 52 55 1 18 treeR3_76_c78 = true := by
-  decide +kernel
-
-private def treeR3_76_n79 : RungNoAncTree :=
-  .splitB 204 treeR3_76_c77 treeR3_76_c78
-
-private theorem treeR3_76_n79_ok :
-    checkRungR3Tree76 193 222 52 55 1 18 treeR3_76_n79 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n79; dsimp only
-  rw [show max 52 (3 * 1) = 52 by rfl, show min 222 (580 - 7 * 52) = 216 by rfl,
-      show min 55 ((580 - max 193 1) / 7) = 55 by rfl, show min 18 (55 / 3) = 18 by rfl,
-      show max 193 (max 1 ((52 - 18 + 1) / 2)) = 193 by rfl]
-  rw [treeR3_76_c77_ok, treeR3_76_c78_ok]; rfl
-
-private def treeR3_76_n80 : RungNoAncTree :=
-  .splitJ 51 treeR3_76_c76 treeR3_76_n79
-
-private theorem treeR3_76_n80_ok :
-    checkRungR3Tree76 193 222 47 55 1 18 treeR3_76_n80 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n80; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 222 (580 - 7 * 47) = 222 by rfl,
-      show min 55 ((580 - max 193 1) / 7) = 55 by rfl, show min 18 (55 / 3) = 18 by rfl,
-      show max 193 (max 1 ((47 - 18 + 1) / 2)) = 193 by rfl]
-  rw [treeR3_76_c76_ok, treeR3_76_n79_ok]; rfl
-
-private def treeR3_76_c81 : RungNoAncTree :=
-  (.splitJ 49 (.splitB 237 (.leaf 2 2 4 290) (.leaf 2 2 4 295)) (.leaf 2 2 4 292))
-
-private theorem treeR3_76_c81_ok :
-    checkRungR3Tree76 223 251 47 55 1 18 treeR3_76_c81 = true := by
-  decide +kernel
-
-private def treeR3_76_n82 : RungNoAncTree :=
-  .splitB 222 treeR3_76_n80 treeR3_76_c81
-
-private theorem treeR3_76_n82_ok :
-    checkRungR3Tree76 193 251 47 63 1 21 treeR3_76_n82 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n82; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 251 (580 - 7 * 47) = 251 by rfl,
-      show min 63 ((580 - max 193 1) / 7) = 55 by rfl, show min 21 (55 / 3) = 18 by rfl,
-      show max 193 (max 1 ((47 - 18 + 1) / 2)) = 193 by rfl]
-  rw [treeR3_76_n80_ok, treeR3_76_c81_ok]; rfl
-
-private def treeR3_76_n83 : RungNoAncTree :=
-  .splitB 192 treeR3_76_n75 treeR3_76_n82
-
-private theorem treeR3_76_n83_ok :
-    checkRungR3Tree76 133 251 47 64 1 21 treeR3_76_n83 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n83; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 251 (580 - 7 * 47) = 251 by rfl,
-      show min 64 ((580 - max 133 1) / 7) = 63 by rfl, show min 21 (63 / 3) = 21 by rfl,
-      show max 133 (max 1 ((47 - 21 + 1) / 2)) = 133 by rfl]
-  rw [treeR3_76_n75_ok, treeR3_76_n82_ok]; rfl
-
-private def treeR3_76_n84 : RungNoAncTree :=
-  .splitB 132 treeR3_76_n42 treeR3_76_n83
-
-private theorem treeR3_76_n84_ok :
-    checkRungR3Tree76 10 251 47 64 1 27 treeR3_76_n84 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n84; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 251 (580 - 7 * 47) = 251 by rfl,
-      show min 64 ((580 - max 10 1) / 7) = 64 by rfl, show min 27 (64 / 3) = 21 by rfl,
-      show max 10 (max 1 ((47 - 21 + 1) / 2)) = 13 by rfl]
-  rw [treeR3_76_n42_ok, treeR3_76_n83_ok]; rfl
-
-private def treeR3_76_c85 : RungNoAncTree :=
-  (.splitJ 69 (.leaf 2 2 3 279) (.leaf 2 2 3 286))
-
-private theorem treeR3_76_c85_ok :
-    checkRungR3Tree76 21 73 65 73 1 24 treeR3_76_c85 = true := by
-  decide +kernel
-
-private def treeR3_76_c86 : RungNoAncTree :=
-  (.splitJ 68 (.leaf 2 2 3 287) (.splitT 12 (.leaf 2 2 4 273) (.splitB 85 (.leaf 2 2 3 291) (.leaf 2 2 4 276))))
-
-private theorem treeR3_76_c86_ok :
-    checkRungR3Tree76 74 99 65 72 1 24 treeR3_76_c86 = true := by
-  decide +kernel
-
-private def treeR3_76_c87 : RungNoAncTree :=
-  (.splitB 112 (.splitT 11 (.leaf 2 2 3 291) (.splitJ 66 (.leaf 2 2 3 291) (.leaf 2 2 4 275))) (.splitT 11 (.leaf 2 2 4 275) (.splitB 119 (.leaf 2 2 4 275) (.leaf 2 2 4 277))))
-
-private theorem treeR3_76_c87_ok :
-    checkRungR3Tree76 100 125 65 72 1 24 treeR3_76_c87 = true := by
-  decide +kernel
-
-private def treeR3_76_n88 : RungNoAncTree :=
-  .splitB 99 treeR3_76_c86 treeR3_76_c87
-
-private theorem treeR3_76_n88_ok :
-    checkRungR3Tree76 74 125 65 73 1 24 treeR3_76_n88 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n88; dsimp only
-  rw [show max 65 (3 * 1) = 65 by rfl, show min 125 (580 - 7 * 65) = 125 by rfl,
-      show min 73 ((580 - max 74 1) / 7) = 72 by rfl, show min 24 (72 / 3) = 24 by rfl,
-      show max 74 (max 1 ((65 - 24 + 1) / 2)) = 74 by rfl]
-  rw [treeR3_76_c86_ok, treeR3_76_c87_ok]; rfl
-
-private def treeR3_76_n89 : RungNoAncTree :=
-  .splitB 73 treeR3_76_c85 treeR3_76_n88
-
-private theorem treeR3_76_n89_ok :
-    checkRungR3Tree76 19 125 65 73 1 27 treeR3_76_n89 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n89; dsimp only
-  rw [show max 65 (3 * 1) = 65 by rfl, show min 125 (580 - 7 * 65) = 125 by rfl,
-      show min 73 ((580 - max 19 1) / 7) = 73 by rfl, show min 27 (73 / 3) = 24 by rfl,
-      show max 19 (max 1 ((65 - 24 + 1) / 2)) = 21 by rfl]
-  rw [treeR3_76_c85_ok, treeR3_76_n88_ok]; rfl
-
-private def treeR3_76_c90 : RungNoAncTree :=
-  (.splitJ 77 (.leaf 2 2 3 291) (.leaf 2 2 4 280))
-
-private theorem treeR3_76_c90_ok :
-    checkRungR3Tree76 19 125 74 81 1 27 treeR3_76_c90 = true := by
-  decide +kernel
-
-private def treeR3_76_n91 : RungNoAncTree :=
-  .splitJ 73 treeR3_76_n89 treeR3_76_c90
-
-private theorem treeR3_76_n91_ok :
-    checkRungR3Tree76 10 251 65 82 1 27 treeR3_76_n91 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n91; dsimp only
-  rw [show max 65 (3 * 1) = 65 by rfl, show min 251 (580 - 7 * 65) = 125 by rfl,
-      show min 82 ((580 - max 10 1) / 7) = 81 by rfl, show min 27 (81 / 3) = 27 by rfl,
-      show max 10 (max 1 ((65 - 27 + 1) / 2)) = 19 by rfl]
-  rw [treeR3_76_n89_ok, treeR3_76_c90_ok]; rfl
-
-private def treeR3_76_n92 : RungNoAncTree :=
-  .splitJ 64 treeR3_76_n84 treeR3_76_n91
-
-private theorem treeR3_76_n92_ok :
-    checkRungR3Tree76 1 252 47 82 1 27 treeR3_76_n92 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n92; dsimp only
-  rw [show max 47 (3 * 1) = 47 by rfl, show min 252 (580 - 7 * 47) = 251 by rfl,
-      show min 82 ((580 - max 1 1) / 7) = 82 by rfl, show min 27 (82 / 3) = 27 by rfl,
-      show max 1 (max 1 ((47 - 27 + 1) / 2)) = 10 by rfl]
-  rw [treeR3_76_n84_ok, treeR3_76_n91_ok]; rfl
-
-private def treeR3_76_n93 : RungNoAncTree :=
-  .splitJ 46 treeR3_76_n35 treeR3_76_n92
-
-private theorem treeR3_76_n93_ok :
-    checkRungR3Tree76 1 252 11 82 1 27 treeR3_76_n93 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n93; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 252 (580 - 7 * 11) = 252 by rfl,
-      show min 82 ((580 - max 1 1) / 7) = 82 by rfl, show min 27 (82 / 3) = 27 by rfl,
-      show max 1 (max 1 ((11 - 27 + 1) / 2)) = 1 by rfl]
-  rw [treeR3_76_n35_ok, treeR3_76_n92_ok]; rfl
-
-private def treeR3_76_c94 : RungNoAncTree :=
-  (.splitB 315 (.leaf 2 2 3 295) (.leaf 2 2 4 304))
-
-private theorem treeR3_76_c94_ok :
-    checkRungR3Tree76 253 378 11 28 1 15 treeR3_76_c94 = true := by
-  decide +kernel
-
-private def treeR3_76_c95 : RungNoAncTree :=
-  (.splitJ 37 (.splitB 284 (.leaf 2 2 4 291) (.leaf 2 2 4 301)) (.splitB 283 (.splitJ 42 (.leaf 2 2 4 296) (.splitB 266 (.leaf 2 2 4 298) (.leaf 2 2 4 301))) (.leaf 2 2 4 304)))
-
-private theorem treeR3_76_c95_ok :
-    checkRungR3Tree76 253 315 29 46 1 15 treeR3_76_c95 = true := by
-  decide +kernel
-
-private def treeR3_76_c96 : RungNoAncTree :=
-  (.splitB 346 (.leaf 2 2 4 308) (.leaf 2 2 5 306))
-
-private theorem treeR3_76_c96_ok :
-    checkRungR3Tree76 316 377 29 46 1 15 treeR3_76_c96 = true := by
-  decide +kernel
-
-private def treeR3_76_n97 : RungNoAncTree :=
-  .splitB 315 treeR3_76_c95 treeR3_76_c96
-
-private theorem treeR3_76_n97_ok :
-    checkRungR3Tree76 253 378 29 46 1 15 treeR3_76_n97 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n97; dsimp only
-  rw [show max 29 (3 * 1) = 29 by rfl, show min 378 (580 - 7 * 29) = 377 by rfl,
-      show min 46 ((580 - max 253 1) / 7) = 46 by rfl, show min 15 (46 / 3) = 15 by rfl,
-      show max 253 (max 1 ((29 - 15 + 1) / 2)) = 253 by rfl]
-  rw [treeR3_76_c95_ok, treeR3_76_c96_ok]; rfl
-
-private def treeR3_76_n98 : RungNoAncTree :=
-  .splitJ 28 treeR3_76_c94 treeR3_76_n97
-
-private theorem treeR3_76_n98_ok :
-    checkRungR3Tree76 253 378 11 46 1 15 treeR3_76_n98 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n98; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 378 (580 - 7 * 11) = 378 by rfl,
-      show min 46 ((580 - max 253 1) / 7) = 46 by rfl, show min 15 (46 / 3) = 15 by rfl,
-      show max 253 (max 1 ((11 - 15 + 1) / 2)) = 253 by rfl]
-  rw [treeR3_76_c94_ok, treeR3_76_n97_ok]; rfl
-
-private def treeR3_76_c99 : RungNoAncTree :=
-  (.splitB 441 (.leaf 2 2 5 310) (.leaf 2 2 6 314))
-
-private theorem treeR3_76_c99_ok :
-    checkRungR3Tree76 379 503 11 46 1 15 treeR3_76_c99 = true := by
-  decide +kernel
-
-private def treeR3_76_n100 : RungNoAncTree :=
-  .splitB 378 treeR3_76_n98 treeR3_76_c99
-
-private theorem treeR3_76_n100_ok :
-    checkRungR3Tree76 253 503 11 82 1 27 treeR3_76_n100 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n100; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 503 (580 - 7 * 11) = 503 by rfl,
-      show min 82 ((580 - max 253 1) / 7) = 46 by rfl, show min 27 (46 / 3) = 15 by rfl,
-      show max 253 (max 1 ((11 - 15 + 1) / 2)) = 253 by rfl]
-  rw [treeR3_76_n98_ok, treeR3_76_c99_ok]; rfl
-
-private def treeR3_76_n101 : RungNoAncTree :=
-  .splitB 252 treeR3_76_n93 treeR3_76_n100
-
-private theorem treeR3_76_n101_ok :
-    checkRungR3Tree76 1 559 11 82 1 27 treeR3_76_n101 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n101; dsimp only
-  rw [show max 11 (3 * 1) = 11 by rfl, show min 559 (580 - 7 * 11) = 503 by rfl,
-      show min 82 ((580 - max 1 1) / 7) = 82 by rfl, show min 27 (82 / 3) = 27 by rfl,
-      show max 1 (max 1 ((11 - 27 + 1) / 2)) = 1 by rfl]
-  rw [treeR3_76_n93_ok, treeR3_76_n100_ok]; rfl
-
-private def treeR3_76_n102 : RungNoAncTree :=
-  .splitJ 10 treeR3_76_n18 treeR3_76_n101
-
-private theorem treeR3_76_n102_ok :
-    checkRungR3Tree76 1 580 3 82 1 27 treeR3_76_n102 = true := by
-  unfold checkRungR3Tree76 treeR3_76_n102; dsimp only
+      show min 82 ((580 - max 281 1) / 7) = 42 by rfl, show min 27 (42 / 3) = 14 by rfl,
+      show max 281 (max 1 ((3 - 14 + 1) / 2)) = 281 by rfl]
+  rw [treeR3_zeroAnc_76_c101_ok, treeR3_zeroAnc_76_c102_ok]; rfl
+
+private def treeR3_zeroAnc_76_n104 : RungNoAncTree :=
+  .splitB 280 treeR3_zeroAnc_76_n100 treeR3_zeroAnc_76_n103
+
+private theorem treeR3_zeroAnc_76_n104_ok :
+    checkRungR3Tree76 1 580 3 82 1 27 treeR3_zeroAnc_76_n104 = true := by
+  unfold checkRungR3Tree76 treeR3_zeroAnc_76_n104; dsimp only
   rw [show max 3 (3 * 1) = 3 by rfl, show min 580 (580 - 7 * 3) = 559 by rfl,
       show min 82 ((580 - max 1 1) / 7) = 82 by rfl, show min 27 (82 / 3) = 27 by rfl,
       show max 1 (max 1 ((3 - 27 + 1) / 2)) = 1 by rfl]
-  rw [treeR3_76_n18_ok, treeR3_76_n101_ok]; rfl
+  rw [treeR3_zeroAnc_76_n100_ok, treeR3_zeroAnc_76_n103_ok]; rfl
 
-def treeR3_zeroAnc_76 : RungNoAncTree := treeR3_76_n102
+def treeR3_zeroAnc_76 : RungNoAncTree := treeR3_zeroAnc_76_n104
 
 theorem treeR3_zeroAnc_76_ok :
     checkRungR3Tree76 1 580 3 82 1 27 treeR3_zeroAnc_76 = true :=
-  treeR3_76_n102_ok
+  treeR3_zeroAnc_76_n104_ok
 
 /-! ### `row3R3_tile_76` (`W ≤ 580`, `1,180 B/W17`) -/
 
-private theorem r3_76_leaf_1 : row3R3Cost 71 12 ≤ 1180000000000 * 15 := by decide +kernel
-private theorem r3_76_leaf_2 : row3R3Cost 71 22 ≤ 1180000000000 * 98 := by decide +kernel
-private theorem r3_76_leaf_3 : row3R3Cost 142 22 ≤ 1180000000000 * 86 := by decide +kernel
-private theorem r3_76_leaf_4 : row3R3Cost 142 32 ≤ 1180000000000 * 173 := by decide +kernel
-private theorem r3_76_leaf_5 : row3R3Cost 142 42 ≤ 1180000000000 * 248 := by decide +kernel
-private theorem r3_76_leaf_6 : row3R3Cost 283 22 ≤ 1180000000000 * 157 := by decide +kernel
-private theorem r3_76_leaf_7 : row3R3Cost 213 32 ≤ 1180000000000 * 304 := by decide +kernel
-private theorem r3_76_leaf_8 : row3R3Cost 213 42 ≤ 1180000000000 * 374 := by decide +kernel
-private theorem r3_76_leaf_9 : row3R3Cost 283 32 ≤ 1180000000000 * 375 := by decide +kernel
-private theorem r3_76_leaf_10 : row3R3Cost 248 42 ≤ 1180000000000 * 445 := by decide +kernel
-private theorem r3_76_leaf_11 : row3R3Cost 283 42 ≤ 1180000000000 * 480 := by decide +kernel
-private theorem r3_76_leaf_12 : row3R3Cost 86 61 ≤ 1180000000000 * 323 := by decide +kernel
-private theorem r3_76_leaf_13 : row3R3Cost 118 52 ≤ 1180000000000 * 388 := by decide +kernel
-private theorem r3_76_leaf_14 : row3R3Cost 150 52 ≤ 1180000000000 * 420 := by decide +kernel
-private theorem r3_76_leaf_15 : row3R3Cost 118 61 ≤ 1180000000000 * 458 := by decide +kernel
-private theorem r3_76_leaf_16 : row3R3Cost 150 57 ≤ 1180000000000 * 490 := by decide +kernel
-private theorem r3_76_leaf_17 : row3R3Cost 134 61 ≤ 1180000000000 * 525 := by decide +kernel
-private theorem r3_76_leaf_18 : row3R3Cost 150 61 ≤ 1180000000000 * 541 := by decide +kernel
-private theorem r3_76_leaf_19 : row3R3Cost 88 70 ≤ 1180000000000 * 465 := by decide +kernel
-private theorem r3_76_leaf_20 : row3R3Cost 83 77 ≤ 1180000000000 * 533 := by decide +kernel
-private theorem r3_76_leaf_21 : row3R3Cost 117 66 ≤ 1180000000000 * 523 := by decide +kernel
-private theorem r3_76_leaf_22 : row3R3Cost 111 70 ≤ 1180000000000 * 558 := by decide +kernel
-private theorem r3_76_leaf_23 : row3R3Cost 132 64 ≤ 1180000000000 * 552 := by decide +kernel
-private theorem r3_76_leaf_24 : row3R3Cost 125 66 ≤ 1180000000000 * 573 := by decide +kernel
-private theorem r3_76_leaf_25 : row3R3Cost 146 63 ≤ 1180000000000 * 567 := by decide +kernel
-private theorem r3_76_leaf_26 : row3R3Cost 183 47 ≤ 1180000000000 * 452 := by decide +kernel
-private theorem r3_76_leaf_27 : row3R3Cost 183 52 ≤ 1180000000000 * 487 := by decide +kernel
-private theorem r3_76_leaf_28 : row3R3Cost 215 47 ≤ 1180000000000 * 485 := by decide +kernel
-private theorem r3_76_leaf_29 : row3R3Cost 199 52 ≤ 1180000000000 * 520 := by decide +kernel
-private theorem r3_76_leaf_30 : row3R3Cost 215 50 ≤ 1180000000000 * 536 := by decide +kernel
-private theorem r3_76_leaf_31 : row3R3Cost 215 52 ≤ 1180000000000 * 557 := by decide +kernel
-private theorem r3_76_leaf_32 : row3R3Cost 165 57 ≤ 1180000000000 * 522 := by decide +kernel
-private theorem r3_76_leaf_33 : row3R3Cost 180 55 ≤ 1180000000000 * 537 := by decide +kernel
-private theorem r3_76_leaf_34 : row3R3Cost 173 57 ≤ 1180000000000 * 558 := by decide +kernel
-private theorem r3_76_leaf_35 : row3R3Cost 180 57 ≤ 1180000000000 * 566 := by decide +kernel
-private theorem r3_76_leaf_36 : row3R3Cost 162 59 ≤ 1180000000000 * 557 := by decide +kernel
-private theorem r3_76_leaf_37 : row3R3Cost 155 61 ≤ 1180000000000 * 571 := by decide +kernel
-private theorem r3_76_leaf_38 : row3R3Cost 160 60 ≤ 1180000000000 * 576 := by decide +kernel
-private theorem r3_76_leaf_39 : row3R3Cost 168 59 ≤ 1180000000000 * 569 := by decide +kernel
-private theorem r3_76_leaf_40 : row3R3Cost 174 58 ≤ 1180000000000 * 575 := by decide +kernel
-private theorem r3_76_leaf_41 : row3R3Cost 188 55 ≤ 1180000000000 * 552 := by decide +kernel
-private theorem r3_76_leaf_42 : row3R3Cost 195 54 ≤ 1180000000000 * 560 := by decide +kernel
-private theorem r3_76_leaf_43 : row3R3Cost 195 55 ≤ 1180000000000 * 574 := by decide +kernel
-private theorem r3_76_leaf_44 : row3R3Cost 184 57 ≤ 1180000000000 * 573 := by decide +kernel
-private theorem r3_76_leaf_45 : row3R3Cost 188 56 ≤ 1180000000000 * 577 := by decide +kernel
-private theorem r3_76_leaf_46 : row3R3Cost 202 54 ≤ 1180000000000 * 567 := by decide +kernel
-private theorem r3_76_leaf_47 : row3R3Cost 209 53 ≤ 1180000000000 * 574 := by decide +kernel
-private theorem r3_76_leaf_48 : row3R3Cost 247 47 ≤ 1180000000000 * 517 := by decide +kernel
-private theorem r3_76_leaf_49 : row3R3Cost 230 50 ≤ 1180000000000 * 552 := by decide +kernel
-private theorem r3_76_leaf_50 : row3R3Cost 223 52 ≤ 1180000000000 * 573 := by decide +kernel
-private theorem r3_76_leaf_51 : row3R3Cost 244 49 ≤ 1180000000000 * 567 := by decide +kernel
-private theorem r3_76_leaf_52 : row3R3Cost 263 47 ≤ 1180000000000 * 549 := by decide +kernel
-private theorem r3_76_leaf_53 : row3R3Cost 279 45 ≤ 1180000000000 * 565 := by decide +kernel
-private theorem r3_76_leaf_54 : row3R3Cost 425 22 ≤ 1180000000000 * 298 := by decide +kernel
-private theorem r3_76_leaf_55 : row3R3Cost 351 32 ≤ 1180000000000 * 445 := by decide +kernel
-private theorem r3_76_leaf_56 : row3R3Cost 316 37 ≤ 1180000000000 * 515 := by decide +kernel
-private theorem r3_76_leaf_57 : row3R3Cost 314 42 ≤ 1180000000000 * 550 := by decide +kernel
-private theorem r3_76_leaf_58 : row3R3Cost 349 37 ≤ 1180000000000 * 548 := by decide +kernel
-private theorem r3_76_leaf_59 : row3R3Cost 419 32 ≤ 1180000000000 * 513 := by decide +kernel
-private theorem r3_76_leaf_60 : row3R3Cost 566 22 ≤ 1180000000000 * 440 := by decide +kernel
+private theorem r3_76_leaf_1 : row3R3Cost 71 12 ≤ 1300000000000 * 15 := by decide +kernel
+private theorem r3_76_leaf_2 : row3R3Cost 71 22 ≤ 1300000000000 * 98 := by decide +kernel
+private theorem r3_76_leaf_3 : row3R3Cost 142 22 ≤ 1300000000000 * 86 := by decide +kernel
+private theorem r3_76_leaf_4 : row3R3Cost 142 32 ≤ 1300000000000 * 173 := by decide +kernel
+private theorem r3_76_leaf_5 : row3R3Cost 142 42 ≤ 1300000000000 * 248 := by decide +kernel
+private theorem r3_76_leaf_6 : row3R3Cost 283 22 ≤ 1300000000000 * 157 := by decide +kernel
+private theorem r3_76_leaf_7 : row3R3Cost 213 32 ≤ 1300000000000 * 304 := by decide +kernel
+private theorem r3_76_leaf_8 : row3R3Cost 213 42 ≤ 1300000000000 * 374 := by decide +kernel
+private theorem r3_76_leaf_9 : row3R3Cost 283 32 ≤ 1300000000000 * 375 := by decide +kernel
+private theorem r3_76_leaf_10 : row3R3Cost 248 42 ≤ 1300000000000 * 445 := by decide +kernel
+private theorem r3_76_leaf_11 : row3R3Cost 283 42 ≤ 1300000000000 * 480 := by decide +kernel
+private theorem r3_76_leaf_12 : row3R3Cost 86 61 ≤ 1300000000000 * 323 := by decide +kernel
+private theorem r3_76_leaf_13 : row3R3Cost 118 52 ≤ 1300000000000 * 388 := by decide +kernel
+private theorem r3_76_leaf_14 : row3R3Cost 150 52 ≤ 1300000000000 * 420 := by decide +kernel
+private theorem r3_76_leaf_15 : row3R3Cost 118 61 ≤ 1300000000000 * 458 := by decide +kernel
+private theorem r3_76_leaf_16 : row3R3Cost 150 57 ≤ 1300000000000 * 490 := by decide +kernel
+private theorem r3_76_leaf_17 : row3R3Cost 134 61 ≤ 1300000000000 * 525 := by decide +kernel
+private theorem r3_76_leaf_18a : row3R3Cost 142 61 ≤ 1300000000000 * 541 := by decide +kernel
+private theorem r3_76_leaf_18b : row3R3Cost 150 61 ≤ 1300000000000 * 549 := by decide +kernel
+private theorem r3_76_leaf_19 : row3R3Cost 88 70 ≤ 1300000000000 * 465 := by decide +kernel
+private theorem r3_76_leaf_20 : row3R3Cost 83 77 ≤ 1300000000000 * 533 := by decide +kernel
+private theorem r3_76_leaf_21 : row3R3Cost 117 66 ≤ 1300000000000 * 523 := by decide +kernel
+private theorem r3_76_leaf_22 : row3R3Cost 111 70 ≤ 1300000000000 * 558 := by decide +kernel
+private theorem r3_76_leaf_23 : row3R3Cost 132 64 ≤ 1300000000000 * 552 := by decide +kernel
+private theorem r3_76_leaf_24 : row3R3Cost 125 66 ≤ 1300000000000 * 573 := by decide +kernel
+private theorem r3_76_leaf_25 : row3R3Cost 146 63 ≤ 1300000000000 * 567 := by decide +kernel
+private theorem r3_76_leaf_26 : row3R3Cost 183 47 ≤ 1300000000000 * 452 := by decide +kernel
+private theorem r3_76_leaf_27 : row3R3Cost 183 52 ≤ 1300000000000 * 487 := by decide +kernel
+private theorem r3_76_leaf_28 : row3R3Cost 215 47 ≤ 1300000000000 * 485 := by decide +kernel
+private theorem r3_76_leaf_29 : row3R3Cost 199 52 ≤ 1300000000000 * 520 := by decide +kernel
+private theorem r3_76_leaf_30 : row3R3Cost 215 50 ≤ 1300000000000 * 536 := by decide +kernel
+private theorem r3_76_leaf_31 : row3R3Cost 215 52 ≤ 1300000000000 * 557 := by decide +kernel
+private theorem r3_76_leaf_32 : row3R3Cost 165 57 ≤ 1300000000000 * 522 := by decide +kernel
+private theorem r3_76_leaf_33 : row3R3Cost 180 55 ≤ 1300000000000 * 537 := by decide +kernel
+private theorem r3_76_leaf_34 : row3R3Cost 173 57 ≤ 1300000000000 * 558 := by decide +kernel
+private theorem r3_76_leaf_35 : row3R3Cost 180 57 ≤ 1300000000000 * 566 := by decide +kernel
+private theorem r3_76_leaf_36 : row3R3Cost 162 59 ≤ 1300000000000 * 557 := by decide +kernel
+private theorem r3_76_leaf_37 : row3R3Cost 155 61 ≤ 1300000000000 * 571 := by decide +kernel
+private theorem r3_76_leaf_38 : row3R3Cost 160 60 ≤ 1300000000000 * 576 := by decide +kernel
+private theorem r3_76_leaf_39 : row3R3Cost 168 59 ≤ 1300000000000 * 569 := by decide +kernel
+private theorem r3_76_leaf_40 : row3R3Cost 174 58 ≤ 1300000000000 * 575 := by decide +kernel
+private theorem r3_76_leaf_41 : row3R3Cost 188 55 ≤ 1300000000000 * 552 := by decide +kernel
+private theorem r3_76_leaf_42 : row3R3Cost 195 54 ≤ 1300000000000 * 560 := by decide +kernel
+private theorem r3_76_leaf_43 : row3R3Cost 195 55 ≤ 1300000000000 * 574 := by decide +kernel
+private theorem r3_76_leaf_44 : row3R3Cost 184 57 ≤ 1300000000000 * 573 := by decide +kernel
+private theorem r3_76_leaf_45 : row3R3Cost 188 56 ≤ 1300000000000 * 577 := by decide +kernel
+private theorem r3_76_leaf_46 : row3R3Cost 202 54 ≤ 1300000000000 * 567 := by decide +kernel
+private theorem r3_76_leaf_47 : row3R3Cost 209 53 ≤ 1300000000000 * 574 := by decide +kernel
+private theorem r3_76_leaf_48 : row3R3Cost 247 47 ≤ 1300000000000 * 517 := by decide +kernel
+private theorem r3_76_leaf_49 : row3R3Cost 230 50 ≤ 1300000000000 * 552 := by decide +kernel
+private theorem r3_76_leaf_50 : row3R3Cost 223 52 ≤ 1300000000000 * 573 := by decide +kernel
+private theorem r3_76_leaf_51 : row3R3Cost 244 49 ≤ 1300000000000 * 567 := by decide +kernel
+private theorem r3_76_leaf_52 : row3R3Cost 263 47 ≤ 1300000000000 * 549 := by decide +kernel
+private theorem r3_76_leaf_53 : row3R3Cost 279 45 ≤ 1300000000000 * 565 := by decide +kernel
+private theorem r3_76_leaf_54 : row3R3Cost 425 22 ≤ 1300000000000 * 298 := by decide +kernel
+private theorem r3_76_leaf_55 : row3R3Cost 351 32 ≤ 1300000000000 * 445 := by decide +kernel
+private theorem r3_76_leaf_56 : row3R3Cost 316 37 ≤ 1300000000000 * 515 := by decide +kernel
+private theorem r3_76_leaf_57 : row3R3Cost 314 42 ≤ 1300000000000 * 550 := by decide +kernel
+private theorem r3_76_leaf_58 : row3R3Cost 349 37 ≤ 1300000000000 * 548 := by decide +kernel
+private theorem r3_76_leaf_59 : row3R3Cost 419 32 ≤ 1300000000000 * 513 := by decide +kernel
+private theorem r3_76_leaf_60 : row3R3Cost 566 22 ≤ 1300000000000 * 440 := by decide +kernel
 
 theorem row3R3_tile_76 {b j : ℕ}
     (hj2 : 2 ≤ j) (hj2b : j ≤ 2 * b) (hw : b + 7 * j ≤ 580) :
     ∃ b1 j1 : ℕ, b ≤ b1 ∧ j ≤ j1 ∧ b1 ≤ 580 ∧ j1 ≤ 82 ∧
-      row3R3Cost b1 j1 ≤ 1180000000000 * (b + 7 * j) := by
+      row3R3Cost b1 j1 ≤ 1300000000000 * (b + 7 * j) := by
   by_cases h_b283 : b ≤ 283
   ·
     by_cases h_j42 : j ≤ 42
@@ -1215,7 +1234,9 @@ theorem row3R3_tile_76 {b j : ℕ}
                   ·
                     exact ⟨134, 61, by omega, by omega, by omega, by omega, r3_76_leaf_17.trans (Nat.mul_le_mul_left _ (by omega))⟩
                   ·
-                    exact ⟨150, 61, by omega, by omega, by omega, by omega, r3_76_leaf_18.trans (Nat.mul_le_mul_left _ (by omega))⟩
+                    by_cases hx : b ≤ 142
+                    · exact ⟨142, 61, by omega, by omega, by omega, by omega, r3_76_leaf_18a.trans (Nat.mul_le_mul_left _ (by omega))⟩
+                    · exact ⟨150, 61, by omega, by omega, by omega, by omega, r3_76_leaf_18b.trans (Nat.mul_le_mul_left _ (by omega))⟩
         ·
           by_cases h_b88 : b ≤ 88
           ·
@@ -1378,12 +1399,5 @@ theorem row3R3_tile_76 {b j : ℕ}
           exact ⟨419, 32, by omega, by omega, by omega, by omega, r3_76_leaf_59.trans (Nat.mul_le_mul_left _ (by omega))⟩
     ·
       exact ⟨566, 22, by omega, by omega, by omega, by omega, r3_76_leaf_60.trans (Nat.mul_le_mul_left _ (by omega))⟩
-
-/-! ### `b ≥ 500` Single-Factor `z_sep(G | Q_230)` Certificate (`≤ 4.700 T`) -/
-
-theorem b500_we_24K1_76_ok :
-    checkFactorFailBox4Weff 32160 13920 4320 500 3 1 1911342284634230
-      (layerNeed24000_6976 - 1 * 1911342284634230) 1 340 = true := by
-  decide +kernel
 
 end Koala6978.Jet4.Subcase2bBudgetsR3_76

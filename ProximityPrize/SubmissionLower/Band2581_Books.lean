@@ -22,10 +22,10 @@ theorem count_b2950 {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (P : Prefix6969Early.Packet F Crt b2950.fee b2950.ordinateCredit
       b2950.seedCredit 260 b2950.seedMass)
-    (lo : 2601 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2753)
+    (lo : 2669 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2823)
     (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z)) :
-    Γ.card ≤ 274798000000000000 :=
+    Γ.card ≤ 274793500000000000 :=
   Koala6978.Band2429.OrdinaryComplete.count (by decide) (by decide)
     Koala6978.Band2581.BooksRoutes.B2950.catalogue small_b2950 (by decide) F Crt P lo hi noPole res
 

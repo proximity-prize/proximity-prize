@@ -14,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false
 # Centered Fixed-Square (`![U / 2, U / 2]`) Vertical-Slice Bezout & Vertex-Cut Ledger
 
 Provides the complete, self-contained algebraic foundation for centered fixed-square
-seed bounding on `A = 179,643`, `H = 33,929`, `M.overhead <= 2753`:
+seed bounding on `A = 179,652`, `H = 33,911`, `M.overhead <= 2823`:
 
 1. **Fixed-Square Geometry (`SquareGeometry`)**:
    Exact pole-to-volume identity, 2D AM-GM seed-slot survival, and axis/total-degree caps
@@ -25,7 +25,7 @@ seed bounding on `A = 179,643`, `H = 33,929`, `M.overhead <= 2753`:
    bound for `ProjectedProduct parents H`, plus the `1/2` fixed-square `Slice .jets` colength
    bound.
 3. **Single-Axis Marked Tariff (`OwnedCountS2`)**:
-   Specializes `Research6969.NearMarked.count64` at `A = 179,643` with `NativeMarkedTariff.width`
+   Specializes `Research6969.NearMarked.count64` at `A = 179,652` with `NativeMarkedTariff.width`
    axis-degree bounds (`x + p * y`), proving `owned_count_s2_6978`, `marked_fee_s2`, and
    `marked_debit_s2_bound`.
 4. **Sound Ordinary Ledger & Vertex-Cut Surface Bound (`OrdinaryLedgerS2`)**:
@@ -978,7 +978,7 @@ theorem projected_axisDegree_le (ax : Fin 2) {parents : Finset Surface} {H : Equ
 end
 end AxisSliceBezout
 
-/-! ## Section 3: Single-Axis `NearMarked.count64` Price and `markedDebitS2` (`A = 179,643`) -/
+/-! ## Section 3: Single-Axis `NearMarked.count64` Price and `markedDebitS2` (`A = 179,652`) -/
 section OwnedCountS2
 open _root_.Research6966 _root_.Research6969
 
@@ -1011,8 +1011,8 @@ def priceS2Axis (e x y : ℕ) : ℕ :=
 
 def priceS2 (e v vy : ℕ) : ℕ := priceS2Axis e v vy
 
-theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33929 u del} {Γ S : Finset K}
-    (F : P1.FamilyAt 179643 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2753) (f : Equation)
+theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33989 u del} {Γ S : Finset K}
+    (F : P1.FamilyAt 179613 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2823) (f : Equation)
     (prim : f.IsPrimitive) (sep : (f.map (algebraMap Seeds SeedField)).Separable)
     (grade : f.natDegree < 64) {v x y : ℕ}
     (cap : K1_14_4.seedDegree f ≤ v)
@@ -1038,8 +1038,8 @@ theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33929 u del} {Γ S : Fi
     rw [priceS2Axis, ite_eq_right_iff.mpr (fun h => (hz h).elim), coeffP_pos_eq hz]
     exact hc.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ (min_le_right _ _)) _)
 
-theorem owned_count_s2_6978 {u del} {M : P1.ModelAt 33929 u del} {Γ S : Finset K}
-    (F : P1.FamilyAt 179643 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2753) (f : Equation)
+theorem owned_count_s2_6978 {u del} {M : P1.ModelAt 33989 u del} {Γ S : Finset K}
+    (F : P1.FamilyAt 179613 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2823) (f : Equation)
     (prim : f.IsPrimitive) (sep : (f.map (algebraMap Seeds SeedField)).Separable)
     (grade : f.natDegree < 64) {v vy : ℕ}
     (cap : K1_14_4.seedDegree f ≤ v) (capY : KoalaRect.axisDegree f 1 ≤ vy)

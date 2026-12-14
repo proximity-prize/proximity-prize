@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.Jet4_Case2C
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bGeom
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bRow4
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -1274,7 +1273,7 @@ theorem continued_bound_tw {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
   let h1 := chart (taylorLength + 1) p
   let h4 := chart (taylorLength + 4) p
   have hdegΓ : ∀ γ ∈ Γ, (s γ).natDegree < taylorLength := fun γ hγ =>
-    (hm.degree γ hγ).trans_lt (by decide : 133458 < taylorLength)
+    (hm.degree γ hγ).trans_lt (by decide : 133433 < taylorLength)
   have hinjPt : Set.InjOn (markPoint s) (Γ : Set K) :=
     P0_9_6_3.markPoint_inj hm.distinct hdegΓ
   have hmemDeg : (toGeneric (membershipTest f)).totalDegree ≤ h1.b := by
@@ -1717,10 +1716,10 @@ theorem case2C_tw_totalPrice78
     (ht1 : 1 ≤ (K1_13.shape R).t) (ht3 : (K1_13.shape R).t ≤ 3)
     (htw : K1_13.TrueWeightLE R 544035498)
     (hon : ∀ γ ∈ Γ, K1_13.OnFactor R (K1_13.extend (s γ)))
-    (E : Low6969Fat.FatEquations)
+    (E : Narrow6980.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873) :
-    ∃ kf : Fin 4, Γ.card ≤ totalPrice78 kf (K1_13.shape R).b (K1_13.shape R).j (K1_13.shape R).t := by
+      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 13370) :
+    ∃ kf : Fin 9, Γ.card ≤ totalPrice78 kf (K1_13.shape R).b (K1_13.shape R).j (K1_13.shape R).t := by
   classical
   have ht : 0 < (K1_13.shape R).t := by omega
   obtain ⟨k, D, P, Q, hDne, hDcap, hPpb, hQpb, hPres, hQres, hPQ, hsplit⟩ := buy_divisors_78 E
