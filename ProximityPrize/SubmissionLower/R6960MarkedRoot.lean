@@ -112,7 +112,7 @@ theorem stratum {F B : Polynomial (Polynomial K)} (divisor : F∣B)
     (fun j=>by rw [coeff_derivative,mul_comm,show ((j:(Polynomial K))+1)=C ((j:K)+1) by simp]
                exact (natDegree_C_mul_le ..).trans (bv _))
   exact total.trans (Nat.mul_le_mul_left 2 (cor.trans fee))
-#print axioms stratum
+
 omit [DecidableEq K] in
 private theorem nonzero_resultant {F B : Polynomial (Polynomial K)} (dvd : F∣B)
     (sep : (B.map (algebraMap (Polynomial K) (FractionRing (Polynomial K)))).Separable) :
@@ -170,7 +170,7 @@ theorem weighted {ι : Type*} [Fintype ι] (F : ι→Polynomial (Polynomial K)) 
              Nat.add_le_add (Nat.mul_le_mul (Nat.mul_le_mul_left _ (by omega)) zcap)
                (Nat.mul_le_mul (Nat.mul_le_mul_left _ ucap) xcap)
        _ = 16*s*t := by ring
-#print axioms weighted
+
 omit [DecidableEq K] in
 theorem tame_separable (p : ℕ) [CharP (FractionRing (Polynomial K)) p]
     {B : Polynomial (Polynomial K)} (sf : Squarefree B) (small : B.natDegree<p) :
@@ -185,7 +185,7 @@ theorem tame_separable (p : ℕ) [CharP (FractionRing (Polynomial K)) p]
     (by simpa only [degree] using pos) (by simpa only [degree] using bound)
   intro h
   exact ne (by rw [derivative_map,h,Polynomial.map_zero])
-#print axioms tame_separable
+
 end Lower6960.BranchCollisions
 
 end
@@ -240,40 +240,40 @@ theorem sheet {F : (Polynomial K)} (degree : 2≤F.natDegree) (y : K) (root : F.
     · have hle := natDegree_le_of_dvd dv h
       have upper := natDegree_sub_le H 1
       rw [natDegree_one,_root_.max_zero] at upper; omega
-theorem good_marks (F : Polynomial (Polynomial K)) (p : ℕ) [CharP (FractionRing (Polynomial K)) p]
-    (ir : Irreducible F) (large : 2≤F.natDegree) (tame : F.natDegree<p)
-    (v : ℕ) (seed : ∀j,(F.coeff j).natDegree≤v)
-    (T : Finset K) (word : K→K) (root : ∀z∈T,(F.map (evalRingHom z)).eval (word z)=0) :
-    ∃ bad ⊆ T, bad.card≤(2*F.natDegree-1)*v ∧
-      ∀ z∈T, z∉bad → let f:=F.map (evalRingHom z)
-        f.natDegree=F.natDegree ∧ f.Separable ∧
-        ∃ H Q : (Polynomial K), f=(Polynomial.X-C (word z))*Q ∧ H.eval (word z)=1 ∧ Q∣H ∧
-          let e:=AdjoinRoot.mk f H
-          e^2=e ∧ e≠0 ∧ e≠1 := by
-  classical
-  let R:=F.resultant F.derivative F.natDegree (F.natDegree-1)
-  have rn : R≠0 := resultant_derivative_ne_zero_of_separable_map_fractionField F
-    (BranchCollisions.tame_separable p ir.squarefree tame)
-  have deg := natDegree_resultant_le_of_coeff_natDegree_le F F.derivative F.natDegree
-    (F.natDegree-1) v v seed (fun j=>by
-      rw [coeff_derivative,mul_comm,show ((j:(Polynomial K))+1)=C ((j:K)+1) by simp]
-      exact (natDegree_C_mul_le _ _).trans (seed _))
-  let bad:=T.filter fun z=>R.eval z=0
-  have incl : bad⊆R.roots.toFinset := fun z hz => Multiset.mem_toFinset.mpr
-    ((mem_roots rn).mpr (mem_filter.mp hz).2)
-  refine ⟨bad,filter_subset _ _,?_,?_⟩
-  · refine ((card_le_card incl).trans ((Multiset.toFinset_card_le _).trans (card_roots' _))).trans ?_
-    exact deg.trans_eq (by rw [←Nat.add_mul]; congr 1; omega)
-  · intro z hz keep
-    have unit : (evalRingHom z) R≠0 := fun h=>keep (mem_filter.mpr ⟨hz,h⟩)
-    have full := natDegree_map_eq_of_resultant_derivative_padded_ne_zero (evalRingHom z) F
-      le_rfl unit
-    have sep := separable_map_of_resultant_derivative_padded_ne_zero (evalRingHom z) F
-      le_rfl (by omega) unit
-    exact ⟨full,sep,sheet (full ▸ large) (word z) (root z hz)
-      (eval_derivative_map_ne_zero_of_resultant_derivative_padded_ne_zero (evalRingHom z) F
-        le_rfl (by omega) unit (word z) (root z hz))⟩
-#print axioms good_marks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end Lower6960.MarkedRoot
 
 end

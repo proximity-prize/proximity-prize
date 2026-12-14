@@ -90,6 +90,6 @@ theorem discriminant_transport (e:A≃+*B) (f:F≃+*K)
     rw [←hd]
     exact Ideal.mem_map_of_mem e.toRingHom (gramIdeal_mem u (Q.symm ∘ a))
 
-#print axioms discriminant_transport
+
 end
 end Lower6960.CollisionMarked

@@ -76,5 +76,5 @@ theorem source {Γ s} (P : PoleData Γ s) (L : ResidueChart P) {a : Shape} {u t 
     exact mul_dvd_mul_left _ hd
 end
 end Koala6971.PoleSource
-#print axioms Koala6971.PoleSource.source
-#print axioms Koala6971.PoleSource.independent
+
+

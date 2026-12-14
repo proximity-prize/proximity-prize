@@ -149,34 +149,34 @@ theorem affine (p:ι→Option (Fin 2)→K) (rows:I→Pol (Option (Fin 2)) K) (y 
   exact Nat.le_of_mul_le_mul_left scaled (by positivity)
 
 
-/-- Independent seed ceilings give the rectangular three-parameter
-tariff. The common total-degree version above supplies the coefficient
-three when the two seeds share their ceiling. -/
-theorem three_axes (p:ι→Fin 3→K) (rows:I→Pol (Fin 3) K) (h:Fin 3→ℕ) (A d:ℕ) (gap:d<A)
-    (height:∀ i j,(rows i).degreeOf j≤h j) (enough:∀ x,A≤(hits (p x) rows).card)
-    (shared:∀ x y,x≠y → ((hits (p x) rows)∩(hits (p y) rows)).card≤d) :
-    Fintype.card ι*(A-d)^3≤6*∏ j,WordSurfacePrice.side (Fintype.card I) A d (h j) := by
-  classical
-  let k:=A-d
-  have pos:0<k:=by dsimp [k];omega
-  obtain ⟨sep,cap,own,other⟩:=separators p rows h height A d 1 enough shared
-  simp only [one_mul] at cap other
-  have onto:=interpolate p k pos _ sep cap own other
-  have rank:=LinearMap.finrank_le_finrank_of_surjective onto
-  rw [Module.finrank_pi_fintype,sum_const,card_univ,smul_eq_mul,rectangle_dimension] at rank
-  have dim:finrank K (Local (Fin 3) K k)=(k+2).choose 3 := by
-    have b:=local_dimension (σ:=Fin 3) (K:=K) (k-1)
-    rw [Nat.sub_add_cancel pos,Fintype.card_fin] at b
-    rwa [show k-1+3=k+2 by omega] at b
-  rw [dim] at rank
-  have scale (j:Fin 3):(Fintype.card I-A)*h j+(k-1)+1=WordSurfacePrice.side (Fintype.card I) A d (h j) := by
-    rw [Nat.add_assoc,Nat.sub_add_cancel pos];rfl
-  simp_rw [scale] at rank
-  have fact:=choose3 k
-  have lower:k^3≤k*(k+1)*(k+2):=by nlinarith
-  have rhs:=Nat.mul_le_mul_right 6 rank
-  change Fintype.card ι*k^3≤_
-  nlinarith only [rhs,congrArg (Fintype.card ι*·) fact,Nat.mul_le_mul_left (Fintype.card ι) lower]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 end Research6966.WordUnconstrainedPrice

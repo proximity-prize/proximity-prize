@@ -1397,11 +1397,11 @@ theorem support_rename_castSucc_subset_5d (P : GeoJets) :
     (oldEmbedding P).support ⊆ P.support.image (Finsupp.mapDomain Fin.castSucc) :=
   support_rename_castSucc_subset_gen_5d P
 
-theorem hasseDeriv_support_sub_5d {n : ℕ} {R : Type*} [CommSemiring R]
-    (α : Fin n →₀ ℕ) (P : MvPolynomial (Fin n) R) {m : Fin n →₀ ℕ} (hm : m ∈ (hasseDeriv α P).support) :
-    m + α ∈ P.support := by
-  rw [MvPolynomial.mem_support_iff, Koala6978.Jet4.AlgGeo.coeff_hasseDeriv] at hm
-  rw [MvPolynomial.mem_support_iff]; intro hc; exact hm (by rw [hc, mul_zero])
+
+
+
+
+
 
 theorem cylinder_injective_5d {Z₁ Z₂ : Ideal GeoJets} (h : cylinder Z₁ = cylinder Z₂) : Z₁ = Z₂ := by
   have hc := congrArg (Ideal.comap oldEmbedding) h

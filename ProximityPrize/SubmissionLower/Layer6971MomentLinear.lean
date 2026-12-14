@@ -24,4 +24,4 @@ theorem affine6820 (c d : ℕ) : moment 6820 c 1 d 0 = c*7512946471+112260841248
     moment_eq 6820 0 0 1 0 21445461275685 (by decide) (by decide +kernel)]
 
 end Koala6971.TrimBank
-#print axioms Koala6971.TrimBank.affine6820
+

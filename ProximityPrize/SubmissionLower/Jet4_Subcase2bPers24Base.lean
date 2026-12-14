@@ -1044,8 +1044,8 @@ theorem jetSubmodule24000_finrank : Module.finrank k (jetSubmodule24000 k) = S4_
   unfold jetSubmodule24000
   rw [heq, MvPolynomial.finrank_restrictSupport_finset, jetColumns24000_card]
 
-theorem jetBoxSubmodule24_finite (B J T : ℕ) : Module.Finite k (jetBoxSubmodule24 k B J T) :=
-  MvPolynomial.restrictSupport_finite (jetExponents24000_finite.subset Set.inter_subset_left)
+
+
 
 theorem jetBoxSubmodule24_le_jetSubmodule24000 (B J T : ℕ) :
     jetBoxSubmodule24 k B J T ≤ jetSubmodule24000 k := by

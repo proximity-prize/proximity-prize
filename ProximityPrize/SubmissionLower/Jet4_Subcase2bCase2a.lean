@@ -1147,19 +1147,19 @@ theorem orderAt_of_mul_not_vanish {n : ℕ} {A B : Row n} {S : Polynomial Geom} 
   have hge := hAB m (MvPolynomial.mem_support_iff.mpr hnz)
   omega
 
-private theorem indexDegree_mul_le {n : ℕ} (P Q : Row n) :
-    indexDegree (P * Q) ≤ indexDegree P + indexDegree Q := by
-  unfold indexDegree
-  refine Finset.sup_le fun m hm => ?_
-  obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul P Q hm)
-  rw [Finsupp.sum_add_index' (fun _ => Nat.mul_zero _) (fun _ _ _ => Nat.mul_add _ _ _)]
-  exact Nat.add_le_add
-    (Finset.le_sup (f := fun s : Fin n →₀ ℕ => s.sum fun i c => i.val * c) ha)
-    (Finset.le_sup (f := fun s : Fin n →₀ ℕ => s.sum fun i c => i.val * c) hb)
 
-/-- PR #714 `Bank4Data` at `h ≤ 2370` (`42.18` layers, `box = ⟨4024, 1679, 500⟩`, arbitrary shift `sh < 11662`). -/
+
+
+
+
+
+
+
+
+
+/-- PR #714 `Bank4Data` at `h ≤ 2370` (`42.18` layers, `box = ⟨4024, 1679, 500⟩`, arbitrary shift `sh < 11671`). -/
 noncomputable def bankPR_77 {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6977 w Γ s) (sh : ℕ) (hsh : sh < 11662) : Bank4Data Γ s := by
+    (hm : Messages6977 w Γ s) (sh : ℕ) (hsh : sh < 11671) : Bank4Data Γ s := by
   classical
   have hex := pr714_basis_layers_77 hm
   let d := Classical.choose hex
@@ -1167,13 +1167,13 @@ noncomputable def bankPR_77 {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K →
   let rg := Classical.choose h1
   let h2 := Classical.choose_spec h1
   let U : ℕ → Submodule GenericField GenJets := fun r =>
-    if r ∈ Finset.Icc 1 11662 then
+    if r ∈ Finset.Icc 1 11671 then
       Submodule.span GenericField (Set.range (fun i : Fin (d r) => toGen (rg r i)))
     else ⊥
   exact {
     box := ExpandedPrimary6970.primaryBox
     box_ch := by decide
-    maxOrder := 11662
+    maxOrder := 11671
     symCount := 427286700047
     layerNeed := pr714LayerNeed77
     cols := jetColumns
@@ -1398,494 +1398,492 @@ def check8K15Kill (sh W_lo : ℕ) : Bool :=
   let res := check8K15Loop W_lo 260 1 0
   res.2 && res.1 < layerNeed8000 - sh * symCount8000
 
-theorem checkPR15Kill_22 : checkPR15Kill 22 968 = true := by decide +kernel
-theorem check8K15Kill_6 : check8K15Kill 6 480 = true := by decide +kernel
 
-private theorem candPR15_spec (L num : ℕ) :
-    let e := candPR15 L num
-    e.1 ≤ 4024 ∧ e.2.1 ≤ 1679 ∧ e.2.2.1 ≤ 500 ∧
-    (0 < e.2.2.2 → e.1 + 5 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1 := by
-  unfold candPR15
-  by_cases hL0 : L = 0
-  · simp only [hL0, ↓reduceIte]
-    exact ⟨by decide, by decide, by decide, fun h => by omega, Nat.zero_le _⟩
-  · simp only [hL0, ↓reduceIte]
-    set B0 := min 4024 ((L - 1) * num / 100)
-    set J0 := min (min 1679 B0) ((L - 1 - B0) / 5)
-    set T0 := min 500 (J0 / 3)
-    by_cases hlt : B0 + 5 * J0 < L
-    · simp only [hlt, ↓reduceIte]
-      have hB : B0 ≤ 4024 := min_le_left _ _
-      have hJ : J0 ≤ 1679 := (min_le_left _ _).trans (min_le_left _ _)
-      have hJB : J0 ≤ B0 := (min_le_left _ _).trans (min_le_right _ _)
-      have hT : T0 ≤ 500 := min_le_left _ _
-      have hlb : exact4dO1_8000 B0 J0 T0 = ambCount8000_lb32 B0 J0 T0 := by
-        unfold ambCount8000_lb32; dsimp only
-        have h1 : min B0 10667 = B0 := min_eq_left (by omega)
-        have h2 : min (min J0 4667) B0 = J0 := by rw [min_eq_left (by omega : J0 ≤ 4667), min_eq_left hJB]
-        have h3 : min T0 1390 = T0 := min_eq_left (by omega)
-        rw [h1, h2, h3]; simp only [show B0 < 9200 by omega, ↓reduceIte]
-      exact ⟨hB, hJ, hT, fun _ => trivial, hlb ▸ ambCount8000_lb32_le B0 J0 T0⟩
-    · simp only [hlt, ↓reduceIte]
-      exact ⟨by decide, by decide, by decide, fun h => by omega, Nat.zero_le _⟩
 
-private theorem bestSubPR15_spec (L : ℕ) :
-    let e := bestSubPR15 L
-    e.1 ≤ 4024 ∧ e.2.1 ≤ 1679 ∧ e.2.2.1 ≤ 500 ∧
-    (0 < e.2.2.2 → e.1 + 5 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1 := by
-  let P : ℕ × ℕ × ℕ × ℕ → Prop := fun e =>
-    e.1 ≤ 4024 ∧ e.2.1 ≤ 1679 ∧ e.2.2.1 ≤ 500 ∧
-    (0 < e.2.2.2 → e.1 + 5 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1
-  have hpick : ∀ {a b : ℕ × ℕ × ℕ × ℕ}, P a → P b → P (pickBestSub a b) := fun ha hb => by
-    unfold pickBestSub; split_ifs <;> assumption
-  exact hpick (hpick (candPR15_spec L 30) (candPR15_spec L 35))
-    (hpick (candPR15_spec L 40) (candPR15_spec L 45))
 
-private theorem cand8K15_spec (L num : ℕ) :
-    let e := cand8K15 L num
-    (0 < e.2.2.2 → e.1 + 5 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1 := by
-  unfold cand8K15
-  by_cases hL0 : L = 0
-  · simp only [hL0, ↓reduceIte]; exact ⟨fun h => by omega, Nat.zero_le _⟩
-  · simp only [hL0, ↓reduceIte]
-    set B0 := min 9199 ((L - 1) * num / 100)
-    set J0 := min (min 4667 B0) ((L - 1 - B0) / 5)
-    set T0 := min 1390 (J0 / 3)
-    by_cases hlt : B0 + 5 * J0 < L
-    · simp only [hlt, ↓reduceIte]
-      have hB : B0 ≤ 9199 := min_le_left _ _
-      have hJ : J0 ≤ 4667 := (min_le_left _ _).trans (min_le_left _ _)
-      have hJB : J0 ≤ B0 := (min_le_left _ _).trans (min_le_right _ _)
-      have hT : T0 ≤ 1390 := min_le_left _ _
-      have hlb : exact4dO1_8000 B0 J0 T0 = ambCount8000_lb32 B0 J0 T0 := by
-        unfold ambCount8000_lb32; dsimp only
-        have h1 : min B0 10667 = B0 := min_eq_left (by omega)
-        have h2 : min (min J0 4667) B0 = J0 := by rw [min_eq_left hJ, min_eq_left hJB]
-        have h3 : min T0 1390 = T0 := min_eq_left hT
-        rw [h1, h2, h3]; simp only [show B0 < 9200 by omega, ↓reduceIte]
-      exact ⟨fun _ => trivial, hlb ▸ ambCount8000_lb32_le B0 J0 T0⟩
-    · simp only [hlt, ↓reduceIte]; exact ⟨fun h => by omega, Nat.zero_le _⟩
 
-private theorem bestSub8K15_spec (L : ℕ) :
-    let e := bestSub8K15 L
-    (0 < e.2.2.2 → e.1 + 5 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1 := by
-  let P : ℕ × ℕ × ℕ × ℕ → Prop := fun e =>
-    (0 < e.2.2.2 → e.1 + 5 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1
-  have hpick : ∀ {a b : ℕ × ℕ × ℕ × ℕ}, P a → P b → P (pickBestSub a b) := fun ha hb => by
-    unfold pickBestSub; split_ifs <;> assumption
-  exact hpick (hpick (cand8K15_spec L 30) (cand8K15_spec L 35))
-    (hpick (cand8K15_spec L 40) (cand8K15_spec L 45))
 
-private theorem ambCount8000_prBox : ambCount8000 4024 1679 500 = 430132548870 := by
-  have h1 : exact4dO1_8000 4024 1679 500 = ambCount8000 4024 1679 500 := by
-    refine exact4dO1Raw_eq_ambCount8000 4024 1679 500 (by decide) (by decide) (by decide) (by decide) ?_
-    intro q hq
-    have hanti := Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq
-    have hc : 1679 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 4024 := by decide
-    exact hc.trans hanti
-  rw [← h1]; decide
 
-private theorem jetBoxSubmodule_mono_c {k : Type*} [Field k] {b1 j1 t1 b2 j2 t2 : ℕ}
-    (hb : b1 ≤ b2) (hj : j1 ≤ j2) (ht : t1 ≤ t2) :
-    jetBoxSubmodule k b1 j1 t1 ≤ jetBoxSubmodule k b2 j2 t2 := fun f hf => by
-  rw [jetBoxSubmodule, MvPolynomial.mem_restrictSupport_iff] at hf ⊢
-  intro m hm
-  obtain ⟨h8, hb1, hj1, ht1⟩ := hf hm
-  exact ⟨h8, hb1.trans hb, hj1.trans hj, ht1.trans ht⟩
 
-/-- **`U_PR` `W = (1, 5, 0)` Min-Weight Extraction (`bankPR_minW15_exists`):**
-    If every `ZP ∈ T` passes `bankPR_77 hm sh hsh` and `checkPR15Kill sh W_kill = true`,
-    then `∃ g : GenJets, g ≠ 0 ∧ (∀ ZP ∈ T, g ∈ ZP.comap genToGeo) ∧ linWeight 1 5 0 (shape4 g) < W_kill`. -/
-theorem bankPR_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6977 w Γ s) {sh W_kill : ℕ} (hsh : sh < 11662)
-    (hchk : checkPR15Kill sh W_kill = true)
-    (T : Finset (Ideal GeoJets))
-    (hTp : ∀ ZP ∈ T, ZP.IsPrime) (hTht : ∀ ZP ∈ T, ZP.height ≤ 2)
-    (hTkept : ∀ ZP ∈ T, IsKeptSurface (bankPR_77 hm sh hsh) ZP) :
-    ∃ g : GenJets, g ≠ 0 ∧ (∀ ZP ∈ T, g ∈ ZP.comap genToGeo) ∧
-      linWeight 1 5 0 (shape4 g) < W_kill := by
-  classical
-  set B := bankPR_77 hm sh hsh
-  by_contra hnone; push Not at hnone
-  let P_map : Ideal GeoJets → Ideal GenJets := fun ZP => ZP.comap genToGeo
-  have hP_prime : ∀ ZP ∈ T, (P_map ZP).IsPrime := fun ZP hZ => (hTp ZP hZ).comap genToGeo
-  have hP_ht : ∀ ZP ∈ T, (P_map ZP).height ≤ 2 := fun ZP hZ => by
-    rw [height_comap_genToGeo_eq (hTp ZP hZ)]; exact hTht ZP hZ
-  have hno_small (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662)
-      (f : GenJets) (hf0 : f ≠ 0) (hfU : f ∈ B.U (r' + sh)) :
-      (if r' == 1 then W_kill else (r' * W_kill + 1) / 2) ≤ linWeight 1 5 0 (shape4 f) := by
-    have hf_sym : f ∈ symPowSubmodule T P_map hP_prime r' := fun ZP hZ => by
-      have : (P_map ZP).IsPrime := hP_prime ZP hZ
-      have hkept := hTkept ZP hZ (r' + sh) (Finset.mem_Icc.mpr ⟨by change sh + 1 ≤ r' + sh; omega, hr_le⟩) f hfU (hP_prime ZP hZ)
-      change MemSymbolicPower (P_map ZP) (r' + sh - sh) f at hkept
-      rwa [show r' + sh - sh = r' by omega] at hkept
-    by_cases hr1 : r' = 1
-    · subst hr1; simp only [beq_self_eq_true, ↓reduceIte]
-      have hmem : ∀ ZP ∈ T, f ∈ P_map ZP := fun ZP hZ => by
-        have : (P_map ZP).IsPrime := hP_prime ZP hZ
-        have h1 := hf_sym ZP hZ; unfold MemSymbolicPower at h1; rw [pow_one] at h1
-        by_contra hnot
-        exact ((IsLocalRing.mem_maximalIdeal _).mp h1)
-          (IsLocalization.map_units _ (⟨f, hnot⟩ : (P_map ZP).primeCompl))
-      exact hnone f hf0 hmem
-    · simp only [hr1, beq_iff_eq, ↓reduceIte]
-      have hr7 := r7_symbolic_power_weight_bound_K1p T P_map hP_prime hP_ht (W_b := 1) (W_j := 5) (W_t := 0)
-        (C_W := W_kill) (r := r')
-        (fun g hg hg0 => hnone g hg0 (fun ZP hZ => Ideal.mem_iInf.mp (Ideal.mem_iInf.mp hg ZP) hZ))
-        hf0 hf_sym
-      omega
-  haveI : Module.Finite GenericField (jetSubmodule8000 GenericField) := jetSubmodule8000_finite
-  have : Module.Finite GenericField (jetBoxSubmodule GenericField 4024 1679 500) :=
-    Module.Finite.of_injective (Submodule.inclusion (jetBoxSubmodule_le_jetSubmodule8000 4024 1679 500))
-      (Submodule.inclusion_injective _)
-  have hU_le_box (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662) :
-      B.U (r' + sh) ≤ jetBoxSubmodule GenericField 4024 1679 500 := fun f hf => by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    rw [jetBoxSubmodule, MvPolynomial.mem_restrictSupport_iff]
-    intro m hm
-    have hcol := B.hsupp (r' + sh) hr_mem f hf hm
-    have hbox : (m.sum fun _ c => c) ≤ 4024 ∧ (m.sum fun i c => i.val * c) ≤ 1679 ∧ m 3 ≤ 500 :=
-      B.hcols_box m hcol
-    have hg : m.weight gradeWeight = m.sum fun _ c => c := jetExp_weight_grade m
-    have ho : m.weight oldWeight = m.sum fun i c => i.val * c := jetExp_weight_old m
-    have h123 : m 1 + m 2 + m 3 ≤ m.weight oldWeight := by
-      rw [ho, Finsupp.sum_fintype _ _ (fun _ => by simp), Fin.sum_univ_four]
-      dsimp only [Fin.val_zero, Fin.val_one, Fin.val_two]; omega
-    have hcap8 : m 1 + m 2 + m 3 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 (m.weight gradeWeight) := by
-      have hq : m.weight gradeWeight ≤ 4024 := by rw [hg]; exact hbox.1
-      have hanti := Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq
-      have hc : 1679 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 4024 := by decide
-      exact h123.trans ((by rw [ho]; exact hbox.2.1 : m.weight oldWeight ≤ 1679).trans (hc.trans hanti))
-    exact ⟨⟨by rw [hg]; exact hbox.1.trans (by decide), by rw [ho]; exact hbox.2.1.trans (by decide),
-      hbox.2.2.trans (by decide), hcap8⟩, hbox.1, hbox.2.1, hbox.2.2⟩
-  have hcap_r (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662) :
-      B.d (r' + sh) ≤ wCapPR15 r' W_kill := by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    set L := if r' == 1 then W_kill else (r' * W_kill + 1) / 2
-    unfold wCapPR15; dsimp only
-    change B.d (r' + sh) ≤ if 12419 < L then 0 else min 427286700047 (430132548870 - (bestSubPR15 L).2.2.2)
-    split_ifs with hLbig
-    · rw [← B.hfin (r' + sh) hr_mem]
-      have hbot : B.U (r' + sh) = ⊥ := by
-        rw [eq_bot_iff]; intro f hf; by_contra hf0
-        have hLf := hno_small r' hr' hr_le f hf0 hf
-        have hfb := mem_box4Submodule_iff.mp (jetBoxSubmodule_le_box4 _ _ _ (hU_le_box r' hr' hr_le hf))
-        unfold linWeight at hLf; omega
-      rw [hbot]; simp
-    · refine le_min (B.hd_le (r' + sh)) ?_
-      let e := bestSubPR15 L
-      have heSpec := bestSubPR15_spec L
-      obtain ⟨heB, heJ, heT, heLt, heCard⟩ := heSpec
-      by_cases he0 : e.2.2.2 = 0
-      · change B.d (r' + sh) ≤ 430132548870 - e.2.2.2
-        rw [he0, Nat.sub_zero]
-        exact (B.hd_le (r' + sh)).trans (show (427286700047 : ℕ) ≤ 430132548870 by decide)
-      · have hdisj : B.U (r' + sh) ⊓ jetBoxSubmodule GenericField e.1 e.2.1 e.2.2.1 = ⊥ := by
-          rw [eq_bot_iff]; intro f ⟨hfU, hfb⟩; by_contra hf0
-          have hLf := hno_small r' hr' hr_le f hf0 hfU
-          have hbox := mem_box4Submodule_iff.mp (jetBoxSubmodule_le_box4 _ _ _ hfb)
-          have hlt := heLt (Nat.pos_of_ne_zero he0)
-          unfold linWeight at hLf; dsimp only [e] at hbox hlt; omega
-        have hgr := grassmann_inf_finrank (B₀ := jetBoxSubmodule GenericField 4024 1679 500)
-          (W := B.U (r' + sh)) (B₂ := jetBoxSubmodule GenericField e.1 e.2.1 e.2.2.1)
-          (hU_le_box r' hr' hr_le) (jetBoxSubmodule_mono_c heB heJ heT)
-        rw [hdisj, finrank_bot, add_zero, B.hfin (r' + sh) hr_mem,
-          jetBoxSubmodule_finrank, jetBoxSubmodule_finrank, ambCount8000_prBox] at hgr
-        change B.d (r' + sh) ≤ 430132548870 - e.2.2.2
-        dsimp only [e] at hgr heCard ⊢; omega
-  have hloop : ∀ fuel r0 acc, 1 ≤ r0 → (checkPR15Loop W_kill fuel r0 acc).2 = true →
-      acc + ∑ r' ∈ Finset.Icc r0 (11662 - sh), B.d (r' + sh) ≤
-        (checkPR15Loop W_kill fuel r0 acc).1 := by
-    intro fuel; induction fuel with
-    | zero => intro _ _ _ h; simp [checkPR15Loop] at h
-    | succ m ih =>
-      intro r0 acc hr0 hstop
-      unfold checkPR15Loop at hstop ⊢; dsimp only at hstop ⊢
-      split_ifs at hstop ⊢ with hc0
-      · have hw0 : wCapPR15 r0 W_kill = 0 := beq_iff_eq.mp hc0
-        have hbig : 12419 < (if r0 == 1 then W_kill else (r0 * W_kill + 1) / 2) := by
-          set L0 := if r0 == 1 then W_kill else (r0 * W_kill + 1) / 2
-          by_contra hle; unfold wCapPR15 at hw0
-          change (if 12419 < L0 then 0 else min 427286700047 (430132548870 - (bestSubPR15 L0).2.2.2)) = 0 at hw0
-          rw [ite_eq_right hle] at hw0
-          have hspec := (bestSubPR15_spec L0).2.2.2.2
-          have hlt430 : (bestSubPR15 L0).2.2.2 < 430132548870 := by
-            have hle' : (bestSubPR15 L0).2.2.2 ≤ ambCount8000 (bestSubPR15 L0).1 (bestSubPR15 L0).2.1 (bestSubPR15 L0).2.2.1 := hspec
-            by_cases h0 : (bestSubPR15 L0).2.2.2 = 0
-            · omega
-            · have hltL := (bestSubPR15_spec L0).2.2.2.1 (Nat.pos_of_ne_zero h0)
-              have hne : (bestSubPR15 L0).1 < 4024 ∨ (bestSubPR15 L0).2.1 < 1679 := by omega
-              have hmono : ambCount8000 (bestSubPR15 L0).1 (bestSubPR15 L0).2.1 (bestSubPR15 L0).2.2.1 < 430132548870 := by
-                rw [← ambCount8000_prBox]
-                rcases hne with hb | hj
-                · have h2 : exact4dO1_8000 4023 1679 500 < 430132548870 := by decide
-                  have h3 : exact4dO1_8000 4023 1679 500 = ambCount8000 4023 1679 500 :=
-                    exact4dO1Raw_eq_ambCount8000 4023 1679 500 (by decide) (by decide) (by decide) (by decide)
-                      (fun q hq => (by decide : 1679 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 4023).trans
-                        (Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq))
-                  have h4 : ambCount8000 (bestSubPR15 L0).1 (bestSubPR15 L0).2.1 (bestSubPR15 L0).2.2.1 ≤ ambCount8000 4023 1679 500 :=
-                    ambCount8000_mono (by omega) (bestSubPR15_spec L0).2.1 (bestSubPR15_spec L0).2.2.1
-                  omega
-                · have h2 : exact4dO1_8000 4024 1678 500 < 430132548870 := by decide
-                  have h3 : exact4dO1_8000 4024 1678 500 = ambCount8000 4024 1678 500 :=
-                    exact4dO1Raw_eq_ambCount8000 4024 1678 500 (by decide) (by decide) (by decide) (by decide)
-                      (fun q hq => (by decide : 1678 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 4024).trans
-                        (Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq))
-                  have h4 : ambCount8000 (bestSubPR15 L0).1 (bestSubPR15 L0).2.1 (bestSubPR15 L0).2.2.1 ≤ ambCount8000 4024 1678 500 :=
-                    ambCount8000_mono (bestSubPR15_spec L0).1 (by omega) (bestSubPR15_spec L0).2.2.1
-                  omega
-              omega
-          omega
-        have hz : ∑ r' ∈ Finset.Icc r0 (11662 - sh), B.d (r' + sh) = 0 := by
-          refine Finset.sum_eq_zero fun r' hr' => ?_
-          have hr'1 := (Finset.mem_Icc.mp hr').1
-          have hr'2 := (Finset.mem_Icc.mp hr').2
-          have hcap := hcap_r r' (by omega) (by omega)
-          have hL_ge : (if r0 == 1 then W_kill else (r0 * W_kill + 1) / 2) ≤
-              (if r' == 1 then W_kill else (r' * W_kill + 1) / 2) := by
-            by_cases h1 : r0 = 1 <;> by_cases h2 : r' = 1
-            · simp [h1, h2]
-            · simp only [h1, h2, beq_self_eq_true, beq_iff_eq, ↓reduceIte]
-              have hr'2' : 2 ≤ r' := by omega
-              have : 2 * W_kill ≤ r' * W_kill := Nat.mul_le_mul_right W_kill hr'2'; omega
-            · omega
-            · simp only [h1, h2, beq_iff_eq, ↓reduceIte]
-              exact Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right W_kill hr'1) 1)
-          unfold wCapPR15 at hcap; simp only [lt_of_lt_of_le hbig hL_ge, ↓reduceIte] at hcap
-          exact Nat.eq_zero_of_le_zero hcap
-        rw [hz, add_zero]
-      · have hrec := ih (r0 + 1) (acc + wCapPR15 r0 W_kill) (by omega) hstop
-        by_cases hle : r0 ≤ 11662 - sh
-        · have hsp : Finset.Icc r0 (11662 - sh) = insert r0 (Finset.Icc (r0 + 1) (11662 - sh)) := by
-            ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
-          rw [hsp, Finset.sum_insert (by simp)]
-          have hc := hcap_r r0 hr0 (by omega); omega
-        · have he1 : Finset.Icc r0 (11662 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          have he2 : Finset.Icc (r0 + 1) (11662 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          rw [he1, Finset.sum_empty]; rw [he2, Finset.sum_empty, add_zero] at hrec; omega
-  unfold checkPR15Kill at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hsum := hloop 120 1 0 le_rfl hchk.1
-  rw [zero_add] at hsum
-  have hlt : ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) < pr714LayerNeed77 - sh * 427286700047 :=
-    hsum.trans_lt hchk.2
-  have hge : pr714LayerNeed77 - sh * 427286700047 ≤ ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) := by
-    have hsp : Finset.Icc 1 11662 = Finset.Icc 1 sh ∪ Finset.Icc (sh + 1) 11662 := by
-      ext r; simp only [Finset.mem_Icc, Finset.mem_union]; omega
-    have hdisj : Disjoint (Finset.Icc 1 sh) (Finset.Icc (sh + 1) 11662) :=
-      Finset.disjoint_left.mpr fun r h1 h2 => by simp only [Finset.mem_Icc] at h1 h2; omega
-    have htot := B.hsum
-    change pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11662, B.d r at htot
-    rw [hsp, Finset.sum_union hdisj] at htot
-    have hhead : ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ sh * 427286700047 := by
-      calc ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ ∑ _ ∈ Finset.Icc 1 sh, 427286700047 :=
-            Finset.sum_le_sum fun r _ => B.hd_le r
-        _ = sh * 427286700047 := by simp [Nat.card_Icc]
-    have hshift : ∑ r ∈ Finset.Icc (sh + 1) 11662, B.d r =
-        ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) := by
-      refine Finset.sum_nbij (fun r => r - sh)
-        (fun r hr => by simp only [Finset.mem_Icc] at hr ⊢; omega)
-        (fun r₁ hr₁ r₂ hr₂ h => by
-          have h1 := Finset.mem_Icc.mp hr₁; have h2 := Finset.mem_Icc.mp hr₂
-          dsimp only at h; omega)
-        (fun r' hr' => by
-          have hr'1 := Finset.mem_Icc.mp hr'
-          exact ⟨r' + sh, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by dsimp only; omega⟩)
-        (fun r hr => by simp only [Finset.mem_Icc] at hr; congr 1; omega)
-    omega
-  omega
 
-/-- **`U_8000` `W = (1, 5, 0)` Min-Weight Extraction (`bank8000_minW15_exists`):**
-    If every `ZP ∈ T` passes `bank8000_77 hm sh hsh` and `check8K15Kill sh W_kill = true`,
-    then `∃ g : GenJets, g ≠ 0 ∧ (∀ ZP ∈ T, g ∈ ZP.comap genToGeo) ∧ linWeight 1 5 0 (shape4 g) < W_kill`. -/
-theorem bank8000_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6977 w Γ s) {sh W_kill : ℕ} (hsh : sh < maxOrder8000)
-    (hchk : check8K15Kill sh W_kill = true)
-    (T : Finset (Ideal GeoJets))
-    (hTp : ∀ ZP ∈ T, ZP.IsPrime) (hTht : ∀ ZP ∈ T, ZP.height ≤ 2)
-    (hTkept : ∀ ZP ∈ T, IsKeptSurface (bank8000_77 hm sh hsh) ZP) :
-    ∃ g : GenJets, g ≠ 0 ∧ (∀ ZP ∈ T, g ∈ ZP.comap genToGeo) ∧
-      linWeight 1 5 0 (shape4 g) < W_kill := by
-  classical
-  set B := bank8000_77 hm sh hsh
-  by_contra hnone; push Not at hnone
-  let P_map : Ideal GeoJets → Ideal GenJets := fun ZP => ZP.comap genToGeo
-  have hP_prime : ∀ ZP ∈ T, (P_map ZP).IsPrime := fun ZP hZ => (hTp ZP hZ).comap genToGeo
-  have hP_ht : ∀ ZP ∈ T, (P_map ZP).height ≤ 2 := fun ZP hZ => by
-    rw [height_comap_genToGeo_eq (hTp ZP hZ)]; exact hTht ZP hZ
-  have hno_small (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ maxOrder8000)
-      (f : GenJets) (hf0 : f ≠ 0) (hfU : f ∈ B.U (r' + sh)) :
-      (if r' == 1 then W_kill else (r' * W_kill + 1) / 2) ≤ linWeight 1 5 0 (shape4 f) := by
-    have hf_sym : f ∈ symPowSubmodule T P_map hP_prime r' := fun ZP hZ => by
-      have : (P_map ZP).IsPrime := hP_prime ZP hZ
-      have hkept := hTkept ZP hZ (r' + sh) (Finset.mem_Icc.mpr ⟨by change sh + 1 ≤ r' + sh; omega, hr_le⟩) f hfU (hP_prime ZP hZ)
-      change MemSymbolicPower (P_map ZP) (r' + sh - sh) f at hkept
-      rwa [show r' + sh - sh = r' by omega] at hkept
-    by_cases hr1 : r' = 1
-    · subst hr1; simp only [beq_self_eq_true, ↓reduceIte]
-      have hmem : ∀ ZP ∈ T, f ∈ P_map ZP := fun ZP hZ => by
-        have : (P_map ZP).IsPrime := hP_prime ZP hZ
-        have h1 := hf_sym ZP hZ; unfold MemSymbolicPower at h1; rw [pow_one] at h1
-        by_contra hnot
-        exact ((IsLocalRing.mem_maximalIdeal _).mp h1)
-          (IsLocalization.map_units _ (⟨f, hnot⟩ : (P_map ZP).primeCompl))
-      exact hnone f hf0 hmem
-    · simp only [hr1, beq_iff_eq, ↓reduceIte]
-      have hr7 := r7_symbolic_power_weight_bound_K1p T P_map hP_prime hP_ht (W_b := 1) (W_j := 5) (W_t := 0)
-        (C_W := W_kill) (r := r')
-        (fun g hg hg0 => hnone g hg0 (fun ZP hZ => Ideal.mem_iInf.mp (Ideal.mem_iInf.mp hg ZP) hZ))
-        hf0 hf_sym
-      omega
-  have : Module.Finite GenericField (jetSubmodule8000 GenericField) := jetSubmodule8000_finite
-  have hU_le_8k (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ maxOrder8000) :
-      B.U (r' + sh) ≤ jetSubmodule8000 GenericField := fun f hf => by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 maxOrder8000 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    rw [jetSubmodule8000, MvPolynomial.mem_restrictSupport_iff]
-    intro m hm
-    have hcol := B.hsupp (r' + sh) hr_mem f hf hm
-    simpa only [B, bank8000_77, jetColumns8000, Set.Finite.mem_toFinset] using hcol
-  have hcap_r (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ maxOrder8000) :
-      B.d (r' + sh) ≤ wCap8K15 r' W_kill := by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 maxOrder8000 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    set L := if r' == 1 then W_kill else (r' * W_kill + 1) / 2
-    unfold wCap8K15; dsimp only
-    change B.d (r' + sh) ≤ if 34002 < L then 0 else S4_8000 - (bestSub8K15 L).2.2.2
-    split_ifs with hLbig
-    · rw [← B.hfin (r' + sh) hr_mem]
-      have hbot : B.U (r' + sh) = ⊥ := by
-        rw [eq_bot_iff]; intro f hf; by_contra hf0
-        have hLf := hno_small r' hr' hr_le f hf0 hf
-        have hfb : (shape4 f).b ≤ 10667 := by
-          simp only [shape4, MvPolynomial.totalDegree]
-          exact Finset.sup_le fun m hm => (B.hcols_box m (B.hsupp (r' + sh) hr_mem f hf hm)).1
-        have hfj : (shape4 f).j ≤ 4667 := by
-          simp only [shape4, MvPolynomial.weightedTotalDegree]
-          refine Finset.sup_le fun m hm => ?_
-          have h1 : (m.sum fun i c => i.val * c) ≤ 4667 := (B.hcols_box m (B.hsupp (r' + sh) hr_mem f hf hm)).2.1
-          have ho : Finsupp.weight (fun i : Fin 4 => i.val) m = m.sum fun i c => i.val * c := by
-            simp [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_four, mul_comm]
-          rw [ho]; exact h1
-        unfold linWeight at hLf; omega
-      rw [hbot]; simp
-    · let e := bestSub8K15 L
-      have heSpec := bestSub8K15_spec L
-      obtain ⟨heLt, heCard⟩ := heSpec
-      by_cases he0 : e.2.2.2 = 0
-      · change B.d (r' + sh) ≤ S4_8000 - e.2.2.2
-        rw [he0, Nat.sub_zero]; exact B.hd_le (r' + sh)
-      · have hdisj : B.U (r' + sh) ⊓ jetBoxSubmodule GenericField e.1 e.2.1 e.2.2.1 = ⊥ := by
-          rw [eq_bot_iff]; intro f ⟨hfU, hfb⟩; by_contra hf0
-          have hLf := hno_small r' hr' hr_le f hf0 hfU
-          have hbox := mem_box4Submodule_iff.mp (jetBoxSubmodule_le_box4 _ _ _ hfb)
-          have hlt := heLt (Nat.pos_of_ne_zero he0)
-          unfold linWeight at hLf; dsimp only [e] at hbox hlt; omega
-        have hgr := grassmann_inf_finrank (B₀ := jetSubmodule8000 GenericField)
-          (W := B.U (r' + sh)) (B₂ := jetBoxSubmodule GenericField e.1 e.2.1 e.2.2.1)
-          (hU_le_8k r' hr' hr_le) (jetBoxSubmodule_le_jetSubmodule8000 _ _ _)
-        rw [hdisj, finrank_bot, add_zero, B.hfin (r' + sh) hr_mem,
-          jetSubmodule8000_finrank, jetBoxSubmodule_finrank] at hgr
-        change B.d (r' + sh) ≤ S4_8000 - e.2.2.2
-        dsimp only [e] at hgr heCard ⊢; omega
-  have hloop : ∀ fuel r0 acc, 1 ≤ r0 → (check8K15Loop W_kill fuel r0 acc).2 = true →
-      acc + ∑ r' ∈ Finset.Icc r0 (maxOrder8000 - sh), B.d (r' + sh) ≤
-        (check8K15Loop W_kill fuel r0 acc).1 := by
-    intro fuel; induction fuel with
-    | zero => intro _ _ _ h; simp [check8K15Loop] at h
-    | succ m ih =>
-      intro r0 acc hr0 hstop
-      unfold check8K15Loop at hstop ⊢; dsimp only at hstop ⊢
-      split_ifs at hstop ⊢ with hc0
-      · have hw0 : wCap8K15 r0 W_kill = 0 := beq_iff_eq.mp hc0
-        have hbig : 34002 < (if r0 == 1 then W_kill else (r0 * W_kill + 1) / 2) := by
-          set L0 := if r0 == 1 then W_kill else (r0 * W_kill + 1) / 2
-          by_contra hle; unfold wCap8K15 at hw0
-          change (if 34002 < L0 then 0 else S4_8000 - (bestSub8K15 L0).2.2.2) = 0 at hw0
-          rw [ite_eq_right hle] at hw0
-          have hle9199 : (bestSub8K15 L0).2.2.2 ≤ exact4dO1_8000 9199 4667 1390 := by
-            have hcand (L num : ℕ) : (cand8K15 L num).2.2.2 ≤ exact4dO1_8000 9199 4667 1390 := by
-              have h1' := (cand8K15_spec L num).2
-              have hle : (cand8K15 L num).1 ≤ 9199 ∧ (cand8K15 L num).2.1 ≤ 4667 ∧ (cand8K15 L num).2.2.1 ≤ 1390 := by
-                unfold cand8K15; by_cases h1 : L = 0
-                · simp [h1]
-                · simp only [h1, ↓reduceIte]
-                  split_ifs
-                  · exact ⟨min_le_left _ _, (min_le_left _ _).trans (min_le_left _ _), min_le_left _ _⟩
-                  · exact ⟨Nat.zero_le _, Nat.zero_le _, Nat.zero_le _⟩
-              have h2' := ambCount8000_mono hle.1 hle.2.1 hle.2.2
-              have h3 : exact4dO1_8000 9199 4667 1390 = ambCount8000 9199 4667 1390 :=
-                exact4dO1Raw_eq_ambCount8000 9199 4667 1390 (by decide) (by decide) (by decide) (by decide)
-                  (fun q hq => (by decide : 4667 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 9199).trans
-                    (Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq))
-              omega
-            have hpick : ∀ {a b : ℕ × ℕ × ℕ × ℕ} {M : ℕ}, a.2.2.2 ≤ M → b.2.2.2 ≤ M → (pickBestSub a b).2.2.2 ≤ M :=
-              fun ha hb => by unfold pickBestSub; split_ifs <;> assumption
-            exact hpick (hpick (hcand L0 30) (hcand L0 35)) (hpick (hcand L0 40) (hcand L0 45))
-          have hltS : exact4dO1_8000 9199 4667 1390 < S4_8000 := by decide
-          omega
-        have hz : ∑ r' ∈ Finset.Icc r0 (maxOrder8000 - sh), B.d (r' + sh) = 0 := by
-          refine Finset.sum_eq_zero fun r' hr' => ?_
-          have hr'1 := (Finset.mem_Icc.mp hr').1
-          have hr'2 := (Finset.mem_Icc.mp hr').2
-          have hcap := hcap_r r' (by omega) (by omega)
-          have hL_ge : (if r0 == 1 then W_kill else (r0 * W_kill + 1) / 2) ≤
-              (if r' == 1 then W_kill else (r' * W_kill + 1) / 2) := by
-            by_cases h1 : r0 = 1 <;> by_cases h2 : r' = 1
-            · simp [h1, h2]
-            · simp only [h1, h2, beq_self_eq_true, beq_iff_eq, ↓reduceIte]
-              have hr'2' : 2 ≤ r' := by omega
-              have : 2 * W_kill ≤ r' * W_kill := Nat.mul_le_mul_right W_kill hr'2'; omega
-            · omega
-            · simp only [h1, h2, beq_iff_eq, ↓reduceIte]
-              exact Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right W_kill hr'1) 1)
-          unfold wCap8K15 at hcap; simp only [lt_of_lt_of_le hbig hL_ge, ↓reduceIte] at hcap
-          exact Nat.eq_zero_of_le_zero hcap
-        rw [hz, add_zero]
-      · have hrec := ih (r0 + 1) (acc + wCap8K15 r0 W_kill) (by omega) hstop
-        by_cases hle : r0 ≤ maxOrder8000 - sh
-        · have hsp : Finset.Icc r0 (maxOrder8000 - sh) = insert r0 (Finset.Icc (r0 + 1) (maxOrder8000 - sh)) := by
-            ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
-          rw [hsp, Finset.sum_insert (by simp)]
-          have hc := hcap_r r0 hr0 (by omega); omega
-        · have he1 : Finset.Icc r0 (maxOrder8000 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          have he2 : Finset.Icc (r0 + 1) (maxOrder8000 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          rw [he1, Finset.sum_empty]; rw [he2, Finset.sum_empty, add_zero] at hrec; omega
-  unfold check8K15Kill at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hsum := hloop 260 1 0 le_rfl hchk.1
-  rw [zero_add] at hsum
-  have hlt : ∑ r' ∈ Finset.Icc 1 (maxOrder8000 - sh), B.d (r' + sh) < layerNeed8000 - sh * symCount8000 :=
-    hsum.trans_lt hchk.2
-  have hge : layerNeed8000 - sh * symCount8000 ≤ ∑ r' ∈ Finset.Icc 1 (maxOrder8000 - sh), B.d (r' + sh) := by
-    have hsp : Finset.Icc 1 maxOrder8000 = Finset.Icc 1 sh ∪ Finset.Icc (sh + 1) maxOrder8000 := by
-      ext r; simp only [Finset.mem_Icc, Finset.mem_union]; omega
-    have hdisj : Disjoint (Finset.Icc 1 sh) (Finset.Icc (sh + 1) maxOrder8000) :=
-      Finset.disjoint_left.mpr fun r h1 h2 => by simp only [Finset.mem_Icc] at h1 h2; omega
-    have htot := B.hsum
-    change layerNeed8000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder8000, B.d r at htot
-    rw [hsp, Finset.sum_union hdisj] at htot
-    have hhead : ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ sh * symCount8000 := by
-      calc ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ ∑ _ ∈ Finset.Icc 1 sh, symCount8000 :=
-            Finset.sum_le_sum fun r _ => B.hd_le r
-        _ = sh * symCount8000 := by simp [Nat.card_Icc]
-    have hshift : ∑ r ∈ Finset.Icc (sh + 1) maxOrder8000, B.d r =
-        ∑ r' ∈ Finset.Icc 1 (maxOrder8000 - sh), B.d (r' + sh) := by
-      refine Finset.sum_nbij (fun r => r - sh)
-        (fun r hr => by simp only [Finset.mem_Icc] at hr ⊢; omega)
-        (fun r₁ hr₁ r₂ hr₂ h => by
-          have h1 := Finset.mem_Icc.mp hr₁; have h2 := Finset.mem_Icc.mp hr₂
-          dsimp only at h; omega)
-        (fun r' hr' => by
-          have hr'1 := Finset.mem_Icc.mp hr'
-          exact ⟨r' + sh, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by dsimp only; omega⟩)
-        (fun r hr => by simp only [Finset.mem_Icc] at hr; congr 1; omega)
-    omega
-  omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### `W = (1, 7, 0)` `2 * W_S` Shrunken-Box `r7` Min-Weight Extraction (`U_PR` & `U_8000`) -/
 
@@ -1945,508 +1943,505 @@ def check8K17Kill (sh W_lo : ℕ) : Bool :=
   let res := check8K17Loop W_lo 260 1 0
   res.2 && res.1 < layerNeed8000 - sh * symCount8000
 
-theorem checkPR17Kill_22 : checkPR17Kill 22 1224 = true := by decide +kernel
-theorem check8K17Kill_15 : check8K17Kill 15 662 = true := by decide +kernel
-theorem check8K17Kill_6 : check8K17Kill 6 610 = true := by decide +kernel
 
-private theorem candPR17_spec (L num : ℕ) :
-    let e := candPR17 L num
-    e.1 ≤ 4024 ∧ e.2.1 ≤ 1679 ∧ e.2.2.1 ≤ 500 ∧
-    (0 < e.2.2.2 → e.1 + 7 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1 := by
-  unfold candPR17
-  by_cases hL0 : L = 0
-  · simp only [hL0, ↓reduceIte]
-    exact ⟨by decide, by decide, by decide, fun h => by omega, Nat.zero_le _⟩
-  · simp only [hL0, ↓reduceIte]
-    set B0 := min 4024 ((L - 1) * num / 100)
-    set J0 := min (min 1679 B0) ((L - 1 - B0) / 7)
-    set T0 := min 500 (J0 / 3)
-    by_cases hlt : B0 + 7 * J0 < L
-    · simp only [hlt, ↓reduceIte]
-      have hB : B0 ≤ 4024 := min_le_left _ _
-      have hJ : J0 ≤ 1679 := (min_le_left _ _).trans (min_le_left _ _)
-      have hJB : J0 ≤ B0 := (min_le_left _ _).trans (min_le_right _ _)
-      have hT : T0 ≤ 500 := min_le_left _ _
-      have hlb : exact4dO1_8000 B0 J0 T0 = ambCount8000_lb32 B0 J0 T0 := by
-        unfold ambCount8000_lb32; dsimp only
-        have h1 : min B0 10667 = B0 := min_eq_left (by omega)
-        have h2 : min (min J0 4667) B0 = J0 := by rw [min_eq_left (by omega : J0 ≤ 4667), min_eq_left hJB]
-        have h3 : min T0 1390 = T0 := min_eq_left (by omega)
-        rw [h1, h2, h3]; simp only [show B0 < 9200 by omega, ↓reduceIte]
-      exact ⟨hB, hJ, hT, fun _ => trivial, hlb ▸ ambCount8000_lb32_le B0 J0 T0⟩
-    · simp only [hlt, ↓reduceIte]
-      exact ⟨by decide, by decide, by decide, fun h => by omega, Nat.zero_le _⟩
 
-private theorem bestSubPR17_spec (L : ℕ) :
-    let e := bestSubPR17 L
-    e.1 ≤ 4024 ∧ e.2.1 ≤ 1679 ∧ e.2.2.1 ≤ 500 ∧
-    (0 < e.2.2.2 → e.1 + 7 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1 := by
-  let P : ℕ × ℕ × ℕ × ℕ → Prop := fun e =>
-    e.1 ≤ 4024 ∧ e.2.1 ≤ 1679 ∧ e.2.2.1 ≤ 500 ∧
-    (0 < e.2.2.2 → e.1 + 7 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1
-  have hpick : ∀ {a b : ℕ × ℕ × ℕ × ℕ}, P a → P b → P (pickBestSub a b) := fun ha hb => by
-    unfold pickBestSub; split_ifs <;> assumption
-  exact hpick (hpick (candPR17_spec L 25) (candPR17_spec L 30))
-    (hpick (candPR17_spec L 35) (candPR17_spec L 40))
 
-private theorem cand8K17_spec (L num : ℕ) :
-    let e := cand8K17 L num
-    (0 < e.2.2.2 → e.1 + 7 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1 := by
-  unfold cand8K17
-  by_cases hL0 : L = 0
-  · simp only [hL0, ↓reduceIte]; exact ⟨fun h => by omega, Nat.zero_le _⟩
-  · simp only [hL0, ↓reduceIte]
-    set B0 := min 9199 ((L - 1) * num / 100)
-    set J0 := min (min 4667 B0) ((L - 1 - B0) / 7)
-    set T0 := min 1390 (J0 / 3)
-    by_cases hlt : B0 + 7 * J0 < L
-    · simp only [hlt, ↓reduceIte]
-      have hB : B0 ≤ 9199 := min_le_left _ _
-      have hJ : J0 ≤ 4667 := (min_le_left _ _).trans (min_le_left _ _)
-      have hJB : J0 ≤ B0 := (min_le_left _ _).trans (min_le_right _ _)
-      have hT : T0 ≤ 1390 := min_le_left _ _
-      have hlb : exact4dO1_8000 B0 J0 T0 = ambCount8000_lb32 B0 J0 T0 := by
-        unfold ambCount8000_lb32; dsimp only
-        have h1 : min B0 10667 = B0 := min_eq_left (by omega)
-        have h2 : min (min J0 4667) B0 = J0 := by rw [min_eq_left hJ, min_eq_left hJB]
-        have h3 : min T0 1390 = T0 := min_eq_left hT
-        rw [h1, h2, h3]; simp only [show B0 < 9200 by omega, ↓reduceIte]
-      exact ⟨fun _ => trivial, hlb ▸ ambCount8000_lb32_le B0 J0 T0⟩
-    · simp only [hlt, ↓reduceIte]; exact ⟨fun h => by omega, Nat.zero_le _⟩
 
-private theorem bestSub8K17_spec (L : ℕ) :
-    let e := bestSub8K17 L
-    (0 < e.2.2.2 → e.1 + 7 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1 := by
-  let P : ℕ × ℕ × ℕ × ℕ → Prop := fun e =>
-    (0 < e.2.2.2 → e.1 + 7 * e.2.1 < L) ∧
-    e.2.2.2 ≤ ambCount8000 e.1 e.2.1 e.2.2.1
-  have hpick : ∀ {a b : ℕ × ℕ × ℕ × ℕ}, P a → P b → P (pickBestSub a b) := fun ha hb => by
-    unfold pickBestSub; split_ifs <;> assumption
-  exact hpick (hpick (cand8K17_spec L 25) (cand8K17_spec L 30))
-    (hpick (cand8K17_spec L 35) (cand8K17_spec L 40))
 
-private theorem shrunk_symPow_weight_lb {T : Finset (Ideal GeoJets)}
-    (hTp : ∀ ZP ∈ T, ZP.IsPrime) (hTht : ∀ ZP ∈ T, ZP.height ≤ 2)
-    {W_kill r' : ℕ} (hr' : 1 ≤ r')
-    {S_gen : GenJets} (hS0 : S_gen ≠ 0)
-    (hSnot : ∀ ZP ∈ T, S_gen ∉ ZP.comap genToGeo)
-    (hnone : ∀ g : GenJets, g ≠ 0 → (∀ ZP ∈ T, g ∈ ZP.comap genToGeo) →
-      W_kill ≤ linWeight 1 7 0 (shape4 g) + 2 * linWeight 1 7 0 (shape4 S_gen))
-    {f : GenJets} (hf0 : f ≠ 0) (hSdvd : S_gen ^ r' ∣ f)
-    (hf_sym : f ∈ symPowSubmodule T (fun ZP => ZP.comap genToGeo)
-      (fun ZP hZ => (hTp ZP hZ).comap genToGeo) r') :
-    (r' * W_kill + 1) / 2 ≤ linWeight 1 7 0 (shape4 f) := by
-  classical
-  let P_map : Ideal GeoJets → Ideal GenJets := fun ZP => ZP.comap genToGeo
-  have hP_prime : ∀ ZP ∈ T, (P_map ZP).IsPrime := fun ZP hZ => (hTp ZP hZ).comap genToGeo
-  have hP_ht : ∀ ZP ∈ T, (P_map ZP).height ≤ 2 := fun ZP hZ => by
-    rw [height_comap_genToGeo_eq (hTp ZP hZ)]; exact hTht ZP hZ
-  set W_S := linWeight 1 7 0 (shape4 S_gen)
-  obtain ⟨f', hf_eq⟩ := hSdvd
-  have hf'0 : f' ≠ 0 := fun h0 => hf0 (by rw [hf_eq, h0, mul_zero])
-  have hf'_sym : f' ∈ symPowSubmodule T P_map hP_prime r' := fun ZP hZ => by
-    have := hP_prime ZP hZ
-    have h1 := hf_sym ZP hZ
-    rw [hf_eq] at h1
-    have hnot_pow : S_gen ^ r' ∉ P_map ZP := fun hm =>
-      hSnot ZP hZ ((hP_prime ZP hZ).mem_of_pow_mem r' hm)
-    obtain ⟨u, hu⟩ := IsLocalization.map_units (Localization.AtPrime (P_map ZP))
-      (⟨S_gen ^ r', hnot_pow⟩ : (P_map ZP).primeCompl)
-    have hmem' : algebraMap GenJets (Localization.AtPrime (P_map ZP)) (S_gen ^ r') *
-        algebraMap GenJets (Localization.AtPrime (P_map ZP)) f' ∈
-        IsLocalRing.maximalIdeal (Localization.AtPrime (P_map ZP)) ^ r' := by
-      rw [← map_mul]; exact h1
-    have hmul := (IsLocalRing.maximalIdeal (Localization.AtPrime (P_map ZP)) ^ r').mul_mem_left (↑u⁻¹) hmem'
-    rw [← mul_assoc, ← hu, Units.inv_mul, one_mul] at hmul
-    exact hmul
-  have hlin_pow : ∀ k : ℕ, linWeight 1 7 0 (shape4 (S_gen ^ k)) = k * W_S := fun k => by
-    induction k with
-    | zero =>
-      unfold linWeight shape4; dsimp only
-      rw [pow_zero, MvPolynomial.totalDegree_one, MvPolynomial.weightedTotalDegree, MvPolynomial.support_one]
-      simp
-    | succ n ih =>
-      have hm := shape4_mul_eq (pow_ne_zero n hS0) hS0
-      rw [pow_succ]; unfold linWeight at ih ⊢
-      rw [hm.1, hm.2.1]
-      have hWS : W_S = 1 * (shape4 S_gen).b + 7 * (shape4 S_gen).j + 0 * (shape4 S_gen).t := rfl
-      linarith
-  have hlin_f : linWeight 1 7 0 (shape4 f) = r' * W_S + linWeight 1 7 0 (shape4 f') := by
-    have hm := shape4_mul_eq (pow_ne_zero r' hS0) hf'0
-    rw [hf_eq]; unfold linWeight; rw [hm.1, hm.2.1]
-    have h1 := hlin_pow r'
-    unfold linWeight at h1; omega
-  by_cases hW0 : W_kill ≤ 2 * W_S
-  · have : r' * W_kill ≤ 2 * (r' * W_S) := by nlinarith
-    omega
-  · push Not at hW0
-    set W_lo := W_kill - 2 * W_S
-    have hmin' : ∀ g : GenJets, g ≠ 0 → (∀ ZP ∈ T, g ∈ P_map ZP) → W_lo ≤ linWeight 1 7 0 (shape4 g) :=
-      fun g hg0 hgmem => by have := hnone g hg0 hgmem; omega
-    have hr7 : (r' * W_lo + 1) / 2 ≤ linWeight 1 7 0 (shape4 f') := by
-      by_cases hr1 : r' = 1
-      · subst hr1
-        have hmem : ∀ ZP ∈ T, f' ∈ P_map ZP := fun ZP hZ => by
-          haveI : (P_map ZP).IsPrime := hP_prime ZP hZ
-          have h1 := hf'_sym ZP hZ; unfold MemSymbolicPower at h1; rw [pow_one] at h1
-          by_contra hnot
-          exact ((IsLocalRing.mem_maximalIdeal _).mp h1)
-            (IsLocalization.map_units _ (⟨f', hnot⟩ : (P_map ZP).primeCompl))
-        have := hmin' f' hf'0 hmem; omega
-      · have := r7_symbolic_power_weight_bound_K1p T P_map hP_prime hP_ht (W_b := 1) (W_j := 7) (W_t := 0)
-          (C_W := W_lo) (r := r')
-          (fun g hg hg0 => hmin' g hg0 (fun ZP hZ => Ideal.mem_iInf.mp (Ideal.mem_iInf.mp hg ZP) hZ))
-          hf'0 hf'_sym
-        omega
-    have hmul_eq : r' * W_kill = r' * W_lo + 2 * (r' * W_S) := by
-      have : W_kill = W_lo + 2 * W_S := by omega
-      rw [this]; ring
-    omega
 
-/-- **`2 * W_S` Shrunken `U_PR` `W = (1, 7, 0)` Min-Weight Extraction (`shrunk_bankPR_minW17_exists`).** -/
-theorem shrunk_bankPR_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6977 w Γ s) {sh W_kill : ℕ} (hsh : sh < 11662)
-    (hchk : checkPR17Kill sh W_kill = true)
-    (T : Finset (Ideal GeoJets))
-    (hTp : ∀ ZP ∈ T, ZP.IsPrime) (hTht : ∀ ZP ∈ T, ZP.height ≤ 2)
-    (hTkept : ∀ ZP ∈ T, IsKeptSurface (bankPR_77 hm sh hsh) ZP)
-    (S_gen : GenJets) (hS0 : S_gen ≠ 0)
-    (hSdvd : IsKeptFactor (bankPR_77 hm sh hsh) S_gen)
-    (hSnot : ∀ ZP ∈ T, S_gen ∉ ZP.comap genToGeo) :
-    ∃ g : GenJets, g ≠ 0 ∧ (∀ ZP ∈ T, g ∈ ZP.comap genToGeo) ∧
-      linWeight 1 7 0 (shape4 g) + 2 * linWeight 1 7 0 (shape4 S_gen) < W_kill := by
-  classical
-  set B := bankPR_77 hm sh hsh
-  by_contra hnone; push Not at hnone
-  have hno_small (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662)
-      (f : GenJets) (hf0 : f ≠ 0) (hfU : f ∈ B.U (r' + sh)) :
-      (r' * W_kill + 1) / 2 ≤ linWeight 1 7 0 (shape4 f) := by
-    have hr_mem : r' + sh ∈ Finset.Icc (sh + 1) 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    have hf_sym : f ∈ symPowSubmodule T (fun ZP => ZP.comap genToGeo)
-        (fun ZP hZ => (hTp ZP hZ).comap genToGeo) r' := fun ZP hZ => by
-      haveI : (ZP.comap genToGeo).IsPrime := (hTp ZP hZ).comap genToGeo
-      have hkept := hTkept ZP hZ (r' + sh) hr_mem f hfU ((hTp ZP hZ).comap genToGeo)
-      change MemSymbolicPower (ZP.comap genToGeo) (r' + sh - sh) f at hkept
-      rwa [show r' + sh - sh = r' by omega] at hkept
-    have hdvd : S_gen ^ r' ∣ f := by
-      have h1 := hSdvd (r' + sh) hr_mem f hfU
-      change S_gen ^ (r' + sh - sh) ∣ f at h1
-      rwa [show r' + sh - sh = r' by omega] at h1
-    exact shrunk_symPow_weight_lb hTp hTht hr' hS0 hSnot hnone hf0 hdvd hf_sym
-  haveI : Module.Finite GenericField (jetSubmodule8000 GenericField) := jetSubmodule8000_finite
-  have : Module.Finite GenericField (jetBoxSubmodule GenericField 4024 1679 500) :=
-    Module.Finite.of_injective (Submodule.inclusion (jetBoxSubmodule_le_jetSubmodule8000 4024 1679 500))
-      (Submodule.inclusion_injective _)
-  have hU_le_box (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662) :
-      B.U (r' + sh) ≤ jetBoxSubmodule GenericField 4024 1679 500 := fun f hf => by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    rw [jetBoxSubmodule, MvPolynomial.mem_restrictSupport_iff]
-    intro m hm
-    have hcol := B.hsupp (r' + sh) hr_mem f hf hm
-    have hbox : (m.sum fun _ c => c) ≤ 4024 ∧ (m.sum fun i c => i.val * c) ≤ 1679 ∧ m 3 ≤ 500 :=
-      B.hcols_box m hcol
-    have hg : m.weight gradeWeight = m.sum fun _ c => c := jetExp_weight_grade m
-    have ho : m.weight oldWeight = m.sum fun i c => i.val * c := jetExp_weight_old m
-    have h123 : m 1 + m 2 + m 3 ≤ m.weight oldWeight := by
-      rw [ho, Finsupp.sum_fintype _ _ (fun _ => by simp), Fin.sum_univ_four]
-      dsimp only [Fin.val_zero, Fin.val_one, Fin.val_two]; omega
-    have hcap8 : m 1 + m 2 + m 3 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 (m.weight gradeWeight) := by
-      have hq : m.weight gradeWeight ≤ 4024 := by rw [hg]; exact hbox.1
-      have hanti := Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq
-      have hc : 1679 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 4024 := by decide
-      exact h123.trans ((by rw [ho]; exact hbox.2.1 : m.weight oldWeight ≤ 1679).trans (hc.trans hanti))
-    exact ⟨⟨by rw [hg]; exact hbox.1.trans (by decide), by rw [ho]; exact hbox.2.1.trans (by decide),
-      hbox.2.2.trans (by decide), hcap8⟩, hbox.1, hbox.2.1, hbox.2.2⟩
-  have hcap_r (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662) :
-      B.d (r' + sh) ≤ wCapPR17 r' W_kill := by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    set L := (r' * W_kill + 1) / 2
-    unfold wCapPR17; dsimp only
-    change B.d (r' + sh) ≤ if 15777 < L then 0 else min 427286700047 (430132548870 - (bestSubPR17 L).2.2.2)
-    split_ifs with hLbig
-    · rw [← B.hfin (r' + sh) hr_mem]
-      have hbot : B.U (r' + sh) = ⊥ := by
-        rw [eq_bot_iff]; intro f hf; by_contra hf0
-        have hLf := hno_small r' hr' hr_le f hf0 hf
-        have hfb := mem_box4Submodule_iff.mp (jetBoxSubmodule_le_box4 _ _ _ (hU_le_box r' hr' hr_le hf))
-        unfold linWeight at hLf; omega
-      rw [hbot]; simp
-    · refine le_min (B.hd_le (r' + sh)) ?_
-      let e := bestSubPR17 L
-      have heSpec := bestSubPR17_spec L
-      obtain ⟨heB, heJ, heT, heLt, heCard⟩ := heSpec
-      by_cases he0 : e.2.2.2 = 0
-      · change B.d (r' + sh) ≤ 430132548870 - e.2.2.2
-        rw [he0, Nat.sub_zero]
-        exact (B.hd_le (r' + sh)).trans (show (427286700047 : ℕ) ≤ 430132548870 by decide)
-      · have hdisj : B.U (r' + sh) ⊓ jetBoxSubmodule GenericField e.1 e.2.1 e.2.2.1 = ⊥ := by
-          rw [eq_bot_iff]; intro f ⟨hfU, hfb⟩; by_contra hf0
-          have hLf := hno_small r' hr' hr_le f hf0 hfU
-          have hbox := mem_box4Submodule_iff.mp (jetBoxSubmodule_le_box4 _ _ _ hfb)
-          have hlt := heLt (Nat.pos_of_ne_zero he0)
-          unfold linWeight at hLf; dsimp only [e] at hbox hlt; omega
-        have hgr := grassmann_inf_finrank (B₀ := jetBoxSubmodule GenericField 4024 1679 500)
-          (W := B.U (r' + sh)) (B₂ := jetBoxSubmodule GenericField e.1 e.2.1 e.2.2.1)
-          (hU_le_box r' hr' hr_le) (jetBoxSubmodule_mono_c heB heJ heT)
-        rw [hdisj, finrank_bot, add_zero, B.hfin (r' + sh) hr_mem,
-          jetBoxSubmodule_finrank, jetBoxSubmodule_finrank, ambCount8000_prBox] at hgr
-        change B.d (r' + sh) ≤ 430132548870 - e.2.2.2
-        dsimp only [e] at hgr heCard ⊢; omega
-  have hloop : ∀ fuel r0 acc, 1 ≤ r0 → (checkPR17Loop W_kill fuel r0 acc).2 = true →
-      acc + ∑ r' ∈ Finset.Icc r0 (11662 - sh), B.d (r' + sh) ≤
-        (checkPR17Loop W_kill fuel r0 acc).1 := by
-    intro fuel; induction fuel with
-    | zero => intro _ _ _ h; simp [checkPR17Loop] at h
-    | succ m ih =>
-      intro r0 acc hr0 hstop
-      unfold checkPR17Loop at hstop ⊢; dsimp only at hstop ⊢
-      split_ifs at hstop ⊢ with hc0
-      · have hw0 : wCapPR17 r0 W_kill = 0 := beq_iff_eq.mp hc0
-        have hbig : 15777 < (r0 * W_kill + 1) / 2 := by
-          set L0 := (r0 * W_kill + 1) / 2
-          by_contra hle; unfold wCapPR17 at hw0; change (if 15777 < L0 then 0 else min 427286700047 (430132548870 - (bestSubPR17 L0).2.2.2)) = 0 at hw0
-          rw [if_neg hle] at hw0
-          have hspec := (bestSubPR17_spec L0).2.2.2.2
-          by_cases h0 : (bestSubPR17 L0).2.2.2 = 0
-          · omega
-          · have hltL := (bestSubPR17_spec L0).2.2.2.1 (Nat.pos_of_ne_zero h0)
-            have hne : (bestSubPR17 L0).1 < 4024 ∨ (bestSubPR17 L0).2.1 < 1679 := by omega
-            have hlt430 : ambCount8000 (bestSubPR17 L0).1 (bestSubPR17 L0).2.1 (bestSubPR17 L0).2.2.1 < 430132548870 := by
-              rcases hne with hb | hj
-              · have h2 : exact4dO1_8000 4023 1679 500 < 430132548870 := by decide
-                have h3 : exact4dO1_8000 4023 1679 500 = ambCount8000 4023 1679 500 :=
-                  exact4dO1Raw_eq_ambCount8000 4023 1679 500 (by decide) (by decide) (by decide) (by decide)
-                    (fun q hq => (by decide : 1679 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 4023).trans
-                      (Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq))
-                have h4 := ambCount8000_mono (by omega : (bestSubPR17 L0).1 ≤ 4023) (bestSubPR17_spec L0).2.1 (bestSubPR17_spec L0).2.2.1
-                omega
-              · have h2 : exact4dO1_8000 4024 1678 500 < 430132548870 := by decide
-                have h3 : exact4dO1_8000 4024 1678 500 = ambCount8000 4024 1678 500 :=
-                  exact4dO1Raw_eq_ambCount8000 4024 1678 500 (by decide) (by decide) (by decide) (by decide)
-                    (fun q hq => (by decide : 1678 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 4024).trans
-                      (Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq))
-                have h4 := ambCount8000_mono (bestSubPR17_spec L0).1 (by omega : (bestSubPR17 L0).2.1 ≤ 1678) (bestSubPR17_spec L0).2.2.1
-                omega
-            omega
-        have hz : ∑ r' ∈ Finset.Icc r0 (11662 - sh), B.d (r' + sh) = 0 := by
-          refine Finset.sum_eq_zero fun r' hr' => ?_
-          have hr'1 := (Finset.mem_Icc.mp hr').1; have hr'2 := (Finset.mem_Icc.mp hr').2
-          have hcap := hcap_r r' (by omega) (by omega)
-          have hL_ge : (r0 * W_kill + 1) / 2 ≤ (r' * W_kill + 1) / 2 :=
-            Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right W_kill hr'1) 1)
-          unfold wCapPR17 at hcap; simp only [lt_of_lt_of_le hbig hL_ge, ↓reduceIte] at hcap
-          exact Nat.eq_zero_of_le_zero hcap
-        rw [hz, add_zero]
-      · have hrec := ih (r0 + 1) (acc + wCapPR17 r0 W_kill) (by omega) hstop
-        by_cases hle : r0 ≤ 11662 - sh
-        · have hsp : Finset.Icc r0 (11662 - sh) = insert r0 (Finset.Icc (r0 + 1) (11662 - sh)) := by
-            ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
-          rw [hsp, Finset.sum_insert (by simp)]
-          have hc := hcap_r r0 hr0 (by omega); omega
-        · have he1 : Finset.Icc r0 (11662 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          have he2 : Finset.Icc (r0 + 1) (11662 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          rw [he1, Finset.sum_empty]; rw [he2, Finset.sum_empty, add_zero] at hrec; omega
-  unfold checkPR17Kill at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hsum := hloop 120 1 0 le_rfl hchk.1
-  rw [zero_add] at hsum
-  have hlt : ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) < pr714LayerNeed77 - sh * 427286700047 :=
-    hsum.trans_lt hchk.2
-  have hge : pr714LayerNeed77 - sh * 427286700047 ≤ ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) := by
-    have hsp : Finset.Icc 1 11662 = Finset.Icc 1 sh ∪ Finset.Icc (sh + 1) 11662 := by
-      ext r; simp only [Finset.mem_Icc, Finset.mem_union]; omega
-    have hdisj : Disjoint (Finset.Icc 1 sh) (Finset.Icc (sh + 1) 11662) :=
-      Finset.disjoint_left.mpr fun r h1 h2 => by simp only [Finset.mem_Icc] at h1 h2; omega
-    have htot := B.hsum
-    change pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11662, B.d r at htot
-    rw [hsp, Finset.sum_union hdisj] at htot
-    have hhead : ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ sh * 427286700047 := by
-      calc ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ ∑ _ ∈ Finset.Icc 1 sh, 427286700047 :=
-            Finset.sum_le_sum fun r _ => B.hd_le r
-        _ = sh * 427286700047 := by simp [Nat.card_Icc]
-    have hshift : ∑ r ∈ Finset.Icc (sh + 1) 11662, B.d r =
-        ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) := by
-      refine Finset.sum_nbij (fun r => r - sh)
-        (fun r hr => by simp only [Finset.mem_Icc] at hr ⊢; omega)
-        (fun r₁ hr₁ r₂ hr₂ h => by
-          have h1 := Finset.mem_Icc.mp hr₁; have h2 := Finset.mem_Icc.mp hr₂
-          dsimp only at h; omega)
-        (fun r' hr' => by
-          have hr'1 := Finset.mem_Icc.mp hr'
-          exact ⟨r' + sh, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by dsimp only; omega⟩)
-        (fun r hr => by simp only [Finset.mem_Icc] at hr; congr 1; omega)
-    omega
-  omega
 
-/-- **`2 * W_S` Shrunken `U_8000` `W = (1, 7, 0)` Min-Weight Extraction (`shrunk_bank8000_minW17_exists`).** -/
-theorem shrunk_bank8000_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6977 w Γ s) {sh W_kill : ℕ} (hsh : sh < maxOrder8000)
-    (hchk : check8K17Kill sh W_kill = true)
-    (T : Finset (Ideal GeoJets))
-    (hTp : ∀ ZP ∈ T, ZP.IsPrime) (hTht : ∀ ZP ∈ T, ZP.height ≤ 2)
-    (hTkept : ∀ ZP ∈ T, IsKeptSurface (bank8000_77 hm sh hsh) ZP)
-    (S_gen : GenJets) (hS0 : S_gen ≠ 0)
-    (hSdvd : IsKeptFactor (bank8000_77 hm sh hsh) S_gen)
-    (hSnot : ∀ ZP ∈ T, S_gen ∉ ZP.comap genToGeo) :
-    ∃ g : GenJets, g ≠ 0 ∧ (∀ ZP ∈ T, g ∈ ZP.comap genToGeo) ∧
-      linWeight 1 7 0 (shape4 g) + 2 * linWeight 1 7 0 (shape4 S_gen) < W_kill := by
-  classical
-  set B := bank8000_77 hm sh hsh
-  by_contra hnone; push Not at hnone
-  have hno_small (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ maxOrder8000)
-      (f : GenJets) (hf0 : f ≠ 0) (hfU : f ∈ B.U (r' + sh)) :
-      (r' * W_kill + 1) / 2 ≤ linWeight 1 7 0 (shape4 f) := by
-    have hr_mem : r' + sh ∈ Finset.Icc (sh + 1) maxOrder8000 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    have hf_sym : f ∈ symPowSubmodule T (fun ZP => ZP.comap genToGeo)
-        (fun ZP hZ => (hTp ZP hZ).comap genToGeo) r' := fun ZP hZ => by
-      haveI : (ZP.comap genToGeo).IsPrime := (hTp ZP hZ).comap genToGeo
-      have hkept := hTkept ZP hZ (r' + sh) hr_mem f hfU ((hTp ZP hZ).comap genToGeo)
-      change MemSymbolicPower (ZP.comap genToGeo) (r' + sh - sh) f at hkept
-      rwa [show r' + sh - sh = r' by omega] at hkept
-    have hdvd : S_gen ^ r' ∣ f := by
-      have h1 := hSdvd (r' + sh) hr_mem f hfU
-      change S_gen ^ (r' + sh - sh) ∣ f at h1
-      rwa [show r' + sh - sh = r' by omega] at h1
-    exact shrunk_symPow_weight_lb hTp hTht hr' hS0 hSnot hnone hf0 hdvd hf_sym
-  have : Module.Finite GenericField (jetSubmodule8000 GenericField) := jetSubmodule8000_finite
-  have hU_le_8k (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ maxOrder8000) :
-      B.U (r' + sh) ≤ jetSubmodule8000 GenericField := fun f hf => by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 maxOrder8000 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    rw [jetSubmodule8000, MvPolynomial.mem_restrictSupport_iff]
-    intro m hm
-    have hcol := B.hsupp (r' + sh) hr_mem f hf hm
-    simpa only [B, bank8000_77, jetColumns8000, Set.Finite.mem_toFinset] using hcol
-  have hcap_r (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ maxOrder8000) :
-      B.d (r' + sh) ≤ wCap8K17 r' W_kill := by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 maxOrder8000 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
-    set L := (r' * W_kill + 1) / 2
-    unfold wCap8K17; dsimp only
-    change B.d (r' + sh) ≤ if 43336 < L then 0 else S4_8000 - (bestSub8K17 L).2.2.2
-    split_ifs with hLbig
-    · rw [← B.hfin (r' + sh) hr_mem]
-      have hbot : B.U (r' + sh) = ⊥ := by
-        rw [eq_bot_iff]; intro f hf; by_contra hf0
-        have hLf := hno_small r' hr' hr_le f hf0 hf
-        have hfb : (shape4 f).b ≤ 10667 := by
-          simp only [shape4, MvPolynomial.totalDegree]
-          exact Finset.sup_le fun m hm => (B.hcols_box m (B.hsupp (r' + sh) hr_mem f hf hm)).1
-        have hfj : (shape4 f).j ≤ 4667 := by
-          simp only [shape4, MvPolynomial.weightedTotalDegree]
-          refine Finset.sup_le fun m hm => ?_
-          have h1 : (m.sum fun i c => i.val * c) ≤ 4667 := (B.hcols_box m (B.hsupp (r' + sh) hr_mem f hf hm)).2.1
-          have ho : Finsupp.weight (fun i : Fin 4 => i.val) m = m.sum fun i c => i.val * c := by
-            simp [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_four, mul_comm]
-          rw [ho]; exact h1
-        unfold linWeight at hLf; omega
-      rw [hbot]; simp
-    · let e := bestSub8K17 L
-      have heSpec := bestSub8K17_spec L
-      obtain ⟨heLt, heCard⟩ := heSpec
-      by_cases he0 : e.2.2.2 = 0
-      · change B.d (r' + sh) ≤ S4_8000 - e.2.2.2
-        rw [he0, Nat.sub_zero]; exact B.hd_le (r' + sh)
-      · have hdisj : B.U (r' + sh) ⊓ jetBoxSubmodule GenericField e.1 e.2.1 e.2.2.1 = ⊥ := by
-          rw [eq_bot_iff]; intro f ⟨hfU, hfb⟩; by_contra hf0
-          have hLf := hno_small r' hr' hr_le f hf0 hfU
-          have hbox := mem_box4Submodule_iff.mp (jetBoxSubmodule_le_box4 _ _ _ hfb)
-          have hlt := heLt (Nat.pos_of_ne_zero he0)
-          unfold linWeight at hLf; dsimp only [e] at hbox hlt; omega
-        have hgr := grassmann_inf_finrank (B₀ := jetSubmodule8000 GenericField)
-          (W := B.U (r' + sh)) (B₂ := jetBoxSubmodule GenericField e.1 e.2.1 e.2.2.1)
-          (hU_le_8k r' hr' hr_le) (jetBoxSubmodule_le_jetSubmodule8000 _ _ _)
-        rw [hdisj, finrank_bot, add_zero, B.hfin (r' + sh) hr_mem,
-          jetSubmodule8000_finrank, jetBoxSubmodule_finrank] at hgr
-        change B.d (r' + sh) ≤ S4_8000 - e.2.2.2
-        dsimp only [e] at hgr heCard ⊢; omega
-  have hloop : ∀ fuel r0 acc, 1 ≤ r0 → (check8K17Loop W_kill fuel r0 acc).2 = true →
-      acc + ∑ r' ∈ Finset.Icc r0 (maxOrder8000 - sh), B.d (r' + sh) ≤
-        (check8K17Loop W_kill fuel r0 acc).1 := by
-    intro fuel; induction fuel with
-    | zero => intro _ _ _ h; simp [check8K17Loop] at h
-    | succ m ih =>
-      intro r0 acc hr0 hstop
-      unfold check8K17Loop at hstop ⊢; dsimp only at hstop ⊢
-      split_ifs at hstop ⊢ with hc0
-      · have hw0 : wCap8K17 r0 W_kill = 0 := beq_iff_eq.mp hc0
-        have hbig : 43336 < (r0 * W_kill + 1) / 2 := by
-          set L0 := (r0 * W_kill + 1) / 2
-          by_contra hle; unfold wCap8K17 at hw0; change (if 43336 < L0 then 0 else S4_8000 - (bestSub8K17 L0).2.2.2) = 0 at hw0
-          rw [if_neg hle] at hw0
-          have hle9199 : (bestSub8K17 L0).2.2.2 ≤ exact4dO1_8000 9199 4667 1390 := by
-            have hcand (L num : ℕ) : (cand8K17 L num).2.2.2 ≤ exact4dO1_8000 9199 4667 1390 := by
-              have h1' := (cand8K17_spec L num).2
-              have hle : (cand8K17 L num).1 ≤ 9199 ∧ (cand8K17 L num).2.1 ≤ 4667 ∧ (cand8K17 L num).2.2.1 ≤ 1390 := by
-                unfold cand8K17; by_cases h1 : L = 0
-                · simp [h1]
-                · simp only [h1, ↓reduceIte]
-                  split_ifs
-                  · exact ⟨min_le_left _ _, (min_le_left _ _).trans (min_le_left _ _), min_le_left _ _⟩
-                  · exact ⟨Nat.zero_le _, Nat.zero_le _, Nat.zero_le _⟩
-              have h2' := ambCount8000_mono hle.1 hle.2.1 hle.2.2
-              have h3 : exact4dO1_8000 9199 4667 1390 = ambCount8000 9199 4667 1390 :=
-                exact4dO1Raw_eq_ambCount8000 9199 4667 1390 (by decide) (by decide) (by decide) (by decide)
-                  (fun q hq => (by decide : 4667 ≤ Koala6978.Jet4.Row4Bank8000.cap8000 9199).trans
-                    (Koala6978.Jet4.Row4Bank8000.cap8000_antitone hq))
-              omega
-            have hpick : ∀ {a b : ℕ × ℕ × ℕ × ℕ} {M : ℕ}, a.2.2.2 ≤ M → b.2.2.2 ≤ M → (pickBestSub a b).2.2.2 ≤ M :=
-              fun ha hb => by unfold pickBestSub; split_ifs <;> assumption
-            exact hpick (hpick (hcand L0 25) (hcand L0 30)) (hpick (hcand L0 35) (hcand L0 40))
-          have hltS : exact4dO1_8000 9199 4667 1390 < S4_8000 := by decide
-          omega
-        have hz : ∑ r' ∈ Finset.Icc r0 (maxOrder8000 - sh), B.d (r' + sh) = 0 := by
-          refine Finset.sum_eq_zero fun r' hr' => ?_
-          have hr'1 := (Finset.mem_Icc.mp hr').1; have hr'2 := (Finset.mem_Icc.mp hr').2
-          have hcap := hcap_r r' (by omega) (by omega)
-          have hL_ge : (r0 * W_kill + 1) / 2 ≤ (r' * W_kill + 1) / 2 :=
-            Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right W_kill hr'1) 1)
-          unfold wCap8K17 at hcap; simp only [lt_of_lt_of_le hbig hL_ge, ↓reduceIte] at hcap
-          exact Nat.eq_zero_of_le_zero hcap
-        rw [hz, add_zero]
-      · have hrec := ih (r0 + 1) (acc + wCap8K17 r0 W_kill) (by omega) hstop
-        by_cases hle : r0 ≤ maxOrder8000 - sh
-        · have hsp : Finset.Icc r0 (maxOrder8000 - sh) = insert r0 (Finset.Icc (r0 + 1) (maxOrder8000 - sh)) := by
-            ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
-          rw [hsp, Finset.sum_insert (by simp)]
-          have hc := hcap_r r0 hr0 (by omega); omega
-        · have he1 : Finset.Icc r0 (maxOrder8000 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          have he2 : Finset.Icc (r0 + 1) (maxOrder8000 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          rw [he1, Finset.sum_empty]; rw [he2, Finset.sum_empty, add_zero] at hrec; omega
-  unfold check8K17Kill at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-  have hsum := hloop 260 1 0 le_rfl hchk.1
-  rw [zero_add] at hsum
-  have hlt : ∑ r' ∈ Finset.Icc 1 (maxOrder8000 - sh), B.d (r' + sh) < layerNeed8000 - sh * symCount8000 :=
-    hsum.trans_lt hchk.2
-  have hge : layerNeed8000 - sh * symCount8000 ≤ ∑ r' ∈ Finset.Icc 1 (maxOrder8000 - sh), B.d (r' + sh) := by
-    have hsp : Finset.Icc 1 maxOrder8000 = Finset.Icc 1 sh ∪ Finset.Icc (sh + 1) maxOrder8000 := by
-      ext r; simp only [Finset.mem_Icc, Finset.mem_union]; omega
-    have hdisj : Disjoint (Finset.Icc 1 sh) (Finset.Icc (sh + 1) maxOrder8000) :=
-      Finset.disjoint_left.mpr fun r h1 h2 => by simp only [Finset.mem_Icc] at h1 h2; omega
-    have htot := B.hsum
-    change layerNeed8000 ≤ ∑ r ∈ Finset.Icc 1 maxOrder8000, B.d r at htot
-    rw [hsp, Finset.sum_union hdisj] at htot
-    have hhead : ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ sh * symCount8000 := by
-      calc ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ ∑ _ ∈ Finset.Icc 1 sh, symCount8000 :=
-            Finset.sum_le_sum fun r _ => B.hd_le r
-        _ = sh * symCount8000 := by simp [Nat.card_Icc]
-    have hshift : ∑ r ∈ Finset.Icc (sh + 1) maxOrder8000, B.d r =
-        ∑ r' ∈ Finset.Icc 1 (maxOrder8000 - sh), B.d (r' + sh) := by
-      refine Finset.sum_nbij (fun r => r - sh)
-        (fun r hr => by simp only [Finset.mem_Icc] at hr ⊢; omega)
-        (fun r₁ hr₁ r₂ hr₂ h => by
-          have h1 := Finset.mem_Icc.mp hr₁; have h2 := Finset.mem_Icc.mp hr₂
-          dsimp only at h; omega)
-        (fun r' hr' => by
-          have hr'1 := Finset.mem_Icc.mp hr'
-          exact ⟨r' + sh, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by dsimp only; omega⟩)
-        (fun r hr => by simp only [Finset.mem_Icc] at hr; congr 1; omega)
-    omega
-  omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end Banks2370
 

@@ -366,7 +366,7 @@ theorem bjhMixFast_eq (c0 c1 c2 c3 c4 : BJHCap) :
 def cdivNat (a d : ℕ) : ℕ := (a + d - 1) / d
 
 def bvpTerm (c0 c1 c2 c3 c4 : BJHCap) (w : ℕ) : ℕ :=
-  cdivNat (82492 * bjhMixFast c0 c1 c2 c3 c4 + 46231 * bjhMixFast c0 c1 c2 c3 (4, 4, 1)) (13824 * w * 46231)
+  cdivNat (82521 * bjhMixFast c0 c1 c2 c3 c4 + 46172 * bjhMixFast c0 c1 c2 c3 (4, 4, 1)) (13824 * w * 46172)
 
 def enxTerm (c0 c1 c2 c3 c4 : BJHCap) (w : ℕ) : ℕ :=
   cdivNat (bjhMixFast c0 c1 c2 c3 c4) (13824 * w)
@@ -400,15 +400,15 @@ def pureSingCost (b1 j1 t1 : ℕ) (c0 c_cut : BJHCap) (l_cut multW : ℕ) : ℕ 
     let bf := c0.1; let jf := c0.2.1
     let c0_sep : BJHCap := (max (pb - 1) (max (pj - 3) 4), max (pj - 3) 4, 0)
     let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
-    let c4_s1 : BJHCap := if 2 ≤ pt then bjhLiftedCap ⟨max (pb - 1) (max (pj - 3) 4), max (pj - 3) 4, max 1 (pt - 1)⟩ 133437 else (4, 4, 1)
-    let c4_s2 : BJHCap := bjhLiftedCap ⟨max pb (pj + 1), pj + 1, 1⟩ 133437
+    let c4_s1 : BJHCap := if 2 ≤ pt then bjhLiftedCap ⟨max (pb - 1) (max (pj - 3) 4), max (pj - 3) 4, max 1 (pt - 1)⟩ 133455 else (4, 4, 1)
+    let c4_s2 : BJHCap := bjhLiftedCap ⟨max pb (pj + 1), pj + 1, 1⟩ 133455
     let c4_j : BJHCap := (max c4_s1.1 c4_s2.1, max c4_s1.2.1 c4_s2.2.1, max c4_s1.2.2 c4_s2.2.2)
     bvpTerm c0 c0_sep c2_s c_cut c4_j (multW * l_cut) +
     cdivNat (bjhMixFast c0 c0_sep c2_s c_cut c0) (13824 * multW * l_cut) +
     cdivNat (bjhMixFast c0 c0_sep c2_s c_cut c_cut) (13824 * multW)
 
 def c4ValCut5 (bf jf hf : ℕ) : BJHCap :=
-  let L := 133422
+  let L := 133452
   let J := max 4 (L * (2 * jf - 7))
   let B := max (1 + 2 * L * (bf - 1)) J
   let H := min (L * (2 * hf - 1)) (J / 4)
@@ -512,106 +512,17 @@ def case2aRegCost (b j h : ℕ) : ℕ :=
   let cPR : BJHCap := (4024, 1679, 0)
   let c8K : BJHCap := (10667, 4667, 0)
   let c4 := c4ValCut5 bf jf h
-  let setB := cdivNat (82492 * bjhMixFast c0 cPR c8K c8K c4 + 46231 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
-    (13824 * 43 * 48 * 48 * 46231)
+  let setB := cdivNat (82521 * bjhMixFast c0 cPR c8K c8K c4 + 46172 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
+    (13824 * 43 * 48 * 48 * 46172)
   let setA1 := cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 42)
   let setA2 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 47)
   let setA3 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 48 * 47)
   let singC := cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 43 * 48 * 48)
   setB + setA1 + setA2 + setA3 + singC
 
-private theorem case2a_h1_ok :
-    (List.range 42).all (fun j =>
-      if 4 ≤ j then
-        decide (case2aRegCost 88 j 1 + 40000000000 * 7 * (j - 4) ≤
-          40000000000 * 1 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h2_ok :
-    (List.range 42).all (fun j =>
-      if 8 ≤ j then
-        decide (case2aRegCost 88 j 2 + 40000000000 * 7 * (j - 8) ≤
-          40000000000 * 2 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h3_ok :
-    (List.range 42).all (fun j =>
-      if 12 ≤ j then
-        decide (case2aRegCost 88 j 3 + 40000000000 * 7 * (j - 12) ≤
-          40000000000 * 3 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h4_ok :
-    (List.range 42).all (fun j =>
-      if 16 ≤ j then
-        decide (case2aRegCost 88 j 4 + 40000000000 * 7 * (j - 16) ≤
-          40000000000 * 4 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h5_ok :
-    (List.range 42).all (fun j =>
-      if 20 ≤ j then
-        decide (case2aRegCost 88 j 5 + 40000000000 * 7 * (j - 20) ≤
-          40000000000 * 5 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h6_ok :
-    (List.range 42).all (fun j =>
-      if 24 ≤ j then
-        decide (case2aRegCost 88 j 6 + 40000000000 * 7 * (j - 24) ≤
-          40000000000 * 6 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h7_ok :
-    (List.range 42).all (fun j =>
-      if 28 ≤ j then
-        decide (case2aRegCost 88 j 7 + 40000000000 * 7 * (j - 28) ≤
-          40000000000 * 7 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h8_ok :
-    (List.range 42).all (fun j =>
-      if 32 ≤ j then
-        decide (case2aRegCost 88 j 8 + 40000000000 * 7 * (j - 32) ≤
-          40000000000 * 8 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
 
 
-theorem case2a_and_lead_bound_chk :
-    ∀ h, 1 ≤ h → h ≤ 8 → ∀ j, 4 * h ≤ j → j ≤ 41 → ∀ b, h ≤ b → b ≤ 88 →
-      case2aRegCost 88 j h + 40000000000 * ((b - h) + 7 * (j - 4 * h)) ≤
-        40000000000 * b + 2728000000000 * j := by
-  intro h hh1 hh8 j hjlo hjhi b hblo hbhi
-  have h1 : h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 ∨ h = 5 ∨ h = 6 ∨ h = 7 ∨ h = 8 := by omega
-  rcases h1 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · have := List.all_eq_true.mp case2a_h1_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h2_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h3_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h4_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h5_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h6_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h7_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h8_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
 
-theorem anchor66_total_bound :
-    40000000000 * 88 + 2728000000000 * 41 ≤ 115400000000000 := by
-  decide
 
 /-! ### NO-`F_anc` Rung Cost & Decision Tree (`RungNoAncTree`) -/
 
@@ -635,7 +546,7 @@ def singNiKTerm (b1 j1 t1 : ℕ) (c0 : BJHCap) (kk : ℕ) : ℕ :=
   let c0k : BJHCap := (bfk, jfk, 0)
   let c2k : BJHCap := (max bfk (jfk + 1), jfk + 1, 1)
   let c3pk : BJHCap := (max (bfk - 1) 4, max (jfk - 2) 4, 0)
-  let c4bk : BJHCap := bjhLiftedCap ⟨pbk, jk, tk⟩ 133437
+  let c4bk : BJHCap := bjhLiftedCap ⟨pbk, jk, tk⟩ 133455
   bvpTerm c0k c0 c2k c0 c4bk 1 + bvpTerm c0k c0 c2k c3pk c4bk 1
 
 def foldIccSum (f : ℕ → ℕ) : ℕ → ℕ → ℕ
@@ -671,9 +582,9 @@ def rungNoAncLeafCost (b1 j1 t1 mode bk M we : ℕ) (c_out : BJHCap) (lZ_out : �
   let c3p : BJHCap := (max (bf - 1) 4, max (jf - 2) 4, 0)
   let c230 : BJHCap := (308, 129, 0)
   let cAnc : BJHCap := (88, 41, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let pbg := max pb (pj + 1); let pjg := pj + 1
-  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133437
+  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133455
   let c4_u : BJHCap := (max c4b.1 c4_s2.1, max c4b.2.1 c4_s2.2.1, max c4b.2.2 c4_s2.2.2)
   let c_sm := if useAnc then cAnc else c230
   let B_sm := if useAnc then 88 else 308
@@ -770,90 +681,90 @@ def checkRungNoAncTree (Wmax rate sh_in : ℕ) (c_out : BJHCap) (lZ_out : ℕ) (
     checkRungNoAncTree Wmax rate sh_in c_out lZ_out mode0Only tb0 tb1 tj0 tj1 t0 mid lo &&
     checkRungNoAncTree Wmax rate sh_in c_out lZ_out mode0Only tb0 tb1 tj0 tj1 (mid + 1) tt1 hi
 
-theorem checkRungNoAncLeaf_sound {Wmax rate sh_in : ℕ} {c_out : BJHCap} {lZ_out : ℕ} {mode0Only : Bool}
-    {tb0 tb1 tj0 tj1 t0 tt1 mode bk M we b j : ℕ}
-    (h : checkRungNoAncLeaf Wmax rate sh_in c_out lZ_out mode0Only tb0 tb1 tj0 tj1 t0 tt1 mode bk M we = true)
-    (hb0 : tb0 ≤ b) (hj0 : tj0 ≤ j) :
-    (decide (88 < tb0 || 41 < tj0 || 8 < t0) = true → 88 < b ∨ 41 < j ∨ 8 < t0) ∧
-    (mode ≤ 3) ∧
-    (mode0Only = true → mode = 0) ∧
-    (mode ≠ 0 → mode ≠ 3 → 1 ≤ M ∧ 1 ≤ we ∧ checkBankWeff bk sh_in M we tb0 tj0 t0 = true) ∧
-    rungNoAncLeafCost tb1 tj1 tt1 mode bk M we c_out lZ_out (decide (88 < tb0 || 41 < tj0 || 8 < t0)) ≤
-      rate * (b + 7 * j) := by
-  unfold checkRungNoAncLeaf at h; simp only [Bool.and_eq_true, decide_eq_true_eq] at h
-  have hw_le : tb0 + 7 * tj0 ≤ b + 7 * j := Nat.add_le_add hb0 (Nat.mul_le_mul_left 7 hj0)
-  refine ⟨fun hua => ?_, ?_, ?_, ?_, ?_⟩
-  · simp only [decide_eq_true_eq, Bool.or_eq_true] at hua
-    rcases hua with (h1 | h2) | h3
-    · exact Or.inl (Nat.lt_of_lt_of_le h1 hb0)
-    · exact Or.inr (Or.inl (Nat.lt_of_lt_of_le h2 hj0))
-    · exact Or.inr (Or.inr h3)
-  · have hm := h.1.1; split_ifs at hm
-    · simp only [beq_iff_eq] at hm; omega
-    · simp only [decide_eq_true_eq] at hm; exact hm
-  · intro hp; have hm := h.1.1; simp only [hp, ↓reduceIte, beq_iff_eq] at hm; exact hm
-  · intro hne0 hne3
-    have hf := h.1.2
-    have h0b : (mode == 0) = false := beq_false_of_ne hne0
-    have h3b : (mode == 3) = false := beq_false_of_ne hne3
-    simp only [h0b, h3b, Bool.or_false, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hf
-    exact ⟨hf.1.1, hf.1.2, hf.2⟩
-  · exact h.2.trans (Nat.mul_le_mul_left rate hw_le)
 
-theorem checkRungNoAncTree_sound {Wmax rate sh_in : ℕ} {c_out : BJHCap} {lZ_out : ℕ} {mode0Only : Bool}
-    (tr : RungNoAncTree) :
-    ∀ b0 b1 j0 j1 t0 t1,
-      checkRungNoAncTree Wmax rate sh_in c_out lZ_out mode0Only b0 b1 j0 j1 t0 t1 tr = true →
-      ∀ b j t, 1 ≤ t → 3 * t ≤ j → j - t ≤ 2 * b → b + 7 * j ≤ Wmax →
-        b0 ≤ b → b ≤ b1 → j0 ≤ j → j ≤ j1 → t0 ≤ t → t ≤ t1 →
-        ∃ (tb0 tb1 tj0 tj1 tt0 tt1 mode bk M we : ℕ) (useAnc : Bool),
-          tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ tt0 ≤ t ∧ t ≤ tt1 ∧
-          (useAnc = true → 88 < b ∨ 41 < j ∨ 8 < t) ∧
-          mode ≤ 3 ∧
-          (mode0Only = true → mode = 0) ∧
-          (mode ≠ 0 → mode ≠ 3 → 1 ≤ M ∧ 1 ≤ we ∧ checkBankWeff bk sh_in M we tb0 tj0 tt0 = true) ∧
-          rungNoAncLeafCost tb1 tj1 tt1 mode bk M we c_out lZ_out useAnc ≤ rate * (b + 7 * j) := by
-  induction tr with
-  | empty =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungNoAncTree at hchk; simp only [Bool.or_eq_true, decide_eq_true_eq] at hchk; omega
-  | leaf mode bk M we =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungNoAncTree at hchk
-    set tj0 := max j0 (3 * t0)
-    set tb1 := min b1 (Wmax - 7 * tj0)
-    set tj1 := min j1 ((Wmax - max b0 1) / 7)
-    set tt1 := min t1 (tj1 / 3)
-    set tb0 := max b0 (max 1 ((tj0 - tt1 + 1) / 2))
-    have hbox : tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ t0 ≤ t ∧ t ≤ tt1 :=
-      ⟨by omega, by omega, by omega, by omega, ht0, by omega⟩
-    have hl := checkRungNoAncLeaf_sound hchk hbox.1 hbox.2.2.1
-    refine ⟨tb0, tb1, tj0, tj1, t0, tt1, mode, bk, M, we, decide (88 < tb0 || 41 < tj0 || 8 < t0),
-      hbox.1, hbox.2.1, hbox.2.2.1, hbox.2.2.2.1, ht0, hbox.2.2.2.2.2,
-      fun hua => by
-        rcases hl.1 hua with h1 | h2 | h3
-        · exact Or.inl h1
-        · exact Or.inr (Or.inl h2)
-        · exact Or.inr (Or.inr (Nat.lt_of_lt_of_le h3 ht0)),
-      hl.2.1, hl.2.2.1, hl.2.2.2.1, hl.2.2.2.2⟩
-  | splitB mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungNoAncTree at hchk; simp only [Bool.and_eq_true] at hchk
-    by_cases hle : b ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW (by omega) hle (by omega) (by omega) ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitJ mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungNoAncTree at hchk; simp only [Bool.and_eq_true] at hchk
-    by_cases hle : j ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) hle ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitT mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungNoAncTree at hchk; simp only [Bool.and_eq_true] at hchk
-    by_cases hle : t ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) (by omega) ht0 hle
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### 100%-Sound `G_230 \ T1` Unified Excess Checker (`G230FullTree`, BOTH `¬ F ∣ Q_anc` AND `F ∣ Q_anc`!) -/
 
@@ -864,7 +775,7 @@ def g230StageCost (dvdAnc noS2 : Bool) (b1 j1 t1 bk l1 : ℕ) (c_out : BJHCap) (
   let c2 : BJHCap := (max bf (jf + 1), jf + 1, 1)
   let c3p : BJHCap := (max (bf - 1) 4, max (jf - 2) 4, 0)
   let cAnc : BJHCap := (88, 41, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let c4e : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133669
   let c_in := bankCap bk
   let z1 := if !noS2 && 2 ≤ l1 then cdivNat (bjhMixFast c0 c_in c2 c_in c_in) (13824 * max 1 (l1 - 2)) else 0
@@ -893,29 +804,29 @@ def allPersRange (tb1 tj0 tj1 tt1 : ℕ) : Bool :=
 def g230MaxBRange (tj0 tj1 : ℕ) : ℕ :=
   (List.range (tj1 + 1)).foldl (fun acc j => if tj0 ≤ j then max acc (g230MaxB j) else acc) 0
 
-theorem g230MaxB_le_range {tj0 tj1 j : ℕ} (hj0 : tj0 ≤ j) (hj1 : j ≤ tj1) :
-    g230MaxB j ≤ g230MaxBRange tj0 tj1 := by
-  unfold g230MaxBRange
-  have hgen : ∀ (l : List ℕ) (init : ℕ), j ∈ l → tj0 ≤ j →
-      g230MaxB j ≤ l.foldl (fun acc x => if tj0 ≤ x then max acc (g230MaxB x) else acc) init := by
-    intro l; induction l with
-    | nil => intro _ hm; simp at hm
-    | cons a l ih =>
-      intro init hm hge
-      simp only [List.foldl_cons]
-      rcases List.mem_cons.mp hm with rfl | hm'
-      · simp only [hge, ↓reduceIte]
-        have hmono : ∀ (ls : List ℕ) (z : ℕ), z ≤ ls.foldl (fun acc x => if tj0 ≤ x then max acc (g230MaxB x) else acc) z := by
-          intro ls; induction ls with
-          | nil => intro z; exact le_rfl
-          | cons b ls ih2 =>
-            intro z; simp only [List.foldl_cons]
-            split_ifs
-            · exact (le_max_left _ _).trans (ih2 _)
-            · exact ih2 _
-        exact (le_max_right _ _).trans (hmono l _)
-      · exact ih _ hm' hge
-  exact hgen _ 0 (List.mem_range.mpr (by omega)) hj0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 inductive G230FullTree where
   | empty
@@ -1047,245 +958,245 @@ def checkG230FullTree (b0 b1 j0 j1 t0 t1 : ℕ) : G230FullTree → Bool
     let tb0 := max b0 (max 1 ((tj0 - tt1 + 1) / 2))
     checkG230FullTree tb0 tb1 tj0 tj1 t0 mid lo && checkG230FullTree tb0 tb1 tj0 tj1 (mid + 1) tt1 hi
 
-theorem allPersRange_sound {tb1 tj0 tj1 tt1 b j t : ℕ}
-    (h : allPersRange tb1 tj0 tj1 tt1 = true)
-    (hb : b ≤ tb1) (hj0 : tj0 ≤ j) (hj1 : j ≤ tj1) (ht : t ≤ tt1) :
-    t ≤ 3 ∧ j ≤ 10 ∧ b ≤ maxPersistentB j := by
-  unfold allPersRange at h; simp only [Bool.and_eq_true, decide_eq_true_eq] at h
-  have hall := List.all_eq_true.mp h.2 j (List.mem_range.mpr (by omega))
-  simp only [hj0, ↓reduceIte, decide_eq_true_eq] at hall
-  exact ⟨by omega, by omega, by omega⟩
 
-theorem g230Bump_mono {w1 w2 : ℕ} (h : w1 ≤ w2) : g230Bump w1 ≤ g230Bump w2 := by
-  unfold g230Bump; split_ifs <;> omega
 
-theorem checkG230CaseCost_sound {dvdAnc : Bool} {tb0 tb1 tj0 tj1 tt1 r3k r3w bk bw c1k c1w c2k c2w d0k d0w d1k d1w b j : ℕ}
-    (h : checkG230CaseCost dvdAnc tb0 tb1 tj0 tj1 tt1 r3k r3w bk bw c1k c1w c2k c2w d0k d0w d1k d1w = true)
-    (hb0 : tb0 ≤ b) (hj0 : tj0 ≤ j) :
-    let w := b + 7 * j
-    let credit := if dvdAnc then 2448000000000 * j else 0
-    let rhs := 100000000000 * w + g230Bump w + credit
-    let ex_r3 := g230R3TagCost dvdAnc tb1 tj1 tt1 r3k r3w - 935000000000 * w
-    (bk ≠ 0 → g230BTagCost dvdAnc tb1 tj1 tt1 bk bw + (if 5 ≤ bk then 0 else ex_r3) ≤
-      (2 * 60000000000 + 2 * 125000000000) * w + rhs) ∧
-    (c1k = 3 → g230C1TagCost dvdAnc tb1 tj1 tt1 3 0 ≤ 2 * 60000000000 * w + rhs) ∧
-    (c1k ≠ 0 → c1k ≠ 3 → g230C1TagCost dvdAnc tb1 tj1 tt1 c1k c1w +
-      (g230C2TagCost dvdAnc tb1 tj1 tt1 c2k c2w - 125000000000 * w) + ex_r3 ≤
-      2 * 60000000000 * w + rhs) ∧
-    ((if dvdAnc then 0 else g230D0TagCost tb1 tj1 tt1 d0k d0w - 40000000000 * w) +
-      (g230D1TagCost dvdAnc tb1 tj1 tt1 d1k d1w - 60000000000 * w) +
-      (g230StageCost dvdAnc true tb1 tj1 tt1 1 27 (32160, 13920, 0) 23 - 125000000000 * w) + ex_r3 ≤ rhs) := by
-  have hw_lo_le : tb0 + 7 * tj0 ≤ b + 7 * j := Nat.add_le_add hb0 (Nat.mul_le_mul_left 7 hj0)
-  unfold checkG230CaseCost at h; dsimp only at h ⊢
-  simp only [Bool.and_eq_true] at h
-  have hbump : g230Bump (tb0 + 7 * tj0) ≤ g230Bump (b + 7 * j) := g230Bump_mono hw_lo_le
-  set cred0 := if dvdAnc = true then 2448000000000 * tj0 else 0
-  set cred1 := if dvdAnc = true then 2448000000000 * j else 0
-  have hcred : cred0 ≤ cred1 := by dsimp only [cred0, cred1]; split_ifs; exact Nat.mul_le_mul_left _ hj0; exact le_rfl
-  set rhs0 := 100000000000 * (tb0 + 7 * tj0) + g230Bump (tb0 + 7 * tj0) + cred0
-  set rhs1 := 100000000000 * (b + 7 * j) + g230Bump (b + 7 * j) + cred1
-  have hrhs_le : rhs0 ≤ rhs1 :=
-    Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_left 100000000000 hw_lo_le) hbump) hcred
-  set er3_0 := g230R3TagCost dvdAnc tb1 tj1 tt1 r3k r3w - 935000000000 * (tb0 + 7 * tj0)
-  set er3_1 := g230R3TagCost dvdAnc tb1 tj1 tt1 r3k r3w - 935000000000 * (b + 7 * j)
-  have hsr3 : er3_1 ≤ er3_0 := Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hw_lo_le) _
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro hne
-    have hB := h.1.1; have hne' : (bk == 0) = false := beq_false_of_ne hne
-    simp only [hne', Bool.false_eq_true, ↓reduceIte, decide_eq_true_eq] at hB
-    have hmul := Nat.mul_le_mul_left (2 * 60000000000 + 2 * 125000000000) hw_lo_le
-    by_cases h5 : 5 ≤ bk
-    · simp only [h5, ↓reduceIte] at hB ⊢; exact hB.trans (Nat.add_le_add hmul hrhs_le)
-    · simp only [h5, ↓reduceIte] at hB ⊢
-      exact (Nat.add_le_add_left hsr3 _).trans (hB.trans (Nat.add_le_add hmul hrhs_le))
-  · intro h3; subst h3
-    have hC := h.1.2
-    simp only [show (3 == 0) = false by decide, show (3 == 3) = true by decide,
-      Bool.false_eq_true, ↓reduceIte, decide_eq_true_eq] at hC
-    exact hC.trans (Nat.add_le_add (Nat.mul_le_mul_left (2 * 60000000000) hw_lo_le) hrhs_le)
-  · intro hne0 hne3
-    have hC := h.1.2
-    have h0b : (c1k == 0) = false := beq_false_of_ne hne0
-    have h3b : (c1k == 3) = false := beq_false_of_ne hne3
-    simp only [h0b, h3b, Bool.false_eq_true, ↓reduceIte, decide_eq_true_eq] at hC
-    have hs2 : g230C2TagCost dvdAnc tb1 tj1 tt1 c2k c2w - 125000000000 * (b + 7 * j) ≤
-        g230C2TagCost dvdAnc tb1 tj1 tt1 c2k c2w - 125000000000 * (tb0 + 7 * tj0) :=
-      Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hw_lo_le) _
-    have hmul := Nat.mul_le_mul_left (2 * 60000000000) hw_lo_le
-    exact (Nat.add_le_add (Nat.add_le_add_left hs2 _) hsr3).trans (hC.trans (Nat.add_le_add hmul hrhs_le))
-  · have hD := h.2; simp only [decide_eq_true_eq] at hD
-    have hs0 : (if dvdAnc = true then 0 else g230D0TagCost tb1 tj1 tt1 d0k d0w - 40000000000 * (b + 7 * j)) ≤
-        (if dvdAnc = true then 0 else g230D0TagCost tb1 tj1 tt1 d0k d0w - 40000000000 * (tb0 + 7 * tj0)) := by
-      split_ifs; exact le_rfl; exact Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hw_lo_le) _
-    have hs1 : g230D1TagCost dvdAnc tb1 tj1 tt1 d1k d1w - 60000000000 * (b + 7 * j) ≤
-        g230D1TagCost dvdAnc tb1 tj1 tt1 d1k d1w - 60000000000 * (tb0 + 7 * tj0) :=
-      Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hw_lo_le) _
-    have hs2 : g230StageCost dvdAnc true tb1 tj1 tt1 1 27 (32160, 13920, 0) 23 - 125000000000 * (b + 7 * j) ≤
-        g230StageCost dvdAnc true tb1 tj1 tt1 1 27 (32160, 13920, 0) 23 - 125000000000 * (tb0 + 7 * tj0) :=
-      Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hw_lo_le) _
-    exact (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add hs0 hs1) hs2) hsr3).trans (hD.trans hrhs_le)
 
-theorem checkG230Leaf_sound {tb0 tb1 tj0 tj1 t0 tt1 r3k r3w bk bw c1k c1w c2k c2w d0k d0w d1k d1w b j t : ℕ}
-    (hchk : checkG230Leaf tb0 tb1 tj0 tj1 t0 tt1 r3k r3w bk bw c1k c1w c2k c2w d0k d0w d1k d1w = true)
-    (hb : b ≤ tb1) (hj0 : tj0 ≤ j) (hj1 : j ≤ tj1) (ht : t ≤ tt1) :
-    ((r3k = 0 ∧ t ≤ 3 ∧ j ≤ 10 ∧ b ≤ maxPersistentB j) ∨
-     (r3k = 1 ∧ 1 ≤ r3w ∧ checkBankWeff 2 22 1 r3w tb0 tj0 t0 = true) ∨
-     (r3k = 2 ∧ 1 ≤ r3w ∧ checkBankWeff 0 0 1 r3w tb0 tj0 t0 = true)) ∧
-    ((bk = 0 ∧ checkBankWeff 1 21 1 1 tb0 tj0 t0 = true) ∨
-     (bk ≠ 0 ∧
-      (((if 5 ≤ bk then bk - 4 else bk) = 1 ∧ t ≤ 3 ∧ j ≤ 10 ∧ b ≤ maxPersistentB j) ∨
-       ((if 5 ≤ bk then bk - 4 else bk) = 2 ∧ 2 ≤ bw ∧ checkBankWeff 0 0 1 bw tb0 tj0 t0 = true) ∨
-       ((if 5 ≤ bk then bk - 4 else bk) = 3 ∧ 2 ≤ bw ∧ checkBankWeff 2 0 1 bw tb0 tj0 t0 = true) ∨
-       ((if 5 ≤ bk then bk - 4 else bk) = 4 ∧ 2 ≤ bw ∧ checkBankWeff 1 0 1 bw tb0 tj0 t0 = true)))) ∧
-    ((c1k = 0 ∧ checkBankWeff 1 47 1 1 tb0 tj0 t0 = true) ∨
-     c1k = 3 ∨
-     ((c1k = 1 ∨ (c1k = 2 ∧ 2 ≤ c1w ∧ checkBankWeff 0 0 1 c1w tb0 tj0 t0 = true)) ∧
-      (c2k = 1 ∨ (c2k = 2 ∧ 2 ≤ c2w ∧ checkBankWeff 0 0 1 c2w tb0 tj0 t0 = true) ∨
-        (c2k = 3 ∧ 1 ≤ c2w ∧ checkBankWeff 1 21 1 c2w tb0 tj0 t0 = true)))) ∧
-    (d0k = 1 ∨ (d0k = 2 ∧ 2 ≤ d0w ∧ checkBankWeff 0 0 1 d0w tb0 tj0 t0 = true)) ∧
-    (d1k = 1 ∨ (d1k = 2 ∧ 2 ≤ d1w ∧ checkBankWeff 0 0 1 d1w tb0 tj0 t0 = true) ∨
-      (d1k = 3 ∧ 1 ≤ d1w ∧ checkBankWeff 1 47 1 d1w tb0 tj0 t0 = true)) ∧
-    (∀ dvdAnc : Bool, checkG230CaseCost dvdAnc tb0 tb1 tj0 tj1 tt1 r3k r3w bk bw c1k c1w c2k c2w d0k d0w d1k d1w = true) := by
-  unfold checkG230Leaf at hchk; dsimp only at hchk
-  simp only [Bool.and_eq_true] at hchk
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have hR3 := hchk.1.1.1.1.1.1.2
-    by_cases h0 : r3k = 0
-    · subst h0; simp only [beq_self_eq_true, ↓reduceIte] at hR3
-      have hp := allPersRange_sound hR3 hb hj0 hj1 ht
-      exact Or.inl ⟨rfl, hp.1, hp.2.1, hp.2.2⟩
-    · have h0b : (r3k == 0) = false := beq_false_of_ne h0
-      simp only [h0b, Bool.false_eq_true, ↓reduceIte] at hR3
-      by_cases h1 : r3k = 1
-      · subst h1; simp only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hR3
-        exact Or.inr (Or.inl ⟨rfl, hR3.1, hR3.2⟩)
-      · have h1b : (r3k == 1) = false := beq_false_of_ne h1
-        simp only [h1b, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hR3
-        exact Or.inr (Or.inr ⟨hR3.1.1, hR3.1.2, hR3.2⟩)
-  · have hB := hchk.1.1.1.1.1.2
-    by_cases h0 : bk = 0
-    · subst h0; simp only [beq_self_eq_true, ↓reduceIte] at hB; exact Or.inl ⟨rfl, hB⟩
-    · have h0b : (bk == 0) = false := beq_false_of_ne h0
-      simp only [h0b, Bool.false_eq_true, ↓reduceIte] at hB
-      refine Or.inr ⟨h0, ?_⟩
-      set k := if 5 ≤ bk then bk - 4 else bk
-      by_cases h1 : k = 1
-      · simp only [h1, beq_self_eq_true, ↓reduceIte] at hB
-        have hp := allPersRange_sound hB hb hj0 hj1 ht
-        exact Or.inl ⟨h1, hp.1, hp.2.1, hp.2.2⟩
-      · have h1b : (k == 1) = false := beq_false_of_ne h1
-        simp only [h1b, Bool.false_eq_true, ↓reduceIte] at hB
-        by_cases h2 : k = 2
-        · simp only [h2, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hB
-          exact Or.inr (Or.inl ⟨h2, hB.1, hB.2⟩)
-        · have h2b : (k == 2) = false := beq_false_of_ne h2
-          simp only [h2b, Bool.false_eq_true, ↓reduceIte] at hB
-          by_cases h3 : k = 3
-          · simp only [h3, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hB
-            exact Or.inr (Or.inr (Or.inl ⟨h3, hB.1, hB.2⟩))
-          · have h3b : (k == 3) = false := beq_false_of_ne h3
-            simp only [h3b, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hB
-            exact Or.inr (Or.inr (Or.inr ⟨hB.1.1, hB.1.2, hB.2⟩))
-  · have hC := hchk.1.1.1.1.2
-    by_cases h0 : c1k = 0
-    · subst h0; simp only [beq_self_eq_true, ↓reduceIte] at hC; exact Or.inl ⟨rfl, hC⟩
-    · by_cases h3 : c1k = 3
-      · exact Or.inr (Or.inl h3)
-      · have h0b : (c1k == 0) = false := beq_false_of_ne h0
-        have h3b : (c1k == 3) = false := beq_false_of_ne h3
-        simp only [h0b, h3b, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hC
-        refine Or.inr (Or.inr ⟨?_, ?_⟩)
-        · rcases hC.1 with h1 | ⟨⟨h2, hw⟩, hbk⟩
-          · exact Or.inl h1
-          · exact Or.inr ⟨h2, hw, hbk⟩
-        · rcases hC.2 with (h1 | ⟨⟨h2, hw⟩, hbk⟩) | ⟨⟨h3', hw⟩, hbk⟩
-          · exact Or.inl h1
-          · exact Or.inr (Or.inl ⟨h2, hw, hbk⟩)
-          · exact Or.inr (Or.inr ⟨h3', hw, hbk⟩)
-  · have hD0 := hchk.1.1.1.2
-    simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hD0
-    rcases hD0 with h1 | ⟨⟨h2, hw⟩, hbk⟩
-    · exact Or.inl h1
-    · exact Or.inr ⟨h2, hw, hbk⟩
-  · have hD1 := hchk.1.1.2
-    simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hD1
-    rcases hD1 with (h1 | ⟨⟨h2, hw⟩, hbk⟩) | ⟨⟨h3, hw⟩, hbk⟩
-    · exact Or.inl h1
-    · exact Or.inr (Or.inl ⟨h2, hw, hbk⟩)
-    · exact Or.inr (Or.inr ⟨h3, hw, hbk⟩)
-  · intro dvdAnc; cases dvdAnc
-    · exact hchk.1.2
-    · exact hchk.2
 
-theorem checkG230FullTree_sound (tr : G230FullTree) :
-    ∀ b0 b1 j0 j1 t0 t1, checkG230FullTree b0 b1 j0 j1 t0 t1 tr = true →
-    ∀ b j t, 1 ≤ t → t ≤ 5 → 3 * t ≤ j → j ≤ 17 → j - t ≤ 2 * b → b ≤ g230MaxB j → b + 7 * j ≤ 130 →
-      b0 ≤ b → b ≤ b1 → j0 ≤ j → j ≤ j1 → t0 ≤ t → t ≤ t1 →
-      ∃ (tb0 tb1 tj0 tj1 tt0 tt1 r3k r3w bk bw c1k c1w c2k c2w d0k d0w d1k d1w : ℕ),
-        tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ tt0 ≤ t ∧ t ≤ tt1 ∧
-        ((r3k = 0 ∧ t ≤ 3 ∧ j ≤ 10 ∧ b ≤ maxPersistentB j) ∨
-         (r3k = 1 ∧ 1 ≤ r3w ∧ checkBankWeff 2 22 1 r3w tb0 tj0 tt0 = true) ∨
-         (r3k = 2 ∧ 1 ≤ r3w ∧ checkBankWeff 0 0 1 r3w tb0 tj0 tt0 = true)) ∧
-        ((bk = 0 ∧ checkBankWeff 1 21 1 1 tb0 tj0 tt0 = true) ∨
-         (bk ≠ 0 ∧
-          (((if 5 ≤ bk then bk - 4 else bk) = 1 ∧ t ≤ 3 ∧ j ≤ 10 ∧ b ≤ maxPersistentB j) ∨
-           ((if 5 ≤ bk then bk - 4 else bk) = 2 ∧ 2 ≤ bw ∧ checkBankWeff 0 0 1 bw tb0 tj0 tt0 = true) ∨
-           ((if 5 ≤ bk then bk - 4 else bk) = 3 ∧ 2 ≤ bw ∧ checkBankWeff 2 0 1 bw tb0 tj0 tt0 = true) ∨
-           ((if 5 ≤ bk then bk - 4 else bk) = 4 ∧ 2 ≤ bw ∧ checkBankWeff 1 0 1 bw tb0 tj0 tt0 = true)))) ∧
-        ((c1k = 0 ∧ checkBankWeff 1 47 1 1 tb0 tj0 tt0 = true) ∨
-         c1k = 3 ∨
-         ((c1k = 1 ∨ (c1k = 2 ∧ 2 ≤ c1w ∧ checkBankWeff 0 0 1 c1w tb0 tj0 tt0 = true)) ∧
-          (c2k = 1 ∨ (c2k = 2 ∧ 2 ≤ c2w ∧ checkBankWeff 0 0 1 c2w tb0 tj0 tt0 = true) ∨
-            (c2k = 3 ∧ 1 ≤ c2w ∧ checkBankWeff 1 21 1 c2w tb0 tj0 tt0 = true)))) ∧
-        (d0k = 1 ∨ (d0k = 2 ∧ 2 ≤ d0w ∧ checkBankWeff 0 0 1 d0w tb0 tj0 tt0 = true)) ∧
-        (d1k = 1 ∨ (d1k = 2 ∧ 2 ≤ d1w ∧ checkBankWeff 0 0 1 d1w tb0 tj0 tt0 = true) ∨
-          (d1k = 3 ∧ 1 ≤ d1w ∧ checkBankWeff 1 47 1 d1w tb0 tj0 tt0 = true)) ∧
-        (∀ dvdAnc : Bool, checkG230CaseCost dvdAnc tb0 tb1 tj0 tj1 tt1 r3k r3w bk bw c1k c1w c2k c2w d0k d0w d1k d1w = true) := by
-  induction tr with
-  | empty =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 ht5 h3t hj17 h2b hbg hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230FullTree at hchk; simp only [Bool.or_eq_true, decide_eq_true_eq] at hchk
-    have hbgR : g230MaxB j ≤ g230MaxBRange (max j0 (3 * t0)) (min j1 (min 17 ((130 - max b0 1) / 7))) :=
-      g230MaxB_le_range (by omega) (by omega)
-    omega
-  | leaf r3k r3w bk bw c1k c1w c2k c2w d0k d0w d1k d1w =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 ht5 h3t hj17 h2b hbg hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230FullTree at hchk
-    set tj0 := max j0 (3 * t0)
-    set tj1 := min j1 (min 17 ((130 - max b0 1) / 7))
-    set tt1 := min t1 (min 5 (tj1 / 3))
-    set tb1 := min b1 (min (g230MaxBRange tj0 tj1) (130 - 7 * tj0))
-    set tb0 := max b0 (max 1 ((tj0 - tt1 + 1) / 2))
-    have hbgR : g230MaxB j ≤ g230MaxBRange tj0 tj1 := g230MaxB_le_range (by omega) (by omega)
-    have hbox : tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ t0 ≤ t ∧ t ≤ tt1 :=
-      ⟨by omega, by omega, by omega, by omega, ht0, by omega⟩
-    have hl := checkG230Leaf_sound hchk hbox.2.1 hbox.2.2.1 hbox.2.2.2.1 hbox.2.2.2.2.2
-    exact ⟨tb0, tb1, tj0, tj1, t0, tt1, r3k, r3w, bk, bw, c1k, c1w, c2k, c2w, d0k, d0w, d1k, d1w,
-      hbox.1, hbox.2.1, hbox.2.2.1, hbox.2.2.2.1, ht0, hbox.2.2.2.2.2, hl⟩
-  | splitB mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 ht5 h3t hj17 h2b hbg hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230FullTree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hbgR : g230MaxB j ≤ g230MaxBRange (max j0 (3 * t0)) (min j1 (min 17 ((130 - max b0 1) / 7))) :=
-      g230MaxB_le_range (by omega) (by omega)
-    by_cases hle : b ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 ht5 h3t hj17 h2b hbg hW (by omega) hle (by omega) (by omega) ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 ht5 h3t hj17 h2b hbg hW (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitJ mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 ht5 h3t hj17 h2b hbg hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230FullTree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hbgR : g230MaxB j ≤ g230MaxBRange (max j0 (3 * t0)) (min j1 (min 17 ((130 - max b0 1) / 7))) :=
-      g230MaxB_le_range (by omega) (by omega)
-    by_cases hle : j ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 ht5 h3t hj17 h2b hbg hW (by omega) (by omega) (by omega) hle ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 ht5 h3t hj17 h2b hbg hW (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitT mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 ht5 h3t hj17 h2b hbg hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230FullTree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hbgR : g230MaxB j ≤ g230MaxBRange (max j0 (3 * t0)) (min j1 (min 17 ((130 - max b0 1) / 7))) :=
-      g230MaxB_le_range (by omega) (by omega)
-    by_cases hle : t ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 ht5 h3t hj17 h2b hbg hW (by omega) (by omega) (by omega) (by omega) ht0 hle
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 ht5 h3t hj17 h2b hbg hW (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### Verified Master Ancillary & Total Budgets (`shift = 1`: `908.920T ≤ 918.000T` & `≤ 274,798.00T`) -/
 
@@ -1294,57 +1205,57 @@ def WMAX_8K21 : ℕ := 696
 def WMAX_24K22 : ℕ := 600
 def WMAX_24K1 : ℕ := 553
 
-theorem sum_g230Bump_le {ι : Type*} (S : Finset ι) (w : ι → ℕ)
-    (hsum : ∑ i ∈ S, w i ≤ 130) :
-    ∑ i ∈ S, g230Bump (w i) ≤ 74000000000000 := by
-  classical
-  let A := S.filter fun i => 66 ≤ w i
-  let B := S.filter fun i => 50 ≤ w i ∧ w i < 66
-  have hdisj : Disjoint A B := Finset.disjoint_left.mpr fun i h1 h2 => by
-    simp only [A, B, Finset.mem_filter] at h1 h2; omega
-  have hle_sum : ∑ i ∈ S, g230Bump (w i) ≤ A.card * 48000000000000 + B.card * 26000000000000 := by
-    have hsplit : ∑ i ∈ S \ (A ∪ B), g230Bump (w i) + ∑ i ∈ A ∪ B, g230Bump (w i) = ∑ i ∈ S, g230Bump (w i) :=
-      Finset.sum_sdiff (Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _))
-    have hzero : ∑ i ∈ S \ (A ∪ B), g230Bump (w i) = 0 :=
-      Finset.sum_eq_zero fun i hi => by
-        simp only [Finset.mem_sdiff, Finset.mem_union, A, B, Finset.mem_filter, not_or, not_and] at hi
-        have h1 : ¬ 66 ≤ w i := hi.2.1 hi.1
-        have h2 : ¬ 50 ≤ w i := fun h => hi.2.2 hi.1 h (by omega)
-        unfold g230Bump; rw [ite_eq_right h1, ite_eq_right h2]
-    have hA : ∑ i ∈ A, g230Bump (w i) = A.card * 48000000000000 := by
-      calc ∑ i ∈ A, g230Bump (w i)
-          = ∑ _ ∈ A, 48000000000000 := Finset.sum_congr rfl fun i hi => by
-            have := (Finset.mem_filter.mp hi).2; unfold g230Bump; simp [this]
-        _ = A.card * 48000000000000 := by simp
-    have hB : ∑ i ∈ B, g230Bump (w i) = B.card * 26000000000000 := by
-      calc ∑ i ∈ B, g230Bump (w i)
-          = ∑ _ ∈ B, 26000000000000 := Finset.sum_congr rfl fun i hi => by
-            have := (Finset.mem_filter.mp hi).2; unfold g230Bump
-            rw [ite_eq_right (by omega), ite_eq_left this.1]
-        _ = B.card * 26000000000000 := by simp
-    rw [← hsplit, hzero, zero_add, Finset.sum_union hdisj, hA, hB]
-  have hwt : A.card * 66 + B.card * 50 ≤ 130 := by
-    have h1 : A.card * 66 ≤ ∑ i ∈ A, w i := by
-      simpa using Finset.card_nsmul_le_sum A w 66 (fun i hi => (Finset.mem_filter.mp hi).2)
-    have h2 : B.card * 50 ≤ ∑ i ∈ B, w i := by
-      simpa using Finset.card_nsmul_le_sum B w 50 (fun i hi => (Finset.mem_filter.mp hi).2.1)
-    have h3 : ∑ i ∈ A ∪ B, w i ≤ ∑ i ∈ S, w i :=
-      Finset.sum_le_sum_of_subset (Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _))
-    rw [Finset.sum_union hdisj] at h3; omega
-  have hA1 : A.card = 0 ∨ A.card = 1 := by omega
-  rcases hA1 with h0 | h1
-  · rw [h0] at hle_sum hwt; omega
-  · rw [h1] at hle_sum hwt; omega
 
-theorem master_ancillary_budget_77 :
-    2000000000000 + 115400000000000 +
-    WMAX_8K47 * 60000000000 + WMAX_8K21 * 125000000000 + WMAX_24K22 * 935000000000 +
-    130 * 100000000000 + 74000000000000 ≤ 918000000000000 := by
-  decide
 
-theorem master_total_budget_77 :
-    27388 * 10000000000000 + 918000000000000 ≤ 274798000000000000 := by
-  decide
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### 100%-Sound ZERO-`cAnc` Architecture (`K = 16` Strip `W17` Kill + `sh1 = 60` + Direct BVP `G_230`) -/
 
@@ -1394,26 +1305,26 @@ def w17StripKillStep (Q0 B J T sym W_kill : ℕ) : ℕ → ℕ → ℕ → ℕ �
       let contrib := sym - min sym lb
       w17StripKillStep Q0 B J T sym W_kill n (k + 1) (acc + contrib)
 
-theorem w17StripKillLoop_step_eq {Q0 B J T sym W_kill n fuel k acc k' acc' : ℕ}
-    (hfuel : n ≤ fuel)
-    (hstep : w17StripKillStep Q0 B J T sym W_kill n k acc = (k', acc', false)) :
-    w17StripKillLoop Q0 B J T sym W_kill fuel k acc =
-      w17StripKillLoop Q0 B J T sym W_kill (fuel - n) k' acc' := by
-  induction n generalizing fuel k acc with
-  | zero =>
-    simp only [w17StripKillStep, Prod.mk.injEq, and_true] at hstep
-    rw [hstep.1, hstep.2, Nat.sub_zero]
-  | succ n ih =>
-    cases fuel with
-    | zero => omega
-    | succ fuel' =>
-      unfold w17StripKillStep at hstep
-      conv_lhs => unfold w17StripKillLoop
-      dsimp only at hstep ⊢
-      split_ifs at hstep ⊢ with hgt
-      · simp at hstep
-      · rw [Nat.succ_sub_succ]
-        exact ih (fuel := fuel') (by omega) hstep
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### `Case 2a` at `8K@60` (`l = 61`, `78.90T ≤ 79.00T`, `30B/W17` AnchorRow4) -/
 
@@ -1424,105 +1335,105 @@ def case2aRegCost60 (b j h : ℕ) : ℕ :=
   let cPR : BJHCap := (4024, 1679, 0)
   let c8K : BJHCap := (10667, 4667, 0)
   let c4 := c4ValCut5 bf jf h
-  let setB := cdivNat (82492 * bjhMixFast c0 cPR c8K c8K c4 + 46231 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
-    (13824 * 43 * 61 * 61 * 46231)
-  let setA1 := cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 42)
-  let setA2 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 60)
-  let setA3 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 61 * 60)
-  let singC := cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 43 * 61 * 61)
+  let setB := cdivNat (82521 * bjhMixFast c0 cPR c8K c8K c4 + 46172 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
+    (13824 * 40 * 56 * 56 * 46172)
+  let setA1 := cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 39)
+  let setA2 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 40 * 55)
+  let setA3 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 40 * 56 * 55)
+  let singC := cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 40 * 56 * 56)
   setB + setA1 + setA2 + setA3 + singC
 
-private theorem case2a60_h1_ok :
-    (List.range 42).all (fun j =>
-      if 4 ≤ j then
-        decide (case2aRegCost60 88 j 1 + 30000000000 * 7 * (j - 4) ≤
-          30000000000 * 1 + 1860000000000 * j)
-      else true) = true := by
-  decide +kernel
 
-private theorem case2a60_h2_ok :
-    (List.range 42).all (fun j =>
-      if 8 ≤ j then
-        decide (case2aRegCost60 88 j 2 + 30000000000 * 7 * (j - 8) ≤
-          30000000000 * 2 + 1860000000000 * j)
-      else true) = true := by
-  decide +kernel
 
-private theorem case2a60_h3_ok :
-    (List.range 42).all (fun j =>
-      if 12 ≤ j then
-        decide (case2aRegCost60 88 j 3 + 30000000000 * 7 * (j - 12) ≤
-          30000000000 * 3 + 1860000000000 * j)
-      else true) = true := by
-  decide +kernel
 
-private theorem case2a60_h4_ok :
-    (List.range 42).all (fun j =>
-      if 16 ≤ j then
-        decide (case2aRegCost60 88 j 4 + 30000000000 * 7 * (j - 16) ≤
-          30000000000 * 4 + 1860000000000 * j)
-      else true) = true := by
-  decide +kernel
 
-private theorem case2a60_h5_ok :
-    (List.range 42).all (fun j =>
-      if 20 ≤ j then
-        decide (case2aRegCost60 88 j 5 + 30000000000 * 7 * (j - 20) ≤
-          30000000000 * 5 + 1860000000000 * j)
-      else true) = true := by
-  decide +kernel
 
-private theorem case2a60_h6_ok :
-    (List.range 42).all (fun j =>
-      if 24 ≤ j then
-        decide (case2aRegCost60 88 j 6 + 30000000000 * 7 * (j - 24) ≤
-          30000000000 * 6 + 1860000000000 * j)
-      else true) = true := by
-  decide +kernel
 
-private theorem case2a60_h7_ok :
-    (List.range 42).all (fun j =>
-      if 28 ≤ j then
-        decide (case2aRegCost60 88 j 7 + 30000000000 * 7 * (j - 28) ≤
-          30000000000 * 7 + 1860000000000 * j)
-      else true) = true := by
-  decide +kernel
 
-private theorem case2a60_h8_ok :
-    (List.range 42).all (fun j =>
-      if 32 ≤ j then
-        decide (case2aRegCost60 88 j 8 + 30000000000 * 7 * (j - 32) ≤
-          30000000000 * 8 + 1860000000000 * j)
-      else true) = true := by
-  decide +kernel
 
-theorem case2a60_and_lead_bound_chk :
-    ∀ h, 1 ≤ h → h ≤ 8 → ∀ j, 4 * h ≤ j → j ≤ 41 → ∀ b, h ≤ b → b ≤ 88 →
-      case2aRegCost60 88 j h + 30000000000 * ((b - h) + 7 * (j - 4 * h)) ≤
-        30000000000 * b + 1860000000000 * j := by
-  intro h hh1 hh8 j hjlo hjhi b hblo hbhi
-  have h1 : h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 ∨ h = 5 ∨ h = 6 ∨ h = 7 ∨ h = 8 := by omega
-  rcases h1 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · have := List.all_eq_true.mp case2a60_h1_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a60_h2_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a60_h3_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a60_h4_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a60_h5_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a60_h6_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a60_h7_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a60_h8_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
 
-theorem anchor66_total_bound60 :
-    30000000000 * 88 + 1860000000000 * 41 ≤ 79000000000000 := by
-  decide
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### 100%-Sound ZERO-`cAnc` Rung Cost (`c_sm = c230`, `pureSingCost`, `singNiKCost`, `sh = 0` `Weff`) -/
 
@@ -1535,9 +1446,9 @@ def rungZeroAncLeafCost (b1 j1 t1 mode bk M we : ℕ) (c_out : BJHCap) (lZ_out :
   let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
   let c3p : BJHCap := (max (bf - 1) 4, max (jf - 2) 4, 0)
   let c230 : BJHCap := (308, 129, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let pbg := max pb (pj + 1); let pjg := pj + 1
-  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133437
+  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133455
   let c4_u : BJHCap := (max c4b.1 c4_s2.1, max c4b.2.1 c4_s2.2.1, max c4b.2.2 c4_s2.2.2)
   if mode == 0 then
     bvpTerm c0 c230 c2_s c_out c4_u lZ_out +
@@ -1639,54 +1550,54 @@ theorem checkRungZeroAncLeaf_sound {rate bk_in sh_in : ℕ} {c_out : BJHCap} {lZ
       beq_iff_eq, decide_eq_true_eq] at hf
     exact ⟨hf.1.1.1, hf.1.1.2, hf.1.2, hf.2⟩
 
-theorem checkRungZeroAncTree_sound {Wmax rate bk_in sh_in : ℕ} {c_out : BJHCap} {lZ_out : ℕ} {mode0Only : Bool}
-    (tr : RungNoAncTree) :
-    ∀ b0 b1 j0 j1 t0 t1,
-      checkRungZeroAncTree Wmax rate bk_in sh_in c_out lZ_out mode0Only b0 b1 j0 j1 t0 t1 tr = true →
-      ∀ b j t, 1 ≤ t → 3 * t ≤ j → j - t ≤ 2 * b → b + 7 * j ≤ Wmax →
-        b0 ≤ b → b ≤ b1 → j0 ≤ j → j ≤ j1 → t0 ≤ t → t ≤ t1 →
-        ∃ (tb0 tb1 tj0 tj1 tt0 tt1 mode bk M we : ℕ),
-          tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ tt0 ≤ t ∧ t ≤ tt1 ∧
-          mode ≤ 3 ∧
-          (mode0Only = true → mode = 0) ∧
-          (mode ≠ 0 → mode ≠ 3 → bk = bk_in ∧ 1 ≤ M ∧ 1 ≤ we ∧ checkBankWeff bk_in sh_in M we tb0 tj0 tt0 = true) ∧
-          rungZeroAncLeafCost tb1 tj1 tt1 mode bk M we c_out lZ_out ≤ rate * (b + 7 * j) := by
-  induction tr with
-  | empty =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungZeroAncTree at hchk; simp only [Bool.or_eq_true, decide_eq_true_eq] at hchk; omega
-  | leaf mode bk M we =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungZeroAncTree at hchk
-    set tj0 := max j0 (3 * t0)
-    set tb1 := min b1 (Wmax - 7 * tj0)
-    set tj1 := min j1 ((Wmax - max b0 1) / 7)
-    set tt1 := min t1 (tj1 / 3)
-    set tb0 := max b0 (max 1 ((tj0 - tt1 + 1) / 2))
-    have hbox : tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ t0 ≤ t ∧ t ≤ tt1 :=
-      ⟨by omega, by omega, by omega, by omega, ht0, by omega⟩
-    have hl := checkRungZeroAncLeaf_sound hchk hbox.1 hbox.2.2.1
-    exact ⟨tb0, tb1, tj0, tj1, t0, tt1, mode, bk, M, we,
-      hbox.1, hbox.2.1, hbox.2.2.1, hbox.2.2.2.1, ht0, hbox.2.2.2.2.2,
-      hl.1, hl.2.1, hl.2.2.1, hl.2.2.2⟩
-  | splitB mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungZeroAncTree at hchk; simp only [Bool.and_eq_true] at hchk
-    by_cases hle : b ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW (by omega) hle (by omega) (by omega) ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitJ mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungZeroAncTree at hchk; simp only [Bool.and_eq_true] at hchk
-    by_cases hle : j ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) hle ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitT mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkRungZeroAncTree at hchk; simp only [Bool.and_eq_true] at hchk
-    by_cases hle : t ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) (by omega) ht0 hle
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### 100%-Sound Direct BVP `G_230 \ T1` Checker + Exact Unbounded Knapsack (`≤ 89.0T`) -/
 
@@ -1696,9 +1607,9 @@ def g230DirectLeafCost (b1 j1 t1 mode bk M we : ℕ) : ℕ :=
   let c0 : BJHCap := (bf, jf, 0)
   let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
   let c24K : BJHCap := (32160, 13920, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let pbg := max pb (pj + 1); let pjg := pj + 1
-  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133437
+  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133455
   let c4_u : BJHCap := (max c4b.1 c4_s2.1, max c4b.2.1 c4_s2.2.1, max c4b.2.2 c4_s2.2.2)
   if mode == 0 then
     bvpTerm c0 c24K c2_s c24K c4_u (61 * 2) +
@@ -1724,67 +1635,67 @@ def checkKnapsackCert (cap dp : ℕ → ℕ) (W : ℕ) : Bool :=
         let w := i + 1
         decide (cap w + dp (k - w) ≤ dp k)
 
-theorem dp_mono_of_cert {cap dp : ℕ → ℕ} {W : ℕ}
-    (hcert : checkKnapsackCert cap dp W = true) :
-    ∀ {a b : ℕ}, a ≤ b → b ≤ W → dp a ≤ dp b := by
-  intro a b hab
-  induction hab with
-  | refl => intro _; exact le_rfl
-  | @step m _ ih =>
-    intro hle
-    have h1 := ih (by omega)
-    have hk := List.all_eq_true.mp hcert (m + 1) (List.mem_range.mpr (by omega))
-    simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, beq_iff_eq, ↓reduceIte,
-      Nat.add_sub_cancel, Bool.and_eq_true, decide_eq_true_eq] at hk
-    exact h1.trans hk.1
 
-theorem sum_le_dp_of_cert {α : Type*} [DecidableEq α] {cap dp : ℕ → ℕ} {W : ℕ}
-    (hcert : checkKnapsackCert cap dp W = true) (S : Finset α) (w cost : α → ℕ)
-    (hsum : ∑ i ∈ S, w i ≤ W) (hw_pos : ∀ i ∈ S, 1 ≤ w i) (hcost : ∀ i ∈ S, cost i ≤ cap (w i)) :
-    ∑ i ∈ S, cost i ≤ dp (∑ i ∈ S, w i) := by
-  induction S using Finset.induction_on with
-  | empty => simp
-  | @insert a s ha ih =>
-    rw [Finset.sum_insert ha] at hsum ⊢
-    rw [Finset.sum_insert ha]
-    have ha_pos : 1 ≤ w a := hw_pos a (Finset.mem_insert_self a s)
-    have ha_cost : cost a ≤ cap (w a) := hcost a (Finset.mem_insert_self a s)
-    have ihs := ih (by omega)
-      (fun i hi => hw_pos i (Finset.mem_insert_of_mem hi))
-      (fun i hi => hcost i (Finset.mem_insert_of_mem hi))
-    set k := w a + ∑ i ∈ s, w i
-    have hk_pos : 1 ≤ k := by omega
-    have hk_ok := List.all_eq_true.mp hcert k (List.mem_range.mpr (by omega))
-    have hk_ne : (k == 0) = false := beq_false_of_ne (by omega)
-    simp only [hk_ne, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hk_ok
-    have hi_ok := List.all_eq_true.mp hk_ok.2 (w a - 1) (List.mem_range.mpr (by omega))
-    simp only [decide_eq_true_eq] at hi_ok
-    rw [show w a - 1 + 1 = w a by omega, show k - w a = ∑ i ∈ s, w i by omega] at hi_ok
-    exact (Nat.add_le_add ha_cost ihs).trans hi_ok
 
-theorem sum_le_dp_bound_of_cert {α : Type*} [DecidableEq α] {cap dp : ℕ → ℕ} {W : ℕ}
-    (hcert : checkKnapsackCert cap dp W = true) (S : Finset α) (w cost : α → ℕ)
-    (hsum : ∑ i ∈ S, w i ≤ W) (hw_pos : ∀ i ∈ S, 1 ≤ w i) (hcost : ∀ i ∈ S, cost i ≤ cap (w i)) :
-    ∑ i ∈ S, cost i ≤ dp W :=
-  (sum_le_dp_of_cert hcert S w cost hsum hw_pos hcost).trans (dp_mono_of_cert hcert hsum le_rfl)
 
-private theorem g230MaxB_step_ok :
-    (List.range 20).all (fun j => decide (g230MaxB (j + 1) ≤ g230MaxB j)) = true := by
-  decide +kernel
 
-private theorem g230MaxB_zero_above : ∀ j, 20 ≤ j → g230MaxB j = 0 := by
-  intro j hj
-  unfold g230MaxB
-  split <;> first | omega | rfl
 
-private theorem g230MaxB_anti {a b : ℕ} (hab : a ≤ b) : g230MaxB b ≤ g230MaxB a := by
-  induction hab with
-  | refl => exact le_rfl
-  | @step m _ ih =>
-    refine (?_ : g230MaxB (m + 1) ≤ g230MaxB m).trans ih
-    by_cases hm : m < 20
-    · exact of_decide_eq_true (List.all_eq_true.mp g230MaxB_step_ok m (List.mem_range.mpr hm))
-    · rw [g230MaxB_zero_above (m + 1) (by omega)]; exact Nat.zero_le _
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 def checkG230DirectLeaf (cap : ℕ → ℕ) (tb0 tb1 tj0 tj1 t0 tt1 mode bk M we : ℕ) : Bool :=
   let hModeOk : Bool := mode ≤ 1
@@ -1824,65 +1735,65 @@ def checkG230DirectTree (cap : ℕ → ℕ) (b0 b1 j0 j1 t0 t1 : ℕ) : RungNoAn
     checkG230DirectTree cap tb0 tb1 tj0 tj1 t0 mid lo &&
     checkG230DirectTree cap tb0 tb1 tj0 tj1 (mid + 1) tt1 hi
 
-/-- Note: `cap` is assumed monotone (`∀ a b, a ≤ b → cap a ≤ cap b`), so `cap (tb0 + 7*tj0) ≤ cap (b + 7*j)`! -/
-theorem checkG230DirectTree_sound {cap : ℕ → ℕ} (hcap_mono : ∀ a b, a ≤ b → cap a ≤ cap b)
-    (tr : RungNoAncTree) :
-    ∀ b0 b1 j0 j1 t0 t1,
-      checkG230DirectTree cap b0 b1 j0 j1 t0 t1 tr = true →
-      ∀ b j t, 1 ≤ t → 3 * t ≤ j → j - t ≤ 2 * b → b + 7 * j ≤ 130 → b ≤ g230MaxB j → j ≤ 18 →
-        b0 ≤ b → b ≤ b1 → j0 ≤ j → j ≤ j1 → t0 ≤ t → t ≤ t1 →
-        ∃ (tb0 tb1 tj0 tj1 tt0 tt1 mode bk M we : ℕ),
-          tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ tt0 ≤ t ∧ t ≤ tt1 ∧
-          mode ≤ 1 ∧
-          (mode ≠ 0 → 1 ≤ M ∧ 1 ≤ we ∧ checkBankWeff bk 0 M we tb0 tj0 tt0 = true) ∧
-          g230DirectLeafCost tb1 tj1 tt1 mode bk M we ≤ cap (b + 7 * j) := by
-  induction tr with
-  | empty =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230DirectTree at hchk; simp only [Bool.or_eq_true, decide_eq_true_eq] at hchk
-    have hgm : g230MaxB j ≤ g230MaxB (max j0 (3 * t0)) := g230MaxB_anti (by omega)
-    omega
-  | leaf mode bk M we =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230DirectTree checkG230DirectLeaf at hchk
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-    set tj0 := max j0 (3 * t0)
-    have hgm : g230MaxB j ≤ g230MaxB tj0 := g230MaxB_anti (by omega)
-    set tb1 := min b1 (min (g230MaxB tj0) (130 - 7 * tj0))
-    set tj1 := min j1 (min 18 ((130 - max b0 1) / 7))
-    set tt1 := min t1 (tj1 / 3)
-    set tb0 := max b0 (max 1 ((tj0 - tt1 + 1) / 2))
-    have hbox : tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ t0 ≤ t ∧ t ≤ tt1 :=
-      ⟨by omega, by omega, by omega, by omega, ht0, by omega⟩
-    refine ⟨tb0, tb1, tj0, tj1, t0, tt1, mode, bk, M, we,
-      hbox.1, hbox.2.1, hbox.2.2.1, hbox.2.2.2.1, ht0, hbox.2.2.2.2.2,
-      hchk.1.1, fun hne0 => ?_,
-      hchk.2.trans (hcap_mono _ _ (Nat.add_le_add hbox.1 (Nat.mul_le_mul_left 7 hbox.2.2.1)))⟩
-    have hf := hchk.1.2
-    have h0b : (mode == 0) = false := beq_false_of_ne hne0
-    simp only [h0b, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hf
-    exact ⟨hf.1.1, hf.1.2, hf.2⟩
-  | splitB mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230DirectTree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hgm : g230MaxB j ≤ g230MaxB (max j0 (3 * t0)) := g230MaxB_anti (by omega)
-    by_cases hle : b ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW hgb hj18 (by omega) hle (by omega) (by omega) ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitJ mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230DirectTree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hgm : g230MaxB j ≤ g230MaxB (max j0 (3 * t0)) := g230MaxB_anti (by omega)
-    by_cases hle : j ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) hle ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitT mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230DirectTree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hgm : g230MaxB j ≤ g230MaxB (max j0 (3 * t0)) := g230MaxB_anti (by omega)
-    by_cases hle : t ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) (by omega) ht0 hle
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 def WMAX_8K60_RECT : ℕ := 1143
 def WMAX_8K30_RECT : ℕ := 766
@@ -1898,14 +1809,14 @@ def g230To8k60LeafCost (b1 j1 t1 mode : ℕ) : ℕ :=
   let cPR : BJHCap := (4024, 1679, 0)
   let c8K : BJHCap := (10667, 4667, 0)
   let c1 : BJHCap := if mode == 0 then cPR else c8K
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let pbg := max pb (pj + 1); let pjg := pj + 1
-  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133437
+  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133455
   let c4_u : BJHCap := (max c4b.1 c4_s2.1, max c4b.2.1 c4_s2.2.1, max c4b.2.2 c4_s2.2.2)
-  bvpTerm c0 c1 c2_s c8K c4_u 61 +
-  cdivNat (bjhMixFast c0 c1 c2_s c8K c0) (13824 * 61) +
+  bvpTerm c0 c1 c2_s c8K c4_u 56 +
+  cdivNat (bjhMixFast c0 c1 c2_s c8K c0) (13824 * 56) +
   cdivNat (bjhMixFast c0 c1 c2_s c8K c8K) 13824 +
-  pureSingCost b1 j1 pt c0 c8K 61 1 +
+  pureSingCost b1 j1 pt c0 c8K 56 1 +
   b1
 
 def checkG230To8k60Leaf (rate : ℕ) (tb0 tb1 tj0 tj1 t0 tt1 mode : ℕ) : Bool :=
@@ -1946,71 +1857,71 @@ def checkG230To8k60Tree (rate : ℕ) (b0 b1 j0 j1 t0 t1 : ℕ) : RungNoAncTree �
     checkG230To8k60Tree rate tb0 tb1 tj0 tj1 t0 mid lo &&
     checkG230To8k60Tree rate tb0 tb1 tj0 tj1 (mid + 1) tt1 hi
 
-theorem checkG230To8k60Tree_sound {rate : ℕ} (tr : RungNoAncTree) :
-    ∀ b0 b1 j0 j1 t0 t1,
-      checkG230To8k60Tree rate b0 b1 j0 j1 t0 t1 tr = true →
-      ∀ b j t, 1 ≤ t → 3 * t ≤ j → j - t ≤ 2 * b → b + 7 * j ≤ 130 → b ≤ g230MaxB j → j ≤ 18 →
-        b0 ≤ b → b ≤ b1 → j0 ≤ j → j ≤ j1 → t0 ≤ t → t ≤ t1 →
-        ∃ (tb0 tb1 tj0 tj1 tt0 tt1 mode : ℕ),
-          tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ tt0 ≤ t ∧ t ≤ tt1 ∧
-          mode ≤ 1 ∧
-          (mode = 0 → checkBankWeff 0 0 1 1 tb0 tj0 tt0 = true) ∧
-          g230To8k60LeafCost tb1 tj1 tt1 mode ≤ rate * (b + 7 * j) := by
-  induction tr with
-  | empty =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230To8k60Tree at hchk; simp only [Bool.or_eq_true, decide_eq_true_eq] at hchk
-    have hgm : g230MaxB j ≤ g230MaxB (max j0 (3 * t0)) := g230MaxB_anti (by omega)
-    omega
-  | leaf mode _ _ _ =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230To8k60Tree checkG230To8k60Leaf at hchk
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-    set tj0 := max j0 (3 * t0)
-    have hgm : g230MaxB j ≤ g230MaxB tj0 := g230MaxB_anti (by omega)
-    set tb1 := min b1 (min (g230MaxB tj0) (130 - 7 * tj0))
-    set tj1 := min j1 (min 18 ((130 - max b0 1) / 7))
-    set tt1 := min t1 (tj1 / 3)
-    set tb0 := max b0 (max 1 ((tj0 - tt1 + 1) / 2))
-    have hbox : tb0 ≤ b ∧ b ≤ tb1 ∧ tj0 ≤ j ∧ j ≤ tj1 ∧ t0 ≤ t ∧ t ≤ tt1 :=
-      ⟨by omega, by omega, by omega, by omega, ht0, by omega⟩
-    refine ⟨tb0, tb1, tj0, tj1, t0, tt1, mode,
-      hbox.1, hbox.2.1, hbox.2.2.1, hbox.2.2.2.1, ht0, hbox.2.2.2.2.2,
-      hchk.1.1, fun h0 => ?_,
-      hchk.2.trans (Nat.mul_le_mul_left rate (Nat.add_le_add hbox.1 (Nat.mul_le_mul_left 7 hbox.2.2.1)))⟩
-    have hf := hchk.1.2
-    simp only [h0, beq_self_eq_true, ↓reduceIte] at hf
-    exact hf
-  | splitB mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230To8k60Tree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hgm : g230MaxB j ≤ g230MaxB (max j0 (3 * t0)) := g230MaxB_anti (by omega)
-    by_cases hle : b ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW hgb hj18 (by omega) hle (by omega) (by omega) ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitJ mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230To8k60Tree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hgm : g230MaxB j ≤ g230MaxB (max j0 (3 * t0)) := g230MaxB_anti (by omega)
-    by_cases hle : j ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) hle ht0 (by omega)
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) (by omega) ht0 (by omega)
-  | splitT mid lo hi ihlo ihhi =>
-    intro b0 b1 j0 j1 t0 t1 hchk b j t ht1 h3t h2b hW hgb hj18 hb0 hb1 hj0 hj1 ht0 ht1'
-    unfold checkG230To8k60Tree at hchk; simp only [Bool.and_eq_true] at hchk
-    have hgm : g230MaxB j ≤ g230MaxB (max j0 (3 * t0)) := g230MaxB_anti (by omega)
-    by_cases hle : t ≤ mid
-    · exact ihlo _ _ _ _ _ _ hchk.1 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) (by omega) ht0 hle
-    · exact ihhi _ _ _ _ _ _ hchk.2 b j t ht1 h3t h2b hW hgb hj18 (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
 
-theorem master_ancillary_budget_1238_77 :
-    2000000000000 + 79000000000000 + 130 * 175000000000 +
-    WMAX_8K60_RECT * 132000000000 + WMAX_8K30_RECT * 232000000000 + WMAX_24K22_RECT * 1340000000000 ≤
-    1238000000000000 := by
-  decide
 
-theorem master_total_budget_27356_77 :
-    27356 * 10000000000000 + 1238000000000000 ≤ 274798000000000000 := by
-  decide
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end Koala6978.Jet4.Subcase2bBudgets

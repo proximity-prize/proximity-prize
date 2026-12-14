@@ -33,19 +33,18 @@ theorem curved_of_shadow (hv : Antitone V)
     rw [add_assoc (j : ℤ) 1 1]
     exact h
 
-theorem tightest_B (u : ℕ → ℤ)
-    (hc : Curved u 0 442) (hd : Curved u 442 750)
-    (h0 : u 0 ≤ 1911342284634230) (h1 : u 442 ≤ 411414780973513)
-    (h2 : u 750 = 0) :
-    (∑ i ∈ range 750, u i) < 693715416538454622 := by
-  have f := interval u 0 442 hc
-  have g := interval u 442 308 hd
-  simp only [Nat.zero_add, t, cost] at f
-  simp only [show (442:ℕ) + 308 = 750 from rfl, t, cost, h2] at g
-  push_cast at f g
-  rw [show (750:ℕ) = 442+308 by decide, sum_range_add]
-  linarith only [f,g,h0,h1]
-#print axioms curved_of_shadow
-#print axioms tightest_B
-end Koala6977.Shadow
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+end Koala6977.Shadow

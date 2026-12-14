@@ -1033,12 +1033,12 @@ def fastValue (q : Research6966.FarSourceArithmetic.Request) (A h : ℕ) : ℤ :
     fastPhaseNat q.bank.shape A h q.reserve q.slope q.excess q.seed 1 : ℕ) : ℤ) -
     (P1_7.debit h q.bank : ℤ)
 
-theorem far_value_eq (q : Research6966.FarSourceArithmetic.Request) (A h : ℕ)
-    (hJ : q.bank.shape.J < 131071 - h) :
-    ((Research6966.FarSourceArithmetic.fastPhase q.bank.shape A h q.reserve q.slope q.excess q.seed 0 -
-      Research6966.FarSourceArithmetic.fastPhase q.bank.shape A h q.reserve q.slope q.excess q.seed 1 : ℕ) : ℤ) -
-      (P1_7.debit h q.bank : ℤ) = fastValue q A h := by
-  unfold fastValue
-  rw [far_fastPhase_eq _ _ _ _ _ _ _ 0 hJ, far_fastPhase_eq _ _ _ _ _ _ _ 1 hJ]
+
+
+
+
+
+
+
 
 end Opt6972MidPhase

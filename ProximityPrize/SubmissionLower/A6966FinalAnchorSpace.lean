@@ -61,32 +61,32 @@ def cap (s : ℕ) : ℕ :=
   if s ≤ 142 then 36 else
   36))
 
-theorem cap_le_grade (s : ℕ) : cap s ≤ s := min_le_left _ _
 
-theorem cap_le_index (s : ℕ) : cap s ≤ 58 := (min_le_right _ _).trans (min_le_left _ _)
 
-private theorem gradeLimit_tail {t : ℕ} (ht : 58 < t) : gradeLimit t = 120 := by
-  simp only [gradeLimit, if_pos ht]
 
-theorem gradeLimit_antitone : Antitone gradeLimit := by
-  apply antitone_nat_of_succ_le
-  intro n
-  by_cases hn : n < 59
-  · have checks : ∀ t : Fin 59, gradeLimit (t.val + 1) ≤ gradeLimit t := by decide +kernel
-    exact checks ⟨n, hn⟩
-  · rw [gradeLimit_tail (by omega), gradeLimit_tail (by omega)]
 
-theorem cap_of_grade {s t : ℕ} (ht : t ≤ 58) (hts : t ≤ s) (h : s ≤ gradeLimit t) : t ≤ cap s := by
-  have hb : (List.range 59).all (fun i => decide (gradeLimit i ≤ 142)) = true := by decide +kernel
-  have hh := of_decide_eq_true (List.all_eq_true.mp hb t (List.mem_range.mpr (by omega)))
-  have checks : (List.range 143).all (fun s => (List.range 59).all
-      (fun t => decide (t ≤ s → s ≤ gradeLimit t → t ≤ cap s))) = true := by decide +kernel
-  exact (of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp checks s
-    (List.mem_range.mpr (by omega))) t (List.mem_range.mpr (by omega)))) hts h
 
-theorem cap_active (s : ℕ) (hs : s ≤ 142) : s + cap s ≤ 178 := by
-  have checks : (List.range 143).all (fun g => decide (g + cap g ≤ 178)) = true := by decide +kernel
-  exact of_decide_eq_true (List.all_eq_true.mp checks s (List.mem_range.mpr (by omega)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 def AnchorEligible (u : JetVariable 3 →₀ ℕ) : Prop :=
   u.some.degree ≤ 142 ∧ u.some.weight (fun i => i.val) ≤ 58 ∧ u (some 3) ≤ 15 ∧

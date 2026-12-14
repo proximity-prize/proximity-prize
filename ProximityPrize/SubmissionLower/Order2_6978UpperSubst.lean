@@ -11,8 +11,8 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Order-2 69.78 Upper Supply, Jacobian Escape, and Cleared Substitution (`Order2_6978UpperSubst.lean`)
 
-Self-contained `69.78` (`A = 179652, H = 33911, W = 28744319, d = 133804`, `[2429, 2733]`,
-`1 ≤ s ≤ 30`) retune of the Order-2 CRT jet pole bank `(m = 160, B = 222, J = 64, U = 1650)`,
+Self-contained `69.78` (`A = 179623, H = 33969, W = 28739679, d = 133870`, `[2491, 2799]`,
+`1 ≤ s ≤ 30`) retune of the Order-2 CRT jet pole bank `(m = 160, B = 222, J = 64, U = 1709)`,
 reusing `Order2BankCore`, `Order2NodeRank`, `Order2BankExists`, and `Order2JacobianEscape`.
 -/
 
@@ -102,26 +102,26 @@ private theorem sumJetBC2_222_64 : sumJetBC2 222 64 = 6458496 := by
     apply Finset.sum_congr rfl; intro e2 _; rw [sumRangeFast_eq]
   rw [h1]; decide +kernel
 
-/-- Concrete supply-exceeds-avoidance theorem for `(m = 160, B = 222, J = 64, U = 1650)`
-uniformly across ALL heights `2429 ≤ h ≤ 2733` (`W = 160 * 179652 - 1 = 28744319`). -/
-theorem supply_gt_avoid2_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h ≤ 2733)
+/-- Concrete supply-exceeds-avoidance theorem for `(m = 160, B = 222, J = 64, U = 1709)`
+uniformly across ALL heights `2491 ≤ h ≤ 2799` (`W = 160 * 179623 - 1 = 28739679`). -/
+theorem supply_gt_avoid2_6978Upper {h : ℕ} (hlo : 2491 ≤ h) (hhi : h ≤ 2799)
     {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D) (word : K1.I → K1_14.L) :
-    3 * h * K1_14.triangle 1650 * sumJetBC2 222 64 <
-      ∑ k ∈ Finset.range 28744320, Module.finrank K1_14.FX (evaluated2 Crt word 160 222 64 1650 k) := by
-  have hw : rawWidthCond2 h 222 64 28744319 := by
+    3 * h * K1_14.triangle 1709 * sumJetBC2 222 64 <
+      ∑ k ∈ Finset.range 28739680, Module.finrank K1_14.FX (evaluated2 Crt word 160 222 64 1709 k) := by
+  have hw : rawWidthCond2 h 222 64 28739679 := by
     intro q hq r _
-    have hmul : q * (131071 - h) ≤ 222 * (131071 - 2429) := Nat.mul_le_mul hq (by omega)
+    have hmul : q * (131071 - h) ≤ 222 * (131071 - 2491) := Nat.mul_le_mul hq (by omega)
     omega
   have hge := evaluated2_sum_ge (hpos := by omega) (hchar := by change h < 2130706433; omega)
-    (hhi := by omega) Crt word (m := 160) (U := 1650) hw
+    (hhi := by omega) Crt word (m := 160) (U := 1709) hw
   have hvol := rawSlotVolume2_eq hw
   rw [sumSlots2_222_64, sumOrd2_222_64, sumDeg2_222_64] at hvol
   unfold rawVolume2 at hge
   rw [nodeRank2_160_222_64, poleMoment2_222_64] at hge
   rw [sumJetBC2_222_64]
   have hcardI : Fintype.card K1.I = 262144 := Fintype.card_fin (2^18)
-  have htri : K1_14.triangle 1650 = 1363726 := by unfold K1_14.triangle; norm_num
-  rw [hcardI, show (28744319 + 1 : ℕ) = 28744320 from rfl] at hge
+  have htri : K1_14.triangle 1709 = 1462905 := by unfold K1_14.triangle; norm_num
+  rw [hcardI, show (28739679 + 1 : ℕ) = 28739680 from rfl] at hge
   rw [htri] at hge ⊢
   omega
 
@@ -288,16 +288,16 @@ private theorem finrank_jet2Filt6978Upper_step (B J U k : ℕ) (V : Submodule FX
   omega
 
 /-- **CASE A MASTER ESCAPE THEOREM:**
-Whenever `jacDet G ≠ 0` and `2429 ≤ h ≤ 2733`, our Order-2 bank `(160, 222, 64, 1650)`
-produces a `W < 28744320` and `Q ∈ complete2 Crt word 160 222 64 1650 W` with
+Whenever `jacDet G ≠ 0` and `2491 ≤ h ≤ 2799`, our Order-2 bank `(160, 222, 64, 1709)`
+produces a `W < 28739680` and `Q ∈ complete2 Crt word 160 222 64 1709 W` with
 `substEval2 G (centerEval2 Q) ≠ 0`! -/
-theorem escape_of_jacDet_ne_zero_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h ≤ 2733)
+theorem escape_of_jacDet_ne_zero_6978Upper {h : ℕ} (hlo : 2491 ≤ h) (hhi : h ≤ 2799)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (G : Jet) (hJ : jacDet G ≠ 0) :
-    ∃ W < 28744320, ∃ Q ∈ complete2 Crt word 160 222 64 1650 W,
+    ∃ W < 28739680, ∃ Q ∈ complete2 Crt word 160 222 64 1709 W,
       substEval2 G (centerEval2 Q) ≠ 0 := by
   by_contra! hall
-  have hall_eval : ∀ W < 28744320, ∀ P ∈ evaluated2 Crt word 160 222 64 1650 W,
+  have hall_eval : ∀ W < 28739680, ∀ P ∈ evaluated2 Crt word 160 222 64 1709 W,
       substEval2 G P = 0 := by
     intro W hW P hP
     refine Submodule.span_induction (p := fun P _ => substEval2 G P = 0) ?_ ?_ ?_ ?_ hP
@@ -309,22 +309,22 @@ theorem escape_of_jacDet_ne_zero_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h
         apply MvPolynomial.ext; intro e; apply MvPolynomial.ext; intro u
         simp [MvPolynomial.coeff_C_mul]
       rw [hsmul, map_mul, hx, mul_zero]
-  -- Telescope `finrank FX (evaluated2 ... W)` along `jet2Filt6978Upper 222 64 1650 k` (`k = 0..64`):
+  -- Telescope `finrank FX (evaluated2 ... W)` along `jet2Filt6978Upper 222 64 1709 k` (`k = 0..64`):
   have hW_tele (W : ℕ) :
-      Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W) =
+      Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W) =
         ∑ k ∈ Finset.range 65,
-          (Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 (k + 1) :
+          (Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 (k + 1) :
               Submodule FX Jet2) -
-            Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 k :
+            Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 k :
               Submodule FX Jet2)) := by
     let f (k : ℕ) := Module.finrank FX
-      (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 k : Submodule FX Jet2)
+      (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 k : Submodule FX Jet2)
     have hmono : ∀ k, f k ≤ f (k + 1) := by
       intro k
-      haveI : Module.Finite FX (jet2Filt6978Upper 222 64 1650 (k + 1)) := jet2Filt6978Upper_finite 222 64 1650 (k + 1)
-      haveI : IsNoetherian FX (jet2Filt6978Upper 222 64 1650 (k + 1)) :=
+      haveI : Module.Finite FX (jet2Filt6978Upper 222 64 1709 (k + 1)) := jet2Filt6978Upper_finite 222 64 1709 (k + 1)
+      haveI : IsNoetherian FX (jet2Filt6978Upper 222 64 1709 (k + 1)) :=
         isNoetherian_of_isNoetherianRing_of_finite FX _
-      haveI : Module.Finite FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 (k + 1) :
+      haveI : Module.Finite FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 (k + 1) :
           Submodule FX Jet2) :=
         Module.Finite.of_injective (Submodule.inclusion inf_le_right) (Submodule.inclusion_injective inf_le_right)
       apply Submodule.finrank_mono
@@ -332,7 +332,7 @@ theorem escape_of_jacDet_ne_zero_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h
       have h := hP e u hne
       exact ⟨h.1, h.2.1, h.2.2.1, Nat.lt_succ_of_lt h.2.2.2⟩
     have hf0 : f 0 = 0 := by
-      have hbot : (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 0 :
+      have hbot : (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 0 :
           Submodule FX Jet2) = ⊥ := by
         rw [Submodule.eq_bot_iff]
         intro P hP
@@ -341,7 +341,7 @@ theorem escape_of_jacDet_ne_zero_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h
         have := (hP.2 e u (by simpa using hne)).2.2.2
         omega
       dsimp only [f]; rw [hbot, finrank_bot]
-    have hf65 : f 65 = Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W) := by
+    have hf65 : f 65 = Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W) := by
       dsimp only [f]
       rw [inf_eq_left.mpr (evaluated2_le_jet2Filt6978Upper Crt word)]
     have hsum_tele : ∀ n, ∑ k ∈ Finset.range n, (f (k + 1) - f k) = f n - f 0 := by
@@ -358,15 +358,15 @@ theorem escape_of_jacDet_ne_zero_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h
         have hnn := hmono n
         omega
     rw [hsum_tele 65, hf0, Nat.sub_zero, hf65]
-  -- If `W + 3 * h * k < 28744320`, the `k`-th step vanishes by `vanish_of_all_shifts`!
-  have hstep_zero (k W : ℕ) (hk : k < 65) (hW : W + 3 * h * k < 28744320) :
-      Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 (k + 1) :
+  -- If `W + 3 * h * k < 28739680`, the `k`-th step vanishes by `vanish_of_all_shifts`!
+  have hstep_zero (k W : ℕ) (hk : k < 65) (hW : W + 3 * h * k < 28739680) :
+      Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 (k + 1) :
           Submodule FX Jet2) -
-        Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 k :
+        Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 k :
           Submodule FX Jet2) = 0 := by
-    have heq : (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 (k + 1) :
+    have heq : (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 (k + 1) :
         Submodule FX Jet2) =
-      (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 k : Submodule FX Jet2) := by
+      (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 k : Submodule FX Jet2) := by
       apply le_antisymm
       · intro P hP
         refine ⟨hP.1, fun e u hne => ?_⟩
@@ -388,48 +388,48 @@ theorem escape_of_jacDet_ne_zero_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h
           have h := hP e u hne; exact ⟨h.1, h.2.1, h.2.2.1, Nat.lt_succ_of_lt h.2.2.2⟩
     rw [heq, Nat.sub_self]
   have hsum_le :
-      ∑ W ∈ Finset.range 28744320, Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W) ≤
-        3 * h * K1_14.triangle 1650 * sumJetBC2 222 64 := by
+      ∑ W ∈ Finset.range 28739680, Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W) ≤
+        3 * h * K1_14.triangle 1709 * sumJetBC2 222 64 := by
     simp_rw [hW_tele]
     rw [Finset.sum_comm]
     have hinner (k : ℕ) (hk : k ∈ Finset.range 65) :
-        ∑ W ∈ Finset.range 28744320,
-          (Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 (k + 1) :
+        ∑ W ∈ Finset.range 28739680,
+          (Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 (k + 1) :
               Submodule FX Jet2) -
-            Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 k :
+            Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 k :
               Submodule FX Jet2)) ≤
-        (3 * h * k) * (K1_14.triangle 1650 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card) := by
+        (3 * h * k) * (K1_14.triangle 1709 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card) := by
       have hklt : k < 65 := Finset.mem_range.mp hk
-      let S := (Finset.range 28744320).filter (fun W => 28744320 ≤ W + 3 * h * k)
-      have hS_sub : ∑ W ∈ Finset.range 28744320,
-          (Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 (k + 1) :
+      let S := (Finset.range 28739680).filter (fun W => 28739680 ≤ W + 3 * h * k)
+      have hS_sub : ∑ W ∈ Finset.range 28739680,
+          (Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 (k + 1) :
               Submodule FX Jet2) -
-            Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 k :
+            Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 k :
               Submodule FX Jet2)) =
           ∑ W ∈ S,
-          (Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 (k + 1) :
+          (Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 (k + 1) :
               Submodule FX Jet2) -
-            Module.finrank FX (evaluated2 Crt word 160 222 64 1650 W ⊓ jet2Filt6978Upper 222 64 1650 k :
+            Module.finrank FX (evaluated2 Crt word 160 222 64 1709 W ⊓ jet2Filt6978Upper 222 64 1709 k :
               Submodule FX Jet2)) := by
         symm
         apply Finset.sum_subset (Finset.filter_subset _ _)
         intro W hW hnot
-        have hlt : W + 3 * h * k < 28744320 := by
+        have hlt : W + 3 * h * k < 28739680 := by
           by_contra hge; exact hnot (Finset.mem_filter.mpr ⟨hW, not_lt.mp hge⟩)
         exact hstep_zero k W hklt hlt
       rw [hS_sub]
       have hcardS : S.card ≤ 3 * h * k := by
-        have hsubIco : S ⊆ Finset.Ico (28744320 - 3 * h * k) 28744320 := by
+        have hsubIco : S ⊆ Finset.Ico (28739680 - 3 * h * k) 28739680 := by
           intro W hW
           obtain ⟨hW1, hW2⟩ := Finset.mem_filter.mp hW
           have := Finset.mem_range.mp hW1
           exact Finset.mem_Ico.mpr ⟨by omega, this⟩
         exact (Finset.card_le_card hsubIco).trans (by rw [Nat.card_Ico]; omega)
-      calc ∑ W ∈ S, _ ≤ ∑ _ ∈ S, (K1_14.triangle 1650 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card) :=
-            Finset.sum_le_sum fun W _ => finrank_jet2Filt6978Upper_step 222 64 1650 k _
-        _ = S.card * (K1_14.triangle 1650 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card) := by
+      calc ∑ W ∈ S, _ ≤ ∑ _ ∈ S, (K1_14.triangle 1709 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card) :=
+            Finset.sum_le_sum fun W _ => finrank_jet2Filt6978Upper_step 222 64 1709 k _
+        _ = S.card * (K1_14.triangle 1709 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card) := by
             rw [Finset.sum_const, smul_eq_mul]
-        _ ≤ (3 * h * k) * (K1_14.triangle 1650 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card) :=
+        _ ≤ (3 * h * k) * (K1_14.triangle 1709 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card) :=
             Nat.mul_le_mul_right _ hcardS
     refine (Finset.sum_le_sum hinner).trans_eq ?_
     have hsum_bc : ∑ k ∈ Finset.range 65,
@@ -454,11 +454,11 @@ theorem escape_of_jacDet_ne_zero_6978Upper {h : ℕ} (hlo : 2429 ≤ h) (hhi : h
       rw [Finset.sum_congr rfl (fun e he => (Finset.mem_filter.mp he).2), Finset.sum_const,
         smul_eq_mul, mul_comm]
     calc ∑ k ∈ Finset.range 65,
-          3 * h * k * (K1_14.triangle 1650 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card)
-        = (3 * h * K1_14.triangle 1650) * ∑ k ∈ Finset.range 65,
+          3 * h * k * (K1_14.triangle 1709 * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card)
+        = (3 * h * K1_14.triangle 1709) * ∑ k ∈ Finset.range 65,
             k * ((jetExpFinset 222 64).filter (fun e => e 1 + e 2 = k)).card := by
           rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro k _; ring
-      _ = 3 * h * K1_14.triangle 1650 * sumJetBC2 222 64 := by rw [hsum_bc]
+      _ = 3 * h * K1_14.triangle 1709 * sumJetBC2 222 64 := by rw [hsum_bc]
   have hgt := supply_gt_avoid2_6978Upper hlo hhi Crt word
   omega
 
@@ -964,11 +964,11 @@ theorem evaluate_clearedSubstGen {G : Jet} (hslope : G.natDegree = 1)
 For any prime linear seed `G` of `jetDegree G = 2` and `seedDegree G ≤ s` (`1 ≤ s ≤ 18`),
 at any height `2295 ≤ M.overhead ≤ 2329`, if `jacDet G ≠ 0`, then the set `T` of marks
 vanishing on `G` satisfies the exact one-shot `price_equation` bound with `H` of `y₀`-degree `≤ 318`
-and seed-degree `≤ 1650 + 96 * s`! -/
-theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
+and seed-degree `≤ 1709 + 96 * s`! -/
+theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33969 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (hlo : 2429 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2733)
+    (hlo : 2491 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2799)
     (hnoPole : ∀ i k, (D.block i).eval (nodeL k) ≠ 0)
     (hres : ∀ γ ∈ T, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} {s : ℕ} (hs1 : 1 ≤ s) (hs30 : s ≤ 30)
@@ -976,8 +976,8 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
     (hseed : seedDegree G ≤ s) (hJ : jacDet G ≠ 0)
     (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     (T.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
-      (((318 * s ^ 2 + 2 * (1650 + 96 * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 := by
+      (((318 * s ^ 2 + 2 * (1709 + 96 * s) * s : ℕ) : ℚ)) *
+        MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := by
   -- Step 1: Escape `G` via `escape_of_jacDet_ne_zero_6978Upper`!
   obtain ⟨W, hW, Q, hQ, hsub_ne⟩ :=
     escape_of_jacDet_ne_zero_6978Upper hlo hhi Crt (Lower6960.Far6969RescueGeometry.word M) G hJ
@@ -985,9 +985,9 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
     rw [← hslope]; exact Polynomial.leadingCoeff_ne_zero.mpr hprime.ne_zero
   -- Step 2: Support bounds on `P := centerEval2 Q`:
   let P : Jet2 := centerEval2 Q
-  have hP_supp : ∀ e ∈ P.support, grade2 e ≤ 222 ∧ jetOrder2 e ≤ 64 ∧ (P.coeff e).totalDegree ≤ 1650 := by
+  have hP_supp : ∀ e ∈ P.support, grade2 e ≤ 222 ∧ jetOrder2 e ≤ 64 ∧ (P.coeff e).totalDegree ≤ 1709 := by
     intro e he
-    have hmem : P ∈ evaluated2 Crt (Lower6960.Far6969RescueGeometry.word M) 160 222 64 1650 W :=
+    have hmem : P ∈ evaluated2 Crt (Lower6960.Far6969RescueGeometry.word M) 160 222 64 1709 W :=
       Submodule.subset_span ⟨Q, hQ, rfl⟩
     have hfilt := evaluated2_le_jet2Filt6978Upper Crt (Lower6960.Far6969RescueGeometry.word M) hmem
     have hne : P.coeff e ≠ 0 := MvPolynomial.mem_support_iff.mp he
@@ -997,7 +997,7 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
     refine ⟨hbu.1, hbu.2.1, ?_⟩
     apply Finset.sup_le; intro v hv
     have hbv := hfilt e v (MvPolynomial.mem_support_iff.mp hv)
-    have hsw : v.sum (fun _ n => n) ≤ 1650 := hbv.2.2.1
+    have hsw : v.sum (fun _ n => n) ≤ 1709 := hbv.2.2.1
     exact hsw
   have hP_K : ∀ e ∈ P.support, e 1 + 3 * e 2 ≤ 96 := by
     intro e he
@@ -1008,7 +1008,7 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
   have hH_ne : H ≠ 0 := clearedSubstGen_ne_zero G 96 P hG1 hP_K hsub_ne
   have hH_deg : H.natDegree ≤ 318 :=
     clearedSubstGen_natDegree_le (le_of_eq hjet) (fun e he => (hP_supp e he).1) hP_K
-  have hH_seed : ∀ i, (H.coeff i).totalDegree ≤ 1650 + 96 * s :=
+  have hH_seed : ∀ i, (H.coeff i).totalDegree ≤ 1709 + 96 * s :=
     clearedSubstGen_seedDegree_le hseed (fun e he => (hP_supp e he).2.2) hP_K
   -- Step 4: `H` vanishes on EVERY `γ ∈ T` (via `contact_vanish2` + `evalJet2_centerEval2` + `evaluate_clearedSubstGen`)!
   have hH_on : ∀ γ ∈ T, evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) H = 0 := by
@@ -1036,13 +1036,13 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
   -- Step 5: Price `H` via `NativeSurfaceCount.price_equation`!
   obtain ⟨row, N, gp, hN_eq, hdeg_eq⟩ := HelperGraph.of_prime hprime hslope
   have hgd : row.graphDegree = 2 := hdeg_eq.trans hjet
-  have hphys : (131071 : ℤ) + M.overhead ≤ (133804 : ℕ) := by omega
-  have hposI : 179652 ≤ Fintype.card I := by
+  have hphys : (131071 : ℤ) + M.overhead ≤ (133870 : ℕ) := by omega
+  have hposI : 179623 ≤ Fintype.card I := by
     rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
   have hprice := NativeSurfaceCount.price_equation F sub hH_ne N gp (by omega)
     (by omega : 0 < s) (hN_eq ▸ (seedDegree_le G s).mp hseed) hH_seed
     (by rw [hgd]; change (2 * 2 - 1) * s < 2130706433; omega)
-    hphys (by decide) (by decide) hposI (by change 133804 < 2130706433; omega)
+    hphys (by decide) (by decide) hposI (by change 133870 < 2130706433; omega)
     (fun γ hγ => by
       simpa only [Research6966.NativeGraphExceptional.den, Research6966.NativeGraphExceptional.rhs,
         hN_eq, Lower6960.Prefix6969Rescue.denominator, Lower6960.Prefix6969Rescue.numerator,
@@ -1051,40 +1051,40 @@ theorem caseA_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finse
     hH_on
   rw [hgd] at hprice
   refine hprice.trans ?_
-  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 := sq_nonneg _
-  have hcoef : ((H.natDegree * s ^ 2 + 2 * (1650 + 96 * s) * (2 - 1) * s : ℕ) : ℚ) ≤
-      ((318 * s ^ 2 + 2 * (1650 + 96 * s) * s : ℕ) : ℚ) := by
-    exact_mod_cast (show H.natDegree * s ^ 2 + 2 * (1650 + 96 * s) * (2 - 1) * s ≤
-      318 * s ^ 2 + 2 * (1650 + 96 * s) * s by
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := sq_nonneg _
+  have hcoef : ((H.natDegree * s ^ 2 + 2 * (1709 + 96 * s) * (2 - 1) * s : ℕ) : ℚ) ≤
+      ((318 * s ^ 2 + 2 * (1709 + 96 * s) * s : ℕ) : ℚ) := by
+    exact_mod_cast (show H.natDegree * s ^ 2 + 2 * (1709 + 96 * s) * (2 - 1) * s ≤
+      318 * s ^ 2 + 2 * (1709 + 96 * s) * s by
         have h1 : H.natDegree * s ^ 2 ≤ 318 * s ^ 2 := Nat.mul_le_mul_right _ hH_deg
-        have h2 : 2 * (1650 + 96 * s) * (2 - 1) * s = 2 * (1650 + 96 * s) * s := by ring
+        have h2 : 2 * (1709 + 96 * s) * (2 - 1) * s = 2 * (1709 + 96 * s) * s := by ring
         omega)
   have hlin : ((2 * 2 - 1) * ((p + 1) * s) : ℕ) = 3 * ((p + 1) * s) := rfl
   rw [hlin]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hcoef hRnn)
 
-theorem caseA_zero_card_le {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (hlo : 2429 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2733)
-    (hnoPole : ∀ i k, (D.block i).eval (nodeL k) ≠ 0)
-    (hres : ∀ γ ∈ T, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} {s : ℕ} (hs1 : 1 ≤ s) (hs18 : s ≤ 18)
-    (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = 2)
-    (hseed : seedDegree G ≤ s) (hJ : jacDet G ≠ 0)
-    (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
-    (T.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
-      (((318 * s ^ 2 + 2 * (1650 + 96 * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 :=
-  caseA_zero_card_le_30 F sub Crt hlo hhi hnoPole hres hs1 (by omega) hprime hslope hjet hseed hJ hzeros
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-- **CASE B SEPARANT PRICING HELPER:**
 Prices the subset `T_sep ⊆ T` of marks on `G = 0` where a `z`-independent polynomial
 `S₀ : MvPolynomial (Fin 3) FX` (`evalQ0 G S₀ ≠ 0`, `S₀.totalDegree ≤ D`, `S₀.degreeOf 2 ≤ d2`)
 vanishes on `(atX S, atX S', atX (hasse2 S))`! -/
-theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2733)
+theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33969 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2799)
     {G : Jet} {s D d2 : ℕ} (hs1 : 1 ≤ s) (hs30 : s ≤ 30)
     (hKpos : 0 < D + 2 * d2)
     (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = 2)
@@ -1098,7 +1098,7 @@ theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Fi
         atX (hasse2 (F.scalar γ))] S₀ = 0) :
     (T.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
       ((((2 * D + 2 * d2) * s ^ 2 + 2 * ((D + 2 * d2) * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := by
   have hG1 : G.coeff 1 ≠ 0 := by
     rw [← hslope]; exact Polynomial.leadingCoeff_ne_zero.mpr hprime.ne_zero
   let P : Jet2 := liftFX3 S₀
@@ -1142,19 +1142,19 @@ theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Fi
     · rw [h2, mul_zero]
   obtain ⟨row, N, gp, hN_eq, hdeg_eq⟩ := HelperGraph.of_prime hprime hslope
   have hgd : row.graphDegree = 2 := hdeg_eq.trans hjet
-  have hphys : (131071 : ℤ) + M.overhead ≤ (133804 : ℕ) := by
+  have hphys : (131071 : ℤ) + M.overhead ≤ (133870 : ℕ) := by
     cases hm : M.overhead with
     | ofNat n =>
       rw [hm] at hhi; simp at hhi
-      change (131071 : ℤ) + (n : ℤ) ≤ 133804
+      change (131071 : ℤ) + (n : ℤ) ≤ 133870
       omega
     | negSucc n => omega
-  have hposI : 179652 ≤ Fintype.card I := by
+  have hposI : 179623 ≤ Fintype.card I := by
     rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
   have hprice := NativeSurfaceCount.price_equation F sub hH_ne N gp (by omega)
     (by omega : 0 < s) (hN_eq ▸ (seedDegree_le G s).mp hseed) hH_seed
     (by rw [hgd]; change (2 * 2 - 1) * s < 2130706433; omega)
-    hphys (by decide) (by decide) hposI (by change 133804 < 2130706433; omega)
+    hphys (by decide) (by decide) hposI (by change 133870 < 2130706433; omega)
     (fun γ hγ => by
       simpa only [Research6966.NativeGraphExceptional.den, Research6966.NativeGraphExceptional.rhs,
         hN_eq, Lower6960.Prefix6969Rescue.denominator, Lower6960.Prefix6969Rescue.numerator,
@@ -1163,7 +1163,7 @@ theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Fi
     hH_on
   rw [hgd] at hprice
   refine hprice.trans ?_
-  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 := sq_nonneg _
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := sq_nonneg _
   have hcoef : ((H.natDegree * s ^ 2 + 2 * (Kdeg * s) * (2 - 1) * s : ℕ) : ℚ) ≤
       (((2 * D + 2 * d2) * s ^ 2 + 2 * (Kdeg * s) * s : ℕ) : ℚ) := by
     exact_mod_cast (show H.natDegree * s ^ 2 + 2 * (Kdeg * s) * (2 - 1) * s ≤
@@ -1175,24 +1175,24 @@ theorem separant_zero_card_le_30 {u del} {M : P1.ModelAt 33911 u del} {Γ T : Fi
   rw [hlin]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hcoef hRnn)
 
-theorem separant_zero_card_le {u del} {M : P1.ModelAt 33911 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179652 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2733)
-    {G : Jet} {s D d2 : ℕ} (hs1 : 1 ≤ s) (hs18 : s ≤ 18)
-    (hKpos : 0 < D + 2 * d2)
-    (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = 2)
-    (hseed : seedDegree G ≤ s)
-    (S₀ : MvPolynomial (Fin 3) FX) (hS_tot : S₀.totalDegree ≤ D) (hS_d2 : S₀.degreeOf 2 ≤ d2)
-    (hS_ne : evalQ0 G S₀ ≠ 0)
-    (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0)
-    (hsep : ∀ γ ∈ T,
-      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) = 0 ∨
-      MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
-        atX (hasse2 (F.scalar γ))] S₀ = 0) :
-    (T.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
-      ((((2 * D + 2 * d2) * s ^ 2 + 2 * ((D + 2 * d2) * s) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133804 179652 ^ 2 :=
-  separant_zero_card_le_30 F sub hhi hs1 (by omega) hKpos hprime hslope hjet hseed S₀ hS_tot hS_d2 hS_ne hzeros hsep
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 

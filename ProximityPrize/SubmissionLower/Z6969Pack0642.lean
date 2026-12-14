@@ -1,6 +1,10 @@
 import ProximityPrize.SubmissionLower.Z6969Pack0558
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.Benchmark.TargetLower
+
+set_option Elab.async false
+
+
 set_option Elab.async false
 
 -- merged module Z6969FastTri
@@ -10,10 +14,10 @@ set_option maxRecDepth 30000
 
 
 namespace Research6969.PhysicalWindow.Fast
-open Research6966.HelperWindowIntervals (bound cutoff slotLimit)
-open Research6966.HelperWindowPrefix (volume)
-open Research6966.HelperAvoidance (triSlots)
-open Research6966.HelperWindowGrouping (sumCount)
+open _root_.Research6966.HelperWindowIntervals (bound cutoff slotLimit)
+open _root_.Research6966.HelperWindowPrefix (volume)
+open _root_.Research6966.HelperAvoidance (triSlots)
+open _root_.Research6966.HelperWindowGrouping (sumCount)
 
 /-! Kernel-friendly evaluator.  Every operation is written with the explicit
 `Nat.*` constants so the kernel's GMP acceleration fires without unfolding
@@ -73,7 +77,7 @@ def termG (sl : ℕ → ℕ) (B J reserve lo hi a b wt c w k : ℕ) : ℕ :=
 
 def boundG (sl : ℕ → ℕ) (m B J reserve lo hi a b wt limit : ℕ) : ℕ :=
   let w := Nat.sub 131071 hi
-  let c := Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 lo) reserve)
+  let c := Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 lo) reserve)
   Nat.rec (motive := fun _ => ℕ) 0 (fun k acc => Nat.add acc (termG sl B J reserve lo hi a b wt c w k)) limit
 
 def limF (J U seed : ℕ) : ℕ := cond (Nat.beq seed 0) J (mn J (Nat.div U seed))
@@ -137,7 +141,7 @@ def TF (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
     (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
       (boundG (slotT U seed) m B J reserve lo hi jet slope weight (limF J U seed)))
     (Nat.mul (triF U)
-      (volF (Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volF (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 /-- Rectangle certificate; `v` is the width. -/
 def RF (m B J U v rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
@@ -146,7 +150,7 @@ def RF (m B J U v rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
         (Nat.mul (Nat.mul hi (Nat.add (Nat.add (Nat.sub U v) v) 2)) pole))
       (boundG (slotR U v seed) m B J reserve lo hi jet slope weight (limF J v seed)))
     (Nat.mul (Nat.mul (Nat.add (Nat.sub U v) 1) (Nat.add v 1))
-      (volF (Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volF (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 /-! CUT3: branch-free evaluator.  `mn x y = x - (x - y)` and `ble`-flags written as `1 - (a - b)`
 avoid `cond` unfolding in the kernel; the slot test and the activity flags are removed by capping the loop
@@ -228,10 +232,10 @@ def TFB (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
   Nat.blt
     (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
       (lp (termB U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+          (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
         (capL (limF J U seed) B J jet slope)))
     (Nat.mul (triF U)
-      (volA (Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volA (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 theorem capL_le (limit B J a b : ℕ) : capL limit B J a b ≤ limit := by
   unfold capL; rw [mn_eq, mn_eq]
@@ -310,7 +314,7 @@ theorem TFB_eq (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) :
     TFB m B J U rows pole reserve jet slope weight seed lo hi =
       TF m B J U rows pole reserve jet slope weight seed lo hi := by
   have key : lp (termB U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179652) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+          (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
         (capL (limF J U seed) B J jet slope) =
       boundG (slotT U seed) m B J reserve lo hi jet slope weight (limF J U seed) := by
     unfold boundG
@@ -1157,133 +1161,8 @@ section Merged_Z6969Pack0642
 
 set_option Elab.async false
 
--- Source: Research6969.PhysicalChecks001
-section Z6969Source0878
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
 
-def src4 : Request := ⟨⟨⟨2600,3627,819,24409⟩,546063062138880,4910333421859⟩,45,1,1,128483,41⟩
-theorem cover4 : PhysicalWindow.Cover (PhysicalWindow.Triangular src4) 2587 2490 [2491, 2497, 2514, 2561, 2587] := triangleCover (by decide +kernel)
-def src5 : Request := ⟨⟨⟨2600,3626,775,31694⟩,523640687820800,4699589564453⟩,63,1,1,128483,49⟩
-theorem cover5 : PhysicalWindow.Cover (PhysicalWindow.Triangular src5) 2587 2490 [2494, 2508, 2548, 2587] := triangleCover (by decide +kernel)
-def src6 : Request := ⟨⟨⟨2600,3626,793,24211⟩,532875289296896,4784491173220⟩,63,1,1,128483,49⟩
-theorem cover6 : PhysicalWindow.Cover (PhysicalWindow.Triangular src6) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-def src7 : Request := ⟨⟨⟨2300,3207,702,23939⟩,369170633195520,2930605494152⟩,85,1,1,128483,65⟩
-theorem cover7 : PhysicalWindow.Cover (PhysicalWindow.Triangular src7) 2587 2490 [2491, 2496, 2510, 2550, 2587] := triangleCover (by decide +kernel)
-def src8 : Request := ⟨⟨⟨2300,3207,702,25043⟩,369170633195520,2930605494152⟩,85,1,1,128483,65⟩
-theorem cover8 : PhysicalWindow.Cover (PhysicalWindow.Triangular src8) 2587 2490 [2501, 2535, 2587] := triangleCover (by decide +kernel)
-def src9 : Request := ⟨⟨⟨2800,3902,854,35655⟩,665461916958720,6418829718882⟩,150,1,1,128483,97⟩
-theorem cover9 : PhysicalWindow.Cover (PhysicalWindow.Triangular src9) 2587 2490 [2508, 2562, 2587] := triangleCover (by decide +kernel)
-def src10 : Request := ⟨⟨⟨2800,3902,882,30856⟩,681932636815360,6581809445307⟩,150,1,1,128483,97⟩
-theorem cover10 : PhysicalWindow.Cover (PhysicalWindow.Triangular src10) 2587 2490 [2491, 2497, 2514, 2561, 2587] := triangleCover (by decide +kernel)
-def src11 : Request := ⟨⟨⟨2300,3204,724,33911⟩,377903408742400,2992689220368⟩,150,1,1,128483,129⟩
-theorem cover11 : PhysicalWindow.Cover (PhysicalWindow.Triangular src11) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-def src12 : Request := ⟨⟨⟨2300,3204,724,35722⟩,377903408742400,2992689220368⟩,150,1,1,128483,129⟩
-theorem cover12 : PhysicalWindow.Cover (PhysicalWindow.Triangular src12) 2587 2490 [2496, 2516, 2572, 2587] := triangleCover (by decide +kernel)
-def src13 : Request := ⟨⟨⟨2300,3203,724,43454⟩,377903408742400,2989680899568⟩,195,1,1,128483,257⟩
-theorem cover13 : PhysicalWindow.Cover (PhysicalWindow.Triangular src13) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-def src14 : Request := ⟨⟨⟨2300,3203,724,45124⟩,377903408742400,2989680899568⟩,195,1,1,128483,257⟩
-theorem cover14 : PhysicalWindow.Cover (PhysicalWindow.Triangular src14) 2587 2490 [2496, 2515, 2569, 2587] := triangleCover (by decide +kernel)
-def src15 : Request := ⟨⟨⟨2000,2784,610,50419⟩,242679148707840,1666247886835⟩,195,1,1,128483,513⟩
-theorem cover15 : PhysicalWindow.Cover (PhysicalWindow.Triangular src15) 2587 2490 [2492, 2500, 2523, 2587] := triangleCover (by decide +kernel)
-def src16 : Request := ⟨⟨⟨2600,3620,775,62230⟩,523640687820800,4674619806217⟩,250,1,1,128483,513⟩
-theorem cover16 : PhysicalWindow.Cover (PhysicalWindow.Triangular src16) 2587 2490 [2491, 2497, 2514, 2563, 2587] := triangleCover (by decide +kernel)
-def src18 : Request := ⟨⟨⟨2300,3201,702,79852⟩,369170633195520,2912992731804⟩,250,1,1,128483,1025⟩
-theorem cover18 : PhysicalWindow.Cover (PhysicalWindow.Triangular src18) 2587 2490 [2495, 2512, 2561, 2587] := triangleCover (by decide +kernel)
-def src19 : Request := ⟨⟨⟨2800,3896,854,108161⟩,665461916958720,6387110095257⟩,325,1,1,128483,2049⟩
-theorem cover19 : PhysicalWindow.Cover (PhysicalWindow.Triangular src19) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0878
 
--- Source: Research6969.PhysicalChecks002
-section Z6969Source0879
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src20 : Request := ⟨⟨⟨2800,3896,854,112233⟩,665461916958720,6387110095257⟩,325,1,1,128483,2049⟩
-theorem cover20 : PhysicalWindow.Cover (PhysicalWindow.Triangular src20) 2587 2490 [2496, 2516, 2572, 2587] := triangleCover (by decide +kernel)
-def src21 : Request := ⟨⟨⟨1000,1391,305,54645⟩,30406634373120,104212783664⟩,115,1,1,128483,4097⟩
-theorem cover21 : PhysicalWindow.Cover (PhysicalWindow.Triangular src21) 2587 2490 [2499, 2529, 2587] := triangleCover (by decide +kernel)
-def src23 : Request := ⟨⟨⟨1000,1391,298,53925⟩,29875017875456,102347572200⟩,115,1,1,128483,8193⟩
-theorem cover23 : PhysicalWindow.Cover (PhysicalWindow.Triangular src23) 2587 2490 [2499, 2529, 2587] := triangleCover (by decide +kernel)
-def src24 : Request := ⟨⟨⟨720,1001,215,94584⟩,11188961280000,27567674131⟩,85,1,1,128483,32769⟩
-theorem cover24 : PhysicalWindow.Cover (PhysicalWindow.Triangular src24) 2587 2490 [2500, 2535, 2587] := triangleCover (by decide +kernel)
-def src25 : Request := ⟨⟨⟨2800,3907,854,99591⟩,665461916958720,6445344460182⟩,4,2,1,256967,21⟩
-theorem cover25 : PhysicalWindow.Cover (PhysicalWindow.Triangular src25) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src26 : Request := ⟨⟨⟨3000,4184,894,375939⟩,804053213511680,8326836739738⟩,9,2,1,256967,21⟩
-theorem cover26 : PhysicalWindow.Cover (PhysicalWindow.Triangular src26) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-def src27 : Request := ⟨⟨⟨2899,4038,864,384053⟩,725650419220480,7232363502162⟩,9,2,1,256967,22⟩
-theorem cover27 : PhysicalWindow.Cover (PhysicalWindow.Triangular src27) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-def src28 : Request := ⟨⟨⟨2600,3628,793,54651⟩,532875289296896,4792991160379⟩,4,2,1,256967,23⟩
-theorem cover28 : PhysicalWindow.Cover (PhysicalWindow.Triangular src28) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src29 : Request := ⟨⟨⟨2917,4064,890,68676⟩,752568113037312,7555988947369⟩,7,2,1,256967,23⟩
-theorem cover29 : PhysicalWindow.Cover (PhysicalWindow.Triangular src29) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src30 : Request := ⟨⟨⟨3000,4184,894,126553⟩,804053213511680,8326836739738⟩,9,2,1,256967,23⟩
-theorem cover30 : PhysicalWindow.Cover (PhysicalWindow.Triangular src30) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-def src31 : Request := ⟨⟨⟨3000,4184,894,130242⟩,804053213511680,8326836739738⟩,9,2,1,256967,23⟩
-theorem cover31 : PhysicalWindow.Cover (PhysicalWindow.Triangular src31) 2587 2490 [2492, 2500, 2523, 2587] := triangleCover (by decide +kernel)
-def src32 : Request := ⟨⟨⟨3013,4182,898,305647⟩,814632873492480,8343071159337⟩,10,2,1,256967,23⟩
-theorem cover32 : PhysicalWindow.Cover (PhysicalWindow.Triangular src32) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-def src33 : Request := ⟨⟨⟨2800,3907,834,115771⟩,653560508579840,6327305614587⟩,9,2,1,256967,24⟩
-theorem cover33 : PhysicalWindow.Cover (PhysicalWindow.Triangular src33) 2587 2490 [2492, 2500, 2523, 2587] := triangleCover (by decide +kernel)
-def src34 : Request := ⟨⟨⟨2800,3907,854,74738⟩,665461916958720,6445344460182⟩,9,2,1,256967,24⟩
-theorem cover34 : PhysicalWindow.Cover (PhysicalWindow.Triangular src34) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src35 : Request := ⟨⟨⟨2600,3628,775,91474⟩,523640687820800,4707932919737⟩,9,2,1,256967,25⟩
-theorem cover35 : PhysicalWindow.Cover (PhysicalWindow.Triangular src35) 2587 2490 [2492, 2500, 2523, 2587] := triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0879
-
--- Source: Research6969.PhysicalChecks003
-section Z6969Source0880
-set_option autoImplicit true
-namespace Research6969.PhysicalCatalogue
-open Research6969.PhysicalWindow.Compact
-open PhysicalWindow
-set_option maxRecDepth 30000
-set_option maxHeartbeats 0
-
-def src36 : Request := ⟨⟨⟨2800,3907,854,45893⟩,665461916958720,6445344460182⟩,9,2,1,256967,25⟩
-theorem cover36 : PhysicalWindow.Cover (PhysicalWindow.Triangular src36) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src37 : Request := ⟨⟨⟨2800,3907,854,42101⟩,665461916958720,6445344460182⟩,15,2,1,256967,27⟩
-theorem cover37 : PhysicalWindow.Cover (PhysicalWindow.Triangular src37) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src38 : Request := ⟨⟨⟨2800,3907,854,45124⟩,665461916958720,6445344460182⟩,15,2,1,256967,27⟩
-theorem cover38 : PhysicalWindow.Cover (PhysicalWindow.Triangular src38) 2587 2490 [2494, 2508, 2548, 2587] := triangleCover (by decide +kernel)
-def src39 : Request := ⟨⟨⟨2800,3907,854,43425⟩,665461916958720,6445344460182⟩,22,2,1,256967,29⟩
-theorem cover39 : PhysicalWindow.Cover (PhysicalWindow.Triangular src39) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src40 : Request := ⟨⟨⟨2800,3907,854,45124⟩,665461916958720,6445344460182⟩,22,2,1,256967,29⟩
-theorem cover40 : PhysicalWindow.Cover (PhysicalWindow.Triangular src40) 2587 2490 [2492, 2500, 2523, 2587] := triangleCover (by decide +kernel)
-def src41 : Request := ⟨⟨⟨2600,3628,775,35655⟩,523640687820800,4707932919737⟩,22,2,1,256967,31⟩
-theorem cover41 : PhysicalWindow.Cover (PhysicalWindow.Triangular src41) 2587 2490 [2492, 2500, 2523, 2587] := triangleCover (by decide +kernel)
-def src42 : Request := ⟨⟨⟨2600,3628,793,27768⟩,532875289296896,4792991160379⟩,22,2,1,256967,31⟩
-theorem cover42 : PhysicalWindow.Cover (PhysicalWindow.Triangular src42) 2587 2490 [2491, 2497, 2514, 2561, 2587] := triangleCover (by decide +kernel)
-def src43 : Request := ⟨⟨⟨2600,3627,819,31694⟩,546063062138880,4910333421859⟩,32,2,1,256967,33⟩
-theorem cover43 : PhysicalWindow.Cover (PhysicalWindow.Triangular src43) 2587 2490 [2491, 2497, 2514, 2561, 2587] := triangleCover (by decide +kernel)
-def src44 : Request := ⟨⟨⟨2800,3906,882,28077⟩,681932636815360,6603573924229⟩,32,2,1,256967,33⟩
-theorem cover44 : PhysicalWindow.Cover (PhysicalWindow.Triangular src44) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src45 : Request := ⟨⟨⟨2000,2790,630,25043⟩,248682526801920,1720419448636⟩,32,2,1,256967,37⟩
-theorem cover45 : PhysicalWindow.Cover (PhysicalWindow.Triangular src45) 2587 2490 [2493, 2504, 2535, 2587] := triangleCover (by decide +kernel)
-def src46 : Request := ⟨⟨⟨2800,3906,882,27046⟩,681932636815360,6603573924229⟩,45,2,1,256967,37⟩
-theorem cover46 : PhysicalWindow.Cover (PhysicalWindow.Triangular src46) 2587 2490 [2491, 2497, 2513, 2558, 2587] := triangleCover (by decide +kernel)
-def src47 : Request := ⟨⟨⟨2600,3627,775,31694⟩,523640687820800,4703759984781⟩,45,2,1,256967,39⟩
-theorem cover47 : PhysicalWindow.Cover (PhysicalWindow.Triangular src47) 2587 2490 [2493, 2504, 2536, 2587] := triangleCover (by decide +kernel)
-def src48 : Request := ⟨⟨⟨2600,3627,819,23874⟩,546063062138880,4910333421859⟩,45,2,1,256967,39⟩
-theorem cover48 : PhysicalWindow.Cover (PhysicalWindow.Triangular src48) 2587 2490 [2491, 2497, 2514, 2561, 2587] := triangleCover (by decide +kernel)
-def src49 : Request := ⟨⟨⟨2300,3208,702,25043⟩,369170633195520,2933547980091⟩,45,2,1,256967,41⟩
-theorem cover49 : PhysicalWindow.Cover (PhysicalWindow.Triangular src49) 2587 2490 [2503, 2543, 2587] := triangleCover (by decide +kernel)
-def src50 : Request := ⟨⟨⟨2300,3208,724,21939⟩,377903408742400,3004743122568⟩,45,2,1,256967,41⟩
-theorem cover50 : PhysicalWindow.Cover (PhysicalWindow.Triangular src50) 2587 2490 [2491, 2497, 2514, 2562, 2587] := triangleCover (by decide +kernel)
-def src51 : Request := ⟨⟨⟨2000,2789,630,22261⟩,248682526801920,1718433691636⟩,45,2,1,256967,43⟩
-theorem cover51 : PhysicalWindow.Cover (PhysicalWindow.Triangular src51) 2587 2490 [2492, 2500, 2523, 2587] := triangleCover (by decide +kernel)
-end Research6969.PhysicalCatalogue
-end Z6969Source0880
 
 -- Source: Research6969.TerminalAuxBanks
 section Z6969Source0881
@@ -1379,50 +1258,50 @@ open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_bl
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
-theorem moment1001_215 : P1_7_1.groupedPoleMoment 1001 215 ≤ 27567674131 :=
-  _root_.PoleAffine6970.certified 1001 215 27567674131 (by decide) (by decide +kernel)
 
-theorem moment1391_298 : P1_7_1.groupedPoleMoment 1391 298 ≤ 102347572200 :=
-  _root_.PoleAffine6970.certified 1391 298 102347572200 (by decide) (by decide +kernel)
 
-theorem moment1391_305 : P1_7_1.groupedPoleMoment 1391 305 ≤ 104212783664 :=
-  _root_.PoleAffine6970.certified 1391 305 104212783664 (by decide) (by decide +kernel)
 
-theorem moment1669_366 : P1_7_1.groupedPoleMoment 1669 366 ≤ 215795999824 :=
-  _root_.PoleAffine6970.certified 1669 366 215795999824 (by decide) (by decide +kernel)
+
+
+
+
+
+
+
+
 
 end Research6969.PackedRanks.TerminalRanks0To3
 
 namespace Research6969.PackedRanks.TerminalRanks0To3
 open Research6969.TerminalAuxBanks
-theorem rank0 (u:ℕ) : P3_7_1.BankOK (bank0 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank0 u).shape (by change 2*215≤720;decide) (by change 720+215≤1001+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (720-2*215) 215=6*11188961280000:=by decide
-  change 6*P1_7_1.nodeRows (bank0 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank0 u).shape=262144*P1_7_1_2.sixPerNode (720-2*215) 215 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank0 u).shape=11188961280000; omega, moment1001_215,by change 1001<K1.p;decide⟩
-theorem rank1 (u:ℕ) : P3_7_1.BankOK (bank1 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank1 u).shape (by change 2*298≤1000;decide) (by change 1000+298≤1391+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1000-2*298) 298=6*29875017875456:=by decide
-  change 6*P1_7_1.nodeRows (bank1 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank1 u).shape=262144*P1_7_1_2.sixPerNode (1000-2*298) 298 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank1 u).shape=29875017875456; omega, moment1391_298,by change 1391<K1.p;decide⟩
-theorem rank2 (u:ℕ) : P3_7_1.BankOK (bank2 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank2 u).shape (by change 2*305≤1000;decide) (by change 1000+305≤1391+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1000-2*305) 305=6*30406634373120:=by decide
-  change 6*P1_7_1.nodeRows (bank2 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank2 u).shape=262144*P1_7_1_2.sixPerNode (1000-2*305) 305 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank2 u).shape=30406634373120; omega, moment1391_305,by change 1391<K1.p;decide⟩
-theorem rank3 (u:ℕ) : P3_7_1.BankOK (bank3 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank3 u).shape (by change 2*366≤1200;decide) (by change 1200+366≤1669+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1200-2*366) 366=6*52501327642624:=by decide
-  change 6*P1_7_1.nodeRows (bank3 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank3 u).shape=262144*P1_7_1_2.sixPerNode (1200-2*366) 366 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank3 u).shape=52501327642624; omega, moment1669_366,by change 1669<K1.p;decide⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end Research6969.PackedRanks.TerminalRanks0To3
 end Z6969Source0882
 
@@ -1434,50 +1313,50 @@ open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_bl
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
-theorem moment2784_610 : P1_7_1.groupedPoleMoment 2784 610 ≤ 1666247886835 :=
-  _root_.PoleAffine6970.certified 2784 610 1666247886835 (by decide) (by decide +kernel)
 
-theorem moment2787_610 : P1_7_1.groupedPoleMoment 2787 610 ≤ 1672034111214 :=
-  _root_.PoleAffine6970.certified 2787 610 1672034111214 (by decide) (by decide +kernel)
 
-theorem moment2787_630 : P1_7_1.groupedPoleMoment 2787 630 ≤ 1714466862180 :=
-  _root_.PoleAffine6970.certified 2787 630 1714466862180 (by decide) (by decide +kernel)
 
-theorem moment2788_630 : P1_7_1.groupedPoleMoment 2788 630 ≤ 1716449496361 :=
-  _root_.PoleAffine6970.certified 2788 630 1716449496361 (by decide) (by decide +kernel)
+
+
+
+
+
+
+
+
 
 end Research6969.PackedRanks.TerminalRanks16To19
 
 namespace Research6969.PackedRanks.TerminalRanks16To19
 open Research6969.TerminalAuxBanks
-theorem rank16 (u:ℕ) : P3_7_1.BankOK (bank16 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank16 u).shape (by change 2*610≤2000;decide) (by change 2000+610≤2784+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*610) 610=6*242679148707840:=by decide
-  change 6*P1_7_1.nodeRows (bank16 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank16 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*610) 610 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank16 u).shape=242679148707840; omega, moment2784_610,by change 2784<K1.p;decide⟩
-theorem rank17 (u:ℕ) : P3_7_1.BankOK (bank17 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank17 u).shape (by change 2*610≤2000;decide) (by change 2000+610≤2787+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*610) 610=6*242679148707840:=by decide
-  change 6*P1_7_1.nodeRows (bank17 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank17 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*610) 610 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank17 u).shape=242679148707840; omega, moment2787_610,by change 2787<K1.p;decide⟩
-theorem rank18 (u:ℕ) : P3_7_1.BankOK (bank18 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank18 u).shape (by change 2*630≤2000;decide) (by change 2000+630≤2787+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*630) 630=6*248682526801920:=by decide
-  change 6*P1_7_1.nodeRows (bank18 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank18 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*630) 630 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank18 u).shape=248682526801920; omega, moment2787_630,by change 2787<K1.p;decide⟩
-theorem rank19 (u:ℕ) : P3_7_1.BankOK (bank19 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank19 u).shape (by change 2*630≤2000;decide) (by change 2000+630≤2788+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*630) 630=6*248682526801920:=by decide
-  change 6*P1_7_1.nodeRows (bank19 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank19 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*630) 630 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank19 u).shape=248682526801920; omega, moment2788_630,by change 2788<K1.p;decide⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end Research6969.PackedRanks.TerminalRanks16To19
 end Z6969Source0883
 

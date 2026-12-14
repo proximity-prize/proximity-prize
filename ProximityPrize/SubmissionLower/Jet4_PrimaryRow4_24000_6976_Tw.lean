@@ -505,7 +505,7 @@ theorem row4_24000_generic_layers_76_2350_tw {w : I → K} {Γ : Finset K} {s : 
       (rg : ∀ r ∈ Finset.Icc 1 maxOrder24000_6976, Fin (d r) → Row 4),
       layerNeed24000_6976 ≤ ∑ r ∈ Finset.Icc 1 maxOrder24000_6976, d r ∧
       (∀ r, d r ≤ symCount24000) ∧
-      (366 ≤ r₀ ∧ r₀ ≤ maxOrder24000_6976 ∧ Q_24K ≠ 0 ∧ BankRow24000 w cutoff24000 Q_24K ∧
+      (342 ≤ r₀ ∧ r₀ ≤ maxOrder24000_6976 ∧ Q_24K ≠ 0 ∧ BankRow24000 w cutoff24000 Q_24K ∧
         MvPolynomial.map (algebraMap (Polynomial Geom) GenericField) Q_24K ∈ U r₀) ∧
       (∀ r (hr : r ∈ Finset.Icc 1 maxOrder24000_6976),
         Submodule.span GenericField (Set.range (fun i =>
@@ -647,20 +647,20 @@ theorem row4_24000_generic_layers_76_2350_tw {w : I → K} {Γ : Finset K} {s : 
         rw [finrank_span_eq_card (hrow_li r hr), Fintype.card_fin]
       exact hdim ▸ hfin
     · dsimp only [d]; simp only [hr, ite_false]; exact Nat.zero_le _
-  have hex_r₀ : ∃ r₀ ∈ Finset.Icc 366 maxOrder24000_6976, 0 < d r₀ := by
+  have hex_r₀ : ∃ r₀ ∈ Finset.Icc 342 maxOrder24000_6976, 0 < d r₀ := by
     by_contra hno; push Not at hno
-    have hsplit : Finset.Icc 1 maxOrder24000_6976 ⊆ Finset.Icc 1 365 ∪ Finset.Icc 366 maxOrder24000_6976 := by
+    have hsplit : Finset.Icc 1 maxOrder24000_6976 ⊆ Finset.Icc 1 341 ∪ Finset.Icc 342 maxOrder24000_6976 := by
       intro r hr; simp only [Finset.mem_Icc, Finset.mem_union] at hr ⊢; omega
     have hle1 : ∑ r ∈ Finset.Icc 1 maxOrder24000_6976, d r ≤
-        (∑ r ∈ Finset.Icc 1 365, d r) + ∑ r ∈ Finset.Icc 366 maxOrder24000_6976, d r := by
-      calc _ ≤ ∑ r ∈ Finset.Icc 1 365 ∪ Finset.Icc 366 maxOrder24000_6976, d r := Finset.sum_le_sum_of_subset hsplit
-        _ ≤ _ := by have := Finset.sum_union_inter (s₁ := Finset.Icc 1 365) (s₂ := Finset.Icc 366 maxOrder24000_6976) (f := d); omega
-    have hhi0 : ∑ r ∈ Finset.Icc 366 maxOrder24000_6976, d r = 0 :=
+        (∑ r ∈ Finset.Icc 1 341, d r) + ∑ r ∈ Finset.Icc 342 maxOrder24000_6976, d r := by
+      calc _ ≤ ∑ r ∈ Finset.Icc 1 341 ∪ Finset.Icc 342 maxOrder24000_6976, d r := Finset.sum_le_sum_of_subset hsplit
+        _ ≤ _ := by have := Finset.sum_union_inter (s₁ := Finset.Icc 1 341) (s₂ := Finset.Icc 342 maxOrder24000_6976) (f := d); omega
+    have hhi0 : ∑ r ∈ Finset.Icc 342 maxOrder24000_6976, d r = 0 :=
       Finset.sum_eq_zero fun r hr => Nat.eq_zero_of_le_zero (hno r hr)
-    have hlo : ∑ r ∈ Finset.Icc 1 365, d r ≤ 365 * symCount24000 := by
-      calc _ ≤ ∑ _ ∈ Finset.Icc 1 365, symCount24000 := Finset.sum_le_sum fun r _ => hd_le r
-        _ = 365 * symCount24000 := by rw [Finset.sum_const, Nat.card_Icc, smul_eq_mul]
-    have hlt : 365 * symCount24000 < layerNeed24000_6976 := by norm_num
+    have hlo : ∑ r ∈ Finset.Icc 1 341, d r ≤ 341 * symCount24000 := by
+      calc _ ≤ ∑ _ ∈ Finset.Icc 1 341, symCount24000 := Finset.sum_le_sum fun r _ => hd_le r
+        _ = 341 * symCount24000 := by rw [Finset.sum_const, Nat.card_Icc, smul_eq_mul]
+    have hlt : 341 * symCount24000 < layerNeed24000_6976 := by norm_num
     omega
   obtain ⟨r₀, hr₀_mem, hr₀_pos⟩ := hex_r₀
   have hr₀_1 : r₀ ∈ Finset.Icc 1 maxOrder24000_6976 :=
@@ -673,13 +673,7 @@ theorem row4_24000_generic_layers_76_2350_tw {w : I → K} {Γ : Finset K} {s : 
   have hQ24K_bank : BankRow24000 w cutoff24000 Q_24K := by
     have hp := (hrow_props r₀ hr₀_1 ⟨0, hr₀_pos⟩).1
     refine ⟨hp.1, fun m hm => ?_, hp.2.2.1, hp.2.2.2⟩
-    have hTle : Tof u₀ r₀ ≤ cutoff24000_6976 - 364 * layerWidth24000_6976 := by
-      dsimp only [Tof]
-      have h1 : 364 ≤ r₀ - 1 := by have := (Finset.mem_Icc.mp hr₀_mem).1; omega
-      have h2 : 364 * layerWidth24000_6976 ≤ (r₀ - 1) * layerWidth24000_6976 + u₀ :=
-        (Nat.mul_le_mul_right _ h1).trans (Nat.le_add_right _ _)
-      exact Nat.sub_le_sub_left h2 _
-    exact (hp.2.1 m hm).trans (hTle.trans (Nat.sub_le _ _))
+    exact (hp.2.1 m hm).trans (Nat.sub_le _ _)
   have hrg_ord (r : ℕ) (hr : r ∈ Finset.Icc 1 maxOrder24000_6976) (i : Fin (d r)) :
       ∀ γ ∈ Γ, OrderAt (rowGen r i) (extend (s γ)) r := by
     intro γ hγ
@@ -710,17 +704,17 @@ theorem row4_24000_generic_layers_76_2350_tw {w : I → K} {Γ : Finset K} {s : 
     have hw0 := hp.2.1 m hm
     have htot : m.sum (fun _ a => a) ≤ 32160 := (MvPolynomial.le_totalDegree hm).trans hp.1.1
     have hdiff : m.sum (fun i a => (133671 - i.val) * a) ≤
-        m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) + 250 * m.sum (fun _ a => a) := by
+        m.sum (fun i a => (bankDegree6976_2350 - i.val) * a) + 220 * m.sum (fun _ a => a) := by
       rw [Finsupp.sum_fintype _ _ (fun _ => by simp), Finsupp.sum_fintype _ _ (fun _ => by simp),
         Finsupp.sum_fintype _ _ (fun _ => rfl), Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_le_sum fun k _ => ?_
       have hk : k.val < 4 := k.isLt
-      have h1 : 133671 - k.val = (bankDegree6976_2350 - k.val) + 250 := by
-        change 133671 - k.val = (133421 - k.val) + 250; omega
+      have h1 : 133671 - k.val = (bankDegree6976_2350 - k.val) + 220 := by
+        change 133671 - k.val = (133451 - k.val) + 220; omega
       rw [h1, add_mul]
     have hTle : Tof u₀ r ≤ cutoff24000_6976 := Nat.sub_le _ _
-    have hmul : 250 * m.sum (fun _ a => a) ≤ 250 * 32160 := Nat.mul_le_mul_left 250 htot
-    have hnum : cutoff24000_6976 + 250 * 32160 ≤ 5000000000 := by norm_num
+    have hmul : 220 * m.sum (fun _ a => a) ≤ 220 * 32160 := Nat.mul_le_mul_left 220 htot
+    have hnum : cutoff24000_6976 + 220 * 32160 ≤ 5000000000 := by norm_num
     change ((rowGen r i).coeff m).natDegree + m.sum (fun k a => (bankDegree6976_2350 - k.val) * a) ≤ Tof u₀ r at hw0
     omega
   refine ⟨d, U, r₀, Q_24K, fun r _ => rowGen r, hd_sum, hd_le,

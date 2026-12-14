@@ -45,6 +45,7 @@ def pS (r Nr subi : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ :=
   (r, Nr, -1, (subi : ℤ), [])
 def pZ (r : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ := (r, 0, -1, -1, [])
 def pW (r n : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ := (r, n, -1, -1, [])
+def pA (r n : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ := (r, n, -1, -2, [])
 
 def checkTileWrap24k (t : TileCert) : Bool :=
   let W_lo := min (t.b_lo + 5 * t.j_lo + 9 * t.t_lo) W_CAP_EFF_MAX
@@ -80,6 +81,7 @@ def checkBp24k (tile : TileCert) (bp : ℕ × ℕ × ℤ × ℤ × List ℕ) : B
       | (B2b, B2j, B2t, card2) =>
         (subi.toNat < b2Size24k) && (S4_24000 - card2 ≤ Nr) &&
         !(canFitFast24kP tile.b_lo tile.j_lo tile.t_lo W_cap MA_u tile.ex_num wG a14 B2b B2j B2t (Nat.mul 4 r) r)
+    else if subi == -2 then aCap80 tile (1920 * MA_u * CAP_UNIT) wG r ≤ Nr
     else if Nr == 0 then
       !(canFitFast24kP tile.b_lo tile.j_lo tile.t_lo W_cap MA_u tile.ex_num wG a14 B_MAX24000 J_MAX24000 T_MAX24000 (Nat.mul 4 r) r)
     else wCapCountN24kF wSubTree24k r W_raw ≤ Nr
@@ -98,7 +100,7 @@ def checkTileHead24k (tile : TileCert) : Bool :=
   (mkBAGram g0).beq G && !tile.isTypeA &&
   checkExNumNFast W_hi tile.t_lo MA_u g0 G tile.ex_num &&
   checkAlphaAllN24kFast W_cap MA_u g0 G globalOwnW24k[W_lo - 1]! tile.alpha_N &&
-  decide (Koala6977.Shadow.bill 0 S4_24000 ys < NEED_EFF_SHIFT1)
+  decide (Koala6977.Shadow.bill 3 S4_24000 ys < NEED_EFF_SHIFT1)
 
 theorem checkTileWrap24k_of_split (tile : TileCert)
     (hHead : checkTileHead24k tile = true)

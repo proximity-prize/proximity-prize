@@ -14,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false
 # Centered Fixed-Square (`![U / 2, U / 2]`) Vertical-Slice Bezout & Vertex-Cut Ledger
 
 Provides the complete, self-contained algebraic foundation for centered fixed-square
-seed bounding on `A = 179,652`, `H = 33,911`, `M.overhead <= 2733`:
+seed bounding on `A = 179,652`, `H = 33,911`, `M.overhead <= 2799`:
 
 1. **Fixed-Square Geometry (`SquareGeometry`)**:
    Exact pole-to-volume identity, 2D AM-GM seed-slot survival, and axis/total-degree caps
@@ -63,9 +63,9 @@ theorem squareBox_sum_le (U : ℕ) : squareBox U 0 + squareBox U 1 ≤ U := by
 theorem square_area_eq (U : ℕ) : KoalaRect.area (squareBox U) = (U / 2 + 1) ^ 2 := by
   simp [KoalaRect.area, squareBox, pow_two]
 
-theorem square_pole_ratio_mul_eq (u : ℕ) :
-    (2 * (u + 1)) * (2 * u + 2) = 4 * (u + 1) ^ 2 := by
-  ring
+
+
+
 
 theorem nat_amgm_two (a b : ℕ) : 4 * (a * b) ≤ (a + b) ^ 2 := by
   zify
@@ -85,21 +85,21 @@ theorem rectEvaluated_square_axis {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (
   have hax := KoalaRect.rectEvaluated_axis Crt word hP j i z
   fin_cases z <;> simpa [squareBox] using hax
 
-theorem rectEvaluated_square_total {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → K1_14.L)
-    {s : K1_14.Shape} {W U : ℕ} {P : Jet}
-    (hP : P ∈ KoalaRect.rectEvaluated Crt word s W (squareBox U))
-    (j i : ℕ) :
-    ((P.coeff j).coeff i).totalDegree ≤ U := by
-  unfold MvPolynomial.totalDegree
-  refine Finset.sup_le fun d hd => ?_
-  have h0 : d 0 ≤ U / 2 :=
-    (MvPolynomial.degreeOf_le_iff.mp (rectEvaluated_square_axis Crt word hP j i 0)) d hd
-  have h1 : d 1 ≤ U / 2 :=
-    (MvPolynomial.degreeOf_le_iff.mp (rectEvaluated_square_axis Crt word hP j i 1)) d hd
-  have hsum : (d.sum fun _ e => e) = d 0 + d 1 := by
-    rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_two]
-  rw [hsum]
-  omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem axisDegree_le_of_dvd {f g : Equation} (h : f ∣ g) (hg : g ≠ 0) (z : Fin 2) :
     KoalaRect.axisDegree f z ≤ KoalaRect.axisDegree g z := by
@@ -116,29 +116,29 @@ theorem axisDegree_le_seedDegree (f : Equation) (z : Fin 2) :
   have htot := (K1_14_4.seedDegree_le_iff f (K1_14_4.seedDegree f)).mp le_rfl i
   exact (MvPolynomial.degreeOf_le_totalDegree (f.coeff i) z).trans htot
 
-theorem bezout_jets_square (u1 u2 : ℕ) :
-    2 * ((u1 / 2) * (u2 / 2)) ≤ (u1 * u2) / 2 := by
-  have h1 : 2 * (u1 / 2) ≤ u1 := Nat.mul_div_le u1 2
-  have h2 : 2 * (u2 / 2) ≤ u2 := Nat.mul_div_le u2 2
-  have hmul : 4 * ((u1 / 2) * (u2 / 2)) ≤ u1 * u2 := by
-    calc
-      4 * ((u1 / 2) * (u2 / 2)) = (2 * (u1 / 2)) * (2 * (u2 / 2)) := by ring
-      _ ≤ u1 * u2 := Nat.mul_le_mul h1 h2
-  omega
 
-theorem bezout_axis_slice_square (u1 u2 j1 j2 : ℕ) :
-    (u1 / 2) * j2 + (u2 / 2) * j1 ≤ (u1 * j2 + u2 * j1) / 2 := by
-  have h1 : 2 * (u1 / 2) ≤ u1 := Nat.mul_div_le u1 2
-  have h2 : 2 * (u2 / 2) ≤ u2 := Nat.mul_div_le u2 2
-  have hmul1 : 2 * ((u1 / 2) * j2) ≤ u1 * j2 := by
-    calc
-      2 * ((u1 / 2) * j2) = (2 * (u1 / 2)) * j2 := by ring
-      _ ≤ u1 * j2 := Nat.mul_le_mul_right j2 h1
-  have hmul2 : 2 * ((u2 / 2) * j1) ≤ u2 * j1 := by
-    calc
-      2 * ((u2 / 2) * j1) = (2 * (u2 / 2)) * j1 := by ring
-      _ ≤ u2 * j1 := Nat.mul_le_mul_right j1 h2
-  omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end SquareGeometry
 
@@ -495,150 +495,150 @@ theorem axisRowMap_caps (ax : Fin 2) (P : Jet) {u J : ℕ}
       exact (MvPolynomial.degreeOf_pow_le 1 _ _).trans (by simp)
     omega
 
-private theorem sum_quotient_le_aux {k R : Type*} [Field k] [CommRing R] [Algebra k R]
-    {ι : Type*} (L : Ideal R) (J : ι → Ideal R) (qs : Finset ι)
-    [Module.Finite k (R ⧸ L)]
-    (hcont : ∀ q ∈ qs, L ≤ J q)
-    (hprime : ∀ q ∈ qs, J q = ⊤ ∨ (J q).IsPrime)
-    (hdisjoint : ∀ q ∈ qs, ∀ r ∈ qs, J q ≠ ⊤ → J r ≠ ⊤ → J q = J r → q = r) :
-    (∑ q ∈ qs, Module.finrank k (R ⧸ J q)) ≤ Module.finrank k (R ⧸ L) := by
-  classical
-  let T := qs.filter fun q => J q ≠ ⊤
-  let J' : T → Ideal R := fun q => J q
-  have hT (q : T) : (q : ι) ∈ qs := (Finset.mem_filter.mp q.property).1
-  have hne (q : T) : J q ≠ ⊤ := (Finset.mem_filter.mp q.property).2
-  have hle (q : T) : L ≤ J q := hcont q (hT q)
-  let (q : T) : Module.Finite k (R ⧸ J' q) :=
-    Module.Finite.of_surjective (Ideal.Quotient.factorₐ k (hle q)).toLinearMap
-      (Ideal.Quotient.factor_surjective (hle q))
-  have hJM (q : T) : (J q).IsMaximal := by
-    let : (J' q).IsPrime := (hprime q (hT q)).resolve_left (hne q)
-    let : IsArtinianRing (R ⧸ J' q) := IsArtinianRing.of_finite k _
-    exact Ideal.Quotient.maximal_of_isField (J' q) (IsArtinianRing.isField_of_isDomain _)
-  have hcop : Pairwise fun q r => IsCoprime (J' q) (J' r) := by
-    intro q r hqr
-    apply Ideal.isCoprime_iff_sup_eq.mpr
-    apply (hJM q).coprime_of_ne (hJM r)
-    exact fun h => hqr (Subtype.ext (hdisjoint q (hT q) r (hT r) (hne q) (hne r) h))
-  let f : R ⧸ L →ₗ[k] ∀ q : T, R ⧸ J' q :=
-    LinearMap.pi fun q => (Ideal.Quotient.factorₐ k (hle q)).toLinearMap
-  have hsurj : Function.Surjective f := by
-    intro x
-    obtain ⟨y, hy⟩ := Ideal.quotientInfToPiQuotient_surj hcop x
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective y
-    exact ⟨Ideal.Quotient.mk L a, funext fun q => congrFun hy q⟩
-  have hd := LinearMap.finrank_le_finrank_of_surjective hsurj
-  rw [Module.finrank_pi_fintype] at hd
-  change (∑ q : T, Module.finrank k (R ⧸ J q)) ≤ _ at hd
-  rw [Finset.sum_coe_sort T (fun q => Module.finrank k (R ⧸ J q))] at hd
-  change (∑ q ∈ qs.filter (fun q => J q ≠ ⊤), Module.finrank k (R ⧸ J q)) ≤ _ at hd
-  rw [Finset.sum_filter] at hd
-  convert hd using 1
-  symm
-  apply Finset.sum_congr rfl
-  intro q _
-  by_cases h : J q = ⊤
-  · let : Subsingleton (R ⧸ J q) := Ideal.Quotient.subsingleton_iff.mpr h
-    have hzero : Module.finrank k (R ⧸ J q) = 0 := Module.finrank_eq_zero_of_subsingleton k _
-    simp only [hzero, ite_self]
-  · simp [h]
 
-/-- Exact bidegree vertical-slice colength bound on `ax : Fin 2`:
-for any coprime pair `P, Q` with `axisDegree P ax <= u1, P.natDegree <= J1` and
-`axisDegree Q ax <= u2, Q.natDegree <= J2`, the sum of axis-slice component lengths
-is at most `u1 * J2 + u2 * J1`. -/
-theorem axis_colength_bound (ax : Fin 2) (P Q : Jet) (hp : ProperPair P Q)
-    {u1 J1 u2 J2 : ℕ}
-    (hP1 : ∀ j i, ((P.coeff j).coeff i).degreeOf ax ≤ u1) (hPJ : P.natDegree ≤ J1)
-    (hQ1 : ∀ j i, ((Q.coeff j).coeff i).degreeOf ax ≤ u2) (hQJ : Q.natDegree ≤ J2)
-    (S : Finset (Ideal Ambient)) (hS : ComponentsOn P Q S) :
-    (∀ I ∈ S, Module.Finite SeedField (AxisQuotient ax I)) ∧
-    (∑ I ∈ S, axisLength ax I) ≤ u1 * J2 + u2 * J1 := by
-  have hPc := axisRowMap_caps ax P hP1 hPJ
-  have hQc := axisRowMap_caps ax Q hQ1 hQJ
-  have hB : ColengthAtMost (axisRowMap ax P) (axisRowMap ax Q) (u1 * J2 + u2 * J1) :=
-    K1_14_2_2_2_4_3.proof SeedField (axisRowMap ax P) (axisRowMap ax Q) u1 J1 u2 J2
-      (axis_rowMap_proper ax P Q hp) hPc.1 hPc.2 hQc.1 hQc.2
-  let L := Ideal.span ({axisRowMap ax P, axisRowMap ax Q} : Set (Plane SeedField))
-  let Jf (I : Ideal Ambient) := I.map (axisPlaneMap ax)
-  let : Module.Finite SeedField (Plane SeedField ⧸ L) := hB.1
-  have hcont (I : Ideal Ambient) (hi : I ∈ S) : L ≤ Jf I := by
-    change Ideal.span ({axisRowMap ax P, axisRowMap ax Q} : Set (Plane SeedField)) ≤ Jf I
-    rw [Ideal.span_insert, sup_le_iff]
-    exact ⟨(Ideal.span_singleton_le_iff_mem _).mpr (Ideal.mem_map_of_mem _ (hS I hi).2.2.1),
-      (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.mem_map_of_mem _ (hS I hi).2.2.2)⟩
-  refine ⟨fun I hi => Module.Finite.of_surjective
-    (Ideal.Quotient.factorₐ SeedField (hcont I hi)).toLinearMap
-    (Ideal.Quotient.factor_surjective (hcont I hi)), ?_⟩
-  refine (sum_quotient_le_aux L Jf S hcont
-    (fun I hi => (axis_prime_transport ax I (hS I hi).1).imp_right And.left) ?_).trans hB.2
-  intro I hi I' hi' hn hn' heq
-  rw [← ((axis_prime_transport ax I (hS I hi).1).resolve_left hn).2,
-    ← ((axis_prime_transport ax I' (hS I' hi').1).resolve_left hn').2,
-    show I.map (axisPlaneMap ax) = I'.map (axisPlaneMap ax) from heq]
 
-/-- Fixed-square `1/2` vertical-slice `Slice .jets` colength bound using `K1_14_2_2_2_4_3.proof`. -/
-theorem jets_square_colength_bound (P Q : Jet) (hp : ProperPair P Q)
-    {u1 u2 : ℕ}
-    (hP : ∀ j i (z : Fin 2), ((P.coeff j).coeff i).degreeOf z ≤ u1)
-    (hQ : ∀ j i (z : Fin 2), ((Q.coeff j).coeff i).degreeOf z ≤ u2)
-    (S : Finset (Ideal Ambient)) (hS : ComponentsOn P Q S) :
-    (∑ I ∈ S, Module.finrank SeedField (OverJets I)) ≤ 2 * (u1 * u2) := by
-  have hdeg (R : Jet) (u : ℕ) (hR : ∀ j i (z : Fin 2), ((R.coeff j).coeff i).degreeOf z ≤ u)
-      (z : Fin 2) : (K1_14_2_2_2_4.rowMap .jets R).degreeOf z ≤ u := by
-    rw [R.as_sum_range, map_sum]
-    refine (MvPolynomial.degreeOf_sum_le z _ _).trans (Finset.sup_le fun j _ => ?_)
-    rw [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, map_pow]
-    refine (MvPolynomial.degreeOf_mul_le z _ _).trans ?_
-    have hv0 : (K1_14_2_2_2_4.rowMap .jets Polynomial.X ^ j).degreeOf z = 0 := by
-      have hval : K1_14_2_2_2_4.rowMap .jets Polynomial.X =
-          (MvPolynomial.C (generic 1) : Plane (K1_14_2_2_2_4.SliceField .jets)) := by
-        simp [K1_14_2_2_2_4.rowMap, K1_14_2_2_2_4.planeMap, K1_14_2_2_2_4.coordinates,
-          K1_14_2_2_2_4.derivativeCoordinate]
-      rw [hval, ← map_pow, MvPolynomial.degreeOf_C]
-    rw [hv0, add_zero, (R.coeff j).as_sum_range, map_sum Polynomial.C, map_sum]
-    refine (MvPolynomial.degreeOf_sum_le z _ _).trans (Finset.sup_le fun i _ => ?_)
-    rw [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, map_pow, map_mul, map_pow]
-    refine (MvPolynomial.degreeOf_mul_le z _ _).trans ?_
-    have hy0 : (K1_14_2_2_2_4.rowMap .jets (Polynomial.C Polynomial.X) ^ i).degreeOf z = 0 := by
-      have hval : K1_14_2_2_2_4.rowMap .jets (Polynomial.C Polynomial.X) =
-          (MvPolynomial.C (generic 0) : Plane (K1_14_2_2_2_4.SliceField .jets)) := by
-        simp [K1_14_2_2_2_4.rowMap, K1_14_2_2_2_4.planeMap, K1_14_2_2_2_4.coordinates,
-          K1_14_2_2_2_4.ordinateCoordinate]
-      rw [hval, ← map_pow, MvPolynomial.degreeOf_C]
-    rw [hy0, add_zero]
-    let fK : FX →+* K1_14_2_2_2_4.SliceField .jets := K1_14_2_2_2_4.coefficients .jets
-    have hc : K1_14_2_2_2_4.rowMap .jets (Polynomial.C (Polynomial.C ((R.coeff j).coeff i))) =
-        MvPolynomial.map fK ((R.coeff j).coeff i) := by
-      let φ1 : Seeds →+* Plane (K1_14_2_2_2_4.SliceField .jets) :=
-        (K1_14_2_2_2_4.rowMap .jets).comp (Polynomial.C.comp Polynomial.C)
-      have heq : φ1 = MvPolynomial.map fK := by
-        apply MvPolynomial.ringHom_ext
-        · intro a
-          simp only [φ1, RingHom.comp_apply, K1_14_2_2_2_4.rowMap, MvPolynomial.map_C]
-          rw [K1_14_2_2_2_4.toJet_seed]
-          simp [K1_14_2.rootIncl, K1_14_2.rootSeeds, K1_14_2_2_2_4.planeMap, fK]
-        · intro k
-          simp only [φ1, RingHom.comp_apply, K1_14_2_2_2_4.rowMap, MvPolynomial.map_X]
-          rw [K1_14_2_2_2_4.toJet_seed]
-          fin_cases k <;>
-            simp [K1_14_2.rootIncl, K1_14_2.rootSeeds, K1_14_2_2_2_4.planeMap,
-              K1_14_2_2_2_4.coordinates, K1_14_2_2_2_4.seedCoordinates]
-      exact DFunLike.congr_fun heq ((R.coeff j).coeff i)
-    rw [hc, MvPolynomial.degreeOf_le_iff]
-    intro d hd
-    rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_map] at hd
-    exact (MvPolynomial.degreeOf_le_iff.mp (hR j i z)) d
-      (MvPolynomial.mem_support_iff.mpr fun hz => hd (by simp [hz]))
-  have hB : ColengthAtMost (K1_14_2_2_2_4.rowMap .jets P) (K1_14_2_2_2_4.rowMap .jets Q)
-      (u1 * u2 + u2 * u1) :=
-    K1_14_2_2_2_4_3.proof SeedField _ _ u1 u1 u2 u2
-      (K1_14_2_2_2_4.rowMap_proper .jets K1_14_2_2_2_4.jets_transport P Q hp)
-      (hdeg P u1 hP 0) (hdeg P u1 hP 1) (hdeg Q u2 hQ 0) (hdeg Q u2 hQ 1)
-  have hlen := K1_14_2_2_2_4.plane_lengths .jets P Q S hS K1_14_2_2_2_4.jets_transport _ hB
-  have hmul : u1 * u2 + u2 * u1 = 2 * (u1 * u2) := by ring
-  rw [hmul] at hlen
-  exact hlen.2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### Exact Projected `KoalaRect.axisDegree H ax` Bound (Mirror of `NativeSeedSlice` + `NativeSeedDegree`) -/
 
@@ -985,7 +985,7 @@ open _root_.Research6966 _root_.Research6969
 def coeffP (e : ℕ) : ℕ :=
   if e = 0 then 0 else Near6969FactorPrice.rate (max 3 e) + 2 * e - 1
 
-theorem coeffP_zero : coeffP 0 = 0 := rfl
+
 
 theorem coeffP_pos_eq {e : ℕ} (he : e ≠ 0) :
     coeffP e = Near6969FactorPrice.rate (max 3 e) + 2 * e - 1 := by
@@ -1011,8 +1011,8 @@ def priceS2Axis (e x y : ℕ) : ℕ :=
 
 def priceS2 (e v vy : ℕ) : ℕ := priceS2Axis e v vy
 
-theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33911 u del} {Γ S : Finset K}
-    (F : P1.FamilyAt 179652 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2733) (f : Equation)
+theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33969 u del} {Γ S : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2799) (f : Equation)
     (prim : f.IsPrimitive) (sep : (f.map (algebraMap Seeds SeedField)).Separable)
     (grade : f.natDegree < 64) {v x y : ℕ}
     (cap : K1_14_4.seedDegree f ≤ v)
@@ -1038,8 +1038,8 @@ theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33911 u del} {Γ S : Fi
     rw [priceS2Axis, ite_eq_right_iff.mpr (fun h => (hz h).elim), coeffP_pos_eq hz]
     exact hc.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ (min_le_right _ _)) _)
 
-theorem owned_count_s2_6978 {u del} {M : P1.ModelAt 33911 u del} {Γ S : Finset K}
-    (F : P1.FamilyAt 179652 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2733) (f : Equation)
+theorem owned_count_s2_6978 {u del} {M : P1.ModelAt 33969 u del} {Γ S : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2799) (f : Equation)
     (prim : f.IsPrimitive) (sep : (f.map (algebraMap Seeds SeedField)).Separable)
     (grade : f.natDegree < 64) {v vy : ℕ}
     (cap : K1_14_4.seedDegree f ≤ v) (capY : KoalaRect.axisDegree f 1 ≤ vy)

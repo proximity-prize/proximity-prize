@@ -51,9 +51,9 @@ theorem multiOrder_add {n : ℕ} (α β : Fin n →₀ ℕ) :
   simp only [multiOrder]
   rw [Finsupp.sum_add_index'] <;> simp
 
-theorem multiOrder_eq_sum_univ {n : ℕ} (α : Fin n →₀ ℕ) :
-    multiOrder α = ∑ i : Fin n, α i := by
-  simp [multiOrder, Finsupp.sum_fintype]
+
+
+
 
 /-- The formal Taylor shift `f(y) ↦ f(y + t)` as an `R`-algebra homomorphism
 `R[y₀..y_{n-1}] →ₐ[R] (R[y₀..y_{n-1}])[t₀..t_{n-1}]`. -/
@@ -303,38 +303,38 @@ theorem shiftJetGeo5_eq_shiftPoly (Q : GeoJets5) (S : Polynomial K1_13.Geom) :
     shiftJetGeo5 Q S = shiftPoly (jetPoint5 S) Q :=
   rfl
 
-theorem orderAtGeo5_hasseDeriv {Q : GeoJets5} {S : Polynomial K1_13.Geom} {r : ℕ}
-    (hQ : OrderAtGeo5 Q S r) (α : Fin 5 →₀ ℕ) :
-    OrderAtGeo5 (hasseDeriv α Q) S (r - multiOrder α) := by
-  intro m hm
-  rw [shiftJetGeo5_eq_shiftPoly, shiftPoly_hasseDeriv] at hm
-  have hma := mem_support_hasseDeriv hm
-  have hle : r ≤ multiOrder (m + α) := hQ (m + α) hma
-  rw [multiOrder_add] at hle
-  change r - multiOrder α ≤ multiOrder m
-  omega
 
-theorem evalGeneric5_hasseDeriv_eq_zero {Q : GeoJets5} {S : Polynomial K1_13.Geom} {r : ℕ}
-    (hQ : OrderAtGeo5 Q S r) {α : Fin 5 →₀ ℕ} (hα : multiOrder α < r) :
-    evalGeneric5 S (hasseDeriv α Q) = 0 := by
-  have hord := orderAtGeo5_hasseDeriv hQ α
-  have h0 : (0 : Fin 5 →₀ ℕ) ∉ (shiftJetGeo5 (hasseDeriv α Q) S).support := by
-    intro hm
-    have hle := hord 0 hm
-    change r - multiOrder α ≤ multiOrder (0 : Fin 5 →₀ ℕ) at hle
-    rw [multiOrder_zero] at hle
-    omega
-  have hcoeff0 : (shiftJetGeo5 (hasseDeriv α Q) S).coeff 0 = 0 :=
-    MvPolynomial.notMem_support_iff.mp h0
-  have heval : evalGeneric5 S (hasseDeriv α Q) = (shiftJetGeo5 (hasseDeriv α Q) S).coeff 0 := by
-    rw [← MvPolynomial.constantCoeff_eq, ← MvPolynomial.eval_zero, shiftJetGeo5_eq_shiftPoly]
-    have hc : (MvPolynomial.eval (0 : Fin 5 → K1_13_6.GenericField)).comp
-        (shiftPoly (jetPoint5 S)).toRingHom = evalGeneric5 S := by
-      apply MvPolynomial.ringHom_ext
-      · intro c; simp [shiftPoly, evalGeneric5]
-      · intro i; simp [shiftPoly, evalGeneric5]
-    exact (RingHom.congr_fun hc (hasseDeriv α Q)).symm
-  rw [heval, hcoeff0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem orderAt_hasseDeriv {n : ℕ} {P : K1_13.Row n} {S : Polynomial K1_13.Geom} {r : ℕ}
     (hP : K1_13.OrderAt P S r) (α : Fin n →₀ ℕ) :
@@ -428,17 +428,17 @@ theorem exists_minimal_proper_hasse_cut {n : ℕ} {k : Type*} [CommSemiring k]
     rwa [← hαs]
   exact Nat.find_min hex hlt ⟨β, rfl, hlt.trans hsr, hβmem⟩
 
-/-- Combined Lemma 1.4 for `GeoJets5`: produces `D^α Q ∉ P` preserving `OrderAtGeo5 ≥ r - |α|`. -/
-theorem exists_proper_hasse_cut_order5
-    {P : Ideal GeoJets5} (_hP : P.IsPrime) {Q : GeoJets5} {r : ℕ}
-    (hnot : ¬ VanishesTo P Q r) :
-    ∃ (α : Fin 5 →₀ ℕ), multiOrder α < r ∧
-      hasseDeriv α Q ∉ P ∧
-      (hasseDeriv α Q).totalDegree ≤ Q.totalDegree - multiOrder α ∧
-      ∀ S : Polynomial K1_13.Geom, OrderAtGeo5 Q S r →
-        OrderAtGeo5 (hasseDeriv α Q) S (r - multiOrder α) := by
-  obtain ⟨α, hα, hmem, _, hdeg⟩ := exists_minimal_proper_hasse_cut hnot
-  exact ⟨α, hα, hmem, hdeg, fun S hS => orderAtGeo5_hasseDeriv hS α⟩
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### Local Vanishing (`m_P^r`) from Hasse Vanishing over Perfect Fields -/
 
@@ -726,9 +726,9 @@ theorem totalDeriv_jet {n : ℕ} (P : K1_13.Row n) (S : Polynomial K1_13.Geom) :
         K1_13.atJet P S * (Polynomial.hasseDeriv i.val S).derivative
     rw [derivative_hasseDeriv_poly]
 
-theorem totalDeriv_atJet_eq_zero {n : ℕ} {P : K1_13.Row n} {S : Polynomial K1_13.Geom}
-    (h : K1_13.atJet P S = 0) : K1_13.atJet (totalDeriv P) S = 0 := by
-  rw [totalDeriv_jet, h, Polynomial.derivative_zero]
+
+
+
 
 theorem totalDegree_coeffDerivRow_le {n : ℕ} (P : K1_13.Row n) :
     (coeffDerivRow P).totalDegree ≤ P.totalDegree := by
@@ -741,45 +741,45 @@ theorem totalDegree_coeffDerivRow_le {n : ℕ} (P : K1_13.Row n) :
     exact (MvPolynomial.mem_support_iff.mp hm) (by rw [coeff_coeffDerivRow, hz, derivative_zero])
   exact Finset.le_sup (f := fun s => s.sum fun _ e => e) hmP
 
-theorem totalDegree_totalDeriv_le {n : ℕ} (P : K1_13.Row n) :
-    (totalDeriv P).totalDegree ≤ P.totalDegree := by
-  classical
-  unfold totalDeriv
-  refine (MvPolynomial.totalDegree_add _ _).trans (max_le ?_ ?_)
-  · exact (MvPolynomial.totalDegree_rename_le Fin.castSucc (coeffDerivRow P)).trans
-      (totalDegree_coeffDerivRow_le P)
-  · refine MvPolynomial.totalDegree_finsetSum_le fun i _ => ?_
-    have hmul := MvPolynomial.totalDegree_mul
-      (MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-        liftRow (MvPolynomial.pderiv i P))
-      (MvPolynomial.X i.succ)
-    by_cases hp : MvPolynomial.pderiv i P = 0
-    · simp [hp]
-    · have hle : (MvPolynomial.pderiv i P).totalDegree + 1 ≤ P.totalDegree := by
-        rw [MvPolynomial.totalDegree]
-        have hne : (MvPolynomial.pderiv i P).support.Nonempty :=
-          MvPolynomial.support_nonempty.mpr hp
-        obtain ⟨m, hm, hsup⟩ := Finset.exists_mem_eq_sup _ hne (fun s => s.sum fun _ e => e)
-        rw [hsup]
-        have hm' : m + Finsupp.single i 1 ∈ P.support := by
-          rw [MvPolynomial.mem_support_iff] at hm ⊢
-          rw [MvPolynomial.coeff_pderiv] at hm
-          intro hc
-          exact hm (by rw [hc, zero_mul])
-        have hleP : (m + Finsupp.single i 1).sum (fun _ e => e) ≤ P.totalDegree :=
-          Finset.le_sup (f := fun s => s.sum fun _ e => e) hm'
-        have hadd : (m + Finsupp.single i 1).sum (fun _ e => e) =
-            m.sum (fun _ e => e) + 1 := by
-          rw [← multiOrder, multiOrder_add]
-          simp [multiOrder]
-        omega
-      have hC : (MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          liftRow (MvPolynomial.pderiv i P)).totalDegree ≤ (MvPolynomial.pderiv i P).totalDegree := by
-        refine (MvPolynomial.totalDegree_mul _ _).trans ?_
-        rw [MvPolynomial.totalDegree_C, zero_add]
-        exact MvPolynomial.totalDegree_rename_le Fin.castSucc (MvPolynomial.pderiv i P)
-      rw [MvPolynomial.totalDegree_X] at hmul
-      omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ### Contraction Preserves Height and Jet Marks (`Step 2C` / `Step 3B`) -/
 

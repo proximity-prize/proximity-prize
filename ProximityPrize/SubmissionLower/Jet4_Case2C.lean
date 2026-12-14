@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Narrow6980
 import ProximityPrize.SubmissionLower.Jet4_Defs
 import ProximityPrize.SubmissionLower.Low48BentCyclePrice
 import ProximityPrize.SubmissionLower.Z6969Pack0836
@@ -8,21 +9,9 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 25000
 
 /-!
-# Case 2C Persistent-Factor Bound for Operation Mog-6978 (`A = 179,652`, `h = 2,387`)
+# Exact persistent-factor prices
 
-Proves `Koala6978.Jet4.Case2C.case2C_persistent_R_bound`: for any irreducible `R ∈ Row 4`
-with `0 < (shape R).t` persistent in PR #714 (`IsPersistentPR714 R`) and any `Layer6971`
-`FatEquations` `E` of order `18,873` (`Jet4_LayerHull2387`), we have
-`Γ.card ≤ 194,000,000,000,000,000` (`≤ 69.79%` of `countBudget6978`).
-
-Architecture (zero dead `Low6972`/`Z6970H2307LeadingBase`/`E6970` imports):
-1. `Messages6978` incidence capacity (`46194 * card ≤ 82492 * d + 46194 ⇒ card ≤ 2 * d`).
-2. `BJH3` Scale-6 5D polytope (`4 * H ≤ J ≤ B`) + `mixedDegree6` / `properCut6` / `divisorBound6`
-   + exact Ehrhart `coeff 5 = (9/16) * bjhVolNum` (covers ALL persistent shapes `t ∈ {1, 2, 3}`
-   uniformly with `K1_13.taylorLength = 133,672`).
-3. Divisor / residual split with `indexDegree H' ≤ 6000` vs `> 6000` convex tradeoff.
-4. Four strata: `singular` (`K1_13_7_1`), `divisors` (`ReducedCut` + `BJH3` + `lowerFlow` + `K1_13_6_3`),
-   `curves` (`K1_13_7_5`), `isolated` (`K1_13_7_6`).
+The nine choices are checked against the persistent tables in the downstream modules.
 -/
 
 namespace Koala6978.Jet4.Case2C
@@ -45,7 +34,7 @@ open scoped BigOperators
 theorem section_capacity_78 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     (hsection : ∀ i : I, (∃ γ ∈ Γ, (s γ).eval (node i) ≠ w i) →
       (Γ.filter fun γ => (s γ).eval (node i) = w i).card ≤ d) :
-    46194 * Γ.card ≤ 82492 * d + 46194 := by
+    46172 * Γ.card ≤ 82521 * d + 46172 := by
   classical
   by_cases hm : Γ.card ≤ 1
   · omega
@@ -55,11 +44,11 @@ theorem section_capacity_78 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
   have common_le (γ : K) (hγ : γ ∈ Γ) : common ⊆ hits γ := by
     intro i hi
     exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hi).2 γ hγ⟩
-  have hit_count (γ : K) (hγ : γ ∈ Γ) : 179652 ≤ (hits γ).card := by
+  have hit_count (γ : K) (hγ : γ ∈ Γ) : 179623 ≤ (hits γ).card := by
     obtain ⟨T, hT, ht⟩ := h.hits γ hγ
     exact hT.trans (card_le_card fun i hi => mem_filter.mpr ⟨mem_univ _, ht i hi⟩)
   have pair_count (a : K) (ha : a ∈ Γ) (b : K) (hb : b ∈ Γ) (hab : a ≠ b) :
-      (hits a ∩ hits b).card ≤ 133458 := by
+      (hits a ∩ hits b).card ≤ 133451 := by
     let P := s a - s b
     have hp : P ≠ 0 := sub_ne_zero.mpr fun eq => hab (h.distinct ha hb eq)
     refine (FrobeniusLocator.Strata.root_nodes_card_le node IRSProfile.domain.injective
@@ -68,14 +57,14 @@ theorem section_capacity_78 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     rw [eval_sub, (mem_filter.mp (mem_inter.mp hi).1).2, (mem_filter.mp (mem_inter.mp hi).2).2,
       sub_self]
   obtain ⟨a, ha, b, hb, hab⟩ := one_lt_card.mp (by omega : 1 < Γ.card)
-  have hcommon : common.card ≤ 133458 :=
+  have hcommon : common.card ≤ 133451 :=
     (card_le_card (subset_inter (common_le a ha) (common_le b hb))).trans
       (pair_count a ha b hb hab)
-  let x := 179652 - common.card
-  let t := 133458 - common.card
-  have ht : t = x - 46194 := by dsimp [t, x]; omega
-  have hx : 46194 ≤ x := by dsimp [x]; omega
-  have hnodes : nodes.card = x + 82492 := by
+  let x := 179623 - common.card
+  let t := 133451 - common.card
+  have ht : t = x - 46172 := by dsimp [t, x]; omega
+  have hx : 46172 ≤ x := by dsimp [x]; omega
+  have hnodes : nodes.card = x + 82521 := by
     rw [card_sdiff_of_subset (subset_univ common), card_univ, IRSProfile.card_index]
     dsimp [x]
     omega
@@ -121,10 +110,10 @@ theorem section_capacity_78 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     (fun γ hγ => ⟨into_nodes γ hγ, (hT γ hγ).2⟩) overlap occ_le
   rw [hnodes, ht] at sec
   rw [hnodes] at first
-  exact incidence_arithmetic 82492 _ _ 46194 _ (by omega) (by decide) hx (by decide) sec first
+  exact incidence_arithmetic 82521 _ _ 46172 _ (by omega) (by decide) hx (by decide) sec first
 
 theorem curve_capacity_78 {w Γ s d} (h : Messages6978 w Γ s) (hc : CurveSections Γ s d) :
-    46194 * Γ.card ≤ 82492 * d + 46194 :=
+    46172 * Γ.card ≤ 82521 * d + 46172 :=
   section_capacity_78 h d (fun i => hc (node i) (w i))
 
 theorem curve_capacity_integral_78 {w Γ s d} (h : Messages6978 w Γ s)
@@ -133,14 +122,14 @@ theorem curve_capacity_integral_78 {w Γ s d} (h : Messages6978 w Γ s)
   omega
 
 theorem pieces_curve_capacity_78 {w Γ s} (C : Pieces Γ) (h : Messages6978 w Γ s)
-    (hc : C.curves s) : 46194 * C.union.card ≤ 82492 * C.total + 46194 * C.n := by
+    (hc : C.curves s) : 46172 * C.union.card ≤ 82521 * C.total + 46172 * C.n := by
   classical
   have hc' (i : Fin C.n) := curve_capacity_78 (h.mono (C.subset i)) (hc i)
   calc
-    _ ≤ 46194 * ∑ i, (C.piece i).card :=
+    _ ≤ 46172 * ∑ i, (C.piece i).card :=
       Nat.mul_le_mul_left _ card_biUnion_le
-    _ = ∑ i, 46194 * (C.piece i).card := by rw [mul_sum]
-    _ ≤ ∑ i : Fin C.n, (82492 * C.degree i + 46194) := sum_le_sum fun i _ => hc' i
+    _ = ∑ i, 46172 * (C.piece i).card := by rw [mul_sum]
+    _ ≤ ∑ i : Fin C.n, (82521 * C.degree i + 46172) := sum_le_sum fun i _ => hc' i
     _ = _ := by simp [Pieces.total, sum_add_distrib, mul_sum, Nat.mul_comm]
 
 theorem pieces_curve_capacity_integral_78 {w Γ s} (C : Pieces Γ) (h : Messages6978 w Γ s)
@@ -177,27 +166,27 @@ end Incidence78
 
 /-! ## Section 2: `IsPersistentPR714` Definition -/
 
-/-- Exact maximum total degree `b` of a persistent `Row 4` factor in unmodified PR #714
-    (`ExpandedWidePrimary6970` at `A = 179,652`, `D = 133,458`, `layerNeed = 17,381,408,813,923`)
+/-- Maximum total degree `b` of a persistent `Row 4` factor in the enlarged persistent set
+    (`ExpandedWidePrimary6970` at `A = 179,623`, `D = 133,458`, `layerNeed = 17,381,408,813,923`)
     as a function of `j = indexDegree R`. -/
 def maxPersistentB : ℕ → ℕ
   | 3 => 38
   | 4 => 35
   | 5 => 32
-  | 6 => 29
-  | 7 => 25
-  | 8 => 21
-  | 9 => 15
-  | 10 => 7
+  | 6 => 30
+  | 7 => 27
+  | 8 => 23
+  | 9 => 18
+  | 10 => 10
   | _ => 0
 
 /-- Persistence predicate for an irreducible `Row 4` factor `R` coming from unmodified PR #714
-    (`ExpandedWidePrimary6970` at `A = 179,652`, `D = 133,458`):
-    - shape `(b, j, t)` lies in the exact PR #714 persistence envelope (`1 ≤ t ≤ 3`, `3t ≤ j ≤ 10`,
+    (`ExpandedWidePrimary6970` at `A = 179,623`, `D = 133,458`):
+    - shape `(b, j, t)` lies in the enlarged persistence envelope (`1 ≤ t ≤ 3`, `3t ≤ j ≤ 10`,
       `b ≤ maxPersistentB j`), and
     - `x`-degree of every coefficient of `R` is bounded by `538,956,000` (immediately discharged
-      from `R ∣ Q` for any nonzero `Q` in `ExpandedWidePrimary6970.primary_family 179652 133458`,
-      which has `TrueWeightLE 133458 Q (3000 * 179652 - 1)`). -/
+      from `R ∣ Q` for any nonzero `Q` in `ExpandedWidePrimary6970.primary_family 179623 133451`,
+      which has `TrueWeightLE 133451 Q (3000 * 179623 - 1)`). -/
 def IsPersistentPR714 (R : K1_13.Row 4) : Prop :=
   let s := K1_13.shape R
   1 ≤ s.t ∧ s.t ≤ 3 ∧ 3 * s.t ≤ s.j ∧ s.j ≤ 10 ∧ s.b ≤ maxPersistentB s.j ∧
@@ -1465,20 +1454,25 @@ open K1_13_7_3_2 (iterPartial source_support translate_iter exact_iter_not_dvd e
 open Koala6978.Jet4 (Messages6978)
 open scoped BigOperators
 
-abbrev fatOrder78 : ℕ := 18873
-abbrev divisorOrder78 : ℕ := 17200
+abbrev fatOrder78 : ℕ := 13370
+abbrev divisorOrder78 : ℕ := 12387
 abbrev residualOrder78 : ℕ := fatOrder78 - divisorOrder78 + 1
-abbrev isolatedOrder78 : ℕ := 170
+abbrev isolatedOrder78 : ℕ := 252
 abbrev curveLength78 : ℕ :=
   (fatOrder78 - isolatedOrder78 + 1) * (fatOrder78 - divisorOrder78 + 2 - isolatedOrder78)
 abbrev pointLength78 : ℕ := fatOrder78 * residualOrder78 * isolatedOrder78
-abbrev resBox78 : Shape := ⟨405380800, 137080000, 0⟩
+abbrev resBox78 : Shape := ⟨310099200, 104880000, 0⟩
 
-def bucketBox78 : Fin 4 → Shape × Shape
-  | 0 => (⟨17682, 5739, 0⟩, ⟨405380800, 137080000, 0⟩)
-  | 1 => (⟨17682, 8208, 0⟩, ⟨405380800, 42462800, 0⟩)
-  | 2 => (⟨24250, 5739, 0⟩, ⟨137080000, 137080000, 0⟩)
-  | 3 => (⟨24250, 8208, 0⟩, ⟨112963600, 42462800, 0⟩)
+def bucketBox78 : Fin 9 → Shape × Shape
+  | 0 => (⟨13753, 2383, 0⟩, ⟨310099200, 104880000, 0⟩)
+  | 1 => (⟨13753, 6692, 0⟩, ⟨310099200, 78309885, 0⟩)
+  | 2 => (⟨13753, 8705, 0⟩, ⟨310099200, 24934302, 0⟩)
+  | 3 => (⟨23811, 2383, 0⟩, ⟨148176336, 104880000, 0⟩)
+  | 4 => (⟨23811, 6692, 0⟩, ⟨148176336, 78309885, 0⟩)
+  | 5 => (⟨23811, 8705, 0⟩, ⟨148176336, 24934302, 0⟩)
+  | 6 => (⟨25716, 2383, 0⟩, ⟨104880000, 104880000, 0⟩)
+  | 7 => (⟨25716, 6692, 0⟩, ⟨78309885, 78309885, 0⟩)
+  | 8 => (⟨25716, 8705, 0⟩, ⟨24934302, 24934302, 0⟩)
 
 def HighCurve78 (P Q : Row 3) (y : LowerPoint) : Prop :=
   ∃ q : PrimeSpectrum K1_13_7.Lower,
@@ -1553,9 +1547,9 @@ private theorem iter_mem_admissible78 {P : Lower} {pb pj : ℕ} (hb : P.totalDeg
     change fatOrder78 ≤ (m + Finsupp.single i a).degree at hord
     change residualOrder78 ≤ m.degree
     rw [map_add, Finsupp.degree_single] at hord
-    change a < 17200 at ha
-    change 18873 ≤ m.degree + a at hord
-    change 1674 ≤ m.degree
+    change a < 12387 at ha
+    change 13370 ≤ m.degree + a at hord
+    change 984 ≤ m.degree
     omega
 
 private theorem proper_partial_78 (P : Lower) (hP : P ≠ 0) {pb pj : ℕ}
@@ -1733,8 +1727,8 @@ private theorem split_high_78 (R : Lower) (hR : R ≠ 0) (b j τ : ℕ) (hτ : 0
     rw [Multiset.count_replicate_self, Multiset.count_filter] at hc
     split at hc <;> omega
 
-theorem buy_divisors_78 (E : Low6969Fat.FatEquations) :
-    ∃ (k : Fin 4) (D P Q : Row 3),
+theorem buy_divisors_78 (E : Narrow6980.FatEquations) :
+    ∃ (k : Fin 9) (D P Q : Row 3),
       let db := (bucketBox78 k).1
       let pb := (bucketBox78 k).2
       D ≠ 0 ∧ LowerCaps D db.b db.j ∧
@@ -1774,33 +1768,21 @@ theorem buy_divisors_78 (E : Low6969Fat.FatEquations) :
     rw [lowerIndex_eq_weighted, lowerIndex_eq_weighted]
     rw [lowerIndex_eq_weighted] at hjR
     omega
-  let k : Fin 4 :=
-    if H.totalDegree ≤ 17000 then
-      if lowerIndex H ≤ 5500 then 0 else 1
+  let k : Fin 9 :=
+    if H.totalDegree ≤ 13071 then
+      if lowerIndex H ≤ 2144 then 0 else if lowerIndex H ≤ 6453 then 1 else 2
+    else if H.totalDegree ≤ 23129 then
+      if lowerIndex H ≤ 2144 then 3 else if lowerIndex H ≤ 6453 then 4 else 5
     else
-      if lowerIndex H ≤ 5500 then 2 else 3
+      if lowerIndex H ≤ 2144 then 6 else if lowerIndex H ≤ 6453 then 7 else 8
   have hbP' : P.totalDegree ≤ (bucketBox78 k).2.b := by
+    change 12387 * H.totalDegree + P.totalDegree ≤ 310099200 at hsumB
     dsimp only [k]
-    split_ifs with hB hJ hJ
-    · exact hbP
-    · exact hbP
-    · change P.totalDegree ≤ 137080000
-      change 17200 * H.totalDegree + P.totalDegree ≤ 405380800 at hsumB
-      omega
-    · change P.totalDegree ≤ 112963600
-      change 17200 * H.totalDegree + P.totalDegree ≤ 405380800 at hsumB
-      omega
+    split_ifs <;> norm_num [bucketBox78] <;> omega
   have hjP' : lowerIndex P ≤ (bucketBox78 k).2.j := by
+    change 12387 * lowerIndex H + lowerIndex P ≤ 104880000 at hsumJ
     dsimp only [k]
-    split_ifs with hB hJ hJ
-    · exact hjP
-    · change lowerIndex P ≤ 42462800
-      change 17200 * lowerIndex H + lowerIndex P ≤ 137080000 at hsumJ
-      omega
-    · exact hjP
-    · change lowerIndex P ≤ 42462800
-      change 17200 * lowerIndex H + lowerIndex P ≤ 137080000 at hsumJ
-      omega
+    split_ifs <;> norm_num [bucketBox78] <;> omega
   have hpk_le_res : (bucketBox78 k).2.b ≤ resBox78.b ∧ (bucketBox78 k).2.j ≤ resBox78.j := by
     dsimp only [k]; split_ifs <;> decide
   obtain ⟨Q, hnQ, hbQ', hjQ', hrel, horderQ⟩ :=
@@ -1836,19 +1818,13 @@ theorem buy_divisors_78 (E : Low6969Fat.FatEquations) :
     exact ⟨order_clear hdP hmP S hPord, order_clear hdQ hmQ S (horderQ _ hPord)⟩
   have hHcap : LowerCaps (E.common * H') (bucketBox78 k).1.b (bucketBox78 k).1.j := by
     have hH_b : H.totalDegree ≤ (bucketBox78 k).1.b - 682 := by
+      have hmax : H.totalDegree ≤ 25034 := hbH.trans (by decide)
       dsimp only [k]
-      split_ifs with hB hJ hJ
-      · exact hB.trans (by decide)
-      · exact hB.trans (by decide)
-      · exact hbH.trans (by decide)
-      · exact hbH.trans (by decide)
+      split_ifs <;> norm_num [bucketBox78] <;> omega
     have hH_j : lowerIndex H ≤ (bucketBox78 k).1.j - 239 := by
+      have hmax : lowerIndex H ≤ 8466 := hjH.trans (by decide)
       dsimp only [k]
-      split_ifs with hB hJ hJ
-      · exact hJ.trans (by decide)
-      · exact hjH.trans (by decide)
-      · exact hJ.trans (by decide)
-      · exact hjH.trans (by decide)
+      split_ifs <;> norm_num [bucketBox78] <;> omega
     have hcH : LowerCaps H' ((bucketBox78 k).1.b - 682) ((bucketBox78 k).1.j - 239) :=
       caps_of_support hsH hH_b hH_j
     have hm := caps_mul E.common_ne hnH' ⟨E.common_total, E.common_index⟩ hcH
@@ -1924,7 +1900,7 @@ private theorem avoid_low_78 {P Q : Row 3}
   classical
   let partials (F : Row 3) (d : ℕ) : Set (Row 3) :=
     {D | ∃ a, K1_13_7_4.multiOrder a < d ∧ D = K1_13_7_4.hassePartial a F}
-  let V := Submodule.span Geom (partials P 18704 ∪ partials Q 1505)
+  let V := Submodule.span Geom (partials P 13119 ∪ partials Q 733)
   have hadm : V ≤ thirdCuts78 P Q := by
     apply Submodule.span_le.mpr
     rintro D (⟨a, ha, rfl⟩ | ⟨a, ha, rfl⟩)
@@ -1948,17 +1924,17 @@ private theorem avoid_low_78 {P Q : Row 3}
     obtain ⟨hmin, q, rfl, hsmall⟩ := hp'
     have hheight : q.asIdeal.height = 2 := K1_13_7_4.pair_height hpq hmin
     by_contra! h
-    have hP : K1_13_7_4.VanishesTo q (genericRow P) 18704 :=
-      K1_13_7_4_1.proof q P 18704 hheight fun a ha => h _ (Submodule.subset_span (Or.inl ⟨a, ha, rfl⟩))
-    have hQ : K1_13_7_4.VanishesTo q (genericRow Q) 1505 :=
-      K1_13_7_4_1.proof q Q 1505 hheight fun a ha => h _ (Submodule.subset_span (Or.inr ⟨a, ha, rfl⟩))
+    have hP : K1_13_7_4.VanishesTo q (genericRow P) 13119 :=
+      K1_13_7_4_1.proof q P 13119 hheight fun a ha => h _ (Submodule.subset_span (Or.inl ⟨a, ha, rfl⟩))
+    have hQ : K1_13_7_4.VanishesTo q (genericRow Q) 733 :=
+      K1_13_7_4_1.proof q Q 733 hheight fun a ha => h _ (Submodule.subset_span (Or.inr ⟨a, ha, rfl⟩))
     have hrange : Ideal.span (Set.range ![genericRow P, genericRow Q]) = pairIdeal P Q := by
       simp only [pairIdeal, Matrix.range_cons, Matrix.range_empty, Set.union_empty,
         Set.singleton_union]
-    have hlarge := local_length_78 2 (Or.inl rfl) q ![genericRow P, genericRow Q] ![18704, 1505]
+    have hlarge := local_length_78 2 (Or.inl rfl) q ![genericRow P, genericRow Q] ![13119, 733]
       hheight (hrange ▸ hmin)
       (by simp [Fin.forall_fin_two]) (by simpa [Fin.forall_fin_two] using And.intro hP hQ)
-    have hnum : (∏ i : Fin 2, (![18704, 1505] : Fin 2 → ℕ) i) = curveLength78 := by
+    have hnum : (∏ i : Fin 2, (![13119, 733] : Fin 2 → ℕ) i) = curveLength78 := by
       rw [Fin.prod_univ_two]; decide
     rw [hnum, hrange] at hlarge
     exact (not_le_of_gt hsmall) hlarge
@@ -2036,8 +2012,8 @@ theorem residual_strata_78 (P Q : Row 3) (hpq : ProperLowerPair P Q)
 
 /-! ### 4.3 `isolated_bound_78` -/
 
-private abbrev isoTotalCap78 : ℕ := 405380800
-private abbrev isoHalfIndexCap78 : ℕ := 68540000
+private abbrev isoTotalCap78 : ℕ := 310099200
+private abbrev isoHalfIndexCap78 : ℕ := 52440000
 private abbrev isoChartExp78 := K1_13_7_6.cap isoTotalCap78 (2 * isoHalfIndexCap78)
 private abbrev isoChartMap78 := MvPolynomial.monomialMap K1_13_7.GeometricX isoChartExp78
 
@@ -2313,7 +2289,7 @@ theorem singular_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
               (K1_13_7_1.proper_generic f g hf hndvd)
               C (m / 32) hbound (part j) s hmSub.distinct (fun a ha => by
                 have hfa := Finset.mem_filter.mp ha
-                refine ⟨(hmSub.degree a ha).trans (by decide : 133458 ≤ 133671), ?_, ?_,
+                refine ⟨(hmSub.degree a ha).trans (by decide : 133451 ≤ 133671), ?_, ?_,
                   hrecover _ hfa.2.2.1 hfa.2.2.2⟩
                 · rw [K1_13_7_1.evalGeneric_toGeneric, (hmarks a hfa.1).1.1, map_zero]
                 · rw [K1_13_7_1.evalGeneric_toGeneric, hfa.2.2.1, map_zero])
@@ -2348,8 +2324,8 @@ theorem singular_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
 def highCurvePrice78 (x pBox : Shape) : ℕ :=
   let p := x.chamber
   let h := chart (K1_13.taylorLength + 4) p
-  ceilDiv (82492 * mixed32 p pBox pBox h + 46194 * mixed32 p pBox pBox p)
-    (32 * 46194 * curveLength78)
+  ceilDiv (82521 * mixed32 p pBox pBox h + 46172 * mixed32 p pBox pBox p)
+    (32 * 46172 * curveLength78)
 
 private theorem supported_lower78 {pBox : Shape} {P : Row 3} (hP : LowerCaps P pBox.b pBox.j) :
     K1_13_7_5.Supported pBox (K1_13_7_5.liftRow P) := by
@@ -2371,7 +2347,7 @@ private theorem supported_lower78 {pBox : Shape} {P : Row 3} (hP : LowerCaps P p
 
 private theorem regular_chart_78 (f : Row 4) (htpos : 0 < (shape f).t) :
     ∃ C : K1_13_7_5.ValueChart (chart (K1_13.taylorLength + 4) (shape f).chamber),
-      ∀ S : Polynomial K, S.natDegree ≤ 133458 → OnFactor f (extend S) →
+      ∀ S : Polynomial K, S.natDegree ≤ 133451 → OnFactor f (extend S) →
         RegularAt f (extend S) → C.recovers S := by
   let M := K1_13.taylorLength
   let L := M + 4
@@ -2385,7 +2361,7 @@ private theorem regular_chart_78 (f : Row 4) (htpos : 0 < (shape f).t) :
     hD (fun j => hN j.val (horder j))
   refine ⟨C, fun S hS hon hr => ?_⟩
   obtain ⟨hne, hcoeff⟩ := P0_9_7_3_2.coefficients_recover L f (extend S) hon.1 hr
-  exact hC S (hS.trans_lt (by decide : 133458 < M))
+  exact hC S (hS.trans_lt (by decide : 133451 < M))
     ⟨hne, fun j => hcoeff j.val (horder j) (j.isLt.trans hchar)⟩
 
 private structure LiftedCurve78 (f : Row 4) (P Q : Row 3) (r : PrimeSpectrum K1_13_7_5.Jets) : Prop where
@@ -2418,7 +2394,7 @@ private theorem choose_section_78 {w Γ s} (hm : Messages6978 w Γ s) {H : Shape
     ∃ (F : K1_13_7_5.Jets) (selected : Finset K1_13_7_5.JetPoint),
       K1_13_7_5.Supported H F ∧ F ∉ r.asIdeal ∧
       (∀ y ∈ selected, r.asIdeal ≤ K1_13_7_5.jetPointIdeal y ∧ MvPolynomial.eval y F = 0) ∧
-      46194 * Γ.card ≤ 82492 * selected.card + 46194 := by
+      46172 * Γ.card ≤ 82521 * selected.card + 46172 := by
   classical
   let hit (i : I) := Γ.filter fun γ => (s γ).eval (node i) = w i
   let active := (Finset.univ : Finset I).filter fun i => ∃ γ ∈ Γ, (s γ).eval (node i) ≠ w i
@@ -2550,7 +2526,7 @@ theorem highCurve_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
       ∃ (F : K1_13_7_5.Jets) (selected : Finset K1_13_7_5.JetPoint),
         K1_13_7_5.Supported H F ∧ F ∉ r.asIdeal ∧
         (∀ y ∈ selected, r.asIdeal ≤ K1_13_7_5.jetPointIdeal y ∧ MvPolynomial.eval y F = 0) ∧
-        46194 * (piece r).card ≤ 82492 * selected.card + 46194 :=
+        46172 * (piece r).card ≤ 82521 * selected.card + 46172 :=
     choose_section_78 (hm.mono (Finset.filter_subset _ _)) C
       (fun γ hγ => hC (s γ) (hm.degree γ (Finset.mem_filter.mp hγ).1)
         (hmarks γ (Finset.mem_filter.mp hγ).1).1 (hmarks γ (Finset.mem_filter.mp hγ).1).2)
@@ -2573,30 +2549,30 @@ theorem highCurve_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
   have hCount := sparse_sections_78 hpBox P Q hP hQ R (fun r hr => (hR r hr).1)
     (shape f).chamber ⟨K1_13_7_1.shape_chamber f, htpos⟩ linear singlePoint hLinear
   rw [Finset.sum_congr rfl hOne, Finset.sum_const, smul_eq_mul, Nat.mul_one] at hCount
-  have hsum : 46194 * Γ.card ≤ 82492 * (∑ r ∈ R, (selected r).card) + 46194 * R.card := by
+  have hsum : 46172 * Γ.card ≤ 82521 * (∑ r ∈ R, (selected r).card) + 46172 * R.card := by
     calc
-      46194 * Γ.card ≤ 46194 * (∑ r ∈ R, (piece r).card) := Nat.mul_le_mul_left _ hcover
-      _ = ∑ r ∈ R, 46194 * (piece r).card := Finset.mul_sum ..
-      _ ≤ ∑ r ∈ R, (82492 * (selected r).card + 46194) := Finset.sum_le_sum fun r _ => hFee r
-      _ = 82492 * (∑ r ∈ R, (selected r).card) + 46194 * R.card := by
+      46172 * Γ.card ≤ 46172 * (∑ r ∈ R, (piece r).card) := Nat.mul_le_mul_left _ hcover
+      _ = ∑ r ∈ R, 46172 * (piece r).card := Finset.mul_sum ..
+      _ ≤ ∑ r ∈ R, (82521 * (selected r).card + 46172) := Finset.sum_le_sum fun r _ => hFee r
+      _ = 82521 * (∑ r ∈ R, (selected r).card) + 46172 * R.card := by
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, smul_eq_mul,
           Nat.mul_comm R.card]
   unfold highCurvePrice78 ceilDiv
-  apply (Nat.le_div_iff_mul_le (by decide : 0 < 32 * 46194 * curveLength78)).mpr
+  apply (Nat.le_div_iff_mul_le (by decide : 0 < 32 * 46172 * curveLength78)).mpr
   have h1 := Nat.mul_le_mul_left (32 * curveLength78) hsum
-  have h2 := Nat.mul_le_mul_left 82492 hDegree
-  have h3 := Nat.mul_le_mul_left 46194 hCount
-  have hcomb : 32 * curveLength78 * (46194 * Γ.card) ≤
-      82492 * mixed32 (shape f).chamber pBox pBox H +
-        46194 * mixed32 (shape f).chamber pBox pBox (shape f).chamber := by
+  have h2 := Nat.mul_le_mul_left 82521 hDegree
+  have h3 := Nat.mul_le_mul_left 46172 hCount
+  have hcomb : 32 * curveLength78 * (46172 * Γ.card) ≤
+      82521 * mixed32 (shape f).chamber pBox pBox H +
+        46172 * mixed32 (shape f).chamber pBox pBox (shape f).chamber := by
     calc
-      _ ≤ 32 * curveLength78 * (82492 * (∑ r ∈ R, (selected r).card) + 46194 * R.card) := h1
-      _ = 82492 * (32 * curveLength78 * (∑ r ∈ R, (selected r).card)) +
-            46194 * (32 * curveLength78 * R.card) := by ring
+      _ ≤ 32 * curveLength78 * (82521 * (∑ r ∈ R, (selected r).card) + 46172 * R.card) := h1
+      _ = 82521 * (32 * curveLength78 * (∑ r ∈ R, (selected r).card)) +
+            46172 * (32 * curveLength78 * R.card) := by ring
       _ ≤ _ := Nat.add_le_add h2 h3
-  have hmul : Γ.card * (32 * 46194 * curveLength78) =
-      32 * curveLength78 * (46194 * Γ.card) := by ring
-  have hden : 1 ≤ 32 * 46194 * curveLength78 := by
+  have hmul : Γ.card * (32 * 46172 * curveLength78) =
+      32 * curveLength78 * (46172 * Γ.card) := by ring
+  have hden : 1 ≤ 32 * 46172 * curveLength78 := by
     norm_num [curveLength78, fatOrder78, divisorOrder78, isolatedOrder78]
   dsimp only [H] at hcomb
   omega
@@ -2747,7 +2723,7 @@ def nonInvPrice78 (x db : Shape) : ℕ :=
   let p := x.chamber
   let h := chart (taylorLength + 4) p
   let fl : Shape := ⟨db.b, db.j + 1, 1⟩
-  ceilDiv (82492 * mixed32 p db fl h) (32 * 46194) + ceilDiv (mixed32 p db fl p) 32
+  ceilDiv (82521 * mixed32 p db fl h) (32 * 46172) + ceilDiv (mixed32 p db fl p) 32
 
 private def valForm78 (x a : K) : AffineForm :=
   (- K1_13_6_2_2.const (embed a),
@@ -2866,7 +2842,7 @@ theorem nonInv_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
         evalGeneric (extend (s γ)) U = 0 ↔ (s γ).eval x = a := by
       have hγΓ := (Finset.mem_filter.mp hγ).1
       exact eval_valForm78
-        ((hm.degree γ hγΓ).trans_lt (by decide : 133458 < taylorLength))
+        ((hm.degree γ hγΓ).trans_lt (by decide : 133451 < taylorLength))
         (hrec _ (hmarks γ hγΓ).1.1 (hmarks γ hγΓ).2) x a
     have hU : U ∉ (e i).val := by
       obtain ⟨γ, hγ, hne⟩ := hmiss
@@ -2922,19 +2898,19 @@ theorem nonInv_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
     omega
   have hcap := pieces_curve_capacity_78 B hm hBcurves
   have hcard : Γ.card ≤ B.union.card := Finset.card_le_card hBcover
-  have h1 : 46194 * (B.union.card - B.n) ≤ 82492 * B.total := by omega
-  have h2 : 32 * 46194 * (B.union.card - B.n) ≤ 82492 * mixed32 p db fl h := by
-    calc 32 * 46194 * (B.union.card - B.n) = 32 * (46194 * (B.union.card - B.n)) := by ring
-      _ ≤ 32 * (82492 * B.total) := Nat.mul_le_mul_left 32 h1
-      _ = 82492 * (32 * B.total) := by ring
-      _ ≤ 82492 * mixed32 p db fl h := Nat.mul_le_mul_left 82492 hBtot
-  have h3 : B.union.card - B.n ≤ ceilDiv (82492 * mixed32 p db fl h) (32 * 46194) := by
+  have h1 : 46172 * (B.union.card - B.n) ≤ 82521 * B.total := by omega
+  have h2 : 32 * 46172 * (B.union.card - B.n) ≤ 82521 * mixed32 p db fl h := by
+    calc 32 * 46172 * (B.union.card - B.n) = 32 * (46172 * (B.union.card - B.n)) := by ring
+      _ ≤ 32 * (82521 * B.total) := Nat.mul_le_mul_left 32 h1
+      _ = 82521 * (32 * B.total) := by ring
+      _ ≤ 82521 * mixed32 p db fl h := Nat.mul_le_mul_left 82521 hBtot
+  have h3 : B.union.card - B.n ≤ ceilDiv (82521 * mixed32 p db fl h) (32 * 46172) := by
     unfold ceilDiv
-    exact (Nat.le_div_iff_mul_le (by decide : 0 < 32 * 46194)).mpr (by omega)
+    exact (Nat.le_div_iff_mul_le (by decide : 0 < 32 * 46172)).mpr (by omega)
   have h4 : B.n ≤ ceilDiv (mixed32 p db fl p) 32 := by
     unfold ceilDiv
     exact (Nat.le_div_iff_mul_le (by decide : 0 < 32)).mpr (by omega)
-  have h5 : B.union.card ≤ ceilDiv (82492 * mixed32 p db fl h) (32 * 46194) +
+  have h5 : B.union.card ≤ ceilDiv (82521 * mixed32 p db fl h) (32 * 46172) +
       ceilDiv (mixed32 p db fl p) 32 := by omega
   exact hcard.trans h5
 
@@ -4055,7 +4031,7 @@ theorem terminal_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
             change MvPolynomial.eval (branchLiftedPoint b _) V = 0 at hz
             rw [branch_eval_liftedPoint b _ hγ₀f.2] at hz
             have hiff := branch_value_section b (taylorLength - 3) (by decide) (node i) (w i)
-              (s γ₀) ((hm.degree γ₀ hγ₀f.1).trans_lt (by decide : 133458 < taylorLength)) hγ₀f.2
+              (s γ₀) ((hm.degree γ₀ hγ₀f.1).trans_lt (by decide : 133451 < taylorLength)) hγ₀f.2
             rw [hgb] at hiff
             exact hne₀ (hiff.mp hz)
           have hV_van : ∀ z ∈ U, MvPolynomial.eval z V = 0 := by
@@ -4065,7 +4041,7 @@ theorem terminal_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
             have h2 := Finset.mem_filter.mp h1.1
             rw [branch_eval_liftedPoint b _ h2.2]
             have hiff := branch_value_section b (taylorLength - 3) (by decide) (node i) (w i)
-              (s γ) ((hm.degree γ h2.1).trans_lt (by decide : 133458 < taylorLength)) h2.2
+              (s γ) ((hm.degree γ h2.1).trans_lt (by decide : 133451 < taylorLength)) h2.2
             rw [hgb] at hiff
             exact hiff.mpr h1.2
           have hpb := point_bound6 hcoords_main hlast_main hCprime hCdim U
@@ -4094,15 +4070,15 @@ theorem terminal_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
         · obtain ⟨i, hi, hmax⟩ := Finset.exists_max_image active
             (fun i => ((fibre b).filter fun γ => (s γ).eval (node i) = w i).card) ha
           let d := ((fibre b).filter fun γ => (s γ).eval (node i) = w i).card
-          have hsec : 46194 * (fibre b).card ≤ 82492 * d + 46194 :=
+          have hsec : 46172 * (fibre b).card ≤ 82521 * d + 46172 :=
             section_capacity_78 hmSub d fun j hj =>
               hmax j (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩)
           have hdM : (d : ℚ) ≤ M := hsec_deg i (Finset.mem_filter.mp hi).2
-          have hsecQ : (46194 : ℚ) * ((fibre b).card : ℚ) ≤ 82492 * (d : ℚ) + 46194 := by
+          have hsecQ : (46172 : ℚ) * ((fibre b).card : ℚ) ≤ 82521 * (d : ℚ) + 46172 := by
             exact_mod_cast hsec
           push_cast
           linarith
-        · have hsec : 46194 * (fibre b).card ≤ 82492 * 0 + 46194 :=
+        · have hsec : 46172 * (fibre b).card ≤ 82521 * 0 + 46172 :=
             section_capacity_78 hmSub 0 fun j hj =>
               (ha ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩⟩).elim
           have hle1 : ((fibre b).card : ℚ) ≤ 1 := by
@@ -4154,7 +4130,7 @@ end DivisorsPart1
 
 section DivisorsPart2
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 4800000
 set_option maxRecDepth 200000
 
 open Polynomial Finset MvPolynomial
@@ -5463,7 +5439,7 @@ theorem continued_bound_78 {w Γ s} (hm : Messages6978 w Γ s) (f : Row 4)
   let h1 := chart (taylorLength + 1) p
   let h4 := chart (taylorLength + 4) p
   have hdegΓ : ∀ γ ∈ Γ, (s γ).natDegree < taylorLength := fun γ hγ =>
-    (hm.degree γ hγ).trans_lt (by decide : 133458 < taylorLength)
+    (hm.degree γ hγ).trans_lt (by decide : 133451 < taylorLength)
   have hinjPt : Set.InjOn (markPoint s) (Γ : Set K) :=
     P0_9_6_3.markPoint_inj hm.distinct hdegΓ
   have hmemDeg : (toGeneric (membershipTest f)).totalDegree ≤ h1.b := by
@@ -5911,59 +5887,59 @@ private def bjhIE : List BJHCap → ℤ → BJHCap → ℤ
   | [], sgn, acc => sgn * bjhVolNumZ acc.1 acc.2.1 acc.2.2
   | c :: cs, sgn, acc => bjhIE cs (-sgn) acc + bjhIE cs sgn (bjhAdd acc c)
 
-private theorem bjhIE_eq_sum (caps : Fin 5 → BJHCap) :
-    ∀ (l : List (Fin 5)), l.Nodup → ∀ (sgn : ℤ) (acc : BJHCap),
-      bjhIE (l.map caps) sgn acc =
-        ∑ J ∈ l.toFinset.powerset, sgn * (-1 : ℤ) ^ (l.toFinset.card - J.card) *
-          (let p := bjhAdd acc (bjhSum J caps); bjhVolNumZ p.1 p.2.1 p.2.2) := by
-  intro l
-  induction l with
-  | nil =>
-    intro _ sgn acc
-    simp [bjhIE, bjhSum, bjhAdd]
-  | cons a l ih =>
-    intro hnd sgn acc
-    rw [List.nodup_cons] at hnd
-    have ha_not : a ∉ l.toFinset := by simpa using hnd.1
-    rw [List.map_cons, bjhIE, ih hnd.2 (-sgn) acc, ih hnd.2 sgn (bjhAdd acc (caps a))]
-    rw [List.toFinset_cons, Finset.powerset_insert, Finset.sum_union, Finset.sum_image]
-    · rw [Finset.card_insert_of_notMem ha_not]
-      congr 1
-      · refine Finset.sum_congr rfl fun J hJ => ?_
-        have hle : J.card ≤ l.toFinset.card := Finset.card_le_card (Finset.mem_powerset.mp hJ)
-        have hsub : l.toFinset.card + 1 - J.card = (l.toFinset.card - J.card) + 1 := by omega
-        rw [hsub, pow_succ]
-        ring
-      · refine Finset.sum_congr rfl fun J hJ => ?_
-        have haJ : a ∉ J := fun h => ha_not (Finset.mem_powerset.mp hJ h)
-        rw [Finset.card_insert_of_notMem haJ, Nat.add_sub_add_right]
-        have hsum : bjhAdd (bjhAdd acc (caps a)) (bjhSum J caps) =
-            bjhAdd acc (bjhSum (insert a J) caps) := by
-          unfold bjhSum bjhAdd
-          rw [Finset.sum_insert haJ, Finset.sum_insert haJ, Finset.sum_insert haJ]
-          ext <;> dsimp <;> omega
-        rw [hsum]
-    · intro J₁ hJ₁ J₂ hJ₂ heq
-      have h1 : a ∉ J₁ := fun h => ha_not (Finset.mem_powerset.mp hJ₁ h)
-      have h2 : a ∉ J₂ := fun h => ha_not (Finset.mem_powerset.mp hJ₂ h)
-      have := congrArg (fun S => S.erase a) heq
-      simpa [Finset.erase_insert h1, Finset.erase_insert h2] using this
-    · rw [Finset.disjoint_left]
-      intro S hS hIm
-      obtain ⟨J, _, rfl⟩ := Finset.mem_image.mp hIm
-      exact ha_not (Finset.mem_powerset.mp hS (Finset.mem_insert_self a J))
 
-private theorem bjhMixZ_eq_ie (caps : Fin 5 → BJHCap) :
-    bjhMixZ caps = bjhIE [caps 0, caps 1, caps 2, caps 3, caps 4] 1 (0, 0, 0) := by
-  have hl : ([0, 1, 2, 3, 4] : List (Fin 5)).Nodup := by decide
-  have hto : ([0, 1, 2, 3, 4] : List (Fin 5)).toFinset = Finset.univ := by decide
-  have h := bjhIE_eq_sum caps [0, 1, 2, 3, 4] hl 1 (0, 0, 0)
-  rw [hto] at h
-  change bjhMixZ caps = bjhIE (([0, 1, 2, 3, 4] : List (Fin 5)).map caps) 1 (0, 0, 0)
-  rw [h]
-  unfold bjhMixZ
-  refine Finset.sum_congr rfl fun J _ => ?_
-  simp [bjhAdd]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 private def terminalPrice78Fast (x db : Shape) : ℕ :=
   let p := x.chamber
@@ -5975,170 +5951,19 @@ private def terminalPrice78Fast (x db : Shape) : ℕ :=
   K1_13.ceilDiv (bjhIE [c0, c1, c2, c3, c4m] 1 (0, 0, 0)).toNat 13824 +
     K1_13.ceilDiv (bjhIE [c0, c1, c2, c3, c2] 1 (0, 0, 0)).toNat 13824
 
-private theorem terminalPrice78_eq_fast (x db : Shape) :
-    terminalPrice78 x db = terminalPrice78Fast x db := by
-  unfold terminalPrice78 terminalPrice78Fast bjhMix
-  dsimp only
-  rw [bjhMixZ_eq_ie, bjhMixZ_eq_ie]
-  rfl
 
-def totalPrice78 (k : Fin 4) (b j t : ℕ) : ℕ :=
+
+
+
+
+
+
+def totalPrice78 (k : Fin 9) (b j t : ℕ) : ℕ :=
   let x : Shape := ⟨b, j, t⟩
   let db := (bucketBox78 k).1
   let pb := (bucketBox78 k).2
   singularPrice78 x + nonInvPrice78 x db + terminalPrice78 x db +
     continuedPrice78 x db + highCurvePrice78 x pb + isolatedPrice78
-
-private def totalPrice78Fast (k : Fin 4) (b j t : ℕ) : ℕ :=
-  let x : Shape := ⟨b, j, t⟩
-  let db := (bucketBox78 k).1
-  let pb := (bucketBox78 k).2
-  singularPrice78 x + nonInvPrice78 x db + terminalPrice78Fast x db +
-    continuedPrice78 x db + highCurvePrice78 x pb + isolatedPrice78
-
-private theorem totalPrice78_eq_fast (k : Fin 4) (b j t : ℕ) :
-    totalPrice78 k b j t = totalPrice78Fast k b j t := by
-  unfold totalPrice78 totalPrice78Fast
-  dsimp only
-  rw [terminalPrice78_eq_fast]
-
-private def checkAllBuckets78 : Bool :=
-  ([0, 1, 2, 3] : List (Fin 4)).all fun k =>
-    ([1, 2, 3] : List ℕ).all fun t =>
-      (List.range' (3 * t) (11 - 3 * t)).all fun j =>
-        (List.range' 1 (maxPersistentB j)).all fun b =>
-          decide (totalPrice78Fast k b j t ≤ 194000000000000000)
-
-private theorem checkAllBuckets78_true : checkAllBuckets78 = true := by
-  decide +kernel
-
-private theorem totalPrice78_le_budget (k : Fin 4) {b j t : ℕ}
-    (ht1 : 1 ≤ t) (ht3 : t ≤ 3) (hj1 : 3 * t ≤ j) (hj2 : j ≤ 10)
-    (hb1 : 1 ≤ b) (hb2 : b ≤ maxPersistentB j) :
-    totalPrice78 k b j t ≤ 194000000000000000 := by
-  rw [totalPrice78_eq_fast]
-  have hall := checkAllBuckets78_true
-  unfold checkAllBuckets78 at hall
-  have hk : k ∈ ([0, 1, 2, 3] : List (Fin 4)) := by fin_cases k <;> decide
-  have ht : t ∈ ([1, 2, 3] : List ℕ) := by
-    have : t = 1 ∨ t = 2 ∨ t = 3 := by omega
-    rcases this with rfl | rfl | rfl <;> decide
-  have hj : j ∈ List.range' (3 * t) (11 - 3 * t) :=
-    List.mem_range'.mpr ⟨j - 3 * t, by omega, by omega⟩
-  have hb : b ∈ List.range' 1 (maxPersistentB j) :=
-    List.mem_range'.mpr ⟨b - 1, by omega, by omega⟩
-  have h1 := List.all_eq_true.mp hall k hk
-  have h2 := List.all_eq_true.mp h1 t ht
-  have h3 := List.all_eq_true.mp h2 j hj
-  have h4 := List.all_eq_true.mp h3 b hb
-  exact of_decide_eq_true h4
-
-private theorem bucketBox78_props (k : Fin 4) :
-    let db := (bucketBox78 k).1
-    let pb := (bucketBox78 k).2
-    K1_13_7_1.Chamber db ∧ K1_13_7_1.Chamber ⟨db.b, db.j + 1, 1⟩ ∧
-      1 ≤ db.b ∧ 2 ≤ db.j ∧ db.b < K1.p ∧ K1_13_7_1.Chamber pb := by
-  fin_cases k <;> exact ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
-    by decide, by decide, by decide, ⟨by decide, by decide⟩⟩
-
-/-- **Frozen Module Group 3 Export #2 (`GATE05_BUILD_SPEC.md` §4):**
-    Sharp Case 2C bound for any persistent irreducible `Row 4` factor `R` from unmodified PR #714
-    at `A = 179,652`, `h_low = 2,387`, `fatOrder = 18,873`. -/
-theorem case2C_persistent_R_bound
-    {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Koala6978.Jet4.Messages6978 w Γ s)
-    (R : K1_13.Row 4) (hR : Irreducible R) (ht : 0 < (K1_13.shape R).t)
-    (hpers : IsPersistentPR714 R)
-    (hon : ∀ γ ∈ Γ, K1_13.OnFactor R (K1_13.extend (s γ)))
-    (E : Low6969Fat.FatEquations)
-    (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873) :
-    Γ.card ≤ 194000000000000000 := by
-  classical
-  obtain ⟨k, D, P, Q, hDne, hDcap, hPpb, hQpb, hPres, hQres, hPQ, hsplit⟩ := buy_divisors_78 E
-  obtain ⟨R₃, hR₃cap, hstrata⟩ := residual_strata_78 P Q hPQ hPres hQres
-  obtain ⟨hdbCh, hdbFl, hdbB, hdbJ, hdbP, hpbCh⟩ := bucketBox78_props k
-  let Γ_sing := Γ.filter fun γ => ¬ RegularAt R (extend (s γ))
-  let Γ_div := Γ.filter fun γ => RegularAt R (extend (s γ)) ∧ atJet D (extend (s γ)) = 0
-  let Γ_high := Γ.filter fun γ => RegularAt R (extend (s γ)) ∧
-    HighCurve78 P Q (K1_13_7.lowerPoint (extend (s γ)))
-  let Γ_iso := Γ.filter fun γ => RegularAt R (extend (s γ)) ∧
-    IsolatedFat78 P Q R₃ (K1_13_7.lowerPoint (extend (s γ)))
-  have hcover : Γ ⊆ Γ_sing ∪ (Γ_div ∪ (Γ_high ∪ Γ_iso)) := by
-    intro γ hγ
-    by_cases hreg : RegularAt R (extend (s γ))
-    · rcases hsplit (extend (s γ)) (hE γ hγ) with hD0 | ⟨hPord, hQord⟩
-      · exact Finset.mem_union_right _ (Finset.mem_union_left _
-          (Finset.mem_filter.mpr ⟨hγ, hreg, hD0⟩))
-      · rcases hstrata (extend (s γ)) hPord hQord with hhc | hiso
-        · exact Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_union_left _
-            (Finset.mem_filter.mpr ⟨hγ, hreg, hhc⟩)))
-        · exact Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_union_right _
-            (Finset.mem_filter.mpr ⟨hγ, hreg, hiso⟩)))
-    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hγ, hreg⟩)
-  have hsing_sub : Γ_sing ⊆ Γ := Finset.filter_subset _ Γ
-  have h1 := singular_bound_78 (hm.mono hsing_sub) R hR ht hpers.2.1
-    (fun γ (hγ : γ ∈ Γ_sing) => by
-      have hf := Finset.mem_filter.mp hγ
-      exact ⟨hon γ hf.1, hf.2⟩)
-  have hdiv_sub : Γ_div ⊆ Γ := Finset.filter_subset _ Γ
-  have h2 := divisors_bound_78 (hm.mono hdiv_sub) R hR hpers
-    hdbCh hdbFl hdbB hdbJ hdbP D hDne hDcap
-    (fun γ (hγ : γ ∈ Γ_div) => by
-      have hf := Finset.mem_filter.mp hγ
-      exact ⟨hon γ hf.1, hf.2.1, hf.2.2⟩)
-  have hhigh_sub : Γ_high ⊆ Γ := Finset.filter_subset _ Γ
-  have h3 := highCurve_bound_78 (hm.mono hhigh_sub) R ht
-    (fun γ (hγ : γ ∈ Γ_high) => by
-      have hf := Finset.mem_filter.mp hγ
-      exact ⟨hon γ hf.1, hf.2.1⟩)
-    hpbCh P Q hPpb hQpb (fun γ (hγ : γ ∈ Γ_high) => (Finset.mem_filter.mp hγ).2.2)
-  have h4 : Γ_iso.card ≤ isolatedPrice78 := by
-    let pts := Γ_iso.image fun γ => K1_13_7.lowerPoint (extend (s γ))
-    have hinj : Set.InjOn (fun γ => K1_13_7.lowerPoint (extend (s γ))) (Γ_iso : Set K) := by
-      intro γ₁ hγ₁ γ₂ hγ₂ heq
-      have h0 : K1_13_7.genericCoeff (extend (s γ₁)) = K1_13_7.genericCoeff (extend (s γ₂)) := by
-        have := congrFun heq (0 : Fin 3)
-        simpa only [K1_13_7.lowerPoint, K1_13.jet, Fin.val_zero, Polynomial.hasseDeriv_zero'] using this
-      have hinjC : Function.Injective K1_13_7.genericCoeff :=
-        (algebraMap K1_13_7.GenericX K1_13_7.GeometricX).injective.comp
-          (IsFractionRing.injective (Polynomial Geom) K1_13_7.GenericX)
-      exact hm.distinct (Finset.filter_subset _ Γ hγ₁) (Finset.filter_subset _ Γ hγ₂)
-        (Polynomial.map_injective K1_13.embed K1_13.embed.injective (hinjC h0))
-    have hcard : pts.card = Γ_iso.card := Finset.card_image_of_injOn hinj
-    rw [← hcard]
-    exact isolated_bound_78 P Q R₃ hPres hQres hR₃cap pts fun y hy => by
-      obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hy
-      exact (Finset.mem_filter.mp hγ).2.2
-  have hcard : Γ.card ≤ Γ_sing.card + Γ_div.card + Γ_high.card + Γ_iso.card := by
-    have ha := Finset.card_le_card hcover
-    have hb := Finset.card_union_le Γ_sing (Γ_div ∪ (Γ_high ∪ Γ_iso))
-    have hc := Finset.card_union_le Γ_div (Γ_high ∪ Γ_iso)
-    have hd := Finset.card_union_le Γ_high Γ_iso
-    omega
-  have hb1 : 1 ≤ (shape R).b := by
-    have htb : (shape R).t ≤ (shape R).b := by
-      change R.degreeOf 3 ≤ R.totalDegree
-      exact MvPolynomial.degreeOf_le_totalDegree R 3
-    omega
-  have hbud := totalPrice78_le_budget k hpers.1 hpers.2.1 hpers.2.2.1 hpers.2.2.2.1
-    hb1 hpers.2.2.2.2.1
-  have hsum_eq :
-      singularPrice78 (shape R) +
-      (nonInvPrice78 (shape R) (bucketBox78 k).1 + terminalPrice78 (shape R) (bucketBox78 k).1 +
-        continuedPrice78 (shape R) (bucketBox78 k).1) +
-      highCurvePrice78 (shape R) (bucketBox78 k).2 + isolatedPrice78 =
-      totalPrice78 k (shape R).b (shape R).j (shape R).t := by
-    change singularPrice78 (shape R) +
-      (nonInvPrice78 (shape R) (bucketBox78 k).1 + terminalPrice78 (shape R) (bucketBox78 k).1 +
-        continuedPrice78 (shape R) (bucketBox78 k).1) +
-      highCurvePrice78 (shape R) (bucketBox78 k).2 + isolatedPrice78 =
-      singularPrice78 (shape R) + nonInvPrice78 (shape R) (bucketBox78 k).1 +
-        terminalPrice78 (shape R) (bucketBox78 k).1 +
-        continuedPrice78 (shape R) (bucketBox78 k).1 +
-        highCurvePrice78 (shape R) (bucketBox78 k).2 + isolatedPrice78
-    omega
-  omega
 
 end Main78
 

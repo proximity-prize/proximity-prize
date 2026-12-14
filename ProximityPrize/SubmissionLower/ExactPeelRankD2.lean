@@ -427,13 +427,13 @@ private theorem peelKey2_lt_iff (w1 w2 : Fin 2 →₀ ℕ) :
         (2 * w1 0 + w1 1 = 2 * w2 0 + w2 1 ∧ w1 0 < w2 0) := by
   simp [peelKey2, Prod.Lex.lt_iff]
 
-private theorem peelKey2_injective : Function.Injective peelKey2 := by
-  intro w1 w2 h
-  have h1 : 2 * w1 0 + w1 1 = 2 * w2 0 + w2 1 := congrArg (fun x => (ofLex x).1) h
-  have h2 : w1 0 = w2 0 := congrArg (fun x => (ofLex x).2) h
-  ext i; fin_cases i
-  · exact h2
-  · change w1 1 = w2 1; omega
+
+
+
+
+
+
+
 
 private theorem peelKey2_add_lt_add_left (a b c : Fin 2 →₀ ℕ) (h : peelKey2 a < peelKey2 b) :
     peelKey2 (c + a) < peelKey2 (c + b) := by
@@ -1598,14 +1598,14 @@ private theorem peelLeadSet2_card_eq_rhs (s A gap L : ℕ) :
       rw [hlead_split, ih, hVcard, ← hbij, hrhs_split]
       omega
 
-/-- **Public Export for `ExactPeelRankD3` (`peelLeadSet2_card_add_peelH_eq`):**
-For EVERY `s, A, gap, L : ℕ`:
-`(peelH 2 s A).card + (peelLeadSet2 s A (A + gap) L).card = (peelT 2 s (A + gap) L).card + peelDefect 2 s A gap L`. -/
-theorem peelLeadSet2_card_add_peelH_eq (s A gap L : ℕ) :
-    (peelH 2 s A).card + (peelLeadSet2 s A (A + gap) L).card =
-      (peelT 2 s (A + gap) L).card + peelDefect 2 s A gap L := by
-  rw [peelLeadSet2_card_eq_rhs]
-  exact card_peelH_add_rhs_eq s A gap L
+
+
+
+
+
+
+
+
 
 /-- **Exact `d = 2` `peelSlice` Rank Upper Bound (`peelSlice_d2_rank_le`):**
 Characteristic-free over EVERY field `K` (including `ZMod 2` and `KoalaBear`). -/

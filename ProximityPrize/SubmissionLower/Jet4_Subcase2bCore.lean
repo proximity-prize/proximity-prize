@@ -1579,21 +1579,21 @@ theorem headMass_add_tailMass {α : Type*} (T : Finset α) (k m : α → ℕ) (j
     ext P; simp only [Finset.mem_filter]; constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by omega⟩
   rw [hcomp, Finset.sum_filter_add_sum_filter_not]
 
-theorem headMass_mono {α : Type*} (T : Finset α) (k m : α → ℕ) {j₁ j₂ : ℕ} (h : j₁ ≤ j₂) :
-    headMass T k m j₁ ≤ headMass T k m j₂ := by
-  classical
-  unfold headMass
-  exact Finset.sum_le_sum_of_subset fun P hP => by
-    obtain ⟨hPT, hk⟩ := Finset.mem_filter.mp hP
-    exact Finset.mem_filter.mpr ⟨hPT, hk.trans h⟩
 
-theorem tailMass_antitone {α : Type*} (T : Finset α) (k m : α → ℕ) {j₁ j₂ : ℕ} (h : j₁ ≤ j₂) :
-    tailMass T k m j₂ ≤ tailMass T k m j₁ := by
-  classical
-  unfold tailMass
-  exact Finset.sum_le_sum_of_subset fun P hP => by
-    obtain ⟨hPT, hk⟩ := Finset.mem_filter.mp hP
-    exact Finset.mem_filter.mpr ⟨hPT, h.trans hk⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 private theorem tsub_eq_sum_range (r k : ℕ) :
     r - k = ∑ j ∈ Finset.range r, if k ≤ j then 1 else 0 := by
@@ -1696,8 +1696,8 @@ theorem sum_tsub_sq_mul_add_tailMass {α : Type*} (T : Finset α) (k m : α → 
 def greedyAlloc (u : ℕ → ℕ) (S : ℕ) (j : ℕ) : ℕ :=
   min (u j) (S - ∑ i ∈ Finset.range j, u i)
 
-theorem greedyAlloc_le_cap (u : ℕ → ℕ) (S j : ℕ) : greedyAlloc u S j ≤ u j :=
-  min_le_left _ _
+
+
 
 theorem sum_greedyAlloc_eq (u : ℕ → ℕ) (S r : ℕ) :
     (∑ j ∈ Finset.range r, greedyAlloc u S j) = min S (∑ j ∈ Finset.range r, u j) := by

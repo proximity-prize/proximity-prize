@@ -1,865 +1,301 @@
 import ProximityPrize.SubmissionLower.Final50Price
 import ProximityPrize.SubmissionLower.Low48BentSupport
+
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 800000
+
 namespace Final50SharedPrice
+
 open K1_13 (Shape)
-open K1_13_8 (Valid)
-open Final50Price (BentCap addBent bentIntegral bentGraph bentLift taylorLength tiltedFits)
+open Final50Price (BentCap addBent bentIntegral)
 open Low48BentLattice (Chamber)
+
 private def cube (F : ℤ → ℤ → ℤ → ℤ → ℤ) (p q r s t : BentCap) : ℤ :=
   ([p,q,r,s,t].sublists.foldl (fun acc boxes =>
     let x := boxes.foldl addBent (⟨0,0,0⟩, 0)
     acc + (-1 : ℤ) ^ (5 - boxes.length) * F x.1.b x.1.j x.1.t x.2) 0)
+
 def signedFive := cube bentIntegral
-private theorem cube_add (F G : ℤ → ℤ → ℤ → ℤ → ℤ) (p q r s t : BentCap) :
-    cube (fun b j t h => F b j t h + G b j t h) p q r s t =
-      cube F p q r s t + cube G p q r s t := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_sub (F G : ℤ → ℤ → ℤ → ℤ → ℤ) (p q r s t : BentCap) :
-    cube (fun b j t h => F b j t h - G b j t h) p q r s t =
-      cube F p q r s t - cube G p q r s t := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_mul (c : ℤ) (F : ℤ → ℤ → ℤ → ℤ → ℤ) (p q r s t : BentCap) :
-    cube (fun b j t h => c * F b j t h) p q r s t = c * cube F p q r s t := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_HHHHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ _ _ h => h^5) p (q,0) r s t =
-    0 := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_TTHHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ _ t h => t^2 * h^3) p (q,0) r s t =
-    (12 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ) + 12 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 12 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 12 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_TTTHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ _ t h => t^3 * h^2) p (q,0) r s t =
-    (12 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 12 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 12 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 12 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 12 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 12 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_TTTTH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ _ t h => t^4 * h) p (q,0) r s t =
-    (24 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 24 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 24 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 24 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JHHHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j _ h => j * h^4) p (q,0) r s t =
-    (24 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)) * (q.j : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JTHHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j t h => j * t * h^3) p (q,0) r s t =
-    (6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ) + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)) * (q.j : ℤ)
-    + (6 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ) + 6 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JTTHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j t h => j * t^2 * h^2) p (q,0) r s t =
-    (4 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)) * (q.j : ℤ)
-    + (4 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JTTTH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j t h => j * t^3 * h) p (q,0) r s t =
-    (6 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)) * (q.j : ℤ)
-    + (6 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JJHHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j _ h => j^2 * h^3) p (q,0) r s t =
-    (12 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ) + 12 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 12 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 12 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)) * (q.j : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JJTHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j t h => j^2 * t * h^2) p (q,0) r s t =
-    (4 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)) * (q.j : ℤ)
-    + (4 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JJTTH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j t h => j^2 * t^2 * h) p (q,0) r s t =
-    (4 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)) * (q.j : ℤ)
-    + (4 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JJJHH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j _ h => j^3 * h^2) p (q,0) r s t =
-    (12 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 12 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 12 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 12 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 12 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 12 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)) * (q.j : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_JJJTH (q : Shape) (p r s t : BentCap) :
-    cube (fun _ j t h => j^3 * t * h) p (q,0) r s t =
-    (6 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)) * (q.j : ℤ)
-    + (6 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BHHHH (q : Shape) (p r s t : BentCap) :
-    cube (fun b _ _ h => b * h^4) p (q,0) r s t =
-    (24 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)) * (q.b : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BTHHH (q : Shape) (p r s t : BentCap) :
-    cube (fun b _ t h => b * t * h^3) p (q,0) r s t =
-    (6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ) + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)) * (q.b : ℤ)
-    + (6 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ) + 6 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BTTHH (q : Shape) (p r s t : BentCap) :
-    cube (fun b _ t h => b * t^2 * h^2) p (q,0) r s t =
-    (4 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)) * (q.b : ℤ)
-    + (4 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BTTTH (q : Shape) (p r s t : BentCap) :
-    cube (fun b _ t h => b * t^3 * h) p (q,0) r s t =
-    (6 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)) * (q.b : ℤ)
-    + (6 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 6 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BJHHH (q : Shape) (p r s t : BentCap) :
-    cube (fun b j _ h => b * j * h^3) p (q,0) r s t =
-    (6 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ) + 6 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)) * (q.b : ℤ)
-    + (6 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ) + 6 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 6 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)) * (q.j : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BJTHH (q : Shape) (p r s t : BentCap) :
-    cube (fun b j t h => b * j * t * h^2) p (q,0) r s t =
-    (2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)) * (q.b : ℤ)
-    + (2 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)) * (q.j : ℤ)
-    + (2 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BJTTH (q : Shape) (p r s t : BentCap) :
-    cube (fun b j t h => b * j * t^2 * h) p (q,0) r s t =
-    (2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)) * (q.b : ℤ)
-    + (2 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)) * (q.j : ℤ)
-    + (2 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BJJHH (q : Shape) (p r s t : BentCap) :
-    cube (fun b j _ h => b * j^2 * h^2) p (q,0) r s t =
-    (4 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)) * (q.b : ℤ)
-    + (4 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 4 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 4 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-      + 4 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)) * (q.j : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-private theorem cube_BJJTH (q : Shape) (p r s t : BentCap) :
-    cube (fun b j t h => b * j^2 * t * h) p (q,0) r s t =
-    (2 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)) * (q.b : ℤ)
-    + (2 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)) * (q.j : ℤ)
-    + (2 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-      + 2 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)) * (q.t : ℤ) := by
-  simp only [cube,List.sublists_cons,List.sublists_nil,List.bind_eq_flatMap,List.flatMap_cons,
-    List.flatMap_nil,List.nil_append,List.cons_append,List.foldl_cons,List.foldl_nil,
-    List.length_cons,List.length_nil,addBent,Shape.plus,Nat.cast_add,Nat.cast_zero,Nat.zero_add,Int.zero_add]
-  ring
-def coeffB (p r s t : BentCap) : ℤ :=
-  960 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 23040 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-def coeffJ (p r s t : BentCap) : ℤ :=
-  960 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 1920 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 2880 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 2880 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  + 2880 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 1440 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 1920 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 3840 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 1440 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 2880 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  + 2880 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-  + 2880 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 23040 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-def coeffT (p r s t : BentCap) : ℤ :=
-  960 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.b : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 8640 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.b : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.b : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.j : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 7200 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.j : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  + 960 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 3840 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.1.j : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.t : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 12960 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 12960 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 8640 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  - 7200 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 12960 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  + 3840 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.1.t : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.b : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  + 960 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-  - 1440 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  + 3360 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.1.j : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-  + 8640 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  - 2880 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-  + 3360 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  - 7200 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  + 8640 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  - 7200 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  + 12960 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.1.t : ℤ) * (s.2 : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.1.t : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.b : ℤ) * (t.2 : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.b : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.j : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.1.t : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.j : ℤ) * (t.2 : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.b : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.j : ℤ)
-  - 5760 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.1.t : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.1.t : ℤ) * (t.2 : ℤ)
-  + 3840 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.b : ℤ)
-  - 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.j : ℤ)
-  + 1920 * (p.2 : ℤ) * (r.2 : ℤ) * (s.2 : ℤ) * (t.1.t : ℤ)
-private theorem integral_factored (b j t h : ℤ) : bentIntegral b j t h =
-  -576 * (h^5) + 160 * (t^2 * h^3) - 480 * (t^3 * h^2) + 540 * (t^4 * h)
-    + 960 * (j * h^4) - 320 * (j * t * h^3) + 960 * (j * t^2 * h^2) - 1200 * (j * t^3 * h)
-    - 480 * (j^2 * h^3) - 480 * (j^2 * t * h^2) + 840 * (j^2 * t^2 * h)
-    + 240 * (j^3 * h^2) - 240 * (j^3 * t * h) - 960 * (b * h^4) + 640 * (b * t * h^3)
-    - 1440 * (b * t^2 * h^2) + 1440 * (b * t^3 * h) + 640 * (b * j * h^3)
-    + 960 * (b * j * t * h^2) - 1440 * (b * j * t^2 * h) - 480 * (b * j^2 * h^2)
-    + 480 * (b * j^2 * t * h) := by
-  unfold bentIntegral
-  ring
-theorem signed_five_coeffs (q : Shape) (p r s t : BentCap) :
-    signedFive p (q,0) r s t = coeffB p r s t*q.b +
-      coeffJ p r s t*q.j + coeffT p r s t*q.t := by
-  change cube (fun b j t h => bentIntegral b j t h) p (q,0) r s t = _
-  simp only [integral_factored,cube_add,cube_sub,cube_mul,cube_HHHHH,cube_TTHHH,cube_TTTHH,cube_TTTTH,cube_JHHHH,cube_JTHHH,cube_JTTHH,cube_JTTTH,cube_JJHHH,cube_JJTHH,cube_JJTTH,cube_JJJHH,cube_JJJTH,cube_BHHHH,
-    cube_BTHHH,cube_BTTHH,cube_BTTTH,cube_BJHHH,cube_BJTHH,cube_BJTTH,
-    cube_BJJHH,cube_BJJTH,coeffB,coeffJ,coeffT]
-  ring
-theorem signed_five_linear (q : Shape) (p r s t : BentCap) :
-    signedFive p (q,0) r s t = signedFive p (⟨1,0,0⟩,0) r s t*q.b +
-      signedFive p (⟨0,1,0⟩,0) r s t*q.j + signedFive p (⟨0,0,1⟩,0) r s t*q.t := by
-  simp only [signed_five_coeffs,Nat.cast_zero,Nat.cast_one,mul_zero,mul_one,zero_add,add_zero]
-private theorem chamber_coords (p : BentCap) (hp : Chamber p) :
-    (p.1.b : ℤ) = (p.1.b-p.1.j : ℕ) + (p.1.j-3*p.1.t : ℕ) + 3*(p.1.t-2*p.2 : ℕ) + 6*p.2 ∧
-    (p.1.j : ℤ) = (p.1.j-3*p.1.t : ℕ) + 3*(p.1.t-2*p.2 : ℕ) + 6*p.2 ∧
-    (p.1.t : ℤ) = (p.1.t-2*p.2 : ℕ) + 2*p.2 := by
-  obtain ⟨hb,hj,ht⟩ := hp
-  exact ⟨by exact_mod_cast (by omega : p.1.b = _),
-    by exact_mod_cast (by omega : p.1.j = _), by exact_mod_cast (by omega : p.1.t = _)⟩
-set_option maxHeartbeats 2200000 in
-theorem signed_five_nonneg (q : Shape) (p r s t : BentCap)
-    (hp : Chamber p) (hr : Chamber r) (hs : Chamber s) (ht : Chamber t) :
-    0 ≤ signedFive p (q,0) r s t := by
-  obtain ⟨hBp,hJp,hTp⟩ := chamber_coords p hp
-  obtain ⟨hBr,hJr,hTr⟩ := chamber_coords r hr
-  obtain ⟨hBs,hJs,hTs⟩ := chamber_coords s hs
-  obtain ⟨hBt,hJt,hTt⟩ := chamber_coords t ht
-  rw [signed_five_coeffs]
-  refine add_nonneg (add_nonneg (mul_nonneg ?_ (Int.natCast_nonneg _))
-    (mul_nonneg ?_ (Int.natCast_nonneg _))) (mul_nonneg ?_ (Int.natCast_nonneg _))
-  all_goals
-    simp only [coeffB,coeffJ,coeffT]
-    simp only [hBp,hJp,hTp,hBr,hJr,hTr,hBs,hJs,hTs,hBt,hJt,hTt]
-    ring_nf
-    repeat' apply add_nonneg
-    all_goals positivity
+
+private def δ (v : BentCap) (g : BentCap → ℤ) (x : BentCap) : ℤ :=
+  g (addBent x v) - g x
+
+private def diff4 (g : BentCap → ℤ) (p r s t : BentCap) : ℤ :=
+  δ p (δ r (δ s (δ t g))) (⟨0,0,0⟩, 0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+private structure LinForm where
+  fn : BentCap → ℤ
+  add_map : ∀ x y : BentCap, fn (addBent x y) = fn x + fn y
+  zero_map : fn (⟨0,0,0⟩, 0) = 0
+
+private def fB : LinForm := ⟨fun x => (x.1.b : ℤ), fun _ _ => by simp [addBent, Shape.plus], by simp⟩
+private def fJ : LinForm := ⟨fun x => (x.1.j : ℤ), fun _ _ => by simp [addBent, Shape.plus], by simp⟩
+private def fT : LinForm := ⟨fun x => (x.1.t : ℤ), fun _ _ => by simp [addBent, Shape.plus], by simp⟩
+private def fH : LinForm := ⟨fun x => (x.2 : ℤ), fun _ _ => by simp [addBent, Shape.plus], by simp⟩
+private def fU : LinForm := ⟨fun x => (x.1.b : ℤ) - (x.1.j : ℤ), fun _ _ => by simp [addBent, Shape.plus]; ring, by simp⟩
+private def fV : LinForm := ⟨fun x => (x.1.j : ℤ) - 3 * (x.1.t : ℤ), fun _ _ => by simp [addBent, Shape.plus]; ring, by simp⟩
+private def fW : LinForm := ⟨fun x => (x.1.t : ℤ) - 2 * (x.2 : ℤ), fun _ _ => by simp [addBent, Shape.plus]; ring, by simp⟩
+
+private def perm4 (L1 L2 L3 L4 : LinForm) (p r s t : BentCap) : ℤ :=
+  let a1 := L1.fn p; let b1 := L1.fn r; let c1 := L1.fn s; let d1 := L1.fn t
+  let a2 := L2.fn p; let b2 := L2.fn r; let c2 := L2.fn s; let d2 := L2.fn t
+  let a3 := L3.fn p; let b3 := L3.fn r; let c3 := L3.fn s; let d3 := L3.fn t
+  let a4 := L4.fn p; let b4 := L4.fn r; let c4 := L4.fn s; let d4 := L4.fn t
+  a1 * (b2 * (c3 * d4 + d3 * c4) + c2 * (b3 * d4 + d3 * b4) + d2 * (b3 * c4 + c3 * b4)) +
+  b1 * (a2 * (c3 * d4 + d3 * c4) + c2 * (a3 * d4 + d3 * a4) + d2 * (a3 * c4 + c3 * a4)) +
+  c1 * (a2 * (b3 * d4 + d3 * b4) + b2 * (a3 * d4 + d3 * a4) + d2 * (a3 * b4 + b3 * a4)) +
+  d1 * (a2 * (b3 * c4 + c3 * b4) + b2 * (a3 * c4 + c3 * a4) + c2 * (a3 * b4 + b3 * a4))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+private def polyB (x : BentCap) : ℤ :=
+  (4160 : ℤ) * (fH.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (8320 : ℤ) * (fW.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (5760 : ℤ) * (fW.fn x * fW.fn x * fH.fn x * fH.fn x)
+  + (1440 : ℤ) * (fW.fn x * fW.fn x * fW.fn x * fH.fn x)
+  + (2560 : ℤ) * (fV.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (3840 : ℤ) * (fV.fn x * fW.fn x * fH.fn x * fH.fn x)
+  + (1440 : ℤ) * (fV.fn x * fW.fn x * fW.fn x * fH.fn x)
+  + (480 : ℤ) * (fV.fn x * fV.fn x * fH.fn x * fH.fn x)
+  + (480 : ℤ) * (fV.fn x * fV.fn x * fW.fn x * fH.fn x)
+
+private def polyJ (x : BentCap) : ℤ :=
+  (7040 : ℤ) * (fH.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (14080 : ℤ) * (fW.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (8880 : ℤ) * (fW.fn x * fW.fn x * fH.fn x * fH.fn x)
+  + (1680 : ℤ) * (fW.fn x * fW.fn x * fW.fn x * fH.fn x)
+  + (3520 : ℤ) * (fV.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (5280 : ℤ) * (fV.fn x * fW.fn x * fH.fn x * fH.fn x)
+  + (1680 : ℤ) * (fV.fn x * fW.fn x * fW.fn x * fH.fn x)
+  + (240 : ℤ) * (fV.fn x * fV.fn x * fH.fn x * fH.fn x)
+  + (240 : ℤ) * (fV.fn x * fV.fn x * fW.fn x * fH.fn x)
+  + (2560 : ℤ) * (fU.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (3840 : ℤ) * (fU.fn x * fW.fn x * fH.fn x * fH.fn x)
+  + (1440 : ℤ) * (fU.fn x * fW.fn x * fW.fn x * fH.fn x)
+  + (960 : ℤ) * (fU.fn x * fV.fn x * fH.fn x * fH.fn x)
+  + (960 : ℤ) * (fU.fn x * fV.fn x * fW.fn x * fH.fn x)
+
+private def polyT (x : BentCap) : ℤ :=
+  (2560 : ℤ) * (fH.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (1280 : ℤ) * (fW.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (4160 : ℤ) * (fV.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (1920 : ℤ) * (fV.fn x * fW.fn x * fH.fn x * fH.fn x)
+  + (2400 : ℤ) * (fV.fn x * fV.fn x * fH.fn x * fH.fn x)
+  + (960 : ℤ) * (fV.fn x * fV.fn x * fW.fn x * fH.fn x)
+  + (240 : ℤ) * (fV.fn x * fV.fn x * fV.fn x * fH.fn x)
+  + (640 : ℤ) * (fU.fn x * fH.fn x * fH.fn x * fH.fn x)
+  + (960 : ℤ) * (fU.fn x * fV.fn x * fH.fn x * fH.fn x)
+  + (480 : ℤ) * (fU.fn x * fV.fn x * fV.fn x * fH.fn x)
+
+private def rem3 (qb qj qt : ℤ) (x : BentCap) : ℤ :=
+  (540 * qt^4 + -1200 * qj * qt^3 + 840 * qj^2 * qt^2 + -240 * qj^3 * qt + 1440 * qb * qt^3 + -1440 * qb * qj * qt^2 + 480 * qb * qj^2 * qt) * (fH.fn x)
+  + (-480 * qt^3 + 960 * qj * qt^2 + -480 * qj^2 * qt + 240 * qj^3 + -1440 * qb * qt^2 + 960 * qb * qj * qt + -480 * qb * qj^2) * (fH.fn x * fH.fn x)
+  + (160 * qt^2 + -320 * qj * qt + -480 * qj^2 + 640 * qb * qt + 640 * qb * qj) * (fH.fn x * fH.fn x * fH.fn x)
+  + (2160 * qt^3 + -3600 * qj * qt^2 + 1680 * qj^2 * qt + -240 * qj^3 + 4320 * qb * qt^2 + -2880 * qb * qj * qt + 480 * qb * qj^2) * (fT.fn x * fH.fn x)
+  + (-1440 * qt^2 + 1920 * qj * qt + -480 * qj^2 + -2880 * qb * qt + 960 * qb * qj) * (fT.fn x * fH.fn x * fH.fn x)
+  + (3240 * qt^2 + -3600 * qj * qt + 840 * qj^2 + 4320 * qb * qt + -1440 * qb * qj) * (fT.fn x * fT.fn x * fH.fn x)
+  + (-1200 * qt^3 + 1680 * qj * qt^2 + -720 * qj^2 * qt + -1440 * qb * qt^2 + 960 * qb * qj * qt) * (fJ.fn x * fH.fn x)
+  + (960 * qt^2 + -960 * qj * qt + 720 * qj^2 + 960 * qb * qt + -960 * qb * qj) * (fJ.fn x * fH.fn x * fH.fn x)
+  + (-3600 * qt^2 + 3360 * qj * qt + -720 * qj^2 + -2880 * qb * qt + 960 * qb * qj) * (fJ.fn x * fT.fn x * fH.fn x)
+  + (840 * qt^2 + -720 * qj * qt + 480 * qb * qt) * (fJ.fn x * fJ.fn x * fH.fn x)
+  + (1440 * qt^3 + -1440 * qj * qt^2 + 480 * qj^2 * qt) * (fB.fn x * fH.fn x)
+  + (-1440 * qt^2 + 960 * qj * qt + -480 * qj^2) * (fB.fn x * fH.fn x * fH.fn x)
+  + (4320 * qt^2 + -2880 * qj * qt + 480 * qj^2) * (fB.fn x * fT.fn x * fH.fn x)
+  + (-1440 * qt^2 + 960 * qj * qt) * (fB.fn x * fJ.fn x * fH.fn x)
+
+
+
+
+
+
+
+
+
+
+
+
+
+private def cB (p r s t : BentCap) : ℤ :=
+  (4160 : ℤ) * perm4 fH fH fH fH p r s t
+  + (8320 : ℤ) * perm4 fW fH fH fH p r s t
+  + (5760 : ℤ) * perm4 fW fW fH fH p r s t
+  + (1440 : ℤ) * perm4 fW fW fW fH p r s t
+  + (2560 : ℤ) * perm4 fV fH fH fH p r s t
+  + (3840 : ℤ) * perm4 fV fW fH fH p r s t
+  + (1440 : ℤ) * perm4 fV fW fW fH p r s t
+  + (480 : ℤ) * perm4 fV fV fH fH p r s t
+  + (480 : ℤ) * perm4 fV fV fW fH p r s t
+
+private def cJ (p r s t : BentCap) : ℤ :=
+  (7040 : ℤ) * perm4 fH fH fH fH p r s t
+  + (14080 : ℤ) * perm4 fW fH fH fH p r s t
+  + (8880 : ℤ) * perm4 fW fW fH fH p r s t
+  + (1680 : ℤ) * perm4 fW fW fW fH p r s t
+  + (3520 : ℤ) * perm4 fV fH fH fH p r s t
+  + (5280 : ℤ) * perm4 fV fW fH fH p r s t
+  + (1680 : ℤ) * perm4 fV fW fW fH p r s t
+  + (240 : ℤ) * perm4 fV fV fH fH p r s t
+  + (240 : ℤ) * perm4 fV fV fW fH p r s t
+  + (2560 : ℤ) * perm4 fU fH fH fH p r s t
+  + (3840 : ℤ) * perm4 fU fW fH fH p r s t
+  + (1440 : ℤ) * perm4 fU fW fW fH p r s t
+  + (960 : ℤ) * perm4 fU fV fH fH p r s t
+  + (960 : ℤ) * perm4 fU fV fW fH p r s t
+
+private def cT (p r s t : BentCap) : ℤ :=
+  (2560 : ℤ) * perm4 fH fH fH fH p r s t
+  + (1280 : ℤ) * perm4 fW fH fH fH p r s t
+  + (4160 : ℤ) * perm4 fV fH fH fH p r s t
+  + (1920 : ℤ) * perm4 fV fW fH fH p r s t
+  + (2400 : ℤ) * perm4 fV fV fH fH p r s t
+  + (960 : ℤ) * perm4 fV fV fW fH p r s t
+  + (240 : ℤ) * perm4 fV fV fV fH p r s t
+  + (640 : ℤ) * perm4 fU fH fH fH p r s t
+  + (960 : ℤ) * perm4 fU fV fH fH p r s t
+  + (480 : ℤ) * perm4 fU fV fV fH p r s t
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -118,9 +118,9 @@ theorem restriction_order (A B:K[X]) (Q:K[X][X]) (y v:K) (J k:ℕ)
     rw [wz,mul_zero] at res
     exact Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp res)
 
-#print axioms map_cleared
-#print axioms nonzero_of_avoids
-#print axioms restriction_order
+
+
+
 
 /-- One avoiding row bounds the entire on-graph ordinate product, including
 its order. A different row is allowed for each seed axis. -/
@@ -138,25 +138,25 @@ theorem all_sheets (A B : K[X]) (Q : K[X][X]) (ys : Finset K) (v : K → K) (J k
     obtain ⟨reg,onG,van⟩ := sheets y hy
     exact restriction_order A B Q _ _ _ _ cap reg onG van
 
-/-- Projection width in either seed, viewing the other variables as
-coefficients. Physical differentiation is not needed for this estimate. -/
-theorem seed_width (A B : K[X]) (Q : K[X][X]) (J u U : ℕ)
-    (cap : Q.natDegree ≤ J) (a : A.natDegree ≤ u) (b : B.natDegree ≤ u)
-    (coeff : ∀ i ∈ Q.support, (Q.coeff i).natDegree ≤ U) :
-    (cleared A B Q J).natDegree ≤ U+J*u := by
-  rw [cleared, Polynomial.sum_def]
-  apply natDegree_sum_le_of_forall_le
-  intro i hi
-  have ij := (le_natDegree_of_mem_supp i hi).trans cap
-  calc
-    _ ≤ ((Q.coeff i).natDegree+i*u)+(J-i)*u := by
-      apply natDegree_mul_le.trans;apply Nat.add_le_add
-      · apply natDegree_mul_le.trans
-        exact Nat.add_le_add_left (natDegree_pow_le.trans (Nat.mul_le_mul_left i b)) _
-      · exact natDegree_pow_le.trans (Nat.mul_le_mul_left _ a)
-    _ ≤ U+J*u := by
-      rw [Nat.add_assoc,←Nat.add_mul, Nat.add_sub_of_le ij]
-      exact Nat.add_le_add_right (coeff i hi) _
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-- A total-jet cap B₀ saves one ordinate degree per slope exponent. -/
 theorem ordinate_width {F:Type*} [CommRing F] [Nontrivial F] (A B : F[X]) (Q : F[X][X]) (J a B₀ : ℕ)
@@ -185,8 +185,8 @@ theorem ordinate_width {F:Type*} [CommRing F] [Nontrivial F] (A B : F[X]) (Q : F
       rw [Nat.add_assoc,ident,←Nat.add_assoc]
       exact Nat.add_le_add_right (coeff i hi) _
 
-#print axioms all_sheets
-#print axioms seed_width
-#print axioms ordinate_width
+
+
+
 end
 end Research6966.TerminalProjection

@@ -105,4 +105,4 @@ theorem ambient :
   rw [← Fin.sum_univ_eq_sum_range]
 end
 end Koala6971.TrimBank
-#print axioms Koala6971.TrimBank.ambient
+

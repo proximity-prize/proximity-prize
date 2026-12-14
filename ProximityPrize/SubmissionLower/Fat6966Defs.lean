@@ -21,10 +21,10 @@ abbrev secondCut : ℕ := 5000 * 179769 - secondOrder
 abbrev bankRank : ℕ := 643975827135108623227
 def mixedWeight (a : SeedVar →₀ ℕ) : ℕ :=
   6987 * a none + 48700 * a.some.degree
-theorem mixedWeight_add (a b : SeedVar →₀ ℕ) :
-    mixedWeight (a + b) = mixedWeight a + mixedWeight b := by
-  simp only [mixedWeight, Finsupp.add_apply, Finsupp.some_add, map_add, Nat.mul_add]
-  ac_rfl
+
+
+
+
 /-- The low fat chain works with rows whose seed degree is at most 24,000 in the first bank and 32,000 in the second. -/
 abbrev seedCap (a : K1_13.Shape) : ℕ := if a.b = 6789 then 24000 else 32000
 def Caps27 {R : Type*} [CommSemiring R] (a : K1_13.Shape) (F : SeedRow R) : Prop :=

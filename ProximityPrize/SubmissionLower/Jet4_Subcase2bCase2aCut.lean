@@ -13,7 +13,7 @@ set_option maxRecDepth 50000
 Proves:
 1. `mixedDegree6_le_of_le`: monotonicity `P ≤ J → DimLE P I.card → mixedDegree6 B J I ≤ mixedDegree6 B P I`.
 2. `allowed3_valueCut5_gen`: exact weighted 3-cap support bound `Allowed3 (c4ValCut5 bf jf hf)` for
-   `valueCut5 133422 f x a` for arbitrary `1 ≤ hf` (`Allowed3Row5 (bf, jf, hf) f`).
+   `valueCut5 133452 f x a` for arbitrary `1 ≤ hf` (`Allowed3Row5 (bf, jf, hf) f`).
 3. `leadRow4` (`Row 5 → Row 4`), `ht_comap_lt_of_leadRow4_not_mem`, `exists_iter_separant5_not_mem`.
 4. `localize_I3_eq_span_four_relPrime`: `IsRelPrime`-generalized `localize_I3_eq_span_four`.
 5. `bkk_case2a_4cut_77` & `case2a_factor_bound_77`: for irreducible `f : Row 5` (`1 ≤ hf ≤ 10`,
@@ -253,8 +253,8 @@ private theorem allowed3_valueCut5_gen_L {L bf jf hf : ℕ} (hL4 : 4 ≤ L)
 
 theorem allowed3_valueCut5_gen {bf jf hf : ℕ} (hbf : 1 ≤ bf) (hjf : 4 ≤ jf) (hhf : 1 ≤ hf)
     {f : Row 5} (hff : Allowed3Row5 (bf, jf, hf) f) (x a : K) :
-    ∀ m ∈ (toAlg5 (valueCut5 133422 f x a)).support, Allowed3 (c4ValCut5 bf jf hf) m :=
-  allowed3_valueCut5_gen_L (L := 133422) (by decide) hbf hjf hhf hff x a
+    ∀ m ∈ (toAlg5 (valueCut5 133452 f x a)).support, Allowed3 (c4ValCut5 bf jf hf) m :=
+  allowed3_valueCut5_gen_L (L := 133452) (by decide) hbf hjf hhf hff x a
 
 /-! ### Section 3: `leadRow4` (`y₄`-Leading Coefficient), Non-Cylinder Projection, & Per-Curve `g_C` -/
 
@@ -268,24 +268,24 @@ private theorem rot5_castSucc (i : Fin 4) : (finRotate 5) i.castSucc = i.succ :=
 
 private theorem rot5_four : (finRotate 5) (4 : Fin 5) = (0 : Fin 5) := by decide
 
-private theorem equivLastRow5_X4 :
-    (MvPolynomial.finSuccEquiv (Polynomial Geom) 4)
-      (MvPolynomial.rename (finRotate 5) (MvPolynomial.X (4 : Fin 5) : Row 5)) = Polynomial.X := by
-  rw [MvPolynomial.rename_X, rot5_four, MvPolynomial.finSuccEquiv_X_zero]
 
-private theorem equivLastRow5_lift (q : Row 4) :
-    (MvPolynomial.finSuccEquiv (Polynomial Geom) 4)
-      (MvPolynomial.rename (finRotate 5) (liftRow4To5 q)) = Polynomial.C q := by
-  unfold liftRow4To5
-  rw [MvPolynomial.rename_rename]
-  have hfun : ((finRotate 5) ∘ Fin.castSucc : Fin 4 → Fin 5) = Fin.succ := by
-    funext i; exact rot5_castSucc i
-  rw [hfun]
-  induction q using MvPolynomial.induction_on with
-  | C c => simp [MvPolynomial.finSuccEquiv_apply]
-  | add p₁ p₂ ih₁ ih₂ => simp [map_add, ih₁, ih₂]
-  | mul_X p i ih =>
-    rw [map_mul, MvPolynomial.rename_X, map_mul, ih, MvPolynomial.finSuccEquiv_X_succ, ← Polynomial.C_mul]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 private theorem mapDomain_apply_inj {α β : Type*} [Fintype α] [DecidableEq β]
     {f : α → β} (hf : Function.Injective f) (m : α →₀ ℕ) (a : α) :
@@ -1078,7 +1078,7 @@ private theorem evalGeneric5_valueCut5_iff_5d {L : ℕ} (hLp : L ≤ K1.p) (f : 
 
 /-- **5D BKK 4-Cut Bound for `Case 2a` (`bkk_case2a_4cut_77`):**
     Given `f : Row 5` (`1 ≤ hf ≤ 10`, `b ≤ 93`, `j ≤ 47`, `4 * hf ≤ j`), `Q₁, Q₂, Q₃ : GeoJets5Alg`
-    in `cPR = (4024, 1679, 0)` with orders `(43, 23, 23)` and `IsRelPrime (row5ToAlg f) Q₁`,
+    in `cPR = (4024, 1679, 0)` with orders `(40, 23, 23)` and `IsRelPrime (row5ToAlg f) Q₁`,
     avoiding bad 3-folds `V ∉ V_good` and bad surfaces `S ∉ S_good`, and `atJet (leadRow4 f) ≠ 0`,
     proves `Γ.card ≤ case2aRegCost b j hf`! -/
 theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
@@ -1093,9 +1093,9 @@ theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     (hQ₁all : ∀ m ∈ Q₁.support, Allowed3 (4024, 1679, 0) m)
     (hQ₂all : ∀ m ∈ Q₂.support, Allowed3 (10667, 4667, 0) m)
     (hQ₃all : ∀ m ∈ Q₃.support, Allowed3 (10667, 4667, 0) m)
-    (hord₁ : ∀ γ ∈ Γ, OrderAtAlg5 Q₁ (extend (s γ)) 43)
-    (hord₂ : ∀ γ ∈ Γ, OrderAtAlg5 Q₂ (extend (s γ)) 61)
-    (hord₃ : ∀ γ ∈ Γ, OrderAtAlg5 Q₃ (extend (s γ)) 61)
+    (hord₁ : ∀ γ ∈ Γ, OrderAtAlg5 Q₁ (extend (s γ)) 40)
+    (hord₂ : ∀ γ ∈ Γ, OrderAtAlg5 Q₂ (extend (s γ)) 56)
+    (hord₃ : ∀ γ ∈ Γ, OrderAtAlg5 Q₃ (extend (s γ)) 56)
     (V_good : Finset (Ideal GeoJets5Alg))
     (hQ₂ : ∀ V ∈ V_good, Q₂ ∉ V)
     (S_good : Finset (Ideal GeoJets5Alg))
@@ -1598,12 +1598,12 @@ theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
       _ ≤ ((m1 * m2 * a : ℕ) : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, cQ]) C {4} :=
           mul_le_mul_of_nonneg_left hLa_card (Nat.cast_nonneg _)
   -- Partition `C_all` into `SetA₁`, `SetA₂`, `SetA₃`, and `SetB`!
-  let SetA₁ := C_all.filter fun C => ¬ Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 43
-  let SetA₂ := C_all.filter fun C => Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 43 ∧ ¬ Koala6978.Jet4.AlgGeo.VanishesTo C Q₂ 61
-  let SetA₃ := C_all.filter fun C => Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 43 ∧ Koala6978.Jet4.AlgGeo.VanishesTo C Q₂ 61 ∧
-    ¬ Koala6978.Jet4.AlgGeo.VanishesTo C Q₃ 61
-  let SetB := C_all.filter fun C => Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 43 ∧ Koala6978.Jet4.AlgGeo.VanishesTo C Q₂ 61 ∧
-    Koala6978.Jet4.AlgGeo.VanishesTo C Q₃ 61
+  let SetA₁ := C_all.filter fun C => ¬ Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 40
+  let SetA₂ := C_all.filter fun C => Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 40 ∧ ¬ Koala6978.Jet4.AlgGeo.VanishesTo C Q₂ 56
+  let SetA₃ := C_all.filter fun C => Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 40 ∧ Koala6978.Jet4.AlgGeo.VanishesTo C Q₂ 56 ∧
+    ¬ Koala6978.Jet4.AlgGeo.VanishesTo C Q₃ 56
+  let SetB := C_all.filter fun C => Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 40 ∧ Koala6978.Jet4.AlgGeo.VanishesTo C Q₂ 56 ∧
+    Koala6978.Jet4.AlgGeo.VanishesTo C Q₃ 56
   -- Bound `SetA₁`, `SetA₂`, `SetA₃` via `hSetA_curve` + `hBKK_I₃`!
   have hBKK_last (cQ : BJHCap) (hcQ_ch : Chamber3 cQ) (hcQ_co : 4 ≤ cQ.2.1 ∧ cQ.2.1 ≤ cQ.1)
       (S : Finset (Ideal GeoJets5Alg)) (hS : S ⊆ C_all) (wC : Ideal GeoJets5Alg → ℕ)
@@ -1644,73 +1644,73 @@ theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     have hab : mixedDegree6 B ⊥ Finset.univ ≤ (bjhMix caps : ℚ) / 13824 :=
       (le_div_iff₀ (by norm_num : (0 : ℚ) < 13824)).mpr (by linarith [ambient_budget6 caps hch])
     exact hs.trans (hcut3.trans (hle2.trans (hcut2.trans (hle1.trans (hcut1.trans (hcut0.trans hab))))))
-  have hcard_A1 : (∑ C ∈ SetA₁, (hit C).card) ≤ cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 42) := by
+  have hcard_A1 : (∑ C ∈ SetA₁, (hit C).card) ≤ cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 39) := by
     have hex : ∀ C (hC : C ∈ SetA₁), ∃ w : ℕ, (w : ℕ∞) ≤ LengthAt I₃ C (hC_loc C (Finset.mem_filter.mp hC).1).1 ∧
-        (42 : ℚ) * ((hit C).card : ℚ) ≤ (w : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, cPR]) C {4} := fun C hC => by
+        (39 : ℚ) * ((hit C).card : ℚ) ≤ (w : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, cPR]) C {4} := fun C hC => by
       have hCf := Finset.mem_filter.mp hC
-      simpa using hSetA_curve C hCf.1 0 Q₁ cPR (by decide) 43 1 1 (by decide) le_rfl le_rfl rfl hQ₁all hord₁ hCf.2
+      simpa using hSetA_curve C hCf.1 0 Q₁ cPR (by decide) 40 1 1 (by decide) le_rfl le_rfl rfl hQ₁all hord₁ hCf.2
         (fun h => absurd rfl h) (fun h => by cases h) (fun _ => rfl) (fun _ => rfl)
     let wC : Ideal GeoJets5Alg → ℕ := fun C => if h : C ∈ SetA₁ then Classical.choose (hex C h) else 0
-    have hq : (42 : ℚ) * ((∑ C ∈ SetA₁, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, cPR] : ℚ) / 13824 := by
+    have hq : (39 : ℚ) * ((∑ C ∈ SetA₁, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, cPR] : ℚ) / 13824 := by
       rw [Nat.cast_sum, Finset.mul_sum]
       refine (Finset.sum_le_sum fun C hC => ?_).trans
         (hBKK_last cPR hchPR (by decide) SetA₁ (Finset.filter_subset _ _) wC fun C hC => by
           dsimp only [wC]; rw [dif_pos hC]; exact (Classical.choose_spec (hex C hC)).1)
       dsimp only [wC]; rw [dif_pos hC]; exact (Classical.choose_spec (hex C hC)).2
-    have h1 : ((∑ C ∈ SetA₁, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, cPR] : ℚ) / ((13824 * 42 : ℕ) : ℚ) := by
-      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 42 : ℕ) : ℚ))]
+    have h1 : ((∑ C ∈ SetA₁, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, cPR] : ℚ) / ((13824 * 39 : ℕ) : ℚ) := by
+      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 39 : ℕ) : ℚ))]
       have hq' := (le_div_iff₀ (by positivity : (0 : ℚ) < 13824)).mp hq
-      have hmul : ((13824 * 42 : ℕ) : ℚ) = (42 : ℚ) * 13824 := by norm_num
+      have hmul : ((13824 * 39 : ℕ) : ℚ) = (39 : ℚ) * 13824 := by norm_num
       rw [hmul]; linarith
-    have h2 : ((∑ C ∈ SetA₁, (hit C).card : ℕ) : ℚ) ≤ (cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 42) : ℚ) := by
+    have h2 : ((∑ C ∈ SetA₁, (hit C).card : ℕ) : ℚ) ≤ (cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 39) : ℚ) := by
       rw [bjhMixFast_eq]; exact h1.trans (div_le_cdivNat_q (by norm_num))
     exact_mod_cast h2
-  have hcard_A2 : (∑ C ∈ SetA₂, (hit C).card) ≤ cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 60) := by
+  have hcard_A2 : (∑ C ∈ SetA₂, (hit C).card) ≤ cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 40 * 55) := by
     have hex : ∀ C (hC : C ∈ SetA₂), ∃ w : ℕ, (w : ℕ∞) ≤ LengthAt I₃ C (hC_loc C (Finset.mem_filter.mp hC).1).1 ∧
-        ((43 * 60 : ℕ) : ℚ) * ((hit C).card : ℚ) ≤ (w : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, c8K]) C {4} := fun C hC => by
+        ((40 * 55 : ℕ) : ℚ) * ((hit C).card : ℚ) ≤ (w : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, c8K]) C {4} := fun C hC => by
       have hCf := Finset.mem_filter.mp hC
-      simpa using hSetA_curve C hCf.1 1 Q₂ c8K (by decide) 61 43 1 (by decide) (by decide) le_rfl rfl hQ₂all hord₂ hCf.2.2
+      simpa using hSetA_curve C hCf.1 1 Q₂ c8K (by decide) 56 40 1 (by decide) (by decide) le_rfl rfl hQ₂all hord₂ hCf.2.2
         (fun _ => hCf.2.1) (fun h => by cases h) (fun h => by cases h) (fun _ => rfl)
     let wC : Ideal GeoJets5Alg → ℕ := fun C => if h : C ∈ SetA₂ then Classical.choose (hex C h) else 0
-    have hq : ((43 * 60 : ℕ) : ℚ) * ((∑ C ∈ SetA₂, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) / 13824 := by
+    have hq : ((40 * 55 : ℕ) : ℚ) * ((∑ C ∈ SetA₂, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) / 13824 := by
       rw [Nat.cast_sum, Finset.mul_sum]
       refine (Finset.sum_le_sum fun C hC => ?_).trans
         (hBKK_last c8K hch8K (by decide) SetA₂ (Finset.filter_subset _ _) wC fun C hC => by
           dsimp only [wC]; rw [dif_pos hC]; exact (Classical.choose_spec (hex C hC)).1)
       dsimp only [wC]; rw [dif_pos hC]; exact (Classical.choose_spec (hex C hC)).2
-    have h1 : ((∑ C ∈ SetA₂, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) / ((13824 * 43 * 60 : ℕ) : ℚ) := by
-      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 43 * 60 : ℕ) : ℚ))]
+    have h1 : ((∑ C ∈ SetA₂, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) / ((13824 * 40 * 55 : ℕ) : ℚ) := by
+      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 40 * 55 : ℕ) : ℚ))]
       have hq' := (le_div_iff₀ (by positivity : (0 : ℚ) < 13824)).mp hq
-      have hmul : ((13824 * 43 * 60 : ℕ) : ℚ) = ((43 * 60 : ℕ) : ℚ) * 13824 := by norm_num
+      have hmul : ((13824 * 40 * 55 : ℕ) : ℚ) = ((40 * 55 : ℕ) : ℚ) * 13824 := by norm_num
       rw [hmul]; linarith
-    have h2 : ((∑ C ∈ SetA₂, (hit C).card : ℕ) : ℚ) ≤ (cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 60) : ℚ) := by
+    have h2 : ((∑ C ∈ SetA₂, (hit C).card : ℕ) : ℚ) ≤ (cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 40 * 55) : ℚ) := by
       rw [bjhMixFast_eq]; exact h1.trans (div_le_cdivNat_q (by norm_num))
     exact_mod_cast h2
-  have hcard_A3 : (∑ C ∈ SetA₃, (hit C).card) ≤ cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 61 * 60) := by
+  have hcard_A3 : (∑ C ∈ SetA₃, (hit C).card) ≤ cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 40 * 56 * 55) := by
     have hex : ∀ C (hC : C ∈ SetA₃), ∃ w : ℕ, (w : ℕ∞) ≤ LengthAt I₃ C (hC_loc C (Finset.mem_filter.mp hC).1).1 ∧
-        ((43 * 61 * 60 : ℕ) : ℚ) * ((hit C).card : ℚ) ≤ (w : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, c8K]) C {4} := fun C hC => by
+        ((40 * 56 * 55 : ℕ) : ℚ) * ((hit C).card : ℚ) ≤ (w : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, c8K]) C {4} := fun C hC => by
       have hCf := Finset.mem_filter.mp hC
-      simpa using hSetA_curve C hCf.1 2 Q₃ c8K (by decide) 61 43 61 (by decide) (by decide) (by decide) rfl hQ₃all hord₃ hCf.2.2.2
+      simpa using hSetA_curve C hCf.1 2 Q₃ c8K (by decide) 56 40 56 (by decide) (by decide) (by decide) rfl hQ₃all hord₃ hCf.2.2.2
         (fun _ => hCf.2.1) (fun _ => hCf.2.2.1) (fun h => by cases h) (fun h => absurd rfl h)
     let wC : Ideal GeoJets5Alg → ℕ := fun C => if h : C ∈ SetA₃ then Classical.choose (hex C h) else 0
-    have hq : ((43 * 61 * 60 : ℕ) : ℚ) * ((∑ C ∈ SetA₃, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) / 13824 := by
+    have hq : ((40 * 56 * 55 : ℕ) : ℚ) * ((∑ C ∈ SetA₃, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) / 13824 := by
       rw [Nat.cast_sum, Finset.mul_sum]
       refine (Finset.sum_le_sum fun C hC => ?_).trans
         (hBKK_last c8K hch8K (by decide) SetA₃ (Finset.filter_subset _ _) wC fun C hC => by
           dsimp only [wC]; rw [dif_pos hC]; exact (Classical.choose_spec (hex C hC)).1)
       dsimp only [wC]; rw [dif_pos hC]; exact (Classical.choose_spec (hex C hC)).2
-    have h1 : ((∑ C ∈ SetA₃, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) / ((13824 * 43 * 61 * 60 : ℕ) : ℚ) := by
-      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 43 * 61 * 60 : ℕ) : ℚ))]
-      have hq' : ((43 * 61 * 60 : ℕ) : ℚ) * ((∑ C ∈ SetA₃, (hit C).card : ℕ) : ℚ) * 13824 ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) :=
+    have h1 : ((∑ C ∈ SetA₃, (hit C).card : ℕ) : ℚ) ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) / ((13824 * 40 * 56 * 55 : ℕ) : ℚ) := by
+      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 40 * 56 * 55 : ℕ) : ℚ))]
+      have hq' : ((40 * 56 * 55 : ℕ) : ℚ) * ((∑ C ∈ SetA₃, (hit C).card : ℕ) : ℚ) * 13824 ≤ (bjhMix ![c0, cPR, c8K, c8K, c8K] : ℚ) :=
         (le_div_iff₀ (by positivity : (0 : ℚ) < 13824)).mp hq
-      have hmul : ((13824 * 43 * 61 * 60 : ℕ) : ℚ) = ((43 * 61 * 60 : ℕ) : ℚ) * 13824 := by norm_num
+      have hmul : ((13824 * 40 * 56 * 55 : ℕ) : ℚ) = ((40 * 56 * 55 : ℕ) : ℚ) * 13824 := by norm_num
       rw [hmul]; linarith
-    have h2 : ((∑ C ∈ SetA₃, (hit C).card : ℕ) : ℚ) ≤ (cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 61 * 60) : ℚ) := by
+    have h2 : ((∑ C ∈ SetA₃, (hit C).card : ℕ) : ℚ) ≤ (cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 40 * 56 * 55) : ℚ) := by
       rw [bjhMixFast_eq]; exact h1.trans (div_le_cdivNat_q (by norm_num))
     exact_mod_cast h2
-  -- Now bound `SetB`: EVERY `C ∈ SetB` has `43 * 61 * 61 ≤ LengthAt I₃ C`, AND `g_C = separant5^[k] f` with `g_C ∈ C`, `separant5 g_C ∉ C`!
+  -- Now bound `SetB`: EVERY `C ∈ SetB` has `40 * 56 * 56 ≤ LengthAt I₃ C`, AND `g_C = separant5^[k] f` with `g_C ∈ C`, `separant5 g_C ∉ C`!
   have hlen_SetB (C : Ideal GeoJets5Alg) (hC : C ∈ SetB) :
-      ((43 * 61 * 61 : ℕ) : ℕ∞) ≤ LengthAt I₃ C (hC_loc C (Finset.mem_filter.mp hC).1).1 := by
+      ((40 * 56 * 56 : ℕ) : ℕ∞) ≤ LengthAt I₃ C (hC_loc C (Finset.mem_filter.mp hC).1).1 := by
     have hCf := Finset.mem_filter.mp hC
     have ⟨hCp, hCht, _, _, hmin4⟩ := hC_loc C hCf.1
     haveI : C.IsPrime := hCp
@@ -1722,9 +1722,9 @@ theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     have h1 := Koala6978.Jet4.AlgGeo.mem_maximalIdeal_pow_of_vanishesTo hCf.2.1
     have h2 := Koala6978.Jet4.AlgGeo.mem_maximalIdeal_pow_of_vanishesTo hCf.2.2.1
     have h3 := Koala6978.Jet4.AlgGeo.mem_maximalIdeal_pow_of_vanishesTo hCf.2.2.2
-    have hprod : (∏ i : Fin 4, (![1, 43, 61, 61] : Fin 4 → ℕ) i) = 43 * 61 * 61 := by decide
+    have hprod : (∏ i : Fin 4, (![1, 40, 56, 56] : Fin 4 → ℕ) i) = 40 * 56 * 56 := by decide
     rw [← hprod]
-    exact local_length_4_5D hCp hCht ![F5, Q₁, Q₂, Q₃] ![1, 43, 61, 61] hmin4
+    exact local_length_4_5D hCp hCht ![F5, Q₁, Q₂, Q₃] ![1, 40, 56, 56] hmin4
       (fun i => by fin_cases i <;> decide)
       (fun i => by fin_cases i; exact hF_pow; exact h1; exact h2; exact h3)
   -- For each `C ∈ SetB`, split `hit C` into `hitReg C` (`RegularAt5 g_C`) and `hitSing C` (`atJet (separant5 g_C) = 0`)!
@@ -1800,7 +1800,7 @@ theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hγ, hr⟩)
         · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ, hr⟩)
       exact (Finset.card_le_card hu).trans (Finset.card_union_le _ _)
-    · -- Bound `Γ_reg` via `valueCut5 133422 gC` (`c4`) + `nodeCapacity_count_77` + `point_bound6_one_5d`!
+    · -- Bound `Γ_reg` via `valueCut5 133452 gC` (`c4`) + `nodeCapacity_count_77` + `point_bound6_one_5d`!
       have hpt1 := point_bound6_one_5d (caps := ![c0, cPR, c8K, c8K, c4pt])
         (hcoords_of c4pt (by decide)) (fun v => by fin_cases v <;> simp [Allowed3, c4pt])
         hCp hCdim (jetPoint5Alg (extend (s γ₀))) hγ₀f.2
@@ -1815,19 +1815,19 @@ theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         exact Int.floor_le md_b
       have hgC_on : ∀ γ ∈ hit C, atJet gC (extend (s γ)) = 0 := fun γ hγ =>
         (evalAlg5_row5ToAlg_eq_zero_iff (extend (s γ)) gC).mp ((Finset.mem_filter.mp hγ).2 hgC_mem)
-      let persistent : Finset I := Finset.univ.filter fun i => toAlg5 (valueCut5 133422 gC (node i) (w i)) ∈ C
+      let persistent : Finset I := Finset.univ.filter fun i => toAlg5 (valueCut5 133452 gC (node i) (w i)) ∈ C
       have hnc : K1_13_5.NodeCapacity w Γ_reg s d_nat := by
         refine ⟨persistent, fun i hi γ hγ => ?_, fun i hi => ?_⟩
-        · have hmem : toAlg5 (valueCut5 133422 gC (node i) (w i)) ∈ C := (Finset.mem_filter.mp hi).2
+        · have hmem : toAlg5 (valueCut5 133452 gC (node i) (w i)) ∈ C := (Finset.mem_filter.mp hi).2
           have hγf := Finset.mem_filter.mp hγ
           have hγc := Finset.mem_filter.mp hγf.1
-          have h0 : evalAlg5 (extend (s γ)) (toAlg5 (valueCut5 133422 gC (node i) (w i))) = 0 := hγc.2 hmem
-          have h0g : evalGeneric5 (extend (s γ)) (valueCut5 133422 gC (node i) (w i)) = 0 := by
+          have h0 : evalAlg5 (extend (s γ)) (toAlg5 (valueCut5 133452 gC (node i) (w i))) = 0 := hγc.2 hmem
+          have h0g : evalGeneric5 (extend (s γ)) (valueCut5 133452 gC (node i) (w i)) = 0 := by
             rw [Koala6978.Jet4.Descent.evalAlg5_toAlg5] at h0
             exact Koala6978.Jet4.Descent.genericToAlg_injective (h0.trans (map_zero _).symm)
-          exact (evalGeneric5_valueCut5_iff_5d (by decide : 133422 ≤ K1.p) gC
+          exact (evalGeneric5_valueCut5_iff_5d (by decide : 133452 ≤ K1.p) gC
             (node i) (w i) (s γ) ((hm.degree γ hγc.1).trans_lt (by decide)) (hgC_on γ hγf.1) hγf.2).mp h0g
-        · have hnot : toAlg5 (valueCut5 133422 gC (node i) (w i)) ∉ C := fun hm' =>
+        · have hnot : toAlg5 (valueCut5 133452 gC (node i) (w i)) ∉ C := fun hm' =>
             hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i, hm'⟩)
           let U := (Γ_reg.filter fun γ => (s γ).eval (node i) = w i).image fun γ => jetPoint5Alg (extend (s γ))
           have hUcard : U.card = (Γ_reg.filter fun γ => (s γ).eval (node i) = w i).card :=
@@ -1837,16 +1837,16 @@ theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
             (hcoords_of c4 (by unfold c4 c4ValCut5; dsimp only; exact ⟨le_max_left _ _, by omega, le_max_right _ _⟩))
             hCp hCdim U
             (fun z hz => by obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz; exact (Finset.mem_filter.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1).2)
-            (toAlg5 (valueCut5 133422 gC (node i) (w i)))
+            (toAlg5 (valueCut5 133452 gC (node i) (w i)))
             (allowed3_valueCut5_gen (by omega : 1 ≤ bf) (by omega : 4 ≤ jf) hh1 hgC_all (node i) (w i)) hnot
             (fun z hz => by
               obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
               have hγf := Finset.mem_filter.mp hγ
               have hγr := Finset.mem_filter.mp hγf.1
               have hγc := Finset.mem_filter.mp hγr.1
-              change evalAlg5 (extend (s γ)) (toAlg5 (valueCut5 133422 gC (node i) (w i))) = 0
+              change evalAlg5 (extend (s γ)) (toAlg5 (valueCut5 133452 gC (node i) (w i))) = 0
               rw [Koala6978.Jet4.Descent.evalAlg5_toAlg5]
-              have h0g := (evalGeneric5_valueCut5_iff_5d (by decide : 133422 ≤ K1.p) gC
+              have h0g := (evalGeneric5_valueCut5_iff_5d (by decide : 133452 ≤ K1.p) gC
                 (node i) (w i) (s γ) ((hm.degree γ hγc.1).trans_lt (by decide)) (hgC_on γ hγr.1) hγr.2).mpr hγf.2
               rw [h0g, map_zero])
           rw [hUcard] at hpb
@@ -1876,58 +1876,58 @@ theorem bkk_case2a_4cut_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
           exact (evalAlg5_row5ToAlg_eq_zero_iff (extend (s γ)) (separant5 gC)).mpr hγs)
       rwa [hUcard] at hpb
   choose nReg nSing hB_add hB_reg hB_sing using hSetB_split
-  -- Sum `SetB` using `hBKK_I₃` with `wC = 43 * 61 * 61`!
+  -- Sum `SetB` using `hBKK_I₃` with `wC = 40 * 56 * 56`!
   have hcard_B_reg : (∑ C ∈ SetB.attach, nReg C.1 C.2) ≤
-      cdivNat (82492 * bjhMixFast c0 cPR c8K c8K c4 + 46231 * bjhMixFast c0 cPR c8K c8K c4pt)
-        (13824 * 43 * 61 * 61 * 46231) := by
+      cdivNat (82521 * bjhMixFast c0 cPR c8K c8K c4 + 46172 * bjhMixFast c0 cPR c8K c8K c4pt)
+        (13824 * 40 * 56 * 56 * 46172) := by
     have h1 := hBKK_I₃ c4 hch4 (by unfold c4 c4ValCut5; dsimp only; exact ⟨le_max_left _ _, by omega, le_max_right _ _⟩)
-      SetB (fun _ => 43 * 61 * 61) (fun C hC => ⟨Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1, hlen_SetB C hC⟩)
+      SetB (fun _ => 40 * 56 * 56) (fun C hC => ⟨Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1, hlen_SetB C hC⟩)
     have h2 := hBKK_I₃ c4pt hchpt (by decide)
-      SetB (fun _ => 43 * 61 * 61) (fun C hC => ⟨Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1, hlen_SetB C hC⟩)
-    have hsumQ : (46231 : ℚ) * ((43 * 61 * 61 : ℕ) : ℚ) * ((∑ C ∈ SetB.attach, nReg C.1 C.2 : ℕ) : ℚ) ≤
-        ((82492 * bjhMix ![c0, cPR, c8K, c8K, c4] + 46231 * bjhMix ![c0, cPR, c8K, c8K, c4pt] : ℕ) : ℚ) / 13824 := by
-      have hstep : ∑ C ∈ SetB.attach, (43 * 61 * 61 : ℚ) * ((46231 : ℚ) * (nReg C.1 C.2 : ℚ)) ≤
-          (82492 : ℚ) * (∑ C ∈ SetB, ((43 * 61 * 61 : ℕ) : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, c4]) C {4}) +
-          (46231 : ℚ) * (∑ C ∈ SetB, ((43 * 61 * 61 : ℕ) : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, c4pt]) C {4}) := by
+      SetB (fun _ => 40 * 56 * 56) (fun C hC => ⟨Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1, hlen_SetB C hC⟩)
+    have hsumQ : (46172 : ℚ) * ((40 * 56 * 56 : ℕ) : ℚ) * ((∑ C ∈ SetB.attach, nReg C.1 C.2 : ℕ) : ℚ) ≤
+        ((82521 * bjhMix ![c0, cPR, c8K, c8K, c4] + 46172 * bjhMix ![c0, cPR, c8K, c8K, c4pt] : ℕ) : ℚ) / 13824 := by
+      have hstep : ∑ C ∈ SetB.attach, (40 * 56 * 56 : ℚ) * ((46172 : ℚ) * (nReg C.1 C.2 : ℚ)) ≤
+          (82521 : ℚ) * (∑ C ∈ SetB, ((40 * 56 * 56 : ℕ) : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, c4]) C {4}) +
+          (46172 : ℚ) * (∑ C ∈ SetB, ((40 * 56 * 56 : ℕ) : ℚ) * mixedDegree6 (capFamily6 ![c0, cPR, c8K, c8K, c4pt]) C {4}) := by
         rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_attach SetB]
         refine Finset.sum_le_sum fun C _ => ?_
         have hr := hB_reg C.1 C.2
-        change (46231 : ℚ) * (nReg C.1 C.2 : ℚ) ≤ (82492 : ℚ) * _ + (46231 : ℚ) * _ at hr
+        change (46172 : ℚ) * (nReg C.1 C.2 : ℚ) ≤ (82521 : ℚ) * _ + (46172 : ℚ) * _ at hr
         push_cast; nlinarith
       rw [← Finset.mul_sum, ← Finset.mul_sum, ← Nat.cast_sum] at hstep
       push_cast at hstep ⊢; nlinarith
     have hq2 : ((∑ C ∈ SetB.attach, nReg C.1 C.2 : ℕ) : ℚ) ≤
-        ((82492 * bjhMix ![c0, cPR, c8K, c8K, c4] + 46231 * bjhMix ![c0, cPR, c8K, c8K, c4pt] : ℕ) : ℚ) /
-          ((13824 * 43 * 61 * 61 * 46231 : ℕ) : ℚ) := by
-      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 43 * 61 * 61 * 46231 : ℕ) : ℚ))]
+        ((82521 * bjhMix ![c0, cPR, c8K, c8K, c4] + 46172 * bjhMix ![c0, cPR, c8K, c8K, c4pt] : ℕ) : ℚ) /
+          ((13824 * 40 * 56 * 56 * 46172 : ℕ) : ℚ) := by
+      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 40 * 56 * 56 * 46172 : ℕ) : ℚ))]
       push_cast at hsumQ ⊢; linarith
     have hq3 : ((∑ C ∈ SetB.attach, nReg C.1 C.2 : ℕ) : ℚ) ≤
-        (cdivNat (82492 * bjhMixFast c0 cPR c8K c8K c4 + 46231 * bjhMixFast c0 cPR c8K c8K c4pt)
-          (13824 * 43 * 61 * 61 * 46231) : ℚ) := by
+        (cdivNat (82521 * bjhMixFast c0 cPR c8K c8K c4 + 46172 * bjhMixFast c0 cPR c8K c8K c4pt)
+          (13824 * 40 * 56 * 56 * 46172) : ℚ) := by
       rw [bjhMixFast_eq, bjhMixFast_eq]; exact hq2.trans (div_le_cdivNat_q (by norm_num))
     exact_mod_cast hq3
   have hcard_B_sing : (∑ C ∈ SetB.attach, nSing C.1 C.2) ≤
-      cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 43 * 61 * 61) := by
+      cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 40 * 56 * 56) := by
     have h1 := hBKK_I₃ c0 hch0 (by simp [c0, bf, jf]; omega)
-      SetB (fun _ => 43 * 61 * 61) (fun C hC => ⟨Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1, hlen_SetB C hC⟩)
-    have hsumQ : ((43 * 61 * 61 : ℕ) : ℚ) * ((∑ C ∈ SetB.attach, nSing C.1 C.2 : ℕ) : ℚ) ≤
+      SetB (fun _ => 40 * 56 * 56) (fun C hC => ⟨Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1, hlen_SetB C hC⟩)
+    have hsumQ : ((40 * 56 * 56 : ℕ) : ℚ) * ((∑ C ∈ SetB.attach, nSing C.1 C.2 : ℕ) : ℚ) ≤
         (bjhMix ![c0, cPR, c8K, c8K, c0] : ℚ) / 13824 := by
       rw [Nat.cast_sum, Finset.mul_sum]
       rw [← Finset.sum_attach SetB] at h1
       exact (Finset.sum_le_sum fun C _ => mul_le_mul_of_nonneg_left (hB_sing C.1 C.2) (Nat.cast_nonneg _)).trans h1
     have hq2 : ((∑ C ∈ SetB.attach, nSing C.1 C.2 : ℕ) : ℚ) ≤
-        (bjhMix ![c0, cPR, c8K, c8K, c0] : ℚ) / ((13824 * 43 * 61 * 61 : ℕ) : ℚ) := by
-      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 43 * 61 * 61 : ℕ) : ℚ))]
+        (bjhMix ![c0, cPR, c8K, c8K, c0] : ℚ) / ((13824 * 40 * 56 * 56 : ℕ) : ℚ) := by
+      rw [le_div_iff₀ (by positivity : (0 : ℚ) < ((13824 * 40 * 56 * 56 : ℕ) : ℚ))]
       push_cast at hsumQ ⊢; linarith
     have hq3 : ((∑ C ∈ SetB.attach, nSing C.1 C.2 : ℕ) : ℚ) ≤
-        (cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 43 * 61 * 61) : ℚ) := by
+        (cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 40 * 56 * 56) : ℚ) := by
       rw [bjhMixFast_eq]; exact hq2.trans (div_le_cdivNat_q (by norm_num))
     exact_mod_cast hq3
   -- Combine `C_all ⊆ SetA₁ ∪ SetA₂ ∪ SetA₃ ∪ SetB`!
   have hcov_parts : C_all ⊆ SetA₁ ∪ (SetA₂ ∪ (SetA₃ ∪ SetB)) := fun C hC => by
-    by_cases h1 : Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 43
-    · by_cases h2 : Koala6978.Jet4.AlgGeo.VanishesTo C Q₂ 61
-      · by_cases h3 : Koala6978.Jet4.AlgGeo.VanishesTo C Q₃ 61
+    by_cases h1 : Koala6978.Jet4.AlgGeo.VanishesTo C Q₁ 40
+    · by_cases h2 : Koala6978.Jet4.AlgGeo.VanishesTo C Q₂ 56
+      · by_cases h3 : Koala6978.Jet4.AlgGeo.VanishesTo C Q₃ 56
         · exact Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hC, h1, h2, h3⟩)))
         · exact Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hC, h1, h2, h3⟩)))
       · exact Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hC, h1, h2⟩))
@@ -2206,15 +2206,15 @@ private theorem row4_allowed3_castSucc {P : Row 4} {B J T : ℕ}
   exact ⟨by omega, by omega, Nat.zero_le _⟩
 
 /-- **Complete `Case 2a` Factor Handler (`case2a_factor_bound_77`):**
-    Automatically builds `Q₂, Q₃` from `bank8000_77 hm 60` via `exists_avoiding_alg5` for any `f : Row 5`
+    Automatically builds `Q₂, Q₃` from `bank8000_77 hm 55` via `exists_avoiding_alg5` for any `f : Row 5`
     irreducible in `GeoJets5` (`1 ≤ f.degreeOf 4 ≤ 10`), avoiding `Pers_8K47` (`IsKeptFactor`)
     and `T_8K47_geo` (`IsGeoKeptSurface`)! -/
 theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w Γ s)
-    (B : Bank4Data Γ s) (hB_box : B.box = ⟨10667, 4667, 1390⟩) (hB_sh : B.shift = 60)
-    (Q_PR43 : Row 4) (hQPR0 : Q_PR43 ≠ 0)
-    (hQPRbox : InBox (K1_13.shape Q_PR43) ExpandedPrimary6970.primaryBox)
-    (hQPRord : ∀ γ ∈ Γ, OrderAt Q_PR43 (extend (s γ)) 43)
+    (B : Bank4Data Γ s) (hB_box : B.box = ⟨10667, 4667, 1390⟩) (hB_sh : B.shift = 55)
+    (Q_PR41 : Row 4) (hQPR0 : Q_PR41 ≠ 0)
+    (hQPRbox : InBox (K1_13.shape Q_PR41) ExpandedPrimary6970.primaryBox)
+    (hQPRord : ∀ γ ∈ Γ, OrderAt Q_PR41 (extend (s γ)) 40)
     {b j : ℕ} (f : Row 5) (hf_irr : Irreducible (toGenericField5 f))
     (hh1 : 1 ≤ f.degreeOf 4) (hh10 : f.degreeOf 4 ≤ 10)
     (hfb : f.totalDegree ≤ b) (hfj : indexDegree f ≤ j) (h4h : 4 * f.degreeOf 4 ≤ j)
@@ -2228,14 +2228,14 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     Γ.card ≤ case2aRegCost60 b j (f.degreeOf 4) := by
   classical
   have hf0 : f ≠ 0 := fun h => hf_irr.ne_zero (by rw [h, map_zero])
-  let Q₁ : GeoJets5Alg := oldEmbedding (toGeneric Q_PR43)
+  let Q₁ : GeoJets5Alg := oldEmbedding (toGeneric Q_PR41)
   have hQ₁0 : Q₁ ≠ 0 := (MvPolynomial.rename_injective _ (Fin.castSucc_injective 4)).ne
     (K1_13_6_3_6.toGeneric_ne_zero hQPR0)
   have hQ₁_all : ∀ m ∈ Q₁.support, Allowed3 (4024, 1679, 0) m :=
     row4_allowed3_castSucc (B := 4024) (J := 1679) (T := 500) hQPRbox
-  have hQ₁_ord : ∀ γ ∈ Γ, OrderAtAlg5 Q₁ (extend (s γ)) 43 := fun γ hγ => by
-    change OrderAtAlg5 (oldEmbedding (toGeneric Q_PR43)) (extend (s γ)) 43
-    rw [← row4ToAlg5_eq_oldEmbedding Q_PR43]
+  have hQ₁_ord : ∀ γ ∈ Γ, OrderAtAlg5 Q₁ (extend (s γ)) 40 := fun γ hγ => by
+    change OrderAtAlg5 (oldEmbedding (toGeneric Q_PR41)) (extend (s γ)) 40
+    rw [← row4ToAlg5_eq_oldEmbedding Q_PR41]
     exact orderAtAlg5_row4ToAlg5 (hQPRord γ hγ)
   have hdeg4_zero_old (q : GeoJets5Alg) (hq4 : q.degreeOf 4 = 0) :
       ∃ q₄ : GeoJets, oldEmbedding q₄ = q := by
@@ -2262,9 +2262,9 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       have hc0 : c ≠ 0 := fun h => hQ₁0 (by rw [hc, h, mul_zero])
       have hdeg := MvPolynomial.degreeOf_mul_eq (n := (4 : Fin 5)) hd0 hc0
       have hq4 : Q₁.degreeOf 4 = 0 := by
-        change (oldEmbedding (toGeneric Q_PR43)).degreeOf 4 = 0
-        rw [← row4ToAlg5_eq_oldEmbedding Q_PR43]
-        exact Koala6978.Jet4.Descent.degreeOf_four_row4ToAlg5 Q_PR43
+        change (oldEmbedding (toGeneric Q_PR41)).degreeOf 4 = 0
+        rw [← row4ToAlg5_eq_oldEmbedding Q_PR41]
+        exact Koala6978.Jet4.Descent.degreeOf_four_row4ToAlg5 Q_PR41
       rw [← hc, hq4] at hdeg
       exact (Nat.add_eq_zero.mp hdeg.symm).1
     obtain ⟨q, hq_irr, hq_dvd_d⟩ := WfDvdMonoid.exists_irreducible_factor hnu hd0
@@ -2443,13 +2443,13 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
         (fun h => hf_irr.ne_zero (by rw [hw_rem, h, mul_zero]))
       rw [← hw_rem, hf_deg4, hg_deg, hwu_deg, add_zero] at hmul_deg
       exact absurd hmul_deg (Nat.ne_of_gt hh1)
-  -- Now construct `V_good`, `Q₂`, `S_good`, `Q₃` using `B` (`Box(10667,4667,1390), shift=60`) and `exists_avoiding_alg5`!
+  -- Now construct `V_good`, `Q₂`, `S_good`, `Q₃` using `B` (`Box(10667,4667,1390), shift=55`) and `exists_avoiding_alg5`!
   let I₁ := Ideal.span ({row5ToAlg f} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}
   let V_good : Finset (Ideal GeoJets5Alg) :=
     I₁.minimalPrimesFinset.filter fun V => ∃ γ ∈ Γ, V ≤ pointIdeal (jetPoint5Alg (extend (s γ)))
   have hQ₂_per (V : {x // x ∈ V_good}) :
       ∃ D : GeoJets5Alg, D ∉ V.1 ∧ (∀ m ∈ D.support, Allowed3 (10667, 4667, 0) m) ∧
-        ∀ γ ∈ Γ, OrderAtAlg5 D (extend (s γ)) 61 := by
+        ∀ γ ∈ Γ, OrderAtAlg5 D (extend (s γ)) 56 := by
     have hVf := Finset.mem_filter.mp V.2
     have hVmin := Ideal.mem_minimalPrimesFinset.mp hVf.1
     have hVp : V.1.IsPrime := hVmin.1.1
@@ -2530,14 +2530,14 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
         simpa [Ideal.height_bot] using Ideal.height_add_one_le_of_lt_of_isPrime (bot_lt_iff_ne_bot.mpr hne_bot)
       exact (Ideal.eq_of_le_of_height_le _ hle (hP_gen_ht.le.trans hht1)).symm
     have hFdeg_lt : F_gen.totalDegree < K1.p := by
-      have hQPR_mem : toGen Q_PR43 ∈ P_gen := by
+      have hQPR_mem : toGen Q_PR41 ∈ P_gen := by
         rw [Ideal.mem_comap, Koala6978.Jet4.Subcase2bRow4.genToGeo_toGen]; exact hQ₁V
       obtain ⟨w, hw⟩ := Ideal.mem_span_singleton.mp (hP_gen_eq ▸ hQPR_mem)
       have hw0 : w ≠ 0 := fun hz => K1_13_6_3_6.toGeneric_ne_zero hQPR0 (by
         rw [← Koala6978.Jet4.Subcase2bRow4.genToGeo_toGen, hw, hz, mul_zero, map_zero])
-      have hdeg_le : F_gen.totalDegree ≤ (toGen Q_PR43).totalDegree := by
+      have hdeg_le : F_gen.totalDegree ≤ (toGen Q_PR41).totalDegree := by
         rw [hw, Koala6978.Jet4.Subcase2bCore.totalDegree_mul_eq hF_irr.ne_zero hw0]; exact Nat.le_add_right _ _
-      have htoG_le : (toGen Q_PR43).totalDegree ≤ Q_PR43.totalDegree :=
+      have htoG_le : (toGen Q_PR41).totalDegree ≤ Q_PR41.totalDegree :=
         Finset.sup_le fun m hm => Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s.sum fun _ e => e)
           (MvPolynomial.support_map_subset _ _ hm)
       exact lt_of_le_of_lt (hdeg_le.trans (htoG_le.trans hQPRbox.1)) (by decide : 4024 < K1.p)
@@ -2554,15 +2554,15 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     obtain ⟨R, _, hRsupp, ⟨c, hc0, hRgen⟩, hRord⟩ := B.hclear r hr1 P_u hPU hPU0
     have hRbox : InBox (K1_13.shape R) ⟨10667, 4667, 1390⟩ :=
       hB_box ▸ Koala6978.Jet4.Subcase2bRow4.inBox_of_support_subset_cols B (hRsupp ▸ B.hsupp r hr1 P_u hPU)
-    have hnot_dvdR : ¬ F_gen ^ (r - 60) ∣ toGen R := fun hd => by
+    have hnot_dvdR : ¬ F_gen ^ (r - 55) ∣ toGen R := fun hd => by
       rw [hRgen] at hd
       have hcu : IsUnit (MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c) : GenJets) :=
         (isUnit_iff_ne_zero.mpr ((map_ne_zero_iff (algebraMap (Polynomial Geom) GenericField)
           (IsFractionRing.injective (Polynomial Geom) GenericField)).mpr hc0)).map MvPolynomial.C
       rw [← hB_sh] at hd
       exact hnot_dvd (hcu.dvd_mul_left.mp hd)
-    have hnot_van : ¬ Koala6978.Jet4.AlgGeo.VanishesTo ZP (toGeneric R) (r - 60) := fun hvan => by
-      have hq_dvd : q₄ ^ (r - 60) ∣ genToGeo (toGen R) := by
+    have hnot_van : ¬ Koala6978.Jet4.AlgGeo.VanishesTo ZP (toGeneric R) (r - 55) := fun hvan => by
+      have hq_dvd : q₄ ^ (r - 55) ∣ genToGeo (toGen R) := by
         rw [Koala6978.Jet4.Subcase2bRow4.genToGeo_toGen]
         exact pow_dvd_of_vanishesTo_span_irred_geo hq₄_irr (hZP_eq ▸ hvan)
       exact hnot_dvdR (pow_dvd_gen_of_geo_pow_dvd hq₄_irr hF_irr hFdeg_lt (hZP_eq ▸ hP_gen_eq) hq_dvd)
@@ -2581,9 +2581,9 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     · intro γ hγ
       have ho := orderAtAlg5_hasseDeriv (orderAtAlg5_row4ToAlg5 (hRord γ hγ)) α5
       rw [row4ToAlg5_eq_oldEmbedding R, hα5_ord] at ho
-      have hr48 : 61 ≤ r - multiOrder α := by
-        have h1 : multiOrder α + 1 ≤ r - 60 := hα_lt
-        have h2 : 60 ≤ r := by have := (Finset.mem_Icc.mp hr).1; omega
+      have hr48 : 56 ≤ r - multiOrder α := by
+        have h1 : multiOrder α + 1 ≤ r - 55 := hα_lt
+        have h2 : 55 ≤ r := by have := (Finset.mem_Icc.mp hr).1; omega
         exact Nat.le_sub_of_add_le (by omega)
       intro m hm; exact hr48.trans (ho m hm)
   choose D_V hDV_not hDV_all hDV_ord using hQ₂_per
@@ -2599,8 +2599,8 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
         · exact ihx m h1
         · exact ihy m h2)
       (fun _ _ _ ihx m hm => ihx m (MvPolynomial.support_smul hm)) hQ₂W
-  have hQ₂_ord : ∀ γ ∈ Γ, OrderAtAlg5 Q₂ (extend (s γ)) 61 := fun γ hγ =>
-    Submodule.span_induction (p := fun q _ => OrderAtAlg5 q (extend (s γ)) 61)
+  have hQ₂_ord : ∀ γ ∈ Γ, OrderAtAlg5 Q₂ (extend (s γ)) 56 := fun γ hγ =>
+    Submodule.span_induction (p := fun q _ => OrderAtAlg5 q (extend (s γ)) 56)
       (fun _ hx => by obtain ⟨V, rfl⟩ := hx; exact hDV_ord V γ hγ)
       (fun m hm => by simp [Koala6978.Jet4.AlgGeo.shiftPoly] at hm)
       (fun _ _ _ _ ihx ihy m hm => by
@@ -2619,7 +2619,7 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     I₂.minimalPrimesFinset.filter fun S => ∃ γ ∈ Γ, S ≤ pointIdeal (jetPoint5Alg (extend (s γ)))
   have hQ₃_per (S : {x // x ∈ S_good}) :
       ∃ D : GeoJets5Alg, D ∉ S.1 ∧ (∀ m ∈ D.support, Allowed3 (10667, 4667, 0) m) ∧
-        ∀ γ ∈ Γ, OrderAtAlg5 D (extend (s γ)) 61 := by
+        ∀ γ ∈ Γ, OrderAtAlg5 D (extend (s γ)) 56 := by
     have hSf := Finset.mem_filter.mp S.2
     have hSmin := Ideal.mem_minimalPrimesFinset.mp hSf.1
     have hSp : S.1.IsPrime := hSmin.1.1
@@ -2688,7 +2688,7 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     obtain ⟨R, _, hRsupp, ⟨c, hc0, hRgen⟩, hRord⟩ := B.hclear r hr1 P_u hPU hPU0
     have hRbox : InBox (K1_13.shape R) ⟨10667, 4667, 1390⟩ :=
       hB_box ▸ Koala6978.Jet4.Subcase2bRow4.inBox_of_support_subset_cols B (hRsupp ▸ B.hsupp r hr1 P_u hPU)
-    have hnot_van : ¬ Koala6978.Jet4.AlgGeo.VanishesTo ZP (toGeneric R) (r - 60) := fun hvan => by
+    have hnot_van : ¬ Koala6978.Jet4.AlgGeo.VanishesTo ZP (toGeneric R) (r - 55) := fun hvan => by
       apply hnot_vanP; rw [hB_sh]; intro α hα
       have hmap : toGeneric R = MvPolynomial.C (algebraMap GenericField GeoField (algebraMap (Polynomial Geom) GenericField c)) * genToGeo P_u := by
         rw [← Koala6978.Jet4.Subcase2bRow4.genToGeo_toGen, hRgen, map_mul, genToGeo, MvPolynomial.map_C]
@@ -2719,9 +2719,9 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     · intro γ hγ
       have ho := orderAtAlg5_hasseDeriv (orderAtAlg5_row4ToAlg5 (hRord γ hγ)) α5
       rw [row4ToAlg5_eq_oldEmbedding R, hα5_ord] at ho
-      have hr48 : 61 ≤ r - multiOrder α := by
-        have h1 : multiOrder α + 1 ≤ r - 60 := hα_lt
-        have h2 : 60 ≤ r := by have := (Finset.mem_Icc.mp hr).1; omega
+      have hr48 : 56 ≤ r - multiOrder α := by
+        have h1 : multiOrder α + 1 ≤ r - 55 := hα_lt
+        have h2 : 55 ≤ r := by have := (Finset.mem_Icc.mp hr).1; omega
         exact Nat.le_sub_of_add_le (by omega)
       intro m hm; exact hr48.trans (ho m hm)
   choose D_S hDS_not hDS_all hDS_ord using hQ₃_per
@@ -2737,8 +2737,8 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
         · exact ihx m h1
         · exact ihy m h2)
       (fun _ _ _ ihx m hm => ihx m (MvPolynomial.support_smul hm)) hQ₃W
-  have hQ₃_ord : ∀ γ ∈ Γ, OrderAtAlg5 Q₃ (extend (s γ)) 61 := fun γ hγ =>
-    Submodule.span_induction (p := fun q _ => OrderAtAlg5 q (extend (s γ)) 61)
+  have hQ₃_ord : ∀ γ ∈ Γ, OrderAtAlg5 Q₃ (extend (s γ)) 56 := fun γ hγ =>
+    Submodule.span_induction (p := fun q _ => OrderAtAlg5 q (extend (s γ)) 56)
       (fun _ hx => by obtain ⟨S, rfl⟩ := hx; exact hDS_ord S γ hγ)
       (fun m hm => by simp [Koala6978.Jet4.AlgGeo.shiftPoly] at hm)
       (fun _ _ _ _ ihx ihy m hm => by
@@ -2755,81 +2755,76 @@ theorem case2a_factor_bound_77 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     (fun γ hγ V hVm hnot hle => hnot (Finset.mem_filter.mpr ⟨Ideal.mem_minimalPrimesFinset.mpr hVm, γ, hγ, hle⟩))
     (fun γ hγ S hSm hnot hle => hnot (Finset.mem_filter.mpr ⟨Ideal.mem_minimalPrimesFinset.mpr hSm, γ, hγ, hle⟩))
 
-/-! ### Section 6: Exact `m = 66` Row-5 Anchor for `6977` (`anchor66_exists_xdeg`, `B ≤ 88, J ≤ 41, H ≤ 8`) -/
+/-! ### Section 6: Exact `m = 68` Row-5 Anchor for `6977` (`anchor66_exists_xdeg`, `B ≤ 90, J ≤ 43, H ≤ 8`) -/
 
 section Anchor66XDeg
 
 open Koala6978.Jet4.NodeRank ReedSolomon.HiddenDerivative PolynomialDifferential Polynomial
 
 private def aCut66List : List ℕ :=
-  [ 0,  0,  0,  0,  0,  0,  0,  0,  0, 62, 60, 57, 55, 53, 52, 51,
-   50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35,
-   34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 21, 20,
-   19, 18, 17, 17, 16, 15, 14, 14, 13, 12, 12, 11, 10, 10,  9,  8,
-    8,  7,  7,  6,  6,  5,  5,  5,  4,  4,  3,  3,  3,  3,  2,  2,
-    2,  1,  1,  1,  1,  1,  1,  0,  0]
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 64, 61, 58, 56, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 22, 21, 20, 19, 18, 18, 17, 16, 15, 15, 14, 13, 12, 12, 11, 11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 0]
 
 private def aCut66 (s : ℕ) : ℕ := aCut66List.getD s 0
 
 private def anchor66DimCheck24 : ℤ :=
   fsum (fun s =>
-    24 * ((66 * 179652 : ℤ) - 133421 * (s : ℤ)) * flayerCard5 s 41 8 + flayerIdx24 s 41 8) 0 89
+    24 * ((68 * 179623 : ℤ) - 133451 * (s : ℤ)) * flayerCard5 s 43 8 + flayerIdx24 s 43 8) 0 91
 
 private def anchor66RankCheck24 : ℤ :=
-  fsum (fun s => frowSum24 66 41 8 (min s 41) s (aCut66 s)) 0 89
+  fsum (fun s => frowSum24 68 43 8 (min s 43) s (aCut66 s)) 0 91
 
-private theorem anchor66DimCheck24_ge : (24 * 2801491233486 : ℤ) ≤ anchor66DimCheck24 := by
+private theorem anchor66DimCheck24_ge : (24 * 3481910049952 : ℤ) ≤ anchor66DimCheck24 := by
   decide +kernel
 
-private theorem anchor66RankCheck24_le : anchor66RankCheck24 ≤ 24 * 10686634 := by
+private theorem anchor66RankCheck24_le : anchor66RankCheck24 ≤ 24 * 13280941 := by
   decide +kernel
 
-private theorem anchor66Room : 262144 * 10686634 < 2801491233486 := by
+private theorem anchor66Room : 262144 * 13280941 < 3481910049952 := by
   decide
 
 private abbrev anchorSpace66 : Submodule K1_13.Geom SourcePoly5 :=
-  eulerSpace5 66 179652 133421 88 41 8
+  eulerSpace5 68 179623 133451 90 43 8
 
 private instance instFiniteAnchorSpace66 : Module.Finite K1_13.Geom anchorSpace66 :=
-  eulerSpace5_finite 66 179652 133421 88 41 8 (by decide)
+  eulerSpace5_finite 68 179623 133451 90 43 8 (by decide)
 
 private theorem finrank_anchorSpace66_ge :
-    2801491233486 ≤ Module.finrank K1_13.Geom anchorSpace66 := by
-  have h1 := finrank_eulerSpace5_ge 66 179652 133421 88 41 8 (by decide)
+    3481910049952 ≤ Module.finrank K1_13.Geom anchorSpace66 := by
+  have h1 := finrank_eulerSpace5_ge 68 179623 133451 90 43 8 (by decide)
   have heq : anchor66DimCheck24 =
-      ∑ s ∈ Finset.range 89,
-        (24 * ((66 * 179652 : ℤ) - 133421 * (s : ℤ)) * layerCard5 s 41 8 + layerIdx24 s 41 8) := by
+      ∑ s ∈ Finset.range 91,
+        (24 * ((68 * 179623 : ℤ) - 133451 * (s : ℤ)) * layerCard5 s 43 8 + layerIdx24 s 43 8) := by
     unfold anchor66DimCheck24
     rw [fsum_zero_eq_sum_range]
     simp only [flayerCard5_eq, flayerIdx24_eq]
-  have h2 : (24 * 2801491233486 : ℤ) ≤ 24 * (Module.finrank K1_13.Geom anchorSpace66 : ℤ) :=
+  have h2 : (24 * 3481910049952 : ℤ) ≤ 24 * (Module.finrank K1_13.Geom anchorSpace66 : ℤ) :=
     (heq ▸ anchor66DimCheck24_ge).trans h1
   omega
 
 private def anchorRow66 (w : K1.I → K1.K) (i : K1.I) :
     anchorSpace66 →ₗ[K1_13.Geom] Local5 :=
-  (localConstraintAt 66 (K1_13.embed (K1.node i)) (K1_13.embed (w i))).domRestrict anchorSpace66
+  (localConstraintAt 68 (K1_13.embed (K1.node i)) (K1_13.embed (w i))).domRestrict anchorSpace66
 
 private theorem anchorRow66_rank (w : K1.I → K1.K) (i : K1.I) :
-    Module.finrank K1_13.Geom (LinearMap.range (anchorRow66 w i)) ≤ 10686634 := by
-  have h1 := euler_node_rank_le_5 66 179652 133421 88 41 8 (by decide) aCut66
+    Module.finrank K1_13.Geom (LinearMap.range (anchorRow66 w i)) ≤ 13280941 := by
+  have h1 := euler_node_rank_le_5 68 179623 133451 90 43 8 (by decide) aCut66
     (K1_13.embed (K1.node i)) (K1_13.embed (w i))
   have heq : anchor66RankCheck24 =
-      ∑ s ∈ Finset.range 89, rowSum24 66 41 8 (min s 41) s (aCut66 s) := by
+      ∑ s ∈ Finset.range 91, rowSum24 68 43 8 (min s 43) s (aCut66 s) := by
     unfold anchor66RankCheck24
     rw [fsum_zero_eq_sum_range]
     simp only [frowSum24_eq]
-  have h2 : 24 * (Module.finrank K1_13.Geom (LinearMap.range (anchorRow66 w i)) : ℤ) ≤ 24 * 10686634 :=
+  have h2 : 24 * (Module.finrank K1_13.Geom (LinearMap.range (anchorRow66 w i)) : ℤ) ≤ 24 * 13280941 :=
     h1.trans (heq ▸ anchor66RankCheck24_le)
   omega
 
 private theorem exists_local66 (w : K1.I → K1.K) :
     ∃ Q : anchorSpace66, Q ≠ 0 ∧ ∀ i : K1.I, anchorRow66 w i Q = 0 := by
   have hr : (∑ i : K1.I, Module.finrank K1_13.Geom (LinearMap.range (anchorRow66 w i))) ≤
-      262144 * 10686634 := calc
-    _ ≤ ∑ _ : K1.I, (10686634 : ℕ) := Finset.sum_le_sum fun i _ => anchorRow66_rank w i
-    _ = 262144 * 10686634 := by simp
-  have hroom : 262144 * 10686634 < Module.finrank K1_13.Geom anchorSpace66 :=
+      262144 * 13280941 := calc
+    _ ≤ ∑ _ : K1.I, (13280941 : ℕ) := Finset.sum_le_sum fun i _ => anchorRow66_rank w i
+    _ = 262144 * 13280941 := by simp
+  have hroom : 262144 * 13280941 < Module.finrank K1_13.Geom anchorSpace66 :=
     anchor66Room.trans_le finrank_anchorSpace66_ge
   exact LinearMap.exists_ne_zero_of_sum_finrank_range_lt (anchorRow66 w) (hr.trans_lt hroom)
 
@@ -2838,12 +2833,12 @@ private theorem coeff_flatten5_66 (P : Row5) (m : Fin 5 →₀ ℕ) (i : ℕ) :
       (P.coeff m).coeff i := by
   rw [← MvPolynomial.optionEquivRight_coeff_coeff, AlgEquiv.apply_symm_apply]
 
-/-- Exact `m_anc = 66` Row-5 anchor for `6977` (`A = 179,662`, `D = 133,441`):
-    `B ≤ 88, J ≤ 41, H ≤ 8`, `(P.coeff m).natDegree ≤ 11,857,692`, vanishing on all `γ ∈ Γ`! -/
+/-- Exact `m_anc = 68` Row-5 anchor for `6977` (`A = 179,623`, `D = 133,451`):
+    `B ≤ 90, J ≤ 43, H ≤ 8`, `(P.coeff m).natDegree ≤ 12,214,364`, vanishing on all `γ ∈ Γ`! -/
 theorem anchor66_exists_xdeg {w Γ s} (hm : Messages6977 w Γ s) :
-    ∃ P : Row5, P ≠ 0 ∧ P.totalDegree ≤ 88 ∧ K1_13.indexDegree P ≤ 41 ∧
+    ∃ P : Row5, P ≠ 0 ∧ P.totalDegree ≤ 90 ∧ K1_13.indexDegree P ≤ 43 ∧
       P.degreeOf 4 ≤ 8 ∧
-      (∀ m ∈ P.support, (P.coeff m).natDegree ≤ 11857692) ∧
+      (∀ m ∈ P.support, (P.coeff m).natDegree ≤ 12214364) ∧
       ∀ γ ∈ Γ, K1_13.atJet P (K1_13.extend (s γ)) = 0 := by
   classical
   obtain ⟨Q, hQ, hloc⟩ := exists_local66 w
@@ -2851,8 +2846,8 @@ theorem anchor66_exists_xdeg {w Γ s} (hm : Messages6977 w Γ s) :
   have hP : P ≠ 0 := fun h => hQ (Subtype.ext ((MvPolynomial.optionEquivRight K1_13.Geom (Fin 5)).injective
     (h.trans (map_zero _).symm)))
   have hmem_box : ∀ m ∈ P.support,
-      m.sum (fun _ a => a) ≤ 88 ∧ m.sum (fun i a => i.val * a) ≤ 41 ∧ m 4 ≤ 8 ∧
-        (P.coeff m).natDegree ≤ 11857692 := by
+      m.sum (fun _ a => a) ≤ 90 ∧ m.sum (fun i a => i.val * a) ≤ 43 ∧ m 4 ≤ 8 ∧
+        (P.coeff m).natDegree ≤ 12214364 := by
     intro m hm_supp
     have hne : P.coeff m ≠ 0 := MvPolynomial.mem_support_iff.mp hm_supp
     let d := (P.coeff m).natDegree
@@ -2864,22 +2859,22 @@ theorem anchor66_exists_xdeg {w Γ s} (hm : Messages6977 w Γ s) :
       rw [show (MvPolynomial.optionEquivRight K1_13.Geom (Fin 5)).symm P = Q.val from
         AlgEquiv.symm_apply_apply _ _] at hcf
       rw [hcf]; exact hdc
-    have helig : BoxEligible5 88 41 8 u := (Q.property hu).1
-    have hwt : u.weight (PolynomialDifferential.differentialWeight (d := 4) 133421) < 66 * 179652 := (Q.property hu).2
+    have helig : BoxEligible5 90 43 8 u := (Q.property hu).1
+    have hwt : u.weight (PolynomialDifferential.differentialWeight (d := 4) 133451) < 68 * 179623 := (Q.property hu).2
     have hdeg_eq : m.sum (fun _ a => a) = u.weight (jetDegreeWeight (d := 4)) := by
       rw [source_jetDegree5]; simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
     have hidx_eq : m.sum (fun i a => i.val * a) = u.weight (jetDerivativeWeight (d := 4)) := by
       rw [source_jetDerivative5]; simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
     have h4_eq : m 4 = u (some 4) := by simp [u]
-    have hd_le : d ≤ u.weight (differentialWeight (d := 4) 133421) := by
+    have hd_le : d ≤ u.weight (differentialWeight (d := 4) 133451) := by
       have hnone : u none = d := by simp [u]
-      have hsingle : u none * differentialWeight (d := 4) 133421 none ≤
-          u.weight (differentialWeight (d := 4) 133421) := by
+      have hsingle : u none * differentialWeight (d := 4) 133451 none ≤
+          u.weight (differentialWeight (d := 4) 133451) := by
         rw [Finsupp.weight_apply, Finsupp.sum_fintype]
-        · exact Finset.single_le_sum (f := fun x => u x * differentialWeight (d := 4) 133421 x)
+        · exact Finset.single_le_sum (f := fun x => u x * differentialWeight (d := 4) 133451 x)
             (fun _ _ => Nat.zero_le _) (Finset.mem_univ none)
         · intro x; simp
-      have hdw : differentialWeight (d := 4) 133421 none = 1 := rfl
+      have hdw : differentialWeight (d := 4) 133451 none = 1 := rfl
       rw [hnone, hdw, mul_one] at hsingle; exact hsingle
     refine ⟨hdeg_eq ▸ helig.1, hidx_eq ▸ helig.2.1, h4_eq ▸ helig.2.2, ?_⟩
     exact (hd_le.trans hwt.le).trans (by decide)
@@ -2891,21 +2886,21 @@ theorem anchor66_exists_xdeg {w Γ s} (hm : Messages6977 w Γ s) :
   intro γ hγ
   rw [atJet_unflatten5]
   obtain ⟨T, hTcard, hThits⟩ := hm.hits γ hγ
-  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133421 :=
+  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133451 :=
     Polynomial.natDegree_map_le.trans (hm.degree γ hγ)
-  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 66 * 179652 := by
+  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 68 * 179623 := by
     have h1 := natDegree_differentialSpecialization_le Q.val (K1_13.extend (s γ)) hSdeg
-    have h2 : differentialWeightedDegree 133421 Q.val ≤ 66 * 179652 - 1 := by
+    have h2 : differentialWeightedDegree 133451 Q.val ≤ 68 * 179623 - 1 := by
       rw [differentialWeightedDegree, MvPolynomial.weightedTotalDegree, Finset.sup_le_iff]
       intro u hu
-      have hlt : u.weight (differentialWeight (d := 4) 133421) < 66 * 179652 := (Q.property hu).2
+      have hlt : u.weight (differentialWeight (d := 4) 133451) < 68 * 179623 := (Q.property hu).2
       omega
     exact (h1.trans h2).trans_lt (by decide)
   have heval (i : K1.I) (hi : i ∈ T) :
       (K1_13.extend (s γ)).eval (K1_13.embed (K1.node i)) = K1_13.embed (w i) := by
     rw [K1_13.extend, Polynomial.eval_map, Polynomial.eval₂_hom, hThits i hi]
   exact eq_zero_of_natDegree_lt_mul_of_pow_X_sub_C_dvd_at_injOn
-    (fun i => K1_13.embed (K1.node i)) T 66 179652
+    (fun i => K1_13.embed (K1.node i)) T 68 179623
     ((RingHom.injective K1_13.embed).comp K1.node.injective).injOn hTcard
     (fun i hi => X_sub_C_pow_dvd_differentialSpecialization_of_contact
       Q.val (K1_13.extend (s γ)) (K1_13.embed (K1.node i)) (K1_13.embed (w i))
